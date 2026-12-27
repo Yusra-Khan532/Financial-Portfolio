@@ -1,196 +1,373 @@
-The FAQ lead on the data rung (claude/faq-lead): the company rule (company_faq_lead) and the one FAQ-lead rule (faqlead.faq_lead, PR #2836),
-replayed on the 623-question bank's stored replies of main run 8605, after #2785's asked check and the three lead rules.
-Data-rung answers: 225; composed 189; changed 38: closest question 30, straight with its own pair only 5, which company 3; off 0.
-Every changed reply was graded pass or partial; a closest-question reply keeps its answer and names the question it answers, a straight one
-drops the other questions' pairs, and the three 'which company' replies fall in grade because the reply became a question back (the
-coordinator's ruling: right). BND-04's 'straight' is the rule's, reported to WRITER (its FAQ asks a duration sum, not why prices fall).
+The FAQ lead on the data rung (claude/faq-lead): the company rule (company_faq_lead), then the one FAQ-lead rule (faqlead.faq_lead,
+PR #2836 at a807922db) on every FAQ line, replayed on the 623-question bank's stored replies of main run 8605, after #2785's asked check
+and the three lead rules. 'straight' keeps only the pair asked; the closest-question sentence is said once, by the FAQ that leads (no fact
+line above it); a later FAQ keeps only its nearest pair under its own question; 'off' takes the line out.
+Data-rung answers: 225; changed: 68: own pair only 34; closest question leads 21; closest question leads, own pair only 10; which company 3.
+All changed replies were graded pass or partial; each keeps its answer. The three 'which company' replies fall in grade because the reply
+became a question back (the coordinator's ruling: right). Against #2836's earlier head, BND-04 moved from straight to closest question.
 
-MAC-08 (graded pass) — closest question
+MAC-03 (graded pass) — own pair only
+  Q: Which major economies are growing fastest this year?
+  before: - The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year, while Germany and Italy grew 0.1% on the quarter and Spain 0.
+  after:  - **Is the euro area growing, and which countries are weakest?** The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year
+
+MAC-04 (graded pass) — own pair only
+  Q: How did the IMF change its growth forecasts in the latest World Economic Outlook?
+  before: - For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 
+  after:  - **Are emerging markets expected to do better than developed markets next year?** For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 perce
+
+MAC-08 (graded pass) — closest question leads, own pair only
   Q: How exposed is the world economy to a slowdown in China?
-  before: - China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7% by value, new construction starts fell 24.8% by floor space, and unsold new floor space was 740.42 million square metres at end-November (National
-  after:  - The closest question FinLit answers is: "How deep is China's property crisis, and how exposed are banks and local governments?" China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7% by value, new cons
+  before: - China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7% by value, new construction starts fell 24.8% by floor space, and unsold new floor space was 740.42 million square metres at en
+  before: - China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (National Bureau of Statistics of China, 15 D
+  after:  - The closest question FinLit answers is: "How deep is China's property crisis, and how exposed are banks and local governments?" China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7
+  after:  - **How is China's economy doing now?** China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (Nation
+
+CBK-03 (graded partial) — own pair only
+  Q: When is the next RBI MPC, FOMC and ECB meeting?
+  before: - **When is the next RBI MPC, FOMC and ECB meeting?** The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. Sources: Fede
+  after:  - **When is the next RBI MPC, FOMC and ECB meeting?** The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. (FinLit Learn
+
+MAC-24 (graded pass) — own pair only
+  Q: How would a conflict over Taiwan affect chip supply and markets?
+  before: - Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion, and 47.4% in January–November, to US$851.02 billion (Ministry of Finance, 9 Dec 2026). Information, communication and audio-video products, the category that holds servers, were 45.1% of Nove
+  after:  - **How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?** Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion, and 47.4% in January–November, to US$851.02 billion (Ministry of Finance, 9 Dec 2026). Information, 
+
+MKT-01 (graded pass) — own pair only
+  Q: Where did the Nifty 50 and Sensex close today?
+  before: - **Where did the Sensex close on 11 Dec 2026?** 84,478.13, up 0.81%. How is it different from the Nifty 50? It has 30 companies, not 50, and is run by BSE's index arm; the two usually move closely together. How often does it change? It is reviewed twice a year, in June and Decem
+  after:  - **Where did the Sensex close on 11 Dec 2026?** 84,478.13, up 0.81%. (FinLit Learn: Sensex › Questions people ask › Where did the Sensex close on 11 Dec 2026? · 24 Dec 2026, finlitventures.com/learn/indices/sensex#faq)
+
+MKT-02 (graded pass) — own pair only
+  Q: How much has the Nifty returned this year, and over 3, 5 and 10 years?
+  before: - In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the b
+  after:  - **What happens to returns if you miss the 10 best days in the market?** In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 
 
 COM-38 (graded pass) — which company
   Q: What is the dividend yield and payout history?
-  before: - **What P/E and dividend yield does Hindustan Zinc have?** It trades at 10.9 × its last four quarters' profit attributable to shareholders, ₹20,830 Cr, and at 7.57 × its book value, with a dividend yield of 2.05% ( 21 Dec 2026). Across both listed companies the median P/E is 44.1 ×, the midpoint be
+  before: - **What P/E and dividend yield does Hindustan Zinc have?** It trades at 10.9 × its last four quarters' profit attributable to shareholders, ₹20,830 Cr, and at 7.57 × its book value, with a dividend yield of 2.05% ( 21 Dec 2026). Across both listed companies the median P/E is 44.
   after:  Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.
 
-MKT-17 (graded pass) — straight, its own pair only
+MKT-17 (graded pass) — own pair only
   Q: How much did foreign investors (FIIs) buy or sell this month?
-  before: - **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr on the exchanges. What about December? Net sellers of ₹1,253 Cr in 1–11 Dec; DIIs bought ₹25,696 Cr. (FinLit Learn: FPI and DII flows › Questions people ask › Did foreign investors buy or sell in November 2026? 
-  after:  - **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr on the exchanges. (FinLit Learn: FPI and DII flows › Questions people ask › Did foreign investors buy or sell in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/fpi-and-dii-flows#faq)
+  before: - **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr on the exchanges. What about December? Net sellers of ₹1,253 Cr in 1–11 Dec; DIIs bought ₹25,696 Cr. (FinLit Learn: FPI and DII flows › Questions people ask › Did foreign investors buy or sel
+  before: - NSDL reports only the Utilities sector as a whole: FPIs sold a net ₹135 Cr from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 fortnight and selling in 5. (FinLit Learn: Multi Utilities › Questions people ask › Are foreign investors buying the sector? · 24 Dec 2026, finlitventure
+  after:  - **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr on the exchanges. (FinLit Learn: FPI and DII flows › Questions people ask › Did foreign investors buy or sell in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/fpi-and-dii-flo
+  after:  - **Are foreign investors buying the sector?** NSDL reports only the Utilities sector as a whole: FPIs sold a net ₹135 Cr from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 1 fortnight and selling in 5. (FinLit Learn: Multi Utilities › Questions people ask › Are foreign investors bu
 
-MKT-19 (graded pass) — closest question
+MKT-19 (graded pass) — closest question leads
   Q: How much money came into equity mutual funds through SIPs last month?
-  before: - A net ₹6,929 Cr, down 79% from October. Did SIPs fall? No: ₹31,965 Cr, up 8.6% from a year earlier. How large is the fund industry? ₹88.89 lakh Cr of assets at end-November 2026. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds in November 2026? · 2
-  after:  - The closest question FinLit answers is: "How much came into equity funds in November 2026?" A net ₹6,929 Cr, down 79% from October. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/mu
+  before: - A net ₹6,929 Cr, down 79% from October. Did SIPs fall? No: ₹31,965 Cr, up 8.6% from a year earlier. How large is the fund industry? ₹88.89 lakh Cr of assets at end-November 2026. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds i
+  after:  - The closest question FinLit answers is: "Did SIPs fall?" No: ₹31,965 Cr, up 8.6% from a year earlier. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/mutual-fund-
 
-MKT-23 (graded pass) — closest question
+MKT-23 (graded pass) — closest question leads
   Q: What is the put-call ratio telling us about the Nifty?
-  before: - **Do factor ETFs cost more than a Nifty 50 ETF?** Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is r
-  after:  - The closest question FinLit answers is: "Do factor ETFs cost more than a Nifty 50 ETF?" Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026
+  before: - **Do factor ETFs cost more than a Nifty 50 ETF?** Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2
+  after:  - The closest question FinLit answers is: "Do factor ETFs cost more than a Nifty 50 ETF?" Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed wit
 
-CBK-04 (graded pass) — closest question
+CBK-04 (graded pass) — closest question leads
   Q: Will the RBI cut rates at the next meeting?
-  before: - The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. Sources: Federal Reserve and ECB calendars; RBI. (FinLit Learn: Central bank meetings
-  after:  - The closest question FinLit answers is: "When is the next RBI MPC, FOMC and ECB meeting?" The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 
+  before: - The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. Sources: Federal Reserve and ECB calendars; RBI. (FinLit Learn: C
+  after:  - The closest question FinLit answers is: "When is the next RBI MPC, FOMC and ECB meeting?" The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027
+
+MKT-26 (graded partial) — own pair only
+  Q: Which stocks may be added to or dropped from the Nifty at the next review?
+  before: - The 50 companies in the Nifty 100 but not in the Nifty 50. Is it cheaper than the Nifty 50? At end-November 2026 its P/E was 17.93 against 21.30. Which stock weighs most? Divi's Laboratories, 5.97% at 30 Nov 2026. (FinLit Learn: Nifty Next 50 › Questions people ask › What is th
+  after:  - **What is the Nifty Next 50?** The 50 companies in the Nifty 100 but not in the Nifty 50. (FinLit Learn: Nifty Next 50 › Questions people ask › What is the Nifty Next 50? · 24 Dec 2026, finlitventures.com/learn/indices/nifty-next-50#faq)
+
+ECO-12 (graded pass) — own pair only
+  Q: What did the latest US jobs report show (payrolls, unemployment, wages)?
+  before: - The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together,
+  after:  - **Is the US economy slowing, and which data show it?** The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after Sept
+
+COM-03 (graded pass) — own pair only
+  Q: Who are TSMC's largest customers?
+  before: - TSMC made up 42.6% of the market value of all companies listed on the Taiwan Stock Exchange at the end of 2025: NT$40.20 trillion of NT$94.36 trillion, more than twelve times the next largest, Hon Hai (TWSE Fact Book 2026). The ten largest companies made up 58.1% and the thirty
+  after:  - **How much of Taiwan's stock market is TSMC?** TSMC made up 42.6% of the market value of all companies listed on the Taiwan Stock Exchange at the end of 2025: NT$40.20 trillion of NT$94.36 trillion, more than twelve times the next largest, Hon Hai (TWSE Fact Book 2026). The ten
 
 COM-30 (graded pass) — which company
   Q: What is the promoter holding, and how much of it is pledged?
-  before: - Promoters held 66.51% on 30 Sep 2026, up 0.23 points in the quarter, with none pledged. Domestic institutions held 16.5%, down 2.1 points, foreign institutions 0.42% and retail and others 16.58%. (FinLit Learn: Glass - Consumer › Questions people ask › Who owns La Opala, and are promoter shares pl
+  before: - Promoters held 66.51% on 30 Sep 2026, up 0.23 points in the quarter, with none pledged. Domestic institutions held 16.5%, down 2.1 points, foreign institutions 0.42% and retail and others 16.58%. (FinLit Learn: Glass - Consumer › Questions people ask › Who owns La Opala, and ar
   after:  Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.
 
-EST-05 (graded pass) — closest question
+COM-40 (graded pass) — own pair only
+  Q: What does the bonus issue or stock split mean for my holding?
+  before: - A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices 
+  after:  - **What is a QIP, and why do companies use it instead of a rights issue?** A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172).
+
+EST-05 (graded pass) — closest question leads
   Q: What earnings growth is expected for the Nifty 50 over the next two years?
-  before: - The 50 companies in the Nifty 100 but not in the Nifty 50. Is it cheaper than the Nifty 50? At end-November 2026 its P/E was 17.93 against 21.30. Which stock weighs most? Divi's Laboratories, 5.97% at 30 Nov 2026. (FinLit Learn: Nifty Next 50 › Questions people ask › What is the Nifty Next 50? · 2
+  before: - The 50 companies in the Nifty 100 but not in the Nifty 50. Is it cheaper than the Nifty 50? At end-November 2026 its P/E was 17.93 against 21.30. Which stock weighs most? Divi's Laboratories, 5.97% at 30 Nov 2026. (FinLit Learn: Nifty Next 50 › Questions people ask › What is th
   after:  - The closest question FinLit answers is: "What is the Nifty Next 50?" The 50 companies in the Nifty 100 but not in the Nifty 50. (FinLit Learn: Nifty Next 50 › Questions people ask › What is the Nifty Next 50? · 24 Dec 2026, finlitventures.com/learn/indices/nifty-next-50#faq)
 
 EST-16 (graded pass) — which company
   Q: What guidance did management give for revenue and margins?
-  before: - **Why did Antony Waste lose money on 24.7% revenue growth?** Its operating profit was ₹49.2 Cr against ₹49.9 Cr a year earlier, as costs rose faster than revenue, and after depreciation, interest and tax it made a ₹1.8 Cr loss. It gave no numeric guidance, and FinLit's data does not say which cost
+  before: - **Why did Antony Waste lose money on 24.7% revenue growth?** Its operating profit was ₹49.2 Cr against ₹49.9 Cr a year earlier, as costs rose faster than revenue, and after depreciation, interest and tax it made a ₹1.8 Cr loss. It gave no numeric guidance, and FinLit's data doe
   after:  Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.
 
-TRD-20 (graded pass) — closest question
+TRD-20 (graded pass) — closest question leads
   Q: What share of individual F&O traders lose money, according to SEBI?
-  before: - SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one be
-  after:  - The closest question FinLit answers is: "What changed in SEBI's F&O rules for individual traders, and when do they apply?" SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 la
+  before: - SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly e
+  after:  - The closest question FinLit answers is: "What changed in SEBI's F&O rules for individual traders, and when do they apply?" SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is w
 
-MFD-24 (graded pass) — closest question
+MFD-07 (graded partial) — own pair only
+  Q: Which flexi-cap funds have beaten their benchmark over 5 years on rolling returns?
+  before: - A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026. Rolling returns work out the same-length return from every start date in a period: across 341 three-year windo
+  after:  - **What is the difference between point-to-point and rolling returns?** A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026. Rolling returns work out the same-lengt
+
+MFD-17 (graded pass) — own pair only
+  Q: Is there an exit load, and when does it end?
+  before: - From 1 Apr 2026 SEBI's base expense ratio replaced the all-in expense ratio, with caps lowered by 10–15 basis points, and taxes and brokerage are shown separately. SEBI also cut the maximum exit load from 5% to 3%. (FinLit Learn: Asset Management Company › Questions people ask 
+  after:  - **What changed in fees in 2026?** From 1 Apr 2026 SEBI's base expense ratio replaced the all-in expense ratio, with caps lowered by 10–15 basis points, and taxes and brokerage are shown separately. SEBI also cut the maximum exit load from 5% to 3%. (FinLit Learn: Asset Manageme
+
+MFD-24 (graded pass) — closest question leads
   Q: How do I switch from a regular plan to a direct plan, and is it taxed?
-  before: - A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portfolio, but the direct plan has a lower expense ratio and its own NAV; SEBI has required every fund to offer a direct pla
-  after:  - The closest question FinLit answers is: "What is the difference between direct and regular plans?" A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portfolio, but the direct
+  before: - A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portfolio, but the direct plan has a lower expense ratio and its own NAV; SEBI has required every fund t
+  after:  - The closest question FinLit answers is: "What is the difference between direct and regular plans?" A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portf
 
-MFD-27 (graded pass) — closest question
+MFD-27 (graded pass) — closest question leads, own pair only
   Q: How big is the Indian mutual fund industry, and how fast is it growing?
-  before: - Mutual fund assets were ₹88.89 lakh Cr in November 2026 (AMFI). SIP contributions were ₹32,160 Cr in October 2026 and SIP assets ₹17.68 lakh Cr, 21.2% of the industry; equity fund net inflows fell 79% to ₹6,929 Cr in November. (FinLit Learn: Financial Products Distributor › Questions people ask › 
-  after:  - The closest question FinLit answers is: "How big is the mutual fund market that distributors sell?" Mutual fund assets were ₹88.89 lakh Cr in November 2026 (AMFI). SIP contributions were ₹32,160 Cr in October 2026 and SIP assets ₹17.68 lakh Cr, 21.2% of the industry; equity fund net inflows fell 7
+  before: - Mutual fund assets were ₹88.89 lakh Cr in November 2026 (AMFI). SIP contributions were ₹32,160 Cr in October 2026 and SIP assets ₹17.68 lakh Cr, 21.2% of the industry; equity fund net inflows fell 79% to ₹6,929 Cr in November. (FinLit Learn: Financial Products Distributor › Que
+  before: - Indian mutual funds can invest up to US$7 billion overseas as an industry, at most US$1 billion per fund house, and up to US$1 billion in overseas ETFs, at most US$300 million per fund house (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme 
+  after:  - The closest question FinLit answers is: "How big is the mutual fund market that distributors sell?" Mutual fund assets were ₹88.89 lakh Cr in November 2026 (AMFI). SIP contributions were ₹32,160 Cr in October 2026 and SIP assets ₹17.68 lakh Cr, 21.2% of the industry; equity fun
+  after:  - **What limits apply to Indian mutual funds investing abroad?** Indian mutual funds can invest up to US$7 billion overseas as an industry, at most US$1 billion per fund house, and up to US$1 billion in overseas ETFs, at most US$300 million per fund house (SEBI Master Circular fo
 
-ETF-05 (graded pass) — closest question
+ETF-05 (graded pass) — closest question leads
   Q: What is a fund of funds, and why do some international funds use one?
-  before: - A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks with the time left. As an illustration, for a bond with a 7% coupon priced at par, a rise in yields of 1 point cuts t
-  after:  - The closest question FinLit answers is: "What are target maturity funds, and how do they reduce interest-rate risk?" A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks 
+  before: - A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, because duration shrinks with the time left. As an illustration, for a bond with a 7% coupon priced at par, a rise in yiel
+  after:  - The closest question FinLit answers is: "What are target maturity funds, and how do they reduce interest-rate risk?" A target maturity fund holds bonds that mature close to one fixed date and returns the money on that date. Its interest-rate risk falls as that date nears, becau
 
-BND-04 (graded pass) — straight, its own pair only
+ETF-13 (graded pass) — own pair only
+  Q: Why have some international funds stopped taking new money in India?
+  before: - Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01AP3). The Motilal Oswal Nasdaq Q50 ETF (MONQ50) tracks a different index, the fifty Nasdaq companies next in size after the Nasdaq-100. India
+  after:  - **Which ETFs give exposure to the Nasdaq 100 from India?** Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01AP3). The Motilal Oswal Nasdaq Q50 ETF (MONQ50) tracks a different index, the fift
+
+BND-01 (graded pass) — own pair only
+  Q: What is India's 10-year government bond yield today?
+  before: - **What is the 10-year bond yield in India?** 7.34% on 4 Dec 2026 (FBIL par yield). Why did yields rise in 2026? The RBI raised the repo rate from 5.25% to 6.00% as inflation rose above 6%. Have bank deposit rates risen? The top of the range for deposits over one year rose to 6.
+  after:  - **What is the 10-year bond yield in India?** 7.34% on 4 Dec 2026 (FBIL par yield). (FinLit Learn: Interest rates and bond yields › Questions people ask › What is the 10-year bond yield in India? · 24 Dec 2026, finlitventures.com/learn/economy/interest-rates-and-bond-yields#faq)
+
+BND-04 (graded pass) — closest question leads
   Q: Why do bond prices fall when yields rise?
-  before: - Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less. As an illustration, a 10-year bond with a 7% yearly coupon priced at par has
-  after:  - **If yields fall 1%, how much does a bond with a duration of 7 years gain?** Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less.
+  before: - Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less. As an illustration, a 10-year bond with a 7% yearly coup
+  after:  - The closest question FinLit answers is: "If yields fall 1%, how much does a bond with a duration of 7 years gain?" Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives
 
-CBK-01 (graded pass) — straight, its own pair only
+CBK-01 (graded pass) — own pair only
   Q: What is the RBI repo rate now, and when did it last change?
-  before: - 6.00%, from 4 Dec 2026, after a 0.5-point rise. Why did the RBI raise rates? CPI inflation reached 6.09% in October 2026, above the 2–6% band; the MPC said it had to act to anchor expectations. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate now? · 24 Dec 2026, fi
+  before: - 6.00%, from 4 Dec 2026, after a 0.5-point rise. Why did the RBI raise rates? CPI inflation reached 6.09% in October 2026, above the 2–6% band; the MPC said it had to act to anchor expectations. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate no
+  before: - The repo rate is 6.00% from 4 Dec 2026, above the roughly 5.4–5.9% that the RBI Bulletin article's real estimate and the 4% target add up to. The article says its estimates sit in wide bands of uncertainty, so the gap is a reading, not a measurement. (FinLit Learn: Central bank
   after:  - **What is the repo rate now?** 6.00%, from 4 Dec 2026, after a 0.5-point rise. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate now? · 24 Dec 2026, finlitventures.com/learn/economy/rbi-monetary-policy#faq)
+  after:  - **Is the repo rate above or below the neutral rate?** The repo rate is 6.00% from 4 Dec 2026, above the roughly 5.4–5.9% that the RBI Bulletin article's real estimate and the 4% target add up to. The article says its estimates sit in wide bands of uncertainty, so the gap is a r
 
-CBK-17 (graded pass) — closest question
+CBK-10 (graded pass) — own pair only
+  Q: What is the neutral interest rate, and where do central banks think it is?
+  before: - Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and the central bank may then keep its policy rate higher; government borrowing also co
+  after:  - **How does fiscal policy affect inflation and interest rates?** Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and the central bank ma
+
+CBK-17 (graded pass) — closest question leads
   Q: How does a Fed rate cut affect the rupee and Indian stocks?
-  before: - 4.00–4.25% after a 0.25-point rise on 9 Dec 2026. Why does the Fed matter for Indian shares? Higher US rates can pull foreign money out of India and weaken the rupee. When does the Fed meet next? 26–27 Jan 2027. (FinLit Learn: US Fed and global markets › Questions people ask › What is the US Fed r
-  after:  - The closest question FinLit answers is: "Why does the Fed matter for Indian shares?" Higher US rates can pull foreign money out of India and weaken the rupee. (FinLit Learn: US Fed and global markets › Questions people ask › What is the US Fed rate now? · 24 Dec 2026, finlitventures.com/learn/econ
+  before: - 4.00–4.25% after a 0.25-point rise on 9 Dec 2026. Why does the Fed matter for Indian shares? Higher US rates can pull foreign money out of India and weaken the rupee. When does the Fed meet next? 26–27 Jan 2027. (FinLit Learn: US Fed and global markets › Questions people ask › 
+  after:  - The closest question FinLit answers is: "Why does the Fed matter for Indian shares?" Higher US rates can pull foreign money out of India and weaken the rupee. (FinLit Learn: US Fed and global markets › Questions people ask › What is the US Fed rate now? · 24 Dec 2026, finlitven
 
-CBK-20 (graded pass) — straight, its own pair only
+CBK-20 (graded pass) — own pair only
   Q: What is inflation targeting, and what is the RBI's target band?
-  before: - **What is the RBI's inflation target?** 4%, with 2% to 6% treated as acceptable. What is the difference between CPI and WPI? CPI measures prices households pay; WPI measures wholesale prices of goods. WPI is being replaced by producer price indices over five years. (FinLit Learn: CPI inflation (re
+  before: - **What is the RBI's inflation target?** 4%, with 2% to 6% treated as acceptable. What is the difference between CPI and WPI? CPI measures prices households pay; WPI measures wholesale prices of goods. WPI is being replaced by producer price indices over five years. (FinLit Lear
   after:  - **What is the RBI's inflation target?** 4%, with 2% to 6% treated as acceptable. (FinLit Learn: CPI inflation (retail) › Questions people ask › What is the RBI's inflation target? · 24 Dec 2026, finlitventures.com/learn/economy/cpi-inflation#faq)
 
-DEA-04 (graded pass) — closest question
+DEA-04 (graded pass) — closest question leads, own pair only
   Q: How much of the IPO is fresh issue and how much is an offer for sale?
-  before: - An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis of allotment is appro
-  after:  - The closest question FinLit answers is: "How do I apply for an IPO through UPI, and how is allotment decided?" An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the da
+  before: - An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis o
+  before: - A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172). Its floor price is the average of the weekly high and low closing prices 
+  after:  - The closest question FinLit answers is: "How do I apply for an IPO through UPI, and how is allotment decided?" An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI a
+  after:  - **What is a QIP, and why do companies use it instead of a rights issue?** A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks, after a special resolution of shareholders (ICDR regulation 172).
 
-ECO-04 (graded pass) — closest question
+ECO-04 (graded pass) — closest question leads, own pair only
   Q: How fast did China's economy grow, and how reliable are the figures?
-  before: - The IMF expects 3.1% in 2026 and 3.4% in 2027. How fast is China growing? 4.5% a year in Jul–Sep 2026; 4.6% in the first nine months. (FinLit Learn: Global growth and China › Questions people ask › How fast is the world growing? · 24 Dec 2026, finlitventures.com/learn/economy/global-growth-and-chi
-  after:  - The closest question FinLit answers is: "How fast is China growing?" 4.5% a year in Jul–Sep 2026; 4.6% in the first nine months. (FinLit Learn: Global growth and China › Questions people ask › How fast is the world growing? · 24 Dec 2026, finlitventures.com/learn/economy/global-growth-and-china#fa
+  before: - The IMF expects 3.1% in 2026 and 3.4% in 2027. How fast is China growing? 4.5% a year in Jul–Sep 2026; 4.6% in the first nine months. (FinLit Learn: Global growth and China › Questions people ask › How fast is the world growing? · 24 Dec 2026, finlitventures.com/learn/economy/g
+  before: - China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (National Bureau of Statistics of China, 15 D
+  after:  - The closest question FinLit answers is: "How fast is China growing?" 4.5% a year in Jul–Sep 2026; 4.6% in the first nine months. (FinLit Learn: Global growth and China › Questions people ask › How fast is the world growing? · 24 Dec 2026, finlitventures.com/learn/economy/global
+  after:  - **How is China's economy doing now?** China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (Nation
 
-ECO-11 (graded pass) — closest question
+ECO-11 (graded pass) — closest question leads, own pair only
   Q: How has the CPI basket changed with the new base year?
-  before: - From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor. When is the next release? November CPI comes out on Monday 14 December 2026 at 4 pm. (FinLit Learn: CPI inflation (retail) › Ques
-  after:  - The closest question FinLit answers is: "Why is the new series different from the old one?" From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor. (FinLit Learn: CPI inflation (retail)
+  before: - From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor. When is the next release? November CPI comes out on Monday 14 December 2026 at 4 pm. (FinLit Learn: CPI infla
+  before: - The yearly change in prices households pay for a fixed basket of goods and services. It is India's headline inflation figure and the one the RBI targets. (FinLit Learn: CPI inflation (retail) › Questions people ask › What is CPI inflation? · 24 Dec 2026, finlitventures.com/lear
+  after:  - The closest question FinLit answers is: "Why is the new series different from the old one?" From the January 2026 data, CPI uses 2024 as the base year, newer spending weights and 12 divisions. Old and new numbers are joined only through MoSPI's linking factor. (FinLit Learn: CP
+  after:  - **What is CPI inflation?** The yearly change in prices households pay for a fixed basket of goods and services. It is India's headline inflation figure and the one the RBI targets. (FinLit Learn: CPI inflation (retail) › Questions people ask › What is CPI inflation? · 24 Dec 20
 
-ECO-14 (graded pass) — closest question
+ECO-14 (graded pass) — closest question leads
   Q: Why are US payroll numbers revised so often?
-  before: - The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together, while unemployment 
-  after:  - The closest question FinLit answers is: "Is the US economy slowing, and which data show it?" The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (
+  before: - The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together,
+  after:  - The closest question FinLit answers is: "Is the US economy slowing, and which data show it?" The US figures point in different directions. Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchange
 
-FIS-01 (graded pass) — closest question
+FIS-01 (graded pass) — closest question leads
   Q: What is India's fiscal deficit target for this year, and is the government on track?
-  before: - ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. What is the target? 4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27. Is capital spending on track? 57.7% of the year's budget was used by October. (FinLit Learn: Government finances › Questions people ask › What is the fiscal deficit so far
-  after:  - The closest question FinLit answers is: "What is the fiscal deficit so far this year?" ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. (FinLit Learn: Government finances › Questions people ask › What is the fiscal deficit so far this year? · 24 Dec 2026, finlitventures.com/learn/econ
+  before: - ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. What is the target? 4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27. Is capital spending on track? 57.7% of the year's budget was used by October. (FinLit Learn: Government finances › Questions people ask › What is the f
+  after:  - The closest question FinLit answers is: "What is the fiscal deficit so far this year?" ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. (FinLit Learn: Government finances › Questions people ask › What is the fiscal deficit so far this year? · 24 Dec 2026, finlitven
 
-FIS-12 (graded pass) — closest question
+FIS-03 (graded pass) — own pair only
+  Q: How much is the government spending on capital expenditure, and how much has it spent so far?
+  before: - ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. What is the target? 4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27. Is capital spending on track? 57.7% of the year's budget was used by October. (FinLit Learn: Government finances › Questions people ask › What is the f
+  after:  - **Is capital spending on track?** 57.7% of the year's budget was used by October. (FinLit Learn: Government finances › Questions people ask › What is the fiscal deficit so far this year? · 24 Dec 2026, finlitventures.com/learn/economy/government-finances#faq)
+
+FIS-10 (graded pass) — own pair only
+  Q: Why do credit rating agencies care about a country's fiscal deficit?
+  before: - One that equals the debt ratio times nominal GDP growth, divided by one plus that growth. With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% of GDP leaves the ratio where it began, before any change in borrowing costs. A smaller deficit,
+  after:  - **How large a deficit keeps a country's debt from rising?** One that equals the debt ratio times nominal GDP growth, divided by one plus that growth. With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% of GDP leaves the ratio where it beg
+
+FIS-12 (graded pass) — closest question leads
   Q: What changed in income tax slabs and capital- gains tax in the latest budget?
-  before: - **Does the ₹12 lakh rebate cover share gains?** No. It applies to tax at slab rates, not the flat rates on equity gains. Did rates change in 2026? No. The new Act took effect on 1 Apr 2026 with the same slabs. (FinLit Learn: Income tax and capital gains tax › Questions people ask › Does the ₹12 la
-  after:  - The closest question FinLit answers is: "Does the ₹12 lakh rebate cover share gains?" No. It applies to tax at slab rates, not the flat rates on equity gains. (FinLit Learn: Income tax and capital gains tax › Questions people ask › Does the ₹12 lakh rebate cover share gains? · 24 Dec 2026, finlitv
+  before: - **Does the ₹12 lakh rebate cover share gains?** No. It applies to tax at slab rates, not the flat rates on equity gains. Did rates change in 2026? No. The new Act took effect on 1 Apr 2026 with the same slabs. (FinLit Learn: Income tax and capital gains tax › Questions people a
+  after:  - The closest question FinLit answers is: "Does the ₹12 lakh rebate cover share gains?" No. It applies to tax at slab rates, not the flat rates on equity gains. (FinLit Learn: Income tax and capital gains tax › Questions people ask › Does the ₹12 lakh rebate cover share gains? · 
 
-CMD-04 (graded partial) — closest question
+FIS-16 (graded pass) — own pair only
+  Q: Which sectors gain most from higher infrastructure spending?
+  before: - ₹1.91 lakh Cr across 14 sectors. How much has been invested? ₹2.40 lakh Cr by 31 Mar 2026. How much has been paid out? ₹28,748 Cr by 31 Dec 2025, the last full official figure. How much is the Centre spending on assets? ₹12.22 lakh Cr budgeted for 2026-27; 57.7% used in Apr–Oct
+  after:  - **How much is the Centre spending on assets?** ₹12.22 lakh Cr budgeted for 2026-27; 57.7% used in Apr–Oct. (FinLit Learn: PLI schemes and infrastructure spending › Questions people ask › How big are the PLI schemes? · 24 Dec 2026, finlitventures.com/learn/economy/pli-and-infras
+
+FIS-17 (graded pass) — own pair only
+  Q: How does fiscal policy affect inflation and interest rates?
+  before: - Germany's budget is expanding: the European Commission's Autumn 2026 forecast puts the general government deficit at 4.1% of GDP in 2026, up from 2.9% in 2025, widening to 4.4% in 2027 and 4.5% in 2028, with defence spending growing after the reform of the national debt brake a
+  before: - The neutral interest rate is the policy rate that neither speeds up nor slows the economy once inflation is at target. Fed officials' median long-run rate is 3.4% (December 2026 projections); ECB staff put the euro area's at 1¾–2¼% in nominal terms (end-2024 data); an RBI Bulle
+  after:  - **How is Germany's fiscal policy changing, and what does it mean for growth?** Germany's budget is expanding: the European Commission's Autumn 2026 forecast puts the general government deficit at 4.1% of GDP in 2026, up from 2.9% in 2025, widening to 4.4% in 2027 and 4.5% in 20
+  after:  - **What is the neutral interest rate, and where do central banks think it is?** The neutral interest rate is the policy rate that neither speeds up nor slows the economy once inflation is at target. Fed officials' median long-run rate is 3.4% (December 2026 projections); ECB sta
+
+CUR-07 (graded pass) — own pair only
+  Q: How large are India's foreign exchange reserves now, and how many months of imports do they cover?
+  before: - 56.70% of the world's foreign exchange reserves were in US dollars in Apr–Jun 2026, down from 57.18% in Jan–Mar, according to the IMF's COFER data of 30 Sep 2026. The IMF describes a gradual decline over two decades, with the share moving mostly to smaller currencies such as th
+  after:  - **What share of world reserves is held in dollars, and is it falling?** 56.70% of the world's foreign exchange reserves were in US dollars in Apr–Jun 2026, down from 57.18% in Jan–Mar, according to the IMF's COFER data of 30 Sep 2026. The IMF describes a gradual decline over tw
+
+CMD-04 (graded partial) — closest question leads
   Q: How does a $10 rise in crude affect India's import bill, inflation and fiscal deficit?
-  before: - Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and the central bank may then keep its policy rate higher; government borrowing also competes for savings, 
-  after:  - The closest question FinLit answers is: "How does fiscal policy affect inflation and interest rates?" Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and t
+  before: - Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs near capacity, and the central bank may then keep its policy rate higher; government borrowing also co
+  after:  - The closest question FinLit answers is: "How does fiscal policy affect inflation and interest rates?" Fiscal policy affects inflation and interest rates mainly through demand and borrowing: a larger deficit adds to spending in the economy, which can push prices up when it runs 
 
-CMD-08 (graded pass) — closest question
+CMD-08 (graded pass) — closest question leads, own pair only
   Q: What is the gold price in rupees per 10 grams today?
-  before: - FinLit holds no gold price series, so this report gives none; it notes that gold is priced in US dollars and that the rupee was ₹92.65 per US dollar on 22 Dec 2026. (FinLit Learn: Precious Metals › Questions people ask › What is the gold price today? · 24 Dec 2026, finlitventures.com/learn/sectors
-  after:  - The closest question FinLit answers is: "What is the gold price today?" FinLit holds no gold price series, so this report gives none; it notes that gold is priced in US dollars and that the rupee was ₹92.65 per US dollar on 22 Dec 2026. (FinLit Learn: Precious Metals › Questions people ask › What 
+  before: - FinLit holds no gold price series, so this report gives none; it notes that gold is priced in US dollars and that the rupee was ₹92.65 per US dollar on 22 Dec 2026. (FinLit Learn: Precious Metals › Questions people ask › What is the gold price today? · 24 Dec 2026, finlitventur
+  before: - Revenue rises, because gold is sold at the day's rate, and stock already held gains value. But higher prices can cut the grams people buy: Khazana Jewellery's gold jewellery volumes fell about 14% in Apr–Dec 2025 while CARE Ratings says the gold rate rose about 47%. A fall in t
+  after:  - The closest question FinLit answers is: "What is the gold price today?" FinLit holds no gold price series, so this report gives none; it notes that gold is priced in US dollars and that the rupee was ₹92.65 per US dollar on 22 Dec 2026. (FinLit Learn: Precious Metals › Question
+  after:  - **Do jewellers make money when gold prices rise?** Revenue rises, because gold is sold at the day's rate, and stock already held gains value. But higher prices can cut the grams people buy: Khazana Jewellery's gold jewellery volumes fell about 14% in Apr–Dec 2025 while CARE Rat
 
-XIM-13 (graded pass) — closest question
+XIM-13 (graded pass) — closest question leads
   Q: What tariff does the US charge on Indian textiles now?
-  before: - The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.9%. (FinLit Learn: Textiles & Apparels › Questions people ask › Is the US t
-  after:  - The closest question FinLit answers is: "Is the US tariff still in force?" The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.
+  before: - The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Living's from 6.3% to 11.9%. (FinLit Learn: Textiles & Apparels › Questions peop
+  after:  - The closest question FinLit answers is: "Is the US tariff still in force?" The high tariff of 50%, in force from late August 2025, ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records. The exporters' margins rose in the quarters after: Welspun Livin
 
-XIM-02 (graded pass) — closest question
+XIM-02 (graded pass) — closest question leads, own pair only
   Q: How did India's services exports grow this year?
-  before: - **Are India's IT exports still growing?** Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn: Information Technology › Questions people ask › Are Indi
-  after:  - The closest question FinLit answers is: "Are India's IT exports still growing?" Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn: Information Techno
+  before: - **Are India's IT exports still growing?** Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn: Information Technology › Questions p
+  before: - Among the 36 markets that took at least US$500 million of India's engineering exports in April–October 2026, the fastest growing on a year earlier were Oman (+127.6%), Malaysia (+99.0%), Sri Lanka (+94.9%), China (+64.1%), Indonesia (+58.8%), by FinLit's grouping of DGCI&S prin
+  after:  - The closest question FinLit answers is: "Are India's IT exports still growing?" Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn
+  after:  - **Which markets are growing fastest for Indian engineering goods?** Among the 36 markets that took at least US$500 million of India's engineering exports in April–October 2026, the fastest growing on a year earlier were Oman (+127.6%), Malaysia (+99.0%), Sri Lanka (+94.9%), Chi
 
-XIM-03 (graded pass) — straight, its own pair only
+XIM-03 (graded pass) — own pair only
   Q: What is India's current account deficit as a share of GDP?
-  before: - **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. How was it financed? By FDI, ECBs and other capital inflows, which together exceeded the deficit; reserves rose $74.9 bn. Why did income payments rise? Larger interest and dividend payments abroad; the RBI gives n
+  before: - **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. How was it financed? By FDI, ECBs and other capital inflows, which together exceeded the deficit; reserves rose $74.9 bn. Why did income payments rise? Larger interest and dividend payments abr
   after:  - **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. (FinLit Learn: Current account and balance of payments › Questions people ask › What is India's current account deficit? · 24 Dec 2026, finlitventures.com/learn/economy/current-account#faq)
 
-XIM-16 (graded pass) — closest question
+XIM-16 (graded pass) — closest question leads
   Q: What are anti-dumping duties, and which products does India apply them to?
-  before: - The USA applies anti-dumping and countervailing duties to quartz surface products from India: Pokarna Engineered Stone's cash deposit stayed at 0% from 5 Nov 2025 and its final countervailing duty is 2.34%. Wider tariffs hit harder: its US sales fell from ₹77,744.00 lakh in FY25 to ₹39,593.88 lakh
-  after:  - The closest question FinLit answers is: "How do US duties affect Indian quartz makers?" The USA applies anti-dumping and countervailing duties to quartz surface products from India: Pokarna Engineered Stone's cash deposit stayed at 0% from 5 Nov 2025 and its final countervailing duty is 2.34%. Wid
+  before: - The USA applies anti-dumping and countervailing duties to quartz surface products from India: Pokarna Engineered Stone's cash deposit stayed at 0% from 5 Nov 2025 and its final countervailing duty is 2.34%. Wider tariffs hit harder: its US sales fell from ₹77,744.00 lakh in FY2
+  after:  - The closest question FinLit answers is: "How do US duties affect Indian quartz makers?" The USA applies anti-dumping and countervailing duties to quartz surface products from India: Pokarna Engineered Stone's cash deposit stayed at 0% from 5 Nov 2025 and its final countervailin
 
-XIM-19 (graded pass) — closest question
+XIM-19 (graded pass) — closest question leads
   Q: What does the India–UK trade agreement change for exporters?
-  before: - **Which trade agreements are in force?** Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force. (FinLit Learn: Trade policy and tariffs › Questions people ask › Which trade agreements are in forc
-  after:  - The closest question FinLit answers is: "Which trade agreements are in force?" Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force. (FinLit Learn: Trade policy and tariffs › Questions people as
+  before: - **Which trade agreements are in force?** Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force. (FinLit Learn: Trade policy and tariffs › Questions people ask › Which trade ag
+  after:  - The closest question FinLit answers is: "Which trade agreements are in force?" Since October 2025: EFTA (1 Oct 2025), Oman (1 Jun 2026), the UK (15 Jul 2026) and New Zealand (20 Oct 2026). The EU agreement is concluded but not in force. (FinLit Learn: Trade policy and tariffs ›
 
-CTY-IN-05 (graded pass) — closest question
+CTY-CN-02 (graded pass) — own pair only
+  Q: How deep is China's property crisis, and how exposed are banks and local governments?
+  before: - China's consumer prices rose 0.6% in the year to November 2026 and 0.9% on average in January–November, so the official index shows low inflation, not deflation; food prices fell 3.7% on a year, led by fresh vegetables down 23.6%, while producer prices rose 5.3%, pushed up by m
+  after:  - **Is China facing deflation, and why?** China's consumer prices rose 0.6% in the year to November 2026 and 0.9% on average in January–November, so the official index shows low inflation, not deflation; food prices fell 3.7% on a year, led by fresh vegetables down 23.6%, while p
+
+CTY-TW-01 (graded pass) — own pair only
+  Q: How much of Taiwan's stock market is TSMC?
+  before: - FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and information, communication and audio-video products, which hold serve
+  after:  - **How would a conflict over Taiwan affect chip supply and markets?** FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and 
+
+CTY-TW-02 (graded pass) — own pair only
+  Q: How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?
+  before: - FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and information, communication and audio-video products, which hold serve
+  after:  - **How would a conflict over Taiwan affect chip supply and markets?** FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and 
+
+CTY-IN-05 (graded pass) — closest question leads
   Q: What do rural and urban consumption data show?
-  before: - FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say. The only remarks in this report's sources are older: Wipro Enterprises' rating rationale of 16 Dec 2024 said muted rural off-take weighed on its Indian consumer business in 
-  after:  - The closest question FinLit answers is: "Is rural or urban demand stronger?" FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say. The only remarks in this report's sources are older: Wipro Enterprises' rating rationale of 16 D
+  before: - FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say. The only remarks in this report's sources are older: Wipro Enterprises' rating rationale of 16 Dec 2024 said muted rural off-take weighed on its Indian c
+  after:  - The closest question FinLit answers is: "Is rural or urban demand stronger?" FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say. The only remarks in this report's sources are older: Wipro Enterprises' rati
 
-NEW-04 (graded pass) — closest question
+DEA-01 (graded pass) — own pair only
+  Q: Which IPOs open this week, and what are their price bands and lot sizes?
+  before: - An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid. The basis o
+  after:  - **How do I apply for an IPO through UPI, and how is allotment decided?** An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes
+
+DEA-11 (graded pass) — own pair only
+  Q: What is an open offer, and when must an acquirer make one in India?
+  before: - You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting succeeds only if the acquirer reaches 90% of the share
+  after:  - **What happens to my shares if the company delists?** You still own them, but they no longer trade on that exchange. In a voluntary delisting the acquirer offers an exit price, either found by reverse book building (shareholders bid at or above a floor price, and the delisting 
+
+NEW-04 (graded pass) — closest question leads
   Q: What happened in the market this week, in five points?
-  before: - In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arri
-  after:  - The closest question FinLit answers is: "What happens to returns if you miss the 10 best days in the market?" In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%
+  before: - In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the b
+  after:  - The closest question FinLit answers is: "What happens to returns if you miss the 10 best days in the market?" In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20
 
-NEW-14 (graded pass) — closest question
+NEW-08 (graded pass) — own pair only
+  Q: What does the new US tariff announcement mean for Indian exporters?
+  before: - The India–US interim trade agreement of 7 Feb 2026 lowered US tariffs on Indian goods, the Ministry of Textiles said. FinLit's file does not hold the tariff rate itself, so no rate is given here; the exporters' revenue since shows the effect, with Pearl Global up 37.2% in Jul–S
+  after:  - **What tariff does the US charge on Indian garments now?** The India–US interim trade agreement of 7 Feb 2026 lowered US tariffs on Indian goods, the Ministry of Textiles said. FinLit's file does not hold the tariff rate itself, so no rate is given here; the exporters' revenue 
+
+NEW-14 (graded pass) — closest question leads
   Q: Is the stock market open on this holiday?
-  before: - **What does the bonus issue or stock split mean for my holding?** Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption reserve into new shar
-  after:  - The closest question FinLit answers is: "What does the bonus issue or stock split mean for my holding?" Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or ca
+  before: - **What does the bonus issue or stock split mean for my holding?** Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, securities premium or capital redemption r
+  after:  - The closest question FinLit answers is: "What does the bonus issue or stock split mean for my holding?" Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus issue turns the company's free reserves, secu
 
-REG-05 (graded partial) — closest question
+REG-05 (graded partial) — closest question leads, own pair only
   Q: What are the rules on finfluencers and unregistered investment advice?
-  before: - Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations, 2013 (regulation 3: no person may act as or hold itself out as one without SEBI's certificate), or a research analyst under t
-  after:  - The closest question FinLit answers is: "Who is allowed to give stock tips or investment advice in India?" Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations, 2013 (regulation 3
+  before: - Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations, 2013 (regulation 3: no person may act as or hold itself out as one without SEBI's certificate), or a rese
+  before: - An unregistered entity offering advice goes to SEBI's Market Intelligence portal, which SEBI named for this in its caution of 11 Apr 2025. A complaint against a SEBI-registered entity goes to SCORES, SEBI's grievance system. SEBI notes that a dispute with an unregistered entity
+  after:  - The closest question FinLit answers is: "Who is allowed to give stock tips or investment advice in India?" Only people registered with SEBI (1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026): an investment adviser under the Investment Advisers Regulations
+  after:  - **Where do I report a fake stock tip or investment scheme?** An unregistered entity offering advice goes to SEBI's Market Intelligence portal, which SEBI named for this in its caution of 11 Apr 2025. A complaint against a SEBI-registered entity goes to SCORES, SEBI's grievance 
 
-REG-06 (graded partial) — closest question
+REG-06 (graded partial) — closest question leads, own pair only
   Q: What is the difference between a SEBI-registered investment adviser and a research analyst?
-  before: - Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and SEBI names a promise of guaranteed returns as a red flag: its cautions of 11 Apr 2025 and 23 Nov 2026 list promises of "assured or risk free" or
-  after:  - The closest question FinLit answers is: "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?" Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and SEBI names a promise 
+  before: - Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and SEBI names a promise of guaranteed returns as a red flag: its cautions of 11 Apr 2025 and 23 Nov 2026 list promises of "assu
+  before: - Only a SEBI-registered investment adviser or research analyst may give one (1,119 and 2,510 on SEBI's lists as on 23 Dec 2026), and no one can promise a return: SEBI's caution of 23 Nov 2026 tells investors to be wary of offers of "assured returns" and "sure shot returns". The 
+  after:  - The closest question FinLit answers is: "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?" Check it against SEBI's list: only SEBI-registered advisers may give advice, 1,119 investment advisers and 2,510 research analysts as on 23 Dec 2026, and S
+  after:  - **Is a stock tip or "guaranteed return" message genuine?** Only a SEBI-registered investment adviser or research analyst may give one (1,119 and 2,510 on SEBI's lists as on 23 Dec 2026), and no one can promise a return: SEBI's caution of 23 Nov 2026 tells investors to be wary o
 
-M6-1 (graded pass) — closest question
+M6-1 (graded pass) — closest question leads
   Q: How concentrated is India's cement industry? What share of capacity do the top five companies hold?
-  before: - **How concentrated is the cement industry?** Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2% ( 17 Dec 202
-  after:  - The closest question FinLit answers is: "How concentrated is the cement industry?" Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that 
+  before: - **How concentrated is the cement industry?** Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alon
+  after:  - The closest question FinLit answers is: "How concentrated is the cement industry?" Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five ma
 
-EDU-05 (graded pass) — closest question
+BNK-17 (graded pass) — own pair only
+  Q: What caused past bank failures like Silicon Valley Bank, and could it happen here?
+  before: - Silicon Valley Bank's deposits were largely uninsured and concentrated among technology and venture-capital firms, so they left together: over $40 billion on 9 Mar 2023, with more than $100 billion more expected on 10 Mar. It was closed on 10 Mar 2023 (Federal Reserve). (FinLit
+  after:  - **Why did Silicon Valley Bank fail so fast?** Silicon Valley Bank's deposits were largely uninsured and concentrated among technology and venture-capital firms, so they left together: over $40 billion on 9 Mar 2023, with more than $100 billion more expected on 10 Mar. It was cl
+
+PFT-03 (graded pass) — own pair only
+  Q: How much do I need to retire at 50, given my expenses and inflation?
+  before: - Inflation raises both the spending you start retirement with and every year's spending after it. In the same illustration, on assumed rates, ₹6 lakh of yearly spending today is ₹10.8 lakh at 50 with 4% inflation and ₹14.4 lakh with 6%, and the money needed at 50 rises from ₹2.1
+  after:  - **How does inflation change the amount needed for retirement?** Inflation raises both the spending you start retirement with and every year's spending after it. In the same illustration, on assumed rates, ₹6 lakh of yearly spending today is ₹10.8 lakh at 50 with 4% inflation an
+
+REG-10 (graded partial) — own pair only
+  Q: When must a company get a credit rating or appoint independent directors?
+  before: - At least one-third of the board when the chair is a non-executive director; at least half when there is no regular non-executive chair, when the chair is a promoter or related to a promoter or to senior management, or when superior-voting shares are outstanding. (FinLit Learn: 
+  after:  - **How many independent directors must a listed company have?** At least one-third of the board when the chair is a non-executive director; at least half when there is no regular non-executive chair, when the chair is a promoter or related to a promoter or to senior management, 
+
+PRT-17 (graded pass) — own pair only
+  Q: What happens to returns if you miss the 10 best days in the market?
+  before: - Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best. (FinLit Learn: Missing
+  after:  - **Are the best and worst days in the market close together?** Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day 
+
+EDU-05 (graded pass) — closest question leads, own pair only
   Q: What is inflation, and why does a little of it help the economy?
-  before: - Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 Dec 2026). (FinLit Learn: The euro area economy: growth, inflation and jobs › Questions people 
-  after:  - The closest question FinLit answers is: "What is euro area inflation now?" Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 Dec 2026). (FinLit L
+  before: - Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 Dec 2026). (FinLit Learn: The euro area economy: growth, inflation and jobs
+  before: - The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year, while Germany and Italy grew 0.1% on the quarter and Spain 0.
+  after:  - The closest question FinLit answers is: "What is euro area inflation now?" Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 
+  after:  - **Is the euro area growing, and which countries are weakest?** The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year
 
-M6-20 (graded pass) — closest question
+M6-20 (graded pass) — closest question leads
   Q: Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?
-  before: - Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic institutions 20.3%, 1.85 points more. The largest foreign cut was in Diversified FMCG, 2.63 points. (FinLit Learn: Fast Moving Consumer Goods › Questions people ask › Who is selli
-  after:  - The closest question FinLit answers is: "Who is selling and who is buying FMCG shares?" Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic institutions 20.3%, 1.85 points more. The largest foreign cut was in Diversified FMCG, 2.63
+  before: - Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic institutions 20.3%, 1.85 points more. The largest foreign cut was in Diversified FMCG, 2.63 points. (FinLit Learn: Fast Moving Consumer Goods › Questions peopl
+  after:  - The closest question FinLit answers is: "Who is selling and who is buying FMCG shares?" Weighted by value, foreign institutions owned 14.3% at 30 Sep 2026, 1.68 points less than a year earlier, and domestic institutions 20.3%, 1.85 points more. The largest foreign cut was in Di
