@@ -36,18 +36,18 @@ def test_b58_says_sebi_paused_overseas_etf_subscriptions_and_that_finlit_has_not
 
 
 # B43 (state development loans and RBI Retail Direct): the portal's products include Floating Rate Savings Bonds, 2020 (Taxable) (the coordinator,
-# 27 Dec 2026). Sources: RBI press release 2023-2024/1164 of 23 Oct 2023 ("has enabled subscription to Floating Rate Savings Bonds, 2020 (Taxable)";
-# it gives no separate start date, so the page says "announced"); the portal's own FRSB FAQ, read 27 Dec 2026 (issuer, ₹1,000 with no maximum,
-# residents only, 7 years, interest on 1 Jan and 1 Jul, the NSC rate plus 0.35%, named as a link, never as today's figure). The Ministry of
-# Finance's features of 26 Jun 2020 were taken out: they were read on PIB after PIB had refused FinLit's requests (the coordinator, 27 Dec 2026).
+# 27 Dec 2026). Source: the portal's own FRSB FAQ, read 27 Dec 2026 (issuer, ₹1,000 with no maximum, residents only, 7 years, interest on 1 Jan
+# and 1 Jul, the NSC rate plus 0.35%, named as a link, never as today's figure). Taken out, by the coordinator's rulings of 27 Dec 2026: the
+# Ministry of Finance's features of 26 Jun 2020 (read on PIB after PIB had refused FinLit's requests) and the RBI press release 2023-2024/1164 of
+# 23 Oct 2023 with its "announced on 23 October 2023" (read on www.rbi.org.in after that host refused FinLit on 23 Dec 2026).
 B43 = DOC.parent / "B43.json"
 
 
-def test_b43_names_the_floating_rate_savings_bonds_on_retail_direct_as_announced_not_as_added():
+def test_b43_names_the_floating_rate_savings_bonds_on_retail_direct_from_the_portals_own_faq():
     t = json.dumps(json.loads(B43.read_text(encoding="utf-8")), ensure_ascii=False)
-    assert "as the RBI announced on 23 October 2023, the Floating Rate Savings Bonds, 2020 (Taxable)" in t
+    assert "The portal also offers Sovereign Gold Bonds and the Floating Rate Savings Bonds, 2020 (Taxable)" in t
     assert "linked to the National Savings Certificate rate plus 0.35%" in t
-    assert "added on 23" not in t
-    assert "BS_PressReleaseDisplay.aspx?prid=56614" in t and "rbiretaildirect.org.in/#/FaqFrsb" in t
+    assert "added on 23" not in t and "announced" not in t and "23 Oct 2023" not in t and "23 October 2023" not in t
+    assert "prid=56614" not in t and "rbiretaildirect.org.in/#/FaqFrsb" in t
     assert "pib.gov.in" not in t and "₹100 a bond" not in t and "HUF" not in t and "26 Jun 2020" not in t
     assert "from ₹1,000 with no maximum" in t and "persons resident in India (not NRIs)" in t and "Interest is paid on 1 Jan and 1 Jul" in t
