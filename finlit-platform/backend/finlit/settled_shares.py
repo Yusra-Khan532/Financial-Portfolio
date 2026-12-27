@@ -45,6 +45,25 @@ ROWS: Dict[str, Settled] = {
     # shares of Rs 5 each and 1,02,87,832 partly paid-up equity shares of Rs 5 each (with Rs 3.75 paid-up)"; Rs 215 a share is still to be called
     "EVONILE": Settled(full=24690797, partly=10287832, day=date(2026, 12, 4), until=date(2027, 3, 31), price=1473.8,
                        link="https://evonilepharma.com/pdfs/investors/ri/Outcome%20of%20the%20Rights%20Issue%20Committee%20Meeting%2004.12.2026.pdf"),
+    # 27 Dec 2026: bonuses and splits whose new shares the provider's count did not have days later. Each count is the one after the action, in the
+    # company's own filing to NSE; the price the page showed that day had already changed, so the market value was too low by the same factor
+    # "Paid-up Equity share capital (Post-bonus issue) 589,922,000", Rs 2 each: split Rs 10 to Rs 2, then 3:1 bonus, record date 23 Dec. Shown: 8,583 Cr on 2.95 crore
+    "BOSCHLTD": Settled(full=589922000, day=date(2026, 12, 24), until=date(2027, 3, 31), price=2910.0,
+                        link="https://nsearchives.nseindia.com/corporate/BOSCHLTD2024_24122026083757_Letter2SEintimationofallotment.pdf"),
+    # "Post Allotment ... divided into 44,65,67,624 Equity Shares of Rs. 10/- each": 1:1 bonus, record date 18 Dec, allotted 21 Dec. Shown: 8,144 Cr on 22.28 crore
+    "CHOICEIN": Settled(full=446567624, day=date(2026, 12, 21), until=date(2027, 3, 31), price=365.55,
+                        link="https://nsearchives.nseindia.com/corporate/CHOICE_21122026125232_upload.pdf"),
+    # "Post-Bonus paid-up share capital will be Rs. 34,56,25,200/- divided into 17,28,12,600 equity shares of Rs. 2/- each": 2:1 bonus, record date 24 Dec (the
+    # price is ex-bonus since that day; the allotment itself was not filed yet when this row was written). Shown: 2,259 Cr on 5.76 crore
+    "SBCL": Settled(full=172812600, day=date(2026, 11, 4), until=date(2027, 3, 31), price=392.1,
+                    link="https://nsearchives.nseindia.com/corporate/SBCL_04112026143830_Outcome_04112026.pdf"),
+    # "Issued, paid-up and subscribed Share Capital Rs.15,21,60,915 divided into 15,21,60,915 Equity Shares of face value of Rs. 1/-": split Rs 5 to Re 1, record
+    # date 10 Dec, new ISIN active that day (filing of 8 Dec). Shown: 365 Cr on 3.04 crore
+    "KAPSTON": Settled(full=152160915, day=date(2026, 10, 20), until=date(2027, 3, 31), price=120.1,
+                       link="https://nsearchives.nseindia.com/corporate/KAPSTON_20102026181029_KSLOUTCOME.pdf"),
+    # "Paid up capital ... Post Sub-division/Split 12,88,21,695", Rs 2 each: split Rs 5 to Rs 2, record date 27 Nov. Shown: 111 Cr on 5.15 crore
+    "VGL": Settled(full=128821695, day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
+                   link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
 }
 
 

@@ -549,6 +549,6 @@ T.register(T.OffloadTask(
     export=export_analog_stats, validate=validate_analog_stats, write=write_analog_stats, summary=summary_analog_stats,
     compute=A.compute, deadline_min=150, fresh_h=30.0, stale_h=54.0, fallback_limit=35,
     fallback_text="the 35 sectors' analogs and event studies (no single companies, 100 placebo draws)", part=14, job="impact-stats",
-    sla_kind="session", sla_h=16.0, weekday_age=True, needs_store=True,
+    sla_kind="session", sla_h=16.0, weekday_age=True, needs_store=True, precompute=True,
     when="Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the impact-stats "
          "job, after the factor statistics"))
