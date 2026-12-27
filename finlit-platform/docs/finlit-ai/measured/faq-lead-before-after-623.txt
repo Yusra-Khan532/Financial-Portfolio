@@ -1,7 +1,7 @@
 The FAQ lead on the data rung (claude/faq-lead): the company rule (company_faq_lead), then the one FAQ-lead rule (faqlead.faq_lead,
-PR #2836 at 7211f4481) on every FAQ line, replayed on the 623-question bank's stored replies of main run 8605, after #2785's asked check
-and the three lead rules. 'straight' keeps only the pair asked; the closest-question sentence is said once, by the FAQ that leads (no fact
-line above it); a later FAQ keeps only its nearest pair under its own question; 'off' takes the line out.
+PR #2836 at a66dcc621, the rule's last change) on every FAQ line, replayed on the 623-question bank's stored replies of main run 8605,
+after #2785's asked check and the three lead rules. 'straight' keeps only the pair asked; the closest-question sentence is said once, by
+the FAQ that leads (no fact line above it); a later FAQ keeps only its nearest pair under its own question; 'off' takes the line out.
 Data-rung answers: 225; changed: 69: own pair only 31; closest question leads 24; closest question leads, own pair only 11; which company 3.
 All changed replies were graded pass or partial; each keeps its answer. The three 'which company' replies fall in grade because the reply
 became a question back (the coordinator's ruling: right).
