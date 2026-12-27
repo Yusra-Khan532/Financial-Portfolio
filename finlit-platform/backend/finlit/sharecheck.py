@@ -17,6 +17,9 @@ issue, a bonus after the quarter's end). For the same reason no figure is ever c
 Step C4: a market value on an OLD share count (listing_quotes.shares_day more than OLD_COUNT_DAYS back: a company no daily file covers) agrees with the
 accounts' equally old count, so new shares would never show as a difference. For these an allotment in the kept filings since that day, of MIN_ISSUE of the
 count or more, is a finding of its own: a person reads the filing and adds the company to settled_shares.ROWS.
+Held back too long: a value "being checked" over a bonus or split (capmove) ends with a provider's count, and a company no daily file covers never gets one.
+Every company held back on its page or in the lists for more than WAIT_DAYS, and every row of settled_shares.ROWS that has turned into "checking", is a
+finding of its own, listed first, until a person settles the count (the search coordinator, 27 Dec 2026).
 Reads stored data only, a few companies at a time with a pause, the largest first, inside the job's own time limit. A run that ends at its limit is
 continued the next night from the company it stopped at, so the smaller ones get their turn; a company not reached keeps its last finding. Limit: a wrong count that the provider also puts in its quarterly figures shows only where a filing count is held.
 """
@@ -174,6 +177,10 @@ def row(d: Dict[str, Any], why: Dict[str, Any], latest: Any, today: date, before
 ISSUES_SQL = ("SELECT f.symbol, f.item_date, concat_ws(' ', f.title, f.summary) AS text, f.link FROM feed_items f JOIN listing_quotes q ON q.symbol = f.symbol "
               "WHERE q.shares_day < $1 AND q.price > 0 AND q.market_cap > 0 AND f.item_date > q.shares_day AND concat_ws(' ', f.title, f.summary) ~* '\\mallot(ment|ted)\\M' "
               "ORDER BY f.symbol, f.item_date")
+# listing rows and stored reports that carry a hold; the LIKE keeps the parsing to the few reports that have one
+HOLDS_SQL = ("SELECT symbol, price::float8 AS price, cap_hold AS hold, 'lists' AS place FROM listing_quotes WHERE cap_hold IS NOT NULL "
+             "UNION ALL SELECT s.symbol, (j #>> '{quote,price}')::float8, j #> '{quote,capHold}', 'page' FROM snapshots s CROSS JOIN LATERAL (SELECT s.body::jsonb AS j) x "
+             "WHERE s.section = 'summary' AND s.body LIKE '%\"capHold\"%'")
 LIST_SQL = "SELECT symbol, price::float8 AS price, market_cap::float8 AS market_cap, shares_day FROM listing_quotes WHERE price > 0 AND market_cap > 0 ORDER BY market_cap DESC, symbol"
 COUNT_SQL = ("WITH pick AS (SELECT DISTINCT ON (symbol) symbol, statement FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'financials' "
              "ORDER BY symbol, (statement = 'consolidated') DESC) "
@@ -203,6 +210,47 @@ def missing_issue(r: Dict[str, Any], issues: List[Dict[str, Any]], today: date, 
     return f
 
 
+WHY = {"jump": "its price moved by 30% or more in a day", "action": "a bonus or split was announced for that day"}
+
+
+def _waiting(symbol: str, message: str, link: Optional[str], size: Any, held_at: str, today: date, before: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    since = before["since"] if before and before.get("heldAt") == held_at and before.get("since") else today.isoformat()
+    return {"check": KEY, "symbol": symbol, "field": "marketCap", "level": "amber", "message": f"{message} Listed since {since}", "ours": None, "second": None, "diffPercent": None,
+            "heldAt": held_at, "source": "held", "since": since, "links": [{"label": "filing", "url": link}] if link else [], "size": round(_f(size) or 0), "first": True}
+
+
+def stuck(rows: Iterable[Dict[str, Any]], prices: Dict[str, Any], today: date, known: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """One finding for each company whose value has been held back longer than capmove.WAIT_DAYS (`rows`: HOLDS_SQL's; the page and the lists of one company
+    together), and for each settled row that no longer gives a value. Pure apart from the settled rows."""
+    from . import capmove, settled_shares
+    out: List[Dict[str, Any]] = []
+    by: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        hold = _json(r["hold"])
+        since = _day(hold.get("since")) if isinstance(hold, dict) else None
+        if since is None or (today - since).days <= capmove.WAIT_DAYS or settled_shares.covers(r["symbol"]):
+            continue
+        c = by.setdefault(r["symbol"], {"since": since, "hold": hold, "places": set()})
+        c["places"].add(r["place"])
+        if since < c["since"]:
+            c.update(since=since, hold=hold)
+    for sym, c in by.items():
+        h, where = c["hold"], " and ".join(p for p, k in (("on its page", "page"), ("in the lists", "lists")) if k in c["places"])
+        out.append(_waiting(sym, f"{sym} has shown no market value {where} since {c['since']} ({(today - c['since']).days} days): {WHY.get(str(h.get('why')), WHY['jump'])}, and no share "
+                                 f"count of that day or later has settled it. The last count was {_f(h.get('shares')) or 0:,.3f} crore shares (₹{_f(h.get('cap')) or 0:,.0f} Cr). "
+                                 "Read the company's filing and add the count to settled_shares.ROWS.", None, h.get("cap"), c["since"].isoformat(), today, known.get(sym)))
+    for sym, r in settled_shares.ROWS.items():
+        if sym not in prices:                 # no listing row at all: it no longer trades, or this is a database without it
+            continue
+        got = settled_shares.value(sym, prices.get(sym), today)
+        if got and got[1] == "checking":
+            why = ("no count was settled" if r.full is None else f"its last day was {r.until}" if today > r.until else "its price is missing" if not _f(prices.get(sym))
+                   else "its price is far from the one it was settled at (a bonus or split?)")
+            out.append(_waiting(sym, f"{sym} shows no market value: its row in settled_shares.ROWS (filing of {r.day}) no longer gives one, {why}. Read the newest filing and "
+                                     "renew the row, or delete it.", r.link if r.link.startswith("https://") else None, (r.full or 0) * (r.price or 0) / CR, r.day.isoformat(), today, known.get(sym)))
+    return out
+
+
 async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None, budget_s: float = 180.0, pause_s: float = PAUSE_S) -> Dict[str, Any]:
     """The check over every company with a price and a market value, as one entry of datachecks' `checks`. Reads only."""
     t0 = _clock()
@@ -214,7 +262,10 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
     issues: Dict[str, List[Dict[str, Any]]] = {}
     for i in await conn.fetch(ISSUES_SQL, today - timedelta(days=OLD_COUNT_DAYS)):
         issues.setdefault(i["symbol"], []).append(dict(i))
-    rows: List[Dict[str, Any]] = []
+    from . import settled_shares
+    prices = {r["symbol"]: r["price"] for r in await conn.fetch("SELECT symbol, price::float8 AS price FROM listing_quotes WHERE symbol = ANY($1::text[])", sorted(settled_shares.ROWS))}
+    held_back = stuck([dict(r) for r in await conn.fetch(HOLDS_SQL)], prices, today, known)
+    rows: List[Dict[str, Any]] = list(held_back)
     compared = from_filing = no_count = reached = 0
     for i in range(0, len(listed), BATCH):
         if _clock() - t0 > budget_s:
@@ -244,14 +295,18 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
         reached += len(part)
         await asyncio.sleep(pause_s)
     left = {r["symbol"] for r in listed[reached:]}
+    waiting = {f["symbol"] for f in held_back}
+    rows = held_back + [f for f in rows[len(held_back):] if f["symbol"] not in waiting]      # one finding a company: this one says what to do
+    left -= waiting
     keep = {**{s: k for s, k in known.items() if s in left}, **{f["symbol"]: {k: f.get(k) for k in KEEP} for f in rows}}
-    rows += [f for s, f in shown.items() if s in left]           # not reached tonight: last night's finding stands
-    rows.sort(key=lambda f: (f["level"] != "amber", -(f.get("size") or 0), f["symbol"]))
+    rows += [f for s, f in shown.items() if s in left and not f.get("first")]           # not reached tonight: last night's finding stands
+    rows.sort(key=lambda f: (not f.get("first"), f["level"] != "amber", -(f.get("size") or 0), f["symbol"]))
     open_ = [f for f in rows if f["level"] == "amber"]
     explained = len(rows) - len(open_)
     not_checked = ([f"{no_count} companies: no share count held (no stored accounts, or none states one)"] if no_count else []) + (
         [f"{len(left)} companies: not reached inside the time limit; their last findings stand and the next run starts with them"] if left else [])
-    msg = (f"{compared} companies compared ({from_filing} with a filing's own count), {len(open_)} more than {TOL * 100:.0f}% apart"
+    msg = (f"{compared} companies compared ({from_filing} with a filing's own count), {len(open_) - len(held_back)} more than {TOL * 100:.0f}% apart"
+           + (f", {len(held_back)} without a market value for too long" if held_back else "")
            + (f", {explained} more explained by an announced number of shares" if explained else ""))
     return {"key": KEY, "label": LABEL, "level": "amber" if open_ or not compared else "green", "checked": compared, "bad": len(open_), "message": msg,
             "findings": rows[:SHOWN], "known": keep, "resumeAt": listed[reached]["symbol"] if left else None, "notChecked": not_checked, "examples": [f["message"] for f in open_[:3]], "seconds": round(_clock() - t0, 1)}
