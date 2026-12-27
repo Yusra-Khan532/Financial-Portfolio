@@ -1,0 +1,3331 @@
+{
+ "schema": 1,
+ "doc_id": "K083",
+ "path": "/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison",
+ "title": "Benchmark Selection and Peer Comparison",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "Which index a fund is set against and why, why dividends belong in it, how a group of similar funds is formed and read, and what neither comparison can tell",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A benchmark is the index a fund is measured against; a peer comparison sets it beside funds of its category. On AMFI's NAVs, 12 of 25 mid cap funds beat a mid cap index fund over five years; all 25 beat a Nifty 50 one.",
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>The index has to fit the fund.</b> SEBI asks for a benchmark in line with the scheme's objective, its asset allocation and its strategy. In India the main one follows the category of the scheme.</li><li><b>Dividends count.</b> A fund keeps the dividends it receives, so its return is set against the total return form of the index. For ten years to 17 July 2026 the Nifty 50 made 12.39% a year in that form and 11.04% without dividends.</li><li><b>Peers are funds of one category and one plan.</b> The middle result of the group, called the median, says more than an average that a single large number can pull up.</li><li><b>A place in the group moves.</b> Of eight mid cap funds in the top quarter of one-year returns in November 2025, three were still there a year later, and two were in the bottom quarter.</li><li><b>Lists of today's funds leave out the ones that ended.</b> By FinLit's count, 28 of 364 equity schemes of November 2021 were gone five years later.</li></ul><p>The mid cap counts above rest on index funds, which stand in for the indices and carry costs. They cover only funds that still exist.</p><p>Neither comparison looks ahead. That a fund was ahead of or behind an index in a past period says nothing about the next one. What the two comparisons can do is name what a return is being held against, so that a number such as 15% a year has a meaning.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A benchmark is an index chosen as the yardstick for a fund, while a peer group is a set of similar funds, here those of the same category.",
+   "body_html": "<h3>Two different questions</h3><p>The benchmark answers one question: how did the fund do against the market it invests in? The peer group answers another: how did it do against other funds with the same job? A fund can come out ahead on one and behind on the other in the same period. If a whole category trails its index, a fund can sit in the upper half of the group and still be behind the benchmark.</p><p>SEBI's first circular on the subject, of 26 March 2002, gave the purpose as showing investors how the markets had performed. Before the reader can judge a return, the reader needs to know what the market itself gave.</p><h3>What makes an index a fair yardstick</h3><p>A guidance statement of the GIPS standards, a voluntary code for reporting investment performance, lists the marks of a valid benchmark. Three of them are easy to check from outside.</p><ul><li><b>Set in advance.</b> The index is named before the period starts, not picked after the result is known.</li><li><b>Relevant.</b> It reflects the mandate, objective or strategy of the fund. An index of large companies is a weak yardstick for a fund that has to hold mid-sized ones.</li><li><b>Investable.</b> One could leave out the active management and simply own the index. An index fund on it is a practical test of that.</li></ul><p>The other marks in that text are that a benchmark is measurable, unambiguous, representative, accountable and complete.</p><h3>Price return and total return</h3><p>An index can be worked out in two ways. The price form counts only the change in share prices. The total return form also counts the dividends of the member companies, as if they had been put back into the index. For debt indices the same holds for interest.</p><p>A fund does not hand every dividend straight to the investor. In a growth plan the dividend stays in the fund and its NAV carries it. So the return of a growth plan already has dividends in it. Setting it against a price index gives the fund a head start that it did not earn. SEBI calls the total return form the more appropriate one for judging a scheme.</p><p><a href=\"/learn/indices/nifty-50\">The Nifty 50 page</a> and <a href=\"/learn/indices/nifty-500\">the Nifty 500 page</a> explain what each index holds and how it is built. This page is about using an index as a yardstick.</p><h3>The word “peers”</h3><p>In this page peers are open-ended funds in the same SEBI category, on the same plan, with a full record over the same days. <a href=\"/learn/economy/mutual-fund-categories\">Mutual fund categories</a> lists the categories and what each has to hold.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A fair comparison of a fund with its benchmark and its peers fixes the plan, the days, the form of the index and the group before anybody looks at the result.",
+   "body_html": "<h3>The steps in order</h3><ul><li><b>1. Read the scheme's own benchmark.</b> It stands in the scheme information document, in the factsheet and on AMFI's site.</li><li><b>2. See which tier it is.</b> The first tier follows the category. A second tier, if there is one, follows the style of the manager.</li><li><b>3. Check the form.</b> The letters TRI after the name mean total return index.</li><li><b>4. Fix the plan.</b> Direct plan with direct plan, regular with regular. The two differ in cost.</li><li><b>5. Fix the days.</b> Both lines start on one day and end on one day.</li><li><b>6. Look for a change of benchmark</b> inside the period, in the notes under the table.</li><li><b>7. Take the gap</b> between fund and index in percentage points a year.</li><li><b>8. Form the peer group</b> and count how many funds it holds. A place means little without the size of the group.</li><li><b>9. Find the middle and the two quartile marks</b>, and see where the fund lies.</li><li><b>10. Repeat for other periods and another end date.</b> One window is one observation.</li></ul><p>The sixth step is the one that the headline table does not show. The rest can be done with a factsheet, AMFI's NAV files and a spreadsheet.</p><h3>Why a wrong index gives a wrong story</h3><p>Take one mid cap fund, called Fund M here, on its direct plan. Over the five years to 30 November 2026 it returned 15.77% a year. An index fund on the Nifty 50 returned 9.98% over the same days. Against that, Fund M looks far ahead: 5.80 points a year.</p><p>The Nifty 50 holds large companies, and Fund M has to keep most of its money in mid-sized ones. An index fund on the Nifty Midcap 150 returned 15.97% a year. Against the yardstick of its own category the gap is −0.20 points. The lead was that of mid-sized companies as a group over those five years. Next to that index fund, Fund M's own choices added nothing after costs.</p><p>The same mismatch can hurt a fund. In the year to 28 November 2025 the Nifty 50 index fund made 9.68%, more than the 7.54% of the mid cap one. Only 5 of 29 mid cap funds were ahead of the first. The middle one of the 29 made 5.09%, or 4.59 points less than the Nifty 50 fund. Of that shortfall 2.14 points belonged to mid-sized companies as a group and to nobody's choices. The other 2.45 points were the funds' own: the mid cap index fund too was ahead of all but 6 of the 29.</p><h3>How a peer group is made</h3><p>FinLit took every open-ended scheme under the mid cap heading of AMFI's NAV file, on the direct plan with the growth option, that had a NAV on both the first and the last day. For one fund the file leaves the plan and the option blank. FinLit took its growth row with the higher NAV, which is the direct plan. That gives 31 funds for one year, 29 for three and 25 for five. The number falls because younger funds have no longer record.</p><p>The funds were put in order of return. The middle one is the median. In a group of 25 it is the 13th, with twelve on either side. The marks a quarter of the way in from each end are the quartile marks. Between them lies the middle half of the group.</p><p>FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> has a comparison that sets a fund beside an average of its category instead. That average gives each fund the same weight, takes in up to 60 funds, the largest by size, and stays within one plan.</p><h3>What a long index record can be made of</h3><p>A yearly rate for an index over ten or twenty years may join two or more indices end to end. There are two reasons. The total return form of an index may have begun later than its price form. Or the fund may have changed its benchmark, and its factsheet carries the old index up to the day of the change and the new one after it. In both cases the figure is right for what it is, yet it is no longer the record of the one index named in the table.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Benchmarks of Indian mutual funds come in three kinds, a first tier for the category, an optional second tier for the style and an additional benchmark that performance advertisements show.",
+   "body_html": "<h3>The three kinds side by side</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>Who sets it</th><th>What it reflects</th><th>Example</th></tr></thead><tbody><tr><td>First tier</td><td>The industry body AMFI, from an index provider's broad indices</td><td>The category of the scheme</td><td>BSE 100 or Nifty 100 for a large cap fund</td></tr><tr><td>Second tier (optional)</td><td>The fund house</td><td>The manager's style or strategy</td><td>Nifty 500 Quality 50 for one flexi cap fund</td></tr><tr><td>Additional</td><td>SEBI's table for advertisements</td><td>A standard yardstick, the same for a whole group of categories</td><td>Sensex or Nifty 50 for every equity scheme</td></tr></tbody></table></div><p>The first tier is the one to start with, since it is set for the whole category. A second tier narrows the question. NJ Flexi Cap Fund, for example, names the Nifty 500 first and an index of 50 companies picked for quality second. Over three years to 30 September 2026 its direct plan made 9.02% a year. That is −0.48 points against the first tier and −2.25 against the second. The two gaps answer different questions: did the fund keep up with the broad market, and did it keep up with a simple rule for its own style?</p><p>Not every second tier adds a view. The scheme document of Sundaram Flexi Cap Fund of 31 March 2023 prints the Nifty 500 for both.</p><h3>First-tier indices by category</h3><p>AMFI publishes the list. Its page prints no date and was read on 27 December 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Category</th><th>Index of one provider</th><th>Index of the other</th></tr></thead><tbody><tr><td>Large cap</td><td>Nifty 100</td><td>BSE 100</td></tr><tr><td>Large and mid cap</td><td>Nifty LargeMidcap 250</td><td>BSE 250 LargeMidCap</td></tr><tr><td>Mid cap</td><td>Nifty Midcap 150</td><td>BSE Midcap 150</td></tr><tr><td>Small cap</td><td>Nifty Smallcap 250</td><td>BSE 250 SmallCap</td></tr><tr><td>Multi cap</td><td>Nifty 500 Multicap 50:25:25</td><td>BSE 500</td></tr><tr><td>Flexi cap, ELSS, focused, value, contra, dividend yield</td><td>Nifty 500</td><td>BSE 500</td></tr></tbody></table></div><p>Two rows deserve a second look. For multi cap funds the two indices are not twins: one has the split 50, 25 and 25 for large, mid and small companies in its name, the other is an index of 500 companies without such a split. Two multi cap funds with equal returns can therefore show different gaps. And six categories share one row. A value fund and a focused fund are both set against a broad index of 500 companies, although they pick shares in quite different ways.</p><h3>Schemes with a single benchmark</h3><ul><li><b>Index funds and ETFs</b> copy one index, so that index is the yardstick. How closely they copy it is the subject of <a href=\"/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference\">tracking error and tracking difference</a>.</li><li><b>Sectoral and thematic funds</b> are already narrowed by their theme.</li><li><b>Hybrid funds</b> have a mix. AMFI's list has 15% shares and 85% debt for conservative hybrid funds, 65% and 35% for aggressive ones, and half and half for balanced advantage funds. Aggressive ones have a second line too, with 70% in an index of mid-sized and small companies.</li><li><b>A fund of funds</b> that puts its money in one fund takes over the benchmark of that fund.</li></ul><h3>Debt funds</h3><p>For most open-ended debt funds the index follows how long the bonds run. The credit class of the index has changed since the start. From April 2022 it came from the scheme's own cell in the risk class table, which <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">the page on risk labels</a> explains. A SEBI letter of 14 December 2023 then put debt categories on indices of class A, the lowest credit risk, whatever class the scheme itself is in. Credit risk funds are the exception and use class B-II. So a debt fund that takes more credit risk than its index can be ahead of it for that reason alone.</p><h3>Labels on factsheets</h3><p>Houses print the same thing under different names. SBI's factsheet writes First Tier Benchmark Returns and Additional Benchmark Returns. Tata's uses the letters B and AB. PPFAS writes AMFI Tier I Benchmark. A reader who mixes up B and AB may end up setting a small cap fund against the Nifty 50.</p><h3>Kinds of peer group</h3><ul><li><b>By category and plan.</b> The group used on this page.</li><li><b>By style within a category.</b> Closer, but somebody has to decide who belongs, and the group soon gets small.</li><li><b>By index.</b> For index funds, all funds on the same index form the group.</li><li><b>By fund house.</b> This is no peer group. The funds of one house have different jobs.</li></ul>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "The main figures of a benchmark and peer comparison are the gap to the index, the median of the group, the quartile marks and the percentile rank.",
+   "body_html": "<h3>The gap to the index</h3><p>Gap = fund's return − index's return, in percentage points. For a period longer than a year both are yearly rates. The worked case is Fund M, direct plan, to 30 November 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Direct plan</th><th>About 1 year (367 days)</th><th>3 years, a year</th><th>5 years, a year</th></tr></thead><tbody><tr><td>Fund M</td><td>6.18%</td><td>13.94%</td><td>15.77%</td></tr><tr><td>Index fund, Nifty Midcap 150</td><td>3.35%</td><td>13.45%</td><td>15.97%</td></tr><tr><td>Index fund, Nifty 500</td><td>2.71%</td><td>11.44%</td><td>11.50%</td></tr><tr><td>Index fund, Nifty 50</td><td>0.67%</td><td>10.11%</td><td>9.98%</td></tr></tbody></table></div><p>The three index funds stand in for the indices, because FinLit did not read index levels from an index provider. An index fund carries costs, so it usually ends a little behind its index. The gap to the index itself would then be a little less favourable to Fund M. Over five years the gaps are −0.20, 4.27 and 5.80 points. They were worked out before rounding, so they can differ from a subtraction of the printed rates in the last digit.</p><h3>What the dividends are worth</h3><p>A page of the fund house Bajaj Finserv prints both forms of the Nifty 50. Its data are as of 17 July 2026, and it names the index provider as their source.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period</th><th>Price form, a year</th><th>Total return form, a year</th><th>Difference in points</th></tr></thead><tbody><tr><td>3 years</td><td>7.27%</td><td>8.56%</td><td>1.29</td></tr><tr><td>5 years</td><td>8.85%</td><td>10.14%</td><td>1.29</td></tr><tr><td>10 years</td><td>11.04%</td><td>12.39%</td><td>1.35</td></tr></tbody></table></div><p>At those ten-year rates ₹1,00,000 grows to ₹2,84,967 in the price form and to ₹3,21,571 with dividends. The difference is ₹36,604. A fund that made, say, 12% a year would have been ahead of the first and behind the second.</p><p>The mechanism shows in an invented year. An index goes from 1,000 to 1,080, and its companies pay dividends worth 13 points. The price return is 8.0%, the total return 9.3%. A fund goes from ₹100 to ₹108.80, or 8.8%. Against the price form it is 0.8 points ahead, against the total return form it is at −0.5.</p><h3>A joined yearly rate</h3><p>Joined rate = [(P2 ÷ P1) × (T2 ÷ T1)]<sup>1 ÷ years</sup> − 1. P1 and P2 are the price levels at the start and at the day of the join, T1 and T2 the total return levels at the join and at the end. SEBI's own example has a price index of 1,007.57 on 2 August 1995 and 1,187.70 on 30 June 1999, and a total return index of 1,256.38 on that day and 13,966.58 on 30 November 2017. Over 22.3452 years that is 12.20% a year. SEBI prints the same rate. The price form alone, which ended at 10,226.55, gives 10.93%. The joined rate still has no dividends in its first four years, so it is itself a little low.</p><h3>Median, quartile marks and rank</h3><p>The median is the value in the middle after sorting. With an even number of values it lies halfway between the two in the middle. The next table gives it for mid cap funds, direct plan, to 30 November 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Mid cap funds</th><th>About 1 year</th><th>3 years, a year</th><th>5 years, a year</th></tr></thead><tbody><tr><td>Number of funds</td><td>31</td><td>29</td><td>25</td></tr><tr><td>Upper quartile mark</td><td>9.15%</td><td>16.73%</td><td>17.88%</td></tr><tr><td>Median</td><td>7.01%</td><td>15.61%</td><td>15.77%</td></tr><tr><td>Lower quartile mark</td><td>4.61%</td><td>13.94%</td><td>14.01%</td></tr><tr><td>Place of Fund M</td><td>17th</td><td>22nd</td><td>13th</td></tr><tr><td>Percentile rank of Fund M</td><td>47</td><td>25</td><td>50</td></tr><tr><td>Funds ahead of the Nifty Midcap 150 index fund</td><td>27</td><td>23</td><td>12</td></tr></tbody></table></div><p>Percentile rank = funds below ÷ (funds in the group − 1) × 100. A fund that is third of nine has six below it among eight others, so its rank is 75. Over five years Fund M stands exactly in the middle. Over three it sits on the lower quartile mark.</p><p>There is more than one accepted way to work out a quartile mark that falls between two values, says a statistics handbook of the US standards institute. Two tools can therefore print slightly different marks for one group. The marks here count the lowest value as 0% and the highest as 100%.</p><h3>Why the median and not the average</h3><p>Take five invented returns: 8%, 9%, 10%, 11% and 32%. The average is 14%, and four of the five funds are below it. The median is 10%. Without the last fund the average falls to 9.5%, and the median too becomes 9.5%. The average lost 4.5 points, the median half a point. For the 25 mid cap funds over five years the average is 16.06% a year and the median 15.77%.</p><p>Two relatives of the gap have pages of their own. <a href=\"/learn/knowledge/mutual-funds/alpha-beta-and-r-squared\">Alpha, beta and R-squared</a> asks how much of a return came with the market, and the <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">information ratio</a> divides the average gap by its swings.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "In India SEBI's rules decide which kind of benchmark a mutual fund uses and that it counts dividends, while no rule was found that says how a peer group is formed.",
+   "body_html": "<h3>From 2002 to total return</h3><p>Equity schemes have shown a benchmark index in their half-yearly results since a SEBI circular of 26 March 2002. A circular of 15 April 2002 added debt and balanced schemes. A later change of benchmark is recorded and reasonably justified. SEBI also asks fund houses and trustees to review their schemes from time to time against benchmark indices and the industry.</p><p>On 4 January 2018 SEBI wrote that most schemes other than debt schemes were still set against the price form. From 1 February 2018 the total return form applies to all schemes. Where that form did not exist for the whole period, a joined rate is used, and the factsheet says from when to when each form was used.</p><h3>The two-tier system and its start</h3><p>SEBI's circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021 set the first tier by category and an optional second tier by style. It started on 1 December 2021, for equity and debt categories alike. One part came later. For open-ended debt schemes the index by risk class was first set for 1 January 2022. Circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021 moved that part, and only that part, to 1 April 2022. SEBI's Bulletin of January 2022 sums this up more widely: it says that the two-tier structure for certain categories of schemes was moved to 1 April 2022 and does not name the debt schemes. This page follows the circular.</p><p>The industry body AMFI fills in the indices. In a letter of 2 December 2021 it let fund houses keep an existing benchmark for the time being if the list did not cover their scheme. For multi asset funds SEBI told AMFI in June 2023 that the index and the weights are not to be changed ad hoc.</p><p>Since 20 August 2025 fund houses need not file a notice of a changed benchmark with SEBI. They still publish it for the unit holders.</p><h3>Advertisements and websites</h3><p>A performance advertisement gives yearly rates for 1, 3 and 5 years and since inception, what ₹10,000 became, and the name of the plan. Next to the scheme's own benchmark it shows an additional one. For every equity scheme that is the Sensex or the Nifty, for debt schemes of more than a year a 10-year government security, and for shorter ones and arbitrage funds a 1-year treasury bill.</p><p>AMFI's website shows the returns of schemes beside the total return benchmark for 1, 3, 5 and 10 years and since inception. It is updated daily. Schemes under a year old may be left out, apart from overnight, liquid and some other short-term debt funds.</p><p>Advertisements of mutual funds may not carry a ranking, on any criteria. Platforms that only carry out orders in direct plans have to offer filters, on past performance among other things, and may not show an automatic ranking.</p><h3>Peer groups: no rule found</h3><p>SEBI's texts mention peers. Trustees, for instance, look at a fund house's schemes against peers or suitable benchmarks. The annexure on risk management has fund houses review the performance of peer groups. Neither place says who the peers are. FinLit found no rule on how a peer group, a median or a quartile is worked out. It searched the Master Circular of 20 March 2026 and the 2026 Regulations, as amended to 10 October 2026, on 27 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read. The same search found no text on how a mutual fund shows the record from before a change of benchmark, other than for the joining of price and total return forms.</p><h3>New categories and other products</h3><p>SEBI's circular of 26 February 2026 reset the scheme categories. Existing schemes could change their benchmark, among other things, to fit until 26 August 2026, without the usual exit window. A record that runs across that change may have two yardsticks in it.</p><p>Other products have rules of their own. A portfolio manager ties each investment approach to one benchmark out of at most three set for the strategy. If it is changed, investors are offered an exit without exit load, and the old record may not be used in performance reports. Alternative investment funds are measured against industry benchmarks made from the funds' own data, twice a year. Specialised investment funds have one benchmark for each strategy, with a second one optional.</p><h3>Changes already announced</h3><p>A common advertisement code starts on 8 April 2027 for fund houses, portfolio managers and others. The code in the Fifth Schedule, which holds today's ban on rankings, goes on the same day, and regulation 28 will point to the SEBI (Intermediaries) Regulations instead. The new code there allows a rating or ranking in an advertisement only if a Past Risk and Return Verification Agency gave it. Its meaning has to be explained, and the advertisement has to say that it is only one factor among several. The ranking has to come from a study of all relevant market participants of the category. Unfair comparisons with others stay barred, and so does any hint that past performance may recur. New Portfolio Managers Regulations replace those of 2020 on 1 April 2027. Until those days the present rules stay in force.</p><h3>Tax</h3><p>The returns of a fund and of its benchmark are both shown before the investor's own tax. A gap between them is not taxed as such. What tax a redemption can bring is told in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation in India</a>.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Abroad, the US, the UK and the European Union each have rules or official guidance on how a fund uses and shows a benchmark, and they differ from India's list by category.",
+   "body_html": "<h3>United States: the whole market first</h3><p>A US fund has to show a broad index that represents the overall share or bond market, at home or abroad. A rule of 2022 made that meaning explicit. An index of growth shares alone or of one sector does not do. The fund is encouraged to add narrower indexes, as a second line. A fund that changes its index explains why and compares itself with the old and the new one. The rule took effect on 24 January 2023, and funds had 18 months to comply.</p><p>This is nearly the mirror image of the Indian order. An Indian mid cap fund starts with an index of mid-sized companies, and the well-known index comes as the additional line. A US mid cap fund starts with the whole market, and the closer index is the extra.</p><h3>United Kingdom: what is the benchmark for?</h3><p>The UK regulator sorts benchmarks by their use. A target is an index the fund tries to match or beat. A constraint is one that limits what the fund may hold. A comparator is only there for the reader to look at. Fund documents have to explain the choice and the use, since 7 May 2019 for new funds and 7 August 2019 for existing ones. A fund without a benchmark says so and explains how investors can judge its results.</p><h3>European Union: keep the old line</h3><p>Answers of the European markets authority on retail funds, in the version of 20 July 2022, deal with a change of benchmark. They were written for the older key investor document. There the chart keeps the old index for the years before the change, and an index form with income reinvested is used if one exists. For retail investors a new key information document took the place of the older one from 1 January 2023. The answers on the new one still ask an active fund managed with reference to a benchmark to show its past performance against it, and to say how freely it departs from it.</p><h3>GIPS: a voluntary code</h3><p>The GIPS standards are not law. A firm chooses to follow them. Their guidance says that a return with income in it should not be set against an index without income, because that can mislead. It also says that a change of benchmark made mainly to lower the bar goes against the spirit of the standards.</p><h3>What studies abroad found</h3><ul><li>One study of 1,281 US equity funds, January 1992 to February 2016, looked only at funds that named the S&P 500, an index of large companies. Just 460 of them sat in the category that this index matches. With a closer index, about 30% of the funds in the top quarter lost that place. The authors urge caution with figures relative to the benchmark in the fund's own document.</li><li>One study of 2,071 US funds, January 1962 to December 1995, measured what is lost when closed funds drop out of the data. The average return came out too high by 0.07% a year in one-year samples, 0.37% in five-year samples and about 1% in samples of more than 15 years.</li><li>The UK regulator's interim report of November 2016 counted 1,693 equity funds on offer to UK investors in 2006. Ten years later 48.49% still existed, neither merged nor closed.</li></ul><p>These are findings for those funds and years. None of them is about India.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five dated cases show how a benchmark changes, how old and new indices are joined in one figure, and how quickly places in a peer comparison move.",
+   "body_html": "<h3>February 2018: dividends enter the yardstick</h3><p><b>What happened.</b> SEBI's circular of 4 January 2018 told all schemes to set their returns against the total return form of their index from 1 February 2018.</p><p><b>Why.</b> SEBI gave the reason itself: this form counts dividends and interest besides the change in price, so it suits a comparison with a scheme better. Most schemes other than debt schemes had used the price form.</p><p><b>What changed.</b> The bar rose without any fund doing worse. In SEBI's own example the joined rate from 1995 to 2017 is 12.20% a year, and the price form alone gives 10.93%. A fund with a yearly rate between those two would have gone from ahead to behind on the day the yardstick changed. Factsheets from before and after February 2018 are therefore not alike in this line.</p><h3>December 2021: style moves to the second tier</h3><p><b>What happened.</b> AMFI's first list, of 25 November 2021, had style indices for value, contra and dividend yield funds. Its letter of 10 December 2021 replaced them with the Nifty 500 or BSE 500 and put the style index in the second tier. A week earlier the mix of 65:35, which the first list allowed for some balanced advantage funds, had given way to 50:50.</p><p><b>Why.</b> A group of heads of equity investment had advised that a first-tier index should be broad.</p><p><b>What changed.</b> A value fund is now asked first whether it kept up with a broad market index, and only then whether it kept up with other cheap shares. The answers can lie far apart. Over three years to 30 October 2026 the Nifty 500 made 10.27% a year and the Nifty500 Value 50 made 19.96%, by a factsheet of Franklin Templeton. That is one stretch of three years.</p><h3>October 2026: one index name, two five-year figures</h3><p><b>What happened.</b> The factsheet of 30 October 2026 of the same house names the Nifty 500 as first tier for its value fund and for its dividend yield fund. For five years one page prints 14.02% a year for that tier, the other 10.99%.</p><p><b>Why.</b> Both funds took the Nifty 500 on 1 August 2023. The months before carry each fund's earlier index. For the value fund that was the BSE 500 up to 1 December 2021 and then the Nifty500 Value 50. For the dividend yield fund it was the Nifty Dividend Opportunities 50. The notes under the tables say so.</p><p><b>What changed.</b> Over three years, a stretch that begins after the switch, both pages print 10.27%. The 3.03 points between the five-year figures come from the older indices alone. The practice is open and is printed. But the name in the table's first column describes only the last part of the record.</p><h3>May 2026: a large cap fund changes its index</h3><p><b>What happened.</b> DSP's large cap fund moved from the BSE 100 to the Nifty 100 on 16 May 2026, both in total return form. AMFI's list allows either for the category.</p><p><b>Why.</b> The factsheet of 31 August 2026 gives the date and no reason. FinLit did not find the notice itself.</p><p><b>What changed.</b> The table now shows the Nifty 100 for 1, 3 and 5 years.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>To 31 August 2026</th><th>1 year</th><th>3 years, a year</th><th>5 years, a year</th></tr></thead><tbody><tr><td>Fund, regular plan</td><td>−1.05%</td><td>11.20%</td><td>8.77%</td></tr><tr><td>Nifty 100 TRI (scheme benchmark)</td><td>1.97%</td><td>10.73%</td><td>8.97%</td></tr><tr><td>Nifty 50 TRI (additional)</td><td>−0.35%</td><td>8.99%</td><td>8.32%</td></tr></tbody></table></div><p>Over five years the fund is behind its own benchmark by 0.20 points and ahead of the additional one by 0.45. Over three it is ahead of both, over one behind both. A note under the table still describes the older record with BSE 100 values, so a reader cannot tell for certain which index the earlier years carry.</p><h3>November 2025 to November 2026: places change hands</h3><p><b>What happened.</b> FinLit placed the mid cap funds by return on two days about a year apart. Among the 29 with a one-year record on both days, the place moved by 8.24 on average and by up to 22. Of the eight in the top quarter by one-year return, three were there again and two had gone to the bottom quarter.</p><p><b>Why.</b> The NAVs do not say. What can be said is that the second one-year period begins on the day the first one ends, so its result is a fresh one. The five-year places, which 24 funds had on both days, moved by only 3.54 on average. There four of the five years are the same in both.</p><p><b>What changed.</b> Fund M went from 10th of 29 to 17th of 31 over one year, from 14th of 28 to 22nd of 29 over three, and from 15th of 24 to 13th of 25 over five. The group as a whole changed too. In November 2025, 6 of 29 funds were ahead of the Nifty Midcap 150 index fund over one year. In November 2026 it was 27 of 31. The count covers only funds that still existed on each day.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For an investor, the choice of benchmark and peer group decides whether the same return reads as a lead or as a lag.",
+   "body_html": "<h3>The same rupees, three verdicts</h3><p>₹1,00,000 was put into each of four direct plans on 30 November 2021 and left until 30 November 2026. The values follow from AMFI's NAVs, before tax, stamp duty and any exit load.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Direct plan</th><th>Value after five years</th></tr></thead><tbody><tr><td>Fund M, mid cap</td><td>₹2,08,064</td></tr><tr><td>Index fund, Nifty Midcap 150</td><td>₹2,09,857</td></tr><tr><td>Index fund, Nifty 500</td><td>₹1,72,394</td></tr><tr><td>Index fund, Nifty 50</td><td>₹1,60,914</td></tr></tbody></table></div><p>An investor who looks at the last row sees a fund that did much better than the market. One who looks at the second row sees a fund that did as well as an index fund on the same kind of company, a little less in fact. Both statements are true. Only the second says something about Fund M apart from its category. These are past figures, and other five-year periods gave other results.</p><h3>Where the comparison helps an investor</h3><ul><li><b>Cost.</b> An active fund is paid to do something an index fund does not. The gap to the right index, after costs, shows what came of it in one past period. <a href=\"/learn/knowledge/mutual-funds/index-funds\">Index funds</a> explains the cheaper alternative.</li><li><b>Expectation.</b> If a whole category fell, a fund that fell with it did what its mandate says. The benchmark shows how much of the fall was the market's.</li><li><b>Attention.</b> A fund far from its benchmark, in either direction, has not simply held the index. That is a reason to look at the portfolio, not a verdict.</li></ul><h3>Where it can do harm</h3><p>A quartile place looks exact and invites a switch from a fund low on the list to one high on it. The mid cap case shows how weak a guide the last year was in that one pair of years. A switch can also bring exit load and tax. <a href=\"/learn/economy/missing-the-markets-best-days\">Missing the market's best days</a> shows, for an index without dividends, how much of a long return can hang on a few days out of the market.</p><h3>What it does to fund houses</h3><p>A benchmark also works on the people who run the fund. If results are read against one index, holding shares that are not in it carries the risk of falling behind visibly. A manager who wants to avoid that can stay close to the index. How close can be measured by the overlap of the fund with the index, a method that <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-overlap\">the page on portfolio overlap</a> explains. The US regulator had the opposite worry in 2022. It saw that a fund may find a narrow index it can beat more easily than a broad one. A rule that asked only for a narrow index, it wrote, “could lead to gaming behavior”.</p><h3>FinLit's own tools</h3><p>The <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs tool</a> names each scheme's benchmark but gives no gap to it. The index levels FinLit stores are price levels, and a comparison with them would flatter every fund. It compares with the category average instead. The <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> also looks at a fund among its peers, and its page explains the method and the limits.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A benchmark or peer comparison can mislead through a wrong index, missing funds, a chosen date or a place that hangs on a few hundredths of a point.",
+   "body_html": "<h3>Funds that are no longer there</h3><p>AMFI's file for 30 November 2021 has 364 open-ended equity schemes by FinLit's count. By 30 November 2026, 28 of them were gone, or 7.7%. FinLit looked for each scheme's codes in the new file, and then for the security number of its units, the ISIN. The second search matters: another 21 schemes live on under a new code, and a search by code alone would have counted them as lost. A second count, by the names of the schemes, gives 27 of 363. It takes two plans of one fund, which AMFI lists as separate schemes, as one. Gone means that neither the code nor the ISIN is in the new file. The files give no reason; a scheme may have been closed or merged into another.</p><p>Did the lost ones do worse? Of 27 with a full year of record to November 2021, 19 had been below the middle of the schemes in their category that stayed. Over five years it was 14 of 20. The second way of counting gives 18 of 26 and 13 of 19. The effect on the middle of all equity schemes was small: 16.42% a year over those five years with only the survivors, 16.30% with all. That is one five-year stretch and a middle value. An average, or a longer stretch, can be hit harder.</p><p>Every count of mid cap funds on this page covers only funds that still existed on its last day. Of the 28 mid cap schemes in the file of 2021, 3 are gone. So 12 of 25 is a count among the ones that stayed.</p><h3>One end date</h3><p>Over about a year to November 2026, 27 of 31 mid cap funds were ahead of the index fund. A year earlier it was 6 of 29. Neither count is wrong. Each is one draw. <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">Rolling returns</a> repeat the measurement from many starting days, which shows how wide the range is.</p><h3>Small gaps, big places</h3><p>The 13th, 14th and 15th of the 25 mid cap funds over five years returned 15.77%, 15.73% and 15.73% a year. Two places there are worth four hundredths of a point. At the other end, the first and second fund over about one year returned 18.40% and 13.65%. A place says who is ahead and not by how much.</p><h3>Mistakes that change the answer</h3><ul><li><b>Price index against a growth plan.</b> The fund's dividends count and the index's do not.</li><li><b>Mixed plans.</b> Fund M's regular plan made 14.38% a year over five years. In a list of direct plans, in place of its direct plan, it would stand 17th instead of 13th, for the same portfolio.</li><li><b>The additional benchmark read as the fund's own.</b> For a mid cap or small cap fund the Nifty 50 is a well-known index and a poor match.</li><li><b>Different days.</b> A fund's return to one month-end against an index return to another.</li><li><b>A category taken for one style.</b> Flexi cap funds may hold any mix of large and small companies. Two of them can differ more than two funds of different categories.</li><li><b>A reset category.</b> A scheme whose category or mandate changed carries a record earned under another job.</li></ul><h3>What neither comparison sees</h3><p>Both look at return alone. A fund may have beaten its index by taking more risk, and a list by return puts it on top all the same. <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">Standard deviation and maximum drawdown</a> covers the swings and the falls. Index funds used as stand-ins have costs too, so the counts here are slightly kinder to active funds than counts against the index itself would be.</p><p>And neither looks ahead. A lead over a benchmark in the past is no sign that there will be one next year.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A benchmark needs a fresh look when the index, the category or the rules change, and a peer comparison when the group shrinks or the figures carry another date.",
+   "body_html": "<h3>On the fund's own papers</h3><ul><li><b>The benchmark line and its notes</b> in each monthly factsheet: the name, the letters TRI, and any date of change.</li><li><b>Notices of the fund house.</b> A change of benchmark is published for unit holders there. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme documents</a> tells where such papers are kept.</li><li><b>The gap over 1, 3 and 5 years</b>, noted at the same month-end each time. A run of dates says more than the latest one.</li><li><b>The number of funds in the group</b>, beside every place or quartile.</li></ul><h3>On public sites</h3><ul><li><b>AMFI's performance page</b>, updated daily, for each plan beside its total return benchmark.</li><li><b>AMFI's list of first-tier indices.</b> It prints no date, so a copy with the day of reading is useful.</li><li><b>AMFI's NAV files</b> for past working days, from which a peer group can be rebuilt with the funds that existed then.</li></ul><h3>Dates ahead</h3><ul><li><b>1 April 2027:</b> the new Portfolio Managers Regulations replace those of 2020.</li><li><b>8 April 2027:</b> the common advertisement code starts, and the Fifth Schedule with its ban on rankings is omitted. From then an advertisement may use a ranking only from a Past Risk and Return Verification Agency. SEBI can add conditions.</li><li><b>The next Master Circular for Mutual Funds.</b> The present one is as of 20 March 2026. A rule on peer groups, if SEBI ever makes one, would show up there.</li></ul><p>How all this fits into a full reading of a scheme, with costs, portfolio and manager, is the subject of <a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">how to analyse a mutual fund</a>.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "These answers on benchmarks and peer comparison take up common questions: which index a fund is measured by, how a group of funds is read, and what a lead means.",
+   "body_html": "<p>The figures in the answers are those of the sections above, with the same dates and the same limits.</p><details class=\"kd-dd\"><summary>What is the difference between price-return and total-return indices?</summary><div><p>A price-return index counts only the change in share prices, while a total-return index also counts the dividends of its companies, as if they were put back into the index. The total return form is therefore higher whenever dividends are paid. For ten years to 17 July 2026 the Nifty 50 made 11.04% a year in the first form and 12.39% in the second. Mutual funds in India have had to use the total return form since 1 February 2018. It suits them, because the return of a growth plan has dividends in it.</p></div></details><details class=\"kd-dd\"><summary>What is the benchmark of a mutual fund?</summary><div><p>The benchmark of a mutual fund is the index its return is set against. In India it follows the category: a mid cap fund, for instance, has the Nifty Midcap 150 or the BSE Midcap 150. The scheme information document and the factsheet name it.</p></div></details><details class=\"kd-dd\"><summary>What are tier 1 and tier 2 benchmarks?</summary><div><p>A tier 1 benchmark is the broad index for the category of a fund, and a tier 2 benchmark is an optional second index for the manager's style. SEBI's two-tier system started on 1 December 2021. Hybrid, sectoral and thematic schemes, index funds and ETFs have only one benchmark.</p></div></details><details class=\"kd-dd\"><summary>Is the additional benchmark the same as the fund's benchmark?</summary><div><p>No, the additional benchmark is a standard index that advertisements show beside the fund's own. For every equity scheme it is the Sensex or the Nifty, whatever the scheme holds. For a small cap fund it is therefore a familiar index and not a close match.</p></div></details><details class=\"kd-dd\"><summary>Can a fund beat its benchmark and still be low among its peers?</summary><div><p>Yes, a fund can be ahead of its benchmark and low in its peer group if most funds of the category were ahead too. Over the three years to 30 November 2026 one mid cap fund made 13.94% a year against 13.45% for an index fund on mid caps, and stood 22nd of 29.</p></div></details><details class=\"kd-dd\"><summary>What does second quartile mean for a mutual fund?</summary><div><p>A second quartile place means that a fund's return lies between the best quarter of its peer group and the middle. It says nothing about the size of the gaps, and it holds for one period and one date. A list can number the quarters from either end, so its key is worth reading.</p></div></details><details class=\"kd-dd\"><summary>Why is the median used in a peer comparison and not the average?</summary><div><p>The median of a peer group is the middle return, so one very high or very low fund hardly moves it. In an invented group with returns of 8%, 9%, 10%, 11% and 32% the average is 14% and the median 10%.</p></div></details><details class=\"kd-dd\"><summary>Is a fund that beat its benchmark a good fund?</summary><div><p>A fund that beat its benchmark over some past period did better than that index in those years, and no more than that follows. The lead may come from more risk, from a benchmark that does not fit, or from the dates. It is no sign of the next period's result.</p></div></details><details class=\"kd-dd\"><summary>Can a mutual fund change its benchmark?</summary><div><p>Yes, a mutual fund can change its benchmark, and SEBI asks that the change be recorded and reasonably justified. The fund house publishes a notice for unit holders. Long returns of the benchmark may then join the old and the new index, and the notes under the factsheet's table give the dates.</p></div></details><details class=\"kd-dd\"><summary>Which funds belong in a peer comparison?</summary><div><p>A peer comparison takes funds of the same category, on the same plan and over the same days. FinLit found no SEBI rule that fixes the group. A list of today's funds leaves out those that were closed or merged, so it can look a little better than the category really was.</p></div></details><h3>Terms</h3><p>The terms below are used on this page in these meanings.</p><ul><li><b>Benchmark:</b> The index that a fund's return is set against.</li><li><b>Second-tier benchmark:</b> An optional second index that follows the manager's style within the category.</li><li><b>Additional benchmark:</b> A standard index, such as the Sensex or the Nifty 50, that a performance advertisement shows beside the scheme's own benchmark.</li><li><b>Peer group:</b> Funds with the same job, here those of one category and one plan with a record over the same days.</li><li><b>Median:</b> The middle value after sorting; with an even number of values, halfway between the two in the middle.</li><li><b>Quartile:</b> One of four equal parts of a sorted group.</li><li><b>Quartile mark:</b> The value that cuts off a quarter of a sorted group, at the upper or the lower end.</li><li><b>Percentile rank:</b> The share of the other funds in the group that a fund is ahead of, as a number from 0 to 100.</li><li><b>Benchmark mismatch:</b> A yardstick that holds another kind of asset or company than the fund does.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page on benchmarks and peer comparison rests on SEBI's and AMFI's texts, AMFI's NAV files, fund houses' own factsheets, foreign regulators' texts and two studies.",
+   "body_html": "<h3>How the page was built</h3><p>The rules in the table were read in SEBI's own texts and traced back to the circular or regulation that began them. If a circular prints no separate start, the table gives its own date and says so. For the start of the two-tier system the two circulars of 2021 were read, and the circular was followed where SEBI's Bulletin sums it up more widely.</p><p>The returns, places and counts are FinLit's own work from AMFI's NAV files for eight days between 30 November 2016 and 30 November 2026. The peer group is every open-ended scheme under the mid cap heading, direct plan, growth option, with a NAV on both days. Yearly rates use the number of days divided by 365. The one-year window runs for 367 days, from 28 November 2025 to 30 November 2026, and its return is a plain change. The figures were worked out twice, with separate programs.</p><p>Fund M is a data example, picked because it stood in the middle of the 25 funds by five-year return. The three index funds stand in for the Nifty Midcap 150, the Nifty 500 and the Nifty 50, because the index levels were not read from an index provider. They have costs, so they usually trail their indices a little. The price and total return figures come from a fund house's page. That page says it was published on 21 May 2026, yet its table carries data as of 17 July 2026. The page here goes by the date of the data.</p><p>Schemes that had gone since 2021 were found by code and then by ISIN. The second count goes by the name of the scheme and gives 27 of 363 against 28 of 364. The invented examples are marked as such.</p><p>Of the two studies, the abstract, the introduction, the main results and the conclusion were read.</p><h3>What could not be confirmed or was not read</h3><ul><li>A SEBI rule on how a peer group, a median or a quartile is formed. None was found in the Master Circular of 20 March 2026 or the 2026 Regulations, as amended to 10 October 2026, searched on 27 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</li><li>The date of AMFI's present list of first-tier indices, which the page does not print.</li><li>An order of SEBI or of the US regulator that turns on the choice of a benchmark. FinLit made three web searches on 27 December 2026 and found none. SEBI's lists of orders were not searched page by page.</li><li>Which of the lost schemes were merged and which were closed. The NAV files do not say.</li><li>Indian studies on funds and ill-fitting benchmarks. None was read for this page.</li></ul><h3>What is left to other pages</h3><p>Rolling returns, alpha and beta, the information ratio, tracking error, overlap, risk measures, costs and tax have pages of their own, linked where each comes up.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "paras 3.8.9, 6.9.1, 7.8.1, 7.21 to 7.23, 14.2, 19.10.4, 21.9.1; Format 4A; whole text searched for “benchmark”, “peer”, “ranking”, “median” and “quartile”",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27",
+   "date_note": "in force from 1 April 2026 (para 8 of the covering letter)"
+  },
+  {
+   "id": "regs",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026)",
+   "section": "Fifth Schedule; whole text searched for “benchmark”, “peer” and “ranking”",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "items 114 and 190",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2002m",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/16/400/02, Introduction of Benchmarks",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/CIR16MF_h.html",
+   "published": "2002-03-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2002a",
+   "publisher": "SEBI",
+   "document": "Circular MFD/CIR/01/071/02, benchmarks for debt and balanced schemes",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/cir01mf2002_h.html",
+   "published": "2002-04-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2011",
+   "publisher": "SEBI",
+   "document": "Circular Cir/IMD/DF/13/2011",
+   "section": "para C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1314009686727.pdf",
+   "published": "2011-08-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2017",
+   "publisher": "SEBI",
+   "document": "Circular CIR/IMD/DF/23/2017, Review of advertisement guidelines for Mutual Funds",
+   "section": "paras A and C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1489580582241.pdf",
+   "published": "2017-03-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2018j",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2018/04, Benchmarking of scheme performance to Total Return Index",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515066187290.pdf",
+   "published": "2018-01-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2018o",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2018/137, Total Expense Ratio and performance disclosure",
+   "section": "paras D and F.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2018/1540211912091.pdf",
+   "published": "2018-10-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2021m",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/024, Circular on Mutual Funds",
+   "section": "table of additional benchmarks",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1614862755176.pdf",
+   "published": "2021-03-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2021b",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, Guiding principles for bringing uniformity in benchmarks",
+   "section": "paras 1 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2021d",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/683, Circular on Mutual Funds",
+   "section": "paras 4.1, 4.2 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul22",
+   "publisher": "SEBI",
+   "document": "SEBI Bulletin, January 2022",
+   "section": "summary of the circular of 10 December 2021",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1663916470696.pdf",
+   "published": "2022-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2023e",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86, Regulatory framework for Execution Only Platforms",
+   "section": "para 8; Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2023/1686652952650.pdf",
+   "published": "2023-06-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2025s",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26, Regulatory framework for Specialized Investment Funds",
+   "section": "para 5; Annexure A para 9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1740659043547.pdf",
+   "published": "2025-02-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2026f",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, Categorization and rationalization of mutual fund schemes",
+   "section": "paras 2.6.7 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adc",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026, Common Advertisement Code for Specified SEBI Regulated Entities",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "am2",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) (Second Amendment) Regulations, 2026",
+   "section": "reg 28 and Fifth Schedule",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791796434954.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "r1996",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (last amended on November 1, 2025; now replaced)",
+   "section": "Sixth Schedule and footnote 368",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pm22",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2022/172, Performance Benchmarking and Reporting of Performance by Portfolio Managers",
+   "section": "paras 2.3 to 2.6, 2.13 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2022/1671190135939.pdf",
+   "published": "2022-12-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pmmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Portfolio Managers",
+   "section": "paras 4.6A.1 to 4.6A.6 and 5.6.4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2025/1752664428748.pdf",
+   "published": "2025-07-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "aif20",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF6/CIR/P/2020/24, Disclosure Standards for Alternative Investment Funds",
+   "section": "part B, paras 10 to 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2020/1580927734684.pdf",
+   "published": "2020-02-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "aifmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Alternative Investment Funds, HO/19/34/11(6)2025-AFD-POD1/I/12928/2026 (last updated on November 05, 2026)",
+   "section": "Chapter 22",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793875212889.pdf",
+   "published": "2026-06-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "alist",
+   "publisher": "AMFI",
+   "document": "List of benchmark indices intended to be used by AMCs as 1st tier benchmarks (web page, seven tabs)",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/otherdata/listofbenchmarkindices",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "the page prints no date; it carries the day it was read"
+  },
+  {
+   "id": "a70",
+   "publisher": "AMFI",
+   "document": "Letter 35P/MEM-COR/70/2021-22 with the first list of first-tier benchmarks (spreadsheet)",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/7.%20AMFI%20email%2035P%2070%20dt.%2025-Nov-21.pdf",
+   "published": "2021-11-25",
+   "read": "2026-12-27",
+   "date_note": "the list itself is a spreadsheet attached to the letter"
+  },
+  {
+   "id": "a72",
+   "publisher": "AMFI",
+   "document": "Letter 35P/MEM-COR/72/2021-22, list of benchmark indices",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/9.%20AMFI%20email%2035P%2072%20dt.%2002-Dec-21-SEBI%20Cir%20dt.%2027-Oct-2021.pdf",
+   "published": "2021-12-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a74",
+   "publisher": "AMFI",
+   "document": "Letter 35P/MEM-COR/74/2021-22, change in the index for balanced advantage funds",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/11.%20AMFI%20email%2035P%2074%20dt.%2004-Dec-21.pdf",
+   "published": "2021-12-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a76",
+   "publisher": "AMFI",
+   "document": "Letter 35P/MEM-COR/76/2021-22, list for equity, thematic and sectoral funds",
+   "section": "parts A and B",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/12.%20AMFI%20email%2035P%2076%20dt.%2010-Dec-21.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "a131",
+   "publisher": "AMFI",
+   "document": "Letter of 31 March 2022, first-tier benchmarks for debt schemes by risk class",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/18.%20AMFI%20email%2035P%20131%20dt.%2031-Mar-22.pdf",
+   "published": "2022-03-31",
+   "read": "2026-12-27",
+   "date_note": "the lists are a spreadsheet attached to the letter"
+  },
+  {
+   "id": "n26",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 30-Nov-2026",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2026&todt=30-Nov-2026",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n25",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 28-Nov-2025",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=28-Nov-2025&todt=28-Nov-2025",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n24",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 29-Nov-2024",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=29-Nov-2024&todt=29-Nov-2024",
+   "published": "2024-11-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n23",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 30-Nov-2023",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2023&todt=30-Nov-2023",
+   "published": "2023-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n22",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 30-Nov-2022",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2022&todt=30-Nov-2022",
+   "published": "2022-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n21",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 30-Nov-2021",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2021&todt=30-Nov-2021",
+   "published": "2021-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n20",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 27-Nov-2020",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=27-Nov-2020&todt=27-Nov-2020",
+   "published": "2020-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "n16",
+   "publisher": "AMFI",
+   "document": "NAV history report, all schemes, 30-Nov-2016",
+   "section": "rows named in the computations",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2016&todt=30-Nov-2016",
+   "published": "2016-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Factsheet, August 31, 2026",
+   "section": "large cap fund page and pp. 91 to 92",
+   "url": "https://www.dspim.com/media/pages/downloads/33cdbbf589-1791792494/dsp-factsheet-august-2026.pdf",
+   "published": "2026-08-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftf",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Factsheet as on October 30, 2026",
+   "section": "pp. 39 and 42",
+   "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/156ab331-0352-408b-80e6-6bdde7b3c297/Factsheet-as-on-October-30-2026_web.pdf",
+   "published": "2026-10-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbi",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pp. 4, 9 and 15",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tata",
+   "publisher": "Tata Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pp. 18 and 30",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/TataMF%20Factsheet-November2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ppfs",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Factsheet for November 2026",
+   "section": "p. 2",
+   "url": "https://amc.ppfas.com/downloads/factsheet/2026/ppfas-mf-factsheet-for-November-2026.pdf?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nj",
+   "publisher": "NJ Mutual Fund",
+   "document": "Scheme Information Document, NJ Flexi Cap Fund",
+   "section": "items VII and D; performance table",
+   "url": "https://portal.amfiindia.com/spages/13692.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "the text prints: This Scheme Information Document is dated November 30, 2026"
+  },
+  {
+   "id": "sun",
+   "publisher": "Sundaram Mutual Fund",
+   "document": "Scheme Information Document, Sundaram Flexi Cap Fund",
+   "section": "p. 5",
+   "url": "https://portal.amfiindia.com/spages/13135.pdf",
+   "published": "2023-03-31",
+   "read": "2026-12-27",
+   "date_note": "the text prints: This Scheme Information Document is dated 31/03/2023"
+  },
+  {
+   "id": "tatab",
+   "publisher": "Tata Mutual Fund",
+   "document": "What is a Benchmark? Learn How To Measure a Mutual Fund's Performance (investor education page)",
+   "section": "whole",
+   "url": "https://www.tatamutualfund.com/blogs/what-benchmark-learn-how-measure-mutual-funds-performance",
+   "published": "2026-10-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "baj",
+   "publisher": "Bajaj Finserv Asset Management",
+   "document": "Nifty 50 Historical Returns (investor education page)",
+   "section": "table of returns of the Nifty 50 in price and total return form",
+   "url": "https://www.bajajamc.com/knowledge-centre/nifty-50-historical-returns",
+   "published": "2026-05-21",
+   "read": "2026-12-27",
+   "date_note": "the page prints “Published: 21 May 2026”, but its table says that the data are as of July 17, 2026, a later day; the figures here carry the date of the data"
+  },
+  {
+   "id": "gips",
+   "publisher": "CFA Institute",
+   "document": "Guidance Statement on Benchmarks for Firms (GIPS standards)",
+   "section": "pp. 3, 4, 15 to 17",
+   "url": "https://www.gipsstandards.org/wp-content/uploads/2023/08/benchmarks_for_firms_2021.pdf",
+   "published": "2021-04-01",
+   "read": "2026-12-27",
+   "date_note": "the cover prints the effective date, 1 April 2021"
+  },
+  {
+   "id": "nist",
+   "publisher": "National Institute of Standards and Technology, US",
+   "document": "e-Handbook of Statistical Methods, 7.2.6.2 Percentiles",
+   "section": "whole",
+   "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no date printed on the page read"
+  },
+  {
+   "id": "nists",
+   "publisher": "National Institute of Standards and Technology, US",
+   "document": "e-Handbook of Statistical Methods, 1.3.5.6 Measures of Scale",
+   "section": "interquartile range",
+   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no date printed on the page read"
+  },
+  {
+   "id": "us22",
+   "publisher": "US Securities and Exchange Commission",
+   "document": "Tailored Shareholder Reports, final rule, 87 FR 72758",
+   "section": "pp. 72758 and 72809; Form N-1A, Item 27A, Instructions 6 to 8 (p. 72855); the passage on narrower indexes",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2022-11-25/html/2022-23756.htm",
+   "published": "2022-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ps1904",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "PS19/4, Asset Management Market Study: further remedies",
+   "section": "paras 1.26, 3.2 and 3.14",
+   "url": "https://www.fca.org.uk/publication/policy/ps19-04.pdf",
+   "published": "2019-02",
+   "read": "2026-12-27",
+   "date_note": "the cover prints February 2019"
+  },
+  {
+   "id": "coll",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "COLL, Collective Investment Schemes sourcebook",
+   "section": "COLL 4.2.5R(3)(c-b) and (c-a)",
+   "url": "https://api-handbook.fca.org.uk/files/sourcebook/COLL.pdf",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "date_note": "the file prints \"last updated in November 2026\""
+  },
+  {
+   "id": "fca16",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "Asset Management Market Study, Interim Report, MS15/2.2",
+   "section": "para 4.40, Figure 4.6 and glossary",
+   "url": "https://www.fca.org.uk/publication/market-studies/ms15-2-2-interim-report.pdf",
+   "published": "2016-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esq",
+   "publisher": "European Securities and Markets Authority",
+   "document": "Questions and Answers, Application of the UCITS Directive, ESMA34-43-392",
+   "section": "Section II, answers 4a, 4e, 4f, 8b and 8c",
+   "url": "https://www.esma.europa.eu/sites/default/files/library/esma34_43_392_qa_on_application_of_the_ucits_directive.pdf",
+   "published": "2022-07-20",
+   "read": "2026-12-27",
+   "date_note": "the cover prints 20 July 2022"
+  },
+  {
+   "id": "esp",
+   "publisher": "European Securities and Markets Authority",
+   "document": "ESMA Q&As clarify benchmark disclosure obligations for UCITS (press release)",
+   "section": "whole",
+   "url": "https://www.esma.europa.eu/press-news/esma-news/esma-qas-clarify-benchmark-disclosure-obligations-ucits",
+   "published": "2019-03-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cclm",
+   "publisher": "Carhart, Carpenter, Lynch and Musto",
+   "document": "Mutual Fund Survivorship, The Review of Financial Studies 15(5), copy at New York University",
+   "section": "abstract, introduction, main results and conclusion",
+   "url": "https://pages.stern.nyu.edu/~jcarpen0/pdfs/CarhartCarpenterLynchMusto.pdf",
+   "published": "2002",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "city",
+   "publisher": "Mateus, Mateus and Todorovic",
+   "document": "Benchmark-adjusted performance of US equity mutual funds and the issue of prospectus benchmarks, Journal of Asset Management 20(1), copy at City Research Online",
+   "section": "abstract, introduction, main results and conclusion of the accepted version",
+   "url": "https://openaccess.city.ac.uk/id/eprint/21210/3/Benchmarks_JAM1Nov18_nonames.pdf",
+   "published": "2019",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finra",
+   "publisher": "FINRA, US",
+   "document": "Get Off the Bench: A Look at Benchmarks (investor page)",
+   "section": "whole",
+   "url": "https://www.finra.org/investors/insights/get-bench-look-benchmarks",
+   "published": "2023-05-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "l23d",
+   "publisher": "SEBI",
+   "document": "Letter SEBI/HO/IMD/POD-II/P/OW/2023/50162/1 to AMFI on first-tier benchmarks, in Policy related Letters and Emails issued by SEBI",
+   "section": "item 130; the compilation is dated 20 March 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2023-12-14",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2019",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2019/42, Review of commission, expenses, disclosure norms",
+   "section": "paras G and I",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553515852324.pdf",
+   "published": "2019-03-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "aif20j",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF6/CIR/P/2020/99, Clarifications with respect to the circular of February 5, 2020",
+   "section": "paras 3 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2020/1591964614933.pdf",
+   "published": "2020-06-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pm26",
+   "publisher": "SEBI (Gazette of India)",
+   "document": "SEBI (Portfolio Managers) Regulations, 2026",
+   "section": "reg 1(2); disclosure document clause (c)(ix)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791802492923.pdf",
+   "published": "2026-10-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Benchmark Selection and Peer Comparison: assumptions, invented examples and counts used on this page",
+   "section": "invented examples; counts and places worked out from AMFI's NAV files; FinLit's own pages",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  },
+  {
+   "id": "ireg",
+   "publisher": "SEBI",
+   "document": "SEBI (Intermediaries) Regulations, 2008 (amended up to October 10, 2026)",
+   "section": "Chapter IIID, Common Advertisement Code, regs 16G to 16Q; footnote 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792753250139.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "euqa",
+   "publisher": "European Supervisory Authorities (hosted by ESMA)",
+   "document": "JC 2023 22, Consolidated questions and answers on the PRIIPs Key Information Document",
+   "section": "pp. 10 and 11, active and passive funds; Investment funds, pp. 64 and 65",
+   "url": "https://www.esma.europa.eu/sites/default/files/2023-05/JC_2023_22_-_Consolidated_JC_PRIIPs_Q_As.pdf",
+   "published": "2025-12-05",
+   "read": "2026-12-26"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "A GIPS guidance statement calls a benchmark valid if it is specified in advance, relevant, measurable, unambiguous, representative, accountable, investable and complete.",
+   "value": "8",
+   "unit": "qualities",
+   "source": "gips",
+   "locator": "pp. 3 and 4",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f2",
+   "text": "The GIPS guidance statement on benchmarks: relevant means that the benchmark reflects the mandate, objective or strategy of the fund.",
+   "value": "mandate, objective or strategy",
+   "unit": "content",
+   "source": "gips",
+   "locator": "p. 3",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f3",
+   "text": "The GIPS guidance statement on benchmarks: investable means that one could leave out active management and simply hold the benchmark.",
+   "value": "can be held",
+   "unit": "content",
+   "source": "gips",
+   "locator": "p. 4",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f4",
+   "text": "The GIPS guidance statement on benchmarks: a fund return that includes income should not be set against an index return without income, because that can mislead.",
+   "value": "like with like",
+   "unit": "content",
+   "source": "gips",
+   "locator": "p. 15",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f5",
+   "text": "The GIPS guidance statement on benchmarks: a benchmark change made mainly to lower the benchmark return, so that performance looks better, goes against the spirit of those standards.",
+   "value": "against the spirit",
+   "unit": "content",
+   "source": "gips",
+   "locator": "p. 17",
+   "as_of": "2021-04-01"
+  },
+  {
+   "id": "f6",
+   "text": "SEBI's Master Circular of 20 March 2026: SEBI's text says the total return form of an index counts all dividends and interest from its members, besides the capital gains.",
+   "value": "dividends and interest counted",
+   "unit": "content",
+   "source": "mc",
+   "locator": "para 7.23.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f7",
+   "text": "SEBI's Master Circular of 20 March 2026 calls the total return form of an index the more appropriate one for judging a mutual fund scheme, because it counts dividends and interest.",
+   "value": "more appropriate",
+   "unit": "content",
+   "source": "mc",
+   "locator": "para 7.23.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "SEBI asks that the benchmark fit the scheme's objective, its asset allocation and its strategy.",
+   "value": "3",
+   "unit": "tests",
+   "source": "mc",
+   "locator": "para 7.23.2(a)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f9",
+   "text": "SEBI's Master Circular of 20 March 2026: The first-tier benchmark reflects the category of the scheme.",
+   "value": "category",
+   "unit": "content",
+   "source": "mc",
+   "locator": "para 7.22.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f10",
+   "text": "SEBI's Master Circular of 20 March 2026: The second-tier benchmark shows the manager's style or strategy within the category.",
+   "value": "style",
+   "unit": "content",
+   "source": "mc",
+   "locator": "para 7.22.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f11",
+   "text": "SEBI's Master Circular of 20 March 2026: The second tier is optional, and the fund house decides it.",
+   "value": "optional",
+   "unit": "content",
+   "source": "mc",
+   "locator": "para 7.22.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "SEBI's example for a large cap fund: BSE 100 or NSE 100 as first tier, Nifty 50 as second tier.",
+   "value": "BSE 100 or NSE 100; Nifty 50",
+   "unit": "index",
+   "source": "mc",
+   "locator": "para 7.22.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "SEBI's Master Circular of 20 March 2026: Thematic and sectoral schemes have a single benchmark, because their theme already narrows them.",
+   "value": 1,
+   "unit": "benchmark",
+   "source": "mc",
+   "locator": "para 7.22.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "SEBI's Master Circular of 20 March 2026: Index funds and ETFs also have a single benchmark, because they copy one index.",
+   "value": 1,
+   "unit": "benchmark",
+   "source": "mc",
+   "locator": "para 7.22.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f15",
+   "text": "SEBI's Master Circular of 20 March 2026: A fund of funds that invests in one fund uses the benchmark of that fund.",
+   "value": 1,
+   "unit": "benchmark",
+   "source": "mc",
+   "locator": "para 7.22.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f16",
+   "text": "The median is the 50th percentile: the middle of the ordered values.",
+   "value": 50,
+   "unit": "percentile",
+   "source": "nist",
+   "locator": "section 7.2.6.2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f17",
+   "text": "A percentile splits ordered data into hundredths: 70% of the data should fall below the 70th percentile.",
+   "value": "70%",
+   "unit": "share",
+   "source": "nist",
+   "locator": "section 7.2.6.2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f18",
+   "text": "There is no single accepted way to compute a percentile between two values, so two tools can print slightly different quartiles.",
+   "value": "several methods",
+   "unit": "content",
+   "source": "nist",
+   "locator": "section 7.2.6.2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f19",
+   "text": "The middle half of the values lies between the 25th and the 75th percentile, the two outer quartile marks.",
+   "value": "25th to 75th",
+   "unit": "percentile",
+   "source": "nists",
+   "locator": "section 1.3.5.6",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f20",
+   "text": "The UK regulator's glossary uses survivorship bias for an overestimate: returns look too high if closed funds are left out.",
+   "value": "overestimate",
+   "unit": "content",
+   "source": "fca16",
+   "locator": "glossary",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f21",
+   "text": "Fund houses first had to show an index beside the results of equity schemes under a SEBI circular of 26 March 2002.",
+   "value": "2002-03-26",
+   "unit": "date",
+   "source": "c2002m",
+   "locator": "whole",
+   "as_of": "2002-03-26"
+  },
+  {
+   "id": "f22",
+   "text": "The 2002 circular gave the purpose: to indicate the performance of the markets to investors.",
+   "value": "performance of the markets",
+   "unit": "content",
+   "source": "c2002m",
+   "locator": "whole",
+   "as_of": "2002-03-26"
+  },
+  {
+   "id": "f23",
+   "text": "SEBI's Master Circular of 20 March 2026: A later change of the benchmark must be recorded and reasonably justified.",
+   "value": "recorded and justified",
+   "unit": "duty",
+   "source": "mc",
+   "locator": "para 7.22.6",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f24",
+   "text": "Total return benchmarks apply to all schemes from 1 February 2018.",
+   "value": "2018-02-01",
+   "unit": "date",
+   "source": "c2018j",
+   "locator": "para 4",
+   "as_of": "2018-02-01"
+  },
+  {
+   "id": "f25",
+   "text": "SEBI's Master Circular of 20 March 2026: Where the total return form did not exist for part of a period, the two forms are joined into one yearly rate.",
+   "value": "joined rate",
+   "unit": "method",
+   "source": "mc",
+   "locator": "para 7.23.2(c)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f26",
+   "text": "SEBI's Master Circular of 20 March 2026: where the two forms are joined, the factsheet has to say from when to when the price form was used, and since when the total return form.",
+   "value": "dates of both forms",
+   "unit": "disclosure",
+   "source": "mc",
+   "locator": "para 7.23.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f27",
+   "text": "SEBI's circular of 27 October 2021 set 1 December 2021 as the start of the two-tier framework for the categories in its para 2, debt categories included, and 1 January 2022 for the index by risk class of open-ended debt schemes.",
+   "value": "2021-12-01; 2022-01-01",
+   "unit": "date",
+   "source": "c2021b",
+   "locator": "paras 2, 3 and 5",
+   "as_of": "2021-10-27"
+  },
+  {
+   "id": "f28",
+   "text": "SEBI's circular of 10 December 2021 put off to 1 April 2022 only the first-tier index by risk class for open-ended debt schemes, which had been set for 1 January 2022.",
+   "value": "2022-04-01",
+   "unit": "date",
+   "source": "c2021d",
+   "locator": "paras 4.1 and 4.2",
+   "as_of": "2021-12-10"
+  },
+  {
+   "id": "f29",
+   "text": "SEBI's Bulletin of January 2022 sums that circular up as the two-tier structure for certain categories of schemes moving to 1 April 2022, without naming the debt schemes.",
+   "value": "2022-04-01",
+   "unit": "date",
+   "source": "bul22",
+   "locator": "PDF p. 38",
+   "as_of": "2022-01-31"
+  },
+  {
+   "id": "f30",
+   "text": "AMFI's letter of 31 March 2022, with the debt list for use from 1 April 2022, tells of the later date for the debt list only.",
+   "value": "2022-04-01",
+   "unit": "date",
+   "source": "a131",
+   "locator": "whole",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f31",
+   "text": "AMFI sent its first list of first-tier benchmarks on 25 November 2021 and had changed it twice by 10 December 2021.",
+   "value": "2",
+   "unit": "changes",
+   "source": "a76",
+   "locator": "letters of 25 November, 3 and 10 December 2021",
+   "as_of": "2021-12-10"
+  },
+  {
+   "id": "f32",
+   "text": "AMFI's letter of 10 December 2021 moved value, contra and dividend yield funds from style indices to the Nifty 500 or BSE 500 and put the style index in the second tier.",
+   "value": "Nifty 500 or BSE 500",
+   "unit": "index",
+   "source": "a76",
+   "locator": "part A, para a(ii)",
+   "as_of": "2021-12-10"
+  },
+  {
+   "id": "f33",
+   "text": "On 2 December 2021 AMFI told fund houses that they could keep an existing benchmark where the list did not cover the scheme.",
+   "value": "existing benchmark",
+   "unit": "permission",
+   "source": "a72",
+   "locator": "whole",
+   "as_of": "2021-12-02"
+  },
+  {
+   "id": "f34",
+   "text": "AMFI's list for large cap funds: Nifty 100 or BSE 100.",
+   "value": "Nifty 100; BSE 100",
+   "unit": "index",
+   "source": "alist",
+   "locator": "equity tab, row 2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f35",
+   "text": "AMFI's list for mid cap funds: Nifty Midcap 150 or BSE Midcap 150.",
+   "value": "Nifty Midcap 150; BSE Midcap 150",
+   "unit": "index",
+   "source": "alist",
+   "locator": "equity tab, row 4",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f36",
+   "text": "AMFI's list for small cap funds: Nifty Smallcap 250 or BSE 250 SmallCap.",
+   "value": "Nifty Smallcap 250; BSE 250 SmallCap",
+   "unit": "index",
+   "source": "alist",
+   "locator": "equity tab, row 5",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f37",
+   "text": "AMFI's list gives Nifty 500 or BSE 500 to flexi cap, ELSS, focused, dividend yield, value and contra funds alike.",
+   "value": "Nifty 500; BSE 500",
+   "unit": "index",
+   "source": "alist",
+   "locator": "equity tab, rows 6 to 10",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f38",
+   "text": "For multi cap funds the list prints two unlike indices: Nifty 500 Multicap 50:25:25 and BSE 500.",
+   "value": "Nifty 500 Multicap 50:25:25; BSE 500",
+   "unit": "index",
+   "source": "alist",
+   "locator": "equity tab, row 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f39",
+   "text": "AMFI's list, as read on 27 December 2026: for corporate bond funds it names A-II indices, and for credit risk funds B-II indices.",
+   "value": "A-II; B-II",
+   "unit": "risk class",
+   "source": "alist",
+   "locator": "debt tab, rows 11 and 12",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f40",
+   "text": "A SEBI letter of 14 December 2023 put open-ended debt categories on class A benchmarks, except credit risk funds, which use B-II.",
+   "value": "class A; B-II",
+   "unit": "risk class",
+   "source": "l23d",
+   "locator": "item 130, pp. 147 and 148",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f41",
+   "text": "AMFI's letter of 3 December 2021 set balanced advantage funds against a 50:50 mix of shares and debt; its first list also had 65:35 for those with at least 65% in shares.",
+   "value": "50:50; 65:35",
+   "unit": "mix",
+   "source": "a74",
+   "locator": "whole",
+   "as_of": "2021-12-03"
+  },
+  {
+   "id": "f42",
+   "text": "For multi asset funds, SEBI told AMFI in June 2023 that the chosen index and the weights should not be changed ad hoc.",
+   "value": "no ad hoc change",
+   "unit": "content",
+   "source": "let",
+   "locator": "item 114, p. 133",
+   "as_of": "2023-06-13"
+  },
+  {
+   "id": "f43",
+   "text": "Fund houses no longer file notices of a benchmark change with SEBI from 20 August 2025, but must still publish them for unit holders.",
+   "value": "2025-08-20",
+   "unit": "date",
+   "source": "let",
+   "locator": "item 190, pp. 267 and 268",
+   "as_of": "2025-08-20"
+  },
+  {
+   "id": "f44",
+   "text": "SEBI's Master Circular of 20 March 2026: AMFI's website sets every plan's return beside its total return benchmark over 1, 3, 5 and 10 years and since inception, updated daily.",
+   "value": "1, 3, 5, 10 years",
+   "unit": "period",
+   "source": "mc",
+   "locator": "para 6.9.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f45",
+   "text": "SEBI's Master Circular of 20 March 2026: A performance advertisement shows a second, standard index as well: Sensex or Nifty for every equity scheme.",
+   "value": "Sensex or Nifty",
+   "unit": "index",
+   "source": "mc",
+   "locator": "para 14.2.4, row 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f46",
+   "text": "A SEBI circular of 4 March 2021 set out these additional benchmarks in a table by category.",
+   "value": "2021-03-04",
+   "unit": "date",
+   "source": "c2021m",
+   "locator": "table",
+   "as_of": "2021-03-04"
+  },
+  {
+   "id": "f47",
+   "text": "SEBI's Master Circular of 20 March 2026: For debt schemes of more than one year the additional benchmark is a 10-year government security; for shorter ones and arbitrage funds, a 1-year treasury bill.",
+   "value": "10-year security; 1-year bill",
+   "unit": "index",
+   "source": "mc",
+   "locator": "para 14.2.4, rows 2 and 3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f48",
+   "text": "SEBI's Master Circular of 20 March 2026: Such an advertisement shows yearly rates for 1, 3 and 5 years and since inception, and what ₹10,000 became.",
+   "value": "1, 3, 5 years; ₹10,000",
+   "unit": "period",
+   "source": "mc",
+   "locator": "para 14.2.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f49",
+   "text": "SEBI's Master Circular of 20 March 2026: a performance advertisement must also say whether the figures are of the regular or the direct plan.",
+   "value": "plan named",
+   "unit": "disclosure",
+   "source": "mc",
+   "locator": "para 14.2.1(d)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f50",
+   "text": "Mutual fund advertisements may not contain a ranking based on any criteria.",
+   "value": "no ranking",
+   "unit": "ban",
+   "source": "regs",
+   "locator": "Fifth Schedule, clause (b)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f51",
+   "text": "SEBI's Master Circular of 20 March 2026: Trustees review each fund house's schemes against peers or suitable benchmarks.",
+   "value": "peers or benchmarks",
+   "unit": "duty",
+   "source": "mc",
+   "locator": "para 7.8.1(b)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f52",
+   "text": "SEBI's Master Circular of 20 March 2026: A platform that only carries out purchases may offer filters on past returns, but may not show an automatic ranking.",
+   "value": "no ranking",
+   "unit": "ban",
+   "source": "mc",
+   "locator": "para 19.10.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f53",
+   "text": "SEBI's Master Circular of 20 March 2026: Schemes changed to fit the 2026 categories could change their benchmark too, up to 26 August 2026, without an exit window.",
+   "value": "2026-08-26",
+   "unit": "date",
+   "source": "mc",
+   "locator": "para 3.8.9",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f54",
+   "text": "A portfolio manager's investment approach has one benchmark, picked from at most three set for its strategy.",
+   "value": 3,
+   "unit": "benchmarks",
+   "source": "pmmc",
+   "locator": "para 4.6A.3",
+   "as_of": "2025-07-16"
+  },
+  {
+   "id": "f55",
+   "text": "If a portfolio manager changes that benchmark, the track record from before the change may not be used in performance reports.",
+   "value": "old record not used",
+   "unit": "ban",
+   "source": "pmmc",
+   "locator": "para 4.6A.5",
+   "as_of": "2025-07-16"
+  },
+  {
+   "id": "f56",
+   "text": "The Master Circular for Portfolio Managers: investors in an approach whose benchmark is changed must also be offered an exit without exit load.",
+   "value": "exit without load",
+   "unit": "duty",
+   "source": "pmmc",
+   "locator": "para 4.6A.5",
+   "as_of": "2025-07-16"
+  },
+  {
+   "id": "f57",
+   "text": "Alternative investment funds are set against industry benchmarks built from the funds' own data, twice a year.",
+   "value": "half yearly",
+   "unit": "frequency",
+   "source": "aifmc",
+   "locator": "paras 22.3.4 and 22.3.5",
+   "as_of": "2026-06-03"
+  },
+  {
+   "id": "f58",
+   "text": "SEBI's Master Circular of 20 March 2026: Specialized investment funds follow one benchmark per strategy; a second is at the fund house's choice.",
+   "value": 1,
+   "unit": "benchmark",
+   "source": "mc",
+   "locator": "para 21.9.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f59",
+   "text": "DSP Mutual Fund's large cap fund moved from the BSE 100 to the Nifty 100, both in total return form, on 16 May 2026.",
+   "value": "2026-05-16",
+   "unit": "date",
+   "source": "dspf",
+   "locator": "p. 92, notes",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f60",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 prints for its large cap fund, regular plan: 1 year −1.05%, 3 years 11.20%, 5 years 8.77%. Nifty 100 TRI: 1.97%, 10.73%, 8.97%. Nifty 50 TRI: −0.35%, 8.99%, 8.32%.",
+   "value": "-1.05; 11.20; 8.77; 1.97; 10.73; 8.97; -0.35; 8.99; 8.32",
+   "unit": "% a year",
+   "source": "dspf",
+   "locator": "p. 92",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f61",
+   "text": "Over the 5 years to 31 August 2026 DSP's large cap fund, regular plan, was 0.20 points a year behind the Nifty 100 TRI and 0.45 points ahead of the Nifty 50 TRI (FinLit's subtraction).",
+   "value": "-0.20; 0.45",
+   "unit": "percentage points",
+   "source": "dspf",
+   "locator": "FinLit subtraction from p. 92",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f62",
+   "text": "Franklin Templeton's value fund prints two tiers in the factsheet of 30 October 2026: the Nifty 500, and the Nifty500 Value 50 for its style.",
+   "value": "Nifty 500; Nifty500 Value 50",
+   "unit": "index",
+   "source": "ftf",
+   "locator": "p. 39",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f63",
+   "text": "Franklin Templeton's value fund, direct plan, returned 11.11% a year over 5 years to 30 October 2026, against 14.02% for its first tier and 20.79% for its second.",
+   "value": "11.11; 14.02; 20.79",
+   "unit": "% a year",
+   "source": "ftf",
+   "locator": "p. 39",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f64",
+   "text": "Franklin Templeton's dividend yield fund has the same first tier as its value fund, but the 5-year figure for that tier is 10.99% a year at 30 October 2026.",
+   "value": 10.99,
+   "unit": "% a year",
+   "source": "ftf",
+   "locator": "p. 42",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f65",
+   "text": "Over 3 years to 30 October 2026 both Franklin Templeton pages, value fund and dividend yield fund, print 10.27% a year for the first tier.",
+   "value": 10.27,
+   "unit": "% a year",
+   "source": "ftf",
+   "locator": "pp. 39 and 42",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f66",
+   "text": "Franklin Templeton's value fund and dividend yield fund both took the Nifty 500 as first tier on 1 August 2023; the months before carry each fund's earlier index.",
+   "value": "2023-08-01",
+   "unit": "date",
+   "source": "ftf",
+   "locator": "notes on pp. 39 and 42",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f67",
+   "text": "The first-tier record of Franklin Templeton's value fund joins four indices: MSCI India Value to 11 February 2019, the BSE 500 to 1 December 2021, the Nifty500 Value 50 to 1 August 2023, then the Nifty 500.",
+   "value": "4",
+   "unit": "indices",
+   "source": "ftf",
+   "locator": "note on p. 39",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f68",
+   "text": "NJ Flexi Cap Fund names the Nifty 500 as first tier and the Nifty 500 Quality 50 as second tier.",
+   "value": "Nifty 500; Nifty 500 Quality 50",
+   "unit": "index",
+   "source": "nj",
+   "locator": "item VII",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f69",
+   "text": "Sundaram Flexi Cap Fund's scheme information document of 31 March 2023 prints the Nifty 500 for both tiers.",
+   "value": "Nifty 500",
+   "unit": "index",
+   "source": "sun",
+   "locator": "p. 5",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f70",
+   "text": "NJ Flexi Cap Fund, direct plan, printed 9.02% a year over 3 years to 30 September 2026, against 9.50% for its first tier and 11.27% for its second.",
+   "value": "9.02; 9.50; 11.27",
+   "unit": "% a year",
+   "source": "nj",
+   "locator": "performance table",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f71",
+   "text": "SBI Mutual Fund's factsheet of November 2026 labels its lines First Tier Benchmark Returns and Additional Benchmark Returns.",
+   "value": "two labels",
+   "unit": "wording",
+   "source": "sbi",
+   "locator": "p. 9",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f72",
+   "text": "Tata Mutual Fund's factsheet of November 2026 uses the short labels B and AB, for benchmark and additional benchmark.",
+   "value": "B; AB",
+   "unit": "wording",
+   "source": "tata",
+   "locator": "p. 18",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f73",
+   "text": "PPFAS Mutual Fund's factsheet for November 2026 writes AMFI Tier I Benchmark.",
+   "value": "AMFI Tier I Benchmark",
+   "unit": "wording",
+   "source": "ppfs",
+   "locator": "p. 2",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f74",
+   "text": "A Bajaj Finserv page prints both forms of the Nifty 50 with data as of 17 July 2026: 10 years, 11.04% a year in price form and 12.39% in total return form.",
+   "value": "11.04; 12.39",
+   "unit": "% a year",
+   "source": "baj",
+   "locator": "table of returns",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f75",
+   "text": "A Bajaj Finserv page prints both forms of the Nifty 50 with data as of 17 July 2026: 5 years, 8.85% and 10.14% a year.",
+   "value": "8.85; 10.14",
+   "unit": "% a year",
+   "source": "baj",
+   "locator": "table of returns",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f77",
+   "text": "At the 10-year rates of the Nifty 50 to 17 July 2026, ₹1 lakh grows to about ₹2.85 lakh in price form and ₹3.22 lakh with dividends (FinLit's sum).",
+   "value": "2.85; 3.22",
+   "unit": "₹ lakh",
+   "source": "baj",
+   "locator": "FinLit computation k2",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f78",
+   "text": "SEBI's own example joins a price index from 2 August 1995 with a total return index from 30 June 1999. The joined rate to 30 November 2017 is 12.20% a year.",
+   "value": "12.20; 1007.57; 1187.70; 10226.55; 1256.38; 13966.58; 22.3452 years",
+   "unit": "% a year",
+   "source": "mc",
+   "locator": "para 7.23.3",
+   "as_of": "2017-11-30"
+  },
+  {
+   "id": "f79",
+   "text": "On the numbers of SEBI's example, the price form alone from 2 August 1995 to 30 November 2017 gives 10.93% a year (FinLit's sum).",
+   "value": 10.93,
+   "unit": "% a year",
+   "source": "mc",
+   "locator": "FinLit computation k3",
+   "as_of": "2017-11-30"
+  },
+  {
+   "id": "f80",
+   "text": "One mid cap fund, direct plan, returned 15.77% a year over 5 years to 30 November 2026 (FinLit's working from AMFI's NAV files).",
+   "value": 15.77,
+   "unit": "% a year",
+   "source": "n26",
+   "locator": "FinLit computation k1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f81",
+   "text": "Three index funds, direct plans, over the 5 years to 30 November 2026: 15.97% a year on the Nifty Midcap 150, 11.50% on the Nifty 500 and 9.98% on the Nifty 50 (FinLit's working from AMFI's NAV files).",
+   "value": "15.97; 11.50; 9.98",
+   "unit": "% a year",
+   "source": "n26",
+   "locator": "FinLit computation k1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f82",
+   "text": "Over the 5 years to 30 November 2026 one mid cap fund was 0.20 points a year behind an index fund on the Nifty Midcap 150 and 5.80 points ahead of one on the Nifty 50 (FinLit's working from AMFI's NAV files).",
+   "value": "-0.20; 5.80",
+   "unit": "percentage points",
+   "source": "n26",
+   "locator": "FinLit computation k1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f83",
+   "text": "All 25 mid cap funds with 5 years of record to 30 November 2026 were ahead of a Nifty 50 index fund, and 12 were ahead of a Nifty Midcap 150 index fund (FinLit's working from AMFI's NAV files).",
+   "value": "25; 12 of 25",
+   "unit": "funds",
+   "source": "n26",
+   "locator": "FinLit computation k5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f84",
+   "text": "Over 3 years to 30 November 2026, 23 of 29 mid cap funds were ahead of the Nifty Midcap 150 index fund, and over about 1 year 27 of 31 (FinLit's working from AMFI's NAV files).",
+   "value": "23 of 29; 27 of 31",
+   "unit": "funds",
+   "source": "n26",
+   "locator": "FinLit computation k5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f85",
+   "text": "Over about 1 year to 28 November 2025, 6 of 29 mid cap funds were ahead of the Nifty Midcap 150 index fund (FinLit's working from AMFI's NAV files).",
+   "value": "6 of 29",
+   "unit": "funds",
+   "source": "n25",
+   "locator": "FinLit computation k5",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f86",
+   "text": "Mid cap funds, direct plan, 5 years to 30 November 2026: median 15.77% a year, quartile marks 14.01% and 17.88%.",
+   "value": "14.01; 15.77; 17.88",
+   "unit": "% a year",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f87",
+   "text": "Mid cap funds, direct plan, 3 years to 30 November 2026: median 15.61% a year, quartile marks 13.94% and 16.73% (FinLit's working from AMFI's NAV files).",
+   "value": "13.94; 15.61; 16.73",
+   "unit": "% a year",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f88",
+   "text": "Mid cap funds, direct plan, 28 November 2025 to 30 November 2026: median 7.01%, quartile marks 4.61% and 9.15% (FinLit's working from AMFI's NAV files).",
+   "value": "4.61; 7.01; 9.15",
+   "unit": "%",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f89",
+   "text": "The mid cap fund used as the example stood 17th of 31 over 1 year, 22nd of 29 over 3 years and 13th of 25 over 5 years at 30 November 2026 (FinLit's working from AMFI's NAV files).",
+   "value": "17/31; 22/29; 13/25",
+   "unit": "rank",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f90",
+   "text": "The same mid cap fund stood 10th of 29 over 1 year, 14th of 28 over 3 years and 15th of 24 over 5 years at 28 November 2025 (FinLit's working from AMFI's NAV files).",
+   "value": "10/29; 14/28; 15/24",
+   "unit": "rank",
+   "source": "n25",
+   "locator": "FinLit computation k4",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f91",
+   "text": "Among 29 mid cap funds with a 1-year record in both November 2025 and November 2026, the 1-year place moved by 8.24 on average, and by up to 22 (FinLit's working from AMFI's NAV files).",
+   "value": "8.24; 22",
+   "unit": "places",
+   "source": "n26",
+   "locator": "FinLit computation k6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f92",
+   "text": "Among 24 mid cap funds with a 5-year record in both months the 5-year place moved by 3.54 on average between November 2025 and November 2026, and by up to 13. Four of the five years are the same in both figures.",
+   "value": "3.54; 13",
+   "unit": "places",
+   "source": "n26",
+   "locator": "FinLit computation k6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f93",
+   "text": "Of the 8 mid cap funds at or above the upper quartile mark by 1-year return in November 2025, 3 were there again in November 2026 and 2 were in the bottom quarter (FinLit's working from AMFI's NAV files).",
+   "value": "8; 3; 2",
+   "unit": "funds",
+   "source": "n26",
+   "locator": "FinLit computation k6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f94",
+   "text": "The 13th, 14th and 15th of 25 mid cap funds over 5 years to 30 November 2026 returned 15.77%, 15.73% and 15.73% a year (FinLit's working from AMFI's NAV files).",
+   "value": "15.77; 15.73; 15.73",
+   "unit": "% a year",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f95",
+   "text": "The first and second of 31 mid cap funds from 28 November 2025 to 30 November 2026 returned 18.40% and 13.65% (FinLit's working from AMFI's NAV files).",
+   "value": "18.40; 13.65",
+   "unit": "%",
+   "source": "n26",
+   "locator": "FinLit computation k4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f96",
+   "text": "AMFI's file for 30 November 2021 has 364 open-ended equity schemes by FinLit's count. Five years later 28 of them are gone, about 1 in 13.",
+   "value": "28 of 364",
+   "unit": "schemes",
+   "source": "n21",
+   "locator": "FinLit computation k7",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f97",
+   "text": "Of the schemes in AMFI's file for 30 November 2021, another 21 live on in November 2026 under a new AMFI code. A search by the old code would count them as lost.",
+   "value": 21,
+   "unit": "schemes",
+   "source": "n26",
+   "locator": "FinLit computation k7",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f98",
+   "text": "Of 28 mid cap schemes in AMFI's file for 30 November 2021, 3 were gone by 30 November 2026 and 3 had a new code (FinLit's count).",
+   "value": "3; 3 of 28",
+   "unit": "schemes",
+   "source": "n26",
+   "locator": "FinLit computation k7",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f99",
+   "text": "Of the 27 later-gone schemes with a full year of record to 30 November 2021, 19 had been below the middle of the schemes that stayed in their category.",
+   "value": "19 of 27",
+   "unit": "schemes",
+   "source": "n21",
+   "locator": "FinLit computation k7",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "Of 20 later-gone equity schemes with 5 years of record to 30 November 2021, 14 had been below the middle of the schemes that stayed in their category (FinLit's count).",
+   "value": "14 of 20",
+   "unit": "schemes",
+   "source": "n21",
+   "locator": "FinLit computation k7",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "The middle of all equity schemes over 5 years to 30 November 2021 was 16.42% a year with only the schemes that stayed, and 16.30% with all (FinLit's count).",
+   "value": "16.42; 16.30",
+   "unit": "% a year",
+   "source": "n21",
+   "locator": "FinLit computation k7",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "One study of US mutual funds, January 1962 to December 1995, 2,071 funds in all, found that leaving out dead funds raised the average return by 0.07% a year in 1-year samples, 0.37% in 5-year samples and about 1% in samples longer than 15 years.",
+   "value": "0.07; 0.37; 1; 2071",
+   "unit": "% a year",
+   "source": "cclm",
+   "locator": "abstract, p. 1439, and main results",
+   "as_of": "2002-12-31"
+  },
+  {
+   "id": "f103",
+   "text": "The UK regulator's interim report of November 2016: of 1,693 equity funds available to UK investors in 2006, 48.49% still existed in 2016, neither merged nor closed.",
+   "value": "48.49; 1693",
+   "unit": "%",
+   "source": "fca16",
+   "locator": "Figure 4.6",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "One study of 1,281 US equity funds that all named the S&P 500 as their benchmark, January 1992 to February 2016, found that 460 sat in the category which that index matches.",
+   "value": "1281; 460",
+   "unit": "share",
+   "source": "city",
+   "locator": "introduction and data",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f105",
+   "text": "In the study of 1,281 US funds that named the S&P 500, about 30% of the funds in the top quarter lost that place when an index closer to their category was used.",
+   "value": 30,
+   "unit": "%",
+   "source": "city",
+   "locator": "abstract",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f106",
+   "text": "In the US a fund's broad index must represent the overall domestic or international equity or debt market.",
+   "value": "whole market",
+   "unit": "content",
+   "source": "us22",
+   "locator": "Form N-1A, Item 27A, Instruction 6, p. 72855",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f107",
+   "text": "The US rule of 2022 encourages funds to add narrower indexes that reflect the sectors they invest in.",
+   "value": "narrower indexes",
+   "unit": "content",
+   "source": "us22",
+   "locator": "Instruction 7, p. 72855",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f108",
+   "text": "A US fund that changes its index explains why, and compares itself with the old and the new one.",
+   "value": "both indexes",
+   "unit": "duty",
+   "source": "us22",
+   "locator": "Instruction 8, p. 72855",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f109",
+   "text": "The US rule took effect on 24 January 2023, and funds had 18 months from then to comply.",
+   "value": "2023-01-24; 18 months",
+   "unit": "date",
+   "source": "us22",
+   "locator": "pp. 72758 and 72809",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f110",
+   "text": "The UK sorts benchmarks by use: a target to beat, a constraint on the portfolio, or a comparator to look at.",
+   "value": 3,
+   "unit": "kinds",
+   "source": "ps1904",
+   "locator": "para 3.2",
+   "as_of": "2019-02-28"
+  },
+  {
+   "id": "f111",
+   "text": "UK fund documents have had to explain the choice and use of these since 7 May 2019 for new funds and 7 August 2019 for existing ones.",
+   "value": "2019-05-07; 2019-08-07",
+   "unit": "date",
+   "source": "ps1904",
+   "locator": "para 1.26",
+   "as_of": "2019-02-28"
+  },
+  {
+   "id": "f112",
+   "text": "A UK fund with no benchmark says so, and explains how investors can judge its performance.",
+   "value": "statement",
+   "unit": "duty",
+   "source": "coll",
+   "locator": "COLL 4.2.5R(3)(c-a)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f113",
+   "text": "ESMA's answers on EU retail funds say that a fund which changes its benchmark keeps the old one in the chart for the years before the change.",
+   "value": "old index kept",
+   "unit": "content",
+   "source": "esq",
+   "locator": "Section II, answer 4e",
+   "as_of": "2022-07-20"
+  },
+  {
+   "id": "f114",
+   "text": "EU retail funds must state in the key investor document whether they are actively or passively managed, ESMA wrote on 29 March 2019.",
+   "value": "active or passive",
+   "unit": "duty",
+   "source": "esp",
+   "locator": "whole",
+   "as_of": "2019-03-29"
+  },
+  {
+   "id": "f115",
+   "text": "ESMA's answers on EU retail funds: if an index exists in a form with income reinvested, that form should be used.",
+   "value": "reinvested form",
+   "unit": "content",
+   "source": "esq",
+   "locator": "Section II, answer 4f",
+   "as_of": "2022-07-20"
+  },
+  {
+   "id": "f116",
+   "text": "ESMA's answers on EU retail funds: an active fund managed in reference to a benchmark should also show how freely it departs from it.",
+   "value": "degree of freedom",
+   "unit": "content",
+   "source": "esq",
+   "locator": "Section II, answer 8c",
+   "as_of": "2022-07-20"
+  },
+  {
+   "id": "f117",
+   "text": "A US investor page of FINRA advises comparing over several years, not over a quarter or even one year.",
+   "value": "several years",
+   "unit": "content",
+   "source": "finra",
+   "locator": "last section",
+   "as_of": "2023-05-09"
+  },
+  {
+   "id": "f1001",
+   "text": "The first-tier record of Franklin Templeton's dividend yield fund joins the BSE 200 to 11 February 2019, the Nifty Dividend Opportunities 50 to 1 August 2023, then the Nifty 500.",
+   "value": "3",
+   "unit": "indices",
+   "source": "ftf",
+   "locator": "note on p. 42",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f1002",
+   "text": "A Bajaj Finserv page prints both forms of the Nifty 50 with data as of 17 July 2026: 3 years, 7.27% and 8.56% a year.",
+   "value": "7.27; 8.56",
+   "unit": "per cent a year",
+   "source": "baj",
+   "locator": "table of returns",
+   "as_of": "2026-07-17"
+  },
+  {
+   "id": "f1003",
+   "text": "A second way of counting, by the names of the schemes, gives 27 gone of 363: it takes two plans of one fund, listed as separate schemes, as one.",
+   "value": "27 of 363",
+   "unit": "schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's files",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1004",
+   "text": "The second way of counting finds 18 of 26 later-gone schemes below the middle of their category over 1 year to November 2021, and 13 of 19 over 5 years.",
+   "value": "18 of 26; 13 of 19",
+   "unit": "schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's files",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1005",
+   "text": "The mid cap fund's regular plan would stand 17th of 25 over 5 years to 30 November 2026 if it took the place of its direct plan in a list of direct plans.",
+   "value": "17 of 25; 13 of 25",
+   "unit": "place",
+   "source": "finlit",
+   "locator": "own count from AMFI's NAV files",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1006",
+   "text": "Among mid cap funds, direct plan, the 1-year window is 28 November 2025 to 30 November 2026, 367 days, because both month-ends of a plain year did not fall on working days.",
+   "value": "367",
+   "unit": "days",
+   "source": "finlit",
+   "locator": "dates of AMFI's NAV files",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1007",
+   "text": "Invented example: an index of 1,000 rises to 1,080 in a year and its members pay dividends worth 13 points; a fund's NAV rises from ₹100 to ₹108.80.",
+   "value": "1000; 1080; 13; 1093; 100; 108.80",
+   "unit": "points; ₹",
+   "source": "finlit",
+   "locator": "invented for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1008",
+   "text": "Invented example: five funds return 8%, 9%, 10%, 11% and 32% in a year.",
+   "value": "8; 9; 10; 11; 32",
+   "unit": "per cent",
+   "source": "finlit",
+   "locator": "invented for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1009",
+   "text": "Invented example: a fund stands third among nine, so six stand below it and eight others are in the list.",
+   "value": "3 of 9; 6; 8",
+   "unit": "place",
+   "source": "finlit",
+   "locator": "invented for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1010",
+   "text": "FinLit's fund comparison sets each fund beside an equal-weighted average of its category on the same plan, made from up to 60 funds, the largest by size, and says that closed and merged funds are missing from it.",
+   "value": "60",
+   "unit": "funds",
+   "source": "finlit",
+   "locator": "how FinLit's own page works",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1011",
+   "text": "SEBI's circular of 4 January 2018 says that most mutual fund schemes other than debt schemes were then set against the price form of an index.",
+   "value": null,
+   "unit": "state in January 2018",
+   "source": "c2018j",
+   "locator": "para 2",
+   "as_of": "2018-01-04"
+  },
+  {
+   "id": "f1012",
+   "text": "SEBI's Master Circular of 20 March 2026 asks fund houses and trustees to review the performance of schemes periodically against benchmark indices and the industry.",
+   "value": null,
+   "unit": "duty",
+   "source": "mc",
+   "locator": "para 7.21.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f1013",
+   "text": "SEBI's Master Circular of 20 March 2026: a hybrid scheme with 40% to 60% in shares has one tailored benchmark, half from a share index and half from a bond index.",
+   "value": "40; 60; 50; 50",
+   "unit": "per cent",
+   "source": "mc",
+   "locator": "para 7.22.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f1014",
+   "text": "AMFI's list, as read on 27 December 2026: conservative hybrid funds 15% shares and 85% debt, aggressive hybrid funds 65% shares and 35% debt.",
+   "value": "15:85; 65:35",
+   "unit": "shares : debt",
+   "source": "alist",
+   "locator": "hybrid tab, rows 1 and 3",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1015",
+   "text": "AMFI's list, as read on 27 December 2026: large and mid cap funds, NIFTY Large Midcap 250 or BSE 250 Large MidCap.",
+   "value": "2",
+   "unit": "indices",
+   "source": "alist",
+   "locator": "equity tab, row 3",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1016",
+   "text": "A SEBI circular of 12 June 2020 put the date for the first benchmark reports of alternative investment funds off from 1 July 2020 to 1 October 2020.",
+   "value": "2020-10-01",
+   "unit": "date",
+   "source": "aif20j",
+   "locator": "para 4",
+   "as_of": "2020-06-12"
+  },
+  {
+   "id": "f1017",
+   "text": "The circular of 25 March 2019 exempts schemes in existence for less than one year from the display of returns on AMFI's website, other than overnight, liquid, ultra short duration, low duration and money market funds.",
+   "value": 1,
+   "unit": "year",
+   "source": "c2019",
+   "locator": "para G",
+   "as_of": "2019-03-25"
+  },
+  {
+   "id": "f1018",
+   "text": "SEBI's circular of 27 October 2021 gives the principles for first-tier benchmarks and asks the industry body AMFI to publish the indices.",
+   "value": null,
+   "unit": "method",
+   "source": "c2021b",
+   "locator": "paras 2 and 3",
+   "as_of": "2021-10-27"
+  },
+  {
+   "id": "f1019",
+   "text": "The US regulator wrote in 2022 that a rule asking only for a narrower index “could lead to gaming behavior”.",
+   "value": null,
+   "unit": "quoted words",
+   "source": "us22",
+   "locator": "discussion of the broad index",
+   "as_of": "2022-11-25"
+  },
+  {
+   "id": "f1020",
+   "text": "A Tata Mutual Fund investor page of 19 October 2026 explains what a benchmark is and why the total return form is used.",
+   "value": null,
+   "unit": "page",
+   "source": "tatab",
+   "locator": "whole",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f1021",
+   "text": "Over about 1 year to 28 November 2025, 5 of 29 mid cap funds were ahead of the Nifty 50 index fund; the middle of the 29 was 5.09% (FinLit's working from AMFI's NAV files).",
+   "value": "5 of 29; 5.09",
+   "unit": "funds; per cent",
+   "source": "n25",
+   "locator": "rows of the Mid Cap Fund heading, direct plan, growth, set against the file of 29 November 2024",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f1022",
+   "text": "The plain average of 25 mid cap funds over 5 years to 30 November 2026 was 16.06% a year (FinLit's working from AMFI's NAV files).",
+   "value": "16.06",
+   "unit": "per cent a year",
+   "source": "n26",
+   "locator": "rows of the Mid Cap Fund heading, direct plan, growth",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1023",
+   "text": "AMFI's debt list of 31 March 2022 gave corporate bond funds an index by the risk class of the scheme, in classes B-I, B-II and B-III.",
+   "value": "3",
+   "unit": "risk classes",
+   "source": "a131",
+   "locator": "attached list",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f1024",
+   "text": "AMFI's first list of first-tier benchmarks, of 25 November 2021, had style indices for value, contra and dividend yield funds, such as the NIFTY500 Value 50 and the NIFTY Dividend Opportunities 50.",
+   "value": "2",
+   "unit": "indices",
+   "source": "a70",
+   "locator": "attached list",
+   "as_of": "2021-11-25"
+  },
+  {
+   "id": "f1025",
+   "text": "Average of the invented returns 8%, 9%, 10%, 11% and 32% with and without the last one: 14% and 9.5%. The median goes from 10% to 9.5%.",
+   "value": "14; 9.5; 10; 9.5",
+   "unit": "per cent",
+   "source": "finlit",
+   "locator": "worked from the invented example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1026",
+   "text": "The NAV of the mid cap fund used as the example, direct plan, growth option, was ₹483.9464 in AMFI's file for 2024-11-29.",
+   "value": "483.9464",
+   "unit": "₹",
+   "source": "n24",
+   "locator": "row of the fund",
+   "as_of": "2024-11-29"
+  },
+  {
+   "id": "f1027",
+   "text": "The NAV of the mid cap fund used as the example, direct plan, growth option, was ₹368.5398 in AMFI's file for 2023-11-30.",
+   "value": "368.5398",
+   "unit": "₹",
+   "source": "n23",
+   "locator": "row of the fund",
+   "as_of": "2023-11-30"
+  },
+  {
+   "id": "f1028",
+   "text": "The NAV of the mid cap fund used as the example, direct plan, growth option, was ₹277.5974 in AMFI's file for 2022-11-30.",
+   "value": "277.5974",
+   "unit": "₹",
+   "source": "n22",
+   "locator": "row of the fund",
+   "as_of": "2022-11-30"
+  },
+  {
+   "id": "f1029",
+   "text": "The NAV of the mid cap fund used as the example, direct plan, growth option, was ₹179.4446 in AMFI's file for 2020-11-27.",
+   "value": "179.4446",
+   "unit": "₹",
+   "source": "n20",
+   "locator": "row of the fund",
+   "as_of": "2020-11-27"
+  },
+  {
+   "id": "f1030",
+   "text": "AMFI's file for 30 November 2016 gives the starting NAVs for the 5-year returns to 30 November 2021 of the schemes that stayed and of those that later went.",
+   "value": null,
+   "unit": "start of a period",
+   "source": "n16",
+   "locator": "rows of the open-ended equity schemes",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1031",
+   "text": "SEBI (Intermediaries) Regulations, reg 16N, from 8 April 2027: a regulated entity may use in advertisements only ratings or rankings assigned by a Past Risk and Return Verification Agency. They are explained, are stated to be only one of the factors, and come from a study of all relevant market participants of the category.",
+   "value": "rankings by one kind of agency",
+   "unit": "permission",
+   "source": "ireg",
+   "locator": "reg 16N and footnote 10",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f1032",
+   "text": "SEBI (Intermediaries) Regulations, reg 16O, from 8 April 2027: an advertisement may not make unfair comparisons with other regulated entities or imply that past performance may recur, and refers to past performance only in the manner SEBI specifies.",
+   "value": "barred content",
+   "unit": "ban",
+   "source": "ireg",
+   "locator": "reg 16O(d), (h) and (i)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f1033",
+   "text": "EU: from 1 January 2023 the PRIIPs key information document replaces the older key investor document of UCITS funds for retail investors.",
+   "value": "2023-01-01",
+   "unit": "date",
+   "source": "euqa",
+   "locator": "Investment funds, pp. 64 and 65",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f1034",
+   "text": "EU answers on the PRIIPs key information document: an active fund managed in reference to a benchmark shows past performance against it and indicates its degree of freedom from it.",
+   "value": "past performance and degree of freedom",
+   "unit": "content",
+   "source": "euqa",
+   "locator": "pp. 10 and 11",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f1035",
+   "text": "Franklin Templeton's factsheet prints for the 3 years to 30 October 2026, on the value fund's page, 10.27% a year for the Nifty 500 and 19.96% for the Nifty500 Value 50.",
+   "value": "10.27; 19.96",
+   "unit": "% a year",
+   "source": "ftf",
+   "locator": "p. 39",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f1036",
+   "text": "In AMFI's file one mid cap fund has rows with no plan or option printed; its direct growth row was told by its single security number and the higher NAV.",
+   "value": "1",
+   "unit": "fund",
+   "source": "finlit",
+   "locator": "own reading of AMFI's NAV file of 30 November 2026",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1037",
+   "text": "AMFI's list, as read on 27 December 2026, has a second line for aggressive hybrid funds: 70% NIFTY Mid Small cap 400 TRI and 30% CRISIL Short Term Bond Fund Index.",
+   "value": "70:30",
+   "unit": "shares : debt",
+   "source": "alist",
+   "locator": "hybrid tab, row 4",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1038",
+   "text": "SEBI's Master Circular of 20 March 2026, Annexure 4 on risk management: it should be ensured that performance against scheme benchmarks and the performance of peer groups is reviewed.",
+   "value": "review of peer groups",
+   "unit": "duty",
+   "source": "mc",
+   "locator": "Annexure 4, para 2.1.5.1(v)(h), PDF p. 367",
+   "as_of": "2026-03-20"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "m5",
+   "fn": "cagr",
+   "args": {
+    "start": 262.1198,
+    "end": 545.3773,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.15772282077459154,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.77"
+  },
+  {
+   "id": "m3",
+   "fn": "cagr",
+   "args": {
+    "start": 368.5398,
+    "end": 545.3773,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.139425110268097,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.94"
+  },
+  {
+   "id": "m1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 513.6273,
+    "end": 545.3773
+   },
+   "key": null,
+   "result": 0.061815250085032414,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.18"
+  },
+  {
+   "id": "a5",
+   "fn": "cagr",
+   "args": {
+    "start": 19.949,
+    "end": 41.8644,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.1597102300897193,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.97"
+  },
+  {
+   "id": "a3",
+   "fn": "cagr",
+   "args": {
+    "start": 28.6604,
+    "end": 41.8644,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.1344991073767181,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.45"
+  },
+  {
+   "id": "a1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 40.5059,
+    "end": 41.8644
+   },
+   "key": null,
+   "result": 0.033538324046620493,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.35"
+  },
+  {
+   "id": "ga5",
+   "fn": "less",
+   "args": {
+    "amount": 15.77228208,
+    "minus": 15.97102301
+   },
+   "key": null,
+   "result": -0.1987409299999996,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.20"
+  },
+  {
+   "id": "f5",
+   "fn": "cagr",
+   "args": {
+    "start": 16.5579,
+    "end": 28.5448,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.11500918211198607,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.50"
+  },
+  {
+   "id": "f3",
+   "fn": "cagr",
+   "args": {
+    "start": 20.6166,
+    "end": 28.5448,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.1144493682703156,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.44"
+  },
+  {
+   "id": "f1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 27.7918,
+    "end": 28.5448
+   },
+   "key": null,
+   "result": 0.027094322785857772,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.71"
+  },
+  {
+   "id": "n5",
+   "fn": "cagr",
+   "args": {
+    "start": 139.1874,
+    "end": 223.9726,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.09975606491704991,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.98"
+  },
+  {
+   "id": "n3",
+   "fn": "cagr",
+   "args": {
+    "start": 167.7116,
+    "end": 223.9726,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.10113116350894225,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.11"
+  },
+  {
+   "id": "n1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 222.4846,
+    "end": 223.9726
+   },
+   "key": null,
+   "result": 0.006688103356367048,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.67"
+  },
+  {
+   "id": "gn5",
+   "fn": "less",
+   "args": {
+    "amount": 15.77228208,
+    "minus": 9.97560649
+   },
+   "key": null,
+   "result": 5.7966755899999995,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.80"
+  },
+  {
+   "id": "gf5",
+   "fn": "less",
+   "args": {
+    "amount": 15.77228208,
+    "minus": 11.50091821
+   },
+   "key": null,
+   "result": 4.27136387,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "4.27"
+  },
+  {
+   "id": "pa1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 37.6659,
+    "end": 40.5059
+   },
+   "key": null,
+   "result": 0.07539976477397325,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.54"
+  },
+  {
+   "id": "pn1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 202.8578,
+    "end": 222.4846
+   },
+   "key": null,
+   "result": 0.09675151756550648,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.68"
+  },
+  {
+   "id": "pd1",
+   "fn": "less",
+   "args": {
+    "amount": 9.67515176,
+    "minus": 7.53997648
+   },
+   "key": null,
+   "result": 2.1351752800000003,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.14"
+  },
+  {
+   "id": "md5",
+   "fn": "cagr",
+   "args": {
+    "start": 262.1198,
+    "end": 545.3773,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.15772282077459154,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.77"
+  },
+  {
+   "id": "hi5",
+   "fn": "cagr",
+   "args": {
+    "start": 17.9574,
+    "end": 40.895,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.17881649048312998,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "17.88"
+  },
+  {
+   "id": "lo5",
+   "fn": "cagr",
+   "args": {
+    "start": 18.48,
+    "end": 35.6086,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.14009065733156945,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.01"
+  },
+  {
+   "id": "md3",
+   "fn": "cagr",
+   "args": {
+    "start": 37.48,
+    "end": 57.93,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.156051377146597,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.61"
+  },
+  {
+   "id": "hi3",
+   "fn": "cagr",
+   "args": {
+    "start": 16.0053,
+    "end": 25.4652,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.16725681523499292,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.73"
+  },
+  {
+   "id": "lo3",
+   "fn": "cagr",
+   "args": {
+    "start": 368.5398,
+    "end": 545.3773,
+    "years": 3.0027397260273974
+   },
+   "key": null,
+   "result": 0.139425110268097,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.94"
+  },
+  {
+   "id": "md1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 125.9331,
+    "end": 134.7593
+   },
+   "key": null,
+   "result": 0.07008641890019374,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.01"
+  },
+  {
+   "id": "hi1",
+   "fn": "mean",
+   "args": {
+    "values": [
+     0.09363790824995277,
+     0.08942202835332602
+    ]
+   },
+   "key": null,
+   "result": 0.0915299683016394,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.15"
+  },
+  {
+   "id": "lo1",
+   "fn": "mean",
+   "args": {
+    "values": [
+     0.05077258543554275,
+     0.04141594567916851
+    ]
+   },
+   "key": null,
+   "result": 0.04609426555735563,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.61"
+  },
+  {
+   "id": "r5",
+   "fn": "cagr",
+   "args": {
+    "start": 240.9585,
+    "end": 471.8236,
+    "years": 5.002739726027397
+   },
+   "key": null,
+   "result": 0.1437616142820073,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.38"
+  },
+  {
+   "id": "rm",
+   "fn": "amount_for",
+   "args": {
+    "units": 381.5049454486078,
+    "per_unit": 545.3773
+   },
+   "key": null,
+   "result": 208064.13708540902,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,08,064"
+  },
+  {
+   "id": "ra",
+   "fn": "amount_for",
+   "args": {
+    "units": 5012.782595618828,
+    "per_unit": 41.8644
+   },
+   "key": null,
+   "result": 209857.1356960249,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,09,857"
+  },
+  {
+   "id": "rf",
+   "fn": "amount_for",
+   "args": {
+    "units": 6039.413210612457,
+    "per_unit": 28.5448
+   },
+   "key": null,
+   "result": 172393.84221429046,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,72,394"
+  },
+  {
+   "id": "rn",
+   "fn": "amount_for",
+   "args": {
+    "units": 718.4558372381408,
+    "per_unit": 223.9726
+   },
+   "key": null,
+   "result": 160914.42185140323,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,60,914"
+  },
+  {
+   "id": "p10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1104,
+    "years": 10
+   },
+   "key": null,
+   "result": 284966.97423934744,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,84,967"
+  },
+  {
+   "id": "t10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1239,
+    "years": 10
+   },
+   "key": null,
+   "result": 321570.87854246557,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,21,571"
+  },
+  {
+   "id": "d10",
+   "fn": "less",
+   "args": {
+    "amount": 321570.87854246557,
+    "minus": 284966.97423934744
+   },
+   "key": null,
+   "result": 36603.90430311812,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹36,604"
+  },
+  {
+   "id": "dv10",
+   "fn": "less",
+   "args": {
+    "amount": 12.39,
+    "minus": 11.04
+   },
+   "key": null,
+   "result": 1.3500000000000014,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.35"
+  },
+  {
+   "id": "dv5",
+   "fn": "less",
+   "args": {
+    "amount": 10.14,
+    "minus": 8.85
+   },
+   "key": null,
+   "result": 1.290000000000001,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.29"
+  },
+  {
+   "id": "dv3",
+   "fn": "less",
+   "args": {
+    "amount": 8.56,
+    "minus": 7.27
+   },
+   "key": null,
+   "result": 1.290000000000001,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.29"
+  },
+  {
+   "id": "sj",
+   "fn": "cagr",
+   "args": {
+    "start": 1265890.7966000002,
+    "end": 16588107.066,
+    "years": 22.3452
+   },
+   "key": null,
+   "result": 0.1220347090752203,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "12.20"
+  },
+  {
+   "id": "sp",
+   "fn": "cagr",
+   "args": {
+    "start": 1007.57,
+    "end": 10226.55,
+    "years": 22.3452
+   },
+   "key": null,
+   "result": 0.10927996329205936,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.93"
+  },
+  {
+   "id": "exp",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1000,
+    "end": 1080
+   },
+   "key": null,
+   "result": 0.08000000000000007,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.0"
+  },
+  {
+   "id": "ext",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1000,
+    "end": 1093
+   },
+   "key": null,
+   "result": 0.09299999999999997,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "9.3"
+  },
+  {
+   "id": "exf",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100,
+    "end": 108.8
+   },
+   "key": null,
+   "result": 0.08800000000000008,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "8.8"
+  },
+  {
+   "id": "exg",
+   "fn": "less",
+   "args": {
+    "amount": 8.8,
+    "minus": 8.0
+   },
+   "key": null,
+   "result": 0.8000000000000007,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "0.8"
+  },
+  {
+   "id": "exh",
+   "fn": "less",
+   "args": {
+    "amount": 8.8,
+    "minus": 9.3
+   },
+   "key": null,
+   "result": -0.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "−0.5"
+  },
+  {
+   "id": "mn",
+   "fn": "mean",
+   "args": {
+    "values": [
+     8,
+     9,
+     10,
+     11,
+     32
+    ]
+   },
+   "key": null,
+   "result": 14.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "14%"
+  },
+  {
+   "id": "mn4",
+   "fn": "mean",
+   "args": {
+    "values": [
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "key": null,
+   "result": 9.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "9.5%"
+  },
+  {
+   "id": "dmn",
+   "fn": "less",
+   "args": {
+    "amount": 14,
+    "minus": 9.5
+   },
+   "key": null,
+   "result": 4.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "4.5"
+  },
+  {
+   "id": "pr9",
+   "fn": "ratio",
+   "args": {
+    "part": 6,
+    "whole": 8
+   },
+   "key": null,
+   "result": 0.75,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "75"
+  },
+  {
+   "id": "pr5",
+   "fn": "ratio",
+   "args": {
+    "part": 12,
+    "whole": 24
+   },
+   "key": null,
+   "result": 0.5,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "50"
+  },
+  {
+   "id": "pr3",
+   "fn": "ratio",
+   "args": {
+    "part": 7,
+    "whole": 28
+   },
+   "key": null,
+   "result": 0.25,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "25"
+  },
+  {
+   "id": "pr1",
+   "fn": "ratio",
+   "args": {
+    "part": 14,
+    "whole": 30
+   },
+   "key": null,
+   "result": 0.4666666666666667,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "47"
+  },
+  {
+   "id": "gd",
+   "fn": "less",
+   "args": {
+    "amount": 14.02,
+    "minus": 10.99
+   },
+   "key": null,
+   "result": 3.0299999999999994,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.03"
+  },
+  {
+   "id": "gn1",
+   "fn": "less",
+   "args": {
+    "amount": 9.02,
+    "minus": 9.5
+   },
+   "key": null,
+   "result": -0.4800000000000004,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.48"
+  },
+  {
+   "id": "gn2",
+   "fn": "less",
+   "args": {
+    "amount": 9.02,
+    "minus": 11.27
+   },
+   "key": null,
+   "result": -2.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−2.25"
+  },
+  {
+   "id": "gs",
+   "fn": "ratio",
+   "args": {
+    "part": 28,
+    "whole": 364
+   },
+   "key": null,
+   "result": 0.07692307692307693,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.7"
+  },
+  {
+   "id": "pm1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 72.17,
+    "end": 75.84
+   },
+   "key": null,
+   "result": 0.0508521546348899,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.09"
+  },
+  {
+   "id": "ps1",
+   "fn": "less",
+   "args": {
+    "amount": 9.67515176,
+    "minus": 5.08521546
+   },
+   "key": null,
+   "result": 4.589936300000001,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "4.59"
+  },
+  {
+   "id": "ps2",
+   "fn": "less",
+   "args": {
+    "amount": 7.53997648,
+    "minus": 5.08521546
+   },
+   "key": null,
+   "result": 2.4547610200000003,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.45"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "In its half-yearly results an equity scheme shows the performance of its benchmark index below its own, and a later change of benchmark is recorded and reasonably justified.",
+   "instrument": "SEBI circular MFD/CIR/16/400/02; now Master Circular 2026, Format 4A, note 8, and para 7.22.6",
+   "effective": "2002-03-26",
+   "source": "c2002m",
+   "effective_basis": "issue",
+   "applies_to": "equity oriented schemes",
+   "start_read": "no start printed; dated by the circular"
+  },
+  {
+   "id": "r2",
+   "rule": "The same duty covers the half-yearly results of debt and balanced schemes, with benchmarks developed by research and rating agencies.",
+   "instrument": "SEBI circular MFD/CIR/01/071/02; now Master Circular 2026, Format 4A, note 8, and para 7.22.1",
+   "effective": "2002-04-15",
+   "source": "c2002a",
+   "effective_basis": "issue",
+   "applies_to": "debt oriented and balanced schemes",
+   "start_read": "no start printed; dated by the circular"
+  },
+  {
+   "id": "r3",
+   "rule": "Scheme performance is set against the total return form of the benchmark index, which counts dividends and interest. If that form did not exist for part of the period, a joined figure is used.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2018/04 of 4 January 2018; now Master Circular 2026 para 7.23",
+   "effective": "2018-02-01",
+   "source": "c2018j",
+   "effective_basis": "start",
+   "applies_to": "\"all schemes\" of mutual funds",
+   "start_read": "para 4: \"applicable to all schemes ... with effect from February 1, 2018\"",
+   "other_dates": "4 January 2018 is the date of the circular"
+  },
+  {
+   "id": "r4",
+   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. It started on 1 December 2021. The index by risk class for open-ended debt schemes was first set for 1 January 2022 and put off to 1 April 2022. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, paras 1 to 5, with the date for open-ended debt schemes moved by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, paras 4.1 and 4.2; now Master Circular 2026 para 7.22",
+   "effective": "2021-12-01",
+   "source": "c2021b",
+   "effective_basis": "start",
+   "applies_to": "\"certain categories of schemes\"; the circular's single-benchmark list also has solution-oriented schemes, which the 2026 text does not name",
+   "start_read": "circular of 27 October 2021, para 5: the framework under para 3(a) \"shall come into force with effect from December 1, 2021\"",
+   "other_dates": "1 April 2022 is the start for open-ended debt schemes by risk class: the circular of 10 December 2021, para 4.2, extends \"the date of implementation of the above\", which in para 4.1 is AMFI's list for those schemes. 1 January 2022 is the date first set for them; 27 October 2021 and 10 December 2021 are the dates of the circulars. SEBI's Bulletin of January 2022 sums the second circular up more widely, as moving the two-tiered structure to 1 April 2022; the circular itself moves only the date for open-ended debt schemes by risk class"
+  },
+  {
+   "id": "r5",
+   "rule": "First-tier indices of open-ended debt schemes follow the low credit risk column (class A) for each duration class; credit risk funds take a B-II index. Schemes had one month to change from the final guidelines of the industry body AMFI.",
+   "instrument": "SEBI letter SEBI/HO/IMD/POD-II/P/OW/2023/50162/1 of 14 December 2023, item 130 of its policy letters; Master Circular 2026 refers to it in footnote 209, para 7.22",
+   "effective": "2023-12-14",
+   "source": "l23d",
+   "effective_basis": "issue",
+   "applies_to": "open-ended debt schemes; index funds and ETFs follow their own index",
+   "start_read": "the letter prints no calendar start; dated by the letter"
+  },
+  {
+   "id": "r6",
+   "rule": "AMFI's website shows returns of schemes beside the total return benchmark for 1, 3, 5 and 10 years and since inception, for all plans, updated daily. A circular of 25 March 2019 exempts schemes under one year old, other than overnight, liquid, ultra short duration, low duration and money market funds.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/137 of 22 October 2018, paras D and F.2, with the exemption added by circular SEBI/HO/IMD/DF2/CIR/P/2019/42 of 25 March 2019; now Master Circular 2026 para 6.9.1",
+   "effective": "2018-11-21",
+   "source": "c2018o",
+   "effective_basis": "count",
+   "applies_to": "schemes of mutual funds, with the exemption for those under one year old",
+   "start_read": "para F.2: \"applicable within 30 days from date of issuance\"",
+   "other_dates": "21 November 2018 is FinLit's count of 30 days from 22 October 2018; 25 March 2019 is the date of the circular with the exemption"
+  },
+  {
+   "id": "r7",
+   "rule": "A performance advertisement gives compounded yearly returns for 1, 3 and 5 years and since inception, up to the last month-end, and says whether the plan is regular or direct. Schemes under one year old follow a rule of their own.",
+   "instrument": "SEBI circular CIR/IMD/DF/23/2017 of 15 March 2017, para A.4(a); now Master Circular 2026 para 14.2.1",
+   "effective": "2017-04-01",
+   "source": "c2017",
+   "effective_basis": "start",
+   "applies_to": "performance advertisements of mutual fund schemes; schemes under one year old and overnight, liquid and money market funds have their own rules",
+   "start_read": "para C.1: \"applicable for advertisements issued from April 01, 2017 onwards\"",
+   "other_dates": "15 March 2017 is the date of the circular"
+  },
+  {
+   "id": "r8",
+   "rule": "A performance advertisement also gives point-to-point returns on a standard investment of ₹10,000 beside the yearly rates. The circular first asked this of schemes more than three years old; a circular of 15 March 2017 dropped that limit.",
+   "instrument": "First set by SEBI circular Cir/IMD/DF/13/2011, Part C, para 2(i); reworded by circular CIR/IMD/DF/23/2017 of 15 March 2017; in force now as Master Circular 2026 para 14.2.1(b)",
+   "effective": "2011-08-22",
+   "source": "c2011",
+   "effective_basis": "issue",
+   "applies_to": "performance advertisements of mutual fund schemes; at first those \"in existence for more than three years\"",
+   "start_read": "no start printed for Part C, only \"henceforth\"; dated by the circular",
+   "other_dates": "15 March 2017 is the date of the circular that reworded the rule"
+  },
+  {
+   "id": "r9",
+   "rule": "A performance advertisement also shows the return of a set extra index beside the scheme's own benchmark: Sensex or Nifty for equity schemes.",
+   "instrument": "First set by SEBI circular Cir/IMD/DF/13/2011 of 22 August 2011, Part C, para 5, with the list by type of scheme reset by a circular of 4 March 2021; in force now as Master Circular 2026 para 14.2.4",
+   "effective": "2011-08-22",
+   "source": "c2011",
+   "effective_basis": "issue",
+   "applies_to": "performance advertisements of mutual fund schemes",
+   "start_read": "no start printed for part C; dated by the circular",
+   "other_dates": "4 March 2021 is the date of the circular that reset the list of extra indices"
+  },
+  {
+   "id": "r10",
+   "rule": "Advertisements of mutual funds may not carry testimonials, or a ranking based on any criteria. The guidelines of 5 June 2000 had allowed rankings by an independent body, with disclosures.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Sixth Schedule, clause (b); now Fifth Schedule, clause (b), of the 2026 Regulations",
+   "effective": "2012-02-21",
+   "source": "r1996",
+   "effective_basis": "start",
+   "applies_to": "advertisements of mutual funds and asset management companies; the guidelines of 2000 had allowed rankings by an independent body with disclosures",
+   "start_read": "footnote 368: \"w.e.f. 21-2-2012\"",
+   "other_dates": "5 June 2000 is the date of the older guidelines"
+  },
+  {
+   "id": "r11",
+   "rule": "A platform that only carries out transactions in direct plans has to give investors a tool to filter schemes by criteria such as past performance and size, and may not automatically show recommendations or rankings.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2023/86 of 13 June 2023, para 10.4.1; now Master Circular 2026 para 19.10.4",
+   "effective": "2023-09-01",
+   "source": "c2023e",
+   "effective_basis": "start",
+   "applies_to": "Execution Only Platforms of both categories; platforms of registered advisers and brokers for their own clients are outside",
+   "start_read": "para 8: \"with effect from September 01, 2023\"",
+   "other_dates": "13 June 2023 is the date of the circular"
+  },
+  {
+   "id": "r12",
+   "rule": "Changes that bring an existing scheme in line with the 2026 categories are not fundamental attribute changes, so the notice and exit window for such changes do not arise. Existing schemes had until 26 August 2026.",
+   "instrument": "SEBI circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.7 and 3; now Master Circular 2026 para 3.8.9",
+   "effective": "2026-02-26",
+   "source": "c2026f",
+   "effective_basis": "issue",
+   "applies_to": "existing schemes whose name, objective, strategy, benchmark and other parameters are modified to match the categories",
+   "start_read": "PDF p. 12, para 3: \"with effect from the date of this circular\"",
+   "other_dates": "26 August 2026 was the last day for existing schemes; 26 February 2026 is the date of the circular"
+  },
+  {
+   "id": "r13",
+   "rule": "A portfolio manager ties each investment approach to one benchmark, chosen from at most three that the industry body sets for the strategy. The 2020 Regulations it rests on are repealed on 1 April 2027.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2022/172 of 16 December 2022, para 2.3; now in the Master Circular for Portfolio Managers of 16 July 2025, para 4.6A.3",
+   "effective": "2023-04-01",
+   "source": "pm22",
+   "effective_basis": "start",
+   "applies_to": "portfolio managers; portfolios of investors under separate statutes, such as provident funds, are left out by para 3.3; mutual funds are not covered",
+   "start_read": "para 3.1: \"applicable with effect from April 01, 2023\"",
+   "other_dates": "16 December 2022 and 16 July 2025 are the dates of the circulars; 1 April 2027 is the day the 2020 Regulations are repealed"
+  },
+  {
+   "id": "r14",
+   "rule": "If a portfolio manager changes the benchmark of an investment approach, investors are offered an exit without exit load, and the record from before the change may not be used in performance reports. The 2020 Regulations it rests on are repealed on 1 April 2027.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2022/172 of 16 December 2022, para 2.5; now in the Master Circular for Portfolio Managers of 16 July 2025, para 4.6A.3 for the choice of the benchmark and para 4.6A.5 for a change of it",
+   "effective": "2023-04-01",
+   "source": "pm22",
+   "effective_basis": "start",
+   "applies_to": "portfolio managers, not mutual funds",
+   "start_read": "para 3.1: \"applicable with effect from April 01, 2023\"",
+   "other_dates": "16 December 2022 and 16 July 2025 are the dates of the circulars; 1 April 2027 is the day the 2020 Regulations are repealed"
+  },
+  {
+   "id": "r15",
+   "rule": "A portfolio manager's marketing material that shows an approach’s performance also shows it against the chosen benchmark and against other managers in the strategy. The 2020 Regulations it rests on are repealed on 1 April 2027.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2022/172 of 16 December 2022, para 2.13; now in the Master Circular for Portfolio Managers of 16 July 2025, para 5.6.4",
+   "effective": "2023-04-01",
+   "source": "pm22",
+   "effective_basis": "start",
+   "applies_to": "portfolio managers and any entity that reports or advertises their performance (para 3.2); the exclusions of para 3.3 apply; mutual funds are not covered",
+   "start_read": "para 3.1: \"applicable with effect from April 01, 2023\"",
+   "other_dates": "16 December 2022 and 16 July 2025 are the dates of the circulars; 1 April 2027 is the day the 2020 Regulations are repealed"
+  },
+  {
+   "id": "r16",
+   "rule": "Alternative investment funds report scheme data to benchmarking agencies, which work out industry benchmarks twice a year. The first reports were due by 1 July 2020, later put off to 1 October 2020.",
+   "instrument": "First set by SEBI circular SEBI/HO/IMD/DF6/CIR/P/2020/24 of 5 February 2020, paras 11 to 13, with the first reports put off by circular 2020/99 of 12 June 2020; in force now as Master Circular for Alternative Investment Funds of 3 June 2026, last updated on 5 November 2026, Chapter 22, paras 22.2 to 22.4",
+   "effective": "2020-02-05",
+   "source": "aif20",
+   "effective_basis": "issue",
+   "applies_to": "AIF schemes that have completed one year from first close; angel funds were left out at first and report from financial year 2025-26; mutual funds are not covered",
+   "start_read": "no start printed for part B of the circular; the 1 March 2020 of para 9 belongs to part A, on the placement memorandum; dated by the circular",
+   "other_dates": "1 July 2020 was the first date for the first reports and 1 October 2020 the later one, set by circular 2020/99 of 12 June 2020; 3 June 2026 and 5 November 2026 are the dates of the Master Circular and of its last update"
+  },
+  {
+   "id": "r17",
+   "rule": "Each strategy of a specialized investment fund has a single-tier benchmark; a second tier is optional.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/26 of 27 February 2025, Annexure A, para 9; now Master Circular 2026 para 21.9",
+   "effective": "2025-04-01",
+   "source": "c2025s",
+   "effective_basis": "start",
+   "applies_to": "investment strategies of specialized investment funds",
+   "start_read": "para 5: \"shall come into force with effect from April 01, 2025\"",
+   "other_dates": "27 February 2025 is the date of the circular"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A Common Advertisement Code will cover fund houses, on top of the advertisement chapter of the Master Circular. Fund houses will report advertisements to AMFI within 3 working days, except those with a celebrity, which need approval first.",
+   "stage": "circular issued; not yet in force",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adc"
+  },
+  {
+   "id": "a2",
+   "change": "The mutual fund advertisement code in the Fifth Schedule will be omitted, and regulation 28 will point to the Intermediaries Regulations. The ban on rankings goes with it.",
+   "stage": "notified; not yet in force",
+   "announced": "2026-10-10",
+   "expected": "2027-04-08",
+   "source": "am2"
+  },
+  {
+   "id": "a3",
+   "change": "The SEBI (Portfolio Managers) Regulations, 2026 will replace those of 2020. They keep the time-weighted rate for a discretionary manager’s last three years.",
+   "stage": "notified; not yet in force",
+   "announced": "2026-10-08",
+   "expected": "2027-04-01",
+   "source": "pm26"
+  },
+  {
+   "id": "a4",
+   "change": "Mutual fund advertisements may use ratings or rankings again, but only those assigned by a Past Risk and Return Verification Agency, explained and stated to be one factor among several.",
+   "stage": "notified; not yet in force",
+   "announced": "2026-10-10",
+   "expected": "2027-04-08",
+   "source": "ireg"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between price-return and total-return indices?",
+   "bank_ids": [
+    "MKT-27"
+   ]
+  },
+  {
+   "q": "What is the benchmark of a mutual fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "What are tier 1 and tier 2 benchmarks?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the additional benchmark the same as the fund's benchmark?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a fund beat its benchmark and still be low among its peers?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does second quartile mean for a mutual fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why is the median used in a peer comparison and not the average?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a fund that beat its benchmark a good fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a mutual fund change its benchmark?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which funds belong in a peer comparison?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/mutual-fund-score",
+   "/learn/indices/nifty-50",
+   "/learn/indices/nifty-500",
+   "/learn/economy/missing-the-markets-best-days"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The benchmark answers one question: how did the fund do against the market it invests in?"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The lead was that of mid-sized companies as a group over those five years."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The first tier is the one to start with, since it is set for the whole category."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Percentile rank = funds below ÷ (funds in the group − 1) × 100."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 February 2018 the total return form applies to all schemes."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A common advertisement code starts on 8 April 2027 for fund houses, portfolio managers and others."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The returns of a fund and of its benchmark are both shown before the investor's own tax."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "A US fund has to show a broad index that represents the overall share or bond market, at home or abroad."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Both funds took the Nifty 500 on 1 August 2023."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Only the second says something about Fund M apart from its category."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A place says who is ahead and not by how much."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A run of dates says more than the latest one."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The present one is as of 20 March 2026."
+  }
+ },
+ "glossary": {
+  "Benchmark": "The index that a fund's return is set against.",
+  "Second-tier benchmark": "An optional second index that follows the manager's style within the category.",
+  "Additional benchmark": "A standard index, such as the Sensex or the Nifty 50, that a performance advertisement shows beside the scheme's own benchmark.",
+  "Peer group": "Funds with the same job, here those of one category and one plan with a record over the same days.",
+  "Median": "The middle value after sorting; with an even number of values, halfway between the two in the middle.",
+  "Quartile": "One of four equal parts of a sorted group.",
+  "Quartile mark": "The value that cuts off a quarter of a sorted group, at the upper or the lower end.",
+  "Percentile rank": "The share of the other funds in the group that a fund is ahead of, as a number from 0 to 100.",
+  "Benchmark mismatch": "A yardstick that holds another kind of asset or company than the fund does."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 62,
+  "calcs_recomputed": 56,
+  "findings": 12,
+  "fixed": 12,
+  "notes": 9,
+  "notes_open": [
+   "No SEBI order that turns on the choice of a benchmark was found in web searches; SEBI's order lists were not read page by page, and the page says so.",
+   "AMFI's list of first-tier benchmarks prints no date; the page gives the day it was read.",
+   "The fund house's page with price and total return figures says it was published before the date of its data; the page says so.",
+   "No index level was read from an index provider: index funds stand in, and the page says so.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so."
+  ]
+ },
+ "refresh": {
+  "rule": "Move every return, place and count to one new month-end together: AMFI's NAV files of that day and of the same day 1, 3 and 5 years before, by mine.py, mine2.py and mine3.py. The factsheet cases and SEBI's example keep their dates. Read AMFI's list of first-tier benchmarks again.",
+  "every": "year",
+  "next_review": "2027-04-15",
+  "watch": [
+   "The next Master Circular for Mutual Funds: paras 6.9.1, 7.21 to 7.23 and 14.2",
+   "AMFI's list of first-tier benchmarks, which prints no date",
+   "The Common Advertisement Code from 8 April 2027, and any further conditions of SEBI on rankings and past performance",
+   "The Portfolio Managers Regulations, 2026 from 1 April 2027 and any new circular on benchmarks under them",
+   "Any SEBI text that sets how a peer group, a median or a quartile is formed"
+  ]
+ }
+}
