@@ -20,6 +20,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Optional, Set, Tuple
 
+from .faqlead import EQUAL_PHRASES, EQUAL_WORDS
+
 _STOP = set("""a an the is are was were be been do does did what which who whom whose when where why how much many and or of in on at to for from
 by with it its this that these those there their they them i me my we our you your can could would should will shall may might than then now
 today current currently latest last next new year years month months week quarter india indian s tell explain mean means meaning about any some
@@ -160,13 +162,8 @@ def lead_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, st
 # "The closest question FinLit answers is: ..." says itself that it is not the question asked: at best "partial" too, unless pinned.
 _NOT_CONTENT = _STOP - {"not"} | _GENERIC | set("change changed changes come comes came make makes made hold holds held use used uses done go goes "
                                                  "went take takes took put puts work works happen happens happened through according via per across within without".split())
-# words that are the same point said otherwise (each group is one word for this check)
-_EQUAL = [{"lock-in", "locked", "lock", "lockin"}, {"lowest", "smallest", "least"}, {"highest", "largest", "biggest"},
-          {"bad-loans", "npa", "npas", "non-performing", "gross-npa"}, {"fii", "fiis", "fpi", "fpis", "foreign-investors", "foreign-investor"},
-          {"dii", "diis", "domestic-institutions"}, {"stock", "share", "equity-share"}, {"firm", "company"}, {"earn", "earns", "earning", "make-money"},
-          {"cost", "costs", "fee", "fees", "charge", "charges"}, {"big", "large", "size"}]
-_PHRASES = (("bad loans", "bad-loans"), ("gross npa", "gross-npa"), ("foreign investors", "foreign-investors"), ("foreign investor", "foreign-investor"),
-            ("domestic institutions", "domestic-institutions"), ("make money", "make-money"), ("equity share", "equity-share"))
+# The equal words are ONE list, kept in faqlead.py beside the answer side's own reading (the coordinator, 27 Dec 2026): no copy here.
+_EQUAL, _PHRASES = EQUAL_WORDS, EQUAL_PHRASES
 CLOSEST = "The closest question FinLit answers is:"
 # A real paraphrase a person read and pinned: (the question asked, the FAQ's own question) -> (the bank id, why it is the same point). The
 # FAQ's question is part of the key, so a pin is void as soon as the FAQ's question changes. The first four: the paraphrases the general rule
