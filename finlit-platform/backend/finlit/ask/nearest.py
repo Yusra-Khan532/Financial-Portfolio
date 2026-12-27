@@ -51,7 +51,7 @@ def _names_of(t: Dict[str, Any]) -> List[Tuple[str, int]]:
     CPI, WPI) and in brackets that hold only acronyms ("Implied volatility (IV)": IV); of its aliases, only phrases. A one-word alias
     ("industry", "IRA", "depreciation") or a word in brackets ("(banking)", "(reported)") named other things in the bank's questions."""
     name = " ".join(str(t.get("term") or "").split())
-    bare = re.sub(r"\s*\([^)]*\)", "", name).strip()
+    bare = re.sub(r"\s{0,3}\([^)]{0,300}\)", "", name).strip()
     own = [(name, 2), (bare, 2)]
     for inner in re.findall(r"\(([^)]*)\)", name):
         whole = inner.strip()
@@ -305,7 +305,7 @@ def asked_list(question: str) -> List[str]:
         return []
     end = _LIST_END.search(q, w.end())
     part = q[w.end():end.start() if end else len(q)]
-    items = [x.strip(" '\"") for x in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+", part)]
+    items = [x.strip(" '\"") for x in re.split(r",\s{0,3}(?:and\s{1,3}|or\s{1,3})?|\s{1,3}(?:and|or)\s{1,3}", part)]
     items = [re.sub(r"^(?:an?|the)\s+", "", x, flags=re.I) for x in items if x]
     # names, never a phrase: no possessive ("Zomato's P/E" is a company's figure), no joining or time word ("difference between ...", "in this
     # sector", "with an investing example", "valuations in India now"); three or more with commas, or two that are both held entries (a shared

@@ -72,7 +72,7 @@ def _answers(question: str, lead: Dict[str, Any]) -> bool:
     if lead.get("kind") in ("faq", "formula", "fact") or (lead.get("kind") == "definition" and heading.endswith("?")):
         return heading.endswith("?") and _straight(question, heading, _plain(lead))   # a formula or fact under the asked question's heading too
     if lead.get("kind") == "definition":
-        term = re.sub(r"\s*\([^)]*\)", "", heading).strip().lower()
+        term = re.sub(r"\s{0,3}\([^)]{0,300}\)", "", heading).strip().lower()
         return bool(term) and term not in ("the terms used here",) and term in question.lower()
     return False
 
@@ -496,7 +496,7 @@ def _repeats(p: Dict[str, Any], said: str, question: str, lead: Dict[str, Any]) 
     never uses; any definition every one of whose own words stands above already (with words of its own left, it may be the only place the term is explained)."""
     heading = _heading(p.get("source") or "")
     other = (re.findall(r"\(([^)]{2,60})\)", heading) or [""])[0].strip()
-    term = re.sub(r"\s*\([^)]*\)", "", heading).strip()
+    term = re.sub(r"\s{0,3}\([^)]{0,300}\)", "", heading).strip()
     glossary = _shown_name(p.get("source")).startswith("FinLit Glossary")
     if term and glossary and (_explained(term, other, said) or not re.search(r"\b(?:" + "|".join(re.escape(x) for x in (term, other) if x) + r")\b", said, re.I)):
         return True
@@ -1317,7 +1317,7 @@ def _is_the_subject(question: str, written: str) -> bool:
     """A Glossary term matched inside a longer phrase is not the subject asked (the coordinator, 27 Dec 2026, 15:28, point 4): "the real
     effective exchange rate" asks REER, not the exchange rate; "call and put open interest" asks open interest, not options. The word just
     before the term must be a small word, a possessive or a name in capitals; the word just after must not carry the noun on."""
-    m = re.search(r"(\S+)?\s{0,2}" + re.escape(written) + r"(?:\s\([^)]{1,30}\))?\s{0,2}(\S+)?", question, re.I)
+    m = re.search(r"(\S{1,40})?\s{0,2}" + re.escape(written) + r"(?:\s\([^)]{1,30}\))?\s{0,2}(\S{1,40})?", question, re.I)
     if not m:
         return True
     before = (m.group(1) or "").strip(",;:()\"'").lower()
@@ -1369,7 +1369,7 @@ def reported(clause: str) -> str:
     m = re.match(r"^((?i:how\s(?:quickly|fast|often|much|many|far|long|soon)(?:\s[^?]{1,60}?)??|what|which|where|when|who|why))\s(do|does)\s(.+)$", c)
     if m:
         return f"{m.group(1)[:1].lower()}{m.group(1)[1:]} {m.group(3)}"        # "how quickly repo rate cuts reach ..."
-    m = re.match(r"^((?i:how|when|where|why))\s(is|are|was|were)\s([^,?]{1,40}?)\s(\w+ed)\b(.*)$", c)
+    m = re.match(r"^((?i:how|when|where|why))\s(is|are|was|were)\s([^,?]{1,40}?)\s(\w{1,30}ed)\b(.*)$", c)
     if m:
         return f"{m.group(1).lower()} {m.group(3)} {m.group(2)} {m.group(4)}{m.group(5)}"   # "how crypto is taxed in India"
     m = re.match(r"^((?i:how\s(?:far|much|high|low|big|large)|where|what))\s(is|are|was|were)\s(the\s[^,?]{1,60}?|[A-Z][^,?\s]{1,30}(?:'s)?\s[^,?]{1,40}?)"
@@ -1392,8 +1392,8 @@ def reported_line(question: str) -> str:
     first = re.split(r",\s{0,2}(?:and|but)\s", " ".join(str(question or "").split()), maxsplit=1)[0].rstrip("?")
     said = reported(first)
     unit = r"(?:\s?%|\s(?:percentage\spoints?|per\scent|points?|bp|basis\spoints?|crore|lakh|times|x))?"
-    said = re.sub(r"\s(?:by\s|of\s)?(?:more|less|fewer)\sthan\s[\d.,]+" + unit, "", said)
-    said = re.sub(r"\s(?:above|below|over|under)\s(?:₹\s?)?[\d.,]+" + unit, "", said)   # M5-Q9: a threshold is no figure FinLit holds
+    said = re.sub(r"\s(?:by\s|of\s)?(?:more|less|fewer)\sthan\s[\d.,]{1,20}" + unit, "", said)
+    said = re.sub(r"\s(?:above|below|over|under)\s(?:₹\s?)?[\d.,]{1,20}" + unit, "", said)   # M5-Q9: a threshold is no figure FinLit holds
     if not said or D.typed_figure(said):
         return ""                                                  # a figure in the line needs a source: none is named
     if not said:
@@ -1492,7 +1492,7 @@ def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[s
     for p in pieces:
         if p.get("kind") != "definition" or not _shown_name(p.get("source")).startswith("FinLit Glossary"):
             continue
-        term = re.sub(r"\s*\([^)]*\)", "", _heading(p.get("source") or "")).strip()
+        term = re.sub(r"\s{0,3}\([^)]{0,300}\)", "", _heading(p.get("source") or "")).strip()
         inner = re.findall(r"\(([^)]*)\)", _heading(p.get("source") or ""))
         names = [x for x in [term, *inner] if x]
         if not any(f" {' '.join(re.findall(r'[a-z0-9/&-]+', n.lower()))} " in low for n in names):
@@ -1579,7 +1579,7 @@ _CONTRAST = re.compile(r"\b(?:whereas|while|but|unlike|differ\w*|instead|only\s(
 
 
 def _bare_name(term: str) -> str:
-    return re.sub(r"\s{0,2}\([^)]*\)", "", term or "").strip().lower()
+    return re.sub(r"\s{0,2}\([^)]{0,300}\)", "", term or "").strip().lower()
 
 
 def _what_asked(question: str) -> str:

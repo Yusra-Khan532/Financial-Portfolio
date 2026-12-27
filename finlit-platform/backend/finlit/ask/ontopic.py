@@ -64,7 +64,7 @@ def _glossary_holds(subject: str) -> bool:
         return False
     name = lambda x: re.sub(r"^(?:the|a|an)\s", "", " ".join(str(x or "").lower().split()))      # noqa: E731
     term, said = name(t.get("term")), name(subject)
-    bare = re.sub(r"\s{0,2}\([^)]*\)", "", term).strip()
+    bare = re.sub(r"\s{0,2}\([^)]{0,300}\)", "", term).strip()
     acro = re.findall(r"\(([^)]*)\)", term)
     return said in (term, bare) or said in [a.strip() for x in acro for a in x.split("/")]
 
@@ -148,7 +148,7 @@ _NOT_LEAD = re.compile(r"^(?:#|\||>|q\s*[:.]\s|\(finlit learn)|\bsources?\s*:|:\
                        # a fragment of a longer text: an enumeration or a continuation ("Third, rates rose:", "SEBI also cut..."), or a list's intro
                        r"^(?:first|second|third|fourth|fifth|finally|also|and|but|so|then|moreover|besides)\b|^\S+ also\b|^\d+ (?:short )?answers\b|"
                        r"^(?:plain |short )?definitions? of\b", re.I)
-_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
+_SENTENCE = re.compile(r"(?<=[.!?])\s{1,8}(?=[A-Z0-9₹(\"'])|\s{0,8};\s{1,8}")
 _FULL_STOP = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])")       # sentence ends only: a lead's ";" clauses stay together
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
          "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",

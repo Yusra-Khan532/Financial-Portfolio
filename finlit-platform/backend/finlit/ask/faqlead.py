@@ -109,7 +109,7 @@ def strict_match(asked: str, held: str, answer: str = "") -> bool:
     four of the FAQ question's own content words stand in the question, two in five of the question's in the FAQ's; every figure the question
     names is the FAQ's; the same direction; and of the question's words the FAQ's question lacks (an aside in brackets left out), at most one
     is missing from its answer too ("What fees do AIFs charge?" is not "How large are AIFs?" though the words meet)."""
-    asked = re.sub(r"\([^)]*\)", " ", asked or "")
+    asked = re.sub(r"\([^)]{0,300}\)", " ", asked or "")
     x, y = _stems(asked) - _GENERAL - _WHEN, _stems(held) - _GENERAL - _WHEN
     if not x or not y:
         return False
@@ -192,7 +192,7 @@ def _content(text: str) -> set:
     """A question's content words for the swap test: no stop word, every short word in _SHORT or in capitals kept, plurals and the equal
     words of EQUAL_WORDS (and EQUAL_PHRASES) read as one, words that ask nothing left out, the when-words (this month, last week) left out, an aside in brackets left out."""
     out = set()
-    text = _ASKING_PHRASES.sub(" ", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or ""))))
+    text = _ASKING_PHRASES.sub(" ", re.sub(r"\([^)]{0,300}\)", " ", html.unescape(str(text or ""))))
     if _LOCK_WORDS.search(text):
         text = re.sub(r"\bhow long\b", " ", text, flags=re.I)        # "how long is money locked in" = "the lock-in"
     for a, b in EQUAL_PHRASES:
@@ -419,7 +419,7 @@ def _glossary() -> Tuple[Dict[str, int], List[str]]:
                 for w in _stems(" ".join(str(t.get(k) or "") for k in ("term", "meaning", "why", "how"))):
                     df[w] = df.get(w, 0) + 1
                 for n in [t.get("term", ""), *(t.get("aliases") or [])]:
-                    k = " ".join(re.findall(r"[a-z0-9/&-]+", re.sub(r"\([^)]*\)", " ", str(n)).lower()))
+                    k = " ".join(re.findall(r"[a-z0-9/&-]+", re.sub(r"\([^)]{0,300}\)", " ", str(n)).lower()))
                     if " " in k:
                         names.append(k)
         except Exception:                                           # noqa: BLE001  a Glossary that cannot be read leaves the rule on words
