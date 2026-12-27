@@ -497,3 +497,23 @@ def test_the_send_path_leaves_it_to_the_plain_answer_when_the_documents_cant_be_
     build = _send(monkeypatch, None, [])
     doc = build("What are the main risks to Dixon's business?")
     assert doc is None or not doc["blocks"][0]["text"].startswith("FinLit hasn't read")
+
+
+def test_a_condition_before_could_or_may_is_never_a_risks_name():
+    assert AF.risk_name("Any delay in approvals may hold up new projects.")[0] == "Any delay in approvals"
+    for said in ("If the rupee weakens, margins may come under pressure.", "When interest rates rise, demand for loans could slow.",
+                 "Should the monsoon fail, rural sales may decline.", "Where a customer delays payment, cash flow may suffer.",
+                 "Our ability to pass on costs is limited and margins could fall.", "Unless approvals are renewed, the plant may have to close."):
+        assert AF.risk_name(said) == ("", ""), said                         # quoted whole
+        assert AF.risk_name(said, "Currency and input costs")[0] == "Currency and input costs", said      # or the article's own point
+
+
+def test_the_end_of_the_period_a_notice_is_about_is_never_the_meetings_day():
+    for said in ("results for the quarter ended 31 December on January 22, 2027", "results for the quarter ended December 31 on 22 January 2027",
+                 "quarter ended 31.12.26 on 22/01/2027", "Q3 ended December 31, 2026 on January 22, 2027",
+                 "results for the quarter ended Dec 31, 2026 on Jan 22, 2027", "results for the quarter and nine months ended Dec 31, 2026 on Jan 22, 2027",
+                 "results for the quarter ended December, 31 2026 on January 22, 2027", "results for the quarter ended December 2026 on 22 January 2027",
+                 "results for the half year ended 31st December, 2026 on 22-Jan-2027", "H1 ended 31-12-2026, meeting on 22.01.2027",
+                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027"):
+        got = AF.meeting_notice("Board Meeting Intimation", "Board Meeting Intimation for Financial Results", said, date(2026, 12, 24))
+        assert got and got["on"] == date(2027, 1, 22), said

@@ -321,7 +321,6 @@ RECORD = re.compile(r"\brecord dates?\b|\bbook closure\b", re.I)
 _MEETING = re.compile(r"\bboard meeting\b|\bmeeting of the board\b", re.I)
 _FOR_RESULTS = re.compile(r"\b(?:financial |audited |unaudited )?results?\b", re.I)
 _NOT_NOTICE = re.compile(r"\boutcome\b|\bheld on\b(?!.*\bto be held\b)|\bconcluded\b|\bpostal ballot\b", re.I)
-_PERIOD_END = re.compile(r"\b(?:quarter|half[- ]?year|year|period|(?:three|six|nine|twelve) months|months)\s+(?:ended|ending)\s+(?:on\s+)?[^;]{0,30}?(?:19|20)\d{2}\b", re.I)
 _CHANGED = re.compile(r"\bre-?scheduled\b|\bpostponed\b|\bpreponed\b|\bcancel\w*\b|\brevised date\b|\bchange in (?:the )?date\b", re.I)
 
 
@@ -333,7 +332,7 @@ def meeting_notice(category: str, title: str, lead: str, filed: Any) -> Optional
     is_notice = (category or "").lower().startswith("board meeting") or bool(_MEETING.search(text))
     if not is_notice or not _FOR_RESULTS.search(text) or _NOT_NOTICE.search(title or "") or (category or "").lower().startswith("outcome"):
         return None
-    on = after(_PERIOD_END.sub(" ", text), filed)      # "results for the quarter ended December 31, 2026" names the quarter, not the meeting
+    on = after(text, filed)                                # after() leaves out the end of the period a notice is about (its one home)
     return {"on": on, "changed": bool(_CHANGED.search(text))} if on else None
 
 
@@ -533,6 +532,10 @@ _MODAL = re.compile(r"\b(?:could|may|might|would|can|will|is likely to|are likel
 NAME_WORDS = 8
 
 
+# the words before "could"/"may" are a condition, not a risk: "If the rupee weakens, margins may ..."; "Any delay in approvals may ..." stays a name
+_CONDITION = re.compile(r"^(?:if|when|whenever|where|should|unless|in case|in the event|whether|once|as long as)\b|,|\b(?:is|are|was|were|has|have|had|does|do|did)\b", re.I)
+
+
 def risk_name(quote: str, point: str = "") -> Tuple[str, str]:
     """(the risk's name, what the sentence says it could affect), both in the filing's own words: the words before its first "could", "may"
     ... when they are two to eight words and hold no figure, else the article's own point when that is that short; ("", "") when neither is
@@ -541,7 +544,7 @@ def risk_name(quote: str, point: str = "") -> Tuple[str, str]:
     m = _MODAL.search(q)
     if m:
         name, rest = q[:m.start()].strip(" ,;:-"), q[m.start():].strip(" .")
-        if 2 <= len(name.split()) <= NAME_WORDS and not re.search(r"\d", name):
+        if 2 <= len(name.split()) <= NAME_WORDS and not re.search(r"\d", name) and not _CONDITION.search(name):
             return name, (rest if not re.search(r"\d", rest) and len(rest.split()) <= 25 else "")
     pt = " ".join(str(point or "").split()).strip(" .")
     if 2 <= len(pt.split()) <= NAME_WORDS and not re.search(r"\d", pt):

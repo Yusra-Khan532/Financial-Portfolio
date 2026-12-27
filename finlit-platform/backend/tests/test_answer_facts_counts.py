@@ -25,6 +25,8 @@ def test_the_copy_answers_as_the_answer_module_does():
     for c in CASES:
         assert S.meeting_notice(*c) == AF.meeting_notice(*c), c
     assert S.meeting_notice(*CASES[0])["on"] == date(2027, 1, 16) and S.meeting_notice(*CASES[1])["changed"] is True
+    from finlit.myinvest.week import PERIOD_END
+    assert S._PERIOD_END.pattern == PERIOD_END.pattern and S._PERIOD_END.flags == PERIOD_END.flags      # one pattern, copied only for the server's older code
 
 
 def test_counts():
