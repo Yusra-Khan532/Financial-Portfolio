@@ -50,12 +50,23 @@ def _asked_pair(question: str, piece: Dict[str, Any]) -> Optional[Dict[str, Any]
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
     """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
     heading = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
+    if lead.get("kind") in ("fact", "series") and not heading.endswith("?"):
+        return _says_the_subject(question, _plain(lead))   # B7 (the coordinator's point 8, 27 Dec 2026): a section's lead that speaks of all of it
     if lead.get("kind") in ("faq", "formula", "fact") or (lead.get("kind") == "definition" and heading.endswith("?")):
         return heading.endswith("?") and _straight(question, heading, _plain(lead))   # a formula or fact under the asked question's heading too
     if lead.get("kind") == "definition":
         term = re.sub(r"\s*\([^)]*\)", "", heading).strip().lower()
         return bool(term) and term not in ("the terms used here",) and term in question.lower()
     return False
+
+
+def _says_the_subject(question: str, text: str) -> bool:
+    """Whether a fact line with no question of its own answers the question: every word of the question's subject (asksubject) stands in it
+    (FIS-12's capital-gains tax and MAC-04's IMF outlook are answered by the section's own lead line; ACC's fuel cost is not cement's
+    concentration)."""
+    from .asksubject import speaks_of, subject
+    subj = subject(question)
+    return bool(subj) and speaks_of(text, type(subj)(subj.words, False, subj.also))
 
 
 def _path(link: str) -> str:
