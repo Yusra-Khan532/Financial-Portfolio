@@ -312,6 +312,8 @@ def fetch_days(f, start, end):
         with open(cal_file) as c:
             known = {line.split(",", 1)[0] for line in c if line[:2] in ("19", "20")}
     no_session -= known
+    # FinLit patch (26 Dec 2026): the exchange holidays FinLit lists (finedge_capture.exchange_holidays, passed by finlit/sector_job.py), ISO dates
+    closed = {x.strip() for x in os.environ.get("FINLIT_NSE_HOLIDAYS", "").split(",") if x.strip()}
     days = [start + dt.timedelta(n) for n in range((end - start).days + 1)]
     # FinLit patch: a server that was given only the joined year files (bhav_<year>.csv.gz, not the bhav/<year>/ day files) must not fetch ten years again.
     # A day inside a joined file is done; a day before the last month that is missing from them was a weekend or holiday.
@@ -355,12 +357,17 @@ def fetch_days(f, start, end):
                 log(f"{d} saved ({kind}, {len(rows)} rows)", False)
                 break
         if not saved:
-            if (all(s.endswith(":404") for s in status) and (dt.date.today() - d).days > 3
-                    and d.isoformat() not in known):
+            all_404 = all(s.endswith(":404") for s in status)
+            if all_404 and (dt.date.today() - d).days > 3 and d.isoformat() not in known:
                 no_session.add(d.isoformat())
                 miss += 1
                 if miss % 20 == 0:
                     nos_file.write_text("\n".join(sorted(no_session)) + "\n")
+            elif all_404 and d.isoformat() not in known and (d.weekday() >= 5 or d.isoformat() in closed):
+                # FinLit patch (#881/#899, 26 Dec 2026): a recent weekend day or listed exchange holiday with no file is no session, not a failed
+                # day; it is not written off yet (asked again next run, written off by the rule above once 3 days old), so a special session still lands
+                miss += 1
+                log(f"{d} no file yet ({'weekend' if d.weekday() >= 5 else 'exchange holiday'}); asked again at the next run", False)
             else:
                 fail += 1
                 log(f"{d} not saved: {' '.join(status)}", d.weekday() < 5)

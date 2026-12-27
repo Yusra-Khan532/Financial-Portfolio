@@ -74,12 +74,13 @@ def test_m6_05_the_highest_casa_first_over_four_quarters_each_with_its_filing():
     lines = c["text"].splitlines()
     assert lines[0] == ("CASA ratio of private sector banks, highest first by CASA ratio, Q2 FY27 (Q2 FY27 back to Q3 FY26): each company's own "
                         "figures, copied from its filings (FinLit KPI registry):")
-    order = [l.split(",")[0][2:] for l in lines[1:6]]
+    # M9 task 2 (24 Dec 2026): a table, one row per company, a column per quarter, what changed, and each quarter's filing
+    rows = [l for l in lines if l.startswith("| ") and not l.startswith("| Company")]
+    order = [r.split(" | ")[0][2:] for r in rows]
     assert order == ["IDFC First Bank Ltd", "Kotak Mahindra Bank Ltd", "ICICI Bank Ltd", "Axis Bank Ltd", "HDFC Bank Ltd"]   # 47.6 > 38.2 > 36.1 > 36.0 > 34.0
-    assert lines[1] == ("- IDFC First Bank Ltd, CASA ratio: Q2 FY27 47.6% [Results filing, filed 18 Oct 2026, p.6]; Q1 FY27 46.9% [Results filing, "
-                        "filed 18 Jul 2026, p.6]; Q4 FY26 47.7% [Results filing, filed 18 Apr 2026, p.6]; Q3 FY26 46.8% [Results filing, filed 18 Jan "
-                        "2026, p.6]")
-    assert lines[1].count("[Results filing, filed") == 4 and "RBL Bank" not in c["text"]           # no filed figure: not ranked, never 0
+    assert rows[0] == ("| IDFC First Bank Ltd | 47.6% | 46.9% | 47.7% | 46.8% | +0.8 pts | Results filing, filed 18 Oct 2026, p.6 (Q2 FY27); "
+                       "18 Jul 2026, p.6 (Q1 FY27); 18 Apr 2026, p.6 (Q4 FY26); 18 Jan 2026, p.6 (Q3 FY26) |")
+    assert rows[0].count(", p.6 (Q") == 4 and "RBL Bank" not in c["text"]           # no filed figure: not ranked, never 0
     assert lines[-1].startswith("- What CASA ratio measures: ") and lines[-1].endswith("[FinLit KPI registry]")
     assert c["kind"] == "kpi_table" and c["shared"] is False and c["subject"] == {"kind": "sector", "id": "private-sector-banks"}
 
@@ -97,17 +98,17 @@ def test_m6_06_gnpa_and_nnpa_of_the_five_largest_over_five_quarters_a_blank_give
     lines = c["text"].splitlines()
     assert lines[0] == ("Gross NPA and Net NPA of public sector banks, the 5 largest by market value (FinLit's nightly listing quotes) (Q2 FY27 back "
                         "to Q2 FY26): each company's own figures, copied from its filings (FinLit KPI registry):")
-    rows = [l for l in lines if l.startswith("- ") and not l.startswith("- What ")]
-    assert [r.split(",")[0][2:] for r in rows[::2]] == ["State Bank of India", "Bank of Baroda", "Punjab National Bank", "Canara Bank",
-                                                         "Union Bank of India"]                    # by market value; Indian Bank, UCO left out
-    union_nnpa = next(r for r in rows if r.startswith("- Union Bank of India, Net NPA"))
-    assert union_nnpa.endswith("Q2 FY26: no filing kept yet [FinLit KPI registry]") and union_nnpa.count("[Results filing, filed") == 4
+    gross = lines[lines.index("Gross NPA:") + 3:lines.index("Net NPA:")]
+    assert [r.split(" | ")[0][2:] for r in gross] == ["State Bank of India", "Bank of Baroda", "Punjab National Bank", "Canara Bank",
+                                                      "Union Bank of India"]                    # by market value; Indian Bank, UCO left out
+    union_nnpa = next(r for r in lines[lines.index("Net NPA:"):] if r.startswith("| Union Bank of India"))
+    assert union_nnpa.split(" | ")[5] == "no filing kept yet" and union_nnpa.count(", p.6 (Q") == 4
 
 
 def test_named_companies_keep_their_order_and_fewer_than_two_filed_gives_no_card():
     vals = [_v(s, "casa", ENDS[0], CASA[s][0]) for s in ("HDFCBANK", "ICICIBANK")]
     c = KT.table_card(_block(PRIVATE, vals), ["casa"], 1, ("named", None), "these companies", named=["ICICIBANK", "HDFCBANK"])
-    assert [l.split(",")[0][2:] for l in c["text"].splitlines()[1:3]] == ["ICICI Bank Ltd", "HDFC Bank Ltd"]
+    assert [l.split(" | ")[0][2:] for l in c["text"].splitlines()[3:5]] == ["ICICI Bank Ltd", "HDFC Bank Ltd"]
     one = [_v("HDFCBANK", "casa", ENDS[0], 34.0)]
     assert KT.table_card(_block(PRIVATE, one), ["casa"], 1, ("named", None), "these companies", named=["HDFCBANK", "ICICIBANK"]) is None
 
@@ -151,10 +152,10 @@ async def test_the_three_largest_psu_banks_gnpa_and_nnpa_from_the_database(seede
         lines = card["text"].splitlines()
         assert lines[0].startswith("Gross NPA and Net NPA of public sector banks, the 3 largest by market value (FinLit's nightly listing quotes) "
                                    "(Q2 FY27 back to Q1 FY27):")
-        rows = [l for l in lines if l.startswith("- ZZ")]
-        assert [r.split(",")[0][2:] for r in rows[::2]] == ["ZZ Alpha Bank Ltd", "ZZ Beta Bank Ltd", "ZZ Gamma Bank Ltd"]
-        assert rows[0] == "- ZZ Alpha Bank Ltd, Gross NPA: Q2 FY27 3% [Results filing, filed 5 Nov 2026, p.4]; Q1 FY27 2.8% [Results filing, filed 5 Aug 2026, p.4]"
+        gross = lines[lines.index("Gross NPA:") + 3:lines.index("Net NPA:")]
+        assert [r.split(" | ")[0][2:] for r in gross] == ["ZZ Alpha Bank Ltd", "ZZ Beta Bank Ltd", "ZZ Gamma Bank Ltd"]
+        assert gross[0] == ("| ZZ Alpha Bank Ltd | 3% | 2.8% | +0.2 pts | Results filing, filed 5 Nov 2026, p.4 (Q2 FY27); 5 Aug 2026, p.4 (Q1 FY27) |")
         named = await KT.kpi_table_card(c, "Gross NPA of ZZ Beta Bank and ZZ Alpha Bank", names, symbols, today=TODAY)
-        assert [l.split(",")[0][2:] for l in named["text"].splitlines()[1:3]] == ["ZZ Beta Bank Ltd", "ZZ Alpha Bank Ltd"]   # in the order named
+        assert [l.split(" | ")[0][2:] for l in named["text"].splitlines()[3:5]] == ["ZZ Beta Bank Ltd", "ZZ Alpha Bank Ltd"]   # in the order named
         assert await KT.kpi_table_card(c, "Gross NPA and cost to income of ZZ Beta Bank and ZZ Alpha Bank", names, symbols, today=TODAY) is None
         assert await KT.kpi_table_card(c, "NIM of ZZ Beta Bank and ZZ Alpha Bank", names, symbols, today=TODAY) is None          # not comparable

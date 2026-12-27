@@ -84,8 +84,8 @@ describe("the reading's rules", () => {
     expect(fundTag({ categoryLabel: null, plan: null })).toBe("");
   });
   it("sits under the Prism part on the landing page and describes, never advises", () => {
-    // task #407: the landing page is the go-live pack's markup; its Mutual Fund Score part (id mf-score) comes after FinLit Prism (id prism)
-    const markup = readFileSync(join(__dirname, "..", "landing", "GoLiveMarkup.tsx"), "utf8");
+    // task #407 (since task #926 the redesign's own markup): its Mutual Fund Score part (id mf-score) comes after FinLit Prism (id prism)
+    const markup = readFileSync(join(__dirname, "..", "landing", "r926", "page.html"), "utf8");
     expect(markup.indexOf('id="mf-score"')).toBeGreaterThan(markup.indexOf('id="prism"'));
     const home = readFileSync(join(__dirname, "..", "pages", "Home.tsx"), "utf8");
     expect(home).not.toMatch(/<PlansBand/);   // task #295: no plans band on the landing page for now

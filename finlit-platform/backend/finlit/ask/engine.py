@@ -12,8 +12,10 @@ Every engine answers under the same rules: the same instructions and note, FinLi
   so each engine answers what it does best.
 - fallback: when the chosen engine fails before any word reached the member (an outage, a refused key, a timeout), the next engine in the
   fallback order answers, if its key is set ("Answering another way").
-- budgets: a daily cap in US dollars per engine (India time). An engine at its cap is skipped until midnight, as if its key were not set; when
-  every engine is at its cap, the first in the fallback order still answers, so members are never left without an answer.
+- budgets: a daily cap in US dollars per engine (India time). An engine at its cap is skipped until midnight, as if its key were not set. When
+  every engine with a key is at its cap (`capped`), members' answers come from FinLit's own data without a model (the ladder's data rung, and
+  the composer where it is on) until midnight: the cap is hard (docs/finlit-ai/ANSWER-PIPELINE.md section 4, 25 Dec 2026), and members are
+  still never left without an answer. choose() itself still names an engine then, for an administrator's own check.
 
 An engine whose key is not set is never chosen. Asking several engines every question and merging the answers was left out on purpose: several
 times the cost, the slowest engine's wait, and no streaming (docs/ASK-AI.md, "Three engines"); the Answer check compares them on the same
@@ -218,6 +220,14 @@ def wanted(cfg: Dict[str, Any], user_id: str, qtypes: Optional[List[str]] = None
 def over_budget(cfg: Dict[str, Any], engine: str, spent: Optional[Dict[str, float]]) -> bool:
     cap = clean_budgets(cfg.get("budgets")).get(engine)
     return bool(cap and spent and float(spent.get(engine, 0.0)) >= cap)
+
+
+def capped(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]]) -> bool:
+    """True when every engine with a key has a daily budget and has reached it: no written answer may start until midnight (India time), and
+    FinLit's own data answers instead (ask/api.py, reason "budget"). An engine with a key and no budget can still answer, so it is never capped;
+    no key at all is the no-key rung, not this one."""
+    have = [e for e, on in keys(st).items() if on]
+    return bool(have) and all(over_budget(cfg, e, spent) for e in have)
 
 
 def usable(st, cfg: Dict[str, Any], spent: Optional[Dict[str, float]] = None) -> List[str]:
@@ -568,10 +578,12 @@ def _f(v: Any) -> float:
 
 
 def project_month(month_to_date: float, today: date) -> float:
-    """The month's likely total at today's pace (month to date / days so far * days in the month). Pure: tested."""
+    """The month's likely total at today's pace (month to date / days so far * days in the month), to 4 places and never below the month to
+    date (OWN-AI, 24 Dec 2026: rounded to 2 places, a small month such as 0.004 by day 25 projected 0.00, below what was already spent, and the
+    admin cost table's own check failed). Pure: tested."""
     nxt = (today.replace(day=28) + timedelta(days=4)).replace(day=1)
     days_in = (nxt - today.replace(day=1)).days
-    return round(month_to_date / max(1, today.day) * days_in, 2)
+    return max(month_to_date, round(month_to_date / max(1, today.day) * days_in, 4))
 
 
 async def costs(pool, days: int) -> Dict[str, Any]:

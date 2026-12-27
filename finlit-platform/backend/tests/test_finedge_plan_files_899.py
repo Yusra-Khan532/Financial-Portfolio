@@ -339,3 +339,33 @@ async def test_the_commands_refuse_an_unclear_request(argv, capsys):
     with pytest.raises(SystemExit) as e:
         await worker.main(argv)
     assert e.value.code == 2 and "usage" in capsys.readouterr().err
+
+
+async def test_a_held_price_year_that_waits_for_its_refresh_still_counts_as_held(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        rows = await _gap_plan(conn)
+        await conn.execute("UPDATE finedge_plan SET state = 'pending', recheck = true WHERE req_key = $1", rows["held"]["req_key"])
+        assert await aa._price_gaps(conn) == sorted([rows["gap"]["req_key"], rows["cgap"]["req_key"]])
+
+
+@pytest.mark.parametrize("argv, limit", [(["finedge-ask-again", "all", "--dry-run"], 300), (["finedge-ask-again", "transcripts", "--apply"], 300),
+                                         (["export-finedge-capture", "--all-tiers"], 300), (["export-finedge-capture", "--all-tiers", "--final", "--dry-run"], 300),
+                                         (["finedge-key-check"], 10)])
+async def test_the_commands_run_by_hand_get_their_own_statement_limit(monkeypatch, argv, limit):
+    from finlit import store as S, worker
+    from test_integration import make_settings
+    monkeypatch.delenv("FINLIT_DB_COMMAND_TIMEOUT", raising=False)
+    monkeypatch.delenv("FINLIT_JOB_NAME", raising=False)
+    seen = []
+
+    class Stop(Exception):
+        pass
+
+    async def connect(cls, settings=None, migrate=False, by_hand_timeout=None, **kw):
+        seen.append(S.command_timeout(by_hand_timeout))
+        raise Stop
+    monkeypatch.setattr(S.Store, "connect", classmethod(connect))
+    with pytest.raises(Stop):
+        await worker.main(argv, settings=make_settings())
+    assert seen == [limit]

@@ -454,3 +454,46 @@ def test_a_hyphenated_word_meets_its_parts():
 def test_not_before_and_after_are_subject_words():
     """They change what is asked (the coordinator, 27 Dec 2026): they are never dropped as question words."""
     assert {"not", "before", "after"} <= search.subject_words("Can I not redeem before or after the lock-in?")
+
+
+def test_the_list_rides_in_the_answers_done_event_and_never_touches_the_answer():
+    """/api/ask carries the list in its own "done" event (ask/deeper_stream.py): only for a typed question, never under a refusal, a guard or a
+    clarifying reply, never a page the answer already links, and any fault leaves the event exactly as it was (the coordinator, 27 Dec 2026)."""
+    import asyncio
+    import json
+    from fastapi.responses import StreamingResponse
+    from finlit.ask import deeper_stream
+    from finlit.ask.api import sse
+
+    def finder(q):
+        return search.go_deeper(q, pages=PAGES + EXTRA)
+
+    q = "What is an index fund?"
+    done = sse("done", {"disclaimer": "d", "sources": [], "pages": []})
+    out = json.loads(deeper_stream.add_to_done(done, q, finder).split(b"\ndata: ", 1)[1])
+    assert [x["doc_id"] for x in out["go_deeper"]][:1] == ["K057"] and out["disclaimer"] == "d"
+    linked = sse("done", {"pages": [{"to": out["go_deeper"][0]["link"].split("#")[0], "label": "x"}]})
+    again = json.loads(deeper_stream.add_to_done(linked, q, finder).split(b"\ndata: ", 1)[1])
+    assert "K057" not in [x["doc_id"] for x in again.get("go_deeper") or []]
+    for data in ({"refusal": True, "pages": []}, {"engine": "guard"}, {"engine": "clarify"}, {"engine": "refusal"}):
+        ev = sse("done", data)
+        assert deeper_stream.add_to_done(ev, q, finder) == ev
+    text = sse("text", {"text": "What is an index fund?"})
+    assert deeper_stream.add_to_done(text, q, finder) == text
+
+    def broken(q):
+        raise RuntimeError("no pages")
+    assert deeper_stream.add_to_done(done, q, broken) == done
+
+    async def gen():
+        yield sse("meta", {})
+        yield sse("text", {"text": "An answer."})
+        yield done
+
+    async def body(resp):
+        return [c async for c in resp.body_iterator]
+
+    plain = asyncio.run(body(deeper_stream.wrap(StreamingResponse(gen(), media_type="text/event-stream"), q, "summary")))
+    assert plain[-1] == done
+    asked = asyncio.run(body(deeper_stream.wrap(StreamingResponse(gen(), media_type="text/event-stream"), q, "question")))
+    assert asked[:2] == plain[:2]

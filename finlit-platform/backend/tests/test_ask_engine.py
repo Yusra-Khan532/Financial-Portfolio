@@ -101,7 +101,7 @@ async def oa_collect(client, gw, question="What is TCS's ROE?", **kw):
 def test_chatgpt_gets_finlits_own_tools_and_openais_web_search_indian_results_first():
     defs = OE.definitions()
     names = [d["name"] for d in defs if d["type"] == "function"]
-    assert names == [d["name"] for d in T.definitions() if "input_schema" in d]
+    assert names == [d["name"] for d in T.definitions(account=False) if "input_schema" in d]   # W1b: never the account tools
     assert all(set(d) == {"type", "name", "description", "parameters", "strict"} for d in defs if d["type"] == "function")
     assert defs[-1] == {"type": "web_search", "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}}
 

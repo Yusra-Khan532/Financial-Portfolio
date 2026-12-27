@@ -8,12 +8,15 @@ import { useKeptText } from "../components/KeptText";
 import { RetryButton } from "../components/LoadState";
 import { DealsSinceListing } from "../components/ipo/DealsSinceListing";
 import { BookBars, DemandBars, Financials, GmpLine, Reservation } from "../components/ipo/ReportCharts";
-import { MINUS, nf } from "../lib/format";
-import { STATUS_LABEL, useIpoRecord, type IpoRecord } from "../lib/ipoHistory";
+import { MINUS, dateFormat, nf } from "../lib/format";
+import { STATUS_LABEL, useIpoRecord, yearOf, type IpoRecord } from "../lib/ipoHistory";
 import { useDocTitle } from "../lib/title";
 import { crore, dateIn, pct, rupees, times, tone, windowOf } from "./IpoHistory";
 import "../styles/ipo-report.css";
 import { afterDot, capFirst } from "../lib/dots";
+
+/** The day (India) of the last GMP reading we hold: a grey market figure is never shown without its own date (task #931). */
+const gmpDay = (r: { gmpHistory?: { t: string }[] }) => { const t = r.gmpHistory?.[r.gmpHistory.length - 1]?.t; return t ? dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date(t)) : null; };
 
 const above = (v: number) => (v > 0 ? "above" : "below");
 const abs1 = (v: number) => nf(Math.abs(v), 1) + "%";
@@ -48,7 +51,7 @@ export function inWords(r: IpoRecord): string[] {
     const gap = r.listingPct - r.gmpPct;
     out.push(`The last grey market premium before listing was ${rupees(r.gmp)} (${nf(r.gmpPct, 1)}% of the issue price); the listing price came in ${Math.abs(gap) < 0.05 ? "exactly there" : `${nf(Math.abs(gap), 1)} points ${gap > 0 ? "higher" : "lower"}`}.`);
   } else if (r.gmp != null && r.gmpPct != null && r.status !== "listed") {
-    out.push(`The latest grey market premium InvestorGain recorded is ${rupees(r.gmp)} (${nf(r.gmpPct, 1)}% of the upper price). GMP is informal and unofficial.`);
+    out.push(`The latest grey market premium InvestorGain recorded is ${rupees(r.gmp)} (${nf(r.gmpPct, 1)}% of the upper price)${gmpDay(r) ? `, on ${gmpDay(r)}` : ""}. GMP is informal and unofficial.`);
   }
   if (r.sinceIpoPct != null && r.lastClose != null) out.push(`At the latest close (${rupees(r.lastClose)} on ${dateIn(r.lastDay)}) the share was ${abs1(r.sinceIpoPct)} ${above(r.sinceIpoPct)} the issue price${r.adjustedBy ? ", allowing for the splits and bonuses since" : ""}.`);
   if (i?.promoterPre != null && i.promoterPost != null) out.push(now ? `The promoters hold ${nf(i.promoterPre, 2)}% of the company before the issue and will hold ${nf(i.promoterPost, 2)}% after it.` : `The promoters held ${nf(i.promoterPre, 2)}% of the company before the issue and ${nf(i.promoterPost, 2)}% after it.`);
@@ -77,6 +80,8 @@ const STEPS: [keyof NonNullable<IpoRecord["detail"]>["timetable"], string][] = [
  *  else the list of every IPO, which is where this link always went. */
 export function backTo(state: unknown): { to: string; label: string } {
   const f = (state as { from?: unknown } | null)?.from;
+  const year = typeof f === "string" ? /^\/ipo\/year\/(\d{4})$/.exec(f)?.[1] : undefined;
+  if (year) return { to: `/ipo/year/${year}`, label: `IPO list ${year}` };       // task #921: opened from a year's list
   const to = typeof f === "string" && /^\/ipo(\?|$)/.test(f) ? f : "/ipo?view=all";
   return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPO: Every IPO since 2020" : "IPO: Open and upcoming" };
 }
@@ -94,12 +99,13 @@ export function IpoReportPage() {
   if (!r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   const d = r.detail, i = d?.issue, today = new Date().toISOString().slice(0, 10);
   const docs = d ? ([["Draft red herring prospectus (DRHP)", d.documents.drhp], ["Red herring prospectus (RHP)", d.documents.rhp], ["Prospectus", d.documents.prospectus], ["Anchor investor list", d.documents.anchorList]] as const).filter(([, u]) => !!u) : [];
+  const year = yearOf(r);        // task #921 (PR D): the list of its year, as in the server's breadcrumb
   const steps = d ? STEPS.filter(([k]) => d.timetable[k]).map(([k, l]) => ({ k, l, at: d.timetable[k] as string })) : [];
   const words = inWords(r);
   const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="wrap ir">
-      <PageHeader plan="free" title={`${r.name} IPO`} back={<Link to={back.to}>← {back.label}</Link>}
+      <PageHeader plan="free" title={`${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
         description={<><span className={"ir-st " + r.status}>{STATUS_LABEL[r.status]}</span> {meta}</>}
         actions={r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : undefined} />
 
@@ -108,7 +114,7 @@ export function IpoReportPage() {
           s={i?.lotSize ? `Lot of ${nf(i.lotSize, 0)} shares` : undefined} />
         <Tile k="Issue size" v={crore(r.issueSizeCr)} s={i && (i.freshCr || i.ofsCr) ? [i.freshCr ? `Fresh ${crore(i.freshCr)}` : "", i.ofsCr ? `Offer for sale ${crore(i.ofsCr)}` : ""].filter(Boolean).map(afterDot).join(" · ") : undefined} />
         <Tile k="Subscribed" v={times(r.subscription ?? r.nseBook?.total)} s={r.subscription != null || r.nseBook ? (r.status === "open" ? "Overall, so far" : "Overall") : undefined} />
-        <Tile k={r.status === "listed" ? "GMP before listing" : "Latest GMP"} v={r.gmp != null ? rupees(r.gmp) : MINUS} s={r.gmpPct != null ? `${nf(r.gmpPct, 1)}% of the ${r.status === "listed" ? "issue" : "upper"} price · Unofficial` : undefined} />
+        <Tile k={r.status === "listed" ? "GMP before listing" : "Latest GMP"} v={r.gmp != null ? rupees(r.gmp) : MINUS} s={r.gmpPct != null ? `${nf(r.gmpPct, 1)}% of the ${r.status === "listed" ? "issue" : "upper"} price · ${r.status !== "listed" && gmpDay(r) ? `${gmpDay(r)} · ` : ""}Unofficial` : undefined} />
         {r.status === "listed" && <Tile k="Listed at" v={rupees(r.listingPrice)} s={<span className={tone(r.listingPct)}>{pct(r.listingPct)} vs issue · {capFirst(dateIn(r.listingDate))}</span>} />}
         {r.status === "listed" && r.listingClose != null && <Tile k="First-day close" v={rupees(r.listingClose)} s={r.listingClosePct != null ? <><span className={tone(r.listingClosePct)}>{pct(r.listingClosePct)} vs issue</span>{r.day1?.low != null && r.day1.high != null ? ` · Range ${rupees(r.day1.low)}–${rupees(r.day1.high)}` : ""}</> : undefined} />}
         {r.status === "listed" && r.sinceIpoPct != null && <Tile k="Since IPO" v={pct(r.sinceIpoPct)} c={tone(r.sinceIpoPct)} s={r.lastClose != null ? `${rupees(r.lastClose)} on ${dateIn(r.lastDay)}` : undefined} />}

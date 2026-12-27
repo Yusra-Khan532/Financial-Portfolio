@@ -61,6 +61,8 @@ async def save(redis: Any, quotes: Dict[str, dict]) -> int:
             old = jsonx.loads(raw) if raw else None
         except jsonx.JSONDecodeError:
             old = None
+        if old and q.get("changePct") is None and newer(q, old):   # after the close: the day's change against the same previous close (keep_change)
+            keep_change(q, old, q)
         if newer(q, old) and q != old:
             out[sym] = jsonx.dumps(q)
     if out:

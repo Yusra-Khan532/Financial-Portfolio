@@ -125,6 +125,9 @@ async def _test_rows(s):
         # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
         await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
                            "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
+        # The same for migration 345 (25 Dec 2026: every feature but "ask" set to local before the switch goes on): the tests were written with
+        # each feature at migration 286's default, so its rows are removed here. The migration itself is tested in test_writer_w1 on its own rows.
+        await conn.execute("DELETE FROM ai_feature_modes WHERE updated_by = 'migration 345'")
 
 
 # The ingested template (CI speed, 23 Dec 2026): 1,264 tests use `ingested`, and each loaded the FinEdge universe (5,000+ companies) and RELIANCE

@@ -55,6 +55,8 @@ REASONS = {
     "after_words": "the engine failed after its first words",
     "no_key": "no engine has an API key",
     "local_mode": "outside AI is switched off for this feature (local mode)",
+    "budget": "every engine with a key reached its daily budget (Console > FinLit AI > Engine)",
+    "own_data": "the question is about the member's own lists or account, answered on FinLit's own server (account data stays home)",
     "withdrawn": "the answer read like advice and was withdrawn",
     "withheld": "a Global Desk answer failed the desk's wording check",
     "allowance_used": "the month's questions were used up",
@@ -273,6 +275,18 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The "Read on FinLit" links without a Learn page the answer shows no line from (the owner's member run M9 Q6, 25 Dec 2026: "Why have
+    Indian IT stocks moved ...?" was answered from the IT - Software doc and linked to Footwear, the open search's top piece, never shown). A
+    Learn link stays when its page (address without view or anchor) is cited in a shown line. Other pages are kept as they are. Pure: tested."""
+    shown = " ".join(str(x) for x in lines or [])
+    def base(to: str) -> str:
+        return re.split(r"[?#]", to or "", maxsplit=1)[0].rstrip("/")
+    def cited(to: str) -> bool:             # the whole address: what follows it ends it (a page whose address only begins the same is not cited)
+        return bool(re.search(re.escape(f"finlitventures.com{base(to)}") + r"""(?:$|[\s"')\]?#,;]|/(?:$|[\s"')\]?#,;]))""", shown))
+    return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
@@ -293,7 +307,25 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
                 and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
+        rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+# OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
+# the Emergency Services sector (112 and 108 ambulances): the open search ranked it first on "emergency" and the word gate kept it ("funded"
+# carries "fund"). The hand-read answers held the same pattern for TRD-21 (risk per trade: a minerals-trading report), BNK-16 (deposit
+# insurance: the Banks report), PFT-10 (term cover: Life Insurance) and PRT-10 (a portfolio's XIRR: Insurance). A question about the member's
+# own money (my, I, should I) that names no company, industry, sector or listed share is not answered by an industry report's pieces.
+_MY = re.compile(r"\b(?:my|mine|i|i'm|i've|me|myself)\b", re.I)
+_INDUSTRY_WORDS = re.compile(r"\b(?:compan(?:y|ies|y's)|industr\w*|sectors?|listed|stocks?|shares?|firms?|makers?|insurers|lenders|banks|"
+                             r"producers|manufacturers|players|peers)\b", re.I)
+
+
+def my_money(question: str) -> bool:
+    """A question about the member's own money (my, I, should I ...) that names no company, industry, sector or listed share. Pure: tested."""
+    q = question or ""
+    return bool(_MY.search(q)) and not _INDUSTRY_WORDS.search(q)
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
@@ -337,6 +369,31 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
             if is_asked(question, heading):
                 return f"**{heading}** {bare}"
     return bare
+
+
+_LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
+
+
+def drop_asked(question: str, text: str) -> str:
+    """The reply without the bold FAQ question a Learn line is led by when it is the member's own question (learn.search.is_asked): the member
+    just asked it, so it only repeats. It stays when the reply would not read as on the question without it (ontopic.on_topic on the visible
+    text, against the member's own question: B7 and the coordinator, 24 Dec 2026, never a hidden heading), and a FAQ question that is not the
+    member's always stays (the line needs it). Pure: tested."""
+    from ..learn.search import is_asked
+    from .ontopic import ON_TOPIC, on_topic
+    dropped = _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), text or "")
+    if dropped == text:
+        return text
+    return dropped if on_topic(question, dropped) >= ON_TOPIC else text
+
+
+def _drop_in_parts(question: str, parts: Any) -> Any:
+    """The shaped parts with the same questions dropped as the reply (once the reply was found on topic without them)."""
+    from ..learn.search import is_asked
+    cut = lambda x: _LED.sub(lambda m: "" if is_asked(question, m.group(1)) else m.group(0), x) if isinstance(x, str) else x   # noqa: E731
+    if not isinstance(parts, dict):
+        return parts
+    return {k: ([cut(y) for y in v] if isinstance(v, list) else cut(v)) for k, v in parts.items()}
 
 
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
@@ -556,7 +613,7 @@ HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answe
 
 
 def have_text(question: str, named: Sequence[str], written: bool = True,
-              nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
+              nearest: Sequence[Dict[str, str]] = (), opener: Optional[str] = None, gap: Optional[str] = None) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
     pages the question's words point to, Learn). Never empty. Pure: tested."""
@@ -574,6 +631,17 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
+    if opener:          # behind ASK_EXPLAIN (OWN-AI, 24 Dec 2026): the nearest held fact first, then the gap in one short line (ask/nearest)
+        from .explain import HEADINGS
+        from .nearest import opener_leads
+        # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
+        # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
+        said = kept or gap or f"{HAVE_INTRO}{asked_about(question)}; nothing is guessed."
+        lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
+        lines += ["The nearest figures FinLit has are on these pages:"]
+        lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+        lines.append(HAVE_AGAIN if written else HAVE_NARROW)
+        return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
              f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
@@ -643,6 +711,12 @@ SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re
     (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
     (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
     (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+    # OWN-AI (the owner's member run M9, 25 Dec 2026, Q6 "Why have Indian IT stocks moved the way they have over the last three months?"):
+    # how an industry's shares moved is told by its doc's "At a glance" lead (Sector Pulse, Sector Rotation) and what drove it, never by one
+    # company's row
+    (("glance", "drivers"), r"\b(?:stocks?|shares?|sector|industry)\b[^?.]{0,40}\b(?:moved?|moving|fallen|fall|fell|risen|rise|rose|rall(?:y|ied)|"
+                            r"slumped|lagged|(?:under|out)perform\w*|performed|performance)\b|\bhow (?:have|has) [^?.]{0,40}\b(?:stocks?|shares?) "
+                            r"(?:done|fared)\b"),
 ))
 # a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
 _SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
@@ -3466,6 +3540,13 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
+def _only_company_card(used: Sequence[Tuple[str, Dict[str, Any]]]) -> Optional[str]:
+    """The symbol when the reply would be one company's card and nothing else (the bare price card), else None. Pure: tested."""
+    if len(used) != 1 or used[0][0] != "get_company_card":
+        return None
+    return str((used[0][1] or {}).get("symbol") or "") or None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -3496,6 +3577,19 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        sym1 = _only_company_card(used)
+        if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
+            from .companyexplain import default_card
+            try:
+                got = await asyncio.wait_for(default_card(gw, question, sym1), timeout=max(0.5, until - time.monotonic()))
+            except Exception:
+                log.warning("ask ladder: the company explainer could not be made; the company card follows", exc_info=True)
+                got = None
+            if isinstance(got, dict) and str(got.get("text") or "").strip():
+                calls = list(got.get("calls") or used)
+                return {"rung": "data", "text": str(got["text"]).strip(), "calls": calls, "tools": [n for n, _ in calls],
+                        "pages": list(got.get("pages") or []), "level": got.get("level") or "standard",
+                        **({"parts": got["parts"]} if got.get("parts") else {}), **({"followups": list(got["followups"])} if got.get("followups") else {})}
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)
@@ -3510,28 +3604,62 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            text = "\n".join(head + lines).strip()
+            from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
+            shaped = explain.compose(question, lines)
+            plain = "\n".join(head + lines).strip()
+            # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
+            text = "\n".join(([gap, ""] if gap else []) + shaped["lines"]).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
             learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
-            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            score = topic_score(question, plain, " ".join(who)) if learn_only else None      # judged on the held lines, never on their layout
             if score is None or score >= _on_topic_min():
-                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
-                        **({"onTopic": round(score, 3)} if score is not None else {})}
+                if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
+                    from . import nearest
+                    extra = await nearest.read_blocks(gw, lines, question, until)
+                    reshaped = explain.compose(question, lines + extra) if extra else None
+                    if reshaped:
+                        shaped = reshaped
+                        text = "\n".join(head + shaped["lines"]).strip()
+                if explain.on():          # judged as written; shown without a FAQ question that only repeats the member's (OWN-AI, 24 Dec 2026)
+                    shown = drop_asked(question, text)
+                    if shown != text:
+                        text = shown
+                        if shaped:
+                            shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
+                        **({"onTopic": round(score, 3)} if score is not None else {}),
+                        **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass
     except _OnlyNotHeld as e:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        op = _have_opener(question)
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=op)
         said = " ".join(x[2:].strip() for x in e.args[0])
+        from .nearest import opener_leads
+        if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest
+            first, rest = text.split("\n", 1)
+            return {"rung": "have", "text": first + "\n" + said + "\n" + rest, "calls": [], "tools": [], "pages": links}
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
-        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
-        if hidden.get("gap") and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
-            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        op = _have_opener(question)
+        gap1 = hidden["gap"].split(";")[0].rstrip(".") + "." if hidden.get("gap") else None
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"], opener=op, gap=gap1)
+        if not op and gap1 and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
+            text = gap1 + "\n" + text
         return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
-    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
+
+
+def _have_opener(question: str) -> Optional[str]:
+    """Behind ASK_EXPLAIN only: the nearest held fact a have-reply opens with (ask/nearest.have_opener); None with the switch off."""
+    from . import explain
+    if not explain.on():
+        return None
+    from . import nearest
+    return nearest.have_opener(question)

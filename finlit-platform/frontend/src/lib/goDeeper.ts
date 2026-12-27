@@ -1,7 +1,6 @@
-import { apiGet } from "./api";
 import { dateIN } from "./format";
 
-/** One line of the "Go deeper" list as the server gives it (/api/learn/deeper, learn/search.go_deeper). */
+/** One line of the "Go deeper" list as the server gives it (the "done" event of /api/ask, and /api/learn/pieces; learn/search.go_deeper). */
 export type DeeperLine = { doc_id: string; title: string; question: string | null; as_of: string | null; link: string };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -20,14 +19,4 @@ export function deeperLinks(raw: unknown): { to: string; label: string }[] {
     out.push({ to: l.link, label: (l.title.length + q.length <= LABEL_MAX ? l.title + q : l.title) + d });
   }
   return out;
-}
-
-/** The "Go deeper" list for a question, [] when the server has none or cannot be reached (it never holds up an answer). */
-export async function deeperFor(q: string): Promise<{ to: string; label: string }[]> {
-  if (!q || q.trim().length < 2) return [];
-  try {
-    return deeperLinks(await apiGet(`/api/learn/deeper?q=${encodeURIComponent(q.slice(0, 300))}`));
-  } catch {
-    return [];
-  }
 }

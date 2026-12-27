@@ -1,12 +1,14 @@
 """Telling the founder without SSH: an in-app notification for every admin (the bell, linking to /console), at most once per 6 hours per problem.
-No email (the owner, 19 Nov 2026): the site's mail allowance is small (about 100 a day on the free plan) and is kept for members' password-reset links,
-so job and data-health alerts never send email; they stay in the bell and on the Admin Console's Data health tab."""
+Mail (task #928, the owner, 24 Dec 2026: "We have to also make it alert on admin and everywhere because data is not updated"): one digest a day
+per admin, from DIGEST_FROM_IST_HOUR, only while a problem is open, listing every open problem (Notifier.daily_digest). Each problem still goes to
+the bell as it happens. The earlier rule (19 Nov 2026: no job mail at all, to keep the small mail allowance for password-reset links) is kept in
+spirit: a day costs at most one mail per admin."""
 from __future__ import annotations
 
 import asyncio
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
 from .signals import BEAT_KEY
@@ -16,6 +18,9 @@ HEARTBEAT_STALE_S = 300
 
 
 REMIND_S = 24 * 3600     # an unchanged problem is mentioned again once, after this long
+IST = timezone(timedelta(hours=5, minutes=30))
+DIGEST_FROM_IST_HOUR = 8   # task #928: the daily digest goes from 08:00 IST (before the market opens), once a day, only while a problem is open
+DIGEST_MAX_ITEMS = 25
 WORSE_JUMP = 1.5        # a number in the text (companies, failures, hours) that grew by this factor, and by at least 10, is a material worsening
 
 
@@ -102,6 +107,35 @@ class Notifier:
         await self._send(subject, prefix + body)
         return True
 
+    async def daily_digest(self, now: Optional[datetime] = None) -> bool:
+        """Task #928: once a day (from DIGEST_FROM_IST_HOUR IST), while any problem is open, one mail to each active admin listing every open problem,
+        oldest first. False when nothing was sent (no mailer, too early, nothing open, or already sent today). Never raises."""
+        if self.mailer is None or self.redis is None:
+            return False
+        now = now or datetime.now(timezone.utc)
+        ist = now.astimezone(IST)
+        if ist.hour < DIGEST_FROM_IST_HOUR:
+            return False
+        try:
+            async with self.pool.acquire() as conn:
+                rows = await conn.fetch("SELECT subject, body, opened_at FROM admin_alerts WHERE resolved_at IS NULL ORDER BY opened_at")
+            if not rows:
+                return False
+            if not await self.redis.set(f"alerts:digest:{ist.date().isoformat()}", "1", nx=True, ex=40 * 3600):
+                return False                                   # already sent today
+            admins = await self.admins()
+        except Exception:
+            log.exception("the daily data-health digest could not be prepared")
+            return False
+        subject, body = digest_text(rows, ist)
+        for a in admins:
+            try:
+                await self.mailer.send(a["email"], subject, body)
+            except Exception:
+                log.exception("the daily data-health digest could not be sent to one admin")
+        log.warning("daily data-health digest sent: %d open problem(s), %d admin(s)", len(rows), len(admins))
+        return True
+
     async def resolve(self, key: str) -> bool:
         """The problem is over: close it and send a short 'resolved' notice (once). False when it was not open."""
         async with self.pool.acquire() as conn:
@@ -113,6 +147,23 @@ class Notifier:
 
     async def clear(self, key: str) -> None:
         await self.resolve(key)
+
+
+def digest_text(rows: List[Dict[str, Any]], ist: datetime) -> tuple:
+    """The daily digest's subject and plain-text body from the open admin_alerts rows (subject, body, opened_at), oldest first. Pure: tested."""
+    n = len(rows)
+    day = f"{ist.day} {ist.strftime('%b %Y')}"
+    subject = f"FinLit data health, {day}: {n} open problem{'s' if n != 1 else ''}"
+    lines = [f"{n} problem{'s are' if n != 1 else ' is'} open on the FinLit data jobs as of {ist.strftime('%H:%M')} IST, {day}.", ""]
+    for i, r in enumerate(rows[:DIGEST_MAX_ITEMS], 1):
+        opened = r.get("opened_at")
+        since = f" (open since {opened.astimezone(IST).strftime('%d %b %H:%M')} IST)" if opened else ""
+        lines += [f"{i}. {r['subject']}{since}", f"   {str(r.get('body') or '')[:600]}", ""]
+    if n > DIGEST_MAX_ITEMS:
+        lines += [f"... and {n - DIGEST_MAX_ITEMS} more.", ""]
+    lines += ["Full detail: Admin Console > Data health (https://finlitventures.com/console?tab=data) and https://finlitventures.com/api/jobs/status.",
+              "This mail comes once a day while a problem is open; each problem also appears in the bell when it starts and when it is resolved."]
+    return subject, "\n".join(lines)
 
 
 async def supervisor_problem(redis: Any, now: float, started_grace_s: float = 0.0) -> Optional[str]:

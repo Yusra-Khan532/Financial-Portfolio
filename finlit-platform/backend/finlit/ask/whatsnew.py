@@ -271,6 +271,17 @@ def _move(e: Dict[str, Any]) -> str:
 def note(entries: List[Dict[str, Any]], top: int = TOP) -> str:
     """<whats_new_for_you> and the one instruction, for the note with the question: how many companies were compared, the `top` biggest moves one
     by one, then one line for the rest (their moves, or that they had no price to compare), so none is silently left out."""
+    return "<whats_new_for_you>\n" + "\n".join(_rows(entries, top)) + "\n</whats_new_for_you>\n" + INSTRUCTION
+
+
+def answer(entries: List[Dict[str, Any]], top: int = TOP) -> str:
+    """WRITER W1b (24 Dec 2026): account data stays home, so "anything new in my holdings?" is answered on FinLit's own server, without a model:
+    the same rows the note gave the writer (how many companies were compared, the biggest moves first, each with its dates, then the rest),
+    every figure computed here. Describes only."""
+    return "\n".join(_rows(entries, top))
+
+
+def _rows(entries: List[Dict[str, Any]], top: int) -> List[str]:
     n = len(entries)
     held = sum(1 for e in entries if e.get("how") in ("hold", "list"))
     shown, rest = entries[:top], entries[top:]
@@ -303,4 +314,4 @@ def note(entries: List[Dict[str, Any]], top: int = TOP) -> str:
         days = sorted({e["now"]["asOf"] for e in rest if isinstance(e.get("now"), dict) and e["now"].get("asOf")})
         on = f" (latest prices of {memory.day_of(days[-1])})" if days else ""
         rows.append(f"- The other {len(rest)}{on}: " + "; ".join(bits) + ".")
-    return "<whats_new_for_you>\n" + "\n".join(rows) + "\n</whats_new_for_you>\n" + INSTRUCTION
+    return rows

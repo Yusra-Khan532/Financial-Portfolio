@@ -166,6 +166,13 @@ def folder_problem(nse: Path) -> Optional[str]:
 
 
 # ------------------------------------------------------------------------------------------------ step 1: fetch
+def listed_holidays() -> str:
+    """The listed exchange holidays (finedge_capture.exchange_holidays, the one list) for fetch-nse (FINLIT_NSE_HOLIDAYS): a recent holiday's 404 is then
+    no session, not "could not be fetched" (for #881/#899, 26 Dec 2026: the fetch step read partial for Christmas, while the run itself was done)."""
+    from .finedge_capture import exchange_holidays
+    return ",".join(sorted(d.isoformat() for d in exchange_holidays()))
+
+
 async def run_fetch(nse: Path, timeout_min: float, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """Run `fetch-nse` in a child process. Returns {"status": ok|partial|refused|failed|timeout, "message": plain words}. Never raises."""
     refused = await asyncio.to_thread(quick_probe)
@@ -173,6 +180,7 @@ async def run_fetch(nse: Path, timeout_min: float, env: Optional[Dict[str, str]]
         return {"status": "refused", "message": refused}
     cmd = [sys.executable, "-m", "finlit_technicals", "fetch-nse", "--dir", str(nse)]
     lines: List[str] = []
+    env = {"FINLIT_NSE_HOLIDAYS": listed_holidays(), **(env or {})}
     try:
         proc = await asyncio.create_subprocess_exec(*cmd, cwd=str(BACKEND_DIR), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
                                                     env={**os.environ, **(env or {}), "PYTHONPATH": str(BACKEND_DIR), "PYTHONUNBUFFERED": "1"})
@@ -396,15 +404,28 @@ def check_release(building: Path, previous_stocks: Optional[int]) -> Optional[st
 
 
 # ------------------------------------------------------------------------------------------------ the run
+def trading_day_on_or_before(day: date) -> date:
+    """`day`, or the nearest earlier day that is neither a weekend day nor a listed exchange holiday (finedge_capture.exchange_holidays, the one list).
+    For #881 (26 Dec 2026): after Christmas, an NSE holiday, Dhan did not answer, so the technicals job had stored no holiday-aware find and the
+    weekday rule asked for a session of 25 Dec that never was: each good build of 24 Dec ended "behind" and was built again. A holiday that is not
+    in the list changes nothing: the technicals job's find is still the way to learn of it."""
+    from .finedge_capture import exchange_holidays
+    closed = exchange_holidays()
+    while day.weekday() >= 5 or day in closed:
+        day -= timedelta(days=1)
+    return day
+
+
 async def expected_data_date(store: Any, now: datetime) -> date:
-    """The session the data should cover now: the technicals job's holiday-aware find when there is one, else the weekday rule."""
+    """The session the data should cover now: the technicals job's holiday-aware find when there is one, else the weekday rule; never a listed holiday."""
     from .jobs.schedule import expected_session
     exp = expected_session(now)
     try:
         from .prism_technical import current_target
-        return min(exp, await current_target(store.redis, now))
+        exp = min(exp, await current_target(store.redis, now))
     except Exception:
-        return exp
+        pass
+    return trading_day_on_or_before(exp)
 
 
 BOARD_DUE_AFTER_CLOSE = timedelta(hours=17, minutes=15)   # a session (closed 16:00 IST) is due on the board by 09:15 IST the next morning (the open)
@@ -413,15 +434,16 @@ BOARD_DUE_AFTER_CLOSE = timedelta(hours=17, minutes=15)   # a session (closed 16
 async def board_due_session(store: Any, now: Optional[datetime] = None) -> date:
     """For #898 (22 Dec 2026): the newest session Sector Pulse should already show: the weekday rule shifted by BOARD_DUE_AFTER_CLOSE (the board is
     built in the morning, so a session counts only from the next open), capped by the technicals job's holiday-aware find (the market's own
-    calendar, as expected_data_date). Before 09:15 IST the board is still within its build time, so it is never called behind then."""
+    calendar, as expected_data_date) and never a listed exchange holiday. Before 09:15 IST the board is still within its build time, so it is never called behind then."""
     from .jobs.schedule import expected_session
     now = now or datetime.now(IST)
     due = expected_session(now - BOARD_DUE_AFTER_CLOSE)
     try:
         from .prism_technical import current_target
-        return min(due, await current_target(store.redis, now))
+        due = min(due, await current_target(store.redis, now))
     except Exception:
-        return due
+        pass
+    return trading_day_on_or_before(due)
 
 
 async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bool = False, fetch: Optional[bool] = None, symbols: Optional[List[str]] = None,

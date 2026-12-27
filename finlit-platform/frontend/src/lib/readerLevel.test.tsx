@@ -100,7 +100,7 @@ describe("a Learn document at each level", () => {
 describe("under an answer", () => {
   it("lists the words the answer uses, folded at standard and open at simple; nothing when it uses none", async () => {
     const { container } = wrap(<AnswerWords text={ANSWER} />);
-    const sum = await screen.findByText("Words in this answer (8)");
+    const sum = await screen.findByText("Words in this answer (3)");   // the owner's M9/M10 run (25 Dec 2026): the few it needs, never ten (ReaderWords.neededWords)
     expect((sum.closest("details") as HTMLDetailsElement).open).toBe(false);
     saveLevel("simple");
     await waitFor(() => expect((container.querySelector("details") as HTMLDetailsElement).open).toBe(true));
