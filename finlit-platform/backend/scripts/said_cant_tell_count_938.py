@@ -14,7 +14,8 @@ from finlit.jobs.signals import BEAT_KEY
 
 # PR #2847 (task #938), the coordinator's point 5: of the newest call transcript of each of the 200 largest companies (by listing_quotes.market_cap),
 # how many fall in "FinLit can't tell from the transcript it holds whose words they are" for a subject: the subject is spoken of, but no checked
-# article point and no sentence that is surely the management's speaks of it. The speaker logic is answersaid.py's at 42c317fff (branch
+# article point and no sentence that is surely the management's speaks of it. (A subject the management spoke of, with no sentence of theirs that
+# answers it on its own, is counted apart as no_answer.) The speaker logic is answersaid.py's at 5097e3bbe (branch
 # claude/a12b-answer-said), copied below unchanged, since the server does not have it yet. Read only, from stored transcripts; no site is asked.
 # Prints counts and symbols only, never a transcript's words; a progress line every 50 companies, and END last. Nothing is written.
 # About 0.35 s a call (0.59 s at most) on ten stored transcripts, so some 70 s for the 200 besides the reads.
@@ -108,12 +109,14 @@ _ADDS_CAPACITY = re.compile(r"\b(?:add\w*|expan\w+|new|increas\w+|commission\w*|
 
 
 def on_subject(key: str, sentence: str) -> bool:
-    """Whether a sentence answers the subject, not only touches one of its words: for capex, it names capex, investment or funding, or speaks
-    of adding capacity (capacity that is out of service is not a capex plan)."""
+    """Whether a sentence answers the subject, not only touches one of its words: for capex, it names capex, funding or an investment in plant,
+    capacity or a project ("investing in customer acquisition" is not capex), or speaks of adding capacity (capacity out of service is not a plan)."""
     if key != "capex":
         return True
     money = re.search(r"(?:Rs\.?|INR|\u20b9|\u20ac|\$|USD|EUR)\s?\d|\d[\d,.]*\s?(?:crores?|cr\b|lakh crores?)", sentence, re.I)   # a bare "million" may be barrels
-    return bool(STRONG["capex"].search(sentence) or re.search(r"\binvest\w*\b|\bfund(?:ed|ing)\b|\baccruals?\b|\bborrow\w*\b|\bdebt\b", sentence, re.I)
+    invests = re.search(r"\binvest\w*\b", sentence, re.I) and re.search(r"\b(?:capacit\w*|plants?|projects?|facilit\w+|infrastructure|expansion|capex|crores?|"
+                                                                 r"program\w*|manufactur\w*|units?|lines?|greenfield|brownfield)\b", sentence, re.I)
+    return bool(STRONG["capex"].search(sentence) or invests or re.search(r"\bfund(?:ed|ing)\b|\baccruals?\b|\bborrow\w*\b|\bdebt\b", sentence, re.I)
                 or _ADDS_CAPACITY.search(sentence) or (money and re.search(r"\bproject\b|\bplant\b|\bfacility\b|\bcapacity\b", sentence, re.I)))
 
 
@@ -301,6 +304,18 @@ class _Call:
                     out.append({"point": "", "quote": s.strip(), "page": n, "section": "transcript", "opening": opening_part, "name": who,
                                 "hits": len(words.findall(s)) + 3 * (len(strong.findall(s)) if strong else 0)})
         return sorted(out, key=lambda p: -p["hits"])
+
+
+def leans(sentence: str) -> bool:
+    """A sentence that can't be followed alone: it opens on the one before ("Corresponding ...", "This ...") or points at "these portfolios" it
+    never names ("We are seeing better across most of these portfolios on the slippages, so it's not mix")."""
+    s = sentence.strip()
+    if _LEANS.search(s):
+        return True
+    return any(m.group(1).lower() not in s[:m.start()].lower() for m in re.finditer(r"\b(?:these|those)\s+([a-z]+)", s, re.I))
+
+
+_ONE_PRODUCT = re.compile(r"\b(?:clinical|trials?|approval|launch\w*|molecule|we (?:can|could|will|would) get)\b", re.I)
 # ---- end of the copy ----
 
 LAST_CALL = ("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
@@ -312,12 +327,17 @@ def js(v: Any, empty: Any) -> Any:
 
 
 def outcome(call: "_Call", key: str) -> str:
-    """As answersaid.company decides it: quoted, cant_tell or not_mentioned."""
+    """As answersaid.company decides it: quoted; no_answer (the management spoke of it, but no sentence of theirs answers it on its own);
+    cant_tell (spoken of, but no sentence is surely the management's); not_mentioned."""
     sections, words, _ = _subject(key)
-    if [p for p in call.points(sections) if words.search(p["point"] + " " + p["quote"])]:
+
+    def usable(q: str) -> bool:
+        funding = key == "capex" and bool(re.search(r"\b(?:debt|equity|accruals?|borrow\w*|internal cash)\b", q, re.I))
+        return bool(words.search(q)) and on_subject(key, q) and (funding or not leans(q)) and not (key == "share" and _ONE_PRODUCT.search(q))
+    if [p for p in call.points(sections) if usable(p["quote"])] or [p for p in call.search(words, call.speakers.roles, _strong(key)) if usable(p["quote"])]:
         return "quoted"
-    if [p for p in call.search(words, call.speakers.roles, _strong(key)) if on_subject(key, p["quote"])]:
-        return "quoted"
+    if call.search(words, call.speakers.roles):
+        return "no_answer"
     return "cant_tell" if call.search(words, None) else "not_mentioned"
 
 
@@ -377,7 +397,7 @@ async def m():
     print(f"THE NUMBER: calls with at least one subject in \"can't tell whose words\": {len(cant_any)} of {read}")
     print(f"calls where no speaker with a role and no opening remarks are found at all: {len(no_speaker)} of {read}")
     for k in keys:
-        print(f"  {k}: " + ", ".join(f"{o} {by_key[k][o]}" for o in ("quoted", "cant_tell", "not_mentioned")))
+        print(f"  {k}: " + ", ".join(f"{o} {by_key[k][o]}" for o in ("quoted", "no_answer", "cant_tell", "not_mentioned")))
     print("can't tell, by company (subjects):", "; ".join(cant_any) or "none")
     print("no speaker found:", ", ".join(no_speaker) or "none")
     print("END")
