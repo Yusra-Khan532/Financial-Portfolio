@@ -177,3 +177,17 @@ async def test_the_store_and_the_portfolio_serve_it(rows, reliance_bundle):
     parts["summary"]["profile"] = {**s["summary"]["profile"], "symbol": "ZZCHK"}
     assert portfolio_overview.holding("ZZCHK", parts, None, False)["marketCapCr"] is None
     assert parts["summary"]["quote"]["marketCapCr"] == 6372.0                                  # the caller's own copy is untouched
+
+
+# 27 Dec 2026: the counts after a bonus or split, from the company's filing, with the price of 24 Dec 2026 and what the page showed that morning
+@pytest.mark.parametrize("sym,price,shown,right", [("BOSCHLTD", 2910.0, 8583.37, 171667.3), ("CHOICEIN", 365.55, 8143.59, 16324.28), ("SBCL", 392.1, 2258.66, 6775.98),
+                                                   ("KAPSTON", 120.1, 365.49, 1827.45), ("VGL", 21.56, 111.1, 277.74)])
+def test_the_companies_whose_new_shares_the_provider_did_not_have(sym, price, shown, right):
+    q = SS.on_quote({"price": price, "marketCapCr": shown}, sym, date(2026, 12, 27))
+    assert q["marketCapCr"] == right and shown < right
+    row = SS.ROWS[sym]
+    assert SS.value(sym, price, date(2026, 12, 27))[1] == "filing" and row.link.startswith("https://nsearchives.nseindia.com/corporate/")
+    before = {"BOSCHLTD": 147480500 / 5, "CHOICEIN": 223283812, "SBCL": 57604200, "KAPSTON": 30432183, "VGL": 51528678}[sym]      # the same filing's count of before
+    factor = {"BOSCHLTD": 5 * 4, "CHOICEIN": 2, "SBCL": 3, "KAPSTON": 5, "VGL": 2.5}[sym]
+    assert row.full == before * factor and shown / price == pytest.approx(before / 1e7, rel=0.003)          # what was shown rested on it
+    assert SS.value(sym, price / 2, date(2026, 12, 27))[1] == "checking" and SS.value(sym, price, date(2027, 4, 1))[1] == "checking"

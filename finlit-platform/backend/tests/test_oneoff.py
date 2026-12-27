@@ -2,6 +2,8 @@
 exceptional items make it, and the page adds one line. Real cases are FinLit's stored rows of 27 Dec 2026."""
 from __future__ import annotations
 
+import json
+
 from finlit import oneoff
 from finlit.auth.entitlements import redact_section
 
@@ -40,11 +42,11 @@ def test_a_charge_raises_the_p_e_and_says_so_neutrally():
     assert "Lowered" not in oneoff.line(e)                  # a charge makes P/E higher: the same neutral opening for every case
 
 
-def test_jsw_dulux_roce_on_another_basis_is_unproven_with_no_amounts_and_no_line():
+def test_jsw_dulux_roce_on_another_basis_is_unproven_with_no_amounts_and_says_why_it_is_not_rated():
     # FY26: exceptional Rs 1,845.9 Cr inside EBIT Rs 2,377.6 Cr; the page shows the provider's 19.28%, which neither of FinLit's bases gives
     pl, bs = y(1845.9, 2365.48, 12.12, 2451.64, None, assets=3795.32, cl=1143.15)
     e = oneoff.roce_entry(pl, bs, 19.28)
-    assert e == {"kind": "gain", "level": "unproven"} and oneoff.line(e) is None
+    assert e == {"kind": "gain", "level": "unproven"} and oneoff.line(e) == oneoff.UNPROVEN_LINE     # no amounts; why it isn't rated (27 Dec 2026)
     own = round((2365.48 + 12.12) / (3795.32 - 1143.15) * 100, 2)                          # FinLit's own basis: 89.65%
     assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "level": "most", "basis": "assets_less_current_liabilities", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
 
@@ -93,7 +95,7 @@ def test_a_company_with_nothing_at_15_percent_gives_none():
 def test_no_line_unless_our_inputs_give_the_figure_shown_within_one_percent():
     unproven = {"kind": "gain", "level": "unproven"}
     assert oneoff.pe_entry(IDEA_Q, round(IDEA_PE * 1.02, 2), IDEA_MCAP) == unproven    # a P/E of another basis or date
-    assert oneoff.pe_entry(IDEA_Q, IDEA_PE, None) == unproven and oneoff.line(unproven) is None
+    assert oneoff.pe_entry(IDEA_Q, IDEA_PE, None) == unproven and oneoff.line(unproven) == oneoff.UNPROVEN_LINE   # no amounts
     assert oneoff.pe_entry(IDEA_Q, None, IDEA_MCAP) is None                             # no P/E shown
 
 
@@ -113,7 +115,8 @@ def test_roce_gain_on_finlits_own_basis_and_a_lender_without_roce():
 
 
 def test_a_plan_that_cannot_see_a_ratio_does_not_get_its_line():
-    data = {"latest": {"pe": {"value": 3.15}, "roce": {"value": 38.0}},
+    # the group's first two ratios carry figures, as in a real report (#2830: a group never lists a ratio without one), so ROCE is the third
+    data = {"latest": {"pe": {"value": 3.15}, "asset_turnover": {"value": 0.6}, "inventory_days": {"value": 40.0}, "roce": {"value": 38.0}},
             "groups": [{"id": "efficiency", "keys": ["asset_turnover", "inventory_days", "roce"]}],
             "history": {"rows": {}}, "valuationHistory": {"rows": {}, "periods": []},
             "oneOff": {"pe": {"kind": "gain"}, "roce": {"kind": "gain"}}}
@@ -136,9 +139,14 @@ def test_a_small_p_e_shown_to_two_decimals_is_judged_by_its_rounding():
 def test_the_report_ratios_section_carries_the_field(reliance_bundle):
     from finlit.snapshot import build
     s = build(reliance_bundle)
-    assert set(s["ratios"]["oneOff"]) == {"pe", "roce", "peLeftOut"}
-    assert s["ratios"]["oneOff"] == {"pe": None, "roce": None, "peLeftOut": None}       # the recorded Reliance quarters carry no one-off at 15% of its profit
+    assert set(s["ratios"]["oneOff"]) == {"pe", "roce", "peLeftOut", "ratios", "items"}
+    one = s["ratios"]["oneOff"]
+    assert (one["pe"], one["roce"], one["peLeftOut"]) == (None, None, None)
+    # the recorded Reliance years: a one-off gain of Rs 4,304 Cr in FY21, the year its 5-year profit growth is compared with
+    assert one["ratios"]["profit_cagr_5y"]["line"] == "The year it's compared with (FY21) held a one-off gain of ₹4,304 crore."
+    assert one["ratios"]["roe"] is None and one["ratios"]["profit_cagr_3y"] is None       # the recorded Reliance quarters carry no one-off at 15% of its profit
     assert "pe" in s["ratios"]["latest"]                               # nothing renamed, no figure changed
+    assert [i["keys"] for i in one["items"]] == [[k for k, v in one["ratios"].items() if v and v.get("line")]]   # the list: the growth item alone
 
 
 def test_a_row_dropped_as_all_zero_is_nil_only_where_the_provider_sent_zero():
@@ -198,10 +206,10 @@ def test_amounts_under_a_crore_are_written_in_lakh():
     assert oneoff.line({**e, "exceptionalCr": 0.3, "pbtWithoutCr": -0.125}).endswith("a loss of ₹12.5 lakh.")
 
 
-def test_the_page_line_rides_with_some_and_most_only():
+def test_the_page_line_rides_with_some_and_most_and_unproven_says_why_it_is_not_rated():
     got = oneoff.with_lines({"pe": oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP), "roce": {"kind": "gain", "level": "unproven"}})
     assert got["pe"]["line"] == oneoff.line(oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP)) and got["pe"]["level"] == "most"
-    assert got["roce"] == {"kind": "gain", "level": "unproven"}                 # no amounts, no line
+    assert got["roce"] == {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE}   # no amounts; the line says why it isn't rated
     assert oneoff.with_lines({"pe": None, "roce": {"level": "unknown"}}) == {"pe": None, "roce": {"level": "unknown"}}
 
 
@@ -270,3 +278,135 @@ def test_the_left_out_line_goes_with_the_p_e_under_a_plan():
     data["latest"] = {}
     data["oneOff"]["peLeftOut"] = {"kind": "profit", "amountCr": 50.54, "period": "x"}
     assert redact_section("ratios", data, "free")["oneOff"]["peLeftOut"] is None
+
+
+# ------------------------------------------------------------------ the other profit ratios: each on its own base and period
+def _latest(**kw):
+    return {k: {"value": v[0], "period": v[1]} for k, v in kw.items()}
+
+
+def test_roe_and_margins_on_the_four_quarters_take_the_level_of_their_own_base():
+    # Vodafone Idea's quarters: a gain of Rs 59,718 Cr inside a profit before tax of Rs 36,978 Cr; EBIT adds finance costs
+    q = {**IDEA_Q, "rows": {**IDEA_Q["rows"], "finance_costs": [6000.0, 6000.0, 6000.0, 6000.0]}}
+    got = oneoff.with_lines({"ratios": oneoff.ratio_entries(None, q, _latest(roe=(25.0, "TTM"), pretax_margin=(80.0, "TTM"), ebit_margin=(90.0, "TTM")))})["ratios"]
+    assert got["roe"]["level"] == "most" and got["roe"]["base"] == "net_profit" and got["pretax_margin"]["level"] == "most"
+    assert got["roe"]["line"] == ("One-off items are inside this figure: a gain of ₹59,718 crore in the four quarters to Sep 2026. "
+                                  "Without it, profit before tax would have been a loss of ₹22,740 crore.")
+    assert got["ebit_margin"]["base"] == "ebit" and got["ebit_margin"]["pbtWithoutCr"] == -22740.0 + 24000.0                      # own base: EBIT
+    assert "profit before interest and tax would have been ₹1,260 crore" in got["ebit_margin"]["line"]
+
+
+def test_a_ratio_of_a_year_reads_that_year_and_some_against_most_follows_its_own_share():
+    pl = {"periods": ["FY25", "FY26"], "rows": {"exceptional_items": [0.0, 20.0], "profit_before_tax": [80.0, 100.0], "finance_costs": [0.0, 100.0]}}
+    got = oneoff.ratio_entries(pl, None, _latest(npm=(10.0, "FY26"), interest_coverage=(2.0, "FY26")))
+    assert got["npm"]["level"] == "some" and got["npm"]["period"] == "FY26"                      # 20 of PBT 100
+    assert got["interest_coverage"] is None                                                       # 20 of EBIT 200: under 15%, nothing
+
+
+def test_growth_says_which_end_holds_the_one_off():
+    pl = {"periods": ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"],
+          "rows": {"exceptional_items": [40.0, 0.0, 0.0, 0.0, 0.0, -60.0], "profit_before_tax": [100.0, 90.0, 95.0, 100.0, 110.0, 100.0]}}
+    got = oneoff.with_lines({"ratios": oneoff.ratio_entries(pl, None, _latest(profit_cagr_5y=(1.0, "5Y"), profit_growth_latest=(-9.0, "FY26")))})["ratios"]
+    assert got["profit_cagr_5y"]["level"] == "some" and set(got["profit_cagr_5y"]["growth"]) == {"start", "end"}
+    assert got["profit_cagr_5y"]["line"] == ("The latest year of this growth figure (FY26) held a one-off charge of ₹60 crore. "
+                                             "The year it's compared with (FY21) held a one-off gain of ₹40 crore.")
+    assert set(got["profit_growth_latest"]["growth"]) == {"end"}
+
+
+def test_missing_rows_are_unknown_and_a_plan_that_cannot_see_a_ratio_does_not_get_its_entry():
+    got = oneoff.ratio_entries({"periods": ["FY26"], "rows": {"profit_before_tax": [10.0]}}, None, _latest(npm=(5.0, "FY26"), roe=(3.0, "TTM")))
+    assert got == {"npm": {"level": "unknown"}, "roe": {"level": "unknown"}}
+    data = {"latest": {"pe": {"value": 3.15}, "roe": {"value": 25.0}}, "groups": [], "history": {"rows": {}}, "valuationHistory": {"rows": {}, "periods": []},
+            "oneOff": {"pe": None, "roce": None, "ratios": {"roe": {"level": "most"}, "pretax_margin": {"level": "most"}}}}
+    out = redact_section("ratios", data, "free")
+    assert out["oneOff"]["ratios"] == {k: v for k, v in {"roe": {"level": "most"}}.items() if k in out["latest"]}
+
+
+def test_ev_ebitda_carries_the_one_off_on_its_ebitda():
+    # Vodafone Idea's shape: the EBITDA behind EV/EBITDA holds the gain (implied 80,418 Cr = PBT + finance costs + depreciation with it)
+    q = {**IDEA_Q, "rows": {**IDEA_Q["rows"], "finance_costs": [6000.0] * 4, "depreciation": [5832.0] * 4}}
+    got = oneoff.with_lines({"ratios": oneoff.ratio_entries(None, q, _latest(ev_ebitda=(3.29, "TTM")))})["ratios"]["ev_ebitda"]
+    assert got["base"] == "ebitda" and got["level"] == "most" and got["pbtWithoutCr"] == round(36978.0 + 24000.0 + 23328.0 - 59718.0, 2)
+    assert "Without it, EBITDA would have been ₹24,588 crore." in got["line"]
+
+
+# Coordinator, 27 Dec 2026 (#2828 point 2): a figure the base needs (finance costs for EBIT, depreciation for EBITDA) that is blank makes the base
+# unknown, never 0, since a base too small makes a one-off look bigger; zero stays zero, also where the statements dropped a row the provider sent as 0
+Q4_ENDS = ["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+
+
+def test_a_blank_finance_cost_or_depreciation_makes_its_base_unknown_never_zero():
+    blank_q = {**IDEA_Q, "rows": {**IDEA_Q["rows"], "finance_costs": [6000.0, None, 6000.0, 6000.0], "depreciation": [5832.0] * 4}}
+    got = oneoff.ratio_entries(None, blank_q, _latest(roe=(25.0, "TTM"), ebit_margin=(90.0, "TTM"), ev_ebitda=(3.29, "TTM")))
+    assert got["ebit_margin"] == {"level": "unknown"} and got["ev_ebitda"] == {"level": "unknown"}
+    assert got["roe"]["level"] == "most"                                                     # net profit needs neither: unchanged
+    no_dep = {**IDEA_Q, "rows": {**IDEA_Q["rows"], "finance_costs": [6000.0] * 4}}               # depreciation not held at all
+    got = oneoff.ratio_entries(None, no_dep, _latest(ebit_margin=(90.0, "TTM"), ebitda_margin=(20.0, "TTM")))
+    assert got["ebit_margin"]["level"] == "most" and got["ebitda_margin"] == {"level": "unknown"}
+    pl = {"periods": ["FY25", "FY26"], "rows": {"exceptional_items": [0.0, 20.0], "profit_before_tax": [80.0, 100.0], "finance_costs": [0.0, None]}}
+    got = oneoff.ratio_entries(pl, None, _latest(npm=(10.0, "FY26"), interest_coverage=(2.0, "FY26")))
+    assert got["interest_coverage"] == {"level": "unknown"} and got["npm"]["level"] == "some"
+    pl_ok = {**pl, "rows": {**pl["rows"], "finance_costs": [0.0, 0.0]}}                         # zero stays zero
+    assert oneoff.ratio_entries(pl_ok, None, _latest(interest_coverage=(2.0, "FY26")))["interest_coverage"]["level"] == "some"
+
+
+def test_a_finance_cost_row_dropped_as_all_zero_is_zero_only_where_the_provider_sent_zero():
+    q4 = {**IDEA_Q, "periodEnds": Q4_ENDS}                                                     # no finance costs row: dropped, or not sent
+    sent = [{"period_end": e, "financeCosts": 0, "exceptionalItemsBeforeTax": 1} for e in Q4_ENDS]
+    got = oneoff.ratio_entries(None, q4, _latest(ebit_margin=(90.0, "TTM")), None, sent)
+    assert got["ebit_margin"]["level"] == "most" and got["ebit_margin"]["pbtWithoutCr"] == -22740.0     # a company with no borrowings: EBIT = PBT
+    unsent = [{"period_end": e, "exceptionalItemsBeforeTax": 1} for e in Q4_ENDS]
+    assert oneoff.ratio_entries(None, q4, _latest(ebit_margin=(90.0, "TTM")), None, unsent)["ebit_margin"] == {"level": "unknown"}
+    assert oneoff.ratio_entries(None, q4, _latest(ebit_margin=(90.0, "TTM")))["ebit_margin"] == {"level": "unknown"}   # no raw rows: can't tell
+
+
+def test_the_roce_line_needs_finance_costs_too():
+    pl, bs = y(300.0, 400.0, None, 2000.0, 500.0, assets=3000.0, cl=1000.0)
+    assert oneoff.roce_entry(pl, bs, 20.0) == {"level": "unknown"}
+    pl, bs = y(300.0, 400.0, 0.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)
+    assert oneoff.roce_entry(pl, bs, 20.0)["level"] == "most"                                 # 400 over 2,000: zero finance costs stay zero
+
+
+# Coordinator, 27 Dec 2026 (#2828 point 4): one item per one-off and period under the meters, not one paragraph per ratio
+def _idea_view():
+    q = {**IDEA_Q, "rows": {**IDEA_Q["rows"], "finance_costs": [6000.0] * 4, "depreciation": [5832.0] * 4}}
+    latest = {"pe": {"value": IDEA_PE, "period": "TTM", "label": "P/E"}, "roce": {"value": 38.47, "period": "FY26", "label": "ROCE"},
+              "roa": {"value": 9.0, "period": "TTM", "label": "ROA"}, "net_margin": {"value": 30.0, "period": "TTM", "label": "Net margin"},
+              "ebit_margin": {"value": 90.0, "period": "TTM", "label": "EBIT margin"}, "ev_ebitda": {"value": 3.29, "period": "TTM", "label": "EV/EBITDA"}}
+    one = {"pe": oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP), "roce": {"kind": "gain", "level": "unproven"},
+           "ratios": oneoff.ratio_entries(None, q, {k: v for k, v in latest.items() if k not in ("pe", "roce")})}
+    return oneoff.with_lines(one), latest
+
+
+def test_the_list_under_the_meters_has_one_item_per_one_off_and_period():
+    one, latest = _idea_view()
+    items = oneoff.period_items(one, latest)
+    assert items[0] == {"keys": ["pe", "roa", "net_margin", "ebit_margin", "ev_ebitda"], "label": None, "text": (
+        "A one-off gain of ₹59,718 crore in the four quarters to Sep 2026 is inside: P/E, ROA, net margin, EBIT margin and EV/EBITDA. "
+        "Without it: profit before tax would have been a loss of ₹22,740 crore, profit before interest and tax ₹1,260 crore, EBITDA ₹24,588 crore.")}
+    assert items[1] == {"keys": ["roce"], "label": "ROCE", "text": oneoff.UNPROVEN_LINE}          # the unrated ROCE says why
+    assert len(items) == 2
+
+
+def test_a_one_off_in_one_ratio_keeps_its_own_line_and_a_plan_sees_only_its_ratios():
+    one, latest = _idea_view()
+    only_pe = {"pe": latest["pe"]}
+    assert oneoff.period_items(one, only_pe) == [{"keys": ["pe"], "label": "P/E", "text": one["pe"]["line"]}]   # "this figure": one ratio only
+    data = {"latest": dict(latest), "groups": [], "history": {"rows": {}}, "valuationHistory": {"rows": {}, "periods": []},
+            "oneOff": {**one, "items": oneoff.period_items(one, latest)}}
+    data["latest"] = {k: v for k, v in latest.items() if k in ("pe", "roce", "roa")}
+    out = redact_section("ratios", json.loads(json.dumps(data)), "free")
+    named = " ".join(i["text"] for i in out["oneOff"]["items"])
+    assert all(k in out["latest"] for i in out["oneOff"]["items"] for k in i["keys"]) and "EBIT margin" not in named
+
+
+def test_the_ratios_that_are_not_rated_share_one_item():
+    # coordinator, 27 Dec 2026: one item for every unrated ratio, not the same sentence once each; every key keeps its anchor
+    latest = {"roce": {"value": 38.47, "period": "FY26", "label": "ROCE"}, "roe": {"value": 25.0, "period": "TTM", "label": "ROE"},
+              "net_margin": {"value": 30.0, "period": "TTM", "label": "Net margin"}}
+    one = {"pe": None, "roce": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE},
+           "ratios": {"roe": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE},
+                      "net_margin": {"kind": "gain", "level": "unproven", "line": oneoff.UNPROVEN_LINE}}}
+    assert oneoff.period_items(one, latest) == [{"keys": ["roce", "roe", "net_margin"], "label": "ROCE, ROE and net margin", "text": (
+        "FinLit can't rebuild these figures from the statements it holds, and one-off items fell in their period, so they aren't rated.")}]
+    assert oneoff.period_items(one, {"roce": latest["roce"]}) == [{"keys": ["roce"], "label": "ROCE", "text": oneoff.UNPROVEN_LINE}]

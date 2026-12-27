@@ -6,7 +6,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Ratios } from "../lib/api";
-import { METERS, Meter, RatiosSection, sayOf } from "./Sections3";
+import { METERS, Meter, OneOffLines as OneOffLinesProbe, RatiosSection, sayOf } from "./Sections3";
 import { PeerBoxes } from "./pack/PeerBoxes";
 import { peNotCompared, peNotComparedWithPast } from "./oneOffMark";
 
@@ -119,5 +119,39 @@ describe("#2786: a P/E on the continuing basis (a sold business left out)", () =
     const tile = [...container.querySelectorAll(".pc54-t")].find((x) => x.textContent?.startsWith("P/E"))!;
     expect(tile.querySelector(".oneoff-mark")!.textContent).toBe("Sold business left out ↓");
     expect(tile.querySelector(".pc54-r")!.textContent).not.toBe("Not ranked");
+  });
+});
+
+describe("the carry-over (27 Dec 2026): ROE and the other profit ratios, each on its own base", () => {
+  const ROE_LINE = "One-off items are inside this figure: a gain of ₹59,718 crore in the four quarters to Sep 2026. Without it, profit before tax would have been a loss of ₹22,740 crore.";
+  const withRoe = (level: "most" | "some") => {
+    const r = ratios({ pe: null, roce: null, ratios: { roe: { level, kind: "gain", line: ROE_LINE }, roa: { level, kind: "gain", line: ROE_LINE } } });
+    (r.latest as Record<string, unknown>).roe = { value: 25, unit: "%", period: "TTM", label: "ROE", better: "higher", group: "returns" };
+    (r.latest as Record<string, unknown>).roa = { value: 4, unit: "%", period: "TTM", label: "ROA", better: "higher", group: "returns" };
+    return r;
+  };
+  it("a 'most' ROE meter is Not rated with its mark and sentence; 'some' keeps its word", () => {
+    const most = render(<Meter m={meter("roe")} r={withRoe("most")} on={false} onSel={() => {}} />).container;
+    expect(most.querySelector(".mtr-pill")!.textContent).toBe("Not rated");
+    expect(most.querySelector(".oneoff-mark")!.textContent).toBe("Mostly one-off items ↓");
+    expect(sayOf(meter("roe"), withRoe("most"))).toBe("It earned ₹25.0 for every ₹100 of shareholders' money, most of it from one-off items.");
+    cleanup();
+    const some = render(<Meter m={meter("roe")} r={withRoe("some")} on={false} onSel={() => {}} />).container;
+    expect(some.querySelector(".mtr-pill")!.textContent).not.toBe("Not rated");
+  });
+  it("ratios with the same line share one item that names them, and each has its anchor", () => {
+    const { container } = render(<OneOffLinesProbe r={withRoe("some")} />);
+    const li = container.querySelector(".oneoff-lines li")!;
+    expect(li.textContent).toBe(`ROE, ROA ${ROE_LINE}`);
+    expect(container.querySelector("#oneoff-roe")).not.toBeNull();
+    expect(container.querySelector("#oneoff-roa")).not.toBeNull();
+  });
+  it("the peers boxes don't rank a 'most' ROE", () => {
+    const { container } = render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
+      <PeerBoxes self="IDEA" selfName="Vodafone Idea Ltd" short="Vodafone Idea" me={{ market_cap: 116468, pe: 3.15, roe: 25 }} ratios={withRoe("most")}
+        peers={[{ symbol: "BHARTIARTL", name: "Bharti Airtel", market_cap: 1000000, pe: 40, roe: 20 }, { symbol: "INDUSTOWER", name: "Indus Towers", market_cap: 100000, pe: 12, roe: 30 }]} showScores={false} />
+    </MemoryRouter></QueryClientProvider>);
+    const tile = [...container.querySelectorAll(".pc54-t")].find((x) => x.textContent?.startsWith("ROE"))!;
+    expect(tile.querySelector(".pc54-r")!.textContent).toBe("Not ranked");
   });
 });

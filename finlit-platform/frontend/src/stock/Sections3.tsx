@@ -12,7 +12,7 @@ import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
-import { OneOffMark, notRated, peNotCompared, peNotComparedWithPast } from "./oneOffMark";
+import { OneOffMark, notRated, oneOffOf, peNotCompared, peNotComparedWithPast } from "./oneOffMark";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -183,26 +183,49 @@ function ValuationHistory({ r }: { r: Ratios }) {
 /** The meter's plain sentence; for a figure made mostly of one-off items it says so (#2778). */
 export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
   const x = r.latest[m.key].value;
-  if (notRated(r, m.key) === "most" && r.oneOff?.[m.key as "pe" | "roce"]?.kind === "charge") {   // a charge cut the profit: no one-off is left in it
+  if (notRated(r, m.key) === "most" && oneOffOf(r, m.key)?.kind === "charge") {   // a charge cut the profit: no one-off is left in it
     if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, after a large one-off charge.`;
     if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, after a large one-off charge.`;
+    if (m.key === "roe") return `It earned ₹${nf(x, 1)} for every ₹100 of shareholders' money, after a large one-off charge.`;
   }
   if (notRated(r, m.key) === "most") {
     if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, most of it one-off.`;
     if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, most of it from one-off items.`;
+    if (m.key === "roe") return `It earned ₹${nf(x, 1)} for every ₹100 of shareholders' money, most of it from one-off items.`;
   }
   return m.say(x);
 }
 
 export function OneOffLines({ r }: { r: Ratios }) {
+  // 27 Dec 2026 (coordinator): one item per one-off and period, naming every ratio it is inside, made by the backend; every ratio's mark
+  // leads to its item (an anchor per key, the first item a key appears in). A report built before then lists one item per ratio, as below.
+  const listed = r.oneOff?.items?.filter((x) => x.keys.some((k) => r.latest[k]));
+  if (listed) {
+    if (!listed.length) return null;
+    const seen = new Set<string>();
+    return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{listed.map((x, i) => {
+      const ids = x.keys.filter((k) => !seen.has(k)); ids.forEach((k) => seen.add(k));
+      return <li key={i} id={ids[0] ? `oneoff-${ids[0]}` : undefined}>{ids.slice(1).map((k) => <span key={k} id={`oneoff-${k}`} />)}{x.label && <><b>{x.label}</b> </>}{x.text}</li>;
+    })}</ul>;
+  }
   const items = (["pe", "roce"] as const).flatMap((k) => {
     const shown = r.latest[k];
     // the P/E's line can name both: one-off items inside it, and profit from a business sold or closed left out of it (never both for one item)
     const text = [r.oneOff?.[k]?.line, k === "pe" ? r.oneOff?.peLeftOut?.line : undefined].filter(Boolean).join(" ");
-    return text && shown ? [{ k, label: shown.label, line: text }] : [];
+    return text && shown ? [{ k, label: shown.label, line: text, keys: [k] as string[] }] : [];
   });
+  // the other profit ratios (carry-over, 27 Dec 2026): ratios whose line is the same (ROE, ROA and net margin on one four quarters) share one item
+  // that names them all; each ratio's mark leads to it (an anchor per ratio)
+  const groups = new Map<string, { labels: string[]; keys: string[] }>();
+  for (const [k, e] of Object.entries(r.oneOff?.ratios ?? {})) {
+    if (!e?.line || !r.latest[k]) continue;
+    const g = groups.get(e.line) ?? { labels: [], keys: [] };
+    g.labels.push(r.latest[k].label); g.keys.push(k); groups.set(e.line, g);
+  }
+  for (const [line, g] of groups) items.push({ k: g.keys[0] as "pe", label: g.labels.join(", "), line, keys: g.keys });
   if (!items.length) return null;
-  return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k} id={`oneoff-${x.k}`}><b>{x.label}</b> {x.line}</li>)}</ul>;
+  return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => (
+    <li key={x.k} id={`oneoff-${x.k}`}>{x.keys.slice(1).map((k) => <span key={k} id={`oneoff-${k}`} />)}<b>{x.label}</b> {x.line}</li>))}</ul>;
 }
 
 export function RatiosSection({ r, lender = false, sector, industry, labels }: { r?: Ratios; lender?: boolean; sector?: string | null; industry?: string | null; labels?: (string | null | undefined)[] }) {
@@ -237,7 +260,9 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
         { key: "today", label: "All ratios today", content: <>
       <div className="grid g3">
         {r.groups.filter((g) => g.keys.length).map((g) => {
-          const keys = g.keys.filter((k) => !(DUPES[k] && r.latest[DUPES[k]]));
+          // 27 Dec 2026: only ratios with a figure: a stored report's group could still list one a bound took out (a days figure over ten years),
+          // and its row read e.better of nothing, so the whole section failed (Vodafone Idea); the server now drops such keys too
+          const keys = g.keys.filter((k) => r.latest[k] && !(DUPES[k] && r.latest[DUPES[k]]));
           const gold = GOLD_GROUPS.has(g.id) && !has("gold");
           const rows = gold ? keys.slice(0, 2) : keys;
           return (
@@ -289,7 +314,7 @@ export function PeersSection({ p, self, s, r }: { p?: Peers; self: string; s: Su
   const N = peers.length, short1 = s.profile.name.split(" ")[0];
   return (
     <section className="block">
-      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." simple={{ text: <>{peNotCompared(r) ?? peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</> }} />
+      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." simple={{ text: <>{peNotCompared(r) ?? peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: notRated(r, "roe") ? null : me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</> }} />
       {/* developer file 48 (founder, 27 Nov 2026: "in sections 13 and 14, check if we are missing something"): 14's peers tab said where the P/E sits among the
           peers and how the return on equity compares; nothing else on the page did, so it is this section's plain words now (it opened with a general line) */}
       {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "in section 13 make tabs, it is getting too long"): two tabs, the closest peers and the price

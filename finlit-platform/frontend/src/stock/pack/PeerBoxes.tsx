@@ -15,7 +15,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { prefetchStock, type PeerItem, type PeerPrism, type Peers, type Ratios } from "../../lib/api";
-import { OneOffMark, peNotCompared } from "../oneOffMark";
+import { OneOffMark, notRated, peNotCompared } from "../oneOffMark";
 import { dateIN, MINUS } from "../../lib/format";
 import { PEER_MEASURES, againstLine, fmtPeer, othersRange, peerTable, rankWord, sortPeers, type PeerCo, type PeerKey } from "../../lib/peerCompare";
 import { prismBandWord, prismWordBand } from "../../lib/scoreBands";
@@ -134,8 +134,8 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores, 
             const r = othersRange(cos, m.key, self);
             return <li key={m.key} className="pc54-t"><span className="pc54-k">{m.col}<Tip text={`${m.col}: ${m.what}.`} label={`About ${m.col}`} /></span>
               <b className="pc54-me">{blank(mine.v[m.key]) ?? (m.key === "pe" && mine.loss ? "Loss" : fmtPeer(m.key, mine.v[m.key]))}</b>
-              {m.key === "pe" && <OneOffMark r={ratios} k="pe" />}
-              <span className="pc54-r">{waiting && mine.v[m.key] == null ? "Loading the figures…" : m.key === "pe" && peNotCompared(ratios) ? "Not ranked" : rankWord(cos, m.key, self)}</span>
+              {(m.key === "pe" || m.key === "roe") && <OneOffMark r={ratios} k={m.key} />}
+              <span className="pc54-r">{waiting && mine.v[m.key] == null ? "Loading the figures…" : (m.key === "pe" && peNotCompared(ratios)) || (m.key === "roe" && notRated(ratios, "roe")) ? "Not ranked" : rankWord(cos, m.key, self)}</span>
               {r && <small className="pc54-o">{r}</small>}</li>;
           })}
         </ul>

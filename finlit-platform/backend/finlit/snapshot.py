@@ -208,9 +208,13 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view.pop("_pe_loss_year", None)
     sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
     _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
+    groups_follow_latest(ratio_view)           # 27 Dec 2026: a group lists only ratios with a figure, whatever took one out (days bound, insurer, loss)
     # 27 Dec 2026 (coordinator; ANSWER-FORMAT on Vodafone Idea): whether one-off items are inside the P/E and the ROCE shown, on their own inputs
     # (finlit/oneoff.py); the figures are never changed, the page adds one line beside each (the entry's "line", "some" and "most" only)
-    ratio_view["oneOff"] = oneoff.with_lines(oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows))
+    one = oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows)
+    one["ratios"] = oneoff.ratio_entries(pl, pl_q, ratio_view.get("latest") or {}, pl_rows, pl_q_rows)   # ROE, margins, growth: own base each
+    ratio_view["oneOff"] = oneoff.with_lines(one)
+    ratio_view["oneOff"]["items"] = oneoff.period_items(ratio_view["oneOff"], ratio_view.get("latest") or {})   # the list under the meters
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -895,6 +899,18 @@ def _de_checks(ratio_view: dict, bs: dict, symbol: str, pl_q: Optional[dict] = N
 DAYS_KEYS = ("debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle")
 DAYS_MAX = 3650
 DAYS_REASON = "{label} is not shown: over ten years ({v:,.0f} days), it describes no business cycle (revenue is very small against the balance sheet)."
+
+
+def groups_follow_latest(ratio_view: dict) -> None:
+    """Every ratio group lists only ratios the view still has a figure for. Several steps take a figure out of `latest` and leave its reason in
+    `blanks` (a days figure over ten years, debt/equity of an insurer or of negative equity, a P/E on a loss, ROE on negative equity); none
+    of them took the ratio out of its group, so the group listed a ratio without a figure and the page's "All ratios today" failed on it
+    (27 Dec 2026, Vodafone Idea: cash_conversion_cycle). The reason stays in `blanks`. Also run on every stored report as it is served
+    (auth/entitlements.strip_retired_score), so reports built before this are right before their next build. Pure: changes the view in place."""
+    latest = ratio_view.get("latest") or {}
+    for g in ratio_view.get("groups") or []:
+        if isinstance(g, dict) and isinstance(g.get("keys"), list):
+            g["keys"] = [k for k in g["keys"] if k in latest]
 
 
 def _days_bound(ratio_view: dict) -> None:
