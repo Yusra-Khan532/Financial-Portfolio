@@ -267,7 +267,7 @@ CATALOG: List[Metric] = [
     M("ema9_touch4", "Touched the 9-day average in the last four sessions", "trading", "flag", "none", "silver", "Yes if the low of any of the last four sessions reached the 9-day average.", 0),
     M("range_4d", "Range of the last 4 sessions", "trading", "%", "none", "silver", "The 4-session high minus low, as a share of the latest close.", 1),
     M("turnover20_cr", "Average value traded (20 sessions)", "trading", "Cr", "none", "silver", "The average of price times volume over the last 20 sessions, in rupee crore.", 1),
-    M("volatility", "Volatility (yearly)", "trading", "%", "lower", "silver", "How much the price swings in a year.", 0),
+    M("volatility", "Volatility (yearly)", "trading", "%", "lower", "silver", "How much the price moves from day to day, as a yearly figure.", 0),
     M("max_drawdown", "Worst fall (since data starts)", "trading", "%", "higher", "silver", "Biggest drop from a peak to a low.", 0),
     # ---- the retired overall score (task #283): offered to no plan (RETIRED_GROUPS); kept only so the table and older saved items still read. No formula,
     # cut-off or weight in any text (task #64, P-2).

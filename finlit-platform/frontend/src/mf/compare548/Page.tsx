@@ -95,7 +95,7 @@ function Growth({ data, funds, hl, range, onRange, open, onOpen }: {
 // ------------------------------------------------------------------------------------------------ reference area
 
 const FAQ: [string, string][] = [
-  ["What is volatility?", "How widely the NAV swings around its average over a year. Lower means a steadier ride. It says nothing about which way the NAV will move next."],
+  ["What is volatility?", "How much the NAV moves from day to day, shown as a yearly figure. Lower means a steadier ride. It says nothing about which way the NAV will move next."],
   ["What does “largest fall” mean?", "The deepest drop from a high to the following low, from the daily NAVs on file. −31% means ₹100 at the peak fell to ₹69 before it recovered."],
   ["Why does a scheme show “No score”?", "There is no score for ETFs or schemes with too little history or too few similar funds. It is not the same as a score of 0."],
   ["Why are NAV dates different?", "Fund houses publish on their own schedule. Each figure uses that scheme’s latest NAV; the ₹100 chart starts every scheme on the same day."],
