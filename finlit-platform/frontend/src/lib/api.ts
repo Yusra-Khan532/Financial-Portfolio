@@ -29,6 +29,7 @@ export type Quote = {
   high: number | null; low: number | null; high52: number | null; low52: number | null; volume: number | null;
   marketCapCr: number | null; asOf: string | null;
   upperCircuit?: number | null; lowerCircuit?: number | null;   // the day's price band, only in a quote from Dhan (worker.refresh_quotes)
+  official?: "NSE" | "BSE";                     // task #942: this price is that exchange's official close of the day in asOf, not a last trade
   changeNote?: string; actionDays?: string[];   // task #935: why no day's change is shown (over a bonus or split), and the announced record dates (finlit/capmove.py)
 };
 export type Note = { key: string; title: string; text: string; value: number | null };

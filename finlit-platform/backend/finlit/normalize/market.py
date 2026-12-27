@@ -71,7 +71,7 @@ def quote(payload: Any, symbol: str) -> dict:
     if not isinstance(data, dict):
         return {}
     price = to_number(data.get("current_price"))
-    change_pct = to_number(data.get("change"))
+    change_pct = to_number(data.get("change")) if price else None      # task #942: no price, no day's change (the provider sends -100 for a share that did not trade)
     previous = round(price / (1 + change_pct / 100), 2) if price and change_pct is not None else None
     from ..settled_shares import on_quote       # task #935: the few companies whose share count was settled from a filing
     return on_quote({
@@ -157,7 +157,7 @@ def newest_count(out: dict, live: Optional[dict], held: Optional[dict]) -> dict:
     return {**res, **({"sharesDay": day} if day else {})}
 
 
-def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict, Optional[str]]:
+def newest_quote(live: dict, held: Optional[dict], history: dict, close: Optional[dict] = None) -> Tuple[dict, Optional[str]]:
     """Task #923, B2 (22 Dec 2026): the quote a report build uses, and why it is not the bundle's own (None when it is).
 
     1. The quote the stored report already holds (`held`, its summary's quote: the quote job keeps it current from Dhan) wins when the bundle's
@@ -165,6 +165,7 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
        must never put it back over a newer one.
     2. A quote whose day is before the last official daily candle gives way to that candle's close (its previous close the candle before; the
        market cap moves with the price), dated with the candle's day.
+       `close` (officialclose.quote, task #942): the exchange's close of that day also takes the place of a last trade or midday price of the SAME day.
     3. The market value is that price x the newest share count of the two quotes (newest_count, task #935).
     Pure."""
     out, why = dict(live or {}), None
@@ -181,6 +182,11 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
                    "change": round(close - prev, 2) if prev else None, "changePct": round((close / prev - 1) * 100, 2) if prev else None,
                    "marketCapCr": round(cap * close / out["price"], 2) if cap and out.get("price") else None, "asOf": last.isoformat()}
             why = "candle"
+    from .. import officialclose
+    if officialclose.takes(close, out):
+        cap, was = out.get("marketCapCr"), out.get("price")
+        out = {**{k: out.get(k) for k in ("high52", "low52")}, **close, "marketCapCr": round(cap * close["price"] / was, 2) if cap and was else None}       # type: ignore[dict-item,index]
+        why = "close"
     return newest_count(out, live, held), why
 
 

@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Quote, type Summary } from "./api";
 import { fmtDateTime, fmtTime } from "./format";
 
-export type LiveQuote = Partial<Pick<Quote, "price" | "change" | "changePct" | "previousClose" | "open" | "high" | "low" | "volume" | "upperCircuit" | "lowerCircuit" | "asOf" | "changeNote">>;
+export type LiveQuote = Partial<Pick<Quote, "price" | "change" | "changePct" | "previousClose" | "open" | "high" | "low" | "volume" | "upperCircuit" | "lowerCircuit" | "asOf" | "changeNote" | "official">>;
 
 const IST_MIN = 330;
 /** True on a weekday between 09:00 (pre-open) and 15:45 IST, when prices move (exchange holidays are not known here: a holiday only asks more often). */
@@ -19,12 +19,22 @@ export function marketOpen(now = new Date()): boolean {
 
 const time = (s?: string | null) => { const v = s ? Date.parse(s) : NaN; return Number.isNaN(v) ? null : v; };
 
+const istDay = (t: number) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
 /** Same rule as the server (livequote.newer + dhan.plausible): newer by trade time, and a previous close within 25% of the price held. */
 export function isNewer(live: LiveQuote | null | undefined, base: Partial<Quote> | null | undefined): boolean {
   if (!live?.price) return false;
   if (!base?.price) return true;
   const a = time(live.asOf), b = time(base.asOf);
-  if (b != null && (a == null || a < b)) return false;
+  // task #942, the server's rule (finlit/officialclose.py): the exchange's close of a day takes the place of any price of that day, and gives way to a later day's
+  const onDay = (t: number | null) => (t == null ? null : istDay(t));
+  if (live.official || base.official) {
+    const d = onDay(a), h = onDay(b);
+    if (live.official) {
+      if (h != null && (d == null || d < h)) return false;
+      if (d === h && base.price && Math.abs(live.price / base.price - 1) > 0.25) return false;       // the two exchanges really differ, or not the same share
+    } else if (d == null || h == null || d <= h) return false;
+  } else if (b != null && (a == null || a < b)) return false;
   const cur = live.previousClose || live.price;   // against the held previous close or the held price (task #935: the day after a bonus)
   const now = live.previousClose && capJump(live.price / live.previousClose) ? [cur, live.price] : [cur];   // on the day of the bonus itself, price against price
   return !cur || [base.previousClose, base.price].some((ref) => !!ref && now.some((n) => Math.abs(n / ref - 1) <= 0.25));
@@ -39,13 +49,15 @@ export function withLatest(base: Quote, live: LiveQuote | null | undefined): Quo
   if (!live || !isNewer(live, base)) return base;
   const q: Quote = { ...base };
   for (const [k, v] of Object.entries(live)) if (v != null) (q as Record<string, unknown>)[k] = v;
+  if (!live.official) delete q.official;
+  else if (live.changePct == null) Object.assign(q, { change: null, changePct: null, previousClose: null });       // never a change against the other exchange's close
   // task #935: over a bonus or a split (the server's rule, finlit/capmove.py) the value is held back, never moved with the price
   if (base.marketCapCr && base.price && live.price && capJump(live.price / base.price)) q.marketCapCr = null;
   else if (base.marketCapCr && base.price && live.price) q.marketCapCr = Math.round((base.marketCapCr * live.price / base.price) * 100) / 100;
   if (base.high52 && live.high && live.high > base.high52) q.high52 = live.high;
   if (base.low52 && live.low && live.low < base.low52) q.low52 = live.low;
   // and the day's change over such a day is left out: the exchanges give the previous close unadjusted, so a 2:1 bonus would read as a fall of 67%
-  const day = live.asOf && time(live.asOf) != null ? new Date(live.asOf).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) : null;
+  const day = time(live.asOf) == null ? null : istDay(time(live.asOf) as number);
   const why = live.changeNote ?? (day && base.actionDays?.includes(day) ? "Day change not shown: a bonus, split or consolidation of shares took effect on this day." : null);
   if (why) Object.assign(q, { change: null, changePct: null, previousClose: null, changeNote: why });
   else if (live.changePct != null) delete q.changeNote;

@@ -114,12 +114,12 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if mixed:
         given, held = market.own_share_quote(held, history)
     held = capmove.with_notice(held, notices)       # task #935: how long a market value stays held back depends on the company's notices
-    live, quote_from = market.newest_quote(given, held, history)
-    if mixed and quote_from == "candle":
+    live, quote_from = market.newest_quote(given, held, history, bundle.get("officialClose"))
+    if mixed and quote_from in ("candle", "close"):
         live = {**live, "ownShare": True}
     live = capmove.with_notice(live, notices)
     if quote_from:
-        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
+        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, {"held": "stored report's", "close": "exchange's official close"}.get(quote_from, "last candle's"))
     # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
     settled = settled_shares.covers(symbol)
     if settled:

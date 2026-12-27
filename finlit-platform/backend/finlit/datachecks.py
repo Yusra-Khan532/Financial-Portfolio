@@ -72,7 +72,8 @@ LASTMOD_STALE_DAYS = 7
 NAV_GAP_DAYS = 4         # the page's NAV date may lead the stored history by a weekend and a holiday, no more
 LEVELS = ("green", "amber", "red")
 SHARE_BUDGET_S = 180.0    # check 4 starts no new batch of companies after this long, nor after the run's own limit
-LABELS = {"sources": "Twenty companies against a second source", "actions": "Splits and bonuses end to end", "dates": "Last-updated dates agree"}
+LABELS = {"sources": "Twenty companies against a second source", "actions": "Splits and bonuses end to end", "dates": "Last-updated dates agree",
+          "closes": "Official closes, NSE against BSE"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -571,6 +572,7 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
         kinds = Counter(x.rsplit("x from ", 1)[1] for x in act_how)
         checks[1]["message"] += "; sizes known from " + ", ".join(f"{k} ({n})" for k, n in kinds.most_common())
     checks.append(await _share_counts(store, today, min(SHARE_BUDGET_S, max(0.0, budget_s - (time.monotonic() - t0)))))
+    checks.append(await _closes_apart(store))
     result = {"at": now.isoformat(), "date": seed, "level": overall(checks), "checks": checks, "stoppedAtLimit": stopped,
               "secondSource": "Upstox quarterly results" if upstox is not None and getattr(upstox, "enabled", False) else None,
               "seconds": round(time.monotonic() - t0, 1), "readOnly": True}
@@ -594,6 +596,31 @@ async def _name_last_trades(store: Any, findings: List[Dict[str, Any]]) -> None:
             explain_closes([f for f in closes if f["day"] == d], await asyncio.wait_for(eod_bhav.last_trades(date.fromisoformat(d)), 60), codes)
     except Exception:   # noqa: BLE001
         log.exception("the closes that differ were not explained")
+
+
+def closes_apart(note: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Check 5 (task #942), from what the end-of-day files said (eod_bhav.APART_KEY): the companies whose official closes at NSE and BSE differ by over 5%.
+    Over 25% a person looks: a wrong code would show another company's price, and the page keeps the price it held. Pure."""
+    rows = (note or {}).get("rows") or []
+    found = []
+    for sym, nse, bse, nv, bv in rows:
+        d = bse / nse - 1
+        found.append(finding("closes", sym, "close", "amber" if abs(d) > 0.25 else "green", f"{sym} close on {note['day']}: NSE ₹{nse:,.2f} ({nv or 0:,} shares traded), "       # type: ignore[index]
+                             f"BSE ₹{bse:,.2f} ({bv or 0:,}), {d * 100:+.1f}%. FinLit shows NSE's.", nse, bse, d))
+    wide = sum(f["level"] == "amber" for f in found)
+    msg = "no end-of-day file of both exchanges in the last days" if note is None else f"{len(rows)} companies' closes differ by over 5% between NSE and BSE on {note['day']}, {wide} by over 25%"
+    return {"key": "closes", "label": LABELS["closes"], "level": "amber" if wide or note is None else "green", "checked": len(rows), "bad": wide, "message": msg,
+            "findings": found[:40], "notChecked": [], "examples": [f["message"] for f in found[:3]]}
+
+
+async def _closes_apart(store: Any) -> Dict[str, Any]:
+    from .eod_bhav import APART_KEY
+    try:
+        raw = await store.redis.get(APART_KEY)
+        return closes_apart(json.loads(raw) if raw else None)
+    except Exception:
+        log.exception("the closes of the two exchanges could not be compared")
+        return closes_apart(None)
 
 
 async def _share_counts(store: Any, today: date, budget_s: float) -> Dict[str, Any]:

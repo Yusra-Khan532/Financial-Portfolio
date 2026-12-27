@@ -126,6 +126,22 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     return n
 
 
+def lay_closes(records: List[dict], closes: Dict[str, dict]) -> int:
+    """Task #942: the exchange's official close takes the place of a last trade or midday price of the same day or an older one (officialclose.takes): price,
+    day change, volume and time together. The market value follows in settle_counts, by its own rules. Pure."""
+    from .. import officialclose
+    n = 0
+    for r in records:
+        q, at = closes.get(r["symbol"]), r.get("traded_at")
+        if not officialclose.takes(q, {"price": r["price"], "asOf": at.isoformat() if at else None}):
+            continue
+        if r["market_cap"] and r["price"]:
+            r["market_cap"] = round(r["market_cap"] * q["price"] / r["price"], 2)      # type: ignore[index]
+        r.update(price=q["price"], change_pct=q["changePct"], volume=q["volume"], traded_at=datetime.fromisoformat(q["asOf"]))      # type: ignore[index]
+        n += 1
+    return n
+
+
 async def own_reports(store, mixed: Any) -> Dict[str, dict]:
     """Task #936: {share: what its stored report says of it}: the 52-week range (the year of its own candles) and the quote with its market value, so its
     page, the screener and the lists say the same; a share with no stored report has none. Only the few mixed shares are read."""
@@ -289,6 +305,33 @@ async def dhan_overlay(records: List[dict], store, dhan_client, mixed: Any = ())
     return n
 
 
+async def at_close(store, closes: Dict[str, dict]) -> int:
+    """Task #942: the stored rows brought to the official closes, between two listing runs: the same steps as a run, from the row itself. Returns how many moved."""
+    from ..store import mixed_shares
+    async with store.pool.acquire() as conn:
+        held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
+        records = [dict(h) for h in held.values()]
+        before = {r["symbol"]: (r["price"], r["traded_at"]) for r in records}
+        lay_closes(records, closes)
+        records = [r for r in records if (r["price"], r["traded_at"]) != before[r["symbol"]]]
+        if not records:
+            return 0
+        notices = await _notices(conn, held)
+        actions = await _actions(conn, datetime.now(IST).date())
+    mixed = await mixed_shares(store)
+    own = {r["symbol"]: (r["market_cap"], r["shares_day"]) for r in records if r["symbol"] in mixed}      # its row may rest on the other share's price: no step to judge
+    settle_counts(records, {}, {s: h for s, h in held.items() if s not in mixed}, notices, actions)
+    for r in records:
+        if r["symbol"] in own and r["market_cap"] is None:
+            r["market_cap"], r["shares_day"] = own[r["symbol"]]
+    async with store.pool.acquire() as conn:
+        await conn.executemany("UPDATE listing_quotes SET price = $2, change_pct = $3, market_cap = $4, volume = $5, traded_at = $6, shares_day = $7, cap_hold = $8::jsonb, "
+                               "updated_at = now() WHERE symbol = $1",
+                               [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["volume"], r["traded_at"], r["shares_day"],
+                                 json.dumps(r["cap_hold"]) if r["cap_hold"] else None) for r in records])
+    return len(records)
+
+
 async def refresh_listing(client, store, force: bool = False, dhan_client=None) -> Dict[str, Any]:
     """Refresh the symbol list and every company's quote. Safe to run twice; refuses to replace good rows with a short or empty answer."""
     if not force:
@@ -319,6 +362,8 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     lists = {r["symbol"]: {k: r[k] for k in ("price", "market_cap", "traded_at")} for r in records}
     kept = keep_newest(records, held)
     from_dhan = await dhan_overlay(records, store, dhan_client, mixed)
+    from .. import officialclose
+    at_close = lay_closes(records, await officialclose.load_safe(store))
     # a mixed share's count is its stored report's (hold_mixed): its row of the last run may rest on the other share's price, a step that is no bonus
     counts = settle_counts(records, lists, {s: h for s, h in held.items() if s not in mixed}, notices, actions)
     for r in records:
@@ -350,4 +395,4 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
             log.exception("the record dates were not shared")
     with_price = sum(1 for r in records if r["price"] is not None)
     log.info("listing refreshed: %d listed, %d quoted, %d with a price", len(universe), len(records), with_price)
-    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, **counts, "stoppedTrading": stopped}
+    return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, "officialClose": at_close, **counts, "stoppedTrading": stopped}

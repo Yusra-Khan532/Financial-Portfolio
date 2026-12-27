@@ -82,7 +82,8 @@ function PriceBlock({ s }: { s: Summary }) {
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
       {q.change == null && q.changeNote && <span className="cov-note" role="note">{q.changeNote}</span>}
-      {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
+      {q.price != null && q.official && q.asOf && <span className="hx-asof" title={`The official closing price of ${q.official}, from its end-of-day file. A live price takes its place when trading opens again.`}>Close {fmtDate(q.asOf)}, {q.official}</span>}
+      {q.price != null && !q.official && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
       {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
         market value are left out of FinLit's counts, sums and screens.</span>}
