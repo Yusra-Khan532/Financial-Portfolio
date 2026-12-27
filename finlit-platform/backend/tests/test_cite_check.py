@@ -1,0 +1,128 @@
+"""The writer's lines checked by the ids they cite (finlit/ask/citecheck.py; the coordinator's terms of 27 Dec 2026, #2724).
+
+A made-up cables maker, Kalinga Cables Ltd (KALCAB), with one quarter against the same quarter a year before."""
+import pytest
+
+from finlit.ask import answerdoc as D
+from finlit.ask import citecheck as C
+
+SRC = "kalcab_results"
+LEARN = "learn_volume"
+
+
+def _doc():
+    cells = {
+        "kalcab.rev.q2fy27": D.cell(2410.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.rev.q2fy26": D.cell(2150.0, "inr_cr", "Q2 FY26", SRC, "consolidated"),
+        "kalcab.np.q2fy27": D.cell(196.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.np.q2fy26": D.cell(214.0, "inr_cr", "Q2 FY26", SRC, "consolidated"),
+        "kalcab.copper.q2fy27": D.cell(812.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.wirevol.q2fy27": D.cell(41.0, "count", "Q2 FY27", SRC, "consolidated"),
+    }
+    cells["kalcab.rev.growth"] = D.derive("growth", "this quarter's sales against the same quarter a year before",
+                                          ["kalcab.rev.q2fy27", "kalcab.rev.q2fy26"], cells, "pct", "Q2 FY27", signed=True)
+    cells["kalcab.np.growth"] = D.derive("growth", "this quarter's net profit against the same quarter a year before",
+                                         ["kalcab.np.q2fy27", "kalcab.np.q2fy26"], cells, "pct", "Q2 FY27", signed=True)
+    cells["kalcab.np.growth.size"] = D.derive("size", "the size of that change", ["kalcab.np.growth"], cells, "pct", "Q2 FY27")
+    cells["kalcab.npm.q2fy27"] = D.derive("share", "net profit as a share of sales", ["kalcab.np.q2fy27", "kalcab.rev.q2fy27"], cells, "pct", "Q2 FY27")
+    blocks = [
+        {"kind": "quote", "items": [
+            {"text": "Net profit fell because copper prices rose faster than the company could pass them on to buyers.", "source": SRC},
+            {"text": "Managing director Ravi Sahu said orders from power utilities were the highest in the company's history.", "source": SRC},
+            {"text": "The board approved a new plant at Cuttack, and the company's export orders fell.", "source": SRC}]},
+        {"kind": "definition", "text": "Wire volume is the length of wire sold in the period, in thousand kilometres.", "source": LEARN},
+        {"kind": "sources", "items": [{"id": SRC, "name": "Kalinga Cables results filing", "link": "https://www.nseindia.com/x", "date": "2026-10-28"},
+                                      {"id": LEARN, "name": "FinLit Learn: wire volume", "link": "/learn/wire-volume"}]},
+    ]
+    return {"subject": {"kind": "company", "id": "KALCAB"}, "private": False, "cells": cells, "blocks": blocks}
+
+
+NAMES = {"KALCAB": ["Kalinga Cables Ltd", "Kalinga Cables", "Kalinga"], "PARAMWIRE": ["Paramount Wires Ltd", "Paramount Wires"]}
+
+
+def faults(text):
+    return C.check_lines(_doc(), [text], NAMES)[0].faults
+
+
+RIGHT = [
+    "Kalinga Cables' sales were {kalcab.rev.q2fy27} in Q2 FY27, against {kalcab.rev.q2fy26} a year earlier.",
+    "Sales rose {kalcab.rev.growth} to {kalcab.rev.q2fy27} in the September 2026 quarter.",
+    "Net profit fell {kalcab.np.growth.size} to {kalcab.np.q2fy27} from {kalcab.np.q2fy26}.",
+    "Net profit was {kalcab.np.q2fy27}, down from {kalcab.np.q2fy26} a year before.",
+    "Copper cost of {kalcab.copper.q2fy27} was about a third of sales of {kalcab.rev.q2fy27}.",
+    "The net margin was {kalcab.npm.q2fy27} in Q2 FY27.",
+    "Net profit fell because copper prices rose faster than the company could pass them on to buyers [e1].",
+    "Managing director Ravi Sahu said orders from power utilities were the highest in the company's history [e2].",
+    "The board approved a new plant at Cuttack [e3].",
+    "Wire volume is the length of wire sold in the period, in thousand kilometres [e4].",
+    "A higher net margin means more of each rupee of sales is kept as profit.",
+    "Sales were 2,410 crore in the quarter.",                                       # typed: exactly one cell holds it
+    "Consolidated net profit was {kalcab.np.q2fy27}.",
+]
+
+WRONG = [
+    ("Sales were {kalcab.np.q2fy27} in Q2 FY27.", "named as revenue"),
+    ("Paramount Wires' net profit was {kalcab.np.q2fy27}.", "said of PARAMWIRE"),
+    ("Net profit was {kalcab.np.q2fy27} in Q1 FY27.", "said for Q1 FY27"),
+    ("Standalone net profit was {kalcab.np.q2fy27}.", "said as standalone"),
+    ("Net profit rose {kalcab.np.growth.size} to {kalcab.np.q2fy27}.", "said to rise"),
+    ("Net profit was {kalcab.np.q2fy27} crore.", "written after a figure"),
+    ("Sales growth stood at about {kalcab.rev.q2fy27}.", "said as a change"),
+    ("Sales rose to {kalcab.rev.growth}.", "said as a level"),
+    ("Sales rose by {kalcab.rev.q2fy27}.", "said as a change"),
+    ("Net profit fell because the board approved a new plant at Cuttack [e3].", "does not state as a cause"),
+    ("Copper cost of {kalcab.copper.q2fy27} was about half of sales of {kalcab.rev.q2fy27}.", "not 0.50"),
+    ("Managing director Ravi Sahu said export orders were the highest ever [e1].", "does not say this"),
+    ("Sales were 2,500 crore in the quarter.", "no held figure fits"),
+    ("Kalinga Cables won a large order from a railway company.", "a claim with no sentence cited"),
+    ("Net profit was {kalcab.np.q3fy27}.", "no such figure"),
+    ("Net profit was nearly double the year before's {kalcab.np.q2fy26} at {kalcab.np.q2fy27}.", "not 2.00"),
+    ("Managing director Ravi Sahu said orders from power utilities were not the highest in the company's history [e2].", "the opposite"),
+]
+
+
+@pytest.mark.parametrize("text", RIGHT)
+def test_a_right_line_passes(text):
+    assert faults(text) == []
+
+
+@pytest.mark.parametrize("text,why", WRONG)
+def test_a_wrong_line_is_cut_for_its_reason(text, why):
+    got = faults(text)
+    assert got and any(why in f for f in got), got
+
+
+def test_a_typed_figure_is_attached_to_the_one_cell_that_holds_it():
+    line = C.check_lines(_doc(), ["Net profit was Rs 196 crore in Q2 FY27."], NAMES)[0]
+    assert line.faults == [] and line.attached == ["kalcab.np.q2fy27"] and line.text == "Net profit was {kalcab.np.q2fy27} in Q2 FY27."
+
+
+def test_one_cut_line_never_takes_the_others_with_it():
+    got = C.check_lines(_doc(), [RIGHT[0], WRONG[0][0], RIGHT[1]], NAMES)
+    assert [bool(x.faults) for x in got] == [False, True, False]
+
+
+def test_a_word_the_check_does_not_know_is_no_contradiction():
+    assert faults("Wire volume was {kalcab.wirevol.q2fy27} thousand kilometres in Q2 FY27.") == []
+    assert faults("Same-store sales of {kalcab.copper.q2fy27} is a made-up measure the table does not know.") == []
+
+
+def test_periods_read_in_their_usual_forms():
+    assert C.periods_in("Q2 FY27") == C.periods_in("the September 2026 quarter") == C.periods_in("quarter ended 30 Sep 2026") == {("q", 27, 2)}
+    assert C.periods_in("FY27") == {("y", 27, 0)} and C.periods_in("in 2026") == set()
+
+
+def test_ids_never_reach_the_member_and_the_badges_come_from_them():
+    shown, marks = C.member_text(_doc(), "Net profit fell to {kalcab.np.q2fy27} because copper prices rose [e1].")
+    assert shown == "Net profit fell to \u20b9196 crore because copper prices rose."
+    assert "{" not in shown and "[e" not in shown and marks == [SRC]
+
+
+def test_a_private_document_holds_nothing_to_cite():
+    doc = {**_doc(), "private": True}
+    assert C.check_lines(doc, ["Net profit was {kalcab.np.q2fy27}."], NAMES)[0].faults == ["{kalcab.np.q2fy27}: no such figure"]
+
+
+def test_how_often_figures_were_typed_and_could_not_be_attached():
+    got = C.check_lines(_doc(), [RIGHT[0], "Sales were 2,500 crore in the quarter.", "Sales were 2,410 crore in the quarter."], NAMES)
+    assert C.uncited_share(got) == pytest.approx(1 / 3)
