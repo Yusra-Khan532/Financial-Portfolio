@@ -275,10 +275,26 @@ def test_a_cut_never_leaves_a_claim_without_its_condition():
     assert G._cut(f"{w}; but only {x}; {z}.")[0] != f"{w}."                               # never cut before "but only"
 
 
-def test_with_no_clean_cut_a_sentence_stands_whole_up_to_60_words_else_no_line_one():
+def test_with_no_clean_cut_a_sentence_over_45_words_is_no_line_one():
+    # the coordinator, 27 Dec 2026 (11:17): the 45-word cap stays (it used to stand whole up to 60); with no cut, the FAQ goes to AI-CONTENT
     s50 = " ".join(["word"] * 49) + " end."
-    assert G._cut(s50) == (s50, "")
+    assert G._cut(s50) == ("", "")
     assert G._cut(" ".join(["word"] * 70) + ".") == ("", "")
+
+
+def test_a_trailing_citation_moves_out_of_line_one_and_a_cut_keeps_every_part_asked():
+    long = ("Japan's consumer prices excluding fresh food have been rising at around 2.5% a year recently, and the Bank of Japan judges "
+            "underlying inflation to be generally consistent with its 2% target, with wages and prices rising in interaction and medium- to "
+            "long-term inflation expectations at around 2% (BOJ statement, 18 Dec 2026).")
+    line, rest = G._cut(long, "Is Japan finally out of deflation?")
+    assert line.endswith("consistent with its 2% target.") and rest.startswith("With wages and prices rising in interaction")
+    assert "(BOJ statement" not in line
+    two = ("The ECB's November 2026 Financial Stability Review gives two reasons the gap appears: euro area markets hold less of their value in "
+           "technology and AI-related firms, so they miss out on those firms' valuation gains, while US tech valuations rest on ambitious "
+           "earnings expectations, though below their record.")
+    assert G._cut(two, "Why are European stocks cheaper than US stocks?") == ("", "")     # "two reasons": both in line one, or no cut
+    cited = " ".join(["w"] * 44) + " (provisional, read 23 Dec 2026)."
+    assert G._cut(cited) == (" ".join(["w"] * 44) + ".", "The figures are provisional, read 23 Dec 2026.")
 
 
 def test_a_one_word_first_sentence_is_read_with_the_next():

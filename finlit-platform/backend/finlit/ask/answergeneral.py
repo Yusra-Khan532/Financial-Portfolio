@@ -181,16 +181,42 @@ class _Made:
 _CONDITION = re.compile(r"^(?:but|except|unless|if|only|provided|subject to|up to|as long as|though|although|while|until|when|where|so long)\b", re.I)
 
 
-def _cut(sentence: str) -> Tuple[str, str]:
-    """(line one, the rest) for a first sentence over LINE_ONE words (the coordinator, 27 Dec 2026): its leading whole clauses, cut at a
-    semicolon, within LINE_ONE words; never a cut that leaves a claim without its condition (the rest opening "but", "if", "except", "up to"
-    and the like), and never inside a clause. No clean cut: the whole sentence up to LINE_ONE_WHOLE words, else nothing."""
-    parts = sentence.split("; ")
-    for k in range(len(parts) - 1, 0, -1):
-        head, tail = "; ".join(parts[:k]), "; ".join(parts[k:])
-        if len(head.split()) <= LINE_ONE and not _CONDITION.match(tail):
-            return head.rstrip(",:") + ".", tail[:1].upper() + tail[1:]
-    return (sentence, "") if len(sentence.split()) <= LINE_ONE_WHOLE else ("", "")
+_CITED = re.compile(r"\s?\(([^()]{3,90}?(?:\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* 20\d\d|\bread\b|\bprovisional\b)[^()]{0,40})\)"
+                    r"(?=\.?$)")
+_CLAUSE_AT = re.compile(r"(?:,\s(?=(?:while|with|and|though|which|as|so|after|before|but)\b)|:\s|\s\u2014\s)")
+
+
+_STRONG_IF = re.compile(r"^(?:except|unless|only if|but only|provided|subject to|as long as|so long as|if)\b", re.I)
+_COUNTED = re.compile(r"\b(?:two|three|four|five|six|both)\s(?:\w+\s)?(?:reasons|ways|things|factors|parts|steps|causes|changes|measures)\b", re.I)
+
+
+def _cut(sentence: str, question: str = "") -> Tuple[str, str]:
+    """(line one, the rest) for a first sentence over LINE_ONE words (the coordinator, 27 Dec 2026): (1) a trailing citation moves out of
+    line one ("(BOJ statement, 18 Dec 2026)" follows as "Source: ..."); (2) else a cut at a semicolon or a clause, where what stands before
+    is a whole sentence within LINE_ONE words that answers every part the whole sentence answers of the question asked, and the rest
+    follows at once, no word lost; never a cut that leaves a claim without its condition ("only if", "except", "before tax"). (3) No such
+    cut: nothing (the FAQ's first sentence is for AI-CONTENT to rewrite)."""
+    cited = _CITED.search(sentence)
+    if cited:
+        line = sentence[:cited.start()].rstrip(" ,") + "."
+        if len(line.split()) <= LINE_ONE:
+            said = cited.group(1).strip()
+            return line, (f"The figures are {said}." if said[:1].islower() else f"Source: {said}.")    # "provisional, read 23 Dec 2026"
+        sentence = line
+    want = _answering(question, sentence) if question else 0
+    cuts = [m.start() for m in re.finditer(r";\s", sentence)] + [m.start() for m in _CLAUSE_AT.finditer(sentence)]
+    for at in sorted(set(cuts), reverse=True):
+        head, tail = sentence[:at].rstrip(",:;— "), sentence[at:].lstrip(",:;— ").strip()
+        if not head or not tail or len(head.split()) > LINE_ONE or re.search(r"\b(?:before|after) tax\b", tail, re.I):
+            continue
+        if _CONDITION.match(tail) or any(_STRONG_IF.match(x.strip()) for x in re.split(r";\s|,\s|:\s", tail)):
+            continue                                              # a condition in the rest belongs to the claim: never cut before it
+        if question and _answering(question, head) < want:
+            continue                                              # the cut would leave a part asked in the rest
+        if _COUNTED.search(head) and not _COUNTED.search(tail):
+            continue                                              # "gives two reasons ...": both stay in line one, or no cut
+        return head + ".", tail[:1].upper() + tail[1:]           # no word lost: "So they miss out ..." follows at once
+    return "", ""
 
 
 def _answering(question: str, sentence: str) -> int:
@@ -204,12 +230,12 @@ def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]
     if not ss:
         return "", ss
     if len(ss[0].split()) > LINE_ONE:
-        line, more = _cut(ss[0])
+        line, more = _cut(ss[0], question)
         return line, ([more] if more else []) + ss[1:] if line else ss
     line, rest = ss[0], ss[1:]
     while rest and len((line + " " + rest[0]).split()) <= LINE_ONE and (lead.get("kind") == "definition" or len(line.split()) < SHORT):
         line, rest = line + " " + rest[0], rest[1:]
-    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE_WHOLE:
+    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE:
         line, rest = line + " " + rest[0], rest[1:]   # the sentence that answers stays in line one (the coordinator, PRT-17: 50.2% and 11.3%)
     return line, rest
 
@@ -944,6 +970,8 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
     line, rest = _line_one({**lead, "text": said}, question)
     line = crore(answer_line(_with_subject(line, pair["q"]), pair["q"])) if line else ""
     line = line if line and answers_asked(question, line, lead) else ""     # MFD-17, MAC-08: another subject never leads
+    if line and not re.search(r"\d", line) and not _answering(question, line):
+        line = ""                                                 # ECO-14: "The US figures point in different directions." answers nothing asked
     line = _with_period(line, pair["q"]) if line else ""
     if not line:
         return None
