@@ -133,10 +133,23 @@ def _said(text: str) -> str:
 # Short words that carry the whole question (the coordinator, 27 Dec 2026): never dropped for being short. Words in capitals count too.
 _SHORT = {"call", "put", "buy", "sell", "sip", "emi", "nri", "etf", "ipo", "gst", "tds", "nav", "pe", "pb", "f&o", "fd", "rd", "ppf", "nps", "elss",
           "huf", "kyc", "ltcg", "stcg", "tax", "fee", "gold", "debt", "loan", "rent", "min", "max", "low", "high", "long", "short"}
-# Words that are the same thing, by a short written list; opposites are never equal.
-_EQUAL = {"moved": "trans", "move": "trans", "moves": "trans", "transf": "trans", "taxed": "tax", "taxes": "tax", "taxat": "tax", "stock": "share",
-          "stocks": "share", "cost": "fee", "costs": "fee", "charg": "fee", "fees": "fee", "purch": "buy", "bough": "buy", "buyin": "buy",
-          "sold": "sell", "selli": "sell", "payme": "pay", "paid": "pay", "pays": "pay"}
+# Words that are the same thing, by a short written list (the coordinator, 27 Dec 2026); opposites are never equal. One list for the
+# answer side (faqlead) and the grader (leadcheck). A group's first member is its name.
+EQUAL_WORDS = [{"lock-in", "locked", "lock", "lockin"}, {"lowest", "smallest", "least"}, {"highest", "largest", "biggest"},
+               {"bad-loans", "npa", "npas", "non-performing", "gross-npa"}, {"fii", "fiis", "fpi", "fpis", "foreign-investors", "foreign-investor"},
+               {"dii", "diis", "domestic-institutions"}, {"stock", "share", "equity-share"}, {"firm", "company"},
+               {"earn", "earns", "earning", "make-money"}, {"tax", "taxed", "taxation", "taxes"},
+               {"fee", "fees", "charge", "charges", "charged"}, {"transfer", "transferred", "move", "moved", "moves"},
+               {"buy", "bought", "buying", "purchase", "purchased"}, {"sell", "sold", "selling"}, {"pay", "paid", "pays", "payment"}]
+# Two-word names joined into one word before reading, so they match the groups above.
+EQUAL_PHRASES = (("bad loans", "bad-loans"), ("gross npa", "gross-npa"), ("foreign investors", "foreign-investors"),
+                 ("foreign investor", "foreign-investor"), ("domestic institutions", "domestic-institutions"), ("make money", "make-money"),
+                 ("equity share", "equity-share"))
+_NAME_OF = {w: min(g) for g in EQUAL_WORDS for w in g}
+# Words and phrases that ask nothing ("Explain what working capital means" = "What is working capital?"), and word forms read as one stem
+_ASKING = {"explain", "mean", "means", "meaning", "tell", "describe", "money"}
+_ASKING_PHRASES = re.compile(r"\b(?:do i pay|for me|how long)\b", re.I)
+_FORM = {"investor": "investor", "investors": "investor"}           # "invest", "invested", "investing" share a stem; an investor is not one
 
 
 _EMPTY = {"come", "comes", "came", "coming", "get", "gets", "got", "go", "goes", "went"}   # verbs that ask nothing ("come close" = "are close")
@@ -144,24 +157,32 @@ _EMPTY = {"come", "comes", "came", "coming", "get", "gets", "got", "go", "goes",
 
 def _content(text: str) -> set:
     """A question's content words for the swap test: no stop word, every short word in _SHORT or in capitals kept, plurals and the equal
-    words of _EQUAL read as one, the when-words (this month, last week) left out, an aside in brackets left out."""
+    words of EQUAL_WORDS (and EQUAL_PHRASES) read as one, words that ask nothing left out, the when-words (this month, last week) left out, an aside in brackets left out."""
     out = set()
-    for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&/+'-]*", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or "")))):
+    text = _ASKING_PHRASES.sub(" ", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or ""))))
+    for a, b in EQUAL_PHRASES:
+        text = re.sub(r"\b" + re.escape(a) + r"\b", b, text, flags=re.I)
+    for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&/+'-]*", text):
         w = w.strip("'-/+")
         low = w.lower().rstrip("'").removesuffix("'s")
         if not low or re.fullmatch(r"[\d.,]+", low):
             continue                                                # a figure: the figure marks decide those
+        if low in _NAME_OF or low.rstrip("s") in _NAME_OF:
+            out.add(_NAME_OF.get(low) or _NAME_OF[low.rstrip("s")])  # one of the equal words: its group's name
+            continue
         if re.search(r"[\d/+&]", low) or (w.isupper() and len(w) >= 2):
             out.add(low)                                            # a short name kept whole: P/E, 80C, T+1, F&O, Q2, 10-year, IT, US
             continue
-        if (low in _STOP or low in _EMPTY) and low not in _SHORT:
+        if (low in _STOP or low in _EMPTY or low in _ASKING) and low not in _SHORT:
+            continue
+        if low in _FORM:
+            out.add(_FORM[low])
             continue
         if len(low) < 3 and low not in _SHORT and not (w.isupper() and len(w) >= 2):
             continue
         if len(low) > 3 and low.endswith("s") and not low.endswith("ss"):
             low = low[:-1]
         stem = low if low in _SHORT else low[:5]
-        stem = _EQUAL.get(low, _EQUAL.get(stem, _EQUAL.get(low[:6], stem)))
         if stem not in _WHEN:
             out.add(stem)
     return out
@@ -187,9 +208,15 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
         return True
     if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
         return False                                                # a word swapped, or "not" on one side only
-    if not (_content(asked) - _content(held)) <= _content(answer):
+    x, y = _content(asked), _content(held)
+    if not (x - y) <= _content(answer):
         return False                                                # every asked word the FAQ's question lacks stands in its answer
-    return _places(asked) == _places(held) and (asks_same(asked, held) or strict_match(asked, held, answer))
+    if _places(asked) != _places(held) or _ways(asked) != _ways(held):
+        return False
+    if not set(re.findall(r"\d+(?:\.\d+)?", asked)) <= set(re.findall(r"\d+(?:\.\d+)?", held)):
+        return False                                                # a figure asked that the FAQ's question does not name
+    # one question's words inside the other's (no swap): three in four of the FAQ question's own words asked, read by the equal words
+    return bool(x) and bool(y) and len(x & y) >= 0.75 * len(y) or asks_same(asked, held) or strict_match(asked, held, answer)
 
 
 CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
