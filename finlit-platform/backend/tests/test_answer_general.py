@@ -603,7 +603,7 @@ def test_with_nothing_on_the_subject_line_one_says_what_is_not_held_then_the_mea
                      "more puts than calls.", "date": "27 Dec 2026"}
     doc = G.general(q, [off, gloss], [])
     assert doc is not None and D.validate(doc) == []
-    assert _kinds(doc)[0] == "verdict" and doc["blocks"][0]["text"].startswith("FinLit does not hold")
+    assert _kinds(doc)[0] == "verdict" and doc["blocks"][0]["text"].startswith("FinLit doesn't hold")
     assert any(b["kind"] == "definition" for b in doc["blocks"]) and "factor" not in D.to_text(doc).lower()   # nothing made of the other FAQ
     meaning = {**gloss, "source": "FinLit Glossary › Opportunity cost", "text": "The value of the best alternative you give up when you choose."}
     doc = G.general("What is opportunity cost, with an investing example?", [off, meaning], [])               # EDU-08: what it is, asked
@@ -678,7 +678,7 @@ def _hon(q, links=()):
 def test_the_honest_document_names_what_is_not_held_by_its_subject_then_the_glossary_meaning():
     doc = _hon("What is the put-call ratio telling us about the Nifty?")                                        # MKT-23
     assert _kinds(doc) == ["verdict", "definition", "sources"]
-    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly on the put-call ratio (PCR); nothing is guessed."
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold the put-call ratio (PCR)."
     assert doc["blocks"][1]["term"] == "Put-call ratio (PCR)" and doc["blocks"][2]["items"][0]["link"].startswith("/glossary#")
     assert "Nifty" not in doc["blocks"][0]["text"]                                     # never the question quoted back
 
@@ -686,33 +686,33 @@ def test_the_honest_document_names_what_is_not_held_by_its_subject_then_the_glos
 def test_the_honest_document_with_no_subject_and_no_page_is_one_line():
     doc = _hon("Is the market closed on Monday for a holiday?",                                                # NEW-14
                [{"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"}])
-    assert _kinds(doc) == ["verdict"] and doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+    assert _kinds(doc) == ["verdict"] and doc["blocks"][0]["text"] == "FinLit doesn't hold an answer to this question."
 
 
 def test_the_honest_document_keeps_the_pages_the_honest_reply_chose_and_never_a_bare_index():
     doc = _hon("What are the top exports of India?", [{"to": "/learn/economy/india-trade", "label": "India's trade"},
                                                       {"to": "/learn", "label": "FinLit Learn"}, {"to": "/glossary", "label": "Glossary"}])
     assert [x["link"] for x in doc["blocks"][-1]["items"]] == ["/learn/economy/india-trade"]
-    assert doc["blocks"][0]["text"].endswith("on the top exports of India; nothing is guessed.")
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold the top exports of India."
 
 
 def test_a_difference_asked_is_the_subject_and_each_term_it_names_has_its_meaning():
     doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")          # FIS-04
-    assert doc["blocks"][0]["text"] == ("FinLit does not hold a figure that answers this directly on the difference between fiscal deficit, "
-                                        "revenue deficit and primary deficit; nothing is guessed.")
+    assert doc["blocks"][0]["text"] == ("FinLit doesn't hold a text on the difference between fiscal deficit, revenue deficit and primary "
+                                        "deficit.")
     assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"] == ["Fiscal deficit", "Primary deficit"]
     doc = _hon("What is the difference between GDP and GVA, and why do they diverge?")                          # ECO-02: never "on GDP"
-    assert doc["blocks"][0]["text"].endswith("on the difference between GDP and GVA; nothing is guessed.")
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold a text on the difference between GDP and GVA."
 
 
 def test_several_terms_asked_have_no_one_term_as_subject():
     doc = _hon("What are IRR, TVPI, DPI and PME, and why can IRR mislead?")                                     # PEQ-12
-    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold an answer to this question."
     assert len([b for b in doc["blocks"] if b["kind"] == "definition"]) == 3
 
 
 def test_a_glossary_name_is_written_as_the_member_wrote_it_and_anti_dilution_is_not_dilution():
-    assert _hon("What are the Basel III capital rules in plain words?")["blocks"][0]["text"].endswith("on Basel III; nothing is guessed.")
+    assert _hon("What are the Basel III capital rules in plain words?")["blocks"][0]["text"] == "FinLit doesn't hold Basel III."
     terms = [b["term"] for b in _hon("What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?")["blocks"]
              if b["kind"] == "definition"]
     assert "Dilution" not in terms and terms[:2] == ["Liquidation preference", "Pro-rata rights"]
@@ -831,7 +831,7 @@ def test_a_difference_whose_terms_are_all_held_puts_both_meanings_side_by_side()
                                         "from the core business: revenue minus operating costs, before interest, depreciation, tax and other income.")
     assert doc["blocks"][1]["text"] == "FinLit holds no text comparing them."
     doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")     # one of three not held: not side by side
-    assert doc["blocks"][0]["text"].startswith("FinLit does not hold")
+    assert doc["blocks"][0]["text"].startswith("FinLit doesn't hold")
 
 
 def test_com_03_cmd_01_mfd_29():
@@ -937,3 +937,13 @@ def test_a_sections_line_on_another_subject_never_leads():
                                "Advanced economies grow about 2% in 2026; emerging economies slow to 3.7% as the Middle East contracts.", imf)
     world = {**seafood, "kind": "faq"}
     assert G.answers_asked("Is China's economy slowing?", "China: 4.5% a year in Jul–Sep 2026.", world)        # "China's economy" is no thing owned
+
+
+def test_the_honest_line_never_says_answers_this_directly_and_a_held_series_is_never_not_held():
+    # the coordinator, 27 Dec 2026 (12:12): "FinLit doesn't hold <subject>."; a series a builder answers (ECO-13: #2732's unemployment
+    # rate) is never said not held: its builder went first and failed, so FinLit couldn't read it just now
+    for q in ("What is the put-call ratio telling us about the Nifty?", "What are the top exports of India?", "Is the market closed on Monday?"):
+        assert "answers this directly" not in D.to_text(_hon(q)) and "nothing is guessed" not in D.to_text(_hon(q))
+    doc = _hon("What is India's unemployment rate in the latest labour force survey?")
+    assert doc["blocks"][0]["text"] == "FinLit couldn't read India's unemployment rate just now; ask again in a few minutes."
+    assert "doesn't hold" not in D.to_text(doc)

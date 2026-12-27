@@ -1213,6 +1213,19 @@ def _lower_first(text: str) -> str:
     return text[:1].lower() + text[1:] if plain else text
 
 
+def held_line(question: str, phrase: str, between: bool = False) -> str:
+    """Line one of the honest document (the coordinator, 27 Dec 2026, 12:12): "FinLit doesn't hold <subject>.", never the old "does not
+    hold a figure that answers this directly ...; nothing is guessed."; a difference: "FinLit doesn't hold a text on <it>."; no subject read:
+    "FinLit doesn't hold an answer to this question." A series FinLit keeps (answerseries: CPI, unemployment, the gold price ...) is never
+    said not held: its builder went first and could not read it, so "FinLit couldn't read <subject> just now." (ECO-13)."""
+    from .answerseries import asked as series_asked
+    if series_asked(question):
+        return f"FinLit couldn't read {phrase or 'this figure'} just now; ask again in a few minutes."
+    if not phrase:
+        return "FinLit doesn't hold an answer to this question."
+    return f"FinLit doesn't hold a text on {phrase}." if between else f"FinLit doesn't hold {phrase}."
+
+
 def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
     """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
     (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
@@ -1247,7 +1260,7 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
             phrase = f"{owner.group(1)} {re.sub(r'^the ', '', phrase)}" if owner else phrase   # "Bajaj Finance's ROE", not "the ROE" (COM-11)
     if phrase and D.typed_figure(phrase):
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
-    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": f"{ladder.HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."}]
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": held_line(q, phrase, bool(between))}]
     kind, name = "concept", subject
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
