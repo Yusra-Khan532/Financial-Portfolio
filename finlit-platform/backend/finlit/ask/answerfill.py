@@ -26,6 +26,7 @@ RESULTS_SRC = "FinLit company report, quarterly results"
 MATERIAL = 0.15                 # a one-off this large against net profit is named on the chart (normalize/statements.MATERIAL_DISCONTINUED)
 CHART_QUARTERS = 8
 MOST_ROWS = 10
+NET_WATCH = "Net revenue, after the duty the company collects and pays on."
 BAD_LOANS = ("gnpa", "nnpa")
 # a loss is named as one and shows its size, so a larger figure is the weaker one ("good" is "down")
 LOSSES = {"np": "Net loss", "pbt": "Loss before tax", "pbx": "Loss before tax, without one-off items", "npc": "Net loss without discontinued operations"}
@@ -292,6 +293,16 @@ class _Lines:
         """What FinLit's reports say was inside other income in a quarter: a gain on an investment, which the results lines do not name."""
         self.reports, self.gains = doc, companywords.gains(words)
 
+    def after_duty(self, words: Any) -> None:
+        """Puts what the company gave as its sales after the duty, for the results answer's own row and watch line."""
+        got = companywords.net_revenue(words, self.q["ends"][self.q["i"]]) if self.duty[0] else None
+        if got:                                            # sales after the duty, as the company gave them: the line that is like for like
+            src, p = companywords.sourced(self.d, got[2]), self.period("now")
+            self.d.put("net.now", D.cell(got[0], "inr_cr", p, src))
+            if got[1] is not None:
+                self.d.put("net.chg", D.cell(got[1], "pct", f"{p} against a year earlier", src, signed=True))
+                self.d.put("net.by", D.derive("size", "the size of the change", ["net.chg"], self.d.cells, "pct", f"{p} against a year earlier"))
+
     def taxed(self, when: Optional[str] = None) -> str:
         """"1 Feb 2026", when a duty came into the reported sales between that quarter and this one: sales and margin are then not like for like."""
         when = when or self.main
@@ -357,7 +368,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     if since_ and op is not None and rev is not None and round(op, 1):          # what is counted in the sales changed: the margin says nothing about the business
         out.append(Finding(op > 0, abs((v("op") or 0) - (then("op") or 0)), f"{f'Sales {_moved(rev)} but operating' if rev * op < 0 else 'Operating'} profit {_moved(op)}. It {_moved(op)} {x.by('op', when)}{since}; sales, {'up' if rev > 0 else 'down'} {x.by('rev', when)}, "
                            f"count a duty from {since_}; {UNKNOWN}.", f"operating profit {_moved(op)} {x.by('op', when)}",
-                           "Net revenue, after the duty the company collects and pays on.", "What is operating margin?", about="margin"))
+                           NET_WATCH, "What is operating margin?", about="margin"))
     elif jump:
         up = (op or 0) > (rev or 0)
         turned = (rev or 0) * (op or 0) < 0
@@ -474,6 +485,11 @@ def findings(x: _Lines, when: str) -> List[Finding]:
 
 def _why(x: _Lines, f: Finding, when: str) -> str:
     """Why a thing to watch matters, in a few words with this quarter's own figure; '' when there is none to give."""
+    if f.watch == NET_WATCH:
+        if "net.now" not in x.d.cells:
+            return ""
+        chg = x.d.cells.get("net.chg")
+        return "It was {net.now} this quarter" + (f", {'up' if chg['value'] > 0 else 'down'} {{net.by}} on a year earlier" if chg and chg["value"] else "") + "."
     vs = WHEN[when]
     if f.about == "margin" and x.v("opm") is not None and x.v("opm", when) is not None:
         if round(x.v("opm") or 0, 1) == round(x.v("opm", when) or 0, 1):
@@ -1105,12 +1121,18 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     x = _Lines(d, q, kind, d.source(f"{RESULTS_SRC}, quarter ended {ended}", link=f"/stocks/{sym}#financials"))
     x.insures = kind == "bank" and any(_INSURES.search(w["text"]) for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])])
     x.know(d, words)
+    x.after_duty(words)
     x.share()
     rows = _rows(x)
     measures = _measure_rows(x, registry, question, 4 if kind != "company" else max(0, min(3, MOST_ROWS - len(rows))))
     if len(rows) + len(measures) > MOST_ROWS:
         rows = [r for r in rows if r["key"] != "rev"]
     rows = (rows + measures)[:MOST_ROWS]
+    at = next((n for n, r in enumerate(rows) if r["key"] == "rev"), None)
+    if "net.now" in d.cells and at is not None and len(rows) < MOST_ROWS:
+        chg = {"cell": "net.chg"} if "net.chg" in d.cells else {"blank": "given only roughly"}
+        rows.insert(at + 1, {"key": "net", "label": "Net revenue, after the duty", "cells": {"name": {"text": "Net revenue, after the duty"}, "now": {"cell": "net.now"}, **({"then": {"blank": "not given"}, "chg": chg if x.main == "then" else {"blank": "not given"}} if x.main else {}),
+                                                                                             "means": {"text": "What is left of sales once the duty is taken out: the line to set against last year's sales, as the company gave it."}}})
     found: List[Finding] = []
     if x.main:
         found = findings(x, x.main) + _both_counts(x) + _measure_findings(x, measures)

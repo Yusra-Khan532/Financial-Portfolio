@@ -8,6 +8,39 @@
  },
  "private": false,
  "cells": {
+  "net.now": {
+   "value": 20454.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹20,454 crore",
+   "short": "20,454"
+  },
+  "net.chg": {
+   "value": 5.1,
+   "unit": "pct",
+   "period": "Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s2",
+   "signed": true,
+   "display": "+5.1%"
+  },
+  "net.by": {
+   "value": 5.1,
+   "unit": "pct",
+   "period": "Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s2",
+   "display": "5.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "net.chg"
+    ]
+   }
+  },
   "rev.now": {
    "value": 30578.4,
    "unit": "inr_cr",
@@ -1003,7 +1036,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹20,454 crore"
   },
   "say0.1": {
@@ -1011,7 +1044,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "+5.1%"
   },
   "say0.2": {
@@ -1019,24 +1052,8 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "27%"
-  },
-  "say1.0": {
-   "value": "30.4%",
-   "unit": "text",
-   "period": "FY26",
-   "basis": null,
-   "source": "s3",
-   "display": "30.4%"
-  },
-  "say1.1": {
-   "value": "18.5%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s3",
-   "display": "18.5%"
   },
   "why.0": {
    "value": "27%",
@@ -1054,6 +1071,7 @@
    "sources": [
     "s1",
     "s2",
+    "s3",
     "s5"
    ]
   },
@@ -1145,6 +1163,26 @@
       },
       "means": {
        "text": "It counts a duty the company collects and pays on, from 1 Feb 2026: not like for like."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Net revenue, after the duty"
+      },
+      "now": {
+       "cell": "net.now"
+      },
+      "then": {
+       "blank": "not given"
+      },
+      "chg": {
+       "cell": "net.chg"
+      },
+      "means": {
+       "text": "What is left of sales once the duty is taken out: the line to set against last year's sales, as the company gave it."
       }
      }
     },
@@ -1293,7 +1331,8 @@
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {
@@ -1330,22 +1369,10 @@
    ]
   },
   {
-   "kind": "points",
+   "kind": "howtoread",
    "title": "What lies behind the quarter",
-   "items": [
-    {
-     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026.",
-     "meaning": "Net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-     "about": "report",
-     "source": "s2"
-    },
-    {
-     "claim": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026.",
-     "meaning": "The excise year has not yet run a full financial year through its accounts.",
-     "about": "report",
-     "source": "s3"
-    }
-   ],
+   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+   "source": "s3",
    "sources": [
     "s2",
     "s3",
@@ -1429,11 +1456,11 @@
    "items": [
     {
      "measure": "Net revenue, after the duty the company collects and pays on.",
-     "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
+     "why": "It was {net.now} this quarter, up {net.by} on a year earlier."
     }
    ],
    "sources": [
-    "s1"
+    "s2"
    ]
   },
   {
@@ -1447,12 +1474,12 @@
     {
      "id": "s2",
      "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
-     "date": "2026-12-20",
-     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+     "date": "2026-12-18",
+     "link": "/learn/sectors/fast-moving-consumer-goods?view=full"
     },
     {
      "id": "s3",
-     "name": "FinLit Learn: Fast Moving Consumer Goods, profitability and margins",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
      "date": "2026-12-20",
      "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     },

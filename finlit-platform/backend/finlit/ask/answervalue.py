@@ -4,6 +4,7 @@ the highest P/E first, on the same rows the Screener reads, so all are on one ba
 (tests/test_answer_value.py)."""
 from __future__ import annotations
 
+import re
 from statistics import median
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
@@ -12,6 +13,12 @@ from . import answerfill as F
 from . import answersplit
 
 MOST_PEERS = 7
+# the other ratios a member may ask for by name: (the ratio, what it is called, how line one leads to it, the words that ask for it, what it is)
+OTHERS = (("ev_ebitda", "EV/EBITDA", "an EV/EBITDA of", re.compile(r"\bev\s*(?:/|to|by|-)?\s*ebitda\b", re.I), "The price of the whole business, debt included, over its profit before interest, tax, depreciation and amortisation."),
+          ("ps", "Price to sales", "a price-to-sales ratio of", re.compile(r"\bprice[- ]?to[- ]+sales\b|\bp\s*/\s*s\b", re.I), "The market value over a year's sales. It says nothing about profit."),
+          ("pb", "Price to book", "a price-to-book ratio of", re.compile(r"\bprice[- ]?to[- ]+book\b|\bp\s*/\s*b\b", re.I), "The market value over the shareholders' own money in the company."))
+_OWN = re.compile(r"\b(?:own|its|their) (?:\d+[- ]year |five[- ]year |ten[- ]year |past |historical )?(?:history|average|past|p/?e)\b|\bhistor\w+", re.I)
+_BESIDE = re.compile(r"\b(?:peers?|rivals?|competitors?|sector|industry)\b", re.I)
 COLUMNS = (("pe", "x", "P/E, 12 months"), ("sales_cagr", "pct", "Sales growth a year, up to 5 years"), ("roe", "pct", "Return on equity"))
 HOW = "P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side."
 
@@ -152,6 +159,28 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         cid = doc.put("once", D.cell(float(once["exceptionalCr"]), "inr_cr", str(once.get("period") or "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
         note = f"The profit under this P/E holds a one-off {'gain' if once.get('kind') == 'gain' else 'charge'} of {{{cid}}}, so without it the P/E would be {'higher' if once.get('kind') == 'gain' else 'lower'}. "
     blocks["nothold"] = {"kind": "nothold", "text": note + "A P/E alone doesn't say whether a price is right."}
+    asked = [o for o in OTHERS if o[3].search(question)]
+    if asked:                                              # the ratios named in the question stand first
+        latest = ((who.get("ratios") or {}).get("latest") or {})
+        src = doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")
+        rows, said, gone = [{"good": "none", "cells": {"name": {"text": "P/E"}, "v": {"cell": f"{sym.lower()}.pe"}, "means": {"text": "The market value over the profit of the last 12 months."}}}], [f"a P/E of {{{sym.lower()}.pe}}"], []
+        for key, label, lead, _, means in asked:
+            held_ = latest.get(key) or {}
+            v = _num(held_.get("value"))
+            if v is None or v <= 0:
+                gone.append(label)
+                continue
+            doc.put(f"r.{key}", D.cell(round(v, 1 if key == "ev_ebitda" else 2), "x" if key == "ev_ebitda" else "x2", str(held_.get("period") or "").replace("TTM", "last 12 months"), src))
+            rows.append({"good": "none", "cells": {"name": {"text": label}, "v": {"cell": f"r.{key}"}, "means": {"text": means}}})
+            said.append(f"{lead} {{r.{key}}}")
+        if len(rows) >= 2:
+            blocks["ratios"] = {"kind": "table", "title": "The ratios asked for", "columns": [{"key": "name", "label": "Ratio", "type": "text", "priority": 1}, {"key": "v", "label": "Now", "type": "multiple", "priority": 1}, {"key": "means", "label": "What it is", "type": "text", "priority": 2}], "rows": rows}
+            first = f"{name} trades at {', '.join(said[:-1])} and {said[-1]}." + (f" That P/E is {where.removesuffix(' with a P/E')} that have one." if near and where else "")
+            second = ""
+        if gone:
+            blocks["nothold"]["text"] = f"FinLit doesn't hold {' or '.join(gone)} for {short}. " + blocks["nothold"]["text"]
+    elif len(past) >= 3 and _OWN.search(question) and not _BESIDE.search(question):          # asked against its own past: that first, the peers in the table
+        first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, against {{own.mid}} in the middle of its past year ends."
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
         verdict = first
@@ -164,7 +193,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in blocks.values() if b.get("source")}
     out = {"v": D.VERSION, "type": "valuation", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": cells,
-           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("table", "chart", "bars", "points", "howtoread", "nothold") if k in blocks],
+           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("ratios", "table", "chart", "bars", "points", "howtoread", "nothold") if k in blocks],
                       {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]},
                       {"kind": "followups", "items": [{"text": t} for t in (f"How has {short} changed over the last five years?", f"How were {F.whose(short)} latest results?", *([f"Compare {short} and {names[peers[0][0]]}"] if near else []))]}]}
     if links:

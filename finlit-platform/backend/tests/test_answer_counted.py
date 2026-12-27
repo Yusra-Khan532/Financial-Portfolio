@@ -140,3 +140,23 @@ def test_dixon_s_margin_in_one_sentence():
     assert D.said(part(doc, "verdict")["text"], doc["cells"]) == (
         "Dixon's operating margin was 2.7% in the Sep 2026 quarter, against 3.8% a year earlier, after its phone incentive ended; margins are thin in this work: it makes smartphones, "
         "televisions, lighting and appliances for other brands, which leaves a few paise in the rupee.")
+
+
+def test_sales_after_the_duty_stand_in_their_own_row_and_the_watch_line_gives_them():
+    doc = answerfill.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC", ALL))
+    text = told(doc)
+    assert "| Net revenue, after the duty | \u20b920,454 crore | not given | +5.1% |" in text
+    assert [r["cells"]["name"]["text"] for r in part(doc, "table")["rows"]][:2] == ["Revenue", "Net revenue, after the duty"]
+    assert D.said(part(doc, "watch")["items"][0]["why"], doc["cells"]) == "It was \u20b920,454 crore this quarter, up 5.1% on a year earlier."
+    names = {s["id"]: s["name"] for s in part(doc, "sources")["items"]}
+    assert names[doc["cells"]["net.now"]["source"]].startswith("FinLit Learn: Fast Moving Consumer Goods")
+    assert "30.4%" not in text                             # a year's margin from before the duty is not set beside this quarter's
+    free = answerfill.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC", ("free",)))
+    assert "20,454" not in told(free) and not part(free, "watch")["items"][0].get("why")          # told in a paid section
+    earlier = answerfill.results("ITC", "ITC", FIVE["ITC"], question="ITC results for the June 2026 quarter", words=W.company_words("ITC", ALL))
+    assert "20,454" not in told(earlier)
+
+
+def test_a_change_given_only_roughly_is_not_shown_as_a_figure():
+    size, change, _ = W.net_revenue(W.company_words("GODFRYPHLP", ALL), "2026-09-30")
+    assert (size, change) == (1342.0, None) and W.net_revenue(W.company_words("ITC", ALL), "2026-06-30") is None and W.net_revenue(None, "2026-09-30") is None

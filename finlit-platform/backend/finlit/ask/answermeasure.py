@@ -10,6 +10,7 @@ from . import answerabout as A
 from . import answercompare as C
 from . import answerdoc as D
 from . import answerfill as F
+from . import answerpeers
 from . import companywords as W
 from .answerplan import _ASIDE, _DEBT
 from .answerplan import measure_asked as asked
@@ -86,6 +87,18 @@ class _One:
             doc.cells[f"{self.letter}y.{cid}"] = c
 
 
+def _cover(o: _One, end: str) -> str:
+    """The cell of how many times the year's operating profit is its finance costs; '' where either is missing or nil."""
+    op, fin = o.year(end, "op"), o.year(end, "fin")
+    if "cell" not in op or "cell" not in fin:
+        return ""
+    a, b = (c["cell"].split(".", 1)[1] for c in (op, fin))
+    if o.own.cells[a]["value"] <= 0 or o.own.cells[b]["value"] < 1:
+        return ""
+    o.own.put("cover", D.derive("times", "the year's operating profit divided by its finance costs", [a, b], o.own.cells, "x", o.periods[o.ends.index(end)]))
+    return f"{o.letter}y.cover"
+
+
 _LOSS = re.compile(r"\bloss\b", re.I)
 _REASON = re.compile(r"([A-Z][^.;:]{10,90}?\b(?:earn|keep|make)s? (?:only )?(?:a few|little|a small|thin)\b[^.;:,]*)")          # "Contract makers earn a few paise in the rupee"
 
@@ -100,10 +113,11 @@ def _fell(one: Any, line: str) -> bool:
 def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: bool) -> List[Dict[str, Any]]:
     """What the industry reports say of this measure at these companies: sentences that go beyond the figure itself, none of an older quarter."""
     now = {W.quarter_name(e) for e in ends}
+    taxed = {t for w in who if W.counted(str(w.get("symbol") or ""))[0] for t in [(w.get("short") or w["name"]).split()[0]]}          # a year's margin is not set beside a quarter's across a duty
     held: List[Dict[str, Any]] = []
     for w in who:
         for s in ((w.get("words") or {}).get("said") or []) + ((w.get("words") or {}).get("beside") or []):
-            if _KEY[key].search(s["text"]) and _LOWHIGH.search(s["text"]) and not _NOT.search(s["text"]) and len(re.findall(r"\bFY\d\d\b", s["text"])) < 3 and (not s["quarters"] or s["quarters"][-1] in now) and s["text"] not in {h["text"] for h in held}:
+            if _KEY[key].search(s["text"]) and _LOWHIGH.search(s["text"]) and not _NOT.search(s["text"]) and not (key == "margin" and len(re.findall(r"\d%", s["text"])) > 1 and any(t in s["text"] for t in taxed)) and len(re.findall(r"\bFY\d\d\b", s["text"])) < 3 and (not s["quarters"] or s["quarters"][-1] in now) and s["text"] not in {h["text"] for h in held}:
                 held.append(s)
     names = [w.get("short") or w["name"] for w in who]
 
@@ -261,6 +275,9 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
             if "cell" in op and "cell" in now:
                 a, b = (o.own.cells[c["cell"].split(".", 1)[1]]["value"] for c in (now, op))
                 if b > 0:
+                    cover = _cover(o, shared[-1])
+                    if cover and not two:                  # "can it service it": what it earns beside what the loans cost it
+                        lead += f" Its operating profit that year was {{{cover}}} its interest and other finance costs."
                     points.append({"claim": f"{F.whose(o.short)} borrowings are {'less than' if a < b else 'more than'} one year's operating profit.", "meaning": f"It owed {{{now['cell']}}} and earned an operating profit of {{{op['cell']}}} in {name_of[shared[-1]]}.", "about": "size"})
     elif not two:
         lead = _said(one, line)
@@ -342,11 +359,18 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
             points.insert(ones.index(o), {**D.claimed(does["text"], {}, f"What {o.short} does"), "about": "business"})
     if len(points) < 2:
         points = []
+    near = answerpeers.margins(doc, one.who, one.who["near"], line) if not two and key == "margin" and one.who.get("near") else None
+    if near:                                               # asked against its peers: theirs come first, its own quarter after
+        both = f"{near[1]} {lead}"
+        lead = both if D.words_in(both, {}) <= F.VERDICT_WORDS else near[1]
+        year = str(one.who["ratios"]["latest"][line]["period"])
+        if x.duty[1] and x.duty[0] <= shared[-1] and D.words_in(lead, {}) <= F.VERDICT_WORDS - 14:
+            lead += f" Its {year} sales count a duty from {x.duty[1]}, so its margin is a little lower on paper."
     picture = _picture(ones, line, doc)
     for o in ones:
         o.close(doc)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"{', '.join(o.name for o in ones)}: years {name_of[shared[0]]} to {name_of[shared[-1]]}" + (
-        f" and the quarter ended {D.day(ends_q[0] if len({e[:7] for e in ends_q}) == 1 else min(ends_q))}" if key == "margin" else "") + f"; {', '.join(dict.fromkeys(o.side.q['basis'] for o in ones))}."}, table]     # type: ignore[index]
+        f" and the quarter ended {D.day(ends_q[0] if len({e[:7] for e in ends_q}) == 1 else min(ends_q))}" if key == "margin" else "") + f"; {', '.join(dict.fromkeys(o.side.q['basis'] for o in ones))}." + (" The peers are the ones its FinLit report lists." if near else "")}, *([near[0]] if near else []), table]     # type: ignore[index]
     if picture:
         blocks.append(picture)
     if behind:

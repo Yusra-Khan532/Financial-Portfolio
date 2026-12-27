@@ -1,0 +1,954 @@
+{
+ "v": 1,
+ "type": "measure",
+ "subject": {
+  "kind": "company",
+  "id": "TITAN",
+  "name": "Titan Company"
+ },
+ "private": false,
+ "cells": {
+  "peer.gammapnt": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": null,
+   "source": "s1",
+   "display": "12.0%"
+  },
+  "peer.titan": {
+   "value": 9.5,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "9.5%"
+  },
+  "peer.betapnt": {
+   "value": 7.0,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": null,
+   "source": "s3",
+   "display": "7.0%"
+  },
+  "ch.first": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "Dec 2024",
+   "basis": null,
+   "source": "s4",
+   "display": "9.4%"
+  },
+  "ch.last": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "14.5%"
+  },
+  "aq.rev.then": {
+   "value": 18725.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹18,725 crore",
+   "short": "18,725"
+  },
+  "aq.op.then": {
+   "value": 1875.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹1,875 crore",
+   "short": "1,875"
+  },
+  "aq.opm.then": {
+   "value": 10.0,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "10.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "aq.op.then",
+     "aq.rev.then"
+    ]
+   }
+  },
+  "aq.np.then": {
+   "value": 1120.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹1,120 crore",
+   "short": "1,120"
+  },
+  "aq.npm.then": {
+   "value": 6.0,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "6.0%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "aq.np.then",
+     "aq.rev.then"
+    ]
+   }
+  },
+  "aq.rev.now": {
+   "value": 20614.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹20,614 crore",
+   "short": "20,614"
+  },
+  "aq.op.now": {
+   "value": 2984.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹2,984 crore",
+   "short": "2,984"
+  },
+  "aq.opm.now": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "14.5%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "aq.op.now",
+     "aq.rev.now"
+    ]
+   }
+  },
+  "aq.np.now": {
+   "value": 2393.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹2,393 crore",
+   "short": "2,393"
+  },
+  "aq.npm.now": {
+   "value": 11.6,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "11.6%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "aq.np.now",
+     "aq.rev.now"
+    ]
+   }
+  },
+  "aq.rev.chg": {
+   "value": 10.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+10.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "aq.rev.now",
+     "aq.rev.then"
+    ]
+   }
+  },
+  "aq.rev.by": {
+   "value": 10.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "10.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "aq.rev.chg"
+    ]
+   }
+  },
+  "aq.op.chg": {
+   "value": 59.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+59.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "aq.op.now",
+     "aq.op.then"
+    ]
+   }
+  },
+  "aq.op.by": {
+   "value": 59.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "59.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "aq.op.chg"
+    ]
+   }
+  },
+  "ay.rev.2021": {
+   "value": 21643.82,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹21,644 crore",
+   "short": "21,644"
+  },
+  "ay.op.2021": {
+   "value": 1724.66,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹1,725 crore",
+   "short": "1,725"
+  },
+  "ay.opm.2021": {
+   "value": 8.0,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "8.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2021",
+     "ay.rev.2021"
+    ]
+   }
+  },
+  "ay.np.2021": {
+   "value": 978.54,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹979 crore",
+   "short": "979"
+  },
+  "ay.npm.2021": {
+   "value": 4.5,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "4.5%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2021",
+     "ay.rev.2021"
+    ]
+   }
+  },
+  "ay.rev.2022": {
+   "value": 28798.71,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹28,799 crore",
+   "short": "28,799"
+  },
+  "ay.op.2022": {
+   "value": 3341.12,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹3,341 crore",
+   "short": "3,341"
+  },
+  "ay.opm.2022": {
+   "value": 11.6,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "11.6%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2022",
+     "ay.rev.2022"
+    ]
+   }
+  },
+  "ay.np.2022": {
+   "value": 2171.95,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹2,172 crore",
+   "short": "2,172"
+  },
+  "ay.npm.2022": {
+   "value": 7.5,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "7.5%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2022",
+     "ay.rev.2022"
+    ]
+   }
+  },
+  "ay.rev.2023": {
+   "value": 40575.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹40,575 crore",
+   "short": "40,575"
+  },
+  "ay.op.2023": {
+   "value": 4879.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹4,879 crore",
+   "short": "4,879"
+  },
+  "ay.opm.2023": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "12.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2023",
+     "ay.rev.2023"
+    ]
+   }
+  },
+  "ay.np.2023": {
+   "value": 3250.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹3,250 crore",
+   "short": "3,250"
+  },
+  "ay.npm.2023": {
+   "value": 8.0,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "8.0%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2023",
+     "ay.rev.2023"
+    ]
+   }
+  },
+  "ay.rev.2024": {
+   "value": 51084.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹51,084 crore",
+   "short": "51,084"
+  },
+  "ay.op.2024": {
+   "value": 5292.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹5,292 crore",
+   "short": "5,292"
+  },
+  "ay.opm.2024": {
+   "value": 10.4,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "10.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2024",
+     "ay.rev.2024"
+    ]
+   }
+  },
+  "ay.np.2024": {
+   "value": 3496.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹3,496 crore",
+   "short": "3,496"
+  },
+  "ay.npm.2024": {
+   "value": 6.8,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "6.8%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2024",
+     "ay.rev.2024"
+    ]
+   }
+  },
+  "ay.rev.2025": {
+   "value": 60456.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹60,456 crore",
+   "short": "60,456"
+  },
+  "ay.op.2025": {
+   "value": 5694.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹5,694 crore",
+   "short": "5,694"
+  },
+  "ay.opm.2025": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "9.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2025",
+     "ay.rev.2025"
+    ]
+   }
+  },
+  "ay.np.2025": {
+   "value": 3337.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹3,337 crore",
+   "short": "3,337"
+  },
+  "ay.npm.2025": {
+   "value": 5.5,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "5.5%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2025",
+     "ay.rev.2025"
+    ]
+   }
+  },
+  "ay.rev.2026": {
+   "value": 87584.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹87,584 crore",
+   "short": "87,584"
+  },
+  "ay.op.2026": {
+   "value": 8355.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹8,355 crore",
+   "short": "8,355"
+  },
+  "ay.opm.2026": {
+   "value": 9.5,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "9.5%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.op.2026",
+     "ay.rev.2026"
+    ]
+   }
+  },
+  "ay.np.2026": {
+   "value": 5073.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "loss": true,
+   "display": "₹5,073 crore",
+   "short": "5,073"
+  },
+  "ay.npm.2026": {
+   "value": 5.8,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "5.8%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "ay.np.2026",
+     "ay.rev.2026"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Titan Company's operating margin was {peer.titan} in FY26, above one of the two peers FinLit holds it for ({peer.betapnt} to {peer.gammapnt}).",
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Titan Company: years FY21 to FY26 and the quarter ended 30 Sep 2026; consolidated. The peers are the ones its FinLit report lists."
+  },
+  {
+   "kind": "table",
+   "title": "Operating margin beside its peers, FY26",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Operating margin, FY26",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Gamma Coatings"
+      },
+      "v": {
+       "cell": "peer.gammapnt"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Titan Company"
+      },
+      "v": {
+       "cell": "peer.titan"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Beta Paints"
+      },
+      "v": {
+       "cell": "peer.betapnt"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Operating margin: Titan Company, by year and in the newest quarter",
+   "columns": [
+    {
+     "key": "when",
+     "label": "Period",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "rev",
+     "label": "Sales",
+     "type": "number",
+     "priority": 2,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "opm",
+     "label": "Operating margin",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "npm",
+     "label": "Net profit margin",
+     "type": "percent",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY21"
+      },
+      "rev": {
+       "cell": "ay.rev.2021"
+      },
+      "opm": {
+       "cell": "ay.opm.2021"
+      },
+      "npm": {
+       "cell": "ay.npm.2021"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY22"
+      },
+      "rev": {
+       "cell": "ay.rev.2022"
+      },
+      "opm": {
+       "cell": "ay.opm.2022"
+      },
+      "npm": {
+       "cell": "ay.npm.2022"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY23"
+      },
+      "rev": {
+       "cell": "ay.rev.2023"
+      },
+      "opm": {
+       "cell": "ay.opm.2023"
+      },
+      "npm": {
+       "cell": "ay.npm.2023"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY24"
+      },
+      "rev": {
+       "cell": "ay.rev.2024"
+      },
+      "opm": {
+       "cell": "ay.opm.2024"
+      },
+      "npm": {
+       "cell": "ay.npm.2024"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY25"
+      },
+      "rev": {
+       "cell": "ay.rev.2025"
+      },
+      "opm": {
+       "cell": "ay.opm.2025"
+      },
+      "npm": {
+       "cell": "ay.npm.2025"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY26"
+      },
+      "rev": {
+       "cell": "ay.rev.2026"
+      },
+      "opm": {
+       "cell": "ay.opm.2026"
+      },
+      "npm": {
+       "cell": "ay.npm.2026"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "Sep 2025 quarter"
+      },
+      "rev": {
+       "cell": "aq.rev.then"
+      },
+      "opm": {
+       "cell": "aq.opm.then"
+      },
+      "npm": {
+       "cell": "aq.npm.then"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "Sep 2026 quarter"
+      },
+      "rev": {
+       "cell": "aq.rev.now"
+      },
+      "opm": {
+       "cell": "aq.opm.now"
+      },
+      "npm": {
+       "cell": "aq.npm.now"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pct",
+   "title": "Titan Company's operating margin went up from {ch.first} to {ch.last}, Dec 2024 to Sep 2026",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Titan Company",
+     "values": [
+      9.4,
+      10.3,
+      11.1,
+      10.0,
+      10.7,
+      7.2,
+      13.5,
+      14.5
+     ]
+    }
+   ],
+   "source": "s4",
+   "note": "Percent of sales left after running costs, each quarter.",
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Its operating profit grew faster than sales.",
+     "meaning": "Sales rose {aq.rev.by} and operating profit rose {aq.op.by} on a year earlier, in the Sep 2026 quarter.",
+     "about": "arithmetic"
+    },
+    {
+     "claim": "Operating margin is what is left of each rupee of sales after running costs.",
+     "meaning": "Interest, depreciation and tax come out after it; the net profit margin is what is left at the very end.",
+     "about": "meaning"
+    }
+   ],
+   "sources": [
+    "s5"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, ratios, Gamma Coatings",
+     "link": "/stocks/GAMMAPNT#ratios"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, ratios, Titan Company",
+     "link": "/stocks/TITAN#ratios"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, ratios, Beta Paints",
+     "link": "/stocks/BETAPNT#ratios"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, quarterly results, Titan Company",
+     "link": "/stocks/TITAN#financials"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026",
+     "link": "/stocks/TITAN#financials"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit company report, yearly results, Titan Company, FY21 to FY26",
+     "link": "/stocks/TITAN#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Titan Company's latest results?"
+    },
+    {
+     "text": "How has Titan Company changed over the last five years?"
+    },
+    {
+     "text": "What is operating margin?"
+    }
+   ]
+  }
+ ]
+}

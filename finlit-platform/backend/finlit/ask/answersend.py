@@ -40,6 +40,7 @@ from . import (
     answermeasure,
     answermix,
     answermove,
+    answerpeers,
     answerplan,
     answerrank,
     answerseries,
@@ -56,7 +57,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held")
+FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held", "peers")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -163,7 +164,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
-    behind = answerheld.asked(question) if len(named) < 2 and (named or page_symbol) else None
+    beside = answerpeers.asked(question) if len(named) < 2 and (named or page_symbol) else None
+    if beside:                                             # the growth its price counts on; whether it gains on its peers
+        plan = {"type": "peers", "blocks": (), "sides": ("", "")}
+    behind = answerheld.asked(question) if not beside and len(named) < 2 and (named or page_symbol) else None
     if behind and plan and plan["type"] not in ("figure", "change", *(("comparison", "measure") if behind == "turned" else ())):
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
@@ -171,7 +175,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
-    if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and (_PAGE_S.search(question) or not routing.off_company(question)):
+    if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and (beside or _PAGE_S.search(question) or not routing.off_company(question)):
         # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
         _, known = await companies.load(gw)
         sent = str(page_symbol).upper()
@@ -199,11 +203,22 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = None
         if len(syms) == 1:
             c = await one(gw, syms[0], pool, ratios=True, more="valuation", levels=levels)
-            near = [str(s) for s in ((c["peers"] or {}).get("figures") or {})]
-            c["names"] = {s: _name(None, s, n) for s, (_, n) in (await companies.names_of(gw, near)).items()} if near else {}
+            c["names"] = await _near(gw, c["peers"])
             doc = answervalue.value(c, question)
+    elif plan["type"] == "peers":
+        doc = None
+        if len(syms) == 1:
+            c = await one(gw, syms[0], pool, ratios=beside == "priced", more="peers" if beside == "gaining" else "", levels=levels)
+            c["names"] = await _near(gw, c["peers"])
+            doc = answerpeers.priced(c) if beside == "priced" else answerpeers.gaining(c)
     elif plan["type"] == "measure" and syms:
-        who = await asyncio.gather(*(one(gw, s, pool, ratios=True, levels=levels) for s in syms))
+        by_peers = len(syms) == 1 and bool(_PEERS.search(question))
+        who = await asyncio.gather(*(one(gw, s, pool, ratios=True, more="peers" if by_peers else "", levels=levels) for s in syms))
+        if by_peers:                                       # "how does its margin compare with its peers": theirs, each from its own page
+            near = await _near(gw, who[0]["peers"])
+            near = {s: n for s, n in list(near.items())[:answerpeers.MOST] if s != syms[0]}
+            got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ratios", "The ratios") for s in near))
+            who[0]["near"] = {s: (n, r) for (s, n), r in zip(near.items(), got, strict=True)}
         # a lender's margin is another measure: two companies then get the whole comparison, one keeps its plain answer
         doc = answermeasure.measure(who, question) or (answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split) if len(who) > 1 else None)
     elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
@@ -232,6 +247,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
 
 _PAGE_S = re.compile(r"^what (?:is|are) the (?:dividend yield|dividend history|payout history)\b(?!.*\b(?:companies|stocks|index|nifty|average|good)\b)", re.I)          # on a company's page, that company's
 _PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
+
+
+async def _near(gw: Any, peers: Any) -> Dict[str, str]:
+    """The names of the companies its report compares it with, as FinLit's list writes them."""
+    near = [str(s) for s in ((peers or {}).get("figures") or {})]
+    return {s: _name(None, s, n) for s, (_, n) in (await companies.names_of(gw, near)).items()} if near else {}
 
 
 async def _debts(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -468,7 +489,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change", "holders") else nothing(),
         read(f"/api/stocks/{sym}/events", "The filings") if more in ("lately", "dividends") else nothing(),
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
-        read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation") else nothing(),
+        read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation", "peers") else nothing(),
         read(f"/api/stocks/{sym}/ownership-insights", "The ownership record") if more == "holders" else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote), sym) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held

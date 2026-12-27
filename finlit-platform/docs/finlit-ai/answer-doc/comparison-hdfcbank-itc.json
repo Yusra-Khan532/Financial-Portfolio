@@ -987,38 +987,6 @@
     ]
    }
   },
-  "b.opm.now": {
-   "value": 18.5,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "18.5%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "b.op.now",
-     "b.rev.now"
-    ]
-   }
-  },
-  "b.opm.then": {
-   "value": 31.5,
-   "unit": "pct",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "31.5%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "b.op.then",
-     "b.rev.then"
-    ]
-   }
-  },
   "b.exc.sizenow": {
    "value": 25.66,
    "unit": "inr_cr",

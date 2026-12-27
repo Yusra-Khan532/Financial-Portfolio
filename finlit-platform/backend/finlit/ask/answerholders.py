@@ -174,6 +174,9 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
         at = f"At the share price of {on}," if on else "At its latest share price,"
         doc.put("yield", D.cell(round(float(y["value"]), 2), "pct2", "last 12 months" if y["period"] == "TTM" else str(y["period"]), rat()))
         points.append({"claim": f"{at} the last 12 months' dividends come to {{yield}} of the price.", "meaning": "This is the dividend yield. It falls when the share price rises, even if the dividend stays the same."})
+        if re.search(r"\byield\b", question or "", re.I):     # asked for: the figure stands in the first line, and is not told again below
+            points.pop()
+            verdict = f"{F.whose(name)} dividend yield is {{yield}}: the last 12 months' dividends against {f'the share price of {on}' if on else 'its latest share price'}. For {last[0]} it declared {{d.{end}}} a share, {way} {{d.{was[0].lower()}}} for {was[0]}" + (f", {{p.{end}}} of its profit." if f"p.{end}" in doc.cells else ".")
     if _GOOD.search(question or ""):                       # "is it a good dividend share?": what that rests on, from what is held; never a yes or a no
         facts = [f"it declared one for every year from {years[0][0]} to {last[0]}" if whole else f"it declared one for {F_N.get(len(years), str(len(years)))} of the years held",
                  "the last 12 months' came to {yield} of the price" if "yield" in doc.cells else "", f"{last[0]}'s took {{p.{end}}} of the year's profit" if f"p.{end}" in doc.cells else ""]
