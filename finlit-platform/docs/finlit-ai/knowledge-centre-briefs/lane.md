@@ -17,6 +17,7 @@ HOW TO WORK
 - Your branch is the one in your lane's row, started from claude/kc-schema-audit. Never push to another branch.
 - For each document: a RESEARCHER, a WRITER and a separate CHECKER agent, exactly as the briefs say, to a checker PASS and the audit PASS. At most three documents at once. Test each document on its own as well as beside the others. One commit per finished document, pushed at once so nothing is lost.
 - Writing starts now, before launch; NOTHING merges or ships before launch is confirmed. Do not open pull requests yet: when I tell you #2575 is merged, merge main into your branch and open one PR per batch of about six documents. Merges go through the coordinator.
+- **Every K lane PR is squash-merged** (the coordinator, 27 Dec 2026), so names removed under the persons rule (no private person named in an enforcement, default or court matter) never reach main from a branch's history. Do not rewrite pushed history to remove them.
 - If the pilots' live proof later changes the format, I will tell you; keep every document valid against the schema so a change can be applied to all of them.
 
 RULES
