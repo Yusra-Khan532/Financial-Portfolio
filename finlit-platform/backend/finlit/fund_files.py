@@ -154,6 +154,67 @@ def read_file(path: str, house: House, month: date, file_name: str, idx) -> dict
     return stats
 
 
+# 27 Dec 2026 (the coordinator): an upload was read in a thread of the website's one worker: 90 s of pure Python for a 375-page factsheet held the
+# interpreter and slowed every page, and read whole it needed 2,982 MB in a 600 MB container. It is now read in a child process that lowers its own
+# priority and caps its own memory and time; one file is read at a time (READ_LOCK, across both website containers).
+CHILD_MEM_MB = int(os.getenv("FUND_FILE_MEM_MB") or 250)
+CHILD_SECONDS = int(os.getenv("FUND_FILE_SECONDS") or 300)
+CHILD_FROM_BYTES = 1024 * 1024    # a file this size or larger is read in the child (a real factsheet is about 10 MB); a small workbook reads in a second
+READ_LOCK = "fund-files:reading"
+BUSY = "Another fund house file is being read now. Wait for it to finish (a few minutes at most), then upload this one again."
+
+
+def child_main(argv: List[str]) -> int:
+    """The child: lower its priority, cap its memory and time, read the file, write the stats. python -m finlit.fund_files <in> <out> <mb> <s>."""
+    import pickle
+    import resource
+    inp, out, mb, secs = argv[0], argv[1], int(argv[2]), int(argv[3])
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+    resource.setrlimit(resource.RLIMIT_AS, (mb * 1024 * 1024, mb * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_CPU, (secs, secs + 5))
+    with open(inp, "rb") as fh:
+        path, key, month, file_name, idx = pickle.load(fh)
+    stats = read_file(path, house_of(key), month, file_name, idx)
+    with open(out, "wb") as fh:
+        pickle.dump(stats, fh)
+    return 0
+
+
+async def read_in_child(path: str, house: House, month: date, file_name: str, idx, mb: int = CHILD_MEM_MB, seconds: int = CHILD_SECONDS) -> dict:
+    """read_file in a child process (see CHILD_MEM_MB). A child that runs out of memory or time, or fails, gives stats with the reason in `limit`."""
+    import pickle
+    import sys
+    tmp = tempfile.mkdtemp(prefix="fundread_")
+    inp, out = os.path.join(tmp, "in.pkl"), os.path.join(tmp, "out.pkl")
+    try:
+        with open(inp, "wb") as fh:
+            pickle.dump((path, house.key, month, file_name, idx), fh)
+        proc = await asyncio.create_subprocess_exec(sys.executable, "-m", "finlit.fund_files", inp, out, str(mb), str(seconds),
+                                                    stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
+                                                    cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the folder that holds finlit/
+        try:
+            _, err = await asyncio.wait_for(proc.communicate(), timeout=seconds + 30)
+        except asyncio.TimeoutError:
+            proc.kill()
+            await proc.wait()
+            err = b""
+            why = f"reading took longer than {seconds} s"
+        else:
+            why = None if proc.returncode == 0 else ("it needed more than %d MB" % mb if b"MemoryError" in (err or b"")
+                                                      else f"the reader stopped ({(err or b'').decode(errors='replace').strip().splitlines()[-1:] or ['exit ' + str(proc.returncode)]})")
+        if why is None and os.path.exists(out):
+            with open(out, "rb") as fh:
+                return pickle.load(fh)
+        why = why or "the reader gave no result"
+        log.warning("fund-house file %s %s not read: %s", house.key, file_name, why)
+        return {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [f"Not read: {why}."], "parsed": [], "reader": "limit", "limit": why}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 async def store_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> dict:
     """Keep the raw file, read it, store what passed, record the result. Returns the result shown on the page."""
     from . import portfolios as P
@@ -170,7 +231,8 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
         if kind == "pdf" and house.key != "hdfc":
             stats = {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [], "parsed": [], "reader": None}
         else:
-            stats = await asyncio.to_thread(read_file, path, house, month, file_name, idx)
+            stats = (await read_in_child(path, house, month, file_name, idx) if len(data) >= CHILD_FROM_BYTES
+                     else await asyncio.to_thread(read_file, path, house, month, file_name, idx))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     stored, kept, too_old, schemes = 0, 0, 0, []
@@ -181,7 +243,10 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
         too_old += res == "too_old"
         schemes.append({"scheme": p.scheme_name, "asOf": p.as_of.isoformat(), "holdings": len(p.holdings), "result": res})
     read = stored + kept + too_old
-    if stats.get("reader") is None:
+    if stats.get("limit"):
+        status, why = "not read", (f"The file is kept, but it could not be read within the limits ({stats['limit']}). Nothing was stored; "
+                                   "nothing from it is shown.")
+    elif stats.get("reader") is None:
         status, why = "stored, no reader", ("This fund house's full portfolio comes as an Excel file; a PDF from it cannot be read yet. The file is kept. "
                                             "Upload the monthly portfolio Excel or zip if the site offers one.")
     elif read == 0 and stats["sheets"] == 0:
@@ -265,7 +330,17 @@ async def upload(request: Request, body: UploadIn, ctx: Ctx = Depends(admin_ctx)
     kind = kind_of(data)
     if kind is None:
         raise fail(422, "bad_file", "This is not an Excel workbook (.xlsx or .xls), a zip of workbooks or a PDF.")
-    result = await store_file(request.app.state.store.pool, house, month, body.name, data, kind, getattr(ctx, "email", None))
+    redis = request.app.state.store.redis
+    if not await redis.set(READ_LOCK, body.house, nx=True, ex=CHILD_SECONDS + 90):      # one file at a time, across both website containers
+        raise fail(409, "busy", BUSY)
+    try:
+        result = await store_file(request.app.state.store.pool, house, month, body.name, data, kind, getattr(ctx, "email", None))
+    finally:
+        await redis.delete(READ_LOCK)
     log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, result["status"], result["stored"])
     return JSONResponse(result, status_code=201, headers=NO_STORE)
 
+
+if __name__ == "__main__":    # the child process of read_in_child
+    import sys as _sys
+    raise SystemExit(child_main(_sys.argv[1:]))

@@ -6,7 +6,7 @@ import { MUTUAL_FUNDS_FAQ } from "../../lib/pageFaqs";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
-import { categoryShort, compareUrl, navText } from "../../lib/mf";
+import { categoryShort, compareUrl, navText, notLoadedHousesLine } from "../../lib/mf";
 import { fundShort, holdingsModel, shortHolding, moveCounts, movesOf, ordinal, pctS, pctU, ptsS, ranked, toneOf, type CmpItem, type Move, type MoveKind, type RankKey } from "../../lib/mfReport";
 import { Donut, Treemap } from "./charts";
 import { OtherHoldings } from "./OtherHoldings";
@@ -341,7 +341,7 @@ export function FactsSec({ r }: { r: Report }) {
       <Row k="Data date" v={(d.navDate || d.dataDate) ? `${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : null} />{/* task #542 (M62): the date of the NAV shown, never the file's later date */}
       <Row k="Last updated" v={d.updatedAt ? new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : null} />
       <p className="msr-small msr-muted msr-mt12">{h.source === "mirror" ? `NAV history: ${h.note || "a mirror of AMFI's data"}. The latest NAV is from AMFI's NAVAll file.` : "NAV history comes from AMFI's official NAV history; the latest NAV from AMFI's NAVAll file."}{h.earlier ? ` ${h.earlier.note}` : ""}</p>
-      {!!d.excludedAmcs?.length && <p className="msr-small msr-muted msr-mt12">Fund houses not listed yet: {d.excludedAmcs.join(", ")}.</p>}
+      {!!d.excludedAmcs?.length && <p className="msr-small msr-muted msr-mt12">Fund houses not listed yet: {d.excludedAmcs.join(", ")}.{d.notLoadedAmcs?.length ? ` ${notLoadedHousesLine(d.notLoadedAmcs)}` : ""}</p>}
     </Dd>
     <Dd title="Sources and dates" sum={[...new Set([r.facts ? "AMFI" : null, r.portfolio ? house(r.portfolio) : null].filter(Boolean))].join(", ") || undefined}>
       <p className="msr-small msr-muted">{[srcLine("Fund size", aum) && `${srcLine("Fund size", aum)}${aum.note ? ` ${aum.note}` : ""}`, srcLine("Expense", tr) || srcLine("Expense", td), srcLine("Benchmark and risk-o-meter", bench) || srcLine("Risk-o-meter", rom),

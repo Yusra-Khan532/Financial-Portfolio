@@ -16,7 +16,7 @@ export const DISCLAIMER = "Information only. Not investment advice. Past returns
 export { AMFI_RISK_LINE } from "./amfiRisk";   // its own module since S6 (task #666): the page note reads it without this library
 export const MIRROR_LABEL = "NAV history: third-party mirror of AMFI data (api.mfapi.in)";
 
-export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[];
+export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[]; notLoadedAmcs?: string[];
   /** Task #656: how many schemes still publishing have an NAV older than dataDate (the NAV in use). */
   navLate?: number };
 /** The checklist of one scheme: checks passed, checks that could be worked out, which passed (bits) and which were worked out (mask), its peer group. */
@@ -571,3 +571,6 @@ export function factValueText(f: FactVal): string {
 }
 /** Order of the fact rows: the server's order, then any extra key. */
 export const factKeys = (f: FundFacts) => [...f.order, ...Object.keys(f.facts).filter((k) => !f.order.includes(k))].filter((k) => k in f.facts);
+
+/** 27 Dec 2026 (the coordinator): a fund house shown on FinLit whose holdings FinLit never loads (AMFI's "Zerodha CASE Mutual Fund"); the footnote says so. */
+export const notLoadedHousesLine = (houses?: string[] | null) => (houses?.length ? `Listed, but FinLit doesn't load their holdings: ${houses.join(", ")}.` : "");
