@@ -4,7 +4,7 @@ statements themselves are already right on every read. Only those reports, at th
 no visitor and no refresh waits, at most Store.LOW_MAX at a time), and no version bump. A rebuilt report no longer shows the fault in its stored
 bytes, so running the command again queues only what is left, and nothing once all are done.
 
-    python -m finlit.worker queue-no-sales            counts only, nothing queued
+    python -m finlit.worker queue-no-sales            counts and names only, nothing queued
     python -m finlit.worker queue-no-sales --go       queues up to --max of them (default 250), the largest companies first"""
 from __future__ import annotations
 
@@ -53,4 +53,4 @@ async def run(store: Any, go: bool = False, most: int = 250) -> Dict[str, Any]:
             if queued >= most:
                 break
             queued += bool(await store.enqueue_low(sym, statement))
-    return {"reports": len(found), "queued": queued, "left": len(found) - queued, "first": [s for s, _ in found[:10]]}
+    return {"reports": len(found), "queued": queued, "left": len(found) - queued, "reportList": [f"{s}|{st}" for s, st in found]}

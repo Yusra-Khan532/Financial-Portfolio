@@ -234,5 +234,5 @@ async def test_only_the_reports_that_showed_other_income_are_queued(monkeypatch)
             self.low.append((sym, statement))
             return True
     st = Store()
-    assert await nosales_queue.run(st) == {"reports": 2, "queued": 0, "left": 2, "first": ["OLDYEAR", "OLDQUARTER"]} and not st.low, "without --go it only counts"
+    assert await nosales_queue.run(st) == {"reports": 2, "queued": 0, "left": 2, "reportList": ["OLDYEAR|consolidated", "OLDQUARTER|consolidated"]} and not st.low, "without --go it only counts"
     assert (await nosales_queue.run(st, go=True, most=1))["left"] == 1 and st.low == [("OLDYEAR", "consolidated")]
