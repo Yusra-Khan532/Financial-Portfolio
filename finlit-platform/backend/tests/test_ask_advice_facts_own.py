@@ -53,7 +53,7 @@ async def test_switch_on_an_advice_question_on_a_company_gets_its_facts_and_one_
     assert done.get("engine") != "refusal" and not done.get("refusal")
     rows = text.split("\n")
     k = rows.index(line)
-    assert k > 0 and "₹4,124" in rows[k - 1], rows[:k + 1]             # one short line, right after the answer's first figure
+    assert k == 0 and any("₹4,124" in r for r in rows[1:]), rows[:4]    # the rule first (the coordinator's ruling, 26 Dec 2026), then the facts
     body = text
     assert "P/E 29.4x" in body and "₹4,124" in body, body[:600]          # (b) the facts, FinLit's own figures from its card
     assert "finlitventures.com/stocks/TCS" in body

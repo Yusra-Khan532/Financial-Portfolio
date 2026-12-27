@@ -39,3 +39,17 @@ async def test_switch_off_the_reply_is_byte_identical_to_main(name, monkeypatch)
     got = await ladder.no_model(gw, case["q"], intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == case["rung"] and got["text"] == case["text"]
     assert gw.calls.count("/api/learn/ai") <= 1                                   # main's own section read only: no read for the blocks
+
+
+async def test_switch_off_a_bare_company_card_reply_is_byte_identical_to_main(monkeypatch):
+    # B7's one-company default (OWN-AI's review, 26 Dec 2026): the reply that would be one company's card alone, captured from main before the
+    # hook; with the switch off the hook reads nothing and the reply is the same text, to the byte
+    from finlit.ask import explainswitch
+    from test_ask_771 import CARD
+    monkeypatch.delenv(explain.ENV, raising=False)
+    explainswitch._request.set(False)
+    case = json.loads((Path(__file__).parent / "fixtures" / "explain_off_golden.json").read_text(encoding="utf-8"))["bare_card"]
+    got = await ladder.no_model(None, case["q"], named=["TCS"], reads=[("get_company_card", {"symbol": "TCS"}, json.dumps(CARD))],
+                                read_more=False, intro=ladder.DATA_INTRO_NO_MODEL)
+    explainswitch._request.set(None)
+    assert got["rung"] == case["rung"] and got["text"] == case["text"] and "level" not in got

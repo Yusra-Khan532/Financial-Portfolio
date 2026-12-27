@@ -47,7 +47,7 @@ LABELLED = [
     ("DEA-04", "OTHER-SUBJ", "Shareholder events",
      "How much of the IPO is fresh issue and how much is an offer for sale?",
      [("How do I apply for an IPO through UPI, and how is allotment decided?", "An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the money stays in the bank account, blocked, not paid.")]),
-    ("ECO-04", "OTHER-SUBJ", "Global growth and China",
+    ("ECO-04", "SAME", "Global growth and China",     # relabelled by the coordinator's 09:02 read (27 Dec 2026, 1a): the first clause, reliability not held
      "How fast did China's economy grow, and how reliable are the figures?",
      [("How fast is the world growing?", "The IMF expects 3.1% in 2026 and 3.4% in 2027."),
       ("How fast is China growing?", "4.5% a year in Jul–Sep 2026; 4.6% in the first nine months.")]),
@@ -234,10 +234,10 @@ def test_an_faq_is_answered_straight_only_when_it_asks_the_same_point_and_never_
 
 def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     got = {pid: G.faq_lead(asked, _piece(page, pairs))[0] for pid, _, page, asked, pairs in LABELLED + FRESH}
-    # the coordinator's one-sided class (27 Dec 2026): BND-01 (government), CBK-01 (RBI, last change) and XIM-03 (as a share) ask a word their
-    # FAQ's question and answer do not carry, so they open with the closest question, the safe form
-    # BND-01: "government" beside a 10-year bond yield is passed over by the coordinator's short named list (27 Dec 2026, 09:07)
-    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "F08", "F13", "MKT-17"]
+    # the coordinator's one-sided class (27 Dec 2026) asked a word the FAQ's question and answer do not carry; his 09:02 read (point 1a) makes
+    # a FAQ that asks a part of the question in other words straight (ECO-04), and BND-01's "government" beside a 10-year bond yield is
+    # passed over by his short named list (09:07)
+    assert sorted(p for p, h in got.items() if h == "straight") == ["BND-01", "ECO-04", "F08", "F13", "MKT-17"]
     # the subject rule (the coordinator, 27 Dec 2026, point C): MKT-23 (the put-call ratio, answered by factor ETFs' cost), NEW-14 (a market
     # holiday, answered by a bonus issue), F14 (another company's dividend yield) and EDU-05 (what inflation is, answered by euro area
     # inflation now) share no subject with their FAQ: off, never closest
@@ -466,6 +466,14 @@ def test_the_same_subject_in_other_words_stays_the_closest_question(asked, held,
     assert G.faq_lead(asked, _one(held, answer))[0] == "closest_question"
 
 
+def test_a_faq_asking_a_part_of_the_question_in_other_words_is_straight():
+    """The coordinator (27 Dec 2026, 09:02, point 1a): BND-01's FAQ asks the same question in other words, "government" standing inside its
+    phrase: straight, with no "FinLit answers this as" line. "Margin funding" is not "margin": a word at the head never counts."""
+    assert G.faq_lead("What is India's 10-year government bond yield today?",
+                      _one("What is the 10-year bond yield in India?", "6.6% on 24 Dec 2026."))[0] == "straight"
+    assert not G.straight("What is margin funding?", "What is margin?", "Margin is the money a trader puts down to take a position.")
+
+
 # ---- line one with its subject; the frame in the scope line, never twice (the coordinator, 27 Dec 2026)
 
 @pytest.mark.parametrize("line,held,want", [
@@ -526,3 +534,16 @@ def test_the_frame_is_one_scope_line_and_never_twice():
 def test_the_coordinators_pairs(asked, held, answer, page, want):
     how, _ = G.faq_lead(asked, _one(held, answer, page))
     assert how != "straight" if want == "not straight" else how == want
+
+
+def test_a_figure_asked_that_the_faq_does_not_name_is_never_a_part_of_it():
+    assert not G.straight("If yields fall 2%, how much does a bond with a duration of 7 years gain?",
+                          "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "About 7%.")
+
+
+def test_line_one_names_what_was_asked_when_the_faq_asks_a_part_of_it():
+    assert G.answer_line("7.34% on 4 Dec 2026.", "What is the 10-year bond yield in Vegaland?", "What is Vegaland's 10-year government bond yield today?") == \
+        "Vegaland's 10-year government bond yield is 7.34% on 4 Dec 2026."             # the coordinator's own example, in Vegaland
+    assert G.answer_line("4%, with 2% to 6% held acceptable.", "What is the VCB's inflation target?",
+                         "What is inflation targeting, and what is the VCB's target band?") == "The VCB's inflation target is 4%, with 2% to 6% held acceptable."
+    assert G.answer_line("4.5% a year.", "How fast is Vegaland growing?", "") == "Vegaland: 4.5% a year."          # no question given: as before
