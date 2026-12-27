@@ -64,7 +64,9 @@ export function AnswerTable({ b }: { b: Table }) {
   const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 && plain.every((c) => c.unit === money[0].unit) ? money[0].unit : undefined;
   const shortIn = (c: Column) => !!shared && c.unit === shared && usesShort(c);
   // the column a phone may move to the row's line below (a results table's earlier period); a comparison's companies are never moved
-  const optional = allShort && !pairs && doc.type !== "comparison" ? keep.slice(1).filter((c) => figCols.includes(c)).sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
+  // (never the only figure column: a table of one figure keeps it beside the name)
+  const keptFigs = keep.slice(1).filter((c) => figCols.includes(c));
+  const optional = allShort && !pairs && doc.type !== "comparison" && keptFigs.length >= 2 ? keptFigs.sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
   const optCol = b.columns.find((c) => c.key === optional);
   // the figure columns a phone has no room for: each written in the row's line below ("Borrowings: ₹458 crore"), so no figure goes missing
   const dropCols = doc.type === "comparison" || pairs ? [] : figCols.filter((c) => !keep.includes(c));
@@ -83,7 +85,9 @@ export function AnswerTable({ b }: { b: Table }) {
       if (alt && wrap.clientWidth <= 620 && getComputedStyle(t).display !== "none") {
         const lines = (th: Element) => { const cs = getComputedStyle(th), lh = parseFloat(cs.lineHeight) || 20;
           return Math.round((th.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
-        if ([...t.querySelectorAll("tbody th[scope=row]")].some((th) => lines(th) >= 4) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
+        // (or a name one word to a line: "Tata / Consultancy / Services")
+        const cramped = (th: Element) => { const n = lines(th); return n >= 4 || (n >= 3 && n >= th.textContent!.trim().split(/\s+/).length); };
+        if ([...t.querySelectorAll("tbody th[scope=row]")].some(cramped) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
         // a very narrow answer where even the measures' values can't stand side by side whole: each value on its own line, its column's name
         // beside it (no figure is ever broken to fit, no sideways scroll)
         const m = wrap.querySelector<HTMLTableElement>(":scope > table.ans-measures");
@@ -134,7 +138,7 @@ export function AnswerTable({ b }: { b: Table }) {
     return <tr className="ans-grp"><th colSpan={span} scope="colgroup">{r.group}</th></tr>; }; };
   const g1 = groupHeads(b.columns.length);
   const main = <table className={"ans-tbl ans-main" + (words ? " txt" : "")}>
-    <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={cls(c)}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
+    <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={[cls(c), c.label.length > 18 ? "long" : ""].filter(Boolean).join(" ") || undefined}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
     <tbody>{rows.map((r, i) => {
       const means = !words ? under.map((c) => r.cells[c.key]).filter(Boolean) : [];
       const opt = <>{optCol && r.cells[optCol.key] && <div className="ans-under ans-opt">{optCol.label}: {cellOf(r, optCol).body}</div>}

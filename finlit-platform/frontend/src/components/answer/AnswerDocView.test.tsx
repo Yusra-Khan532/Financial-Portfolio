@@ -26,6 +26,7 @@ import EMI from "../../lib/__fixtures__/answerDocs/calc-emi.json";
 import ETERNAL from "../../lib/__fixtures__/answerDocs/overview-eternal.json";
 import RUPEE from "../../lib/__fixtures__/answerDocs/series-rupee-made-up.json";
 import PREPAY from "../../lib/__fixtures__/answerDocs/calc-prepay-or-invest.json";
+import PEERS from "../../lib/__fixtures__/answerDocs/measure-sales-beside-peers-made-up.json";
 
 const ai = vi.hoisted(() => ({ runs: [] as unknown[][] }));
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async () => ({ fields: [], rows: [] }) }));
@@ -449,6 +450,16 @@ describe("a table whose every row waits for Detailed (calc-prepay-or-invest's la
     cleanup();
     const deep = render(<MemoryRouter><AnswerDocView doc={checkDoc(PREPAY).doc!} detailed /></MemoryRouter>).container;
     expect([...deep.querySelectorAll(".ans-tblw figcaption")].some((f) => f.textContent!.startsWith(t.title!))).toBe(true);
+  });
+});
+
+describe("a table of one figure column (measure-sales-beside-peers)", () => {
+  it("keeps its figure beside the name, never moved to the line below; its long head may wrap", () => {
+    const { container } = draw(PEERS);
+    const t = container.querySelector(".ans-tbl.ans-main")!;
+    expect(t.querySelector(".fit-optional")).toBeNull();
+    expect(t.querySelector(".ans-opt, .ans-drop")).toBeNull();
+    expect(t.querySelector("thead th.n")?.classList.contains("long")).toBe(true);
   });
 });
 

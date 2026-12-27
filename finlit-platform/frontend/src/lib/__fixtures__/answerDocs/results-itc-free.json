@@ -1355,8 +1355,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Net revenue, after the duty the company collects and pays on.",
-     "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
+     "measure": "Net revenue, after the duty the company collects and pays on."
     }
    ],
    "sources": [

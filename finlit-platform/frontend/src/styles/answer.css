@@ -47,7 +47,7 @@
   font: inherit; letter-spacing: normal; text-transform: none; background: transparent; position: static; border-radius: 0; white-space: normal; box-shadow: none; }
 .ans-doc table.ans-tbl tr > :first-child { padding-left: 0; } .ans-doc table.ans-tbl tr > :last-child { padding-right: 0; }
 .ans-doc table.ans-tbl thead th { color: var(--muted); font-weight: 600; font-size: var(--fs-12); border-bottom-color: var(--border-strong); }   /* the house rule for every table heading: 12 px semibold (task #542) */
-.ans-doc table.ans-tbl:not(.ans-measures) thead th.n { white-space: nowrap; }
+.ans-doc table.ans-tbl:not(.ans-measures) thead th.n:not(.long) { white-space: nowrap; }   /* a long head ("Sales growth a year, up to 5 years") may wrap */
 .ans-doc table.ans-tbl tr.ans-grp > th { padding: 16px 0 6px; color: var(--muted); font-weight: 600; border-bottom-color: var(--border-strong); }
 .ans-doc table.ans-tbl tbody tr.ans-grp:first-child > th { padding-top: 8px; }
 .ans-doc table.ans-tbl td.is-best { font-weight: 700; }
