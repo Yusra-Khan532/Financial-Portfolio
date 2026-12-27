@@ -334,7 +334,7 @@
   },
   {
    "kind": "scope",
-   "text": "Dixon Technologies, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated."
+   "text": "Dixon Technologies, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "table",
@@ -438,7 +438,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit"
+       "text": "Net profit (shareholders' share)"
       },
       "now": {
        "cell": "q.np.now"

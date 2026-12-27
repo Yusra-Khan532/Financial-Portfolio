@@ -157,7 +157,7 @@ def _borrowing(doc: F._Doc) -> Dict[str, Any]:
     doc.put("ex.tax", D.cell(100 * tax, "pctn", "a made-up example", src))
     for name, label in (("own", "The owners' money"), ("debt", "Borrowed money"), ("ebit", "Profit before interest and tax"), ("int", "Interest paid"), ("np", "Net profit, after interest and tax"), ("roe", "ROE: net profit for the owners' money"),
                         ("roce", "ROCE: profit before interest and tax for all the money")):
-        rows.append({"good": "none", "cells": {"name": {"text": label}, "a": {"cell": f"ex.no.{name}"}, "b": {"cell": f"ex.half.{name}"}}})
+        rows.append({"good": "none", "cells": {"name": {"text": label}, "a": {"cell": f"ex.no.{name}"}, "b": {"cell": f"ex.half.{name}"}}, **({"detail": True} if name in ("ebit", "int") else {})})          # five rows at first sight
     return {"kind": "table", "title": "The same made-up business, with and without borrowing", "columns": [{"key": "name", "label": "Figure", "type": "text", "priority": 1}, {"key": "a", "label": "Nothing borrowed", "type": "number", "priority": 1},
                                                                                                           {"key": "b", "label": "Half borrowed", "type": "number", "priority": 1}], "rows": rows}
 

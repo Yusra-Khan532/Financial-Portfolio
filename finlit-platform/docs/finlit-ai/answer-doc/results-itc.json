@@ -309,21 +309,6 @@
     ]
    }
   },
-  "rev.by": {
-   "value": 43.9,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "43.9%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "rev.chg"
-    ]
-   }
-  },
   "op.by": {
    "value": 15.7,
    "unit": "pct",
@@ -336,6 +321,21 @@
     "op": "size",
     "inputs": [
      "op.chg"
+    ]
+   }
+  },
+  "rev.by": {
+   "value": 43.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "43.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "rev.chg"
     ]
    }
   },
@@ -1144,7 +1144,7 @@
        "cell": "rev.chg"
       },
       "means": {
-       "text": "What the company sold in the quarter, before any cost."
+       "text": "It counts a duty the company collects and pays on, from 1 Feb 2026: not like for like."
       }
      }
     },
@@ -1185,7 +1185,7 @@
        "cell": "opm.chg"
       },
       "means": {
-       "text": "How much of each rupee of sales is left after running costs."
+       "text": "Not like for like: sales count a duty from 1 Feb 2026, which lowers the margin on paper."
       }
      }
     },
@@ -1364,7 +1364,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell on a year earlier. Sales were {rev.by} higher and operating profit {op.by} lower.",
+     "Sales rose but operating profit fell on a year earlier. It fell {op.by}; sales, up {rev.by}, count a duty from 1 Feb 2026.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    },
@@ -1428,7 +1428,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether the operating margin recovers.",
+     "measure": "Net revenue, after the duty the company collects and pays on.",
      "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     }
    ],

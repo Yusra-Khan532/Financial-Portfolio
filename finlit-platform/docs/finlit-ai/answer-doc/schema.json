@@ -52,6 +52,7 @@
       "sector",
       "concept",
       "market",
+      "fund",
       "general"
      ]
     },
@@ -437,7 +438,7 @@
        "items": {
         "type": "array",
         "minItems": 2,
-        "maxItems": 6,
+        "maxItems": 9,
         "items": {
          "type": "object",
          "additionalProperties": false,

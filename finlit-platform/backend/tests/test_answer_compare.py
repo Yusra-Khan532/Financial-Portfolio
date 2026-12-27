@@ -177,7 +177,7 @@ def test_what_each_does_comes_from_the_report_and_no_debt_is_said_in_words():
     doc = C.compare(sides, "Compare the business, growth, profitability and debt of Maruti and Tata Motors")
     said = D.to_text(doc)
     assert D.validate(doc) == [] and "| What it does | Makes Maruti Suzuki cars and SUVs |" in said and "| Debt against equity | almost none |" in said and "0.0 times" not in said
-    assert "commodity" in said and [b["marks"] for b in doc["blocks"] if b["kind"] == "chart"] == [[0, 7]]
+    assert "commodity" in said and [b["marks"] for b in doc["blocks"] if b["kind"] == "chart"] == [[0, 4]]          # five quarters since Tata Motors PV stands alone
 
 
 def test_a_one_off_quarter_is_a_gap_in_the_line_and_not_a_spike():
@@ -202,7 +202,9 @@ def test_one_company_has_one_name_and_the_chart_is_named_for_the_largest_change(
     doc = C.compare(sides)
     text = D.to_text(doc).split("Sources")[0]
     assert D.validate(doc) == [] and "Maruti Suzuki India" not in text and text.count("Tata Motors Passenger Vehicles") <= 1          # once, in the scope line
-    assert "fell the most" in block(doc, "chart")["title"]
+    # drawn from Tata Motors PV's first quarter without the trucks (the coordinator, 27 Dec 2026): since then one fell and the other rose
+    assert block(doc, "chart")["title"] == "Operating margin since Sep 2025: Maruti Suzuki's fell and Tata Motors PV's rose"
+    assert block(C.compare([sides[0], who("RELIANCE")]), "chart")["title"] == "Maruti Suzuki's operating margin fell the most from Dec 2024 to Sep 2026"
 
 
 @pytest.mark.parametrize("level, said", [("most", "mostly one-off items"), ("unproven", "may rest on one-off items"), ("some", None), ("unknown", None)])

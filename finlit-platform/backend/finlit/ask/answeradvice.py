@@ -67,7 +67,7 @@ def _years(b: A._Base) -> List[_Point]:
     held = [(i, F._at(x.q["rows"], "operating_profit", i), F._at(x.q["rows"], "revenue", i)) for i in range(x.at["then"], x.at["now"] + 1)]
     kept = {i: 100 * o / r for i, o, r in held if o is not None and r}
     last = kept.get(x.at["now"])
-    if last is not None and len(kept) >= 3 and not y.split:
+    if last is not None and len(kept) >= 3 and not y.split and not x.taxed("then"):
         best = max(kept, key=lambda i: kept[i])
         if kept[best] - last >= max(1.5, 0.12 * kept[best]) and x.v("opm") is not None:
             x.at["peak"] = best
@@ -102,6 +102,11 @@ def _quarter(b: A._Base) -> List[_Point]:
             out.append(_Point(f.good, 5, f.about + f.row, w(f"{head}. {rest}"), w((rest if rest.startswith(b.name.split()[0]) else rest[0].lower() + rest[1:]).rstrip(".") if rest and "{" in rest and len(rest.split()) <= 14 and ". " not in rest else f.short)))
         return out
     m, was, op, rev = x.v("opm"), x.v("opm", main), x.pct("op", main), x.pct("rev", main)
+    if x.taxed(main):                                      # its sales count a duty they did not count then: the profit is told, the margin is not
+        m = was = None
+        if op is not None and round(op, 1):
+            said = w(f"operating profit {F._moved(op)} {x.by('op', main)} in the {when} quarter")
+            out.append(_Point(op > 0, 6.5, "operating profit", f"Its {said} on {'the quarter before' if main == 'prev' else 'a year earlier'}.", said))
     if m is not None and was is not None and was - m >= max(0.5, 0.08 * was):
         said = w(f"operating margin fell to {x.c('opm')} in the {when} quarter, from {x.c('opm', main)} {ago}")
         out.append(_Point(False, 7, "margin", f"Its {said}.", w(f"its operating margin: {x.c('opm')} in the {when} quarter, down from {x.c('opm', main)} {ago}")))
