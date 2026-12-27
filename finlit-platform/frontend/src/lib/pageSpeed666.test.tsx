@@ -80,6 +80,8 @@ describe("the early answer is the page's own request", () => {
   const Ask = ({ use }: { use: () => unknown }) => { use(); return null; };
   const show = (ui: ReactNode, at = "/") => { act(() => { render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[at]}>{ui}</MemoryRouter></QueryClientProvider>); }); };
   it.each([
+    ["/stocks/TCS", () => useSummary("TCS")],   // task #666: the report is on its way while the logo plays
+    ["/stocks/M%26M", () => useSummary("M&M")],
     ["/funds/120586", () => useFundDetail(120586)],
     ["/ipo/1913", () => useIpoRecord(1913)],
     ["/learn/sectors/chemicals", () => useLearnDoc("/learn/sectors/chemicals", "quick")],
@@ -139,7 +141,7 @@ describe("the early answer is the page's own request", () => {
     });
   });
   it("asks nothing for any other address", () => {
-    for (const p of ["/", "/funds", "/funds/compare", "/funds/screener", "/funds/120586/similar", "/ipo", "/ipo/all", "/ipo/0", "/superinvestors", "/learn", "/learn/sectors", "/learn/fno-academy/greeks", "/stocks/TCS"]) expect(earlyAnswer(p), p).toBeNull();
+    for (const p of ["/", "/funds", "/funds/compare", "/funds/screener", "/funds/120586/similar", "/ipo", "/ipo/all", "/ipo/0", "/superinvestors", "/learn", "/learn/sectors", "/learn/fno-academy/greeks", "/stocks", "/stocks/TCS/annual-report"]) expect(earlyAnswer(p), p).toBeNull();
   });
 });
 

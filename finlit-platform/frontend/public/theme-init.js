@@ -43,11 +43,15 @@
       ask([/*landing-files*/]);
     }
     // The same for the kinds of page people open first (src/lib/pageKinds.ts): [address, files] each, written into the page by the build. Not from the start, where they
-    // slowed the main script down and the logo stayed for them: from the moment the style sheet is in, so that they follow the main script on the line.
+    // slowed the main script down and the logo stayed for them: once the site's own files are in, so that they follow the main script on the line.
     var list = document.querySelector('meta[name="page-files"]'), pages = list ? JSON.parse(list.content) : [], mine = null;
     for (var k = 0; k < pages.length; k++) if (new RegExp(pages[k][0]).test(location.pathname)) mine = pages[k][1];
     if (mine) document.addEventListener("load", function (e) {
-      if (mine && e.target && e.target.as === "style") { ask(mine); mine = null; }
+      // the site's own files are the ones the page itself names (its style sheet and its scripts): the last of them is in
+      if (!mine || !e.target || !/^(preload|modulepreload)$/.test(e.target.rel)) return;
+      e.target.setAttribute("data-in", "");
+      if (document.querySelector('link[rel="modulepreload"]:not([data-in]), link[rel="preload"][as="style"]:not([data-in])')) return;
+      ask(mine); mine = null;
     }, true);
   } catch (e) {}
   // The member's palette, saved as ready-made variables by the app, so the first paint is already in their colours.
