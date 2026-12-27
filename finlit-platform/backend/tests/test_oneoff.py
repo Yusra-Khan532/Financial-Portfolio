@@ -28,14 +28,14 @@ BIOCON_MCAP, BIOCON_PE = 70321.3, 155.54
 
 def test_vodafone_idea_p_e_is_made_by_a_gain_and_would_be_a_loss_without_it():
     e = oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP)
-    assert e == {"kind": "gain", "exceptionalCr": 59718.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0}
+    assert e == {"kind": "gain", "level": "most", "exceptionalCr": 59718.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0}
     assert oneoff.line(e) == ("One-off items are inside this figure: a gain of ₹59,718 crore in the four quarters to Sep 2026. "
                               "Without it, profit before tax would have been a loss of ₹22,740 crore.")
 
 
 def test_a_charge_raises_the_p_e_and_says_so_neutrally():
     e = oneoff.pe_entry(BIOCON_Q, BIOCON_PE, BIOCON_MCAP)
-    assert e["kind"] == "charge" and e["exceptionalCr"] == 394.0 and e["pbtWithoutCr"] == 756.1
+    assert e["kind"] == "charge" and e["level"] == "most" and e["exceptionalCr"] == 394.0 and e["pbtWithoutCr"] == 756.1
     assert oneoff.line(e).startswith("One-off items are inside this figure: a charge of ₹394 crore in the four quarters to Sep 2026.")
     assert "Lowered" not in oneoff.line(e)                  # a charge makes P/E higher: the same neutral opening for every case
 
@@ -45,21 +45,30 @@ def test_jsw_dulux_roce_on_another_basis_gets_no_line():
     pl, bs = y(1845.9, 2365.48, 12.12, 2451.64, None, assets=3795.32, cl=1143.15)
     assert oneoff.roce_entry(pl, bs, 19.28) is None
     own = round((2365.48 + 12.12) / (3795.32 - 1143.15) * 100, 2)                          # FinLit's own basis: 89.65%
-    assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
+    assert oneoff.roce_entry(pl, bs, own) == {"kind": "gain", "level": "most", "exceptionalCr": 1845.9, "period": "FY26", "pbtWithoutCr": 519.58}
 
 
-def test_exactly_half_counts_and_just_under_does_not():
-    half = q([25.0, 25.0, 0.0, 0.0], [50.0, 50.0, 0.0, 0.0], [40.0, 40.0, 0.0, 0.0])     # E = 50 of P = 100
-    assert oneoff.pe_entry(half, 10.0, 800.0)["kind"] == "gain"
-    under = q([24.9, 25.0, 0.0, 0.0], [50.0, 50.0, 0.0, 0.0], [40.0, 40.0, 0.0, 0.0])    # E = 49.9 of P = 100
-    assert oneoff.pe_entry(under, 10.0, 800.0) is None
-    charge_half = q([-50.0, 0.0, 0.0, 0.0], [25.0, 25.0, 0.0, 0.0], [40.0, 40.0, 0.0, 0.0])   # -E = 50 of the 100 without it
-    assert oneoff.pe_entry(charge_half, 10.0, 800.0)["kind"] == "charge"
+def _level(exc, pbt=(50.0, 50.0, 0.0, 0.0)):
+    e = oneoff.pe_entry(q(list(exc), list(pbt), [40.0, 40.0, 0.0, 0.0]), 10.0, 800.0)
+    return e and (e["kind"], e["level"])
+
+
+def test_the_level_is_most_from_half_and_some_from_15_percent():
+    assert _level([25.0, 25.0, 0.0, 0.0]) == ("gain", "most")          # E = 50 of P = 100
+    assert _level([24.9, 25.0, 0.0, 0.0]) == ("gain", "some")          # 49.9
+    assert _level([15.0, 0.0, 0.0, 0.0]) == ("gain", "some")           # 15
+    assert _level([14.9, 0.0, 0.0, 0.0]) is None                       # 14.9: no line
+    assert _level([-50.0, 0.0, 0.0, 0.0], (25.0, 25.0, 0.0, 0.0)) == ("charge", "most")   # -E = 50 of the 100 without it
+    assert _level([-15.0, 0.0, 0.0, 0.0], (60.0, 25.0, 0.0, 0.0)) == ("charge", "some")   # 15 of 100
+    assert _level([-14.9, 0.0, 0.0, 0.0], (60.1, 25.0, 0.0, 0.0)) is None
+    some = oneoff.pe_entry(q([20.0, 0.0, 0.0, 0.0], [50.0, 50.0, 0.0, 0.0], [40.0, 40.0, 0.0, 0.0]), 10.0, 800.0)
+    assert oneoff.line(some) == ("One-off items are inside this figure: a gain of ₹20 crore in the four quarters to Sep 2026. "
+                                 "Without it, profit before tax would have been ₹80 crore.")   # the same line for both levels
 
 
 def test_a_loss_turned_into_a_profit_is_a_gain_whatever_its_share():
     e = oneoff.pe_entry(q([0.0, 0.0, 30.0, 0.0], [-5.0, -5.0, 25.0, -5.0], [-4.0, -4.0, 20.0, -4.0]), 100.0, 800.0)
-    assert e["kind"] == "gain" and e["pbtWithoutCr"] == -20.0 and "a loss of ₹20 crore" in oneoff.line(e)
+    assert e["kind"] == "gain" and e["level"] == "most" and e["pbtWithoutCr"] == -20.0 and "a loss of ₹20 crore" in oneoff.line(e)
 
 
 def test_a_missing_quarter_or_exceptional_row_gives_nothing():
@@ -77,7 +86,7 @@ def test_no_line_unless_our_inputs_give_the_figure_shown_within_one_percent():
 def test_roce_gain_on_finlits_own_basis_and_a_lender_without_roce():
     pl, bs = y(300.0, 400.0, 100.0, 2000.0, 500.0, assets=3000.0, cl=1000.0)          # EBIT 500 on 2,000 capital: 25%
     e = oneoff.roce_entry(pl, bs, 25.0)
-    assert e == {"kind": "gain", "exceptionalCr": 300.0, "period": "FY26", "pbtWithoutCr": 100.0}
+    assert e == {"kind": "gain", "level": "most", "exceptionalCr": 300.0, "period": "FY26", "pbtWithoutCr": 100.0}
     got = oneoff.one_off(pl, IDEA_Q, bs, {"pe": {"value": IDEA_PE}}, IDEA_MCAP)        # a lender: no ROCE shown, so only the P/E line
     assert got["roce"] is None and got["pe"]["kind"] == "gain"
 
