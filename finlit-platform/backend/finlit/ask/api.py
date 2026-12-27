@@ -398,7 +398,10 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         return None
     try:
         from . import answergeneral
-        return answergeneral.general(str(reply.get("question") or ""), list(reply["pieces"]), list(reply.get("followups") or []))
+        from .explain import pieces_for_document
+        question = str(reply.get("question") or "")
+        pieces = pieces_for_document(question, list(reply["pieces"]))
+        return answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
     except Exception:  # noqa: BLE001
         log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
         return None
@@ -1560,7 +1563,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
-                if kind == "question" and fb.get("rung") == "data" and fb.get("pieces"):   # for the general document (with_document)
+                if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
+                    # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
                     request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
         finally:
             await gw.aclose()

@@ -42,6 +42,35 @@ def test_the_closest_question_line_is_carried_as_its_pair_so_the_document_frames
     assert p["qa"] == [{"q": "Why did Vega Central Bank raise it?", "a": "Prices rose 5.2% in November 2026."}]
 
 
+# ------------------------------------------------------------------------------------------------ the coordinator's read of the 107 (E, G)
+from finlit.ask import asksubject, explain  # noqa: E402
+
+
+def _p(role, kind, text, source, **k):
+    return {"role": role, "kind": kind, "text": text, "source": source, "link": "finlitventures.com/learn/x#y", "date": "18 Dec 2026",
+            "doc": "x", "shown": role == "lead", **k}
+
+
+def test_only_blocks_on_the_question_s_subject_reach_the_document(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("qip",)))
+    lead = _p("lead", "faq", "**What is a QIP?** A QIP sells new shares only to institutions.", "FinLit Learn: Deals › Questions people ask › What is a QIP?")
+    drivers = _p("context", "fact", "Vega Paints grew 9% on rural demand.", "FinLit Learn: Paints › Growth drivers")
+    table = _p("context", "table", "What SEBI's rules say", "FinLit Learn: Deals › What SEBI's rules say",
+               rows=[["Event", "Rule"], ["Open offer", "At 25%"], ["QIP", "Special resolution"], ["Delisting", "90%"]])
+    tiles = _p("context", "fact", "Open offer trigger 25% Of voting rights QIP floor 2 weeks", "FinLit Learn: Deals › At a glance")
+    got = explain.pieces_for_document("What is a QIP?", [lead, drivers, table, tiles])
+    assert [x["kind"] for x in got] == ["faq", "table"]                                      # no off-subject drivers, no tile run-on
+    assert got[1]["rows"] == [["Event", "Rule"], ["QIP", "Special resolution"]]               # only the rows naming the subject
+
+
+def test_a_document_is_set_one_way_and_a_title_said_once():
+    lead = _p("lead", "fact", "The gap was -2.54 points at 59.2 × earnings on ₹612 Cr of profit.",
+              "FinLit Learn: SEBI's board meeting: what it changed › What it changed")
+    got = explain.pieces_for_document("What did SEBI's board change?", [lead])[0]
+    assert got["text"] == "The gap was −2.54 points at 59.2× earnings on ₹612 crore of profit."
+    assert got["source"] == "FinLit Learn: SEBI's board meeting: what it changed"
+
+
 # ------------------------------------------------------------------------------------------------ end to end, through the real /api/ask
 from test_answer_send import RESULTS_Q  # noqa: E402
 from test_ask import ask, pg  # noqa: E402

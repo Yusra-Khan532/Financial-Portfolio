@@ -565,6 +565,55 @@ def faq_whole(link: str, text: str) -> Optional[str]:
     return None
 
 
+_MINUS = re.compile(r"(?<![\w.])-(?=\d)")
+_TIMES = re.compile(r"(?<=\d) ×")
+_CR = re.compile(r"(₹\s?[\d,.]+(?: lakh)?) Cr\b")
+
+
+def _typeset(text: str) -> str:
+    """One way of writing in a document (the coordinator, 27 Dec 2026, G): a minus sign, not a hyphen, before a negative figure; "59.2×", not
+    "59.2 ×"; "₹612 crore", never "Cr" beside "crore". Figures are never changed."""
+    return _CR.sub(r"\1 crore", _TIMES.sub("×", _MINUS.sub("−", str(text or ""))))
+
+
+def _source_once(source: str) -> str:
+    """A source whose last level repeats its page title's end ("…: what it changed › What it changed") says it once."""
+    parts = [x for x in str(source or "").split(" › ")]
+    if len(parts) >= 2 and parts[0].lower().rstrip().endswith(parts[-1].lower().strip()) and ":" in parts[0]:
+        parts = parts[:-1]
+    return " › ".join(parts)
+
+
+def pieces_for_document(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The reply's pieces as the general document may use them (the coordinator's read of the 107, E and G): the lead as it is; any other
+    piece only when it speaks of the question's subject (a sector's "Growth drivers" or "What to watch" off the question goes); a table only
+    its rows naming the subject (with its header), or whole when its title does, else none; never an "At a glance" tile block; text set one
+    way. Pure apart from the Glossary and the Learn pack: tested."""
+    from .asksubject import speaks_of, subject
+    subj = subject(question)
+    out: List[Dict[str, Any]] = []
+    for p in pieces or []:
+        if not isinstance(p, dict):
+            continue
+        q = {**p, "text": _typeset(p.get("text") or ""), "source": _source_once(p.get("source") or "")}
+        if p.get("role") == "lead" and p.get("shown"):
+            out.append(q)
+            continue
+        if str(p.get("source") or "").rstrip().endswith("› At a glance"):
+            continue
+        if p.get("kind") == "table":
+            rows = [list(map(str, r)) for r in (p.get("rows") or []) if isinstance(r, (list, tuple))]
+            body = [r for r in rows[1:] if speaks_of(" ".join(r), subj)] if subj else rows[1:]
+            if body and rows:
+                out.append({**q, "rows": [rows[0], *body]})
+            elif speaks_of(str(p.get("text") or "") + " " + str(p.get("source") or ""), subj) and subj:
+                out.append(q)
+            continue
+        if speaks_of(str(p.get("text") or "") + " " + str(p.get("source") or "").rsplit(" › ", 1)[-1], subj):
+            out.append(q)
+    return out
+
+
 def pieces_of(shown: Sequence[Tuple[str, str]], tables: bool = True) -> List[Dict[str, Any]]:
     """The shown lines (role, line), in the text answer's order, as data ("shown": True); a table's separator row ("|---|") is no piece. After a
     Learn piece whose own section holds a table (in the section, under its heading), that table follows as a table piece with its rows

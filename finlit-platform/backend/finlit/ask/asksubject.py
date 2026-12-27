@@ -1,0 +1,129 @@
+"""The subject of a question, and whether a piece of text speaks of it (the coordinator, 27 Dec 2026, reading the 107 general documents): a
+question's subject is its Glossary term when it names one ("repo rate", "SIP", "put-call ratio"), else its rarest content word among the
+questions FinLit's Learn FAQs answer; general words (Nifty, market, India, fund, stock, share, company) are never a subject. A closest question
+is offered, a pair chosen and a block shown only when it speaks of that subject. Pure apart from the Glossary and the Learn pack (read once)."""
+from __future__ import annotations
+
+import html
+import re
+from functools import lru_cache
+from typing import Dict, List, NamedTuple, Tuple
+
+
+class Subject(NamedTuple):
+    """A question's subject: word stems, and whether every one must stand (a Glossary term, a name) or any one (the rarest words)."""
+    words: Tuple[str, ...]
+    any: bool = False
+    also: Tuple[str, ...] = ()          # another way the same thing is written ("foreign investors" for FII)
+
+    def __bool__(self) -> bool:
+        return bool(self.words)
+
+
+SAME_AS = {"fii": ("foreign investor", "foreign portfolio", "fpi"), "fpi": ("foreign investor", "foreign portfolio", "fii"),
+           "dii": ("domestic institution",), "mf": ("mutual fund",), "gdp": ("gross domestic product",), "cpi": ("consumer price",),
+           "sip": ("systematic investment",), "etf": ("exchange-traded fund", "exchange traded fund")}
+
+GENERAL = {"nifty", "sensex", "market", "markets", "india", "indian", "fund", "funds", "stock", "stocks", "share", "shares", "company",
+           "companies", "price", "prices", "money", "rate", "rates", "year", "years", "month", "today", "now", "latest", "last", "next", "data",
+           "figure", "figures", "investor", "investors", "economy", "much", "many", "change", "changed", "happen", "happened", "show", "shows",
+           "week", "point", "points", "five", "little", "help", "open", "charge", "charges", "expected", "growth", "grow", "telling", "big",
+           "rbi", "sebi", "us", "fed", "imf", "government", "country", "countries", "world", "global", "sector", "industry", "new", "high", "low"}
+_GENERIC_TERMS = {"peers", "trend", "account", "return", "returns", "growth", "margin", "debt", "profit", "revenue", "sales", "value", "risk",
+                  "capital", "income", "equity", "fund", "funds", "stock", "share", "market", "index", "price", "rate", "yield", "tax", "cost"}
+_STOP = set("what which when where does about with from that this have will there their much many most more than into over under the and for "
+            "are how why who is it its of to in on a an do did can could would should my me i you your our between explain explained example "
+            "simple tell give list compare some top item items way ways kind kinds use uses used".split())
+_WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'/-]{1,}")
+
+
+def stem(word: str) -> str:
+    w = word.lower().strip("'")
+    return w[:5] if len(w) > 4 else w
+
+
+def words(text: str) -> List[str]:
+    return [w for w in (m.group(0) for m in _WORD.finditer(text or "")) if w.lower() not in _STOP]
+
+
+@lru_cache(maxsize=1)
+def _frequency() -> Dict[str, int]:
+    """How many of the Learn pack's FAQ questions carry each word stem (read once)."""
+    out: Dict[str, int] = {}
+    try:
+        import json
+        from ..learn import pack
+        docs = [pack.doc(d, v) or {} for d, v in pack.keys()] + [json.loads(p.read_text(encoding="utf-8")) for p in pack.concept_files().values()]
+    except Exception:  # noqa: BLE001
+        return out
+    seen = set()
+    for d in docs:
+        for s in d.get("sections") or []:
+            for q in re.findall(r"<summary>(.{3,300}?)</summary>", str(s.get("body_html") or ""), re.S):
+                q = html.unescape(re.sub(r"<[^>]{0,300}>", " ", q))
+                if q in seen:
+                    continue
+                seen.add(q)
+                for st in {stem(w) for w in words(q)}:
+                    out[st] = out.get(st, 0) + 1
+    return out
+
+
+def _glossary_term(question: str) -> Tuple[str, ...]:
+    """The Glossary term the question names (a phrase, an acronym, or one word no general word), the rarest among the Learn FAQs' questions
+    when several stand; () for none."""
+    try:
+        from .explain import _gloss_phrases
+        phrases = _gloss_phrases()
+    except Exception:  # noqa: BLE001
+        return ()
+    low = " " + " ".join(re.sub(r"[^a-z0-9%&/'-]+", " ", (question or "").lower()).split()) + " "
+    freq = _frequency()
+    found = []
+    for k, _t, acronym in phrases:
+        if f" {k} " in low or (acronym and f" {k}s " in low):
+            if " " in k:                                    # a phrase is the term whole ("fund of funds"), less its stop words and numbers
+                ws = [w for w in k.split() if w not in _STOP and not w.isdigit() and w not in ("rbi", "sebi", "us")]
+                if not ws or all(w in GENERAL for w in ws):
+                    continue
+                ws = [w for w in ws if w not in GENERAL]           # "government bond" speaks of a bond; "repo rate" of the repo
+            elif acronym or (k not in _GENERIC_TERMS and k not in GENERAL):
+                ws = [k]
+            else:
+                continue
+            found.append(tuple(ws))
+    if not found:
+        return ()
+    return min(found, key=lambda t: (min(freq.get(stem(w), 0) for w in t), len(t)))
+
+
+def subject(question: str) -> Subject:
+    """The question's subject: its Glossary term's words (all must stand), else a name it gives, else its three rarest content words that are
+    no general word (any one may stand); empty for none. Pure apart from the Glossary and the Learn pack: tested."""
+    term = _glossary_term(question)
+    if term:
+        return Subject(tuple(stem(w) for w in term), False, SAME_AS.get(term[0].lower(), ()) if len(term) == 1 else ())
+    freq = _frequency()
+    try:                                                  # a name the question gives (China, Germany, Taiwan) before any other word
+        from .ontopic import subject_of
+        names = [w for w in subject_of(question) if w not in GENERAL and len(w) > 2]
+    except Exception:  # noqa: BLE001
+        names = []
+    if names:
+        return Subject((stem(min(names, key=lambda w: (freq.get(stem(w), 0), -len(w)))),), False)
+    cands = list(dict.fromkeys(w for w in words(question) if w.lower() not in GENERAL and len(w) > 2 and not w.isdigit()))
+    if not cands:
+        return Subject(())
+    rare = sorted(cands, key=lambda w: (freq.get(stem(w), 0), -len(w)))[:3]
+    return Subject(tuple(stem(w) for w in rare), True)
+
+
+def speaks_of(text: str, subj: "Subject") -> bool:
+    """Whether a text speaks of a subject: every word of it (or any one, for the rarest words), or one of its other spellings. An empty
+    subject is spoken of by any text."""
+    if not subj:
+        return True
+    have = {stem(w) for w in words(text)} | {stem(w.rstrip("s")) for w in words(text)}
+    hit = any(s in have for s in subj.words) if subj.any else all(s in have for s in subj.words)
+    low = " ".join((text or "").lower().split())
+    return hit or any(a in low for a in subj.also)
