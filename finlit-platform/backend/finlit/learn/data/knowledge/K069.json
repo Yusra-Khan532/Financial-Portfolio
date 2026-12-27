@@ -53,8 +53,8 @@
    "key": "global",
    "title": "Global context",
    "access": "paid",
-   "lead": "India stores one shared, verified KYC record for the whole securities market, whereas a US mutual fund identifies each customer under its own written programme and the European Union's single rulebook applies only from 10 July 2027.",
-   "body_html": "<p>The aim is the same everywhere: know who the customer is before moving money. The designs differ in who keeps the record and in when verification has to be finished.</p><h3>United States</h3><p>A federal rule (31 CFR 1024.220) makes each mutual fund keep a written customer identification programme. Before an account is opened the fund collects four things: name, date of birth, address and an identification number. Verification can follow within a reasonable time after opening. The rule is thus closer to India's present practice, in which a first purchase can go ahead while the KRA is still checking, than to SEBI's proposal, which would put verification first. The rule does not create a shared agency holding one record for all funds.</p><h3>United Kingdom</h3><p>Under the Money Laundering Regulations 2017, the firm identifies the customer, verifies that identity and assesses the purpose of the relationship. The duty sits with each firm. India's rules place the first check on the firm too, and add an agency that repeats it and shares the result.</p><h3>European Union</h3><p>Regulation (EU) 2024/1624 sets one rulebook that applies directly in every member state from 10 July 2027. It makes the rules uniform. India's system goes a step further in one respect, since it makes the file itself common.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Who identifies</td><td>The intermediary, then a KRA</td><td>The fund</td><td>The regulated firm</td></tr><tr><td>Shared record</td><td>Yes, through KRAs, and portable if validated</td><td>None in the rule read</td><td>None in the regulation read</td></tr><tr><td>Timing</td><td>Transactions when KYC is complete; the KRA's check follows</td><td>Data before opening; verification within a reasonable time</td><td>Not compared here</td></tr></tbody></table></div><p>The comparison reaches ordinary investors in one place more than any other. FATCA is an American law, and it is why an Indian investor signs a tax residence statement even for a small SIP. One fund document treats India's agreement with the United States, which it calls an agreement in substance, as in effect from 11 April 2014. The limits on investors living in the United States and Canada come from the other side of the same border: the schemes are not registered under those countries' laws.</p><p>Two things follow for a person who moves. An investor who leaves India becomes a client under a different part of the same Indian rulebook, with a new address, a new tax residence and a different bank account. The units stay where they are. The investor's new country may also have its own view of the holding, for tax and for disclosure, which no Indian document settles.</p><p>FinLit could not open the text of the Financial Action Task Force's recommendation on customer due diligence, the international standard in this field, and states nothing about its wording.</p>"
+   "lead": "India stores one shared, verified KYC record for the whole securities market, whereas in the United States and the United Kingdom each fund or firm identifies its own customers.",
+   "body_html": "<p>The aim is the same in all three countries: know who the customer is before moving money. The designs differ in who keeps the record and in when verification has to be finished.</p><h3>United States</h3><p>A federal rule (31 CFR 1024.220) makes each mutual fund keep a written customer identification programme. Before an account is opened the fund collects four things: name, date of birth, address and an identification number. Verification can follow within a reasonable time after opening. The rule is thus closer to India's present practice, in which a first purchase can go ahead while the KRA is still checking, than to SEBI's proposal, which would put verification first. The rule does not create a shared agency holding one record for all funds.</p><h3>United Kingdom</h3><p>Under the Money Laundering Regulations 2017, the firm identifies the customer, verifies that identity and assesses the purpose of the relationship. The duty sits with each firm. India's rules place the first check on the firm too, and add an agency that repeats it and shares the result.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Who identifies</td><td>The intermediary, then a KRA</td><td>The fund</td><td>The regulated firm</td></tr><tr><td>Shared record</td><td>Yes, through KRAs, and portable if validated</td><td>None in the rule read</td><td>None in the regulation read</td></tr><tr><td>Timing</td><td>Transactions when KYC is complete; the KRA's check follows</td><td>Data before opening; verification within a reasonable time</td><td>Not compared here</td></tr></tbody></table></div><p>The comparison reaches ordinary investors in one place more than any other. FATCA is an American law, and it is why an Indian investor signs a tax residence statement even for a small SIP. One fund document treats India's agreement with the United States, which it calls an agreement in substance, as in effect from 11 April 2014. The limits on investors living in the United States and Canada come from the other side of the same border: the schemes are not registered under those countries' laws.</p><p>Two things follow for a person who moves. An investor who leaves India becomes a client under a different part of the same Indian rulebook, with a new address, a new tax residence and a different bank account. The units stay where they are. The investor's new country may also have its own view of the holding, for tax and for disclosure, which no Indian document settles.</p><p>The European Union's rules are not covered here, because FinLit could not open their official text. FinLit could not open the text of the Financial Action Task Force's recommendation on customer due diligence, the international standard in this field, and states nothing about its wording.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The document rests on SEBI, RBI, AMFI, tax and court texts read between 24 and 26 December 2026, and names the fund house wherever one house's paper is the source.",
-   "body_html": "<h3>How the figures were built</h3><p>Every rule was read in an official text. Dates in the rules table are of four kinds: the date the duty started, the date of issue, FinLit's own count of days where a circular says “30 days from issue”, and the date of a consolidated text where only that could be fixed. Several duties are carried in SEBI's master circular of 20 March 2026, in effect from 1 April 2026; most of them are older than that date.</p><p>Examples use assumed amounts, units and prices, stated beside each one. Interest is counted on a year of 365 days, because the rule gives no day count.</p><h3>What could not be confirmed</h3><ul><li>SEBI's own copy of the circular of 10 June 2024 on nomination; its effect is taken from a later SEBI board paper.</li><li>The amended money-laundering Rules in the original Gazette; the March 2023 text is quoted from another regulator's circular.</li><li>The start of the older Income-tax Act duties behind FATCA and CRS reporting (section 285BA) and its penalties. SEBI's circulars of 26 August and 10 September 2015, named in its circular of February 2024, already asked for the self-certification.</li><li>Whether SEBI's order of 25 November 2026 on KFin Technologies Limited and Motilal Oswal Financial Services Ltd. was appealed, and with what result.</li><li>Final circulars on opening folios after the KRA's check and on third-party payments; SEBI's list was read in part only.</li></ul>"
+   "body_html": "<h3>How the figures were built</h3><p>Every rule was read in an official text. Dates in the rules table are of four kinds: the date the duty started, the date of issue, FinLit's own count of days where a circular says “30 days from issue”, and the date of a consolidated text where only that could be fixed. Several duties are carried in SEBI's master circular of 20 March 2026, in effect from 1 April 2026; most of them are older than that date.</p><p>Examples use assumed amounts, units and prices, stated beside each one. Interest is counted on a year of 365 days, because the rule gives no day count.</p><h3>What could not be confirmed</h3><ul><li>SEBI's own copy of the circular of 10 June 2024 on nomination; its effect is taken from a later SEBI board paper.</li><li>The amended money-laundering Rules in the original Gazette; the March 2023 text is quoted from another regulator's circular.</li><li>The start of the older Income-tax Act duties behind FATCA and CRS reporting (section 285BA) and its penalties. SEBI's circulars of 26 August and 10 September 2015, named in its circular of February 2024, already asked for the self-certification.</li><li>Whether SEBI's order of 25 November 2026 on KFin Technologies Limited and Motilal Oswal Financial Services Ltd. was appealed, and with what result.</li><li>The European Union's rules on identifying customers; their official text could not be opened, so they are not covered.</li><li>Final circulars on opening folios after the KRA's check and on third-party payments; SEBI's list was read in part only.</li></ul>"
   }
  ],
  "sources": [
@@ -503,15 +503,6 @@
    "section": "regulation 28; the page prints the year of the instrument only",
    "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/28",
    "published": "2017",
-   "read": "2026-12-24"
-  },
-  {
-   "id": "s45",
-   "publisher": "EUR-Lex",
-   "document": "Regulation (EU) 2024/1624 of the European Parliament and of the Council of 31 May 2024",
-   "section": "Articles 19, 20 and 90",
-   "url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
-   "published": "2024-05-31",
    "read": "2026-12-24"
   },
   {
@@ -2108,15 +2099,6 @@
    "source": "s44",
    "locator": "regulation 28(2)",
    "as_of": "2026-12-24"
-  },
-  {
-   "id": "f148",
-   "text": "The European Union's single anti-money-laundering rulebook applies from 10 July 2027. It is Regulation (EU) 2024/1624.",
-   "value": null,
-   "unit": null,
-   "source": "s45",
-   "locator": "Article 90",
-   "as_of": "2024-05-31"
   },
   {
    "id": "f301",
@@ -4082,14 +4064,6 @@
    "announced": "2026-11-06",
    "expected": "not announced",
    "source": "s42"
-  },
-  {
-   "id": "a9",
-   "change": "European Union: single anti-money-laundering rulebook applies directly in all member states",
-   "stage": "adopted, applies later",
-   "announced": "2024-05-31",
-   "expected": "2027-07-10",
-   "source": "s45"
   }
  ],
  "questions": [
@@ -4232,13 +4206,14 @@
   "date": "2026-12-26",
   "sources_reread": 68,
   "calcs_recomputed": 20,
-  "findings": 39,
-  "fixed": 39,
-  "notes": 7,
+  "findings": 42,
+  "fixed": 42,
+  "notes": 8,
   "notes_open": [
    "Whether the KRAs' operating procedure due about 24 December 2026 is published was not confirmed.",
    "Whether SEBI's order of 25 November 2026 on KFin Technologies Limited and Motilal Oswal Financial Services Ltd. was appealed was not confirmed: sat.gov.in answered 503 on 24 December 2026, and the page says so.",
-   "The section number of the Finance Act, 2026 behind the late fee is 96 in the rule and the fact and 101 in the source entry; the Act was not among the saved sources."
+   "The section number of the Finance Act, 2026 behind the late fee is 96 in the rule and the fact and 101 in the source entry; the Act was not among the saved sources.",
+   "On 27 December 2026 the FinLit checker rechecked the page after the EU anti-money-laundering rulebook, its fact and its announced change were taken out: nothing on the page rests on them, and the page says that the official text could not be opened."
   ]
  },
  "refresh": {

@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "US funds have to deal at the NAV next computed after an order arrives, the same forward-pricing idea as India's; swing pricing, allowed there up to 2% of NAV, had not been reported by any US fund as of 31 October 2025.",
-   "body_html": "<h3>Forward pricing</h3><p>The US rule, 22c-1, requires a fund to sell and redeem at the NAV next computed after it receives the order. India's rule for schemes other than liquid and overnight funds has the same aim, with one more condition: the money has to be there as well. In the US rule the order's arrival is the test. In India, for a purchase, both the order and usable money have to arrive by 3 pm.</p><p>The US regulator proposed a stricter version in December 2003, after investigations into late trading. Orders would have had to reach the fund, its transfer agent or a clearing agency by the pricing time, 4 pm in its example. FinLit has not confirmed how that proposal ended. The rule text as of 1 December 2026 still uses the words \"next computed after receipt\".</p><h3>Swing pricing and other ways to protect those who stay</h3><p>When many investors leave a fund at once, it has to sell assets, and the cost of selling falls on those who remain unless the NAV is adjusted. The Financial Stability Board's 2023 recommendations say that anti-dilution tools should make the investors who redeem bear the liquidity cost of their redemptions. Countries have gone about it differently.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Position</th></tr></thead><tbody><tr><td>India</td><td>Open-ended debt schemes other than overnight funds, gilt funds and 10-year constant maturity gilt funds; mandatory full swing of at least 1% to 2% for high-risk schemes when SEBI declares market dislocation; redemptions up to ₹2 lakh per scheme exempt</td></tr><tr><td>United States</td><td>Allowed for most open-end funds, up to 2% of NAV; no fund had reported using it as of 31 October 2025; proposed changes of 2022 not adopted for the time being, the regulator said in 2024</td></tr><tr><td>European Union</td><td>Managers of UCITS funds (the EU's standard retail fund) pick at least two liquidity tools from a list that includes swing pricing; most of the directive applies from 16 April 2026</td></tr><tr><td>United Kingdom</td><td>Widely used: in a survey of 272 funds, monthly uses of partial swing rose from 185 to 399 between late 2019 and the first half of 2020</td></tr></tbody></table></div><p>India's version is narrow in one way and firm in another. It leaves out equity funds, and it works only on net outflows. But once SEBI has declared dislocation, the riskier debt schemes have no choice about applying it. A Bank for International Settlements paper of 2017 found that swing pricing dampens outflows after weak performance and has a limited effect in stress. It is a tool for fairness between holders more than a shield against a run.</p><h3>Cost</h3><p>India sets a legal ceiling on cost that steps down with the size of the scheme. FinLit could not open the pages of the US fund industry's association or of the OECD on fund costs, or the global regulators' body's guidance on fees and valuation, so this document gives no comparison of average costs between countries. The UK fund rulebook's current text on dealing was not read either; the UK figures above come from a central bank survey published in 2021.</p>"
+   "body_html": "<h3>Forward pricing</h3><p>The US rule, 22c-1, requires a fund to sell and redeem at the NAV next computed after it receives the order. India's rule for schemes other than liquid and overnight funds has the same aim, with one more condition: the money has to be there as well. In the US rule the order's arrival is the test. In India, for a purchase, both the order and usable money have to arrive by 3 pm.</p><p>The US regulator proposed a stricter version in December 2003, after investigations into late trading. Orders would have had to reach the fund, its transfer agent or a clearing agency by the pricing time, 4 pm in its example. FinLit has not confirmed how that proposal ended. The rule text as of 1 December 2026 still uses the words \"next computed after receipt\".</p><h3>Swing pricing and other ways to protect those who stay</h3><p>When many investors leave a fund at once, it has to sell assets, and the cost of selling falls on those who remain unless the NAV is adjusted. The Financial Stability Board's 2023 recommendations say that anti-dilution tools should make the investors who redeem bear the liquidity cost of their redemptions. Countries have gone about it differently.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Position</th></tr></thead><tbody><tr><td>India</td><td>Open-ended debt schemes other than overnight funds, gilt funds and 10-year constant maturity gilt funds; mandatory full swing of at least 1% to 2% for high-risk schemes when SEBI declares market dislocation; redemptions up to ₹2 lakh per scheme exempt</td></tr><tr><td>United States</td><td>Allowed for most open-end funds, up to 2% of NAV; no fund had reported using it as of 31 October 2025; proposed changes of 2022 not adopted for the time being, the regulator said in 2024</td></tr><tr><td>European Union</td><td>EU law requires at least two liquidity tools to be selected for a UCITS fund (the EU's standard retail fund), from a list that includes swing pricing, as the EU's markets regulator described it in April 2025</td></tr><tr><td>United Kingdom</td><td>Widely used: in a survey of 272 funds, monthly uses of partial swing rose from 185 to 399 between late 2019 and the first half of 2020</td></tr></tbody></table></div><p>India's version is narrow in one way and firm in another. It leaves out equity funds, and it works only on net outflows. But once SEBI has declared dislocation, the riskier debt schemes have no choice about applying it. A Bank for International Settlements paper of 2017 found that swing pricing dampens outflows after weak performance and has a limited effect in stress. It is a tool for fairness between holders more than a shield against a run.</p><h3>Cost</h3><p>India sets a legal ceiling on cost that steps down with the size of the scheme. FinLit could not open the pages of the US fund industry's association or of the OECD on fund costs, or the global regulators' body's guidance on fees and valuation, so this document gives no comparison of average costs between countries. The UK fund rulebook's current text on dealing was not read either; the UK figures above come from a central bank survey published in 2021.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "FinLit built this document on 24 December 2026 from SEBI, AMFI, court and foreign regulators' documents, and computed the worked examples in code.",
-   "body_html": "<p>The rules come from SEBI's regulations of 2026, the master circular of 20 March 2026, the circulars behind it and SEBI's board releases. NAVs, average assets and expense ratios come from AMFI's own files. The balance sheet check uses one scheme's abridged annual report, which prints its year end but no release date. The Kotak case was read in SEBI's order of 2021 and in the Supreme Court's own copy of the judgment, and the Franklin Templeton and JM Financial cases in SEBI's orders.</p><p>The growth rates, returns, unit counts and cost sums are FinLit's calculations from those figures. The blended caps were worked out slab by slab from regulation 66(7)(c), and the industry's quarterly averages by adding AMFI's fund house rows. Every assumed amount, rate and size is named as an assumption where it is used. The cost examples subtract the ratio from the yearly growth once a year; a daily charge gives a slightly different figure.</p><p>Where no source held prints the day a rule began, the table in the India section carries the date of the text it was read in and says that the start date is not verified. AMFI's statistics print no release date and are dated by their data.</p><p>Not covered, and why: the directions in SEBI's Franklin Templeton order of 2021 (the outcome of any appeal could not be confirmed from an official copy on 24 December 2026); what followed the JM Financial order of 2024 (the fund house's own page could not be opened); three orders known only from other documents (the adjudicating officer's order of 30 June 2022 and the tribunal's order of 6 March 2026 in the Kotak case, and the tribunal's stay of June 2021 in the Franklin Templeton case); how much of the April 2026 fall in base ratios came from levies leaving (not measured); average fund costs abroad and the global regulators' guidance on valuation (pages could not be opened); an exchange's or clearing body's own schedule of charges. Nothing here says which scheme, size or cost suits a particular reader.</p>"
+   "body_html": "<p>The rules come from SEBI's regulations of 2026, the master circular of 20 March 2026, the circulars behind it and SEBI's board releases. NAVs, average assets and expense ratios come from AMFI's own files. The balance sheet check uses one scheme's abridged annual report, which prints its year end but no release date. The Kotak case was read in SEBI's order of 2021 and in the Supreme Court's own copy of the judgment, and the Franklin Templeton and JM Financial cases in SEBI's orders.</p><p>The growth rates, returns, unit counts and cost sums are FinLit's calculations from those figures. The blended caps were worked out slab by slab from regulation 66(7)(c), and the industry's quarterly averages by adding AMFI's fund house rows. Every assumed amount, rate and size is named as an assumption where it is used. The cost examples subtract the ratio from the yearly growth once a year; a daily charge gives a slightly different figure.</p><p>Where no source held prints the day a rule began, the table in the India section carries the date of the text it was read in and says that the start date is not verified. AMFI's statistics print no release date and are dated by their data.</p><p>Not covered, and why: the directions in SEBI's Franklin Templeton order of 2021 (the outcome of any appeal could not be confirmed from an official copy on 24 December 2026); what followed the JM Financial order of 2024 (the fund house's own page could not be opened); three orders known only from other documents (the adjudicating officer's order of 30 June 2022 and the tribunal's order of 6 March 2026 in the Kotak case, and the tribunal's stay of June 2021 in the Franklin Templeton case); how much of the April 2026 fall in base ratios came from levies leaving (not measured); the EU law on liquidity tools itself and the day it applies from (its official text could not be opened, so the EU markets regulator's description is given); average fund costs abroad and the global regulators' guidance on valuation (pages could not be opened); an exchange's or clearing body's own schedule of charges. Nothing here says which scheme, size or cost suits a particular reader.</p>"
   }
  ],
  "sources": [
@@ -543,11 +543,11 @@
   },
   {
    "id": "s53",
-   "publisher": "European Union",
-   "document": "Directive (EU) 2024/927",
-   "section": "Article 2, Annex IIA and Article 3 (transposition)",
-   "url": "https://eur-lex.europa.eu/eli/dir/2024/927/oj/eng",
-   "published": "2024-03-26",
+   "publisher": "European Securities and Markets Authority",
+   "document": "Final Report, Guidelines on LMTs of UCITS and open-ended AIFs, ESMA34-1985693317-1160",
+   "section": "Annex III, definitions and paragraph 14",
+   "url": "https://www.esma.europa.eu/sites/default/files/2025-04/ESMA34-1985693317-1160_Final_Report_on_the_Guidelines_on_LMTs_of_UCITS_and_open-ended_AIFs.pdf",
+   "published": "2025-04-15",
    "read": "2026-12-24"
   },
   {
@@ -1706,21 +1706,12 @@
   },
   {
    "id": "f130",
-   "text": "Under an EU directive, managers of UCITS funds must pick at least two liquidity tools from a list that includes swing pricing; a money market fund may pick one.",
+   "text": "EU law requires the selection of at least two liquidity management tools for a UCITS fund, from a list that includes swing pricing, as ESMA's report on its guidelines says.",
    "value": 2,
    "unit": "tools",
    "source": "s53",
-   "locator": "recital 53, Article 2 and Annex IIA",
-   "as_of": "2024-03-26"
-  },
-  {
-   "id": "f131",
-   "text": "EU member states were to apply most of the directive from 16 April 2026.",
-   "value": "2026-04-16",
-   "unit": "date",
-   "source": "s53",
-   "locator": "Article 3",
-   "as_of": "2024-03-26"
+   "locator": "Annex III, definition of selected LMTs and paragraph 14",
+   "as_of": "2025-04-15"
   },
   {
    "id": "f132",
@@ -5266,14 +5257,15 @@
   "date": "2026-12-26",
   "sources_reread": 68,
   "calcs_recomputed": 129,
-  "findings": 67,
-  "fixed": 67,
-  "notes": 10,
+  "findings": 69,
+  "fixed": 69,
+  "notes": 11,
   "notes_open": [
    "The outcome of any appeal against SEBI's order of 7 June 2021 on Franklin Templeton could not be confirmed: sat.gov.in answered 503 at 22:18 UTC on 24 December 2026.",
    "The adjudicating officer's order of 30 June 2022 and the tribunal's order of 6 March 2026 in the Kotak case: not read; told from the Supreme Court's judgment, and the page says so",
    "The tribunal's stay of June 2021 in the Franklin Templeton case: not read; told from the fund house's document of 30 November 2026, and the page says so",
-   "Whether SEBI's order of 31 July 2024 on JM Financial was appealed: no saved source shows it, and the page says so"
+   "Whether SEBI's order of 31 July 2024 on JM Financial was appealed: no saved source shows it, and the page says so",
+   "On 27 December 2026 the FinLit checker rechecked the page after the EU directive on liquidity tools and its start date were taken out as a source: the point on two tools was read again in the saved report of the EU's markets regulator of 15 April 2025."
   ]
  },
  "refresh": {
