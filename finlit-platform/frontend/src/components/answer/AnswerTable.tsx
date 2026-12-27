@@ -31,7 +31,10 @@ export function AnswerTable({ b }: { b: Table }) {
   const hidden = rowsAll.length - rows.length;
   const earlier = !depth.detailed && per.cap === 8 && shownAll.length > per.cap;
   // short cells everywhere but the names: the table is one of figures, whatever its columns' declared type
-  const compact = b.columns.slice(1).every((c) => rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
+  // (a column of figures may hold a few words where a figure can't be given, "not like for like": it stays a column of figures)
+  const figLike = (c: Column) => { const xs = rows.map((r) => r.cells[c.key]).filter(Boolean);
+    return xs.filter((x) => "cell" in x).length * 2 >= xs.length && xs.every((x) => !("text" in x) || textOfCell(x).length <= 24); };
+  const compact = b.columns.slice(1).every((c) => figLike(c) || rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
   const words = wordsOnly(b) && !compact;
   const figCols = b.columns.filter((c, j) => j > 0 && (compact || c.type !== "text"));
   const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label) || !!c.changeOf;
@@ -94,11 +97,14 @@ export function AnswerTable({ b }: { b: Table }) {
     return { body: <>{mark}<Fig k={x.cell} short={shortIn(c)} abbr /></>, tone };
   };
   // a column's name as a small label of its own, where no head stands above the value (a phone's stacked row, a line under the row)
-  const lab = (c: Column) => <span className="ans-lab" aria-hidden="true">{c.label}</span>;
-  const td = (r: Row, c: Column, best?: string, inPhone = false, labelled = false) => {
+  const lab = (c: Column, text = c.label) => <span className="ans-lab" aria-hidden="true">{text}</span>;
+  // a change beside its figure's line: "Foreign: change in points" beside "Foreign investors" reads "Change in points"
+  const pairLabel = (fig: Column, ch: Column) => { const m = /^([^:]{2,30}):\s*(.+)$/.exec(ch.label);
+    return m && fig.label.toLowerCase().startsWith(m[1].toLowerCase()) ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : ch.label; };
+  const td = (r: Row, c: Column, best?: string, inPhone = false, labelled: boolean | string = false) => {
     const { body, tone } = cellOf(r, c, best);
     const k = [inPhone ? clsIn(c) : cls(c), tone, best === c.key ? "is-best" : ""].filter(Boolean).join(" ") || undefined;
-    return <td key={c.key} className={k} data-l={c.label}>{(labelled || words) && lab(c)}{body}</td>;
+    return <td key={c.key} className={k} data-l={c.label}>{(labelled || words) && lab(c, typeof labelled === "string" ? labelled : c.label)}{body}</td>;
   };
   // group heads, once per run of rows (a group whose rows all wait for "Detailed" has no head)
   const groupHeads = (span: number) => { let last: string | undefined; return (r: Row) => { if (!r.group || r.group === last) return null; last = r.group;
@@ -145,7 +151,7 @@ export function AnswerTable({ b }: { b: Table }) {
       {g3(r)}
       <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
       {firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key));
-        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, true) : <td />}</tr>; })}
+        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, pairLabel(c, ch)) : <td />}</tr>; })}
     </Fragment>)}</tbody>
   </table> : null;
   return <figure ref={box} className={"ans-tblw" + (pairs ? " has-pairs" : "")}>

@@ -14,3 +14,9 @@ The rest (every document at 390 and 1280 px, light and dark) is drawn on demand:
 | A company overview | `overview-titan-1280-light.png` |
 | Why a share price moved | `move-reliance-1280-light.png` |
 | A market report | `report-crude-oil-1280-light.png` |
+
+## `ce8c00fd1/`: the coordinator's six, at phone and laptop width
+
+The answer-format session's documents at head ce8c00fd1 (PR #2732), drawn at 390 px (phone) and 1280 px (laptop), light and dark, at 1x with
+reduced colours (128): `results-idea`, `results-hdfcbank`, `sector-defence`, `report-bank-owners`, `measure-dixon-margin`,
+`overview-dixon-free`. Each file is `<document>-<width>-<theme>.png`.

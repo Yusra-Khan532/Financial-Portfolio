@@ -56,7 +56,8 @@ describe("the drawn answer", () => {
     const links = within(foot).getAllByRole("link");
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["FinLit company report, quarterly results, quarter ended 30 Sep 2026", "/stocks/HDFCBANK#financials"],
-      ["FinLit Glossary: Net interest income", "/glossary/net-interest-income-and-nim"]]);
+      ["FinLit Glossary: Net interest income", "/glossary/net-interest-income-and-nim"],
+      ["FinLit Learn: Private Sector Bank, questions people ask, 18 Dec 2026", "/learn/sectors/financial-services/banks/private-sector-bank?view=full"]]);
   });
   it("a small source number opens its source in full, its name a link; a second tap closes it", () => {
     draw(HDFC);
@@ -243,7 +244,7 @@ describe("Auto and Detailed", () => {
     const first = pairs.querySelector("tr.ans-pair")!;
     expect([...first.children].map((c) => c.querySelector(".ans-fig")?.textContent ?? c.textContent)).toEqual(["Foreign investors", "29.0%", "−0.77"]);
     // the change carries its column's name: no bare number under no head
-    expect(first.children[2].querySelector(".ans-lab")?.textContent).toBe("Foreign: change in points");
+    expect(first.children[2].querySelector(".ans-lab")?.textContent).toBe("Change in points");                     // "Foreign:" is said by the line's head
     expect(first.children[1].querySelector(".ans-lab")).toBeNull();                    // the line's head names the figure
   });
 });
