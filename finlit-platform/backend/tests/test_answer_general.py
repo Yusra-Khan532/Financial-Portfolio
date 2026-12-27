@@ -552,3 +552,31 @@ def test_a_definition_whose_heading_asks_a_question_is_titled_as_the_pages_examp
     doc = G.general(q, [lead, worked], [])
     d = next(b for b in doc["blocks"] if b["kind"] == "definition")
     assert D.said(d["term"], doc["cells"]) == "A worked example" and not d["term"].endswith("?")
+
+
+# ---- point C on the document: a closest table shares the subject; with nothing on it, the Glossary's meaning, then what is not held
+
+def test_a_table_on_another_subject_is_never_the_closest_answer():
+    q = "How did India's services exports grow this year?"                                               # XIM-02: engineering exports' table
+    eng = _tab("Engineering exports by market: where India's engineering goods go", "Fastest-growing markets",
+               [["Market", "Apr–Oct 2026, US$ mn", "Apr–Oct 2025, US$ mn", "Change"], ["Oman", "1,099", "483", "+127.6%"],
+                ["Malaysia", "1,684", "846", "+99.0%"], ["Sri Lanka", "1,601", "822", "+94.9%"]], "27 Dec 2026")
+    assert G.closest(q, [eng]) is None
+    svc = _tab("Services trade", "Services exports by year", [["Year", "Services exports", "Growth"], ["2025-26", "$387.5 bn", "+13.6%"],
+                                                              ["2024-25", "$341.1 bn", "+12.5%"], ["2023-24", "$303.2 bn", "+4.9%"]], "27 Dec 2026")
+    assert G.closest(q, [eng, svc]) is not None                                                           # the services table answers
+
+
+def test_with_nothing_on_the_subject_the_glossary_meaning_comes_first_then_what_is_not_held():
+    q = "What is the put-call ratio telling us about the Nifty?"                                          # MKT-23
+    off = _faqp("Factor ETFs", "Do factor ETFs cost more than a Nifty 50 ETF?", "Yes: expense ratios of 0.3% to 0.5% against about 0.05%.")
+    gloss = {"role": "meaning", "kind": "definition", "source": "FinLit Glossary › Put-call ratio (PCR)", "link": "finlitventures.com/glossary#pcr",
+             "text": "The put-call ratio is the number of put options traded or open divided by the number of call options. A high ratio means "
+                     "more puts than calls.", "date": "27 Dec 2026"}
+    doc = G.general(q, [off, gloss], [])
+    assert doc is not None and D.validate(doc) == []
+    assert _kinds(doc) == ["verdict", "nothold", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The put-call ratio is the number of put options")
+    assert doc["blocks"][1]["text"] == G.NOT_HELD and "factor" not in D.to_text(doc).lower()           # nothing made of the other FAQ
+    assert G.general("Is the stock market open on this holiday?",                                         # NEW-14: no term, no document
+                     [_faqp("Bonus issues", "What does the bonus issue or stock split mean for my holding?", "You get more shares.")], []) is None

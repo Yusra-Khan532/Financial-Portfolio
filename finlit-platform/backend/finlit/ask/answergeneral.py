@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answerdoc as D
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
                       faq_lead, strict_match)
+from .faqlead import shares_subject
 from .faqlead import straight as _straight
 
 LINE_ONE = 45                                    # words, as every document's line one
@@ -408,7 +409,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         lead = asked
     if lead is None or not _answers(question, lead):
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
-        return closest(question, pieces) or (None if other_company else neighbour(question, first))
+        return closest(question, pieces) or (None if other_company else neighbour(question, first) or not_held(question, pieces))
     made = _Made()
     made.question = question
     sid = made.source(lead)
@@ -606,12 +607,20 @@ def table_line(question: str, piece: Dict[str, Any]) -> str:
     return line if len(line.split()) <= LINE_ONE else ""
 
 
+def _table_subject(question: str, piece: Dict[str, Any]) -> bool:
+    """A table on the question's subject, by faqlead's one rule (the coordinator, 27 Dec 2026, point C): "services exports" is not answered
+    by a table of engineering exports by market, nor a fresh issue by the IPO timetable."""
+    rows = piece.get("rows") or []
+    words = " ".join([str(piece.get("text") or ""), *(str(c) for r in rows[:1] for c in r), *(str(r[0]) for r in rows[1:] if r)])
+    return shares_subject(question, _heading(piece.get("source") or ""), words, _page(piece))
+
+
 def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No sentence answers, but a table whose title, page or header names the question's subject is held (the coordinator, 27 Dec 2026):
     line one is made from the table (table_line): the asked or newest row in one sentence. When no such sentence can be made, line one says
     "Here is what FinLit holds on ...". Never a denial over the answer the table holds. None when no such table is held."""
     for p in pieces:
-        if p.get("kind") != "table" or not _names_subject(question, p):
+        if p.get("kind") != "table" or not _names_subject(question, p) or not _table_subject(question, p):
             continue
         made = _Made()
         sid = made.source(p)
@@ -627,6 +636,39 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
                            else f"From FinLit's own pages, as of {date}."})
         doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(title), "name": title}, "private": False,
                "cells": made.cells, "blocks": [*blocks, t, {"kind": "sources", "items": made.sources}]}
+        if not D.validate(doc):
+            return doc
+    return None
+
+
+NOT_HELD = "FinLit doesn't hold an answer to the rest of this question."
+
+
+def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """No FAQ, table or sentence on the question's subject (the coordinator, 27 Dec 2026, point C): the Glossary's meaning of the term the
+    question names comes first, then one line on what is not held; no document is made of something else. None when the question names no
+    Glossary term FinLit holds."""
+    low = " " + " ".join(re.findall(r"[a-z0-9/&-]+", question.lower())) + " "
+    for p in pieces:
+        if p.get("kind") != "definition" or not _shown_name(p.get("source")).startswith("FinLit Glossary"):
+            continue
+        term = re.sub(r"\s*\([^)]*\)", "", _heading(p.get("source") or "")).strip()
+        inner = re.findall(r"\(([^)]*)\)", _heading(p.get("source") or ""))
+        names = [x for x in [term, *inner] if x]
+        if not any(f" {' '.join(re.findall(r'[a-z0-9/&-]+', n.lower()))} " in low for n in names):
+            continue
+        made = _Made()
+        made.question = question
+        sid, date = made.source(p), str(p.get("date") or "")
+        line, _ = _line_one(p)
+        if not sid or not line:
+            continue
+        doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(term), "name": term}, "private": False, "cells": {},
+               "blocks": [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}, {"kind": "nothold", "text": NOT_HELD},
+                          {"kind": "sources", "items": made.sources}]}
+        doc["cells"] = made.cells
+        if made.cells:
+            doc["blocks"].insert(1, {"kind": "scope", "text": "From FinLit's Glossary" + (f", as of {date}." if date else ".")})
         if not D.validate(doc):
             return doc
     return None
