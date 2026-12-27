@@ -198,6 +198,25 @@ def _labels(text: str) -> List[str]:
     return out
 
 
+_LINK_DATE = re.compile(r"(?<!\d)(?:(\d{2})[-._]?(\d{2})[-._]?(20\d{2})|(20\d{2})[-._]?(\d{2})[-._]?(\d{2}))(?!\d)")
+
+
+def link_dates(url: str) -> List[date]:
+    """Task #938: the dates a recording's or transcript's own link names ("Concall-ACME-13112026.mp3", "Transcript_2026-11-13.pdf"); the
+    exchange's own filing stamp (14 digits, "_13112026101500_") is never one, since a date must stand alone. Pure."""
+    out: List[date] = []
+    name = (url or "").rsplit("/", 1)[-1]
+    for m in _LINK_DATE.finditer(name):
+        d, mo, y = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(6), m.group(5), m.group(4))
+        try:
+            got = date(int(y), int(mo), int(d))
+        except ValueError:
+            continue
+        if got not in out:
+            out.append(got)
+    return out
+
+
 def quarter_of(text: str, call: Optional[date] = None, filed: Optional[date] = None) -> Optional[str]:
     """'Q2 FY27' when the letter names the quarter, read from 'Q2 FY27', 'Q2FY2026-27', 'Q2 FY 26-27', 'Q2 & H1 FY27' or 'quarter ended
     September 30, 2026'. Given the call's date (or the filing's), the first quarter named that fits it (`fits`), else None (task #938)."""

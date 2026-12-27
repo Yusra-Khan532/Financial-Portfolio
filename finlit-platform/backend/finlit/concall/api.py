@@ -36,7 +36,7 @@ from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.concall.api")
 router = APIRouter(prefix="/api/concalls")
-CACHE_KEY = "concall:cards:v1"
+CACHE_KEY = "concall:cards:v2"     # v2 (task #938): each card says whether it is its quarter's results call
 CACHE_SECONDS = 300
 PAGE_MAX = 60
 DISCLAIMER = "Describes what the company said on its call, from its own filings; not a recommendation. Information only, not investment advice."
@@ -70,8 +70,9 @@ async def _cards(request: Request) -> Dict[str, Any]:
     except Exception:
         hit = None
     async with store.pool.acquire() as conn:
-        cards, last = await service.calls(conn)
-    body = {"cards": cards, "readAt": last}
+        stats: Dict[str, Any] = {}
+        cards, last = await service.calls(conn, stats=stats)
+    body = {"cards": cards, "readAt": last, "resultsCalls": stats}
     try:
         await store.redis.set(CACHE_KEY, json.dumps(body, default=str), ex=CACHE_SECONDS)
     except Exception:
@@ -194,7 +195,7 @@ async def list_calls(request: Request, scope: str = Query("all", pattern="^(all|
     return _json({"items": items, "total": len(pick), "offset": offset, "counts": {"latest": len(latest), "upcoming": len(upcoming)}, "scope": scope, "tab": tab,
                   "readAt": data["readAt"], "source": service.SOURCE, "disclaimer": DISCLAIMER, "scopeNote": scope_note, "signIn": False,
                   "facets": facets(in_tab, has=want, quarter=quarter, kind=kind, syms=syms, lists=lists), "have": have, "days": days,
-                  "filters": {"has": want, "quarter": quarter, "kind": kind, "sort": sort}})
+                  "filters": {"has": want, "quarter": quarter, "kind": kind, "sort": sort}, "resultsCalls": data.get("resultsCalls")})
 
 
 async def _doc_row(request: Request, link: str, kinds: tuple) -> Dict[str, Any]:

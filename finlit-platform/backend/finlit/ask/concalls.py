@@ -125,7 +125,10 @@ def call_row(card: Dict[str, Any]) -> Dict[str, Any]:
         row["dateNote"] = card["dateNote"]
     if card.get("timeNote"):
         row["timeNote"] = card["timeNote"]
-    row.update({"kind": card.get("kind"), "quarter": card.get("quarter"), "upcoming": bool(card.get("upcoming")), "filings": filings})
+    row.update({"kind": card.get("kind"), "quarter": card.get("quarter"), "resultsCall": bool(card.get("resultsCall")),
+                "upcoming": bool(card.get("upcoming")), "filings": filings})
+    if card.get("resultsDay"):
+        row["resultsDay"] = card["resultsDay"]
     if missing:
         row["notFiled"] = missing
     return row
@@ -178,6 +181,10 @@ async def get_earnings_calls(gw: Gateway, a: Dict[str, Any]) -> Out:
         notes.append("Each call's date and time are as the company's own filings state them (IST); a blank says why. filings: each document the "
                      "company filed with NSE for the call, with its exchange link and filed date; notFiled: why a document is not there "
                      "(companies file the recording within 24 hours and the transcript within 5 working days of the call, SEBI LODR).")
+        notes.append("resultsCall: true marks the quarter's results call, held on the day of the company's results filing (resultsDay) or up to "
+                     "10 days after it. Only that call is \"the <quarter> call\" or \"the results call\"; every other call is an investor call, "
+                     "even when it is about the same quarter. When no call has resultsCall true, say that no results call is identified for "
+                     "the quarter.")
     if want and pick is None:
         notes.append(f"No stored summary that this member's plan opens is held for a call on {want}; each call's summary field says why.")
     if pick is not None:

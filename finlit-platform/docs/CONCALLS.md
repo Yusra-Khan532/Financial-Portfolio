@@ -25,7 +25,15 @@ first quarter a letter named and read "FY 26-27" as FY26. Now:
 - "FY 26-27" and "FY2026-27" read as FY27 (the second year, when it follows the first).
 - Of every quarter the letter names, the first that fits is kept (`parse.fits`): the quarter ended 5 to 100 days before the call's date, or 0 to 130 days before the filing's date when the call's date is not stated. None fits: no label. A letter that prints last year's quarter shows none, never a guessed one.
 - The page applies the same check to stored rows, taking another filing's fitting label for the same call.
-- The job reads stored letters whose label does not fit again, up to 30 a run, newest first. It writes only the quarter (the fitting one, or none when it does not fit or the exchange does not give the file). Each change is logged with the old label (`concall: relabel ... quarter OLD -> NEW`), so it can be undone. The run's result gives `quarterMisfits` (found before its reads) and `relabelled`.
+- The job reads stored letters whose label does not fit again, up to 30 a run, newest first. It writes only the quarter: the fitting one, or none when nothing fits. A letter the exchange does not give is tried again on the next runs, up to 3 tries, before its label is emptied; the page hides the label meanwhile. Each change is logged with the old label (`concall: relabel ... quarter OLD -> NEW`), so it can be undone. The run's result gives `quarterMisfits` (found before its reads) and `relabelled`.
+
+**One results call per company and quarter** (task #938, 27 Dec 2026). 182 company-quarters on the page had two or more cards marked "Earnings
+call" with the same quarter: a card counted as an earnings call when its letter said so or merely named a quarter, and FinLit AI's call tool
+handed every card to the model. Now one function, `service.results_calls`, read by the page and the tool alike:
+- For each company and each quarter a stored results filing reports on (`feed_items` kind `result`; the quarter is the newest quarter end before the filing's day), the earliest call on the filing's day or up to 10 days after it is that quarter's results call. It gets `resultsCall` true, `resultsDay`, kind "Earnings call" and the filing's quarter.
+- Every other call is an investor call (`resultsCall` false). Its fitting quarter label is kept, since a broker meeting can be about the quarter, but it is never "the Q2 FY27 call". No call in the window: no call is called so.
+- `/api/concalls` gives `resultsCalls`: company-quarters with two or more results calls and with none, before (the letters' own kind) and after.
+- **One call split into two cards** is joined only when both cards share the company and the quarter, and the recording's or transcript's own link names the other card's date (`parse.link_dates`: "Concall-ACME-13112026.mp3", "Transcript_2026-11-13.pdf"; the exchange's 14-digit filing stamp never counts). Never on nearness alone; the one-day rule for the same call is unchanged.
 
 ## The job
 
