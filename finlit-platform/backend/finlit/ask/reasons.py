@@ -56,6 +56,10 @@ TOPICS: Dict[str, "re.Pattern[str]"] = {
 }
 CAUSE = re.compile(r"\b(?:due to|driven by|on account of|because of|owing to|led by|attributable to|attributed to|as a result of|resulting from"
                    r"|on the back of|supported by|aided by|offset by|impacted by|affected by|primarily from|mainly from|largely from|thanks to|reflecting|helped by|because(?! of\b))\b"
+                   r"|\bon (?:the back of )?(?:better|higher|lower|softer|stronger|weaker|improved|reduced|increased|favourable|richer|healthier"
+                   r"|tighter|leaner)\b"
+                   r"|\b(?:quarter[- ]on[- ]quarter|year[- ]on[- ]year|q-?o-?q|y-?o-?y|sequentially) as (?!against\b|of\b|on\b|at\b|per\b|well\b"
+                   r"|compared\b|a (?:percentage|share|proportion)\b)(?=\w)"
                    r"|, as (?!against\b|of\b|on\b|at\b|per\b|well\b|compared\b|mentioned\b|reported\b|stated\b|discussed\b|indicated\b|guided\b"
                    r"|expected\b|planned\b|a (?:percentage|share|proportion|result)\b)(?=\w)", re.I)      # ", as <clause>": the cause
 NEGATED = re.compile(r"\b(?:not|never|neither|nor|no longer)\b(?: \w+){0,2} (?:due to|driven by|on account of|because of|owing to|led by"
@@ -95,7 +99,7 @@ _OTHER = re.compile(r"\b(?:h[12](?:\s?fy\s?'?\d{2,4})?|(?:first|second|1st|2nd) 
                     r"|a year (?:ago|back)|quarter ago)\b", re.I)
 _FY = re.compile(r"\bfy\s?'?(\d{2,4})\b", re.I)
 _CAL = re.compile(r"\b(20\d{2})\b")
-_VS = re.compile(r"\b(?:over|than|versus|vs\.?|compared (?:to|with)|as against|against|from)\s+(?:the\s+)?(?:same\s+(?:quarter|period)\s+(?:of\s+)?)?"
+_VS = re.compile(r"\b(?:over|than|versus|vs\.?|compared (?:to|with)|as against|against|from)\s+(?:(?:in|during)\s+)?(?:the\s+)?(?:same\s+(?:quarter|period)\s+(?:of\s+)?)?"
                  r"(?:(?:last|previous|preceding|prior)\s+(?:year|quarter|fiscal)|a\s+year\s+(?:ago|back)|(?:q[1-4]|[1-4]q)\s(?:of\s)?last\syear|(?:q[1-4]|[1-4]q)\s?fy\s?'?\d{2,4}"
                  r"|(?:q[1-4]|[1-4]q)|fy\s?'?\d{2,4}|20\d{2})\b|\bsame (?:quarter|period) (?:of )?(?:last|previous) year\b|\bquarter ago\b", re.I)
 _VS_AMOUNT = re.compile(r"\b(?:as against|against|compared (?:to|with)|versus|vs\.?|over|from) (?:[^.;:]|\.(?=\d)){0,40}? (?:(?:in|of|during|for) )?(?:the )?"
@@ -534,6 +538,8 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
                 if topic and (_NOT_SUBJ.search(subj) or re.search(r"\b(?!our\b)(\w+)(?:'s|’s|s')(?!\w)", subj) and not any(
                         w.lower() in {c.lower() for c in company_words} for w in re.findall(r"(\w+)(?:'s|’s|s')(?!\w)", subj))):
                     topic = None                            # an order book, tax, or someone else's measure ("our customers' sales")
+                if topic == "costs" and re.search(r"\b(?:rates?|prices?|index|indices|tariffs?|premiums?)\b", subj, re.I):
+                    topic = None                            # "Truck freight rates rose": a price, not the company's own cost (5th review)
                 if topic and not _PART.search(subj) and any(w.lower() not in _MEASURE_CAPS and w.lower() not in {c.lower() for c in company_words}
                                                             for w in re.findall(r"(?<!^)\b[A-Z][A-Za-z]+\b", _LEAD.sub("", subj).strip())):
                     topic = None                            # "Rail Components EBIT margin": a segment's measure without the word

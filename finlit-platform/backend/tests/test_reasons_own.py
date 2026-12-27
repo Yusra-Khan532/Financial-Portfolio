@@ -418,3 +418,19 @@ def test_5_the_caller_shows_a_reason_only_when_it_agrees_with_finlit_s_figure(ca
         assert not R.agrees(item, "up", "quarter", "KESTREL")
         assert not R.agrees(item, None, "year", "KESTREL")
     assert sum("dropped for KESTREL" in r.getMessage() for r in caplog.records) == 3
+
+
+# ---------------------------------------------------------------- the coordinator's fifth review (27 Dec 2026)
+
+def test_a_price_a_rate_or_an_index_is_not_the_company_s_cost_and_three_more_right_forms():
+    for wrong in ("Truck freight rates rose 7% year-on-year in the quarter due to higher diesel prices.",
+                  "Steel prices fell 9% year on year in the quarter due to weak Chinese demand and higher supply.",
+                  "The wholesale price index for metals rose 4% sequentially in the quarter due to higher coal prices."):
+        assert _one(wrong) is None, wrong
+    assert _one("EBITDA margin expanded 120 bps year on year in the quarter, on better operating leverage and softer coal prices.") \
+        == ("operating profit", "up", "year", "company")
+    assert _one("Power and fuel cost was down 11% quarter-on-quarter as the captive solar plant started supplying the Pune unit.") \
+        == ("costs", "down", "quarter", "company")
+    assert _one("Other income was lower than in the previous quarter because of smaller treasury balances after the loan prepayment.") \
+        == ("other income", "down", "quarter", "company")
+    assert _one("Freight costs rose 7% year on year in the quarter due to higher diesel prices.") == ("costs", "up", "year", "company")
