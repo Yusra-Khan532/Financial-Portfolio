@@ -110,6 +110,20 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     return n
 
 
+def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any) -> int:
+    """Task #936: a share the provider calls by another share's code keeps the price held (with its day change, volume and time) instead of the list's,
+    which can be the other share's; its 52-week range is not known from the list. With no price held it has none until the exchange's own quote. Pure."""
+    n = 0
+    for r in records:
+        if r["symbol"] not in mixed:
+            continue
+        h = held.get(r["symbol"]) or {}
+        cap = round(r["market_cap"] * h["price"] / r["price"], 2) if r["market_cap"] and r["price"] and h.get("price") else r["market_cap"]
+        r.update(price=h.get("price"), change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap, high52=None, low52=None)
+        n += 1
+    return n
+
+
 def fits(q: dict, r: dict) -> bool:
     """dhan.plausible against the newest price held: Dhan's previous close within 25% of that price, or of the close before it (its price less its
     day change), so a share that has moved more than 25% since this morning's close is not taken for a wrong match. Pure."""
@@ -131,7 +145,7 @@ def _older(as_of: Optional[str], r: dict) -> bool:
         return True
 
 
-async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
+async def dhan_overlay(records: List[dict], store, dhan_client, mixed: Any = ()) -> int:
     """Where Dhan answers, its exchange quote replaces the provider's price, day change and volume (the day change is against the exchange's own previous
     close, which is what other sites show); market cap moves with the price. A company Dhan does not match or answers implausibly
     for (against the newest price held: fits), or whose quote is older than that price, keeps what it has."""
@@ -147,7 +161,7 @@ async def dhan_overlay(records: List[dict], store, dhan_client) -> int:
     n = 0
     for r in records:
         q = dhan.to_quote(raw.get(ids.get(r["symbol"])) or {}) if r["symbol"] in ids else {}
-        if not q or not q.get("price") or q.get("changePct") is None or _older(q.get("asOf"), r) or not fits(q, r):
+        if not q or not q.get("price") or q.get("changePct") is None or _older(q.get("asOf"), r) or (r["symbol"] not in mixed and not fits(q, r)):
             continue
         if r["market_cap"] and r["price"]:
             r["market_cap"] = round(r["market_cap"] * q["price"] / r["price"], 2)
@@ -181,7 +195,10 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     async with store.pool.acquire() as conn:
         held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
     kept = keep_newest(records, held)
-    from_dhan = await dhan_overlay(records, store, dhan_client)
+    from ..store import mixed_shares
+    mixed = await mixed_shares(store)
+    hold_mixed(records, held, mixed)
+    from_dhan = await dhan_overlay(records, store, dhan_client, mixed)
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"]) for r in records]
     async with store.pool.acquire() as conn:
         async with conn.transaction():

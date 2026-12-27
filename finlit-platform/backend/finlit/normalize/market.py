@@ -33,7 +33,7 @@ def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
         "symbol": p.get("symbol") or s.get("symbol"),
         "name": _name(p.get("name"), s.get("name")),
         "nse": s["symbol"] if own_code else p.get("nse_code") or s.get("nse_code"),
-        "bse": p.get("bse_code") or s.get("bse_code"),
+        "bse": (s.get("bse_code") if s.get("provider_codes") else None) or p.get("bse_code") or s.get("bse_code"),
         "sector": p.get("sector"),
         "industry": p.get("industry"),
         "subIndustry": p.get("sub_industry"),
@@ -173,6 +173,17 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
                    "marketCapCr": round(cap * close / out["price"], 2) if cap and out.get("price") else None, "asOf": last.isoformat()}
             why = "candle"
     return newest_count(out, live, held), why
+
+
+def own_share_quote(held: Optional[dict], history: dict) -> Tuple[dict, Optional[dict]]:
+    """Task #936: (the bundle's quote, the held quote) for a share the provider calls by another share's code: its quote is not used, and the price
+    held, which may have come from it, gives way to the exchange's own candle of the same day or later (newest_quote takes the candle for a quote with
+    no time, and moves the market value with it). A newer held price stays; with no candle at all the held one stays as it is. Pure."""
+    days = [parse_date(t) for t in (history.get("t") or [])[-1:]]
+    at = _moment((held or {}).get("asOf"))
+    if held and days and days[0] and (at is None or at.astimezone(_IST).date() <= days[0]):
+        held = {**held, "asOf": None}
+    return {}, held
 
 
 # ---------------------------------------------------------------- price history

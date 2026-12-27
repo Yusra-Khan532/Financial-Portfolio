@@ -152,7 +152,8 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     await filing_years.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
-                                "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
+                                "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"],
+                                "provider_codes": dict(company).get("provider_codes")}
     if bundle.get("statement") == "consolidated" and bundle.get("pl_annual") and not bundle.get("pl_annual_standalone"):   # for the consolidated-vs-standalone revenue guard; best effort
         try:
             path, params, _t = bundle_requests(symbol, "standalone")["pl_annual"]
@@ -651,6 +652,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if bounded:
             print(f"quotes: {msg}", flush=True)
 
+    from .store import mixed_shares
+    mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
     t0 = time.monotonic()
     if dhan_client is not None and dhan_client.configured and items:
         from . import dhan
@@ -686,7 +689,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         live = batch.get(symbol)
         if live is not None:
             from .dhan import plausible
-            if not plausible(live, old):
+            if symbol not in mixed and not plausible(live, old):      # a mixed share's held price may be the other share's; its Dhan match is its own symbol
                 log.warning("Dhan quote for %s is far from the price held (%s vs %s); using FinEdge", symbol, live.get("previousClose"), old.get("price"))
                 live = None
             else:
@@ -698,6 +701,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 if old.get("low52") and live.get("low") and live["low"] < old["low52"]:
                     live["low52"] = live["low"]
         if live is None:
+            if symbol in mixed:             # the price held stays, with its own time
+                return
             try:
                 live = market.quote(await client.get("/quote", {"symbol": symbol}, timeout=5), symbol)
             except FinEdgeError:

@@ -388,34 +388,76 @@ def code_version() -> str:
     return os.getenv("APP_VERSION") or "unknown"
 
 
-def own_nse_codes(records: List[tuple], isins: Dict[str, set]) -> Dict[str, str]:
-    """Task #936: {symbol: the NSE code the provider gave it} for the rows whose code is another share's. The provider gives GATECHDVR, a second share
-    with its own ISIN, the code of GATECH; prices, end-of-day files, ISINs and holdings are matched by that code, so GATECHDVR showed GATECH's price.
-    Only when the exchange's list says so: the symbol itself trades on NSE today, and with another ISIN than the code's. So a renamed company's old row
-    (its symbol no longer trades), a BSE-only row, and every row when the list is empty or lacks an ISIN keep the code they were given. Pure."""
-    out = {}
-    for sym, _name, nse, *_ in records:
-        code = str(nse or "").upper()
-        mine, theirs = isins.get(sym), isins.get(code)
-        if code and code != sym and mine and theirs and not mine & theirs:
-            out[sym] = str(nse)
+def own_codes(records: List[tuple], nse: Dict[str, set], bse: Dict[str, set], listed: Dict[str, List[str]]) -> Dict[str, Tuple[Optional[str], Optional[str]]]:
+    """Task #936: {symbol: (its own NSE code, its own BSE code)} for the shares the provider gives another share's code. A company with two listed
+    shares has two instruments and two ISINs, but the provider gives GATECHDVR the NSE code of GATECH, GATECH the BSE code of GATECHDVR (570005), and
+    JISLDVREQS no NSE code and the BSE code of the ordinary share (500219). Prices, end-of-day files, ISINs and holdings are matched by these codes,
+    so each showed the other share's price. `nse` and `bse`: the ISINs of a symbol on NSE and of a code on BSE; `listed`: the BSE codes of an ISIN.
+
+    Only when the exchanges' lists say so. NSE: the symbol itself trades there today with another ISIN than the code's (without a code: than the
+    BSE code's). BSE: the code's ISIN is not the one the share has on NSE, and BSE lists exactly one code with that. So a renamed company's old row
+    (its symbol no longer trades), a BSE-only row, and every row when a list is empty or lacks an ISIN keep the codes they were given. Pure."""
+    out: Dict[str, Tuple[Optional[str], Optional[str]]] = {}
+    for sym, _name, nse_code, bse_code, *_ in records:
+        code, own = str(nse_code or "").upper(), nse_code
+        mine, theirs = nse.get(sym), nse.get(code) if code else bse.get(str(bse_code or ""))
+        if code != sym and mine and theirs and not mine & theirs:
+            own = sym
+        have, there, own_bse = nse.get(str(own or "").upper()), bse.get(str(bse_code or "")), bse_code
+        if have and there and not have & there:
+            right = {c for i in have for c in listed.get(i, ())}
+            if len(right) == 1:
+                own_bse = right.pop()
+        if (own, own_bse) != (nse_code, bse_code):
+            out[sym] = (own, own_bse)
     return out
 
 
-async def _with_own_nse_codes(conn, records: List[tuple]) -> List[tuple]:
-    """The import's (symbol, name, nse, bse, consolidated) rows, each second share with its own symbol as its NSE code (own_nse_codes)."""
+async def mixed_shares(store) -> set:
+    """Task #936: the shares the provider calls by another share's code, so its quote for them can be the other share's. A read that fails names none."""
+    try:
+        async with store.pool.acquire() as conn:
+            return {r["symbol"] for r in await conn.fetch("SELECT symbol FROM companies WHERE provider_codes IS NOT NULL")}
+    except Exception as e:
+        log.warning("the shares with corrected codes could not be read; the provider's quote is used for all: %s", e)
+        return set()
+
+
+# The rows whose codes do not agree with each other (a handful of about 5,900), so only their instruments are looked at.
+CODES_APART_SQL = """
+SELECT r.symbol FROM unnest($1::text[], $2::text[], $3::text[]) AS r(symbol, nse, bse)
+WHERE EXISTS (SELECT 1 FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = r.symbol)
+  AND ((r.nse <> '' AND upper(r.nse) <> r.symbol)
+       OR (EXISTS (SELECT 1 FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = r.bse AND b.isin <> '')
+           AND NOT EXISTS (SELECT 1 FROM dhan_instruments b JOIN dhan_instruments n ON n.isin = b.isin AND n.exch = 'NSE'
+                           WHERE b.exch = 'BSE' AND b.security_id = r.bse AND n.symbol = r.symbol)))
+"""
+
+
+async def _with_own_codes(conn, records: List[tuple]) -> Tuple[List[tuple], Dict[str, dict]]:
+    """The import's (symbol, name, nse, bse, consolidated) rows with each share's own codes (own_codes), and {symbol: what the provider had called it}."""
     from .dhan import EQUITY_SERIES
-    asked = {x for r in records if r[2] and str(r[2]).upper() != r[0] for x in (r[0], str(r[2]).upper())}
-    if not asked:
-        return records
-    isins: Dict[str, set] = {}
-    for r in await conn.fetch("SELECT symbol, isin FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[]) AND series = ANY($2::text[]) "
-                              "AND isin <> ''", sorted(asked), list(EQUITY_SERIES)):
-        isins.setdefault(r["symbol"], set()).add(r["isin"])
-    given = own_nse_codes(records, isins)
-    for sym, old in sorted(given.items()):
-        log.info("companies: %s trades on NSE as a share of its own; the provider's NSE code for it, %s, is not used", sym, old)
-    return [(r[0], r[1], r[0], *r[3:]) if r[0] in given else r for r in records]
+    apart = {r["symbol"] for r in await conn.fetch(CODES_APART_SQL, *[[str(r[k] or "") for r in records] for k in (0, 2, 3)])}
+    if not apart:
+        return records, {}
+    rows = [r for r in records if r[0] in apart]
+    nse: Dict[str, set] = {}
+    bse: Dict[str, set] = {}
+    listed: Dict[str, List[str]] = {}
+    for r in await conn.fetch("SELECT symbol, isin FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[]) AND series = ANY($2::text[]) AND isin <> ''",
+                              sorted({x for r in rows for x in (r[0], str(r[2] or "").upper()) if x}), list(EQUITY_SERIES)):
+        nse.setdefault(r["symbol"], set()).add(r["isin"])
+    for r in await conn.fetch("SELECT security_id, isin FROM dhan_instruments WHERE exch = 'BSE' AND isin <> '' AND (security_id = ANY($1::text[]) OR isin = ANY($2::text[]))",
+                              [str(r[3]) for r in rows if r[3]], sorted(set().union(*nse.values())) if nse else []):
+        bse.setdefault(r["security_id"], set()).add(r["isin"])
+        listed.setdefault(r["isin"], []).append(r["security_id"])
+    own = own_codes(rows, nse, bse, listed)
+    given = {}
+    for r in rows:
+        if r[0] in own:
+            given[r[0]] = {"nse": r[2], "bse": r[3]}
+            log.info("companies: %s is a share of its own, NSE %s and BSE %s; the provider's codes for it, NSE %s and BSE %s, are not used", r[0], *own[r[0]], r[2], r[3])
+    return [(r[0], r[1], *own[r[0]], *r[4:]) if r[0] in own else r for r in records], given
 
 
 # Each company's ISIN, the same way the search list finds it: Dhan's NSE instrument (the EQ series first), else its BSE instrument, else the fund
@@ -1052,13 +1094,18 @@ class Store:
         records = [(str(r["symbol"]).upper(), r.get("name") or r["symbol"], r.get("nse_code"), r.get("bse_code"),
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
-            records = await _with_own_nse_codes(conn, records)
+            records, given = await _with_own_codes(conn, records)
             full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
                 """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
                    ON CONFLICT (symbol) DO UPDATE SET name = EXCLUDED.name, nse_code = EXCLUDED.nse_code,
                    bse_code = EXCLUDED.bse_code, has_consolidated = EXCLUDED.has_consolidated, provider_name = EXCLUDED.provider_name, updated_at = now()""",
                 company_names.names_for_upsert(records, full))
+            # task #936: which shares the provider calls by another share's code (mixed_shares), and what it called them
+            await conn.execute("UPDATE companies c SET provider_codes = g.v FROM (SELECT key AS symbol, value AS v FROM jsonb_each($1::jsonb)) g "
+                               "WHERE c.symbol = g.symbol AND c.provider_codes IS DISTINCT FROM g.v", json.dumps(given))
+            await conn.execute("UPDATE companies SET provider_codes = NULL WHERE provider_codes IS NOT NULL AND symbol = ANY($1::text[]) AND NOT symbol = ANY($2::text[])",
+                               [r[0] for r in records], list(given))
         await self.redis.delete(SEARCH_KEY)
         from .dhan import bump_version
         await bump_version(self)   # the symbol-to-Dhan-instrument map is cached by this stamp
