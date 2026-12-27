@@ -537,7 +537,9 @@ def test_the_end_of_the_period_a_notice_is_about_is_never_the_meetings_day():
                  "results for the quarter ended Dec 31, 2026 on Jan 22, 2027", "results for the quarter and nine months ended Dec 31, 2026 on Jan 22, 2027",
                  "results for the quarter ended December, 31 2026 on January 22, 2027", "results for the quarter ended December 2026 on 22 January 2027",
                  "results for the half year ended 31st December, 2026 on 22-Jan-2027", "H1 ended 31-12-2026, meeting on 22.01.2027",
-                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027"):
+                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027",
+                 "Q3FY27 ended 31st December 2026 on 22nd January 2027", "Q3 & 9M FY27 ended December 31, 2026 on January 22, 2027",
+                 "quarter ended as on December 31, 2026 on January 22, 2027"):
         got = AF.meeting_notice("Board Meeting Intimation", "Board Meeting Intimation for Financial Results", said, date(2026, 12, 24))
         assert got and got["on"] == date(2027, 1, 22), said
 
