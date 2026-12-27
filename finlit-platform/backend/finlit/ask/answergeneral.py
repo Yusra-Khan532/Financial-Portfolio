@@ -1852,6 +1852,11 @@ _PAGE_HOLDS = (
     ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
      "Which industries lead and lag the average industry group are", "Sector Rotation",   # MKT-16: the page's yardstick, never the Nifty
      "/sectors/rotation", "Gold and Platinum plans", "FinLit doesn't hold each sector's strength against the Nifty; "),
+    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison of the large economies' growth is held, so the line stays honest, and
+    # names what FinLit does hold on India's growth: its GDP growth each quarter on the India macro insights page
+    ("macro_outlook", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
+     "India's GDP growth each quarter, real and nominal, is", "India macro insights", "/macro", "",
+     "FinLit doesn't hold a comparison of the large economies' growth; "),
 )
 
 
@@ -1946,7 +1951,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
         sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
         plan = f" (on the {page['plan']})" if page.get("plan") else ""
-        what = page["what"] if not page.get("before") else page["what"][:1].lower() + page["what"][1:]
+        named = re.match(r"(?:India|FinLit|SEBI|RBI|NSE|BSE)\b", page["what"])         # a name keeps its capital after "; " (CTY-IN-01)
+        what = page["what"] if not page.get("before") or named else page["what"][:1].lower() + page["what"][1:]
         blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} on FinLit's {page['label']} page{plan}, kept up to date: "
                                               f"finlitventures.com{page['to']}.", "sources": [sid]}]
         terms = []

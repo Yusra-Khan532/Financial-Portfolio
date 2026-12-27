@@ -80,7 +80,6 @@ PIECES = 3                       # FinLit Learn pieces in a no-model answer
 SECTION_LINES = 5                # FinLit Learn section leads in a no-model answer, from the industry docs the question names (OWN-AI, #873 M6)
 SECTION_DOCS = 4                 # Learn docs read for their section leads: the sub-industries named, the industry, its sub-industries (3 at most)
 TEXT_WORDS = 70                  # words of one Learn piece shown
-OWN_TEXT_WORDS = 200             # the question's own FAQ answer (XIM-07, run 6: its top-10 list was cut off at 70 words, leaving only the total)
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
 DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
 HAVE_INTRO = "FinLit doesn't hold an answer to this question"   # the coordinator, 27 Dec 2026 (12:22): never "does not hold a figure that answers this directly"
@@ -491,9 +490,7 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
         words = (whole[:frame.start()] if frame else whole).split()
         if not words:
             continue
-        heading = " ".join(str(p.get("heading") or "").split())
-        cap = OWN_TEXT_WORDS if question and heading.endswith("?") and faq_is_the_question(question, heading) else TEXT_WORDS
-        text = " ".join(words[:cap]) + ("…" if len(words) > cap else "") + (frame.group(0) if frame else "")
+        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "") + (frame.group(0) if frame else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")

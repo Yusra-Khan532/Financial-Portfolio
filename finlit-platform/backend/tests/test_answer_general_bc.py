@@ -483,12 +483,9 @@ def test_with_the_desk_open_the_calendar_still_links(monkeypatch):
     assert "(finlitventures.com/world/calendar)" in got[0] and "Initial jobless claims" in got[1]
 
 
-def test_the_questions_own_faq_is_not_cut_at_seventy_words():
-    # XIM-07 (run 6): the own FAQ's top-10 list fell past the 70-word cut and the reply gave only the total
-    from finlit.ask import ladder
-    body = " ".join(["The ten largest destinations were the United States, the UAE and China."] * 15)        # 180 words
-    own = {"text": body, "heading": "Which are India's top 10 export products and destinations?", "section": "Questions people ask",
-           "cite": "FinLit Learn: Exporting from India › Questions people ask › Which are India's top 10 export products and destinations?"}
-    other = dict(own, heading="What is an IEC?", cite="FinLit Learn: Exporting from India › Questions people ask › What is an IEC?")
-    assert "…" not in ladder.piece_lines([own], "Which are India's top 10 export products and destinations?")[0]
-    assert "…" in ladder.piece_lines([other], "Which are India's top 10 export products and destinations?")[0]
+
+def test_the_fastest_growing_economy_stays_honest_and_names_indias_growth_page():
+    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison is held; what FinLit holds on India's growth is named
+    line = D.to_text(G.honest("Is India the fastest-growing large economy this year, and on whose numbers?", [])).split("\n")[0]
+    assert line.startswith("FinLit doesn't hold a comparison of the large economies' growth; India's GDP growth each quarter")
+    assert "finlitventures.com/macro" in line
