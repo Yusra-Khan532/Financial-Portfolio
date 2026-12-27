@@ -194,3 +194,9 @@ def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
     without = f"a loss of {_cr(y)}" if y < 0 else _cr(y)
     return (f"One-off items are inside this figure: {what} of {_cr(entry['exceptionalCr'])} in {entry['period']}. "
             f"Without it, profit before tax would have been {without}.")
+
+
+def with_lines(one: Dict[str, Any]) -> Dict[str, Any]:
+    """The entries with their page line added ("line"), for "some" and "most" only: the page shows the text as given, so the wording lives here
+    once, for the page and for FinLit AI. Pure."""
+    return {k: ({**v, "line": line(v)} if line(v) else v) for k, v in (one or {}).items()}

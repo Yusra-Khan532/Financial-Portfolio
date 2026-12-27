@@ -196,3 +196,10 @@ def test_amounts_under_a_crore_are_written_in_lakh():
     assert oneoff.line(e) == ("One-off items are inside this figure: a gain of ₹9 lakh in the four quarters to Sep 2026. "
                               "Without it, profit before tax would have been ₹50 lakh.")
     assert oneoff.line({**e, "exceptionalCr": 0.3, "pbtWithoutCr": -0.125}).endswith("a loss of ₹12.5 lakh.")
+
+
+def test_the_page_line_rides_with_some_and_most_only():
+    got = oneoff.with_lines({"pe": oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP), "roce": {"kind": "gain", "level": "unproven"}})
+    assert got["pe"]["line"] == oneoff.line(oneoff.pe_entry(IDEA_Q, IDEA_PE, IDEA_MCAP)) and got["pe"]["level"] == "most"
+    assert got["roce"] == {"kind": "gain", "level": "unproven"}                 # no amounts, no line
+    assert oneoff.with_lines({"pe": None, "roce": {"level": "unknown"}}) == {"pe": None, "roce": {"level": "unknown"}}

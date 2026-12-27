@@ -49,6 +49,10 @@ export type Summary = {
 export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; provider?: ProviderMark };   // task #923: results due and missing after the feed ended
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
+/** One-off items inside a ratio (backend finlit/oneoff.py, #2754): "some" (15% to under 50% of the profit behind it) and "most" (50% or more,
+ *  or a loss without them) carry the amounts and the page line; "unproven" (one-off items, but FinLit can't rebuild the figure shown) and
+ *  "unknown" (the test can't be made) carry no amounts and no line. */
+export type OneOff = { level: "some" | "most" | "unproven" | "unknown"; kind?: "gain" | "charge"; exceptionalCr?: number; period?: string; pbtWithoutCr?: number; line?: string };
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
@@ -57,6 +61,8 @@ export type Ratios = {
   valuationHistory: { periods: string[]; rows: Record<"pe" | "pb" | "ps" | "average_price", Series> };
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
+  /** #2754: one-off items inside the P/E and the ROCE shown; absent on reports built before it, null where checked and nothing found. */
+  oneOff?: { pe?: OneOff | null; roce?: OneOff | null };
   glossary: Record<string, Glossary>;
   blanks?: Record<string, string>;   // why a valuation figure has no number (backend snapshot._valuation_blanks)
 };
