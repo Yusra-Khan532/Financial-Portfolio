@@ -1,0 +1,2676 @@
+{
+ "schema": 1,
+ "doc_id": "K057",
+ "path": "/learn/knowledge/mutual-funds/index-funds",
+ "title": "Index Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How a fund copies an index, why it ends a little behind, how it compares with large cap funds over ten years in both plans, and how it is ruled and taxed.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "An index fund is a mutual fund that owns the shares or bonds of a published index in the index's own proportions, so it earns what the index earns, less costs. India had 388 of them with ₹3,47,382.28 crore on 30 November 2026.",
+   "body_html": "<p>No manager picks the shares. That removes one risk, a manager's wrong choice, and leaves the others: the index can fall, and the fund falls with it. What this document found, in short:</p>\n<ul><li><b>Copying is close, but never free.</b> Four Nifty 50 index funds read for 30 November 2026 each held exactly the 50 shares of the index. Every one of the eleven with a ten-year figure at AMFI still trailed the index over ten years, by 0.22 to 1.48 points a year.</li>\n<li><b>Active or index over ten years: the answer turns on the plan.</b> Over the ten years to 30 November 2026, 8 of 23 regular plans of today's large cap funds were ahead of one Nifty 50 index fund. Among direct plans it was 14 of 23. Funds that were merged or closed on the way are missing from both counts.</li>\n<li><b>The date matters as much.</b> For regular plans the same ten-year count was 13 of 22 at the end of November 2024 and 4 of 22 a year later.</li>\n<li><b>The rules are tight.</b> At least 95% of the money has to sit in the index, the name has to carry the index's name, and changes at an index review have to be copied within 7 calendar days.</li>\n<li><b>Not every index is the whole market.</b> In the Nifty 50 fund read here, three companies made up 28.75% of the money.</li></ul>\n<p>In November 2026 index funds held 3.91% of all mutual fund money in India. The sections below show how a fund copies, why it slips behind, what the rules ask, how it is taxed, and what happened when a share could not be sold or an index split a company. They set out counts and rules. They do not rank funds or suggest one.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "An index fund is a scheme that, in SEBI's words of 2026, puts its money in securities in the same proportion as an index of securities.",
+   "body_html": "<p>An <b>index</b> is a list of shares or bonds with a weight beside each name, kept by an index company under written rules. The Nifty 50 is one: 50 large companies, weighted by the value of the shares that the public can trade. An index is only a calculation. Nobody can put money into it. An index fund is the scheme that turns the list into a real portfolio.</p>\n<p>A person who puts ₹10,000 into a Nifty 50 index fund owns a small slice of all 50 companies through one unit. The value of that unit, its <b>NAV</b> (net asset value), is worked out at the end of each business day from the closing prices of the shares, less the fund's costs and bills.</p>\n<h3>Passive and active</h3>\n<p>Copying an index is called <b>passive</b> investing. In an <b>active</b> fund a manager chooses which shares to own and how much of each, and tries to do more than the index. In an index fund that choice does not exist. SEBI wrote to AMFI in February 2022, on scheme documents filed for quick clearance, that these may give the manager of such a fund no discretion beyond the stated asset allocation. They should also avoid loose phrases such as \"as close as possible\" and \"broadly\".</p>\n<p>The index has done the choosing already. Its makers decide how many companies are in, which ones qualify, how large one may become and when the list is reviewed. So \"passive\" describes the fund, not the index: a rule somewhere has picked every share.</p>\n<h3>What the index fund is compared with</h3>\n<p>Companies pay dividends. A plain price index ignores them. The yardstick for a fund is the <b>total return index</b> (TRI), which counts dividends as if they were put back into the index on the day. An index fund's own growth NAV also contains its dividends, so the two can be compared.</p>\n<h3>Index fund, ETF, fund of funds</h3>\n<p>Three kinds of scheme can follow the same index. An index fund deals with its investors directly, at the day's NAV. An <b>exchange traded fund</b> (ETF) is listed, and its units change hands on the stock exchange at a market price. A fund of funds holds units of other schemes. The legal idea of copying is the same in the first two; how an investor gets in and out is not.</p>\n<h3>Where it stands in India's list of schemes</h3>\n<p>SEBI sorts schemes into groups, told in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">mutual fund categories in India</a>. Index funds and ETFs share one line there. A fund house may have only one scheme in most categories, but it may run many index funds so long as each follows a different index. That is one reason why AMFI counted 388 index funds on 30 November 2026.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "The fund house takes the index list, spreads the money over it in the same weights, and then trades only when the index changes, money moves in or out, or a company changes its shares.",
+   "body_html": "<h3>Step one: weights</h3>\n<p>Most Indian share indices weigh a company by its <b>free float</b>, the value of the shares that are not locked with promoters or others. Take an invented index of four companies with free-float values of ₹10,000 crore, ₹8,000 crore, ₹6,000 crore and ₹4,000 crore. The total is ₹28,000 crore, so the weights are 35.71%, 28.57%, 21.43% and 14.29%. A fund with ₹10,00,000 puts ₹3,57,143 in the first and ₹1,42,857 in the last.</p>\n<h3>Step two: prices move, and nothing has to be done</h3>\n<p>Suppose the first share rises 10%. Its free float is now worth ₹11,000 crore out of ₹29,000 crore, and its weight is 37.93%. The fund already owns the right number of shares, so its holding has grown in step. The fund is worth ₹10,35,714 and has not traded at all. This is why an index fund weighted by free float trades little between reviews.</p>\n<h3>Step three: the index changes</h3>\n<p>At a review the smallest company leaves, and a new one with a free float of ₹4,800 crore comes in. The new weights add up on a total of ₹29,800 crore, and the newcomer takes 16.11%. The fund now has to purchase ₹1,66,826 of the new share. The money comes from selling the one that left, ₹1,42,857, and a little of each of the other three.</p>\n<p>In India the Nifty 50 is reviewed on data up to 31 January and 31 July, and four weeks' notice is given. Changes in the Nifty Midcap 150 take effect from the last trading day of March and of September. When a listed index changes at such a review, the fund has 7 calendar days to follow. In practice the houses aim at the closing price of the day of change, because the index itself is worked out at closing prices.</p>\n<h3>Step four: money comes and goes</h3>\n<p>New money has to be spread over all the shares, and money going out has to be raised from all of them. After any such trade the portfolio still has to copy the index. A small amount of cash is kept for people who leave: ICICI Prudential's document for its Nifty 50 fund allows between 0% and 5% in cash and money market paper.</p>\n<h3>Step five: a company splits, merges or issues shares</h3>\n<p>When one company becomes two, holders of the old share receive the new one. Let the first share of our example, priced at ₹220, split into one at ₹150 and one at ₹70. The fund's value has not changed: a weight of 37.93% has become 25.86% and 12.07%. If the smaller piece is not kept in the index, the fund has to dispose of it. In this example that means ₹1,25,000 of shares. The scheme document of ICICI Prudential gives such shares 7 calendar days from allotment or listing.</p>\n<h3>Full copying and sampling</h3>\n<p>With <b>full replication</b> a fund owns every security of the index at its weight. With <b>sampling</b> it owns a part, chosen so that the part behaves like the whole. Four Nifty 50 index funds held all 50 shares on 30 November 2026, and UTI's Nifty 500 fund had 501 lines, HEG and its split-off company both among them, and overlapped by 99.83% with DSP's fund on the same index.</p>\n<p>Of 22 scheme documents searched for this page, none says that its share fund holds only a sample. Six say that the fund invests in \"almost all the stocks\" of the index.</p>\n<p>Bonds are another matter. A bond index may list bonds that rarely trade. SEBI therefore lets a fund on a corporate bond index count as a copy when it owns the issuers that make up at least 60% of the index, those issuers are at least 80% of the fund's NAV, and there are at least eight of them.</p>\n<p>In an invented case, an index has 20 issuers and the fund holds 12 of them with 70% of the index weight, and 85% of its own NAV in them. All three tests are met, although eight issuers are absent. That is sampling, written into a rule.</p>\n<h3>Where the fund slips behind</h3>\n<p>An index pays no fee, keeps no cash and trades at no cost. A fund does all three. Suppose ₹1,00,000 is in a fund for a year in which the index gains 10%:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What takes the money</th><th>Assumption</th><th>Cost in the year</th></tr></thead><tbody>\n<tr><td>Expenses</td><td>0.30% on an average value of ₹1,05,000</td><td>₹315.00</td></tr>\n<tr><td>Idle cash</td><td>0.50% of the fund earns 5.5%, not 10%</td><td>₹22.50</td></tr>\n<tr><td>Dividends that arrive late</td><td>1.3% of the fund waits 15 days</td><td>₹5.34</td></tr>\n<tr><td>Trading at reviews</td><td>6% purchased and 6% sold, at 0.15% each</td><td>₹18.00</td></tr>\n<tr><td>Together</td><td></td><td>₹360.84</td></tr></tbody></table></div>\n<p>The holder ends with ₹1,09,639.16 and not ₹1,10,000. Expenses are 87.3% of the gap here. The idle cash is called <b>cash drag</b>, and it works both ways: in a falling market the same cash softens the loss a little.</p>\n<p>DSP adds two small causes: whole shares have to be rounded, and money of investors may still be on its way to the fund. ICICI Prudential adds failed trades, circuit filters that stop a share from trading, and prices that differ from the close.</p>\n<h3>Derivatives as a bridge</h3>\n<p>When a share cannot be had, or a review is under way, a fund may use derivatives of the index's own shares up to 20% of its assets, and has 7 days to bring the portfolio back. This is a bridge and not a way to earn more.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Index funds differ by what the index holds (shares, bonds or both), by how the index weighs its members, and by how fully the fund copies it.",
+   "body_html": "<h3>By what the index holds</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group on 30 November 2026</th><th>Schemes</th><th>Money, ₹ crore</th></tr></thead><tbody><tr><td>Equity index funds</td><td>289</td><td>2,66,805.28</td></tr><tr><td>Debt index funds</td><td>94</td><td>80,460.30</td></tr><tr><td>Hybrid index funds</td><td>5</td><td>116.69</td></tr><tr><td>All index funds</td><td>388</td><td>3,47,382.28</td></tr></tbody></table></div>\n<ul><li><b>Broad share indices.</b> The Nifty 50 holds large companies only. The Nifty 500 reaches down to small ones: UTI's fund on it had 501 lines, with 31.11% in the ten largest, against 54.68% in the ten largest of its Nifty 50 fund.</li>\n<li><b>Size slices.</b> Indices such as the Nifty Midcap 150 or Nifty Smallcap 250 cover one size band. Their shares trade less, so copying costs more.</li>\n<li><b>Sectors and themes.</b> One industry or idea, such as banks. SEBI lets one share weigh up to 35% there, against 25% in other share indices.</li>\n<li><b>Factor and equal-weight indices.</b> A rule tilts the list towards, say, low price swings or recent winners, or gives each company the same weight. Equal weights drift with prices, so such an index has to be reset, which means more trading. FinLit's page on <a href=\"/learn/economy/smart-beta-factor-etfs\">smart beta and factor ETFs</a> lists the factor products and explains the factors.</li>\n<li><b>Foreign shares.</b> An index such as the S&amp;P 500. The fund carries currency moves, taxes abroad and the limits on sending money out.</li>\n<li><b>Hybrid indices.</b> SEBI has allowed them in three mixes: 40% to 60% shares (balanced), 65% to 80% shares (equity oriented) and 65% to 80% debt (debt oriented).</li></ul>\n<h3>Debt index funds</h3>\n<p>Two shapes exist. A <b>constant duration</b> index has no end date and keeps the duration of its bonds, a measure of how strongly their price reacts to interest rates, about the same. A <b>target maturity</b> index ends on a fixed date, and so does the fund: bonds are kept until they fall due, and units are paid out at the NAV of that day. HDFC's fund on government bonds of April 2029 is one such scheme.</p>\n<p>A target date tells when the bonds are repaid. It does not promise the return, because the price an investor paid, the costs and the coupons put back at new rates all count. How bond prices react to interest rates is told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt mutual funds</a>.</p>\n<h3>By how it copies</h3>\n<ul><li><b>In full.</b> Every security at its weight. This is what the four Nifty 50 funds read here do.</li>\n<li><b>By sample.</b> A part of the index. In India it is written into the rules for debt index funds.</li>\n<li><b>By swap.</b> A bank promises the index return under a contract. European guidelines name this form. SEBI's limit on derivatives, 20% for a short time, leaves no room for a fund built that way.</li></ul>\n<h3>By how an investor gets in: index fund or ETF</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Index fund</th><th>ETF</th></tr></thead><tbody><tr><td>Who is on the other side</td><td>The fund house</td><td>Another investor on the exchange, mostly</td></tr><tr><td>Price</td><td>NAV of the day, known after the market has closed</td><td>Market price at that moment, which may differ from NAV</td></tr><tr><td>Demat and broker account</td><td>Not needed</td><td>Needed</td></tr><tr><td>Fixed monthly sum (SIP)</td><td>Offered by the house; UTI's Nifty 50 fund takes ₹25 or more</td><td>Depends on the broker, and in whole units</td></tr><tr><td>Direct dealing with the house</td><td>Any amount from the scheme's minimum</td><td>Only above ₹25 crore in normal times</td></tr><tr><td>Extra costs</td><td>None beyond the scheme's own</td><td>Brokerage and the gap between bid and ask</td></tr></tbody></table></div>\n<p>The index fund is built for sums of any size without an account at a broker. The ETF is built for dealing on the exchange. The scheme expense of an ETF is often lower, but it is not the whole cost of owning one. FinLit's <a href=\"/learn/tools/etf-portfolio\">ETF portfolio tool</a> sets the holdings and costs of several ETFs side by side.</p>\n<h3>By plan</h3>\n<p>Both plans own the same portfolio. The <b>regular plan</b> includes the commission of a distributor; the <b>direct plan</b> does not and costs less. The difference matters a good deal in this document, because it moves the count of active funds that finished ahead.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Three numbers describe an index fund: what it charges, how far it fell behind its index, and how unevenly it did so; the first two explain most of a holder's result.",
+   "body_html": "<h3>Expense ratio</h3>\n<p>The <b>base expense ratio</b> is what the house may take for running the scheme. Statutory levies and trading costs are added to it, and the sum is the total expense ratio. On 30 November 2026, 27 index funds followed the plain Nifty 50 in AMFI's table:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Plan</th><th>Lowest base</th><th>Middle base</th><th>Highest base</th><th>Middle total</th></tr></thead><tbody><tr><td>Direct (27 funds)</td><td>0.04%</td><td>0.15%</td><td>0.65%</td><td>0.24%</td></tr><tr><td>Regular (26 funds)</td><td>0.23%</td><td>0.40%</td><td>0.90%</td><td>0.57%</td></tr></tbody></table></div>\n<p>One fund has no regular plan. All of them follow the same 50 shares. The highest cost is several times the lowest, for the same list.</p>\n<h3>Tracking difference</h3>\n<p><b>Tracking difference</b> = the fund's yearly return − the index's yearly return, over the same period. If an index gives 10% and the fund 9.64%, the difference is −0.36 points. It is the gap that reaches the holder's pocket.</p>\n<h3>Tracking error</h3>\n<p><b>Tracking error</b> is the yearly standard deviation of the daily gaps between fund and index. It says how uneven the gap is, not how large. A fund that loses exactly the same sliver each day has a tracking error near zero and still ends behind. The two are told apart in the table, where a small error stands beside a wide difference.</p>\n<h3>Gap against cost: the eleven funds with ten years</h3>\n<p>These are the Nifty 50 index funds for which AMFI shows a ten-year figure, in order of the alphabet. The gaps are points a year behind the index, as filed for November 2026.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Regular: tracking error, %</th><th>Regular: behind, 1 year</th><th>Regular: behind, 10 years</th><th>Regular: total cost, %</th><th>Direct: behind, 1 year</th><th>Direct: behind, 10 years</th><th>Direct: total cost, %</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life</td><td>0.07</td><td>0.50</td><td>0.94</td><td>0.57</td><td>0.17</td><td>0.65</td><td>0.23</td></tr><tr><td>Bandhan</td><td>0.03</td><td>0.65</td><td>0.59</td><td>0.64</td><td>0.15</td><td>0.22</td><td>0.14</td></tr><tr><td>Franklin India</td><td>0.15</td><td>0.51</td><td>1.11</td><td>0.67</td><td>0.15</td><td>0.65</td><td>0.31</td></tr><tr><td>HDFC</td><td>0.02</td><td>0.44</td><td>0.56</td><td>0.44</td><td>0.28</td><td>0.36</td><td>0.29</td></tr><tr><td>ICICI Prudential</td><td>0.03</td><td>0.43</td><td>0.75</td><td>0.45</td><td>0.22</td><td>0.43</td><td>0.24</td></tr><tr><td>LIC MF</td><td>0.11</td><td>1.03</td><td>1.48</td><td>1.06</td><td>0.55</td><td>0.60</td><td>0.56</td></tr><tr><td>Nippon India</td><td>0.03</td><td>0.45</td><td>1.07</td><td>0.49</td><td>0.11</td><td>0.36</td><td>0.15</td></tr><tr><td>SBI</td><td>0.03</td><td>0.47</td><td>0.82</td><td>0.43</td><td>0.26</td><td>0.44</td><td>0.23</td></tr><tr><td>Tata</td><td>0.10</td><td>0.56</td><td>0.82</td><td>0.53</td><td>0.25</td><td>0.39</td><td>0.26</td></tr><tr><td>Taurus</td><td>0.07</td><td>1.17</td><td>1.12</td><td>1.12</td><td>0.89</td><td>0.65</td><td>0.83</td></tr><tr><td>UTI</td><td>0.02</td><td>0.31</td><td>0.41</td><td>0.31</td><td>0.20</td><td>0.30</td><td>0.25</td></tr></tbody></table></div>\n<p>Two things can be read from it. First, over one year the gap of most plans is close to the total cost, and in several direct plans a little smaller. Second, the ten-year gap of many regular plans is much wider than today's cost. A ten-year figure also carries the costs and slips of the earlier years. A look at the latest expense ratio alone would miss that.</p>\n<h3>What half a point does in 20 years</h3>\n<p>An invented saver puts in ₹10,000 at the start of every month for 20 years, ₹24,00,000 in all. The yearly rate is turned into a monthly one that compounds to the same figure. At an assumed 10% a year the money grows to ₹72,39,867. At 9.5%, after a cost half a point higher, it becomes ₹68,24,240. The half point has taken ₹4,15,628, or 5.74% of the larger sum. The rates are chosen for the sum and forecast nothing.</p>\n<h3>Overlap</h3>\n<p><b>Overlap</b> = the smaller of the two weights, added up over every security that both funds hold. Two funds on one index should show close to 100%. DSP's and Nippon India's Nifty Smallcap 250 funds came to 99.97%. Adding a second fund on the same index therefore adds a second statement and almost no new company.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI fixes how much of an index fund must sit in its index, what kind of index it may follow, how fast changes are copied and how much it may charge; tax follows what the index holds.",
+   "body_html": "<p>Most of these rules now stand in SEBI's Master Circular for Mutual Funds of 20 March 2026, which gathered the older circulars. The dates below are those of the first rule. The cost and borrowing limits are in the SEBI (Mutual Funds) Regulations, 2026, in force since 1 April 2026.</p>\n<h3>What the fund has to own</h3>\n<ul><li><b>95% in the index.</b> At least 95% of total assets go into securities of the index followed. The rule dates from the circular of 6 October 2017.</li>\n<li><b>An index with some spread.</b> A share index needs at least 10 companies. No company may weigh over 25%, or 35% in a sector or theme index, and the three largest together not over 65%. Each share needs to have traded on at least 80% of days, with an average impact cost of 1% or less over six months. The house checks this at the end of every calendar quarter. The norms came with a circular of 10 January 2019.</li>\n<li><b>No 10% limit on one company.</b> Most other share funds may not put more than 10% of NAV in one company. Index funds, ETFs and sector and thematic funds are outside that limit.</li>\n<li><b>The sponsor's own group.</b> A fund on a widely tracked share index may hold listed companies of its sponsor's group at index weight, up to 35% of NAV in all. For other funds the ceiling is 25%. \"Widely tracked\" means that ₹20,000 crore or more follows the index or uses it as main benchmark; AMFI lists such indices twice a year. The terms date from a circular of 8 July 2024.</li>\n<li><b>Name.</b> The index has to be named in the name of the scheme.</li></ul>\n<h3>How fast it has to follow</h3>\n<p>When the index of a share fund changes at a periodic review, the fund has 7 calendar days. The 30 business days that active funds get to correct a passive breach do not apply to index funds and ETFs. Since 3 August 2026 a share index fund may also borrow for a short time when its sale orders were not filled in full, but only to take part in the exchanges' closing auction.</p>\n<h3>What it has to publish</h3>\n<p>Tracking error, daily, on one year of data. It may not pass 2% in share index funds, unless the cause is outside the house's control; then the trustees are told. Tracking difference, every month, for 1, 3, 5 and 10 years and since launch. For debt index funds the limit is on that difference: 1.25%, averaged over one year. The house also shows its seven largest holdings, seven largest groups and four largest sectors each month. Both tracking measures are worked out after costs, for each plan apart.</p>\n<h3>What it may charge</h3>\n<p>The base expense ratio of an index fund or ETF is capped at 0.90% a year. Levies and trading costs come on top. An active share fund may take up to 2.10% on its first ₹500 crore, with lower slabs after that. An index fund sets aside 0.01% of its assets a year for investor education, other schemes 0.02%.</p>\n<h3>Debt index funds</h3>\n<p>A corporate bond index is spread by issuer, with lower limits for lower ratings. The fund's duration has to stay within 10% of the index's. For target maturity funds the band is 6 months or 10%, whichever is higher, while more than five years are left, and 3 months or 10% after that. No bond may fall due after the target date.</p>\n<h3>Tax saving and lighter rules</h3>\n<p>A house may run its tax-saver scheme (ELSS) as an active fund or as an index fund, not both; the index then has to come from the 250 largest companies. More on the lock-in is in <a href=\"/learn/knowledge/mutual-funds/elss-funds\">ELSS funds</a>.</p>\n<p>Since 16 March 2025 houses that run only passive schemes can register under a lighter rule book, <b>MF Lite</b>. It covers share indices that ₹5,000 crore or more follows or uses as a benchmark, some government bond funds, and gold and silver ETFs, among others. In it, a share fund aims to stay within 0.50 points of its index beyond its own expense ratio.</p>\n<h3>How the holder is taxed</h3>\n<p>Sales of units since 1 April 2026 fall under the Income-tax Act, 2025. It looks at what the fund owns, not at the word \"index\".</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Index followed</th><th>Tax group</th><th>Gain when units are sold</th></tr></thead><tbody><tr><td>Indian shares</td><td>Equity oriented: 65% or more in listed shares of Indian companies</td><td>Within 12 months: 20%. Later: 12.5% on the part above ₹1,25,000 a tax year</td></tr><tr><td>Bonds</td><td>Specified mutual fund: more than 65% in debt and money market paper</td><td>The holder's slab rate, however long held, if purchased on or after 1 April 2023</td></tr><tr><td>Foreign shares</td><td>Neither, on FinLit's reading</td><td>Within 24 months: slab rate. Later: 12.5%, without the ₹1,25,000 allowance</td></tr></tbody></table></div>\n<p>Cess and any surcharge come on top. The foreign row is FinLit's reading of the Act. The scheme document of Motilal Oswal's S&amp;P 500 fund prints a table with 12 months and the ₹1,25,000 line, and sends readers to a tax adviser. The two do not agree; this page follows the text of the Act.</p>\n<p>A fund pays no income tax on its own income. So when an index drops a company and the fund sells it at a profit, the holder owes nothing that day. Tax comes when units are sold. Income paid out on units is taxed at the slab rate, with 10% deducted for a resident once it passes ₹10,000 in a tax year.</p>\n<h3>What is announced</h3>\n<p>From 8 February 2027 the closing auction will also take in unfilled iceberg orders, which show the market only a slice of their size. Index funds trade at that hour, so the change touches them, though it was not written for them.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The first index fund for ordinary savers opened in the United States in 1976, and Europe has guidelines on what such funds should tell about the way they copy.",
+   "body_html": "<h3>United States: a slow start</h3>\n<p>Vanguard opened its First Index Investment Trust on 31 August 1976. It followed the S&amp;P 500. The house had hoped for $150 million at the start and raised $11.3 million. The figures come from its own release for the fund's fiftieth year.</p>\n<h3>An argument from arithmetic</h3>\n<p>A short paper of 1991 in the Financial Analysts Journal gave the case for index funds without any market data. All investors together own the market. Those who copy it earn the market's return before costs. So the rest, taken together, also earn the market's return before costs. The active ones pay more, and after costs the average active dollar earns less than the average passive dollar.</p>\n<p>The paper also says what the argument does not prove. Some active managers can still finish ahead after costs. The \"average\" is weighted by money, not by the number of funds. And a study that leaves out closed funds flatters the active side. That last warning applies to FinLit's own count for India.</p>\n<h3>One study of American funds</h3>\n<p>One study found that US share funds with an active manager, taken together from 1984 to 2006, trailed common benchmarks by 0.81% to 1.00% a year after costs. Before their expense ratios the gap was close to zero. The study left index funds out. It says nothing about India, where the market, the costs and the period are others.</p>\n<h3>Europe: say how you copy</h3>\n<p>Guidelines of the European securities authority, ESMA, from 2014 ask an index-tracking fund to state in its prospectus how it copies: in full, by a sample or by a swap, and what that means for the investor. It should name the tracking error it expects in normal markets. Its yearly report should give the yearly tracking difference and explain any gap between the tracking error it expected and what came.</p>\n<h3>Side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>European Union</th></tr></thead><tbody><tr><td>One company in the index</td><td>Up to 25%; 35% in a sector or theme index</td><td>Not told here: the EU's law site gave no text</td></tr><tr><td>Copying method</td><td>In the same proportion; sampling set out for debt</td><td>Full, sample or swap, told in the prospectus</td></tr><tr><td>Tracking error</td><td>Not above 2% in share funds, shown daily</td><td>Expected level told in advance, gap explained yearly</td></tr></tbody></table></div>\n<p>India puts numbers in the rule; the European guidelines read here ask a fund to tell. A heavy leader is a worry elsewhere too, and FinLit's page on <a href=\"/learn/economy/magnificent-seven-index-concentration\">seven American companies in the index</a> shows how a few shares can carry most of an index's return.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Over ten years to 30 November 2026, one Nifty 50 index fund finished ahead of 15 of 23 large cap funds in regular plans and 9 of 23 in direct plans; four events show how copying can go wrong.",
+   "body_html": "<h3>Index fund and large cap funds: ten years, counted twice</h3>\n<p>FinLit counted every scheme that AMFI lists today under large cap funds and that has NAVs for the whole period, on the growth NAVs of month ends. Where AMFI changed a fund's code on the way, the two parts were joined. The yardstick is UTI Nifty 50 Index Fund, the only Nifty 50 index fund whose NAVs from before November 2016 were taken for this page. Regular plans are set against its regular plan, direct against direct. Period: ten years to 30 November 2026, and shorter ones to the same day.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period and plan</th><th>Large cap funds counted</th><th>Index fund, % a year</th><th>Middle large cap fund, % a year</th><th>Ahead of the index fund</th><th>Lowest and highest, % a year</th></tr></thead><tbody>\n<tr><td>10 years, regular</td><td>23</td><td>13.21</td><td>12.62</td><td><b>8 of 23</b></td><td>11.00 to 14.72</td></tr>\n<tr><td>10 years, direct</td><td>23</td><td>13.32</td><td>13.61</td><td><b>14 of 23</b></td><td>12.04 to 15.74</td></tr>\n<tr><td>5 years, regular</td><td>28</td><td>9.92</td><td>10.58</td><td>18 of 28</td><td>7.36 to 14.67</td></tr>\n<tr><td>5 years, direct</td><td>28</td><td>10.04</td><td>11.66</td><td>24 of 28</td><td>8.54 to 15.64</td></tr>\n<tr><td>3 years, regular</td><td>30</td><td>9.99</td><td>11.17</td><td>23 of 30</td><td>8.93 to 15.50</td></tr>\n<tr><td>3 years, direct</td><td>30</td><td>10.12</td><td>12.46</td><td>30 of 30</td><td>10.15 to 16.29</td></tr></tbody></table></div>\n<p><b>Missing funds.</b> Large cap funds that were merged or closed in these years are not in any row. How many there were was not found; at least four large cap schemes in AMFI's NAV file of 30 November 2016 are no longer in its list. A count without closed funds flatters the active side, as the paper of 1991 in the global section warns.</p>\n<p><b>Why the two plans differ.</b> The portfolios are the same. Each of the 23 funds has its own gap between direct and regular plan; the middle one of these gaps was 1.22 points a year over the ten years, and the index fund's was 0.11. Six of the 23 funds were behind the index fund in the regular plan and ahead of it in the direct one. Eight were ahead in both and nine behind in both.</p>\n<p>In rupees, ₹1,00,000 grew to ₹3,45,903 in the index fund's regular plan and ₹3,28,190 at the middle large cap fund's rate; in direct plans to ₹3,49,165 and ₹3,58,285.</p>\n<p><b>Another yardstick, another count.</b> Of eleven Nifty 50 index funds with ten years of NAVs, the one used above had the highest return in the regular plan. Against the middle one of the eleven, 11 of 23 regular plans and 15 of 23 direct plans were ahead over ten years.</p>\n<p>An ETF on the Nifty 100, whose list is nearer to what a large cap fund may own, gave 13.06% a year by its NAV, after FinLit adjusted for the NAV's cut to one tenth on 13 May 2024: 8 of 23 regular and 16 of 23 direct plans were ahead of it.</p>\n<p><b>Another date, another count.</b> The same ten-year sum, ended on other days, against UTI's fund:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Ten years to the end of</th><th>Regular plans ahead</th><th>Direct plans ahead</th></tr></thead><tbody><tr><td>November 2023</td><td>13 of 22</td><td>17 of 22</td></tr><tr><td>November 2024</td><td>13 of 22</td><td>20 of 22</td></tr><tr><td>November 2025</td><td>4 of 22</td><td>15 of 22</td></tr><tr><td>September 2026</td><td>10 of 23</td><td>16 of 23</td></tr><tr><td>November 2026</td><td>8 of 23</td><td>14 of 23</td></tr></tbody></table></div>\n<p><b>Rolling windows.</b> Here every month end closes one window, and each fund is compared with the index fund in every window for which it has NAVs:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Window and plan</th><th>Month ends</th><th>Comparisons</th><th>Large cap fund ahead</th><th>Month ends with the middle fund ahead</th></tr></thead><tbody>\n<tr><td>10 years, regular, from April 2016</td><td>128</td><td>2,418</td><td>59.0%</td><td>105</td></tr>\n<tr><td>10 years, direct, from January 2023</td><td>47</td><td>1,043</td><td>76.1%</td><td>47</td></tr>\n<tr><td>5 years, regular, from April 2011</td><td>188</td><td>3,917</td><td>56.3%</td><td>134</td></tr>\n<tr><td>5 years, direct, from January 2018</td><td>107</td><td>2,542</td><td>60.9%</td><td>70</td></tr>\n<tr><td>3 years, regular, from April 2009</td><td>212</td><td>4,617</td><td>57.8%</td><td>142</td></tr>\n<tr><td>3 years, direct, from January 2016</td><td>131</td><td>3,242</td><td>64.8%</td><td>84</td></tr></tbody></table></div>\n<p>In ten-year windows the count of regular plans ran from 4 of 22 ahead (November 2025) to 12 of 14 (April 2018). For direct plans it ran from 14 of 23 (November 2026) to 21 of 22 (October 2024). Direct plans began in January 2013, so their ten-year windows exist only since January 2023, and windows one month apart share almost all their days. The 47 are not 47 separate tests.</p>\n<p><b>What the counts do not say.</b> They do not say which fund will be ahead next, and nobody could have known the eight or the fourteen in 2016. Before October 2017 large cap funds had no rule to keep 80% in large companies, so some old records come from funds with more freedom. Taxes and stamp duty are left out.</p>\n<p><b>Why the page on large cap funds gives other figures.</b> The page on <a href=\"/learn/knowledge/mutual-funds/large-cap-funds\">large-cap funds</a> says that 4 of 8 regular plans and 7 of 8 direct plans were ahead. That is another measure in three ways: it uses the scheme documents of eight houses and not all funds, it sets them against a total return index (for most of them the Nifty 100 TRI), which bears no cost, and it covers five years to 30 September 2026.</p>\n<p>FinLit ran the same eight funds over the same five years against UTI's Nifty 50 index fund: 6 of 8 regular and 8 of 8 direct plans were ahead. Same funds, same dates, another yardstick.</p>\n<h3>Yes Bank, March 2020: a share that could not be sold</h3>\n<p><b>What happened.</b> A rescue scheme for Yes Bank came into force on 13 March 2020. For anyone with more than 100 shares it locked in 75% of the holding for three years. The bank was to leave the Nifty 50 at the close of 18 March. The index could drop it at once; the funds could not sell.</p>\n<p><b>Why it mattered.</b> DSP valued the locked shares at zero, because any other value would have left something in the fund that was no longer in the index. In its Nifty 50 fund the bank had been 0.14% of the money, and the step cost 0.16% of NAV. In its equal-weight fund the bank had been 1.27%, and the cost was 1.50%.</p>\n<p>DSP wrote later that the share rose about 137% between its exit from the index and its exit from the funds, and that this opened wide gaps across index funds and ETFs. It dates that rise 13 to 18 March 2020, although its note of 2020 put the index exit at the close of 18 March; the two do not match.</p>\n<p><b>What changed after.</b> Money from the locked shares was reserved for those who held units on 13 March 2020. Later investors had no part in it. What was paid when the lock ended was not read for this page.</p>\n<h3>March 2020: the fall itself</h3>\n<p><b>What happened.</b> Share trading in India hit market-wide circuit filters three times in the falls of early 2020, SEBI's annual report says. The NAV of UTI's Nifty 50 index fund fell 12.89% on 23 March, then rose 2.53% and 6.57% on the next two days.</p>\n<p><b>Why it mattered.</b> An index fund has no brake. It stayed in shares, as it is meant to. Large daily moves also widen the tracking gap, because a small cash balance, or a trade done at another hour than the close, counts for more. DSP's chart of Nifty 50 index funds shows the one-year tracking error at a peak of 0.83% and links the rise to that month.</p>\n<p><b>What changed after.</b> Since 3 August 2026 the closing price of shares with derivatives is set in a closing auction. One of SEBI's reasons was that passive funds can deal at the closing price, which lowers their tracking error. Since 7 December 2026 the session runs from 3:30 pm to 3:40 pm.</p>\n<h3>ITC Hotels, January 2025: 51 companies in a fund of 50</h3>\n<p><b>What happened.</b> On 31 January 2025 Taurus Nifty 50 Index Fund listed 51 companies. ITC Hotels, split off from ITC, was there at 0.14%, beside ITC at 3.89%.</p>\n<p><b>Why it mattered.</b> An index can treat a new company as a guest for a few days. The fund holds real shares and has to dispose of them at some price. The gap between the two is small when the piece is small, as here.</p>\n<p><b>What changed after.</b> On 30 November 2026 the Nifty 50 index funds of UTI, Nippon India, Tata and DSP held 50 companies and no ITC Hotels. A later split looked alike on that day: the Nifty Smallcap 250 funds of DSP and Nippon India both held HEG and HEG Advanced Materials, 251 lines in place of 250.</p>\n<h3>A foreign index fund that shut its door</h3>\n<p><b>What happened.</b> Motilal Oswal's S&amp;P 500 Index Fund stopped taking lump sums on 17 January 2022. New SIPs ended on 10 December 2024, and since 5 January 2025 money from SIPs already running is not accepted either, \"until further notice\". Redemptions go on.</p>\n<p><b>Why it mattered.</b> Indian funds share ceilings on money sent abroad: US$1 billion for one house and US$7 billion for all. The index was open, the American market was open, and the fund was closed.</p>\n<p><b>What changed after.</b> The scheme document of 26 November 2026 still shows the stop. The fund's regular plan trailed its index by 1.84 points a year over five years, the direct plan by 1.23.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Index funds give a saver the market's result at low cost, and in return their money buys and sells whatever the index says, at much the same time as other funds on that index.",
+   "body_html": "<h3>For the saver</h3>\n<p>The largest effect is a plain one: fewer questions. There is no manager to judge and no change of style to notice. What remains is to know the index, the cost and the plan. Two houses that follow the same index give nearly the same portfolio. Nippon India's and UTI's Nifty 50 funds had equal weights, to two decimals, in all 50 shares on 30 November 2026.</p>\n<p>The second effect is on behaviour. A holder of a low-cost index fund ends close to the index, neither far ahead nor far behind. Whether that is wanted is a personal matter, not a finding.</p>\n<h3>For the size of the industry</h3>\n<p>In March 2020 India had 32 index funds with ₹8,089.01 crore. In March 2026 there were 360 with ₹3,07,315.46 crore. Part of that is new money, part the rise of prices, and part new launches. Net money by financial year:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>Net money into index funds, ₹ crore</th></tr></thead><tbody><tr><td>2019-20</td><td>5,016.63</td></tr><tr><td>2020-21</td><td>4,578.78</td></tr><tr><td>2021-22</td><td>44,770.30</td></tr><tr><td>2022-23</td><td>95,670.62</td></tr><tr><td>2023-24</td><td>15,689.66</td></tr><tr><td>2024-25</td><td>59,305.65</td></tr><tr><td>2025-26</td><td>25,932.27</td></tr><tr><td>April to November 2026</td><td>5,510.03</td></tr></tbody></table></div>\n<p>Flows are uneven. In November 2026 more left than came, ₹1,801.11 crore net, and ₹1,735.69 crore of it left debt index funds. ETFs are larger than index funds: ₹12,47,974.75 crore on the same date.</p>\n<h3>For fund houses</h3>\n<p>An index fund earns the house less for each rupee than an active one. A house therefore needs size, or keeps both kinds. The page on <a href=\"/learn/sectors/financial-services/capital-markets/asset-management-company\">listed asset managers</a> shows the companies behind the funds.</p>\n<h3>For the market</h3>\n<p>When many funds follow one list, a change of the list becomes a wave of orders. SEBI plans for this. When it asked exchanges to lower the weights of the largest names in the Nifty Bank index, which has derivatives, the change went in four monthly steps up to 31 March 2026, so that funds tracking the index could adjust in good order.</p>\n<p>A free-float index also puts the most money in the companies that are already largest. It does not ask whether a price is high. When active investors do ask, their trades set the prices that the index fund then takes. Index funds lean on that work without paying for it.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "An index fund takes away the risk of a manager's wrong choice and keeps every other one: the market can fall by more than half, the index can lean on a few companies, and the copy can slip.",
+   "body_html": "<h3>The fall is taken in full</h3>\n<p>UTI's Nifty 50 index fund lost 59.66% of its NAV between 8 January and 27 October 2008, the deepest fall in its record since April 2006. In that record there are 236 one-year periods ending at a month end. The fund lost money in 51 of them; the worst was −52.66%, in the year to November 2008. A year later the figure was +80.78%. An index fund cannot move to cash because times look bad.</p>\n<h3>The index may be narrow</h3>\n<p>Fifty companies sound like many. In UTI's Nifty 50 fund the ten largest made up 54.68% on 30 November 2026, and three alone 28.75%: HDFC Bank 11.09%, ICICI Bank 10.00% and Reliance Industries 7.66%. The smallest holding was 0.45%. In a sector index the leader can weigh up to 35%.</p>\n<h3>A bad company stays until the index drops it</h3>\n<p>If trouble in a company is plain to all, the fund still owns it. The index removes it at a review or by a special decision, and by then the price has usually fallen. The Yes Bank case shows the extreme: gone from the index and still in the fund.</p>\n<h3>The copy can slip</h3>\n<ul><li><b>Narrow and restless indices cost more to follow.</b> On Nifty Alpha 50, an index of recent winners, the regular plan of Kotak's fund was 2.56 points behind over one year and that of Bandhan's 2.46.</li>\n<li><b>A young fund can show odd costs.</b> quant Nifty 50 Index Fund had a base expense ratio of 0.32%, but a total of 11.09% on 30 November 2026, because statutory levies counted for 10.43% on that day's figure. Its tracking error was 1.88%, close to the 2% limit.</li>\n<li><b>Debt index funds stray in their own way.</b> Three of them showed a tracking error above 2% on that day. Their limit is on tracking difference, so this is not a breach.</li>\n<li><b>One share can be missing.</b> Nippon India's Nifty Midcap 150 fund held 149 companies. The absent one was Nippon Life India Asset Management, the firm that runs the fund. Other houses' funds on that index held it at 0.42%. FinLit found no reason in the scheme document. UTI's Nifty 500 fund did hold UTI's own asset manager, at 0.02%.</li></ul>\n<h3>A door can close</h3>\n<p>An index of foreign shares may be open while the fund is not, as the S&amp;P 500 case shows. A saver who had planned monthly sums for ten years could not go on.</p>\n<h3>Limits of this document</h3>\n<ul><li>The ten-year counts hold only funds that exist today.</li>\n<li>Most of the count rests on one yardstick fund. The other yardsticks are given beside it.</li>\n<li>For regular plans the count went from 13 of 22 to 4 of 22 in one year. A single date is a weak guide.</li>\n<li>Tracking figures are as the houses file them with AMFI.</li></ul>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Four papers are enough to follow an index fund: AMFI's tracking table, its expense table, the monthly portfolio, and the index maker's notice of changes.",
+   "body_html": "<ul><li><b>The gap, plan by plan.</b> AMFI prints tracking difference each month for 1, 3, 5 and 10 years. Its place is beside the total expense ratio: a gap much wider than the cost asks for a reason.</li>\n<li><b>The unevenness.</b> Tracking error is printed daily. A jump in many funds at once points to the market; a jump in one points to that fund.</li>\n<li><b>Changes in cost.</b> Houses may change the expense ratio inside the 0.90% cap. AMFI's table shows each day's figure.</li>\n<li><b>The number of lines.</b> The monthly portfolio shows whether the fund holds as many companies as its index. One more often means a split, one less a share it could not or did not hold.</li>\n<li><b>Review dates.</b> For the Nifty 50, data to 31 January and 31 July; for the Midcap 150, the last trading day of March and September.</li>\n<li><b>Notices of the house.</b> A stop on new money, a merger or a new index name comes by a notice on its site.</li>\n<li><b>The closing auction.</b> The next change is due on 8 February 2027.</li></ul>\n<h3>FinLit's live pages</h3>\n<ul><li><a href=\"/learn/indices/nifty-50\">Nifty 50</a>: the level, the weights and the way companies enter.</li>\n<li><a href=\"/learn/indices/nifty-500\">Nifty 500</a>: valuation, sectors and returns of the wide index.</li>\n<li><a href=\"/learn/tools/mutual-funds-etfs\">Mutual funds and ETFs</a>: a list of schemes with a filter for direct and regular plans, returns and expense ratios.</li></ul>\n<p>The ten-year counts on this page are redone every quarter. As the tables show, one quarter can move them.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "In short: an index fund copies an index at a cost, falls when the index falls, and needs no demat account; how it compares with active funds changes with the plan and the dates.",
+   "body_html": "<p>The figures in these answers are explained, with their sources, in the sections above.</p><details class=\"kd-dd\"><summary>What is an index fund?</summary><div><p>It is a mutual fund that owns the securities of a published index in the same proportion as the index. No manager chooses the shares. The holder receives the index's result less the fund's costs.</p></div></details>\n<details class=\"kd-dd\"><summary>Did an index fund return more than active large cap funds over 10 years?</summary><div><p>It depends on the plan and the date. Over ten years to 30 November 2026, 8 of 23 regular plans and 14 of 23 direct plans of today's large cap funds were ahead of UTI's Nifty 50 index fund, same plan against same plan. Against the middle one of eleven index funds it was 11 and 15.</p><p>Over all ten-year windows a large cap fund was ahead in 59.0% of comparisons for regular plans and 76.1% for direct plans, which began in 2013. Funds merged or closed are missing, which flatters the active side. These are counts of the past, not a forecast.</p></div></details>\n<details class=\"kd-dd\"><summary>Can an index fund lose money?</summary><div><p>Yes. It falls with its index. UTI's Nifty 50 index fund fell 59.66% between January and October 2008, and it lost money in 51 of 236 one-year periods.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does an index fund return less than its index?</summary><div><p>The index pays no costs. The fund pays expenses and trading costs, keeps a little cash and receives dividends late. For the eleven Nifty 50 funds with ten years on record, the gap was between 0.22 and 1.48 points a year.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a demat account needed for an index fund?</summary><div><p>No. Units are taken from and returned to the fund house at the day's NAV, in a folio. A demat account is needed for an ETF, because its units trade on the stock exchange.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a monthly SIP be run in an index fund?</summary><div><p>Yes, where the scheme offers it. UTI's Nifty 50 index fund accepts instalments from ₹25 in the growth option. The sum goes in at the NAV of the instalment day.</p></div></details>\n<details class=\"kd-dd\"><summary>Do two Nifty 50 index funds hold different shares?</summary><div><p>Hardly. The funds of Nippon India and UTI had the same weight, to two decimals, in all 50 shares on 30 November 2026. What differs is the cost: direct plans charged a base of 0.04% to 0.65%.</p></div></details>\n<details class=\"kd-dd\"><summary>What happens when a company leaves the index?</summary><div><p>The fund sells it and purchases the newcomer, within 7 calendar days when the change comes at a periodic review. The holder does nothing and owes no tax on that trade.</p></div></details>\n<details class=\"kd-dd\"><summary>How are index funds taxed in India?</summary><div><p>By what they own. Funds on Indian shares are taxed like share funds: 20% within 12 months, and 12.5% later on gains above ₹1,25,000 a tax year. Debt index funds taken up since 1 April 2023 are taxed at the slab rate.</p></div></details>\n<details class=\"kd-dd\"><summary>Does an index fund always hold every share of the index?</summary><div><p>For share funds that is the aim, and four Nifty 50 funds read here did so. Debt index funds may hold a part: issuers with at least 60% of the index weight, and at least eight of them.</p></div></details>\n<h3>Glossary</h3><p>Terms used on this page, each in one line.</p><ul><li><b>Index:</b> A published list of securities with a weight for each, kept under written rules.</li>\n<li><b>Index fund:</b> A mutual fund scheme that holds the securities of an index in the same proportion.</li>\n<li><b>Passive fund:</b> A fund that copies an index and leaves no choice to a manager.</li>\n<li><b>Active fund:</b> A fund whose manager chooses the holdings.</li>\n<li><b>Free float:</b> Shares of a company open to trading by the public, without promoters' and other locked holdings.</li>\n<li><b>Total return index:</b> An index that counts dividends as put back on the day they fall due.</li>\n<li><b>Full replication:</b> Holding every security of the index at its weight.</li>\n<li><b>Sampling:</b> Holding a part of the index that is meant to behave like the whole.</li>\n<li><b>Rebalancing:</b> Trading to bring a portfolio back in line with the index.</li>\n<li><b>Cash drag:</b> Return lost because some of the fund sits in cash while the index is fully invested.</li>\n<li><b>Tracking difference:</b> The fund's yearly return less the index's yearly return.</li>\n<li><b>Tracking error:</b> The yearly standard deviation of the daily gaps between fund and index.</li>\n<li><b>Base expense ratio:</b> What the house may take for running the scheme, before levies and trading costs.</li>\n<li><b>Direct plan:</b> The plan without a distributor's commission; the regular plan includes it.</li>\n<li><b>Target maturity fund:</b> A debt index fund that ends on a fixed date, when its bonds fall due.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Rules were read in SEBI's own texts, holdings in the houses' portfolio files, costs and gaps in AMFI's tables, and every return on this page was worked out by FinLit from AMFI's NAV history.",
+   "body_html": "<h3>How the ten-year count was made</h3>\n<p>The list is AMFI's own: the 35 schemes under its large cap heading on 24 December 2026, growth option, regular and direct plan apart. Motilal Oswal's fund and three direct plans, all less than three years old, were not downloaded, and no row changes for it. A fund is in a row when it has a NAV at both ends of the period; twelve of the 35 are too young for ten years.</p>\n<p>The NAV is the last one of the month. Yearly return = (last NAV ÷ first NAV) raised to 1 ÷ years, less one. \"Ahead\" means any margin, however thin. By half a point a year or more, over ten years, 5 regular plans were ahead and 12 behind; in direct plans 10 were ahead and 5 behind.</p>\n<p><b>Changed codes.</b> AMFI now and then gives a scheme a new code, and the NAVs of the old one are then filed apart. The ISIN, the security number of the unit, can stay the same and so link the two.</p>\n<p>All 35 large cap funds and the eleven index funds were looked up by ISIN in AMFI's NAV files of 25 days between April 2006 and November 2026; the oldest files print few ISINs. One had an older code with the same ISIN: Baroda BNP Paribas Large Cap Fund. Its NAVs to 13 March 2022 and those from 14 March 2022 were joined into one series, for each plan.</p>\n<p>A second case was joined on other proof. Kotak Large Cap Fund's record begins in January 2011. AMFI's old code for Kotak 50 has no ISIN, but its last NAVs, of 4 and 5 January 2011, fill the two days missing in the new series. This touches only the rolling rows for regular plans: without the join they are 58.0%, 55.8% and 57.6% for ten, five and three years.</p>\n<p>LIC MF (October 2007), Bandhan (June 2008), Baroda BNP Paribas (October 2010) and PGIM India (March 2016) also start above the usual ₹10, so the funds may be older; no earlier row with their ISIN was found, and they count from those dates. Older NAVs could move the rolling figures for regular plans.</p>\n<p>The rows come from one program. Two others, written apart, had given the same counts before the codes were joined, and a separate check with joined codes gave the same ten-, five- and three-year counts. As an outside check, five-year returns to 30 September 2026 were compared with those printed in the houses' own scheme documents, for three large cap funds and six Nifty 50 index funds; they agreed within 0.05 points.</p>\n<h3>Portfolios, costs and gaps</h3>\n<p>Four houses' files for 30 November 2026 opened to a plain request: UTI, Nippon India, Tata and DSP. Only their share lines were counted. Shares made up between 99.88% and 100.03% of net assets in the four Nifty 50 funds; a figure above 100% means that bills due were larger than cash, not that the fund had borrowed. The expense figures leave out equal-weight, tax-saver and other variants of the Nifty 50. \"Middle\" is the median throughout.</p>\n<h3>Assumed figures</h3>\n<p>The four-company index, the ₹1,00,000 year, the bond index of 20 issuers and the 20-year saver are inventions with round numbers. Their results are computed, not typed.</p>\n<h3>What was not found or not read</h3>\n<ul><li>How many large cap funds were merged or closed in the ten years.</li>\n<li>The index maker's own rule books; its site was not read, so review dates come from scheme documents.</li>\n<li>The ratio and the dates of the ITC Hotels and HEG splits.</li>\n<li>What holders received for the locked Yes Bank shares.</li>\n<li>The European Union's limit on one company in an index fund. Its law site gave no text when FinLit asked for it.</li>\n<li>SEBI's circulars of 21 March to 26 October 2026 were not all read. For the time after that, the titles in its lists were searched up to 23 December: circulars, press releases since 5 October and discussion papers since 11 August. A title does not always show what a text contains, so a change to index funds inside a circular on another subject could have been missed.</li>\n<li>An order of SEBI, a tribunal or a court about an index fund was not seen in those lists; one may exist.</li></ul>\n<h3>SEBI's wider count</h3>\n<p>SEBI's own figure, as of February 2023, is that 39.46% of regular plans and 66.29% of direct plans met or beat their benchmark over ten years. It takes all active schemes together, not large cap funds, and an index without costs. It is named here so that it is not mixed up with the count above.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8.5, 3.10, 3.11, 4.3, 4.4, 4.5, 5.9.2, 11.9.1, 13.1 and chapter 20",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 2(1)(y), 42(1) and 66(7)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "items 72 and 85, pages 70 to 75 and 93 to 95",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "part on other schemes, index funds row",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pas22",
+   "publisher": "SEBI",
+   "document": "Circular on Development of Passive Funds, SEBI/HO/IMD/DOF2/P/CIR/2022/69",
+   "section": "paras 2 and 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lite24",
+   "publisher": "SEBI",
+   "document": "Introduction of a Mutual Funds Lite (MF Lite) framework for passively managed schemes, SEBI/HO/IMD/PoD2/P/CIR/2024/183",
+   "section": "paras 1 to 4, 7 and 9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1735711711401.pdf",
+   "published": "2024-12-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cas1",
+   "publisher": "SEBI",
+   "document": "Closing auction session in the equity cash segment, HO/47/11/11(3)2025-MRD-POD2/I/2765/2026",
+   "section": "paras 2.4 and 6.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf",
+   "published": "2026-01-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cas2",
+   "publisher": "SEBI",
+   "document": "Review of the closing auction session, HO/47/11/11(3)2025-MRD-POD2/I/23843/2026",
+   "section": "paras 4.2, 4.8 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nbi",
+   "publisher": "SEBI",
+   "document": "Implementation of eligibility criteria for derivatives on existing Non-Benchmark Indices, HO/47/15/11(1)2025-MRD-TPD1/I/63/2025",
+   "section": "paras 1, 3, 4.2 and 4.3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761883473456.pdf",
+   "published": "2025-10-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar20",
+   "publisher": "SEBI",
+   "document": "Annual Report 2019-20",
+   "section": "part one, PDF page 36",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2021/1612940539512.pdf",
+   "published": "2021-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sebi23",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Total Expense Ratio charged by AMCs to unitholders of schemes of Mutual Funds",
+   "section": "para 5.4.6.1 table, page 33",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2023/1684756281533.pdf",
+   "published": "2023-05-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi",
+   "publisher": "AMFI",
+   "document": "Monthly reports, April 2019 to November 2026 (92 files)",
+   "section": "index funds and ETF rows; the address given is November 2026",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "trk",
+   "publisher": "AMFI",
+   "document": "Tracking error and tracking difference of ETFs and index funds",
+   "section": "tracking error of 30 November 2026; tracking difference as filed for November 2026; all houses",
+   "url": "https://www.amfiindia.com/otherdata/tracking-error",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Expense ratios of mutual fund schemes, November 2026 daily table",
+   "section": "index fund headings; rows of 30 November 2026",
+   "url": "https://www.amfiindia.com/ter-of-mf-schemes",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "regular and direct growth rows of large cap funds and index funds, to 30 November 2026",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pn",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Monthly portfolio of all schemes as on 30 November 2026",
+   "section": "index fund sheets; no release date printed",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pt",
+   "publisher": "Tata Mutual Fund",
+   "document": "Monthly portfolio as on 30 November 2026",
+   "section": "index fund sheets; no release date printed",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/Monthly%20Portfolio%20as%20on%2030th%20November%202026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pd",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio as on 30 November 2026",
+   "section": "index fund sheets; no release date printed",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pu",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios as on 30 November 2026",
+   "section": "index fund sheets; no release date printed",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidic",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Scheme Information Document, ICICI Prudential Nifty 50 Index Fund",
+   "section": "pages 13 to 16, 33, 34 and 47 to 49",
+   "url": "https://portal.amfiindia.com/spages/583.pdf",
+   "published": "2026-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidut",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme Information Document, UTI Nifty 50 Index Fund",
+   "section": "pages 6, 18, 34, 43 and 44",
+   "url": "https://portal.amfiindia.com/spages/345.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidnm",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Scheme Information Document, Nippon India Nifty Midcap 150 Index Fund",
+   "section": "pages 9, 10, 22, 23, 28 and 30",
+   "url": "https://portal.amfiindia.com/spages/12193.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "siddsp",
+   "publisher": "DSP Mutual Fund",
+   "document": "Scheme Information Document, DSP Nifty Smallcap 250 Index Fund",
+   "section": "page 8",
+   "url": "https://portal.amfiindia.com/spages/14362.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidhd",
+   "publisher": "HDFC Mutual Fund",
+   "document": "Scheme Information Document, HDFC Nifty G-Sec Apr 2029 Index Fund",
+   "section": "pages 13 and 14",
+   "url": "https://portal.amfiindia.com/spages/13578.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidmo",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Scheme Information Document, Motilal Oswal S&P 500 Index Fund",
+   "section": "pages 15, 39 and 92 to 94",
+   "url": "https://portal.amfiindia.com/spages/12117.pdf",
+   "published": "2026-11-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspyes",
+   "publisher": "DSP Mutual Fund",
+   "document": "Valuation of Yes Bank Ltd. locked-in shares and distribution of proceeds post lock-in period",
+   "section": "whole note and Annexure I",
+   "url": "https://dspim.com/media/pages/mandatory-disclosures/disclosure-under-regulation-60/64592950a4-1715849287/valuation-of-yes-bank-shares.pdf",
+   "published": "2020-03-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsptd",
+   "publisher": "DSP Mutual Fund",
+   "document": "Tracking Difference and Tracking Error (investor note, data to 30 September 2021)",
+   "section": "pages 1 to 3",
+   "url": "https://www.dspim.com/latest-literature/tracking-difference-tracking-error.pdf",
+   "published": "2021-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tau25",
+   "publisher": "Taurus Mutual Fund",
+   "document": "Taurus Nifty 50 Index Fund factsheet, 31 January 2025",
+   "section": "portfolio table",
+   "url": "https://taurusmutualfund.com/sites/default/files/2025-02/taurus-factsheet-nifty50-index-fund.pdf",
+   "published": "2025-01-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 72, 76, 196, 197, 198, 393; Schedule VII serial 20",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vg",
+   "publisher": "Vanguard",
+   "document": "News release: 50th anniversary of the Vanguard 500 Index Fund",
+   "section": "whole release",
+   "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-50th-anniversary-vanguard-500-index-fund-083126.html",
+   "published": "2026-08-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esma14",
+   "publisher": "ESMA",
+   "document": "Guidelines on ETFs and other UCITS issues, ESMA/2014/937EN",
+   "section": "part V, paras 9 to 11",
+   "url": "https://www.esma.europa.eu/sites/default/files/library/2015/11/esma-2014-0011-01-00_en_0.pdf",
+   "published": "2014-08-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sharpe",
+   "publisher": "Financial Analysts Journal (author's copy at Stanford University)",
+   "document": "The Arithmetic of Active Management, volume 47, number 1",
+   "section": "whole paper",
+   "url": "https://web.stanford.edu/~wfsharpe/art/active/active.htm",
+   "published": "1991-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ff10",
+   "publisher": "The Journal of Finance (copy on a Tuck School of Business site)",
+   "document": "Luck versus Skill in the Cross-Section of Mutual Fund Returns, volume 65, number 5",
+   "section": "pages 1915 to 1917 and 1921",
+   "url": "https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S8C-FamaFrench-LuckvSkill-JF10.pdf",
+   "published": "2010-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit",
+   "document": "FinLit's own calculations on AMFI's NAV history, expense and tracking tables and four houses' portfolio files",
+   "section": "method told in this section",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/index-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "conc19",
+   "publisher": "SEBI",
+   "document": "Portfolio Concentration Norms for Equity Exchange Traded Funds (ETFs) and Index Funds, SEBI/HO/IMD/DF3/CIR/P/2019/011",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2019/1547119165305.pdf",
+   "published": "2019-01-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (consolidated text; latest amendment printed in it 1 November 2025)",
+   "section": "Seventh Schedule, clause 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "grp24",
+   "publisher": "SEBI",
+   "document": "Streamlining of prudential norm for passive schemes regarding exposure to securities of group companies of the sponsor of Mutual Funds, SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/098",
+   "section": "paras 3 to 3.7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1720440959972.pdf",
+   "published": "2024-07-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "k041",
+   "publisher": "FinLit",
+   "document": "Large-Cap Funds, FinLit Knowledge Centre",
+   "section": "metrics section, five-year counts from scheme documents",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/large-cap-funds",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "SEBI's category line for index funds and ETFs: at least 95% of total assets in securities of the index being copied. The type line reads \"open ended scheme replicating/ tracking\" the index.",
+   "value": 95,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.5, page 39",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "The regulations define an index fund scheme as one that invests in securities in the same proportion as an index of securities.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "regulation 2(1)(y), page 3",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f003",
+   "text": "A house may run only one scheme in most categories, but it may run many index funds, as long as each follows a different index.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.10.1(a), page 41",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "An index that an equity index fund copies must have at least 10 stocks. No stock may weigh above 25% (35% in a sectoral or thematic index) and the top three together not above 65%.",
+   "value": 10,
+   "unit": "stocks",
+   "source": "mc26",
+   "locator": "para 4.3.1, page 49",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f005",
+   "text": "Each stock in such an index must have traded on at least 80% of days and had an average impact cost of 1% or less over the past six months. The fund house checks this at the end of every calendar quarter.",
+   "value": 80,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "paras 4.3.1(c) and 4.3.2, page 49",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "Tracking error is the yearly standard deviation of the daily gaps between fund and index over one rolling year. Houses print it daily. Outside debt index funds it may not pass 2%, except for causes beyond the house's control, which go to the trustees.",
+   "value": 2,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.5.4, pages 60 and 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "Tracking difference is the yearly gap in return between index and fund. Houses print it every month for 1, 3, 5 and 10 years and since launch.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.4, page 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "For debt index funds the limit is on tracking difference: 1.25%, averaged over one year. Above that the house must take it to the trustees.",
+   "value": 1.25,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.5.4, pages 60 and 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "When an index changes at a periodic review, an equity index fund has 7 calendar days to bring its portfolio in line.",
+   "value": 7,
+   "unit": "calendar days",
+   "source": "mc26",
+   "locator": "para 4.5.5(a), page 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "After any trade made for money coming in or going out, the portfolio must still copy the index.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.5(b), page 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "The 30 business days that other funds get to correct a passive breach do not apply to index funds and ETFs.",
+   "value": 30,
+   "unit": "business days",
+   "source": "mc26",
+   "locator": "para 3.11.1, pages 41 and 42",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f012",
+   "text": "Index funds publish each month their top seven stocks (or issuers), top seven groups and top four sectors. A change in the index is shown on the house's site the same day.",
+   "value": 7,
+   "unit": "stocks",
+   "source": "mc26",
+   "locator": "para 4.5.6, page 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f013",
+   "text": "The name of an index fund must include the name of its index.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.5.7, page 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f014",
+   "text": "The limit of 10% of NAV in one company does not apply to index funds, ETFs and sector or thematic funds.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.1, item 1, page 197; para 13.4, page 205",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f016",
+   "text": "An index fund may charge at most 0.90% a year as base expense ratio. Statutory levies and trading costs come on top.",
+   "value": 0.9,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(b)(i), page 56",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f017",
+   "text": "Only 0.01% a year of an index fund's assets is set aside for investor education; it is 0.02% for other schemes.",
+   "value": 0.01,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 11.9.1, page 192",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f019",
+   "text": "An index fund may use derivatives of the index stocks up to 20% of assets, for up to 7 days, when a stock cannot be had or the index is changing.",
+   "value": 20,
+   "unit": "%",
+   "source": "sidic",
+   "locator": "pages 13 and 14; SEBI letter in let, item 72",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f021",
+   "text": "An equity oriented index fund may borrow to settle trades when its sell trades were under-executed, only for taking part in the closing auction session.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.9.2, page 84; regulation 42(1), page 36",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f022",
+   "text": "A closing auction started on 3 August 2026. SEBI gave as one reason that passive funds can deal at the closing price of the stocks, which lowers their tracking error.",
+   "value": null,
+   "unit": "",
+   "source": "cas1",
+   "locator": "paras 2.4 and 6.1",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f023",
+   "text": "Since 7 December 2026 the closing auction runs from 3:30 pm to 3:40 pm.",
+   "value": 10,
+   "unit": "minutes",
+   "source": "cas2",
+   "locator": "paras 4.2.1 and 6.1",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "f025",
+   "text": "Under MF Lite the tracking difference of an equity oriented passive scheme is targeted at 50 basis points (0.50 points) over the expense ratio charged; a wider gap goes to the trustees.",
+   "value": 0.5,
+   "unit": "points",
+   "source": "mc26",
+   "locator": "para 20.5.6, page 295",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f027",
+   "text": "A house may run its tax-saver (ELSS) as an active fund or as an index fund, not both. The index must be made of the top 250 companies.",
+   "value": 250,
+   "unit": "companies",
+   "source": "mc26",
+   "locator": "para 3.10.2, page 41",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f030",
+   "text": "A government bond index fund's scheme document says how far it can stray: it may hold bonds outside the index, hold index bonds at a higher or lower weight, and buy and hold to maturity.",
+   "value": null,
+   "unit": "",
+   "source": "sidhd",
+   "locator": "page 14, causes of tracking error",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f031",
+   "text": "A target maturity fund ends on a fixed date: its units are redeemed at the NAV of that day.",
+   "value": null,
+   "unit": "",
+   "source": "sidhd",
+   "locator": "page 7",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f034",
+   "text": "The Nifty 50 is reviewed on data to 31 January and 31 July, with four weeks' notice of any change.",
+   "value": 4,
+   "unit": "weeks",
+   "source": "sidic",
+   "locator": "pages 47 to 49",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f035",
+   "text": "Changes to the Nifty Midcap 150 take effect from the last trading day of March and September.",
+   "value": null,
+   "unit": "",
+   "source": "sidnm",
+   "locator": "page 28",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f036",
+   "text": "A share that comes to an index fund through a corporate action and is not in the index must be sold within 7 days of allotment or listing.",
+   "value": 7,
+   "unit": "days",
+   "source": "sidic",
+   "locator": "pages 13 and 14",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f039",
+   "text": "Four Nifty 50 index funds each held exactly 50 shares on 30 November 2026: UTI, Nippon India, Tata and DSP.",
+   "value": 50,
+   "unit": "shares",
+   "source": "calc",
+   "locator": "share lines of the four Nifty 50 index fund sheets, counted by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f040",
+   "text": "Shares were 100.03% of net assets at UTI and Nippon India, 100.01% at Tata and 99.88% at DSP. Above 100% means bills due were larger than cash.",
+   "value": 99.88,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program; share lines only",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f041",
+   "text": "Line by line, Nippon India's and UTI's Nifty 50 funds had the same weight in all 50 stocks to two decimals. Nippon India and Tata matched in 48 of 50.",
+   "value": 50,
+   "unit": "stocks",
+   "source": "calc",
+   "locator": "FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f043",
+   "text": "In UTI Nifty 50 Index Fund the ten largest stocks were 54.68% and the top three 28.75%: HDFC Bank 11.09%, ICICI Bank 10.00%, Reliance Industries 7.66%.",
+   "value": 54.68,
+   "unit": "%",
+   "source": "pu",
+   "locator": "Nifty 50 Index Fund sheet; sums by FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f044",
+   "text": "The smallest holding in that fund was Tata Motors Passenger Vehicles, at 0.45%.",
+   "value": 0.45,
+   "unit": "%",
+   "source": "pu",
+   "locator": "Nifty 50 Index Fund sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f045",
+   "text": "UTI Nifty 500 Index Fund had 501 lines, 99.84% of net assets, with 31.11% in the ten largest. A wider index lowers concentration, but not evenly.",
+   "value": 501,
+   "unit": "lines",
+   "source": "pu",
+   "locator": "Nifty 500 Index Fund sheet; lines counted by FinLit, one of them (MMTC) shown as * for under 0.01%",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f046",
+   "text": "UTI's and DSP's Nifty 500 index funds overlapped by 99.83%.",
+   "value": 99.83,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program, sum of the smaller weight of each common stock",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f047",
+   "text": "DSP's and Nippon India's Nifty Smallcap 250 index funds each held 251 lines and overlapped by 99.97%.",
+   "value": 251,
+   "unit": "lines",
+   "source": "calc",
+   "locator": "FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f048",
+   "text": "Nippon India Nifty Midcap 150 Index Fund held 149 of 150 stocks. The one missing was Nippon Life India Asset Management, the company that runs the fund. The funds of DSP, UTI and Tata on the index held it at 0.42%.",
+   "value": 149,
+   "unit": "stocks",
+   "source": "calc",
+   "locator": "FinLit's program on pn against pu, pd and pt; index weight 0.48% on 30 September 2026 in sidnm page 30",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f049",
+   "text": "No fund of Nippon India held its own manager's share on that date. The scheme document read gives no reason, and FinLit found none.",
+   "value": null,
+   "unit": "",
+   "source": "pn",
+   "locator": "all sheets of the file; sidnm read for the word",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f050",
+   "text": "UTI Nifty 500 Index Fund did hold the share of its own manager, UTI AMC, at 0.02%, so houses do not act alike.",
+   "value": 0.02,
+   "unit": "%",
+   "source": "pu",
+   "locator": "Nifty 500 Index Fund sheet",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f051",
+   "text": "ICICI Prudential lists why its fund may differ from the index: expenses, cash kept for redemptions (0 to 5% of assets), late dividends, trades away from the closing price, index reviews, failed trades and circuit filters.",
+   "value": 5,
+   "unit": "%",
+   "source": "sidic",
+   "locator": "pages 33 and 34",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f052",
+   "text": "DSP adds two more causes: rounding to whole shares, and money of unit holders still on its way to the fund.",
+   "value": null,
+   "unit": "",
+   "source": "siddsp",
+   "locator": "page 8",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "DSP's worked line: a fund with 0.75% in cash, in a market up about 10%, falls behind by about 0.08 points. In a falling market the same cash helps.",
+   "value": 0.08,
+   "unit": "points",
+   "source": "dsptd",
+   "locator": "page 2",
+   "as_of": "2021-09-30"
+  },
+  {
+   "id": "f055",
+   "text": "The index used for comparison assumes dividends are reinvested. A fund gets the dividend in cash later and must then buy shares with it.",
+   "value": null,
+   "unit": "",
+   "source": "sidic",
+   "locator": "page 34, point 3; benchmark is a total return index",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f056",
+   "text": "A mutual fund pays no income tax on its own income, so dividends and gains inside an index fund are not taxed in the fund.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "Schedule VII, serial 20, page 535",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f057",
+   "text": "SEBI asked in June 2022 that tracking error and tracking difference be worked out after the expense ratio, for the direct and the regular plan apart.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 85, letter of 29 June 2022, pages 93 to 95",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f059",
+   "text": "Twenty-seven index funds followed the Nifty 50 on 30 November 2026 in AMFI's expense table (equal-weight, tax-saver and other variants apart). The direct plan's base expense ratio ran from 0.04% (Edelweiss) to 0.65% (Taurus); the middle one was 0.15%.",
+   "value": 0.15,
+   "unit": "%",
+   "source": "ter",
+   "locator": "index fund headings, rows of 30 November 2026; FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f061",
+   "text": "Total expense ratios add levies and trading costs. For the direct plans the middle one was 0.24%, for the regular plans 0.57%.",
+   "value": 0.24,
+   "unit": "%",
+   "source": "ter",
+   "locator": "same table; median by FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "A total ratio can jump in a new fund. quant Nifty 50 Index Fund showed 0.32% base but 11.09% in total on 30 November 2026, of which 10.43% was statutory levies on that day's figure.",
+   "value": 11.09,
+   "unit": "%",
+   "source": "ter",
+   "locator": "row of quant NIFTY 50 Index Fund, regular plan",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "Tracking difference over one year, regular plans: Kotak Nifty Alpha 50 Index Fund 2.56 points behind (direct 1.94), Bandhan's fund on the same index 2.46 behind.",
+   "value": -2.56,
+   "unit": "points",
+   "source": "trk",
+   "locator": "tracking difference table, November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f075",
+   "text": "Motilal Oswal S&P 500 Index Fund, tracking difference as filed for November 2026: regular plan 1.52 points a year behind over one year, 1.94 over three and 1.84 over five; direct plan 1.01 over one year and 1.23 over five.",
+   "value": -1.84,
+   "unit": "points",
+   "source": "trk",
+   "locator": "Motilal Oswal S&P 500 Index Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f076",
+   "text": "Three debt index funds showed a tracking error above 2% on that day: Kotak's two state loan funds (2.51% and 2.38%) and HDFC's G-Sec Sep 2032 fund (2.02%). The 2% limit is for equity funds; debt funds are held to a tracking difference instead.",
+   "value": 2.51,
+   "unit": "%",
+   "source": "trk",
+   "locator": "tracking error table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f084",
+   "text": "10 years to 30 November 2026, regular plans: 8 of 23 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 13.21% a year. The middle large cap fund gave 12.62%, the lowest 11.00% and the highest 14.72%.",
+   "value": 8,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; regular against regular",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f085",
+   "text": "In the same count, 5 funds were ahead by half a point a year or more and 12 behind by as much. Against the middle one of 11 Nifty 50 index funds (12.80%), 11 of 23 were ahead.",
+   "value": 5,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 10 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f086",
+   "text": "5 years to 30 November 2026, regular plans: 18 of 28 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 9.92% a year. The middle large cap fund gave 10.58%, the lowest 7.36% and the highest 14.67%.",
+   "value": 18,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; regular against regular",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f088",
+   "text": "3 years to 30 November 2026, regular plans: 23 of 30 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 9.99% a year. The middle large cap fund gave 11.17%, the lowest 8.93% and the highest 15.50%.",
+   "value": 23,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; regular against regular",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f090",
+   "text": "Rolling 10-year periods, regular plans, ending each month from April 2016 to November 2026: a large cap fund was ahead of the UTI index fund in 59.0% of cases. The share ran from 4 of 22 funds (November 2025) to 12 of 14 (April 2018).",
+   "value": 59.0,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 128 month ends, 2418 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f091",
+   "text": "In 105 of those 128 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 105,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 10 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f092",
+   "text": "Rolling 5-year periods, regular plans, ending each month from April 2011 to November 2026: a large cap fund was ahead of the UTI index fund in 56.3% of cases. The share ran from 1 of 24 funds (September 2022) to 21 of 22 (June 2017).",
+   "value": 56.3,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 188 month ends, 3917 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f093",
+   "text": "In 134 of those 188 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 134,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 5 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f094",
+   "text": "Rolling 3-year periods, regular plans, ending each month from April 2009 to November 2026: a large cap fund was ahead of the UTI index fund in 57.8% of cases. The share ran from 2 of 24 funds (June 2020) to 22 of 22 (June 2017).",
+   "value": 57.8,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 212 month ends, 4617 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f095",
+   "text": "In 142 of those 212 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 142,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 3 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f096",
+   "text": "10 years to 30 November 2026, direct plans: 14 of 23 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 13.32% a year. The middle large cap fund gave 13.61%, the lowest 12.04% and the highest 15.74%.",
+   "value": 14,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; direct against direct",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f097",
+   "text": "In the same count, 10 funds were ahead by half a point a year or more and 5 behind by as much. Against the middle one of 11 Nifty 50 index funds (13.18%), 15 of 23 were ahead.",
+   "value": 10,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 10 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f098",
+   "text": "5 years to 30 November 2026, direct plans: 24 of 28 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 10.04% a year. The middle large cap fund gave 11.66%, the lowest 8.54% and the highest 15.64%.",
+   "value": 24,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; direct against direct",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "3 years to 30 November 2026, direct plans: 30 of 30 large cap funds returned more than UTI Nifty 50 Index Fund, which gave 10.12% a year. The middle large cap fund gave 12.46%, the lowest 10.15% and the highest 16.29%.",
+   "value": 30,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; direct against direct",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "Rolling 10-year periods, direct plans, ending each month from January 2023 to November 2026: a large cap fund was ahead of the UTI index fund in 76.1% of cases. The share ran from 14 of 23 funds (November 2026) to 21 of 22 (October 2024).",
+   "value": 76.1,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 47 month ends, 1043 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f103",
+   "text": "In 47 of those 47 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 47,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 10 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "Rolling 5-year periods, direct plans, ending each month from January 2018 to November 2026: a large cap fund was ahead of the UTI index fund in 60.9% of cases. The share ran from 3 of 24 funds (November 2022) to 21 of 22 (January 2018).",
+   "value": 60.9,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 107 month ends, 2542 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "In 70 of those 107 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 70,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 5 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "Rolling 3-year periods, direct plans, ending each month from January 2016 to November 2026: a large cap fund was ahead of the UTI index fund in 64.8% of cases. The share ran from 3 of 24 funds (December 2020) to 22 of 22 (February 2016).",
+   "value": 64.8,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 131 month ends, 3242 fund periods",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f107",
+   "text": "In 84 of those 131 month ends the middle large cap fund was ahead of the index fund.",
+   "value": 84,
+   "unit": "month ends",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 3 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f108",
+   "text": "With ICICI Prudential Nifty 100 ETF as the yardstick (13.06% a year over ten years), 8 of 23 regular plans were ahead. The ETF's NAV went from 251.708 on 10 May 2024 to 25.2216 on 13 May 2024; later NAVs were multiplied by ten.",
+   "value": 8,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; NAV of the ETF, not its market price",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f109",
+   "text": "With ICICI Prudential Nifty 100 ETF as the yardstick (13.06% a year over ten years), 16 of 23 direct plans were ahead. The ETF's NAV went from 251.708 on 10 May 2024 to 25.2216 on 13 May 2024; later NAVs were multiplied by ten.",
+   "value": 16,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; NAV of the ETF, not its market price",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f110",
+   "text": "SEBI's own count, February 2023: over ten years 39.46% of active schemes' regular plans met or beat their benchmark, and 66.29% of direct plans. It covers all active schemes together, against an index with no cost.",
+   "value": 39.46,
+   "unit": "%",
+   "source": "sebi23",
+   "locator": "para 5.4.6.1 table, page 33",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f112",
+   "text": "UTI Nifty 50 Index Fund takes a systematic investment plan from ₹25 an instalment in the growth option.",
+   "value": 25,
+   "unit": "₹",
+   "source": "sidut",
+   "locator": "page 6",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f113",
+   "text": "ETF units can be dealt with the fund house directly only in trades above ₹25 crore. Others use the exchange, where the price can differ from NAV.",
+   "value": 25,
+   "unit": "₹ crore",
+   "source": "mc26",
+   "locator": "para 4.5.2(a), page 59; para 4.5.3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f116",
+   "text": "Units of an index fund that keeps at least 65% in listed shares of Indian companies are equity oriented. A gain within 12 months is taxed at 20%, and after 12 months at 12.5% on the part above ₹1,25,000 in a tax year.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101), 196 and 198, pages 20, 220 to 223; earlier sections 111A and 112A",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f117",
+   "text": "Units of a debt index fund bought on or after 1 April 2023 always give a short-term gain, taxed at the holder's slab rate, however long they are held.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "section 76, pages 123 and 124; earlier section 50AA",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f118",
+   "text": "An index fund on foreign shares holds no Indian shares, so on FinLit's reading it is not equity oriented: the gain turns long-term after 24 months and is taxed at 12.5%, without the ₹1,25,000 allowance.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101), 197 and 198(8), pages 20 and 221 to 223; FinLit's reading",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f121",
+   "text": "Income paid out on units (IDCW) is taxed at the slab rate. For a resident, 10% is deducted at source when it passes ₹10,000 in a tax year.",
+   "value": 10,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 393(1), table serial 4(i), page 400",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f122",
+   "text": "When the fund itself buys and sells at a review, the holder owes nothing. The holder is taxed on selling units.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "Schedule VII serial 20 and section 198; FinLit's reading",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f123",
+   "text": "Index funds held ₹3,47,382.28 crore on 30 November 2026, in 388 schemes and 1,60,49,863 folios.",
+   "value": 347382.28,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "index funds sub total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f124",
+   "text": "Of that, equity index funds held ₹2,66,805.28 crore in 289 schemes, debt index funds ₹80,460.30 crore in 94, and hybrid ones ₹116.69 crore in 5.",
+   "value": 266805.28,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "index funds: equity, debt and hybrid rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f125",
+   "text": "ETFs were bigger: ₹12,47,974.75 crore in 374 schemes and 4,10,65,984 folios.",
+   "value": 1247974.75,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "ETF rows, sum",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f126",
+   "text": "Index funds were 3.91% of all mutual fund money of ₹88,88,835.32 crore.",
+   "value": 3.91,
+   "unit": "%",
+   "source": "amfi",
+   "locator": "index funds sub total over grand total; derived",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f127",
+   "text": "In March 2020 there were 32 index funds with ₹8,089.01 crore. In March 2026 there were 360 with ₹3,07,315.46 crore.",
+   "value": 307315.46,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "March 2020 and March 2026 files, index funds rows",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f128",
+   "text": "Net money into index funds by financial year, in ₹ crore: 2019-20 5,016.63; 2020-21 4,578.78; 2021-22 44,770.30; 2022-23 95,670.62; 2023-24 15,689.66; 2024-25 59,305.65; 2025-26 25,932.27.",
+   "value": 95670.62,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "monthly rows April 2019 to March 2026, summed by FinLit's program",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f129",
+   "text": "From April to November 2026 the net was ₹5,510.03 crore. Three of those months were negative: June (−₹58.54 crore), September (−₹3,614.03 crore) and November (−₹1,801.11 crore).",
+   "value": 5510.03,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "monthly rows April to November 2026, summed by FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f130",
+   "text": "Almost all of November's net outflow came from debt index funds: −₹1,735.69 crore, against −₹91.85 crore for equity ones.",
+   "value": -1735.69,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "index funds rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f131",
+   "text": "Vanguard's First Index Investment Trust opened on 31 August 1976, following the S&P 500. It raised 11.3 million dollars against a target of 150 million.",
+   "value": 11.3,
+   "unit": "million dollars",
+   "source": "vg",
+   "locator": "whole release; the house on its own fund",
+   "as_of": "1976-08-31"
+  },
+  {
+   "id": "f132",
+   "text": "ESMA's guidelines ask an index-tracking fund to say in its prospectus whether it copies in full, by sample or by swap, and what tracking error to expect. The yearly report should explain any gap from that and disclose the yearly tracking difference.",
+   "value": null,
+   "unit": "",
+   "source": "esma14",
+   "locator": "paras 9 and 11, pages 5 and 6",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f138",
+   "text": "The reconstruction scheme of Yes Bank came into force on 13 March 2020 and locked in 75% of existing shares for three years, for holders of more than 100 shares.",
+   "value": 75,
+   "unit": "%",
+   "source": "dspyes",
+   "locator": "background",
+   "as_of": "2020-03-13"
+  },
+  {
+   "id": "f140",
+   "text": "DSP Nifty 50 Index Fund had 0.14% in the bank on 13 March 2020. Writing the locked 15,476 shares to zero cost 0.16% of NAV; in the equal-weight fund, which held 1.27%, it cost 1.50%.",
+   "value": 1.5,
+   "unit": "%",
+   "source": "dspyes",
+   "locator": "Annexure I, 13 and 16 March 2020",
+   "as_of": "2020-03-16"
+  },
+  {
+   "id": "f141",
+   "text": "Money from the locked shares was to go to those who were unit holders at the end of 13 March 2020, and not to later buyers. DSP prints this.",
+   "value": null,
+   "unit": "",
+   "source": "dspyes",
+   "locator": "additional disclosure",
+   "as_of": "2020-03-18"
+  },
+  {
+   "id": "f142",
+   "text": "DSP later wrote that the stock rose about 137% between its removal from the index and its removal from the funds, and that this made a large tracking difference across index funds and ETFs.",
+   "value": 137,
+   "unit": "%",
+   "source": "dsptd",
+   "locator": "page 2; the house gives 13 to 18 March 2020",
+   "as_of": "2021-09-30"
+  },
+  {
+   "id": "f143",
+   "text": "SEBI's annual report for 2019-20 says market-wide circuit filters were hit three times in India in the falls of early 2020.",
+   "value": 3,
+   "unit": "times",
+   "source": "ar20",
+   "locator": "PDF page 36",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f145",
+   "text": "UTI Nifty 50 Index Fund, regular growth NAV: 57.3614 on 20 March 2020, 49.9657 on 23 March (−12.89%), 51.23 on 24 March (+2.53%), 54.5983 on 25 March (+6.57%).",
+   "value": -12.89,
+   "unit": "%",
+   "source": "nav",
+   "locator": "code 100822, regular growth; FinLit's program",
+   "as_of": "2020-03-25"
+  },
+  {
+   "id": "f146",
+   "text": "DSP's chart of Nifty 50 index funds shows one-year tracking error peaking at 0.83% and marks the rise to the volatile market of March 2020.",
+   "value": 0.83,
+   "unit": "%",
+   "source": "dsptd",
+   "locator": "page 1, chart labels",
+   "as_of": "2021-09-30"
+  },
+  {
+   "id": "f147",
+   "text": "Taurus Nifty 50 Index Fund listed 51 stocks on 31 January 2025. One of them was ITC Hotels, at 0.14%, beside ITC itself at 3.89%.",
+   "value": 51,
+   "unit": "stocks",
+   "source": "tau25",
+   "locator": "portfolio table; stocks counted by FinLit",
+   "as_of": "2025-01-31"
+  },
+  {
+   "id": "f148",
+   "text": "On 30 November 2026 the Nifty 50 index funds of UTI, Nippon India, Tata and DSP held 50 stocks and no ITC Hotels.",
+   "value": 50,
+   "unit": "stocks",
+   "source": "calc",
+   "locator": "FinLit's program",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f149",
+   "text": "On 30 November 2026 both Smallcap 250 index funds read held HEG and HEG Advanced Materials, 251 lines in place of 250. Nippon India had 0.21% and 0.16% in them.",
+   "value": 251,
+   "unit": "lines",
+   "source": "pn",
+   "locator": "Smallcap 250 sheet; same in pd",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f087",
+   "text": "In the same count, 16 funds were ahead by half a point a year or more and 8 behind by as much. Against the middle one of 11 Nifty 50 index funds (9.62%), 19 of 28 were ahead.",
+   "value": 16,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 5 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f089",
+   "text": "In the same count, 21 funds were ahead by half a point a year or more and 5 behind by as much. Against the middle one of 11 Nifty 50 index funds (9.78%), 25 of 30 were ahead.",
+   "value": 21,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 3 years, regular plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f099",
+   "text": "In the same count, 23 funds were ahead by half a point a year or more and 3 behind by as much. Against the middle one of 11 Nifty 50 index funds (9.99%), 24 of 28 were ahead.",
+   "value": 23,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 5 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "In the same count, 25 funds were ahead by half a point a year or more and 0 behind by as much. Against the middle one of 11 Nifty 50 index funds (10.07%), 30 of 30 were ahead.",
+   "value": 25,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined; 3 years, direct plans",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f201",
+   "text": "Aditya Birla Sun Life, Nifty 50 index fund: tracking error 0.07%. Regular plan 0.50 points a year behind the index over one year and 0.94 over ten, total expense ratio 0.57%. Direct plan 0.17 and 0.65 behind, total expense ratio 0.23%.",
+   "value": 0.94,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f202",
+   "text": "Bandhan, Nifty 50 index fund: tracking error 0.03%. Regular plan 0.65 points a year behind the index over one year and 0.59 over ten, total expense ratio 0.64%. Direct plan 0.15 and 0.22 behind, total expense ratio 0.14%.",
+   "value": 0.59,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f203",
+   "text": "Franklin India, Nifty 50 index fund: tracking error 0.15%. Regular plan 0.51 points a year behind the index over one year and 1.11 over ten, total expense ratio 0.67%. Direct plan 0.15 and 0.65 behind, total expense ratio 0.31%.",
+   "value": 1.11,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f204",
+   "text": "HDFC, Nifty 50 index fund: tracking error 0.02%. Regular plan 0.44 points a year behind the index over one year and 0.56 over ten, total expense ratio 0.44%. Direct plan 0.28 and 0.36 behind, total expense ratio 0.29%.",
+   "value": 0.56,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f205",
+   "text": "ICICI Prudential, Nifty 50 index fund: tracking error 0.03%. Regular plan 0.43 points a year behind the index over one year and 0.75 over ten, total expense ratio 0.45%. Direct plan 0.22 and 0.43 behind, total expense ratio 0.24%.",
+   "value": 0.75,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f206",
+   "text": "LIC MF, Nifty 50 index fund: tracking error 0.11%. Regular plan 1.03 points a year behind the index over one year and 1.48 over ten, total expense ratio 1.06%. Direct plan 0.55 and 0.60 behind, total expense ratio 0.56%.",
+   "value": 1.48,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f207",
+   "text": "Nippon India, Nifty 50 index fund: tracking error 0.03%. Regular plan 0.45 points a year behind the index over one year and 1.07 over ten, total expense ratio 0.49%. Direct plan 0.11 and 0.36 behind, total expense ratio 0.15%.",
+   "value": 1.07,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f208",
+   "text": "SBI, Nifty 50 index fund: tracking error 0.03%. Regular plan 0.47 points a year behind the index over one year and 0.82 over ten, total expense ratio 0.43%. Direct plan 0.26 and 0.44 behind, total expense ratio 0.23%.",
+   "value": 0.82,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f209",
+   "text": "Tata, Nifty 50 index fund: tracking error 0.10%. Regular plan 0.56 points a year behind the index over one year and 0.82 over ten, total expense ratio 0.53%. Direct plan 0.25 and 0.39 behind, total expense ratio 0.26%.",
+   "value": 0.82,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f210",
+   "text": "Taurus, Nifty 50 index fund: tracking error 0.07%. Regular plan 1.17 points a year behind the index over one year and 1.12 over ten, total expense ratio 1.12%. Direct plan 0.89 and 0.65 behind, total expense ratio 0.83%.",
+   "value": 1.12,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f211",
+   "text": "UTI, Nifty 50 index fund: tracking error 0.02%. Regular plan 0.31 points a year behind the index over one year and 0.41 over ten, total expense ratio 0.31%. Direct plan 0.20 and 0.30 behind, total expense ratio 0.25%.",
+   "value": 0.41,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "tracking error of 30 November 2026, tracking difference as filed for November 2026; expense ratios from the ter table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f212",
+   "text": "Among the eleven Nifty 50 index funds with a ten-year figure, the ten-year gap ran from 0.22 points a year (Bandhan, direct) to 1.48 (LIC MF, regular).",
+   "value": 1.48,
+   "unit": "points a year",
+   "source": "trk",
+   "locator": "Nifty 50 rows with a ten-year figure",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f213",
+   "text": "Base expense ratio of the regular plans of 26 Nifty 50 index funds on 30 November 2026: lowest 0.23% (UTI), middle 0.40%, highest 0.90% (three funds).",
+   "value": 0.4,
+   "unit": "%",
+   "source": "ter",
+   "locator": "index fund headings, rows of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f214",
+   "text": "A fund on a widely tracked index may hold listed companies of its sponsor's group at index weight, up to 35% of NAV in all. Widely tracked: ₹20,000 crore or more, collectively, tracks the index or uses it as primary benchmark; AMFI publishes the list by 15 April and 15 October. For other schemes the ceiling is 25%.",
+   "value": 35,
+   "unit": "%",
+   "source": "grp24",
+   "locator": "paras 3 to 3.3, pages 1 and 2",
+   "as_of": "2024-07-08"
+  },
+  {
+   "id": "f215",
+   "text": "SEBI's letter of 3 February 2022, on the fast-track filing of domestic index funds and ETFs: addressed to AMFI; no discretion for the fund manager apart from the stated asset allocation; words such as 'as close as possible' and 'broadly' to be avoided; applied from 1 March 2022.",
+   "value": null,
+   "unit": null,
+   "source": "let",
+   "locator": "item 72, pages 70 to 75",
+   "as_of": "2022-02-03"
+  },
+  {
+   "id": "f216",
+   "text": "MF Lite covers equity passive schemes on indices with ₹5,000 crore or more tracking them or benchmarked to them, some target maturity and constant duration funds of government bonds, gold and silver ETFs, and others named in the chapter.",
+   "value": 5000,
+   "unit": "₹ crore",
+   "source": "mc26",
+   "locator": "para 20.2, pages 286 to 295",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f217",
+   "text": "A corporate bond index fund counts as replicating its index if its issuers represent at least 60% of index weight, are at least 80% of NAV and number at least 8; its duration stays within 10% of the index. Target maturity: 6 months or 10%, whichever is higher, above five years; 3 months or 10% up to five years; no bond past the target date.",
+   "value": 60,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.4.5, pages 53 to 55",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f218",
+   "text": "Hybrid passive schemes may follow an index in one of three mixes: 40% to 60% equity (balanced), 65% to 80% equity (equity oriented), 65% to 80% debt (debt oriented).",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 4.5.8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f219",
+   "text": "The base expense ratio of an open ended equity oriented scheme is at most 2.10% on the first ₹500 crore of daily net assets.",
+   "value": 2.1,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(c), page 56",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f220",
+   "text": "SEBI's caps on the weights in non-benchmark indices with derivatives were met for the Nifty Bank index in four monthly tranches up to 31 March 2026, for an orderly rebalancing of the money that tracks the index.",
+   "value": 4,
+   "unit": "steps",
+   "source": "nbi",
+   "locator": "paras 4.2.2 and 4.3.1",
+   "as_of": "2025-10-30"
+  },
+  {
+   "id": "f221",
+   "text": "Motilal Oswal S&P 500 Index Fund: lump sums stopped on 17 January 2022, new SIPs on 10 December 2024, money from existing SIPs not accepted from 5 January 2025, until further notice; redemptions not affected.",
+   "value": null,
+   "unit": null,
+   "source": "sidmo",
+   "locator": "pages 92 to 94",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "f222",
+   "text": "Overseas investment ceilings: US$1 billion for one mutual fund and US$7 billion for the industry.",
+   "value": 7,
+   "unit": "US$ billion",
+   "source": "sidmo",
+   "locator": "page 39",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "f223",
+   "text": "Of the 23 large cap funds with a ten-year record, 8 were ahead of UTI Nifty 50 Index Fund in both plans, 6 only in the direct plan and 9 in neither.",
+   "value": 6,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined, ten years to 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f224",
+   "text": "Direct minus regular over the ten years: 1.22 points a year as the middle of the 23 funds' own gaps, 0.11 for UTI Nifty 50 Index Fund.",
+   "value": 1.22,
+   "unit": "points a year",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f225",
+   "text": "₹1,00,000 on 30 November 2016 became, by 30 November 2026: ₹3,45,903 in UTI Nifty 50 Index Fund regular and ₹3,49,165 direct; ₹3,28,190 at the rate of the middle large cap fund, regular, and ₹3,58,285 direct.",
+   "value": 345903,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "UTI NAVs 52.4401 to 181.3917 (regular) and 52.7645 to 184.2353 (direct)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f226",
+   "text": "Large cap funds ahead of UTI Nifty 50 Index Fund over ten years ending on other month ends, regular: November 2023 13 of 22, November 2024 13 of 22, November 2025 4 of 22, September 2026 10 of 23. Direct: 17 of 22, 20 of 22, 15 of 22, 16 of 23.",
+   "value": 13,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f227",
+   "text": "Large cap fund and month-end pairs compared: 10 years 2,418 regular over 128 month ends and 1,043 direct over 47; 5 years 3,917 over 188 and 2,542 over 107; 3 years 4,617 over 212 and 3,242 over 131.",
+   "value": 2418,
+   "unit": "pairs",
+   "source": "calc",
+   "locator": "FinLit's program on AMFI's NAVs, month ends, older codes joined",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f228",
+   "text": "Eight large cap funds of the page on large-cap funds, five years to 30 September 2026, against UTI Nifty 50 Index Fund: 6 of 8 regular plans and 8 of 8 direct plans ahead.",
+   "value": 6,
+   "unit": "funds",
+   "source": "calc",
+   "locator": "ICICI Prudential, Kotak, JM, Franklin India, Mahindra Manulife, ITI, Canara Robeco and Tata",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f229",
+   "text": "In the scheme documents of eight houses, 4 of 8 regular plans and 7 of 8 direct plans were ahead of their total return benchmark over five years to 30 September 2026.",
+   "value": 4,
+   "unit": "funds",
+   "source": "k041",
+   "locator": "metrics section",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f230",
+   "text": "UTI Nifty 50 Index Fund, regular plan: the deepest fall of its NAV since April 2006 was 59.66%, from 8 January to 27 October 2008.",
+   "value": -59.66,
+   "unit": "%",
+   "source": "calc",
+   "locator": "daily NAVs, April 2006 to November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f231",
+   "text": "UTI Nifty 50 Index Fund, regular plan: of 236 one-year returns ending at a month end, 51 were below zero; the lowest −52.66% (November 2008), the highest +80.78% (November 2009).",
+   "value": 51,
+   "unit": "periods",
+   "source": "calc",
+   "locator": "month-end NAVs, April 2006 to November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f232",
+   "text": "Five-year returns to 30 September 2026 worked out from AMFI's NAVs agree within 0.05 points with those printed in the scheme documents of three large cap funds and six Nifty 50 index funds.",
+   "value": 0.05,
+   "unit": "points",
+   "source": "calc",
+   "locator": "Kotak, JM, Franklin India; UTI, ICICI Prudential, Nippon India, Tata, Taurus, LIC MF",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f233",
+   "text": "Of 22 scheme documents of index funds searched, none says that its share fund holds only a sample; six speak of almost all the stocks.",
+   "value": 22,
+   "unit": "documents",
+   "source": "calc",
+   "locator": "word search of the scheme documents saved for this page",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f234",
+   "text": "Assumed figures of the worked examples, chosen by FinLit: free-float values of ₹10,000, 8,000, 6,000, 4,000 and 4,800 crore; a fund of ₹10,00,000; a price rise of 10%; a share at ₹220 split into ₹150 and ₹70; an index year of 10%; expenses 0.30%, cash 0.50% earning 5.5%, dividends 1.3% waiting 15 days, trading 6% and 6% at 0.15%; ₹10,000 a month for 20 years at 10% and 9.5%; a bond index of 20 issuers with 12 held, 70% of index weight and 85% of NAV; a fund year of 9.64% against 10%.",
+   "value": null,
+   "unit": "assumption",
+   "source": "calc",
+   "locator": "round numbers, not data",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f235",
+   "text": "Shares were 100.01% of net assets in Tata Nifty 50 Index Fund, which held 50 shares.",
+   "value": 100.01,
+   "unit": "%",
+   "source": "pt",
+   "locator": "Nifty 50 Index Fund sheet, share lines added up",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f236",
+   "text": "Shares were 99.88% of net assets in DSP Nifty 50 Index Fund, which held 50 shares.",
+   "value": 99.88,
+   "unit": "%",
+   "source": "pd",
+   "locator": "Nifty 50 Index Fund sheet, share lines added up",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f237",
+   "text": "quant Nifty 50 Index Fund showed a tracking error of 1.88%, regular plan; it had no one-year tracking difference yet.",
+   "value": 1.88,
+   "unit": "%",
+   "source": "trk",
+   "locator": "tracking error table of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f238",
+   "text": "Before costs the average actively managed dollar earns what the average passive dollar earns, and after costs less; some active managers can still be ahead, the average is weighted by money, and studies without closed funds flatter the active side.",
+   "value": null,
+   "unit": null,
+   "source": "sharpe",
+   "locator": "whole paper",
+   "as_of": "1991-01-01"
+  },
+  {
+   "id": "f239",
+   "text": "One study found that active US equity funds taken together, 1984 to 2006, trailed common benchmarks by 0.81% to 1.00% a year after costs, with a gap close to zero before expense ratios; index funds were left out.",
+   "value": -0.81,
+   "unit": "% a year",
+   "source": "ff10",
+   "locator": "pages 1915 to 1921",
+   "as_of": "2010-10-01"
+  },
+  {
+   "id": "f240",
+   "text": "Baroda BNP Paribas Large Cap Fund: NAVs under AMFI codes 113544 (regular, from 22 October 2010) and 119893 (direct) to 13 March 2022, and under 150185 and 150187 from 14 March 2022, with the same ISINs INF251K01894 and INF251K01HN7. Regular 132.3994 then 134.1814, direct 146.7578 then 148.7377.",
+   "value": null,
+   "unit": null,
+   "source": "nav",
+   "locator": "NAV history report by fund house; NAV history of each scheme",
+   "as_of": "2022-03-14"
+  },
+  {
+   "id": "f241",
+   "text": "Kotak Large Cap Fund, regular: AMFI code 101734 (Kotak 50, no ISIN printed) ends with 109.705 on 4 January and 108.827 on 5 January 2011; code 114458 has 109.857 on 3 January and 108.324 on 6 January 2011 and nothing between. Without the join the rolling shares for regular plans are 58.0% over ten years, 55.8% over five and 57.6% over three.",
+   "value": null,
+   "unit": null,
+   "source": "nav",
+   "locator": "NAV history of both codes",
+   "as_of": "2011-01-06"
+  },
+  {
+   "id": "f242",
+   "text": "AMFI's list of 24 December 2026 has 35 large cap funds; twelve have less than ten years of NAVs. By ISIN, over 25 days of AMFI's NAV files from April 2006 to November 2026, only Baroda BNP Paribas Large Cap Fund had an older code, and none of the eleven Nifty 50 index funds had one.",
+   "value": 35,
+   "unit": "funds",
+   "source": "nav",
+   "locator": "NAV files of 25 days, all schemes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f243",
+   "text": "Four large cap schemes in AMFI's NAV file of 30 November 2016 are not in its file of 30 November 2026: Baroda Large Cap, IDBI India Top 100 Equity, L&T India Large Cap and Navi Large Cap Equity.",
+   "value": 4,
+   "unit": "schemes",
+   "source": "nav",
+   "locator": "NAV files of the two days",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "total",
+   "args": {
+    "values": [
+     10000,
+     8000,
+     6000,
+     4000
+    ]
+   },
+   "result": 28000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹28,000"
+  },
+  {
+   "id": "c02",
+   "fn": "ratio",
+   "args": {
+    "part": 10000,
+    "whole": 28000
+   },
+   "result": 0.35714285714285715,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "35.71"
+  },
+  {
+   "id": "c03",
+   "fn": "ratio",
+   "args": {
+    "part": 8000,
+    "whole": 28000
+   },
+   "result": 0.2857142857142857,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "28.57"
+  },
+  {
+   "id": "c04",
+   "fn": "ratio",
+   "args": {
+    "part": 6000,
+    "whole": 28000
+   },
+   "result": 0.21428571428571427,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "21.43"
+  },
+  {
+   "id": "c05",
+   "fn": "ratio",
+   "args": {
+    "part": 4000,
+    "whole": 28000
+   },
+   "result": 0.14285714285714285,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "14.29"
+  },
+  {
+   "id": "c06",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.35714285714285715
+   },
+   "result": 357142.85714285716,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,57,143"
+  },
+  {
+   "id": "c07",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.14285714285714285
+   },
+   "result": 142857.14285714284,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,42,857"
+  },
+  {
+   "id": "c08",
+   "fn": "total",
+   "args": {
+    "values": [
+     11000,
+     8000,
+     6000,
+     4000
+    ]
+   },
+   "result": 29000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹29,000"
+  },
+  {
+   "id": "c09",
+   "fn": "ratio",
+   "args": {
+    "part": 11000,
+    "whole": 29000
+   },
+   "result": 0.3793103448275862,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "37.93"
+  },
+  {
+   "id": "c10",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 1.0357142857142858
+   },
+   "result": 1035714.2857142858,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,35,714"
+  },
+  {
+   "id": "c11",
+   "fn": "total",
+   "args": {
+    "values": [
+     11000,
+     8000,
+     6000,
+     4800
+    ]
+   },
+   "result": 29800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹29,800"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 4800,
+    "whole": 29800
+   },
+   "result": 0.1610738255033557,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.11"
+  },
+  {
+   "id": "c13",
+   "fn": "share_of",
+   "args": {
+    "amount": 1035714.2857142858,
+    "share": 0.1610738255033557
+   },
+   "result": 166826.46212847554,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,66,826"
+  },
+  {
+   "id": "c14",
+   "fn": "share_of",
+   "args": {
+    "amount": 1035714.2857142858,
+    "share": 0.13793103448275862
+   },
+   "result": 142857.14285714287,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,42,857"
+  },
+  {
+   "id": "c15",
+   "fn": "ratio",
+   "args": {
+    "part": 7500,
+    "whole": 29000
+   },
+   "result": 0.25862068965517243,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "25.86"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 3500,
+    "whole": 29000
+   },
+   "result": 0.1206896551724138,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "12.07"
+  },
+  {
+   "id": "c17",
+   "fn": "share_of",
+   "args": {
+    "amount": 1035714.2857142858,
+    "share": 0.1206896551724138
+   },
+   "result": 125000.00000000001,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,25,000"
+  },
+  {
+   "id": "c18",
+   "fn": "mean",
+   "args": {
+    "values": [
+     100000,
+     110000
+    ]
+   },
+   "result": 105000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,05,000"
+  },
+  {
+   "id": "c19",
+   "fn": "charge_at",
+   "args": {
+    "amount": 105000,
+    "rate": 0.003
+   },
+   "result": 315.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹315.00"
+  },
+  {
+   "id": "c20",
+   "fn": "share_of",
+   "args": {
+    "amount": 500,
+    "share": 0.045000000000000005
+   },
+   "result": 22.500000000000004,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹22.50"
+  },
+  {
+   "id": "c21",
+   "fn": "share_of",
+   "args": {
+    "amount": 1300,
+    "share": 0.00410958904109589
+   },
+   "result": 5.342465753424657,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹5.34"
+  },
+  {
+   "id": "c22",
+   "fn": "share_of",
+   "args": {
+    "amount": 12000,
+    "share": 0.0015
+   },
+   "result": 18.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹18.00"
+  },
+  {
+   "id": "c23",
+   "fn": "total",
+   "args": {
+    "values": [
+     315.0,
+     22.500000000000004,
+     5.342465753424657,
+     18.0
+    ]
+   },
+   "result": 360.8424657534247,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹360.84"
+  },
+  {
+   "id": "c24",
+   "fn": "less",
+   "args": {
+    "amount": 110000,
+    "minus": 360.8424657534247
+   },
+   "result": 109639.15753424658,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,09,639.16"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 315.0,
+    "whole": 360.8424657534247
+   },
+   "result": 0.8729571208928876,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "87.3"
+  },
+  {
+   "id": "c26",
+   "fn": "invested",
+   "args": {
+    "monthly": 10000,
+    "years": 20
+   },
+   "result": 2400000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹24,00,000"
+  },
+  {
+   "id": "c27",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.1,
+    "months": 240,
+    "at_start": true,
+    "compounding": "effective"
+   },
+   "result": 7239867.280618933,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹72,39,867"
+  },
+  {
+   "id": "c28",
+   "fn": "sip_fv",
+   "args": {
+    "monthly": 10000,
+    "annual_rate": 0.095,
+    "months": 240,
+    "at_start": true,
+    "compounding": "effective"
+   },
+   "result": 6824239.515235705,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹68,24,240"
+  },
+  {
+   "id": "c29",
+   "fn": "less",
+   "args": {
+    "amount": 7239867.280618933,
+    "minus": 6824239.515235705
+   },
+   "result": 415627.7653832277,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,15,628"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 415627.7653832277,
+    "whole": 7239867.280618933
+   },
+   "result": 0.057408202287887226,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.74"
+  },
+  {
+   "id": "c31",
+   "fn": "ratio",
+   "args": {
+    "part": 347382.28,
+    "whole": 8888835.32
+   },
+   "result": 0.039080742020091784,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.91"
+  },
+  {
+   "id": "c32",
+   "fn": "total",
+   "args": {
+    "values": [
+     11.09,
+     10.0,
+     7.66
+    ]
+   },
+   "result": 28.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "28.75"
+  },
+  {
+   "id": "c33",
+   "fn": "cagr",
+   "args": {
+    "start": 52.4401,
+    "end": 181.3917,
+    "years": 10
+   },
+   "result": 0.13212763088409463,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.21"
+  },
+  {
+   "id": "c34",
+   "fn": "cagr",
+   "args": {
+    "start": 52.7645,
+    "end": 184.2353,
+    "years": 10
+   },
+   "result": 0.13319096153549848,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.32"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "An index fund or ETF keeps at least 95% of total assets in securities of the index it replicates or tracks.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.5",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended index funds and ETFs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "Only one scheme per category is permitted, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.10.1",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes; Life Cycle Funds, a category added in 2026, have their own limit of six open for subscription at a time",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "The index of an equity index fund or ETF has at least 10 stocks; no stock weighs over 25% (35% in a sectoral or thematic index) and the top three together not over 65%; its stocks traded on at least 80% of days with an average impact cost of 1% or less over six months. Checked at the end of every calendar quarter.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2019/011; now Master Circular of 20 March 2026, para 4.3 (footnote 72)",
+   "effective": "2019-01-10",
+   "source": "conc19",
+   "applies_to": "equity index funds and equity ETFs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r04",
+   "rule": "The yearly tracking error of an equity index fund or ETF, on daily data of one rolling year, does not exceed 2%, and is disclosed daily; a breach for causes beyond the house goes to the trustees.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part V(A); now Master Circular of 20 March 2026, para 4.5.4",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "index funds and ETFs other than debt index funds and debt ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r05",
+   "rule": "For debt index funds and ETFs the yearly gap to the index (tracking difference), averaged over one year, may be at most 1.25%. Funds publish it every month.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part V(B); now Master Circular of 20 March 2026, para 4.5.4 (page 60)",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "debt ETFs and index funds",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r06",
+   "rule": "After a periodic review of its index, an equity index fund or ETF brings its portfolio in line within 7 calendar days; after money comes in or goes out the portfolio still replicates the index.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part IX; now Master Circular of 20 March 2026, para 4.5.5",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "equity index funds and equity ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r07",
+   "rule": "The name of an index fund or ETF includes the name of its index.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part XI; now Master Circular of 20 March 2026, para 4.5.7",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "index funds and ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r08",
+   "rule": "Debt index funds and ETFs track an index in which one issuer is at most 15% if AAA, 12.5% if AA and 10% if A or below, where at least 80% is corporate debt; in a mixed index 10%, 8% and 6%, or 15% for AAA securities of public sector undertakings and public financial institutions; no issuer limit in a government securities index. One group is at most 25%, public sector undertakings, public financial institutions and public sector banks apart. The fund itself holds at least eight issuers from a corporate bond index, and its duration stays within 10% of the index.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part I; now Master Circular of 20 March 2026, para 4.4 (pages 50 to 57)",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "debt ETFs and index funds, existing ones included",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r09",
+   "rule": "A target maturity index fund or ETF holds no bond that matures after the index's end date. Its duration may differ from the index by 6 months or 10%, whichever is higher, while more than five years are left, and by 3 months or 10% after that.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part I; now Master Circular of 20 March 2026, para 4.4",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "target maturity debt ETFs and index funds, existing ones included",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r10",
+   "rule": "Index funds and ETFs set aside 0.01% of daily net assets a year for investor education and awareness; other schemes 0.02%.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part III(A); now Master Circular of 20 March 2026, para 11.9.1",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "index funds and ETFs, beside the general duty of mutual fund schemes",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r11",
+   "rule": "A fund house can have either an active ELSS or a passive ELSS (an index fund), not both open for new money. The passive one must follow an index of equity shares from the top 250 companies by market capitalisation.",
+   "instrument": "SEBI circular of 23 May 2022, part XI(B); in force now as Master Circular of 20 March 2026, para 3.10.2",
+   "effective": "2022-07-01",
+   "effective_basis": "start",
+   "source": "pas22",
+   "applies_to": "mutual funds launching an open-ended Equity Linked Saving Scheme (ELSS)",
+   "start_read": "circular of 23 May 2022, para 3: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r12",
+   "rule": "Domestic index funds and ETFs may use derivatives of index constituents up to 20% of assets for a short time, with rebalancing within 7 days, and the manager has no discretion apart from the stated asset allocation.",
+   "instrument": "SEBI letter SEBI/HO/OW/IMD-II/DOF3/P/2022/4580/1 of 3 February 2022 (policy letters as on 20 March 2026, item 72)",
+   "effective": "2022-03-01",
+   "source": "let",
+   "applies_to": "scheme documents of domestic index funds and ETFs filed on the fast track",
+   "effective_basis": "start",
+   "start_read": "item 72: \"w.e.f March 01, 2022\"",
+   "other_dates": "3 February 2022 is the date of the letter; 20 March 2026 that of the collection"
+  },
+  {
+   "id": "r13",
+   "rule": "The base expense ratio of an index fund or ETF is at most 0.90% a year; levies and trading costs come on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7)(b)(i)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "index fund schemes and exchange traded funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r14",
+   "rule": "A scheme may not hold more than 10% of its NAV in the equity shares and equity related instruments of one company; index funds and sector or industry specific (now sector or thematic) schemes are exempt.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 10; now SEBI (Mutual Funds) Regulations, 2026, regulation 41 and Sixth Schedule clause 9, with Master Circular of 20 March 2026, para 13.1, item 1",
+   "effective": "1999-12-08",
+   "effective_basis": "start",
+   "source": "regs96",
+   "applies_to": "mutual fund schemes other than index funds, exchange traded funds and sector or industry specific schemes",
+   "start_read": "footnote to the Seventh Schedule: \"w.e.f. 8-12-1999\""
+  },
+  {
+   "id": "r15",
+   "rule": "Equity index funds and ETFs on widely tracked indices may invest in listed group companies of the sponsor at index weight, up to 35% of NAV in all.",
+   "instrument": "circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/098; now Master Circular of 20 March 2026, para 13.1, item 6(d)",
+   "effective": "2024-07-08",
+   "source": "grp24",
+   "applies_to": "equity oriented index funds and ETFs on indices that ₹20,000 crore or more tracks or uses as primary benchmark",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r16",
+   "rule": "Borrowing by equity oriented index funds and ETFs for under-executed sell trades is permitted only for taking part in the exchanges' closing auction session.",
+   "instrument": "Master Circular of 20 March 2026, para 5.9.2(b), from the date the closing auction session circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 of 16 January 2026 applies (para 6.1)",
+   "effective": "2026-08-03",
+   "effective_basis": "start",
+   "source": "mc26",
+   "applies_to": "equity-oriented index funds and equity-oriented ETFs borrowing for under-executed sell trades",
+   "start_read": "Master Circular, para 5.9.2(b), with the circular of 16 January 2026, para 6.1: from 3 August 2026"
+  },
+  {
+   "id": "r17",
+   "rule": "MF Lite registration covers passive schemes only: in phase 1, equity and debt schemes on eligible indices, gold and silver ETFs, and funds of funds on a single index.",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2024/183, para 9; now Master Circular of 20 March 2026, para 20.2 and regulations 56 to 58 of the 2026 Regulations",
+   "effective": "2025-03-16",
+   "source": "lite24",
+   "applies_to": "passive mutual fund schemes on eligible indices or gold and silver ETFs; funds of funds on more than one index are left out in phase 1",
+   "effective_basis": "start",
+   "start_read": "para 9: \"shall come into effect from March 16, 2025\""
+  },
+  {
+   "id": "r18",
+   "rule": "An equity oriented passive scheme under MF Lite aims at a tracking difference of 50 basis points over its actual expense ratio; if it is not kept, the trustees are told with the steps taken.",
+   "instrument": "circular SEBI/HO/IMD/PoD2/P/CIR/2024/183, section 2, part F; now Master Circular of 20 March 2026, para 20.5.6",
+   "effective": "2025-03-16",
+   "source": "lite24",
+   "applies_to": "equity oriented passive schemes under the MF Lite framework",
+   "effective_basis": "start",
+   "start_read": "para 9: \"shall come into effect from March 16, 2025\""
+  },
+  {
+   "id": "r19",
+   "rule": "Hybrid passive schemes follow an index of equity and debt in one of three mixes: 40% to 60% equity, 65% to 80% equity, or 65% to 80% debt.",
+   "instrument": "circular SEBI/HO/IMD/PoD2/P/CIR/2024/183, section 3; now Master Circular of 20 March 2026, para 4.5.8",
+   "effective": "2025-03-16",
+   "source": "lite24",
+   "applies_to": "hybrid ETFs and hybrid index funds",
+   "effective_basis": "start",
+   "start_read": "para 9: \"shall come into effect from March 16, 2025\""
+  },
+  {
+   "id": "r20",
+   "rule": "The closing price of shares with derivatives is set in a closing auction session.",
+   "instrument": "circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026, changed by circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, whose new hours run from 7 December 2026 and whose para 4.8 from 8 February 2027",
+   "effective": "2026-08-03",
+   "source": "cas1",
+   "applies_to": "equity cash segment, securities on which derivatives are available",
+   "effective_basis": "start",
+   "start_read": "circular of 16 January 2026, para 6.1: from August 03, 2026",
+   "other_dates": "session times and expiry settlement changed from 7 December 2026 (r23); para 4.8 from 8 February 2027 (a1)"
+  },
+  {
+   "id": "t1",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t3",
+   "rule": "An equity oriented fund has at least 65% of its proceeds in listed shares of domestic companies, on the annual average of monthly averages.",
+   "instrument": "Income-tax Act, 2025, section 198(8) (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "a fund set up under a scheme of a mutual fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t4",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "t5",
+   "rule": "Units of a fund that is neither equity oriented nor a specified mutual fund are long-term after 24 months, or after 12 months if listed on an exchange, and then taxed at 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t6",
+   "rule": "Tax is deducted at 10% on income paid out by a mutual fund above ₹10,000 a year. No tax is deducted on a resident's capital gain from fund units.",
+   "instrument": "Income-tax Act, 2025, section 393(1) table and 393(4) (pages 400 and 411; earlier section 194K)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "payments to residents",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Iceberg orders, which show only part of their size, will move from normal trading into the closing auction when they are unfilled and priced inside its limits, unless the trader opts out (para 4.8 of the October 2026 circular). Ordinary unfilled limit orders have moved over since 3 August 2026. Index funds deal in that auction.",
+   "stage": "notified, effective later",
+   "announced": "2026-10-15",
+   "expected": "2027-02-08",
+   "source": "cas2"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is an index fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Did an index fund return more than active large cap funds over 10 years?",
+   "bank_ids": [
+    "MFD-09"
+   ]
+  },
+  {
+   "q": "Can an index fund lose money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does an index fund return less than its index?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a demat account needed for an index fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a monthly SIP be run in an index fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do two Nifty 50 index funds hold different shares?",
+   "bank_ids": []
+  },
+  {
+   "q": "What happens when a company leaves the index?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are index funds taxed in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does an index fund always hold every share of the index?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/smart-beta-factor-etfs",
+   "/learn/sectors/financial-services/capital-markets/asset-management-company",
+   "/learn/indices/nifty-50",
+   "/learn/indices/nifty-500",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/etf-portfolio",
+   "/learn/economy/magnificent-seven-index-concentration"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "An index fund is the scheme that turns the list into a real portfolio."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The fund already owns the right number of shares, so its holding has grown in step."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "In India it is written into the rules for debt index funds."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "the fund's yearly return − the index's yearly return, over the same period."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "At least 95% of total assets go into securities of the index followed."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 8 February 2027 the closing auction will also take in unfilled iceberg orders"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "It looks at what the fund owns, not at the word \"index\"."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Guidelines of the European securities authority, ESMA, from 2014 ask an index-tracking fund to state in its prospectus how it copies"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The index could drop it at once; the funds could not sell."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "When many funds follow one list, a change of the list becomes a wave of orders."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "An index fund cannot move to cash because times look bad."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Its place is beside the total expense ratio: a gap much wider than the cost asks for a reason."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "valuation, sectors and returns of the wide index."
+  }
+ },
+ "refresh": {
+  "rule": "Redo the counts against large cap funds, the expense and tracking tables, the four portfolios and AMFI's totals each quarter; re-read the scheme documents and tax notes once a year and on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any change to paras 3.8.5, 4.3, 4.4 or 4.5 of the Master Circular",
+   "Any change to regulation 66(7) of the 2026 Regulations",
+   "The closing auction from 8 February 2027",
+   "A merger or closure among large cap funds, or a new Nifty 50 index fund with ten years",
+   "Whether the S&P 500 fund of Motilal Oswal takes money again"
+  ]
+ },
+ "glossary": {
+  "Index": "A published list of securities with a weight for each, kept under written rules.",
+  "Index fund": "A mutual fund scheme that holds the securities of an index in the same proportion.",
+  "Passive fund": "A fund that copies an index and leaves no choice to a manager.",
+  "Active fund": "A fund whose manager chooses the holdings.",
+  "Free float": "Shares of a company open to trading by the public, without promoters' and other locked holdings.",
+  "Total return index": "An index that counts dividends as put back on the day they fall due.",
+  "Full replication": "Holding every security of the index at its weight.",
+  "Sampling": "Holding a part of the index that is meant to behave like the whole.",
+  "Rebalancing": "Trading to bring a portfolio back in line with the index.",
+  "Cash drag": "Return lost because some of the fund sits in cash while the index is fully invested.",
+  "Tracking difference": "The fund's yearly return less the index's yearly return.",
+  "Tracking error": "The yearly standard deviation of the daily gaps between fund and index.",
+  "Base expense ratio": "What the house may take for running the scheme, before levies and trading costs.",
+  "Direct plan": "The plan without a distributor's commission; the regular plan includes it.",
+  "Target maturity fund": "A debt index fund that ends on a fixed date, when its bonds fall due."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 39,
+  "calcs_recomputed": 34,
+  "findings": 24,
+  "fixed": 24,
+  "notes": 11,
+  "notes_open": []
+ }
+}
