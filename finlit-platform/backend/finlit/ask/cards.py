@@ -185,6 +185,9 @@ EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Se
             # "profit" and "investing" left the list when each got its own Glossary entry (AI-CONTENT and the coordinator, 26 Dec 2026): the
             # entry under the word's own name is the answer, so no neighbouring entry needs keeping out
             "turnover": "Revenue (sales)", "call": "Option (call and put)", "put": "Option (call and put)",
+            # a fund's turnover is its portfolio turnover, not a share's traded value (OWN-AI and the coordinator, 27 Dec 2026)
+            **{w: "Portfolio turnover ratio" for w in ("turnover in a mutual fund", "turnover of a mutual fund", "turnover in a fund",
+                                                       "turnover of a fund", "turnover ratio of a mutual fund", "turnover ratio of a fund")},
             **{w: None for w in ("financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
                                  "terms", "pipeline", "sovereign", "investments", "reserves", "acquirer", "issuer", "mom", "employees", "seasonal",
                                  "queries", "ranked", "confirmed", "fading", "gaining", "weakening", "washout", "thrust", "stretched", "delisting",

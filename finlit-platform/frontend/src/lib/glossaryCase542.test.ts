@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import data from "../content/glossary.json";
 
 /** Names that keep their capitals wherever they appear in a term. */
-const PROPER = new Set(["Nifty", "Sensex", "Midcap", "Smallcap", "Prism", "Pearson", "Spearman", "Theil", "Sen", "Graham", "Gordon", "Basel", "American", "European", "DuPont"]);
+const PROPER = new Set(["Nifty", "Sensex", "Midcap", "Smallcap", "Prism", "Pearson", "Spearman", "Theil", "Sen", "Graham", "Gordon", "Basel", "American", "European", "DuPont", "Jensen's"]);
 /** Whole terms that are names: two FinLit products, an exchange, a protocol and the RBI committee. */
 const NAMED_TERMS = new Set(["FinLit Prism", "Mutual Fund Score", "MCX (Multi Commodity Exchange)", "MCP (Model Context Protocol)", "Monetary Policy Committee (MPC)"]);
 /** Terms that list the site's own labels in brackets; each label keeps its capital ("Company size (Large, Mid, Small, Micro)"). */
