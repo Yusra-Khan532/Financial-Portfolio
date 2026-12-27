@@ -57,6 +57,22 @@ vision""".split())
 # The words of finance itself (option Greeks, a fund's alpha and beta) are written with capitals in a question ("Delta, Gamma, Theta"), so as a
 # company's one-word name they count only with the company's ending beside them ("Delta Corp") or as the NSE symbol in capitals (DELTACORP).
 CONCEPT_WORDS = set("delta gamma theta vega rho alpha beta sigma omega kappa lambda".split())
+# 27 Dec 2026: "all-time high" read All Time Plastics, "Samsung Electronics" Electronics Mart, "JP Morgan" Morgan Ventures and "under pressure" Pressure
+# Sensitive Systems. These are the short names (a company's first word or two, as index_from makes them) that are an everyday phrase, a place or
+# another company's name, so nobody means the company by them, capitals or not. The company is read when its full name or its symbol is written.
+# Listed from the live company list (5,745 names) against the words FinLit's own pages use in lower case.
+PHRASES = frozenset(p.strip() for p in """electronics, pressure, morgan, amalgamated, shoppers, amines, caprolactam, all time, one point, one global, five star, high energy,
+new markets, new light, state trading, steel exchange, national standard, national securities, standard capital, standard engineering, premium capital, capital small,
+capital trade, integrated capital, prime capital, premier capital, worth investment, investment trust, lead financial, hybrid financial, asset reconstruction,
+housing development, tourism finance, corporate merchant, money masters, wealth first, share india, team india, india green, india lease, india motor, india tourism,
+indian card, indian link, indian renewable, ind renewable, ind bank, south india, south indian, western india, western overseas, north eastern, mid india, mid east, east west,
+east coast, west coast, euro india, silicon valley, global defence, global pet, global ocean, international travel, international data, international combustion,
+storage technologies, future supply, future market, future lifestyle, travel food, total transport, transport of, container of, dredging of, automobile of,
+automobile products, popular vehicles, transformers &, fertilizers &, travels &, interiors &, amines &, ultramarine &, source industries, source natural, link pharma,
+union quality, quality power, true green, times green, real eco, eco friendly, organic recycling, agri tech, crop life, city crops, oil country, deep health, looks health,
+healthy life, family care, kids medical, safety controls, horizon industrial, generic engineering, fourth generation, universal office, unified data, network people,
+moving media, media matrix, focus business, city online, channel nine, cell point, career point, inter state, prime property, modern shares, blue water, blue cloud,
+energy mission, premier energy, silver touch, real touch, raw edge, square four, gold rock""".split(","))
 _ENDING = r"\s+(?:corp|corporation|ltd|limited|inc)\b\.?"
 
 
@@ -89,7 +105,7 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            "sun pharma": "SUNPHARMA", "dr reddy": "DRREDDY", "dr reddys": "DRREDDY", "adani ports": "ADANIPORTS", "adani green": "ADANIGREEN",
            # task #279 (20 Nov 2026, "why is icici low on last quarter" asked on HCLTECH's page): the one word the market uses for the bank of a
            # group of listed companies; a longer name in the question ("icici prudential", "hdfc life") still wins
-           "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "idfc first": "IDFCFIRSTB",
+           "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "dixon": "DIXON", "idfc first": "IDFCFIRSTB",
            # B8 (task #799, the Iris head-to-head Q7 "Compare Jaguar Land Rover's guidance with its actual results ..." was answered with no
            # company read): Jaguar Land Rover is not listed itself; since the Tata Motors demerger it is a subsidiary of Tata Motors Passenger
            # Vehicles (NSE: TMPV), whose results and calls report it
@@ -156,6 +172,10 @@ def index_from(rows: List[list]) -> Tuple[List[Tuple[str, str, bool]], set]:
             first.setdefault(w[0], set()).add(sym)
     taken_keys = {k for k, _, _ in names}
     names += [(w, next(iter(v)), True) for w, v in first.items() if len(v) == 1 and len(w) >= 6 and w not in COMMON and w not in taken_keys]
+    # a company whose short name is a phrase is also read by its whole name without "india" at the end ("transformers and rectifiers")
+    whole = {k for k, _, loose in names if not loose}
+    names += [(k, sym, False) for key, sym, loose in list(names) if not loose and key.endswith(" india") and any(key.startswith(p + " ") for p in PHRASES)
+              and len((k := re.sub(r"(?: of)? india$", "", key)).split()) > 2 and k not in whole]
     names.sort(key=lambda x: -len(x[0]))              # longest first, so "tata motors" is tried before "tata"
     return names, {str(r[0]).upper() for r in rows}
 
@@ -253,6 +273,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
         needle = f" {key} "
         hit = (needle in exact and not loose) or ((needle in plural or needle in exact) and distinctive(key))
         one = " " not in key
+        if loose and key in PHRASES:
+            hit = False                                  # "all-time high", "Samsung Electronics", "South India": the phrase, not the company
         if hit and one and key in CONCEPT_WORDS and not written_with_ending(question, key):    # task #628: option Greeks are not Delta Corp
             hit = False
         elif hit and (loose or one) and key in ORDINARY and not written_as_name(question, key) and not written_with_ending(question, key):
