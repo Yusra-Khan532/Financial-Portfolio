@@ -16,7 +16,8 @@ import { AuthProvider } from "./lib/auth";
 import { StateSync } from "./lib/sync";
 import { VisitCounter } from "./lib/visits";
 import { startVitals } from "./lib/vitals";
-import { SplashDone } from "./lib/splash";
+import { handOverSplash, SplashDone } from "./lib/splash";
+import { textFirst } from "./lib/textFirst";
 import "@fontsource-variable/inter/wght.css";
 import "./styles/rupee.css";   // S6 (task #666): the rupee sign from its own small file (after the font's sheet, so it wins)
 import { aliasInter } from "./lib/interAlias";
@@ -103,6 +104,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
+if (textFirst(window.location.pathname)) handOverSplash();   // task #666: this page's text is on screen already, so the logo never comes over it
 startVitals();  // task #672: real-visitor page speed, one page load in five, first-party only (lib/vitals.ts)
 const draw = () => createRoot(document.getElementById("root")!).render(
   <StrictMode>

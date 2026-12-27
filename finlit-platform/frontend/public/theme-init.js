@@ -12,6 +12,26 @@
   if (d === "compact") root.setAttribute("data-density", d);
   // The opening logo animation plays once per browser session: a visitor who has already seen it this session goes straight in.
   try { if (sessionStorage.getItem("finlit-splash") === "1") root.setAttribute("data-splash", "seen"); } catch (e) {}
+  // Task #666 (the owner, 27 Dec 2026): a page the server sent with its text shows that text at once, not the opening logo. TEXT_FIRST is the one switch:
+  // null brings the logo screen and its minimum time back everywhere (lib/textFirst.ts reads only what is set here). The kinds of page join one by one.
+  // The text must be this address's own, which the canonical link the server sent with it says: offline, the last good page answers any address (sw.js).
+  // That link stands below this script, so it is read as it arrives, before anything is painted.
+  var TEXT_FIRST = /^\/(stocks\/[^/]+|funds\/\d+)\/?$/;
+  if (TEXT_FIRST) {
+    root.setAttribute("data-text-first", "on");
+    try {
+      if (TEXT_FIRST.test(location.pathname)) {
+        var plain = function (s) { try { s = decodeURIComponent(s); } catch (e) {} return s.replace(/\/+$/, "").toLowerCase(); };
+        var seen = new MutationObserver(function () {
+          var c = document.readyState === "loading" && document.querySelector('link[rel="canonical"]');
+          if (!c && document.readyState === "loading") return;
+          seen.disconnect();
+          if (c && plain(new URL(c.href, location.href).pathname) === plain(location.pathname)) root.setAttribute("data-text-first", "page");
+        });
+        seen.observe(document.head, { childList: true });
+      }
+    } catch (e) {}
+  }
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
   // The landing page's main picture is the product tour's poster (the dark recording's on the light page, the light one's on the dark: pages/Home.tsx

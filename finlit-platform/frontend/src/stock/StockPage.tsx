@@ -49,9 +49,10 @@ import { SectionsMenu } from "./SectionsMenu";
 import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
-import { PreparingReport, type PreparingMode } from "./PreparingReport";
-import { ServerCopy, WaitingWithText } from "./ServerCopy";
+import { PreparingReport, waitingLine, type PreparingMode } from "./PreparingReport";
+import { ServerCopy, TextWhileLoading, WaitingWithText } from "./ServerCopy";
 import { serverPage } from "../lib/serverPage";
+import { textFirst } from "../lib/textFirst";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
@@ -217,6 +218,9 @@ export function StockPage() {
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
     const prep = (textBelow: boolean) => <PreparingReport textBelow={textBelow} symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    // task #666: the page opened with that text, so it stays in its place while the report is on its way
+    if (kept && textFirst(kept.path) && (mode === "loading" || mode === "building" || mode === "busy"))
+      return <TextWhileLoading page={kept} after={mode === "loading" ? 4000 : 0} note={waitingLine(mode, err?.body.done, err?.body.total)} />;
     // task #758: the server's text for this company right under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
     return kept ? <WaitingWithText page={kept} after={mode === "loading" ? 4000 : 0} card={prep} /> : prep(false);
   }

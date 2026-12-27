@@ -14,6 +14,11 @@ export function progressText(done?: number, total?: number): string {
 
 export type PreparingMode = "loading" | "building" | "busy" | "gaveUp" | "failed" | "rejected";
 
+const titleOf = (mode: PreparingMode) => mode === "rejected" ? "We are not showing this report yet" : mode === "failed" ? "We could not build this report right now" : mode === "gaveUp" ? "This is taking longer than usual" : mode === "busy" ? "Many reports are being prepared right now" : mode === "loading" ? "Opening the report" : "Preparing this report";
+
+/** Task #666: the card's words in one line, for a page that already shows the server's text. */
+export const waitingLine = (mode: PreparingMode, done?: number, total?: number) => `${titleOf(mode)}. ${mode === "building" ? progressText(done, total) : mode === "busy" ? "This page asks again by itself, so you can keep it open." : "One moment."}`;
+
 /** The page of a company whose report is not stored yet: its name, the shape of the report as placeholders (so nothing jumps when the real page
  *  arrives), a truthful progress line, and a hard end (failed / gave up) with "Try again" instead of waiting for ever.
  *  `textBelow` (task #758): the server's own text about the company follows, so the empty placeholders are left out and the card is only as tall as its words. */
@@ -22,7 +27,7 @@ export function PreparingReport({ symbol, name, sector, mode, done, total, onRet
   const industry = useClassification(symbol).data?.industry ?? null;
   void sector;
   const secs = useElapsed(mode === "building" || mode === "loading", elapsed);
-  const title = mode === "rejected" ? "We are not showing this report yet" : mode === "failed" ? "We could not build this report right now" : mode === "gaveUp" ? "This is taking longer than usual" : mode === "busy" ? "Many reports are being prepared right now" : mode === "loading" ? "Opening the report" : "Preparing this report";
+  const title = titleOf(mode);
   const pct = total ? Math.min(100, Math.round(((done ?? 0) / total) * 100)) : 0;
   return (
     <div className="wrap prep" role="status" aria-live="polite" aria-busy={mode === "building" || mode === "loading"} data-mode={mode} data-text-below={textBelow ? "" : undefined}>
