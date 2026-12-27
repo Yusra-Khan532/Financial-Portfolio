@@ -22,7 +22,36 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 04:45 UTC (10:15 IST): 39 wrong figures hidden live, 36B rebuilt and final, answers at 29 of 35 (read first)
+## 27 Dec 2026, 05:25 UTC (10:55 IST): 36B is fully green, the general questions are the next big gap, ROCE stays the provider's (read first)
+
+Newer than the sections below where they differ.
+- **36B (0c770ba4) is ALL GREEN** (four backend shards, code scan 0, build, deploy, security); its 37 heads are unchanged and main is still 90cbc9d1.
+  The landing was rehearsed: main + #2598 + #2706 + #2775 + #2729 + 36B's other 35 is clean and differs from the tested tree only in the files of
+  #2775 and #2729. Tonight's order is as below (the last two, #2693 and #2702, are inside 36B).
+- **Train 39** is rebuilt by TRAIN3 with #2753 a0dd5cb6, #2769 8d66d6b8 and #2779 ab3fc5e7 (its first build had two code-scan alerts, both cured).
+  TRAIN3 now runs the code scan on its own machine before each head is pushed.
+- **Train 40, approved since:** #2797 219ac8e3, #2800 3b30b28c, #2806 f828c120, #2807 after its 2027 list, #2809 50f44a7c, #2812 9c5b57be,
+  #2813 9efb573b (after #2741, which then lands as a merge commit), #2814 9d5d0b2d (after #2784, merge commit), #2792 1af87b71.
+  The Learn pack goes in one line: #2805 → #2810 → AI-CONTENT's B41, all merge commits. Sent back: #2795 (by-weight rule), #2811, #2810, #2740.
+- **Answers: only 120 of the bank's 596 questions get a designed document; 461 general ones (no company named) get none.** The owner's 35 were never
+  the whole. WRITER builds the general document (concepts, comparisons, rules, how-to) from B7's composed pieces by extending ANSWER-FORMAT's concept
+  builder; it works without the outside writer. Report two numbers: good of the 35, documents of the 596.
+- **The outside writer now only picks and orders "slots"** (figures, held claims, Glossary sentences, blocks) that the code prints; none of its own
+  words reach a member. At the live check each of ten questions is scored three ways, blind: composed, small model, larger model. If the slot answer
+  isn't better on at least two and worse on none, documents stay composed.
+- **ROCE: the provider's figure stays served.** It is four quarters' profit before interest and tax over the NEWEST half-year capital: reproduced to the
+  hundredth for IKS (12.17) and CPPLUS (21.42) from their 30 Sep sheets. FinLit's own takes over by a switch only when 95% of companies above ₹1,000
+  crore have it and 80% of those stand on a September sheet (rule C; else the labelled full year, rule B; never four quarters over March capital).
+  RESULTS-READER has to store the September sheets first, before FinEdge ends in the code on 22 January. Members' alerts need the search group's
+  "basis" memory (#796 note 7533) before the switch.
+- **No fund house PDF may be uploaded in the Console until #2811 is live:** a 13 MB factsheet read whole takes 2,982 MB in a 600 MB container; read page
+  by page it takes 105 MB. It also has to leave the website's one worker (child process). The owner was told at 10:50 IST.
+- **150 of the top 2,500 companies have no stored report** (Mahindra Lifespace, for one): their page is built while the member waits. C2 looks for the
+  cause; the read is in the owner's one block (final text to come: a file by heredoc, `</dev/null` on every exec, no server address in the output).
+- **Gate for advice questions (#2749):** six blind writers, 330 questions, 0 reach the writer, 97.9% recognised; new head to come, then the
+  coordinator's unseen 40.
+
+## 27 Dec 2026, 04:45 UTC (10:15 IST): 39 wrong figures hidden live, 36B rebuilt and final, answers at 29 of 35
 
 Newer than the sections below where they differ.
 - **Live and main: 90cbc9d1** (#2739, the owner's typed "Yes, this morning"), live since 09:42 IST. A13 is proving the 40 figures page by page.
