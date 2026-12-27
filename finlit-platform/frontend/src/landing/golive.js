@@ -262,6 +262,7 @@ function diff(tb){var on=tb.classList.contains('lp-diff');tb.querySelectorAll('t
    header search uses, cached for the visit) and the price is the latest close from /api/search/quotes, shown with its own date. */
 var box=document.getElementById('lp-co'),card=document.querySelector('figure.lp-card');if(!box||!card)return;
 var inp=box.querySelector('input'),list=box.querySelector('.lp-co-list'),clr=box.querySelector('.lp-co-x'),EX_HTML=card.innerHTML,EX_LABEL=card.getAttribute('aria-label'),D=null,loading=null,cur=-1,hits=[],seq=0;
+list.setAttribute('data-on-screen','');   /* lib/onScreen.ts keeps it on screen, below the box or above it, also when it holds no choices */
 function load(){if(D)return Promise.resolve(D);if(!loading)loading=opts.searchIndex().then(function(ix){var S=(ix.sectors||[]).map(function(x){x=String(x).trim();return x===x.toUpperCase()?x.charAt(0)+x.slice(1).toLowerCase():x});
   D={S:S,R:ix.rows.map(function(r,i){return{s:r[0],n:r[1],sec:ix.sec?ix.sec[i]:-1,mc:ix.mc?ix.mc[i]:0,k:(r[1]+' '+r[0]).toLowerCase()}}).sort(function(a,b){return (b.mc||0)-(a.mc||0)})};return D},function(e){loading=null;throw e});return loading}
 var NAMEFIX={ETERNAL:'Eternal (formerly Zomato)'};
@@ -276,8 +277,8 @@ function show(){var q=inp.value;clr.hidden=!q;if(q.trim().length<2){list.hidden=
  if(!D){list.innerHTML='<li class="lp-co-f" aria-hidden="true">Loading the list of companies…</li>';list.hidden=false;inp.setAttribute('aria-expanded','true');
   load().then(function(){if(inp.value===q)show()},function(){list.innerHTML='<li class="lp-co-0">The list of companies could not load. Try again in a moment.</li>'});return}
  hits=find(q);cur=-1;
- list.innerHTML=hits.length?hits.map(function(r,i){return '<li role="option" id="lp-co-o'+i+'" data-i="'+i+'"><span><b class="lp-co-n">'+mark(short(r.n),q)+'</b><small>'+esc(r.s)+(D.S[r.sec]?' · '+esc(D.S[r.sec]):'')+'</small></span><em>'+esc(size(r.mc).replace(' company',''))+'</em></li>'}).join('')+'<li class="lp-co-f" aria-hidden="true">'+inr(D.R.length,0)+' listed companies to choose from</li>':'<li class="lp-co-0">No company by that name. Check the spelling, or try its NSE symbol.</li>';
- list.hidden=false;inp.setAttribute('aria-expanded','true')}
+ list.innerHTML=hits.length?hits.map(function(r,i){return '<li role="option" id="lp-co-o'+i+'" data-i="'+i+'"><span><b class="lp-co-n">'+mark(short(r.n),q)+'</b><small>'+esc(r.s)+(D.S[r.sec]?' · '+esc(D.S[r.sec]):'')+'</small></span><em>'+esc(size(r.mc).replace(' company',''))+'</em></li>'}).join('')+'<li class="lp-co-f" aria-hidden="true">'+inr(D.R.length,0)+' listed companies to choose from</li>':'<li class="lp-co-0" role="none">No listed company by that name. This box finds companies only: check the spelling, or try its NSE symbol. <a href="/funds?q='+encodeURIComponent(q.trim())+'">Look for it in mutual funds →</a></li>';
+ list.setAttribute('role',hits.length?'listbox':'group');list.hidden=false;inp.setAttribute('aria-expanded',hits.length?'true':'false')}
 function hi(){[].forEach.call(list.querySelectorAll('[role=option]'),function(li,i){li.setAttribute('aria-selected',i===cur)});inp.setAttribute('aria-activedescendant',cur>=0?'lp-co-o'+cur:'')}
 function wa(r){return 'https://wa.me/?text='+encodeURIComponent(short(r.n)+' on FinLit: https://finlitventures.com/stocks/'+encodeURIComponent(r.s))}
 function acts(r){var u='/stocks/'+encodeURIComponent(r.s);return '<div class="lp-co-act"><a class="btn lg hh-go" href="'+u+'">Open '+esc(short(r.n))+'’s report →</a><a class="btn lg hh-ghost lp-co-wa" href="'+wa(r)+'" target="_blank" rel="noopener">Share on WhatsApp</a></div>'}

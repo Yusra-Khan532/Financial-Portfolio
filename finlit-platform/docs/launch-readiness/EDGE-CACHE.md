@@ -177,10 +177,13 @@ Cloudflare keeps the page's HTML, but each visitor's browser then asks about 19 
 
 - **Never kept:** anything that follows the person or the plan (summary, price chart, peers, ratios, `search/quotes`, scores, forum, `auth/me`), and every request with any cookie, an `Authorization` or an `Origin` header. `/api/search/live` (the price) is the same for everyone but is left out: an idea for January, at its own 15 seconds and with its trade time shown.
 - **One list decides:** `API_ROUTES` in `backend/finlit/edgecache.py`. Every other `/api` answer says `no-store` in the same header, also those that say `public` to browsers, so a rule that reached too far would still keep nothing.
+- **`/api/mf/filters` answers `BYPASS`, as designed** (seen live 27 Dec 2026). The rule covers every address under `/api/mf/`, but `filters` is not on the list, so the server tells Cloudflare `no-store` in its own header and nothing is kept. Browsers still see `public, max-age=300`. The same holds for `/api/mf/<code>/score`. It also shows that Cloudflare reads that header.
 - **Leadership** is on the list only while its switch is on for everyone. While it is off the route looks for an administrator and answers `private`, and is refused.
 - **The code changes nothing by itself.** Cloudflare "does not cache HTML or JSON by default" ([Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/), read 23 Dec 2026), no rule covers `/api`, and the header is not passed on to browsers. Status, body and all other headers are as before (tested). Files under `/api` with a dot in the address (logos) are left alone. So the rule can be switched off without a deploy, and the code taken out without touching the rule.
 - **What is counted less while an answer is kept:** the per-address request limit, the crawler and model guards, and the openings of a fund that choose the nightly list of busy funds.
 - **Tests:** `backend/tests/test_edge_api_720.py`. Each listed address is called with the member lookup and the cookies set to fail; a route that starts to read either breaks the build.
+
+**Live since 27 Dec 2026** (rule "Public figures 1 minute (task 720)"). Checked from outside at 07:08 IST with single requests: financials, taxonomy, a fund and the two-section batch answer `HIT` on the second call and are renewed after a minute; with a made-up session cookie or an `Origin` header always `DYNAMIC`; `/api/auth/me`, a company's summary, the live price and an address with an unknown query never kept.
 
 **The owner's prompt (only after the check above passed and this change is live):**
 
