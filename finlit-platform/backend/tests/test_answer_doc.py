@@ -208,3 +208,8 @@ def test_line_one_may_hold_the_management_s_own_words_only_as_they_are_quoted_be
     assert faults(line, kind="results") and faults(line, shown="Something else.") and faults(line, source="s2") and faults(line, speaker="")
     assert faults(line + " It rose because prices fell.") and faults(line + " Sales rose 4%.")          # FinLit's own words keep the rules
     assert faults(line.replace("said on the call: ", "is right: "))
+
+
+@pytest.mark.parametrize("words,typed", [("Its CET1 ratio is {a.b}.", None), ("Tier 1 and Tier-2 capital", None), ("Additional Tier 1 bonds", None), ("CET1 of 12.5%", "12.5%"), ("Tier 1.5%", "1.5%"), ("CET 14", "14"), ("Tier 3 towns", "3")])
+def test_the_names_of_a_bank_s_capital_are_no_typed_figures(words, typed):
+    assert D.typed_figure(words) == typed
