@@ -166,6 +166,35 @@ _GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest"
 # life cover", "capital gains", "balance of payments" are the subject: PFT-10's glossary line on premiums stays hidden).
 _FINANCE_PHRASE = re.compile(r"\b(?:interest rates?|central banks?|policy rates?|rate (?:cuts?|hikes?))\b", re.I)
 
+# MKT-27 (the coordinator, 26 Dec 2026): "the difference between price return and total return indices" kept no word of its own, as "price",
+# "return" and "total" are generic, and every reply scored 0. A generic word that is part of one of the two things compared is the question's
+# own. Bounded spans and literal words only (CodeQL).
+_COMPARED = re.compile(r"\bdifference between (?P<a>[^?.,;]{1,60}?) and (?P<b>[^?.,;]{1,60})|\bcompare (?P<c>[^?.,;]{1,60}?) (?:and|with|to) "
+                       r"(?P<d>[^?.,;]{1,60})|(?P<e>[^?.,;]{1,40}) (?:vs\.?|versus) (?P<f>[^?.,;]{1,40})", re.I)
+
+
+def compared(question: str) -> list:
+    """The content words of each of the two things a question compares ([{price, return}, {total, return, indice}]); empty when it compares
+    nothing. Pure: tested."""
+    q = " ".join((question or "").split())
+    m = _COMPARED.search(q) if len(q) <= 300 else None
+    if not m:
+        return []
+    out = []
+    for span in (g for g in m.groups() if g):
+        words = set()
+        for w in _words(span):
+            words |= set(w.split("-")) if "-" in w else {w}
+        if words:
+            out.append(words)
+    return out
+
+
+def compared_generic(question: str) -> set:
+    """The generic words (_GENERIC) inside the two things a question compares ("price return and total return": price, return, total). Pure."""
+    return set().union(*compared(question)) & _GENERIC if compared(question) else set()
+
+
 _NOT_SUBJECT = {"india", "indian", "i", "nse", "bse"}       # the exchange is where, never what: "NSE sectors" (T1)
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
                     "motor", "motors", "company", "corporation", "corp", "services", "servic",
@@ -324,7 +353,10 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         # a pair that is finance together ("central bank", "interest rate") is how the question asks, not what it is about: its words leave
         # the question's own, so the rest ("neutral") decides
         how = {w for m in _FINANCE_PHRASE.finditer(question) for w in _words(m.group(0))}
-        own = {w for w in topic - _GENERIC - _FRAME if not w.isdigit()}
+        kept = compared_generic(question)
+        own = {w for w in topic - (_GENERIC - kept) - _FRAME if not w.isdigit()}
+        if kept and not any(things - {"indice", "index"} <= said for things in compared(question)):
+            return 0.0        # a compared thing kept its generic words: one of the two must be in the line whole ("price return")
         own = (own - how) or own        # never all of them: "What is the policy rate?" still asks its own words
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0
