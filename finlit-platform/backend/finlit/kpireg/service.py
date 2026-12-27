@@ -447,8 +447,19 @@ STANDALONE_ONLY = ("car",)                                            # the capi
 MOVE_KPIS = ("gnpa", "nnpa", "car")                                   # a move of more than MOVE_POINTS in one quarter is held for the eye
 MOVE_POINTS = 2.0
 WORTH_MOVE = 0.15             # the capital ratio's move passes when the same filing's net worth moves the same way by this share (the coordinator)
-HELD_WHY = ("FinLit is holding this figure back until a person has checked it against the filing: it moves more than {points:g} points "
-            "from the quarter {side}.")
+HELD_WHY = ("FinLit isn't showing this figure: it is more than {points:g} points apart from the quarter {side}, and FinLit couldn't confirm "
+            "the reason in the filing.")
+# figures read right by eye against the filing, (symbol, kpi, quarter end, value) -> who checked and when: a quarter-move hold never holds
+# them, so the eye list is worked off, not grown (the registry's owner, 27 Dec 2026)
+CHECKED: Dict[Tuple[str, str, str, float], str] = {
+    ("MUFIN", "car", "2026-06-30", 30.55): "read right by eye against the results filing, the registry's audit of 27 Dec 2026",
+    ("MUFIN", "car", "2026-09-30", 27.73): "read right by eye against the results filing, the registry's audit of 27 Dec 2026",
+}
+
+
+def _checked(r: Dict[str, Any]) -> bool:
+    end = r.get("period_end")
+    return (r.get("symbol"), r.get("kpi"), end.isoformat() if hasattr(end, "isoformat") else str(end), r.get("value")) in CHECKED
 
 
 def _basis_kind(v: Dict[str, Any]) -> Optional[str]:
@@ -518,8 +529,10 @@ def _worth_passes(rows: Sequence[Dict[str, Any]], sym: str, basis: str, a: date,
 def move_holds(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """(rows kept, holds): within one company, measure and basis, two adjacent quarters more than MOVE_POINTS apart, both in %, are both
     held for the eye, each hold listing both quarters' values and quotes. A capital ratio's move passes when the same filing's net worth
-    moves the same way by WORTH_MOVE or more (_worth_passes). `rows` must be the company's whole series (withdraw, from _values): decided
-    from one quarter's rows, a hold would go unseen. Pure: tested."""
+    moves the same way by WORTH_MOVE or more (_worth_passes). Each quarter is compared by the row pick() would show. A figure read right
+    by eye (CHECKED) is never held; its unchecked neighbour still is. `rows` must be the company's whole series (withdraw, from _values):
+    decided from one quarter's rows, a hold would go unseen. Known limit: the model's reads (company_kpis) carry no basis, so they are never
+    paired with the rule readers' rows; a rules quarter beside a model quarter is not compared. Pure: tested."""
     series: Dict[Tuple[str, str, str], Dict[date, List[Dict[str, Any]]]] = {}
     for r in rows:
         if (r.get("kpi") in MOVE_KPIS and _basis_kind(r) and hasattr(r.get("period_end"), "year") and isinstance(r.get("value"), (int, float))
@@ -532,11 +545,13 @@ def move_holds(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Li
         for a, b in zip(ends, ends[1:]):
             if _qindex(b) - _qindex(a) != 1:
                 continue
-            va, vb = by_end[a][0], by_end[b][0]
+            va, vb = next(iter(pick(by_end[a]).values())), next(iter(pick(by_end[b]).values()))
             if abs(vb["value"] - va["value"]) > MOVE_POINTS:
                 if kpi == "car" and _worth_passes(rows, sym, basis, a, b, vb["value"] > va["value"]):
                     continue
-                held_ids |= {id(r) for r in by_end[a] + by_end[b]}
+                if _checked(va) and _checked(vb):
+                    continue
+                held_ids |= {id(r) for r in by_end[a] + by_end[b] if not _checked(r)}
                 holds.append({"symbol": sym, "kpi": kpi, "basis": basis, "points": MOVE_POINTS,
                               "why": f"a move of more than {MOVE_POINTS:g} points in one quarter",
                               "quarters": [{"period": x["period"], "periodEnd": x["period_end"].isoformat(), "value": x["value"],

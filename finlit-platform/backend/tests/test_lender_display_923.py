@@ -82,7 +82,8 @@ def test_the_hold_is_decided_from_the_whole_series_and_the_table_and_the_answer_
     for end, side in ((Q[3], "after"), (Q[4], "before")):
         c = cells[end.isoformat()]
         assert c["value"] is None and c["reason"] == c["status"] == "held" and c["document"]["link"] == f"L{end.isoformat()}"
-        assert c["why"] == f"FinLit is holding this figure back until a person has checked it against the filing: it moves more than 2 points from the quarter {side}."
+        assert c["why"] == (f"FinLit isn't showing this figure: it is more than 2 points apart from the quarter {side}, and FinLit couldn't "
+                            "confirm the reason in the filing.")
         assert "not read" not in c["why"] and not MEMBER_TEXT_WORKING.search(c["why"])
     answer = KC.card(block, ["car"])                                        # the ask path reads the same block: the held quarters are not in it
     text = "\n".join(answer["lines"] if isinstance(answer, dict) and "lines" in answer else [str(answer)])
@@ -128,3 +129,31 @@ def test_gross_stage_3_carries_the_rbi_norms_figure_of_the_same_filing_as_a_sent
     other = next(c for c in block["company"]["kpis"]["gnpa"] if c["periodEnd"] == Q[3].isoformat())
     assert other["basisNote"] == "Standalone."
     assert NR.RBI_GNPA not in {k.id for k in FIN.kpis} and NR.NET_WORTH not in {k.id for k in FIN.kpis}     # never a figure of their own
+
+
+def test_each_quarter_is_compared_by_the_row_the_table_would_show():
+    deck = {**_v("gnpa", Q[3], 9.0, "standalone"), "kind": "Investor presentation", "link": "deck"}      # pick() shows the filing's 1.3
+    rows = [_v("gnpa", Q[2], 1.2, "standalone"), _v("gnpa", Q[3], 1.3, "standalone"), deck]
+    assert S.move_holds(rows)[1] == []
+    rows = [_v("gnpa", Q[2], 1.2, "standalone"), {**deck, "value": 1.25}, _v("gnpa", Q[3], 4.0, "standalone")]
+    assert len(S.move_holds(rows)[1]) == 1                                  # the filing's 4.0 shows, not the deck's 1.25 listed first: held
+
+
+def test_a_figure_read_right_by_eye_is_never_held_and_its_unchecked_neighbour_still_is():
+    mu = [{**_v("car", Q[3], 30.55, "standalone"), "symbol": "MUFIN"}, {**_v("car", Q[4], 27.73, "standalone"), "symbol": "MUFIN"}]
+    kept, holds = S.move_holds(mu)
+    assert holds == [] and len(kept) == 2                                   # both in CHECKED
+    one = [{**_v("car", Q[2], 34.0, "standalone"), "symbol": "MUFIN"}, mu[0]]
+    kept, holds = S.move_holds(one)
+    assert len(holds) == 1 and [r["value"] for r in kept] == [30.55]        # the checked one shows, the other is held
+    assert all(len(w) >= 10 for w in S.CHECKED.values())                   # each says who checked and when
+
+
+def test_kept_helper_rows_never_touch_a_measures_coverage_and_the_note_holds_no_working_name():
+    car = [_v("car", e, 20.0, "standalone") for e in Q]
+    helpers = [{**_v(NR.NET_WORTH, e, 60000.0, "standalone"), "unit": "crore"} for e in Q] + [_v(NR.RBI_GNPA, e, 4.0, "standalone") for e in Q]
+    plain, more = S.table(FIN, [{"symbol": "ZZL", "name": "Z", "basic_industry": BI}], car, [], {}, TODAY), \
+        S.table(FIN, [{"symbol": "ZZL", "name": "Z", "basic_industry": BI}], car + helpers, [], {}, TODAY)
+    assert plain["coverage"] == more["coverage"]
+    note = S.basis_note({**_v("gnpa", Q[4], 3.25, "standalone"), "otherBasis": {"basis": "consolidated", "value": 3.1, "unit": "%"}}, 4.44)
+    assert note == "Standalone. Consolidated: 3.1%. The company also prints 4.44% on RBI's norms." and not MEMBER_TEXT_WORKING.search(note)
