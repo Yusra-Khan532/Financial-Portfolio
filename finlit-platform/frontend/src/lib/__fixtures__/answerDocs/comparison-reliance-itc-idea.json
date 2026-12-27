@@ -819,14 +819,6 @@
    "source": "s5",
    "display": "33.0%"
   },
-  "b.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
-   "period": "last 12 months",
-   "basis": null,
-   "source": "s5",
-   "display": "0.0 times"
-  },
   "b.fin.y1": {
    "value": 19.47,
    "unit": "inr_cr",
@@ -1376,8 +1368,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹55.8 crore",
-   "short": "−55.8",
+   "display": "−₹56.0 crore",
+   "short": "−56.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -1393,8 +1385,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹55.8 crore",
-   "short": "55.8",
+   "display": "₹56.0 crore",
+   "short": "56.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -1462,8 +1454,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹1,315 crore",
-   "short": "−1,315",
+   "display": "−₹1,314 crore",
+   "short": "−1,314",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -1479,8 +1471,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹1,315 crore",
-   "short": "1,315",
+   "display": "₹1,314 crore",
+   "short": "1,314",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2204,8 +2196,8 @@
    "basis": "consolidated",
    "source": "s6",
    "signed": true,
-   "display": "+₹62.5 crore",
-   "short": "+62.5",
+   "display": "+₹63.0 crore",
+   "short": "+63.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -2221,8 +2213,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s6",
-   "display": "₹62.5 crore",
-   "short": "62.5",
+   "display": "₹63.0 crore",
+   "short": "63.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2264,6 +2256,30 @@
      "c.pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "₹20,454 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "₹20,454 crore"
+  },
+  "say0.1": {
+   "value": "+5.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "+5.1%"
+  },
+  "say0.2": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s9",
+   "display": "27%"
   }
  },
  "blocks": [
@@ -2409,7 +2425,7 @@
        "cell": "a.debt_to_equity.now"
       },
       "b": {
-       "cell": "b.debt_to_equity.now"
+       "text": "almost none"
       },
       "c": {
        "blank": "not held"
@@ -2583,6 +2599,10 @@
     }
    ],
    "source": "s1",
+   "marks": [
+    0,
+    7
+   ],
    "note": "Percent of sales left after running costs, each quarter."
   },
   {
@@ -2615,6 +2635,12 @@
   },
   {
    "kind": "howtoread",
+   "title": "What lies behind the quarter",
+   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+   "source": "s9"
+  },
+  {
+   "kind": "howtoread",
    "title": "How to compare companies",
    "text": "Sales show size, not strength. Compare the operating margin first, then check whether a one-off item has bent the profit, in either direction. Margins compare well only between businesses of the same kind.",
    "source": "s8"
@@ -2627,7 +2653,7 @@
      "measure": "Reliance Industries: whether operating profit catches up with sales."
     },
     {
-     "measure": "ITC: whether the next results bring another one-off item."
+     "measure": "ITC: whether the operating margin recovers."
     },
     {
      "measure": "Vodafone Idea: whether operating profit gets closer to covering interest and depreciation."
@@ -2676,6 +2702,12 @@
      "id": "s8",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s9",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     }
    ]
   },

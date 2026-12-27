@@ -13,7 +13,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "₹20,614 crore",
    "short": "20,614"
   },
@@ -22,7 +22,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "₹18,725 crore",
    "short": "18,725"
   },
@@ -31,7 +31,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "signed": true,
    "display": "+10.1%",
    "derived": {
@@ -48,7 +48,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹2,984 crore",
    "short": "2,984"
@@ -58,7 +58,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹1,875 crore",
    "short": "1,875"
@@ -68,7 +68,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "signed": true,
    "display": "+59.1%",
    "derived": {
@@ -85,7 +85,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹3,001 crore",
    "short": "3,001"
@@ -95,7 +95,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹1,521 crore",
    "short": "1,521"
@@ -105,7 +105,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "₹816 crore",
    "short": "816"
   },
@@ -114,7 +114,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "27.2%",
    "derived": {
     "formula": "other income as a share of profit before tax",
@@ -130,7 +130,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "₹536 crore",
    "short": "536"
   },
@@ -139,7 +139,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "18.0%",
    "derived": {
     "formula": "interest as a share of operating profit",
@@ -155,7 +155,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "14.5%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -171,7 +171,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "10.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -187,7 +187,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹2,393 crore",
    "short": "2,393"
@@ -197,7 +197,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "loss": true,
    "display": "₹1,120 crore",
    "short": "1,120"
@@ -207,7 +207,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "signed": true,
    "display": "+113.7%",
    "derived": {
@@ -224,7 +224,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "display": "113.7%",
    "derived": {
     "formula": "the size of the change",
@@ -239,7 +239,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s2",
    "signed": true,
    "display": "+97.3%",
    "derived": {
@@ -394,7 +394,7 @@
      "why": "Interest took {q.fins.now} of operating profit this quarter."
     },
     {
-     "measure": "Why the margin rose: the notes on revenue and costs in the results filing.",
+     "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
    ]
@@ -408,6 +408,12 @@
    "items": [
     {
      "id": "s1",
+     "name": "FinLit Learn: Consumer Durables, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
+    },
+    {
+     "id": "s2",
      "name": "FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026",
      "link": "/stocks/TITAN#financials"
     }

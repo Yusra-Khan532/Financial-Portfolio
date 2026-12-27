@@ -44,19 +44,24 @@ export function AnswerTable({ b }: { b: Table }) {
   const money = figCols.filter((c) => c.unit);
   const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
   const words = wordsOnly(b);
+  // in a table of words, a column holding only short figures ("+56.0%") goes on the row's first line at the right on a phone; its other words
+  // columns stand as plain lines, without their labels, where the words explain themselves (the coordinator, 27 Dec 2026)
+  const figInWords = (c: Column) => words && b.rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x; }) && b.rows.some((r) => r.cells[c.key] && "cell" in r.cells[c.key]);
   const measures = doc.type === "comparison" && figCols.length >= 2;          // a comparison: on a phone, each measure a full-width heading, its values under it
   const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label);
   const srcs = b.rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : [])));
-  const cls = (c: Column) => [c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "", !measures && !keep.includes(c) && !under.includes(c) ? "wide-only" : "",
+  const cls = (c: Column) => [c.type !== "text" || figInWords(c) ? "n" : "", figInWords(c) ? "txt-fig" : "", !words && under.includes(c) ? "m" : "", !measures && !keep.includes(c) && !under.includes(c) ? "wide-only" : "",
     c.key === optional ? "fit-optional" : ""].filter(Boolean).join(" ") || undefined;
   const cellOf = (r: Row, c: Column, best?: string) => {
     const x: TCell | undefined = r.cells[c.key];
     if (!x) return { body: "" as React.ReactNode, tone: "" };
-    if ("text" in x) return { body: <Words l={x.text} />, tone: "" };
+    const mark = best === c.key ? <span className="ans-best" title={r.good === "down" ? "lower" : "higher"}><span aria-hidden="true">{r.good === "down" ? "↓" : "↑"}</span><span className="ans-sr">{r.good === "down" ? "lower" : "higher"}, </span> </span> : null;
+    if ("text" in x) return { body: <>{mark}<Words l={x.text} /></>, tone: "" };
     if ("blank" in x) return { body: <span className="ans-blank">{x.blank}</span>, tone: "" };
     const cl: Cell = doc.cells[x.cell];
     const tone = isChange(c) ? toneOf(cl, r.good) : "";
-    return { body: <>{<Fig k={x.cell} short={usesShort(c)} />}{best === c.key && <span className="ans-best"> {r.good === "down" ? "lower" : "higher"}</span>}</>, tone };
+    // the best value: bold, with an arrow and its word for a screen reader before it, on the figure's line ("↑ 17.6%")
+    return { body: <>{mark}<Fig k={x.cell} short={usesShort(c)} /></>, tone };
   };
   const td = (r: Row, c: Column, best?: string, extra = "") => {
     const { body, tone } = cellOf(r, c, best);

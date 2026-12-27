@@ -179,14 +179,6 @@
    "source": "s3",
    "display": "15.2%"
   },
-  "a.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
-   "period": "last 12 months",
-   "basis": null,
-   "source": "s3",
-   "display": "0.0 times"
-  },
   "a.fin.y1": {
    "value": 61.7,
    "unit": "inr_cr",
@@ -657,8 +649,8 @@
    "basis": "consolidated",
    "source": "s2",
    "signed": true,
-   "display": "−₹533 crore",
-   "short": "−533",
+   "display": "−₹532 crore",
+   "short": "−532",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -674,8 +666,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s2",
-   "display": "₹533 crore",
-   "short": "533",
+   "display": "₹532 crore",
+   "short": "532",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -1633,6 +1625,38 @@
      "b.pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "6.97 lakh",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "6.97 lakh"
+  },
+  "say0.1": {
+   "value": "12.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "12.0%"
+  },
+  "say1.0": {
+   "value": "₹6,738 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "₹6,738 crore"
+  },
+  "say1.1": {
+   "value": "₹76,170 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "₹76,170 crore"
   }
  },
  "blocks": [
@@ -1722,7 +1746,7 @@
        "text": "Debt against equity"
       },
       "a": {
-       "cell": "a.debt_to_equity.now"
+       "text": "almost none"
       },
       "b": {
        "cell": "b.debt_to_equity.now"
@@ -1906,6 +1930,10 @@
     }
    ],
    "source": "s1",
+   "marks": [
+    0,
+    7
+   ],
    "note": "Percent of sales left after running costs, each quarter; below zero is an operating loss."
   },
   {
@@ -1927,8 +1955,24 @@
     },
     {
      "claim": "Maruti Suzuki: sales rose but operating profit fell.",
-     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; FinLit's figures don't show why.",
+     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; what lies behind it is below.",
      "about": "margin"
+    }
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "claim": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+     "about": "report",
+     "source": "s7"
+    },
+    {
+     "claim": "Tata Motors Passenger Vehicles made a loss after {say1.0} of exceptional charges at JLR; a year earlier its {say1.1} profit held a one-off demerger gain.",
+     "about": "report",
+     "source": "s7"
     }
    ]
   },
@@ -1982,6 +2026,12 @@
      "id": "s6",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Passenger Cars & Utility Vehicles, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles?view=full"
     }
    ]
   },

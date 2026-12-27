@@ -1,0 +1,100 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "company",
+  "id": "SUNPHARMA",
+  "name": "Sun Pharmaceutical Industries"
+ },
+ "private": false,
+ "cells": {
+  "r0.0": {
+   "value": "8.2%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "8.2%"
+  },
+  "r0.1": {
+   "value": "$455 million",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$455 million"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Sun Pharmaceutical Industries' US formulations fell {r0.0} to {r0.1} in Jul–Sep 2026."
+  },
+  {
+   "kind": "scope",
+   "text": "Sun Pharmaceutical Industries: its US business, from FinLit's own reports; Jul–Sep 2026."
+  },
+  {
+   "kind": "points",
+   "title": "What to know about its US business",
+   "items": [
+    {
+     "claim": "Sales abroad come in another currency and under another country's rules, so they can move for reasons the home business does not have.",
+     "about": "meaning"
+    },
+    {
+     "claim": "Sun Pharmaceutical Industries is India's largest drugmaker, selling brands in India, generics and patented specialty medicines in the US and other markets.",
+     "about": "business"
+    }
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What could change it",
+   "items": [
+    {
+     "claim": "Sun Pharma holds net cash today while it plans its Organon acquisition; the funding of that deal will show in its filings.",
+     "about": "risk"
+    },
+    {
+     "claim": "Sun Pharma's planned Organon purchase, whose costs it booked in Jul–Sep 2026, is the next large deal; how it is paid for will show in Sun's balance sheet.",
+     "about": "risk"
+    }
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "What the next results say of its US business."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Pharmaceuticals, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Sun Pharmaceutical Industries' latest results?"
+    },
+    {
+     "text": "What are Sun Pharmaceutical Industries' strengths and risks?"
+    },
+    {
+     "text": "How has Sun Pharmaceutical Industries changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}

@@ -957,6 +957,54 @@
      "pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "₹6,738 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,738 crore"
+  },
+  "say0.1": {
+   "value": "₹76,170 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹76,170 crore"
+  },
+  "say1.0": {
+   "value": "34.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "34.0%"
+  },
+  "say1.1": {
+   "value": "₹96,920 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹96,920 crore"
+  },
+  "say1.2": {
+   "value": "₹5,531 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹5,531 crore"
+  },
+  "say1.3": {
+   "value": "₹6,738 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹6,738 crore"
   }
  },
  "blocks": [
@@ -1281,6 +1329,22 @@
    }
   },
   {
+   "kind": "points",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "claim": "Tata Motors Passenger Vehicles made a loss after {say0.0} of exceptional charges at JLR; a year earlier its {say0.1} profit held a one-off demerger gain.",
+     "about": "report",
+     "source": "s2"
+    },
+    {
+     "claim": "Jul–Sep 2026 revenue rose {say1.0} to {say1.1}, but it reported a loss of {say1.2} after {say1.3} of exceptional charges for JLR job cuts and write-downs.",
+     "about": "report",
+     "source": "s3"
+    }
+   ]
+  },
+  {
    "kind": "chart",
    "title": "Operating profit: a loss in one of the eight quarters shown",
    "form": "bar",
@@ -1322,7 +1386,7 @@
    "kind": "howtoread",
    "title": "How to read a loss-making quarter",
    "text": "Start with operating profit: it shows whether the business itself earns money. Then see how much interest and depreciation take out of it. A one-off item can make a single quarter look much better or worse than that.",
-   "source": "s2"
+   "source": "s4"
   },
   {
    "kind": "watch",
@@ -1351,6 +1415,18 @@
     },
     {
      "id": "s2",
+     "name": "FinLit Learn: Passenger Cars & Utility Vehicles, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles/passenger-cars-utility-vehicles?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Automobiles, company snapshots",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Glossary: Interest coverage ratio",
      "link": "/glossary/interest-coverage-ratio"
     }

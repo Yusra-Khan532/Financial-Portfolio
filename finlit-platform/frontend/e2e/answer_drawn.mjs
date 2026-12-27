@@ -57,14 +57,17 @@ async function contextFor(width, theme) {
   return ctx;
 }
 try {
-  for (const [name, doc] of Object.entries(docs)) {
+  for (const [name, entry] of Object.entries(docs)) {
     if (only && !only.includes(name)) continue;
+    // an entry is a document, or {question, doc}; a document may also carry the member's question as "question" (shown in the bubble)
+    const doc = entry && entry.doc && typeof entry.question === "string" ? entry.doc : entry;
+    const asked = entry && typeof entry.question === "string" ? entry.question : null;
     const checked = checkDoc(doc);
     if (!checked.doc) { failures.push({ view: name, why: ["the document fails the contract: " + checked.dropped.join("; ")] }); continue; }
     // a block left out is a failure of every view of the document: the member doesn't see what was asked
     const lost = checked.dropped.map((d) => "block left out: " + d);
     current = { doc, checked: checked.doc };
-    const question = `Drawn check: ${name}`;
+    const question = asked || `Drawn check: ${name}`;
     for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
       const tag = `${name}-${width}-${theme}`;
       const ctx = await contextFor(width, theme);
@@ -160,6 +163,12 @@ try {
       });
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
       why.push(...lost);
+      // every follow-up of the document is drawn as a chip (a request, "Explain … as a beginner.", as much as a question)
+      const want = (doc.blocks || []).filter((b) => b.kind === "followups").flatMap((b) => (b.items || []).map((i) => String(i.text || "").replace(/\s+/g, " ").trim()));
+      if (want.length) {
+        const chips = await p.evaluate(() => [...document.querySelectorAll('section[aria-label="FinLit AI assistant"] button')].map((x) => x.textContent.replace(/\s+/g, " ").trim()));
+        for (const q of want.slice(0, 3)) if (!chips.some((c) => c.includes(q.replace(/\{[^}]+\}/g, "").slice(0, 40)))) why.push(`a follow-up left out: "${q.slice(0, 60)}"`);
+      }
       // the whole answer, tall: free the panel's height and shoot the answer bubble (the launch note, which comes up late, put away first)
       if (why.length || SHOTS) {
         const later = p.locator('button:has-text("Got it")');

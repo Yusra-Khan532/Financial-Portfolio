@@ -157,6 +157,11 @@
   .ans-doc table.ans-tbl.txt :is(th, td) { display: block; padding: 0; border: 0; }
   .ans-doc table.ans-tbl.txt td { margin-top: 4px; }
   .ans-doc table.ans-tbl.txt td::before { content: attr(data-l); display: block; color: var(--muted); font-size: var(--fs-14); }
+  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > :is(th, td) { grid-column: 1 / -1; }
+  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > th { grid-column: 1; grid-row: 1; }
+  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > td.txt-fig { grid-column: 2; grid-row: 1; margin-top: 0; text-align: right !important; font-weight: 600; }
+  .ans-doc table.ans-tbl.txt tr:has(> td.txt-fig) > td::before { content: none; }   /* the words explain themselves; the figure sits on the name's line */
 }
 
 
@@ -187,3 +192,11 @@
 .ans-tiles > li { grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
 .ans-tile-fig { align-self: end; }
 @container ans (max-width: 620px) { .ans-tiles > li { grid-row: auto; grid-template-rows: none; } .ans-doc .ans-tiles { grid-template-rows: none; } .ans-tile-fig { align-self: center; } }
+
+/* the enlarge arrow on the chart's title line, at its right edge (not a band of its own under the title) */
+.ans-doc .ans-chart .cz-strip > .cz-slot { padding-top: 0; }
+.ans-doc .ans-chart .cz-btn.cz-at-box { --cz-in: 0px; width: 30px; height: 30px; }
+.ans-doc .ans-chart .cz-btn.cz-at-box::after { inset: -4px 0; }   /* its larger hit area stays inside the answer */
+.ans-chart > figcaption { min-height: 30px; }
+.ans-best { font-weight: 600; white-space: nowrap; }
+.ans-cn-more { padding: 0 6px; }

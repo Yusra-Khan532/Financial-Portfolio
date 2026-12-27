@@ -1,0 +1,123 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "company",
+  "id": "LT",
+  "name": "Larsen & Toubro"
+ },
+ "private": false,
+ "cells": {
+  "r0.0": {
+   "value": "₹1.48 lakh crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1.48 lakh crore"
+  },
+  "r0.1": {
+   "value": "60%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "60%"
+  },
+  "r0.2": {
+   "value": "₹8.54 lakh crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹8.54 lakh crore"
+  },
+  "w0.0": {
+   "value": "₹1.48 lakh crore",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "₹1.48 lakh crore"
+  },
+  "w0.1": {
+   "value": "8.7%",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "8.7%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Larsen & Toubro won record orders of {r0.0}, {r0.1} international, and its order book reached {r0.2}."
+  },
+  {
+   "kind": "scope",
+   "text": "Larsen & Toubro: its order book, from FinLit's own reports; Jul–Sep 2026."
+  },
+  {
+   "kind": "points",
+   "title": "What to know about its order book",
+   "items": [
+    {
+     "claim": "An order book is work already won and not yet done.",
+     "meaning": "It turns into sales over the coming years, as fast as the work is carried out and paid for.",
+     "about": "meaning"
+    },
+    {
+     "claim": "Larsen & Toubro is India's largest engineering and construction company, building in India and, for a growing share of its orders, the Middle East.",
+     "about": "business"
+    }
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "For Larsen & Toubro, the order inflow after a record {w0.0} quarter, the share of it from abroad and whether its margin recovers from {w0.1}."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Construction, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction?view=full"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Civil Construction, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction/civil-construction?view=full"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Construction, what to watch next",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Larsen & Toubro's latest results?"
+    },
+    {
+     "text": "What are Larsen & Toubro's strengths and risks?"
+    },
+    {
+     "text": "How has Larsen & Toubro changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}

@@ -885,8 +885,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹55.8 crore",
-   "short": "−55.8",
+   "display": "−₹56.0 crore",
+   "short": "−56.0",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -902,8 +902,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹55.8 crore",
-   "short": "55.8",
+   "display": "₹56.0 crore",
+   "short": "56.0",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -971,8 +971,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹1,315 crore",
-   "short": "−1,315",
+   "display": "−₹1,314 crore",
+   "short": "−1,314",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -988,8 +988,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹1,315 crore",
-   "short": "1,315",
+   "display": "₹1,314 crore",
+   "short": "1,314",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -997,6 +997,46 @@
      "pbt.eff"
     ]
    }
+  },
+  "say0.0": {
+   "value": "₹20,454 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹20,454 crore"
+  },
+  "say0.1": {
+   "value": "+5.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "+5.1%"
+  },
+  "say0.2": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "27%"
+  },
+  "say1.0": {
+   "value": "30.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "30.4%"
+  },
+  "say1.1": {
+   "value": "18.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "18.5%"
   }
  },
  "blocks": [
@@ -1275,10 +1315,26 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
+     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; what lies behind it is below.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
+  },
+  {
+   "kind": "points",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+     "about": "report",
+     "source": "s2"
+    },
+    {
+     "claim": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026: the excise year has not yet run a full financial year through its accounts.",
+     "about": "report",
+     "source": "s3"
+    }
+   ]
   },
   {
    "kind": "chart",
@@ -1322,14 +1378,14 @@
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s2"
+   "source": "s4"
   },
   {
    "kind": "watch",
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Why the margin fell: the notes on revenue and costs in the results filing.",
+     "measure": "Whether the operating margin recovers.",
      "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     }
    ]
@@ -1344,6 +1400,18 @@
     },
     {
      "id": "s2",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, profitability and margins",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
     }

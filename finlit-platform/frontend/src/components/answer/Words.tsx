@@ -16,28 +16,29 @@ export const useDoc = () => useContext(DocCtx)!;
 
 /** A source's name as a link FinLit may open: its own page in the app, a filing in a new tab; plain text when there is no safe link. */
 export function SourceName({ s }: { s: Source }) {
-  const label = `${s.name}${s.date ? `, ${s.date}` : ""}${s.page ? `, p.${s.page}` : ""}`;
+  const label = <>{nb(s.name)}{s.date && <>, <span className="nobr">{s.date}</span></>}{s.page ? `, p.${s.page}` : ""}</>;   // "13 Dec 2026" never parts
   if (!s.link) return <span>{label}</span>;
   return s.link.startsWith("/") ? <Link className="ans-a" to={s.link}>{label}</Link>
     : <a className="ans-a" href={s.link} target="_blank" rel="noopener noreferrer">{label}<span className="ans-sr"> (opens in a new tab)</span></a>;
 }
 
-/** A block's small source number: its main source (named in full on tap). With one source in the whole answer it is left out of the text (that
- *  source is named once at the foot and under the chart), unless `always`. */
+/** A block's small source numbers: all its sources, ascending, up to four, then "+n" (each named in full on tap). With one source in the whole
+ *  answer they are left out of the text (that source is named once at the foot and beside the chart's title), unless `always`. */
 export function Cites({ ids, always = false }: { ids: (string | undefined)[]; always?: boolean }) {
   const doc = useDoc();
   const [open, setOpen] = useState<string | null>(null);
   const id = useId();
-  // one number per block (the coordinator's point 8): the source most of the block's figures come from; every source is listed at the foot
-  const held = ids.filter((x): x is string => !!x && doc.sources.has(x));
-  const count = new Map<string, number>();
-  held.forEach((x) => count.set(x, (count.get(x) ?? 0) + 1));
-  const list = held.length ? [[...count.entries()].sort((a, c) => c[1] - a[1])[0][0]] : [];
+  // every source the block draws on, in ascending order (no figure may look sourced from a report that doesn't hold it, the coordinator):
+  // up to four numbers, then "+n", which shows the rest
+  const [more, setMore] = useState(false);
+  const list = [...new Set(ids.filter((x): x is string => !!x && doc.sources.has(x)))].sort((a, c) => doc.sources.get(a)!.n - doc.sources.get(c)!.n);
   if (!list.length || (!always && doc.sources.size < 2)) return null;
   const s = open ? doc.sources.get(open) : undefined;
-  return <span className="ans-cite">{list.map((k) => { const src = doc.sources.get(k)!;
+  const shown = more || list.length <= 4 ? list : list.slice(0, 4);
+  return <span className="ans-cite">{shown.map((k) => { const src = doc.sources.get(k)!;
     return <button key={k} type="button" className={"ans-cn" + (open === k ? " on" : "")} aria-expanded={open === k} aria-controls={id}
       aria-label={`Source ${src.n}: ${src.name}`} onClick={() => setOpen((o) => (o === k ? null : k))}>{src.n}</button>; })}
+    {list.length > 4 && !more && <button type="button" className="ans-cn ans-cn-more" aria-label={`${list.length - 4} more sources`} onClick={() => setMore(true)}>+{list.length - 4}</button>}
     {s && <span className="ans-srccard" id={id} role="note"><b>{s.n}</b> <SourceName s={s} /></span>}
   </span>;
 }

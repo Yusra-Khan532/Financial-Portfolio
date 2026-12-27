@@ -1,10 +1,10 @@
-// The answer's sources at its foot, numbered, each name a working link. A long list shows its first three and "All 8 sources" (the coordinator,
+// The answer's sources at its foot, numbered, each name a working link. A long list shows its first four and "All 8 sources" (the coordinator,
 // 27 Dec 2026), which opens the rest in place.
 import { useState } from "react";
 import type { Sources } from "../../lib/answerDoc";
 import { SourceName } from "./Words";
 
-const SHOWN = 3;
+const SHOWN = 4;
 
 export function SourceFoot({ b }: { b: Sources }) {
   const [all, setAll] = useState(false);

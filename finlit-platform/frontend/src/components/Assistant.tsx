@@ -376,7 +376,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const doc = refusal ? null : checkDoc(e.doc).doc;   // a document that fails the contract is not drawn: the text stays, as before
-          const followups = refusal ? [] : safeFollowups(doc && docFollowups(doc).length ? docFollowups(doc) : e.followups);
+          const followups = refusal ? [] : doc && docFollowups(doc).length ? docFollowups(doc) : safeFollowups(e.followups);   // a document's follow-ups are checked by answerDoc; a request ("Explain … as a beginner.") is a fine one
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
           return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...(followups.length ? { followups } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}), ...(doc ? { doc } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject

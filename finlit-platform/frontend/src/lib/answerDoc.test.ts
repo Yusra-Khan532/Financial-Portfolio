@@ -10,7 +10,7 @@ import MARUTI from "./__fixtures__/answerDocs/results-maruti.json";
 import CMP2 from "./__fixtures__/answerDocs/comparison-maruti-tmpv.json";
 import CMP3 from "./__fixtures__/answerDocs/comparison-reliance-itc-idea.json";
 import CMPB from "./__fixtures__/answerDocs/comparison-hdfcbank-bajfinance.json";
-import { bestOf, chartValue, checkDoc, dateText, docText, lineOf, lineText, phoneColumns, safeLink, tidy, toneOf, type Bridge, type Cell, type Table } from "./answerDoc";
+import { bestOf, chartValue, checkDoc, priceLevel, dateText, docText, lineOf, lineText, phoneColumns, safeLink, tidy, toneOf, type Bridge, type Cell, type Table } from "./answerDoc";
 
 const REAL = { HDFC, IDEA, BANK, ITC, TMPV, MARUTI, CMP2, CMP3, CMPB };
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -191,5 +191,36 @@ describe("a title may hold a figure", () => {
     expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit has stayed between ₹[\d,]+\u00a0crore and ₹[\d,]+\u00a0crore/);
     const c = checkDoc(doc(V, { kind: "chart", title: "Between {np.gone} and more", form: "bar", unit: "inr_cr", x: ["a", "b", "c"], series: [{ name: "N", values: [1, 2, 3] }], source: "s1" }));
     expect(c.doc).toBeNull();
+  });
+});
+
+describe("what to watch never names a price level, and never drops an amount of money", () => {
+  it("refuses price targets, levels and a rupee figure beside a price word", () => {
+    expect(priceLevel("Whether the share price holds ₹300")).toBe(true);
+    expect(priceLevel("A move above ₹1,450 a share")).toBe(true);
+    expect(priceLevel("The analysts' target price")).toBe(true);
+    expect(priceLevel("Whether it closes below ₹2,800")).toBe(true);
+  });
+  it("keeps amounts of money and plain measures", () => {
+    expect(priceLevel("Order inflow, which was ₹1.48 lakh crore in Jul–Sep 2026")).toBe(false);
+    expect(priceLevel("Whether other income recovers from ₹533 crore")).toBe(false);
+    expect(priceLevel("Gross NPA in the next results")).toBe(false);
+    expect(priceLevel("Whether the price of crude stays near its October average")).toBe(false);
+  });
+  it("a watch item left out is said, so the drawn check fails on it", () => {
+    const c = checkDoc(doc(V, { kind: "watch", items: [{ measure: "Whether the share price holds ₹300" }, { measure: "Gross NPA in the next results" }] }));
+    expect(c.dropped.join(" ")).toMatch(/watch: a price level left out/);
+  });
+});
+
+describe("follow-ups and sources", () => {
+  it("a request is a follow-up as much as a question", () => {
+    const c = checkDoc(doc(V, { kind: "followups", items: [{ text: "What is happening with crude oil prices?" }, { text: "Explain crude oil prices to me as a beginner." }] }));
+    const f = c.doc!.blocks.find((b) => b.kind === "followups");
+    expect(f && f.kind === "followups" && f.items).toEqual(["What is happening with crude oil prices?", "Explain crude oil prices to me as a beginner."]);
+  });
+  it("a source's ISO date reads as a date", () => {
+    const d = clone(doc(V)); (d.blocks.at(-1) as { items: { date?: string }[] }).items[0].date = "2026-12-13";
+    expect(checkDoc(d).doc!.sources.get("s1")!.date).toBe("13 Dec 2026");
   });
 });

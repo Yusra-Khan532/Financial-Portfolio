@@ -8,12 +8,60 @@
  },
  "private": false,
  "cells": {
+  "r10.0": {
+   "value": "33,000",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "33,000"
+  },
+  "r10.1": {
+   "value": "35,200",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "35,200"
+  },
+  "r12.0": {
+   "value": "68%",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "68%"
+  },
+  "r12.1": {
+   "value": "₹25,203 crore",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹25,203 crore"
+  },
+  "r00.0": {
+   "value": "9.1%",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "9.1%"
+  },
+  "r00.1": {
+   "value": "13.8%",
+   "unit": "text",
+   "period": "report of 18 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "13.8%"
+  },
   "q.op.now": {
    "value": 56616.0,
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "loss": true,
    "display": "₹56,616 crore",
    "short": "56,616"
@@ -23,49 +71,17 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "loss": true,
    "display": "₹45,885 crore",
    "short": "45,885"
-  },
-  "q.op.chg": {
-   "value": 23.4,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+23.4%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.op.now",
-     "q.op.then"
-    ]
-   }
-  },
-  "q.op.by": {
-   "value": 23.4,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "23.4%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.op.chg"
-    ]
-   }
   },
   "q.rev.now": {
    "value": 332861.0,
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "display": "₹3,32,861 crore",
    "short": "3,32,861"
   },
@@ -74,48 +90,16 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "display": "₹2,58,898 crore",
    "short": "2,58,898"
-  },
-  "q.rev.chg": {
-   "value": 28.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+28.6%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.rev.now",
-     "q.rev.then"
-    ]
-   }
-  },
-  "q.rev.by": {
-   "value": 28.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "28.6%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.rev.chg"
-    ]
-   }
   },
   "q.opm.now": {
    "value": 17.0,
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "display": "17.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -131,7 +115,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s1",
+   "source": "s5",
    "display": "17.7%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -142,106 +126,12 @@
     ]
    }
   },
-  "q.np.now": {
-   "value": 25548.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹25,548 crore",
-   "short": "25,548"
-  },
-  "q.np.then": {
-   "value": 18165.0,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹18,165 crore",
-   "short": "18,165"
-  },
-  "q.np.chg": {
-   "value": 40.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+40.6%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.np.now",
-     "q.np.then"
-    ]
-   }
-  },
-  "q.np.by": {
-   "value": 40.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "40.6%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.np.chg"
-    ]
-   }
-  },
-  "q.np.prev": {
-   "value": 20946.0,
-   "unit": "inr_cr",
-   "period": "Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹20,946 crore",
-   "short": "20,946"
-  },
-  "q.np.qchg": {
-   "value": 22.0,
-   "unit": "pct",
-   "period": "Sep 2026 against Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+22.0%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.np.now",
-     "q.np.prev"
-    ]
-   }
-  },
-  "q.np.qby": {
-   "value": 22.0,
-   "unit": "pct",
-   "period": "Sep 2026 against Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "22.0%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.np.qchg"
-    ]
-   }
-  },
   "q.pe.now": {
    "value": 20.2,
    "unit": "x",
    "period": "last 12 months",
    "basis": null,
-   "source": "s2",
+   "source": "s6",
    "display": "20.2 times"
   },
   "q.roce.now": {
@@ -249,7 +139,7 @@
    "unit": "pct",
    "period": "last 12 months",
    "basis": null,
-   "source": "s2",
+   "source": "s6",
    "display": "9.1%"
   },
   "q.debt_to_equity.now": {
@@ -257,50 +147,48 @@
    "unit": "x",
    "period": "last 12 months",
    "basis": null,
-   "source": "s2",
+   "source": "s6",
    "display": "0.4 times"
   },
-  "y.n.steps": {
-   "value": 5,
-   "unit": "count",
-   "period": "FY21 to FY26",
-   "basis": null,
-   "source": "s3",
-   "display": "5"
-  },
-  "y.debt.now": {
-   "value": 374421.0,
+  "y.rev.now": {
+   "value": 1075675.0,
    "unit": "inr_cr",
    "period": "FY26",
    "basis": "consolidated",
-   "source": "s3",
-   "display": "₹3,74,421 crore",
-   "short": "3,74,421"
+   "source": "s7",
+   "display": "₹10,75,675 crore",
+   "short": "10,75,675"
   },
-  "y.debt.then": {
-   "value": 223764.0,
+  "y.rev.then": {
+   "value": 486326.0,
    "unit": "inr_cr",
    "period": "FY21",
    "basis": "consolidated",
-   "source": "s3",
-   "display": "₹2,23,764 crore",
-   "short": "2,23,764"
+   "source": "s7",
+   "display": "₹4,86,326 crore",
+   "short": "4,86,326"
   },
-  "y.op.now": {
-   "value": 178949.0,
-   "unit": "inr_cr",
-   "period": "FY26",
+  "y.rev.times": {
+   "value": 2.2,
+   "unit": "x",
+   "period": "FY26 against FY21",
    "basis": "consolidated",
-   "source": "s3",
-   "loss": true,
-   "display": "₹1,78,949 crore",
-   "short": "1,78,949"
+   "source": "s7",
+   "display": "2.2 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Reliance Industries: sales grew from FY21 to FY26. Against it: it owes more."
+   "text": "Reliance Industries' sales in FY26 were {y.rev.times} the FY21 figure. Its price is {q.pe.now} a year's profit, which counts on steady growth. Against it: its ROCE was {r00.0}, below the median of {r00.1}. The choice is yours: FinLit describes, it doesn't advise."
   },
   {
    "kind": "scope",
@@ -311,21 +199,21 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years.",
-     "In the Sep 2026 quarter: profit rose on the year and on the quarter. It was {q.np.by} higher than a year earlier and {q.np.qby} higher than in the Jun 2026 quarter."
+     "Reliance Industries runs the twin Jamnagar refineries, rated {r10.0} and {r10.1} thousand tonnes a year, and is India's largest fuel exporter; its results also hold retail stores and Jio.",
+     "Sales in FY26 were {y.rev.times} the FY21 figure, and grew every year.",
+     "Reliance Industries said its oil-to-chemicals earnings rose {r12.0} to {r12.1} on refining margins."
     ]
    },
    "right": {
     "title": "What stands against it",
     "points": [
-     "It owes more. Borrowings were {y.debt.now} in FY26 and {y.debt.then} in FY21, against an operating profit of {y.op.now} in FY26.",
-     "In the Sep 2026 quarter: less of each rupee of sales was kept. Operating profit rose {q.op.by}, while revenue rose {q.rev.by}."
+     "Reliance Industries' ROCE was {r00.0}, below the median of {r00.1}."
     ]
    }
   },
   {
    "kind": "table",
-   "title": "What is paid, and for what",
+   "title": "What is paid, and for what, last 12 months",
    "columns": [
     {
      "key": "name",
@@ -338,12 +226,6 @@
      "label": "Now",
      "type": "number",
      "priority": 1
-    },
-    {
-     "key": "when",
-     "label": "Period",
-     "type": "text",
-     "priority": 3
     },
     {
      "key": "means",
@@ -362,9 +244,6 @@
       "now": {
        "cell": "q.pe.now"
       },
-      "when": {
-       "text": "last 12 months"
-      },
       "means": {
        "text": "The share price against a year's profit: a higher number means more is paid for each rupee of it."
       }
@@ -379,9 +258,6 @@
       "now": {
        "cell": "q.roce.now"
       },
-      "when": {
-       "text": "last 12 months"
-      },
       "means": {
        "text": "The yearly profit made on the money put into the business."
       }
@@ -395,9 +271,6 @@
       },
       "now": {
        "cell": "q.debt_to_equity.now"
-      },
-      "when": {
-       "text": "last 12 months"
       },
       "means": {
        "text": "What is borrowed for each rupee of the owners' money."
@@ -415,12 +288,8 @@
      "meaning": "The more is paid for each rupee of profit, the more the profit has to grow to match it."
     },
     {
-     "claim": "How long the money can stay invested.",
-     "meaning": "A share price can stay below what was paid for it for years, even when the company does well."
-    },
-    {
-     "claim": "How much of the whole is in one company, or one kind of business.",
-     "meaning": "A bad year for one company matters more when it is a large part of the money."
+     "claim": "How long the money can stay invested, and how much of the whole is in one company.",
+     "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
    ]
   },
@@ -442,17 +311,35 @@
    "kind": "sources",
    "items": [
     {
-     "id": "s1",
+     "id": "s2",
+     "name": "FinLit Learn: Refineries & Marketing, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Energy, growth drivers",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Energy, balance sheet and quality",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
+    },
+    {
+     "id": "s5",
      "name": "FinLit company report, quarterly results, Reliance Industries, quarter ended 30 Sep 2026",
      "link": "/stocks/RELIANCE#financials"
     },
     {
-     "id": "s2",
+     "id": "s6",
      "name": "FinLit company report, ratios, Reliance Industries",
      "link": "/stocks/RELIANCE#ratios"
     },
     {
-     "id": "s3",
+     "id": "s7",
      "name": "FinLit company report, yearly results, Reliance Industries, FY21 to FY26",
      "link": "/stocks/RELIANCE#financials"
     }

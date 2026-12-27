@@ -97,7 +97,7 @@ export function AnswerBars({ b }: { b: Chart }) {
     const m = vs.reduce((a, c) => (c[0] < a[0] ? c : a), vs[0]); return m && m[0] < 0 && m[1] !== lastOf(s.values) && m[1] !== firstOf(s.values) ? [{ si, i: m[1], v: m[0] }] : []; }) : [];
   const endY = (si: number) => { const i = lastOf(b.series[si].values); return i >= 0 ? y(b.series[si].values[i] as number) : TOP; };
   return <figure className="ans-chart">
-    <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · {UNIT_CAPTION[b.unit]}</span>}<Cites ids={[b.source]} always /></figcaption>
+    <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · <span className="nobr">{UNIT_CAPTION[b.unit]}</span></span>}<Cites ids={[b.source]} always /></figcaption>
     <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
         {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}

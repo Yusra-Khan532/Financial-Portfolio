@@ -13,7 +13,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹1,00,696 crore",
    "short": "1,00,696"
   },
@@ -22,7 +22,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹91,902 crore",
    "short": "91,902"
   },
@@ -31,7 +31,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+9.6%",
    "derived": {
@@ -48,7 +48,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "9.6%",
    "derived": {
     "formula": "the size of the change",
@@ -63,7 +63,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹1,29,359 crore",
    "short": "1,29,359"
   },
@@ -72,7 +72,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹1,18,561 crore",
    "short": "1,18,561"
   },
@@ -81,7 +81,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+9.1%",
    "derived": {
@@ -98,7 +98,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "9.1%",
    "derived": {
     "formula": "the size of the change",
@@ -113,7 +113,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹95,132 crore",
    "short": "95,132"
   },
@@ -122,7 +122,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹50,667 crore",
    "short": "50,667"
   },
@@ -131,7 +131,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹44,464 crore",
    "short": "44,464",
@@ -149,7 +149,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹86,994 crore",
    "short": "86,994"
   },
@@ -158,7 +158,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹46,741 crore",
    "short": "46,741"
   },
@@ -167,7 +167,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹40,253 crore",
    "short": "40,253",
@@ -185,7 +185,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+10.5%",
    "derived": {
@@ -202,7 +202,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "₹7,125 crore",
    "short": "7,125"
   },
@@ -211,7 +211,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹27,825 crore",
    "short": "27,825"
@@ -221,7 +221,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "25.6%",
    "derived": {
     "formula": "tax as a share of profit before tax",
@@ -237,7 +237,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹25,906 crore",
    "short": "25,906"
@@ -247,7 +247,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹20,700 crore",
    "short": "20,700"
@@ -257,7 +257,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "loss": true,
    "display": "₹19,611 crore",
    "short": "19,611"
@@ -267,7 +267,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+5.6%",
    "derived": {
@@ -284,7 +284,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "display": "5.6%",
    "derived": {
     "formula": "the size of the change",
@@ -299,7 +299,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+9.4%",
    "derived": {
@@ -316,7 +316,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s2",
    "signed": true,
    "display": "+7.4%",
    "derived": {
@@ -332,32 +332,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. The newest filing of note is from 15 Dec 2026, below."
+   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management."
   },
   {
    "kind": "scope",
    "text": "HDFC Bank, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated."
-  },
-  {
-   "kind": "timeline",
-   "title": "What the company filed, newest first",
-   "items": [
-    {
-     "date": "2026-12-15",
-     "what": "Change in Director(s) of the company",
-     "source": "s1"
-    },
-    {
-     "date": "2026-12-14",
-     "what": "Change in Management",
-     "source": "s2"
-    },
-    {
-     "date": "2026-12-14",
-     "what": "Grant Of Stock Options And Restricted Stock Units Under ESOP/RSU Scheme",
-     "source": "s3"
-    }
-   ]
   },
   {
    "kind": "table",
@@ -498,39 +477,21 @@
   },
   {
    "kind": "nothold",
-   "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+   "text": "Also filed, with only a heading to show, newest of each kind: change in director(s) (15 Dec 2026), change in management (14 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
   },
   {
    "kind": "sources",
    "items": [
     {
      "id": "s1",
-     "name": "Change in Director(s) of the company, filed with the exchange",
-     "date": "2026-12-15",
-     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK3_15122026174617_SE_Intimation_-_ID_appointment.pdf"
+     "name": "FinLit Learn: Private Sector Bank, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/private-sector-bank?view=full"
     },
     {
      "id": "s2",
-     "name": "Change in Management, filed with the exchange",
-     "date": "2026-12-14",
-     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK3_14122026200527_SE_Intimation-_N_Srinivasan.pdf"
-    },
-    {
-     "id": "s3",
-     "name": "Grant Of Stock Options And Restricted Stock Units Under ESOP/RSU Scheme, filed with the exchange",
-     "date": "2026-12-14",
-     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK3_14122026194937_SE_Intimation-ESOP_grant.pdf"
-    },
-    {
-     "id": "s4",
      "name": "FinLit company report, quarterly results, HDFC Bank, quarter ended 30 Sep 2026",
      "link": "/stocks/HDFCBANK#financials"
-    },
-    {
-     "id": "s5",
-     "name": "FinLit Learn: General Insurance, growth drivers (HDFC Limited's merger into the bank, 1 July 2023)",
-     "date": "2026-12-21",
-     "link": "/learn/sectors/financial-services/insurance/general-insurance?view=full"
     }
    ]
   },

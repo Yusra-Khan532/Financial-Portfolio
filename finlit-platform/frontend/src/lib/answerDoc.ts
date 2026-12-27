@@ -30,7 +30,7 @@ export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; b
 export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: Row[] };
 export type Chart = { kind: "chart"; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
   source: string; note?: Line; marks?: number[] };
-export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line }[] };
+export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line; source?: string }[] };
 export type Side = { title: string; points: Line[]; emptyWhy?: Line };
 export type TwoSides = { kind: "twosides"; title?: string; left: Side; right: Side };
 export type Definition = { kind: "definition"; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
@@ -165,7 +165,8 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const r = rec(i), cell = str(r.cell, 60), change = str(r.change, 60), name = TT(r.name, 80);
           return name && cells[cell] ? { name, cell, change: cells[change] ? change : undefined, says: opt(r.says, 200), good: goodOf(r.good) } : null;
         }).filter((i): i is NonNullable<typeof i> => !!i);
-        return items.length >= 2 && items.length <= 4 ? { kind, items } : no("2 to 4 figures, each a cell the document holds");
+        if (items.length < arr(b.items).length) why(`keyfigures: ${arr(b.items).length - items.length} figure(s) left out`);
+      return items.length >= 2 && items.length <= 4 ? { kind, items } : no("2 to 4 figures, each a cell the document holds");
       }
       case "table": {
         const columns = arr(b.columns).map((c): Column | null => {
@@ -188,7 +189,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const rr = rec(r);
           const best = str(rr.best, 40);
           rows.push({ cells: out, ...(str(rr.group, 80).trim() ? { group: TT(rr.group, 120) } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}),
-            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && "cell" in out[best] ? { best } : {}) });
+            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && !("blank" in out[best]) ? { best } : {}) });
         }
         if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
         if (badName) return no("a title or name names a figure the document doesn't hold");
@@ -213,8 +214,9 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
       }
       case "points": {
-        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300) } : null; })
-          .filter((i): i is NonNullable<typeof i> => !!i);
+        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source) } : null; })
+        .filter((i): i is NonNullable<typeof i> => !!i);
+      if (items.length < arr(b.items).length) why(`points: ${arr(b.items).length - items.length} point(s) left out`);
         const title = TT(b.title, 160);
         return title && items.length >= 2 && items.length <= 5 ? { kind, title, items } : no("a title and 2 to 5 points");
       }
@@ -240,22 +242,26 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const r = rec(i), what = L(r.what, 300), source = src(r.source), date = TT(r.date, 40);
           return what && source && date ? { date: dateText(date), what, why: opt(r.why, 300), source } : null;
         }).filter((i): i is NonNullable<typeof i> => !!i);
+        if (items.length < arr(b.items).length) why(`timeline: ${arr(b.items).length - items.length} event(s) left out`);
         return items.length >= 2 && items.length <= 6 ? { kind, title: TT(b.title, 140) || undefined, items } : no("2 to 6 dated events, each with its source");
       }
       case "quote": {
         const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source), text = TT(r.text, 600), speaker = TT(r.speaker, 120); return text && speaker && source
           ? { text, speaker, source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
+        if (items.length < arr(b.items).length) why(`quote: ${arr(b.items).length - items.length} quote(s) left out`);
         return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
       }
       case "watch": {
         const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined } : null; })
           .filter((i): i is NonNullable<typeof i> => !!i)
-          .filter((i) => !/₹\s?\d|\bprice (?:level|target)\b|\btarget price\b/i.test(lineText(i.measure, cells)));     // never a price level
+        .filter((i) => { const bad = priceLevel(lineText(i.measure, cells) + " " + lineText(i.why, cells)); if (bad) why(`watch: a price level left out ("${lineText(i.measure, cells).slice(0, 60)}")`); return !bad; });
         return items.length >= 1 && items.length <= 3 ? { kind, title: TT(b.title, 140) || undefined, items } : no("1 to 3 measures to watch");
       }
       case "sources": return sources.size ? { kind, items: [...sources.values()] } : no("no sources");
       case "followups": {
-        const items = [...new Set(arr(b.items).map((i) => TT(rec(i).text, 200)).filter(Boolean))].slice(0, 3);
+        const all = arr(b.items).map((i) => TT(rec(i).text, 200)).filter(Boolean);
+      const items = [...new Set(all)].slice(0, 3);
+      if (items.length < arr(b.items).length) why(`followups: ${arr(b.items).length - items.length} question(s) left out`);
         return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
       }
       default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
@@ -277,7 +283,7 @@ export function checkDoc(raw: unknown): Checked {
     if (!id || !name || sources.has(id)) { why("a source without its id or name"); continue; }
     const link = safeLink(r.link);
     if (!link) why(`source ${id}: no link FinLit may open`);
-    sources.set(id, { id, n: sources.size + 1, name, date: str(r.date, 30).trim() || undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
+    sources.set(id, { id, n: sources.size + 1, name, date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
   }
   const cells = checkCells(d.cells, sources, why);
   // every "{cell id}" anywhere in the blocks must name a cell the document holds; one that doesn't, and the document is not drawn at all
@@ -344,3 +350,14 @@ export function toneOf(c: Cell | undefined, good: Good | undefined): "good" | "b
 
 /** The column of a comparison row to mark as best: the server names it (`best`) only where the row can be ranked; the page computes nothing. */
 export const bestOf = (row: Row): string | undefined => row.best;
+
+/** A price level or target, which "what to watch" never names: a price target, a price level, or a rupee figure per share or beside a price word.
+ *  An amount of money ("an order inflow of ₹1.48 lakh crore", "₹533 crore") is not one. */
+export function priceLevel(t: string): boolean {
+  if (/\b(?:target price|price target|price level|support level|resistance level)\b/i.test(t)) return true;
+  for (const m of t.matchAll(/₹\s?[\d,]+(?:\.\d+)?(?!\s*(?:\u00a0|\s)?(?:crore|cr\b|lakh|bn|billion|million|thousand|k\b))/gi)) {
+    const near = t.slice(Math.max(0, m.index! - 40), m.index! + m[0].length + 30);
+    if (/\b(?:price|share|stock|trades?|level|per share|close[sd]?)\b/i.test(near)) return true;
+  }
+  return false;
+}

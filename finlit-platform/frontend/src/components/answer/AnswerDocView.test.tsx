@@ -119,7 +119,7 @@ describe("the newer blocks", () => {
     const rows = [...container.querySelectorAll(".ans-bridge .ans-br")];
     expect(rows.at(-1)!.classList.contains("total")).toBe(true);
     expect(rows.every((r) => r.querySelector(".ans-br-track i.neg, .ans-br-track i.pos"))).toBe(true);
-    expect(rows[0].querySelector(".ans-br-v")?.textContent).toMatch(/^−₹533/);
+    expect(rows[0].querySelector(".ans-br-v")?.textContent).toMatch(/^−₹[\d,]+\u00a0crore$/);
   });
   it("a comparison: group headings in order; three companies also drawn as measure headings for a phone", () => {
     const { container } = draw(CMP3);
@@ -135,7 +135,7 @@ describe("the newer blocks", () => {
     expect(container.querySelector("table.ans-measures")).not.toBeNull();
     const rows = (CMP2.blocks.find((b) => b.kind === "table") as { rows: { best?: string }[] }).rows;
     expect(container.querySelectorAll(".ans-tbl.has-measures td.is-best").length).toBe(rows.filter((r) => r.best).length);
-    expect([...container.querySelectorAll(".ans-tbl.has-measures .ans-best")].every((w) => /^ (higher|lower)$/.test(w.textContent!))).toBe(true);
+    expect([...container.querySelectorAll(".ans-tbl.has-measures .ans-best")].every((w) => /^[↑↓](higher|lower),\s*$/.test(w.textContent!))).toBe(true);
   });
   it("a line chart: each line's first and last values at its ends; on a narrow answer the names in a legend with each line's stroke", () => {
     const { container } = draw(CMP2);
@@ -151,11 +151,11 @@ describe("the newer blocks", () => {
 });
 
 describe("this round's points", () => {
-  it("a long source list shows its first three and 'All N sources', which opens the rest", () => {
+  it("a long source list shows its first four and 'All N sources', which opens the rest", () => {
     const { container } = draw(CMP3);
     const n = (CMP3.blocks.find((b) => b.kind === "sources") as { items: unknown[] }).items.length;
     const foot = container.querySelector(".ans-src") as HTMLElement;
-    expect(foot.querySelectorAll("li:not(.ans-more)").length).toBe(3);
+    expect(foot.querySelectorAll("li:not(.ans-more)").length).toBe(4);
     fireEvent.click(within(foot).getByRole("button", { name: `All ${n} sources` }));
     expect(foot.querySelectorAll("li:not(.ans-more) a").length).toBe(n);
   });
@@ -168,6 +168,7 @@ describe("this round's points", () => {
     const { container } = draw(HDFC);
     const cap = container.querySelector(".ans-chart figcaption")!;
     expect(cap.querySelector(".ans-unit")?.textContent).toBe(" · ₹ crore");
+    expect(cap.querySelector(".ans-unit .nobr")?.textContent).toBe("₹ crore");
     expect(cap.querySelector(".ans-cn")).not.toBeNull();
   });
   it("the bridge: label and amount first, the bar after them (under them on a phone)", () => {
@@ -181,6 +182,24 @@ describe("this round's points", () => {
     const { container } = draw(d);
     const under = container.querySelector(".ans-mrow td, .ans-mrow2 td")!;
     expect(under.querySelectorAll(":scope > .ans-under").length).toBe(2);
+  });
+});
+
+describe("a block's sources", () => {
+  it("all of them on its title, ascending, up to four, then +n which shows the rest", () => {
+    const { container } = draw(CMP3);
+    const cap = container.querySelector(".ans-tblw figcaption") as HTMLElement;
+    const nums = [...cap.querySelectorAll(".ans-cn:not(.ans-cn-more)")].map((b) => Number(b.textContent));
+    expect(nums).toEqual([...nums].sort((a, b) => a - b));
+    expect(nums.length).toBeLessThanOrEqual(4);
+    const more = cap.querySelector(".ans-cn-more");
+    if (more) { fireEvent.click(more); expect(cap.querySelectorAll(".ans-cn:not(.ans-cn-more)").length).toBeGreaterThan(4); }
+  });
+  it("the best value: bold, an arrow before it and its word for a screen reader, on one line", () => {
+    const { container } = draw(CMP2);
+    const best = container.querySelector(".ans-tbl.has-measures td.is-best")!;
+    expect(best.querySelector(".ans-best [aria-hidden]")?.textContent).toMatch(/^[↑↓]$/);
+    expect(best.querySelector(".ans-best .ans-sr")?.textContent).toMatch(/^(higher|lower), $/);
   });
 });
 
