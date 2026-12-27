@@ -190,6 +190,48 @@ def compared(question: str) -> list:
     return out
 
 
+def _tokens(text: str) -> list:
+    """The text's words in order, each read the way _words reads it (singular, past forms mapped), compounds split."""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", (text or "").lower().replace("'s", "")):
+        w = _PAST.get(w, w)
+        out.append(w[:-3] + "y" if len(w) > 4 and w.endswith("ies") else w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def compared_seqs(question: str) -> list:
+    """Each compared thing's content words in the question's order (["market", "order"], ["limit", "order"]). Pure."""
+    q = " ".join((question or "").split())
+    m = _COMPARED.search(q) if len(q) <= 300 else None
+    if not m:
+        return []
+    out = []
+    for span in (g for g in m.groups() if g):
+        keep = set().union(*(set(w.split("-")) for w in _words(span))) if _words(span) else set()
+        seq = [t for t in _tokens(span) if t in keep and t not in ("indice", "index")]
+        if seq:
+            out.append(seq)
+    return out
+
+
+def stands_together(seq: list, text: str) -> bool:
+    """The words of one compared thing side by side in the text, in the question's order, at most one word between each two. Pure: tested."""
+    toks = _tokens(text)
+    for i, t in enumerate(toks):
+        if t != seq[0]:
+            continue
+        at, ok = i, True
+        for w in seq[1:]:
+            nxt = next((j for j in range(at + 1, min(at + 3, len(toks))) if toks[j] == w), None)
+            if nxt is None:
+                ok = False
+                break
+            at = nxt
+        if ok:
+            return True
+    return False
+
+
 def compared_generic(question: str) -> set:
     """The generic words (_GENERIC) inside the two things a question compares ("price return and total return": price, return, total). Pure."""
     return set().union(*compared(question)) & _GENERIC if compared(question) else set()
@@ -355,8 +397,8 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         how = {w for m in _FINANCE_PHRASE.finditer(question) for w in _words(m.group(0))}
         kept = compared_generic(question)
         own = {w for w in topic - (_GENERIC - kept) - _FRAME if not w.isdigit()}
-        if kept and not any(things - {"indice", "index"} <= said for things in compared(question)):
-            return 0.0        # a compared thing kept its generic words: one of the two must be in the line whole ("price return")
+        if kept and not any(stands_together(seq, text) for seq in compared_seqs(question)):
+            return 0.0        # a compared thing kept its generic words: one of the two must stand in the line together ("price return")
         own = (own - how) or own        # never all of them: "What is the policy rate?" still asks its own words
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0

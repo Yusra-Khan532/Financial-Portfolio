@@ -21,3 +21,17 @@ def test_a_question_comparing_nothing_keeps_the_generic_rule():
     assert O.on_topic("Which is the largest ocean in the world?", "The world's largest company by market value is listed in the US.") == 0.0
     long_q = "difference between " + "a" * 400 + " and b"
     assert O.compared(long_q) == []
+
+
+# The coordinator's near misses (27 Dec 2026): a compared thing that kept a generic word must stand in the line together, its words side by
+# side in the question's order with at most one word between, not only somewhere in it
+def test_a_compared_thing_must_stand_together():
+    q = "What is the difference between a market order and a limit order?"
+    assert O.on_topic(q, "L&T won an order worth ₹2,500 crore in the Middle East market.") == 0.0
+    assert O.on_topic(q, "A market order buys at the best price now; a limit order waits for your price.") >= O.ON_TOPIC
+    q = "What is the difference between book value and market value?"
+    assert O.on_topic(q, "The company's order book stood at ₹4,200 crore, and its value rose.") == 0.0
+    assert O.on_topic(q, "The bond market fell as the value of older bonds dropped.") == 0.0
+    assert O.on_topic(q, "Book value is what the balance sheet says the equity is worth; market value is what the shares trade for.") >= O.ON_TOPIC
+    assert O.stands_together(["market", "value"], "its market value") and O.stands_together(["market", "value"], "the market's fair value")
+    assert not O.stands_together(["market", "value"], "the market fell as the value dropped")
