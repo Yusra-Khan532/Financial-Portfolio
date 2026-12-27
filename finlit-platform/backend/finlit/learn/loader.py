@@ -254,6 +254,10 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
                ON CONFLICT (doc_id, line_key) DO UPDATE SET held = EXCLUDED.held, importance = EXCLUDED.importance, text_html = EXCLUDED.text_html""",
             r["doc_id"], r["happened_on"], r["text_html"], r["kind"], r["importance"], jsonx.dumps(r["source"]).decode(), r["held"], r["line_key"])
         counts["changes"] += res.endswith("1")
+    # a line found wrong and rewritten in the pack (content.RETIRED_LINES) is held, not deleted, so neither the page nor the hub feed shows it
+    for doc_id, key in content.RETIRED_LINES:
+        res = await conn.execute("UPDATE doc_change SET held = true WHERE doc_id = $1 AND line_key = $2 AND NOT held", doc_id, key)
+        counts["retired"] = counts.get("retired", 0) + int(res.split()[-1])
     return counts
 
 
