@@ -784,3 +784,18 @@ def test_a_printed_terms_list_must_match_the_glossary():
     assert any("not in the printed terms list" in e for e in got) and any("not in 'glossary'" in e for e in got)
     faq["body_html"] = base
     assert not knowledge.glossary_faults(d)   # no printed list: not checked
+
+
+def test_a_case_title_naming_a_private_person_fails():
+    """The coordinator (27 Dec 2026): a title that names a private person, or a company named after a living person, fails; one whose parties
+    are institutions or listed companies, or are described in lower case, passes."""
+    d = good()
+    d["facts"] = [{"id": "fx", "text": "The order of 12 February 2021 in Franklin Templeton Trustee Services v. Amruta Garg held that consent means a majority."}]
+    assert any("Amruta Garg" in e for e in knowledge.case_title_faults(d))
+    assert any(e.startswith("case_title:") for e in knowledge.audit(d)[0])
+    d["facts"] = [{"id": "fx", "text": "Special Case (SEBI) No. 1376 of 2026, SEBI v. Avadhut Sathe Trading Academy Pvt. Ltd. & Anr."}]
+    assert any("Avadhut Sathe Trading Academy" in e for e in knowledge.case_title_faults(d))
+    d["facts"] = [{"id": "fx", "text": "Special Case (SEBI) No. 1376 of 2026, SEBI v. a trading academy company and another."},
+                  {"id": "fy", "text": "Appeals 68 and 69 of 2007, NSDL and CDSL v. SEBI; Civil Appeal Nos. 498-501 of 2021, the appeals of the trustee company."},
+                  {"id": "fz", "text": "Ten years after a delisting under Chapter V. Exceptions apply; main board versus SME IPOs."}]
+    assert not knowledge.case_title_faults(d)
