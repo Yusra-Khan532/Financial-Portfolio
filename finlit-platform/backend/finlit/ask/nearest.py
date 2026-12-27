@@ -83,8 +83,8 @@ def _index() -> List[Tuple[re.Pattern, Dict[str, Any], int]]:
 
 
 def glossary_term(question: str) -> Optional[Dict[str, Any]]:
-    """The Glossary term the question asks about: the one right after its asking words ("What is a REIT ...") before any other; otherwise the
-    most specific it names, the longest name or alias found as whole words (a term's own name or acronym before an acronym inside another
+    """The Glossary term the question asks about, when it asks what one is (_asked: the asked term or none, never a later one in its place);
+    otherwise the most specific it names, the longest name or alias found as whole words (a term's own name or acronym before an acronym inside another
     term's name), the earliest in the question among equals. Pure: tested."""
     got = _match(question)
     return got[0] if got else None
@@ -100,7 +100,13 @@ _MEANING = re.compile(r"(?:^|[?.;:,(]\s*|\band\s+|\bso\s+)(?:what(?:'s| is| are|
 def opener_leads(question: str) -> bool:
     """True when the question asks what the Glossary term it names means: the meaning is then the answer and opens the reply. Pure: tested."""
     got = _match(question)
-    if not got or not _MEANING.search((question or "")[:got[1]]):
+    if not got:
+        return False
+    before = (question or "")[:got[1]]
+    lead = re.search(r"(?<![A-Za-z0-9])([A-Z][A-Za-z0-9&/+-]{1,9})\s+$", before)
+    if lead and _ACRONYM.fullmatch(lead.group(1)) and not _MEANING.search(before):
+        before = before[:lead.start()]                            # "What is IPO grey market premium?": the acronym before it qualifies it
+    if not _MEANING.search(before):
         return False
     after = (question or "")[got[1]:]
     if _HOW.search((question or "")[:got[1]]) and not _WORKS.search(after[:80]):
@@ -122,22 +128,96 @@ _WORKS = re.compile(r"^[^?,;]{0,50}?\s(?:works?|operates?|functions?)\b", re.I)
 _OF_NAMED = re.compile(r"^[^?,;]{0,60}?\b(?:of|for|at|in)\s+(?:the\s+)?(?-i:[A-Z])\w", re.I)
 
 
+# The asked phrase of a "What is X" question ends at a mark, a joining word or a comparison ("What is beta, and how ...", "What is alpha in
+# a mutual fund's expense ratio?", "net interest margin for a bank?").
+_WHAT = re.compile(r"(?:^\s*|[?.!]\s+)(?:what(?:'s| is| are| was| were)|explain|define|describe|meaning of|what is meant by)"
+                   r"\s+(?:an?\s+|the\s+)?", re.I)
+_STOP = re.compile(r"[,;:?.!()]|\s(?:and|or|as|versus|vs\.?|compared|comparing|for|in|with|than|differ\w*|different)\b", re.I)
+_asked_terms: Optional[List[Tuple[re.Pattern, Dict[str, Any], int]]] = None
+
+
+def _asked_index() -> List[Tuple[re.Pattern, Dict[str, Any], int]]:
+    """Every name a term has, matched only against a WHOLE short asked phrase ("What is beta?", "What is an index fund?", "What is book value
+    per share?", "What is GNPA and ..."): there a short or common name and a one-word acronym alias are what the question asks, so _specific's
+    caution, made for a term named in passing, does not apply. A space may stand for a hyphen ("debt to equity ratio")."""
+    global _asked_terms
+    if _asked_terms is None:
+        from .pages import glossary_terms
+        out = []
+        for t in glossary_terms():
+            names = dict(_names_of(t))
+            for a in t.get("aliases") or []:
+                a = " ".join(str(a).split())
+                if _ACRONYM.fullmatch(a):
+                    names.setdefault(a, 1)
+            for n, rank in names.items():
+                if len(n) >= 2:
+                    body = r"[\s-]+".join(re.escape(w) for w in re.split(r"[\s-]+", n))
+                    out.append((re.compile(body + r"(?:s|es)?", 0 if _ACRONYM.fullmatch(n) else re.I), t, len(n) * 10 + rank))
+        _asked_terms = sorted(out, key=lambda x: -x[2])
+    return _asked_terms
+
+
+def _whole_name(phrase: str) -> Optional[Dict[str, Any]]:
+    """The term whose name is the whole phrase; a lower-case acronym counts only so ("what is roce")."""
+    p = phrase.strip(" '\"")
+    for pat, t, _ in _asked_index():
+        if pat.fullmatch(p) or (pat.flags & re.I == 0 and re.fullmatch(r"[a-z][a-z0-9&]{1,7}", p) and pat.fullmatch(p.upper())):
+            return t
+    return None
+
+
 def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
-    """The term the question names and where: the one it asks about ("What is a REIT ..., compared with a bank fixed deposit?": REIT, right
-    after the asking words) before any other, however long (the coordinator, 27 Dec 2026, B7's trace); otherwise the longest name, the earliest
-    among equals."""
+    """The term the question names and where (the coordinator, 27 Dec 2026):
+    - the term straight after its asking words wins over a longer one later ("What is a REIT ..., compared with a bank fixed deposit?"), but
+      it must END its phrase: a held name carrying 's, or followed straight by another held name, hands the question on to the later one
+      ("What is IPO grey market premium?": Grey market premium; "What are SEBI's fund categories: large cap, ...": Large cap);
+    - when nothing held follows the asking words and the asked phrase is short, the phrase must itself be a held name ("What is beta?",
+      "What is net interest margin for a bank?") or nothing is: a later term is never defined in the asked one's place ("What is a debenture,
+      and how does it compare to a fixed deposit?");
+    - otherwise the longest name, the earliest among equals."""
     q = question or ""
-    best: Optional[Tuple[int, int, Dict[str, Any]]] = None
-    asked: Optional[Tuple[int, int, Dict[str, Any]]] = None
+    found: List[Tuple[int, int, Dict[str, Any], int]] = []            # (start, rank, term, end): each name where first found, none overlapping
     for pat, t, n in _index():
-        for m in pat.finditer(q):
-            if _MEANING.search(q[:m.start()]) and (asked is None or n > asked[0] or (n == asked[0] and m.start() < asked[1])):
-                asked = (n, m.start(), t)
-            if best is None or n > best[0] or (n == best[0] and m.start() < best[1]):
-                best = (n, m.start(), t)
-            break                                                     # the first place a name is found is where it counts
-    got = asked or best
-    return (got[2], got[1]) if got else None
+        m = pat.search(q)
+        if m and not any(m.start() < f[3] and f[0] < m.end() for f in found):
+            found.append((m.start(), n, t, m.end()))
+    found.sort(key=lambda f: f[0])
+    w = _WHAT.search(q)
+    if w:
+        stop = _STOP.search(q, w.end())
+        phrase = q[w.end():stop.start() if stop else len(q)]
+        whole = _whole_name(phrase) if 0 < len(phrase.split()) <= 4 else None
+        if whole is not None:
+            return whole, w.end()                                     # the whole asked phrase is a held name ("debt to equity ratio")
+    for i in range(len(found)):
+        if not _MEANING.search(q[:found[i][0]]):
+            continue
+        while True:                                                   # the asked term must end its phrase
+            e = found[i][3]
+            owner = re.match(r"['\u2019]s\b", q[e:])
+            if i + 1 < len(found) and (owner or not q[e:found[i + 1][0]].strip()):
+                i += 1
+            elif owner:
+                return None                                           # "SEBI's ..." with nothing held after it
+            else:
+                return found[i][2], found[i][0]
+    w = _WHAT.search(q)
+    if w and not re.match(r"differences?\b", q[w.end():], re.I):
+        stop = _STOP.search(q, w.end())
+        end = stop.start() if stop else len(q)
+        phrase = q[w.end():end]
+        inside = [f for f in found if w.end() <= f[0] and f[3] <= end]
+        if inside:
+            last = [f for f in inside if not q[f[3]:end].strip(" '\"")]
+            if last:
+                return last[0][2], last[0][0]                         # "What is Bajaj Finance's ROE, ...": the phrase ends with it
+        elif (stop and 0 < len(phrase.split()) <= 2 and re.fullmatch(r"[A-Za-z][A-Za-z -]*", phrase.strip())
+              and (re.match(r"\s(?:in|for)\b", stop.group(0))
+                   or re.match(r"(?:,\s*|\s+)(?:and\s+)?(?:how|what|why|which|is|are|does|do)\b", q[end:] if stop.group(0) != "," else q[end:]))):
+            return None                                               # "What is a debenture, and how does it compare to ...": not held
+    best = max(found, key=lambda f: (f[1], -f[0]), default=None)
+    return (best[2], best[0]) if best else None
 
 
 def _clip(text: str, n: int = OPENER_WORDS) -> str:

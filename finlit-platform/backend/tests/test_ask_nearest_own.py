@@ -253,3 +253,38 @@ def test_an_acronym_is_matched_only_as_written():
         "How are car and two-wheeler makers doing?")["term"].lower()
     assert nearest.glossary_term("Should I start a sip this month?") is None or "systematic" not in nearest.glossary_term(
         "Should I start a sip this month?")["term"].lower()
+
+
+@pytest.mark.parametrize("q, want", [
+    # the coordinator's review of #2769 (27 Dec 2026): the asked term ENDS its phrase
+    ("What is IPO grey market premium?", "Grey market premium"),
+    ("What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?", "Large cap"),
+    ("What is Bajaj Finance's ROE, and what drives it?", "ROE"),
+    ("What is India's current account deficit as a share of GDP?", "Current account"),
+    # a short or common name, an acronym alias, a hyphenated name, a lower-case acronym: when it IS the whole asked phrase
+    ("What is beta?", "Beta"),
+    ("What is book value per share?", "Book value per share"),
+    ("What is net interest margin for a bank?", "Net interest margin"),
+    ("What is an index fund?", "Index fund"),
+    ("What is a fund of funds?", "Fund of funds"),
+    ("What is GNPA and how does it differ from provision coverage ratio?", "Gross NPA"),
+    ("What is debt to equity ratio?", "Debt-to-equity"),
+    ("what is roce", "ROCE"),
+])
+def test_the_asked_term_ends_its_phrase(q, want):
+    assert want in nearest.glossary_term(q)["term"]
+
+
+@pytest.mark.parametrize("q", [
+    # what is asked about is not held: a later term is never defined in its place
+    "What is alpha in a mutual fund's expense ratio?",
+    "What is a debenture, and how does it compare to a fixed deposit?",
+    "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
+])
+def test_an_unheld_asked_term_is_not_replaced_by_a_later_one(q):
+    assert nearest.glossary_term(q) is None
+
+
+def test_a_held_acronym_before_the_term_does_not_stop_its_meaning_leading():
+    assert nearest.opener_leads("What is IPO grey market premium?")
+    assert not nearest.opener_leads("What is Bajaj Finance's ROE?")          # a figure of a company: the gap leads, as before
