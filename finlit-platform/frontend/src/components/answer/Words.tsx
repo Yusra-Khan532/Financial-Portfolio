@@ -50,19 +50,22 @@ export function Cites({ ids, always = false }: { ids: (string | undefined)[]; al
 }
 
 /** One figure: its display as the server wrote it (never formatted here); a derived one explains itself on tap. */
-export function Fig({ k, short = false }: { k: string; short?: boolean }) {
+export function Fig({ k, short = false, abbr = false }: { k: string; short?: boolean; abbr?: boolean }) {
   const doc = useDoc();
   const [open, setOpen] = useState(false);
   const c: Cell | undefined = doc.cells[k];
   if (!c) return null;
   // the server's display as written; only its number and unit are bound so a line never ends between them ("₹5,961" / "crore")
   const text = (short && c.short ? c.short : c.display).replace(/([\d%]) (crore|lakh|Cr|pp|percentage|days|times)\b/g, "$1\u00a0$2");
-  if (!c.derived) return <span className="ans-fig">{nb(text)}</span>;
+  // in a table on a phone, "−0.7 percentage points" is written "−0.7 pts" (the full words stay for a screen reader)
+  const pts = abbr && /\bpercentage\u00a0?\s?points?\b/.test(text) ? text.replace(/percentage(\u00a0|\s)points?/, "pts") : null;
+  const shown = pts ? <><span className="pp-long">{nb(text)}</span><span className="pp-short" aria-hidden="true">{nb(pts)}</span></> : nb(text);
+  if (!c.derived) return <span className="ans-fig">{shown}</span>;
   // a truly inline control (a <button> is a box a line may break after, "6.3%" / "."): Enter or Space opens it like a button
   const toggle = () => setOpen((o) => !o);
   return <span className="ans-fig ans-der">
     <span role="button" tabIndex={0} className="ans-derb" aria-expanded={open} title={`Worked out by FinLit: ${c.derived.formula}`} onClick={toggle}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{nb(text)}</span>
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{shown}</span>
     {open && <span className="ans-dernote" role="note">Worked out by FinLit: {c.derived.formula}</span>}
   </span>;
 }

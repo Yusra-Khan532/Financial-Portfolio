@@ -239,6 +239,16 @@ describe("Auto and Detailed", () => {
   });
 });
 
+describe("percentage points in a table", () => {
+  it("are written in full, with a short form for a phone that a screen reader skips", () => {
+    const { container } = draw(MARUTI);
+    const f = [...container.querySelectorAll(".ans-tbl.ans-main .ans-fig")].find((x) => x.querySelector(".pp-short"))!;
+    expect(f.querySelector(".pp-long")?.textContent).toMatch(/percentage points$/);
+    expect(f.querySelector(".pp-short")?.textContent).toMatch(/\u00a0?pts$/);
+    expect(f.querySelector(".pp-short")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
 describe("in the panel", () => {
   const ask = async (doc: unknown) => {
     ai.runs = [[{ type: "meta", limit: 100, used: 2, left: 98, resets: "2027-01-01", cached: false }, { type: "text", text: "Plain words of the answer." },

@@ -126,6 +126,35 @@ try {
           }
         }
         // a figure broken across lines ("₹1,00,696" / "crore")
+        // no two pieces of visible text overlap: every text node's line boxes and every chart label, pairwise; more than 1 px both ways fails,
+        // naming both texts (the coordinator's point 19: four figures drawn on top of each other must go red)
+        const pieces = [];
+        const tw = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+          const el = n.parentElement;
+          if (!el || !n.textContent.trim() || el.closest(".ans-sr, svg")) continue;
+          const cs = getComputedStyle(el);
+          if (cs.visibility === "hidden" || cs.display === "none") continue;
+          const r = document.createRange(); r.selectNodeContents(n);
+          for (const x of r.getClientRects()) if (x.width > 1 && x.height > 1) pieces.push({ t: n.textContent.trim().slice(0, 30), x, n });
+        }
+        for (const t of doc.querySelectorAll("svg text")) { const x = t.getBoundingClientRect(); if (x.width > 1 && t.textContent.trim()) pieces.push({ t: t.textContent.trim().slice(0, 30), x, n: t }); }
+        for (let i = 0; i < pieces.length; i++) for (let j = i + 1; j < pieces.length; j++) {
+          const a = pieces[i], c = pieces[j];
+          if (a.n === c.n || a.n.contains?.(c.n) || c.n.contains?.(a.n)) continue;
+          const ox = Math.min(a.x.right, c.x.right) - Math.max(a.x.left, c.x.left), oy = Math.min(a.x.bottom, c.x.bottom) - Math.max(a.x.top, c.x.top);
+          if (ox > 1 && oy > 1) out.push(`texts overlap: "${a.t}" and "${c.t}"`);
+        }
+        // a chart's value never runs into a bar other than its own ("4,86,326" over FY22's bar)
+        for (const v of doc.querySelectorAll("svg text.ans-v")) {
+          const vx = v.getBoundingClientRect(), own = v.closest("g")?.querySelector("rect");
+          for (const bar of v.closest("svg").querySelectorAll("rect")) {
+            if (bar === own) continue;
+            const bx = bar.getBoundingClientRect();
+            const ox = Math.min(vx.right, bx.right) - Math.max(vx.left, bx.left), oy = Math.min(vx.bottom, bx.bottom) - Math.max(vx.top, bx.top);
+            if (ox > 1 && oy > 1) { out.push(`a chart value runs into another bar: "${v.textContent}"`); break; }
+          }
+        }
         // no single word split across two lines anywhere in the answer ("percenta" / "ge points")
         const walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -173,7 +202,8 @@ try {
           for (const td of tr.querySelectorAll("td.n")) { const r = td.getBoundingClientRect(); if (r.width && name && r.top >= name.bottom - 1) out.push(`a table figure dropped under its row name: "${td.textContent.trim()}"`); }
         }
         // a figure of the document's tables that no visible element shows
-        const seen = [...doc.querySelectorAll(".ans-fig")].filter((f) => { const r = f.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map((f) => f.textContent.replace(/\s+/g, " ").trim());
+        const seen = [...doc.querySelectorAll(".ans-fig")].filter((f) => { const r = f.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+          .map((f) => (f.querySelector(".pp-long")?.textContent ?? f.textContent).replace(/\s+/g, " ").trim());   // "pts" on a phone is the same figure
         const norm = (t) => t.replace(/\s+/g, " ").trim();
         for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
         return [...new Set(out)];

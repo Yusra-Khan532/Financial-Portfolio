@@ -81,7 +81,7 @@ export function AnswerTable({ b }: { b: Table }) {
     if ("text" in x) return { body: <>{mark}<Words l={x.text} links /></>, tone: "" };
     const cl: Cell = doc.cells[x.cell];
     const tone = isChange(c) ? toneOf(cl, r.good) : "";
-    return { body: <>{mark}<Fig k={x.cell} short={usesShort(c)} /></>, tone };
+    return { body: <>{mark}<Fig k={x.cell} short={usesShort(c)} abbr /></>, tone };
   };
   const td = (r: Row, c: Column, best?: string, inPhone = false) => {
     const { body, tone } = cellOf(r, c, best);

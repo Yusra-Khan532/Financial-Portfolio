@@ -109,10 +109,14 @@ export function AnswerBars({ b }: { b: Chart }) {
             onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((p) => (p === i ? null : i))}>
             <title>{tip(i)}</title>
             <rect x={x} y={top} width={bw} height={h} rx={3} />
-            {on && (() => { const wide = t.length * CH > band - 4;     // wider than its slot: anchored to its bar's outer edge, never over the neighbour
+            {on && (() => { const wide = t.length * CHB > band - 4;     // wider than its slot: anchored to its bar's outer edge, never over the neighbour
               const anchor = wide && i === 0 ? "start" : wide && i === n - 1 ? "end" : "middle";
               const tx = anchor === "start" ? Math.max(LG, x) : anchor === "end" ? Math.min(PW, x + bw) : valueAt(t, cx(i));
-              return <text className="ans-v" x={tx} y={neg ? y(0) - 7 : top - 7} textAnchor={anchor}>{t}</text>; })()}{/* a loss's value above the base line, clear of the periods */}
+              // a value that reaches over a neighbour's bar is lifted above that bar's top, never drawn into it
+              const w = t.length * CHB, l = anchor === "start" ? tx : anchor === "end" ? tx - w : tx - w / 2, rgt = l + w;
+              const over = b.series[0].values.flatMap((u, j) => { if (j === i || u == null) return []; const bx = cx(j) - bw / 2; return bx < rgt && bx + bw > l ? [Math.min(y(u), y(0))] : []; });
+              const ty = neg ? y(0) - 7 : Math.min(top - 7, ...over.map((o) => o - 7));
+              return <text className="ans-v" x={tx} y={Math.max(13, ty)} textAnchor={anchor}>{t}</text>; })()}{/* a loss's value above the base line, clear of the periods */}
           </g>;
         }) : b.series.map((s, si) => {
           const pts = s.values.map((v, i) => (v == null ? null : [cx(i), y(v)] as const));
