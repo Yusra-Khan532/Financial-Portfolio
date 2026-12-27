@@ -131,6 +131,12 @@ def _plain(fragment: str) -> str:
     return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", t)).split())
 
 
+def lead_text(answer_line: Optional[str], first_text: str) -> str:
+    """A Learn section's lead as the page shows it: its lead line read as text (A14's audit F4, 26 Dec 2026: a live figure's <span> or a link
+    was shown raw), else the section's first sentence. Pure: tested."""
+    return _plain(answer_line or "") or sentences(first_text, 1)
+
+
 def sentences(text: str, n: int) -> str:
     """The first n sentences of a text (never cut inside 12.4% or ₹1.2 L Cr). Pure: tested."""
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹(“\"])", (text or "").strip())
@@ -592,7 +598,7 @@ async def section_card(conn: Any, key: str, doc: Doc, levels: Sequence[str]) -> 
     if not pieces:
         return None
     c = cite(doc, s["title"], "", s["as_of"])
-    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
+    lead = lead_text(s["answer_line"], pieces[0]["text"])
     if not lead:
         return None
     lines = [f"{s['title']}: {doc.name} (FinLit Learn, {'Full report' if s['view'] == 'full' else 'Quick view'})", f"{lead} [{c}]"]
