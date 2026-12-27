@@ -55,10 +55,6 @@ LEGACY = {"market_cap": "market_cap", "price": "price", "pe": "pe", "pb": "pb", 
           "pillar_growth": "pillar_growth", "pillar_profitability": "pillar_profitability", "pillar_balance": "pillar_balance", "pillar_technical": "pillar_technical"}
 
 
-# 27 Dec 2026 (coordinator): ROCE is FinLit's own, from the company's statements (snapshot.finlit_roce); the old table's ROCE is the provider's,
-# another basis, so a company without stored statements shows none rather than mixing two bases in one column (and stays out of medians,
-# presets and scores until its own build gives one)
-NOT_FROM_LEGACY = frozenset({"roce"})
 _ZERO = re.compile(r'"(?:price|market_cap)": ?0(?:\.0+)?[,}]')   # a stored report's price or market cap of 0: a missing figure (task #542)
 
 
@@ -172,7 +168,29 @@ def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dic
     return [r for r in rows if id(r) not in drop] if drop else rows
 
 
+ROCE_SWITCH_SHARE = 0.95      # 27 Dec 2026 (coordinator): the ROCE column moves to FinLit's own basis once 95% of rows above Rs 1,000 Cr carry it
+ROCE_SWITCH_CAP = 1000.0
+
+
 class Table:
+    def _roce_one_basis(self, fin: List[bool], prov: List[float], prov3: List[float]) -> str:
+        """One basis in the ROCE column, never a mix: until ROCE_SWITCH_SHARE of the rows above ROCE_SWITCH_CAP carry FinLit's own ROCE
+        (snapshot.finlit_roce), every row shows the provider's figure, as before (a rebuilt row its kept roce_provider); from then on every row
+        shows FinLit's, and a row not yet rebuilt shows none until its own build. Filters, presets, medians and scores read this column."""
+        caps = self.cols["market_cap"]
+        big = [i for i, c in enumerate(caps) if c == c and c > ROCE_SWITCH_CAP]
+        share = (sum(fin[i] for i in big) / len(big)) if big else 0.0
+        self.roce_share = round(share, 4)
+        on_finlit = share >= ROCE_SWITCH_SHARE
+        for i, f in enumerate(fin):
+            if on_finlit and not f:
+                self.cols["roce"][i] = NAN
+                self.cols["roce_3y"][i] = NAN
+            elif not on_finlit and f:
+                self.cols["roce"][i] = prov[i]
+                self.cols["roce_3y"][i] = prov3[i]
+        return "finlit" if on_finlit else "provider"
+
     def __init__(self, rows: List[dict], members: Dict[str, List[str]], score_move: Dict[str, float], fno: Optional[Dict[str, bool]] = None,
                  prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None):
         self.loaded = time.time()
@@ -194,9 +212,13 @@ class Table:
         self.ax_ready: List[bool] = []
         self.q_end: List[float] = []   # the quarter-end (yyyymmdd) the company's q_* figures are for; NaN when not stored
         self.p2_fy: List[float] = []   # Phase 2 pack 04: the year FY means for the company (2026 for FY26); NaN when not stored
+        roce_fin: List[bool] = []; roce_prov: List[float] = []; roce3_prov: List[float] = []
         for r in rows:
             raw = r.get("metrics")
             m: Dict[str, Any] = json.loads(raw) if isinstance(raw, str) else (raw or {})
+            roce_fin.append(_num(m.get("roce_finlit")) == 1.0)
+            roce_prov.append(_num(m.get("roce_provider")))
+            roce3_prov.append(_num(m.get("roce_3y_provider")))
             self.symbols.append(r["symbol"])
             self.name.append(r.get("name") or r["symbol"])
             self.sector.append(r.get("macro_sector") or r.get("sector"))
@@ -207,7 +229,7 @@ class Table:
             for k, col in self.cols.items():
                 v = m.get(k)
                 if v is None:
-                    if k in LEGACY and not m and k not in NOT_FROM_LEGACY:
+                    if k in LEGACY and not m:
                         v = r.get(LEGACY[k])
                     if v is None:
                         col.append(NAN)   # most cells of a listing-only row: no parsing
@@ -223,6 +245,7 @@ class Table:
             self.ax_sig_fy.append(m.get("ax_sig_fy") if isinstance(m.get("ax_sig_fy"), str) else None)
             self.ax_miss.append(m.get("ax_miss") if isinstance(m.get("ax_miss"), dict) else {})
             self.ax_ready.append(isinstance(m.get("ax_miss"), dict) and _num(m.get("m_ver")) >= METRICS_VERSION)
+        self.roce_basis = self._roce_one_basis(roce_fin, roce_prov, roce3_prov)
         self.sector, self.sector_alias = _tidy_sectors(self.sector)   # variant spellings of one sector share a label in the filter, the cap and the tables; the stored label is untouched
         self.industry, self.industry_alias = _tidy_sectors(self.industry)   # the same for industries ("Oil, Gas & Consumable Fuels" and "Oil Gas & Consumable Fuels" are one)
         self.sector_label, _ = _tidy_sectors(self.sector_label)   # same merge of spellings; the prebuilt screens group, cap and tag on this field

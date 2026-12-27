@@ -156,6 +156,7 @@ def strip_retired_score(section: str, data: Dict[str, Any]) -> Dict[str, Any]:
             meta.pop("scoreModel", None)
     elif section == "ratios":
         data.pop("score", None)
+        data.pop("roceProvider", None)   # the provider's ROCE kept beside FinLit's for the change-over (snapshot.finlit_roce): never served
         meta = data.get("meta")
         if isinstance(meta, dict):
             meta.pop("scoreModel", None)

@@ -473,6 +473,9 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
     hrows, periods = hist.setdefault("rows", {}), hist.get("periods") or []
     blanks = ratio_view.setdefault("blanks", {})
     old = latest.get("roce") or {}
+    # the provider's figure is kept beside FinLit's (never shown; entitlements drops it from every answer) so that the screener, medians,
+    # presets and scores can stay on one basis until most rows carry FinLit's (screener/data.py ROCE_SWITCH_SHARE)
+    ratio_view["roceProvider"] = {"value": old.get("value"), "period": old.get("period"), "history": list(hrows.get("roce") or [])}
 
     def drop(reason: str) -> None:
         latest.pop("roce", None)

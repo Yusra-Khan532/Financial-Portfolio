@@ -113,12 +113,30 @@ def test_the_one_off_check_reads_the_same_four_quarters():
     assert e["level"] == "some" and e["basis"] == "four_quarters_over_latest_capital" and e["exceptionalCr"] == 200.0 and e["period"] == "the four quarters to Sep 2026"
 
 
-def test_the_screener_never_takes_roce_from_the_old_table():
-    # a company with no stored statements keeps its old-table figures until its own build, but not the provider's ROCE: one basis per column
+def _row(sym, cap, roce, finlit=None, provider=None):
+    m = {"market_cap": cap, "roce": roce, "roce_3y": roce}
+    if finlit is not None:
+        m.update(roce_finlit=1.0 if finlit else 0.0, roce_provider=provider, roce_3y_provider=provider)
+    return {"symbol": sym, "name": sym, "metrics": json.dumps(m)}
+
+
+def test_the_screener_column_holds_one_basis_and_switches_at_95_percent_of_large_rows():
     import math
     from finlit.screener.data import Table
-    t = Table([{"symbol": "OLDROW", "name": "Old Row", "metrics": None, "roe": 12.0, "roce": 51.73, "pe": 10.0},
-               {"symbol": "NEWROW", "name": "New Row", "metrics": json.dumps({"roe": 9.0, "roce": 14.79, "pe": 9.0})}], {}, {})
-    i, j = t.symbols.index("OLDROW"), t.symbols.index("NEWROW")
-    assert math.isnan(t.cols["roce"][i]) and t.cols["roe"][i] == 12.0
-    assert t.cols["roce"][j] == 14.79
+    # 1 of 2 large rows rebuilt: below 95%, so every row shows the provider's figure (the rebuilt one its kept provider figure)
+    t = Table([_row("A", 5000, 14.79, True, 51.73), _row("B", 5000, 20.0), _row("SMALL", 50, 9.0, True, 8.0)], {}, {})
+    assert t.roce_basis == "provider" and t.roce_share == 0.5
+    assert [t.cols["roce"][t.symbols.index(s)] for s in ("A", "B", "SMALL")] == [51.73, 20.0, 8.0]
+    # every large row rebuilt: FinLit's basis; a row not yet rebuilt shows none rather than the other basis
+    t = Table([_row("A", 5000, 14.79, True, 51.73), _row("B", 5000, 21.0, True, 20.0), _row("OLD", 500, 9.0)], {}, {})
+    assert t.roce_basis == "finlit"
+    assert t.cols["roce"][t.symbols.index("A")] == 14.79 and math.isnan(t.cols["roce"][t.symbols.index("OLD")])
+
+
+def test_the_providers_figure_is_kept_for_the_change_over_and_never_served():
+    from finlit.auth.entitlements import redact_section
+    v = run(view(), *tables())
+    assert v["roceProvider"] == {"value": 7.29, "period": "TTM", "history": [9.0, 7.29]}
+    data = {**v, "valuationHistory": {"rows": {}, "periods": []}, "history": {"periods": ["FY25", "FY26"], "rows": dict(v["history"]["rows"])}}
+    for plan in ("free", "gold"):
+        assert "roceProvider" not in redact_section("ratios", json.loads(json.dumps(data)), plan)
