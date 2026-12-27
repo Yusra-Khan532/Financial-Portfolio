@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./auth", () => ({ useAuth: () => ({ showcase: [], user: null }) }));
@@ -50,7 +50,7 @@ describe("which pages open with their text (public/theme-init.js)", () => {
 describe("the style that shows the text", () => {
   it("hides the logo only over a page's own text, and adds no movement: header room, no fade, no late font, the table's size", () => {
     expect(css).toContain('html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: none; }');
-    expect(css).toContain('html[data-text-first="page"] :is(#root > main[data-seo] > *, main > .server-copy) { animation: none; }');
+    expect(css).toContain('html[data-text-first="page"] main > * { animation: none; }');   // the server's <main> and the app's: the text never fades twice
     expect(css).toContain('html[data-text-first="page"] [data-seo] :is(h1, h2, h3) { font-family: inherit; }');
     for (const px of [65, 116, 108]) expect(css).toContain(`calc(${px}px + env(safe-area-inset-top, 0px))`);
     expect(read("src/styles/preparing.css")).toContain(".server-copy :is(th, td) { white-space: normal; padding: 8px 6px; }");   // the same rule for both
@@ -136,5 +136,14 @@ describe("the logo's minimum time and the reader's place", () => {
     at("/stocks/500002"); expect(to).not.toHaveBeenCalled();
     cleanup(); at("/stocks/500002"); expect(to).toHaveBeenCalledTimes(1);   // only the page the visit opened with
     cleanup(); forgetFirstPlace(); serverSent("/funds/900001", "on"); at("/funds/900001"); expect(to).toHaveBeenCalledTimes(2);
+  });
+  it("the next page opened inside the app comes in as pages always do", async () => {
+    window.scrollTo = vi.fn() as never;
+    let go: (p: string) => void = () => {};
+    const Top = () => { useRouteTop(); go = useNavigate(); return null; };
+    render(<MemoryRouter initialEntries={["/stocks/500002"]}><Top /></MemoryRouter>);
+    expect(document.documentElement.getAttribute("data-text-first")).toBe("page");
+    await act(async () => { go("/stocks/OTHER"); });
+    expect(document.documentElement.getAttribute("data-text-first")).toBe("on");
   });
 });

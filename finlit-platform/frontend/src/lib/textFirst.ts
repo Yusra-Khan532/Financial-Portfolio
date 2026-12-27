@@ -11,6 +11,11 @@ export const textFirst = (path: string): ServerPage | null => (mark() === "page"
 /** The opening logo has no minimum time over a page whose text the server sent. */
 export const noLogoWait = (path: string): boolean => mark() !== null && serverPage(path) !== null;
 
+/** The reader has gone on to another page inside the app: that one opens as pages always do. */
+export function pageLeft(): void {
+  if (mark() === "page") document.documentElement.setAttribute("data-text-first", "on");
+}
+
 let first = true;
 /** Once, for the page the visit opened with: the reader may have scrolled its text before the app was there, so the app must not put it back at the top. */
 export function keepsFirstPlace(path: string): boolean {

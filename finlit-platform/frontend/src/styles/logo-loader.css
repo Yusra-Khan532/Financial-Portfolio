@@ -19,8 +19,9 @@ html[data-theme="dark"] .ll { --ll-f1: #8EDDB4; --ll-f2: #52AF80; --ll-f3: #2E8B
 html[data-splash="seen"] #ll-boot { display: none; }
 /* Task #666 (27 Dec 2026): the server's text is this page's own (public/theme-init.js TEXT_FIRST), so it shows at once and the logo stays away. */
 html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: none; }
-/* it is there whole, without the fade a page comes in with, and the app's copy of it takes over unseen */
-html[data-text-first="page"] :is(#root > main[data-seo] > *, main > .server-copy) { animation: none; }
+/* it is there whole, without the fade a page comes in with (styles/luxe.css main > *), and so is the app's page around its copy: faded in again, the text
+   went away under the reader's eyes and came back. The next page opened in the app fades in as always (lib/textFirst.ts pageLeft). */
+html[data-text-first="page"] main > * { animation: none; }
 /* the header's room (65 px, 57 on a phone) and the section chips' under it (51 px), so the text does not move when they come (styles/mobile-app.css .ma-hub) */
 html[data-text-first="page"] #root > main[data-seo] { border-top: calc(65px + env(safe-area-inset-top, 0px)) solid transparent; }
 @media (max-width: 860px) { html[data-text-first="page"] #root > main[data-seo] { border-top-width: calc(116px + env(safe-area-inset-top, 0px)); } }
