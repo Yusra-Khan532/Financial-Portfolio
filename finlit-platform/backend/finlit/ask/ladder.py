@@ -485,10 +485,12 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = piece_text(p, question).split()
+        whole = piece_text(p, question)
+        frame = re.search(r' FinLit answers this as: "[^\n]{3,300}?\?"$', whole)   # BNK-16 (run 6): the frame is never cut, only the answer
+        words = (whole[:frame.start()] if frame else whole).split()
         if not words:
             continue
-        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
+        text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "") + (frame.group(0) if frame else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")

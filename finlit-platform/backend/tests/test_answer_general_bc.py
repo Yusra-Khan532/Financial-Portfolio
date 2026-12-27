@@ -382,3 +382,15 @@ def test_each_meaning_side_by_side_says_whose_it_is():
 def test_an_outlook_is_never_an_explanation(q):
     # run 6 (CMD-15, MAC-09): "an explanation of the outlook" is no English; the outlook is what isn't held
     assert "an explanation of" not in D.to_text(G.honest(q, [])).split("\n")[0]
+
+
+def test_a_long_answer_is_cut_but_its_frame_never():
+    # BNK-16 (run 6): the cut at TEXT_WORDS fell inside "FinLit answers this as: "...?"", which was then framed twice and read as not held
+    from finlit.ask import ladder
+    long = " ".join(["Up to ₹5 lakh per depositor per bank, principal and interest together, by the DICGC."] * 12)
+    p = {"text": long, "heading": "How much of my bank deposit is insured in India?", "section": "Questions people ask",
+         "cite": "FinLit Learn: Why banks fail › Questions people ask › How much of my bank deposit is insured in India? · 27 Dec 2026",
+         "link": "/learn/economy/bank-failures-and-safeguards#faq"}
+    line = ladder.piece_lines([p], "Is my bank deposit insured, and up to how much?")[0]
+    assert 'FinLit answers this as: "How much of my bank deposit is insured in India?" (FinLit Learn:' in line
+    assert line.count("FinLit answers this as") == 1 and "in…" not in line
