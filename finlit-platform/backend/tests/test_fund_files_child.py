@@ -119,6 +119,17 @@ def test_the_childs_result_crosses_as_json_and_comes_back_identical_on_the_hdfc_
     assert back == stats and back["parsed"][0][1].as_of == date(2026, 9, 30)
 
 
+def test_an_unexpected_type_in_the_result_raises_never_turns_into_text():
+    import io
+    good = {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [], "reader": "r", "parsed": []}
+    fh = io.StringIO()
+    F.dump_result(good, fh)
+    assert json.loads(fh.getvalue())["reader"] == "r"
+    for bad in ({**good, "families": {"a", "b"}}, {**good, "when": date(2026, 11, 30)}, {**good, "errors": [object()]}):
+        with pytest.raises(TypeError):
+            F.dump_result(bad, io.StringIO())
+
+
 def test_the_index_crosses_as_json_and_matches_the_same():
     idx = P.Index()
     idx.add(152655, "SBI Automotive Opportunities Fund - Direct Plan - Growth", "SBI Mutual Fund", "sbi|auto|sbi automotive opportunities fund")

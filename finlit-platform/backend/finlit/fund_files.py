@@ -235,8 +235,14 @@ def child_main(argv: List[str]) -> int:
         job = json.load(fh)
     stats = read_file(job["path"], house_of(job["house"]), date.fromisoformat(job["month"]), job["file"], index_from_json(job["index"]))
     with open(out, "w", encoding="utf-8") as fh:
-        json.dump(stats_to_json(stats), fh, default=str)
+        dump_result(stats, fh)
     return 0
+
+
+def dump_result(stats: dict, fh) -> None:
+    """The child's result as strict JSON: an unexpected type raises (no default=str), so a new field can never come back as text of the wrong type;
+    the child then stops and the upload says "not read" with the reason."""
+    json.dump(stats_to_json(stats), fh)
 
 
 async def read_in_child(path: str, house: House, month: date, file_name: str, idx, mb: int = CHILD_MEM_MB, seconds: int = CHILD_SECONDS) -> dict:
