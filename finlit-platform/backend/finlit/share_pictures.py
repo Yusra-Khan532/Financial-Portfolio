@@ -79,7 +79,7 @@ def company(sym: str, short: str, codes: str, industry: Optional[str], f: Dict[s
     held = ((own.get("mix") or {}).get("promoters") or [None])[0]
     if held is not None and own.get("asOf"):
         facts.append(("Promoters' holding", f"{held:.2f}%", str(own["asOf"])))
-    return Card(f"stocks/{sym}", " \u00b7 ".join(x for x in ("Listed company", _words(industry)) if x), short, codes + basis, tuple(facts))
+    return Card(f"stocks/{sym}", " \u00b7 ".join(x for x in ("Indian company" if f.get("lastTrade") else "Listed company", _words(industry)) if x), short, codes + basis, tuple(facts))
 
 
 @_never_fails

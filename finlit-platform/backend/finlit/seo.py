@@ -1139,6 +1139,12 @@ def _term_link(tid: Optional[str], text: str) -> str:
     return f'<a href="/glossary/{_e(tid)}">{_e(text)}</a>' if tid and tid in TERMS else _e(text)
 
 
+def last_trade_words(f: Dict[str, Any]) -> str:
+    """Task #939: what the page says of a company that has long not traded (lasttrade.day_of); "" for every other. It states a day, never a reason."""
+    day = say_day(_day(f.get("lastTrade")))
+    return f"The last trade in FinLit's price records is of {day}." if day else ""
+
+
 def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     """Task #663 (Phase 1 part 2): the answer-first reading and the questions people ask, in the words the crawler page uses, so the React report
     (GET /api/stocks/{symbol}/answers) and the crawler HTML say the same thing. Numbers only, each dated; never advice. Empty lists when the figures
@@ -1149,6 +1155,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
     fy = f.get("fundamentalsAsOf") or ""
     ratios_day = say_day(_day(f.get("ratiosAsOf")))
+    year_to = "in the twelve months of its latest figures" if f.get("lastTrade") else "over the last twelve months"      # task #939: not the year to today
     parts = []
     if "debt_to_equity" in m and not f.get("isBank"):
         parts.append(f"a debt to equity ratio of {m['debt_to_equity']['v']:.2f}")
@@ -1161,7 +1168,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     answer = []
     if parts:
         # task #663: figures from the score row (seofacts.from_score) say the day they were worked out: the row does not name each ratio's period
-        said = f"In FinLit's figures of {ratios_day}, {short} had " if ratios_day else f"Over the last twelve months {short} reported "
+        said = f"In FinLit's figures of {ratios_day}, {short} had " if ratios_day else f"{year_to[0].upper() + year_to[1:]} {short} reported "
         answer.append(said + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f" ({basis} figures to {fy}).".replace(" to )", ")"))
     if "sales_cagr" in m and "profit_cagr" in m:
         answer.append(f"Over five years its sales grew {m['sales_cagr']['v']:.1f}% a year and its net profit {m['profit_cagr']['v']:.1f}% a year.")
@@ -1172,13 +1179,13 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     qa = []
     if "debt_to_equity" in m and not f.get("isBank"):
         de = m["debt_to_equity"]["v"]
-        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} " + (f"in FinLit's figures of {ratios_day}" if ratios_day else "over the last twelve months") + ": " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
+        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} " + (f"in FinLit's figures of {ratios_day}" if ratios_day else year_to) + ": " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
     if "dividend_yield" in m:
         dv = f.get("dividend") or {}
         tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
-        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {ratios_day or asof} share price.{tail}"))
+        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% {year_to}, at the {ratios_day or asof} share price.{tail}"))
     if "pe" in m:
-        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} {'on the earnings of the last twelve months' if m['pe']['p'] == 'TTM' else 'as of ' + _period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
+        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} {('on the earnings of its latest twelve months' if f.get('lastTrade') else 'on the earnings of the last twelve months') if m['pe']['p'] == 'TTM' else 'as of ' + _period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
@@ -1210,8 +1217,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     rows = []
     if f.get("price"):
         day = say_day(_day(f.get("priceDay"))) or asof
-        rows.append(f"<tr><th scope=\"row\">Share price</th><td>₹{inr(f['price'], 2)}</td><td>{_e(day)}</td></tr>")
-    if f.get("high52") and f.get("low52"):
+        rows.append(f"<tr><th scope=\"row\">{'Last share price' if f.get('lastTrade') else 'Share price'}</th><td>₹{inr(f['price'], 2)}</td><td>{_e(day)}</td></tr>")
+    if f.get("high52") and f.get("low52") and not f.get("lastTrade"):      # task #939: the last 52 weeks had no trade
         rows.append(f"<tr><th scope=\"row\">52-week range</th><td>₹{inr(f['low52'], 2)} to ₹{inr(f['high52'], 2)}</td><td>last 52 weeks</td></tr>")
     links_seen: set = set()
     for k in METRIC_ORDER:
@@ -1223,6 +1230,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
                 links.append(f"/glossary/{tid}")
                 links_seen.add(tid)
             per = (say_day(_day(f.get("priceDay"))) or _period(m[k]["p"])) if m[k]["p"] == "Today" else _period(m[k]["p"])   # task #631 DC1: "Today" names the quote's day
+            if f.get("lastTrade") and m[k]["p"] == "TTM":
+                per = "its latest twelve months"
             rows.append(f"<tr><th scope=\"row\">{_term_link(tid, METRIC_NAMES[k])}</th><td>{_e(_metric_value(k, m[k]['v']))}</td><td>{_e(per)}</td></tr>")
     if rows:
         h.append(f"<h2>{_e(short)} key figures</h2><table><thead><tr><th scope=\"col\">Figure</th><th scope=\"col\">Value</th><th scope=\"col\">Period</th></tr></thead><tbody>{''.join(rows)}</tbody></table>")
@@ -1285,7 +1294,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     peer_li = [f'<li><a href="/stocks/{_e(p["symbol"])}">{_e(p["name"])} ({_e(p["symbol"])})</a></li>' for p in f.get("peers") or [] if p["symbol"] != sym]
     links += [f"/stocks/{p['symbol']}" for p in f.get("peers") or []]
     grp = ""
-    if group and group.get("slug"):
+    if group and group.get("slug") and not f.get("lastTrade"):      # task #939: its shares no longer move with the group's
         links.append(f"/sectors/{group['slug']}")
         grp = f'<p>{_e(short)} is in the <a href="/sectors/{_e(group["slug"])}">{_e(group.get("name") or group["slug"])} industry group</a> on Sector Pulse, which tracks how its shares are moving together.</p>'
     if peer_li or grp:
@@ -1308,6 +1317,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     sym = symbol.upper()
     f = facts or {}
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
+    last, last_day = last_trade_words(f), say_day(_day(f.get("lastTrade")))
     if missing:
         f = {}
     short = short_name(name)
@@ -1323,6 +1333,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         title = alt
     if len(title) > 70:
         title = f"{short[:40].rsplit(' ', 1)[0]} Share Price | {BRAND}"
+    if last:        # task #939: no price of today is promised
+        title = _title(f"{short}: Financials, Last Trade {last_day} | {BRAND}", f"{sym}: Financials, Last Trade {last_day} | {BRAND}")
     ind = f.get("basic") or f.get("industry") or sector
     where = f" in the {ind} industry" if ind else ""
     # task #758: a company listed only on BSE has a numeric code (539149), so its address code is a BSE code, never "NSE: 539149"
@@ -1356,9 +1368,14 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
             desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, growth, owners and peers, described from filings."
     else:
         desc = f"{name} ({sym}){where}: financial statements, ratios, peers, ownership and a plain-English reading of its financial health. Information only, not investment advice."
+    if last:
+        desc = _fit(f"{short} ({own}): {last[0].lower() + last[1:]}", "Its financial statements, ratios and owners from its filings.", "Information only.")
     if len(desc) > DESC_MAX_COMPANY:
         desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
+    if last:
+        corp.pop("tickerSymbol")            # a ticker says that the share trades; its codes stay in the text
+        corp["description"] = last
     alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym, *(f.get("formerly") or ()))) if x and x != short]
     if alt_names:
         corp["alternateName"] = alt_names
@@ -1374,15 +1391,15 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         page["dateModified"] = f["built"]
     ld = [_crumbs(base, [("Research", "/research"), (short, f"/stocks/{sym}")]), page]
     lead, _, links = _company_lead(name, sym, f, group) if f else ("", [], [])
-    intro = f"{f.get('legal') or name} ({codes}) is a listed Indian company{where}" + (f", part of {f['macro']}" if f.get("macro") and f.get("macro") != ind else "") + "."
-    intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
+    intro = f"{f.get('legal') or name} ({codes}) is {'an' if last else 'a listed'} Indian company{where}" + (f", part of {f['macro']}" if f.get("macro") and f.get("macro") != ind else "") + "." + (f" {last}" if last else "")
+    intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") or last else
               f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
     if f.get("formerly"):
         intro += f" It formerly traded as {' and '.join(f['formerly'])}."
     if missing:
         intro += f" No figures are shown for {short} yet: {missing}"
-    body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
+    body = _body(f"{short} financials and last share price" if lead and last else f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)

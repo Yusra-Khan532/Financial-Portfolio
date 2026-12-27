@@ -250,6 +250,12 @@ async def page(app: Any, symbol: str) -> Optional[tuple]:
                 log.warning("seo reason not read for %s", sym.replace("\r", "").replace("\n", ""), exc_info=True)
     if facts and not facts.get("missing"):
         facts = await with_identity(app, sym, facts)
+    if facts:
+        from . import lasttrade
+        async with app.state.store.pool.acquire() as conn:           # task #939: long without a trade, and in neither exchange's list
+            last = await lasttrade.day_of(conn, sym, seo._day(facts.get("priceDay")), [facts["isin"]] if facts.get("isin") else [])
+        if last:
+            facts = {**facts, "lastTrade": last}
     value = (row["name"], row["sector"], facts, group) if row else None
     seo.remember(sym, value)    # type: ignore[arg-type]
     return value

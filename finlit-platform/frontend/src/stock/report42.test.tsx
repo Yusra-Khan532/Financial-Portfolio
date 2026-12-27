@@ -73,6 +73,6 @@ describe("27 Nov · The header strip has no half-empty cells", () => {
     expect(css).toContain('grid-template-areas: "rate peer peer" "rate cap list";');
     expect(css).toContain('grid-template-areas: "rate rate" "peer peer" "cap list";');
     expect(hero).toContain('<div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span>');   // task #660 (13-i2): its i names the four sizes
-    expect(hero).toContain('<div className="hx-list"><span className="hx-k">Listed as</span>');
+    expect(hero).toContain('<div className="hx-list"><CodesLabel symbol={p.symbol} />');
   });
 });
