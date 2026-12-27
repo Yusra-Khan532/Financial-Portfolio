@@ -230,7 +230,7 @@ def test_an_faq_asking_the_first_part_is_straight_and_the_part_not_held_is_said(
     assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "nothold", "sources"]
     assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "China's economy: 4.5% a year in Jul–Sep 2026."   # what was asked, more fully
     assert doc["blocks"][1]["text"] == "From FinLit's Learn pages, as of 24 Dec 2026."
-    assert doc["blocks"][2]["text"] == 'FinLit does not hold the other part asked ("How reliable are the figures?").'
+    assert doc["blocks"][2]["text"] == "FinLit doesn't hold an answer on how reliable the figures are."      # reported form, never the question quoted
     assert "IMF expects" not in D.to_text(doc) and "closest question" not in D.to_text(doc) and "answers this as" not in D.to_text(doc)
 
 
@@ -900,3 +900,40 @@ def test_a_section_lead_answers_when_it_carries_every_word_of_the_subject():
     assert G._answers("What changed in income tax slabs and capital gains in the latest budget?", tax)
     fuel = {"role": "lead", "kind": "fact", "text": "Vega Cement's kiln fuel cost rose and its capacity use fell.", "source": "FinLit Learn: Cement › Risks"}
     assert not G._answers("How concentrated is the cement industry? What share of capacity do the top five companies hold?", fuel)
+
+
+def test_a_part_not_held_is_said_in_reported_form_never_the_question_quoted():
+    q = "How fast did China's economy grow, and how reliable are the figures?"
+    assert G.later_part(q) == "how reliable are the figures"
+    assert G.part_line(G.later_part(q), q) == "FinLit doesn't hold an answer on how reliable the figures are."
+    q = "What is a QIP, and why do companies use it instead of a rights issue?"
+    assert G.part_line(G.later_part(q), q) == "FinLit doesn't hold an answer on why companies use a QIP instead of a rights issue."
+    q = "What are stablecoins, and how are they regulated in the US and India?"
+    assert G.part_line(G.later_part(q), q) == "FinLit doesn't hold an answer on how stablecoins are regulated in the US and India."
+    q = "What is NAV, and does a low NAV make a fund cheap?"                                  # a yes-or-no part is not turned
+    assert G.part_line(G.later_part(q), q) == "FinLit doesn't hold an answer to the other part asked."
+    assert G.later_part("What is the repo rate?") == ""
+    said = 'China: 4.5% a year in Jul–Sep 2026. FinLit does not hold the other part asked ("How reliable are the figures?").'
+    assert G._plain({"text": said}) == "China: 4.5% a year in Jul–Sep 2026."               # the upstream sentence never stands in line one
+
+
+def test_a_sections_line_on_another_subject_never_leads():
+    seafood = {"role": "lead", "kind": "fact", "source": "FinLit Learn: Seafood › Growth drivers › China, Europe and South-East Asia",
+               "link": "finlitventures.com/learn/seafood#drivers", "date": "27 Dec 2026"}
+    assert not G.answers_asked("What are container freight rates from Asia to Europe now?",                                     # XIM-22
+                               "While the US bought less, other markets bought more.", seafood)
+    nbfc = {**seafood, "source": "FinLit Learn: Finance › Policy and regulation"}
+    assert not G.answers_asked("What are the RBI's scale-based rules for NBFCs?",                                                 # BNK-13
+                               "The RBI raised the repo rate to 6.00% on 4 Dec 2026; NBFCs' borrowing costs follow with a lag, and its "
+                               "scale-based rules set stricter tests.", nbfc)
+    ferro = {**seafood, "source": "FinLit Learn: Ferro & Silica Manganese › Growth drivers › Global supply and the world market"}
+    assert not G.answers_asked("Which countries gain from supply chains moving out of China?",                                   # MAC-28
+                               "IBM names China, South Africa, India, Russia and Kazakhstan as the main producers.", ferro)
+    itc = {**seafood, "source": "FinLit Learn: FMCG › Peers"}
+    assert G.answers_asked("How does ITC's operating margin compare with its peers?",                                            # COM-12 stands
+                           "The operating margin in the table is FinLit's trailing-year figure: 23.3% for ITC.", itc)
+    imf = {**seafood, "kind": "series", "source": "FinLit Learn: Global growth and China › IMF forecasts by economy"}
+    assert not G.answers_asked("How did the IMF change its growth forecasts in the latest World Economic Outlook?",               # MAC-04
+                               "Advanced economies grow about 2% in 2026; emerging economies slow to 3.7% as the Middle East contracts.", imf)
+    world = {**seafood, "kind": "faq"}
+    assert G.answers_asked("Is China's economy slowing?", "China: 4.5% a year in Jul–Sep 2026.", world)        # "China's economy" is no thing owned

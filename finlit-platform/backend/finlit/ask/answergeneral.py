@@ -121,12 +121,13 @@ def _shown_name(source: Any) -> str:
 # text", "their sites refuse FinLit's reader"; a circular's file number is the source's business, not line one's (REG-01).
 _OWN_TALK = re.compile(r"could not be read|not be read as text|FinLit's reader|refuses? FinLit|FinLit could not (?:read|open|reach)"
                        r"|\b(?:common|key|frequent|everyday) questions\b[^.]{0,120}\banswered\b", re.I)   # the page's own blurb (XIM-25)
+_OTHER_PART = re.compile(r"\s?FinLit does not hold the other part asked \(\"[^\"]{1,200}\"\)\.?")   # said in a block of its own, never in line one
 _FILE_NO = re.compile(r"\s?\((?:SEBI|RBI|IRDAI|PFRDA)/[A-Z0-9][A-Za-z0-9/._-]{4,80}\)")
 
 
 def _plain(piece: Dict[str, Any]) -> str:
     """A piece's words as the member may read them: without FinLit's own talk about reading, and without a circular's file number."""
-    text = _FILE_NO.sub("", _page_text(piece))
+    text = _OTHER_PART.sub("", _FILE_NO.sub("", _page_text(piece))).strip()
     if not _OWN_TALK.search(text):
         return text
     return " ".join(x for x in _sentences(text) if not _OWN_TALK.search(x))
@@ -505,7 +506,7 @@ def one_company_unnamed(question: str) -> bool:
 _CHANGE_ASKED = re.compile(r"\b(?:how (?:did|has|have) [^?]{0,60}?\b(?:change|changed|revise|revised|move|moved)|what (?:has )?changed|"
                            r"what (?:changes|revisions)|(?:raise|raised|cut|revised|lowered|upgraded|downgraded) its)\b", re.I)
 _CHANGE_SAID = re.compile(r"\b(?:from|raised|rais\w+|cut|cuts|revis\w+|lower\w*|upgrad\w+|downgrad\w+|chang\w+|ros[e]|fell|up|down|increas\w+|"
-                          r"decreas\w+|higher|lift\w*|trimm\w+|replac\w+|new|now|was|were|earlier|set|introduc\w+|tighten\w*|eas\w+|brought)\b", re.I)
+                          r"decreas\w+|higher|lift\w*|trimm\w+|replac\w+|new|now|was|were|earlier|set|introduc\w+|tighten\w*|eas(?:e|ed|es|ing)|brought)\b", re.I)
 _KINDS_ASKED = re.compile(r"\b(?:categories|types|kinds|classes|forms) of\b", re.I)
 _KINDS_SAID = re.compile(r"\b(?:categor\w+|types?|kinds?|class(?:es)?|forms?|Category I)\b", re.I)
 
@@ -538,6 +539,16 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
         return False                                              # "TSMC's largest customers": its customers, not its weight (COM-03)
     if _NOW_ASKED.search(first) and _stale(line, str(piece.get("date") or "")):
         return False                                              # "the Brent price today": not October's average (CMD-01)
+    if piece.get("kind") in ("fact", "series") and not piece.get("asked"):
+        subject = subject_of(re.split(r",\s|;\s|:\s", first)[0].rstrip("?") + "?")
+        words = _stems(re.sub(r"(?:'s|\u2019s)\b", "", subject)) - _GENERAL - _stems("India India's Indian the industry industries sector sectors companies")
+        clause = re.split(r";\s|,\s(?:while|but|and)\s", lead_sentence)[0]
+        where = _stems(f"{clause} {_heading(piece.get('source') or '')} {_page(piece)}")
+        if words and not words <= where:
+            return False                                          # a section's line on another subject: XIM-22's seafood, BNK-13's repo rate
+        asked = _stems(first) - _GENERAL - _stems("India India's Indian which what how")
+        if not words and asked and not _HOW_MANY.search(first) and len(asked & (where | _stems(lead_sentence))) * 2 < len(asked):
+            return False                                          # MAC-28: ferro alloy producers for supply chains leaving China
     return True
 
 
@@ -566,6 +577,54 @@ _LISTED = re.compile(r"\b(?:for|of|in|on|across) ((?:[A-Za-z&'-]+ ){0,2}[A-Za-z&
 
 
 _HOW_MANY = re.compile(r"\bhow many ([a-z][\w -]{2,40}?|[A-Z]{2,6} [a-z][\w -]{2,30}?) (?:are|is|were|was|have|has|did|do|does|will)\b", re.I)
+
+
+_INVERTED = re.compile(r"^(how(?:\s(?:much|many|far|fast|big|large|high|low|long|often|well|deep|exposed|reliable|likely|safe|risky|"
+                       r"accurate|different|common|important|good|bad|strong|weak|volatile|expensive|cheap)\w*)?|why|when|where|what)\s"
+                       r"(are|is|was|were|has|have|can|will|do)\s(.{3,120})$", re.I)
+_PRONOUN = re.compile(r"^(they|it|them|these|those)\b", re.I)
+
+
+def later_part(question: str) -> str:
+    """The part a two-part question asks after its first ("How deep is China's property crisis, and how exposed are banks ...?" -> "how exposed
+    are banks and local governments"), or "" for a one-part question."""
+    q = " ".join(str(question or "").split()).rstrip("?").strip()
+    m = re.search(r",\s(?:and|but)\s((?:how|why|when|where|what|which|who|does|do|is|are|can|will)\b.{3,160})$", q, re.I)
+    return m.group(1).strip() if m else ""
+
+
+def _covered(part: str, question: str, shown: str) -> bool:
+    first = question[:question.lower().find(part.lower()[:20])] if part.lower()[:20] in question.lower() else ""
+    words = _stems(part) - _GENERAL - _stems(first) - _stems("India India's Indian them they it this these those")
+    return not words or len(words & _stems(shown)) * 2 >= len(words)
+
+
+def part_line(part: str, question: str) -> str:
+    """ "FinLit doesn't hold an answer on how reliable the figures are." for a part not held, in reported form, its pronoun naming the
+    question's subject; a part that doesn't turn plainly is not quoted back: "FinLit doesn't hold an answer to the other part asked." """
+    p = " ".join(str(part or "").split()).rstrip("?").strip()
+    p = p[:1].lower() + p[1:]
+    named = subject_of(re.split(r",\s(?:and|but)\s", question)[0].rstrip("?") + "?")
+    if named:                                                       # "why do companies use it" -> "... use a QIP"; "from them" -> the Magnificent Seven
+        p = re.sub(r"(?<=\s)(?:it|them)\b(?!\s(?:is|are|was|were)\b)", named, p, count=1)
+    m = _INVERTED.match(p)
+    if m:
+        wh, aux, rest = m.group(1), m.group(2).lower(), m.group(3)
+        subject = subject_of(re.split(r",\s(?:and|but)\s", question)[0].rstrip("?") + "?")
+        pro = _PRONOUN.match(rest)
+        if pro and subject:
+            rest = subject + rest[pro.end():]
+            head, _, tail = rest.partition(subject)
+            p = f"{wh} {subject} {aux} {tail.strip()}".strip() if aux != "do" else f"{wh} {subject} {tail.strip()}".strip()
+        elif aux == "do" and not pro:
+            p = f"{wh} {rest}"                                      # "why do companies use it ..." -> "why companies use it ..."
+        elif not pro and not re.search(r"\b(?:in|on|by|from|to|with|for|of|after|before|\w+ed|\w+ing)\b", rest):
+            p = f"{wh} {rest} {aux}"                                # "how reliable are the figures" -> "how reliable the figures are"
+        else:
+            p = ""
+    elif _PRONOUN.search(p) or re.search(r"\b(?:them|it|they)\b", p) or re.match(r"(?:does|do|did|is|are|was|were|can|will|has|have)\b", p):
+        p = ""                                                      # a yes-or-no part ("does a low NAV make a fund cheap") isn't turned
+    return f"FinLit doesn't hold an answer on {p}." if p else "FinLit doesn't hold an answer to the other part asked."
 
 
 def missing_count(question: str, said: str) -> str:
@@ -714,8 +773,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     if D.CAUSAL.search(line):         # a cause in line one: only the page's own sentence, quoted from the page (answerdoc's rule, a5a7f74ac)
         blocks[0]["quoted"] = {"source": sid, "text": _plain(lead)}
     rest_asked = _part_not_held(question, lead)
-    if rest_asked and "does not hold the other part asked" not in _plain(lead):   # the coordinator (27 Dec 2026, 1a and 3): the next line
-        blocks.append({"kind": "nothold", "text": f'FinLit does not hold the other part asked ("{rest_asked[:1].upper() + rest_asked[1:]}").'})
+    if rest_asked:                                               # the coordinator (27 Dec 2026, 1a and 3): the next line, never the question quoted
+        blocks.append({"kind": "nothold", "text": part_line(rest_asked, question)})
     if worked is not None:
         wsid = made.source(worked[1]) if worked[1] is not None else sid
         blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),
@@ -772,6 +831,10 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     if not placed:
         blocks.append(table)
     shown = " ".join([line, *rest, said_above])
+    later = later_part(question)
+    alone = not any(b["kind"] in ("howtoread", "table", "definition", "keyfigures", "twosides", "bridge") for b in blocks)
+    if later and alone and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
+        blocks.append({"kind": "nothold", "text": part_line(later, question)})     # DEA-16: why a QIP and not a rights issue, not held
     gone, count = missing_parts(question, shown), missing_count(question, shown)
     if gone or count:                                            # REG-12: three sectors asked, one held; the two others named, never left silent
         blocks.append({"kind": "nothold", "text": f"FinLit doesn't hold an answer for {gone}." if gone else
