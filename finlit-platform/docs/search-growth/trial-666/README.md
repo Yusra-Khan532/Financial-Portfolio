@@ -36,3 +36,7 @@ No page errors, no warnings, one drawing. Reload, `/#pricing`, scripts off and a
 Open: the picture changes once in the light theme; on the slow phone text below the hero moves 16 px at the takeover; the footer comes only with the app;
 the raw page has two H1s and the hidden search text beside the real text; a member's device shows the visitor's view on its first visit;
 text typed before the app is ready is still lost.
+
+## Text before the style sheet (27 Dec 2026)
+
+`make-text-before-sheet.mjs` makes a lab copy of a finished build whose page carries a small style of its own (about 10 KB, 1.5 KB compressed) above the text and asks for the big style sheet below it. Its figures and the plan are on workspace task #666.
