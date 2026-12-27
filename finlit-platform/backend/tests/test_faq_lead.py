@@ -345,3 +345,53 @@ def test_an_asked_word_the_faq_question_lacks_must_stand_in_its_answer(asked, he
     assert how == "closest_question"
     said = answer + " A preference share, margin funding, a bond ladder and a short sale are explained here too."
     assert G.straight(asked, held, said)                                       # the answer speaks of it: straight
+
+
+@pytest.mark.parametrize("asked,held", [   # the coordinator's true pairs (27 Dec 2026): the same question in other words
+    ("What is the lock-in for ELSS funds?", "How long is money locked in an ELSS fund?"),
+    ("Explain what working capital means", "What is working capital?"),
+    ("How much tax do I pay on ETF gains?", "How are gains on ETFs taxed?"),
+    ("Which banks have the lowest bad loans?", "Which banks have the smallest gross NPA ratio?"),
+    ("Tell me what a REIT is", "What is a REIT?"),
+    ("Can NRIs invest in Indian mutual funds?", "Can an NRI invest in mutual funds in India?"),
+    ("What are the charges for selling stocks?", "What fees do I pay when I sell shares?"),
+])
+def test_the_same_question_in_other_words_is_straight(asked, held):
+    how, pair = G.faq_lead(asked, _piece("X", [(held, "An answer.")]))
+    assert how == "straight" and pair["q"] == held
+
+
+@pytest.mark.parametrize("asked,held", [   # each true pair's near miss, and the coordinator's wrong pairs
+    ("Which stocks do FIIs buy?", "Which stocks do domestic institutions buy?"),
+    ("Which banks have the lowest bad loans?", "Which banks have the highest bad loans?"),
+    ("How much tax do I pay on ETF gains?", "How much is the charge on ETF gains?"),
+    ("What are the risks of gold ETFs?", "What are the risks of silver ETFs?"),
+    ("How do I apply for an SME IPO?", "How do I apply for a mainboard IPO?"),
+    ("How are dividends taxed for non-residents?", "How are dividends taxed for residents?"),
+    ("What is a preference share?", "What is a share?"),
+    ("What is a share?", "What is a preference share?"),
+    ("When does T+1 settlement apply?", "When does T+0 settlement apply?"),
+    ("How long should I hold gold?", "How should I hold gold?"),            # "how long" asks a duration
+    ("How long does an IPO take?", "How does an IPO work?"),
+    ("What is a good ROE for a bank?", "What is a good ROA for a bank?"),
+    ("What does a high P/E mean?", "What does a high P/B mean?"),
+    ("How is PPF taxed?", "How is EPF taxed?"),
+    ("What happens if a company misses its interest payment?", "What happens if a company misses its dividend payment?"),
+    ("How do I open a demat account?", "How do I close a demat account?"),
+    ("What is a front-end load?", "What is a back-end load?"),
+    ("What if TDS is not deducted?", "What if TDS is deducted?"),
+    ("What is the fee for selling shares?", "What is the fee for buying shares?"),
+    ("How is tax charged on a gift?", "How is tax charged on a sale of shares?"),
+    ("What is the lock-in for anchor investors?", "What is the lock-in for ELSS funds?"),
+    ("How much tax do companies pay?", "How much in dividends do companies pay?"),
+])
+def test_a_near_miss_beside_a_true_pair_is_never_straight(asked, held):
+    how, _ = G.faq_lead(asked, _piece("X", [(held, "An answer.")]))
+    assert how == "closest_question"
+
+
+def test_one_equal_word_list_is_public_for_the_grader():
+    """B3's grader (leadcheck, #2840) imports these two names; there is no second list."""
+    assert {"tax", "taxed", "taxation", "taxes"} in G.EQUAL_WORDS and ("bad loans", "bad-loans") in G.EQUAL_PHRASES
+    assert not any({"cost", "fee"} <= g for g in G.EQUAL_WORDS) and not any({"big", "large"} <= g for g in G.EQUAL_WORDS)
+    assert not hasattr(G, "_EQUAL")
