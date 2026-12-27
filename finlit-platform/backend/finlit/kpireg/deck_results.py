@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
 
 from ..ask.kpis import period_of, unit_factor
 from .bank_results import _label_of, tokens_pct
+from .periods import label_of, other_period
 
 MAX_LINE = 1500                 # characters; a longer "line" is a page the PDF did not break, never a KPI line
 HEAD_WORDS = 6                  # words without figures a head of periods may hold besides its periods ("Revenue by market (₹ crore)")
@@ -424,12 +425,17 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if spec.context and not spec.context.search(page):
                     drop(f"{spec.kpi}: no {('market' if spec.unit == 'cr' else 'geography')} heading on the page")
                     break
-                head, head_line = None, ""
+                head, head_line, head_at = None, "", i
                 for j in range(i - 1, max(-1, i - 1 - HEAD_LOOKBACK), -1):
                     head = head_columns(lines[j])
                     if head:
-                        head_line = lines[j]
+                        head_line, head_at = lines[j], j
                         break
+                # another period named in the figure's label, its head (its columns taken out: they are read past) or the table's title
+                titled = " ".join([label_of(ln), _PERIODS.sub(" ", head_line)] + (lines[max(0, head_at - 2):head_at] if head_line else []))
+                if (why := other_period(titled, spec.kpi)):
+                    drop(f"{spec.kpi}: another period ({why})")
+                    continue
                 bas_t = "; ".join(x for x in (basis, _table_basis(lines, i, head_line) if (head and spec.unit == "cr") else "", lab) if x)
                 if not lead_ok(spec, ln[:m.start()]) and not any(lead_ok(spec, x[:k.start()]) for x in _sentences(ln)
                                                                     for k in [spec.label.search(x)] if k):

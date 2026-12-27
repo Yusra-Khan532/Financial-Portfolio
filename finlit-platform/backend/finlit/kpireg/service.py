@@ -457,6 +457,12 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
         return False
     day = end.isoformat() if hasattr(end, "isoformat") else str(end)
     kpis = {r.get("kpi"), _KPI_OF_MEASURE.get(r.get("kpi") or "")}
+    # a quarter's cell whose own label names another period (LTM, 9M, H1, YTD, trailing twelve months) is never shown (kpireg/periods.py)
+    if re.match(r"Q[1-4] FY\d{2}$", str(r.get("period") or "")) and r.get("quote"):
+        from .periods import label_of, other_period
+        kid = _KPI_OF_MEASURE.get(r.get("kpi") or "", r.get("kpi") or "")
+        if other_period(label_of(str(r["quote"])), kid):
+            return True
     return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
                for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES, *OTHER_READERS_FIGURES))
 

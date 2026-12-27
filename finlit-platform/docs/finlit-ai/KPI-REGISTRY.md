@@ -369,3 +369,15 @@ The capital goods and construction readers found an order book or inflow in 2 of
 - **A count at a point in time with no date on its line** (ANDAs pending, cumulative ANDAs filed) is never a quarter's figure: its period is "as given in the document of 26 Nov 2026", dated by the document. It is kept, and no quarter cell shows it.
 - **Two documents that disagree show neither.** Where two documents give one company's measure for one quarter on one basis (scope, and gross or net) more than 1% apart, the cell is empty with reason `documents_disagree` until both are read by eye (`service.disagree`). If one is only rounded coarser ("1.2%" beside "1.24%"), they agree. A figure FinLit works out is not a document's.
 - **Versions:** `capgoods-deck-3`, `construction-deck-2` and `pharma-deck-4`, all in `service.WITHHELD_READERS` until 60 random values are read by eye with none wrong (A13's condition).
+
+## Another period never stands in a quarter's cell (27 Dec 2026)
+
+A withdrawal uncovered an AI-read "LTM DEAL WINS, $ MILLION … 4,270" shown as Tech Mahindra's Q2 FY27 deal wins. So `kpireg/periods.py` names the period words: LTM, TTM, last twelve months, trailing or rolling twelve months / four quarters, YTD, nine months, H1/H2, half year, six months.
+
+- **Where the words count:** in the figure's own label, or in its head of periods with the column labels removed (columns like "H1 FY27" are skipped as before), or in the table's title just above.
+- **Where the rule applies:** where the presentation and results readers keep a figure, and at the one door at read time (`service._figure_withdrawn`, used by `withdraw`, `shown` and `ask/kpis`). The door also covers AI-read rows hidden under a shown figure.
+- **Exceptions:**
+  - Attrition and book-to-bill are defined over the last twelve months, and their basis says "last twelve months".
+  - "Annualised" and "not annualised" only describe how a quarter's figure is written, for NIM, credit cost, RoA, RoE and RoNW. A half-year or trailing figure of those is still another period.
+- **Near misses that never trigger:** "the first half of the quarter", "H1N1", "FY27 guidance", "rolling stock".
+- **Measured:** no right figure lost over the 362 measurable live values.
