@@ -9,11 +9,13 @@ from finlit.ask.faqlead import CLOSEST_QUESTION
 from test_ladder_learn_asked import GW, piece
 
 CITE = " (FinLit Learn: Vega rates › Questions people ask › What is the Vega rate now? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq)"
-FAQ = ("- **What is the Vega rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did Vega Central Bank raise it? Prices rose 5.2% "
+FAQ = ("- **What is the Vega rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did Vega prices lead the bank to raise it? Prices rose 5.2% "
        "in November 2026, above its 2–4% band." + CITE)
 @pytest.fixture(autouse=True)
 def prices_subject(monkeypatch):
-    """The questions on Vega's prices have prices as their subject (the cited pair speaks of the rate, not of prices)."""
+    """The questions on Vega's prices have prices as their subject (the cited pair speaks of the rate, not of prices). The FAQ's second pair
+    asks of prices in its own question (the coordinator, 27 Dec 2026: a closest pair whose own question names none of the subject was a wrong
+    fixture; only its answer named prices before)."""
     from finlit.ask import asksubject as A
     real = A.subject
     monkeypatch.setattr(A, "subject", lambda q: A.Subject(("price",)) if "Vega prices" in (q or "") else real(q))
@@ -28,8 +30,8 @@ def test_the_faq_asked_word_for_word_leads_with_only_its_own_pair():
 
 
 def test_a_later_pair_asked_leads_straight_under_its_own_question():
-    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ], "Why did Vega Central Bank raise it?")
-    assert got[1] == ("- **Why did Vega Central Bank raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE)
+    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ], "Why did Vega prices lead the bank to raise it?")
+    assert got[1] == ("- **Why did Vega prices lead the bank to raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE)
 
 
 def test_another_question_on_the_subject_opens_with_the_closest_question_and_only_that_pair():
@@ -37,7 +39,7 @@ def test_another_question_on_the_subject_opens_with_the_closest_question_and_onl
     assert gone == []
     lead = got[1]
     assert lead.startswith("- Prices rose 5.2% in November 2026, above its 2–4% band. ")    # line one is the answer (the coordinator, 27 Dec)
-    assert lead.endswith(" " + CLOSEST_QUESTION.format(ask="Why did Vega Central Bank raise it?") + CITE)   # which question, after it
+    assert lead.endswith(" " + CLOSEST_QUESTION.format(ask="Why did Vega prices lead the bank to raise it?") + CITE)   # which question, after it
     assert "4.10%" not in lead                                                           # that pair's answer only, its cite kept
 
 
@@ -53,7 +55,7 @@ def test_a_lead_that_is_no_faq_is_left_as_it_is(lines):
 
 
 VEGA_FAQ = piece("Vega rates", "Questions people ask › What is the Vega rate now?",
-                 "**What is the Vega rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did Vega Central Bank raise it? Prices rose "
+                 "**What is the Vega rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did Vega prices lead the bank to raise it? Prices rose "
                  "5.2% in November 2026, above its 2–4% band.", "finlitventures.com/learn/economy/vega#faq")
 
 
@@ -70,7 +72,7 @@ def switch(request, monkeypatch):
 
 async def test_the_data_rung_answers_another_question_with_the_closest_question_form(switch):
     got = await ladder.no_model(GW([VEGA_FAQ]), "What were Vega prices in November 2026?", intro=ladder.DATA_INTRO_NO_MODEL)
-    assert CLOSEST_QUESTION.format(ask="Why did Vega Central Bank raise it?") in got["text"]
+    assert CLOSEST_QUESTION.format(ask="Why did Vega prices lead the bank to raise it?") in got["text"]
     assert "5.2%" in got["text"]
 
 
@@ -79,7 +81,8 @@ async def test_the_data_rung_answers_the_faq_asked_word_for_word_straight(switch
     assert "The closest question" not in got["text"] and "FinLit answers this as" not in got["text"] and "4.10%" in got["text"]
 
 
-FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who sets the Vega rate? Its six-member board, which watches prices. (FinLit Learn: Vega rates › "
+# its second question asks of prices itself (the coordinator, 27 Dec 2026: only its answer named them before, a wrong fixture by the rule)
+FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who watches Vega prices and sets the rate? Its six-member board. (FinLit Learn: Vega rates › "
         "Questions people ask › When does Vega Central Bank meet next? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq2)")
 FACT = "- The Vega rate was 4.10% on 3 Dec 2026. (FinLit Learn: Vega rates › At a glance · 18 Dec 2026, finlitventures.com/learn/economy/vega#glance)"
 
@@ -93,7 +96,7 @@ def test_the_closest_question_is_said_once_by_the_faq_that_leads_and_a_later_faq
 def test_an_faq_below_a_fact_line_never_opens_with_the_closest_question():
     got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FACT, FAQ], "What were Vega prices in November 2026?")
     assert got[1] == FACT and not any("FinLit answers this as" in x or "The closest question" in x for x in got)
-    assert got[2] == "- **Why did Vega Central Bank raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE
+    assert got[2] == "- **Why did Vega prices lead the bank to raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE
 
 
 def test_a_header_line_above_does_not_count_as_a_fact():
@@ -113,7 +116,7 @@ TWO = ("- **What is the Vega policy rate now?** 4.10%, from 3 Dec 2026, after a 
 def test_the_closest_question_is_the_pair_the_line_cites_when_it_speaks_of_the_subject(monkeypatch):
     monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("polic",)))
     piece = {"kind": "faq", "text": TWO[2:TWO.rfind(" (FinLit")], "source": "FinLit Learn: Vega rates › Questions people ask › What is the Vega policy rate now?"}
-    how, pair = ladder.closest_on_subject("What is the VCB policy rate, and when did it last change?", piece,
+    how, pair = ladder.closest_on_subject("What is the Vega policy rate, and when did it last change?", piece,   # "VCB" shared no word with the FAQ's question
                                           {"q": "Why did the VCB raise rates?", "a": "Prices rose 5.2% in November 2026."})
     assert how == "closest_question" and pair["q"] == "What is the Vega policy rate now?"
 
@@ -299,3 +302,15 @@ def test_a_faq_asking_a_part_of_the_question_is_written_for_it():
             "What is Vegaland's unemployment rate? · 27 Dec 2026, finlitventures.com/learn/economy/jobs#faq)")
     assert ladder.faq_answers("What is Vegaland's unemployment rate in the latest labour force survey?", ["From FinLit Learn:", line])
     assert not ladder.faq_answers("How exposed is Vegaland's economy to a slowdown abroad?", ["From FinLit Learn:", line])
+
+
+def test_a_one_word_subject_s_closest_pair_asks_more_of_the_question_than_the_subject():
+    piece = {"kind": "faq", "text": "**How fast is Vegaland growing?** 4.5% a year. Who else makes electrodes? Vega Graphite, which sells to Vegaland.",
+             "source": "FinLit Learn: Global growth and Vegaland › Questions people ask › How fast is Vegaland growing?"}
+    q = "How big is Vegaland's trade surplus, and with which countries?"
+    assert ladder.closest_on_subject(q, piece, None) == ("off", None)          # its growth is not its trade surplus; electrodes ask nothing of it
+
+
+def test_a_word_left_over_is_inside_the_faq_s_phrase_only_within_its_clause():
+    q = "What is a cash flow statement, and why is cash different from profit?"
+    assert ladder.part_not_held(q, {"q": "What is the difference between profit and cash flow?", "a": "Cash moves; profit is earned."}) is None

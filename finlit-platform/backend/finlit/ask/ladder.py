@@ -4397,11 +4397,36 @@ def closest_on_subject(question: str, piece: Dict[str, Any], pair: Optional[Dict
     cited = next((x for x in pairs if x["q"] == heading), pairs[0] if pairs else None)
     defining = asks_what_it_is(question)                 # "What is inflation?": only a pair saying what it is, never a figure of it
     from .asksubject import a_part_for_the_whole, place_clash
-    for cand in [cited, pair, *pairs]:
+    one = len(subj.words) == 1                           # a one-word subject (China, GDP): the pair's own question asks of it, never only its answer
+    for cand in [cited, pair, *pairs]:                   # ("Who else makes electrodes?" names China in its answer, not what it asks)
         if cand and speaks_of_question(cand["q"] + " " + cand["a"], question, subj) and (not defining or _defines(cand["q"], subj)) \
+                and _asks_of(cand["q"] + " " + heading_page(piece), subj) and (not one or _shares_more(question, cand["q"], subj)) \
                 and not place_clash(question, cand["q"] + " " + cand["a"]) and not a_part_for_the_whole(question, cand["q"]):
             return "closest_question", cand
     return "off", None
+
+
+def _asks_of(text: str, subj: Any) -> bool:
+    """Whether a pair's own question (or its page's title) carries a word of the subject, not only its answer (CUR-07's reserves are not asked
+    by "What did the government change for PVC?")."""
+    from .asksubject import speaks_of
+    return any(speaks_of(text, type(subj)((w,), True)) for w in subj.words) or speaks_of(text, subj)
+
+
+def _shares_more(question: str, asked: str, subj: Any) -> bool:
+    """Whether a pair's own question shares one content word of the question beyond its one-word subject (China's trade surplus is not "How
+    fast is China growing?")."""
+    from .asksubject import GENERAL, stem, words
+    def own(t: str) -> set:
+        ws = [w for w in words(t) if w.lower() not in GENERAL and len(w) > 2]
+        return {stem(w) for w in ws} | {stem(w.rstrip("s")) for w in ws}
+    return bool((own(question) - set(subj.words)) & own(asked))
+
+
+def heading_page(piece: Dict[str, Any]) -> str:
+    """The page a FAQ piece's source names ("FinLit Learn: Global growth and China › Questions people ask › ..." -> "Global growth and China")."""
+    src = str(piece.get("source") or "")
+    return re.sub(r"^\s{0,3}FinLit Learn:\s{0,3}", "", src.split(" › ", 1)[0]).strip()
 
 
 _FIGURE_ASK = re.compile(r"\b(?:now|today|current|latest|this (?:year|month|week|quarter)|so far|target|last|share of|per cent|%|how much|"
@@ -4596,7 +4621,10 @@ def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
         return None
 
     def inner(text: str, left: set) -> bool:          # a word left over sits inside the FAQ's own phrase ("10-year government bond"),
-        seq = [x for x in (own(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text)) if x]     # never at its head ("margin funding")
+        return all(inner_one(part, left) for part in re.split(r"[,;:?]", text))   # within its own clause, never at its head ("margin funding")
+
+    def inner_one(text: str, left: set) -> bool:
+        seq = [x for x in (own(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text)) if x]
         flat = [next(iter(x)) for x in seq]
         toks = [w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text) if own(w)]
         raw = re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text.lower())

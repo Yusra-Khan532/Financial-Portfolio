@@ -151,3 +151,17 @@ def test_figures_are_written_as_people_say_them_in_text_pairs_and_rows():
     got = explain.pieces_for_document("How big is Vega Funds?", [lead, piece])
     assert got[0]["text"] == "Vega Funds held ₹88.89 lakh crore."
     assert got[1]["qa"][0]["a"] == "₹88.89 lakh crore."
+
+
+def test_an_honest_reply_is_handed_to_writer_s_honest_document(monkeypatch):
+    from finlit.ask import answergeneral
+    seen = {}
+
+    def honest(q, links):
+        seen.update(q=q, links=links)
+        return {"v": 1, "type": "concept"}
+    monkeypatch.setattr(answergeneral, "honest", honest, raising=False)
+    got = api.general_document({"question": "Is the Vega market open on this holiday?", "honest": True, "links": [{"to": "/learn/x", "label": "X"}]})
+    assert got == {"v": 1, "type": "concept"} and seen == {"q": "Is the Vega market open on this holiday?", "links": [{"to": "/learn/x", "label": "X"}]}
+    monkeypatch.delattr(answergeneral, "honest")
+    assert api.general_document({"question": "q", "honest": True, "links": []}) is None      # before WRITER's head is merged: the text stands
