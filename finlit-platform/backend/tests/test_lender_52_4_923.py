@@ -223,3 +223,41 @@ def test_a_label_under_the_sector_ratios_that_the_reader_cannot_see_stops_every_
     vals, checks = N.read_52_4([hidden], date(2026, 2, 3))
     assert not [v for v in vals if v["kpi"] in ("gnpa", "nnpa", "car")]
     assert checks.get("52(4) table: a line under the sector ratios not read") == 1
+
+
+# ------------------------------------------------------------- a consolidated table whose head a scan jumbled (19 Oct 2026, p.19 and p.14)
+JUMBLED = ("Example Finance Limited\nDisclosure in compliance with Regulation 52 (4) of the SEBI (Listing Obligation and Disclosure Requirements) "
+           "Regulation . 2015 for Consolidated financial\nresults\nFor the quarter For the Half year For the quarter For the Half year ended "
+           "Particulars ended30 ended ended30 30 September September 2026 30 September 2025 September 2025 2026\n"
+           "6. Net Profit after tax ({ in crore) 6,366.57 12.447.17 4,947.76 9,713.05\n"
+           "10. Sector specific equiva lent ratio. as app licable\n(A) Gross NPA (stage 3 asset. gross) ratio 1.06% 1.24%\n"
+           "(BJ Net NPA (stage 3 asset. net) ratio 0.42% 0.60%\nNote:\n")
+STATEMENT = ("Example Finance Limited\nStatement of unaudited Consolidated financial results for the Quarter and Half year ended 30 September 2026\n"
+             "Quarter ended Half year ended Year ended\nParticulars 30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+             "8 Profit after tax ( 6-7) 6,366.57 6,080.60 4,947.76 12,447.17 9,713.05 19,332.36\n")
+
+
+def test_a_jumbled_consolidated_head_takes_the_standalone_columns_when_its_own_statement_proves_the_order():
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, STATEMENT, JUMBLED], FILED)
+    cons = {(v["kpi"], v["period_end"]): v for v in vals if v["basis"] == "consolidated"}
+    s26, s25 = date(2026, 9, 30), date(2025, 9, 30)
+    assert cons[("gnpa", s26)]["value"] == 1.06 and cons[("gnpa", s25)]["value"] == 1.24 and cons[("nnpa", s26)]["value"] == 0.42
+    assert cons[("gnpa", s26)]["page"] == 4
+    assert checks.get("52(4) table: head taken from the standalone table, its order proven by its own statement") == 1
+
+
+def test_a_jumbled_head_whose_statement_columns_are_in_another_order_is_refused():
+    swapped = STATEMENT.replace("6,366.57 6,080.60 4,947.76 12,447.17", "4,947.76 6,080.60 6,366.57 12,447.17")
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, swapped, JUMBLED], FILED)
+    assert not [v for v in vals if v["basis"] == "consolidated"]
+    assert checks.get("52(4) table: a jumbled head whose column order no line proves") == 1
+
+
+def test_a_jumbled_head_with_no_line_found_in_its_own_statement_is_refused():
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, STATEMENT.replace("6,366.57", "6,366.75"), JUMBLED], FILED)
+    assert not [v for v in vals if v["basis"] == "consolidated"]
+    assert checks.get("52(4) table: a jumbled head whose column order no line proves") == 1
+    other = JUMBLED.replace("30 September 2025 September 2025 2026", "30 September 2025 September 2024 2026")
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, STATEMENT, other], FILED)
+    assert not [v for v in vals if v["basis"] == "consolidated"]
+    assert checks.get("52(4) table: a jumbled head that does not hold the standalone table's dates") == 1

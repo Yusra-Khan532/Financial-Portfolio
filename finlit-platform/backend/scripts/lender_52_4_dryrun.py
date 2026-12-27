@@ -658,6 +658,54 @@ def _figures(line: str, m: Any) -> Tuple[str, List[Tuple[Optional[float], bool]]
     return rest, figs
 
 
+_PROOF = re.compile(r"(?:net\s*)?profit\s*after\s*tax|net\s*worth|total\s*income", re.I)
+_NUM = re.compile(r"\d[\d,.]*\d|\d")
+
+
+def _key(token: str) -> str:
+    """A figure's digits alone, so that a scan's "12.447.17" and the statement's "12,447.17" are one figure. Pure."""
+    return re.sub(r"\D", "", token)
+
+
+def head_holds(head: str, cols: Sequence[date]) -> bool:
+    """Proof (i) for a jumbled head: every day, month and year of the borrowed columns is in it exactly as many times as the columns hold it
+    ("ended30 ended ended30 30 September September 2026 30 September 2025 September 2025 2026" holds 30 Sep 2026 twice and 30 Sep 2025
+    twice). Pure."""
+    text = unspace_dates(head)
+    want_day, want_mon, want_year = Counter(d.day for d in cols), Counter(d.month for d in cols), Counter(d.year for d in cols)
+    if any(len(re.findall(rf"(?<!\d){y}(?!\d)", text)) != c for y, c in want_year.items()):
+        return False
+    if any(len(re.findall(rf"(?<![\d.]){dd}(?![\d.])", re.sub(r"(?<!\d)20\d\d(?!\d)", " ", text))) != c for dd, c in want_day.items()):
+        return False
+    return all(len(re.findall(_MONTHS[mo - 1][:3] + r"[a-z]*", text, re.I)) == c for mo, c in want_mon.items())
+
+
+def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str], n: int) -> Optional[str]:
+    """Proof (ii): a line of the jumbled table (net profit after tax, net worth or total income) with one figure per column gives, column by
+    column, the figures of the filing's own consolidated statement on a page whose head was read, at the same dates as the borrowed
+    columns, each figure found once. The proving line, else None. Pure."""
+    for ln in lines:
+        pm = _PROOF.search(ln)
+        if not pm:
+            continue
+        figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
+        if len(figs) != len(cols):
+            continue
+        keys = [_key(t) for t in figs]
+        for k, page in enumerate(texts, 1):
+            if k == n or REG52.search(page[:700]) or not _CONS.search(page[:700]) and "consolidated" not in page[:400].lower():
+                continue
+            head = "\n".join(page.splitlines()[:15])
+            sdates = _head_dates(head)
+            if len(sdates) < len(cols):
+                continue
+            for sl in page.splitlines():
+                toks = [_key(t) for t in _NUM.findall(sl)][-len(sdates):]
+                if len(toks) == len(sdates) and all(toks.count(x) == 1 for x in keys):
+                    return ln if [sdates[toks.index(x)] for x in keys] == list(cols) else None
+    return None
+
+
 def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], at_date: Sequence[str], unit: Dict[str, str],
          skip: Optional[Skip] = None, loose: Optional[Dict[str, "re.Pattern[str]"]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The 52(4) table's values: (values, checks). `labels` as the shared reader's; `at_date`: the kpis that are ratios at a date (the rest
@@ -676,6 +724,14 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
     clash: set = set()
     tables = 0
     mentioned: set = set()
+    std_cols: List[date] = []                 # the standalone table's columns, which a consolidated table with a jumbled head may borrow
+    for page in texts:
+        if REG52.search(page[:700]) and _STAND.search(page[:960]):
+            lines = BR._lines(page, labels)
+            first = next((i for i, ln in enumerate(lines) if _hit(ln, labels, at_date, skip)), None)
+            std_cols = _head_dates("\n".join(lines[:first])) if first is not None else []
+            if std_cols:
+                break
     for n, page in enumerate(texts, 1):
         top = page[:700]
         m = REG52.search(top)
@@ -687,6 +743,20 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             continue
         cols = _head_dates("\n".join(lines[:first]))
         dates = list(dict.fromkeys(cols))
+        head = "\n".join(lines[:first])
+        if not cols and std_cols and _CONS.search(top[m.start():m.start() + 260]) and not column_blocks(page):
+            # the coordinator, 27 Dec 2026: a consolidated table whose head a scan jumbled takes the standalone table's columns only when
+            # (i) its head holds the same dates as often and (ii) a line of it matches the filing's own consolidated statement column by column
+            if not head_holds(head, std_cols):
+                drop("52(4) table: a jumbled head that does not hold the standalone table's dates")
+                continue
+            proof = proven_order(lines, std_cols, texts, n)
+            if not proof:
+                drop("52(4) table: a jumbled head whose column order no line proves")
+                continue
+            cols = list(std_cols)
+            dates = list(dict.fromkeys(cols))
+            drop("52(4) table: head taken from the standalone table, its order proven by its own statement")
         if not cols:
             blocks = column_blocks(page)
             if blocks:
