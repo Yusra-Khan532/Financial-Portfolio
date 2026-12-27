@@ -134,7 +134,7 @@ def _bad_loans(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     many = F.NUMBERS[len(rows)]
     first = f"n{len(rows) - 1}"
     year = next((f"n{n}" for n, i in enumerate(idx) if i == x.at["then"]), "")
-    lead = f"FinLit doesn't hold {F.whose(name)} bad-loan figures for the last {many} quarters, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {x.c('np', first)} in {x.period('now')}" + (
+    lead = f"FinLit hasn't read {F.whose(name)} bad-loan figures for the last {many} quarters yet, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {x.c('np', first)} in {x.period('now')}" + (
         f", against {x.c('np', year)} a year earlier." if year else ".")
     used = {i for r in rows for v in r["cells"].values() if "cell" in v for i in [v["cell"]]}
     doc.cells = {k: v for k, v in doc.cells.items() if k in used}
@@ -153,6 +153,7 @@ def _bad_loans(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         {"kind": "followups", "items": [{"text": "What is gross NPA?"}, {"text": f"What went well and what did not in {F.whose(name)} latest results?"}]}]}
 
 
+@D.finished
 def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     """The document, or None when the question names no such part or the reports the member may read say nothing of it."""
     t = topic(question)

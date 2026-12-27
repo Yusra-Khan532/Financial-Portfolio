@@ -15,6 +15,7 @@ from . import answerfill as F
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
 AUTO = "A-I-automobile-and-auto-components--automobiles"
+AUTOS = "A-S-automobile-and-auto-components"
 BANKS, PRIVATE, STATE_BANKS = "A-I-financial-services--banks", "A-B-financial-services--banks--private-sector-bank", "A-B-financial-services--banks--public-sector-bank"
 WHEELERS = "A-B-automobile-and-auto-components--automobiles--2-3-wheelers"
 IT = "A-B-information-technology--it-software--computers-software-consulting"
@@ -120,7 +121,7 @@ def _table(title: str, columns: Sequence[Tuple[str, str]], rows: Sequence[Sequen
         m = re.fullmatch(r"\{([a-z0-9_.]+)\}", v)
         return {"cell": m[1]} if m else {"text": v}
     return {"kind": "table", "title": title, **({"note": note} if note else {}),
-            "columns": [{"key": k, "label": label, "type": "text", "priority": 1 if i < 2 else 2} for i, (k, label) in enumerate(columns)],
+            "columns": [{"key": k, "label": label, "type": "text", "priority": 1 if i < 2 else 2, **({"changeOf": columns[i - 1][0]} if i and "change in points" in label else {})} for i, (k, label) in enumerate(columns)],
             "rows": [{"cells": {k: one(v) if v else {"blank": "not held"} for (k, _), v in zip(columns, r, strict=True)}} for r in rows]}
 
 
@@ -254,8 +255,8 @@ def _crude_companies(m: _Made, p: _Page, levels: Sequence[str], up: bool, series
     return m.close("crude-oil-companies", "Crude oil: listed companies", [
         {"kind": "verdict", "text": f"The most direct links are {listed(firms[0][:2])}, which sell crude; {listed(sellers)}, which buy it and sell fuel; and {firms[2][0]}, the airline IndiGo, which burns it as jet fuel."
          if firms[2][0] == "InterGlobe Aviation" else f"The most direct links are {listed(firms[0][:2])}, which sell crude; {listed(sellers)}, which buy it and sell fuel; and {firms[2][0]}, an airline, which burns it as jet fuel."},
-        {"kind": "scope", "text": f"The crude India buys averaged {price}. Profit is each industry's, {quarter} against a year earlier."},
-        {**_table("Listed companies in the businesses crude reaches", (("who", "Business"), ("names", "Largest listed companies"), ("how", "What a dearer barrel does"), ("np", "Industry's profit")), rows), "sources": pages},
+        {"kind": "scope", "text": f"The crude India buys averaged {price}. Profit is each industry's as a whole."},
+        {**_table("Listed companies in the businesses crude reaches", (("who", "Business"), ("names", "Largest listed companies"), ("how", "What a dearer barrel does"), ("np", f"Industry's profit, {quarter}, on a year earlier")), rows), "sources": pages},
         _brent_chart(m, series),
         {"kind": "points", "title": "How to read the list", "items": [
             {"claim": "The same price helps one side and hurts the other.", "meaning": "A producer is paid more for each barrel, while a buyer pays more for it."},
@@ -402,13 +403,35 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
     span = re.search(r"\b(?:last|past) (\w+ (?:days?|weeks?|months?|quarters?))\b", question, re.I)
     gap = "no move for the last " + span[1].lower() if span and "year" not in span[1] else "no move for a shorter time"
     return m.close("it-shares", "IT shares", [
-        {"kind": "verdict", "text": f"FinLit's reports don't give a reason for the move. Most Indian IT shares fell over {year}: {many} of {of}, and the middle one lost {by}. The results behind them show slow growth at the largest companies and slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'} margins."},
+        {"kind": "verdict", "text": f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
+        _four(m, p, year),
         {"kind": "points", "title": "What their results show", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Growth without the rupee's effect, at the largest companies.", "why": "It shows whether clients are buying more work."},
                                                                    {"measure": "What each company says it expects for the year.", "why": "A change there is the company's own view of demand."}]},
         {"kind": "nothold", "text": f"FinLit's report holds {gap}, and no study of what moved the shares. The points above are facts from the same period, not causes."}],
         ["What is operating margin?", "What is constant currency growth?"])
+
+
+_LARGEST_IT = (("Tata Consultancy Services", "TCS"), ("Infosys", "INFY"), ("HCL Technologies", "HCLTECH"), ("Wipro", "WIPRO"))
+
+
+def _four(m: _Made, p: _Page, year: str) -> Optional[Dict[str, Any]]:
+    """The four largest side by side, from the report's company snapshots; None where the plan doesn't open them or one no longer reads so."""
+    text, rows = _text(p.body.get("cos", "")), []
+    for name, sym in _LARGEST_IT:
+        at = re.search(rf"(?:^|Open the company report ){re.escape(name)}(?: \([^)]*\))? .*?(?=Open the company report|$)", text) or re.search(rf"\b{re.escape(name)} .*?(?=Open the company report|$)", text)
+        part = at[0] if at else ""
+        cc = re.search(r"[Ii]n constant currency it grew ([\d.]+%)|\bgrew ([\d.]+%) in constant currency", part)
+        rupee = re.search(r"In (\w{3}\u2013\w{3} \d{4}) its revenue was \u20b9[\d,]+ Cr \(([+\u2212][\d.]+%) on a year earlier\), its operating margin ([\d.]+%)", part)
+        price = re.search(r"its share price moved ([+\u2212][\d.]+) ?% over the year", part)
+        if not (cc and rupee and price):
+            return None
+        k = sym.lower()
+        rows.append((name, m.cell(p, f"{k}.price", price[1] + "%", year), m.cell(p, f"{k}.cc", cc[1] or cc[2], rupee[1]), m.cell(p, f"{k}.rev", rupee[2], rupee[1]), m.cell(p, f"{k}.opm", rupee[3], rupee[1])))
+        m.links[name] = f"/stocks/{sym}"
+    when = m.doc.cells["tcs.cc"]["period"]
+    return _table(f"The four largest: the share price over the year, and results for {when}", (("name", "Company"), ("price", "Share price, one year"), ("cc", "Growth without the rupee's effect"), ("rev", "Growth in rupees"), ("opm", "Operating margin")), rows)
 
 
 # ------------------------------------------------------------------------------------------------ GST on cars and two-wheelers
@@ -430,17 +453,29 @@ def _gst(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
     engine = m.cell(p, "engine", "350cc", f"since {cut[2]}")
     points = [{"claim": "Registrations have set records since.", "meaning": f"{bikes} two-wheelers were registered in {sold[2]}, {up2} more than a year earlier, and {cars} cars and SUVs, {up4} more."},
               {"claim": "Makers of two-wheelers sold and earned more.", "meaning": f"In {part[1]} their sales rose {rev2} and their profit {np2}, with three-wheeler makers counted in."},
-              {"claim": "Carmakers kept less of what they sold.", "meaning": f"Maruti Suzuki's operating margin was {ma} in {thin[2]}, against {ma0} a year earlier; Hyundai's was {hy}, against {hy0}."},
+              {"claim": "Carmakers kept less of what they sold.", "meaning": f"In {thin[2]} the margin was lower than a year earlier at both of the largest listed carmakers."},
               {"claim": "How much of this is the tax cut is not held.", "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."}]
     if big:
         points.insert(0, {"claim": "Larger models pay a higher rate.", "meaning": f"Bigger cars and bikes pay {m.cell(p, 'gst.big', big[1], f'since {cut[2]}')}, so the cut reaches makers of small cars and commuter bikes most."})
     return m.close("gst-vehicles", "GST on cars and two-wheelers", [
-        {"kind": "verdict", "text": f"The last change FinLit holds is the cut of {cut[2]}: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {rate}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."},
+        {"kind": "verdict", "text": f"The last change FinLit holds is the cut of {cut[2]}: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {rate}. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."},
         {"kind": "scope", "text": f"FinLit's reports on automobiles, {D.day(p.as_of)} and {D.day(two.as_of)}."},
+        *_rates(m, levels, rate, cut[2], big),
+        _table("How much of each rupee of sales the largest carmakers kept", (("name", "Company"), ("now", f"Operating margin, {thin[2]}"), ("then", "A year earlier")), [("Maruti Suzuki", ma, ma0), ("Hyundai Motor India", hy, hy0)]),
         {"kind": "points", "title": "What has happened since", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Monthly registrations against months that already had the lower rate.", "why": "The first year's comparison was with dearer months."},
                                                                    {"measure": "Carmakers' operating margins.", "why": "They show whether higher sales turn into profit."}]}],
         ["How were Maruti Suzuki's latest results?", "What is operating margin?"])
+
+
+def _rates(m: _Made, levels: Sequence[str], rate: str, day: str, big: Any) -> List[Dict[str, Any]]:
+    """The rates before and since, where the sector report, which holds the old one, is open to the member."""
+    s = _Page(AUTOS, levels, "full")
+    hit = re.search(r"GST of (\d+%), down from (\d+%); larger cars and bikes carry (\d+%)", _text(s.body.get("drivers", "")))
+    if not hit or not big or hit[1] != m.doc.cells["gst.small"]["display"] or hit[3] != big[1]:
+        return []
+    return [_table("GST on vehicles", (("what", "Vehicle"), ("then", f"Before {day}"), ("now", "Since")), [
+        ("Small cars, and two-wheelers with smaller engines", m.cell(s, "gst.was", hit[2], f"before {day}"), rate), ("Larger cars and bikes", "", "{gst.big}")])]
 
 
 # ------------------------------------------------------------------------------------------------ rural demand

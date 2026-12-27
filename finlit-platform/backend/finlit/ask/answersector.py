@@ -194,6 +194,7 @@ def _watch(r: _Report) -> List[Dict[str, Any]]:
     return out
 
 
+@D.finished
 def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
     """The document, or None: no sector is asked for as a whole, or its report's opening can't be told."""
     hit = asked(question)

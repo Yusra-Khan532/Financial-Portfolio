@@ -55,7 +55,7 @@ def test_a_beginner_gets_no_unexplained_term():
 
 def test_why_shares_moved_is_never_answered_with_a_cause_that_is_not_held():
     doc = T.topic(IT)
-    assert first(doc).startswith("FinLit's reports don't give a reason for the move. Most Indian IT shares fell over the year to 20 Dec 2026: 41 of 62")
+    assert first(doc).startswith("Most Indian IT shares fell over the year to 20 Dec 2026: 41 of 62, the middle one by")
     text = D.to_text(doc)
     assert "no move for the last three months" in text and "not causes" in text and not D.CAUSAL.search(text)
 

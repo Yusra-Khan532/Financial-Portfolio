@@ -20,7 +20,7 @@ def first(doc):
 
 
 @pytest.mark.parametrize("sym, name, q, start", [
-    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharma's US sales fell 8.2% in dollars, to $455 million, in Jul\u2013Sep 2026."),
+    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharma's US sales fell 8.2% in dollars, to $455 million, in Jul\u2013Sep 2026; its sales of medicines in India rose 17.3%. FinLit holds no reason for the fall."),
     ("LT", "Larsen & Toubro", LT, "Larsen & Toubro's order book of \u20b98,53,514 crore is 3.0 times its FY26 sales"),
     ("INFY", "Infosys", "What is Infosys' guidance?", "On 23 Oct 2026 Infosys cut its FY27 growth guidance to 1\u20132% from 1.5\u20133%."),
     ("MARUTI", "Maruti Suzuki India", "What is Maruti's market share?", "Maruti Suzuki India is India's largest carmaker, with 40.2%")])
@@ -62,7 +62,7 @@ BAJ = "Explain Bajaj Finance's asset quality over the last five quarters in plai
 def test_a_lender_s_missing_bad_loans_are_said_first_and_what_is_held_stands_under_it():
     from test_answer_fill import FIVE
     doc = of("BAJFINANCE", "Bajaj Finance", BAJ, lender="nbfc", fin=FIVE["BAJFINANCE"])
-    assert D.validate(doc) == [] and first(doc).startswith("FinLit doesn't hold Bajaj Finance's bad-loan figures for the last five quarters")
+    assert D.validate(doc) == [] and first(doc).startswith("FinLit hasn't read Bajaj Finance's bad-loan figures for the last five quarters yet")
     assert "\u20b96,266 crore in Sep 2026, against \u20b94,875 crore a year earlier" in first(doc)
     assert len(block(doc, "table")["rows"]) == 5 and "3.42%" not in D.to_text(doc)
     assert of("BAJFINANCE", "Bajaj Finance", BAJ, lender=False, fin=FIVE["BAJFINANCE"]) is None

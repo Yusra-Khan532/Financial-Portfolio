@@ -138,6 +138,7 @@ def orders(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if new and quarter:
         facts.put("new", crore(new[0][0]), "inr_cr", quarter, new[1])
         if grew:
+            facts.put("new.by", grew[0][0], "text", f"{quarter} against a year earlier", grew[1])
             facts.put("new.chg", f"+{grew[0][0]}", "text", f"{quarter} against a year earlier", grew[1])          # as printed: "28%" gains no decimal
         tiles.append({"name": f"New orders, {quarter}", "cell": "new", **({"change": "new.chg"} if grew else {}), "good": "up"})
     away = facts.one(rf"order book (?:was|of|stood at|reached|at) {AMOUNT}(?: (?:at|on) \d{{1,2}} \w{{3}} 20\d\d)?, (\d+(?:\.\d+)?%) (?:of it )?international", rf"(\d+(?:\.\d+)?%) of its (?:{AMOUNT} )?order book is international",
@@ -149,7 +150,9 @@ def orders(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         tiles.append({"name": f"Operating margin, {doc.cells[margin[0][1:-1]]['period']}", "cell": margin[0][1:-1], "says": f"{margin[1]} a year earlier", "good": "up"})
     items: List[Dict[str, Any]] = []
     if sales:
-        items.append({"claim": f"The book is {{years}} the {year} sales of {{sales}}.", "meaning": f"The sales are the whole group's{', ' + NOT_BOOKED[sym] + ' included' if sym in NOT_BOOKED else ''}. An order becomes sales only as the work is done, and it can be delayed or cancelled.", "about": "size"})
+        items.append({"claim": f"The book is {{years}} the {year} sales of {{sales}}.", "meaning": f"The sales are the whole group's{', ' + NOT_BOOKED[sym] + ' included' if sym in NOT_BOOKED else ''}{'; those have no order book, so the building work alone is covered for longer' if sym in NOT_BOOKED else ''}. An order becomes sales only as the work is done, and it can be delayed or cancelled.", "about": "size"})
+    if "new.by" in doc.cells:
+        items.insert(0, {"claim": "New orders rose {new.by} on a year earlier.", "meaning": f"It won {{new}} of work in {quarter}.", "about": "new orders"})
     guide = facts.one(r"(?:kept|keeps|raised|cut|gave) its (FY\d\d) guidance of (\d+(?:\.\d+)?\u2013\d+(?:\.\d+)?%) growth in (revenue and orders|revenue|orders)")
     if guide:
         fy, by, what = guide[0]
@@ -254,6 +257,8 @@ def us(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     if fine:
         items.append({"claim": "US law can cost it too.", "meaning": f"A US antitrust settlement was part of {facts.put('once', crore(fine[0][0]), 'inr_cr', quarter, fine[1])} of one-time charges in the quarter.", "about": "law"})
     yearly = bool(re.search(r"\byear\b|\bFY ?\d\d\b|\bannual", question, re.I))
+    if "inr" not in doc.cells:                             # what stands beside it, and that no reason is held, belong in line one
+        first += (f"; its sales of medicines in India {india[0][0]} {facts.put('india.by', number(india[0][1]), 'pct', f'{quarter} against a year earlier', india[1])}" if india else "") + (". FinLit holds no reason for the fall" if down else "")
     return _close(who, doc, [
         {"kind": "verdict", "text": first + "."}, {"kind": "scope", "text": f"{name}, {quarter} against the same quarter a year earlier."},
         {"kind": "table", "title": "The US beside the rest", "columns": [{"key": "name", "label": "Sales", "type": "text", "priority": 1}, {"key": "now", "label": quarter, "type": "money", "priority": 1},
