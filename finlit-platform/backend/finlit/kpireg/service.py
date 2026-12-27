@@ -412,6 +412,7 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
 # until it is rebuilt and 60 random values read by eye find none wrong; its rows stay stored and its job keeps running
 WITHHELD_READERS: Dict[str, str] = {
     "ops-generic-1": "not yet checked against its line: the reader's audit of 27 Dec 2026 found 8 of its 10 live values wrong",
+    "nbfc-results-4": "the Regulation 52(4) table read by its own shape (#923, 27 Dec 2026): withheld until 60 random values pass by eye",
 }
 # figures of the BRSR reader (brsr-1, annual reports) found wrong or unproven in the same audit: (symbol, kpi, year end, value) -> why
 OTHER_READERS_FIGURES: Dict[Tuple[str, str, str, float], str] = {

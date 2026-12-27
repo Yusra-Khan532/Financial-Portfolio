@@ -72,7 +72,7 @@ def test_a_sentence_that_is_the_measure_is_still_read(key, line, kpi, value):
 
 
 def test_every_reader_that_held_a_withdrawn_results_figure_reads_again():
-    assert NR.READER == "nbfc-results-3" and IR.READER == "insurance-results-4" and BR.READER == "bank-results-4"
+    assert NR.READER == "nbfc-results-4" and IR.READER == "insurance-results-4" and BR.READER == "bank-results-4"   # nbfc 4: the 52(4) table (#923)
     for key in ("autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels"):
         assert DM.READER[key] == f"{key}-deck-2", key
     assert DM.READER["transport_infra"] == "transport-infra-deck-2"
