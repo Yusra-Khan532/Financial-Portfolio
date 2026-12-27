@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "small-cap-risks",
+  "name": "Risks in small companies"
+ },
+ "private": false,
+ "cells": {
+  "pe.small": {
+   "value": "32.54 times",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "32.54 times"
+  },
+  "pe.nifty": {
+   "value": "21.30 times",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "21.30 times"
+  },
+  "vol.small": {
+   "value": "18.25%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "18.25%"
+  },
+  "vol.nifty": {
+   "value": "14.88%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "14.88%"
+  },
+  "y1.small": {
+   "value": "+7.88%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+7.88%"
+  },
+  "y1.nifty": {
+   "value": "+0.82%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "+0.82%"
+  },
+  "y5.small": {
+   "value": "14.76%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "14.76%"
+  },
+  "y5.nifty": {
+   "value": "10.29%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "10.29%"
+  },
+  "fall": {
+   "value": "50%",
+   "unit": "text",
+   "period": "arithmetic",
+   "basis": null,
+   "source": "s2",
+   "display": "50%"
+  },
+  "back": {
+   "value": "100%",
+   "unit": "text",
+   "period": "arithmetic",
+   "basis": null,
+   "source": "s2",
+   "display": "100%"
+  },
+  "mix0.small": {
+   "value": "15.16%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "15.16%"
+  },
+  "mix0.wide": {
+   "value": "6.61%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.61%"
+  },
+  "mix1.small": {
+   "value": "6.42%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.42%"
+  },
+  "mix1.wide": {
+   "value": "1.84%",
+   "unit": "text",
+   "period": "30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "1.84%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Two risks stand out in the figures: small companies cost more than large ones, at {pe.small} earnings against {pe.nifty} for the Nifty 50, and their prices swing more, so a fall can be deeper and take longer to undo.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The Nifty Smallcap 250 against the Nifty 50, to 30 Nov 2026. FinLit describes; it doesn't advise."
+  },
+  {
+   "kind": "table",
+   "title": "Small companies beside the largest ones",
+   "note": "Total return counts dividends. The return a year is the yearly average.",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "small",
+     "label": "Nifty Smallcap 250",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "nifty",
+     "label": "Nifty 50",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "P/E: price for each rupee of yearly profit"
+      },
+      "small": {
+       "cell": "pe.small"
+      },
+      "nifty": {
+       "cell": "pe.nifty"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Volatility: how much the index swings, over a year"
+      },
+      "small": {
+       "cell": "vol.small"
+      },
+      "nifty": {
+       "cell": "vol.nifty"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Total return, last year"
+      },
+      "small": {
+       "cell": "y1.small"
+      },
+      "nifty": {
+       "cell": "y1.nifty"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Total return a year, last 5 years"
+      },
+      "small": {
+       "cell": "y5.small"
+      },
+      "nifty": {
+       "cell": "y5.nifty"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What the risks are",
+   "items": [
+    {
+     "claim": "They cost more for each rupee of profit.",
+     "meaning": "When a price already counts on growth, a poor quarter can bring a larger fall."
+    },
+    {
+     "claim": "They swing more.",
+     "meaning": "A deep fall is hard to undo: after losing {fall}, it takes a gain of {back} to get back."
+    },
+    {
+     "claim": "Over five years they returned more than the largest ones.",
+     "meaning": "Past returns say nothing certain about the next five."
+    },
+    {
+     "claim": "They lean on other kinds of business.",
+     "meaning": "Capital Goods is {mix0.small} of the index, against {mix0.wide} of the Nifty 500; Chemicals {mix1.small} of the index, against {mix1.wide} of the Nifty 500."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Two risks often named for small companies are not measured here: how easily their shares can be sold on a bad day, and how well each one is run and checked."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Nifty Smallcap 250",
+     "date": "2026-12-13",
+     "link": "/learn/indices/nifty-smallcap-250"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Recovering from a loss: the gain needed to get back to where you started",
+     "date": "2026-12-23",
+     "link": "/learn/economy/recovering-from-a-loss"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a P/E ratio?"
+    },
+    {
+     "text": "What is volatility?"
+    }
+   ]
+  }
+ ]
+}

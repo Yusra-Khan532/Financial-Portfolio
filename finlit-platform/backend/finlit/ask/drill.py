@@ -157,11 +157,12 @@ async def last(redis: Any) -> Optional[Dict[str, Any]]:
     return got if isinstance(got, dict) else None
 
 
-async def has_work(store: Any) -> bool:
-    """The job's probe: today's drill (India day) has not been recorded yet."""
+async def has_work(store: Any, now: Optional[datetime] = None) -> bool:
+    """The job's probe: today's drill (India day) has not been recorded yet. `now` (default: the clock) lets a caller ask about the same
+    moment `run` stamped, so India's midnight falling between the two never changes the answer (the coordinator, 26 Dec 2026)."""
     from .service import IST
     got = await last(store.redis)
-    return not (got and got.get("day") == datetime.now(IST).date().isoformat())
+    return not (got and got.get("day") == (now or datetime.now(IST)).astimezone(IST).date().isoformat())
 
 
 async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECONDS, now: Optional[datetime] = None) -> Dict[str, Any]:

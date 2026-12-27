@@ -27,7 +27,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 # only when exactly one matches.
 INDUSTRIES: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.compile(p, re.I)) for doc_id, name, p in (
     ("A-I-financial-services--banks", "Banks",
-     r"\b(?:banks?|banking|bankers?|lenders?|psu banks?|public sector banks?|private (?:sector )?banks?|state[- ]run banks?|state banks?)\b"),
+     # WRITER PR 1 (26 Dec 2026): a bank product a saver holds ("a bank fixed deposit", "bank FD rates", "a savings account") is not the banking
+     # industry: Q23 (a REIT's payouts against a bank FD) read the Banks report
+     r"\b(?:banks?|banking|bankers?|lenders?|psu banks?|public sector banks?|private (?:sector )?banks?|state[- ]run banks?|state banks?)\b"
+     r"(?!\s+(?:fixed\s+deposits?|fds?|f\.d\.|term\s+deposits?|recurring\s+deposits?|rds?|savings|accounts?|deposit\s+rates?|interest\s+rates?|locker))"),
     ("A-I-information-technology--it-software", "IT - Software",
      r"\b(?:it (?:services|companies|firms|sector|industry|majors|stocks|names|players)|software (?:services|companies|exporters|firms)|indian it|"
      r"tech services|it outsourc\w*)\b"),
@@ -80,7 +83,11 @@ WIDE: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.compile(
 # What a question about an industry with no company named asks of it (why, how it is doing, its figures): its doc is read first.
 SECTOR_ASK = re.compile(r"\b(?:why|what drove|driv\w*|reasons?|behind|jump\w*|surg\w*|soar\w*|fell|fall\w*|drop\w*|declin\w*|ris(?:e|es|ing|en)|rose|"
                         r"slump\w*|outlook|trends?|doing|perform\w*|demand|margins?|profits?|earnings|sales|revenues?|growth|exports?|imports?|"
-                        r"prices?|capacity|orders?|state of|happening|how (?:is|are|was|were|has|have|did|do|does))\b", re.I)
+                        r"prices?|capacity|orders?|state of|happening|how (?:is|are|was|were|has|have|did|do|does)|"
+                        # WRITER PR 1 (26 Dec 2026): "Explain the aerospace and defence sector and the companies in it" (O2) reads the same doc as
+                        # "Explain India's defence and aerospace sector: the listed companies, what drives their orders" (Q7)
+                        r"explain\w*|overview|tell me about|introduc\w*|(?:listed|key|main|major|leading) (?:companies|players|names)|"
+                        r"companies in (?:it|this|the (?:sector|industry)))\b", re.I)
 
 
 # The industry word used for the group ("banks", "bank profits", "the steel sector"), not inside one company's name ("HDFC Bank", "Tata Steel").
