@@ -5,7 +5,7 @@ minute. Now, when no long job runs, every due short light job gets one run befor
 from datetime import timedelta
 
 from finlit.jobs.due import JobState
-from finlit.jobs.supervisor import ALONE_IDLE_START_S, SHORT_JOB_S, SHORT_ROUND_MAX_S
+from finlit.jobs.supervisor import ALONE_IDLE_START_S, ROUND_KEY, SHORT_JOB_S, SHORT_ROUND_MAX_S
 
 from test_jobs_supervisor import bulk, light, make
 
@@ -138,3 +138,62 @@ async def test_the_wait_before_a_run_alone_job_is_seconds_not_a_minute():
         clock.advance(seconds=5)
     gap = (clock.now() - t0).total_seconds()
     assert ALONE_IDLE_START_S <= gap <= ALONE_IDLE_START_S + 10, gap            # was 60 s and more
+
+
+SHORTS = [f"s{i:02d}" for i in range(60)]
+
+
+async def _until_long(sup, clock, seconds):
+    """Run the loop until the long job starts or `seconds` have passed; each short job takes 60 s."""
+    t0 = clock.now()
+    while "long" not in sup.runner.started and (clock.now() - t0).total_seconds() < seconds:
+        await sup.step()
+        for n in list(sup.running):
+            if n != "long" and (clock.now() - sup.running[n].started).total_seconds() >= 60:
+                sup.runner.of(n).finish(0)
+        clock.advance(seconds=5)
+
+
+def _table():
+    return [bulk("long", 1, weight_mb=300)] + [light(n, 50, weight_mb=300) for n in SHORTS]
+
+
+async def test_a_restart_goes_on_with_the_round_and_never_opens_a_second_one():
+    """C2's review (27 Dec 2026): in a replay a long job was held 1,555 s because each restart of the jobs container began a new 15-minute round."""
+    for kept in (True, False):
+        sup, clock = sup_of(_table(), free=100, runtimes={n: 60.0 for n in SHORTS})
+        t0 = clock.now()
+        await _until_long(sup, clock, 600)                                      # ten minutes into the round a deploy moves the container
+        assert "long" not in sup.runner.started and sup.signals.json[ROUND_KEY]["owed"] == "long"
+        ran = set(sup.runner.started)
+        if not kept:
+            sup.signals.json.pop(ROUND_KEY)
+        sup2, _ = sup_of(_table(), free=100, runtimes={n: 60.0 for n in SHORTS})
+        sup2.signals, sup2.state, sup2.clock, sup2.runner.clock = sup.signals, sup.state, clock, clock
+        await sup2.step()
+        assert (ran <= sup2._short_done) is kept                                # those that had their run do not hold the long job again
+        await _until_long(sup2, clock, 3600)
+        held = (clock.now() - t0).total_seconds()
+        assert "long" in sup2.runner.started
+        assert (held <= SHORT_ROUND_MAX_S + 60 + ALONE_IDLE_START_S + 30) is kept, held
+
+
+async def test_an_odd_or_old_kept_round_changes_nothing():
+    for odd in ("x", {"since": "x", "owed": "long"}, {"since": 9e12, "owed": "long"}, {"since": 1.0, "owed": "gone"}, {"since": True, "owed": "long"}):
+        sup, clock = sup_of([bulk("long", 1), light("a", 50)], runtimes={"a": 10.0})
+        sup.signals.json[ROUND_KEY] = odd
+        await sup.step()
+        assert sup.runner.started == ["a"], odd                                 # a round of its own, as at a first start
+
+
+async def test_a_long_job_starved_past_the_bound_is_not_held_back():
+    """C2's review (27 Dec 2026): the rule of 22 Dec 2026 puts it right after the live prices and the deadline jobs."""
+    for hours, first in ((39, "long"), (25, "a")):
+        sup, clock = sup_of([bulk("long", 1, weight_mb=300, interval_min=1440), light("a", 50, weight_mb=300)], free=100, runtimes={"a": 10.0})
+        t = clock.now() - timedelta(hours=hours)
+        await sup.state.ensure(sup.jobs, clock.now())
+        await sup.state.save(JobState(job="long", first_seen_at=t, last_attempt_at=t, last_success_at=t, last_status="ok"))
+        for _ in range(12):
+            await sup.step()
+            clock.advance(seconds=5)
+        assert sup.runner.started[0] == first, hours

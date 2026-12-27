@@ -142,6 +142,10 @@ MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what me
 # running is stopped, paused or shortened, and no schedule, time limit, weight or memory rule changes (Supervisor._short_first).
 SHORT_JOB_S = 120.0
 SHORT_ROUND_MAX_S = 900.0
+# The round is kept in Redis (its start, the long job it holds back, the short jobs that had their run) and read back once after a start, as DUE_KEY is:
+# a restart of the jobs container in the middle of a round goes on with it and never opens a second one (C2's review, 27 Dec 2026)
+ROUND_KEY = "jobs:short-round"
+ROUND_KEY_TTL_S = 86400
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -230,6 +234,7 @@ class Plan:
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
+    starved_first: List[str] = field(default_factory=list)   # jobs starved past the bound (STARVED_FIRST_EXTRA_H): the short jobs never hold them back
     short_first: List[str] = field(default_factory=list)   # due short light jobs that get their one run before the next long job (_short_first)
     has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
@@ -292,6 +297,8 @@ class Supervisor:
         self._short_done: set = set()               # light jobs started since the last long job started or ended: each gets one run a round (_short_first)
         self._short_since: Optional[float] = None   # since when the present round has held a long job back (SHORT_ROUND_MAX_S)
         self._short_owed: Optional[str] = None      # the long job it held back first: it takes the next turn once the round is over
+        self._round_loaded = False                  # ROUND_KEY read back once after a start
+        self._round_saved: Optional[Dict[str, Any]] = None
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
     # ------------------------------------------------------------------------------------------------ start-up
@@ -563,10 +570,11 @@ class Supervisor:
 
     def _waits_for_short(self, job: Job, plan: Plan, now: datetime) -> bool:
         """True for a long job that lets the short jobs go first. Not the job that has the lane to itself (first_in), the sector build in its own
-        hours, a late job with a market-facing promise, nor a due_by job on its turn: those keep the places they were given."""
+        hours, a late job with a market-facing promise, a job starved past the bound (STARVED_FIRST_EXTRA_H), nor a due_by job on its turn: those keep
+        the places they were given."""
         if job.cls not in LONG_CLASSES or job.name == plan.first or job.name in plan.deadline or self._in_deadline_hours(job, now):
             return False
-        if job.name in plan.due_by_first or job.name in plan.night_first or market_live(job):
+        if job.name in plan.due_by_first or job.name in plan.night_first or job.name in plan.starved_first or market_live(job):
             return False
         return not (job.name in plan.late_due and self._market_facing(job))
 
@@ -929,6 +937,8 @@ class Supervisor:
         # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)
         # inside the capture-first hours the capture also goes before a job starved past the bound (#2160): night holds it only when no
         # market-facing job is late (else it is demoted), and the starved job gets its turn once the capture is done or at 09:00 IST
+        plan.starved_first = sorted(starved_first)
+        await self._load_round(now, verdicts, states)
         plan.short_first = self._short_first(plan, now)
         if self._short_owed is not None and not (self._short_owed in verdicts and verdicts[self._short_owed].due):
             self._short_since, self._short_owed = None, None        # it is not due any more: nothing is held back, the next long job counts afresh
@@ -946,6 +956,7 @@ class Supervisor:
             else:
                 plan.start.append(job)
                 reserved["mb"] += self.weight_mb(job)
+        await self._save_round()
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         prev = self._alone_info
@@ -1041,6 +1052,40 @@ class Supervisor:
             self._due_saved = dict(self._due_since)
         except Exception:                       # nosec B110 - kept for the next start only
             log.info("jobs: the due times were not kept in Redis", exc_info=True)
+
+    async def _load_round(self, now: datetime, verdicts: Mapping[str, Verdict], states: Mapping[str, JobState]) -> None:
+        """Once after a start: the round in progress, as kept in Redis (ROUND_KEY), so a restart never holds the same long job for a second round. Kept only
+        while the long job it held back is still due and has not been started since, with a start not in the future. Any failure (no Redis, a missing
+        or odd value) begins with no round, as a first start does."""
+        if self._round_loaded:
+            return
+        self._round_loaded = True
+        try:
+            kept = await self.signals.get_json(ROUND_KEY)
+        except Exception:                       # nosec B110 - a missing value only means a fresh round
+            log.info("jobs: the short jobs' round was not read back from Redis; starting without one", exc_info=True)
+            return
+        if not isinstance(kept, dict) or self._short_since is not None:
+            return
+        since, owed, done = kept.get("since"), kept.get("owed"), kept.get("done")
+        if isinstance(since, bool) or not isinstance(since, (int, float)) or since > now.timestamp() or not isinstance(owed, str):
+            return
+        v, st = verdicts.get(owed), states.get(owed)
+        if v is None or not v.due or (st is not None and st.last_attempt_at is not None and st.last_attempt_at.timestamp() >= since):
+            return
+        self._short_since, self._short_owed = float(since), owed
+        self._short_done |= {n for n in (done if isinstance(done, list) else []) if n in self.jobs}
+
+    async def _save_round(self) -> None:
+        """The round in progress, kept for the next start (only when it changed). A failure is logged; the supervisor carries on without it."""
+        cur = {"since": self._short_since, "owed": self._short_owed, "done": sorted(self._short_done)} if self._short_since is not None else {}
+        if self._round_saved == cur:
+            return
+        try:
+            await self.signals.set_json(ROUND_KEY, cur, ttl=ROUND_KEY_TTL_S)
+            self._round_saved = cur
+        except Exception:                       # nosec B110 - kept for the next start only
+            log.info("jobs: the short jobs' round was not kept in Redis", exc_info=True)
 
     async def _save_idle(self) -> None:
         try:
