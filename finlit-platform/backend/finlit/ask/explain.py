@@ -483,17 +483,14 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     # header; "What to watch" is drawn only when a dated thing to watch is held
     # (it is optional in the shape, and a reason line there read as filler, D7/D9)
     lead_out = [lead_line(y, question) for y in lead_block if y.strip() != "From FinLit Learn:"]
-    out: List[str] = lead_out + [""]
-    # the coordinator (26 Dec 2026, sealed set 4): an empty section is left out, never a reason line a member reads as filler; the reason
-    # stays in parts.missing for the graders
-    if meaning:
-        out += [HEADINGS[0]] + [tidy(f"- {p}", shown=lead_block) for p in meaning] + [""]
-    if context:
-        out += [HEADINGS[1]] + [tidy(y, shown=lead_block) for y in context_lines]
-    while out and not out[-1].strip():
-        out.pop()
-    if watch:
-        out += ["", HEADINGS[2]] + [tidy(y, shown=lead_block) for y in watch_lines]
+    out: List[str] = list(lead_out)
+    # the coordinator (27 Dec 2026, the owner's 35 questions): a heading with nothing under it is not printed, and no line speaks of what FinLit
+    # holds beside the figures (the reason stays in parts["missing"] for the page and the graders); the headings are numbered as printed
+    sections = [(t, body) for t, body in ((HEADINGS[0], [tidy(f"- {p}", shown=lead_block) for p in meaning]),
+                                          (HEADINGS[1], [tidy(y, shown=lead_block) for y in context_lines] if context else []),
+                                          (HEADINGS[2], [tidy(y, shown=lead_block) for y in watch_lines] if watch else [])) if body]
+    for n_, (title, body) in enumerate(sections, 1):
+        out += ["", f"{n_}. {title.split('. ', 1)[1]}"] + body
     # every held line is in the text word for word (or tidied: ended at its last full sentence where the word limit cut it, or a glance strip
     # left off), unless a named filter left it out: a line off the question's subject, a "not stored yet" line, a line repeating only the
     # lead's figures, or a header with nothing left under it
