@@ -1,0 +1,2691 @@
+{
+ "schema": 1,
+ "doc_id": "K097",
+ "path": "/learn/knowledge/ipo-and-capital-raising/rhp-and-final-offer-document-analysis",
+ "title": "RHP and Final Offer Document Analysis",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "What changes between an IPO draft, the red herring prospectus and the final prospectus: how to compare the versions, what each leaves blank, which changes need a fresh draft, and what a correction does and does not do.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A red herring prospectus (RHP) is the IPO document that bidders act on, and the prospectus filed after bidding adds the final price. Hero Motors' fresh issue, for instance, was ₹8,000 million in its draft and ₹6,000 million in its RHP.",
+   "body_html": "<p>A reader who has gone through the draft does not need to start again at page one. Most of the later document is the same text. What matters is what is new, what has been filled in and what has moved.</p>\n<p>Nine places show most of it: the cover, the objects, the capital structure, the litigation table, the risk factors, the last date of the accounts, the material developments, the addenda, and the notices in newspapers. This page gives a short routine for comparing them, and shows it at work on four IPOs of 2026.</p>\n<p>The versions differ in what they leave blank. An RHP can still lack the price band, the number of shares and the total left after costs. The price band advertisement supplies the band. The prospectus supplies the rest.</p>\n<p>Corrections are part of the story too. A notice can change who gets how many shares, or bring in a court case, after the RHP is out. FinLit found no Indian rule, in the texts it read, that lets bidders withdraw because a document was corrected.</p>\n<p><b>Nothing here is a view on any company or any issue.</b> The page says where to look, not what to decide.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "The red herring prospectus and the prospectus are the two filed versions of an IPO document: the first is used for bidding and leaves the price open, and the second states the price.",
+   "body_html": "<h3>Three papers, one after the other</h3>\n<p>The <b>draft</b> comes first. It is filed for review, and what each of its parts contains is told in <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">how to read a DRHP</a>.</p>\n<p>The <b>red herring prospectus</b>, or RHP, comes next. It is filed with the Registrar of Companies before bidding opens. Zetwerk's papers describe their own RHP as a document that “did not have complete particulars” of the price and the size.</p>\n<p>The <b>prospectus</b> comes last. It is filed after the price is known, and people often call it the final prospectus. Hero Motors' is dated 18 September 2026, which it says is the day the price was fixed.</p>\n<p>SEBI's issue rules use the name <b>offer document</b> for the last two, and not for the draft. The steps in between, with SEBI's review, are in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process from start to finish</a>.</p>\n<h3>What the draft says about itself</h3>\n<p>A draft tells its reader to wait. Hero Motors' addendum of 28 August 2026 says investors should not rely on the draft or on the addendum for any investment decision, and points them to the RHP. The same notice says it does not reflect all the changes since the draft.</p>\n<p>So the RHP is not a copy of the draft with a date added. It is the first version meant to be used for a bid.</p>\n<h3>What “red herring” leaves open</h3>\n<p>The rules let an RHP show a floor price, a price band or neither. If the band is missing, the RHP has to say when, in which newspapers and on which websites it will appear. The prospectus may show only one price.</p>\n<p>In print, a blank looks like this: [●]. In an RHP it is not an error. It marks something that depends on a price nobody knows yet.</p>\n<h3>The examples on this page</h3>\n<p>Four IPOs are followed through every stage. They were picked because their papers are open to read, and <b>they are not a sample</b>. Every version was opened from SEBI's site or the company's own.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company</th><th>First public draft</th><th>RHP</th><th>Prospectus</th></tr></thead><tbody><tr><td>Hero Motors (main board)</td><td>30 June 2025</td><td>9 September 2026</td><td>18 September 2026</td></tr><tr><td>Varmora Granito (main board)</td><td>7 August 2025</td><td>16 September 2026</td><td>24 September 2026</td></tr><tr><td>Liqvd Digital India (SME)</td><td>30 September 2025</td><td>16 September 2026</td><td>26 September 2026</td></tr><tr><td>Shiprocket (main board, pre-filed route)</td><td>12 December 2025</td><td>5 August 2026</td><td>14 August 2026</td></tr></tbody></table></div>\n<p>Amounts stay in the unit each document uses. Every percentage change is FinLit's own sum from the printed figures. SME means small and medium enterprise.</p>\n<h3>A gap to know about</h3>\n<p>The Companies Act has its own provisions on the prospectus. FinLit could not read the Act for this page, so its rule on differences between the RHP and the prospectus, and its liability sections, are not described here.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Comparing two versions works best in a fixed order, starting with the places where money, ownership and disputes are summed up, and leaving the long descriptive chapters for last.",
+   "body_html": "<h3>Before starting</h3>\n<p>The two files are easier to compare when both are open and searchable. The date on each cover comes first, since every figure belongs to that date. Then come the notices issued between the two dates, because a change may have been announced in one of them.</p>\n<p>On the main board, after its observations, SEBI receives an updated draft that highlights every change made. The rule FinLit read does not say this marked copy is published. A reader has to find the changes by hand.</p>\n<h3>Steps 1 to 3: size, objects and owners</h3>\n<ul><li><b>The cover.</b> It has the fresh issue, the offer for sale and the total. It also names the sellers. In Varmora Granito's draft four holders were selling; in its RHP only one was. What the two parts mean is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue and offer for sale</a>.</li>\n<li><b>The objects.</b> This is the table of what the money is for. Each line is compared with the same line in the draft. A line that stayed the same is information too.</li>\n<li><b>The capital structure.</b> It shows who holds what before the offer, and after it once the price is known. New allotments or transfers since the draft appear here.</li>\n</ul>\n<h3>Steps 4 to 6: disputes, risks and accounts</h3>\n<ul><li><b>The litigation table.</b> It gives, for the company, its directors, its promoters and its subsidiaries, a count of cases of each kind and a total amount. Both the count and the amount are worth comparing, as they can move in opposite directions.</li>\n<li><b>The risk factors.</b> Numbers are a poor guide. Liqvd Digital's addendum says some risks were rewritten, one was added, one was dropped and the rest were reordered. The bold headings are what to match.</li>\n<li><b>The last date of the accounts.</b> The information and the accounts may not be more than six months old when the issue opens. A slow issue therefore comes back with newer accounts. How to read them is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>.</li>\n</ul>\n<h3>Steps 7 to 9: what happened since</h3>\n<ul><li><b>Material developments.</b> The directors have to state whether anything since the last accounts has materially harmed the business, or is likely to within the next twelve months. The statement is short and it is written afresh for each version.</li>\n<li><b>Addenda and corrigenda.</b> These are separate notices, often of a page or two, on the company's site or SEBI's.</li>\n<li><b>Newspaper notices.</b> The price band advertisement comes after the RHP. So does any notice of a later material development.</li>\n</ul>\n<h3>What each version still leaves blank</h3>\n<p>FinLit counted the mark [●] by script in the RHPs of the four examples. It stood on 153 pages out of 2,229, or 6.9%. In all four, the blanks sat mostly in the same places: the cover, the offer, the capital structure, the objects, the offer structure and the basis for the price.</p>\n<p>Searching an RHP for that one mark is a quick way to see what is still to come. In the prospectus the same search should lead to figures.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Item</th><th>Draft</th><th>RHP</th><th>Prospectus</th></tr></thead><tbody><tr><td>Price band</td><td>No price allowed</td><td>May be shown, or announced later</td><td>Printed</td></tr><tr><td>Final price</td><td>Blank</td><td>Blank</td><td>Printed</td></tr><tr><td>Number of new shares</td><td>Often blank</td><td>Often blank</td><td>Printed</td></tr><tr><td>Money left after costs</td><td>Blank</td><td>Can be blank</td><td>Printed</td></tr><tr><td>Promoters’ share after the offer</td><td>Blank</td><td>Can be blank</td><td>Printed</td></tr><tr><td>Anchor allotment</td><td>Blank</td><td>Blank</td><td>Printed</td></tr></tbody></table></div>\n<h3>What the price band advertisement adds</h3>\n<p>The band is announced at least two working days before the issue opens. The advertisement that carries it is more than a price. It lists any placement of shares made since the draft and before the IPO, or says that a planned one was not completed. It lists dealings by promoters and their group that add up to about 1% or more of the shares since the draft. And it shows what promoters, their group and the top ten others would hold at both ends of the band.</p>\n<p>The chapter that explains the price is refreshed at the same time, and the advertisement says where the refreshed copy is. The video version of the document is updated too. How bands are set and moved is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-price-band-and-cut-off-price\">price band and cut-off price</a>, and how bids lead to a price is in <a href=\"/learn/knowledge/ipo-and-capital-raising/book-building-and-price-discovery\">book building</a>.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Versions and corrections of an offer document come in a few named kinds, and each does a different job: some replace the whole paper, and some change only a line.",
+   "body_html": "<h3>Full versions</h3>\n<p>A full version can be read on its own. These are the names a reader will meet:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Version</th><th>Where it goes</th><th>What it is for</th></tr></thead><tbody><tr><td>Draft (DRHP)</td><td>SEBI, or the exchange for an SME issue; also public</td><td>Review and comments</td></tr><tr><td>Updated draft with changes marked</td><td>SEBI</td><td>Checking changes before filing with the Registrar</td></tr><tr><td>UDRHP-I (pre-filed route)</td><td>SEBI and the public</td><td>First public version; open for comments</td></tr><tr><td>UDRHP-II (pre-filed route)</td><td>SEBI</td><td>Changes after the public comments</td></tr><tr><td>Red herring prospectus</td><td>The Registrar; public</td><td>Bidding</td></tr><tr><td>Prospectus</td><td>The Registrar; public</td><td>Final price and numbers</td></tr></tbody></table></div>\n<p>On the pre-filed route the first draft is not published, so a public comparison can start only from UDRHP-I. Shiprocket's is the example here. The route itself is explained in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">process page</a>.</p>\n<h3>Corrections and additions</h3>\n<p>The rest are notices. They change part of a document and leave the remainder as it was.</p>\n<ul><li><b>An addendum</b> adds or updates. Varmora Granito's, of 17 June 2026, brought in newer accounts, two more risks, new litigation and an agreement to acquire 51% of another company. It still showed the old size of the issue.</li>\n<li><b>A corrigendum</b> corrects. Hero Motors' of 29 July 2026 says one entity was already part of its promoter group on the date of the draft and had been left out of the list.</li>\n<li><b>A correction of a correction</b> also happens. Hero Motors' notice of 4 September 2026 explained that a figure of 380,259,488 shares in its addendum had counted 20,971,941 shares that were still to be converted.</li>\n<li><b>A public notice of a material development</b> is the one the rules require between the filing of the offer document and allotment. It goes in all the newspapers that carried the advertisement before the issue.</li>\n</ul>\n<p>The names are not used in one strict way. Zetwerk called its mid-issue notice an addendum, and Liqvd Digital called its own a corrigendum. What the notice changes matters more than its title.</p>\n<h3>What a correction does, and what it does not do</h3>\n<p>A correction becomes part of the document it corrects. Zetwerk's prospectus defines its RHP as the paper “read with the addendum”. On the main board, the lead manager gives SEBI a further certificate after such a public notice. It says all material disclosures have been made through the filed document read with the notice.</p>\n<p>A correction does not say that nothing else has changed. It does not by itself lengthen the bidding period either, as far as the texts FinLit read go. And the old figure can survive in some corner of the next version, as the Liqvd Digital case below shows.</p>\n<h3>Blanks by version, counted</h3>\n<p>Below are FinLit's own counts, by script, of the mark [●] in the whole of each file. The four prospectuses have none left. One blank printed in another way, “[.]”, is still in Liqvd Digital's prospectus: the after-issue column of its table of debt and equity.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company</th><th>Draft: marks</th><th>Draft: pages with one</th><th>RHP: marks</th><th>RHP: pages with one</th></tr></thead><tbody><tr><td>Hero Motors</td><td>540</td><td>65 of 663</td><td>494</td><td>43 of 582</td></tr><tr><td>Varmora Granito</td><td>543</td><td>52 of 588</td><td>450</td><td>37 of 591</td></tr><tr><td>Liqvd Digital</td><td>536</td><td>66 of 581</td><td>317</td><td>34 of 540</td></tr><tr><td>Shiprocket (from UDRHP-I)</td><td>515</td><td>49 of 543</td><td>343</td><td>39 of 516</td></tr></tbody></table></div>\n<p>So an RHP is not nearly complete just because it is filed. A blank count is no mark of quality, though. One table of share transfers can hold dozens of blanks.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Three small sums explain most differences between versions: the percentage change in each part of the issue, the number of shares a price turns money into, and the promoters' share after the offer.",
+   "body_html": "<h3>The percentage change in each part</h3>\n<p><b>Change = (new amount − old amount) ÷ old amount.</b> The fresh issue and the offer for sale are worked out one at a time, because SEBI's rules give each its own limit. A fresh issue that moves by more than 20% in rupees needs a fresh draft under the printed rule. For an offer for sale the limit is 50%.</p>\n<p>Take a made-up company, <b>Example Looms Limited</b>. Its draft plans a fresh issue of ₹500 crore and an offer for sale of 2,00,00,000 shares. All figures for it are invented.</p>\n<ul><li>20% of ₹500 crore is ₹100 crore. So the fresh issue can end anywhere from ₹400 crore to ₹600 crore without crossing the limit.</li>\n<li>Half of 2,00,00,000 shares is 1,00,00,000. So the sellers can halve what they offer and not cross theirs.</li>\n<li>A cut in the fresh issue to ₹390 crore would be a fall of 22%. That is over the line.</li>\n<li>One purpose, a loan repayment, goes from ₹200 crore to ₹250 crore. That is a rise of 25%, and any single purpose that grows by more than 20% is also on the list of changes that need a fresh draft.</li>\n</ul>\n<h3>Turning rupees into shares</h3>\n<p><b>New shares = fresh issue in rupees ÷ price per share.</b> This is why the number is blank until the price is fixed.</p>\n<p>Say Example Looms' RHP has a fresh issue of ₹400 crore and the band is ₹190 to ₹200. At ₹200 it creates 2,00,00,000 shares. At ₹190 it creates 2,10,52,632. The company gets the same money, but existing owners give up a little more of it at the lower price.</p>\n<p>The same sum checks a real prospectus. ₹6,000 million at ₹84 a share gives 71,428,571 shares, the number Hero Motors printed.</p>\n<h3>The promoters’ share after the offer</h3>\n<p><b>Share after = promoters' shares left ÷ (old shares + new shares).</b></p>\n<p>Example Looms has 8,00,00,000 shares, and its promoters own 6,00,00,000 of them, or 75%. They sell 1,00,00,000 in the offer, and the company creates 2,00,00,000 at ₹200. The total becomes 10,00,00,000 shares and the promoters are left with 5,00,00,000, or 50%. Neither figure could be printed in the draft.</p>\n<h3>Net proceeds and the last line of the objects</h3>\n<p><b>Net proceeds = fresh issue − the company's share of the costs.</b> When the other objects are fixed amounts, whatever is left goes to the last line, often “general corporate purposes”. In Hero Motors' prospectus the costs come to ₹380.12 million. Taking the two fixed objects, ₹3,900 million together, from the net ₹5,619.88 million leaves ₹1,719.88 million for the last line, as printed.</p>\n<h3>The four examples in percentages</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company</th><th>Fresh issue</th><th>Offer for sale</th><th>Printed limits</th></tr></thead><tbody><tr><td>Hero Motors</td><td>Down 25.0%</td><td>Same in rupees</td><td>Fresh issue over 20%; allowed by SEBI</td></tr><tr><td>Varmora Granito</td><td>Down 20.0%</td><td>Down 50.0% in shares</td><td>At both limits, not over</td></tr><tr><td>Liqvd Digital</td><td>Down 7.7%</td><td>Down 14.5% in shares</td><td>Inside both (SME; see the India section)</td></tr><tr><td>Shiprocket</td><td>Down 19.5%</td><td>Down 41.1% in rupees</td><td>Inside both</td></tr></tbody></table></div>\n<p>These compare the first public draft with the RHP. They are FinLit's sums. A fall in size says nothing by itself on whether an issue is better or worse. What companies do with the money is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">the page on fresh issues</a>, and what a price means against earnings is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI's issue rules, the ICDR Regulations 2018, say what each version must contain, which changes need a fresh draft, and what has to be told to the public after the RHP is filed.",
+   "body_html": "<h3>What each version must contain</h3>\n<p>On the main board, all material disclosures have to be true and adequate in the draft and in the offer document alike. For an SME issue the rules are worded differently; <a href=\"/learn/knowledge/ipo-and-capital-raising/drhp-analysis\">the page on drafts</a> sets that out.</p>\n<p>The blanks of the draft are to be filled before the offer document is filed with the Registrar. The pricing rules leave room for the items that hang on the price. That reading of the two rules together is FinLit's own.</p>\n<p>The draft gives the size in money or in shares, and never the price. The prospectus includes both the price and the number of shares.</p>\n<h3>Dates and gaps</h3>\n<p>The RHP is filed at least three working days before the issue opens, on the main board and for SME issues. The band, if the RHP does not give it, is announced at least two working days before. If the band is changed, bidding goes on for at least three more working days, within a limit of ten in all. For a strike or another unforeseen event the period may be extended by at least one working day.</p>\n<p>In both kinds of issue, the information and the accounts in the offer document may not be more than six months old at opening. The main board rule names the draft as well.</p>\n<h3>Which changes need a fresh draft</h3>\n<p>A schedule in the rules, Schedule XVI, sorts changes into three groups.</p>\n<ul><li><b>A fresh draft, with fees, for changes such as:</b> a change of promoter, of more than half the board or of the main object; a fresh issue that moves by more than 20% in rupees; an offer for sale that moves by more than 50%; or more than 20% more money for any one object. Adding or dropping a purpose can also need one, if it moves the size by more than 20%.</li>\n<li><b>An updated document, with fees, and SEBI's confirmation before going ahead:</b> for example a possible new risk, promoters or the top ten holders up by 5% or more, a new director, profit moving by more than 10%, or new litigation that the lead manager thinks material.</li>\n<li><b>An updated document, without fees:</b> everything else.</li>\n</ul>\n<p>The separate limits for the two parts date from 31 December 2018. Since 18 May 2024 the fresh issue is measured in rupees, and the offer for sale in shares or in rupees, whichever the draft gave.</p>\n<p>On the pre-filed route a looser schedule covers changes up to UDRHP-I. After that Schedule XVI applies.</p>\n<h3>The room up to 50%, case by case</h3>\n<p>Hero Motors' fresh issue fell by 25.0%, more than the printed 20%, and no fresh draft was filed. Its addendum of 28 August 2026 explains how. SEBI had written to the bankers' association on 13 April 2026, it says, permitting the fresh issue to go up or down by up to 50%, “on a case to case basis”, without filing the draft again. Hero Motors applied on 30 July and says SEBI approved on 27 August.</p>\n<p>Chartered Speed's addendum of 18 November 2026 cites the same message and a further one of 12 October 2026. It put its smaller offer, with a fresh issue of ₹3,330 million, up for public comment for at least 21 days.</p>\n<p>FinLit has not seen SEBI's own text of either message, and knows them only as these two companies describe them. In the regulations as amended to 21 March 2026, the printed 20% is unchanged.</p>\n<h3>SME issues</h3>\n<p>The heading of Schedule XVI lists the regulations it serves. The SME filing rule is not among them. That is what the text shows. FinLit did not check what the exchanges ask SME companies to do in practice. More on this market is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>\n<h3>Between the RHP and allotment</h3>\n<p>From the filing of the offer document to allotment, a company has to disclose material developments promptly, by public notice, in all the newspapers that carried its advertisement before the issue. The copy on the website has to match the one filed with the Registrar, SEBI and the exchanges.</p>\n<p>Dealings by promoters from the draft until the issue closes, and any share sale before the IPO that the draft had proposed, are reported to the exchanges within 24 hours. The anchor allotment is made public before the issue opens; <a href=\"/learn/knowledge/ipo-and-capital-raising/anchor-investors-and-institutional-demand\">anchor investors</a> has the rest. A company may also decide not to go ahead after bidding, and then gives its reason by public notice within two days of closing.</p>\n<h3>Can a bidder withdraw?</h3>\n<p>Retail individual bidders may withdraw or revise a bid until the issue closes, for any reason. Institutions and non-institutional bidders may not withdraw or lower one at any stage. In an SME issue the freedom belongs to individuals who apply for the minimum size.</p>\n<p>Is there a separate right for all bidders because a document was corrected? FinLit found none in the texts it read. This is the result of a search and not a legal opinion, and the Companies Act was not among the texts read. Revising bids is covered in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-subscription-qib-nii-and-retail\">bidding categories and subscription</a>.</p>\n<h3>SEBI and drafts with too many changes</h3>\n<p>SEBI's master circular of 9 February 2026 lists reasons for which it may return a draft. One is substantial revision or addenda on key disclosures. Another is figures that differ between the draft and what the company later sends to SEBI.</p>\n<h3>Announced changes</h3>\n<p>SEBI's board decided on 22 December 2026 to bring SME disclosures, filings and price bands in line with the main board; FinLit's page on <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI board meeting decisions</a> has the full list.</p>\n<p>A SEBI paper of 14 October 2026 has two proposals that bear on this page. An SME company would file an updated draft with the exchange, with all changes highlighted. And a company would file again under the other framework if its market value at the RHP stage had crossed a line: ₹1,000 crore or below for a main board draft, above ₹4,000 crore for an SME one. The press release on the decisions says that market value will be tested again at the RHP stage. It does not say whether a new filing would follow, or whether the updated draft is part of the decisions.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other markets also sell shares on a document without a final price, but they differ on what follows a late change, and the United Kingdom gives buyers a right to withdraw.",
+   "body_html": "<h3>United Kingdom</h3>\n<p>New rules have applied since 19 January 2026. If a significant new factor, a material mistake or a material inaccuracy comes up after approval, it has to go into a <b>supplementary prospectus</b> without undue delay. The duty runs until the offer closes or trading starts, whichever is later.</p>\n<p>A person who had already agreed to buy may then withdraw within two working days of the supplement, if the new matter came up before the offer closed or the shares were delivered, whichever was first. The supplement has to state that right prominently, with its last day.</p><p>If the price is not known when the prospectus comes out, there are two ways. The document gives a maximum price or explains how the price will be set, or buyers may withdraw for at least two working days after the final price is filed.</p>\n<h3>United States</h3>\n<p>The prospectus with the price and the other missing terms is filed within two business days of pricing or of first use, whichever is earlier. A later form is filed only where it has substantive changes or additions.</p>\n<p>One rule looks at the clock. When a buyer claims to have been misled, information that reached the buyer only after the sale is not taken into account. For such a claim, a correction that comes after the sale does not repair what was said before it. These rules are told from the 2025 edition of the federal code.</p>\n<h3>Hong Kong</h3>\n<p>As described in December 2024, a company could set its price up to 10% below the range it had shown, without a new document. Pricing above the range needed a supplemental prospectus and a later listing. FinLit did not check whether this is still the rule.</p>\n<h3>Side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United Kingdom</th><th>United States</th></tr></thead><tbody><tr><td>Document used before the price is fixed</td><td>Red herring prospectus</td><td>Prospectus with a maximum price or method, or a right to withdraw once the price is filed</td><td>Prospectus without the price terms</td></tr><tr><td>A late material change</td><td>Public notice in newspapers</td><td>Supplementary prospectus</td><td>New filing if the change is substantive</td></tr><tr><td>Right to withdraw because of it</td><td>None found in the texts read</td><td>Two working days</td><td>Not checked</td></tr></tbody></table></div>\n<p>The comparison is of rules on paper. It does not show how often a right is used, or which market's buyers are better protected. In India, retail bidders have a wider freedom in one way, since they need no reason until the issue closes.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Real documents show how versions move: five recent issues where the papers changed on the way, and three older SEBI matters about what an offer document was said to have left out.",
+   "body_html": "<h3>Hero Motors: a smaller issue in three versions</h3>\n<p>Hero Motors is the full example, because most kinds of change appear in it.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Hero Motors, ₹ million</th><th>Draft, 30 June 2025</th><th>RHP, 9 September 2026</th><th>Prospectus, 18 September 2026</th></tr></thead><tbody><tr><td>Fresh issue</td><td>up to 8,000</td><td>up to 6,000</td><td>6,000</td></tr><tr><td>Offer for sale</td><td>up to 4,000</td><td>up to 4,000</td><td>4,000</td></tr><tr><td>New shares</td><td>blank</td><td>blank</td><td>71,428,571</td></tr><tr><td>Price</td><td>blank</td><td>blank</td><td>₹84 (band ₹79 to ₹84)</td></tr><tr><td>Repaying loans</td><td>2,850</td><td>1,900</td><td>1,900</td></tr><tr><td>Plant equipment</td><td>2,370</td><td>2,000</td><td>2,000</td></tr><tr><td>Acquisitions and general purposes</td><td>blank</td><td>blank</td><td>1,719.88</td></tr><tr><td>Net proceeds</td><td>blank</td><td>blank</td><td>5,619.88</td></tr><tr><td>Accounts up to</td><td>31 December 2024</td><td>31 March 2026</td><td>31 March 2026</td></tr><tr><td>Cases against the company: amount</td><td>65.98</td><td>1.63</td><td>1.63</td></tr><tr><td>Promoters before the offer</td><td>73.96%</td><td>73.46%</td><td>73.46%</td></tr><tr><td>Promoters after the offer</td><td>blank</td><td>blank</td><td>51.75%</td></tr><tr><td>Numbered risk factors</td><td>89</td><td>87</td><td>87</td></tr></tbody></table></div>\n<p>The fresh issue fell by 25.0%, with SEBI's approval as described above. The addendum gives no reason for wanting a smaller issue. The money for loans fell by 33.3% and the money for equipment by 15.6%.</p>\n<p>The offer for sale stayed at ₹4,000 million, but the sellers changed. Bhagyoday Investments withdrew, and O P Munjal Holdings raised its part to as much as ₹3,950 million. A reader who checked only the total would miss that.</p>\n<p>The litigation table moved twice. Cases against the company went from ₹65.98 million to ₹1.63 million. Then, in the nine days between the RHP and the prospectus, two tax cases against directors appeared, for ₹1.02 million. The document gives no reason beside the table.</p>\n<p>The promoters' share is 21.71 percentage points lower after the offer. Only the prospectus shows it. Later events were not checked.</p>\n<h3>Varmora Granito: a risk only the prospectus has</h3>\n<p>Varmora Granito's fresh issue went from ₹4,000 million to ₹3,200 million, and the shares for sale from 52,435,268 to 26,217,634. Those are falls of exactly 20.0% and 50.0%. Both are at the limits and not over them. The documents give no reason. Loan repayment came down by 23.4%, from ₹3,200 million to ₹2,450 million.</p>\n<p>The litigation table shows why a count is not enough. Tax cases against the company rose from 11 to 19, while the total for all cases against it fell from ₹230.47 million to ₹55.31 million.</p>\n<p>The RHP of 16 September 2026 lists 81 risks. The prospectus of 24 September lists 82. The new one, number 61, says the company received complaints dated 18, 22 and 24 September about its accounts and the offer. <b>These are allegations.</b> The company says it responded on 24 September and that there has been no financial impact from the complaint so far. No finding by a regulator or a court was read.</p>\n<p>People who bid on the RHP could not have read this risk in it. Later events were not checked.</p>\n<h3>Liqvd Digital: a notice that moved shares between bidders</h3>\n<p>Liqvd Digital's RHP of 16 September 2026 kept at least 35% of the net offer for non-institutional bidders and at least 35% for individuals. A notice dated 21 September and printed in newspapers of 22 September, one day before bidding opened, changed this to at least 15% and at least 55%. The band and the dates stayed as they were. The notice gives no reason.</p>\n<p>The prospectus of 26 September follows the notice: 37,76,000 shares for individuals out of 68,60,000, or 55.0%. Yet one definition in the same prospectus still prints “not less than 35%” beside the 37,76,000 shares.</p>\n<p>The objects moved in both directions between the draft and the RHP. A video studio went from ₹915.45 lakh in the draft to ₹918.09 lakh in the addendum of 27 January 2026, which cites new vendor quotations. The RHP has ₹1,058.52 lakh, up 15.6% on the draft, and its line is wider: it now takes in operating and other spending, not only capital spending. So the words of a line can change along with its amount. Working capital fell from ₹775 lakh to ₹657 lakh, down 15.2%, which the addendum puts down to revised projections. The ₹900.02 lakh to acquire the rest of a subsidiary did not move.</p>\n<p>One trap: the RHP sets consolidated accounts for the year to March 2026 beside standalone accounts for earlier years. Shares of revenue from the two are not like for like. The prospectus also names a first corrigendum, of 18 September, which FinLit did not find.</p>\n<h3>Shiprocket: a pre-filed issue that came back smaller</h3>\n<p>Shiprocket's first public draft, a UDRHP-I of 12 December 2025, planned ₹23,423.53 million in all. Its RHP of 5 August 2026 had ₹16,174.85 million, which is 30.9% less. The fresh issue fell by 19.5% and the offer for sale by 41.1%, each inside its own limit. No reason was found in the RHP.</p>\n<p>The cut did not fall evenly. Spending on its platforms went from ₹5,050 million to ₹3,656 million, down 27.6%. Loan repayment stayed at ₹2,100 million. The line for acquisitions and general purposes was printed only in the prospectus, at ₹2,493.95 million.</p>\n<p>Shiprocket says it has no identifiable promoter, so there is no promoter holding to compare. Later events were not checked.</p>\n<h3>Zetwerk: an addendum while bids were open</h3>\n<p>Zetwerk's bidding ran from 15 to 19 October 2026. On 16 October it was served with a petition in the Bombay High Court. The petitioner alleged that the RHP had left out or misdescribed cases. The company says it learnt of a new suit from a complaint and from the petition, after its RHP was filed. <b>No finding was read,</b> and the petition was pending when the prospectus was filed. The court's record was not searched.</p>\n<p>On 17 October the company issued an addendum with the petition, the suit and one more court application, including the ₹1,754.75 million the other side claims. A claim is not a finding. The petition asked, among other things, for a longer bidding period. The addendum does not announce one.</p>\n<p>The prospectus of 19 October carries all three matters in its litigation chapter. So the news moved from a notice into the final document two days later. The issue's size and use of money are in <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">why companies go public</a> and <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue and offer for sale</a>.</p>\n<h3>Taksheel Solutions: loans taken between two versions</h3>\n<p>Taksheel filed its draft in December 2010 and its RHP on 19 September 2011. In between it borrowed ₹34.50 crore from other companies, and repaid them after its ₹82.50 crore IPO.</p>\n<p><b>The allegation</b> was that the offer document hid these loans, along with other failures and fraud. <b>The company replied</b> that it had told its lead manager, and that an unsecured loan is not a bridge loan. A bridge loan is a short loan to be repaid from the issue. <b>SEBI found,</b> in an order of 10 August 2021, that a loan need not be secured to be a bridge loan, that the lead manager had been told only in part, and that the loans should have been disclosed.</p>\n<p><b>What was ordered.</b> The 2021 order put ₹5 crore for fraud and ₹1 crore for disclosure on the company, and ₹15 crore and ₹1 crore on its managing director. Another director was to pay ₹1 crore for disclosure only, one promoter ₹1 crore and one officer ₹50 lakh. The fraud charge against that other director was dropped for want of evidence. A second promoter was cleared, and so were a company that had traded the shares and two of its directors. The proceedings against the finance head were closed as abated, without a penalty. An earlier order of 2017 had barred the company, the managing director, one promoter and one officer from the market for three years; it warned the finance head and lifted the bar on another director.</p>\n<p>An older penalty order, of 2014, for ₹76 crore on 16 persons and companies, is history: the appellate tribunal set it aside in 2016 for those who appealed.</p>\n<p>The orders were read in part on 27 December 2026. Two searches showed no later step: SEBI's order lists as read on 24 December 2026 (members' orders from 25 August 2026, penalty orders from 30 September 2026), and one web search on 27 December limited to the sites of SEBI and the tribunal. SEBI's lists for the years before that were not searched. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>Onelife Capital: a loan agreed while bidding was open</h3>\n<p>Onelife's IPO of ₹36.85 crore was open from 28 September to 4 October 2011. On 30 September its board agreed to borrow up to ₹12 crore, to be repaid from the issue. The RHP was already out and could not have shown it. No public notice was issued.</p>\n<p><b>The company replied</b> that this was ordinary business, in line with the stated purposes, and not material. <b>SEBI found,</b> in an order of 30 August 2013, that it was material and that a notice should have been issued promptly. Its reason was that people subscribe to a book-built issue on the RHP itself. It also found a misstatement in the final prospectus, which said nothing had been spent on the stated purposes though a fee had been paid.</p>\n<p><b>What was ordered.</b> The company and its managing director were told to bring back ₹35.25 crore of diverted money within six months, and were barred for three years, counted from December 2011. The board was to report to SEBI each month. Five other directors were not to take up directorships for one year.</p>\n<p>The order was read in part on 27 December 2026. A SEBI order of 28 March 2025, in a separate later matter about the company, still cites it, and says a penalty order of 28 November 2014 followed: ₹45 lakh on the company, ₹1.55 crore on the managing director and ₹1.5 crore on another director. FinLit has not opened it. SEBI's order lists as read on 24 December 2026 (members' orders from 25 August 2026, penalty orders from 30 September 2026) showed nothing later. No tribunal decision on the 2013 order was found, and older lists were not searched. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>DB Corp: a complaint that did not succeed</h3>\n<p>DB Corp is the other side of the scale. A complaint said its prospectus of December 2009 hid a dispute over who owned a newspaper title. The company's answer was that the dispute was in the document.</p>\n<p>SEBI, in an order of 11 December 2015, found the dispute told in more than six places, running over eight pages. The aim of the rules, it said, is not that no detail of a long legal fight is ever missed. The prospectus gave an adequate idea of the risks. The complaint was disposed of and no one was directed to do anything. SEBI had decided the complaint once before; the tribunal had sent it back in 2014 for a fresh decision.</p>\n<p>The order was read in part on 27 December 2026. SEBI's order lists as read on 24 December 2026 (members' orders from 25 August 2026, penalty orders from 30 September 2026) showed nothing later. Nothing further was searched. FinLit could not search the Supreme Court's site, and a later order may exist.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Changes between versions affect people differently: a bidder acts on the RHP and its notices, while the prospectus mostly serves those who look back after allotment.",
+   "body_html": "<h3>For people who read the draft early</h3>\n<p>The draft can be more than a year old when the RHP comes. Hero Motors' draft had accounts to December 2024 and its RHP had accounts to March 2026. An opinion formed on the draft rests on older numbers, an older size and an older list of cases. Each of the four drafts here differed from its RHP on size and on the last date of the accounts.</p>\n<h3>For retail bidders</h3>\n<p>Retail bidders decide with the RHP, the price band advertisement and any notice printed before the issue closes. The prospectus comes after bidding. In the Varmora Granito case, a risk that is in the prospectus was not in the RHP.</p>\n<p>Because retail bidders may withdraw until closing, news that comes in the middle of an issue still reaches them in time to be used, if they see it. A notice sits in newspapers and on websites, and nothing FinLit read says it is sent to each bidder. How many shares each group gets is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-allotment-and-basis-of-allotment\">allotment</a>.</p>\n<h3>For existing owners and lenders</h3>\n<p>A smaller fresh issue means fewer new shares at the same price, so owners are diluted less. It also means less money for the plans in the draft. In Hero Motors' case the cut fell on loans and equipment, while in Shiprocket's the loans were left whole. Lenders to be repaid from the issue can see their part in the objects.</p>\n<h3>For the market</h3>\n<p>Room to change the size without a fresh draft lets a company adjust to demand and keep its timetable. The price of that room is that the document the public commented on is not quite the one it bids on. Chartered Speed's 21 days of comments on its addendum is one way to narrow the gap.</p>\n<p>Orders such as those on Taksheel and Onelife show SEBI looking at the weeks between versions, when borrowing or spending can change what the issue money is for. The DB Corp order shows it does not treat every missing detail as a missing disclosure.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Comparing versions has its own traps: two figures may cover different periods, a total may hide a swap, and the absence of a change proves little.",
+   "body_html": "<h3>Figures that are not like for like</h3>\n<p>A draft may show nine months or a half year, and the RHP a full year. Shares of revenue, margins and ratios from the two are not a trend. The basis can change too, from standalone to consolidated accounts, as it did for Liqvd Digital.</p>\n<p>One document can even disagree with itself. Hero Motors' draft prints the share of revenue from its ten largest customers as 74.21% in one place and 74.46% in another, for the same period and the same rupee amount. So the first question about a difference is whether it is a change or a slip.</p>\n<h3>Counts that mislead</h3>\n<p>More risk factors do not mean more risk. Fewer blanks do not mean a better document. More cases can come with a smaller sum, as Varmora Granito's table shows. A rupee total in a litigation table covers only what can be measured, so a serious case with no amount adds nothing to it.</p>\n<h3>Reasons that are not given</h3>\n<p>Documents often state a change and not the cause. None of the four gives, in the papers read, a reason for the smaller fresh issue. Hero Motors' explains the permission and not the wish. Liqvd Digital's explains single lines of the objects and says that two sellers withdrew. A smaller issue may reflect the market, the sellers or the company's needs. Guessing which is not reading.</p>\n<h3>Notices that are easy to miss</h3>\n<p>Addenda and corrigenda are not always beside the main file. FinLit could not find one of Liqvd Digital's two. Some are pictures of a newspaper page, so a word search does not see them. And a correction may not reach every page: an old percentage stayed in one definition of the same prospectus.</p>\n<h3>What a rule cannot promise</h3>\n<p>Even the prospectus is the company's own account. The duty to announce developments depends on the company seeing them as material, and in the Onelife case it did not. The limits of 20% and 50% are about size. A deep change in the business can happen inside them, though other parts of the schedule may then apply.</p>\n<p>A UK-style right to withdraw after a correction was not found in the Indian texts read. Institutions and non-institutional bidders cannot withdraw at any stage.</p>\n<h3>What this page does not know</h3>\n<p>The Companies Act was not read, SEBI's two messages of 2026 were not seen, and exchange practice for SME issues was not checked. The examples are eight matters chosen because they could be read. They show what can happen and not how often.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The papers of an issue keep arriving until allotment, and a few public pages carry most of them.",
+   "body_html": "<ul><li><b>The cover date and the notices after it.</b> Offer documents of current and coming issues are linked from FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>, which also has the live band, size and subscription.</li>\n<li><b>The price band advertisement.</b> It appears at least two working days before opening, and shows what promoters did with their shares since the draft.</li>\n<li><b>Notices during bidding.</b> The issuer's website, SEBI's page of public issue filings and the newspapers named in the RHP are the places to look until the close.</li>\n<li><b>The prospectus.</b> Its price, share numbers, net proceeds and litigation table are the parts that change last.</li>\n<li><b>After listing.</b> Company announcements are in <a href=\"/learn/tools/news-filings\">news and filings</a>. Yearly reports, where the use of the money can be followed, are in <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations</a>.</li>\n<li><b>Later orders.</b> SEBI publishes its orders. Those on Taksheel and Onelife came years after the issues.</li>\n<li><b>The rules.</b> Open points are the notified text of the SME decisions of 22 December 2026, whether the regulations take in the 50% room now given case by case, and the review of the disclosure rules by a group under SEBI, which is told in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">the IPO process</a>.</li>\n</ul>\n<p>A saved copy of the draft makes the comparison easier. None of these pages says whether an issue is good or bad.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "RHP questions mostly ask how it differs from the draft and from the final prospectus, and what happens when something changes on the way.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is an RHP in an IPO?</summary><div>\n<p>An RHP, or red herring prospectus, is the document filed with the Registrar of Companies before bidding opens in a book-built IPO. It has the business, the risks, the accounts and the use of the money. The price may be a band or may be left blank, to be announced later. Bidders act on this version.</p></div></details>\n<details class=\"kd-dd\"><summary>What is the difference between a DRHP and an RHP?</summary><div>\n<p>The DRHP is a draft for review and comments, while the RHP is the filed document used for bidding. The RHP usually has newer accounts, an updated list of cases and risks, and sometimes a different issue size. On the main board, SEBI gets a copy with all changes highlighted. The rule FinLit read does not say that copy is published.</p></div></details>\n<details class=\"kd-dd\"><summary>What is the difference between an RHP and the final prospectus?</summary><div>\n<p>The final prospectus adds what the RHP could not know: the price, the number of shares, the money left after costs and the promoters' share after the offer. It can also carry late news. Varmora Granito's prospectus has a risk factor on complaints that came after its RHP.</p></div></details>\n<details class=\"kd-dd\"><summary>Can the size of an IPO change after the draft?</summary><div>\n<p>The size can change. Under the printed rule, a fresh draft is needed if the fresh issue moves by more than 20% in rupees, or the offer for sale by more than 50%. Two company addenda of 2026 describe a message from SEBI that allows up to 50% for the fresh issue, case by case. FinLit has not seen SEBI's own text.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does the RHP still have blanks?</summary><div>\n<p>Blanks in an RHP mark figures that depend on the price. They are printed as [●]. In the four RHPs FinLit counted, they stood on 6.9% of the pages, mostly in the parts on the offer, the shareholding, the objects and the basis for the price.</p></div></details>\n<details class=\"kd-dd\"><summary>Is an addendum the same as a corrigendum?</summary><div>\n<p>An addendum mostly adds or updates information, and a corrigendum corrects something that was wrong. In practice companies use the two names loosely. Either way the notice is read together with the document it changes, and it does not claim that nothing else has changed.</p></div></details>\n<details class=\"kd-dd\"><summary>Can I withdraw my bid if the RHP is corrected?</summary><div>\n<p>Retail individual bidders may withdraw or revise a bid until the issue closes, with or without a correction. Institutions and non-institutional bidders may not withdraw at any stage. In an SME issue the freedom belongs to individuals who apply for the minimum size. FinLit found no separate right for a corrected document in the Indian texts it read, and it did not read the Companies Act.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a correction extend the bidding period?</summary><div>\n<p>A correction does not extend the period by itself, as far as the texts FinLit read go. They name two cases: a changed price band adds at least three working days, and an unforeseen event may add at least one. Zetwerk's addendum of 17 October 2026, in the middle of its bidding, announced no extension.</p></div></details>\n<details class=\"kd-dd\"><summary>What does the price band advertisement tell that the RHP does not?</summary><div>\n<p>The price band advertisement gives the band, if the RHP left it out, and holdings after the issue at both ends of it. It also lists share sales before the IPO and larger promoter dealings since the draft. It points to a refreshed chapter on the basis for the price.</p></div></details>\n<details class=\"kd-dd\"><summary>How long before opening does the RHP come out?</summary><div>\n<p>The RHP is filed at least three working days before the issue opens. That holds for main board and SME issues. The four examples here ran to between 516 and 591 pages, so a fixed order of reading saves time.</p></div></details>\n<h3>Glossary</h3>\n<ul><li><b>Red herring prospectus (RHP):</b> The filed version of an IPO document used for bidding, with the price or the size still open.</li>\n<li><b>Prospectus:</b> The version filed once the price is fixed, with the price and the number of shares.</li>\n<li><b>Addendum:</b> A notice that adds to or updates a document already filed or published.</li>\n<li><b>Corrigendum:</b> A notice that corrects an error in a document.</li>\n<li><b>Material development:</b> An event that may have a material effect on the company and has to be told to the public.</li>\n<li><b>Net proceeds:</b> What the company keeps from the fresh issue after its share of the costs.</li>\n<li><b>Pre-IPO placement:</b> A sale of shares to chosen investors after the draft and before the IPO.</li>\n<li><b>UDRHP-I:</b> The first public version of the draft on the pre-filed route.</li>\n<li><b>Bridge loan:</b> A short loan taken to be repaid from the money of a coming issue.</li>\n<li><b>Fully diluted:</b> Counted as if every security that can become a share had already done so.</li>\n</ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Offer documents, notices, SEBI's rules and orders, and official texts from abroad were read for this page, all by 27 December 2026.",
+   "body_html": "<p><b>The examples.</b> The four issues followed through all stages were chosen because every version was open on SEBI's site or the company's own. They are not a sample. Zetwerk and Chartered Speed were read for their addenda, and Zetwerk's prospectus as well. No view on any company is given.</p>\n<p><b>The numbers.</b> Percentages and differences are FinLit's sums, done in code from the figures printed. Example Looms Limited is made up. Blanks were counted by script as the mark [●], with spaces inside allowed, from the first page to the last. The other mark, “[.]”, was searched for separately; one was found in each of Liqvd Digital's three documents. Risk factors were counted by their printed numbers.</p>\n<p><b>Notices printed as pictures.</b> Two Hero Motors corrigenda and Liqvd Digital's are images and were read by eye.</p>\n<p><b>SEBI's messages on the 50% room.</b> FinLit has not seen SEBI's own text of 13 April or 12 October 2026. The page tells them only as Hero Motors' addendum of 28 August 2026 and Chartered Speed's of 18 November 2026 describe them. They are left out of the table of rules for that reason.</p>\n<p><b>The Companies Act was not read.</b> The official copy did not open. So the Act's rule on differences between the red herring prospectus and the prospectus, and its sections on liability, are missing from this page.</p>\n<p><b>Rights that were not found.</b> That no Indian text gives a right to withdraw because of a correction is a search result, from SEBI's issue regulations and master circular. It is not a legal conclusion.</p>\n<p><b>Dates of rules.</b> Where a text prints a start, it is shown. Where it does not, the table gives the date of the text read and claims no start.</p>\n<p><b>Orders.</b> The pages read were those with the charges, replies, findings and directions, not whole orders. The tribunal's decisions of 2016 on Taksheel were read only as the 2021 order quotes them. No individual is named.</p>\n<p><b>SEBI's circulars.</b> SEBI's circulars of 21 March to 26 October 2026 were not all read.</p>\n<p><b>Abroad.</b> Hong Kong's position is as described in December 2024, and its present rule was not checked. The US rules come from the 2025 edition of the federal code.</p>\n<p><b>FinLit's own reading.</b> The order of the nine steps, and the view that price-linked blanks are allowed because the pricing schedule leaves room for them, are FinLit's.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended to 21 March 2026",
+   "section": "Regs 2, 24-29, 43-46, 54, 59C, 59E, 245-247, 265; Schedules V, VI, IX, X, XIII, XVI, XVI-A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icdr09",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2009, consolidated text",
+   "section": "Regs 11, 60; Schedules VII, VIII",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2017/1492582355373.pdf",
+   "published": "2017-02-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for the ICDR Regulations, HO/49/14/14(2)2026-CFD-POD2/I/4518/2026",
+   "section": "Chapter 4 para 3.5; Annexure IIIA",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hd",
+   "publisher": "Hero Motors Limited",
+   "document": "Draft red herring prospectus",
+   "section": "Cover, summary, risk factors, capital structure, objects",
+   "url": "http://www.heromotors.com/uploads/prospectus/5invpdctfile_Hero_Motors_Limited_DRHP.pdf",
+   "published": "2025-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hc1",
+   "publisher": "Hero Motors Limited",
+   "document": "Corrigendum to the draft red herring prospectus",
+   "section": "Whole notice",
+   "url": "https://www.heromotors.com/Uploads/prospectus/corrigendum-to-the-DRHP.pdf",
+   "published": "2026-07-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ha",
+   "publisher": "Hero Motors Limited",
+   "document": "Addendum to the draft red herring prospectus",
+   "section": "Notice to investors, page 1",
+   "url": "https://www.heromotors.com/uploads/prospectus/addendum-to-the-DRHP.pdf",
+   "published": "2026-08-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hc2",
+   "publisher": "Hero Motors Limited",
+   "document": "Corrigendum to the addendum",
+   "section": "Whole notice",
+   "url": "https://www.heromotors.com/Uploads/prospectus/corrigendum-to-the-addendum-of-DRHP.pdf",
+   "published": "2026-09-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hr",
+   "publisher": "Hero Motors Limited",
+   "document": "Red herring prospectus",
+   "section": "Cover, summary, risk factors, capital structure, objects",
+   "url": "https://www.heromotors.com/uploads/prospectus/hero-motors-limited-rhp.pdf",
+   "published": "2026-09-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hp",
+   "publisher": "Hero Motors Limited (filed with SEBI)",
+   "document": "Prospectus",
+   "section": "Cover, definitions, capital structure, objects",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789973696481.pdf",
+   "published": "2026-09-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vd",
+   "publisher": "Varmora Granito Limited",
+   "document": "Draft red herring prospectus",
+   "section": "Cover, summary, capital structure",
+   "url": "https://cdn.varmora.com/payload-media/static/DRHP.pdf",
+   "published": "2025-08-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "va",
+   "publisher": "Varmora Granito Limited (filed with SEBI)",
+   "document": "Addendum to the draft red herring prospectus",
+   "section": "Notice, items a to h",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781761649731.pdf",
+   "published": "2026-06-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vr",
+   "publisher": "Varmora Granito Limited (filed with SEBI)",
+   "document": "Red herring prospectus",
+   "section": "Cover, risk factors, objects, capital structure",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790230475459.pdf",
+   "published": "2026-09-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vp",
+   "publisher": "Varmora Granito Limited (filed with SEBI)",
+   "document": "Prospectus",
+   "section": "Cover, risk factors, objects, capital structure",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791286543737.pdf",
+   "published": "2026-09-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ld",
+   "publisher": "Liqvd Digital India Limited",
+   "document": "Draft red herring prospectus (SME issue)",
+   "section": "Cover, summary, capital structure, objects",
+   "url": "https://liqvd.asia/dist/assets_new/docs/ipo/draft-red-hearing-prospectus.pdf",
+   "published": "2025-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "la",
+   "publisher": "Liqvd Digital India Limited",
+   "document": "Addendum to the draft red herring prospectus",
+   "section": "Notice, items 1 to 7",
+   "url": "https://liqvd.asia/dist/assets_new/docs/ipo/addendum-to-drhp-fearless-final.pdf",
+   "published": "2026-01-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lr",
+   "publisher": "Liqvd Digital India Limited",
+   "document": "Red herring prospectus",
+   "section": "Cover, risk factors, objects, capital structure",
+   "url": "https://liqvd.asia/dist/assets_new/docs/ipo/final-red-hearing-prospectus.pdf",
+   "published": "2026-09-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lc",
+   "publisher": "Liqvd Digital India Limited",
+   "document": "Corrigendum to the red herring prospectus and the price band announcement",
+   "section": "Newspaper notice",
+   "url": "https://liqvd.asia/dist/assets_new/docs/ipo/corrigendum-to-rhp.pdf",
+   "published": "2026-09-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lp",
+   "publisher": "Liqvd Digital India Limited (filed with SEBI)",
+   "document": "Prospectus",
+   "section": "Cover, definitions, the offer, capital structure, objects",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794910898552.pdf",
+   "published": "2026-09-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sd",
+   "publisher": "Shiprocket Limited (filed with SEBI)",
+   "document": "Updated draft red herring prospectus - I (pre-filed route)",
+   "section": "Cover, summary, risk factors, objects",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765775578457.pdf",
+   "published": "2025-12-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sr",
+   "publisher": "Shiprocket Limited",
+   "document": "Red herring prospectus",
+   "section": "Cover, risk factors, objects",
+   "url": "https://sr-website-01.shiprocket.in/sr-website/ShiprocketLimited-RHP-August5,202-QYSXbu.pdf",
+   "published": "2026-08-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sp",
+   "publisher": "Shiprocket Limited (filed with SEBI)",
+   "document": "Prospectus",
+   "section": "Cover, definitions, objects",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787287442985.pdf",
+   "published": "2026-08-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "za",
+   "publisher": "Zetwerk Manufacturing Businesses Limited (filed with SEBI)",
+   "document": "Addendum to the red herring prospectus",
+   "section": "Notice to investors, items a to e",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792387491805.pdf",
+   "published": "2026-10-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "zp",
+   "publisher": "Zetwerk Manufacturing Businesses Limited (filed with SEBI)",
+   "document": "Prospectus",
+   "section": "Outstanding litigation; other proceedings",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793350194758.pdf",
+   "published": "2026-10-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ch",
+   "publisher": "Chartered Speed Limited (filed with SEBI)",
+   "document": "Addendum to the draft red herring prospectus",
+   "section": "Notice to investors, page 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795063723841.pdf",
+   "published": "2026-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "t14",
+   "publisher": "SEBI",
+   "document": "Adjudication order EAD-2/DSR/RG/129-144/2014, Taksheel Solutions Limited",
+   "section": "Paras 2-4, 37-47, 147-152",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1404125830326.pdf",
+   "published": "2014-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "t17",
+   "publisher": "SEBI",
+   "document": "Order WTM/GM/DRA 1/73/2017-18, Taksheel Solutions Limited",
+   "section": "Paras 70-72",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2017/1510762708152.pdf",
+   "published": "2017-11-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "t21",
+   "publisher": "SEBI",
+   "document": "Adjudication order Order/JS/AU/2021-22/12962-12971, Taksheel Solutions Ltd",
+   "section": "Paras 9-10, 60-63, 129-136",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1628599807146_2.pdf",
+   "published": "2021-08-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "o13",
+   "publisher": "SEBI",
+   "document": "Order WTM/RKA/IVD/ID-10/35/2013, Onelife Capital Advisors Limited",
+   "section": "Paras 30-42, 84-91",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1377858926719.pdf",
+   "published": "2013-08-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "o25",
+   "publisher": "SEBI",
+   "document": "Final order WTM/KV/CFID/CFID-CORD/31338/2024-25, Onelife Capital Advisors Limited",
+   "section": "Para 88",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2025/onelife_capital_advisors_limited_p.pdf",
+   "published": "2025-03-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "db",
+   "publisher": "SEBI",
+   "document": "Order WTM/PS/112/CFD/DEC/2015, complaint on the DB Corp Limited prospectus",
+   "section": "Paras 1-2, 22-23",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1449846281827.pdf",
+   "published": "2015-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sme26",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the review of the ICDR provisions on IPOs by small and medium enterprises",
+   "section": "Paras 5.1.1.3.3 to 5.1.1.3.5, p. 6; table items 3 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr85",
+   "publisher": "SEBI",
+   "document": "Press release 85/2026: key decisions of the board meeting of 22 December 2026",
+   "section": "Paras 1.2.1.3 and 1.2.7.7",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fca",
+   "publisher": "UK Financial Conduct Authority",
+   "document": "PS25/9: New rules for the public offers and admissions to trading regime, with instrument FCA 2025/30",
+   "section": "PRM 2.4.1R, 10.1.1R, 10.1.4R, 10.1.14R",
+   "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
+   "published": "2025-07-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hk",
+   "publisher": "Hong Kong Exchanges and Clearing",
+   "document": "Consultation paper: Proposals to Optimise IPO Price Discovery and Open Market Requirements",
+   "section": "Paras 27-28",
+   "url": "https://www.hkex.com.hk/-/media/HKEX-Market/News/Market-Consultations/2016-Present/December-2024-Optimise-IPO-Price/Consultation-Paper/cp202412.pdf",
+   "published": "2024-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "u424",
+   "publisher": "US Government Publishing Office",
+   "document": "Code of Federal Regulations, title 17, section 230.424 (Rule 424)",
+   "section": "Paras (b) and (b)(1)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec230-424.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "u159",
+   "publisher": "US Government Publishing Office",
+   "document": "Code of Federal Regulations, title 17, section 230.159 (Rule 159)",
+   "section": "Para (a)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec230-159.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The red herring prospectus is a filed offer document with the price and size left open. The Zetwerk prospectus describes its own that way.",
+   "value": null,
+   "unit": null,
+   "source": "zp",
+   "locator": "Definitions, pdf p. 15",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f2",
+   "text": "Each draft tells the reader not to decide on it. Hero Motors' addendum says investors should not rely on the draft or the addendum and should read the red herring prospectus.",
+   "value": null,
+   "unit": null,
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f3",
+   "text": "An addendum does not claim to be complete: Hero Motors' says that addendum does not reflect every change since the draft.",
+   "value": null,
+   "unit": null,
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f5",
+   "text": "Hero Motors draft (30 June 2025): total offer up to ₹12,000 million, with a fresh issue of up to ₹8,000 million and shares sold of up to ₹4,000 million. No price and no share numbers.",
+   "value": 12000,
+   "unit": "₹ million",
+   "source": "hd",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f6",
+   "text": "Hero Motors red herring prospectus (9 September 2026): total offer up to ₹10,000 million, with a fresh issue of up to ₹6,000 million and shares sold of up to ₹4,000 million. Share numbers and price still blank.",
+   "value": 10000,
+   "unit": "₹ million",
+   "source": "hr",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f7",
+   "text": "Hero Motors prospectus (18 September 2026): 71,428,571 new shares for ₹6,000 million and 47,619,047 shares sold for ₹4,000 million, subject to the final basis of allotment.",
+   "value": 71428571,
+   "unit": "new shares",
+   "source": "hp",
+   "locator": "Definitions, pdf p. 10",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f8",
+   "text": "Hero Motors price: a band of ₹79 to ₹84, and an offer price at the top, ₹84. Both are printed in the prospectus.",
+   "value": 84,
+   "unit": "₹ per share",
+   "source": "hp",
+   "locator": "Definitions, pdf p. 12",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f9",
+   "text": "Hero Motors fresh issue fell by 25% between the draft and the red herring prospectus. That is more than the 20% in the printed rule. FinLit's sum from the figures printed.",
+   "value": -25,
+   "unit": "%",
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f10",
+   "text": "Hero Motors' addendum says the company applied on 30 July 2026 and SEBI approved the smaller fresh issue by a letter of 27 August 2026. It cites a SEBI message of 13 April 2026 to the bankers' association that permits a change of up to 50% in the fresh issue, case by case, without filing the draft again.",
+   "value": null,
+   "unit": null,
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f11",
+   "text": "Hero Motors' sellers changed too. Bhagyoday Investments pulled out, and O P Munjal Holdings raised its part to as much as ₹3,950 million, so the ₹4,000 million total stayed.",
+   "value": 3950,
+   "unit": "₹ million",
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f12",
+   "text": "Hero Motors loan repayment from the money raised: ₹2,850 million in the draft.",
+   "value": 2850,
+   "unit": "₹ million",
+   "source": "hd",
+   "locator": "Summary, pdf p. 28",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f13",
+   "text": "Hero Motors loan repayment in the red herring prospectus: ₹1,900 million, a third lower than the draft. FinLit's sum from the figures printed.",
+   "value": 1900,
+   "unit": "₹ million",
+   "source": "hr",
+   "locator": "Objects, pdf p. 121",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f14",
+   "text": "Hero Motors equipment for its Uttar Pradesh plant: ₹2,370 million in the draft and ₹2,000 million in both later documents.",
+   "value": 2370,
+   "unit": "₹ million",
+   "source": "hd",
+   "locator": "Summary, pdf p. 28",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f15",
+   "text": "Hero Motors purchases of other businesses and general purposes together: blank in the draft and in the red herring prospectus, ₹1,719.88 million in the prospectus.",
+   "value": 1719.88,
+   "unit": "₹ million",
+   "source": "hp",
+   "locator": "Objects, pdf p. 120",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f17",
+   "text": "Hero Motors draft accounts ended on 31 December 2024, a nine-month period.",
+   "value": null,
+   "unit": null,
+   "source": "hd",
+   "locator": "Definitions, pdf p. 7",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f18",
+   "text": "Hero Motors accounts in the red herring prospectus and the prospectus run to 31 March 2026, so three full years replaced the older set.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Definitions, pdf p. 7",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f19",
+   "text": "Hero Motors draft: the top 10 customers brought 74.21% of revenue in the nine months to December 2024, by its summary page. The risk chapter of the same draft prints 74.46%.",
+   "value": 74.21,
+   "unit": "% of revenue",
+   "source": "hd",
+   "locator": "Summary of risk factors, pdf p. 25",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f20",
+   "text": "Hero Motors draft, second place: the same rupee figure is shown as 74.46% of revenue.",
+   "value": 74.46,
+   "unit": "% of revenue",
+   "source": "hd",
+   "locator": "Summary of risk factors, pdf p. 34",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f22",
+   "text": "Hero Motors draft: cases against the company add up to ₹65.98 million, and those against directors to ₹50.00 million.",
+   "value": 65.98,
+   "unit": "₹ million",
+   "source": "hd",
+   "locator": "Summary of litigation, pdf p. 33",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f23",
+   "text": "Hero Motors red herring prospectus: cases against the company add up to ₹1.63 million. Tax cases went from 4 to 1.",
+   "value": 1.63,
+   "unit": "₹ million",
+   "source": "hr",
+   "locator": "Summary of litigation, pdf p. 36",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f24",
+   "text": "Hero Motors red herring prospectus shows no tax case against directors.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Summary of litigation, pdf p. 36",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f25",
+   "text": "Hero Motors prospectus, nine days later, shows two tax cases against directors, ₹1.02 million. The table moved between the red herring prospectus and the prospectus. No reason was found beside the table.",
+   "value": 1.02,
+   "unit": "₹ million",
+   "source": "hp",
+   "locator": "Summary of litigation, pdf p. 36",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f26",
+   "text": "Hero Motors draft numbers 89 risk factors; the red herring prospectus and the prospectus number 87 each. FinLit's count of the printed numbers.",
+   "value": 89,
+   "unit": "numbered risks",
+   "source": "hd",
+   "locator": "Risk factors, last item, pdf p. 86",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f27",
+   "text": "Hero Motors red herring prospectus: the last numbered risk is 87.",
+   "value": 87,
+   "unit": "numbered risks",
+   "source": "hr",
+   "locator": "Risk factors, last item, pdf p. 68",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f28",
+   "text": "Hero Motors promoters held 73.96% in the draft and 73.46% in the red herring prospectus, on a fully diluted basis, with the same 284,172,126 shares.",
+   "value": 73.96,
+   "unit": "%",
+   "source": "hd",
+   "locator": "Capital structure, pdf p. 120",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f29",
+   "text": "Hero Motors red herring prospectus: promoters at 73.46%, with their holding after the offer left blank.",
+   "value": 73.46,
+   "unit": "%",
+   "source": "hr",
+   "locator": "Capital structure, pdf p. 100",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f30",
+   "text": "Hero Motors prospectus fills the blank: promoters go from 73.46% before to 51.75% after the offer.",
+   "value": 51.75,
+   "unit": "%",
+   "source": "hp",
+   "locator": "Capital structure, pdf p. 99",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f31",
+   "text": "Hero Motors anchor portion, printed only in the prospectus: 35,714,284 shares at ₹84 each.",
+   "value": 35714284,
+   "unit": "shares",
+   "source": "hp",
+   "locator": "The Offer, pdf p. 69",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f33",
+   "text": "Varmora Granito draft (7 August 2025): fresh issue of up to ₹4,000 million and up to 52,435,268 shares sold by four holders.",
+   "value": 4000,
+   "unit": "₹ million",
+   "source": "vd",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f34",
+   "text": "Varmora Granito's addendum of June 2026 still carried 52,435,268 shares for sale.",
+   "value": 52435268,
+   "unit": "shares",
+   "source": "va",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f35",
+   "text": "Varmora Granito red herring prospectus (16 September 2026): fresh issue of up to ₹3,200 million and up to 26,217,634 shares sold, all by one investor.",
+   "value": 26217634,
+   "unit": "shares",
+   "source": "vr",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f36",
+   "text": "Varmora Granito: the fresh issue fell by exactly 20% and the shares for sale by exactly 50%. FinLit's sum from the figures printed. The document read gives no reason for the size.",
+   "value": -20,
+   "unit": "%",
+   "source": "vr",
+   "locator": "Objects, pdf p. 127",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f37",
+   "text": "Varmora Granito prospectus (24 September 2026): 21,621,621 new shares for ₹3,200 million and 26,217,634 sold for ₹3,880.21 million, 47,839,255 shares and ₹7,080.21 million in all.",
+   "value": 7080.21,
+   "unit": "₹ million",
+   "source": "vp",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f38",
+   "text": "Varmora Granito band and price: ₹140 to ₹148.",
+   "value": 148,
+   "unit": "₹ per share",
+   "source": "vp",
+   "locator": "Definitions, pdf p. 8",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f39",
+   "text": "Varmora Granito floor price ₹140.",
+   "value": 140,
+   "unit": "₹ per share",
+   "source": "vp",
+   "locator": "Definitions, pdf p. 9",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f40",
+   "text": "Varmora Granito loan repayment: ₹3,200 million in the draft.",
+   "value": 3200,
+   "unit": "₹ million",
+   "source": "vd",
+   "locator": "Summary, pdf p. 24",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f41",
+   "text": "Varmora Granito loan repayment: ₹2,450 million in the red herring prospectus and the prospectus, 23.4% less. FinLit's sum from the figures printed.",
+   "value": 2450,
+   "unit": "₹ million",
+   "source": "vr",
+   "locator": "Objects, pdf p. 128",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f42",
+   "text": "Varmora Granito general purposes: blank until the prospectus, which prints ₹480.03 million.",
+   "value": 480.03,
+   "unit": "₹ million",
+   "source": "vp",
+   "locator": "Objects, pdf p. 128",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f43",
+   "text": "Varmora Granito net proceeds in the prospectus: ₹2,930.03 million after ₹269.97 million of costs.",
+   "value": 2930.03,
+   "unit": "₹ million",
+   "source": "vp",
+   "locator": "Objects, pdf p. 127",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f44",
+   "text": "Varmora Granito draft accounts ended on 31 March 2025.",
+   "value": null,
+   "unit": null,
+   "source": "vd",
+   "locator": "Definitions, pdf p. 6",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f45",
+   "text": "Varmora Granito red herring prospectus accounts ended on 31 March 2026.",
+   "value": null,
+   "unit": null,
+   "source": "vr",
+   "locator": "Definitions, pdf p. 6",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f46",
+   "text": "Varmora Granito says why the accounts changed: its addendum replaced the older years with the recent ones.",
+   "value": null,
+   "unit": null,
+   "source": "va",
+   "locator": "Notice, item a, pdf p. 1",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f47",
+   "text": "Varmora Granito draft: 11 tax cases against the company and ₹230.47 million in all.",
+   "value": 230.47,
+   "unit": "₹ million",
+   "source": "vd",
+   "locator": "Summary of litigation, pdf p. 26",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f48",
+   "text": "Varmora Granito red herring prospectus: 19 tax cases against the company, and ₹55.31 million for all cases against it.",
+   "value": 55.31,
+   "unit": "₹ million",
+   "source": "vr",
+   "locator": "Risk factors, pdf p. 39",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f49",
+   "text": "Varmora Granito numbered 76 risk factors in the draft, 81 in the red herring prospectus and 82 in the prospectus. FinLit's count.",
+   "value": 76,
+   "unit": "numbered risks",
+   "source": "vd",
+   "locator": "Risk factors, last item, pdf p. 75",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f50",
+   "text": "Varmora Granito red herring prospectus: the last numbered risk is 81.",
+   "value": 81,
+   "unit": "numbered risks",
+   "source": "vr",
+   "locator": "Risk factors, last item, pdf p. 63",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f51",
+   "text": "Varmora Granito prospectus: the last numbered risk is 82.",
+   "value": 82,
+   "unit": "numbered risks",
+   "source": "vp",
+   "locator": "Risk factors, last item, pdf p. 63",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f52",
+   "text": "The one new risk in Varmora Granito's prospectus, number 61, is about complaints that came after the red herring prospectus was filed.",
+   "value": null,
+   "unit": null,
+   "source": "vp",
+   "locator": "Risk factor 61, pdf p. 56",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f53",
+   "text": "Varmora Granito's prospectus says complaints dated 18, 22 and 24 September 2026 alleged things about its accounts and asked about the offer. They are allegations. The company says it responded on 24 September and that there has been no financial impact from the complaint till date.",
+   "value": null,
+   "unit": null,
+   "source": "vp",
+   "locator": "Risk factor 61, pdf p. 56",
+   "as_of": "2026-09-24"
+  },
+  {
+   "id": "f54",
+   "text": "Varmora Granito's addendum names two added risks: the conflict involving the United States, Israel and Iran, and unpaid dues from overseas customers.",
+   "value": null,
+   "unit": null,
+   "source": "va",
+   "locator": "Notice, item b, pdf p. 1",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f55",
+   "text": "Varmora Granito signed an agreement on 19 February 2026 to buy 51% of Allemby Ceramics, after its draft. The addendum adds it.",
+   "value": null,
+   "unit": null,
+   "source": "va",
+   "locator": "Notice, item c, pdf p. 1",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f59",
+   "text": "Liqvd Digital draft (30 September 2025): fresh issue of up to ₹3,700 lakh and up to 10,54,400 shares sold by three holders.",
+   "value": 3700,
+   "unit": "₹ lakh",
+   "source": "ld",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f60",
+   "text": "Liqvd Digital red herring prospectus (16 September 2026): fresh issue of up to ₹3,413.88 lakh and up to 9,02,000 shares sold, by one holder. The fresh issue is 7.7% smaller and the shares for sale 14.5% fewer. FinLit's sum from the figures printed.",
+   "value": 3413.88,
+   "unit": "₹ lakh",
+   "source": "lr",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f61",
+   "text": "Liqvd Digital prospectus (26 September 2026): 63,22,000 new shares and 9,02,000 sold, 72,24,000 in all for ₹3,900.96 lakh.",
+   "value": 3900.96,
+   "unit": "₹ lakh",
+   "source": "lp",
+   "locator": "The Offer, pdf p. 68",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f62",
+   "text": "Liqvd Digital price: a band of ₹51 to ₹54, and ₹54 as the offer price.",
+   "value": 54,
+   "unit": "₹ per share",
+   "source": "lp",
+   "locator": "Definitions, pdf p. 13",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f63",
+   "text": "Liqvd Digital video studio: ₹915.45 lakh in the draft.",
+   "value": 915.45,
+   "unit": "₹ lakh",
+   "source": "ld",
+   "locator": "Summary, pdf p. 32",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f64",
+   "text": "Liqvd Digital video studio: ₹1,058.52 lakh in the red herring prospectus, 15.6% more than the draft (FinLit's sum). The line covers capital, operating and other expenditure; the draft's covered capital expenditure only.",
+   "value": 1058.52,
+   "unit": "₹ lakh",
+   "source": "lr",
+   "locator": "Objects, pdf p. 105",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f65",
+   "text": "Liqvd Digital's addendum of 27 January 2026 puts the video studio at ₹918.09 lakh, against ₹915.45 lakh in the draft, and says device and equipment costs were updated from new vendor quotations.",
+   "value": null,
+   "unit": null,
+   "source": "la",
+   "locator": "Items 1 and 7B, pdf pp. 2, 9",
+   "as_of": "2026-01-27"
+  },
+  {
+   "id": "f66",
+   "text": "Liqvd Digital day-to-day funds: ₹775 lakh in the draft.",
+   "value": 775,
+   "unit": "₹ lakh",
+   "source": "ld",
+   "locator": "Summary, pdf p. 32",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f67",
+   "text": "Liqvd Digital day-to-day funds: ₹657 lakh in the addendum and the red herring prospectus, 15.2% less than the draft (FinLit's sum). The addendum cites a realignment with revised projections.",
+   "value": 657,
+   "unit": "₹ lakh",
+   "source": "lr",
+   "locator": "Objects, pdf p. 105; addendum of 27 January 2026, item 1, pdf p. 9",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f68",
+   "text": "Liqvd Digital purchase of the last 23.21% of AdLift Marketing: ₹900.02 lakh, the same in all three. Not every line moves.",
+   "value": 900.02,
+   "unit": "₹ lakh",
+   "source": "lr",
+   "locator": "Objects, pdf p. 105",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f69",
+   "text": "Liqvd Digital purchases of other businesses and general purposes: blank until the prospectus, then ₹463.41 lakh.",
+   "value": 463.41,
+   "unit": "₹ lakh",
+   "source": "lp",
+   "locator": "Objects, pdf p. 106",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f72",
+   "text": "Liqvd Digital red herring prospectus: consolidated accounts to March 2026 sit beside standalone accounts for March 2025 and March 2024.",
+   "value": null,
+   "unit": null,
+   "source": "lr",
+   "locator": "Definitions, pdf p. 10",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f79",
+   "text": "Liqvd Digital's addendum says risks were rewritten, one added, one dropped and the rest reordered. So a risk's number is a poor guide between versions.",
+   "value": null,
+   "unit": null,
+   "source": "la",
+   "locator": "Notice, item 5, pdf p. 2",
+   "as_of": "2026-01-27"
+  },
+  {
+   "id": "f82",
+   "text": "Shiprocket UDRHP-I (12 December 2025), its first public draft: fresh issue of up to ₹11,000 million, shares sold of up to ₹12,423.53 million, ₹23,423.53 million in all.",
+   "value": 23423.53,
+   "unit": "₹ million",
+   "source": "sd",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2025-12-12"
+  },
+  {
+   "id": "f83",
+   "text": "Shiprocket red herring prospectus (5 August 2026): fresh issue of up to ₹8,855 million, shares sold of up to ₹7,319.85 million, ₹16,174.85 million in all.",
+   "value": 16174.85,
+   "unit": "₹ million",
+   "source": "sr",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f84",
+   "text": "Shiprocket: the fresh issue fell 19.5%, the shares for sale 41.1% and the whole 30.9%. Both parts stay inside the 20% and 50% limits. FinLit's sum from the figures printed.",
+   "value": -30.9,
+   "unit": "%",
+   "source": "sr",
+   "locator": "Objects, pdf p. 138",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f85",
+   "text": "Shiprocket prospectus (14 August 2026): 91,299,203 new shares and 75,462,363 sold, 166,761,566 in all, at ₹97. Staff paid ₹9 less.",
+   "value": 97,
+   "unit": "₹ per share",
+   "source": "sp",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2026-08-14"
+  },
+  {
+   "id": "f86",
+   "text": "Shiprocket band: ₹92 to ₹97.",
+   "value": 92,
+   "unit": "₹ per share",
+   "source": "sp",
+   "locator": "Definitions, pdf p. 13",
+   "as_of": "2026-08-14"
+  },
+  {
+   "id": "f87",
+   "text": "Shiprocket spending on its platforms: ₹5,050 million in the UDRHP-I.",
+   "value": 5050,
+   "unit": "₹ million",
+   "source": "sd",
+   "locator": "Summary, pdf p. 37",
+   "as_of": "2025-12-12"
+  },
+  {
+   "id": "f88",
+   "text": "Shiprocket spending on its platforms: ₹3,656 million in the red herring prospectus, 27.6% less. FinLit's sum from the figures printed.",
+   "value": 3656,
+   "unit": "₹ million",
+   "source": "sr",
+   "locator": "Objects, pdf p. 139",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f89",
+   "text": "Shiprocket loan repayment stayed at ₹2,100 million in all three.",
+   "value": 2100,
+   "unit": "₹ million",
+   "source": "sr",
+   "locator": "Objects, pdf p. 139",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f90",
+   "text": "Shiprocket purchases of other businesses and general purposes: ₹2,493.95 million, printed first in the prospectus.",
+   "value": 2493.95,
+   "unit": "₹ million",
+   "source": "sp",
+   "locator": "Objects, pdf p. 139",
+   "as_of": "2026-08-14"
+  },
+  {
+   "id": "f92",
+   "text": "Shiprocket UDRHP-I accounts ended on 30 September 2025.",
+   "value": null,
+   "unit": null,
+   "source": "sd",
+   "locator": "Definitions, pdf p. 8",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f93",
+   "text": "Shiprocket red herring prospectus accounts ended on 31 March 2026.",
+   "value": null,
+   "unit": null,
+   "source": "sr",
+   "locator": "Definitions, pdf p. 7",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f100",
+   "text": "Shiprocket says it has no identifiable promoter, in all three. So there is no promoter holding to compare.",
+   "value": null,
+   "unit": null,
+   "source": "sr",
+   "locator": "Cover, pdf p. 3",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f102",
+   "text": "Hero Motors draft: 540 blanks printed as [●], on 65 of 663 pages. FinLit's count by script of the marks in the file.",
+   "value": 540,
+   "unit": "blank marks",
+   "source": "hd",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f103",
+   "text": "Hero Motors red herring prospectus: 494 blanks printed as [●], on 43 of 582 pages. FinLit's count by script of the marks in the file.",
+   "value": 494,
+   "unit": "blank marks",
+   "source": "hr",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f104",
+   "text": "Varmora Granito draft: 543 blanks printed as [●], on 52 of 588 pages. FinLit's count by script of the marks in the file.",
+   "value": 543,
+   "unit": "blank marks",
+   "source": "vd",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f105",
+   "text": "Varmora Granito red herring prospectus: 450 blanks printed as [●], on 37 of 591 pages. FinLit's count by script of the marks in the file.",
+   "value": 450,
+   "unit": "blank marks",
+   "source": "vr",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f106",
+   "text": "Liqvd Digital draft: 536 blanks printed as [●], on 66 of 581 pages. FinLit's count by script of the marks in the file.",
+   "value": 536,
+   "unit": "blank marks",
+   "source": "ld",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2025-09-30"
+  },
+  {
+   "id": "f107",
+   "text": "Liqvd Digital red herring prospectus: 317 blanks printed as [●], on 34 of 540 pages. FinLit's count by script of the marks in the file.",
+   "value": 317,
+   "unit": "blank marks",
+   "source": "lr",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2026-09-16"
+  },
+  {
+   "id": "f108",
+   "text": "Shiprocket UDRHP-I: 515 blanks printed as [●], on 49 of 543 pages. FinLit's count by script of the marks in the file.",
+   "value": 515,
+   "unit": "blank marks",
+   "source": "sd",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2025-12-12"
+  },
+  {
+   "id": "f109",
+   "text": "Shiprocket red herring prospectus: 343 blanks printed as [●], on 39 of 516 pages. FinLit's count by script of the marks in the file.",
+   "value": 343,
+   "unit": "blank marks",
+   "source": "sr",
+   "locator": "first mark found; the count is over the whole file, pdf p. 1",
+   "as_of": "2026-08-05"
+  },
+  {
+   "id": "f110",
+   "text": "All four prospectuses have none of those marks left. FinLit's count by script.",
+   "value": 0,
+   "unit": "blank marks",
+   "source": "hp",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f111",
+   "text": "Liqvd Digital's final prospectus leaves the after-issue column of its debt and equity table unfilled, with the mark [.], and says the figures cannot be worked out yet.",
+   "value": null,
+   "unit": null,
+   "source": "lp",
+   "locator": "Capitalisation statement, pdf p. 333",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f112",
+   "text": "The holdings table after the issue is shown at both ends of the band in the price band advertisement and updated in the prospectus.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule X Part A, note 3, pdf p. 415",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f114",
+   "text": "\"Basis for issue price\" is refreshed once the band is known, and the advertisement links to the refreshed chapter.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule X Part A, pdf p. 415",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f115",
+   "text": "The video version of the offer document is also refreshed, on the day the price band advertisement appears.",
+   "value": null,
+   "unit": null,
+   "source": "mc",
+   "locator": "Chapter 4, para 3.5, pdf p. 14",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f116",
+   "text": "A corrigendum can add a missed name. Hero Motors' of 29 July 2026 says S.S. & Co. was already part of its promoter group on the draft's date and was not in the list.",
+   "value": null,
+   "unit": null,
+   "source": "hc1",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-07-29"
+  },
+  {
+   "id": "f117",
+   "text": "A correction can itself be corrected. Hero Motors' notice of 4 September 2026 fixes a label in its addendum: 380,259,488 shares had counted 20,971,941 that were still to be converted.",
+   "value": 20971941,
+   "unit": "shares",
+   "source": "hc2",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-09-04"
+  },
+  {
+   "id": "f118",
+   "text": "Liqvd Digital's corrigendum, dated 21 September 2026 and printed in newspapers of 22 September, the day before bidding opened, changed the reserved shares: non-institutional bidders from at least 35% to at least 15%, and individuals from at least 35% to at least 55%.",
+   "value": 55,
+   "unit": "% of net offer",
+   "source": "lc",
+   "locator": "Notice, pdf pp. 1-3",
+   "as_of": "2026-09-21"
+  },
+  {
+   "id": "f119",
+   "text": "The same Liqvd Digital notice says the band and the bidding dates did not change.",
+   "value": null,
+   "unit": null,
+   "source": "lc",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-09-21"
+  },
+  {
+   "id": "f120",
+   "text": "Liqvd Digital's share counts in the prospectus follow the corrected split: at least 37,76,000 shares for individuals out of 68,60,000, or 55%. FinLit's sum from the figures printed.",
+   "value": 55,
+   "unit": "% of net offer",
+   "source": "lp",
+   "locator": "The Offer, pdf p. 68",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f121",
+   "text": "One definition in the Liqvd Digital prospectus still prints \"not less than 35%\" beside the 37,76,000 shares for individuals.",
+   "value": 35,
+   "unit": "% as printed",
+   "source": "lp",
+   "locator": "Definitions, pdf p. 14",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f122",
+   "text": "Liqvd Digital's prospectus names two corrigenda, of 18 and 21 September 2026. Only the second was found and read.",
+   "value": null,
+   "unit": null,
+   "source": "lp",
+   "locator": "Definitions, pdf p. 13",
+   "as_of": "2026-09-26"
+  },
+  {
+   "id": "f123",
+   "text": "Zetwerk issued an addendum on 17 October 2026, in the middle of its bidding period of 15 to 19 October. The addendum reports a petition in the Bombay High Court served on 16 October, which alleged that the red herring prospectus left out or misdescribed cases.",
+   "value": null,
+   "unit": null,
+   "source": "za",
+   "locator": "Notice, item a, pdf p. 1",
+   "as_of": "2026-10-17"
+  },
+  {
+   "id": "f124",
+   "text": "Zetwerk's addendum adds a suit the company says it learnt of only after filing, with a claim of ₹1,754.75 million. A claim is not a finding.",
+   "value": 1754.75,
+   "unit": "₹ million claimed",
+   "source": "za",
+   "locator": "Notice, item b, pdf p. 1",
+   "as_of": "2026-10-17"
+  },
+  {
+   "id": "f126",
+   "text": "Zetwerk's prospectus of 19 October 2026 carries the petition in its litigation chapter and says it was still pending.",
+   "value": null,
+   "unit": null,
+   "source": "zp",
+   "locator": "Other proceedings, pdf p. 610",
+   "as_of": "2026-10-19"
+  },
+  {
+   "id": "f127",
+   "text": "Chartered Speed cut its offer by an addendum of 18 November 2026: a fresh issue of up to ₹3,330 million and ₹1,000 million of shares sold. The addendum cites SEBI messages of 13 April and 12 October 2026.",
+   "value": 3330,
+   "unit": "₹ million",
+   "source": "ch",
+   "locator": "Notice, page 1, pdf p. 1",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f128",
+   "text": "Chartered Speed put its addendum up for public comment for at least 21 days, as a draft is.",
+   "value": 21,
+   "unit": "days",
+   "source": "ch",
+   "locator": "Notice, page 1, pdf p. 1",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f129",
+   "text": "SEBI's list of reasons for returning a draft includes substantial revision or addenda on key disclosures.",
+   "value": null,
+   "unit": null,
+   "source": "mc",
+   "locator": "Annexure IIIA, para 1.2, pdf p. 61",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f130",
+   "text": "SEBI's list of reasons for returning a draft includes figures that differ between the draft and what the issuer sends SEBI later.",
+   "value": null,
+   "unit": null,
+   "source": "mc",
+   "locator": "Annexure IIIA, para 1.1, pdf p. 61",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f131",
+   "text": "Schedule XVI, the list of changes that need a fresh draft, names regulations 25(6), 59E(3), 123(6) and 186(5) in its heading. The SME filing rule, regulation 246, is not among them.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule XVI, heading, pdf p. 462",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f132",
+   "text": "The pre-filed route's 50% room applies only to the unpublished draft, up to UDRHP-I. After that the ordinary limits apply.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule XVI-A, heading, pdf p. 464",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f133",
+   "text": "The directors must say whether anything since the last accounts has materially and adversely affected the company, or is likely to within the next twelve months.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, significant developments, pdf p. 304",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f134",
+   "text": "The lead manager's Form D certificate, given after a public notice, says all material disclosures have been made through the filed document read with the notice.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule V, Form D, pdf p. 250",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f135",
+   "text": "United Kingdom: the duty to supplement runs from approval until the offer closes or trading starts, whichever is later.",
+   "value": null,
+   "unit": null,
+   "source": "fca",
+   "locator": "PRM 10.1.4R, pdf p. 212",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f136",
+   "text": "United Kingdom: the supplement must state the right to withdraw prominently, and the last day for using it.",
+   "value": null,
+   "unit": null,
+   "source": "fca",
+   "locator": "PRM 10.1.15R, pdf p. 214",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f137",
+   "text": "United States: only a prospectus with substantive changes or additions has to be filed again.",
+   "value": null,
+   "unit": null,
+   "source": "u424",
+   "locator": "Para (b)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f138",
+   "text": "Hong Kong, as described in December 2024: pricing above the shown range needed a supplemental prospectus and a later listing; up to 10% below did not. The paper prints only the month, so the date here is its last day.",
+   "value": null,
+   "unit": null,
+   "source": "hk",
+   "locator": "Paras 27-28, pdf p. 10",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f139",
+   "text": "SEBI's paper of October 2026 would make an SME issuer file an updated draft with the exchange, with all changes highlighted, before the Registrar stage.",
+   "value": null,
+   "unit": null,
+   "source": "sme26",
+   "locator": "Table, item 4, pdf p. 63",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f140",
+   "text": "SEBI's paper of October 2026 would have an issuer file again if its market value at the red herring stage puts it on the other board: ₹1,000 crore or below for a main board draft, above ₹4,000 crore for an SME one.",
+   "value": 4000,
+   "unit": "₹ crore",
+   "source": "sme26",
+   "locator": "Paras 5.1.1.3.3 and 5.1.1.3.5, pdf p. 6",
+   "as_of": "2026-10-14"
+  },
+  {
+   "id": "f141",
+   "text": "Taksheel Solutions sold shares worth ₹82.50 crore in an IPO open from 29 September to 4 October 2011, at ₹150 each.",
+   "value": 82.5,
+   "unit": "₹ crore",
+   "source": "t14",
+   "locator": "Para 3, pdf p. 2",
+   "as_of": "2014-06-30"
+  },
+  {
+   "id": "f142",
+   "text": "Taksheel borrowed ₹34.50 crore from other companies in May, June and September 2011, after its draft and before its red herring prospectus, and repaid it from the issue, as SEBI's 2021 order records.",
+   "value": 34.5,
+   "unit": "₹ crore",
+   "source": "t21",
+   "locator": "Para 60 and table 2, pdf pp. 85-86; para 63, pdf p. 87",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f144",
+   "text": "The 2021 Taksheel order says a loan need not be secured to be a bridge loan, and that these should have been disclosed.",
+   "value": null,
+   "unit": null,
+   "source": "t21",
+   "locator": "Para 63, pdf p. 87",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f145",
+   "text": "Taksheel's 2014 penalties came to ₹76 crore on 16 persons and companies. The tribunal set that order aside in April 2016 for those who appealed and sent the matters back.",
+   "value": 76,
+   "unit": "₹ crore, set aside",
+   "source": "t21",
+   "locator": "Para 9, pdf p. 7",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f146",
+   "text": "In 2021 the new Taksheel order set ₹5 crore for fraud and ₹1 crore for the disclosure failures on the company, and ₹15 crore and ₹1 crore on its managing director.",
+   "value": 6,
+   "unit": "₹ crore on the company",
+   "source": "t21",
+   "locator": "Para 133, pdf p. 122",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f147",
+   "text": "In SEBI's 2021 Taksheel order the charge against a company that had traded the shares, and two of its directors, was not established.",
+   "value": null,
+   "unit": null,
+   "source": "t21",
+   "locator": "Para 129, pdf p. 121",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f148",
+   "text": "Onelife Capital's board agreed on 30 September 2011, while its IPO was open, to borrow up to ₹12 crore.",
+   "value": 12,
+   "unit": "₹ crore",
+   "source": "o13",
+   "locator": "Para 32, pdf p. 33",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f149",
+   "text": "SEBI held that Onelife should have told bidders at once by public notice.",
+   "value": null,
+   "unit": null,
+   "source": "o13",
+   "locator": "Para 36, pdf p. 34",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f150",
+   "text": "SEBI's reason in Onelife: bidders in a book-built issue act on the red herring prospectus itself.",
+   "value": null,
+   "unit": null,
+   "source": "o13",
+   "locator": "Para 36, pdf p. 34",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f151",
+   "text": "Onelife's final prospectus said nothing had been spent on the stated purposes, though a fee had been paid. SEBI called it a misstatement.",
+   "value": null,
+   "unit": null,
+   "source": "o13",
+   "locator": "Para 41, pdf p. 36",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f152",
+   "text": "Onelife and its managing director were told to bring back ₹35.25 crore within six months.",
+   "value": 35.25,
+   "unit": "₹ crore",
+   "source": "o13",
+   "locator": "Para 89(a), pdf p. 53",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f153",
+   "text": "SEBI's 2025 order lists what followed for Onelife: a penalty order of 28 November 2014 of ₹45 lakh on the company, ₹1.55 crore on its managing director and ₹1.5 crore on another director.",
+   "value": 45,
+   "unit": "₹ lakh on the company",
+   "source": "o25",
+   "locator": "Para 88.3, pdf p. 102",
+   "as_of": "2025-03-28"
+  },
+  {
+   "id": "f154",
+   "text": "DB Corp: a complaint said the final prospectus hid a dispute over a newspaper title. SEBI found the dispute told in more than 6 places, running over 8 pages.",
+   "value": null,
+   "unit": null,
+   "source": "db",
+   "locator": "Para 22, pdf p. 71",
+   "as_of": "2015-12-11"
+  },
+  {
+   "id": "f155",
+   "text": "SEBI in DB Corp: the aim is an adequate idea of the risks, not every detail of a long legal fight.",
+   "value": null,
+   "unit": null,
+   "source": "db",
+   "locator": "Para 22, pdf p. 71",
+   "as_of": "2015-12-11"
+  },
+  {
+   "id": "f156",
+   "text": "Hero Motors' addendum of 28 August 2026: O P Munjal Holdings to sell up to ₹3,950 million and Hero Cycles up to ₹50 million; Bhagyoday Investments withdrew.",
+   "value": 3950,
+   "unit": "₹ million",
+   "source": "ha",
+   "locator": "Notice, pdf p. 1",
+   "as_of": "2026-08-28"
+  },
+  {
+   "id": "f157",
+   "text": "Hero Motors' two fixed objects add up to ₹3,900 million: loans ₹1,900 million and equipment ₹2,000 million.",
+   "value": 3900,
+   "unit": "₹ million",
+   "source": "hp",
+   "locator": "Objects, pdf p. 120",
+   "as_of": "2026-09-18"
+  },
+  {
+   "id": "f158",
+   "text": "Taksheel: SEBI's 2021 order also set ₹1 crore on another director for disclosure only, ₹1 crore on one promoter and ₹50 lakh on one officer. The fraud charge against that director was dropped, and a second promoter was cleared.",
+   "value": null,
+   "unit": null,
+   "source": "t21",
+   "locator": "Paras 117 and 133-134, pdf pp. 116-117 and 122-123",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f159",
+   "text": "Taksheel: SEBI's 2017 order barred the company, its managing director, one promoter and one officer from the market for three years, warned the finance head and revoked the direction against another director.",
+   "value": null,
+   "unit": null,
+   "source": "t17",
+   "locator": "Paras 71-72, pdf pp. 57-58",
+   "as_of": "2017-11-15"
+  },
+  {
+   "id": "f160",
+   "text": "Taksheel filed its draft on 27 December 2010, its red herring prospectus on 19 September 2011 and its prospectus on 10 October 2011.",
+   "value": null,
+   "unit": null,
+   "source": "t21",
+   "locator": "Pdf p. 79",
+   "as_of": "2021-08-10"
+  },
+  {
+   "id": "f161",
+   "text": "Onelife Capital's IPO of ₹36.85 crore was open from 28 September to 4 October 2011.",
+   "value": 36.85,
+   "unit": "₹ crore",
+   "source": "o13",
+   "locator": "Pdf p. 1; para 49, pdf p. 39",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f162",
+   "text": "Onelife Capital and its managing director were barred for three years from the interim order of 28 December 2011; five other directors were to take no directorship for one year; the board was to report monthly.",
+   "value": null,
+   "unit": null,
+   "source": "o13",
+   "locator": "Para 89, pdf pp. 53-54",
+   "as_of": "2013-08-30"
+  },
+  {
+   "id": "f163",
+   "text": "DB Corp: the tribunal's directions of 13 November 2014 led to SEBI's fresh order of 11 December 2015, which disposed of the complaint of 15 May 2013.",
+   "value": null,
+   "unit": null,
+   "source": "db",
+   "locator": "Pdf pp. 1-2; para 23, pdf p. 71",
+   "as_of": "2015-12-11"
+  },
+  {
+   "id": "f164",
+   "text": "Varmora Granito's draft of 7 August 2025 had 11 tax cases against the company and four selling holders.",
+   "value": null,
+   "unit": null,
+   "source": "vd",
+   "locator": "Cover, pdf p. 1; pdf p. 26",
+   "as_of": "2025-08-07"
+  },
+  {
+   "id": "f165",
+   "text": "Liqvd Digital's corrigendum is dated 21 September 2026 and printed in newspapers of 22 September; bids opened on 23 September. The band and dates were unchanged, and no reason is stated.",
+   "value": null,
+   "unit": null,
+   "source": "lc",
+   "locator": "Notice, pdf pp. 1-3",
+   "as_of": "2026-09-21"
+  },
+  {
+   "id": "f166",
+   "text": "FinLit's count for the four red herring prospectuses: 43, 37, 34 and 39 pages carry the mark [●], of 582, 591, 540 and 516 pages.",
+   "value": null,
+   "unit": null,
+   "source": "hr",
+   "locator": "Counts over the four whole files; first file named",
+   "as_of": "2026-09-09"
+  },
+  {
+   "id": "f190",
+   "text": "SEBI's release on the decisions of 22 December 2026 says that market value will be tested again at the red herring prospectus stage. It does not say whether a draft would have to be filed again after that test.",
+   "value": null,
+   "unit": null,
+   "source": "pr85",
+   "locator": "Para 1.2.1.3, pdf p. 2",
+   "as_of": "2026-12-22"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "share_of",
+   "args": {
+    "amount": 500,
+    "share": 0.2
+   },
+   "key": "",
+   "result": 100.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹100 crore"
+  },
+  {
+   "id": "c2",
+   "fn": "less",
+   "args": {
+    "amount": 500,
+    "minus": 100
+   },
+   "key": "",
+   "result": 400.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹400 crore"
+  },
+  {
+   "id": "c3",
+   "fn": "total",
+   "args": {
+    "values": [
+     500,
+     100
+    ]
+   },
+   "key": "",
+   "result": 600.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹600 crore"
+  },
+  {
+   "id": "c4",
+   "fn": "share_of",
+   "args": {
+    "amount": 20000000,
+    "share": 0.5
+   },
+   "key": "",
+   "result": 10000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,00,00,000"
+  },
+  {
+   "id": "c5",
+   "fn": "ratio",
+   "args": {
+    "part": 110,
+    "whole": 500
+   },
+   "key": "",
+   "result": 0.22,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "22%"
+  },
+  {
+   "id": "c6",
+   "fn": "units_bought",
+   "args": {
+    "amount": 4000000000,
+    "nav": 200
+   },
+   "key": "",
+   "result": 20000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,00,00,000"
+  },
+  {
+   "id": "c7",
+   "fn": "units_bought",
+   "args": {
+    "amount": 4000000000,
+    "nav": 190
+   },
+   "key": "",
+   "result": 21052631.57894737,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,10,52,632"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 50,
+    "whole": 200
+   },
+   "key": "",
+   "result": 0.25,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "25%"
+  },
+  {
+   "id": "c9",
+   "fn": "total",
+   "args": {
+    "values": [
+     80000000,
+     20000000
+    ]
+   },
+   "key": "",
+   "result": 100000000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "10,00,00,000"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 60000000,
+    "whole": 80000000
+   },
+   "key": "",
+   "result": 0.75,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "75%"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 50000000,
+    "whole": 100000000
+   },
+   "key": "",
+   "result": 0.5,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "50%"
+  },
+  {
+   "id": "h1",
+   "fn": "ratio",
+   "args": {
+    "part": 2000,
+    "whole": 8000
+   },
+   "key": "",
+   "result": 0.25,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "25.0%"
+  },
+  {
+   "id": "h2",
+   "fn": "ratio",
+   "args": {
+    "part": 950,
+    "whole": 2850
+   },
+   "key": "",
+   "result": 0.3333333333333333,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "33.3%"
+  },
+  {
+   "id": "h3",
+   "fn": "ratio",
+   "args": {
+    "part": 370,
+    "whole": 2370
+   },
+   "key": "",
+   "result": 0.15611814345991562,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.6%"
+  },
+  {
+   "id": "h4",
+   "fn": "units_bought",
+   "args": {
+    "amount": 6000000000,
+    "nav": 84
+   },
+   "key": "",
+   "result": 71428571.42857143,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "71,428,571"
+  },
+  {
+   "id": "h5",
+   "fn": "less",
+   "args": {
+    "amount": 6000,
+    "minus": 5619.88
+   },
+   "key": "",
+   "result": 380.1199999999999,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹380.12 million"
+  },
+  {
+   "id": "h6",
+   "fn": "less",
+   "args": {
+    "amount": 5619.88,
+    "minus": 3900
+   },
+   "key": "",
+   "result": 1719.88,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹1,719.88 million"
+  },
+  {
+   "id": "h7",
+   "fn": "less",
+   "args": {
+    "amount": 73.46,
+    "minus": 51.75
+   },
+   "key": "",
+   "result": 21.709999999999994,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "21.71 percentage points"
+  },
+  {
+   "id": "v1",
+   "fn": "ratio",
+   "args": {
+    "part": 800,
+    "whole": 4000
+   },
+   "key": "",
+   "result": 0.2,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "20.0%"
+  },
+  {
+   "id": "v2",
+   "fn": "ratio",
+   "args": {
+    "part": 26217634,
+    "whole": 52435268
+   },
+   "key": "",
+   "result": 0.5,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "50.0%"
+  },
+  {
+   "id": "v3",
+   "fn": "ratio",
+   "args": {
+    "part": 750,
+    "whole": 3200
+   },
+   "key": "",
+   "result": 0.234375,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "23.4%"
+  },
+  {
+   "id": "l1",
+   "fn": "ratio",
+   "args": {
+    "part": 286.12,
+    "whole": 3700
+   },
+   "key": "",
+   "result": 0.07732972972972973,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.7%"
+  },
+  {
+   "id": "l2",
+   "fn": "ratio",
+   "args": {
+    "part": 152400,
+    "whole": 1054400
+   },
+   "key": "",
+   "result": 0.1445371775417299,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "14.5%"
+  },
+  {
+   "id": "l3",
+   "fn": "ratio",
+   "args": {
+    "part": 143.07,
+    "whole": 915.45
+   },
+   "key": "",
+   "result": 0.15628379485498933,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.6%"
+  },
+  {
+   "id": "l4",
+   "fn": "ratio",
+   "args": {
+    "part": 118,
+    "whole": 775
+   },
+   "key": "",
+   "result": 0.15225806451612903,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.2%"
+  },
+  {
+   "id": "l5",
+   "fn": "ratio",
+   "args": {
+    "part": 3776000,
+    "whole": 6860000
+   },
+   "key": "",
+   "result": 0.5504373177842565,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "55.0%"
+  },
+  {
+   "id": "s1",
+   "fn": "ratio",
+   "args": {
+    "part": 2145,
+    "whole": 11000
+   },
+   "key": "",
+   "result": 0.195,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.5%"
+  },
+  {
+   "id": "s2",
+   "fn": "ratio",
+   "args": {
+    "part": 5103.68,
+    "whole": 12423.53
+   },
+   "key": "",
+   "result": 0.41080755630646043,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "41.1%"
+  },
+  {
+   "id": "s3",
+   "fn": "ratio",
+   "args": {
+    "part": 7248.68,
+    "whole": 23423.53
+   },
+   "key": "",
+   "result": 0.3094614688733936,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "30.9%"
+  },
+  {
+   "id": "s4",
+   "fn": "ratio",
+   "args": {
+    "part": 1394,
+    "whole": 5050
+   },
+   "key": "",
+   "result": 0.27603960396039606,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "27.6%"
+  },
+  {
+   "id": "b1",
+   "fn": "total",
+   "args": {
+    "values": [
+     43,
+     37,
+     34,
+     39
+    ]
+   },
+   "key": "",
+   "result": 153.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "153 pages"
+  },
+  {
+   "id": "b2",
+   "fn": "total",
+   "args": {
+    "values": [
+     582,
+     591,
+     540,
+     516
+    ]
+   },
+   "key": "",
+   "result": 2229.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "2,229"
+  },
+  {
+   "id": "b3",
+   "fn": "ratio",
+   "args": {
+    "part": 153,
+    "whole": 2229
+   },
+   "key": "",
+   "result": 0.06864064602960969,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "6.9%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "The red herring prospectus and the prospectus are \"offer documents\"; the draft is defined separately.",
+   "instrument": "ICDR Regulations 2018, reg 2(1)(kk)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "public issues under the ICDR Regulations"
+  },
+  {
+   "id": "r2",
+   "rule": "All material disclosures are true and adequate, in the draft and in the offer document alike.",
+   "instrument": "ICDR Regulations 2018, reg 24(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "draft and offer document of a main board IPO"
+  },
+  {
+   "id": "r4",
+   "rule": "The information and the restated accounts are not more than six months old when the issue opens.",
+   "instrument": "ICDR Regulations 2018, reg 24(5)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "lead manager of a main board IPO"
+  },
+  {
+   "id": "r37",
+   "rule": "In an SME issue the information and the accounts in the offer document are not more than six months old when the issue opens.",
+   "instrument": "ICDR Regulations 2018, reg 245(5)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "lead manager of an SME IPO"
+  },
+  {
+   "id": "r5",
+   "rule": "After SEBI's observations and before the filing with the Registrar, SEBI gets an updated draft that highlights every change made.",
+   "instrument": "ICDR Regulations 2018, reg 25(5)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO on the ordinary route"
+  },
+  {
+   "id": "r8",
+   "rule": "If a material development is announced by public notice, the lead manager gives SEBI a further certificate, Form D.",
+   "instrument": "ICDR Regulations 2018, reg 25(9)(e)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "lead manager of a main board IPO"
+  },
+  {
+   "id": "r9",
+   "rule": "The copy on the website must match the copy filed with the Registrar, SEBI and the exchanges.",
+   "instrument": "ICDR Regulations 2018, reg 26(4)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "issuer and lead manager of a main board IPO"
+  },
+  {
+   "id": "r10",
+   "rule": "The red herring prospectus may show a floor price or a band; the prospectus may show only one price.",
+   "instrument": "ICDR Regulations 2018, reg 29(1) proviso",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r11",
+   "rule": "A band not in the red herring prospectus is announced at least two working days before opening, in the pre-issue and price band advertisement. The combined advertisement is new; the two working days are older.",
+   "instrument": "ICDR Regulations 2018, reg 29(4)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r12",
+   "rule": "The issue opens at least three working days after the red herring prospectus is filed with the Registrar.",
+   "instrument": "ICDR Regulations 2018, reg 44(2); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, reg 11(5)",
+   "effective": "2012-10-12",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer filing a red herring prospectus in a book built issue on the main board"
+  },
+  {
+   "id": "r38",
+   "rule": "An SME issue also opens at least three working days after the offer document is filed with the Registrar.",
+   "instrument": "ICDR Regulations 2018, reg 265",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "SME IPO"
+  },
+  {
+   "id": "r13",
+   "rule": "A changed price band adds at least three working days to the bidding period, within ten in all.",
+   "instrument": "ICDR Regulations 2018, reg 46(2)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO; a change in the price band"
+  },
+  {
+   "id": "r14",
+   "rule": "For a strike or another unforeseen event the bidding period may be extended by at least one working day (three before this change).",
+   "instrument": "ICDR Regulations 2018, reg 46(3)",
+   "effective": "2024-05-18",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r15",
+   "rule": "Share dealings by promoters and their group between the draft and the close of the issue are reported to the exchanges within 24 hours.",
+   "instrument": "ICDR Regulations 2018, reg 54(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "promoters and promoter group of a main board issuer"
+  },
+  {
+   "id": "r16",
+   "rule": "A placement of shares before the IPO, if the draft had proposed one, is reported to the exchanges within 24 hours.",
+   "instrument": "ICDR Regulations 2018, reg 54(2)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "main board issuer whose draft proposed such a placement"
+  },
+  {
+   "id": "r17",
+   "rule": "On the pre-filed route a second updated draft, UDRHP-II, goes to SEBI after public comments and before the filing with the Registrar.",
+   "instrument": "ICDR Regulations 2018, reg 59C(12)",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "main board IPO on the pre-filed route"
+  },
+  {
+   "id": "r18",
+   "rule": "On the pre-filed route, Schedule XVI applies to changes made after UDRHP-I, and the looser Schedule XVI-A to changes before it.",
+   "instrument": "ICDR Regulations 2018, reg 59E(2)-(3)",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "main board IPO on the pre-filed route"
+  },
+  {
+   "id": "r6",
+   "rule": "A change listed in Schedule XVI needs an updated document or a fresh draft, with fees.",
+   "instrument": "ICDR Regulations 2018, reg 25(6)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO on the ordinary route"
+  },
+  {
+   "id": "r19",
+   "rule": "A fresh draft must be filed if the estimated size of the fresh issue changes by more than 20%. The separate limit for the fresh issue began on this date; the 20% limit on the whole issue is older.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, para (1)(f)(i)",
+   "effective": "2018-12-31",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer that has filed a draft offer document and changes the size of the fresh issue"
+  },
+  {
+   "id": "r20",
+   "rule": "For an offer for sale, a fresh draft is needed if its size changes by more than 50%; an issue with both parts follows each limit for its part.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, para (1)(f)(ii) and (iii)",
+   "effective": "2018-12-31",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer that has filed a draft offer document and changes the size of the offer for sale"
+  },
+  {
+   "id": "r20b",
+   "rule": "The two limits are measured in rupee value for the fresh issue, and in the number of shares or rupee value, whichever the draft disclosed, for the offer for sale.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI, para (1)(f)(i) and (ii), words inserted in 2024",
+   "effective": "2024-05-18",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer that has filed a draft offer document and changes the size of the fresh issue or the offer for sale"
+  },
+  {
+   "id": "r21",
+   "rule": "Some other causes of a fresh draft: a change of promoter, of more than half the board or of the main object; or more than 20% more money for any one object.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI para (1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r22",
+   "rule": "Some changes need an updated document with fees, and SEBI's confirmation before going ahead: among them a possible new risk, 5% or more added by promoters or the top ten holders, a new director, profit moving by over 10%, and new material litigation.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI para (2)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r23",
+   "rule": "Every other change is made in the updated document and filed with SEBI without a fee.",
+   "instrument": "ICDR Regulations 2018, Schedule XVI para (3)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "main board IPO"
+  },
+  {
+   "id": "r24",
+   "rule": "Between filing the offer document and allotment, a material development must be disclosed promptly by public notice in the newspapers that carried the pre-issue advertisement.",
+   "instrument": "ICDR Regulations 2018, Schedule IX para (4)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "issuers in public issues; the paragraph is not limited to one chapter of the regulations"
+  },
+  {
+   "id": "r25",
+   "rule": "Blank spaces in the draft are filled with data before the offer document is filed with the Registrar.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, instruction (b)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "public issues using Part A of Schedule VI"
+  },
+  {
+   "id": "r26",
+   "rule": "The draft gives the size in money or in shares, and never the price.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII Part A para (6)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "book-built issues"
+  },
+  {
+   "id": "r27",
+   "rule": "If the red herring prospectus leaves out the band, it must say when, in which newspapers and on which websites it will appear.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII Part A para (7)(a)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "book-built issues"
+  },
+  {
+   "id": "r29",
+   "rule": "Retail individual investors may withdraw or revise bids until the issue closes.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (12)(h); first set by the Fifth Amendment of 2015 to the ICDR Regulations 2009, Schedule XI",
+   "effective": "2016-01-01",
+   "source": "icdr09",
+   "effective_basis": "start",
+   "applies_to": "retail individual investors bidding in a book built issue on the main board"
+  },
+  {
+   "id": "r29b",
+   "rule": "Institutional and non-institutional bidders may not withdraw or lower a bid at any stage.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII, Part A, para (12)(i); first set by the Fourth Amendment of 2012 to the ICDR Regulations 2009, Schedule XI",
+   "effective": "2012-10-12",
+   "source": "icdr09",
+   "effective_basis": "start",
+   "applies_to": "qualified institutional buyers and non-institutional investors bidding in a book built issue"
+  },
+  {
+   "id": "r30",
+   "rule": "The anchor allocation and its price reach the exchanges before the issue opens, which is after the red herring prospectus.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII Part A para (10)(i)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "book-built issues with an anchor portion"
+  },
+  {
+   "id": "r32",
+   "rule": "The prospectus filed with the Registrar must include the price and the number of shares.",
+   "instrument": "ICDR Regulations 2018, Schedule XIII Part A para (14)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "book-built issues"
+  },
+  {
+   "id": "r33",
+   "rule": "The price band advertisement lists share dealings by promoters and their group that add up to about 1% or more since the draft, placements before the IPO since the draft, and what promoters, their group and the top ten others would hold at both ends of the band.",
+   "instrument": "ICDR Regulations 2018, regs 29(4) and 43(2); Schedule X, Part A",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "an issuer making a pre-issue and price band advertisement for a public issue, SME issues included"
+  },
+  {
+   "id": "r34",
+   "rule": "The issuer keeps the right not to go ahead after bidding, and gives the reason by public notice within two days of closing.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "statement required in the offer document of a public issue"
+  },
+  {
+   "id": "r43",
+   "rule": "United Kingdom: a significant new factor, material mistake or material inaccuracy must go into a supplementary prospectus without undue delay.",
+   "instrument": "FCA instrument 2025/30, PRM 10.1.1R",
+   "effective": "2026-01-19",
+   "source": "fca",
+   "effective_basis": "start",
+   "applies_to": "United Kingdom, regulated market"
+  },
+  {
+   "id": "r44",
+   "rule": "United Kingdom: a person who agreed to buy before the supplement may withdraw within two working days of it, if the new matter came up before the offer closed or the shares were delivered, whichever was first.",
+   "instrument": "FCA instrument 2025/30, PRM 10.1.14R",
+   "effective": "2026-01-19",
+   "source": "fca",
+   "effective_basis": "start",
+   "applies_to": "United Kingdom, offers made under a prospectus"
+  },
+  {
+   "id": "r45",
+   "rule": "United Kingdom: if the price is not known, the prospectus gives a maximum price or explains how the price will be set, or buyers may withdraw for at least two working days after the final price is filed.",
+   "instrument": "FCA instrument 2025/30, PRM 2.4.1R",
+   "effective": "2026-01-19",
+   "source": "fca",
+   "effective_basis": "start",
+   "applies_to": "United Kingdom"
+  },
+  {
+   "id": "r46",
+   "rule": "United States: the prospectus carrying the price and other omitted terms is filed within two business days of pricing or first use.",
+   "instrument": "Rule 424(b)(1), 17 CFR 230.424",
+   "effective": "2025-04-01",
+   "source": "u424",
+   "effective_basis": "consolidated",
+   "applies_to": "United States registered offerings using Rule 430A"
+  },
+  {
+   "id": "r47",
+   "rule": "United States: for buyers' misstatement claims, information that reached the buyer only after the sale is not counted.",
+   "instrument": "Rule 159(a), 17 CFR 230.159",
+   "effective": "2025-04-01",
+   "source": "u159",
+   "effective_basis": "consolidated",
+   "applies_to": "United States, section 12(a)(2) of the Securities Act"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "SME companies would file an updated draft with the exchange, with all changes highlighted, before going to the Registrar.",
+   "stage": "Consultation paper. The board on 22 December 2026 approved aligning SME disclosures and filings with the main board, in general words; its release does not say whether this proposal is part of that.",
+   "announced": "2026-10-14",
+   "expected": "not announced",
+   "source": "sme26"
+  },
+  {
+   "id": "a2",
+   "change": "SME rules on offer document disclosures and filings, and on the price band, are to be aligned with the main board.",
+   "stage": "Approved by the SEBI Board; notification awaited",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr85"
+  },
+  {
+   "id": "a3",
+   "change": "A draft would be filed again under the other framework if the market value at the red herring stage is ₹1,000 crore or below (main board draft) or above ₹4,000 crore (SME draft).",
+   "stage": "Consultation paper. The board approved testing the market value again at the red herring stage; its release does not say whether a fresh filing would follow.",
+   "announced": "2026-10-14",
+   "expected": "not announced",
+   "source": "sme26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is an RHP in an IPO?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between a DRHP and an RHP?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between an RHP and the final prospectus?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can the size of an IPO change after the draft?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does the RHP still have blanks?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is an addendum the same as a corrigendum?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can I withdraw my bid if the RHP is corrected?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a correction extend the bidding period?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does the price band advertisement tell that the RHP does not?",
+   "bank_ids": []
+  },
+  {
+   "q": "How long before opening does the RHP come out?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/annual-reports-presentations",
+   "/learn/tools/news-filings",
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Three papers, one after the other"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Steps 1 to 3: size, objects and owners"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Corrections and additions"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "New shares = fresh issue in rupees ÷ price per share."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Which changes need a fresh draft"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Announced changes"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "Comparing versions of an offer document has no tax effect for the reader; how sellers in an IPO are taxed is covered in the document on fresh issues and offers for sale."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Side by side"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "a risk only the prospectus has"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For retail bidders"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Figures that are not like for like"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The price band advertisement."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Offer documents of current and coming issues are linked from"
+  }
+ },
+ "refresh": {
+  "rule": "Each quarter, check SEBI's ICDR text for the 20% and 50% limits and any published text of the 50% easing, the notified SME changes and circulars; read the Companies Act provisions if the text opens; look for a later step in the Taksheel, Onelife, DB Corp, Varmora Granito and Zetwerk matters; keep the examples as dated ones and never add a view on a company or an issue.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations, regs 24-26, 29, 44 and 46; Schedules IX, X, XIII and XVI",
+   "SEBI's messages to the bankers' association of 13 April and 12 October 2026: any published text",
+   "Notification of the SEBI Board decisions of 22 December 2026 on SME filings",
+   "SEBI sub-group on the ICDR Regulations: any paper",
+   "The Bombay High Court petition on Zetwerk"
+  ]
+ },
+ "glossary": {
+  "Red herring prospectus (RHP)": "The filed version of an IPO document used for bidding, with the price or the size still open.",
+  "Prospectus": "The version filed once the price is fixed, with the price and the number of shares.",
+  "Addendum": "A notice that adds to or updates a document already filed or published.",
+  "Corrigendum": "A notice that corrects an error in a document.",
+  "Material development": "An event that may have a material effect on the company and has to be told to the public.",
+  "Net proceeds": "What the company keeps from the fresh issue after its share of the costs.",
+  "Pre-IPO placement": "A sale of shares to chosen investors after the draft and before the IPO.",
+  "UDRHP-I": "The first public version of the draft on the pre-filed route.",
+  "Bridge loan": "A short loan taken to be repaid from the money of a coming issue.",
+  "Fully diluted": "Counted as if every security that can become a share had already done so."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 36,
+  "calcs_recomputed": 33,
+  "findings": 23,
+  "fixed": 23,
+  "notes": 6,
+  "notes_open": [
+   "SEBI's own messages of 13 April and 12 October 2026 on the size of a fresh issue were not seen; the page tells them only as two issuers' addenda describe them",
+   "Liqvd Digital's corrigendum of 18 September 2026 was not found",
+   "the Companies Act, 2013 was not read",
+   "SEBI's older order lists, the tribunal's own decisions on Taksheel and Onelife, and the records of the Supreme Court and the Bombay High Court were not searched or read"
+  ]
+ }
+}
