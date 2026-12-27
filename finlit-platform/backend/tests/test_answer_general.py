@@ -513,10 +513,10 @@ def test_a_table_that_answers_gives_line_one_in_its_own_cells(question, table, l
                                                                           ["Listed shares", "20%", "12.5% above ₹1.25 lakh a year"],
                                                                           ["Dividends", "Slab rate", "Slab rate"]], "27 Dec 2026")),
 ])
-def test_a_table_with_no_sentence_to_make_says_what_finlit_holds_never_a_denial(question, table):
-    doc = G.general(question, [table], [])
-    said = D.said(doc["blocks"][0]["text"], doc["cells"])
-    assert said.startswith("Here is what FinLit holds on ") and said.endswith(", as of 27 Dec 2026.") and "doesn't hold" not in said
+def test_a_table_with_no_sentence_to_make_gives_no_document_never_a_heading(question, table):
+    """The coordinator's C (27 Dec 2026): "Here is what FinLit holds on ..." is no answer: a table with no claim of its own, and no part
+    to name as not held, gives no document (it was a heading as line one before)."""
+    assert G.general(question, [table], []) is None
 
 
 # ---- point D: line one keeps the sentence that answers; the period comes from the FAQ's own question when the answer has none

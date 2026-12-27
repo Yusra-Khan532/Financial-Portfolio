@@ -544,7 +544,7 @@ _KINDS_ASKED = re.compile(r"\b(?:categories|types|kinds|classes|forms) of\b", re
 _KINDS_SAID = re.compile(r"\b(?:categor\w+|types?|kinds?|class(?:es)?|forms?|Category I)\b", re.I)
 
 
-def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
+def answers_asked(question: str, line: str, piece: Dict[str, Any], ranks: bool = True) -> bool:
     """Line one speaks of what was asked, by rule (the coordinator, 27 Dec 2026, points 1 and 2): every Glossary term the question's first
     clause names stands in it (an exit load is not the expense ratio: MFD-17); a place the question names (the world, a country abroad) stands
     in it or its page (the largest ETFs in the world are not India's factor ETFs: ETF-16; the world's exposure is not China's output: MAC-08);
@@ -555,6 +555,12 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
     said = f"{lead_sentence} {_heading(piece.get('source') or '')}"
     first = _FIRST_CLAUSE.split(question or "", maxsplit=1)[0]
     low = said.lower()
+    if _HOW_BIG.match(first) and not _SIZE_SAID.search(lead_sentence):
+        return False                                              # MFD-27: how big the industry is, never the cap on its overseas investment
+    if ranks and RANKING.search(first) and not _RANKS_SAID.search(lead_sentence):
+        return False                                              # XIM-07: the top 10 asked, never the total
+    if re.search(r"\bdifference between\b", first, re.I) and not _CONTRAST.search(lead_sentence):
+        return False                                              # REG-06: both named, the difference never said
     for t in subject_terms(first):
         words = _stems(t)
         if words and not words <= _stems(said) and t.lower() not in low:
@@ -626,10 +632,45 @@ def later_part(question: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+_REASON_SAID = re.compile(r"\b(?:because|as a result|due to|after|on the back of|driven by|led by|helped by|thanks to|on hopes|"
+                          r"the reason|reasons?)\b", re.I)
+_PAST = {"fall": "fell", "rise": "rose", "beat": "beat", "cut": "cut", "hit": "hit", "lead": "led", "win": "won", "lose": "lost", "sell": "sold",
+         "buy": "bought", "drop": "dropped", "slip": "slipped", "jump": "jumped", "go": "went", "do": "did"}
+
+
+def _why_unanswered(question: str, later: str, shown: str) -> str:
+    """A first part asking why (the coordinator's C, CTY-JP-01: "Why did Japanese stocks rally, and what are ...?") is answered only by a
+    reason given; none given: "FinLit doesn't hold an answer on why Japanese stocks rallied." ("" when answered, or not such a question)."""
+    if not later:
+        return ""
+    at = question.lower().find(later.lower()[:20])
+    first = re.sub(r",?\s(?:and|but)\s?$", "", question[:at].strip().rstrip(",")) if at > 0 else ""
+    m = re.match(r"^\s{0,3}why\s(did|do|does)\s(.{3,60}?)\s([a-z]+)$", first, re.I)
+    if not m or _REASON_SAID.search(shown):
+        return ""
+    aux, who, verb = m.group(1).lower(), m.group(2), m.group(3).lower()
+    if aux == "did":
+        verb = _PAST.get(verb) or (verb[:-1] + "ied" if verb.endswith("y") and verb[-2:-1] not in "aeiou" else verb + ("d" if verb.endswith("e") else "ed"))
+    elif aux == "does":
+        verb = verb + ("es" if verb.endswith(("s", "sh", "ch", "x")) else "s")
+    return f"FinLit doesn't hold an answer on why {who} {verb}."
+
+
+_JUDGED = re.compile(r"(?:does|do|did|is|are|was|were|can|will|has|have|should)\s|how\s(?:much|many)\b|which\b[^?]{0,40}\b(?:\w+est|most|least)\b|"
+                     r"what\sdoes\s(?:it|this|that|they)\ssay\b", re.I)
+
+
 def _covered(part: str, question: str, shown: str) -> bool:
     first = question[:question.lower().find(part.lower()[:20])] if part.lower()[:20] in question.lower() else ""
-    words = _stems(part) - _GENERAL - _stems(first) - _stems("India India's Indian them they it this these those")
-    return not words or len(words & _stems(shown)) * 2 >= len(words)
+    one = lambda ws: {w[:-2] + "y" if w.endswith("ie") else w for w in ws}                                  # noqa: E731  duties: duty
+    words = one(_stems(part) - _GENERAL - _stems(first) - _stems("India India's Indian them they it this these those"))
+    if not words:
+        return True
+    _said = one(_stems(shown))
+    if not _JUDGED.match(part.strip()):
+        return len(words & _said) * 2 >= len(words)                  # a plain "what is / how are / why" part: half its words said
+    need = len(words) if len(words) <= 2 else len(words) - 1      # the coordinator's C: a judgement or a pick asked is held in one sentence,
+    return any(len(words & one(_stems(x))) >= need for x in _sentences(shown))   # never its words scattered (CUR-17, CTY-EU-01, CTY-US-03)
 
 
 def part_line(part: str, question: str) -> str:
@@ -827,7 +868,10 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         lead = asked
     if lead is None or not _answers(question, lead):
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
-        return closest(question, pieces) or (None if other_company else neighbour(question, first) or not_held(question, pieces))
+        return closest(question, pieces) or (None if other_company else
+                                             (None if RANKING.search(question) and _MEANING_PAIR.match(_pair_q(first)) else neighbour(question, first))
+                                             or not_held(question, pieces)
+                                             or refused(question, pieces))   # MFD-07, ALT-02
     made = _Made()
     made.question = question
     sid = made.source(lead)
@@ -866,7 +910,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
                               other_company, _second=True)
                 if _direct(doc):
                     return doc
-        return closest(question, pieces) or not_held(question, pieces)   # another subject or another measure leads: never line one
+        return closest(question, pieces) or not_held(question, pieces) or refused(question, pieces)   # another subject or measure leads
     if not sid or not line:
         return None
     line = _together(line, question)                              # M6-6: the group together, never bank by bank
@@ -937,12 +981,20 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     later = later_part(question)
     alone = not any(b["kind"] in ("howtoread", "table", "definition", "keyfigures", "twosides", "bridge") for b in blocks)
     reason = re.match(r"why\b", later or "", re.I) is not None    # a reason asked is answered only by a reason given (DEA-16)
-    if later and (alone or reason) and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
+    judged = _JUDGED.match((later or "").strip()) is not None     # the coordinator's C: a judgement or a pick asked is never left silent
+    why_first = _why_unanswered(question, later, shown)
+    if why_first and not any(b["kind"] == "nothold" for b in blocks):
+        blocks.append({"kind": "nothold", "text": why_first})     # CTY-JP-01: why Japanese stocks rallied, not held
+    if later and (alone or reason or judged) and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
         blocks.append({"kind": "nothold", "text": part_line(later, question)})     # DEA-16: why a QIP and not a rights issue, not held
     gone, count = missing_parts(question, shown), missing_count(question, shown)
     if gone or count:                                            # REG-12: three sectors asked, one held; the two others named, never left silent
-        blocks.append({"kind": "nothold", "text": f"FinLit doesn't hold an answer for {gone}." if gone else
-                       f"FinLit doesn't hold the number of {count}."})          # MFD-29: how many SIP accounts, not held
+        said = f"FinLit doesn't hold an answer for {gone}." if gone else f"FinLit doesn't hold the number of {count}."   # MFD-29: SIP accounts
+        joined = line.rstrip(".") + "; " + said[:1].lower() + said[1:] if said.startswith("FinLit") else ""
+        if joined and D.words_in(joined, {}) <= LINE_ONE and blocks[0]["kind"] == "verdict":
+            blocks[0] = {**blocks[0], "text": blocks[0]["text"].rstrip(".") + "; " + said}    # the coordinator's B: line one names what isn't held
+        else:
+            blocks.append({"kind": "nothold", "text": said})
     if made.cells:                                               # the figures' dates, said once: every document with figures has its scope
         dates = sorted({str(p.get("date")) for p in pieces if p.get("date")}, key=_day)
         learn = all(str(x["name"]).startswith("FinLit Learn:") for x in made.sources)
@@ -1031,6 +1083,7 @@ def no_heading(line: str, piece: Dict[str, Any]) -> str:
     section = r"(?:[a-z][a-z ,&'-]{2,60}?|Risks and who is most exposed|Growth drivers|Policy and regulation|Demand and market size)"
     m = re.match(r"^" + re.escape(page) + r", " + section + r":\s{1,3}", text) if page else None   # the page's own name, then a section
     m = m or re.match(r"^[A-Z][A-Za-z &'-]{2,60}?\s::\s{1,3}", text)
+    m = m or re.match(r"^[A-Z][A-Za-z &'-]{2,40}?:\s\d{1,3}\sanswers?:\s{1,3}(?=[a-z])", text)      # BNK-01: "Bank loans: 8 answers: loans grew ..."
     if not m:
         return text
     rest = text[m.end():]
@@ -1168,6 +1221,20 @@ def _and_not_held(line: str, question: str, shown: str) -> str:
     return longer if len(longer.split()) <= LINE_ONE else line
 
 
+def _page_claim(question: str, table: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> str:
+    """A table with no line of its own leads with its page's own first claim that answers what was asked (FIS-12: "Income tax slabs are
+    unchanged for 2026-27: ..."), else ""."""
+    page = _page(table)
+    for x in pieces:
+        if x is table or x.get("kind") not in ("fact", "faq") or _page(x) != page:
+            continue
+        text = no_heading(unframed(str(x.get("text") or "")), x) if x.get("kind") == "fact" else unframed(str(x.get("text") or ""))
+        first = (_sentences(_plain({**x, "text": text})) or [""])[0]
+        if first and re.search(r"\d|\b(?:unchanged|no\s)", first) and D.words_in(first, {}) <= LINE_ONE and answers_asked(question, first, x):
+            return first
+    return ""
+
+
 def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No sentence answers, but a table whose title, page or header names the question's subject is held (the coordinator, 27 Dec 2026):
     line one is made from the table (table_line): the asked or newest row in one sentence. When no such sentence can be made, line one says
@@ -1182,8 +1249,15 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
         if t is None:
             continue
         title = _whose(p)
-        line = table_line(question, p) or f"Here is what FinLit holds on {title[:1].lower() + title[1:] if not title[:2].isupper() else title}, as of {date}."
-        line = _and_not_held(line, question, " ".join([line, str(p.get("text") or ""), *(str(c) for r in (p.get("rows") or []) for c in r)]))
+        line = table_line(question, p) or ("" if later_part(question) else _page_claim(question, p, pieces))   # FIS-14: two parts, what isn't held leads
+        shown = " ".join([str(p.get("text") or ""), *(str(c) for r in (p.get("rows") or []) for c in r)])
+        if line:
+            line = _and_not_held(line, question, f"{line} {shown}")
+        else:                                                    # the coordinator's C: "Here is what FinLit holds on ..." is no answer
+            gap = _and_not_held("", question, shown).lstrip("; ").strip()
+            line = gap[:1].upper() + gap[1:] if gap.startswith("FinLit") or gap.startswith("finLit") else ""
+            if not line:
+                continue                                         # no claim, nothing named: no document from this table
         blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}]
         if made.cells:
             blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(p.get("source") or "").startswith("FinLit Learn:")
@@ -1301,6 +1375,67 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
     return line
 
 
+_MEANING_PAIR = re.compile(r"^\s{0,3}(?:what\s(?:is|are)\s(?:an?\s|the\s)?(?:difference|meaning)\b|what\s(?:is|are)\s(?:an?\s)?[\w -]{2,40}\?$)", re.I)
+
+
+def _pair_q(lead: Optional[Dict[str, Any]]) -> str:
+    """The question of an FAQ lead's own pair, "" for any other piece."""
+    if not lead or lead.get("kind") != "faq":
+        return ""
+    m = re.match(r"\*\*(.+?\?)\*\*", str(lead.get("text") or "").strip())
+    return m.group(1) if m else ""
+
+
+_COMPARED = re.compile(r"^\s{0,3}compare\s(?:the\s)?([a-z][\w -]{2,40}?)\s(?:of|for|across|between|among)\b", re.I)
+_HOW_BIG = re.compile(r"^\s{0,3}how\s(?:big|large)\s(?:is|are|was|were)\b", re.I)
+_SIZE_SAID = re.compile(r"\b(?:assets?|AUM|size|sized|worth|valued?|value|market\scap\w*|revenues?|sales|turnover|output|GDP|employs?|users|"
+                        r"customers|accounts|investors|folios)\b", re.I)
+
+
+_RANKS_SAID = re.compile(r"\b(?:largest|biggest|top|highest|lowest|leading|first|second|third|most|least|best|worst|smallest|led by|followed by|"
+                         r"ahead of|behind|rank\w*|beat\w*|outperform\w*)\b", re.I)
+
+
+_CONTRAST = re.compile(r"\b(?:whereas|while|but|unlike|differ\w*|instead|only\s(?:an?|the)\b|not\s(?:an?|the)\b|than)\b", re.I)
+
+
+def _bare_name(term: str) -> str:
+    return re.sub(r"\s{0,2}\([^)]*\)", "", term or "").strip().lower()
+
+
+def _what_asked(question: str) -> str:
+    """What a "Compare the X of Y" or "How big is X" question asks, said as a thing: "the distribution yields of India's listed REITs",
+    "the size of the Indian mutual fund industry"; "" for any other question."""
+    q = " ".join(str(question or "").split())
+    m = _COMPARED.match(q)
+    if m:
+        rest = re.split(r"[?.,;]", q[m.end():], maxsplit=1)[0].strip()
+        return f"the {m.group(1).strip()} of {rest}" if rest and len(rest.split()) <= 8 else ""
+    if _HOW_BIG.match(q):
+        subject = subject_of(re.split(r",\s|;\s", q)[0].rstrip("?") + "?")
+        if not subject:
+            m = re.match(r"\s{0,3}how\s(?:big|large)\s(?:is|are|was|were)\s([^,?;]{3,80})", q, re.I)
+            subject = m.group(1).strip() if m else ""
+        return f"the size of {subject}" if subject and len(subject.split()) <= 8 else ""
+    return ""
+
+
+def refused(question: str, pieces: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
+    """The coordinator's B (27 Dec 2026, 12:33): a lead about something else refused, line one names what isn't held: a ranking ("FinLit
+    doesn't hold a ranking of ..."), the measure compared or the size asked; None for any other question (the text stands)."""
+    if page_holding(question or ""):
+        return honest(question, [])                               # MKT-04: the live page that ranks them, said with its link
+    if RANKING.search(question or "") and not any(_RANKS_SAID.search(str(p.get("text") or "")) or
+                                                  (p.get("kind") in ("faq", "fact", "series", "table") and on_subject(question, p)) for p in pieces or []):
+        doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(question), "name": str(question)[:80]},
+               "private": False, "cells": {}, "blocks": [{"kind": "verdict", "text": ranking_line(question)}]}
+        return None if D.validate(doc) else doc
+    if re.search(r"\bdifference between\b", question or "", re.I):
+        return honest(question, [])                               # REG-06: the meanings side by side, or no text on the difference
+    what = _what_asked(question)
+    return honest(question, [], what=what) if what else None
+
+
 def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """An FAQ lead whose question is not the one asked (faq_lead's "closest_question"). Line one is that pair's answer itself, with its
     subject (faqlead.answer_line); the scope line says which question FinLit answers (ANSWERED_AS); the rest of the answer follows, its
@@ -1314,10 +1449,14 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
     sid, date = made.source(lead), str(lead.get("date") or "")
     if not sid or not date:
         return None
-    said = unframed(pair["a"])
+    compared = _COMPARED.match(question or "")
+    if compared and not (_stems(compared.group(1)) - _GENERAL) & _stems(pair["q"]):
+        return None                                               # ALT-02: the yields compared, never what a payout is made of
+    said = no_heading(unframed(pair["a"]), lead)                   # BNK-01: "Bank loans: 8 answers: ..." is a heading, never line one
+    said = said[:1].upper() + said[1:]
     line, rest = _line_one({**lead, "text": said}, question)
     line = _its_subject(crore(answer_line(_with_subject(line, pair["q"]), pair["q"])), pair["q"]) if line else ""
-    line = line if line and answers_asked(question, line, lead) else ""     # MFD-17, MAC-08: another subject never leads
+    line = line if line and answers_asked(question, line, lead, ranks=False) else ""     # MFD-17, MAC-08: another subject never leads
     if line and not re.search(r"\d", line) and not _answering(question, line):
         line = ""                                                 # ECO-14: "The US figures point in different directions." answers nothing asked
     line = _with_period(line, pair["q"]) if line else ""
@@ -1399,7 +1538,8 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
 _PAGE_HOLDS = (
     ("indices", r"\bwhich (?:indices|indexes)\b[^?]{0,30}\b(?:did|have done|performed|returned)\b[^?]{0,12}\b(?:best|worst)\b"),      # MKT-04
     ("lab", r"\bmarket (?:sentiment|mood)\b|\bfearful or greedy\b|\bgreedy or fearful\b"),                                              # MKT-22
-    ("fund_insights", r"\bcategor(?:y|ies)\b[^?]{0,40}\b(?:inflows?|outflows?)\b|\b(?:inflows?|outflows?)\b[^?]{0,40}\bcategor(?:y|ies)\b"),  # MFD-28
+    ("fund_insights", r"\bcategor(?:y|ies)\b[^?]{0,40}\b(?:inflows?|outflows?)\b|\b(?:inflows?|outflows?)\b[^?]{0,40}\bcategor(?:y|ies)\b"   # MFD-28
+                      r"|\bhow (?:big|large) is the (?:indian\s)?mutual fund industry\b|\bmutual fund (?:industry(?:'s)?\s)?(?:aum|assets)\b"),   # MFD-27
     ("results", r"\b(?:report|declare|announce)s?\s(?:their\s)?results\b[^?]{0,20}\b(?:this|next) week\b|\bresults? (?:calendar|dates?)\b"),  # NEW-13
 )
 
@@ -1414,7 +1554,7 @@ def page_holding(question: str) -> Optional[Dict[str, str]]:
     return None
 
 
-def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
+def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") -> Optional[Dict[str, Any]]:
     """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
     (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
     meaning of that term follows where the Glossary holds it; then the pages on the question's subject only, as the honest reply already
@@ -1436,7 +1576,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
     between = f"the difference between {m.group(1).strip()}" if m and len(m.group(1).split()) <= 12 else ""
     if several or between:                                          # a difference asked is the subject, never one of its terms (GDP / GVA)
         terms = [t for _, t, _ in named[:3]]
+        if between:                                                 # REG-06: a term that only qualifies a thing compared ("SEBI-registered") is no thing
+            sides = [x.strip().lower() for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()]
+            terms = [t for t in terms if any(_bare_name(str(t.get("term") or "")) and x.endswith(_bare_name(str(t.get("term") or ""))) or
+                                             x.endswith(str(t.get("term") or "").lower()) for x in sides)]
         phrase = between
+    elif what:
+        phrase = what                                               # B: the size asked or the measure compared is the subject, never a term in it
     else:
         term = glossary_term(q) if subject else None
         if term and subject == str(term.get("term") or "").strip():
@@ -1446,6 +1592,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
             phrase = _term_phrase(term, written, at)
             owner = re.search(r"\b((?:[A-Z][\w&.-]*\s){0,3}[A-Z][\w&.-]*(?:'s|\u2019s))\s" + re.escape(written), q) if written else None
             phrase = f"{owner.group(1)} {re.sub(r'^the ', '', phrase)}" if owner else phrase   # "Bajaj Finance's ROE", not "the ROE" (COM-11)
+    if what and not phrase:
+        phrase = what                                               # B: the measure compared, the size asked
     if phrase and D.typed_figure(phrase):
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": held_line(q, phrase, bool(between))}]
