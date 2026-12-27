@@ -1,0 +1,2552 @@
+{
+ "schema": 1,
+ "doc_id": "K035",
+ "path": "/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar",
+ "title": "Global Liquidity and the US Dollar",
+ "category": "Global Economy, Institutions & Financial Markets",
+ "sub": "What global liquidity is, how the dollar and its indices are measured, whether financial conditions are loose or tight, and what the dollar has and has not explained about foreign money in India",
+ "as_of": "2026-12-24",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Global liquidity is how easily money can be borrowed across borders, and much of that borrowing is in US dollars, so a dearer dollar can tighten it. The BIS counted $15.14 trillion of dollar credit to non-banks outside the United States at end-June 2026.",
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>One word, three meanings.</b> Global liquidity can mean credit, central bank money, or how easily something can be sold. This page uses it for credit, as the Bank for International Settlements (BIS) does, and names the other two when they are meant.</li><li><b>The dollar has risen.</b> The Federal Reserve's broad dollar index was 4.85% higher on 18 December 2026 than a year before. Most of that came after the end of September.</li><li><b>Conditions are loose, but less so than in early September.</b> On 18 December 2026 the Chicago Fed's index for the United States was still on the loose side of its long average. It tightened until late November and has eased a little since.</li><li><b>The dollar did not settle foreign flows into Indian shares.</b> By FinLit's count of months from April 2021 to June 2026, foreign investors sold more than they bought in 18 of 29 months of a rising dollar, and in 18 of 34 months of a falling one.</li><li><b>The dollar is still the main reserve currency.</b> It made up 56.33% of the world's foreign exchange reserves at the end of September 2026.</li></ul><p>The path from the dollar to an Indian saver runs through three doors: the cost of loans in dollars, the money foreign investors bring or take away, and the rupee value of anything held abroad. Each door can move without the others.</p><p>Nothing here forecasts the dollar. Where an official body states a number for next year, it is told as that body's assumption, with its date.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Global liquidity, in the sense the Bank for International Settlements gives it, is the ease of financing in global financial markets, and the amount of credit in dollars and other major currencies is its main measure.",
+   "body_html": "<h3>Three meanings of one word</h3><p>The same word is used for three different things, and mixing them up is the commonest mistake on this subject.</p><ul><li><b>Credit.</b> How much companies and governments can borrow, and how easily. The BIS, a bank that serves central banks, counts loans from banks and bonds sold to investors abroad. This is the meaning used on this page.</li><li><b>Central bank money.</b> What a central bank creates when it buys bonds or lends to banks. A rough gauge is the size of its balance sheet. The Federal Reserve's stood at $6.75 trillion on 16 December 2026.</li><li><b>Ease of selling.</b> Whether a share, bond or fund unit can be turned into cash quickly near its last price. A small company's share can be hard to sell while credit is plentiful.</li></ul><p>The three can part ways. The Federal Reserve's assets grew by $193 billion in the year to 16 December 2026. Yet in the last months of that year it raised its interest rate, and the BIS saw the extra yield asked of weaker companies widen and sales of risky bonds slump. More central bank money did not mean easier credit for everybody.</p><h3>Why the dollar sits in the middle</h3><p>The dollar is used far outside America. In a BIS survey of April 2025 it was on one side of 89.2% of all currency trades. Each trade has two currencies, so the shares of all currencies add up to 200%, not 100%. A Federal Reserve note finds that 74% of export invoices in the Asia-Pacific region were in dollars over 1999 to 2019. In Europe the euro led.</p><p>So a company in one country may sell to a second, borrow from a bank in a third, and do both in dollars. When dollars become dearer or scarcer, that company feels it, even if nothing has changed at home.</p><p>Dollars lent or deposited outside the United States are often called eurodollars. That is the usual meaning in FinLit's own words, as no official definition was read. The name has nothing to do with the euro: a dollar deposit in a bank in Singapore is one too. The word is about where the dollars are held or lent. The BIS count of dollar credit asks something else, namely where the borrower is.</p><h3>Why central banks hold dollars</h3><p>Central banks keep foreign currency to pay for imports and debts in a crisis and to steady their own currency. They want something that can be sold quickly, in large amounts, without a loss. The Federal Reserve note names the reasons the dollar fits: the size and strength of the US economy, its openness, property rights and the rule of law, very deep markets, and a large supply of safe assets. Most official dollar holdings are US Treasury securities, which are loans to the US government.</p><p>The dollar made up 56.33% of the world's foreign exchange reserves at the end of September 2026, by the International Monetary Fund (IMF). <a href=\"/learn/economy/dollar-share-of-world-reserves\">The dollar's share of world reserves</a> follows that figure and the other currencies quarter by quarter. India's own reserves, their make-up and whether they are enough are the subject of <a href=\"/learn/knowledge/macroeconomics/foreign-exchange-reserves\">Foreign Exchange Reserves</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A stronger dollar can tighten global liquidity because debts in dollars grow heavier, lenders and investors grow more careful, and foreign holders of local assets earn less when they convert back.",
+   "body_html": "<h3>Step 1: the price of a dollar loan</h3><p>A loan in dollars usually costs the US interest rate plus a margin for the borrower's risk. The Federal Reserve sets the first part. On 9 December 2026 it raised its target range to 4% to 4.25%. The margin is set by lenders, and it widens when they become nervous. What a Federal Reserve decision does to India's own rates is told in <a href=\"/learn/economy/us-fed-and-global-markets\">US Fed and global markets</a>.</p><h3>Step 2: the weight of the debt</h3><p>Take an invented Indian company with a loan of $1,000,000, no income in dollars and no protection against currency moves. At the Reserve Bank's reference rate of ₹85.58 a dollar at the end of March 2025, the loan was worth ₹8,55,81,400. A year later, at ₹94.65, it was ₹9,46,54,300. The company owed ₹90,72,900 more without borrowing another dollar.</p><p>This is what economists call the balance sheet effect. A borrower that looks weaker gets less new credit or pays more for it. An exporter with dollar income is in a different position, because its sales in rupees rise as well.</p><h3>Step 3: lenders and investors step back</h3><p>A foreign investor in Indian shares earns two returns: the change in the share and the change in the rupee. Suppose the investor brought in $1,000 at the end of March 2025 and the shares gained 10% in rupees over the year. Converted back at the end of March 2026, the holding was worth $994.56, a loss of $5.44, or 0.54%. The 10% is an assumption for the example. The exchange rates are the Reserve Bank's.</p><p>Many investors also work with limits on how much risk they may carry. When prices swing more, those limits can force them to cut positions. The most used gauge of expected swings is the VIX, worked out from options on the main US share index.</p><h3>Step 4: the central banks stand behind</h3><p>If banks outside America cannot find dollars, their own central bank cannot print them. For that case the Federal Reserve has swap lines with five central banks: Canada, England, Japan, the euro area and Switzerland. The foreign central bank sells its own currency to the Federal Reserve for dollars, lends the dollars to its banks, and reverses the trade later. Another tool, the FIMA repo facility, turns US Treasury securities held by foreign official bodies into dollars for a short time.</p><p>Only $114 million of such swaps were outstanding on 16 December 2026. The lines are there for a rush, and at that date there was none.</p><h3>What the studies found</h3><p>Each result below is one study's finding, with its own period and countries. None is a rule for the next month.</p><ul><li><b>Shares.</b> One BIS working paper took 50 emerging markets, weekly, from January 2006 to August 2021. In the 14 Asian ones, India among them, a 1% rise in the broad dollar went with share returns 0.278% lower in the following week, on average. Yet in that following-week test the dollar explained under 1% of the variation. A second test, on days with news from the European Central Bank, found a stronger link within the same day. The link was strongest in crises, and in calm periods it was moderate and at times positive.</li><li><b>Flows.</b> A BIS study of September 2024, on up to 17 emerging economies from 2006 to early 2024, found that a stronger dollar went with smaller foreign flows into local bonds and shares in the same month. The dollar is measured there against the currencies of advanced economies only. For shares, the change in the VIX mattered more. The authors find that the strength of the link has changed over time.</li><li><b>Output.</b> An IMF chapter of 2023 studied 19 emerging and 15 smaller advanced economies. By their estimate, a 10% rise in the dollar against the currencies of major advanced economies lowered output in the emerging group by 1.9% within a year. The main text names no years beside this figure. In the advanced group the effect peaked at 0.6%. The authors caution that they study the part of the dollar's move that other factors do not explain, and that this part can be read in other ways.</li><li><b>Exchange rates.</b> One BIS bulletin of December 2026 found that currency risk premia account for around 60% of the variation in monthly exchange rate moves. The figure is the median of 26 economies since 2000. A risk premium is the extra pay investors ask for bearing a risk. Over longer spans growth and inflation dominate. The authors call their split an approximation.</li></ul>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Global liquidity and the US dollar are each measured in more than one way, so a figure means little until it is clear which kind of liquidity or which dollar index it belongs to.",
+   "body_html": "<h3>Three kinds of liquidity</h3><p>The table sets the three side by side, with what each one is counted by.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>What it is</th><th>Counted by</th><th>Latest figure read</th></tr></thead><tbody><tr><td>Credit</td><td>Loans and bonds in dollars, euros and yen to borrowers outside those currency areas</td><td>BIS global liquidity indicators, each quarter</td><td>$15.14 trillion in dollars, end-June 2026</td></tr><tr><td>Central bank money</td><td>Money a central bank creates by lending or buying bonds</td><td>Balance sheets, such as the weekly one of the Federal Reserve</td><td>$6.75 trillion of Federal Reserve assets, 16 December 2026</td></tr><tr><td>Ease of selling</td><td>How fast and how near the last price something can be sold</td><td>Trading volumes and the gap between buying and selling prices</td><td>No single world figure</td></tr></tbody></table></div><p>What investors ask for holding something hard to sell has a page of its own: <a href=\"/learn/knowledge/market-concepts/liquidity-premium\">Liquidity Premium</a>.</p><h3>Bank loans and bonds</h3><p>Dollar credit outside America comes in two forms. Banks lend, and companies and governments sell bonds to investors abroad. At the end of June 2026 bonds made up $8.20 trillion and bank loans $6.94 trillion, so bonds were 54.2% of the total.</p><p>The difference matters under stress. A bank can refuse to renew a short loan within weeks. A bond holder cannot ask for the money back before the due date, but the borrower has to find new buyers on that day, at the price of that day. More on bonds of different countries is in <a href=\"/learn/knowledge/global-markets/global-bond-markets\">Global Bond Markets</a>.</p><h3>Two dollar indices</h3><p>A dollar index is an average of the dollar against several currencies, set to a round number at its start. Two are in wide use, and their levels cannot be compared with each other.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>ICE U.S. Dollar Index</th><th>Federal Reserve broad dollar index</th></tr></thead><tbody><tr><td>Currencies</td><td>Six: euro, yen, pound, Canadian dollar, Swedish krona, Swiss franc</td><td>A wide group of trading partners, China, Mexico and India among them</td></tr><tr><td>Largest weights</td><td>Euro 57.6%, yen 13.6%, pound 11.9%</td><td>Euro area 21.0%, Mexico 14.8%, Canada 12.8%, China 10.9%</td></tr><tr><td>Weight of the rupee</td><td>None</td><td>3.4% in 2026</td></tr><tr><td>Weights change</td><td>Once so far, in January 1999, when the euro came</td><td>Revised over time with trade</td></tr><tr><td>Starting point</td><td>March 1973</td><td>January 2006 = 100</td></tr><tr><td>Best known as</td><td>DXY, a data vendor's symbol</td><td>Broad dollar index</td></tr></tbody></table></div><p>The ICE index is mostly a story of the dollar against the euro. The Federal Reserve's index is closer to the dollar of world trade. Neither says directly what the rupee did, because one leaves it out and the other mixes it with many larger currencies. How currencies are traded, and how the rupee's rate comes about, belongs to <a href=\"/learn/knowledge/global-markets/global-foreign-exchange-markets\">Global Foreign Exchange Markets</a>.</p><h3>Financial conditions</h3><p>Financial conditions is a wider term than liquidity. It takes in interest rates, the extra yield on risky bonds, share prices, swings in the market and often the currency, and turns them into one number. The number tells how easy or hard it is to raise money on the whole. The two weekly US indices in the next section are built this way.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Global liquidity and the dollar can be described with four figures: the growth of dollar credit, a dollar index, a financial conditions index and the dollar's share of world reserves.",
+   "body_html": "<h3>Dollar credit</h3><p>Growth = credit now ÷ credit a year before − 1, adjusted by the BIS for exchange rates and changes in the data. Dollar credit to non-banks outside the United States grew 8.1% in the year to June 2026. In emerging and developing economies it grew 8.7%, to $4.60 trillion, which is 30.4% of the total. In India it shrank 2.9%, to $114.5 billion.</p><p>In June 2008 the total was $6.02 trillion. From there to June 2026 it grew by 5.3% a year on average, by FinLit's sum on the plain amounts. The yearly rates of the BIS are adjusted, so the two are not the same measure. The way was not even: in the year to June 2023 it shrank 2.5%.</p><h3>The ICE formula, worked by hand</h3><p>ICE publishes its formula. The index is 50.14348112 times six exchange rates, each raised to the power of its weight: euro 57.6%, yen 13.6%, pound 11.9%, Canadian dollar 9.1%, Swedish krona 4.2% and Swiss franc 3.6%. The euro and the pound are quoted in dollars, so they enter with a minus sign.</p><p>FinLit put the Federal Reserve's noon rates of 18 December 2026 into it: $1.0693 a euro, 161.67 yen, $1.2787 a pound, 1.4418 Canadian dollars, 10.5236 kronor and 0.8683 francs. The result is 106.24. A year before it was 98.40, so the rise is 7.97%. These are FinLit's sums and not ICE's published index. As a check, the same method gives 92.99 for 16 September 2020, when ICE printed a close of 93.15. The rates are taken at different hours.</p><p>ICE's own record runs from a low of 70.698 in March 2008 to a high of 164.72 in February 1985, on a page whose figures end in September 2020.</p><h3>The broad index</h3><p>The Federal Reserve's broad index stood at 125.88 on 18 December 2026 and at 120.05 a year before, a rise of 4.85%. Of its daily readings since 2006 the highest is 130.04, on 13 January 2025, and the lowest 85.47, on 26 July 2011. FinLit's sum of the ICE formula rose more than the broad index over the year. The two baskets differ, so that is no contradiction.</p><h3>Financial conditions, and what zero means</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Index, United States</th><th>Zero stands for</th><th>Week to 18 December 2026</th><th>Earlier</th></tr></thead><tbody><tr><td>Chicago Fed, National Financial Conditions Index</td><td>The average since 1971; above is tighter, below is looser</td><td>−0.438</td><td>−0.538 in the week to 4 September 2026; −0.537 in the week to 26 December 2025; peak 3.087 in the week to 28 November 2008</td></tr><tr><td>St. Louis Fed, Financial Stress Index</td><td>Normal stress, the average since late 1993; below is calmer</td><td>−0.236</td><td>−0.866 in the week to 13 November 2026; −0.069 a week later</td></tr></tbody></table></div><p>Both are measures of the United States. Looser than average and tightening can both be true, because one is about the level and the other about the direction. A room can be warmer than usual for the season and still be cooling. The Chicago index moved from −0.538 in early September to −0.426 in the week to 27 November 2026: closer to zero, so tighter, and still below it. In the three weeks after that it eased a little, to −0.438.</p><h3>The share of reserves</h3><p>Share = dollar reserves ÷ all foreign exchange reserves. A share also moves when exchange rates move, because the euros and yen in the total are counted in dollars. In the third quarter of 2026 the dollar's share fell 0.49 percentage points, from 56.82% to 56.33%. Exchange rates explain 0.10 points, so 0.39 points came from elsewhere. In the second quarter of 2025 it was the reverse. Of a fall of 1.47 points, 92% was exchange rates.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Global liquidity reaches India through borrowing in dollars, foreign money in shares and bonds, and the exchange rate, and rules rewritten in 2026 decide how much of that money may come in.",
+   "body_html": "<h3>India's debt in dollars</h3><p>India's external debt was $778.2 billion at the end of June 2026, or 20.8% of GDP. External debt is all that people, companies and the government in India owe abroad. The dollar's part was 54.8%, or about $426 billion. The rupee's part was 29.8%. That second part matters: when the rupee falls, a debt in rupees does not grow for the Indian borrower. The foreign lender bears the loss.</p><p>Debt that falls due within twelve months, including the last year of older long loans, was equal to 50.5% of India's reserves at the same date.</p><h3>Foreign money in shares and bonds</h3><p>The table shows net purchases of Indian shares by foreign portfolio investors. These are foreign funds and others that hold small stakes and do not run the company. A minus sign means that they sold more than they bought.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year to March</th><th>Net purchases of shares, ₹ crore</th><th>Source</th></tr></thead><tbody><tr><td>2021-22</td><td>−1,40,010</td><td>RBI Handbook</td></tr><tr><td>2022-23</td><td>−37,632</td><td>RBI Handbook</td></tr><tr><td>2023-24</td><td>2,08,211</td><td>RBI Handbook</td></tr><tr><td>2024-25</td><td>−1,27,041</td><td>RBI Handbook</td></tr><tr><td>2025-26</td><td>−1,80,832</td><td>SEBI annual report</td></tr></tbody></table></div><p>Over shares, bonds and the rest together, the net outflow of 2025-26 was ₹1,52,692 crore, which SEBI calls the largest of any financial year. It was also 2.1% of what these investors held a year before. Both are true, and the second puts the first in proportion. They put a net ₹25,807 crore into Indian debt in the same year.</p><h3>Did the direction of the dollar settle it?</h3><p>FinLit compared the broad dollar index and these share flows month by month, from April 2021 to June 2026. That is 63 months. The dollar rose in 29 of them, and foreign investors were net sellers in 18. It fell in 34, and they were net sellers in 18 again. The correlation, which runs from −1 to 1, was −0.23: a weak link, in the same direction as the studies told earlier on this page.</p><p>The method matters. This count uses the index on the last day of each month. With the average of each month instead, foreign investors were net sellers in 22 of 33 rising months and in 14 of 30 falling ones, and the correlation was −0.33. That link is stronger, and still loose.</p><p>The comparison leaves out oil, company earnings, share prices, Indian interest rates and the flows into bonds. It covers five years and a quarter. It cannot say what caused a single month. What it does show is that the direction of the dollar alone did not settle whether foreigners bought or sold.</p><p>The rupee is another matter. Its monthly moves and those of the broad dollar had a correlation of 0.57 from January 2006 to November 2026, by FinLit's count. The rupee itself has a weight of 3.4% in that index. Two things that move together need not cause each other.</p><h3>India's own weight in the matter</h3><p>An article by staff of the Reserve Bank, on quarterly data from 2004 to 2021, found that India's faster growth and the extra yield on its long bonds did most to draw capital in. Investors' fear in world markets did most to drive it out. Gaps in interest rates were not statistically significant. The views are the authors' own, and the article notes that its method missed the outflow of the pandemic.</p><p>A BIS background paper of 2026 found that foreign and global factors did most to ease financial conditions in every emerging region from January 2025. India was one of five exceptions, with Indonesia, Malaysia, Poland and Thailand. There, domestic factors played the bigger role in 2025. Such indices are built in different ways and can disagree.</p><p>Day-to-day flows of foreign and Indian institutions are on <a href=\"/learn/economy/fpi-and-dii-flows\">FPI and DII flows</a>.</p><h3>Who may bring money in: bonds</h3><p>The Reserve Bank rewrote the rules for foreign money in Indian debt on 4 December 2026, with immediate effect. The Directions of that day replaced a Master Direction of January 2025 and many older circulars. Four points hold since then.</p><ul><li><b>Government bonds without a limit.</b> Named securities, and new issues of 5, 7, 10, 15, 30 and 40 years, are open without any limit under the Fully Accessible Route.</li><li><b>Other government bonds with a limit.</b> Foreign portfolio investors together may hold up to 6% of the remaining central government securities and 2% of those of the states. Three finer limits, on short-term holdings, on one investor's share and on single securities, had already gone on 5 June 2026.</li><li><b>Corporate bonds without a limit.</b> A new Single Access Route replaced the General Route for corporate debt, where the limit had been 15% of the outstanding stock.</li><li><b>One route closed.</b> The Voluntary Retention Route, for investors who promised to stay, takes no new money. Older investments run on to the end of their term.</li></ul><h3>Who may bring money in: shares and loans</h3><p>Since 12 June 2026 any individual living outside India may trade listed Indian shares on an exchange. Before that only non-resident Indians and overseas citizens of India could. Each stays below 10% of a company, and all together at or below 24%. A foreign portfolio investor, counted with its group, also stays below 10%. At 10% or more the stake is treated as direct investment. FinLit read that rule in a text updated to 15 June 2026 and did not find its first date.</p><p>For loans from abroad, new regulations took effect on 16 February 2026. An Indian company that no financial regulator supervises may have up to $1 billion of foreign loans outstanding, or total borrowing of up to 300% of its net worth, whichever is higher. The usual minimum average life is three years.</p><h3>Tax on foreign holders, and money going out</h3><p>The Ministry of Finance announced on 5 June 2026 that interest and capital gains of foreign portfolio investors on government securities would be free of income tax. An ordinance of that day did it, counted from 1 April 2026. An Act that got assent on 17 August 2026 repealed the ordinance and carries the same exemption. It is for foreign institutional investors, not for residents. How a resident's own investments are taxed is told in <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">Taxing Your Investments in India</a>.</p><p>In the other direction, a resident individual may send up to $250,000 abroad in a financial year, a limit in place since 26 May 2015. The details are in <a href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>.</p><h3>What may still change</h3><p>On 21 July 2026 the Reserve Bank put out draft rules that would replace the 2019 rules on foreign holdings of shares. Comments closed on 31 August. FinLit found no final text by 27 December 2026, and until there is one the 2019 rules, as amended, stay in force.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Around the world, several large central banks raised interest rates in the second half of 2026, dollar credit was still growing at mid-year, and official bodies assumed exchange rates instead of forecasting the dollar.",
+   "body_html": "<h3>Central banks that raised rates</h3><p>The IMF counted 14 of 33 major central banks that had raised rates since the second quarter of 2026, against two in the first quarter. The European Central Bank lifted its deposit rate to 2.75% from 23 December 2026, and the Reserve Bank of India its repo rate by 0.50 points to 6.00% on 4 December. <a href=\"/learn/knowledge/global-markets/global-central-banks\">Global Central Banks</a> describes who they are and how they decide, and <a href=\"/learn/economy/central-bank-meetings-and-neutral-rate\">Central bank meetings and the neutral rate</a> lists the coming dates.</p><h3>The yen and the pool of dollar reserves</h3><p>Even the action of one country can show in world figures. In July 2026 the dollar neared 164 yen. Japan bought ¥15.4 trillion of its own currency on three days between 30 July and 3 August, paying in dollars. The US Treasury bought ¥79.4 billion on 31 July and paid in euros. The IMF puts about two-thirds of the fall in the world's dollar reserves that quarter down to Japan's operation. An older yen episode, of August 2024, is told in <a href=\"/learn/economy/japan-prices-boj-and-market-reforms\">Japan: prices, the Bank of Japan and market reforms</a>.</p><h3>Emerging economies: published features</h3><p>A Federal Reserve note scored emerging economies on six features: the current account deficit, government debt, average inflation, the change in bank credit, external debt and reserves. Over eight episodes from 2010 to 2023, a higher score for vulnerability went with a larger fall in the currency in almost all of them. Only sensitivity to swings in the US share market had a stronger link. The IMF chapter adds two things that soften the blow: a flexible exchange rate, and inflation that people expect to stay under control.</p><p>The table shows some of these figures for five economies that FinLit picked. No rule chose them, and others could stand in their place. The rows are sorted by one column only, short-term external debt against reserves, highest first. That is a plain sort of a published figure and not a ranking of risk.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Economy, 2025</th><th>Short-term external debt, % of reserves</th><th>External debt, % of national income</th><th>Reserves, % of the IMF's measure</th></tr></thead><tbody><tr><td>Türkiye</td><td>89.3</td><td>36.4</td><td>78.7</td></tr><tr><td>South Africa</td><td>79.8</td><td>49.2</td><td>about 88</td></tr><tr><td>Indonesia</td><td>39.3</td><td>31.1</td><td>119.8</td></tr><tr><td>Brazil</td><td>31.4</td><td>29.9</td><td>121</td></tr><tr><td>India</td><td>21.5</td><td>19.5</td><td>about 108</td></tr></tbody></table></div><p>The first two columns of figures are from the World Bank. Here short-term means a loan first made for a year or less. That is why India's 21.5% differs from the 50.5% in the India section, which also counts older loans in their last year. The last column is from the IMF, at the end of 2025, and for India at the end of March 2026. The IMF regards 100% to 150% as the recommended range. A low or high figure in one column does not make a country safe or unsafe. More on the two groups of countries is in <a href=\"/learn/economy/emerging-vs-developed-markets-outlook\">Emerging and developed markets</a>.</p><h3>What official bodies assume</h3><ul><li><b>Euro area central banks, December 2026:</b> $1.10 a euro for 2027 to 2029, a recent average held flat. Option prices of 27 November put the middle half of outcomes for 2027 between $1.07 and $1.14.</li><li><b>Reserve Bank of India, October 2026:</b> ₹95 a dollar for 2026-27, with a note that this is no “view” on the rupee.</li></ul><p>These are assumptions that a forecast of growth or inflation needs. They are not predictions of the dollar.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five episodes since 2013 show that the dollar and global liquidity can move Indian markets, that the cause differed each time, and that a weaker dollar did not always bring foreign money in.",
+   "body_html": "<h3>2013: the taper tantrum</h3><p><b>What happened.</b> In mid-2013 markets began to expect that the Federal Reserve would slow, or taper, its bond buying. The ten-year US yield rose by 1.37 percentage points. The dollar rose 8.8% on average against emerging currencies. The rupee fell by over 19% and touched 68.85 a dollar on 28 August 2013, then a record low.</p><p><b>Why.</b> The Federal Reserve note calls it an episode driven by US monetary policy, one of two among the eight it studies. A Deputy Governor of the Reserve Bank said later that India's own weak fundamentals, above all a high current account deficit, made it worse.</p><p><b>What changed.</b> India used several tools at once: sales of dollars, tighter money, curbs on gold imports, and a special window to draw in foreign currency deposits. Ten years later the Federal Reserve note still took this episode as its starting point: a hint about central bank money had been enough to move bonds and currencies far away.</p><h3>March 2020: the rush for dollars</h3><p><b>What happened.</b> The broad dollar index went from 117.25 on 20 February 2020 to 126.13 on 23 March, a rise of 7.6%. Over the longer episode the dollar rose 13% on average against emerging currencies, while the US ten-year yield fell.</p><p><b>Why.</b> The Federal Reserve note groups it under fear about growth: in such times investors prefer safer assets, and riskier currencies fall. The Federal Reserve itself spoke of strains in dollar funding markets around the world.</p><p><b>What changed.</b> On 19 March 2020 the Federal Reserve opened temporary swap lines to nine more central banks, of up to $60 billion each for six and $30 billion each for three. The Reserve Bank of India was not on that list, and no source read here says why. The amount outstanding reached $450 billion. The FIMA repo facility began on 31 March 2020 and became a standing one on 28 July 2021.</p><h3>2022: rates up, dollar up</h3><p><b>What happened.</b> The broad index rose 11.4% from 30 December 2021 to 26 September 2022. Foreign investors sold a net ₹37,632 crore of Indian shares in 2022-23. India's reserves went from $607.3 billion at the end of March 2022 to $578.4 billion a year later. That fall mixes sales of dollars with changes in prices and exchange rates.</p><p><b>Why.</b> The note covers 8 June to 12 October 2022. For those months it names faster tightening by the Federal Reserve and other central banks, with inflation high. For the rise before June no source was read here. In this episode the dollar rose about as much against advanced currencies as against emerging ones.</p><p><b>What changed.</b> Dollar credit outside America shrank by 2.5% in the year to June 2023, and has grown again since. In 2023-24 foreign investors came back and bought a net ₹2,08,211 crore of Indian shares.</p><h3>2025: a weaker dollar, and foreigners still sold</h3><p><b>What happened.</b> The dollar fell 7.4% on the broad index in 2025, by the New York Fed's figure. Foreign investors still sold more Indian shares than they bought. Their twelve monthly figures for that calendar year add up to net sales of ₹1,66,286 crore.</p><p><b>Why.</b> SEBI's annual report covers the financial year 2025-26, not the calendar year. For its share outflow it names uncertainty over US tariffs, tension in West Asia, weak company earnings and worry about inflation. The dollar is not on that list.</p><p><b>What changed.</b> The financial year 2025-26 ended with the largest net outflow on record. In March 2026 alone, foreign investors sold a net ₹1,17,775 crore of shares. The dollar cost 10.6% more rupees at the end of that year than at its start.</p><h3>June to November 2026: India draws dollars in</h3><p><b>What happened.</b> Foreign portfolio investors had taken a net $13.7 billion out of India between April and 2 June 2026. By November the flow had turned, with a net inflow of $17.8 billion in that month, while the dollar was rising.</p><p><b>Why.</b> The Reserve Bank and the government announced on 5 June that they would ease limits on bonds and shares and change the tax on government securities. The Reserve Bank also bore the hedging cost of fresh foreign currency deposits, until 30 September. Deposits by Indians abroad brought $125.6 billion in April to September. For November the Governor named strong earnings, softer oil and better sentiment, as investors moved away from shares tied to artificial intelligence.</p><p><b>What changed.</b> The net portfolio flow for the financial year to November stood at $7.8 billion, back above zero. It is the mirror image of 2025: a rising dollar, and money coming in.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For an Indian investor the dollar and global liquidity work through company debts, foreign buying and selling, and the rupee value of assets abroad, and the three can pull in different directions.",
+   "body_html": "<h3>Shares in Indian companies</h3><p>A dearer dollar touches companies unevenly. One that sells abroad and is paid in dollars books more rupees for the same sale. One that imports its raw material, or owes dollars without protection, has higher costs. For the market as a whole, foreign selling can press prices down, but Indian institutions may be on the other side. In October 2026 foreign investors sold a net ₹34,843 crore of shares, and Indian institutions bought ₹62,191 crore.</p><h3>Bonds and loans at home</h3><p>When money is tighter abroad, Indian borrowers with foreign loans may pay more to renew them. The Reserve Bank wrote on 24 December 2026 that global liquidity was tightening and leading to higher borrowing costs. That was a summary of its monthly Bulletin. The extra yield that weaker borrowers pay is explained in <a href=\"/learn/knowledge/market-concepts/credit-spread-and-risk-premium\">Credit Spread and Risk Premium</a>.</p><h3>Something held abroad</h3><p>Return in rupees = (1 + return in dollars) × (rate at the end ÷ rate at the start) − 1. Say a US asset gained 5% in dollars in the year to the end of March 2026. The 5% is an assumption. The dollar went from ₹85.58 to ₹94.65, up 10.6%, so the return in rupees was 16.13%, before costs and tax. With a rupee that rises, the same sum works the other way.</p><p>Those gains and losses come from the exchange rate, not from the asset. Ten years of the rupee are in <a href=\"/learn/economy/rupee-against-dollar-euro-yuan\">The rupee against the dollar, euro and yuan</a>, and the ways to hold foreign assets in <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">Investing outside India</a>.</p><h3>Emerging economies as a group</h3><p>A weaker dollar is not simply good for emerging economies, nor a stronger one simply bad. A BIS bulletin of October 2025 found that, on balance, a weaker dollar tends to ease their financial conditions. Debts in dollars get lighter, and foreign investors earn more. The countries likely to gain most have much short-term debt in foreign currency and depend little on selling goods to the United States. The same bulletin points out that savers and funds in these countries now hold many dollar assets, and those who left them unhedged lose when the dollar falls. The authors' views are their own.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Reading global liquidity through the dollar has limits, because the measures are late, partly American, built on choices, and unable to say by themselves what caused a move in Indian markets.",
+   "body_html": "<h3>The figures are late or partial</h3><ul><li><b>Late.</b> BIS credit figures come about four months after the quarter ends. The figures for June 2026 were released on 29 October 2026.</li><li><b>Regrouped.</b> In January 2026 the BIS moved economies such as Hong Kong and Singapore out of its emerging group. The dollar credit of that group at the end of June 2025 became $4.2 trillion, where $5.3 trillion had been published before. Old and new totals for the group cannot be set side by side.</li><li><b>American.</b> The Chicago and St. Louis indices describe the United States. The IMF's picture for October 2026 differs by region. It called conditions accommodative, on net, meaning loose, but noted that emerging economies other than China had tightened during the year.</li></ul><h3>An index is a choice</h3><p>The ICE index gives the euro 57.6%. A fall of the euro over some European matter lifts it, even if the dollar does nothing special against Asia. The weekly stress index can jump: the St. Louis figure went from −0.866 to −0.069 in one week of November 2026, and then partly back. One reading is a poor guide to a trend.</p><h3>Moving together is not causing</h3><p>The dollar, US interest rates, oil and investors' fear often move in the same weeks. A study can show that a rising dollar went with lower share returns, and still not show that the dollar did it. In the BIS working paper on shares, the dollar of one week explains under 1% of the variation of the next. The Federal Reserve note found that in four of eight big falls of emerging currencies the ten-year US yield fell. So US rates alone do not explain such falls.</p><h3>The link itself changes</h3><p>The 2024 BIS study found that foreign flows into shares and local bonds reacted strongly to the dollar around 2011 and 2012, hardly at all in 2013 and 2014, and more again after 2015. Which dollar index is used matters as well. With the dollar against advanced currencies it found no significant link to loans in foreign currency; with the broad index it did. A rule taken from one period may fail in the next.</p><h3>Tails are wide</h3><p>Average links say little about the worst months. The Reserve Bank article put the outflow of portfolio money that has a 5% chance at 3.2% of GDP after a shock to one factor. With shocks to all factors combined it was about 7.7%. These are model results for an extreme case on data to 2021, not a forecast.</p><h3>What is not known</h3><p>Official explanations of the dollar end at some date. The New York Fed's quarterly reports read here run to September 2026, and the BIS review to 27 November. No official text read here explains the moves of December 2026 on their own. How long the present mix lasts, a firm dollar and conditions tighter than in early September, is not something any source on this page claims to know.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Global liquidity and the dollar can be followed on a handful of free official pages, each with its own rhythm, from daily exchange rates to quarterly credit figures.",
+   "body_html": "<h3>Daily and weekly</h3><ul><li><b>Dollar indices.</b> The Federal Reserve's H.10 page has the broad index day by day, updated every week.</li><li><b>US financial conditions.</b> The Chicago Fed and St. Louis Fed indices come out weekly. The meaning of zero belongs beside each number.</li><li><b>The Federal Reserve's balance sheet.</b> The weekly H.4.1 release shows its assets and any swap lines in use. A sudden rise in swaps is a sign of a scramble for dollars.</li><li><b>India's reserves and the rupee.</b> <a href=\"/learn/economy/rupee-and-forex-reserves\">Rupee and forex reserves</a> follows both.</li></ul><h3>Quarterly and less often</h3><ul><li><b>BIS global liquidity indicators.</b> Yearly growth for the world, for emerging economies and for India.</li><li><b>IMF reserve shares.</b> The share itself and how much of its change came from exchange rates.</li><li><b>New York Fed currency report.</b> The official account of why the dollar moved in the quarter. The one for October to December 2026 is still to come.</li><li><b>India's external debt.</b> The dollar part and the part due within a year.</li></ul><h3>A reading order</h3><p>Four questions, in this order, keep the pieces apart. What did the dollar do, and on which index? Is credit growing or shrinking? Are conditions loose or tight, and in which direction are they moving? And what else moved in India at the same time: oil, earnings, inflation, or a rule? Dates of coming central bank decisions also belong in the calendar, since the Federal Reserve's own officials projected a rate of 4.6% at the end of 2027 in their December 2026 median.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "These answers on global liquidity and the dollar cover the dollar index, financial conditions, reserves, foreign flows and what a move in the rupee does to money held abroad.",
+   "body_html": "<details class=\"kd-dd\"><summary>How does global liquidity affect Indian stocks?</summary><div><p>Global liquidity affects Indian stocks through foreign buying and selling, through the cost of loans in dollars, and through the rupee, but it is one force among several. A BIS study found that foreign flows into the shares of emerging markets tend to be smaller in months when the dollar rises against the currencies of advanced economies, and that swings in the US share market matter more.</p><p>The link is loose. A BIS working paper found lower Asian share returns in the week after the dollar rose, yet in that test the dollar explained under 1% of the variation. By FinLit's count of 63 months to June 2026, foreigners were net sellers of Indian shares in 18 of 29 months when the dollar rose, and in 18 of 34 when it fell. For India, a Reserve Bank article gives more weight to growth at home.</p></div></details><details class=\"kd-dd\"><summary>What is the dollar index (DXY), and why is it rising?</summary><div><p>The dollar index is an average of the US dollar against six currencies, with the euro at 57.6%. ICE publishes it, and DXY is a data vendor's symbol for it. FinLit's sum of its formula on Federal Reserve rates, not ICE's own level, rose 7.97% in the year to 18 December 2026. The Federal Reserve's broad index rose 4.85%, most of it lately: from 30 September to 18 December alone it rose 4.06%.</p><p>The official accounts are these. For September the New York Fed names strong US data and a higher expected path of US interest rates. For 4 September to 27 November the BIS names rising US yields, which widened the gap to other countries, and later a flight from risk. Staff of the Reserve Bank of India point to US inflation and signals from the Federal Reserve in November. No official text read here explains December by itself.</p></div></details><details class=\"kd-dd\"><summary>Is the US dollar expected to weaken next year, and what would that mean for emerging markets?</summary><div><p>No official body read here publishes a forecast that the US dollar will weaken or strengthen in 2027. The euro area central banks and the Reserve Bank of India state assumptions. The euro area's is $1.10 a euro for 2027, a recent average held flat, against a rate of $1.0693 on 18 December 2026. The Reserve Bank's is ₹95 a dollar for 2026-27, and it says this is no “view” on the rupee.</p><p>If the dollar did weaken, a BIS bulletin suggests that financial conditions would tend to ease in many emerging economies, since dollar debts get lighter. Their investors with unhedged dollar assets would lose. In 2025 the dollar fell and foreign investors still sold Indian shares, so a weaker dollar is no promise of inflows.</p></div></details><details class=\"kd-dd\"><summary>Are global financial conditions tight or loose right now?</summary><div><p>Financial conditions were loose by their long averages but tighter than in early September, on the figures read up to 24 December 2026. The Chicago Fed's index for the United States stood at −0.438 in the week to 18 December, where zero is the average since 1971. The IMF called conditions accommodative, on net, in October.</p><p>The autumn went the other way. The BIS found that conditions tightened between September and late November. The Federal Reserve Chair said on 9 December that they were tighter, but that he would be “hard-pressed to characterize overall financial conditions as tight”. The Reserve Bank of India wrote on 24 December that global liquidity is tightening. The Chicago index itself eased a little after late November, from −0.426 to −0.438.</p></div></details><details class=\"kd-dd\"><summary>How much of the world's reserves is in dollars now, and does a lower share mean selling?</summary><div><p>The dollar made up 56.33% of the world's foreign exchange reserves at the end of September 2026, down from 56.82% three months before. A Federal Reserve note gives 71% for 1999, 65.8% for 2015 and 57.8% for 2024, as shares of the reserves whose currency was disclosed.</p><p>A lower share need not mean that central banks sold dollars. Exchange rates alone move it. They explained 92% of the fall in the second quarter of 2025, but only 0.10 of the 0.49 points in the third quarter of 2026. <a href=\"/learn/economy/dollar-share-of-world-reserves\">The page on the dollar's share</a> has the longer story.</p></div></details><details class=\"kd-dd\"><summary>Which emerging economies are most at risk from a strong dollar?</summary><div><p>A strong dollar weighs most on emerging economies that owe much short-term debt in foreign currency, run large deficits with the world and have thin reserves, the published studies suggest. No official list names the most exposed countries, and this page makes none.</p><p>Published figures can be compared one by one. Of five economies FinLit picked, short-term external debt in 2025 was 89.3% of reserves in Türkiye, 79.8% in South Africa, 39.3% in Indonesia, 31.4% in Brazil and 21.5% in India. One column is not a verdict. Exchange rate policy, inflation and who holds the debt matter too.</p></div></details><details class=\"kd-dd\"><summary>What is a central bank swap line, and does India have one with the Federal Reserve?</summary><div><p>A swap line lets a foreign central bank obtain dollars from the Federal Reserve against its own currency for a set time, so that it can lend them to its banks. Standing lines exist with five central banks: Canada, England, Japan, the euro area and Switzerland. India is not among them. It was also not among the nine that got temporary lines in March 2020.</p></div></details><details class=\"kd-dd\"><summary>Is the DXY the same as the Federal Reserve’s broad index?</summary><div><p>The two dollar indices differ in basket and starting point, so their levels cannot be compared. The ICE index, or DXY, has six currencies and leaves out China, Mexico and India. The Federal Reserve's broad index weights the currencies of a wide group of trading partners, and sets January 2006 at 100.</p></div></details><details class=\"kd-dd\"><summary>Does a rising dollar index mean that the rupee is falling?</summary><div><p>A rising dollar index does not have to mean a falling rupee, since the rupee is not in the ICE basket and has a small weight in the broad one. Between 30 September and 18 December 2026 the rupee went from 95.83 to 92.31 a dollar on Federal Reserve noon rates. It got stronger, though the broad dollar index rose 4.06% over the same days. Over many years the two have often moved together, but not month for month.</p></div></details><details class=\"kd-dd\"><summary>How does a fall in the rupee change the return on a US investment?</summary><div><p>A dollar investment gains in rupees when the rupee falls, on top of whatever it earned in dollars. In the year to March 2026 the dollar's price rose 10.6% in rupees. An assumed gain of 5% in dollars became 16.13% in rupees, before costs and tax. A rise of the rupee takes away in the same manner.</p></div></details><h3>Terms</h3><ul><li><b>Eurodollar:</b> A US dollar held or lent outside the United States; the word has nothing to do with the euro.</li><li><b>Global liquidity:</b> The ease of financing in global financial markets, measured mainly by credit in the major currencies to borrowers outside their home areas.</li><li><b>Dollar index:</b> An average of the US dollar's value against several currencies, set to a round number at its start.</li><li><b>Financial conditions index:</b> One number that sums up interest rates, credit costs, share prices and market swings, to show how easy it is to raise money.</li><li><b>Swap line:</b> An agreement by which one central bank gives another its currency for a set time, against the other’s currency.</li><li><b>Valuation effect:</b> A change in a share or total that comes from exchange rates or prices and not from buying or selling.</li><li><b>Hedging:</b> Fixing an exchange rate in advance, at a cost, so that later moves of the currency do no harm.</li><li><b>Balance sheet effect:</b> The change in how strong a borrower looks when a currency move alters the size of its debts.</li><li><b>Risk premium:</b> The extra return investors ask for bearing a risk.</li><li><b>VIX:</b> A gauge of the swings in US share prices that option prices imply for the coming month.</li><li><b>Correlation:</b> A number from −1 to 1 that tells how closely two series move together, without saying why.</li><li><b>Foreign portfolio investor:</b> A foreign investor registered to hold Indian shares and bonds in stakes too small to run a company.</li><li><b>Taper:</b> A step-by-step slowing of a central bank’s bond buying.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page on global liquidity and the dollar rests on data and texts of central banks, the BIS, the IMF, the World Bank, ICE, India's regulators and gazettes, read up to 27 December 2026.",
+   "body_html": "<h3>How the page was built</h3><p>Figures come from the body that publishes them, each with its own date. Rules come from the text of the Directions, regulations, gazette or Act. For the ten-percent rule on foreign portfolio investors only an updated Master Direction was read, so its date is that of the update.</p><p>Studies are told as single findings, with their period and countries. FinLit read these texts whole: BIS Bulletins 114 and 145, BIS Working Paper 1000, the BIS article of September 2024, the IMF chapter of 2023, two Federal Reserve notes and the Reserve Bank article of 2022. Of the BIS background paper of May 2026 the body and most notes were read, but not the last tables and graphs. All carry their authors' views and not those of the institution, unless it says so.</p><h3>FinLit's own sums</h3><ul><li>The ICE formula on Federal Reserve noon rates. It is not ICE's published index, whose level for December 2026 was not found on ICE's open pages.</li><li>The sum of twelve monthly share flows for the calendar year 2025.</li><li>The comparison of the dollar with foreign share flows: 63 months, month-end index values against monthly net flows, and the same again with monthly averages. The comparison of the dollar with the rupee: 250 months.</li><li>The gain of 5%, the gain of 10%, the loan of $1,000,000 and the sum of $1,000 are assumptions of the examples. Costs and taxes are left out.</li><li>The five economies in the table were picked by FinLit, by no rule. The order follows one published column.</li></ul><h3>What was not read or not used</h3><ul><li>The full Reserve Bank Bulletin of December 2026. Only the press release was read.</li><li>The new rules on foreign holdings of shares are a draft, and its text was not opened.</li><li>Foreign borrowing by Indian companies in April to September 2026. Three official texts give three different figures, and none is used.</li><li>The depository's own page of foreign flows gave no reply. The flows come from tables of the Reserve Bank and SEBI.</li><li>The New York Fed's quarterly reports print no day of issue, so they carry only the year.</li></ul><h3>What is left to other pages</h3><p>India's reserves, central bank policy, currency trading, bonds and spreads have pages of their own, linked above. Dollar tokens that run on private networks are covered in <a href=\"/learn/economy/stablecoins-and-their-regulation\">Stablecoins and how they are regulated</a>.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "gli_rel",
+   "publisher": "BIS",
+   "document": "International banking statistics and global liquidity indicators at end-June 2026",
+   "section": "Highlights; global liquidity indicators",
+   "url": "https://www.bis.org/publications/202610-commentary-ibs-gli.pdf",
+   "published": "2026-10-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "gli_data",
+   "publisher": "BIS",
+   "document": "Global liquidity indicators, bulk data file WS_GLI",
+   "section": "USD credit to non-banks by borrower country",
+   "url": "https://data.bis.org/static/bulk/WS_GLI_csv_flat.zip",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "file dated 26 November inside the zip; data to end-June 2026"
+  },
+  {
+   "id": "gli_meth",
+   "publisher": "BIS",
+   "document": "BIS global liquidity indicators: methodology",
+   "section": "Introduction; Annex B",
+   "url": "https://www.bis.org/statistics/gli/gli_methodology.pdf",
+   "published": "2026-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bisqr",
+   "publisher": "BIS",
+   "document": "BIS Quarterly Review, December 2026",
+   "section": "Markets overview",
+   "url": "https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets",
+   "published": "2026-12-07",
+   "read": "2026-12-27",
+   "date_note": "review period 4 September to 27 November 2026"
+  },
+  {
+   "id": "bull145",
+   "publisher": "BIS",
+   "document": "BIS Bulletin No 145, 18 December 2026",
+   "section": "whole bulletin",
+   "url": "https://www.bis.org/publications/bulletin-145-exchange-rates-changing-global-landscape.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "bull114",
+   "publisher": "BIS",
+   "document": "BIS Bulletin No 114, Financial channel implications of a weaker dollar for emerging market economies",
+   "section": "whole bulletin",
+   "url": "https://www.bis.org/publications/bulletin-114-financial-channel-implications-weaker-dollar-emerging-market-economies.pdf",
+   "published": "2025-10-13",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "pap171",
+   "publisher": "BIS",
+   "document": "BIS Papers No 171, background paper by Cavallino, Ehlers, Gamboa, Guerra, Martinez and Shim",
+   "section": "whole background paper but for the closing annex tables and graphs; footnote 11",
+   "url": "https://www.bis.org/publications/paper-171-capital-flows-exchange-rates-and-financial-conditions-emes-evolving-international-monetary-system.pdf",
+   "published": "2026-05",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "qr2409",
+   "publisher": "BIS",
+   "document": "The US dollar and capital flows to EMEs, BIS Quarterly Review, September 2024",
+   "section": "whole article",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2409d.htm",
+   "published": "2024-09-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "wp1000",
+   "publisher": "BIS",
+   "document": "BIS Working Paper No 1000, Dollar beta and stock returns",
+   "section": "whole paper",
+   "url": "https://www.bis.org/publications/working-paper-1000-dollar-beta-and-stock-returns.pdf",
+   "published": "2022-02",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "tri25",
+   "publisher": "BIS",
+   "document": "Triennial Central Bank Survey: OTC foreign exchange turnover in April 2025",
+   "section": "Highlights",
+   "url": "https://www.bis.org/publications/202509-commentary-otc-derivatives",
+   "published": "2025-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "taper15",
+   "publisher": "BIS (speech of a Deputy Governor of the RBI)",
+   "document": "Some thoughts on forex markets in India",
+   "section": "passage on 2013",
+   "url": "https://www.bis.org/speeches/20150302-some-thoughts-forex-markets-india",
+   "published": "2015-03-02",
+   "read": "2026-12-27",
+   "date_note": "date is the delivery date"
+  },
+  {
+   "id": "cofer3",
+   "publisher": "IMF",
+   "document": "IMF Data Brief: Currency Composition of Official Foreign Exchange Reserves, 2026Q3",
+   "section": "whole page",
+   "url": "https://data.imf.org/en/news/imf%20data%20brief%20december%2021",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "coferfx",
+   "publisher": "IMF",
+   "document": "Dollar's Share of Reserves Held Steady in Second Quarter When Adjusted for FX Moves",
+   "section": "IMF Blog",
+   "url": "https://www.imf.org/en/blogs/articles/2025/10/01/dollars-share-of-reserves-held-steady-in-second-quarter-when-adjusted-for-fx-moves",
+   "published": "2025-10-01",
+   "read": "2026-12-27",
+   "date_note": "the page served to a plain request is a short structured version of the blog"
+  },
+  {
+   "id": "gfsr",
+   "publisher": "IMF",
+   "document": "Global Financial Stability Report, October 2026",
+   "section": "Chapter 1, figures 1.1, 1.8 and 1.9",
+   "url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf",
+   "published": "2026-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esr23",
+   "publisher": "IMF",
+   "document": "External Sector Report 2023, Chapter 2: External Sector Implications of the Global Dollar Cycle",
+   "section": "whole chapter",
+   "url": "https://www.imf.org/-/media/files/publications/esr/2023/english/ch2.pdf",
+   "published": "2023",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esr26",
+   "publisher": "IMF",
+   "document": "2026 External Sector Report",
+   "section": "Chapter 1; country tables 2.4, 2.11, 2.12, 2.23 and 2.28",
+   "url": "https://www.imf.org/-/media/files/publications/esr/2026/english/text.pdf",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "h10",
+   "publisher": "Federal Reserve Board",
+   "document": "H.10 Foreign Exchange Rates, release of 21 December 2026",
+   "section": "weekly table and indexes",
+   "url": "https://www.federalreserve.gov/releases/h10/current/",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "h10b",
+   "publisher": "Federal Reserve Board",
+   "document": "H.10, nominal broad dollar index, daily history",
+   "section": "2 January 2006 to 18 December 2026",
+   "url": "https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "h10in",
+   "publisher": "Federal Reserve Board",
+   "document": "H.10, Indian rupee, daily history",
+   "section": "3 January 2000 to 18 December 2026",
+   "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm",
+   "published": "2026-12-21",
+   "read": "2026-12-27",
+   "date_note": "noon buying rates in New York, not the RBI or FBIL reference rate"
+  },
+  {
+   "id": "h10w",
+   "publisher": "Federal Reserve Board",
+   "document": "Trade weights of the broad dollar index",
+   "section": "Total trade weights 2026",
+   "url": "https://www.federalreserve.gov/releases/h10/weights/default.htm",
+   "published": "2026-02-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fomc",
+   "publisher": "Federal Reserve Board",
+   "document": "FOMC statement, 9 December 2026",
+   "section": "whole page",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "published": "2026-12-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sep",
+   "publisher": "Federal Reserve Board",
+   "document": "Summary of Economic Projections, 9 December 2026",
+   "section": "Table 1",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "published": "2026-12-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pc",
+   "publisher": "Federal Reserve Board",
+   "document": "Chair's press conference, 9 December 2026, preliminary transcript",
+   "section": "pp. 1, 4 and 5",
+   "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+   "published": "2026-12-09",
+   "read": "2026-12-27",
+   "date_note": "marked preliminary"
+  },
+  {
+   "id": "h41",
+   "publisher": "Federal Reserve Board",
+   "document": "H.4.1 Factors Affecting Reserve Balances",
+   "section": "Tables 1 and 5",
+   "url": "https://www.federalreserve.gov/releases/h41/current/default.htm",
+   "published": "2026-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "swap",
+   "publisher": "Federal Reserve Board",
+   "document": "Central bank liquidity swaps",
+   "section": "History",
+   "url": "https://www.federalreserve.gov/monetarypolicy/bst_liquidityswaps.htm",
+   "published": "2023-03-15",
+   "read": "2026-12-27",
+   "date_note": "last update printed on the page"
+  },
+  {
+   "id": "fima",
+   "publisher": "Federal Reserve Board",
+   "document": "FIMA Repo Facility",
+   "section": "Overview",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fima-repo-facility.htm",
+   "published": "2022-03-24",
+   "read": "2026-12-27",
+   "date_note": "last update printed on the page"
+  },
+  {
+   "id": "swap20",
+   "publisher": "Federal Reserve Board",
+   "document": "Federal Reserve announces the establishment of temporary U.S. dollar liquidity arrangements with other central banks",
+   "section": "whole page",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200319b.htm",
+   "published": "2020-03-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ny1",
+   "publisher": "Federal Reserve Bank of New York",
+   "document": "Treasury and Federal Reserve Foreign Exchange Operations, January to March 2026",
+   "section": "p. 1",
+   "url": "https://www.newyorkfed.org/medialibrary/media/newsevents/news/markets/2026/q1-2026-fx-quarterly-report.pdf",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the file prints no day of issue"
+  },
+  {
+   "id": "ny3",
+   "publisher": "Federal Reserve Bank of New York",
+   "document": "Treasury and Federal Reserve Foreign Exchange Operations, July to September 2026",
+   "section": "pp. 1 to 4",
+   "url": "https://www.newyorkfed.org/medialibrary/media/newsevents/news/markets/2026/q3-2026-fx-quarterly-report.pdf",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the file prints no day of issue"
+  },
+  {
+   "id": "role",
+   "publisher": "Federal Reserve Board",
+   "document": "The International Role of the U.S. Dollar, 2025 Edition",
+   "section": "whole note",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-international-role-of-the-u-s-dollar-2025-edition-20250718.html",
+   "published": "2025-07-18",
+   "read": "2026-12-27",
+   "date_note": "FEDS Notes, views of the authors"
+  },
+  {
+   "id": "rolea",
+   "publisher": "Federal Reserve Board",
+   "document": "The International Role of the U.S. Dollar, 2025 Edition, accessible data",
+   "section": "Figure 2",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-international-role-of-the-u-s-dollar-2025-edition-accessible-20250718.htm",
+   "published": "2025-07-18",
+   "read": "2026-12-27",
+   "date_note": "IMF COFER data as compiled by Board staff"
+  },
+  {
+   "id": "taper23",
+   "publisher": "Federal Reserve Board",
+   "document": "U.S. Interest Rates and Emerging Market Currencies: Taking Stock 10 Years After the Taper Tantrum",
+   "section": "whole note",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/u-s-interest-rates-and-emerging-market-currencies-taking-stock-10-years-after-the-taper-tantrum-20231004.html",
+   "published": "2023-10-04",
+   "read": "2026-12-27",
+   "date_note": "FEDS Notes, views of the authors"
+  },
+  {
+   "id": "nfci",
+   "publisher": "Federal Reserve Bank of Chicago, data served by the St. Louis Fed (FRED)",
+   "document": "National Financial Conditions Index",
+   "section": "weekly series",
+   "url": "https://fred.stlouisfed.org/data/NFCI",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nfcia",
+   "publisher": "Federal Reserve Bank of Chicago",
+   "document": "About the NFCI",
+   "section": "whole page",
+   "url": "https://www.chicagofed.org/research/data/nfci/about",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the page prints no date; year of reading"
+  },
+  {
+   "id": "stl",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "St. Louis Fed Financial Stress Index (STLFSI4)",
+   "section": "Notes",
+   "url": "https://fred.stlouisfed.org/series/STLFSI4",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "stld",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "St. Louis Fed Financial Stress Index (STLFSI4), weekly data",
+   "section": "weekly series",
+   "url": "https://fred.stlouisfed.org/data/STLFSI4",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icefaq",
+   "publisher": "ICE Futures U.S.",
+   "document": "U.S. Dollar Index Contracts FAQ",
+   "section": "formula and weights",
+   "url": "https://www.ice.com/publicdocs/futures_us/ICE_Dollar_Index_FAQ.pdf",
+   "published": "2015-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "iceusdx",
+   "publisher": "ICE",
+   "document": "U.S. Dollar Index page",
+   "section": "composition; performance",
+   "url": "https://www.ice.com/forex/usdx",
+   "published": "2020",
+   "read": "2026-12-27",
+   "date_note": "figures on the page run to 16 September 2020; no page date read"
+  },
+  {
+   "id": "ecbmp",
+   "publisher": "European Central Bank",
+   "document": "Monetary policy decisions, 17 December 2026",
+   "section": "whole page",
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "published": "2026-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecbpr",
+   "publisher": "European Central Bank",
+   "document": "Eurosystem staff macroeconomic projections for the euro area, December 2026",
+   "section": "Technical assumptions; Table 5",
+   "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html",
+   "published": "2026-12",
+   "read": "2026-12-27",
+   "date_note": "cut-off for assumptions 27 November 2026"
+  },
+  {
+   "id": "mof",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Foreign Exchange Intervention Operations, July to September 2026",
+   "section": "whole page",
+   "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+   "published": "2026-11-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "wbdebt",
+   "publisher": "World Bank",
+   "document": "World Development Indicators: external debt stocks (% of GNI), DT.DOD.DECT.GN.ZS",
+   "section": "2025 values",
+   "url": "https://api.worldbank.org/v2/country/IND;BRA;IDN;ZAF;TUR;MEX;CHN;THA;PHL;COL;EGY;ARG;PAK;LKA;VNM;NGA;KEN;MYS/indicator/DT.DOD.DECT.GN.ZS?format=json&date=2019:2025&per_page=500",
+   "published": "2026-12-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "wbst",
+   "publisher": "World Bank",
+   "document": "World Development Indicators: short-term debt (% of total reserves), DT.DOD.DSTC.IR.ZS",
+   "section": "2025 values",
+   "url": "https://api.worldbank.org/v2/country/IND;BRA;IDN;ZAF;TUR;MEX;CHN;THA;PHL;COL;EGY;ARG;PAK;LKA;VNM;NGA;KEN;MYS/indicator/DT.DOD.DSTC.IR.ZS?format=json&date=2019:2025&per_page=500",
+   "published": "2026-12-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "gov",
+   "publisher": "RBI",
+   "document": "Governor's Statement, 4 December 2026",
+   "section": "paras 3, 16, 25; notes 21 and 22",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64117",
+   "published": "2026-12-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "gov6",
+   "publisher": "RBI",
+   "document": "Governor's Statement, 5 June 2026",
+   "section": "paras 25 to 27",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62864",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul12",
+   "publisher": "RBI",
+   "document": "RBI Bulletin December 2026, press release",
+   "section": "State of the Economy summary",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254",
+   "published": "2026-12-24",
+   "read": "2026-12-27",
+   "date_note": "press release; the full Bulletin was not read"
+  },
+  {
+   "id": "bul11",
+   "publisher": "RBI",
+   "document": "State of the Economy, RBI Bulletin November 2026",
+   "section": "II. Global setting",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24587",
+   "published": "2026-11-25",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "mpr",
+   "publisher": "RBI",
+   "document": "Monetary Policy Report, October 2026 (RBI Bulletin)",
+   "section": "Chapters I, II and V; Table V.1",
+   "url": "https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24513",
+   "published": "2026-10-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ext",
+   "publisher": "RBI",
+   "document": "India's External Debt as at the end of June 2026",
+   "section": "text and Table 1",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63700",
+   "published": "2026-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "resv",
+   "publisher": "RBI",
+   "document": "Sources of Variation in Foreign Exchange Reserves, April to September 2026",
+   "section": "table",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64094",
+   "published": "2026-12-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hb181",
+   "publisher": "RBI",
+   "document": "Handbook of Statistics on Indian Economy 2025-26, Table 181: Net Investment by FPIs in the Indian Capital Market",
+   "section": "equities only, monthly, rupees crore; source NSDL",
+   "url": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=24006",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hb133",
+   "publisher": "RBI",
+   "document": "Handbook of Statistics on Indian Economy 2025-26, Table 133: Exchange Rate of the Indian Rupee",
+   "section": "end-year US dollar rate; RBI, then FBIL, reference rates",
+   "url": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23958",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hb144",
+   "publisher": "RBI",
+   "document": "Handbook of Statistics on Indian Economy 2025-26, Table 144: Foreign Exchange Reserves",
+   "section": "total, US$ million",
+   "url": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23969",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "car",
+   "publisher": "RBI",
+   "document": "Capital Flows at Risk: India's Experience, RBI Bulletin June 2022",
+   "section": "whole article",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21067",
+   "published": "2022-06-16",
+   "read": "2026-12-27",
+   "date_note": "views of the authors"
+  },
+  {
+   "id": "sebiar",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 6",
+   "section": "Table 6.1; pp. 103 to 107",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2006.pdf",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the chapter prints no day of issue"
+  },
+  {
+   "id": "sebib",
+   "publisher": "SEBI",
+   "document": "SEBI Bulletin, November 2026",
+   "section": "section IV, p. 13",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796034497050.pdf",
+   "published": "2026-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nri26",
+   "publisher": "RBI",
+   "document": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+   "section": "paras 2, 6 to 19, 30, 31 and 42",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13779&Mode=0",
+   "published": "2026-12-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lim26",
+   "publisher": "RBI",
+   "document": "A.P. (DIR Series) Circular No. 05, limits for investment in debt by FPIs",
+   "section": "paras 2 and 3, Table 1",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13366&Mode=0",
+   "published": "2026-04-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecbreg",
+   "publisher": "RBI",
+   "document": "Foreign Exchange Management (Borrowing and Lending) (First Amendment) Regulations, 2026, FEMA 3(R)(5)/2026-RB",
+   "section": "regs 1, 5 and 6 of the ECB schedule",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13306&Mode=0",
+   "published": "2026-02-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ndi3",
+   "publisher": "Ministry of Finance, Gazette of India",
+   "document": "Foreign Exchange Management (Non-debt Instruments) (Third Amendment) Rules, 2026, S.O. 3030(E)",
+   "section": "rules 1 and 2",
+   "url": "https://egazette.gov.in/WriteReadData/2026/273406.pdf",
+   "published": "2026-06-12",
+   "read": "2026-12-27",
+   "date_note": "opened with the web fetch tool at egazette.gov.in"
+  },
+  {
+   "id": "fimd",
+   "publisher": "RBI",
+   "document": "Master Direction, Foreign Investment in India, updated up to June 15, 2026",
+   "section": "para 2.10; Annex 2 paras 1.2 to 1.4",
+   "url": "https://www.rbi.org.in/scripts/bs_viewmasdirections.aspx?id=11200",
+   "published": "2026-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lrs",
+   "publisher": "RBI",
+   "document": "Master Direction, Liberalised Remittance Scheme",
+   "section": "paras 1 and 2",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10192",
+   "published": "2024-09-06",
+   "read": "2026-12-27",
+   "date_note": "date of the last update printed"
+  },
+  {
+   "id": "pib",
+   "publisher": "Ministry of Finance (PIB)",
+   "document": "Measures for foreign portfolio investment in government securities, 5 June 2026",
+   "section": "income tax passage",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269169&reg=48&lang=2",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "draft",
+   "publisher": "RBI",
+   "document": "Rationalisation of Foreign Exchange Management (Non-Debt Instruments) Rules, 2019: Draft Rules for Comments",
+   "section": "whole page",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63204",
+   "published": "2026-07-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ord",
+   "publisher": "Government of India",
+   "document": "The Income-tax (Amendment) Ordinance, 2026 (No. 2 of 2026)",
+   "section": "sections 1 and 2; Schedule IV serial 13D",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202665883801.pdf",
+   "published": "2026-06-05",
+   "read": "2026-12-27",
+   "date_note": "linked from the ministry's press note; repealed by the Act of 17 August 2026"
+  },
+  {
+   "id": "fiifaq",
+   "publisher": "Ministry of Finance (PIB)",
+   "document": "Frequently Asked Questions on FIIs exemption",
+   "section": "answers 2 to 5",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202665884001.pdf",
+   "published": "2026-06-05",
+   "read": "2026-12-27",
+   "date_note": "prints no date; linked from, and dated by, the press note of 5 June 2026"
+  },
+  {
+   "id": "act21",
+   "publisher": "Government of India",
+   "document": "Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "sections 1, 4 and 7; Schedule IV serial 13D",
+   "url": "https://egazette.gov.in/WriteReadData/2026/275521.pdf",
+   "published": "2026-08-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Global Liquidity and the US Dollar: FinLit's own sums, counts and assumptions on this page",
+   "section": "ICE formula on Federal Reserve noon rates; monthly comparisons; assumptions of the worked examples",
+   "url": "https://finlitventures.com/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The BIS uses \"global liquidity\" to mean the ease of financing in global financial markets, and treats credit as a key indicator of it.",
+   "value": "ease of financing",
+   "unit": "definition",
+   "source": "gli_meth",
+   "locator": "p. 1",
+   "as_of": "2026-01-31"
+  },
+  {
+   "id": "f2",
+   "text": "The BIS global liquidity indicators count credit to non-bank borrowers: bank loans plus international debt securities. The focus is on dollars, euros and yen lent to people outside those currency areas.",
+   "value": "loans plus debt securities",
+   "unit": "scope",
+   "source": "gli_rel",
+   "locator": "Global liquidity indicators",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f3",
+   "text": "Dollar credit to non-bank borrowers outside the United States stood at $15.14 trillion at the end of June 2026.",
+   "value": 15143764.7,
+   "unit": "USD million",
+   "source": "gli_data",
+   "locator": "borrowers 3P, all instruments",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f4",
+   "text": "That dollar credit grew 8.1% in the year to June 2026, on the growth rate the BIS computes.",
+   "value": 8.052,
+   "unit": "per cent, year on year",
+   "source": "gli_data",
+   "locator": "borrowers 3P, unit 771",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f5",
+   "text": "Dollar credit to non-banks in emerging market and developing economies was $4.60 trillion at the end of June 2026, up 8.7% in a year on the BIS rate.",
+   "value": 4598639.6,
+   "unit": "USD million",
+   "source": "gli_data",
+   "locator": "borrowers 4T",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f6",
+   "text": "Dollar credit to non-banks in India was $114.5 billion at the end of June 2026, down 2.9% in a year on the BIS rate.",
+   "value": 114486.4,
+   "unit": "USD million",
+   "source": "gli_data",
+   "locator": "borrower IN",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f7",
+   "text": "Dollar credit to non-banks outside the United States was $6.02 trillion at the end of June 2008.",
+   "value": 6018492,
+   "unit": "USD million",
+   "source": "gli_data",
+   "locator": "borrowers 3P",
+   "as_of": "2008-06-30"
+  },
+  {
+   "id": "f8",
+   "text": "Dollar credit to non-banks outside the United States shrank 2.5% in the year to June 2023, on the BIS rate.",
+   "value": -2.502,
+   "unit": "per cent, year on year",
+   "source": "gli_data",
+   "locator": "borrowers 3P, unit 771",
+   "as_of": "2023-06-30"
+  },
+  {
+   "id": "f9",
+   "text": "International debt securities made up $8.20 trillion of the dollar credit at the end of June 2026, and bank loans $6.94 trillion.",
+   "value": 8202910.9,
+   "unit": "USD million",
+   "source": "gli_data",
+   "locator": "borrowers 3P, instruments D and G",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f13",
+   "text": "In January 2026 the BIS moved economies such as Hong Kong and Singapore out of its emerging group. That cut dollar credit to the emerging group at end-June 2025 to $4.2 trillion, from the $5.3 trillion published before.",
+   "value": 4.2,
+   "unit": "USD trillion",
+   "source": "gli_meth",
+   "locator": "Annex B, note 2",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f14",
+   "text": "The dollar made up 56.33% of the world's foreign exchange reserves at the end of September 2026.",
+   "value": 56.33,
+   "unit": "per cent",
+   "source": "cofer3",
+   "locator": "text",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f15",
+   "text": "The dollar share fell 0.49 percentage points in the third quarter of 2026. Exchange rate moves explain 0.10 points of that.",
+   "value": 0.49,
+   "unit": "percentage points",
+   "source": "cofer3",
+   "locator": "text",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f17",
+   "text": "The IMF puts about two-thirds of the third-quarter fall in dollar reserves down to Japan's currency intervention, done jointly with the United States.",
+   "value": "about two-thirds",
+   "unit": "share of the fall",
+   "source": "cofer3",
+   "locator": "text",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f19",
+   "text": "The dollar was 71% of disclosed world reserves in 1999.",
+   "value": 71.0,
+   "unit": "per cent",
+   "source": "rolea",
+   "locator": "Figure 2 data",
+   "as_of": "1999-12-31"
+  },
+  {
+   "id": "f21",
+   "text": "The dollar was 65.8% of disclosed world reserves in 2015, higher than in 2009.",
+   "value": 65.8,
+   "unit": "per cent",
+   "source": "rolea",
+   "locator": "Figure 2 data",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f22",
+   "text": "The dollar was 57.8% of disclosed world reserves in 2024.",
+   "value": 57.8,
+   "unit": "per cent",
+   "source": "rolea",
+   "locator": "Figure 2 data",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f23",
+   "text": "In the second quarter of 2025 the reported dollar share fell from 57.79% to 56.32%. With exchange rates held still it would have been 57.67%.",
+   "value": 57.67,
+   "unit": "per cent",
+   "source": "coferfx",
+   "locator": "valuation section",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f24",
+   "text": "The IMF found that currency moves explained 92% of the fall in the dollar's reserve share in the second quarter of 2025.",
+   "value": 92,
+   "unit": "per cent",
+   "source": "coferfx",
+   "locator": "valuation section",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f26",
+   "text": "The dollar was on one side of 89.2% of all currency trades in April 2025, up from 88.4% in 2022.",
+   "value": 89.2,
+   "unit": "per cent of trades (sides total 200%)",
+   "source": "tri25",
+   "locator": "Highlights",
+   "as_of": "2025-04-30"
+  },
+  {
+   "id": "f27",
+   "text": "Over 1999 to 2019, 74% of export invoices in the Asia-Pacific region and 96% in the Americas were in dollars.",
+   "value": 74,
+   "unit": "per cent",
+   "source": "role",
+   "locator": "Figure 7 text",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f29",
+   "text": "The US Dollar Index of ICE equals 50.14348112 times six exchange rates, each raised to its weight: euro 57.6%, yen 13.6%, pound 11.9%, Canadian dollar 9.1%, Swedish krona 4.2% and Swiss franc 3.6%.",
+   "value": 50.14348112,
+   "unit": "constant",
+   "source": "icefaq",
+   "locator": "formula",
+   "as_of": "2015-06-30"
+  },
+  {
+   "id": "f30",
+   "text": "The ICE index compares today with March 1973.",
+   "value": "March 1973",
+   "unit": "base period",
+   "source": "icefaq",
+   "locator": "formula note",
+   "as_of": "2015-06-30"
+  },
+  {
+   "id": "f31",
+   "text": "The basket of the ICE index was changed only once, in January 1999, when the euro replaced several European currencies.",
+   "value": "1999-01",
+   "unit": "date",
+   "source": "iceusdx",
+   "locator": "composition",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f32",
+   "text": "DXY is a data vendor's symbol for the ICE US Dollar Index, not its official name.",
+   "value": "DXY",
+   "unit": "symbol",
+   "source": "icefaq",
+   "locator": "symbols answer",
+   "as_of": "2015-06-30"
+  },
+  {
+   "id": "f33",
+   "text": "ICE gives the index a high of 164.72 in February 1985 and a low of 70.698 in March 2008.",
+   "value": 164.72,
+   "unit": "index",
+   "source": "iceusdx",
+   "locator": "Index performance",
+   "as_of": "2020-09-16"
+  },
+  {
+   "id": "f34",
+   "text": "The Federal Reserve's broad dollar index stood at 125.88 on 18 December 2026, where January 2006 is 100.",
+   "value": 125.8799,
+   "unit": "index",
+   "source": "h10",
+   "locator": "indexes",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f35",
+   "text": "The broad dollar index was 120.05 on 18 December 2025.",
+   "value": 120.0528,
+   "unit": "index",
+   "source": "h10b",
+   "locator": "18-DEC-25",
+   "as_of": "2025-12-18"
+  },
+  {
+   "id": "f36",
+   "text": "The highest reading of the broad dollar index since its daily data begin in 2006 is 130.04, on 13 January 2025.",
+   "value": 130.0413,
+   "unit": "index",
+   "source": "h10b",
+   "locator": "13-JAN-25",
+   "as_of": "2025-01-13"
+  },
+  {
+   "id": "f37",
+   "text": "The lowest reading of the broad dollar index since 2006 is 85.47, on 26 July 2011.",
+   "value": 85.4692,
+   "unit": "index",
+   "source": "h10b",
+   "locator": "26-JUL-11",
+   "as_of": "2011-07-26"
+  },
+  {
+   "id": "f38",
+   "text": "In the Fed's broad index for 2026 the euro area weighs 21.0%, Mexico 14.8%, Canada 12.8%, China 10.9% and India 3.4%.",
+   "value": 21.007,
+   "unit": "per cent",
+   "source": "h10w",
+   "locator": "2026 column",
+   "as_of": "2026-02-02"
+  },
+  {
+   "id": "f39",
+   "text": "China, Mexico and India are in the Fed's broad index but not in the ICE index.",
+   "value": "not in the ICE basket",
+   "unit": "membership",
+   "source": "h10w",
+   "locator": "2026 column, read with the ICE formula",
+   "as_of": "2026-02-02"
+  },
+  {
+   "id": "f40",
+   "text": "The dollar fell 7.4% on the Fed's broad index in 2025, the New York Fed reported.",
+   "value": -7.4,
+   "unit": "per cent",
+   "source": "ny1",
+   "locator": "p. 1",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f41",
+   "text": "The dollar rose 1.1% on the broad index in the first quarter of 2026. The New York Fed said this was seen as driven by dearer energy for economies that import it, amid the US-Iran conflict.",
+   "value": 1.1,
+   "unit": "per cent",
+   "source": "ny1",
+   "locator": "p. 1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f43",
+   "text": "The dollar fell early in the third quarter of 2026, then rose as strong US data and Federal Reserve remarks raised the expected path of US rates.",
+   "value": "little changed on net",
+   "unit": "description",
+   "source": "ny3",
+   "locator": "p. 1",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f44",
+   "text": "The Fed Chair said on 9 December 2026 that the dollar had risen nearly 5% on a trade-weighted basis since the September rate decision.",
+   "value": 5,
+   "unit": "per cent, nearly",
+   "source": "pc",
+   "locator": "p. 4",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f45",
+   "text": "The BIS wrote that rising yields and pressure on bonds and shares tightened financial conditions, especially in the United States, between 4 September and 27 November 2026, and that the dollar broadly rose.",
+   "value": "tightened",
+   "unit": "description",
+   "source": "bisqr",
+   "locator": "Overview",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f46",
+   "text": "RBI staff wrote that the dollar index rose in November 2026, up to the 19th, on a strong US inflation figure and signals of tighter Fed policy.",
+   "value": "rose",
+   "unit": "description",
+   "source": "bul11",
+   "locator": "Global setting",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "f47",
+   "text": "One BIS bulletin finds that changing currency risk premia account for around 60% of the variation in monthly exchange rate moves, at the median of 26 economies, 6 advanced and 20 emerging or small open ones, from January 2000 to September 2026. The authors call the split between financial and fundamental parts an approximation.",
+   "value": 60,
+   "unit": "per cent, around",
+   "source": "bull145",
+   "locator": "p. 2; footnote 2; note to Graph 2",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f48",
+   "text": "The Chicago Fed's financial conditions index was -0.438 in the week to 18 December 2026, looser than its average since 1971.",
+   "value": -0.438,
+   "unit": "index",
+   "source": "nfci",
+   "locator": "weekly data",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f49",
+   "text": "In the Chicago Fed index zero is the average since 1971. Above zero means tighter than average and below zero looser.",
+   "value": 0,
+   "unit": "index",
+   "source": "nfcia",
+   "locator": "About",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f50",
+   "text": "The Chicago Fed index was -0.537 a year earlier, in the week to 26 December 2025, so conditions have tightened a little while staying loose.",
+   "value": -0.537,
+   "unit": "index",
+   "source": "nfci",
+   "locator": "weekly data",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f51",
+   "text": "The Chicago Fed index peaked at 3.087 in the week to 28 November 2008.",
+   "value": 3.087,
+   "unit": "index",
+   "source": "nfci",
+   "locator": "weekly data",
+   "as_of": "2008-11-28"
+  },
+  {
+   "id": "f52",
+   "text": "The St. Louis Fed's stress index was -0.236 in the week to 18 December 2026, below its normal level of zero.",
+   "value": -0.2358,
+   "unit": "index",
+   "source": "stld",
+   "locator": "weekly data",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f53",
+   "text": "In the St. Louis Fed index zero stands for normal market stress, measured since late 1993.",
+   "value": 0,
+   "unit": "index",
+   "source": "stl",
+   "locator": "Notes",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f54",
+   "text": "The St. Louis Fed index rose from -0.866 to -0.069 in one week, between 13 and 20 November 2026.",
+   "value": -0.0692,
+   "unit": "index",
+   "source": "stld",
+   "locator": "weekly data",
+   "as_of": "2026-11-20"
+  },
+  {
+   "id": "f55",
+   "text": "The IMF wrote in October 2026 that financial conditions had stayed accommodative, on net, across regions.",
+   "value": "accommodative, on net",
+   "unit": "description",
+   "source": "gfsr",
+   "locator": "Chapter 1, opening",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f56",
+   "text": "The Fed Chair said on 9 December 2026 that conditions were tighter, but that he would be \"hard-pressed to characterize overall financial conditions as tight\".",
+   "value": "tighter, not tight",
+   "unit": "description",
+   "source": "pc",
+   "locator": "p. 5",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f57",
+   "text": "RBI's summary of its December 2026 Bulletin, of 24 December 2026, says \"Global liquidity is tightening, leading to higher borrowing costs\".",
+   "value": "tightening",
+   "unit": "description",
+   "source": "bul12",
+   "locator": "summary",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f58",
+   "text": "Fourteen of 33 major central banks had raised rates since the second quarter of 2026, against two in the first quarter.",
+   "value": 14,
+   "unit": "central banks of 33",
+   "source": "gfsr",
+   "locator": "Chapter 1, opening",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f59",
+   "text": "The Federal Reserve raised its target range to 4% to 4.25% on 9 December 2026, by a 12-0 vote.",
+   "value": "4 to 4-1/4",
+   "unit": "per cent",
+   "source": "fomc",
+   "locator": "statement",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f60",
+   "text": "The median Federal Reserve official projected a policy rate of 4.6% at the end of 2027 and 4.1% at the end of 2028.",
+   "value": 4.6,
+   "unit": "per cent",
+   "source": "sep",
+   "locator": "Table 1",
+   "as_of": "2026-12-09"
+  },
+  {
+   "id": "f61",
+   "text": "The Federal Reserve's total assets were $6.75 trillion on 16 December 2026, up $193 billion in a year.",
+   "value": 6749679,
+   "unit": "USD million",
+   "source": "h41",
+   "locator": "Table 5",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f63",
+   "text": "The Fed has standing dollar swap lines with five central banks: Canada, England, Japan, the euro area and Switzerland. They became standing in October 2013.",
+   "value": 5,
+   "unit": "central banks",
+   "source": "swap",
+   "locator": "History",
+   "as_of": "2013-10-31"
+  },
+  {
+   "id": "f64",
+   "text": "In a swap line the foreign central bank sells its own currency to the Fed for dollars at the market rate, and lends the dollars on at home.",
+   "value": "swap",
+   "unit": "description",
+   "source": "swap",
+   "locator": "How it works",
+   "as_of": "2023-03-15"
+  },
+  {
+   "id": "f65",
+   "text": "Only $114 million of Fed swaps were outstanding on 16 December 2026.",
+   "value": 114,
+   "unit": "USD million",
+   "source": "h41",
+   "locator": "Table 1",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "f66",
+   "text": "The FIMA repo facility lets foreign official holders turn US Treasuries into dollars for a short time. It began on 31 March 2020 and became standing on 28 July 2021.",
+   "value": "2021-07-28",
+   "unit": "date",
+   "source": "fima",
+   "locator": "Overview",
+   "as_of": "2021-07-28"
+  },
+  {
+   "id": "f67",
+   "text": "The European Central Bank raised its deposit rate to 2.75%, with effect from 23 December 2026.",
+   "value": 2.75,
+   "unit": "per cent",
+   "source": "ecbmp",
+   "locator": "rates",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f68",
+   "text": "RBI raised the repo rate by 0.50 points to 6.00% on 4 December 2026.",
+   "value": 6.0,
+   "unit": "per cent",
+   "source": "gov",
+   "locator": "para 3",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "f69",
+   "text": "India's external debt was $778.2 billion at the end of June 2026, or 20.8% of GDP.",
+   "value": 778.2,
+   "unit": "USD billion",
+   "source": "ext",
+   "locator": "text",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f70",
+   "text": "The US dollar made up 54.8% of India's external debt at the end of June 2026, and the rupee 29.8%.",
+   "value": 54.8,
+   "unit": "per cent",
+   "source": "ext",
+   "locator": "text",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f71",
+   "text": "Debt due within a year, by residual maturity, was 50.5% of India's reserves at the end of June 2026.",
+   "value": 50.5,
+   "unit": "per cent",
+   "source": "ext",
+   "locator": "text",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f73",
+   "text": "Foreign portfolio investors took a net ₹1,52,692 crore out of Indian securities in 2025-26, a record for any financial year.",
+   "value": -152692,
+   "unit": "rupees crore",
+   "source": "sebiar",
+   "locator": "p. 103",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f74",
+   "text": "In 2025-26 foreign portfolio investors sold a net ₹1,80,832 crore of Indian shares and bought a net ₹25,807 crore of debt.",
+   "value": -180832,
+   "unit": "rupees crore",
+   "source": "sebiar",
+   "locator": "p. 103, Table 6.1",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f75",
+   "text": "The 2025-26 outflow was 2.1% of what foreign portfolio investors held at the end of the year before.",
+   "value": 2.1,
+   "unit": "per cent",
+   "source": "sebiar",
+   "locator": "p. 103",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f76",
+   "text": "In 2024-25 foreign portfolio investors sold a net ₹1,27,041 crore of Indian shares.",
+   "value": -127041,
+   "unit": "rupees crore",
+   "source": "hb181",
+   "locator": "2024-25 row",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f77",
+   "text": "In 2023-24 foreign portfolio investors bought a net ₹2,08,211 crore of Indian shares.",
+   "value": 208211,
+   "unit": "rupees crore",
+   "source": "hb181",
+   "locator": "2023-24 row",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f78",
+   "text": "In 2022-23 foreign portfolio investors sold a net ₹37,632 crore of Indian shares.",
+   "value": -37632,
+   "unit": "rupees crore",
+   "source": "hb181",
+   "locator": "2022-23 row",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f79",
+   "text": "In 2021-22 foreign portfolio investors sold a net ₹1,40,010 crore of Indian shares.",
+   "value": -140010,
+   "unit": "rupees crore",
+   "source": "hb181",
+   "locator": "2021-22 row",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f80",
+   "text": "Foreign portfolio investors sold a net ₹1,17,775 crore of Indian shares in March 2026 alone.",
+   "value": -117775,
+   "unit": "rupees crore",
+   "source": "hb181",
+   "locator": "2025-26 row, March",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f83",
+   "text": "Net foreign portfolio inflows were $17.8 billion in November 2026, and $7.8 billion for the financial year to November.",
+   "value": 17.8,
+   "unit": "USD billion",
+   "source": "gov",
+   "locator": "para 16",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f84",
+   "text": "Deposits by non-resident Indians added $125.6 billion to India's inflows in April to September 2026, which the Governor's statement ties to RBI's swap facility of June.",
+   "value": 125.6,
+   "unit": "USD billion",
+   "source": "resv",
+   "locator": "capital account rows",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f86",
+   "text": "The RBI reference rate was ₹85.58 a dollar at the end of March 2025 and ₹94.65 at the end of March 2026.",
+   "value": 94.6543,
+   "unit": "rupees per US dollar",
+   "source": "hb133",
+   "locator": "2024-25 and 2025-26 rows, end-year",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f87",
+   "text": "The rupee was 92.31 a dollar on 18 December 2026, on the Federal Reserve's noon rate.",
+   "value": 92.31,
+   "unit": "rupees per US dollar",
+   "source": "h10",
+   "locator": "India row",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f88",
+   "text": "The rupee's weakest Federal Reserve noon rate in 2026, up to 18 December, was 96.82 a dollar on 20 May.",
+   "value": 96.82,
+   "unit": "rupees per US dollar",
+   "source": "h10in",
+   "locator": "20-MAY-26",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "f89",
+   "text": "One BIS study of 50 emerging markets, on weekly data from January 2006 to August 2021, finds that local shares tend to rise when the dollar weakens.",
+   "value": 50,
+   "unit": "economies",
+   "source": "wp1000",
+   "locator": "Abstract; section 2",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "f90",
+   "text": "In 14 Asian emerging markets, India among them, a 1% rise in the broad dollar index in one week goes with share returns 0.278% lower in the following week, on average, January 2006 to August 2021. The dollar explains under 1% of the weekly variation (R-squared 0.004).",
+   "value": -0.278,
+   "unit": "per cent a week",
+   "source": "wp1000",
+   "locator": "Table 1, column 1 and its note; section 2",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "f91",
+   "text": "A BIS study of September 2024, on up to 17 emerging economies from 2006 to early 2024, finds that a stronger dollar, measured against advanced economy currencies, goes with smaller foreign flows into local currency bonds and shares in the same month. For shares, the change in the VIX, a gauge of expected US share market swings, matters more.",
+   "value": "VIX larger for equity",
+   "unit": "finding",
+   "source": "qr2409",
+   "locator": "Impact of global factors",
+   "as_of": "2024-09-16"
+  },
+  {
+   "id": "f92",
+   "text": "The same 2024 study finds no significant link between the dollar against advanced economy currencies and flows into foreign currency bonds and loans. With the broad dollar index the link to loans is significant.",
+   "value": "no significant link",
+   "unit": "finding",
+   "source": "qr2409",
+   "locator": "Conclusions; footnote 11",
+   "as_of": "2024-09-16"
+  },
+  {
+   "id": "f93",
+   "text": "An IMF study of 19 emerging and 15 smaller advanced economies finds that a 10% rise in the dollar against the currencies of major advanced economies lowers output in emerging markets by 1.9% within a year. In the smaller advanced economies the effect peaks at 0.6% after one quarter.",
+   "value": -1.9,
+   "unit": "per cent",
+   "source": "esr23",
+   "locator": "ch. 2, pp. 39 and 40",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f95",
+   "text": "An RBI Bulletin article on quarterly data from 2004 to 2021 finds that India's growth lead and bond term premium did most to draw capital in, while global risk aversion drove it out. Interest rate gaps were statistically insignificant.",
+   "value": "pull factors predominant",
+   "unit": "finding",
+   "source": "car",
+   "locator": "Conclusion",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f96",
+   "text": "The same RBI Bulletin article puts portfolio outflows at a 5% chance at 3.2% of GDP after a shock to one factor and at about 7.7% of GDP when shocks to all factors are combined.",
+   "value": 7.66,
+   "unit": "per cent of GDP",
+   "source": "car",
+   "locator": "Conclusion; Table 3",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f97",
+   "text": "A BIS background paper of May 2026 on 20 emerging economies finds that foreign and global factors played the dominant role in easing financial conditions in all emerging regions since January 2025. India, Indonesia, Malaysia, Poland and Thailand were exceptions, where domestic factors played a bigger role.",
+   "value": "domestic factors",
+   "unit": "finding",
+   "source": "pap171",
+   "locator": "p. 20, footnote 11",
+   "as_of": "2026-05-31"
+  },
+  {
+   "id": "f99",
+   "text": "A Federal Reserve note on eight falls of emerging currencies, 2010 to 2023, finds that in six of them investors were losing their appetite for risk. In four of the eight the ten-year US yield fell.",
+   "value": 6,
+   "unit": "episodes of 8",
+   "source": "taper23",
+   "locator": "Table 2; conclusion",
+   "as_of": "2023-10-04"
+  },
+  {
+   "id": "f100",
+   "text": "A BIS bulletin of October 2025 finds that a weaker dollar tends to loosen financial conditions in emerging economies, because debts in dollars get lighter and foreign investors earn more. It also notes losses for their own investors who hold dollar assets unhedged.",
+   "value": "losses for EME investors",
+   "unit": "finding",
+   "source": "bull114",
+   "locator": "Key takeaways; pp. 1 to 3",
+   "as_of": "2025-10-13"
+  },
+  {
+   "id": "f101",
+   "text": "India's external debt was 19.5% of national income in 2025, on World Bank figures. The figure was 49.2% for South Africa, 36.4% for Türkiye, 31.1% for Indonesia and 29.9% for Brazil.",
+   "value": 19.544,
+   "unit": "per cent of GNI",
+   "source": "wbdebt",
+   "locator": "2025",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f102",
+   "text": "Short-term external debt was 21.5% of reserves for India in 2025. It was 89.3% for Türkiye, 79.8% for South Africa, 39.3% for Indonesia and 31.4% for Brazil.",
+   "value": 21.537,
+   "unit": "per cent of reserves",
+   "source": "wbst",
+   "locator": "2025",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f104",
+   "text": "The IMF put India's reserves at about 108% of its adequacy measure at the end of March 2026. It regards 100% to 150% as the recommended range.",
+   "value": 108,
+   "unit": "per cent of ARA metric",
+   "source": "esr26",
+   "locator": "Table 2.11",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f105",
+   "text": "On the same IMF measure Brazil stood at 121%, Indonesia at 119.8%, South Africa at about 88% and Türkiye at 78.7% at the end of 2025.",
+   "value": 78.7,
+   "unit": "per cent of ARA metric",
+   "source": "esr26",
+   "locator": "Tables 2.4, 2.12, 2.23, 2.28",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f108",
+   "text": "In the 2013 \"taper tantrum\" the dollar rose 8.8% on average against emerging currencies, and the ten-year US yield rose 1.37 percentage points.",
+   "value": 8.8,
+   "unit": "per cent",
+   "source": "taper23",
+   "locator": "Table 2",
+   "as_of": "2013-12-31"
+  },
+  {
+   "id": "f109",
+   "text": "The rupee touched a then record low of 68.85 a dollar on 28 August 2013, a fall of over 19%. An RBI Deputy Governor said India's high current account deficit made it worse.",
+   "value": 68.85,
+   "unit": "rupees per US dollar",
+   "source": "taper15",
+   "locator": "passage on 2013",
+   "as_of": "2013-08-28"
+  },
+  {
+   "id": "f110",
+   "text": "On 19 March 2020 the Federal Reserve opened temporary dollar lines to nine more central banks. India's was not on the list.",
+   "value": 9,
+   "unit": "central banks",
+   "source": "swap20",
+   "locator": "whole page",
+   "as_of": "2020-03-19"
+  },
+  {
+   "id": "f112",
+   "text": "In the 2020 episode the dollar rose 13% on average against emerging currencies, on a Federal Reserve note's count.",
+   "value": 13,
+   "unit": "per cent",
+   "source": "taper23",
+   "locator": "Table 2",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f113",
+   "text": "In the episode of June to October 2022 the dollar rose 11.4% against emerging currencies and 11.5% against advanced ones.",
+   "value": 11.4,
+   "unit": "per cent",
+   "source": "taper23",
+   "locator": "Table 2",
+   "as_of": "2022-12-31"
+  },
+  {
+   "id": "f114",
+   "text": "India's reserves were $607.3 billion at the end of March 2022 and $578.4 billion a year later.",
+   "value": 578449,
+   "unit": "USD million",
+   "source": "hb144",
+   "locator": "2021-22 and 2022-23 rows",
+   "as_of": "2023-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "Japan spent ¥15.4 trillion buying yen on three days between 30 July and 3 August 2026.",
+   "value": 15399.3,
+   "unit": "yen billion",
+   "source": "mof",
+   "locator": "table",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f116",
+   "text": "The US Treasury bought ¥79.4 billion on 31 July 2026, paid for with euros and not with dollars.",
+   "value": 79.4,
+   "unit": "yen billion",
+   "source": "ny3",
+   "locator": "yen section",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f117",
+   "text": "RBI announced on 5 June 2026 a concessional swap for foreign borrowing by public sector companies and a facility bearing the full hedging cost of fresh 3 to 5-year foreign currency deposits, both open to 30 September 2026.",
+   "value": "2026-09-30",
+   "unit": "end date",
+   "source": "gov6",
+   "locator": "para 27",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f118",
+   "text": "Foreign portfolio investors had taken a net $13.7 billion out of India between April and 2 June 2026.",
+   "value": -13.7,
+   "unit": "USD billion",
+   "source": "gov6",
+   "locator": "para 25",
+   "as_of": "2026-06-02"
+  },
+  {
+   "id": "f120",
+   "text": "Eurosystem staff assumed $1.10 a euro for 2027 to 2029. The figure is a recent average held flat, not a forecast.",
+   "value": 1.1,
+   "unit": "US dollars per euro",
+   "source": "ecbpr",
+   "locator": "Technical assumptions",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f121",
+   "text": "Option prices read by Eurosystem staff put the middle half of outcomes for the euro in 2027 between $1.07 and $1.14.",
+   "value": "1.07 to 1.14",
+   "unit": "US dollars per euro",
+   "source": "ecbpr",
+   "locator": "Table 5",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f122",
+   "text": "RBI's October 2026 projections use ₹95 a dollar for 2026-27. RBI says this does not indicate any \"view\" on the level of the exchange rate.",
+   "value": 95,
+   "unit": "rupees per US dollar",
+   "source": "mpr",
+   "locator": "Table V.2 and note 2",
+   "as_of": "2026-10-23"
+  },
+  {
+   "id": "f125",
+   "text": "Foreign portfolio investors sold a net ₹34,843 crore of Indian shares in October 2026, while Indian institutions bought ₹62,191 crore.",
+   "value": -34843,
+   "unit": "rupees crore",
+   "source": "sebib",
+   "locator": "p. 13",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "n32",
+   "text": "The dollar made up 56.82% of world foreign exchange reserves at the end of June 2026.",
+   "value": "56.82%",
+   "unit": "",
+   "source": "cofer3",
+   "locator": "text",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "n33",
+   "text": "Between 4 September and 27 November 2026, the BIS wrote, spreads on corporate bonds widened across major economies, most for lower-rated borrowers, and high-yield bond sales in the United States slumped.",
+   "value": "widened",
+   "unit": "",
+   "source": "bisqr",
+   "locator": "Overview",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "n1",
+   "text": "In the Federal Reserve's note the swap lines reached outstanding totals of $585 billion in the crisis of 2008 and 2009 and $450 billion in 2020.",
+   "value": "585; 450",
+   "unit": "",
+   "source": "role",
+   "locator": "text above Figure 13",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "n2",
+   "text": "Export invoices were 79% in dollars in the rest of the world, while in Europe the euro led with 66%, over 1999 to 2019.",
+   "value": "79; 66",
+   "unit": "",
+   "source": "role",
+   "locator": "Figure 7 text",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "n4",
+   "text": "The Chicago Fed index was -0.538 in the week to 4 September 2026 and -0.426 in the week to 27 November 2026.",
+   "value": "-0.538; -0.426",
+   "unit": "",
+   "source": "nfci",
+   "locator": "weekly data",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "n5",
+   "text": "The six Federal Reserve noon rates of 18 December 2026: $1.0693 a euro, 161.67 yen, $1.2787 a pound, 1.4418 Canadian dollars, 10.5236 Swedish kronor and 0.8683 Swiss francs a dollar.",
+   "value": "1.0693; 161.67; 1.2787; 1.4418; 10.5236; 0.8683",
+   "unit": "",
+   "source": "h10",
+   "locator": "weekly table",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "n6",
+   "text": "FinLit's sum of the ICE formula on Federal Reserve noon rates: 106.24 for 18 December 2026 and 98.40 for 18 December 2025. It is not ICE's published level.",
+   "value": "106.24; 98.40",
+   "unit": "",
+   "source": "finlit",
+   "locator": "50.14348112 x EURUSD^-0.576 x USDJPY^0.136 x GBPUSD^-0.119 x USDCAD^0.091 x USDSEK^0.042 x USDCHF^0.036 on H.10 rates",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "n7",
+   "text": "Check of FinLit's sum: 92.99 for 16 September 2020, against the close of 93.15 that ICE prints for that day.",
+   "value": "92.99; 93.15",
+   "unit": "",
+   "source": "finlit",
+   "locator": "the same formula; ICE close from the U.S. Dollar Index page",
+   "as_of": "2020-09-16"
+  },
+  {
+   "id": "n8",
+   "text": "FinLit's count on the broad dollar index and RBI Table 181: in the 63 months from April 2021 to June 2026 foreign investors were net sellers of Indian shares in 18 of 29 months in which the dollar rose and in 18 of 34 in which it fell; the correlation was -0.23.",
+   "value": "63; 18; 29; 34; -0.23",
+   "unit": "",
+   "source": "finlit",
+   "locator": "month-end broad index (H.10) against monthly net FPI equity flow (Handbook Table 181)",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "n9",
+   "text": "FinLit's count on Federal Reserve rates: the monthly changes of the broad dollar index and of the rupee rate had a correlation of 0.57 over 250 months, January 2006 to November 2026. The rupee has a weight of 3.4% in that index.",
+   "value": "0.57; 250",
+   "unit": "",
+   "source": "finlit",
+   "locator": "logs of month-end values, H.10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n10",
+   "text": "The broad dollar index stood at 120.97 on 30 September 2026.",
+   "value": "120.9693",
+   "unit": "",
+   "source": "h10b",
+   "locator": "30-SEP-26",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "n11",
+   "text": "The broad dollar index was 117.25 on 20 February 2020 and 126.13 on 23 March 2020.",
+   "value": "117.2454; 126.1262",
+   "unit": "",
+   "source": "h10b",
+   "locator": "20-FEB-20; 23-MAR-20",
+   "as_of": "2020-03-23"
+  },
+  {
+   "id": "n12",
+   "text": "The broad dollar index was 115.28 on 30 December 2021 and 128.45 on 26 September 2022.",
+   "value": "115.283; 128.4539",
+   "unit": "",
+   "source": "h10b",
+   "locator": "30-DEC-21; 26-SEP-22",
+   "as_of": "2022-09-26"
+  },
+  {
+   "id": "n13",
+   "text": "The monthly net flows of foreign portfolio investors into Indian shares, January to December 2025, in rupees crore: -78,027, -34,574, -3,973, 4,223, 19,860, 14,590, -17,741, -34,993, -23,885, 14,610, -3,765 and -22,611.",
+   "value": "twelve months",
+   "unit": "",
+   "source": "hb181",
+   "locator": "2024-25 and 2025-26 rows",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "n14",
+   "text": "SEBI's annual report ties the equity outflow of 2025-26 to US tariff uncertainty, tension in West Asia, subdued corporate earnings and uncertainty over inflation.",
+   "value": "four causes",
+   "unit": "",
+   "source": "sebiar",
+   "locator": "pp. 103 and 104",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "n15",
+   "text": "The RBI Governor put the November 2026 inflow down to strong corporate earnings growth, softer crude oil and better sentiment, as global investors moved away from shares linked to artificial intelligence.",
+   "value": "drivers",
+   "unit": "",
+   "source": "gov",
+   "locator": "para 16",
+   "as_of": "2026-12-04"
+  },
+  {
+   "id": "n16",
+   "text": "The IMF wrote in October 2026 that emerging economies other than China were an exception: financial conditions there had tightened in the year to date, mostly in the first quarter.",
+   "value": "tightened",
+   "unit": "",
+   "source": "gfsr",
+   "locator": "Chapter 1, opening",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "n18",
+   "text": "Assumed for the worked example: a US asset that gains 5% in dollars and an Indian share that gains 10% in rupees. These are assumptions, not market results.",
+   "value": "5%; 10%",
+   "unit": "",
+   "source": "finlit",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "n19",
+   "text": "Assumed for the worked example: an Indian company with a loan of $1,000,000 and a foreign investor with $1,000.",
+   "value": "1000000; 1000",
+   "unit": "",
+   "source": "finlit",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "n20",
+   "text": "The Federal Reserve's temporary lines of March 2020 were of up to $60 billion each for six central banks and $30 billion each for three.",
+   "value": "60; 30",
+   "unit": "",
+   "source": "swap20",
+   "locator": "whole page",
+   "as_of": "2020-03-19"
+  },
+  {
+   "id": "n21",
+   "text": "Before 4 December 2026 corporate bonds had an investment limit of 15% of the outstanding stock for foreign portfolio investors under the General Route.",
+   "value": "15%",
+   "unit": "",
+   "source": "lim26",
+   "locator": "para 2",
+   "as_of": "2026-04-06"
+  },
+  {
+   "id": "n22",
+   "text": "India's Governor's statement of 5 June 2026 names the removal of the short-term, concentration and security-wise limits on government securities under the General Route.",
+   "value": "three limits",
+   "unit": "",
+   "source": "gov6",
+   "locator": "para 27",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "n23",
+   "text": "The Ministry of Finance announced the tax exemption for foreign portfolio investors on government securities on 5 June 2026, with an ordinance of the same day.",
+   "value": "2026-06-05",
+   "unit": "",
+   "source": "pib",
+   "locator": "income tax passage",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "n24",
+   "text": "The Income-tax (Amendment) Ordinance, 2026, No. 2 of 2026, of 5 June 2026 exempted interest and capital gains of a Foreign Institutional Investor on government securities, deemed in force from 1 April 2026.",
+   "value": "2026-04-01",
+   "unit": "",
+   "source": "ord",
+   "locator": "ss. 1(2) and 2",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "n25",
+   "text": "The Taxation and Other Laws (Amendment) Act, 2026, No. 21 of 2026, which got assent on 17 August 2026, carries the same exemption and repeals the ordinance.",
+   "value": "2026-08-17",
+   "unit": "",
+   "source": "act21",
+   "locator": "ss. 1, 4 and 7; Schedule IV serial 13D",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "n26",
+   "text": "The dollar neared 164 yen in July 2026, and moved from around 164 to around 155 yen between 30 July and 3 August.",
+   "value": "164; 155",
+   "unit": "",
+   "source": "ny3",
+   "locator": "yen section",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "n28",
+   "text": "The Federal Reserve note scores countries on current account deficit, government debt, average inflation, change in bank credit, external debt and reserves. The score had the second highest link with the size of the fall, after sensitivity to the VIX.",
+   "value": "six features",
+   "unit": "",
+   "source": "taper23",
+   "locator": "section on vulnerabilities; Table 3",
+   "as_of": "2023-10-04"
+  },
+  {
+   "id": "n29",
+   "text": "The BIS study of 50 emerging markets finds the link between dollar and shares strongest in crises; in calm periods it was moderate and at times positive.",
+   "value": "crises",
+   "unit": "",
+   "source": "wp1000",
+   "locator": "sections 4 to 6",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "n30",
+   "text": "The Ministry of Finance's answers of June 2026 count foreign portfolio investors registered with SEBI among the Foreign Institutional Investors of the law.",
+   "value": "FPIs included",
+   "unit": "",
+   "source": "fiifaq",
+   "locator": "answer 3",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "n34",
+   "text": "The Chicago Fed index was -0.429, -0.433 and -0.438 in the weeks to 4, 11 and 18 December 2026, a little looser each week than the -0.426 of 27 November.",
+   "value": "-0.429; -0.433; -0.438",
+   "unit": "",
+   "source": "nfci",
+   "locator": "weekly data",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "n35",
+   "text": "FinLit's same count with the monthly average of the broad dollar index: foreign investors were net sellers of Indian shares in 22 of 33 months in which the dollar rose and in 14 of 30 in which it fell; the correlation was -0.33.",
+   "value": "22; 33; 14; 30; -0.33",
+   "unit": "",
+   "source": "finlit",
+   "locator": "monthly average of the broad index (H.10) against monthly net flows (RBI Table 181), April 2021 to June 2026",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "n36",
+   "text": "In the same BIS study, on days of European Central Bank policy news, a 1% rise of the broad dollar went with share returns in the Asian emerging markets 0.887% lower on the same day.",
+   "value": -0.887,
+   "unit": "per cent",
+   "source": "wp1000",
+   "locator": "Table 3, column 1",
+   "as_of": "2021-08-31"
+  },
+  {
+   "id": "n37",
+   "text": "The rupee was 95.83 a dollar on 30 September 2026, on the Federal Reserve's noon rate.",
+   "value": 95.83,
+   "unit": "rupees per US dollar",
+   "source": "h10in",
+   "locator": "30-SEP-26",
+   "as_of": "2026-09-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "k1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 120.0528,
+    "end": 125.8799
+   },
+   "key": null,
+   "result": 0.04853781003025337,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.85"
+  },
+  {
+   "id": "k2",
+   "fn": "absolute_return",
+   "args": {
+    "start": 120.9693,
+    "end": 125.8799
+   },
+   "key": null,
+   "result": 0.04059377048556945,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.06"
+  },
+  {
+   "id": "k3",
+   "fn": "absolute_return",
+   "args": {
+    "start": 98.397,
+    "end": 106.244
+   },
+   "key": null,
+   "result": 0.0797483663119809,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.97"
+  },
+  {
+   "id": "k4",
+   "fn": "cagr",
+   "args": {
+    "start": 6018492,
+    "end": 15143764.7,
+    "years": 18
+   },
+   "key": null,
+   "result": 0.05260075177900414,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "5.3"
+  },
+  {
+   "id": "k5",
+   "fn": "ratio",
+   "args": {
+    "part": 4598639.6,
+    "whole": 15143764.7
+   },
+   "key": null,
+   "result": 0.30366554757681885,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "30.4"
+  },
+  {
+   "id": "k6",
+   "fn": "ratio",
+   "args": {
+    "part": 8202910.9,
+    "whole": 15143764.7
+   },
+   "key": null,
+   "result": 0.5416691993372031,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "54.2"
+  },
+  {
+   "id": "k7",
+   "fn": "less",
+   "args": {
+    "amount": 0.49,
+    "minus": 0.1
+   },
+   "key": null,
+   "result": 0.39,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.39"
+  },
+  {
+   "id": "k8",
+   "fn": "less",
+   "args": {
+    "amount": 57.79,
+    "minus": 56.32
+   },
+   "key": null,
+   "result": 1.4699999999999989,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.47"
+  },
+  {
+   "id": "k9",
+   "fn": "absolute_return",
+   "args": {
+    "start": 117.2454,
+    "end": 126.1262
+   },
+   "key": null,
+   "result": 0.07574540237825955,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "7.6"
+  },
+  {
+   "id": "k10",
+   "fn": "absolute_return",
+   "args": {
+    "start": 115.283,
+    "end": 128.4539
+   },
+   "key": null,
+   "result": 0.11424841477060799,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "11.4"
+  },
+  {
+   "id": "k11",
+   "fn": "amount_for",
+   "args": {
+    "units": 1000000,
+    "per_unit": 85.5814
+   },
+   "key": null,
+   "result": 85581400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "8,55,81,400"
+  },
+  {
+   "id": "k12",
+   "fn": "amount_for",
+   "args": {
+    "units": 1000000,
+    "per_unit": 94.6543
+   },
+   "key": null,
+   "result": 94654300.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "9,46,54,300"
+  },
+  {
+   "id": "k13",
+   "fn": "less",
+   "args": {
+    "amount": 94654300,
+    "minus": 85581400
+   },
+   "key": null,
+   "result": 9072900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "90,72,900"
+  },
+  {
+   "id": "k14",
+   "fn": "units_bought",
+   "args": {
+    "amount": 94139.54000000001,
+    "nav": 94.6543
+   },
+   "key": null,
+   "result": 994.5616839382891,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "994.56"
+  },
+  {
+   "id": "k15",
+   "fn": "less",
+   "args": {
+    "amount": 1000,
+    "minus": 994.56
+   },
+   "key": null,
+   "result": 5.440000000000055,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "5.44"
+  },
+  {
+   "id": "k15b",
+   "fn": "ratio",
+   "args": {
+    "part": 5.44,
+    "whole": 1000
+   },
+   "key": null,
+   "result": 0.00544,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.54"
+  },
+  {
+   "id": "k16",
+   "fn": "absolute_return",
+   "args": {
+    "start": 85.5814,
+    "end": 94.6543
+   },
+   "key": null,
+   "result": 0.10601485836875768,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "10.6"
+  },
+  {
+   "id": "k17",
+   "fn": "absolute_return",
+   "args": {
+    "start": 85581.40000000001,
+    "end": 99387.015
+   },
+   "key": null,
+   "result": 0.16131560128719546,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "16.13"
+  },
+  {
+   "id": "k18",
+   "fn": "share_of",
+   "args": {
+    "amount": 778.2,
+    "share": 0.548
+   },
+   "key": null,
+   "result": 426.45360000000005,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "426"
+  },
+  {
+   "id": "k19",
+   "fn": "total",
+   "args": {
+    "values": [
+     78027,
+     34574,
+     3973,
+     -4223,
+     -19860,
+     -14590,
+     17741,
+     34993,
+     23885,
+     -14610,
+     3765,
+     22611
+    ]
+   },
+   "key": null,
+   "result": 166286.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,66,286"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Under the General Route, foreign portfolio investors together may hold up to 6% of central government bonds outside the Fully Accessible Route, and up to 2% of state government bonds.",
+   "instrument": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026, para 9 and Table I",
+   "effective": "2026-12-04",
+   "source": "nri26",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors, and other non-residents that RBI may notify",
+   "start_read": "para 2: \"These Directions shall be applicable with immediate effect\"; dated 4 December 2026"
+  },
+  {
+   "id": "r2",
+   "rule": "Foreign portfolio investment in \"specified securities\" of the central government has no limit under the Fully Accessible Route. New issues of 5, 7, 10, 15, 30 and 40 years qualify.",
+   "instrument": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026, paras 6(2) and 13 to 15",
+   "effective": "2026-12-04",
+   "source": "nri26",
+   "effective_basis": "issue",
+   "applies_to": "investments by foreign portfolio investors in the named government securities",
+   "start_read": "para 2: \"These Directions shall be applicable with immediate effect\"; dated 4 December 2026"
+  },
+  {
+   "id": "r3",
+   "rule": "Foreign portfolio investment in corporate debt securities, other than money market instruments, has no investment limit under the Single Access Route. Some instruments, such as bonds with an option that can be used within a year, stay closed.",
+   "instrument": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026, paras 17 to 20",
+   "effective": "2026-12-04",
+   "source": "nri26",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors, and other non-residents that RBI may notify",
+   "start_read": "para 2: \"These Directions shall be applicable with immediate effect\"; dated 4 December 2026"
+  },
+  {
+   "id": "r4",
+   "rule": "No new money may enter under the Voluntary Retention Route. Older investments run to the end of their retention periods.",
+   "instrument": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026, para 7",
+   "effective": "2026-12-04",
+   "source": "nri26",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "para 2: \"These Directions shall be applicable with immediate effect\"; dated 4 December 2026"
+  },
+  {
+   "id": "r5",
+   "rule": "Individuals living abroad, non-resident Indians and overseas citizens of India included, may invest in Indian debt without registering as a foreign portfolio investor and without a limit under these Directions.",
+   "instrument": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026, paras 30 and 31",
+   "effective": "2026-12-04",
+   "source": "nri26",
+   "effective_basis": "issue",
+   "applies_to": "individuals resident outside India, non-resident Indians and overseas citizens of India included",
+   "start_read": "para 2: \"These Directions shall be applicable with immediate effect\"; dated 4 December 2026"
+  },
+  {
+   "id": "r6",
+   "rule": "Individuals living outside India may trade listed Indian shares on an exchange. Each stays below 10% of a company, and all such individuals together at or below 24%.",
+   "instrument": "Foreign Exchange Management (Non-debt Instruments) (Third Amendment) Rules, 2026, S.O. 3030(E)",
+   "effective": "2026-06-12",
+   "source": "ndi3",
+   "effective_basis": "start",
+   "applies_to": "an individual person resident outside India",
+   "start_read": "rule 1(2): in force on the date of publication in the Official Gazette, which is 12 June 2026"
+  },
+  {
+   "id": "r7",
+   "rule": "The holding of a foreign portfolio investor, counted with its investor group, stays below 10% of an Indian company. At 10% or more it is reclassified as foreign direct investment.",
+   "instrument": "Master Direction, Foreign Investment in India, Annex 2 paras 1.2 to 1.4, updated up to 15 June 2026",
+   "effective": "2026-06-15",
+   "source": "fimd",
+   "effective_basis": "consolidated",
+   "applies_to": "foreign portfolio investors, each counted with its investor group",
+   "start_read": "no start read; the date is that of the updated text"
+  },
+  {
+   "id": "r8",
+   "rule": "An Indian company may borrow abroad up to $1 billion outstanding, or up to total borrowing of 300% of its net worth, whichever is higher. The limit does not bind borrowers under a financial regulator.",
+   "instrument": "Foreign Exchange Management (Borrowing and Lending) (First Amendment) Regulations, 2026, reg. 5",
+   "effective": "2026-02-16",
+   "source": "ecbreg",
+   "effective_basis": "start",
+   "applies_to": "borrowers eligible to raise external commercial borrowings",
+   "start_read": "reg. 1(2): in force on publication in the Official Gazette; Circular No. 22 gives 16 February 2026"
+  },
+  {
+   "id": "r9",
+   "rule": "Foreign loans run at least three years on average, with set exceptions. Manufacturers may also borrow for one to three years on average, up to $150 million outstanding.",
+   "instrument": "Foreign Exchange Management (Borrowing and Lending) (First Amendment) Regulations, 2026, reg. 6",
+   "effective": "2026-02-16",
+   "source": "ecbreg",
+   "effective_basis": "start",
+   "applies_to": "borrowers eligible to raise external commercial borrowings; the shorter terms are for manufacturers",
+   "start_read": "as in r8"
+  },
+  {
+   "id": "r10",
+   "rule": "A resident individual may send up to $250,000 abroad in a financial year under the Liberalised Remittance Scheme.",
+   "instrument": "Master Direction, Liberalised Remittance Scheme, paras 1 and 2",
+   "effective": "2015-05-26",
+   "source": "lrs",
+   "effective_basis": "start",
+   "applies_to": "resident individuals",
+   "start_read": "table in para 2: 26 May 2015, 2,50,000"
+  },
+  {
+   "id": "r11",
+   "rule": "Interest and capital gains of Foreign Institutional Investors on Indian government securities are exempt from income tax, subject to the information the rules ask for.",
+   "instrument": "Income-tax Act, 2025, Schedule IV serial 13D, as amended by the Taxation and Other Laws (Amendment) Act, 2026",
+   "effective": "2026-04-01",
+   "source": "act21",
+   "effective_basis": "start",
+   "applies_to": "Foreign Institutional Investors, which include foreign portfolio investors registered with SEBI",
+   "start_read": "section 1(2): \"deemed to have come into force on the 1st day of April, 2026\""
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "New Foreign Exchange Management (Foreign Investment) Rules would replace the Non-debt Instruments Rules of 2019, which govern foreign holdings of shares.",
+   "stage": "draft for comments, which closed on 31 August 2026",
+   "announced": "2026-07-21",
+   "expected": "not announced",
+   "source": "draft"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How does global liquidity affect Indian stocks?",
+   "bank_ids": [
+    "MAC-18"
+   ]
+  },
+  {
+   "q": "What is the dollar index (DXY), and why is it rising?",
+   "bank_ids": [
+    "CUR-04"
+   ]
+  },
+  {
+   "q": "Is the US dollar expected to weaken next year, and what would that mean for emerging markets?",
+   "bank_ids": [
+    "MAC-13"
+   ]
+  },
+  {
+   "q": "Are global financial conditions tight or loose right now?",
+   "bank_ids": [
+    "MAC-16"
+   ]
+  },
+  {
+   "q": "How much of the world's reserves is in dollars now, and does a lower share mean selling?",
+   "bank_ids": [
+    "CUR-10"
+   ]
+  },
+  {
+   "q": "Which emerging economies are most at risk from a strong dollar?",
+   "bank_ids": [
+    "CTY-EM-03"
+   ]
+  },
+  {
+   "q": "What is a central bank swap line, and does India have one with the Federal Reserve?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the DXY the same as the Federal Reserve’s broad index?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a rising dollar index mean that the rupee is falling?",
+   "bank_ids": []
+  },
+  {
+   "q": "How does a fall in the rupee change the return on a US investment?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/dollar-share-of-world-reserves",
+   "/learn/economy/us-fed-and-global-markets",
+   "/learn/economy/fpi-and-dii-flows",
+   "/learn/economy/japan-prices-boj-and-market-reforms",
+   "/learn/economy/rupee-and-forex-reserves",
+   "/learn/economy/stablecoins-and-their-regulation"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "This is the meaning used on this page."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The company owed ₹90,72,900 more without borrowing another dollar."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Two are in wide use, and their levels cannot be compared with each other."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "The euro and the pound are quoted in dollars, so they enter with a minus sign."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The Reserve Bank rewrote the rules for foreign money in Indian debt on 4 December 2026, with immediate effect."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "On 21 July 2026 the Reserve Bank put out draft rules that would replace the 2019 rules on foreign holdings of shares."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "An ordinance of that day did it, counted from 1 April 2026."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "These are assumptions that a forecast of growth or inflation needs."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The Reserve Bank of India was not on that list, and no source read here says why."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Those gains and losses come from the exchange rate, not from the asset."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "One reading is a poor guide to a trend."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The meaning of zero belongs beside each number."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The Federal Reserve's H.10 page has the broad index day by day, updated every week."
+  }
+ },
+ "glossary": {
+  "Eurodollar": "A US dollar held or lent outside the United States; the word has nothing to do with the euro.",
+  "Global liquidity": "The ease of financing in global financial markets, measured mainly by credit in the major currencies to borrowers outside their home areas.",
+  "Dollar index": "An average of the US dollar's value against several currencies, set to a round number at its start.",
+  "Financial conditions index": "One number that sums up interest rates, credit costs, share prices and market swings, to show how easy it is to raise money.",
+  "Swap line": "An agreement by which one central bank gives another its currency for a set time, against the other’s currency.",
+  "Valuation effect": "A change in a share or total that comes from exchange rates or prices and not from buying or selling.",
+  "Hedging": "Fixing an exchange rate in advance, at a cost, so that later moves of the currency do no harm.",
+  "Balance sheet effect": "The change in how strong a borrower looks when a currency move alters the size of its debts.",
+  "Risk premium": "The extra return investors ask for bearing a risk.",
+  "VIX": "A gauge of the swings in US share prices that option prices imply for the coming month.",
+  "Correlation": "A number from −1 to 1 that tells how closely two series move together, without saying why.",
+  "Foreign portfolio investor": "A foreign investor registered to hold Indian shares and bonds in stakes too small to run a company.",
+  "Taper": "A step-by-step slowing of a central bank’s bond buying."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 67,
+  "calcs_recomputed": 20,
+  "findings": 15,
+  "fixed": 15,
+  "notes": 2,
+  "notes_open": [
+   "Some linked Knowledge Centre pages are not published yet.",
+   "No official text read explains the dollar's moves of December 2026.",
+   "The statistical annex of the IMF chapter of 2023 was not read, so the years behind its estimate are not given."
+  ]
+ },
+ "refresh": {
+  "rule": "Move the dollar indices, the two US conditions indices, the Federal Reserve's balance sheet and the rupee to one new date together, with FinLit's sum of the ICE formula worked again on the same day's noon rates. Replace BIS credit and IMF reserve shares when a new quarter is out. The five cases keep their dates. Read the official explanations of the dollar for each new quarter before any reason is told.",
+  "every": "quarter",
+  "next_review": "2027-04-05",
+  "watch": [
+   "The New York Fed's currency report for October to December 2026",
+   "BIS global liquidity indicators for end-September 2026",
+   "IMF reserve shares for the fourth quarter of 2026, due around the end of March 2027",
+   "Final Foreign Exchange Management (Foreign Investment) Rules",
+   "Rupee values of the 6% and 2% limits for 2027-28",
+   "The first Federal Reserve decision of 2027"
+  ]
+ }
+}
