@@ -341,7 +341,7 @@ def test_rule2_a_two_part_question_gets_both_parts_or_says_which_the_call_did_no
     assert "gave no figure for its capex plan, and didn't say how it's funded" in blocks(none, "verdict")[0]["text"]
     amount = "Vikram Sen: The new plant will cost Rs 400 crore and should start in Q3 FY28."
     unfunded = S.company(_call([amount], {"capex": [{"point": "The new plant will cost Rs 400 crore", "page": 3, "quote": amount[12:]}]}), q)
-    assert "didn't say how its capex plan is funded; it said that the new plant will cost" in blocks(unfunded, "verdict")[0]["text"]
+    assert "Kappa's management didn't say how its capex plan is funded; its chief financial officer said that the new plant will cost" in blocks(unfunded, "verdict")[0]["text"]
     funds = "Asha Rao: The whole plant will be paid for from internal accruals, with no new debt at all."
     both = S.company(_call([amount + " " + funds], {"capex": [{"point": "The new plant will cost Rs 400 crore", "page": 3, "quote": amount[12:]},
                                                              {"point": "It is to be paid for from internal accruals, with no new debt", "page": 3, "quote": funds[10:]}]}), q)
@@ -353,7 +353,7 @@ def test_rule3_reported_is_not_guided():
     said = "Vikram Sen: Credit costs were low at 48 basis points in the quarter across the book."
     doc = S.company(_call([said], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]}),
                     "What is Kappa's management guiding on credit cost?")
-    assert blocks(doc, "verdict")[0]["text"].startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's chief financial officer gave no guidance on credit cost; it said that credit costs were low at")
+    assert blocks(doc, "verdict")[0]["text"].startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's management gave no guidance on credit cost; its chief financial officer said that credit costs were low at")
     ahead = said + " We expect credit costs to stay within that range through the next year."
     doc = S.company(_call([ahead], {"guidance": [{"point": "Credit costs were low at 48 basis points", "page": 3, "quote": said[12:]}]}),
                     "What is Kappa's management guiding on credit cost?")
@@ -399,4 +399,91 @@ def test_rule8_a_part_too_long_is_shortened_at_a_clause_not_dropped():
     doc = S.company(_call([long], {"margins": [{"point": "The price increase taken across the portfolio in the second quarter has fully played out, and the company is now looking at all the other levers for steady growth", "page": 3, "quote": long[12:]}]}),
                     "Is Kappa's growth coming from volume or price?")
     lead = blocks(doc, "verdict")[0]["text"]
-    assert "gave no split between volume and price; it said that the price increase" in lead and D.words_in(lead, doc["cells"]) <= 45
+    assert "Kappa's management gave no split between volume and price; its chief financial officer said that the price increase" in lead and D.words_in(lead, doc["cells"]) <= 45
+
+
+def test_gave_no_is_said_of_the_whole_call_so_its_subject_is_the_management():
+    doc = S.company(_call(["Vikram Sen: We are adding new capacity with a second packing line at the Pune plant this year."]), "What is Kappa's capex plan and how is it funded?")
+    assert blocks(doc, "verdict")[0]["text"].startswith("On the call of 28 Oct 2026 (Q2 FY27), Kappa's management gave no figure")
+
+
+def test_a_later_sentence_that_tempers_the_first_is_told_in_line_one_and_one_that_does_not_is_not():
+    q = "What did management say about demand on the last earnings call?"
+    good = "Asha Rao: Demand in the snacks business stayed healthy through the quarter, particularly in the large cities."
+    soft = "Asha Rao: I would not call it high growth demand, but we have a steady demand in snacks."
+    same = "Asha Rao: Demand for our new pack sizes has also been strong in every region we sell in."
+    pts = lambda second: {"demand": [{"point": "Demand in the snacks business stayed healthy, particularly in large cities", "page": 3, "quote": good[10:]},
+                                     {"point": second[0], "page": 3, "quote": second[1][10:]}]}
+    tempered = S.company(_call([good + " " + soft], pts(("Demand is steady rather than high-growth", soft))), q)
+    lead = blocks(tempered, "verdict")[0]["text"]
+    assert D.validate(tempered) == [] and lead.endswith("though it was described as steady rather than high-growth.") and " he " not in lead
+    assert blocks(tempered, "quote")[0]["items"][1]["text"] == soft[10:]
+    plain = S.company(_call([good + " " + same], pts(("Demand for new pack sizes has been strong", same))), q)
+    assert "though" not in blocks(plain, "verdict")[0]["text"]
+
+
+def test_the_questions_own_word_comes_first_and_an_order_book_answer_is_told_as_one():
+    q = "What did management say about demand on the last earnings call?"
+    figs = "Asha Rao: Revenue rose 40% in the metros and 25% in rural markets in the half year."
+    judge = "Asha Rao: Turning to demand, the festive season has been encouraging across our stores."
+    doc = S.company(_call([figs + " " + judge], {"demand": [{"point": "Revenue rose 40% in metros and 25% in rural markets", "page": 3, "quote": figs[10:]},
+                                                            {"point": "The festive season has been encouraging", "page": 3, "quote": judge[10:]}]}), q)
+    assert "said that the festive season has been encouraging" in blocks(doc, "verdict")[0]["text"]
+    assert [i["text"] for i in blocks(doc, "quote")[0]["items"]] == [judge[10:], figs[10:]]          # the figures stand as its evidence
+    book = "Asha Rao: Our balance order book stands at approximately Rs 812.40 crores across the three businesses."
+    doc = S.company(_call([book], {"demand": [{"point": "Its balance order book is about Rs 812.40 crore", "page": 3, "quote": book[10:]}]}), q)
+    lead = blocks(doc, "verdict")[0]["text"]
+    assert D.validate(doc) == [] and lead.startswith("On demand, Kappa's management pointed to its order book on the call of 28 Oct 2026 (Q2 FY27): about {")
+    assert D.to_text(doc).split("\n")[0].endswith("about \u20b9812 crore.")
+
+
+def test_the_outlook_gives_every_guidance_the_call_gave_and_a_call_with_no_card_takes_the_quarter_its_transcript_names():
+    rev = "Vikram Sen: Our revenue growth guidance for the year is now 4% to 6% in constant currency."
+    mar = "Vikram Sen: Our operating margin guidance remains at 18% to 20% for the year as a whole."
+    w = _call([rev + " " + mar, "Asha Rao: That was the Q2 FY27 call; Q2 FY27 was a good quarter."], {"guidance": [
+        {"point": "Revenue growth guidance for the year is 4% to 6% in constant currency", "page": 3, "quote": rev[12:]},
+        {"point": "The operating margin guidance was kept at 18% to 20%", "page": 3, "quote": mar[12:]}]})
+    w["cards"] = []
+    doc = S.company(w, "What did management say about the outlook on the last call?")
+    text = D.to_text(doc).split("\n")[0]
+    assert D.validate(doc) == [] and "4% to 6%" in text and "18% to 20%" in text and "(Q2 FY27)" in text
+
+
+def test_a_second_quote_must_add_something():
+    q = "What did management say about demand on the last earnings call?"
+    own = "Asha Rao: Demand for our biscuits stayed strong in the quarter across all our channels."
+    eco = "Asha Rao: In India, the economic activity remained resilient, supported by domestic consumption."
+    doc = S.company(_call([own + " " + eco], {"demand": [{"point": "Demand for its biscuits stayed strong", "page": 3, "quote": own[10:]},
+                                                         {"point": "Economic activity stayed resilient", "page": 3, "quote": eco[10:]}]}), q)
+    assert [i["text"] for i in blocks(doc, "quote")[0]["items"]] == [own[10:]]
+
+
+def test_what_finlit_does_hold_is_offered_when_the_call_gave_no_figure():
+    said = "Asha Rao: How much market share we can get for the new molecule is linked with the final clinical outcome we will get."
+    w = _call([said])
+    w["registry"] = {"company": {"kpis": {"india_revenue": [{"value": 1200.0, "periodEnd": "2026-09-30"}]}}}
+    doc = S.company(w, "Is Kappa gaining or losing market share?")
+    assert blocks(doc, "followups")[0]["items"][0]["text"] == "How have Kappa's India sales grown?"
+    assert "India sales" not in str(blocks(S.company(_call([said]), "Is Kappa gaining or losing market share?"), "followups"))
+
+
+def test_a_sentence_on_the_economy_or_one_joined_by_however_never_tempers():
+    q = "What did management say about demand on the last earnings call?"
+    own = "Asha Rao: Demand for our biscuits stayed strong in the quarter across all our channels."
+    eco = "Asha Rao: In India, however, demand in the economy was not as broad as a year ago."
+    joined = "Asha Rao: When I look at demand, however, we continue to see new stores picking up."
+    for other in (eco, joined):
+        doc = S.company(_call([own + " " + other], {"demand": [{"point": "Demand for its biscuits stayed strong", "page": 3, "quote": own[10:]},
+                                                               {"point": "Demand is picking up in new stores", "page": 3, "quote": other[10:]}]}), q)
+        assert "though" not in blocks(doc, "verdict")[0]["text"]
+
+
+def test_a_second_quote_with_a_figure_adds_only_the_figure_the_subject_asks_for():
+    q = "What did management say about demand on the last earnings call?"
+    own = "Asha Rao: Rural demand for our biscuits stayed strong in the quarter across all channels."
+    reach = "Asha Rao: Our direct reach in rural markets has gone up by more than 1.5x over two years."
+    grew = "Asha Rao: Rural volumes grew 9% in the quarter, ahead of the urban markets we serve."
+    for other, kept in ((reach, False), (grew, True)):
+        doc = S.company(_call([own + " " + other], {"demand": [{"point": "Rural demand for its biscuits stayed strong", "page": 3, "quote": own[10:]},
+                                                               {"point": "Its rural reach widened", "page": 3, "quote": other[10:]}]}), q)
+        assert (other[10:] in [i["text"] for i in blocks(doc, "quote")[0]["items"]]) is kept

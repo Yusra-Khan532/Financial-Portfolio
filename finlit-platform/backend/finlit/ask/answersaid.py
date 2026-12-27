@@ -271,6 +271,11 @@ class _Call:
         # the quarter and the call's day from the Concall Monitor's card (the results-call rule, #2824), else the filing's day
         self.day = str((card or {}).get("date") or "")[:10]
         self.quarter = str((card or {}).get("quarter") or "") if (card or {}).get("resultsCall", True) else ""
+        if not (card or {}).get("quarter") and (card is None or card.get("resultsCall", True)):
+            # no card of the Concall Monitor's: the quarter the transcript itself names most ("Q2 FY27"), if it names one
+            from collections import Counter
+            named = Counter(re.sub(r"\s+", " ", m).replace("'", "") for m in re.findall(r"\bQ[1-4]\s?FY\s?'?\d{2}\b", self.speakers.text))
+            self.quarter = re.sub(r"Q(\d)\s?FY\s?", r"Q\1 FY", named.most_common(1)[0][0]) if named else ""
         self.results = bool((card or {}).get("resultsCall"))
 
     def when(self) -> str:
@@ -532,6 +537,32 @@ _LINE_FIGURE = re.compile(r"\d+:\d+|(?:(?:Rs\.?|INR|\u20b9)\s?)\d[\d,]*(?:\.\d+)
                           r"\d[\d,]*(?:\.\d+)?(?:\s?%\s?(?:to|-|\u2013)\s?\d[\d.]*\s?%|\s?%|\s?(?:basis points|bps)\b|\s?(?:lakh crores?|crores?|cr\b)|\s?(?:million|billion|lakh|thousand)(?:\s+[a-z]+)?|\s?times\b)?", re.I)
 
 
+_JUDGES = re.compile(r"\b(?:strong\w*|weak\w*|robust|healthy|encouraging|steady|stable|soft\w*|subdued|muted|rising|picking up|improv\w*|slow\w*|"
+                     r"resilient|firm|buoyant|sluggish|recover\w*|pick(?:ed)? up|good|positive|negative)\b", re.I)
+# words that limit what was said ("not ... high growth, but steady"); "however" and "yet" mostly only join two sentences, so they are no sign
+_TEMPERS = re.compile(r"\b(?:not|n't|but|although|though|only|slow\w*|weak\w*|soft\w*|muted|subdued|moderat\w*|challeng\w*|pressure|rather than)\b", re.I)
+# a second quote on the economy at large adds nothing to what the company said of its own business
+_MACRO = re.compile(r"\becono\w*|\bGDP\b|\bmacro\w*|\bgeopolitic\w*|\binterest rates?\b", re.I)
+
+
+def _asked_word(subject: str, question: str) -> "re.Pattern[str]":
+    """The question's own word for its subject ("demand", "outlook", "market share"), to find the sentence that answers it in those words."""
+    for k, rx, *_ in SUBJECTS:
+        if k == subject:
+            m = rx.search(question or "")
+            if m:
+                if subject == "volprice":
+                    return re.compile(r"\bvolumes?\b|\bpric(?:e|es|ing)\b", re.I)
+                return re.compile(r"\b" + re.escape(m.group(0).strip()) + r"\b", re.I)
+    return re.compile(r"(?!x)x")
+
+
+def _measure(point: str) -> str:
+    """What a guidance point is of ("revenue", "margin"), so that two guidances of one measure are not told as two."""
+    m = re.search(r"\b(revenue|margin|growth|volume|ebitda|profit|capex|tax rate|cost)\w*", point or "", re.I)
+    return m.group(1).lower() if m else ""
+
+
 def figures_to_cells(d: F._Doc, text: str, period: str, src: str, key: str) -> str:
     """Every figure of a line made a cell ("\u20b91,112 crore" an amount, "44 basis points" as written), so that no figure is typed; periods and years
     stay words."""
@@ -544,7 +575,7 @@ def figures_to_cells(d: F._Doc, text: str, period: str, src: str, key: str) -> s
         cid = f"{key}{n[0]}"
         n[0] += 1
         amount = re.fullmatch(r"(?:(?:Rs\.?|INR|\u20b9)\s?)?(\d[\d,]*(?:\.\d+)?)\s?(lakh crores?|crores?|cr)?", raw, re.I)
-        if amount and (amount.group(2) or "").lower().startswith(("cr", "lakh")) and "." not in amount.group(1):     # "\u20b91,732.55 crore" stays as written
+        if amount and (amount.group(2) or "").lower().startswith(("cr", "lakh")):
             v = float(amount.group(1).replace(",", "")) * (100000 if amount.group(2).lower().startswith("lakh") else 1)
             d.put(cid, D.cell(v, "inr_cr", period, src))
         else:
@@ -584,13 +615,28 @@ def _clause_with(quote: str, fig: str) -> str:
 
 
 def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[str, Any], also: Optional[Dict[str, Any]], notes: str,
-              first: Optional[Dict[str, Any]], src: str) -> Tuple[str, bool]:
+              first: Optional[Dict[str, Any]], src: str, mgmt: str = "", temper: Optional[Dict[str, Any]] = None) -> Tuple[str, bool]:
     """Line one, and whether it quotes the first quote (verdict `quoted`). What the call did not give comes first ("gave no figure for its
     market share", "gave no guidance on credit cost", "didn't say how its capex plan is funded"); then what was said, in the article's point, with
     the figure asked for as a cell; `also`: the point that answers a question's second part (how the capex plan is funded). Where the point would
     say less than the first quote, the figure, or a reason the point gives, stands in the speaker's words between quotation marks. At most 45 words:
-    a part too long is shortened at a clause, never dropped while a shorter form fits."""
+    a part too long is shortened at a clause, never dropped while a shorter form fits. "Gave no ..." is said of the whole call, so its subject is
+    the management (`mgmt`), and the speaker who said the rest is named after it ("its chief financial officer said that ..."). `temper`: a later
+    point of the management's that tempers the first ("steady rather than high growth"), told in the same line. On demand, a call that answers
+    with its order book alone is told so ("On demand, X's management pointed to its order book ...")."""
     when, period = call.when(), call.quarter or day(call.day) or day(call.filed)
+    mgmt = mgmt or said_by
+    whose = mgmt[:-len(" management")] if mgmt.endswith(" management") else ""
+    role = said_by[len(whose) + 1:] if whose and said_by.startswith(whose + " ") else ""
+    its = "it" if role in ("", "management") else f"its {role}"
+    book = (subject == "demand" and top and re.search(r"\border book\b", top["quote"], re.I) and not re.search(r"\bdemand\b", top["quote"], re.I)
+            and _ASKED_FIGURE["capex"].search(top.get("point") or ""))
+    if book:                                               # the call's answer on demand is its order book: the amount, as its point gives it
+        amount = _ASKED_FIGURE["capex"].search(top["point"]).group(0).strip()
+        about = "about " if re.search(r"\b(?:about|approximately|around|nearly)\b", top["point"] + " " + top["quote"], re.I) else ""
+        line = f"On demand, {mgmt} pointed to its order book on {when}: {about}{amount}."
+        head = figures_to_cells(d, line, period or day(call.filed), src, "said.l")
+        return head, False
     text = call.speakers.text
     say = _first_sentence(top.get("point") or "", 60) if top else ""
     cause = bool(say and D.CAUSAL.search(say))
@@ -600,6 +646,11 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
         more = _first_sentence(also["point"], 40)
         if more and not D.CAUSAL.search(more):
             say = say.rstrip(".") + "; " + _lower_first(more, text)
+    if say and temper and temper.get("point") and temper is not top:
+        t = _first_sentence(temper["point"], 30).rstrip(".")
+        m = re.match(r"^.+?\b(?:is|was|are|were|stays|stayed|remains|remained)\s+(.+)$", t)
+        if t and not D.CAUSAL.search(t):                 # never "he": the speaker is named in the quote below
+            say = say.rstrip(".") + (f", though it was described as {m.group(1)}." if m else f", though it was also said that {_lower_first(t, text)}.")
     fig = ""
     if first:
         m = (_ASKED_FIGURE.get(subject) or re.compile(r"(?!x)x")).search(first["text"])
@@ -607,8 +658,8 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
     clause = ""
     if first and (cause or (fig and _digits(fig) not in _digits(say))):
         clause = first["text"] if cause or not say else _clause_with(first["text"], fig)
-    base = f"On {when}, {said_by}" + (f" {notes}" if notes else "")
-    joiner = "; it said that " if notes else " said that "
+    base = f"On {when}, {mgmt} {notes}" if notes else f"On {when}, {said_by}"
+    joiner = f"; {its} said that " if notes else " said that "
 
     def compose(say_part: str, clause_part: str) -> str:
         if say_part and clause_part:
@@ -616,7 +667,7 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
         if say_part:
             return f"{base}{joiner}{_lower_first(say_part, text)}"
         if clause_part:
-            return f"{base}{'; it' if notes else ''} said \u201c{clause_part}\u201d" + ("" if clause_part[-1:] in ".?!" else ".")
+            return f"{base}{'; ' + its if notes else ''} said \u201c{clause_part}\u201d" + ("" if clause_part[-1:] in ".?!" else ".")
         return f"{base}; what it did say is below." if notes else f"{base} spoke of {_subject(subject)[2]}; the words are below, with the page."
     words = lambda t: D.words_in(figures_to_cells(F._Doc("x"), t, period or "-", "s", "w"), {})       # noqa: E731
     for say_part, clause_part in ((say, clause), (say, ""), ("", clause), ("", "")):
@@ -686,16 +737,32 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     lead_by, _ = _who(found[0]["name"], role, short, bool(found[0].get("opening")))
     seen = [p["quote"] for p in found] + [t for t in spoken if usable({"quote": t})]      # what the management said on the subject itself
     notes = _notes(subject, question, seen, heading)
-    # the question's second part (how the capex plan is funded): the point that answers it, when the first does not
+    asked_word = _asked_word(subject, question)
+    # the question's own word first: a sentence that judges it ("the festive season has been encouraging" on demand) is the answer, and the
+    # figures beside it are its evidence
+    lead_p = next((p for p in found if asked_word.search(p["quote"]) and _JUDGES.search(p["quote"])), None)
+    if lead_p is not None and not asked_word.search(found[0]["quote"]):
+        found.remove(lead_p)
+        found.insert(0, lead_p)
+        lead_by, _ = _who(found[0]["name"], role, short, bool(found[0].get("opening")))
+    # the question's second part (how the capex plan is funded), or the outlook's second guidance (the margin beside revenue growth): the point
+    # that answers it, when the first does not
     also = next((p for p in found if _ASKS_FUNDING.search(question) and subject == "capex" and _FUNDS.search(p["quote"]) and not _FUNDS.search(found[0]["quote"])), None)
+    if subject == "guidance":
+        also = next((p for p in found[1:] if re.search(r"\bguid\w*", p["point"], re.I) and re.search(r"\d", p["point"]) and _measure(p["point"]) != _measure(found[0]["point"])), None)
+    # a later sentence of the management's that tempers the first ("I would not say that high growth demand, but we have a steady demand")
+    temper = None if _TEMPERS.search(found[0]["quote"]) else next((p for p in found[1:] if p is not also and p.get("point") and _TEMPERS.search(p["quote"])
+                                                                           and asked_word.search(p["quote"]) and not _MACRO.search(p["quote"])), None)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": ""},
                                     {"kind": "scope", "text": f"{name}: {call.when()}; the company's own words, with the page."}]
     quotes, rest = [], []
-    if also is not None and also in found:                 # the second part's quote stands beside the first
-        found.remove(also)
-        found.insert(1, also)
+    second = also if also is not None else temper
+    if second is not None and second in found:           # the second part's quote, or the one that tempers the first, stands beside the first
+        found.remove(second)
+        found.insert(1, second)
     for p in found:
-        if len(quotes) < QUOTES and D.words_in(p["quote"], {}) <= QUOTE_WORDS and p["quote"] not in {q["text"] for q in quotes}:
+        adds = not quotes or p is second or (not _MACRO.search(p["quote"]) and (bool(asked_word.search(p["quote"])) or bool((_ASKED_FIGURE.get(subject) or asked_word).search(p["quote"]))))
+        if len(quotes) < QUOTES and adds and D.words_in(p["quote"], {}) <= QUOTE_WORDS and p["quote"] not in {q["text"] for q in quotes}:
             _, by = _who(p["name"], role, short, bool(p.get("opening")))
             quotes.append({"text": p["quote"], "speaker": f"{by}; {call.when()}, page {p['page']}", "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
         elif p["quote"] not in {q["text"] for q in quotes}:
@@ -704,7 +771,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         blocks.append({"kind": "quote", "items": quotes})
     first = quotes[0] if quotes and quotes[0]["text"] == found[0]["quote"] else None
     top_src = d.source(f"{name}: earnings call transcript", date=call.filed, page=found[0]["page"], link=call.link)
-    line, quoted = _line_one(call, d, subject, lead_by, found[0], also, notes, first, top_src)
+    line, quoted = _line_one(call, d, subject, lead_by, found[0], also, notes, first, top_src, f"{F.whose(short)} management", temper)
     blocks[0] = {"kind": "verdict", "text": line, **({"quoted": {"source": first["source"], "text": first["text"]}} if quoted and first else {})}
     table = _claims_table(d, who.get("claims") or [], call.link, words)
     if table:
@@ -783,6 +850,9 @@ def _close(d: F._Doc, who: Dict[str, Any], typ: str, blocks: List[Dict[str, Any]
         told.add(src)
     ask = [f"What went well and what did not in {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?",
            f"How has {short} changed over the last five years?"]
+    held = (((who.get("registry") or {}).get("company") or {}).get("kpis") or {}) if isinstance(who.get("registry"), dict) else {}
+    if typ == "management" and any(isinstance(c, dict) and c.get("value") is not None for c in held.get("india_revenue") or []):
+        ask = [f"How have {F.whose(short)} India sales grown?"] + ask[:2]          # what FinLit does hold, by the company's filing
     return {"v": D.VERSION, "type": typ, "subject": {"kind": "company", "id": who["symbol"], "name": who["name"]}, "private": False, "cells": cells,
             "blocks": [*blocks, {"kind": "sources", "items": [s for s in d.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": x} for x in ask]}]}
 
