@@ -4825,7 +4825,24 @@ async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: 
     except Exception:
         log.warning("ask ladder: the companies a FAQ names could not be read", exc_info=True)
         return False
+    theirs = [s for s in theirs if not exchange_as_exchange(asked, s)]
     return bool(theirs) and not ours
+
+
+EXCHANGES = ("NSE", "BSE", "MCX")
+
+
+def exchange_as_exchange(text: str, symbol: str) -> bool:
+    """Whether a text names a listed exchange (BSE, MCX; NSE) as an exchange, not as the company (the coordinator, 27 Dec 2026, 21:46: MKT-27
+    was asked "Which company do you mean?" for "What is the difference between NSE and BSE?"): the company only where its full name, or its
+    shares, stock, results or figures stand by it ("BSE share price", "How were BSE's results?", "the shares of MCX"). Pure: tested."""
+    sym = str(symbol or "").upper()
+    if sym not in EXCHANGES or not re.search(rf"\b{sym}\b", text or ""):
+        return False
+    company = (rf"\b{sym}(?:'s|’s)?\s+(?:ltd|limited|shares?|stock|share price|results?|profits?|revenue|earnings|dividends?|ipo|q[1-4]|"
+               rf"quarter\w*|market cap\w*|valuation)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings) of {sym}\b|"
+               r"\bmulti commodity exchange of india (?:ltd|limited)\b")
+    return not re.search(company, text or "", re.I)
 
 
 _ASKS_COMPANIES = re.compile(r"\b(?:compan(?:y|ies)|stocks|firms|makers|players|leaders|lenders|banks|insurers|who)\b", re.I)

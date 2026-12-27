@@ -501,3 +501,39 @@ def test_inter_is_a_prefix_not_a_stem(a, b, same):
     # the coordinator (27 Dec 2026, 21:46): CUR-08's "intervene" read the CBDC FAQ's "interest" as its subject
     from finlit.ask.asksubject import stem
     assert (stem(a) == stem(b)) is same
+
+
+@pytest.mark.parametrize("text,symbol,exchange", [
+    ("What is the difference between NSE and BSE?", "BSE", True),          # MKT-27: an exchange named as an exchange
+    ("How does MCX settle gold futures?", "MCX", True),
+    ("BSE share price today?", "BSE", False),                                # near misses: the company
+    ("How were BSE's results?", "BSE", False),
+    ("Who holds the shares of MCX?", "MCX", False),
+    ("Is BSE Ltd expensive?", "BSE", False),
+    ("What is the difference between NSE and BSE?", "TCS", False),          # no exchange: as before
+])
+def test_an_exchange_named_as_an_exchange_is_no_company(text, symbol, exchange):
+    from finlit.ask import ladder
+    assert ladder.exchange_as_exchange(text, symbol) is exchange
+
+
+async def test_the_exchanges_faq_asks_no_company_back():
+    from finlit.ask import ladder
+
+    class GW:                                          # the company finder reads BSE in the FAQ's question
+        async def json(self, path, params=None, subject=""):
+            return {}
+    line = ("- NSE and BSE are India's two main stock exchanges. FinLit answers this as: \"What is the difference between NSE and BSE?\" "
+            "(FinLit Learn: Stock exchanges › Questions people ask › What is the difference between NSE and BSE? · 27 Dec 2026, x)")
+    import finlit.ask.companies as C
+    async def named_in(gw, q, *a, **k):
+        return ["BSE"] if "BSE" in q else []
+    orig, C.named_in = C.named_in, named_in
+    try:
+        import time
+        assert not await ladder.company_faq_lead(GW(), [line], "What is the difference between price-return and total-return indices?",
+                                                 time.monotonic() + 5)
+        bse = line.replace("What is the difference between NSE and BSE?", "How were BSE's results?")
+        assert await ladder.company_faq_lead(GW(), [bse], "How did results go?", time.monotonic() + 5)
+    finally:
+        C.named_in = orig
