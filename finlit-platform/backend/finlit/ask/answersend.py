@@ -27,6 +27,7 @@ from . import (
     answermove,
     answerplan,
     answerreport,
+    answertopic,
     companies,
     companywords,
     explainswitch,
@@ -76,6 +77,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
         named += [s for s in both if s in listed and s not in named]
         split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
+    if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
+        doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels))
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
+        return doc if doc and not faults else None
     plan = answerplan.plan(question, ["company"] if named or page_symbol else [], named=len(named))
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None

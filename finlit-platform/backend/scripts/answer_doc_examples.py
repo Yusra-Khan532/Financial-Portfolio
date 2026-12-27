@@ -19,6 +19,7 @@ from finlit.ask import (  # noqa: E402
     answermove,
     answermeasure,
     answerreport,
+    answertopic,
     answerwords,
     companywords,
 )
@@ -70,6 +71,10 @@ def files() -> dict:
     docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?", {"TITAN": about["TITAN"]["ratios"], "HDFCBANK": about["HDFCBANK"]["ratios"]})
     docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?")
     docs["concept-cement-earns"] = answerconcept.earns("cement", {}, companywords.company_words("ULTRACEMCO", PAID))
+    for name, q in (("report-crude-oil", "What is happening with crude oil prices, and which Indian sectors does it affect?"), ("report-crude-oil-companies", "Which listed companies are most exposed to crude oil prices?"),
+                    ("report-crude-oil-simply", "Explain crude oil prices to me as a beginner."), ("report-small-caps", "What are the biggest risks for Indian small-cap investors right now?"),
+                    ("report-reit", "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?")):
+        docs[name] = answertopic.topic(q, PAID)
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

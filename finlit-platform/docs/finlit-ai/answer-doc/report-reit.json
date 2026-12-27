@@ -1,0 +1,179 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "reit",
+  "name": "REITs"
+ },
+ "private": false,
+ "cells": {
+  "fd.now": {
+   "value": "6.80%",
+   "unit": "text",
+   "period": "4 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.80%"
+  },
+  "fd.then": {
+   "value": "6.60%",
+   "unit": "text",
+   "period": "a year before 4 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.60%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "A REIT owns buildings that earn rent, passes most of that cash to its unit holders, and trades on the exchanges like a share. FinLit holds no payout figures for the Embassy Office Parks REIT, so it can't set them against a deposit here."
+  },
+  {
+   "kind": "scope",
+   "text": "What a REIT is, from FinLit's Learn page of 11 Dec 2026; deposit rates as on 4 Dec 2026."
+  },
+  {
+   "kind": "table",
+   "title": "A REIT beside a bank fixed deposit",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Question",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "reit",
+     "label": "REIT",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fd",
+     "label": "Fixed deposit",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "What you hold"
+      },
+      "reit": {
+       "text": "Units of a trust that owns rented property."
+      },
+      "fd": {
+       "text": "Money lent to a bank for a set time."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What you are paid"
+      },
+      "reit": {
+       "text": "A share of the rent left after costs. It can go up or down."
+      },
+      "fd": {
+       "text": "Interest agreed at the start."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What you get back"
+      },
+      "reit": {
+       "text": "The market price on the day you sell."
+      },
+      "fd": {
+       "text": "The money you put in."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What can go wrong"
+      },
+      "reit": {
+       "text": "Empty offices, lower rents, dearer loans, a lower unit price."
+      },
+      "fd": {
+       "text": "Rates may rise after you have locked yours."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Who sets the rules"
+      },
+      "reit": {
+       "text": "SEBI"
+      },
+      "fd": {
+       "text": "RBI"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to compare the two yourself",
+   "items": [
+    {
+     "claim": "Start from the deposit rate.",
+     "meaning": "The top rate for deposits over one year at major banks was {fd.now} on 4 Dec 2026, against {fd.then} a year earlier."
+    },
+    {
+     "claim": "Then work out the REIT's payout.",
+     "meaning": "Add up what it paid for each unit over a year and divide by the unit's price. Its filings on the exchange give both."
+    },
+    {
+     "claim": "Add what happened to the unit's price.",
+     "meaning": "A good payout can be undone by a lower price. A deposit has no such swing."
+    },
+    {
+     "claim": "Compare them after tax.",
+     "meaning": "A REIT's payout has parts that are taxed in different ways, while interest is added to your income."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Real Estate Investment Trusts (REITs)",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/realty/realty/real-estate-investment-trusts"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Interest rates and bond yields",
+     "date": "2026-12-13",
+     "link": "/learn/economy/interest-rates-and-bond-yields"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is dividend yield?"
+    },
+    {
+     "text": "Where are bank deposit rates now?"
+    }
+   ]
+  }
+ ]
+}
