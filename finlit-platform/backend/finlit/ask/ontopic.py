@@ -64,6 +64,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     page). Pure: tested."""
     question, answer, named = _plain(question), _plain(answer), _plain(named)
     best = 0.0
+    both = both_stand(question, answer)
     for line in _body(answer):
         tail = ""
         src = _SOURCE_LINE.search(line)
@@ -73,7 +74,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
         if lead and not _NOT_LEAD.search(lead) and len(_TABLE_RUN.findall(lead)) < 2:
             cite = _CITE.search(line + " " + tail)
             ctx = ((cite.group(1) if cite else "") + " " + tail).strip()
-            got = _score(question, lead, named, ctx)
+            got = _score(question, lead, named, ctx, both)
             rest = line[len(lead):].lstrip(" ;") if line.startswith(lead) else ""
             if got < ON_TOPIC and rest:
                 # the subject in one clause or sentence, what is asked in the next ("Indian IT companies bill in dollars. The rupee fell from
@@ -84,7 +85,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
                 # never a flattened table, a ticker, a source or a question (a pronoun is fine here: "they yield more" points back at the lead)
                 clean = not _TABLE_RUN.search(nxt) and "·" not in nxt and not re.search(r"\bsources?\s*:|[?:]\s*$", nxt, re.I)
                 if clean and _names_subject(question, pair, named, whole=True):
-                    got = _score(question, pair, named, ctx)
+                    got = _score(question, pair, named, ctx, both)
             best = max(best, got)
     return best
 
@@ -356,10 +357,16 @@ def direct_of(question: str, first: str) -> float:
     lead = _SENTENCE.split(first.strip(), maxsplit=1)[0]          # the lead is the first sentence: a paragraph matches words by chance
     if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()) or len(_TABLE_RUN.findall(lead)) >= 2 or _assumes_a_name(question, lead):
         return 0.0
-    return _score(question, lead)
+    return _score(question, lead, both_compared=both_stand(question, first))
 
 
-def _score(question: str, text: str, named: str = "", context: str = "") -> float:
+def both_stand(question: str, reply: str) -> bool:
+    """Whether the reply names both things the question compares, each standing together (stands_together) somewhere in it. Pure: tested."""
+    seqs = compared_seqs(question)
+    return len(seqs) >= 2 and all(stands_together(seq, reply) for seq in seqs[:2])
+
+
+def _score(question: str, text: str, named: str = "", context: str = "", both_compared: bool = False) -> float:
     """The core of the test: the text names the question's subject (any distinctive capitalised word of it; a word the text starts the same way
     counts, "Fed" for "Federal") and enough of what it asks (a quarter of the other content words, one at least); a figure lifts it to 0.8."""
     said = _words(text)
@@ -395,10 +402,10 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         # a pair that is finance together ("central bank", "interest rate") is how the question asks, not what it is about: its words leave
         # the question's own, so the rest ("neutral") decides
         how = {w for m in _FINANCE_PHRASE.finditer(question) for w in _words(m.group(0))}
-        kept = compared_generic(question)
+        # MKT-27 (the coordinator, 27 Dec 2026): a generic word inside a compared thing counts only when the reply names BOTH things
+        # compared, each standing together (both_compared); a reply about one side reads as main reads it
+        kept = compared_generic(question) if both_compared else set()
         own = {w for w in topic - (_GENERIC - kept) - _FRAME if not w.isdigit()}
-        if kept and not any(stands_together(seq, text) for seq in compared_seqs(question)):
-            return 0.0        # a compared thing kept its generic words: one of the two must stand in the line together ("price return")
         own = (own - how) or own        # never all of them: "What is the policy rate?" still asks its own words
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0
