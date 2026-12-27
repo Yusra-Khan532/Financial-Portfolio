@@ -30,7 +30,9 @@ def wrong_values(table: Dict[str, Any], gap_of: Any) -> Dict[str, List[float]]:
     rows = table.get("rows") or {}
     rev, tot = list(rows.get("revenue") or []), rows.get("total_income")
     now, ago = _at(tot, -1), _at(tot, -5)
-    out: Dict[str, List[float]] = {"q_revenue": [now] if now is not None and now != _at(rev, -1) else [], "rev_profit_gap": []}
+    shown = next((i for i in range(-1, -len(rev) - 1, -1) if _at(rev, i) is not None), -1)      # the alert reads the last quarter that has a figure
+    was = [t for t in {now, _at(tot, shown)} if t is not None and t != _at(rev, shown)]
+    out: Dict[str, List[float]] = {"q_revenue": was, "rev_profit_gap": []}
     for places in ((-1,), (-5,), (-1, -5)):
         r = list(rev)
         if len(r) < 5 or any({-1: now, -5: ago}[p] is None for p in places):
