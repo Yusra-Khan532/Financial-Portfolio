@@ -137,7 +137,7 @@ class _Lines:
         self.span = "quarter"                                                     # or "year": answerabout.py reads years with the same lines
         lender = kind in ("bank", "nbfc")
         self.names = {"rev": "Interest earned" if kind == "bank" else "Revenue", "oi": "Other income", "inc": "Total income", "exp": "Total expenses",
-                      "op": "Operating profit (after interest)" if lender else "Operating profit", "opm": "Operating margin", "fin": "Interest paid",
+                      "op": "Operating profit (after interest)" if lender else "Operating profit", "opm": "Operating margin", "npm": "Net profit margin", "fin": "Interest paid",
                       "nii": "Net interest income" if kind == "bank" else "Revenue less interest paid", "dep": "Depreciation", "oth": "All other costs", "exc": "Exceptional items, before tax",
                       "disc": "Discontinued operations, after tax", "pbt": "Profit before tax", "pbx": "Profit before tax, without one-off items", "tax": "Tax",
                       "np": "Net profit", "npc": "Net profit without discontinued operations", "eps": "Earnings per share", "debt": "Borrowings", "fcf": "Free cash flow"}
@@ -165,8 +165,8 @@ class _Lines:
         if key == "pbx":
             a, b = self.v("pbt", when), self.v("exc", when)
             return round(a - (b or 0), 2) if a is not None else None
-        if key in ("opm", "taxs", "ois", "fins", "cov"):
-            top, bottom = {"cov": ("op", "below"), "opm": ("op", "rev"), "taxs": ("tax", "pbt"), "ois": ("oi", "pbt"), "fins": ("fin", "op")}[key]
+        if key in ("opm", "npm", "taxs", "ois", "fins", "cov"):
+            top, bottom = {"cov": ("op", "below"), "opm": ("op", "rev"), "npm": ("np", "rev"), "taxs": ("tax", "pbt"), "ois": ("oi", "pbt"), "fins": ("fin", "op")}[key]
             a, b = self.v(top, when), self.v(bottom, when)
             return round(a / b * 100, 1) if a is not None and b is not None and a > 0 and b > 0 else None
         return _at(self.q["rows"], dict(FIELDS)[key], i)
@@ -181,6 +181,7 @@ class _Lines:
                     "below": ("sum", "interest plus depreciation", ("fin", "dep"), "inr_cr"),
                     "cov": ("share", "operating profit as a share of interest plus depreciation", ("op", "below"), "pct"),
                     "opm": ("share", "operating profit as a share of revenue", ("op", "rev"), "pct"),
+                    "npm": ("share", "net profit as a share of revenue", ("np", "rev"), "pct"),
                     "taxs": ("share", "tax as a share of profit before tax", ("tax", "pbt"), "pct"),
                     "ois": ("share", "other income as a share of profit before tax", ("oi", "pbt"), "pct"),
                     "fins": ("share", "interest as a share of operating profit", ("fin", "op"), "pct")}
@@ -209,7 +210,7 @@ class _Lines:
         if cid not in self.d.cells:
             now, then = self.c(key)[1:-1], self.c(key, when)[1:-1]
             span = f"{self.period('now')} against {self.period(when)}"
-            if key in ("opm", "taxs", "ois", "fins"):
+            if key in ("opm", "npm", "taxs", "ois", "fins"):
                 self.d.cells[cid] = D.derive("difference", f"this {self.span}'s share less the other {self.span}'s", [now, then], self.d.cells, "pp", span, signed=True)
             elif self.pct(key, when) is not None:
                 self.d.cells[cid] = D.derive("growth", "the change in percent", [now, then], self.d.cells, "pct", span, signed=True)

@@ -22,6 +22,7 @@ from . import (
     answerdoc,
     answerfill,
     answerlenders,
+    answermeasure,
     answermove,
     answerplan,
     companies,
@@ -32,7 +33,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
+FILLED = ("measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -87,6 +88,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question) if answerplan.earns(question) else answerconcept.about(question)) if not named else None
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
+    elif plan["type"] == "measure" and syms:
+        who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
+        # a lender's margin is another measure: two companies then get the whole comparison, one keeps its plain answer
+        doc = answermeasure.measure(who, question) or (answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split) if len(who) > 1 else None)
     elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
         # beside another company, members mean the carmaker: the truck maker is told in one part under the table
@@ -168,7 +173,7 @@ def _words(sym: str, levels: Sequence[str]) -> Dict[str, Any]:
         return companywords.company_words(sym, levels)
     except Exception:                                      # noqa: BLE001 (a report that cannot be read leaves the answer without its words)
         log.warning("ask: the industry reports were not read for %s", sym, exc_info=True)
-        return {"does": None, "said": []}
+        return {"does": None, "said": [], "beside": []}
 
 
 async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None, more: str = "", levels: Sequence[str] = ("free",)) -> Dict[str, Any]:

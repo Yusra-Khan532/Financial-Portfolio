@@ -258,40 +258,12 @@
    "basis": null,
    "source": "s3",
    "display": "5"
-  },
-  "y.debt.now": {
-   "value": 11378.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹11,378 crore",
-   "short": "11,378"
-  },
-  "y.debt.then": {
-   "value": 164.2,
-   "unit": "inr_cr",
-   "period": "FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹164 crore",
-   "short": "164"
-  },
-  "y.op.now": {
-   "value": 8355.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s3",
-   "loss": true,
-   "display": "₹8,355 crore",
-   "short": "8,355"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Titan Company: sales grew from FY21 to FY26. Against it: it owes more."
+   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Titan Company: sales grew from FY21 to FY26. Against it: interest took more of operating profit."
   },
   {
    "kind": "scope",
@@ -309,7 +281,6 @@
    "right": {
     "title": "What stands against it",
     "points": [
-     "It owes more. Borrowings were {y.debt.now} in FY26 and {y.debt.then} in FY21, against an operating profit of {y.op.now} in FY26.",
      "In the Sep 2026 quarter: interest took more of operating profit. It was {q.fins.now}, against {q.fins.then} a year earlier."
     ]
    }

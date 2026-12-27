@@ -206,9 +206,10 @@ def _shown(d: Dict[str, Any], levels: Sequence[str]) -> List[Dict[str, Any]]:
 
 
 def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, Any]:
-    """See the module. {"does": None, "said": []} when no report the member may read is about the company."""
+    """See the module. {"does": None, "said": [], "beside": []} when no report the member may read is about the company."""
     does: Optional[Dict[str, Any]] = None
     said: List[Dict[str, Any]] = []
+    beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
     seen: set = set()
     for doc_id in reports_of(symbol):
         d = pack.doc(doc_id, "full")
@@ -239,7 +240,13 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                     continue
                 seen.add(x)
                 said.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": told, **base})
-    return {"does": does, "said": said}
+            whole = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b") if names else None
+            for x in _split(_flat(str(s.get("body_html") or ""))) if key != "cos" and whole else ():
+                if whole.search(x) and x not in seen and "\u27e6" not in x and not _OPEN.match(x) and 8 <= len(x.split()) <= 45 and x.endswith(".") and "FinLit's sources do" not in x and \
+                        not re.search(r"\bthe team's\b|\bhere\b|\b(?:this|the) group\b|\bthis report\b|\b(?:above|below)[.,]|\bFinLit's report of\b", x):
+                    seen.add(x)
+                    beside.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+    return {"does": does, "said": said, "beside": beside}
 
 
 # ------------------------------------------------------------------------------------------------ into an answer document

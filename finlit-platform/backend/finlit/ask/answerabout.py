@@ -35,6 +35,15 @@ JOINED: Dict[str, Tuple[str, str, int]] = {"HDFCBANK": ("2024", "HDFC Ltd merged
 JOINED_SRC = {"HDFCBANK": ("FinLit Learn: General Insurance, growth drivers (HDFC Limited's merger into the bank, 1 July 2023)", "2026-12-21", "/learn/sectors/financial-services/insurance/general-insurance?view=full")}
 
 
+# the rule below that sees a merger in the figures alone (sales and the number of shares both jump) speaks only once it has been shown on three real mergers
+RULE_SHOWN = False
+
+
+def unsure_debt(who: Dict[str, Any]) -> bool:
+    """A jeweller's gold on loan may stand outside its borrowings, and FinLit's figures cannot say: the amounts are shown in the table and nothing is concluded from them."""
+    return who.get("symbol") == "TITAN" or bool(re.search(r"\bjewel", str(who.get("industry") or ""), re.I))
+
+
 class _Years:
     """The company's yearly figures: the newest year against the one five years earlier, or the earliest held."""
 
@@ -81,7 +90,7 @@ class _Years:
                 a, e = F._at(rows, "net_profit", k), F._at(rows, "eps", k)
                 return a / e if a and e and a * e > 0 and abs(e) >= 0.5 else 0.0
             a, b, u, v = shares(i - 1), shares(i), F._at(rows, "revenue", i - 1) or 0, F._at(rows, "revenue", i) or 0
-            if a > 0 and b > 0 and u > 0 and 1.15 <= b / a <= 1.9 and v / u >= 1.4:
+            if RULE_SHOWN and a > 0 and b > 0 and u > 0 and 1.15 <= b / a <= 1.9 and v / u >= 1.4:
                 return f"In {self.x.q['periods'][i]} sales and the number of shares both jumped, as when a business joins, so not all of the rise is its own growth."
         return ""
 
@@ -113,7 +122,7 @@ class _Years:
     def times(self, key: str) -> Optional[str]:
         """"{rev.times}", how many times the earlier figure, when it is at least twice as much."""
         a, b = self.x.v(key), self.x.v(key, "then")
-        if a is None or b is None or b <= 0 or not 2 <= a / b < MANY:
+        if a is None or b is None or b <= 0 or (key == "debt" and unsure_debt(self.who)) or not 2 <= a / b < MANY:
             return None
         self.x.c(key), self.x.c(key, "then")
         self.own.put(f"{key}.times", D.derive("times", f"the {self.last} figure divided by the {self.first} one", [f"{key}.now", f"{key}.then"], self.own.cells, "x", f"{self.last} against {self.first}"))
@@ -181,7 +190,7 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
     if up and p is not None and a is not None and not y.split and not table:
         out.append((up > 0, 4.5, f"Its operating margin is {'higher' if up > 0 else 'lower'}. Operating profit {F._moved(p)} {x.by('op')} while sales {F._moved(a)} {x.by('rev')}, {span}."))
     debt, was, eq = x.v("debt"), x.v("debt", "then"), x.v("op")
-    if debt is not None and was is not None and eq and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
+    if debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
         out.append((debt < was, 5.5 if debt >= MANY * max(was, 1) else 3, f"It {'owes less' if debt < was else 'owes more'}. Borrowings were {x.c('debt')} in {y.last} and {x.c('debt', 'then')} in {y.first}, against an operating profit of {x.c('op')} in {y.last}."))
     rows = x.q["rows"].get("free_cash_flow") or []
     held = [(i, rows[i]) for i in range(x.q["j"], x.q["i"] + 1) if i < len(rows) and rows[i] is not None]
@@ -235,7 +244,7 @@ def _table(y: _Years) -> Optional[Dict[str, Any]]:
         name = "Sales" if k == "rev" and x.kind == "company" else x.names[k]
         rows.append({"good": "none" if bent or plain or k in ("rev", "oi", "exp", "fin") else "down" if k == "debt" else "up", "cells": {
             "name": {"text": name}, "now": {"cell": "y." + x.c(k)[1:-1]}, "then": {"cell": "y." + x.c(k, "then")[1:-1]},
-            "chg": ({"cell": "y." + t[1:-1]} if (t := y.times(k)) else {"blank": "from a small base"}) if (x.pct(k) or 0) >= 200 and not (bent or plain) else {"blank": "not like for like" if bent else "from below zero" if (x.v(k, "then") or 0) <= 0 else "now below zero"} if bent or plain else {"cell": f"y.{x.chg(k)}"}, "means": {"text": note}}})
+            "chg": ({"cell": "y." + t[1:-1]} if (t := y.times(k)) else {"blank": "see the amounts" if k == "debt" and unsure_debt(y.who) else "from a small base"}) if (x.pct(k) or 0) >= 200 and not (bent or plain) else {"blank": "not like for like" if bent else "from below zero" if (x.v(k, "then") or 0) <= 0 else "now below zero"} if bent or plain else {"cell": f"y.{x.chg(k)}"}, "means": {"text": note}}})
     if len(rows) < 2:
         return None
     unit = {"unit": "\u20b9 crore"}
@@ -415,7 +424,7 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     verdict, does = y.words(_story(b)), b.does
     points: List[Dict[str, Any]] = []
     debt, owed = x.v("debt"), x.v("debt", "then")
-    heavy = x.kind == "company" and debt is not None and owed is not None and debt >= MANY * max(owed, 1) and debt >= (x.v("op") or 0)
+    heavy = x.kind == "company" and not unsure_debt(who) and debt is not None and owed is not None and debt >= MANY * max(owed, 1) and debt >= (x.v("op") or 0)
     if does and D.words_in(f"{does} {verdict}", {}) <= F.VERDICT_WORDS - 2:
         verdict = f"{does} Its{verdict[len(F.whose(b.name)):]}" if verdict.startswith(F.whose(b.name) + " ") else f"{does} {verdict}"
     elif does:

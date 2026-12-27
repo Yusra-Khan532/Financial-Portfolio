@@ -26,8 +26,8 @@ def test_every_sentence_is_whole_dated_and_linked_and_holds_no_live_mark(sym):
 
 
 def test_paid_sections_stay_closed_to_a_free_member_and_to_no_plan():
-    assert W.company_words("HDFCBANK") == {"does": None, "said": []} == W.company_words("HDFCBANK", ("free",))
-    assert W.company_words("NOSUCHCO", ALL) == {"does": None, "said": []}
+    assert W.company_words("HDFCBANK") == {"does": None, "said": [], "beside": []} == W.company_words("HDFCBANK", ("free",))
+    assert W.company_words("NOSUCHCO", ALL) == {"does": None, "said": [], "beside": []}
 
 
 def test_what_a_company_does_is_said_in_words_with_no_figure_in_it():
@@ -76,10 +76,11 @@ def test_the_overview_opens_with_what_it_does_and_closes_line_one_with_the_quart
     assert "Dixon's operating margin was 2.7%" in risks and "other income" not in risks
 
 
-def test_a_change_shows_every_year_and_tells_a_borrowing_many_times_over_as_amounts():
+def test_a_change_shows_every_year_and_concludes_nothing_from_a_jeweller_s_borrowings():
     doc = A.change(who("TITAN", words=W.company_words("TITAN", ALL)))
     assert [r["cells"]["year"]["text"] for r in block(doc, "table")["rows"]] == ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"]
-    assert "\u20b9164 crore to \u20b911,378 crore" in first(doc)
+    told = D.to_text(doc)
+    assert "borrowings" not in first(doc).lower() and "owes" not in told and "69.3" not in told and "| \u20b9164 crore |" in told
 
 
 @pytest.mark.parametrize("make", [A.overview, A.change])
@@ -92,3 +93,39 @@ def test_a_merger_inside_the_years_is_said_and_no_rise_across_it_is_called_growt
 
 def test_a_low_first_year_is_said_only_when_sales_had_fallen_and_have_risen_since():
     assert "FY21 was itself a low year" in D.to_text(A.change(who("MARUTI"))) and "low year" not in D.to_text(A.change(who("TITAN")))
+
+
+async def test_no_paid_sentence_reaches_a_free_answer_even_after_a_paid_one(monkeypatch):
+    """The same process serves a paying member first and a Free one next: the reports are read from one shared cache, the answers are not."""
+    from test_answer_about import HELD
+
+    from finlit.ask import answersend as S
+
+    class About:
+        async def json(self, path, params=None, **k):
+            part = path.rsplit("/", 1)[1]
+            return HELD["DIXON"]["fin" if part == "financials" else part] if part in ("financials", "ratios", "ownership", "events") else None if "price" in path or "registry" in path else \
+                {"industry": "Consumer Durables"} if "taxonomy" in path else {"profile": {"name": "Dixon Technologies (India) Limited"}}
+
+    async def named(gw, q, limit=2):
+        return ["DIXON"]
+    monkeypatch.setattr(S.companies, "named_in", named)
+    held = {(d, s["key"]): s["access"] for d in W.reports_of("DIXON") for s in W.pack.doc(d, "full")["sections"]}
+    assert "paid" in held.values()
+    words = W.company_words("DIXON", ALL)
+    free = {w["text"] for w in [*W.company_words("DIXON")["said"], *W.company_words("DIXON")["beside"]]}
+    paid = {w["text"] for w in [*words["said"], *words["beside"], words["does"]]} - free
+    for q in ("Tell me about Dixon", "How were Dixon's latest results?", "How has Dixon changed over five years?", "Why has Dixon's margin been so low?", "Should I buy Dixon?"):
+        full = D.to_text(await S.build(About(), q, levels=ALL))
+        for levels in ({}, {"levels": ("free",)}):
+            told = D.to_text(await S.build(About(), q, **levels))
+            assert not [t for t in paid if t in told], q
+            assert "company snapshots" not in told and "plan" not in told.lower().replace("plant", "")
+        assert q == "Should I buy Dixon?" or any(t in full for t in paid), q
+
+
+@pytest.mark.parametrize("sym", SEEN)
+def test_every_sentence_given_to_a_free_member_stands_in_a_free_section(sym):
+    got = W.company_words(sym)
+    for w in [*got["said"], *got["beside"]] + ([got["does"]] if got["does"] else []):
+        assert any(s["access"] == "free" and w["text"] in " ".join(W._split(W._flat(s["body_html"]))) for d in W.reports_of(sym) for s in W.pack.doc(d, "full")["sections"] if s["key"] == w["section"])

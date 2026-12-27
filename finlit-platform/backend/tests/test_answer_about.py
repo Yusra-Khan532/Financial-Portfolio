@@ -49,12 +49,13 @@ def test_every_yearly_figure_is_the_stored_one(sym):
 
 
 def test_the_change_leads_with_sales_profit_and_what_is_kept():
-    assert first(A.change(who("TITAN"))) == "Titan Company's sales in FY26 were 4.0 times the FY21 figure, and its net profit 5.2 times. Its operating margin rose to 9.5%, from 8.0%. " \
-        "Its borrowings went from \u20b9164 crore to \u20b911,378 crore."
+    # the wording asked for on 27 Dec 2026 before this file was merged: the measure is named ("its operating margin", not "it keeps")
+    assert first(A.change(who("TITAN"))) == "Titan Company's sales in FY26 were 4.0 times the FY21 figure, and its net profit 5.2 times. Its operating margin rose to 9.5%, from 8.0%."
     dixon = A.change(who("DIXON"))
     assert "operating margin fell to 3.8%, from 4.4%" in first(dixon)                      # a thin margin: a small fall is a large part of it
     assert any(p.startswith("Its operating margin is lower") for p in block(dixon, "twosides")["right"]["points"])
-    assert "It owes more." in text(A.change(who("TITAN")))
+    assert "It owes more." not in text(A.change(who("TITAN"))) and "\u20b9164 crore" in text(A.change(who("TITAN")))                 # its gold on loan may stand elsewhere: the amounts only
+    assert "It owes more." in text(A.change(who("RELIANCE")))
 
 
 def test_years_bent_by_a_one_off_or_a_business_sold_are_said_and_never_ranked():

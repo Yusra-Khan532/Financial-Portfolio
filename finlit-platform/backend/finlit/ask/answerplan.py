@@ -20,7 +20,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "move": ("keyfigures", "chart", "timeline", "points", "nothold"),
     "lately": ("timeline", "table", "watch"),
     "ranking": ("table", "points"),
-    "measure": ("table", "chart", "points"),
+    "measure": ("table", "chart", "quote", "points"),
     "management": ("quote", "table", "points"),
     "advice": ("twosides", "table", "points", "watch"),
     "howto": ("points",),
@@ -73,6 +73,23 @@ def earns(question: str) -> bool:
     return bool(_EARNS.search(question or ""))
 
 
+_MARGIN = re.compile(r"\bmargins?\b|\bprofitability\b", re.I)
+_NET = re.compile(r"\bnet (?:profit )?margins?\b", re.I)
+_DEBT = re.compile(r"\b(?:debt|borrowings?|leverage|indebted)\b", re.I)
+_MORE = re.compile(r"\b(?:growth|grow\w*|valu\w+|p/?e|price|results?|strengths?|risks?|dividends?|sales|revenue|returns?|roe|roce|cash|interest margin|nim|business(?:es)?|segments?|"
+                   r"well|guid\w+|manage\w*|quarter|q[1-4]|and (?:debt|profit)|should i|worth|sector|industry|gross margins?|ebitda|free)\b", re.I)
+_ASIDE = re.compile(r"\s*\(about [^)]*\)\s*$")
+
+
+def measure_asked(question: str) -> Optional[str]:
+    """"margin", "net margin" or "debt" when the question is about that one measure and nothing else, or None."""
+    q = _ASIDE.sub("", " ".join((question or "").split()))
+    margin, debt = bool(_MARGIN.search(q)), bool(_DEBT.search(q))
+    if margin == debt or _MORE.search(q) or re.search(r"\bwhy did\b.*\b(?:fall|fell|drop\w*|rise|rose|improve\w*|shrink|slip\w*|jump\w*)\b", q, re.I):        # one quarter's move is about its results
+        return None
+    return "debt" if debt else "net margin" if _NET.search(q) else "margin"
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
@@ -118,6 +135,9 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
         typ = "measure"
     elif _RISKS.search(q) or _ABOUT.search(q) or len(q.split()) <= 3:
         typ = "overview"
+    # a question on one measure of the companies named ("why is its margin so low", "Dixon against Amber on margin") gets that measure's answer
+    if company and typ in (None, "results", "comparison", "change", "measure") and measure_asked(q):
+        typ = "measure"
     if typ is None:
         return None
     blocks = ("verdict", "sources") if typ == "figure" else ("verdict", "scope", *BLOCKS[typ], *_CLOSE)
