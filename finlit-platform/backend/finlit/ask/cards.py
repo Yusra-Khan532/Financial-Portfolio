@@ -1746,7 +1746,8 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     from . import kpicards as KC
     from . import kpitable as KT
     table = KT.asks_table(question)
-    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table:
+    largest = KT.asks_largest(question)          # row 24 (27 Dec 2026): the N largest of any kind on company measures
+    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table and not largest:
         return None
     try:
         names, symbols = await C.load(gw)
@@ -1770,6 +1771,10 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
             return passes_guard(why)
         if table:                                      # M6 (B3, 22 Dec 2026): several companies of one industry, or an NSE group
             t = await KT.kpi_table_card(conn, question, names, symbols)
+            if t is not None:
+                return passes_guard(t)
+        if largest and not found:                      # no KPI table: the N largest of the group on the company measures asked
+            t = await KT.largest_card(conn, question)
             if t is not None:
                 return passes_guard(t)
         if not KC.asks_kpi(question):

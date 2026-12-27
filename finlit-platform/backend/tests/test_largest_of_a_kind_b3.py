@@ -62,3 +62,69 @@ def test_the_filed_in_column_names_the_filing_a_blank_cell_was_looked_for_in():
     assert KT.kept_in(UNREAD) == "Results filing, filed 17 Oct 2026 (not read yet)"
     assert KT.kept_in(NOT_PRINTED) == "Investor presentation, filed 24 Oct 2026"           # looked in, and the company does not print it
     assert KT.kept_in({"reason": "no_document"}) is None
+
+
+# The general case (the coordinator: "as a general card for any industry"): an industry the registry does not cover, or no KPI asked.
+class _Conn:
+    """The three reads largest_card makes: the group's members, their market values, their latest quarter and ROE."""
+    def __init__(self, members, caps, scores):
+        self.members, self.caps, self.scores = members, caps, scores
+
+    async def fetch(self, sql, *a):
+        if "FROM company_classification" in sql:
+            return [{"symbol": s, "name": n} for s, n in self.members]
+        if "FROM listing_quotes" in sql:
+            return [{"symbol": s, "market_cap": c, "updated_at": __import__("datetime").datetime(2026, 12, 26, 18, 0)} for s, c in self.caps.items()
+                    if s in a[0]]
+        if "FROM scores" in sql:
+            return [dict(r, symbol=s) for s, r in self.scores.items() if s in a[0]]
+        raise AssertionError(sql)
+
+
+PAINTS = [("ASIANPAINT", "Asian Paints Ltd"), ("BERGEPAINT", "Berger Paints (I) Ltd"), ("KANSAINER", "Kansai Nerolac Paints Ltd"),
+          ("INDIGOPNTS", "Indigo Paints Ltd"), ("SHALPAINTS", "Shalimar Paints Ltd")]
+PCAP = {"ASIANPAINT": 236730.0, "BERGEPAINT": 49502.0, "KANSAINER": 14439.0, "INDIGOPNTS": 5128.0, "SHALPAINTS": 875.0}
+PSCORE = {"ASIANPAINT": {"roe": 22.26, "np": 1100.0, "yoy": -8.0, "qend": 20260930.0}, "BERGEPAINT": {"roe": 17.34, "np": 300.0, "yoy": 4.2, "qend": 20260930.0},
+          "KANSAINER": {"roe": 8.88, "np": 120.0, "yoy": None, "qend": 20260930.0}}
+
+
+def test_the_group_named_from_nse_industries_when_the_registry_does_not_cover_it():
+    assert KT.any_group("the three largest paint companies by net profit and ROE")[:2] == ("basic_industry", "Paints")
+    assert KT.any_group("Top 5 private banks with net profit")[:2] == ("basic_industry", "Private Sector Bank")     # the known groups first
+    assert KT.any_group("the largest steel companies by ROE") is None            # Iron & Steel or Iron & Steel Products: never a guess
+    assert KT.any_group("the largest companies by ROE") is None
+
+
+def test_largest_is_read_only_with_a_size_a_group_and_a_company_measure():
+    assert KT.asks_largest("Make a table of the three largest paint companies with their net profit and ROE")
+    assert not KT.asks_largest("Which paint company is the best?")
+    assert not KT.asks_largest("the three largest paint companies")                         # no measure asked
+    assert not KT.asks_largest("Why did the three largest paint companies' net profit fall?")
+    assert not KT.asks_largest("the three largest paint companies by net profit and dealer count")   # a measure FinLit does not hold
+
+
+async def test_the_n_largest_paint_companies_with_their_latest_quarter_and_roe():
+    c = await KT.largest_card(_Conn(PAINTS, PCAP, PSCORE), "Make a table of the three largest paint companies with their net profit and ROE")
+    lines = c["text"].splitlines()
+    assert lines[0] == ("Net profit and ROE of the 3 largest paint companies (NSE basic industry: Paints) by market value (FinLit's nightly listing "
+                        "quotes, 26 Dec 2026), from each one's FinLit company report:")
+    assert lines[1] == ("| Company | Market value | Net profit, Q2 FY27 [FinLit company report, results] | Change on a year earlier | "
+                        "ROE [FinLit company report, ratios] |")
+    assert lines[3] == "| Asian Paints Ltd | ₹2.37 L Cr | ₹1,100 Cr | down 8.0% | 22.3% |"           # FinLit's house style for lakh crore
+    assert lines[5].startswith("| Kansai Nerolac Paints Ltd | ₹14,439 Cr | ₹120 Cr | not worked out")
+    assert c["kind"] == "largest" and [p["to"] for p in c["pages"]] == ["/stocks/ASIANPAINT", "/stocks/BERGEPAINT", "/stocks/KANSAINER"]
+
+
+async def test_fewer_than_two_with_the_measure_gives_no_card():
+    one = {"ASIANPAINT": PSCORE["ASIANPAINT"]}
+    assert await KT.largest_card(_Conn(PAINTS, PCAP, one), "the three largest paint companies by net profit") is None
+
+
+async def test_the_card_chain_gives_it_for_an_industry_the_registry_does_not_cover():
+    from finlit.ask import cards, companies
+    from test_ask import FakeGateway
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    gw = FakeGateway({"/api/stocks/search-index": {"rows": [[s, n] for s, n in PAINTS]}})
+    c = await cards.kpi_card(gw, _Conn(PAINTS, PCAP, PSCORE), "Make a table of the three largest paint companies with their net profit and ROE")
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    assert c and c["kind"] == "largest" and c["text"].startswith("Net profit and ROE of the 3 largest paint companies")

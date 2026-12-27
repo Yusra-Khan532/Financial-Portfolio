@@ -507,3 +507,133 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
                 measures[r["symbol"]] = m
     return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None, side=side, measures=measures,
                       mids=mids)
+
+
+# ------------------------------------------------------------------------------------------------ the N largest of any kind (row 24, general)
+# The coordinator (27 Dec 2026, row 24 of the owner's 35): "the N largest companies of a kind on these measures" is an ordinary question, for
+# any industry. With no KPI asked, or an industry the registry does not cover: the group's members (FinLit's NSE classification), the N largest
+# by market value (the nightly listing quotes, with their date), and the company measures asked from each one's FinLit company report.
+COMPANY_WORDS = r"(?:companies|company|makers|manufacturers|producers|firms|stocks|shares|players)"
+_GROUP_PHRASE = re.compile(r"\b((?:[a-z&]+ ){0,2}[a-z&]+) " + COMPANY_WORDS + r"\b")
+_NAME_STOP = {"&", "and", "of", "other", "products", "product", "the", "-", "/", "allied", "services"}
+
+
+def _stem(w: str) -> str:
+    w = w.lower().strip(".,/-")
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def _name_stems(name: str) -> set:
+    return {_stem(w) for w in re.split(r"[\s/,-]+", name) if w and w.lower() not in _NAME_STOP}
+
+
+def any_group(question: str) -> Optional[Tuple[str, str, str, Tuple[int, int]]]:
+    """(level, NSE name, label, span): a group kpitable already knows, else an NSE basic industry or industry the question names before a word
+    for companies ("paint companies" -> Paints), only when exactly one name matches (never a guess between Iron & Steel and Iron & Steel
+    Products). Pure: tested."""
+    known = group_of(question)
+    if known is not None:
+        return known
+    from .. import taxonomy
+    q = norm(question)
+    idx = taxonomy.levels_index()
+    for m in _GROUP_PHRASE.finditer(q):
+        words = [w for w in m.group(1).split() if w not in ALLOWED or w in ("it",)]
+        if not words:
+            continue
+        want = {_stem(w) for w in words}
+        for level, key, rows in (("basic_industry", "basic_industry", idx["basic_industries"]), ("industry", "industry", idx["industries"])):
+            hits = {r[key] for r in rows if want and want <= _name_stems(r[key])}
+            if len(hits) == 1:
+                name = hits.pop()
+                return level, name, f"{' '.join(words)} {m.group(0).rsplit(' ', 1)[-1]}", m.span()
+            if len(hits) > 1:
+                return None
+    return None
+
+
+def asks_largest(question: str) -> bool:
+    """The N largest of a group on company measures, with no KPI word and nothing else asked. Pure: tested."""
+    q = norm(question)
+    bare = q
+    for _, rx in MEASURES:                   # ROE is a bank KPI word too: a company measure asked is not a KPI asked
+        bare = rx.sub(" ", bare)
+    if not q or len(question) > 200 or OTHER.search(q) or KC.ANY.search(bare) or not (SIZE.search(q) or top_of_group(question)):
+        return False
+    grp = any_group(question)
+    mids = measures_asked(q)
+    if grp is None or not mids:
+        return False
+    rest = q[:grp[3][0]] + " " + q[grp[3][1]:]
+    for k, rx in MEASURES:
+        rest = rx.sub(" ", rest)
+    return not [w for w in rest.split() if w not in ALLOWED and w not in ("by", "with", "their", "on")]
+
+
+def _cap_text(v: float) -> str:
+    from ..report_format import fmt_unit
+    return fmt_unit(float(v), "Cr")
+
+
+async def largest_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """The table for asks_largest, or None (no group, fewer than two companies with a market value, or a measure asked held for fewer than two)."""
+    if conn is None or not asks_largest(question):
+        return None
+    level, nse, label, _ = any_group(question)          # type: ignore[misc]
+    q = norm(question)
+    mids = measures_asked(q)
+    n = (order_asked(question)[1] if order_asked(question)[0] == "size" else None) or top_of_group(question) or DEFAULT_GROUP
+    n = max(2, min(int(n), MOST_COMPANIES))
+    col = "basic_industry" if level == "basic_industry" else "industry"
+    members = await conn.fetch(f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name FROM company_classification c "      # nosec B608 - column from a fixed pair
+                               f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1", nse)
+    name_of = {r["symbol"]: r["name"] for r in members}
+    if len(name_of) < 2:
+        return None
+    caps = {r["symbol"]: (float(r["market_cap"]), r.get("updated_at")) for r in await conn.fetch(
+        "SELECT symbol, market_cap, updated_at FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap IS NOT NULL", list(name_of))}
+    top = sorted(caps, key=lambda s: -caps[s][0])[:n]
+    if len(top) < 2:
+        return None
+    measures: Dict[str, Dict[str, Any]] = {}
+    for r in await conn.fetch(
+            "SELECT DISTINCT ON (symbol) symbol, roe, (metrics->>'q_net_profit')::float8 AS np, (metrics->>'q_profit_yoy')::float8 AS yoy, "
+            "(metrics->>'q_period_end')::float8 AS qend FROM scores WHERE model = 'v1' AND symbol = ANY($1::text[]) "
+            "ORDER BY symbol, (statement = 'consolidated') DESC, updated_at DESC", top):
+        m = measures_of(dict(r))
+        if m:
+            measures[r["symbol"]] = m
+    for m in mids:
+        if sum(1 for s in top if (measures.get(s) or {}).get(m) is not None) < 2:
+            return None
+    ends = {m.get("period_end") for m in measures.values() if m.get("period_end")}
+    latest = max(ends) if ends else None
+    when = max((caps[s][1] for s in top if caps[s][1] is not None), default=None)
+    day = KC._when(when.date().isoformat() if hasattr(when, "date") else when) if when else ""
+    head = ["Company", "Market value"]
+    for m in mids:
+        head += ([f"Net profit, {quarter_label(latest) if latest else 'latest quarter'} {RESULTS_SRC}", "Change on a year earlier"]
+                 if m == "net_profit" else [MEASURE_HEAD[m]])
+    every = [{"net_profit": "Net profit", "roe": "ROE"}[m] for m in mids]
+    names = (", ".join(every[:-1]) + f" and {every[-1]}") if len(every) > 1 else every[0]
+    level_word = "basic industry" if level == "basic_industry" else "industry"
+    lines = [f"{names} of the {len(top)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly listing quotes"
+             + (f", {day}" if day else "") + "), from each one's FinLit company report:",
+             "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for s in top:
+        m = measures.get(s) or {}
+        cells = [str(name_of.get(s) or s), _cap_text(caps[s][0])]
+        for mid in mids:
+            if mid == "net_profit":
+                np_, yoy, end = m.get("net_profit"), m.get("net_profit_yoy"), m.get("period_end")
+                other = f" ({quarter_label(end)})" if np_ is not None and end and latest and end != latest else ""
+                cells.append(_rupees_cr(np_) + other if np_ is not None else "not in FinLit's company report")
+                cells.append((f"up {yoy:.1f}%" if yoy >= 0 else f"down {abs(yoy):.1f}%") if np_ is not None and yoy is not None
+                             else "not worked out (a loss in one of the two quarters, or not held)")
+            else:
+                cells.append(f"{m['roe']:.1f}%" if m.get("roe") is not None else "not in FinLit's company report")
+        lines.append("| " + " | ".join(cells) + " |")
+    pages = [{"to": f"/stocks/{s}", "label": f"{s} company report"} for s in top[:3]]
+    slug = re.sub(r"[^a-z0-9]+", "-", nse.lower()).strip("-")
+    return {"kind": "largest", "text": "\n".join(lines), "pages": pages, "sources": ["get_ratios", "get_financials"], "shared": False,
+            "subject": {"kind": "sector", "id": slug[:80]}}
