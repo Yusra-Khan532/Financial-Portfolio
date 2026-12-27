@@ -335,3 +335,21 @@ def test_another_question_s_pair_never_stands_as_a_block_and_no_definition_repea
 
 def test_a_block_whose_figures_all_stand_above_is_left_out():
     assert G._new_figures(["Prices rose 0.6% and food fell 3.7%.", "Core prices rose 1.2%."], "CPI rose 0.6%; food −3.7%.") == ["Core prices rose 1.2%."]
+
+
+def test_a_name_with_digits_is_one_cell_and_a_level_or_amount_beside_a_name_stays_a_figure():
+    """The coordinator (27 Dec 2026), narrow: Nasdaq-100, Covid-19, an ISIN, an index of FinLit's list and an ordinal are one cell each,
+    never a figure cut out of a name; a date is never cut; "Nifty 26,120", "Sensex 85,000", "Reliance 1,420 crore", "Titan 552" stay figures."""
+    m = G._Made()
+    t = m.named("Of the 369 ETFs on 22 Dec 2026, one tracks the Nasdaq-100: the Nasdaq 100 ETF (ISIN INF247L01AP3), after Covid-19, at the "
+                "216th board meeting.", "s1", "24 Dec 2026")
+    assert [c["value"] for c in m.cells.values()] == ["Nasdaq-100", "Nasdaq 100", "INF247L01AP3", "Covid-19", "216th", "369"]
+    assert D.typed_figure(t) is None and "22 Dec 2026" in t
+    m = G._Made()
+    t = m.named("Nifty 26,120; Sensex 85,000; Reliance 1,420 crore; Titan 552; BSE 500 rose 2%.", "s1", "24 Dec 2026")
+    assert [c["value"] for c in m.cells.values()] == ["BSE 500", "26,120", "85,000", "1,420 crore", "552", "2%"]
+    assert D.typed_figure(t) is None
+    m = G._Made()
+    m.question = "What rank is India in the world?"
+    m.named("India is 5th.", "s1", "")
+    assert [c["value"] for c in m.cells.values()] == ["5th"]                             # the ordinal answering the question: whole

@@ -59,6 +59,30 @@ def _path(link: str) -> str:
     return p if p.startswith("/") else ("/" + p if p else "")
 
 
+# Digits that are part of a name, never figures (the coordinator, 27 Dec 2026, narrow): digits hyphen-joined to a capitalised word
+# (Nasdaq-100, Covid-19); an ISIN by its exact form; the number of an index in FinLit's own list (Nasdaq 100, BSE 500; Nifty's are periods
+# already, answerdoc); an ordinal (216th board meeting; "5th" answering a rank is one cell too, a figure never cut from its "th"). "Nifty 26,120", "Sensex 85,000", "Reliance 1,420
+# crore" and "Titan 552" stay figures.
+_HYPHEN_NAME = re.compile(r"\b[A-Z][A-Za-z]+-\d+\b")
+_ISIN = re.compile(r"\b[A-Z]{2}[A-Z0-9]{9}\d\b")
+_INDEX_NAME = re.compile(r"\b(?:Nasdaq|NASDAQ) 100\b|\bBSE (?:100|200|500)\b|\bS&P (?:500|BSE 500|BSE 100)\b|\bFTSE (?:100|250)\b|\bRussell (?:1000|2000|3000)\b|"
+                         r"\bNikkei 225\b|\b(?:Euro )?Stoxx (?:50|600)\b|\bCAC 40\b|\bDAX(?: 40)?\b|\bMSCI World\b|\bDow Jones 30\b")
+_ORDINAL = re.compile(r"\b\d+(?:st|nd|rd|th)\b")
+# a period, never one that runs on into a figure ("Nifty 26,120" is a level, not "Nifty 26")
+_PERIOD_WHOLE = re.compile("(?:" + D._PERIOD.pattern + r")(?![,.]?\d)", re.I)
+_HIDE = str.maketrans("0123456789", "".join(chr(0xE000 + i) for i in range(10)))
+_SHOW = str.maketrans("".join(chr(0xE000 + i) for i in range(10)), "0123456789")
+
+
+def _names(text: str, question: str, mark: Any) -> str:
+    rxs = (_HYPHEN_NAME, _ISIN, _INDEX_NAME, _ORDINAL)
+    return re.sub("|".join(f"(?:{rx.pattern})" for rx in rxs), mark, text)
+
+
+def _show(text: str) -> str:
+    return text.translate(_SHOW)
+
+
 class _Made:
     """The document being made: its sources (one per page) and the text cells of the figures its words carry."""
 
@@ -66,6 +90,7 @@ class _Made:
         self.sources: List[Dict[str, str]] = []
         self.cells: Dict[str, Dict[str, Any]] = {}
         self.told: List[set] = []
+        self.question = ""
 
     def fresh(self, sentences: Sequence[str]) -> List[str]:
         """The sentences that say something not said already (one point per fact: a sentence whose content words are, four in five, those of
@@ -106,9 +131,23 @@ class _Made:
             self.cells[cid] = {"value": shown, "unit": "text", "period": f"as of {date}" if date else "as published", "basis": None,
                                "source": sid, "display": D.show(shown, "text")}
             return m.group(0).replace(shown, "{" + cid + "}")
+
+        def whole(m: "re.Match[str]") -> str:
+            cid = f"held.{len(self.cells) + 1}"
+            self.cells[cid] = {"value": m.group(0), "unit": "text", "period": f"as of {date}" if date else "as published", "basis": None,
+                               "source": sid, "display": m.group(0)}
+            return cid
         out = []
         for part in re.split(r"(\{[a-z][a-z0-9_.]*\})", text):        # never inside a mark already made
-            out.append(part if D.REF.fullmatch(part or "") else _FIG.sub(cell, D._PERIOD.sub(lambda m: m.group(0).replace(" ", "\u00a0"), part)))
+            if D.REF.fullmatch(part or ""):
+                out.append(part)
+                continue
+            part = _names(part, self.question, lambda m: "{" + whole(m) + "}")     # a name with digits: one cell, the whole name
+            bits = []
+            for bit in re.split(r"(\{[a-z][a-z0-9_.]*\})", part):
+                bits.append(bit if D.REF.fullmatch(bit or "") else
+                            _show(_FIG.sub(cell, _PERIOD_WHOLE.sub(lambda m: m.group(0).translate(_HIDE), bit))))   # a date is never cut
+            out.append("".join(bits))
         return "".join(out).replace("\u00a0", " ")
 
 
@@ -310,6 +349,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
         return closest(question, pieces) or (None if other_company else neighbour(question, first))
     made = _Made()
+    made.question = question
     sid = made.source(lead)
     line, rest = _line_one(lead)
     rest = _own_pair(rest)
