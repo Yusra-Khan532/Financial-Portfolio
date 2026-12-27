@@ -1883,11 +1883,18 @@ def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str =
 # /api/portfolio/overview, which applies the plan), so one member can only ever read their own lists. The answer carries a get_my_* tool, so it
 # is marked personal; the no-key answer is never cached or kept (ask/api.data_answer). A plan without the Equity portfolio gets the plan's line,
 # as the honest reply (never counted). Describes, never advises: what is held, its price and day's move, its share of the value; never a verdict.
-_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b", re.I)
+_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b|"
+                           # the member's own in Hinglish (the coordinator, 26 Dec 2026): "Mere paas kaunse share hain", "meri holdings dikhao"
+                           r"\bmere paas (?:kaunse|kaun se|konse|kon se|kya|kitne|kitna) (?:share|shares|stocks?)\b|\bmeri (?:holdings?|portfolio)\b|"
+                           r"\bmera portfolio\b|\bmere (?:share|shares|stocks?) (?:kaunse|kaun se|konse|kya|dikhao)\b", re.I)
 _MY_WATCH = re.compile(r"\bmy watch ?lists?\b|\bon my watch ?list\b", re.I)
 # hypotheticals, advice, verdicts and the measures other rungs answer (risk: B7's portfolio risk; exposure: get_my_exposure)
 _MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\bsafe\b|\bmean\b|\bbeta\b|\bsharpe\b|\bsortino\b|\bdrawdown\b|"
-                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b",
+                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b|"
+                     # a buy that has not happened, or a definition in the same question ("What is a share, and what do I own when I buy one?",
+                     # AI-CONTENT's find, 26 Dec 2026): what a share is, not the member's list. The question's spaces are collapsed first (my_ask).
+                     r"\b(?:when|once|after|before) (?:i|you|we|one) (?:buy|buys|bought|purchase|invest|get)\b|\bby (?:buying|purchasing)\b|"
+                     r"\bwhat (?:is|are) (?:a|an)\b",
                      re.I)
 MY_SHOWN = 15
 # the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
@@ -3856,10 +3863,17 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
     A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
     the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
-    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     from . import explain, general
-    until = time.monotonic() + general.SECONDS
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if explain.on() and len(set(who)) == 1 and hasattr(gw, "json"):
+        # one company's held items (its rating, people, legal matters, meetings, dates, corporate actions, insider trades, news): from what
+        # FinLit holds, before the rungs (ask/held.py, OWN-AI, 27 Dec 2026); None leaves the rungs to answer as before
+        from . import held
+        got = await held.answer(gw, question, str(who[0]).upper())
+        if got:
+            return got
+    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    until = time.monotonic() + general.SECONDS
     if who or not explain.on():
         return res
     return await general.instead(gw, question, res, until)
@@ -3886,6 +3900,20 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
         if one_unnamed(question, who):
             raise _Unnamed()
+        sym0 = list(dict.fromkeys(str(x) for x in who if x))
+        if len(sym0) == 1:                         # B7, the hand-off (the coordinator's ruling, 26 Dec 2026): switch on, one company named, no
+            from .companyexplain import default_card, owns  # card took it: the explainer owns it; what the ladder would gather never opens it
+            if owns(question):
+                try:
+                    got = await asyncio.wait_for(default_card(gw, question, sym0[0], own=True), timeout=max(0.5, until - time.monotonic()))
+                except Exception:
+                    log.warning("ask ladder: the company explainer could not be made; the ladder answers", exc_info=True)
+                    got = None
+                if isinstance(got, dict) and str(got.get("text") or "").strip():
+                    return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
+                            "tools": [n for n, _ in got.get("calls") or []], "pages": list(got.get("pages") or []),
+                            "level": got.get("level") or "standard", **({"parts": got["parts"]} if got.get("parts") else {}),
+                            **({"followups": list(got["followups"])} if got.get("followups") else {})}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
@@ -3951,6 +3979,9 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                         text = shown
                         if shaped:
                             shaped = {**shaped, "parts": _drop_in_parts(question, shaped["parts"])}
+                if explain.on() and len(set(who)) == 1:      # B7: a one-company reply never opens with the lead-in or the bare card
+                    from .companyexplain import face
+                    text = face(question, str(who[0]).upper(), text, intro)
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": shown_pages(links, lines),
                         **({"onTopic": round(score, 3)} if score is not None else {}),
                         **({"parts": shaped["parts"], "followups": shaped["followups"]} if shaped else {})}

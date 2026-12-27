@@ -81,6 +81,36 @@ def sector_ask(question: str, lib: Library) -> Optional[Tuple[List[str], Doc]]:
     return keys, doc
 
 
+def _norm(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9& ]+", " ", (text or "").lower()).split())
+
+
+def _label(sentence: str, doc_name: str, section: str, heading: str) -> bool:
+    """A sentence that is only a label: the point's own heading, the section's title, or the chunker's context line "<report>, <section>:
+    <heading>." (task #844 puts it first in each risk or driver piece). Pure: tested."""
+    n = _norm(sentence)
+    if not n:
+        return True
+    forms = {_norm(heading), _norm(section), _norm(f"{doc_name}, {section}"), _norm(f"{doc_name}, {section}: {heading}"), _norm(f"{section}: {heading}")}
+    return n in forms - {""}
+
+
+def real_sentence(text: str, doc_name: str, section: str, heading: str) -> str:
+    """The first sentence of a piece that says something: a label sentence (above) is skipped, up to three; "" when none is left (the coordinator,
+    27 Dec 2026: "Risk (Execution and delivery): Aerospace & Defense, Risks and who is most exposed: Execution and delivery." never goes out).
+    Pure: tested over every deep report in the repository."""
+    rest = " ".join((text or "").split())
+    for _ in range(4):
+        first = sentences(rest, 1)
+        if not first:
+            return ""
+        if not _label(first, doc_name, section, heading):
+            return first
+        cut = rest.find(first)
+        rest = (rest[cut + len(first):] if cut >= 0 else rest[len(first):]).strip()
+    return ""
+
+
 async def _section(conn: Any, doc: Doc, key: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The section's title, view, answer line and its sub-points, each with its cite; None when the doc does not hold it for this plan."""
     secs = await conn.fetch(
@@ -94,9 +124,15 @@ async def _section(conn: Any, doc: Doc, key: str, levels: Sequence[str]) -> Opti
         "ORDER BY piece_no", doc.doc_id, s["view"], key, list(levels))
     if not pieces:
         return None
-    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
-    subs = [p for p in pieces if p["heading"] and p["heading"] != s["title"] and "(part " not in p["heading"] and (p["text"] or "").strip()]
-    items = [(p["heading"], f"{sentences(p['text'], 1)} [{cite(doc, s['title'], p['heading'], p['as_of'])}]") for p in subs]
+    title = s["title"]
+    lead = (s["answer_line"] or "").strip()
+    if not lead or _label(lead, doc.name, title, ""):
+        lead = real_sentence(pieces[0]["text"], doc.name, title, pieces[0]["heading"] or "")
+    subs = [p for p in pieces if p["heading"] and p["heading"] != title and "(part " not in p["heading"] and (p["text"] or "").strip()]
+    items = [(p["heading"], f"{t} [{cite(doc, title, p['heading'], p['as_of'])}]") for p in subs
+             for t in [real_sentence(p["text"], doc.name, title, p["heading"])] if t and _norm(t) != _norm(lead)]   # never the lead again
+    if not lead and not items:
+        return None                                     # nothing real to quote: the card names the part as not held
     return {"title": s["title"], "view": s["view"], "access": s["access"], "key": key,
             "lead": f"{lead} [{cite(doc, s['title'], '', s['as_of'])}]" if lead else "",
             "points": [f"{h}: {t}" for h, t in items], "items": items}
