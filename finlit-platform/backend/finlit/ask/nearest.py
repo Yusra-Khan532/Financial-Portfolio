@@ -248,6 +248,18 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
     return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
 
 
+_ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})
+
+
+def _asks_on(rest: str) -> bool:
+    """True when the text after the asked phrase goes on to ask something (", and how does it ...", " what is ..."). Read word by word, with
+    no pattern over the member's text (CodeQL, train 39: an alternation of space runs was polynomial). Pure: tested."""
+    words = rest.replace(",", " ").split()
+    if words and words[0].lower() == "and":
+        words = words[1:]
+    return bool(words) and words[0].lower().rstrip("?.!;:'\")") in _ASKING_ON
+
+
 def _clip(text: str, n: int = OPENER_WORDS) -> str:
     words = " ".join(str(text or "").split()).split()
     return " ".join(words[:n]) + ("…" if len(words) > n else "")
