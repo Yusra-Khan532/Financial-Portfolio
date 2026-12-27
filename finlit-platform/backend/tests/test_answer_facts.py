@@ -94,6 +94,10 @@ def test_the_calendar_alone_is_named_as_the_calendar_and_nothing_announced_is_sa
     assert v.startswith("FinLit has no date for the next results yet: it found none in HDFC Bank's notices to the exchange up to 27 Dec 2026.")
     assert "calendar" not in v
     assert "No record date for the dividend is announced in its filings." in v
+    bare = AF.dates({"symbol": "HDFCBANK", "name": "HDFC Bank", "short": "HDFC Bank", "filings": [], "calendar": [], "events": []}, "When are its next results?", TODAY)
+    text = D.to_text(bare)
+    assert D.validate(bare) == [] and text.startswith("FinLit has no date for the next results yet")
+    assert "found no date" not in text and "The date appears among HDFC Bank's exchange filings once the company files it." in text   # said once
 
 
 PAGES = ["Cover", "Risk management. Competition from new entrants could put pressure on our margins in consumer electronics. "
@@ -361,9 +365,9 @@ def test_line_one_names_the_risks_whole_in_the_order_listed_with_a_held_figure_b
     doc = AF.words(_co(annual=ANNUAL, risk_figures=FIGS, industry=INDUSTRY), "risks", "What are the main risks to Dixon's business?")
     assert D.validate(doc) == [], D.validate(doc)
     v = doc["blocks"][0]["text"]
-    assert v == ("Dixon's annual report of 5 Aug 2026 names {n} risks: competition from new entrants, dependence on a "
+    assert v == ("Dixon's annual report of 5 Aug 2026 names three risks: competition from new entrants, dependence on a "
                  "few large customers and shortage of semiconductor chips.")
-    assert doc["cells"]["n"]["value"] == 3
+    assert "n" not in doc["cells"]                                                             # a count of up to twelve is said in words
     tables = [b for b in doc["blocks"] if b["kind"] == "table"]
     assert len(tables) == 2 and "industry report" in tables[1]["title"] and "41.2%" in D.to_text(doc)
     assert [c["key"] for c in tables[0]["columns"]] == ["risk", "says"]          # one figure in three rows: a line, not a mostly blank column

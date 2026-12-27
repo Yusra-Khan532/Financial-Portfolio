@@ -313,6 +313,9 @@ def _grew_points(doc: Any, who: Mapping[str, Any], biz: Dict[str, Any], g: Dict[
     return out
 
 
+WORD_NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+
+
 # ------------------------------------------------------------------------------------------------ COM-37: the next results and the record date
 DATES = re.compile(r"\bnext (?:quarterly |q[1-4] )?results?\b|\bresults? date\b|\bwhen (?:are|is|will|do|does)\b.*\bresults?\b|\bboard meeting\b|"
                    r"\brecord dates?\b|\bbook closure\b|\b(?:ex-?)?dividend dates?\b|\bwhen (?:does|do|will) .{1,40}? report\b(?! card)", re.I)
@@ -444,8 +447,8 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
              {"key": "on", "label": "Date", "type": "date", "priority": 1}, {"key": "from", "label": "Where it is from", "type": "text", "priority": 2}],
              "rows": rows, "sources": srcs} if len(rows) >= 2 and srcs else None
     blocks: List[Optional[Dict[str, Any]]] = [table]
-    if not srcs:                                           # nothing announced: what was read, so the answer stands on something
-        blocks.append({"kind": "nothold", "text": f"FinLit read {F.whose(short)} notices to the exchange up to {_when(today)} and found no date of these.",
+    if not srcs:                                           # nothing announced: line one says so already (the coordinator, 27 Dec); where it will appear, with what was read
+        blocks.append({"kind": "nothold", "text": f"The date appears among {F.whose(short)} exchange filings once the company files it.",
                        "source": doc.source(f"{name}, exchange filings", link=f"/stocks/{sym}#filings")})
     if srcs:
         meets = own[1]["on"] if own else (cal[0] if cal else None)
@@ -604,6 +607,7 @@ def risks(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     when = _when(art.get("filed"))
     sid = doc.source(f"{name}, annual report", date=str(art.get("filed"))[:10], page=allq[0]["page"], link=art.get("link") or f"/stocks/{sym}")
     doc.put("n", D.cell(len(allq), "count", f"annual report of {when}", sid))
+    n_words = WORD_NUMBERS[len(allq)] if len(allq) < len(WORD_NUMBERS) else "{n}"          # "names four risks": a count in words (the coordinator, 27 Dec)
     named = [(q, *risk_name(q["text"], q.get("point", ""))) for q in allq]
     figs = [f for f in who.get("risk_figures") or [] if isinstance(f, dict) and _num(f.get("value")) is not None and f.get("source")]
     rows, pages = [], []
@@ -622,12 +626,12 @@ def risks(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     first = [nm for _, nm, _ in named if nm][:3]
     if len(first) >= 2:
         names = ", ".join(_lower(x) for x in first[:-1]) + f" and {_lower(first[-1])}"
-        verdict = (f"{F.whose(short)} annual report of {when} names {{n}} risks: {names}." if len(allq) == len(first) else
-                   f"{F.whose(short)} annual report of {when} names {{n}} risks; the first {'three' if len(first) == 3 else 'two'} it lists are {names}.")
+        verdict = (f"{F.whose(short)} annual report of {when} names {n_words} risks: {names}." if len(allq) == len(first) else
+                   f"{F.whose(short)} annual report of {when} names {n_words} risks; the first {'three' if len(first) == 3 else 'two'} it lists are {names}.")
         if len(verdict.split()) > 45:
-            verdict = f"{F.whose(short)} annual report of {when} names {{n}} risks; the first it lists is {_lower(first[0])}."
+            verdict = f"{F.whose(short)} annual report of {when} names {n_words} risks; the first it lists is {_lower(first[0])}."
     else:
-        verdict = f"{F.whose(short)} annual report of {when} names {{n}} risks, in the words quoted below."
+        verdict = f"{F.whose(short)} annual report of {when} names {n_words} risks, in the words quoted below."
     blocks: List[Optional[Dict[str, Any]]] = []
     if len(rows) >= 2:
         cols = [{"key": "risk", "label": "Risk, in its words", "type": "text", "priority": 1},
