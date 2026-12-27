@@ -739,7 +739,7 @@ def test_the_instrument_register_is_well_formed():
 
 # KC-2's check (27 Dec 2026, run17 part k): no Knowledge Centre synonym may change the first result of another page's own search words.
 # "capital gains on mutual funds" (K068) had taken the plain "capital gains" from B36. It strips only the K synonyms (not K titles),
-# passes no companies, sees only the K files in place, and covers the page finder, not the ranking of pieces.
+# passes no companies, sees only the K files in place (other pages' names and tool names were added for KC-2's K078 case), and covers the page finder, not the ranking of pieces.
 PLAIN_QUERIES = ("capital gains", "gst council", "production linked incentive", "china gdp", "hormuz", "flexi cap", "nifty 50", "sensex",
                  "sip calculator", "stress lab")       # as in test_learn_640.test_the_doc_list_csv_is_the_packs_and_its_search_words_reach_search
 
@@ -753,6 +753,12 @@ def test_no_knowledge_synonym_takes_another_pages_own_search_words(monkeypatch):
     for f in ("concept_docs.csv", "doc_list_non_tree.csv"):
         for r in csv.DictReader(open(data / f, encoding="utf-8")):
             qs |= {w.strip() for w in (r.get("synonyms") or "").split(";") if w.strip()}
+    for d in tree.phase1():        # every other page's own name and synonyms; a tool's name also without "calculator" ("sharpe ratio")
+        if d["family"] == "K":
+            continue
+        name = " ".join((d.get("name") or "").lower().split())
+        qs |= {name, name.removesuffix(" calculator")} | {w.strip() for w in (d.get("synonyms") or []) if w.strip()}
+    qs.discard("")
     real = api._syn()
     k_slugs = {d["slug"] for d in tree.doc_list() if d["family"] == "K"}
     first = lambda q: [h["to"] for h in api.rank_docs(q, [])[:1]]
