@@ -91,6 +91,26 @@ describe("task #660: the copy of the header", () => {
     stop();
     expect(document.querySelector(`[${PIN_COPY}]`)).toBeNull();   // let go when the table leaves
   });
+  it("keeps each label over its column: a name column stays left although a site-wide !important rule centres every header cell", () => {
+    const css = document.createElement("style");                 // the two rules of styles/finlit-premium.css; the copy is not inside .shell
+    css.textContent = "th { text-align: center !important; } .shell th.fp-l { text-align: left !important; }";
+    document.head.append(css);
+    const t = table(), th = t.tHead!.rows[0].cells;
+    t.parentElement!.className = "shell"; th[0].className = "fp-l";
+    Object.defineProperty(t, "offsetParent", { configurable: true, get: () => document.body });
+    t.getBoundingClientRect = () => rect(-300, 1000);
+    t.tHead!.getBoundingClientRect = () => rect(-300, 40);
+    const box = t.parentElement!;
+    box.getBoundingClientRect = () => rect(-300, 1000);
+    Object.defineProperty(box, "clientWidth", { configurable: true, value: 800 });
+    Object.defineProperty(box, "clientHeight", { configurable: true, value: 1000 });
+    (document as { elementsFromPoint: (x: number, y: number) => Element[] }).elementsFromPoint = (_x, y) => (y < 65 ? [header] : [document.body]);
+    const stop = pinTable(t), mine = [...document.querySelectorAll<HTMLElement>(`[${PIN_COPY}] th`)];
+    // jsdom does not weigh !important against an inline style, so the priority is read here; e2e/pinned_heads.mjs measures the labels in a browser
+    expect(mine.map((c) => [c.style.textAlign, c.style.getPropertyPriority("text-align")])).toEqual([["left", "important"], ["center", "important"]]);
+    stop(); css.remove();
+  });
+
   it("measures again when the phone's bars slide away or come back (lib/stuckBars.ts BARS_MOVED), with no scroll after", () => {
     vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => { cb(0); return 0; });   // runs at once and leaves no frame pending
     const t = table();
