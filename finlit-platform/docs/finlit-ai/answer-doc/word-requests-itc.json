@@ -4,7 +4,7 @@
   "block": "verdict",
   "ask": "The direct answer in one or two sentences, with the weaker side in the same breath.",
   "limit": 45,
-  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax. Sales rose {rev.by} but operating profit fell {op.by}.",
+  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
   "cells": [
    {
     "id": "rev.now",

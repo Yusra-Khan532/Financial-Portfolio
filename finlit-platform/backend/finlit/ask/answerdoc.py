@@ -8,7 +8,8 @@ figure, table and chart; whoever writes the words writes only words and names a 
            short                                              an amount in Rs crore without its unit, for a table whose column names the unit
            derived {formula, op, inputs}                      a figure FinLit worked out: its formula in plain words and its input cells;
                                                               validate() works it out again
-    words  a string in which "{cell id}" stands for that cell's display text
+    words  a string in which "{cell id}" stands for that cell's display text. Every string of a block may hold one (titles, notes, table text,
+           names, sources, follow-ups), so whoever shows a document fills them all; validate() refuses one that names no cell
 
 `validate(doc)` returns what is wrong in words (empty: the document may be sent), `to_text(doc)` is the plain text for copy, share, history,
 memory, the graders and older pages, `schema()` is the JSON schema the page checks against. Pure: tested (tests/test_answer_doc.py)."""
@@ -274,8 +275,8 @@ def _check_sides(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
             p.append(f"twosides {s}: no title")
         if n > 4:
             p.append(f"twosides {s}: {n} points, at most 4")
-        if n < 2 and not side.get("emptyWhy"):
-            p.append(f"twosides {s}: {n} points and no reason why there are no more")
+        if not n and not side.get("emptyWhy"):
+            p.append(f"twosides {s}: no points and no reason why")
     return p if filled else p + ["twosides: both sides empty"]
 
 
@@ -339,6 +340,14 @@ def _repeats(blocks: Sequence[Dict[str, Any]], cells: Dict[str, Any]) -> List[st
     return out
 
 
+def _strings(x: Any) -> List[str]:
+    """Every string in a block, wherever it stands."""
+    if isinstance(x, str):
+        return [x]
+    inner = x.values() if isinstance(x, dict) else x if isinstance(x, list) else ()
+    return [w for v in inner for w in _strings(v)]
+
+
 def validate(doc: Any) -> List[str]:
     """What is wrong with a document, in words; [] when it may be sent."""
     if not isinstance(doc, dict):
@@ -359,6 +368,9 @@ def validate(doc: Any) -> List[str]:
     for k in ("verdict", "scope", "sources", "followups"):
         if kinds.count(k) > 1:
             p.append(f"more than one {k}")
+    left = [w for b in blocks for w in _strings(b) if "{" in said(w, cells)]
+    if left:
+        p.append(f"words left with a mark that names no cell: {left[0][:60]}")
     listed = [x.get("id") for b in blocks if b["kind"] == "sources" for x in b.get("items") or [] if isinstance(x, dict)]
     src = set(listed)
     if len(src) != len(listed):

@@ -805,7 +805,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. But less of each rupee of sales was kept: {opm.now}, against {opm.then}."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax."
   },
   {
    "kind": "scope",
@@ -1035,8 +1035,7 @@
     "title": "What did not",
     "points": [
      "Less of each rupee of sales was kept. Operating profit rose {op.by}, while revenue rose {rev.by}."
-    ],
-    "emptyWhy": "FinLit set sales, costs, tax and profit against the earlier quarters; nothing else came out weaker."
+    ]
    }
   },
   {

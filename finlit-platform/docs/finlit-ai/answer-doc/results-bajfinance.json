@@ -809,7 +809,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax. But the interest paid grew faster than revenue."
+   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax."
   },
   {
    "kind": "scope",

@@ -1375,11 +1375,11 @@
    ],
    "rows": [
     {
-     "group": "Size and growth",
+     "group": "Size and growth, last 12 months",
      "good": "none",
      "cells": {
       "name": {
-       "text": "Net profit, last 12 months"
+       "text": "Net profit"
       },
       "a": {
        "cell": "a.np.y"
@@ -1393,11 +1393,11 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Return on equity (ROE), last 12 months"
+       "text": "Return on equity"
       },
       "a": {
        "cell": "a.roe.now"
@@ -1406,16 +1406,16 @@
        "cell": "b.roe.now"
       },
       "means": {
-       "text": "The yearly profit made on the shareholders' money."
+       "text": "ROE: the yearly profit made on the shareholders' money."
       }
      }
     },
     {
-     "group": "Price",
+     "group": "Price, last 12 months",
      "good": "none",
      "cells": {
       "name": {
-       "text": "P/E, last 12 months"
+       "text": "P/E"
       },
       "a": {
        "cell": "a.pe.now"
@@ -1451,7 +1451,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit, change on the year"
+       "text": "Net profit, change"
       },
       "a": {
        "cell": "a.np.chg"

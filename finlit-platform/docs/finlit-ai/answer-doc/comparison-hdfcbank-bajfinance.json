@@ -1484,7 +1484,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Income after interest paid, last 12 months"
+       "text": "Lending income, 12 months"
       },
       "a": {
        "cell": "a.nii.y"
@@ -1493,7 +1493,7 @@
        "cell": "b.nii.y"
       },
       "means": {
-       "text": "HDFC Bank's was {a.nii.ytimes} Bajaj Finance's."
+       "text": "HDFC Bank's income after interest was {a.nii.ytimes} Bajaj Finance's."
       }
      }
     },
@@ -1503,7 +1503,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Profit growth a year, over 5 years"
+       "text": "Profit growth, 5 years"
       },
       "a": {
        "cell": "a.profit_cagr_5y.now"
@@ -1517,12 +1517,12 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "best": "b",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Return on equity (ROE), last 12 months"
+       "text": "Return on equity"
       },
       "a": {
        "cell": "a.roe.now"
@@ -1536,12 +1536,12 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "best": "b",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Return on assets (ROA), last 12 months"
+       "text": "Return on assets"
       },
       "a": {
        "cell": "a.roa.now"
@@ -1559,7 +1559,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "P/E, last 12 months"
+       "text": "P/E, 12 months"
       },
       "a": {
        "cell": "a.pe.now"
@@ -1596,7 +1596,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Income after interest paid, change on the year"
+       "text": "Lending income, change"
       },
       "a": {
        "cell": "a.nii.chg"
@@ -1633,7 +1633,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit, change on the year"
+       "text": "Net profit, change"
       },
       "a": {
        "cell": "a.np.chg"

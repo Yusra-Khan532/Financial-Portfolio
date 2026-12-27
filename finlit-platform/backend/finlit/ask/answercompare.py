@@ -17,6 +17,8 @@ from .answerplan import BLOCKS
 
 MOST = 3                                       # a name, three companies and what it means: five columns, the most a table holds
 LETTERS = "abc"
+SPAN_WORDS = {"last 12 months": "12 months", "over 5 years": "5 years", "over 3 years": "3 years"}
+LENT = "Lending income"                                  # after the interest paid on deposits and borrowings; the row says so
 GROUPS = ("Size and growth", "What it keeps", "Strength", "Price", "The latest quarter")
 # a table has at most ten rows: the ones that give way first
 GIVE_WAY = ("opm.then", "roa", "cover", "nii.chg", "nnpa", "casa", "pb", "np.chg")
@@ -219,29 +221,29 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc) -> List[Dict[str, Any
     if kind == "company":
         got = yearly("rev")
         rows.append(_row("rev.y", 0, "Sales, last 12 months", got, _times(sides, got, "sales were", "What each sold in a year: size, not strength.", doc)))
-        ratio("revenue_cagr_5y", 0, "Sales growth a year", "{whose} sales grew fast" + er + "; businesses bought are counted.", "Growth of sales a year; businesses bought are counted.")
+        ratio("revenue_cagr_5y", 0, "Sales growth", "{whose} sales grew fast" + er + "; businesses bought are counted.", "Growth of sales a year; businesses bought are counted.")
     elif lender:
         got = yearly("nii")
-        rows.append(_row("nii.y", 0, sides[0].x.names["nii"] + ", last 12 months", got, _times(sides, got, "was", "What each earns from lending after paying for its money.", doc)))
+        rows.append(_row("nii.y", 0, LENT + ", last 12 months", got, _times(sides, got, "income after interest was", "What each earns from lending after paying for its money.", doc)))
     else:
         rows.append(_row("np.y", 0, "Net profit, last 12 months", yearly("np"), "What each earned for its shareholders in a year."))
-    ratio("profit_cagr_5y", 0, "Profit growth a year", "{whose} profit grew fast" + er + "; businesses bought are counted.", "Growth of net profit a year; businesses bought are counted.", "up")
+    ratio("profit_cagr_5y", 0, "Profit growth", "{whose} profit grew fast" + er + "; businesses bought are counted.", "Growth of net profit a year; businesses bought are counted.", "up")
     # ---- what it keeps
     if kind == "company":
         got = [s.part("opm.y", "share", "operating profit as a share of revenue over four quarters", ("op", "rev"), "pct") for s in sides]
         rows.append(_row("opm.y", 1, "Operating margin, last 12 months", got, _more(sides, got, f"{{who}} keeps {est} of each rupee of sales, before interest, depreciation and tax.",
                                                                                  "What is left of each rupee of sales after running costs; it ranks only businesses of one kind."), "up"))
-        ratio("roce", 1, "Return on capital (ROCE)", "{who} earns " + est + " on the money put into the business.", "The yearly profit made on the money put into the business.", "up")
+        ratio("roce", 1, "Return on capital", "{who} earns " + est + " on the money put into the business.", "ROCE: the yearly profit made on the money put into the business.", "up")
     else:
-        ratio("roe", 1, "Return on equity (ROE)", "{who} earns " + est + " on its shareholders' money.", "The yearly profit made on the shareholders' money.", "up")
+        ratio("roe", 1, "Return on equity", "{who} earns " + est + " on its shareholders' money.", "ROE: the yearly profit made on the shareholders' money.", "up")
     if lender:
-        ratio("roa", 1, "Return on assets (ROA)", "{who} earns " + est + " on each rupee of its assets.", "The yearly profit made on all it has lent and holds.", "up")
+        ratio("roa", 1, "Return on assets", "{who} earns " + est + " on each rupee of its assets.", "The yearly profit made on all it has lent and holds.", "up")
     # ---- strength
     if kind == "company":
         ratio("debt_to_equity", 2, "Debt against equity", "{who} has borrowed less for each rupee of its owners' money." if two else "{who} has borrowed the least for each rupee of its owners' money.",
               "What is borrowed for each rupee of the owners' money.", "down", low=True)
         got = [s.part("cover.y", "times", "operating profit divided by interest paid over four quarters", ("op", "fin"), "x") for s in sides]
-        rows.append(_row("cover", 2, "Operating profit against interest, last 12 months", got, _more(sides, got, "{who} covers its interest more times over." if two else "{who} covers its interest the most times over.",
+        rows.append(_row("cover", 2, "Interest cover, last 12 months", got, _more(sides, got, "{who} covers its interest more times over." if two else "{who} covers its interest the most times over.",
                                                                                                   "How many times operating profit covers the interest bill."), "up"))
     if lender:
         rows.extend(_bad_loans(sides))
@@ -256,25 +258,42 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc) -> List[Dict[str, Any
         if any(s.x.at["then"] is not None for s in sides):
             moves = [f"{F.whose(s.short)} {'recovered from a loss' if b is None else 'rose' if a > b else 'fell' if a < b else 'held steady'}" for s in sides
                      for a, b in [(s.x.v("opm"), s.x.v("opm", "then"))] if a is not None and (b is not None or (s.x.v("op", "then") or 0) < 0)]
-            rows.append(_row("opm.then", 4, "Operating margin a year earlier", [s.cell("opm", "then", "none, a loss" if (s.x.v("op", "then") or 0) < 0 else "not held") for s in sides],
+            rows.append(_row("opm.then", 4, "Margin, year earlier", [s.cell("opm", "then", "none, a loss" if (s.x.v("op", "then") or 0) < 0 else "not held") for s in sides],
                              "; ".join(moves) + "." if moves else "The same measure a year before.", "up"))
     if lender:
-        rows.append(_row("nii.chg", 4, sides[0].x.names["nii"] + ", change on the year", [s.chg("nii") for s in sides], "How fast the income from lending grows.", "up"))
+        rows.append(_row("nii.chg", 4, LENT + ", change", [s.chg("nii") for s in sides], "How fast the income from lending grows.", "up"))
     if any(abs(s.x.v("exc") or 0) >= F.MATERIAL * abs(s.x.v("pbt") or 1) for s in sides):
-        rows.append(_row("pbx", 4, "Profit before tax, without one-offs", [s.cell("pbx") for s in sides], "The result before tax with one-off items left out, so the two can be compared." if two else
+        rows.append(_row("pbx", 4, "Profit before one-offs", [s.cell("pbx") for s in sides], "The result before tax with one-off items left out, so the two can be compared." if two else
                          "The result before tax with one-off items left out, so they can be compared.", "up"))
     losers = [s for s in sides if (s.x.v("np") or 0) < 0]
     saved = [s for s in losers if (s.x.v("exc") or 0) < 0 and (s.x.v("pbx") or 0) > 0]
     rows.append(_row("np", 4, "Net profit", [s.cell("np") for s in sides], f"{saved[0].short} would have made a profit before tax without its one-off charge." if saved else
                      f"{losers[0].short} made a loss." if len(losers) == 1 else "What was left for shareholders.", "up"))
     was = next((s for s in sides if s.x.v("disc", "then")), None)       # a year-earlier profit that is not like for like is said where it is compared
-    rows.append(_row("np.chg", 4, "Net profit, change on the year", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
+    rows.append(_row("np.chg", 4, "Net profit, change", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
                      if was else "Against the same quarter a year earlier.", "up"))
     rows = [r for r in rows if sum("cell" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
     for key in GIVE_WAY:
         if len(rows) > F.MOST_ROWS and not (key == "opm.then" and len(rows) <= F.MOST_ROWS):
             rows = [r for r in rows if r["key"] != key]
-    return rows[:F.MOST_ROWS]
+    return _titled(rows[:F.MOST_ROWS])
+
+
+def _titled(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The time a group's figures cover, once in the group's name when they share it; else short in each row's own name."""
+    def span(r: Dict[str, Any]) -> str:
+        return next((t for t in SPAN_WORDS if r["label"].endswith(", " + t)), "")
+    for g in GROUPS:
+        mine = [r for r in rows if r["group"] == g]
+        got = {span(r) for r in mine}
+        one = len(got) == 1 and got != {""}
+        for r in mine:
+            t = span(r)
+            if t:
+                r["label"] = r["label"][: -len(t) - 2] + ("" if one else ", " + SPAN_WORDS[t])
+            if one:
+                r["group"] = f"{g}, {t}"
+    return rows
 
 
 def _bad_loans(sides: Sequence[_Side]) -> List[Dict[str, Any]]:

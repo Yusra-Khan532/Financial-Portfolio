@@ -712,12 +712,8 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "") ->
     said = [f.short for f in (a, b) if f]
     if ", but " in moved:           # both sides are in it already
         return f"{lead}. {moved}."
-    if moved:                       # the largest part of the change first, then the other side of the story, as far as the length allows
-        far = next((f.short for f in found if f.about == "margin" and UNKNOWN in f.text or f.short.startswith("sales ")), "")
-        for tail in ([far] if far else []) + ([f"but {b.short}"] if b else []) + ([a.short] if a else []) + [""]:
-            line = f"{lead}. {moved}." + (f" {tail[0].upper()}{tail[1:]}." if tail else "")
-            if D.words_in(line, x.d.cells) <= VERDICT_WORDS:
-                return line
+    if moved:                       # two sentences: what happened, and the largest part of it; the other side opens the points
+        return f"{lead}. {moved}."
     if not said:
         return lead + "."
     if len(said) > 1 and D.words_in(f"{lead} {said[0]} but {said[1]}", x.d.cells) > VERDICT_WORDS:        # the side the result itself does not tell
@@ -725,22 +721,15 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "") ->
     return lead + f". {said[0][0].upper()}{said[0][1:]}" + (f", but {said[1]}" if len(said) > 1 else "") + "."
 
 
-def _tested(x: _Lines) -> str:
-    """The lines this document really set against an earlier quarter, for the side that stays empty."""
-    kinds = (("sales", "rev"), ("costs", "exp"), ("tax", "tax"), ("one-off items", "exc"), ("profit", "np")) if x.kind == "company" else \
-            (("income", "rev"), ("costs", "exp"), ("tax", "tax"), ("one-off items", "exc"), ("profit", "np"))
-    held = [w for w, k in kinds if x.v(k) is not None and any(x.v(k, e) is not None for e in ("then", "prev"))]
-    return " and ".join(", ".join(held).rsplit(", ", 1))
-
-
 def _sides(x: _Lines, found: Sequence[Finding], titles: Tuple[str, str]) -> Optional[Dict[str, Any]]:
     out: Dict[str, Any] = {"kind": "twosides"}
     for side, good, title in (("left", True, titles[0]), ("right", False, titles[1])):
-        pts = [f.text for f in found if f.good is good][:MOST_POINTS]
+        mine = [f for f in found if f.good is good]
+        mine.sort(key=lambda f: not (f.about == "margin" and UNKNOWN in f.text or f.short.startswith("sales ") and " but " in f.short))        # sales up and profit down opens its side
+        pts = [f.text for f in mine][:MOST_POINTS]
         out[side] = {"title": title, "points": pts}
-        if len(pts) < 2:
-            what = "stronger" if good else "weaker"
-            out[side]["emptyWhy"] = f"FinLit set {_tested(x)} against {'the earlier quarters' if x.at['prev'] is not None and x.main == 'then' else 'the earlier quarter'}; {'nothing else' if pts else 'nothing'} came out {what}."
+        if not pts:
+            out[side]["emptyWhy"] = f"Nothing stood out as {'better' if good else 'worse'} than {'a year earlier' if x.main == 'then' else 'the quarter before'}."
     return out if out["left"]["points"] or out["right"]["points"] else None
 
 

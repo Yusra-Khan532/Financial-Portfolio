@@ -282,10 +282,10 @@ def test_an_owner_s_name_ending_in_s_is_written_right():
     assert "Industries' net profit" in verdict(results("RELIANCE"))
 
 
-def test_an_empty_side_names_only_the_lines_that_were_held():
+def test_an_empty_side_says_so_in_plain_words():
     bank = F.results("SAHYBANK", "Sahyadri Bank", BANK_FIN, BANK_REG, lender="bank")
-    assert block(bank, "twosides")["left"]["emptyWhy"].startswith("FinLit set income and profit against")
-    assert "sales, costs, tax and profit" in block(results("RELIANCE"), "twosides")["right"]["emptyWhy"]
+    assert block(bank, "twosides")["left"]["emptyWhy"] == "Nothing stood out as better than a year earlier."
+    assert "emptyWhy" not in block(results("RELIANCE"), "twosides")["right"]                      # one point stands by itself
 
 
 @pytest.mark.parametrize("said", [True, None, "no", 0, "missing"])
@@ -327,8 +327,8 @@ def test_the_parts_add_up_to_the_change(sym):
 def test_the_largest_part_leads_the_verdict():
     m = verdict(results("MARUTI"))
     assert "Lower other income took away the most: \u20b9533 crore of the \u20b91,122 crore fall in profit before tax." in m
-    assert "Sales rose 26.0% but operating profit fell 6.3%." in m and "did not follow" not in m
-    assert points(results("MARUTI"), "right")[0].startswith("Less came from other income")
+    assert m.count(". ") == 1 and points(results("MARUTI"), "right")[0].startswith("Sales rose but operating profit fell")      # two sentences; the third opens the points
+    assert points(results("MARUTI"), "right")[1].startswith("Less came from other income")
     assert "more than the whole \u20b9434 crore rise in the loss before tax" in verdict(results("IDEA"))
 
 
@@ -422,8 +422,8 @@ def test_a_narrower_loss_is_a_smaller_figure_whose_fall_is_good():
     assert tile["good"] == "down" and doc["cells"][tile["change"]]["display"].startswith("loss narrower") and doc["cells"][tile["cell"]]["value"] == 3000.0
 
 
-def test_a_weaker_margin_in_the_verdict_names_both_margins():
-    assert verdict(results("RELIANCE")).endswith("But less of each rupee of sales was kept: 17.0%, against 17.7%.")
+def test_a_weaker_margin_opens_its_side():
+    assert points(results("RELIANCE"), "right")[0].startswith("Less of each rupee of sales was kept")
 
 
 def test_a_lender_s_bad_loans_come_first_among_its_ratios_and_are_a_point():

@@ -26,8 +26,9 @@ def compare(*syms, question="", **kw):
 
 
 def table(doc):
+    """The rows by name; a name that stands in two groups ("Operating margin") gives the year's, which comes first."""
     return {r["cells"]["name"]["text"]: {k: D.said("{" + v["cell"] + "}", doc["cells"]) if "cell" in v else D.said(v.get("text") or v.get("blank"), doc["cells"])
-                                         for k, v in r["cells"].items()} for r in block(doc, "table")["rows"]}
+                                         for k, v in r["cells"].items()} for r in reversed(block(doc, "table")["rows"])}
 
 
 def verdict(doc):
@@ -35,7 +36,7 @@ def verdict(doc):
 
 
 def groups(doc):
-    return list(dict.fromkeys(r["group"] for r in block(doc, "table")["rows"]))
+    return list(dict.fromkeys(r["group"].split(", ")[0] for r in block(doc, "table")["rows"]))
 
 
 @pytest.mark.parametrize("syms", [p for n in (2, 3) for p in itertools.combinations(NAMES, n)])
@@ -58,12 +59,12 @@ def test_any_two_or_three_companies_give_a_sound_document(syms):
 def test_two_car_makers_are_compared_over_the_year_and_then_the_quarter():
     doc = compare("MARUTI", "TMPV")
     t = table(doc)
-    assert t["Sales, last 12 months"]["means"] == "Tata Motors PV's sales were 1.8 times Maruti Suzuki's."
+    assert t["Sales"]["means"] == "Tata Motors PV's sales were 1.8 times Maruti Suzuki's."
     assert doc["cells"]["a.rev.y"]["value"] == pytest.approx(sum(FIVE["MARUTI"]["quarterly"]["pl"]["rows"]["revenue"][-4:]))
-    assert "Maruti Suzuki keeps more of each rupee" in t["Operating margin, last 12 months"]["means"]
-    assert t["P/E, last 12 months"] == {"name": "P/E, last 12 months", "a": "30.9 times", "b": "none, a loss", "means": "The share price against a year's profit; it ranks only businesses of one kind."}
-    assert t["Net profit"]["b"] == "loss of \u20b95,531 crore" and t["Profit before tax, without one-offs"]["b"] == "\u20b9374 crore"
-    assert "without its one-off charge" in t["Net profit"]["means"] and "\u20b982,616 crore from discontinued operations" in t["Net profit, change on the year"]["means"]
+    assert "Maruti Suzuki keeps more of each rupee" in t["Operating margin"]["means"]
+    assert t["P/E"] == {"name": "P/E", "a": "30.9 times", "b": "none, a loss", "means": "The share price against a year's profit; it ranks only businesses of one kind."}
+    assert t["Net profit"]["b"] == "loss of \u20b95,531 crore" and t["Profit before one-offs"]["b"] == "\u20b9374 crore"
+    assert "without its one-off charge" in t["Net profit"]["means"] and "\u20b982,616 crore from discontinued operations" in t["Net profit, change"]["means"]
     v = verdict(doc)
     assert "Tata Motors PV is larger by sales" in v and "net profit fell 26.4%" in v and "made a loss after a one-off charge" in v and len(v.split()) <= 45
     assert "Tata Motors PV is Tata Motors Passenger Vehicles." in block(doc, "scope")["text"]
@@ -74,8 +75,8 @@ def test_the_best_value_is_named_only_where_a_row_can_be_ranked():
     def best(doc):
         return {r["cells"]["name"]["text"]: r.get("best") for r in block(doc, "table")["rows"]}
     b = best(compare("MARUTI", "TMPV"))
-    assert b["Operating margin, last 12 months"] == "a" and b["Debt against equity, last 12 months"] == "a"          # less debt is the stronger figure
-    assert b["Sales, last 12 months"] is b["Net profit"] is b["P/E, last 12 months"] is None                        # size and price are not strength
+    assert b["Operating margin"] == "a" and b["Debt against equity"] == "a"          # less debt is the stronger figure
+    assert b["Sales"] is b["Net profit"] is b["P/E"] is None                        # size and price are not strength
     assert not any(best(compare("RELIANCE", "ITC", "IDEA")).values()) and not any(best(compare("HDFCBANK", "ITC")).values())
     doc = compare("MARUTI", "TMPV")
     block(doc, "table")["rows"][0]["best"] = "a"
@@ -91,25 +92,25 @@ def test_what_stands_out_is_the_pair_first_then_each_and_nothing_twice():
 def test_a_company_that_owes_more_than_it_owns_says_so():
     fin = {**FIVE["IDEA"], "yearly": {"bs": {"rows": {"total_equity": [100.0, -70320.0]}}}}
     t = table(C.compare([who("RELIANCE"), who("ITC"), who("IDEA", fin=fin)]))
-    assert t["Debt against equity, last 12 months"]["c"] == "no ratio: its equity is below zero"
+    assert t["Debt against equity"]["c"] == "no ratio: its equity is below zero"
 
 
 def test_a_ratio_made_from_a_year_bent_by_one_offs_is_not_shown():
     assert RATIOS["IDEA"]["latest"]["pe"]["value"] == 3.18                              # a one-off gain in Mar 2026 makes a loss-maker look cheap
     t = table(compare("RELIANCE", "ITC", "IDEA"))
-    assert t["P/E, last 12 months"]["c"] == t["Return on capital (ROCE), last 12 months"]["c"] == "bent by one-off items"
+    assert t["P/E"]["c"] == t["Return on capital"]["c"] == "bent by one-off items"
     assert "3.2" not in D.to_text(compare("ITC", "IDEA"))
 
 
 def test_years_of_growth_are_not_ranked_across_a_business_sold_or_separated():
-    assert table(compare("RELIANCE", "ITC", "IDEA"))["Sales growth a year, over 5 years"]["b"] == "not like for like"
+    assert table(compare("RELIANCE", "ITC", "IDEA"))["Sales growth, 5 years"]["b"] == "not like for like"
     assert not any("growth a year" in k for k in table(compare("MARUTI", "TMPV")))
 
 
 def test_margins_are_ranked_only_between_companies_of_one_industry():
     doc = compare("RELIANCE", "IDEA")
     assert verdict(doc).startswith("These are two different businesses, so their margins don't rank.")
-    assert "times" not in table(doc)["Sales, last 12 months"]["means"] and not any(w in verdict(doc) for w in ("keeps", "larger", "costs"))
+    assert "times" not in table(doc)["Sales, 12 months"]["means"] and not any(w in verdict(doc) for w in ("keeps", "larger", "costs"))
 
 
 def test_two_lenders_are_compared_by_what_they_keep_and_their_bad_loans():
@@ -123,7 +124,7 @@ def test_two_lenders_are_compared_by_what_they_keep_and_their_bad_loans():
     doc = C.compare([who("HDFCBANK", registry=reg(1.24)), who("BAJFINANCE", registry=reg(1.31))])
     t = table(doc)
     assert D.validate(doc) == [] and t["Gross NPA"]["a"] == "1.24%" and t["Gross NPA"]["means"] == "HDFC Bank has the lower figure."
-    assert t["Return on equity (ROE), last 12 months"]["b"] == "17.6%" and "Operating margin, last 12 months" not in t
+    assert t["Return on equity"]["b"] == "17.6%" and "Operating margin" not in t
     assert "Bajaj Finance earns more on its shareholders' money (17.6%, against 13.3%)" in verdict(doc)
     c = block(doc, "chart")
     assert c["form"] == "line" and [s["values"][0] for s in c["series"]] == [100.0, 100.0]          # growth, never two sizes on one axis
@@ -151,12 +152,12 @@ def test_ratios_of_two_different_periods_are_not_set_side_by_side():
     old = copy.deepcopy(RATIOS["BAJFINANCE"])
     old["latest"]["roe"]["period"] = "FY25"
     t = table(C.compare([who("HDFCBANK"), who("BAJFINANCE", ratios=old)]))
-    assert "P/E, last 12 months" in t and not any("ROE" in k for k in t)
+    assert any(k.startswith("P/E") for k in t) and not any("equity" in k for k in t)
 
 
 def test_without_the_ratios_the_held_quarters_still_answer():
     doc = C.compare([who("MARUTI", ratios=None), who("TMPV", ratios=None)])
-    assert D.validate(doc) == [] and "Operating margin, last 12 months" in table(doc) and "Price" in C.GROUPS and not any("Debt" in k for k in table(doc))
+    assert D.validate(doc) == [] and "Operating margin" in table(doc) and "Price" in C.GROUPS and not any("Debt" in k for k in table(doc))
 
 
 def test_the_answer_never_says_which_one_to_own():

@@ -1,5 +1,7 @@
 """The answer document's contract (ask/answerdoc.py): one formatter, a check in words, plain text that reads well."""
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
@@ -104,3 +106,12 @@ def test_the_contract_refuses(change, why):
     assert D.validate(d) == []
     change(d)
     assert any(why in p for p in D.validate(d)), D.validate(d)
+
+
+def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refused():
+    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+        d = json.loads(f.read_text())
+        if "blocks" in d:
+            assert D.validate(d) == [] and not [w for w in D._strings(d["blocks"]) if "{" in D.said(w, d["cells"])] and "{" not in D.to_text(d), f.name
+            d["blocks"][-1]["items"][0]["text"] = "What is {no.such}?"
+            assert any("names no cell" in p for p in D.validate(d))

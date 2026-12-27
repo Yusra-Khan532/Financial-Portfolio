@@ -1677,11 +1677,11 @@
    ],
    "rows": [
     {
-     "group": "Size and growth",
+     "group": "Size and growth, last 12 months",
      "good": "none",
      "cells": {
       "name": {
-       "text": "Sales, last 12 months"
+       "text": "Sales"
       },
       "a": {
        "cell": "a.rev.y"
@@ -1695,12 +1695,12 @@
      }
     },
     {
-     "group": "What it keeps",
+     "group": "What it keeps, last 12 months",
      "best": "a",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Operating margin, last 12 months"
+       "text": "Operating margin"
       },
       "a": {
        "cell": "a.opm.y"
@@ -1714,12 +1714,12 @@
      }
     },
     {
-     "group": "Strength",
+     "group": "Strength, last 12 months",
      "best": "a",
      "good": "down",
      "cells": {
       "name": {
-       "text": "Debt against equity, last 12 months"
+       "text": "Debt against equity"
       },
       "a": {
        "cell": "a.debt_to_equity.now"
@@ -1733,12 +1733,12 @@
      }
     },
     {
-     "group": "Strength",
+     "group": "Strength, last 12 months",
      "best": "a",
      "good": "up",
      "cells": {
       "name": {
-       "text": "Operating profit against interest, last 12 months"
+       "text": "Interest cover"
       },
       "a": {
        "cell": "a.cover.y"
@@ -1752,11 +1752,11 @@
      }
     },
     {
-     "group": "Price",
+     "group": "Price, last 12 months",
      "good": "none",
      "cells": {
       "name": {
-       "text": "P/E, last 12 months"
+       "text": "P/E"
       },
       "a": {
        "cell": "a.pe.now"
@@ -1793,7 +1793,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Operating margin a year earlier"
+       "text": "Margin, year earlier"
       },
       "a": {
        "cell": "a.opm.then"
@@ -1811,7 +1811,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Profit before tax, without one-offs"
+       "text": "Profit before one-offs"
       },
       "a": {
        "cell": "a.pbx.now"
@@ -1847,7 +1847,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit, change on the year"
+       "text": "Net profit, change"
       },
       "a": {
        "cell": "a.np.chg"
