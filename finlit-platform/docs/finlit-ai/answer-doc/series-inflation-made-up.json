@@ -32,6 +32,30 @@
    "source": "s1",
    "display": "2.05%"
   },
+  "part0": {
+   "value": 7.36,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "7.36%"
+  },
+  "part1": {
+   "value": 3.1,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "3.10%"
+  },
+  "food": {
+   "value": 7.36,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "7.36%"
+  },
   "hi": {
    "value": 6.12,
    "unit": "pct2",
@@ -64,22 +88,6 @@
    "source": "s1",
    "display": "5.54%"
   },
-  "part0": {
-   "value": 7.36,
-   "unit": "pct2",
-   "period": "Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "7.36%"
-  },
-  "part1": {
-   "value": 3.1,
-   "unit": "pct2",
-   "period": "Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "3.10%"
-  },
   "repo": {
    "value": 5.25,
    "unit": "pct2",
@@ -92,7 +100,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "India's CPI inflation was {now} in Sep 2026, up from {prev} in Aug 2026 and {year} a year earlier.",
+   "text": "India's CPI inflation was {now} in Sep 2026, up from {prev} in Aug 2026 and {year} a year earlier; food prices rose {food}.",
    "sources": [
     "s1"
    ]
@@ -317,12 +325,7 @@
    "title": "What to know",
    "items": [
     {
-     "claim": "Food prices rose {part0} on a year earlier.",
-     "meaning": "FinLit holds food as one group. It doesn't hold which foods drove it.",
-     "source": "s1"
-    },
-    {
-     "claim": "It was above the repo rate, which stood at {repo}.",
+     "claim": "It was above the repo rate, which stood at {repo} then.",
      "meaning": "The repo rate is what banks pay to borrow from the RBI. When prices rise faster than that, the rate doesn't make up for them.",
      "source": "s1"
     },
@@ -341,6 +344,10 @@
     "s1",
     "s2"
    ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit holds food as one group. It doesn't hold which foods drove it."
   },
   {
    "kind": "sources",

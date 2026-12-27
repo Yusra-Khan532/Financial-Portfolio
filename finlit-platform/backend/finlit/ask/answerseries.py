@@ -159,12 +159,16 @@ ABOUT: Dict[str, Dict[str, Any]] = {
             "how": ("It is measured against the same season.", "Festivals, harvests and the monsoon fall at the same time each year, so the quarter before would mislead."), "follow": ("What was India's industrial production (IIP) growth last month?", "What is GDP?")},
     "iip": {"say": "India's industrial production growth", "name": "Industrial production (IIP), India", "what": "It is how much more mines, factories and power plants produced than in the same month a year earlier.", "n": 24, "head": "Industrial production growth, each month",
             "how": ("One month can mislead.", "It can swing with holidays, or with a weak month a year earlier, so several months together say more."), "follow": ("What was India's GDP growth last quarter?", "What was India's CPI inflation last month?")},
-    "unemployment": {"say": "India's unemployment rate", "name": "Unemployment rate, India", "what": "It is the share of people aged 15 and above who want work and have none.", "n": 24, "head": "Unemployment rate, each month",
+    "unemployment": {"say": "India's unemployment rate", "name": "Unemployment rate, India", "what": "It is the share of people aged {age} and above who want work and have none.", "n": 24, "head": "Unemployment rate, each month",
                      "how": ("People who aren't looking for work are not counted.", "So the rate can fall when people stop looking, and not only when they find work."), "follow": ("What was India's GDP growth last quarter?", "What was India's CPI inflation last month?")},
     "fx_reserves": {"say": "India's foreign exchange reserves", "name": "Foreign exchange reserves, India", "what": "They are the foreign currency, gold and other foreign assets that the RBI holds.", "n": 52, "head": "Foreign exchange reserves, in US$ billion",
                     "how": ("They change for two reasons.", "The RBI buys or sells dollars, and the gold and other currencies it holds change in value."), "follow": ("What is the dollar-rupee rate today?", "What is the RBI repo rate now, and when did it last change?")},
 }
-PARTS = {"iip": (("iip_mining", "Mining"), ("iip_mfg", "Factories"), ("iip_elec", "Electricity")), "wpi": (("wpi_primary", "Raw goods, such as crops and minerals"), ("wpi_fuel", "Fuel and power"), ("wpi_mfg", "Factory goods"))}
+PARTS = {"iip": (("iip_mining", "Mining"), ("iip_mfg", "Factories"), ("iip_elec", "Electricity"), ("iip_capital", "Machinery and equipment (capital goods)"), ("iip_infra", "Goods for building and infrastructure"),
+                 ("iip_durables", "Household goods that last, such as fridges"), ("iip_nondurables", "Everyday household goods, such as soap")), "wpi": (("wpi_primary", "Raw goods, such as crops and minerals"), ("wpi_fuel", "Fuel and power"), ("wpi_mfg", "Factory goods"))}
+
+
+ONE = ("gdp", "iip", "unemployment")                       # published with one decimal, so shown with one
 
 
 def _extreme(v: float, hi: float, lo: float) -> str:
@@ -188,7 +192,8 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     pts, freq = points(line.get("points")), "D" if key == "fx_reserves" else line.get("freq") or "M"
     if len(pts) < 3:
         return None
-    unit = "num" if key == "fx_reserves" else "pct2"
+    unit, places = "num" if key == "fx_reserves" else "pct" if key in ONE else "pct2", 1 if key in ONE else 2
+    pts = [(t, round(x, places)) for t, x in pts]
     (d, v), (pd, pv) = pts[-1], pts[-2]
     s.src = s.doc.source(f"{line.get('source') or 'Official release'}: {line.get('label') or a['name']}, on FinLit's India economy page", link="/macro", date=day(d) if freq == "D" else None)
     year = before(pts, back(d, 1), 10)
@@ -196,6 +201,8 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     s.put("prev", pv, unit, label(pd, freq))
     if year:
         s.put("year", year[1], unit, label(year[0], freq))
+    if key == "unemployment":
+        s.put("age", 15, "count", "the survey's own definition")
     was = f"{moved(v, pv)} {{prev}} in {label(pd, freq)}" + (f" and {moved(v, year[1])} {{year}} a year earlier" if year else "")
     if year and moved(v, pv) == moved(v, year[1]) and v != pv:
         was = f"{moved(v, pv)} {{prev}} in {label(pd, freq)} and {{year}} a year earlier"
@@ -203,45 +210,60 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         said = ("shrank" if key == "gdp" else "fell") if v < 0 else "grew"
         if v < 0:
             s.put("size", abs(v), unit, label(d, freq))
-        text = (f"India's {'economy' if key == 'gdp' else 'industrial production'} {said} {{{'size' if v < 0 else 'now'}}} in {label(d, freq)} against the same {'quarter' if key == 'gdp' else 'month'} a year earlier. "
-                f"{'That change' if v < 0 else 'That growth'} is {was}.")
+        span, down = ("quarter", "shrunk") if key == "gdp" else ("month", "fallen")
+        weak = ""
+        if year and year[1] < 0:                           # a fall a year earlier makes this reading look stronger, or shows a second fall
+            s.put("ysize", abs(year[1]), unit, label(year[0], freq))
+            weak = f", when it had {'also ' if v < 0 else ''}{down} {{ysize}}"
+            was = f"{moved(v, pv)} {{prev}} in {label(pd, freq)}"
+        after = f" {'That change' if v < 0 else 'That growth'} is {was}."
+        if pv < 0:                                         # a fall is told as one, never as a minus in a sentence
+            s.put("psize", abs(pv), unit, label(pd, freq))
+            after = f" In {label(pd, freq)} it had {down} {{psize}}" + (", and a year earlier it had grown {year}." if year and not weak else ".")
+        text = f"India's {'economy' if key == 'gdp' else 'industrial production'} {said} {{{'size' if v < 0 else 'now'}}} in {label(d, freq)} against the same {span} a year earlier{weak}.{after}"
+        if key == "gdp":
+            text += " FinLit doesn't hold what drove it."
     elif key == "fx_reserves":
         text = f"India's foreign exchange reserves were US${{now}} billion on {day(d)}, {moved(v, pv)} US${{prev}} billion on {day(pd)}" + (f" and {moved(v, year[1])} US${{year}} billion a year earlier." if year else ".")
     else:
         text = f"{a['say']} was {{now}} in {label(d, freq)}, {was}."
-    s.blocks.append({"kind": "verdict", "text": text})
-    seen = pts[-a["n"]:]
-    hi, lo = max(seen, key=lambda p: p[1]), min(seen, key=lambda p: p[1])
-    top = _extreme(v, hi[1], lo[1])
-    s.blocks.append({"kind": "scope", "text": f"{a['what']} The figures are the official ones." + (f" The latest is the {top} since {label(seen[0][0], freq)}." if top else "")})
-    rows: List[List[str]] = [["Latest", "now", label(d, freq)], ["The one before", "prev", label(pd, freq)], *([["A year earlier", "year", label(year[0], freq)]] if year else []),
-                             *[[f"{w} since {label(seen[0][0], freq)}", s.put(k, p[1], unit, label(p[0], freq)), label(p[0], freq)] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or hi[1] == lo[1]]]
-    s.table("The latest beside earlier readings", ("Reading", "US$ billion" if key == "fx_reserves" else a["name"].split(",")[0], "When"), rows)
-    s.line(a["head"], unit, freq, [(a["name"].split(",")[0], seen)], "The line starts away from zero, so small changes look larger." if key == "fx_reserves" else "", ran=a["name"].split(",")[0], around=("US$", " billion") if key == "fx_reserves" else ("", ""))
     parts = []
     for k, name in PARTS.get(key, ()):
         got = dict(points(((page.get("series") or {}).get(k) or {}).get("points"))).get(d)
         if got is not None:
-            parts.append((got, [name, s.put(k, got, "pct2", label(d, freq))]))
+            parts.append((got, [name, s.put(k, got, unit, label(d, freq))]))
     if key == "cpi":
         for n, x in enumerate(page.get("cpiDivisions") or []):
             got = dict(points(x.get("points"))).get(d)
             if got is not None and x.get("label"):
-                parts.append((got, [str(x["label"]), s.put(f"part{n}", got, "pct2", label(d, freq))]))
+                parts.append((got, [str(x["label"]), s.put(f"part{n}", got, unit, label(d, freq))]))
     parts.sort(key=lambda p: -p[0])
+    food = next(((g, r[1]) for g, r in parts if re.search(r"\bfood\b", r[0], re.I)), None) if key == "cpi" else None
+    if food and food[0]:
+        s.put("food", abs(food[0]), unit, label(d, freq))
+        text = f"{text[:-1]}; food prices {'rose' if food[0] > 0 else 'fell'} {{food}}."
+    s.blocks.append({"kind": "verdict", "text": text})
+    seen = pts[-a["n"]:]
+    hi, lo = max(seen, key=lambda p: p[1]), min(seen, key=lambda p: p[1])
+    top = _extreme(v, hi[1], lo[1])
+    whole = len(seen) == len(pts)                          # the line starts where FinLit's record does: the extreme is of what is held, not of all time
+    since = f"{'FinLit holds, ' if whole else ''}since {label(seen[0][0], 'M' if freq == 'D' and whole else freq)}"
+    s.blocks.append({"kind": "scope", "text": f"{a['what']} The figures are the official ones." + (f" The latest is the {top} {since}." if top else "")})
+    rows: List[List[str]] = [["Latest", "now", label(d, freq)], ["The one before", "prev", label(pd, freq)], *([["A year earlier", "year", label(year[0], freq)]] if year else []),
+                             *[[f"{w} {since}", s.put(k, p[1], unit, label(p[0], freq)), label(p[0], freq)] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or hi[1] == lo[1]]]
+    s.table("The latest beside earlier readings", ("Reading", "Reserves, US$ billion" if key == "fx_reserves" else a["name"].split(",")[0], "When"), rows)
+    s.line(a["head"], unit, freq, [(a["name"].split(",")[0], seen)], "The line starts away from zero, so small changes look larger." if key == "fx_reserves" else "", ran=a["name"].split(",")[0], around=("US$", " billion") if key == "fx_reserves" else ("", ""))
     if len(parts) >= 2:
-        s.table(f"What rose fastest in {label(d, freq)}" if key != "iip" else f"The parts in {label(d, freq)}", ("Part", "Change on a year earlier"), [r for _, r in parts[:6]])
+        two = any(r[1] in ("iip_mining", "iip_mfg", "iip_elec") for _, r in parts) and any(r[1] in ("iip_capital", "iip_infra", "iip_durables", "iip_nondurables") for _, r in parts)
+        s.table(f"What rose fastest in {label(d, freq)}" if key != "iip" or v > 0 and parts[0][0] > 0 else f"The parts in {label(d, freq)}", ("Part", "Change on a year earlier"), [r for _, r in parts[:8 if key == "iip" else 6]],
+                "This shows output in two ways, by who made it and by the kind of goods, so the rows overlap." if two else "")
     items: List[Dict[str, Any]] = [{"claim": a["how"][0], "meaning": a["how"][1], "source": s.src}]
     if key == "cpi":                                       # no target is told: FinLit has not read the notification that sets it
         repo = [p for p in points(((page.get("series") or {}).get("repo") or {}).get("points")) if p[0] <= d]
         if repo:
             s.put("repo", repo[-1][1], "pct2", label(repo[-1][0], "M"))
             gap = "above" if v > repo[-1][1] else "below" if v < repo[-1][1] else "the same as"
-            items.insert(0, {"claim": f"It was {gap} the repo rate, which stood at {{repo}}.", "meaning": "The repo rate is what banks pay to borrow from the RBI. When prices rise faster than that, the rate doesn't make up for them.", "source": s.src})
-    if key == "cpi":
-        food = next((r for _, r in parts if re.search(r"\bfood\b", r[0], re.I)), None)
-        if food and s.doc.cells[food[1]]["value"] > 0:
-            items.insert(0, {"claim": f"Food prices rose {{{food[1]}}} on a year earlier.", "meaning": "FinLit holds food as one group. It doesn't hold which foods drove it.", "source": s.src})
+            items.insert(0, {"claim": f"It was {gap} the repo rate, which stood at {{repo}} then.", "meaning": "The repo rate is what banks pay to borrow from the RBI. When prices rise faster than that, the rate doesn't make up for them.", "source": s.src})
     if key == "gdp":
         nom = dict(points(((page.get("series") or {}).get("gdp_nominal") or {}).get("points"))).get(d)
         if nom is not None:
@@ -253,6 +275,8 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     s.blocks.append({"kind": "points", "title": "What to know", "items": items if len(items) >= 2 else [*items, {"claim": "One reading is not a trend.", "meaning": "The line above shows whether it has been moving one way or swinging.", "source": s.src}]})
     if key == "gdp":
         s.blocks.append({"kind": "nothold", "text": "FinLit holds growth for the whole economy, not for farms, factories and services one by one, so it can't say what drove it."})
+    if food:
+        s.blocks.append({"kind": "nothold", "text": "FinLit holds food as one group. It doesn't hold which foods drove it."})
     if key == "fx_reserves":
         s.blocks.append({"kind": "nothold", "text": "FinLit doesn't hold India's monthly import bill beside the reserves, so it can't say how many months of imports they cover."})
     return s.out(a["name"], a["follow"])
@@ -348,8 +372,8 @@ def _daily(s: _Series, pts: Points, unit: str, name: str, lead: str, scope: str,
     top = _extreme(v, hi[1], lo[1]) if year else ""
     s.blocks.append({"kind": "verdict", "text": lead.format(day=day(d), was=f"{moved(v, pv)} {{prev}} on {day(pd)}" + (f". A year earlier it was {{year}}, so {costs} {{chg}} {'more' if v >= year[1] else 'less'}" if year else "") + (f". The latest is the {top} in a year" if top else ""))})
     s.blocks.append({"kind": "scope", "text": scope})
-    s.table("The latest beside earlier readings", ("Reading", col, "When"), [["Latest", "now", day(d)], ["The day before", "prev", day(pd)], *([["A year earlier", "year", day(year[0])]] if year else []),
-            *[[f"{w} in a year", s.put(k, p[1], unit, day(p[0])), day(p[0])] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or not top]])
+    s.table("The latest beside earlier readings", ("Reading", col, "When"), [["Latest", "now", day(d)], ["The day before", "prev", day(pd)], *([["A year earlier", "year", day(year[0])]] if year and year not in (hi, lo) else []),          # that day is then the highest or lowest row, told once
+            *[[f"{w} in a year", s.put(k, p[1], unit, day(p[0])), day(p[0])] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if (p[1] != v or not top)]])
     s.line(title, unit, "M", [(name, thinned(pts)[-months - 1:])], ("Each point is the month's last reading." + (f" {note}" if note else "")), ran=title)
     s.blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": c, "meaning": m, "source": s.src} for c, m in items]})
     return s.out(name, follow)
@@ -397,7 +421,7 @@ def _levels(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         s.put(f"now{n}", x["close"], "pts2", day(d))
         s.put(f"day{n}", abs(x["changePct"]), "pct2", day(d))
         way = "up" if x["changePct"] > 0 else "down" if x["changePct"] < 0 else "level"
-        said.append((f"{'The' if not n else 'the'} {name} {'stood' if live else 'closed'} at {{now{n}}}" + (f" on {day(d)}" if not n else "") if not n else f"the {name} at {{now{n}}}") + ", " + (f"{way} {{day{n}}}" if way != "level" else "level with the day before"))
+        said.append([f"{'The' if not n else 'the'} {name} {'stood' if live else 'closed'} at {{now{n}}}" + (f" on {day(d)}" if not n else "") if not n else f"the {name} at {{now{n}}}", f"{way} {{day{n}}}" if way != "level" else "level with the day before"])
         year = before(pts, back(d, 1))
         yid = ""
         if year:
@@ -408,8 +432,11 @@ def _levels(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         if year:                                           # from the very close the table's change is counted from, to the very level line one gives
             drawn = [year, *(p for p in thinned([p for p in pts if year[0] < p[0] < d]) if (p[0].year, p[0].month) not in ((year[0].year, year[0].month), (d.year, d.month))), (d, float(x["close"]))]
             charts.append((name, [(m, round(v / drawn[0][1] * 100, 2)) for m, v in drawn]))          # the first point drawn is the hundred
-    same = len(set(dates)) == 1
-    s.blocks.append({"kind": "verdict", "text": (f"In trading now on {day(dates[0])}, {said[0][0].lower() + said[0][1:].replace(f' on {day(dates[0])}', '')}" if live else said[0]) + "".join(f", and {t}" for t in said[1:]) + ("" if same else f" (the second on {day(dates[-1])})") + "."})
+    if len(set(dates)) > 1:                                # one index's last close is older than the other's
+        for n, t in enumerate(dates):
+            said[n][0] += (f" on {day(t)}" if n else "") + (", the last close FinLit holds" if t == min(dates) else "")
+    said = [", ".join(t) for t in said]
+    s.blocks.append({"kind": "verdict", "text": (f"In trading now on {day(dates[0])}, {said[0][0].lower() + said[0][1:].replace(f' on {day(dates[0])}', '')}" if live else said[0]) + "".join(f", and {t}" for t in said[1:]) + "."})
     s.blocks.append({"kind": "scope", "text": ("The market is open, so these levels are still moving." if live else "These are the levels at the last close FinLit holds.") + " An index level leaves out dividends."})
     if len(rows) >= 2:
         s.table("Where they stand", ("Index", "Level", "On the day", "Over a year"), rows)

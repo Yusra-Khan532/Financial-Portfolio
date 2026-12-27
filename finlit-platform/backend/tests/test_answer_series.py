@@ -118,10 +118,11 @@ async def test_each_of_the_ten_is_a_whole_document(q):
 
 async def test_inflation_gives_the_month_before_the_year_before_and_food():
     doc = await made("ECO-07")
-    assert lead(doc) == "India's CPI inflation was 5.54% in Sep 2026, up from 5.10% in Aug 2026 and 2.05% a year earlier."
+    assert lead(doc) == "India's CPI inflation was 5.54% in Sep 2026, up from 5.10% in Aug 2026 and 2.05% a year earlier; food prices rose 7.36%."
     said = D.to_text(doc)
-    assert "Food prices rose 7.36% on a year earlier." in said and "It doesn't hold which foods drove it." in said
-    assert "It was above the repo rate, which stood at 5.25%." in said          # the coordinator's ruling of 27 Dec 2026: no target until its notification has been read
+    held = next(b["text"] for b in doc["blocks"] if b["kind"] == "nothold")
+    assert held == "FinLit holds food as one group. It doesn't hold which foods drove it." and said.count("which foods") == 1
+    assert "It was above the repo rate, which stood at 5.25% then." in said          # the coordinator's ruling of 27 Dec 2026: no target until its notification has been read
     assert "The next inflation figure is due on 12 Jan 2027." in said          # not the one already out, nor another country's
 
 
@@ -138,7 +139,7 @@ async def test_the_repo_rate_gives_the_day_and_the_size_of_the_last_change():
 
 async def test_growth_says_what_is_not_held_about_its_cause():
     doc = await made("ECO-01")
-    assert lead(doc) == "India's economy grew 7.10% in Q2 FY27 against the same quarter a year earlier. That growth is down from 7.82% in Q1 FY27 and 8.20% a year earlier."
+    assert lead(doc) == "India's economy grew 7.1% in Q2 FY27 against the same quarter a year earlier. That growth is down from 7.8% in Q1 FY27 and 8.2% a year earlier. FinLit doesn't hold what drove it."
     assert "can't say what drove it" in D.to_text(doc)
 
 
@@ -146,11 +147,11 @@ async def test_a_quarter_in_which_the_economy_shrank_is_not_said_to_have_grown()
     p = page()
     p["series"]["gdp"]["points"][-1][1] = -2.4
     doc = await made("ECO-01", **{"/api/macro": p})
-    assert lead(doc).startswith("India's economy shrank 2.40% in Q2 FY27")
+    assert lead(doc).startswith("India's economy shrank 2.4% in Q2 FY27")
 
 
 async def test_output_that_fell_is_said_to_have_fallen():
-    assert lead(await made("ECO-05")) == "India's industrial production fell 1.20% in Sep 2026 against the same month a year earlier. That change is down from 3.00% in Aug 2026 and 4.00% a year earlier."
+    assert lead(await made("ECO-05")) == "India's industrial production fell 1.2% in Sep 2026 against the same month a year earlier. That change is down from 3.0% in Aug 2026 and 4.0% a year earlier."
 
 
 async def test_reserves_say_that_months_of_imports_are_not_held():
@@ -235,3 +236,51 @@ async def test_both_indices_start_at_a_hundred_exactly():
 async def test_a_period_not_held_is_said_under_line_one():
     doc = await made("MKT-02")
     assert "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so ten years isn't held." in lead(doc) and D.to_text(doc).count("isn't held") == 1          # the coordinator's ruling of 27 Dec 2026: in line one, once
+
+
+# ---- the coordinator's rulings of 27 Dec 2026, after reading the eleven answers on the real payloads
+def output(last, year, prev=4.0, **parts):
+    p = page()
+    pts = p["series"]["iip"]["points"]
+    pts[-1][1], pts[-2][1], pts[-13][1] = last, prev, year
+    for k, v in parts.items():
+        p["series"][k] = line(k, [dt.date.fromisoformat(pts[-1][0])], [v])
+    return {"/api/macro": p}
+
+
+async def test_growth_on_a_weak_month_says_so_in_line_one_and_a_fall_is_never_a_minus():
+    said = lambda doc: lead(doc)          # noqa: E731
+    assert said(await made("ECO-05", **output(13.2, -0.9))) == ("India's industrial production grew 13.2% in Sep 2026 against the same month a year earlier, when it had fallen 0.9%. That growth is up from 4.0% in Aug 2026.")
+    assert said(await made("ECO-05", **output(-1.2, -0.9))).endswith("a year earlier, when it had also fallen 0.9%. That change is down from 4.0% in Aug 2026.")
+    assert said(await made("ECO-05", **output(5.0, 3.0, prev=-2.0))).endswith("a year earlier. In Aug 2026 it had fallen 2.0%, and a year earlier it had grown 3.0%.")
+    assert said(await made("ECO-05", **output(5.0, -3.0, prev=-2.0))).endswith("when it had fallen 3.0%. In Aug 2026 it had fallen 2.0%.")
+    for doc in [await made("ECO-05", **output(5.0, -3.0, prev=-2.0))]:
+        assert D.validate(doc) == [] and "\u2212" not in said(doc)
+
+
+async def test_the_parts_of_output_are_told_the_fastest_first():
+    doc = await made("ECO-05", **output(13.2, -0.9, iip_mfg=14.3, iip_capital=22.5, iip_durables=21.4, iip_nondurables=11.4, iip_infra=10.2, iip_mining=2.0, iip_elec=3.0))
+    table = [b for b in doc["blocks"] if b["kind"] == "table"][1]
+    assert D.validate(doc) == [] and table["title"] == "What rose fastest in Sep 2026" and len(table["rows"]) == 7 and "overlap" in table["note"]
+    assert table["rows"][0]["cells"]["c0"]["text"].startswith("Machinery") and doc["cells"][table["rows"][0]["cells"]["c1"]["cell"]]["display"] == "22.5%"
+
+
+async def test_the_jobs_figure_is_a_whole_document_with_one_decimal():
+    p = page()
+    p["series"]["unemployment"] = {"label": "Unemployment rate", "unit": "%", "freq": "M", "source": "MoSPI", "points": [[d.isoformat(), v] for d, v in zip(ends((2025, 4), 18), [5.1, 5.6, 5.6, 5.2] * 4 + [4.9, 4.7])]}
+    doc = await made("ECO-13", **{"/api/macro": p})
+    said = D.to_text(doc)
+    assert doc and D.validate(doc) == [] and "unemployment rate was 4.7% in Sep 2026" in lead(doc) and "people aged 15 and above" in said
+    assert "The latest is the lowest FinLit holds, since Apr 2025." in said and "Highest FinLit holds, since Apr 2025" in said          # the record's start, not all of history
+
+
+async def test_reserves_name_their_unit_and_the_year_ago_row_is_not_told_twice():
+    assert "| Reading | Reserves, US$ billion | When |" in D.to_text(await made("CUR-07"))
+    rows = [r["cells"]["c0"]["text"] for r in next(b for b in (await made("CUR-01"))["blocks"] if b["kind"] == "table")["rows"]]
+    assert rows == ["Latest", "The day before", "Lowest in a year"]          # the lowest is the day a year earlier, told once
+
+
+async def test_an_index_whose_last_close_is_older_says_its_own_day():
+    level = {"marketOpen": False, "items": [dict(ANSWERS["/api/indices"]["items"][0]), {**ANSWERS["/api/indices"]["items"][1], "date": "2026-12-23"}]}
+    doc = await made("MKT-01", **{"/api/indices": level})
+    assert D.validate(doc) == [] and lead(doc) == "The Nifty 50 closed at 26,150.40 on 24 Dec 2026, up 0.42%, and the Sensex at 85,410.15 on 23 Dec 2026, the last close FinLit holds, down 0.10%."
