@@ -188,11 +188,48 @@ async def test_the_value_card_reads_a_peers_pe_from_the_peers_table_when_its_own
     assert src.count("peers table") == 2 and "its peers' from FinLit's peers table of ASIANPAINT, 23 Dec 2026" in src   # the date once, under the table
 
 
-async def test_a_peers_own_report_wins_over_the_peers_table(_names):
+async def test_the_peers_answers_pe_wins_over_a_peers_own_report(_names):
+    # Changed (the coordinator, 27 Dec 2026: "one set for both: the report's own peers as the company page's 'Cheap or expensive?' card uses
+    # them ... an answer must never give another median than the page it links to"). Until then a peer's own report won over the peers table
+    # (55.2 here); the page reads the peers answer, so its P/E wins and the date of the table is said.
     from finlit.ask import valuecards as V
     from test_value_valuation_m9q3 import gw as full_gw
     g = full_gw()
     g.answers["/api/stocks/ASIANPAINT/peers"] = dict(g.answers["/api/stocks/ASIANPAINT/peers"],
-                                                     figures={"BERGEPAINT": {"pe": 1.0, "as_of": "2026-12-23"}})
+                                                     figures={"BERGEPAINT": {"pe": 41.0, "as_of": "2026-12-23"}})
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    assert "55.2×" in c["text"] and "| 1.0× |" not in c["text"] and "peers table" not in c["text"]
+    assert "| Berger Paints India Ltd | 41.0× |" in c["text"] and "55.2×" not in c["text"] and "peers table of ASIANPAINT, 23 Dec 2026" in c["text"]
+
+
+# The live peers answer of Asian Paints (data pack, 27 Dec 2026): seven peers, five with a P/E. The page's card counts those five (23.6 to 40.3,
+# the median 33.5); the answer counted the first five symbols, four with a P/E (median 33.8). One set now: every peer with a P/E, as the page.
+LIVE_PEERS = {"symbols": ["BERGEPAINT", "KANSAINER", "JSWDULUX", "SHALPAINTS", "INDIGOPNTS", "SIRCA", "KAMOPAINTS"],
+              "items": [{"symbol": "BERGEPAINT", "name": "Berger Paints (I) Ltd", "pe": 40.34, "roe": 17.34},
+                        {"symbol": "KANSAINER", "name": "Kansai Nerolac Paints Ltd", "pe": 23.61, "roe": 8.88},
+                        {"symbol": "JSWDULUX", "name": "JSW Dulux Ltd", "pe": 33.46, "roe": 15.11},
+                        {"symbol": "SHALPAINTS", "name": "Shalimar Paints Ltd", "pe": None, "roe": -43.98},
+                        {"symbol": "INDIGOPNTS", "name": "Indigo Paints Ltd", "pe": 34.06, "roe": 12.73},
+                        {"symbol": "SIRCA", "name": "Sirca Paints India Ltd", "pe": 32.0, "roe": 13.86},
+                        {"symbol": "KAMOPAINTS", "name": "Kamdhenu Ventures Ltd", "pe": None, "roe": -4.41}],
+              "figures": {"BERGEPAINT": {"pe": 40.34, "roe": 17.34, "sales_cagr": 9.1, "as_of": "2026-12-23"},
+                          "KANSAINER": {"pe": 23.61, "roe": 8.88, "sales_cagr": 6.2, "as_of": "2026-12-23"},
+                          "JSWDULUX": {"pe": 33.46, "roe": 15.11, "sales_cagr": None, "as_of": "2026-12-23"},
+                          "SHALPAINTS": {"pe": None, "roe": -43.98, "as_of": "2026-12-19"},
+                          "INDIGOPNTS": {"pe": 34.06, "roe": 12.73, "sales_cagr": 15.3, "as_of": "2026-12-23"},
+                          "SIRCA": {"pe": 32.0, "roe": 13.86, "sales_cagr": 18.0, "as_of": "2026-12-23"},
+                          "KAMOPAINTS": {"pe": None, "roe": -4.41, "as_of": "2026-12-19"}}}
+
+
+async def test_the_peers_are_the_pages_set_every_peer_with_a_pe_and_the_median_says_how_many(_names):
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = full_gw()
+    g.answers["/api/stocks/ASIANPAINT/peers"] = LIVE_PEERS
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    lines = c["text"].splitlines()
+    assert lines[0].startswith("Asian Paints trades at 70.0 times its yearly profit, above all five peers shown (23.6 to 40.3 times)")
+    assert "| Sirca Paints India Ltd | 32.0× | 18.0% a year | 13.9% |" in lines            # the sixth peer: no cap of five any more
+    assert "| Berger Paints (I) Ltd | 40.3× | 9.1% a year | 17.3% |" in lines                # the page's figure, not the peer's own report (55.2)
+    assert "Peers' median P/E: 33.5 times, over the 5 peers with a P/E." in lines
+    assert "Not shown: Shalimar Paints Ltd, Kamdhenu Ventures Ltd (no P/E held: a loss, or no figure)." in lines
+

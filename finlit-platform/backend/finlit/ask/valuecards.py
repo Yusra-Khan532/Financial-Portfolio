@@ -44,6 +44,7 @@ ALSO_ASKS = re.compile(r"\b(?:results?|risks?|watch|news|dividends?|outlook|busi
 POINTS = re.compile(r"\bits?\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")   # these asks are a company's: "does it have" is the page's
 NUMBERS = {"five": 5, "ten": 10, "fifteen": 15}
 MOST_PEERS = 5
+MOST_ROWS = 10       # a table holds at most ten rows: the company and nine peers
 
 
 def norm(question: str) -> str:
@@ -258,30 +259,37 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         peers = await gw.json(f"/api/stocks/{sym}/peers", subject="The peers")
     except Exception:          # no peers held: the company's own years stand
         peers = None
-    syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
+    # one set with the page (the coordinator, 27 Dec 2026): the company page's "Cheap or expensive?" card counts every peer of the peers answer
+    # with a P/E, read from that answer; so does this card, and a peer's own report only fills what the peers answer does not hold
+    syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_ROWS - 1]
     table = (peers or {}).get("figures") if isinstance((peers or {}).get("figures"), dict) else {}
-    named = {str(i.get("symbol") or "").upper(): str(i.get("name") or "").strip() for i in ((peers or {}).get("items") or []) if isinstance(i, dict)}
+    items = {str(i.get("symbol") or "").upper(): i for i in ((peers or {}).get("items") or []) if isinstance(i, dict)}
+    named = {k: str(i.get("name") or "").strip() for k, i in items.items()}
     own = {"symbol": sym, "name": name or short, "pe": pe_now, "growth": _num_of(ratios, "revenue_cagr_5y"), "roe": _num_of(ratios, "roe"), "own": True}
     rows: List[Dict[str, Any]] = [own]
     dates: List[str] = []
     from_table = False
     for s in syms:
-        r = await cards.company_figures(gw, s, ["pe", "roe", "revenue_cagr_5y"])
-        figs = (r or {}).get("figures") or {}
+        item = items.get(s) or {}
         t = table.get(s) if isinstance(table.get(s), dict) else {}
+        held = bool(item) or bool(t)                     # the peers answer speaks of this peer: its P/E and ROE are the page's, even when blank
+        r = None if held and ("pe" in item or "pe" in t) and ("roe" in item or "roe" in t) and "sales_cagr" in t else \
+            await cards.company_figures(gw, s, ["pe", "roe", "revenue_cagr_5y"])
+        figs = (r or {}).get("figures") or {}
 
-        def val(key: str, tkey: str) -> Optional[float]:
+        def val(key: str, tkey: str, page: bool) -> Optional[float]:
             nonlocal from_table
-            if key in figs:
-                return _num(figs[key][1])
-            v = t.get(tkey)
-            if isinstance(v, (int, float)) and not isinstance(v, bool):
-                from_table = True
-                return float(v)
-            return None
-        row = {"symbol": s, "name": (r or {}).get("name") if r and r.get("name") != s else (named.get(s) or C.display_name(s) or s),
-               "pe": val("pe", "pe"), "growth": val("revenue_cagr_5y", "sales_cagr"), "roe": val("roe", "roe")}
-        if "pe" not in figs and row["pe"] is not None and t.get("as_of"):
+            for src in ((item, t) if page else (t,)):
+                if tkey in src:
+                    v = src.get(tkey)
+                    if isinstance(v, (int, float)) and not isinstance(v, bool):
+                        from_table = True
+                        return float(v)
+                    return None                          # the page shows none: never filled from elsewhere
+            return _num(figs[key][1]) if key in figs else None
+        row = {"symbol": s, "name": named.get(s) or ((r or {}).get("name") if r and r.get("name") != s else None) or C.display_name(s) or s,
+               "pe": val("pe", "pe", True), "growth": val("revenue_cagr_5y", "sales_cagr", False), "roe": val("roe", "roe", True)}
+        if row["pe"] is not None and ("pe" in item or "pe" in t) and t.get("as_of"):
             dates.append(str(t["as_of"]))
         rows.append(row)
     peers_pe = [r["pe"] for r in rows[1:] if r["pe"] is not None and r["pe"] > 0]
@@ -313,7 +321,7 @@ async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
         gone = [str(r["name"]) for r in rows[1:] if not (r["pe"] is not None and r["pe"] > 0)]
         if gone:
             lines.append(f"Not shown: {', '.join(gone)} (no P/E held: a loss, or no figure).")
-        lines.append(f"Peers' median P/E: {_median(peers_pe):.1f} times.")
+        lines.append(f"Peers' median P/E: {_median(peers_pe):.1f} times, over the {len(peers_pe)} peer{'' if len(peers_pe) == 1 else 's'} with a P/E.")
         when = ""
         if dates:
             days = sorted({cards._day_of(x) for x in dates if cards._day_of(x)})

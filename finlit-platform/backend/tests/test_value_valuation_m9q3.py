@@ -70,7 +70,7 @@ async def test_the_card_pe_against_its_own_years_and_its_peers_never_a_verdict(q
                         "five-year median (66.0 times, FY22 to FY26).")
     assert "| Company | P/E |" in lines
     assert lines.index("| Asian Paints Ltd | 70.0× |") < lines.index("| Berger Paints India Ltd | 55.2× |") < lines.index("| Kansai Nerolac Paints Ltd | 38.4× |")
-    assert "Peers' median P/E: 46.8 times." in lines
+    assert "Peers' median P/E: 46.8 times, over the 2 peers with a P/E." in lines     # how many were counted (the coordinator, 27 Dec 2026)
     low = c["text"].lower()
     assert all(w not in low for w in ("expensive", "cheap", "undervalued", "overvalued", "attractive"))
     assert c["kind"] == "value" and c["subject"] == {"kind": "company", "id": "ASIANPAINT"}
