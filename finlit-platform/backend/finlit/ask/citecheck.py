@@ -263,13 +263,17 @@ class Line:
         self.refs = D.refs(self.text)
         self.faults: List[str] = []
         self.attached: List[str] = []
+        self.tool_figures: List[str] = []         # figures typed from the writer's own tool reads in this answer
 
 
 class Checker:
     """Checks lines against one document (answerwords.facts and evidence) and the names of the companies FinLit knows."""
 
-    def __init__(self, doc: Dict[str, Any], names: Optional[Dict[str, Sequence[str]]] = None):
+    def __init__(self, doc: Dict[str, Any], names: Optional[Dict[str, Sequence[str]]] = None, tool_text: str = ""):
         self.doc = doc
+        # what the writer's own tool calls returned in this answer: a figure typed from it is the tools' figure, checked by the figure check
+        # (memory.tool_results_of), not one of this document's
+        self.tool_text = " ".join(str(tool_text or "").split())
         self.facts = W.facts(doc)
         self.evidence = {e["id"]: e for e in W.evidence(doc)}
         cells = doc.get("cells") or {}
@@ -313,6 +317,9 @@ class Checker:
             tok = m.group(0)
             plain = re.sub(r"^(?:\u20b9|Rs\.? ?)", "", tok)
             if self._is_period_number(body, m) or (plain and re.search(r"(?<![\d.,])" + re.escape(plain) + r"(?![\d])", cited_text)):
+                continue
+            if plain and self.tool_text and re.search(r"(?<![\d.,])" + re.escape(plain) + r"(?![\d])", self.tool_text):
+                line.tool_figures.append(plain)
                 continue
             span = self._clause_of(body, m.start())
             fits = [cid for cid, f in self.facts.items() if self._display_number(f) == plain.replace(",", "")
@@ -584,7 +591,7 @@ class Checker:
                 line.faults.append(f"the cited sentence does not say this ({', '.join(missing[:4])})")
             if bool(NEGATION.search(plain)) != bool(any(NEGATION.search(c["text"]) for c in cited)):
                 line.faults.append("says the opposite of the cited sentence (a not, no or never)")
-        elif not line.refs and not line.attached:
+        elif not line.refs and not line.attached and not line.tool_figures:
             if DEFINES.search(plain) and not self.companies_named(plain) and not SAID_BY.search(plain):
                 own = self.glossary_sentence(plain)
                 if own:
@@ -657,9 +664,9 @@ def member_text(doc: Dict[str, Any], text: str) -> Tuple[str, List[str]]:
     return D.REF.sub("", shown), marks
 
 
-def check_lines(doc: Dict[str, Any], lines: Sequence[str], names: Optional[Dict[str, Sequence[str]]] = None) -> List[Line]:
-    """Each line checked alone: a cut line never takes another with it."""
-    c = Checker(doc, names)
+def check_lines(doc: Dict[str, Any], lines: Sequence[str], names: Optional[Dict[str, Sequence[str]]] = None, tool_text: str = "") -> List[Line]:
+    """Each line checked alone: a cut line never takes another with it. `tool_text`: what the writer's tool calls returned in this answer."""
+    c = Checker(doc, names, tool_text)
     return [c.check(t) for t in lines]
 
 

@@ -146,3 +146,9 @@ def test_how_often_figures_were_typed_and_could_not_be_attached():
 def test_an_uncited_definition_that_is_the_glossary_sentence_gets_its_badge_not_a_cut():
     line = C.check_lines(_doc(), ["Wire volume is the length of wire sold in the period, in thousand kilometres."], NAMES)[0]
     assert line.faults == [] and line.cites == ["e5"]
+
+
+def test_a_figure_the_writer_read_with_a_tool_in_this_answer_is_left_to_the_figure_check():
+    line = "Free cash flow was 312 crore in FY26."
+    assert C.check_lines(_doc(), [line], NAMES)[0].faults
+    assert C.check_lines(_doc(), [line], NAMES, tool_text="Free cash flow, FY26: Rs 312 crore")[0].faults == []
