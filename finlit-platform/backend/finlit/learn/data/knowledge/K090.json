@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "Price bands have counterparts in other markets, which show a range before the price but limit it differently: a US price can move outside its range within a 20% test, and a UK offer can give investors at least two working days to withdraw.",
-   "body_html": "\n<h3>United States: an honest estimate, then room to move</h3>\n<p>A company offering shares for the first time puts a range in its preliminary prospectus. Regulation S-K asks for a “bona fide estimate” of the range of the maximum offering price, and of the number of securities. The rule gives no percentage. FinLit could not open the SEC staff's guidance on how wide a range may be, so it states no US limit on width.</p>\n<p>The final price does not have to fall inside the range. Under Rule 430A, once the registration has taken effect, a price outside it can simply go into the final prospectus. The condition is that the changes in price and in volume, taken together, are no more than 20% of the maximum total offering price in the filing's fee table. In India the issuer has to revise the band in public first, while bidding is open.</p>\n<h3>United Kingdom: a maximum, a method or a way out</h3>\n<p>The Financial Conduct Authority's rules, in effect since 19 January 2026, start from the investor's position. When the final price is not in the prospectus, the document has to do one of two things. It can give a maximum price, or the method by which the price will be set. Or it can let investors withdraw their acceptance for at least two working days after the price is filed.</p>\n<p>The older evidence on width comes from a review for the UK government in December 2014. It put the usual price range in UK offers at about 20%. Royal Mail's range in 2013, 260p to 330p, was 27% wide. The same review said that a range changed in mid-offer needs a public statement and a right for investors, retail included, to withdraw their orders. These widths describe practice as it was in 2014.</p>\n<h3>Hong Kong: a proposal not taken up</h3>\n<p>In August 2025 the Hong Kong exchange published its conclusions on how IPO prices are found. It decided not to adopt a proposed mechanism that would have given issuers flexibility to price upwards. The reason given was practical challenges raised by those who responded.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India, main board</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Limit on the width of the range</td><td>Cap from 105% to 120% of the floor</td><td>A bona fide estimate; no percentage in the rule read</td><td>None in the rule read; about 20% was usual in 2014</td></tr><tr><td>Final price outside the range</td><td>Needs a revised band during bidding</td><td>Allowed within the 20% test</td><td>Depends on the maximum price or method stated, or on withdrawal rights</td></tr><tr><td>What protects the small bidder</td><td>A known cap, and withdrawal until the close</td><td>Not covered in the rules read</td><td>A stated maximum or method, or at least two working days to withdraw</td></tr><tr><td>Retail bid with no price named</td><td>Yes, the cut-off option</td><td>Not covered in the rules read</td><td>Not covered in the rules read</td></tr></tbody></table></div>\n"
+   "body_html": "\n<h3>United States: an honest estimate, then room to move</h3>\n<p>A company offering shares for the first time puts a range in its preliminary prospectus. Regulation S-K asks for a “bona fide estimate” of the range of the maximum offering price, and of the number of securities. The rule gives no percentage. FinLit could not open the SEC staff's guidance on how wide a range may be, so it states no US limit on width.</p>\n<p>The final price does not have to fall inside the range. Under Rule 430A, once the registration has taken effect, a price outside it can simply go into the final prospectus. The condition is that the changes in price and in volume, taken together, are no more than 20% of the maximum total offering price in the filing's fee table. In India the issuer has to revise the band in public first, while bidding is open.</p>\n<h3>United Kingdom: a maximum, a method or a way out</h3>\n<p>The Financial Conduct Authority's rules, in effect since 19 January 2026, start from the investor's position. When the final price is not in the prospectus, the document has to do one of two things. It can give a maximum price, or the method by which the price will be set. Or it can let investors withdraw their acceptance for at least two working days after the price is filed. The choice is not new: Article 17 of the earlier UK Prospectus Regulation gave the same one.</p>\n<p>The older evidence on width comes from a review for the UK government in December 2014. It put the usual price range in UK offers at about 20%. Royal Mail's range in 2013, 260p to 330p, was 27% wide. The same review said that a range changed in mid-offer needs a public statement and a right for investors, retail included, to withdraw their orders. These widths describe practice as it was in 2014.</p>\n<h3>Hong Kong: a proposal not taken up</h3>\n<p>In August 2025 the Hong Kong exchange published its conclusions on how IPO prices are found. It decided not to adopt a proposed mechanism that would have given issuers flexibility to price upwards. The reason given was practical challenges raised by those who responded.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India, main board</th><th>United States</th><th>United Kingdom</th></tr></thead><tbody><tr><td>Limit on the width of the range</td><td>Cap from 105% to 120% of the floor</td><td>A bona fide estimate; no percentage in the rule read</td><td>None in the rule read; about 20% was usual in 2014</td></tr><tr><td>Final price outside the range</td><td>Needs a revised band during bidding</td><td>Allowed within the 20% test</td><td>Depends on the maximum price or method stated, or on withdrawal rights</td></tr><tr><td>What protects the small bidder</td><td>A known cap, and withdrawal until the close</td><td>Not covered in the rules read</td><td>A stated maximum or method, or at least two working days to withdraw</td></tr><tr><td>Retail bid with no price named</td><td>Yes, the cut-off option</td><td>Not covered in the rules read</td><td>Not covered in the rules read</td></tr></tbody></table></div>\n"
   },
   {
    "key": "cases",
@@ -95,7 +95,7 @@
    "key": "sources",
    "title": "Sources and methodology",
    "access": "free",
-   "lead": "This account of the price band and cut-off price rests on SEBI's regulations, circulars, papers and releases, on offer documents of nine companies, and on rules or papers from the US, the UK and Hong Kong, read on 24 and 26 December 2026.",
+   "lead": "This account of the price band and cut-off price rests on SEBI's regulations, circulars, papers and releases, on offer documents of nine companies, and on rules or papers from the US, the UK and Hong Kong, read on 24, 26 and 27 December 2026.",
    "body_html": "\n<p>Only primary sources were used. The rules come from the consolidated ICDR text as amended to 21 March 2026, with start dates from its amendment notes. A rule carried over from the older guidelines or the ICDR Regulations of 2009 is dated from the amendment that first set it where those texts show it; otherwise the table gives the date of the consolidated text and marks the start as not verified. Rules taken from the Master Circular are dated by that text where the date of the original circular was not read. The history comes from SEBI's circular of 14 August 2003 and its guidelines as updated to 19 September 2005.</p>\n<p>Company figures are what each prospectus or notice states. The MSTC notice is an image and was read by eye; its band, lot and closing date match the prospectus. Lot costs, releases, widths and percentages were computed in code from the printed figures. Oravel Stays' cost adjusted for bonus issues is FinLit's calculation, not the company's. The final prices of ₹410 and ₹404 for Carlsberg India, the bid at ₹410 and the form with three prices are assumptions made by FinLit for the examples. The real price was ₹425.</p>\n<p>The sources listed here do not give the reasons for the three band revisions, an example of a revision under today's rules, or any US limit on the width of a range. What had not been published by 24 December 2026 is judged from the first page of each SEBI list, which for circulars starts on 27 October 2026; earlier pages were not read.</p>\n"
   }
  ],
@@ -396,6 +396,15 @@
    "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
    "published": "2025-07-15",
    "read": "2026-12-24"
+  },
+  {
+   "id": "ukpr",
+   "publisher": "UK legislation (legislation.gov.uk)",
+   "document": "Regulation (EU) 2017/1129 as it formed part of UK law (the UK Prospectus Regulation), version of 1 January 2021",
+   "section": "Article 17(1)",
+   "url": "https://www.legislation.gov.uk/eur/2017/1129/article/17/2021-01-01",
+   "published": "2021-01-01",
+   "read": "2026-12-27"
   },
   {
    "id": "myn",
@@ -1442,6 +1451,15 @@
    "source": "fca",
    "locator": "Para 1.50",
    "as_of": "2026-01-19"
+  },
+  {
+   "id": "f107a",
+   "text": "The earlier UK Prospectus Regulation already gave the same choice: withdrawal for not less than two working days after the final price was filed, or a maximum price or the valuation methods and criteria in the prospectus.",
+   "value": 2,
+   "unit": "working days",
+   "source": "ukpr",
+   "locator": "Article 17(1)",
+   "as_of": "2021-01-01"
   },
   {
    "id": "f108",
@@ -3653,11 +3671,11 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-26",
-  "sources_reread": 36,
+  "date": "2026-12-27",
+  "sources_reread": 37,
   "calcs_recomputed": 89,
-  "findings": 39,
-  "fixed": 39,
+  "findings": 41,
+  "fixed": 41,
   "notes": 16,
   "notes_open": [
    "SEBI's listings were checked by single pages on 24 December 2026: circulars from 27 October, orders of the Chairperson and Members from 25 August, adjudication orders from 30 September, press releases from 5 October, consultation papers from 11 August; earlier months are not covered",

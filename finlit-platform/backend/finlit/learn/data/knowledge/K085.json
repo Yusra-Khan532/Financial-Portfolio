@@ -2644,16 +2644,18 @@
    "rule": "Voluntary delisting needs a special resolution in which public votes in favour are at least twice those against.",
    "instrument": "SEBI Delisting Regulations 2021, Reg 11",
    "applies_to": "a company whose equity shares are to be delisted voluntarily, leaving out a public sector undertaking that delists under Reg 38B",
-   "effective": "2021-06-10",
-   "source": "s6"
+   "effective": "2025-09-03",
+   "source": "s6",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r29",
    "rule": "A delisting offer succeeds only if the acquirer's holding reaches 90% of the shares, leaving out those held by depository-receipt custodians, employee benefit trusts and inactive holders; if it fails, no new offer for 6 months and the acquirer bears the costs.",
    "instrument": "SEBI Delisting Regulations 2021, Regs 21, 23",
    "applies_to": "the acquirer making a delisting offer under Chapter III of the Delisting Regulations",
-   "effective": "2021-06-10",
-   "source": "s6"
+   "effective": "2025-09-03",
+   "source": "s6",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r30",
@@ -2668,8 +2670,9 @@
    "rule": "Shareholders who did not tender may still tender at the delisting price for at least 1 year after delisting.",
    "instrument": "SEBI Delisting Regulations 2021, Reg 26",
    "applies_to": "the remaining public shareholders, whose shares were not accepted or not tendered in the bidding period",
-   "effective": "2021-06-10",
-   "source": "s6"
+   "effective": "2025-09-03",
+   "source": "s6",
+   "effective_basis": "consolidated"
   },
   {
    "id": "r32",
@@ -2917,11 +2920,11 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "sources_reread": 39,
   "calcs_recomputed": 41,
-  "findings": 43,
-  "fixed": 43,
+  "findings": 46,
+  "fixed": 46,
   "notes": 18,
   "notes_open": [
    "a penalty relief for minimum public shareholding that ended on 30 September 2026 is not mentioned (optional)",
