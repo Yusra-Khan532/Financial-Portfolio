@@ -38,6 +38,13 @@ TER_SRC = "AMFI expense ratio (TER) file"
 TEN_SRC = "Worked out by FinLit from the fund's NAVs"
 FACTS_SRC = "The fund house's scheme page, read by FinLit"
 HOLD_SRC = "FinLit's store of fund portfolios (the latest monthly disclosures)"
+_ADDRESS = re.compile(r"https?://|www\.|[a-z0-9]\.(?:com|in|org|net|gov)\b", re.I)
+
+
+def _source_name(held: Dict[str, Any], other: str) -> str:
+    """The stored source's name without a web address: "AMFI fund performance", not "... (amfiindia.com/...)"; the address is the source's link."""
+    name = re.sub(r"\(([^()]*)\)", lambda m: "" if _ADDRESS.search(m[1]) else m[0], str(held.get("source") or ""))
+    return " ".join(w for w in name.split() if not _ADDRESS.search(w)) or other
 GROSS = 10.0                    # the made-up yearly return before costs in the cost table (the coordinator: "made-up 10% a year" stays in the title)
 LUMP = 100000                   # Rs 1 lakh
 COST_YEARS = 20
@@ -500,7 +507,7 @@ class _Fund:
         val = fact_text(fact)
         if not val:
             return None
-        src = self.d.source(str(fact.get("source") or FACTS_SRC), link=fact.get("sourceUrl") or self.link, date=fact.get("asOf"))
+        src = self.d.source(_source_name(fact, FACTS_SRC), link=fact.get("sourceUrl") or self.link, date=fact.get("asOf"))
         return self.put(cid, val, "text", period, src)
 
     def facts_words(self) -> str:
@@ -529,7 +536,7 @@ class _Fund:
         p = self.port or {}
         if not p.get("holdings"):
             return None
-        return self.d.source(str(p.get("source") or "The fund house's monthly portfolio disclosure"), link=p.get("sourceUrl") or self.link, date=p.get("asOf"))
+        return self.d.source(_source_name(p, "The fund house's monthly portfolio disclosure"), link=p.get("sourceUrl") or self.link, date=p.get("asOf"))
 
     def holdings_table(self) -> Optional[Dict[str, Any]]:
         src = self.hold_src()
@@ -848,7 +855,7 @@ def single_doc(f: _Fund, what: str, question: str, ask_sum: bool = False) -> Opt
                 blocks[1]["source"] = "s1"
             return _doc(d, f.code, f.name, blocks, f.offers("managers"))
         read = D.day(mg.get("asOf"))
-        f.put("mgr", names, "text", f"the fund house's page, read on {read}" if read else "the fund house's page", f.d.source(str(mg.get("source") or FACTS_SRC), link=mg.get("sourceUrl") or f.link, date=mg.get("asOf")))
+        f.put("mgr", names, "text", f"the fund house's page, read on {read}" if read else "the fund house's page", f.d.source(_source_name(mg, FACTS_SRC), link=mg.get("sourceUrl") or f.link, date=mg.get("asOf")))
         by = f"by the fund house's page read on {read}" if read else "by the fund house's page"
         blocks = [{"kind": "verdict", "text": f"{{mgr}} {'manage' if len(people) > 1 else 'manages'} {f.name}, {by}."},
                   {"kind": "scope", "text": scope + " The managers as the fund house's scheme page names them."},
@@ -909,12 +916,12 @@ def overlap_doc(d: _Doc, a: Dict[str, Any], b: Dict[str, Any]) -> Dict[str, Any]
                                               {"kind": "nothold", "text": f"{f['name']}'s holdings: {why[0].lower() + why[1:].rstrip('.')}."}], follow)
         if no_isin_weight(p["holdings"], f["code"]) > NO_ISIN_MAX:
             d.put("noisin", D.cell(round(no_isin_weight(p["holdings"], f["code"]) * 100), "pctn", f"share part without an ISIN, {D.day(p.get('asOf'))}",
-                                   d.source(str(p.get("source") or "Monthly portfolio disclosure"), link=p.get("sourceUrl") or f"/funds/{f['code']}", date=p.get("asOf"))))
+                                   d.source(_source_name(p, "Monthly portfolio disclosure"), link=p.get("sourceUrl") or f"/funds/{f['code']}", date=p.get("asOf"))))
             return _doc(d, a["code"], names, [
                 {"kind": "verdict", "text": f"Not known: FinLit can't say how much {names} overlap. {f['name']}'s portfolio names {{noisin}} of its shares without an ISIN, "
                                             "and FinLit matches stocks only by ISIN, never by name."},
                 {"kind": "scope", "text": f"{f['name']}'s latest monthly portfolio, as its fund house filed it."}], follow)
-    srcs = {f["code"]: d.source(str(f["port"].get("source") or "Monthly portfolio disclosure"), link=f["port"].get("sourceUrl") or f"/funds/{f['code']}", date=f["port"].get("asOf")) for f in (a, b)}
+    srcs = {f["code"]: d.source(_source_name(f["port"], "Monthly portfolio disclosure"), link=f["port"].get("sourceUrl") or f"/funds/{f['code']}", date=f["port"].get("asOf")) for f in (a, b)}
     sa, sb = shares_of(a["port"]["holdings"], a["code"]), shares_of(b["port"]["holdings"], b["code"])
     pct, n = pair_overlap(sa, sb)
     days = {D.day(f["port"].get("asOf")) for f in (a, b)}
@@ -1056,7 +1063,7 @@ def compare_doc(a: _Fund, b: _Fund) -> Optional[Dict[str, Any]]:
         pct, n = pair_overlap(ha, hb)
         days = {D.day(p.get("asOf")) for p in ports}
         when = days.pop() if len(days) == 1 else None
-        src = d.source(str(ports[0].get("source") or "Monthly portfolio disclosure"), link=ports[0].get("sourceUrl") or a.link, date=ports[0].get("asOf"))
+        src = d.source(_source_name(ports[0], "Monthly portfolio disclosure"), link=ports[0].get("sourceUrl") or a.link, date=ports[0].get("asOf"))
         per = f"portfolios of {when}" if when else "each fund's latest portfolio"
         d.put("ov", D.cell(round(pct, 1), "pct", per, src))
         d.put("shared", D.cell(n, "count", per, src))

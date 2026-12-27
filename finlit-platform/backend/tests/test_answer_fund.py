@@ -596,3 +596,12 @@ def test_no_figure_is_said_twice_and_no_table_shows_more_than_six_rows_on_auto(q
     assert all(sum(not r.get("detail") for r in b["rows"]) <= 6 for b in doc["blocks"] if b["kind"] == "table"), q
     titles = [b.get("title") or "How to read this" for b in doc["blocks"] if b["kind"] == "howtoread"]
     assert len(titles) == len(set(titles)), q
+
+
+def test_a_source_is_named_without_its_web_address():
+    from finlit.ask.answerfund import FACTS_SRC, _source_name
+    for held, name in (("AMFI fund performance (amfiindia.com/otherdata/fund-performance)", "AMFI fund performance"),
+                       ("Mirae Asset Mutual Fund website, fund pages (miraeassetmf.co.in)", "Mirae Asset Mutual Fund website, fund pages"),
+                       ("AMFI fund performance (Daily AUM, month end)", "AMFI fund performance (Daily AUM, month end)"),
+                       ("https://amc.ppfas.com/", FACTS_SRC), ("", FACTS_SRC), (None, FACTS_SRC)):
+        assert _source_name({"source": held}, FACTS_SRC) == name

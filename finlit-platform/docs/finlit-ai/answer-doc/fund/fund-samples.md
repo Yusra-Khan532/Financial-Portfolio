@@ -71,7 +71,7 @@ Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
 3. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
-4. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+4. AMFI fund performance, 23 Dec 2026
 5. AMFI expense ratio (TER) file, 8 Nov 2026
 6. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
@@ -135,7 +135,7 @@ Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
 3. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
-4. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+4. AMFI fund performance, 23 Dec 2026
 5. AMFI expense ratio (TER) file, 6 Nov 2026
 6. UTI Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
@@ -205,7 +205,7 @@ Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
 3. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
-4. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+4. AMFI fund performance, 23 Dec 2026
 5. AMFI expense ratio (TER) file, 6 Nov 2026
 6. Mirae Asset Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
@@ -258,7 +258,7 @@ Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
 3. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
-4. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+4. AMFI fund performance, 23 Dec 2026
 5. AMFI expense ratio (TER) file, 4 Nov 2026
 ```
 
@@ -419,7 +419,7 @@ An index fund aims to match its index, so the gap to the index and how steady th
 Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
-3. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+3. AMFI fund performance, 23 Dec 2026
 4. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
 ```
 ## fund-cost-mirae-largecap
@@ -445,7 +445,7 @@ Other costs and its size
 
 Sources
 1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
-2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+2. AMFI fund performance, 23 Dec 2026
 3. AMFI expense ratio (TER) file, 6 Nov 2026
 ```
 
@@ -467,7 +467,7 @@ Down capture: in the months the median flexi cap fund fell, this fund's average 
 Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
-3. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+3. AMFI fund performance, 23 Dec 2026
 4. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
 ## fund-etf-premium-niftybees
@@ -507,7 +507,7 @@ Direct plan, Growth option. The managers as the fund house's scheme page names t
 FinLit doesn't hold when they took over, so it can't say whether that changed: it keeps one reading of the names, not their history.
 
 Sources
-1. Mirae Asset Mutual Fund website, fund pages (miraeassetmf.co.in), 25 Nov 2026
+1. Mirae Asset Mutual Fund website, fund pages, 25 Nov 2026
 ```
 
 ## Two funds compared (MFD-06)
@@ -619,7 +619,7 @@ The Sharpe ratio is the return above a safe rate for each unit of ups and downs:
 
 Sources
 1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
-2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+2. AMFI fund performance, 23 Dec 2026
 ```
 
 ## fund-page-cost-sum-ppfas
@@ -647,7 +647,7 @@ What it costs over the years asked depends on the money put in and on the fund's
 
 Sources
 1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
-2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+2. AMFI fund performance, 23 Dec 2026
 3. AMFI expense ratio (TER) file, 8 Nov 2026
 ```
 
@@ -670,6 +670,6 @@ Costs as of 8 Nov 2026, from AMFI's expense ratio file.
 
 Sources
 1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
-2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+2. AMFI fund performance, 23 Dec 2026
 3. AMFI expense ratio (TER) file, 8 Nov 2026
 ```
