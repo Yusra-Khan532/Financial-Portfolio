@@ -9,7 +9,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useUI } from "../../lib/ui";
 import { useDocTitle } from "../../lib/title";
 import { dateIN, nf } from "../../lib/format";
-import { EMPTY_QUERY, TRAY_MAX, mfGet, parseIds, rememberName, trayName, useFundCompare, useFundList, useFundPortfolios, useTray, categoryShort, AMFI_RISK_LINE, type FundFacts } from "../../lib/mf";
+import { EMPTY_QUERY, TRAY_MAX, mfGet, parseIds, rememberName, trayName, useFundCompare, useFundList, useFundPortfolios, useTray, categoryShort, AMFI_RISK_LINE, notLoadedHousesLine, type FundFacts } from "../../lib/mf";
 import { MF_SCORE_COMPLIANCE, useScores } from "../../lib/mfScore";
 import { useManyHistory } from "../../lib/mfScoreUp";
 import { GROUPS, RANGES, RANGE_NAME, SLOTS, buildFunds, fullWindow, groupOf, isZoomed, periodLabel, quickTake, rowOf, sgn, toSeries, windowed, worth, zoom, planWord, shortName, type Fund, type GRange, type GroupKey, type Win } from "../../lib/fundCompare548";
@@ -212,7 +212,7 @@ export function FundCompare548() {
   const hDates = model ? [...new Set(picked.map((f) => f.hold.asOf).filter((d): d is string => !!d))].sort() : [];
   const terDates = [...new Set(picked.map((f) => f.terOwn.asOf).filter((d): d is string => !!d))].sort();
   const dateLine = [retDate && `NAVs and returns to ${dateIN(retDate)}`, !locked && runDate && `Mutual Fund Scores ${dateIN(runDate)}`, terDates.length && `expense ratios ${terDates.map((d) => dateIN(d)).join(", ")}`, hDates.length && `holdings ${hDates.map((d) => dateIN(d)).join(", ")}`].filter(Boolean).join("; ");
-  const sources = `${cmp.data?.source || "AMFI (Association of Mutual Funds in India), official NAV files"}${retDate ? `, data date ${dateIN(retDate)}` : ""}. ${!locked && runDate ? `Mutual Fund Scores from FinLit’s weekly run of ${dateIN(runDate)}. ` : ""}Expense ratios and fund size from AMFI (or the fund house’s TER page)${terDates.length ? `, ${terDates.map((d) => dateIN(d)).join(", ")}` : ""}. Holdings from fund house monthly disclosures${hDates.length ? `, ${hDates.map((d) => dateIN(d)).join(", ")}` : ""}.${cmp.data?.excludedAmcs?.length ? ` Some fund houses are not listed yet: ${cmp.data.excludedAmcs.join(", ")}.` : ""}`;
+  const sources = `${cmp.data?.source || "AMFI (Association of Mutual Funds in India), official NAV files"}${retDate ? `, data date ${dateIN(retDate)}` : ""}. ${!locked && runDate ? `Mutual Fund Scores from FinLit’s weekly run of ${dateIN(runDate)}. ` : ""}Expense ratios and fund size from AMFI (or the fund house’s TER page)${terDates.length ? `, ${terDates.map((d) => dateIN(d)).join(", ")}` : ""}. Holdings from fund house monthly disclosures${hDates.length ? `, ${hDates.map((d) => dateIN(d)).join(", ")}` : ""}.${cmp.data?.excludedAmcs?.length ? ` Some fund houses are not listed yet: ${cmp.data.excludedAmcs.join(", ")}.` : ""}${notLoadedHousesLine(cmp.data?.notLoadedAmcs) ? ` ${notLoadedHousesLine(cmp.data?.notLoadedAmcs)}` : ""}`;
 
   const plans = [...new Set(picked.map((f) => f.plan))];
   const n = picked.length;

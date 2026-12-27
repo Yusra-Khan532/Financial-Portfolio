@@ -2745,7 +2745,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                "loads": {k: (parts.get("loads") or {}).get(k) for k in ("asked", "loadsStored", "blank", "refused429", "familiesLeft",
                                                                                                           "housesReached", "housesWithWork", "houseListsCached")}
                                                if isinstance(parts.get("loads"), dict) else None,
-                                               "failed": [f"{k}: {str(v.get('why') or '')[:80]}" for k, v in parts.items() if v.get("status") in ("error", "refused")][:8]})
+                                               "failed": [f"{k}: {str(v.get('why') or '')[:80]}" for k, v in parts.items() if v.get("status") in ("error", "refused", "nothing newer found")][:12]})
             print(json.dumps(result, default=str)[:4000])
             return 0 if result.get("status") in ("ok", "partial") else 1
         if args.cmd == "backfill-mf":

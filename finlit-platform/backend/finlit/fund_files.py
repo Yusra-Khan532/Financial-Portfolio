@@ -154,13 +154,155 @@ def read_file(path: str, house: House, month: date, file_name: str, idx) -> dict
     return stats
 
 
-async def store_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> dict:
-    """Keep the raw file, read it, store what passed, record the result. Returns the result shown on the page."""
-    from . import portfolios as P
+# 27 Dec 2026 (the coordinator): an upload was read in a thread of the website's one worker: 90 s of pure Python for a 375-page factsheet held the
+# interpreter and slowed every page, and read whole it needed 2,982 MB in a 600 MB container. It is now read in a child process that lowers its own
+# priority and caps its own memory and time; one file is read at a time (READ_LOCK, across both website containers).
+CHILD_MEM_MB = int(os.getenv("FUND_FILE_MEM_MB") or 250)
+CHILD_SECONDS = int(os.getenv("FUND_FILE_SECONDS") or 300)
+CHILD_FROM_BYTES = 1024 * 1024    # a file this size or larger is read in the child (a real factsheet is about 10 MB); a small workbook reads in a second
+READ_LOCK = "fund-files:reading"
+BUSY = "Another fund house file is being read now. Wait for it to finish (a few minutes at most), then upload this one again."
 
+
+RESULT_MAX_BYTES = 64 * 1024 * 1024    # the child's result file is never read past this size
+
+
+def _one_line(text) -> str:
+    """Text from a file or a child process, fit for one log line (no line breaks, at most 200 characters): CodeQL's log-injection rule, as #2753."""
+    return str(text).replace("\r", " ").replace("\n", " ")[:200]
+
+
+def index_to_json(idx) -> dict:
+    """The matching index, as plain JSON (sets as lists; by_code's integer keys as text), for the reader child: no pickle crosses the boundary."""
+    out: dict = {}
+    for k, v in vars(idx).items():
+        if isinstance(v, set):
+            out[k] = sorted(v)
+        elif isinstance(v, dict):
+            out[k] = {str(kk): (sorted(vv) if isinstance(vv, set) else vv) for kk, vv in v.items()}
+    return out
+
+
+def index_from_json(d: dict):
+    """The inverse of index_to_json."""
+    from collections import defaultdict
+    from . import portfolios as P
+    idx = P.Index()
+    for k, v in d.items():
+        cur = getattr(idx, k, None)
+        if isinstance(cur, set):
+            setattr(idx, k, set(v))
+        elif k == "by_code":
+            idx.by_code = {int(kk): vv for kk, vv in v.items()}
+        elif isinstance(cur, defaultdict) and cur.default_factory is set:
+            setattr(idx, k, defaultdict(set, {kk: set(vv) for kk, vv in v.items()}))
+        elif isinstance(cur, defaultdict):
+            setattr(idx, k, defaultdict(cur.default_factory, v))
+        elif isinstance(cur, dict):
+            setattr(idx, k, dict(v))
+    return idx
+
+
+def stats_to_json(stats: dict) -> dict:
+    """The reader's stats as plain JSON: each parsed (family, Portfolio) as [family, the portfolio's fields] with its date as ISO text."""
+    import dataclasses
+    out = {k: v for k, v in stats.items() if k != "parsed"}
+    out["parsed"] = [[fam, {**dataclasses.asdict(p), "as_of": p.as_of.isoformat()}] for fam, p in stats.get("parsed", [])]
+    return out
+
+
+def stats_from_json(d: dict) -> dict:
+    """The inverse of stats_to_json: the same dict back, portfolios and holdings rebuilt, dates and None as they were."""
+    from .disclosure_parsers.model import Holding, Portfolio
+    out = {k: v for k, v in d.items() if k != "parsed"}
+    out["parsed"] = [(fam, Portfolio(**{**p, "as_of": date.fromisoformat(p["as_of"]), "holdings": [Holding(**h) for h in p["holdings"]]}))
+                     for fam, p in d.get("parsed", [])]
+    return out
+
+
+def child_main(argv: List[str]) -> int:
+    """The child: lower its priority, cap its memory and time, read the file, write the stats. python -m finlit.fund_files <in> <out> <mb> <s>.
+    In and out are JSON (27 Dec 2026, bandit B301: the child reads a file a person uploaded, so nothing it writes is unpickled)."""
+    import resource
+    inp, out, mb, secs = argv[0], argv[1], int(argv[2]), int(argv[3])
+    try:
+        os.nice(10)
+    except OSError:
+        pass
+    resource.setrlimit(resource.RLIMIT_AS, (mb * 1024 * 1024, mb * 1024 * 1024))
+    resource.setrlimit(resource.RLIMIT_CPU, (secs, secs + 5))
+    with open(inp, encoding="utf-8") as fh:
+        job = json.load(fh)
+    stats = read_file(job["path"], house_of(job["house"]), date.fromisoformat(job["month"]), job["file"], index_from_json(job["index"]))
+    with open(out, "w", encoding="utf-8") as fh:
+        dump_result(stats, fh)
+    return 0
+
+
+def dump_result(stats: dict, fh) -> None:
+    """The child's result as strict JSON: an unexpected type raises (no default=str), so a new field can never come back as text of the wrong type;
+    the child then stops and the upload says "not read" with the reason."""
+    json.dump(stats_to_json(stats), fh)
+
+
+async def read_in_child(path: str, house: House, month: date, file_name: str, idx, mb: int = CHILD_MEM_MB, seconds: int = CHILD_SECONDS) -> dict:
+    """read_file in a child process (see CHILD_MEM_MB). A child that runs out of memory or time, or fails, gives stats with the reason in `limit`."""
+    import sys
+    tmp = tempfile.mkdtemp(prefix="fundread_")
+    inp, out = os.path.join(tmp, "in.json"), os.path.join(tmp, "out.json")
+    try:
+        with open(inp, "w", encoding="utf-8") as fh:
+            json.dump({"path": path, "house": house.key, "month": month.isoformat(), "file": file_name, "index": index_to_json(idx)}, fh)
+        proc = await asyncio.create_subprocess_exec(sys.executable, "-m", "finlit.fund_files", inp, out, str(mb), str(seconds),
+                                                    stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
+                                                    cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the folder that holds finlit/
+        try:
+            _, err = await asyncio.wait_for(proc.communicate(), timeout=seconds + 30)
+        except asyncio.TimeoutError:
+            proc.kill()
+            await proc.wait()
+            err = b""
+            why = f"reading took longer than {seconds} s"
+        else:
+            why = None if proc.returncode == 0 else ("it needed more than %d MB" % mb if b"MemoryError" in (err or b"")
+                                                      else f"the reader stopped ({(err or b'').decode(errors='replace').strip().splitlines()[-1:] or ['exit ' + str(proc.returncode)]})")
+        if why is None and os.path.exists(out):
+            if os.path.getsize(out) > RESULT_MAX_BYTES:
+                why = f"its result was larger than {RESULT_MAX_BYTES // (1024 * 1024)} MB"
+            else:
+                with open(out, encoding="utf-8") as fh:
+                    return stats_from_json(json.load(fh))
+        why = why or "the reader gave no result"
+        log.warning("fund-house file %s %s not read: %s", house.key, _one_line(file_name), _one_line(why))
+        return {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [f"Not read: {why}."], "parsed": [], "reader": "limit", "limit": why}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+BEING_READ = "Being read"
+STOPPED = "Reading stopped. Upload the file again."
+_READING: set = set()      # the background reads of this process, kept so they are not collected before they end
+
+
+async def keep_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> Tuple[int, str, bool]:
+    """Keep the raw file (once per house and SHA-256) with the status "Being read". Returns (row id, SHA-256, kept before)."""
     sha = hashlib.sha256(data).hexdigest()
     async with pool.acquire() as conn:
-        same = await conn.fetchrow("SELECT id, uploaded_at, status, result FROM fund_house_files WHERE house = $1 AND sha256 = $2", house.key, sha)
+        same = await conn.fetchrow("SELECT id FROM fund_house_files WHERE house = $1 AND sha256 = $2", house.key, sha)
+        if same:
+            await conn.execute("UPDATE fund_house_files SET month_end = $2, file_name = $3, uploaded_by = $4, uploaded_at = now(), status = $5, "
+                               "result = '{}'::jsonb WHERE id = $1", same["id"], month, file_name[:200], who, BEING_READ)
+            return same["id"], sha, True
+        fid = await conn.fetchval("INSERT INTO fund_house_files (house, month_end, file_name, kind, size_bytes, sha256, content, uploaded_by, status, result) "
+                                  "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'{}'::jsonb) RETURNING id",
+                                  house.key, month, file_name[:200], kind, len(data), sha, data, who, BEING_READ)
+    return fid, sha, False
+
+
+async def read_kept(pool, fid: int, house: House, month: date, file_name: str, data: bytes, kind: str) -> dict:
+    """Read a kept file, store what passed, and record the result on its row. Returns the result shown on the page."""
+    from . import portfolios as P
+
     tmp = tempfile.mkdtemp(prefix=f"upload_{house.key}_")
     path = os.path.join(tmp, "f." + kind)
     try:
@@ -170,7 +312,8 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
         if kind == "pdf" and house.key != "hdfc":
             stats = {"sheets": 0, "rejected": [], "unmapped": [], "failures": [], "errors": [], "parsed": [], "reader": None}
         else:
-            stats = await asyncio.to_thread(read_file, path, house, month, file_name, idx)
+            stats = (await read_in_child(path, house, month, file_name, idx) if len(data) >= CHILD_FROM_BYTES
+                     else await asyncio.to_thread(read_file, path, house, month, file_name, idx))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     stored, kept, too_old, schemes = 0, 0, 0, []
@@ -181,7 +324,10 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
         too_old += res == "too_old"
         schemes.append({"scheme": p.scheme_name, "asOf": p.as_of.isoformat(), "holdings": len(p.holdings), "result": res})
     read = stored + kept + too_old
-    if stats.get("reader") is None:
+    if stats.get("limit"):
+        status, why = "not read", (f"The file is kept, but it could not be read within the limits ({stats['limit']}). Nothing was stored; "
+                                   "nothing from it is shown.")
+    elif stats.get("reader") is None:
         status, why = "stored, no reader", ("This fund house's full portfolio comes as an Excel file; a PDF from it cannot be read yet. The file is kept. "
                                             "Upload the monthly portfolio Excel or zip if the site offers one.")
     elif read == 0 and stats["sheets"] == 0:
@@ -197,16 +343,38 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
               "olderThanKept": too_old, "schemes": schemes[:200], "unmatched": [u["scheme"] for u in stats["unmapped"]][:200],
               "rejected": stats["rejected"][:50], "errors": (stats["errors"] + [f["why"] for f in stats.get("failures", [])])[:50]}
     async with pool.acquire() as conn:
-        if same:
-            await conn.execute("UPDATE fund_house_files SET month_end = $2, file_name = $3, uploaded_by = $4, uploaded_at = now(), status = $5, result = $6::jsonb "
-                               "WHERE id = $1", same["id"], month, file_name[:200], who, status, json.dumps(result, default=str))
-            fid = same["id"]
-        else:
-            fid = await conn.fetchval("INSERT INTO fund_house_files (house, month_end, file_name, kind, size_bytes, sha256, content, uploaded_by, status, result) "
-                                      "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb) RETURNING id",
-                                      house.key, month, file_name[:200], kind, len(data), sha, data, who, status, json.dumps(result, default=str))
+        await conn.execute("UPDATE fund_house_files SET status = $2, result = $3::jsonb WHERE id = $1", fid, status, json.dumps(result, default=str))
+    return result
+
+
+def _head(fid: int, house: House, month: date, file_name: str, kind: str, size: int, sha: str, again: bool) -> dict:
     return {"id": fid, "house": house.key, "houseTitle": house.title, "month": month.isoformat()[:7], "monthLabel": month_label(month), "file": file_name,
-            "kind": kind, "sizeBytes": len(data), "sha256": sha, "again": bool(same), **result}
+            "kind": kind, "sizeBytes": size, "sha256": sha, "again": again}
+
+
+async def store_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> dict:
+    """Keep the raw file, read it, store what passed, record the result: all in this call (a small file reads in a second or two)."""
+    fid, sha, again = await keep_file(pool, house, month, file_name, data, kind, who)
+    try:
+        result = await read_kept(pool, fid, house, month, file_name, data, kind)
+    except Exception as exc:     # the row must never stay "Being read" when its read is over
+        result = {"status": "not read", "why": f"The file is kept, but reading it failed ({type(exc).__name__}). Nothing was stored.", "reader": None,
+                  "portfolios": 0, "stored": 0, "keptExisting": 0, "olderThanKept": 0, "schemes": [], "unmatched": [], "rejected": [], "errors": [str(exc)[:200]]}
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE fund_house_files SET status = $2, result = $3::jsonb WHERE id = $1", fid, result["status"], json.dumps(result))
+    return {**_head(fid, house, month, file_name, kind, len(data), sha, again), **result}
+
+
+def shown_status(status: str, uploaded_at, lock_holder: Optional[str], fid: int, now=None) -> Tuple[str, Optional[str]]:
+    """What a row shows: a row still "Being read" whose read no process holds any more (the lock is gone or another file's, or more than
+    CHILD_SECONDS + 90 s have passed, as after a restart) shows "Reading stopped. Upload the file again." Pure: tested."""
+    from datetime import datetime, timezone
+    if status != BEING_READ:
+        return status, None
+    now = now or datetime.now(timezone.utc)
+    if lock_holder != str(fid) or (now - uploaded_at).total_seconds() > CHILD_SECONDS + 90:
+        return "stopped", STOPPED
+    return status, None
 
 
 async def latest_by_house(conn) -> List[Tuple[House, Optional[date]]]:
@@ -221,7 +389,7 @@ async def latest_by_house(conn) -> List[Tuple[House, Optional[date]]]:
     return out
 
 
-async def overview(pool, today: Optional[date] = None) -> dict:
+async def overview(pool, today: Optional[date] = None, lock_holder: Optional[str] = None) -> dict:
     """Each house with the latest month of holdings stored for its schemes, the month due now, and the recent uploads."""
     from . import portfolios as P
     today = today or P._today()
@@ -239,13 +407,34 @@ async def overview(pool, today: Optional[date] = None) -> dict:
                      "needs": needs if blocked else None})
     return {"due": due.isoformat()[:7], "dueLabel": month_label(due), "houses": rows,
             "uploads": [{"id": u["id"], "house": u["house"], "month": u["month_end"].isoformat()[:7], "file": u["file_name"], "kind": u["kind"],
-                         "sizeBytes": u["size_bytes"], "by": u["uploaded_by"], "at": u["uploaded_at"].isoformat(), "status": u["status"],
+                         "sizeBytes": u["size_bytes"], "by": u["uploaded_by"], "at": u["uploaded_at"].isoformat(),
+                         "status": shown_status(u["status"], u["uploaded_at"], lock_holder, u["id"])[0],
                          "stored": int(u["stored"] or 0)} for u in ups]}
 
 
 @router.get("")
 async def list_files(request: Request, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
-    return JSONResponse(await overview(request.app.state.store.pool), headers=NO_STORE)
+    holder = await request.app.state.store.redis.get(READ_LOCK)
+    holder = holder.decode() if isinstance(holder, bytes) else holder
+    return JSONResponse(await overview(request.app.state.store.pool, lock_holder=holder), headers=NO_STORE)
+
+
+@router.get("/{fid}")
+async def one_file(request: Request, fid: int, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """One upload's state, asked every 5 s by the page while it is "Being read"."""
+    store = request.app.state.store
+    async with store.pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT id, house, month_end, file_name, kind, size_bytes, sha256, uploaded_at, status, result FROM fund_house_files WHERE id = $1", fid)
+    if r is None:
+        raise fail(404, "not_found", "No such upload.")
+    holder = await store.redis.get(READ_LOCK)
+    holder = holder.decode() if isinstance(holder, bytes) else holder
+    status, why = shown_status(r["status"], r["uploaded_at"], holder, r["id"])
+    res = r["result"] if isinstance(r["result"], dict) else json.loads(r["result"] or "{}")
+    house = house_of(r["house"]) or House(r["house"], r["house"], r"^$", "", "", "")
+    return JSONResponse({**_head(r["id"], house, r["month_end"], r["file_name"], r["kind"], r["size_bytes"], r["sha256"], False), **res,
+                         "status": status, "why": why or res.get("why") or ("The file is kept and is being read." if status == BEING_READ else "")},
+                        headers=NO_STORE)
 
 
 @router.post("")
@@ -265,7 +454,46 @@ async def upload(request: Request, body: UploadIn, ctx: Ctx = Depends(admin_ctx)
     kind = kind_of(data)
     if kind is None:
         raise fail(422, "bad_file", "This is not an Excel workbook (.xlsx or .xls), a zip of workbooks or a PDF.")
-    result = await store_file(request.app.state.store.pool, house, month, body.name, data, kind, getattr(ctx, "email", None))
-    log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, result["status"], result["stored"])
+    store, who = request.app.state.store, getattr(ctx, "email", None)
+    redis = store.redis
+    if not await redis.set(READ_LOCK, "starting", nx=True, ex=CHILD_SECONDS + 90):      # one file at a time, across both website containers
+        raise fail(409, "busy", BUSY)
+    if len(data) >= CHILD_FROM_BYTES:
+        # 27 Dec 2026 (the coordinator): Cloudflare ends a request after about 100 s and a factsheet takes about that long to read, so a large file
+        # is checked and kept, the answer comes at once ("Being read"), and the read goes on in this process; the page asks for the row every 5 s
+        try:
+            fid, sha, again = await keep_file(store.pool, house, month, body.name, data, kind, who)
+            await redis.set(READ_LOCK, str(fid), ex=CHILD_SECONDS + 90)
+        except Exception:
+            await redis.delete(READ_LOCK)
+            raise
+
+        async def read_in_background():
+            try:
+                res = await read_kept(store.pool, fid, house, month, body.name, data, kind)
+                log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, _one_line(body.name), res["status"], res["stored"])
+            except Exception as exc:
+                log.warning("fund-house file %s %s not read", house.key, _one_line(body.name), exc_info=True)
+                async with store.pool.acquire() as conn:
+                    await conn.execute("UPDATE fund_house_files SET status = 'not read', result = $2::jsonb WHERE id = $1", fid,
+                                       json.dumps({"status": "not read", "why": f"The file is kept, but reading it failed ({type(exc).__name__}). Nothing was stored."}))
+            finally:
+                await redis.delete(READ_LOCK)
+
+        task = asyncio.get_running_loop().create_task(read_in_background())
+        _READING.add(task)
+        task.add_done_callback(_READING.discard)
+        return JSONResponse({**_head(fid, house, month, body.name, kind, len(data), sha, again), "status": BEING_READ,
+                             "why": "The file is kept and is being read. This page shows the result when it is done, in a minute or two."},
+                            status_code=202, headers=NO_STORE)
+    try:
+        result = await store_file(store.pool, house, month, body.name, data, kind, who)
+    finally:
+        await redis.delete(READ_LOCK)
+    log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, _one_line(body.name), result["status"], result["stored"])
     return JSONResponse(result, status_code=201, headers=NO_STORE)
 
+
+if __name__ == "__main__":    # the child process of read_in_child
+    import sys as _sys
+    raise SystemExit(child_main(_sys.argv[1:]))

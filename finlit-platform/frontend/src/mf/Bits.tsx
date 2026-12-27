@@ -2,7 +2,7 @@
 // The glossary hint is in ./GTerm (S6, task #666): it reads the whole Glossary, about 170 KB compressed, which every page using any piece here loaded.
 import { Icon } from "../lib/icons";
 import { dateIN, dateFormat } from "../lib/format";
-import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
+import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, notLoadedHousesLine, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
 import { capFirst } from "../lib/dots";
@@ -29,7 +29,7 @@ export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | nu
         {history?.source === "mirror" && <> {MIRROR_LABEL}.</>}
       </p>
       {history?.earlier && <p className="mf-earlier">{history.earlier.note} Earlier NAVs: AMFI data via its public mirror (api.mfapi.in), scheme code {history.earlier.oldCode}.</p>}
-      {facts?.excludedAmcs && facts.excludedAmcs.length > 0 && <p className="faint">Some fund houses are not listed here (list: {facts.excludedAmcs.join(", ")}).</p>}
+      {facts?.excludedAmcs && facts.excludedAmcs.length > 0 && <p className="faint">Some fund houses are not listed here (list: {facts.excludedAmcs.join(", ")}).{facts.notLoadedAmcs?.length ? ` ${notLoadedHousesLine(facts.notLoadedAmcs)}` : ""}</p>}
   </>);
   if (fold) return (
     <footer className="mf-foot mf-foot-fold" aria-label="Source and disclaimer">

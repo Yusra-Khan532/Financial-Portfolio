@@ -177,7 +177,21 @@ def factsheet_portfolios(path: str, as_of: date, source_name: str, url: str, tit
     import pdfplumber          # imported here: only this reader needs it
 
     with pdfplumber.open(path) as pdf:
-        return read_pages(pdf.pages, as_of, source_name, url, title_re)
+        return read_pages(_one_page_at_a_time(pdf), as_of, source_name, url, title_re)
+
+
+def _one_page_at_a_time(pdf):
+    """27 Dec 2026 (the coordinator, before the owner's first HDFC upload): pdfplumber keeps every page's parsed characters once read, so a real
+    13 MB, 375-page factsheet (Nippon India's, November 2026) peaked at 2,982 MB. That is far above the website container's 600 MB, which is where an
+    upload is read. Each page is closed once read: the same file then peaks at 105 MB."""
+    import gc
+    for i in range(len(pdf.pages)):
+        page = pdf.pages[i]
+        yield page
+        close = getattr(page, "close", None)
+        if close:
+            close()
+        gc.collect()
 
 
 def read_pages(pages, as_of: date, source_name: str, url: str, title_re: Optional[re.Pattern] = None) -> List[Portfolio]:
