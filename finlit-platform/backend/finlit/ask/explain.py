@@ -575,10 +575,43 @@ _TIMES = re.compile(r"(?<=\d) ×")
 _CR = re.compile(r"(₹\s?[\d,.]+(?: lakh)?) Cr\b")
 
 
+_CR_BARE = re.compile(r"(?<![\w.])([\d,]+(?:\.\d+)?(?: lakh)?) Cr\b")
+_PTS = re.compile(r"(?<=\d) pts?\b")
+_BIG_LAKH = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d\d)*,\d{3}(?:\.\d+)?) lakh\b(?! crore)")
+_BIG_CRORE = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d\d)*,\d{3}(?:\.\d+)?) crore\b")
+
+
+def _indian(n: float, places: int) -> str:
+    """A figure in the Indian grouping ("2,547", "31.53")."""
+    whole, _, frac = f"{n:.{places}f}".partition(".")
+    head, tail = whole[:-3], whole[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    out = ",".join(([head] if head else []) + groups + [tail]) if len(whole) > 3 else whole
+    return out + ("." + frac if frac else "")
+
+
+def _said(m: "re.Match[str]", unit: str) -> str:
+    """A big lakh or crore figure as people say it (the coordinator, 27 Dec 2026): 2,54,666.92 lakh is 2,547 crore; 31,52,929 crore is
+    31.53 lakh crore. Below one lakh of the unit, as it stands."""
+    v = float(m.group(1).replace(",", ""))
+    if v < 100000:
+        return m.group(0)
+    if unit == "lakh":
+        return f"{_indian(v / 100, 0)} crore"
+    return f"{_indian(v / 100000, 2)} lakh crore"
+
+
 def _typeset(text: str) -> str:
     """One way of writing in a document (the coordinator, 27 Dec 2026, G): a minus sign, not a hyphen, before a negative figure; "59.2×", not
-    "59.2 ×"; "₹612 crore", never "Cr" beside "crore". Figures are never changed."""
-    return _CR.sub(r"\1 crore", _TIMES.sub("×", _MINUS.sub("−", str(text or ""))))
+    "59.2 ×"; "₹612 crore", never "Cr"; "points", never "pts"; a figure of a lakh lakh or more said in crore, of a lakh crore or more in lakh
+    crore. The amount is never changed, only how it is written."""
+    t = _CR.sub(r"\1 crore", _TIMES.sub("×", _MINUS.sub("−", str(text or ""))))
+    t = _CR_BARE.sub(r"\1 crore", _PTS.sub(" points", t))
+    t = _BIG_LAKH.sub(lambda m: _said(m, "lakh"), t)
+    return _BIG_CRORE.sub(lambda m: _said(m, "crore"), t)
 
 
 def _source_once(source: str) -> str:
@@ -601,6 +634,11 @@ def pieces_for_document(question: str, pieces: Sequence[Dict[str, Any]]) -> List
         if not isinstance(p, dict):
             continue
         q = {**p, "text": _typeset(p.get("text") or ""), "source": _source_once(p.get("source") or "")}
+        if isinstance(p.get("qa"), list):                 # the FAQ pairs the document reads are set the same way as the text
+            q["qa"] = [{**x, "q": _typeset(x.get("q") or ""), "a": _typeset(x.get("a") or "")} for x in p["qa"] if isinstance(x, dict)]
+        if isinstance(p.get("rows"), list):
+            q["rows"] = [[_typeset(str(c)) for c in r] if isinstance(r, (list, tuple)) else r for r in p["rows"]]
+            p = {**p, "rows": q["rows"]}
         if p.get("role") == "lead" and p.get("shown"):
             out.append(q)
             continue

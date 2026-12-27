@@ -137,3 +137,17 @@ async def test_with_the_switch_off_nothing_changes(app, ingested, monkeypatch, b
     m = await signed_in(app, "off@example.com", plan="gold")
     r, ev = await ask(m, GENERAL_Q)
     assert r.status_code == 200 and "doc" not in [e for e, _ in ev] and built == []
+
+
+def test_figures_are_written_as_people_say_them_in_text_pairs_and_rows():
+    from finlit.ask import explain
+    t = explain._typeset
+    assert t("2,54,666.92 lakh payments worth ₹31,52,929 Cr") == "2,547 crore payments worth ₹31.53 lakh crore"
+    assert t("Vega Paints gained +0.81 pts") == "Vega Paints gained +0.81 points"
+    assert t("fell -2.54 (-16.5%)") == "fell −2.54 (−16.5%)" and t("₹612 Cr") == "₹612 crore" and t("12 lakh people") == "12 lakh people"
+    piece = {"role": "context", "kind": "faq", "text": "**How big is Vega Funds?** ₹88.89 lakh Cr.", "source": "FinLit Learn: Vega › Questions",
+             "qa": [{"q": "How big is Vega Funds?", "a": "₹88.89 lakh Cr."}], "rows": [["Quarter", "Revenue"], ["Jul–Sep 2026", "₹2,31,366 Cr"]]}
+    lead = {"role": "lead", "shown": True, "kind": "fact", "text": "Vega Funds held ₹88.89 lakh Cr.", "source": "FinLit Learn: Vega › Size"}
+    got = explain.pieces_for_document("How big is Vega Funds?", [lead, piece])
+    assert got[0]["text"] == "Vega Funds held ₹88.89 lakh crore."
+    assert got[1]["qa"][0]["a"] == "₹88.89 lakh crore."
