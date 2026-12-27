@@ -13,6 +13,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+from .. import jsonx
 from ..normalize import market
 from . import trading
 
@@ -110,16 +111,36 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     return n
 
 
-def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any) -> int:
+async def own_ranges(store, mixed: Any) -> Dict[str, dict]:
+    """Task #936: {share: its 52-week range}, as its stored report has it (the year of its own candles), so its page, the screener and the lists say the
+    same; a share with no stored report has none. Only the few mixed shares are read."""
+    out: Dict[str, dict] = {}
+    for s in sorted(mixed):
+        for statement in ("consolidated", "standalone"):
+            try:
+                hit = await store.get_section(s, statement, "summary")
+                got = (jsonx.loads(hit[0]) or {}).get("range52") if hit else None
+            except Exception:
+                log.warning("the 52-week range of %s could not be read", s, exc_info=True)
+                got = None
+            if got:
+                out[s] = got
+                break
+    return out
+
+
+def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any, ranges: Optional[Dict[str, dict]] = None) -> int:
     """Task #936: a share the provider calls by another share's code keeps the price held (with its day change, volume and time) instead of the list's,
-    which can be the other share's; its 52-week range is not known from the list. With no price held it has none until the exchange's own quote. Pure."""
+    which can be the other share's, and has its own 52-week range (own_ranges). With no price held it has none until the exchange's own quote. Pure."""
     n = 0
     for r in records:
         if r["symbol"] not in mixed:
             continue
         h = held.get(r["symbol"]) or {}
+        own = (ranges or {}).get(r["symbol"]) or {}
         cap = round(r["market_cap"] * h["price"] / r["price"], 2) if r["market_cap"] and r["price"] and h.get("price") else r["market_cap"]
-        r.update(price=h.get("price"), change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap, high52=None, low52=None)
+        r.update(price=h.get("price"), change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap,
+                 high52=own.get("high"), low52=own.get("low"))
         n += 1
     return n
 
@@ -197,7 +218,7 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     kept = keep_newest(records, held)
     from ..store import mixed_shares
     mixed = await mixed_shares(store)
-    hold_mixed(records, held, mixed)
+    hold_mixed(records, held, mixed, await own_ranges(store, mixed))
     from_dhan = await dhan_overlay(records, store, dhan_client, mixed)
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"]) for r in records]
     async with store.pool.acquire() as conn:

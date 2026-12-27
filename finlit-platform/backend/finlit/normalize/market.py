@@ -178,7 +178,10 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
 def own_share_quote(held: Optional[dict], history: dict) -> Tuple[dict, Optional[dict]]:
     """Task #936: (the bundle's quote, the held quote) for a share the provider calls by another share's code: its quote is not used, and the price
     held, which may have come from it, gives way to the exchange's own candle of the same day or later (newest_quote takes the candle for a quote with
-    no time, and moves the market value with it). A newer held price stays; with no candle at all the held one stays as it is. Pure."""
+    no time, and moves the market value with it). A newer held price stays; with no candle at all the held one stays as it is. The held 52-week high and
+    low go in every case: they came from the provider, perhaps for the other share, and nothing would ever end them; the range is then the year of the
+    share's own candles (snapshot.py range52). Pure."""
+    held = {k: v for k, v in held.items() if k not in ("high52", "low52")} if held else held
     days = [parse_date(t) for t in (history.get("t") or [])[-1:]]
     at = _moment((held or {}).get("asOf"))
     if held and days and days[0] and (at is None or at.astimezone(_IST).date() <= days[0]):

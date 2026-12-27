@@ -134,6 +134,10 @@ async def test_the_quotes_job_keeps_the_held_price_without_dhan_and_takes_dhans_
     await worker.refresh_quotes(provider, store, both, dhan_client=_Dhan(16.24))                    # 32% below the held price, which was the other share's
     q = await quote("JISLDVREQS")
     assert q["price"] == 16.24 and q["volume"] == 4424 and q["marketCapCr"] == round(46.06 * 16.24 / 23.87, 2)
+    from finlit.screener.listing import own_ranges
+    assert await own_ranges(store, {"JISLDVREQS", "GATECH"}) == {}                                  # a report without a range, and no report
+    await store.save_snapshot("GATECH", "standalone", {"summary": {"meta": {"symbol": "GATECH", "generatedAt": "2026-12-24T14:00:00+05:30"}, "range52": {"high": 0.79, "low": 0.32}}})
+    assert await own_ranges(store, {"JISLDVREQS", "GATECH"}) == {"GATECH": {"high": 0.79, "low": 0.32}}
 
 
 def test_the_price_list_keeps_the_held_price_and_has_none_without_one():
@@ -143,6 +147,36 @@ def test_the_price_list_keeps_the_held_price_and_has_none_without_one():
     assert hold_mixed(recs, {"JISLDVREQS": {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "volume": 10, "traded_at": "before"}}, {"JISLDVREQS", "GATECH"}) == 2
     assert recs[0] == {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "market_cap": 32.4, "high52": None, "low52": None, "volume": 10, "traded_at": "before"}
     assert recs[1] == row("TCS") and recs[2]["price"] is None and recs[2]["market_cap"] == 47.6
+
+
+def _report(symbol, held, candles, codes):
+    """A build of made-up statements for one share: `candles` (day, close), `held` the quote its stored report has."""
+    from finlit import snapshot
+    bundle = {"symbol": symbol, "statement": "standalone", "symbol_row": {"symbol": symbol, "name": "Jain Irrigation Systems Ltd", "nse_code": symbol, "bse_code": "570004", "provider_codes": codes},
+              "profile": {"symbol": symbol, "name": "Jain Irrigation Systems Ltd"}, "heldQuote": held, "quote": {symbol: {"current_price": 23.8, "high52": 42.81, "low52": 22.93, "tradetime": "2026-12-24T15:30:00"}},
+              "daily_quotes": {"price": [{"quote_date": d, "open_price": c, "high_price": c, "low_price": c, "close_price": c, "volume": 100} for d, c in candles]}}
+    return snapshot.build(bundle)
+
+
+def test_a_high_older_than_a_year_leaves_the_range_and_page_screener_and_list_agree():
+    """The held quote's range (42.81 from the ordinary share, or an old high of its own) would never have ended: no provider quote replaces it any more."""
+    from datetime import date, timedelta
+    from finlit.screener.compute import compute
+    from finlit.screener.listing import hold_mixed
+    end = date(2026, 12, 24)
+    days = [end - timedelta(days=k) for k in range(500, -1, -1) if (end - timedelta(days=k)).weekday() < 5]
+    closes = [(d.isoformat(), 30.0 if d < end - timedelta(days=366) else 20.0 + (k % 5) * 0.5) for k, d in enumerate(days)]      # 30 was its price until a year ago
+    held = {"price": 23.87, "high52": 42.81, "low52": 9.5, "marketCapCr": 46.06, "asOf": "2026-12-24T13:55:32+05:30"}
+    built = _report("JISLDVREQS", held, closes, "{}")
+    assert built["summary"]["range52"] == {"high": 22.0, "low": 20.0} and not {"high52", "low52"} & {k for k, v in built["summary"]["quote"].items() if v is not None}
+    m = compute(built)
+    assert (m["high_52w"], m["low_52w"]) == (22.0, 20.0)
+    row = {"symbol": "JISLDVREQS", "price": 23.8, "change_pct": 0.1, "market_cap": 47.6, "high52": 42.81, "low52": 22.93, "volume": 1, "traded_at": "today"}
+    hold_mixed([row], {}, {"JISLDVREQS"}, {"JISLDVREQS": built["summary"]["range52"]})
+    assert (row["high52"], row["low52"]) == (22.0, 20.0)
+    again = _report("JISLDVREQS", built["summary"]["quote"], closes, "{}")                  # the next night: still its own
+    assert again["summary"]["range52"] == {"high": 22.0, "low": 20.0}
+    assert _report("TCS", None, closes, None)["summary"]["range52"] == {"high": 42.81, "low": 22.93}      # every other company: the quote's own range, as before
 
 
 def test_a_report_build_takes_the_candle_not_the_providers_quote():
