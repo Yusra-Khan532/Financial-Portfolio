@@ -294,6 +294,40 @@
    "display": "₹25,906 crore",
    "short": "25,906"
   },
+  "q.nii.eff": {
+   "value": 4211.22,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+₹4,211 crore",
+   "short": "+4,211",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.nii.now",
+     "q.nii.then"
+    ]
+   }
+  },
+  "q.nii.effby": {
+   "value": 4211.22,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹4,211 crore",
+   "short": "4,211",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.nii.eff"
+    ]
+   }
+  },
   "q.rev.chg": {
    "value": 9.4,
    "unit": "pct",
@@ -332,7 +366,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, while the bank reported lower treasury income. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management.",
+   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, and higher net interest income added {q.nii.effby}. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management.",
    "sources": [
     "s3"
    ]

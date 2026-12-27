@@ -812,6 +812,14 @@
    "basis": null,
    "source": "s3",
    "display": "26.5%"
+  },
+  "also.0": {
+   "value": "26.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "26.5%"
   }
  },
  "blocks": [

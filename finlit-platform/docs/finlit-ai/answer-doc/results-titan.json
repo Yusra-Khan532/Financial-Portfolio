@@ -868,6 +868,14 @@
    "basis": null,
    "source": "s2",
    "display": "₹1,722 crore"
+  },
+  "apart.0": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
   }
  },
  "blocks": [
@@ -1066,13 +1074,14 @@
        "cell": "np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. The change is {apart.0} without a one-time gain."
       }
      }
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {

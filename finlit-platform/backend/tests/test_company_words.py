@@ -198,9 +198,22 @@ def test_line_one_carries_what_the_reports_set_beside_the_quarter():
         assert D.validate(d) == [], D.validate(d)
         return D.said(d["blocks"][0]["text"], d["cells"])
     assert "on revenue up 77.6%: Blinkit's net order value rose 79%" in line("ETERNAL", "Eternal")
-    assert "while the bank reported lower treasury income" in line("HDFCBANK", "HDFC Bank")
-    assert "treasury" not in line("HDFCBANK", "HDFC Bank", {})
+    # a fall is no companion of a rise: what added and what took come first, and only then what points the other way
+    bank = F.results("HDFCBANK", "HDFC Bank", who("HDFCBANK")["fin"], lender="bank", words=W.company_words("HDFCBANK", ALL))
+    said = D.said(bank["blocks"][0]["text"], bank["cells"])
+    assert said.index("added \u20b94,211 crore") < said.index("took \u20b94,868 crore") < said.index("It also reported lower treasury income.") and "while" not in said
     # another quarter's profit in the sentence, or a fall: nothing is carried
     w = {"facts": [{"text": "HDFC Bank's net profit was \u20b99,999 Cr; the bank reported lower treasury income.", "section": "faq", "title": "", "quarters": [], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": {"text": "x", "name": "HDFC Bank"}}
     assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "20,700") == ("", "") and W.lies(F._Doc("X"), w, "2026-09-30", "down", "9,999") == ("", "")
-    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "9,999")[0] == "up"
+    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "9,999") == ("against", "it also reported lower treasury income")
+
+
+@pytest.mark.parametrize("text, went, no", [("after lower treasury income", "up", True), ("on refining margins", "up", False), ("after lower costs", "up", False), ("after higher sales", "down", True),
+                                            ("after a smaller fair-value gain on its stake than a year earlier", "down", False), ("after higher interest cost", "loss", False),
+                                            ("after higher sales and lower margins", "down", False)])
+def test_a_reason_that_points_against_the_move_never_stands_as_its_reason(text, went, no):
+    assert W.against(text, went) is no
+    said = {"up": "rose", "down": "fell", "loss": "fell"}[went]
+    w = {"said": [{"text": f"Its net profit {said} 5.0% in Jul\u2013Sep 2026 {text}.", "section": "quarter", "title": "", "quarters": ["Jul\u2013Sep 2026"], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": None}
+    if no:
+        assert W.cause(F._Doc("X"), w, "2026-09-30", went) == ""

@@ -88,3 +88,36 @@ def test_growth_and_margin_are_of_the_newest_quarter_over_when_the_report_was_wr
     doc = X.sector(f"Explain the {name} sector in India", ALL)
     when = {c["period"][:12] for k, c in doc["cells"].items() if k in ("size.growth", "size.margin") or k.endswith((".g", ".m")) and k.startswith("n")}
     assert when <= {"Jul\u2013Sep 2026"}, when
+
+
+def test_the_companies_table_leaves_no_larger_one_out_and_says_why_sales_swung():
+    doc = X.sector("Explain the aerospace and defence sector in India and the companies in it", ("free", "paid"))
+    t = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert t["title"] == "Its eight largest listed companies, by market value" and [bool(r.get("detail")) for r in t["rows"]] == [False] * 6 + [True] * 2
+    sigma = next(r for r in t["rows"] if r["cells"]["name"]["text"] == "Sigma Advanced Systems")
+    assert sigma["cells"]["does"] == {"blank": "not in FinLit's reports"} and "cell" in sigma["cells"]["value"]
+    assert "Data Patterns (India)'s quarter was weak after a strong year." in t["note"] and "Zen Technologies' revenue swings with orders." in t["note"]
+
+
+def test_largest_is_claimed_only_when_the_report_proves_it():
+    def snap(sym, name, worth):
+        return f'<h3><a href="/stocks/{sym}">{name}</a></h3><p>{name} makes parts. Worth \u20b9{worth} Cr on 20 Dec 2026.</p>'
+
+    class R:
+        def __init__(self, lead, *held):
+            self.text = f"<p>{lead}</p>" + "".join(snap(*h) for h in held)
+
+        def body(self, key):
+            return self.text
+    rows, got = [{"cells": {"name": {"text": "Alpha"}}}, {"cells": {"name": {"text": "Beta"}}}], [{"_": "900"}, {"_": "500"}]
+    says = "The 3 largest listed companies by value."
+    held = [("AAA", "Alpha", "900"), ("BBB", "Beta", "500")]
+    assert X._largest(R(says, *held, ("CCC", "Gamma", "400")), rows, got) is True
+    assert X._largest(R(says, *held, ("CCC", "Gamma", "600")), rows, got) is False and X._largest(R("Some of its companies.", *held), rows, got) is False
+
+
+@pytest.mark.parametrize("q, note", [("Explain the IT sector in India and the companies in it", "Coforge bought Encora in 2026, so its sales are not like for like."),
+                                     ("Explain the pharma sector in India and its companies", "Torrent Pharma merged JB Chemicals from 8 Jul 2026, so its sales are not like for like.")])
+def test_sales_that_jumped_with_a_business_bought_say_so(q, note):
+    doc = X.sector(q, ("free", "paid"))
+    assert D.validate(doc) == [] and note in next(b for b in doc["blocks"] if b["kind"] == "table")["note"]

@@ -216,6 +216,22 @@
    "source": "s5",
    "display": "10.7%"
   },
+  "nsigmaadv.v": {
+   "value": "₹18,746 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹18,746 crore"
+  },
+  "nsigmaadv.m": {
+   "value": "20.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "20.7%"
+  },
   "nastramicro.v": {
    "value": "₹16,812 crore",
    "unit": "text",
@@ -315,7 +331,7 @@
   },
   {
    "kind": "table",
-   "title": "Seven of its listed companies, by market value",
+   "title": "Its eight largest listed companies, by market value",
    "columns": [
     {
      "key": "name",
@@ -348,6 +364,7 @@
      "priority": 3
     }
    ],
+   "note": "Data Patterns (India)'s quarter was weak after a strong year. Zen Technologies' revenue swings with orders.",
    "rows": [
     {
      "cells": {
@@ -452,6 +469,26 @@
     {
      "cells": {
       "name": {
+       "text": "Sigma Advanced Systems"
+      },
+      "does": {
+       "blank": "not in FinLit's reports"
+      },
+      "value": {
+       "cell": "nsigmaadv.v"
+      },
+      "growth": {
+       "blank": "not held"
+      },
+      "margin": {
+       "cell": "nsigmaadv.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
        "text": "Astra Microwave Products"
       },
       "does": {
@@ -467,7 +504,8 @@
        "cell": "nastramicro.m"
       }
      },
-     "good": "none"
+     "good": "none",
+     "detail": true
     },
     {
      "cells": {
@@ -624,6 +662,7 @@
   "Bharat Dynamics": "/stocks/BDL",
   "Data Patterns (India)": "/stocks/DATAPATTNS",
   "Garden Reach Shipbuilders & Engineers": "/stocks/GRSE",
+  "Sigma Advanced Systems": "/stocks/SIGMAADV",
   "Astra Microwave Products": "/stocks/ASTRAMICRO",
   "Zen Technologies": "/stocks/ZENTEC"
  }

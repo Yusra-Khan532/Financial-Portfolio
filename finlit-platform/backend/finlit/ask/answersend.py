@@ -164,7 +164,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":
         c = await _company(gw, syms[0], pool, quote=question, levels=levels)
-        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"], c["words"])
+        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"], c["words"], inside=True)
     else:
         return None
     faults = answerdoc.validate(doc) if doc else []
@@ -406,6 +406,9 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
             "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers, "insights": insights}
 
 
+INTERNAL = frozenset({"reason"})          # kept on a document for the word writer (answerfill.results), never sent to the page
+
+
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:
     """The answer's stream with its document before `done`, and the document's own words as its text: one answer, never two. The text the old
     path writes is held back until it is known whether a document comes; without one it goes out as it was written. Any response that is no
@@ -416,7 +419,8 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
 
     async def stream() -> AsyncIterator[Any]:
         async def filled() -> Optional[Dict[str, Any]]:
-            return await asyncio.wait_for(make(), READ_SECONDS)
+            doc = await asyncio.wait_for(make(), READ_SECONDS)
+            return {k: v for k, v in doc.items() if k not in INTERNAL} if isinstance(doc, dict) else doc
         task = asyncio.ensure_future(filled())
         held: List[Any] = []
         sent = False                                       # the document went out while the old path was still writing

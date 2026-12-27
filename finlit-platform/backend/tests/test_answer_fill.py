@@ -1,5 +1,6 @@
 """The results document filled from real quarterly figures (seven companies' public quarterly tables as served on 26 Dec 2026), the plan for a
 question, and the seam for words."""
+import pathlib
 import copy
 import json
 from pathlib import Path
@@ -333,7 +334,8 @@ def test_the_largest_part_leads_the_verdict():
     assert "Lower other income took away the most: \u20b9532 crore of the \u20b91,122 crore fall in profit before tax." in m          # 946 less 414, the two as the table shows them
     assert m.count(". ") == 1 and points(results("MARUTI"), "right")[0].startswith("Sales rose but operating profit fell")      # two sentences; the third opens the points
     assert points(results("MARUTI"), "right")[1].startswith("Less came from other income")
-    assert "more than the whole \u20b9434 crore rise in the loss before tax" in verdict(results("IDEA"))
+    # without its one-off charge the loss got smaller: that is told before the largest part (the coordinator's ruling, 27 Dec 2026, on this very line)
+    assert verdict(results("IDEA")).endswith("with a one-off charge of \u20b9462 crore in it. Without one-off items, the loss before tax narrowed to \u20b95,499 crore, from \u20b95,565 crore.")
 
 
 def test_a_bridge_that_does_not_add_up_is_refused():
@@ -507,3 +509,40 @@ def test_the_short_table_has_six_rows_at_most_and_the_why_stands_before_the_two_
 
 def test_a_point_better_on_one_base_and_worse_on_the_other_names_both():
     assert any(p.startswith("Less of each rupee of sales was kept than a year earlier.") for p in points(results("RELIANCE"), "right"))
+
+
+def test_when_the_one_offs_turn_the_way_it_went_line_one_says_so():
+    def line(pbt, was, exc, exc_was, np, np_was):
+        fin = copy.deepcopy(FIVE["ITC"])
+        q = fin["quarterly"]["pl"]
+        n, then = len(q["periods"]) - 1, len(q["periods"]) - 5
+        for key, a, b in (("profit_before_tax", pbt, was), ("exceptional_items", exc, exc_was), ("net_profit", np, np_was), ("net_profit_continuing", np, np_was), ("tax", pbt - np, was - np_was)):
+            q["rows"].setdefault(key, [None] * len(q["periods"]))
+            q["rows"][key][n], q["rows"][key][then] = float(a), float(b)
+        doc = F.results("ITC", "Alpha", fin)
+        assert D.validate(doc) == [], D.validate(doc)
+        return D.said(doc["blocks"][0]["text"], doc["cells"])
+    up = line(1200, 1000, 400, 0, 900, 750)
+    assert "rose 20.0%" in up and "with a one-off gain of \u20b9400 crore in it. Without one-off items, profit before tax fell 20.0%." in up
+    assert "ithout one-off" not in line(1200, 1000, 100, 0, 900, 750)                 # still a rise without it: line one keeps its largest part
+    last = line(1200, 1500, 0, 600, 900, 1100)                                       # the one-off stood in the year before
+    assert "in it" not in last and "Without one-off items, profit before tax rose 33.3%." in last
+
+
+def test_what_line_one_gives_beside_the_result_is_kept_for_the_word_writer_only_when_asked():
+    from finlit.ask import companywords as W
+    words = W.company_words("ETERNAL", ("free", "paid"))
+    assert "reason" not in F.results("ETERNAL", "Eternal", FIVE_MORE("ETERNAL"), words=words)
+    doc = F.results("ETERNAL", "Eternal", FIVE_MORE("ETERNAL"), words=words, inside=True)
+    r = doc["reason"]
+    assert r["kind"] == "beside" and r["measure"] == "np" and D.said(r["text"], doc["cells"]) == "on revenue up 77.6%: Blinkit's net order value rose 79%"
+    assert r["source"] in {s["id"] for s in D.with_sources(doc)["blocks"][-2]["items"]}
+    assert F.results("ITC", "ITC", FIVE["ITC"], inside=True)["reason"] is None
+    titan = F.results("TITAN", "Titan Company", FIVE_MORE("TITAN"), words=W.company_words("TITAN", ("free", "paid")), inside=True)
+    assert titan["reason"]["kind"] == "without" and D.said(titan["reason"]["text"], titan["cells"]) == "or 54% without a one-time gain"
+    assert "The change is 54% without a one-time gain." in D.to_text(titan)
+
+
+def FIVE_MORE(sym):
+    held = json.loads((pathlib.Path(__file__).parent / "fixtures" / "answer_doc" / "about.json").read_text(encoding="utf-8"))
+    return held[sym]["fin"]

@@ -908,7 +908,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, after depreciation and interest, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}.",
+   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier, with a one-off charge of {exc.sizenow} in it. Without one-off items, the loss before tax narrowed to {pbx.sizenow}, from {pbx.sizethen}.",
    "sources": [
     "s1"
    ]

@@ -328,6 +328,45 @@ def _numbers(r: _Report, text: str, sym: str, quarter: str) -> Dict[str, str]:
     return out
 
 
+def _largest(r: _Report, rows: Sequence[Dict[str, Any]], got: Sequence[Dict[str, str]]) -> bool:
+    """Whether the report proves that no listed company outside these rows is worth more than the smallest of them: it says its snapshots are the
+    largest by value, and none of the snapshots left out is worth more."""
+    body = r.body("cos")
+    if not re.search(r"\blargest listed companies by (?:market )?value\b", _text(body)[:400]):
+        return False
+    shown, least = {x["cells"]["name"]["text"] for x in rows}, min(float(g["_"]) for g in got)
+    for _, name, text in W._snapshots(body):
+        m = _WORTH.search(_text(text))
+        if name not in shown and (not m or float((m[1] or m[2]).replace(",", "")) > least):
+            return False
+    return True
+
+
+_SWINGS = re.compile(r"\b(?:revenue swings with (?:orders|deliveries)|quarter was weak after a strong year)\b")
+_JOINED = re.compile(r"\b(bought|merged) ([A-Z][\w&'-]*(?: [A-Z][\w&'-]*){0,3}) (?:in ((?:\w{3} )?20\d\d)|from (\d{1,2} \w{3} 20\d\d))")
+SWING = 50.0
+
+
+def _swung(r: _Report, rows: Sequence[Dict[str, Any]], snaps: Dict[str, str], companies: Sequence[Tuple[str, str, Any]]) -> str:
+    """Under the table, for each company whose sales moved by more than half in the quarter: what its snapshot says of it, else that nothing is held."""
+    said, none = [], []
+    for x in rows:
+        c = r.doc.cells.get((x["cells"].get("growth") or {}).get("cell") or "")
+        v = re.search(r"[\d.]+", str((c or {}).get("value") or ""))
+        if not v or float(v[0]) <= SWING:
+            continue
+        name = x["cells"]["name"]["text"]
+        text = snaps.get(next((s for s, w, _ in companies if w == name), ""), "")
+        m, j = _SWINGS.search(text), _JOINED.search(text)
+        if j:                                              # a business joined in the year: its sales are in the newer quarter only
+            said.append(f"{name} {j[1]} {j[2]} {'in ' + j[3] if j[3] else 'from ' + j[4]}, so its sales are not like for like.")
+        else:
+            (said if m else none).append(f"{F.whose(name)} {m[0]}." if m else name)
+    if none:
+        said.append(f"One quarter's sales can swing a lot, as at {none[0] if len(none) == 1 else ', '.join(none[:-1]) + ' and ' + none[-1]}.")
+    return " ".join(said)
+
+
 def _years(r: _Report) -> Optional[Dict[str, Any]]:
     """A driver the report gives three years or more of, as bars; the years between that it doesn't give are named, never filled."""
     for head, sents in _paras(r.body("drivers")):
@@ -383,7 +422,9 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
     rows: List[Dict[str, Any]] = []
     for sym, who, does in companies:
         text = W.carried(r.doc, does, f"c{re.sub(r'[^a-z0-9]', '', sym.lower())}.") if does else ""
-        if text and "{" not in text:
+        if not text and (held.get(sym) or {}).get("value"):          # large enough to be named here, though no report says what it makes: never left out in silence
+            rows.append({"cells": {"name": {"text": who}, "does": {"blank": "not in FinLit's reports"}}, "good": "none", "_": held[sym]})
+        elif text and "{" not in text:
             rows.append({"cells": {"name": {"text": who}, "does": {"text": _bare(text, does["name"])}}, "good": "none", "_": held.get(sym) or {}})
             W.sourced(r.doc, does)
     got = [x.pop("_") for x in rows]
@@ -394,7 +435,9 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
             title = "Large listed companies its report covers"
         if all("value" in g for g in got):
             order = sorted(range(len(rows)), key=lambda i: -float(got[i]["_"]))
-            rows, got, title = [rows[i] for i in order], [got[i] for i in order], f"{_WORDS.get(len(rows), str(len(rows)))} of its listed companies, by market value"
+            rows, got = [rows[i] for i in order], [got[i] for i in order]
+            count = _WORDS.get(len(rows), str(len(rows)))
+            title = f"Its {count.lower()} largest listed companies, by market value" if _largest(r, rows, got) else f"{count} of its listed companies, largest first"
         for key, label, priority in (("value", "Market value", 2), ("growth", f"Sales growth, {size['quarter']}", 1), ("margin", f"Operating margin, {size['quarter']}", 3)):
             if sum(key in g for g in got) * 4 >= len(rows) * 3 and not (key == "margin" and hit[0].endswith(("--banks", "--finance", "--insurance"))):
                 columns.append({"key": key, "label": label, "type": "number", "priority": priority})
@@ -402,7 +445,8 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
                     x["cells"][key] = {"cell": g[key]} if key in g else {"blank": "not held"}
         for x in rows[SHOWN:]:                             # six at first sight, the rest one press away
             x["detail"] = True
-        blocks.append({"kind": "table", "title": title, "columns": columns,
+        swung = _swung(r, rows, snaps, companies) if any(c["key"] == "growth" for c in columns) else ""
+        blocks.append({"kind": "table", "title": title, "columns": columns, **({"note": swung} if swung else {}),
                        "rows": rows, "source": r.source("overview")})
     if len(drivers) >= 2 and len(risks) >= 2:
         blocks.append({"kind": "twosides", "left": {"title": "What drives it", "points": [_point(*d) for d in drivers]}, "right": {"title": "The main risks", "points": [_point(*x) for x in risks]}, "source": r.source("risk")})

@@ -867,7 +867,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter, while the bank reported lower treasury income. Higher net interest income added {nii.effby}, but running costs, bad loans and insurance payouts took {oth.effby} more.",
+   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added {nii.effby}, but running costs, bad loans and insurance payouts took {oth.effby} more. It also reported lower treasury income.",
    "sources": [
     "s1",
     "s3"

@@ -8,6 +8,7 @@ import pytest
 from test_answer_fill import block
 
 from finlit.ask import answerabout as A
+from finlit.ask import companywords as W
 from finlit.ask import answerdoc as D
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "answer_doc" / "about.json").read_text())
@@ -82,7 +83,8 @@ def test_what_it_does_is_its_own_first_sentence_or_nothing():
 def test_lately_lists_the_filings_of_note_in_their_own_words_newest_first():
     items = block(A.lately(who("ETERNAL"), TODAY), "timeline")["items"]
     assert [i["date"] for i in items] == sorted((i["date"] for i in items), reverse=True) and all("2026-11-27" <= i["date"] <= TODAY for i in items)
-    assert items[1]["what"] == "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited"
+    # the exchange's own heading, in quotation marks (the coordinator, 27 Dec 2026)
+    assert items[1]["what"] == "\u201cAcquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited\u201d"
     assert "No filing of note came in" in first(A.lately(who("DIXON"), TODAY))                          # a month of analyst meetings only
     assert A.filed_words({"category": "General Updates", "description": "X Limited has informed the Exchange about General Updates"}) == ""
     assert A.filed_words({"category": "Allotment", "description": "X Limited has informed the Exchange regarding Allotment of 242242 Shares."}) == "Allotment"
@@ -172,3 +174,22 @@ def test_a_move_in_the_first_line_of_what_is_new_comes_with_the_reason_held_else
                        ("eternal", "its net profit rose 92.3% on a year earlier, and higher operating profit added \u20b9513 crore.")):
         doc = json.loads((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc" / f"lately-{name}.json").read_text())
         assert D.validate(doc) == [] and told in D.to_text(doc).split("\n\n")[0]
+
+
+def test_a_free_member_is_told_what_the_company_makes_when_an_open_section_says_it():
+    doc = A.overview({**who("DIXON"), "words": W.company_words("DIXON", ("free",))})
+    assert D.validate(doc) == [] and first(doc).startswith("Dixon Technologies makes smartphones, televisions, lighting and appliances for other brands. It had sales of")
+    assert any("Consumer Electronics" in s["name"] for s in block(doc, "sources")["items"])
+
+
+def test_borrowings_that_leapt_in_one_year_are_told_as_today_s_level_only():
+    import copy
+    w = copy.deepcopy(who("DIXON"))
+    rows = w["fin"]["yearly"]["bs"]["rows"]["borrowings"]
+    rows[-6:] = [100.0, 110.0, 120.0, 9000.0, 9100.0, 9200.0]
+    text = D.to_text(A.change(w))
+    assert "Borrowings were \u20b99,200 crore in FY26; most of the rise came in one year, FY24" in text and "Borrowings grew faster" not in text
+
+
+def test_the_net_profit_row_says_what_it_did_without_a_one_time_gain():
+    assert "The change is 54% without a one-time gain." in D.to_text(A.lately({**who("TITAN"), "words": W.company_words("TITAN", ("free", "paid"))}, TODAY))
