@@ -5,7 +5,7 @@
 // plain text stays, as before). It never formats a cell: `display` is final; a chart's `value` is only placed, and named in its labels. Pure.
 
 export const DOC_VERSION = 1;
-export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "pts2" | "x" | "count" | "days" | "text";
+export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "pts2" | "inr0" | "num" | "pctn" | "ppn" | "x" | "count" | "days" | "text";
 export type Derived = { formula: string; op: string; inputs: string[] };
 export type Cell = { value: number | string; unit: Unit; period: string; basis: string | null; source: string; display: string; short?: string;
   derived?: Derived; signed?: boolean; loss?: boolean };
@@ -106,20 +106,22 @@ export const dateText = (s: string): string => {
 
 // ---- chart labels (the one place the page writes a figure: a chart's own value, for its marks and tooltip) ------------------------------------
 const grp = (a: number, d: number) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }).format(a);
+/** As written: as many decimals as the value has, up to two ("12", "8.5", "8.04"). */
+const asIs = (a: number) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(a);
 /** A chart value in its unit, short ("20,700" under a "₹ crore" caption) or whole ("₹20,700 crore"), "loss of" below zero on a loss series. */
 export function chartValue(v: number | null, unit: Unit, loss = false, whole = false): string {
   if (v == null) return "not held";
   const a = Math.abs(v);
   const n = unit === "inr_cr" ? grp(a, a < 100 ? 1 : 0) : unit === "inr" ? grp(a, 2) : unit === "pct" || unit === "pp" || unit === "x" ? grp(a, 1)
-    : unit === "pct2" || unit === "pp2" || unit === "pts2" ? grp(a, 2) : grp(a, 0);
-  const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" ? `₹${n}`
-    : n + (unit === "pct" || unit === "pct2" ? "%" : unit === "pp" || unit === "pp2" ? "\u00a0pp" : unit === "x" ? "×" : unit === "days" ? "\u00a0days" : "");
+    : unit === "pct2" || unit === "pp2" || unit === "pts2" ? grp(a, 2) : unit === "num" || unit === "pctn" || unit === "ppn" ? asIs(a) : grp(a, 0);
+  const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" || unit === "inr0" ? `₹${n}`
+    : n + (unit === "pct" || unit === "pct2" || unit === "pctn" ? "%" : unit === "pp" || unit === "pp2" || unit === "ppn" ? "\u00a0pp" : unit === "x" ? "×" : unit === "days" ? "\u00a0days" : "");
   return v < 0 ? (loss ? `loss of ${body}` : `−${body}`) : body;
 }
-export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", x: "times", count: "", days: "days", text: "" };
+export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", pts2: "points", inr0: "₹", num: "", pctn: "%", ppn: "percentage points", x: "times", count: "", days: "days", text: "" };
 
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
-const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text"];
+const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "inr0", "num", "pctn", "ppn", "x", "count", "days", "text"];
 const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const goodOf = (x: unknown): Good | undefined => (x === "up" || x === "down" || x === "none" ? x : undefined);
 const rec = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : {});

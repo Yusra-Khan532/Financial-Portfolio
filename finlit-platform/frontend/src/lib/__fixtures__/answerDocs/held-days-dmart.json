@@ -1,0 +1,541 @@
+{
+ "v": 1,
+ "type": "measure",
+ "subject": {
+  "kind": "company",
+  "id": "DMART",
+  "name": "Avenue Supermarts"
+ },
+ "private": false,
+ "cells": {
+  "receivables.y0": {
+   "value": 43.58,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹43.6 crore",
+   "short": "43.6"
+  },
+  "revenue.y0": {
+   "value": 24143.06,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹24,143 crore",
+   "short": "24,143"
+  },
+  "year": {
+   "value": 365,
+   "unit": "count",
+   "period": "a year",
+   "basis": null,
+   "source": "s2",
+   "display": "365"
+  },
+  "day.y0": {
+   "value": 66.15,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹66.2 crore",
+   "short": "66.2",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y0",
+     "year"
+    ]
+   }
+  },
+  "days.y0": {
+   "value": 0.66,
+   "unit": "days",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y0",
+     "day.y0"
+    ]
+   }
+  },
+  "receivables.y1": {
+   "value": 66.89,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹66.9 crore",
+   "short": "66.9"
+  },
+  "revenue.y1": {
+   "value": 30976.27,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹30,976 crore",
+   "short": "30,976"
+  },
+  "day.y1": {
+   "value": 84.87,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹84.9 crore",
+   "short": "84.9",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y1",
+     "year"
+    ]
+   }
+  },
+  "days.y1": {
+   "value": 0.79,
+   "unit": "days",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y1",
+     "day.y1"
+    ]
+   }
+  },
+  "receivables.y2": {
+   "value": 62.16,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹62.2 crore",
+   "short": "62.2"
+  },
+  "revenue.y2": {
+   "value": 42839.56,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹42,840 crore",
+   "short": "42,840"
+  },
+  "day.y2": {
+   "value": 117.37,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹117 crore",
+   "short": "117",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y2",
+     "year"
+    ]
+   }
+  },
+  "days.y2": {
+   "value": 0.53,
+   "unit": "days",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y2",
+     "day.y2"
+    ]
+   }
+  },
+  "receivables.y3": {
+   "value": 166.37,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹166 crore",
+   "short": "166"
+  },
+  "revenue.y3": {
+   "value": 50788.83,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹50,789 crore",
+   "short": "50,789"
+  },
+  "day.y3": {
+   "value": 139.15,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹139 crore",
+   "short": "139",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y3",
+     "year"
+    ]
+   }
+  },
+  "days.y3": {
+   "value": 1.2,
+   "unit": "days",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y3",
+     "day.y3"
+    ]
+   }
+  },
+  "receivables.y4": {
+   "value": 153.79,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹154 crore",
+   "short": "154"
+  },
+  "revenue.y4": {
+   "value": 59358.05,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹59,358 crore",
+   "short": "59,358"
+  },
+  "day.y4": {
+   "value": 162.62,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹163 crore",
+   "short": "163",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y4",
+     "year"
+    ]
+   }
+  },
+  "days.y4": {
+   "value": 0.95,
+   "unit": "days",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y4",
+     "day.y4"
+    ]
+   }
+  },
+  "receivables.y5": {
+   "value": 149.34,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹149 crore",
+   "short": "149"
+  },
+  "revenue.y5": {
+   "value": 68820.74,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹68,821 crore",
+   "short": "68,821"
+  },
+  "day.y5": {
+   "value": 188.55,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹189 crore",
+   "short": "189",
+   "derived": {
+    "formula": "the year's sales divided by 365",
+    "op": "times",
+    "inputs": [
+     "revenue.y5",
+     "year"
+    ]
+   }
+  },
+  "days.y5": {
+   "value": 0.79,
+   "unit": "days",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "1 day",
+   "derived": {
+    "formula": "what customers owed at the year's end, divided by a day's sales",
+    "op": "times",
+    "inputs": [
+     "receivables.y5",
+     "day.y5"
+    ]
+   }
+  },
+  "cycle": {
+   "value": 36,
+   "unit": "days",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s3",
+   "display": "36 days"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Avenue Supermarts' customers owed it {days.y5} of sales at the end of FY26, the same as a year earlier. Counting the stock it holds and the time it takes to pay suppliers, its cash is tied up for {cycle}.",
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Avenue Supermarts, years FY21 to FY26; consolidated. The days are worked out by FinLit on each year's closing figures."
+  },
+  {
+   "kind": "table",
+   "title": "What customers owed Avenue Supermarts at each year's end",
+   "columns": [
+    {
+     "key": "when",
+     "label": "Year",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "days",
+     "label": "Days of sales owed",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "rec",
+     "label": "Owed by customers",
+     "type": "money",
+     "priority": 2
+    },
+    {
+     "key": "rev",
+     "label": "Sales",
+     "type": "money",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY21"
+      },
+      "rev": {
+       "cell": "revenue.y0"
+      },
+      "rec": {
+       "cell": "receivables.y0"
+      },
+      "days": {
+       "cell": "days.y0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY22"
+      },
+      "rev": {
+       "cell": "revenue.y1"
+      },
+      "rec": {
+       "cell": "receivables.y1"
+      },
+      "days": {
+       "cell": "days.y1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY23"
+      },
+      "rev": {
+       "cell": "revenue.y2"
+      },
+      "rec": {
+       "cell": "receivables.y2"
+      },
+      "days": {
+       "cell": "days.y2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY24"
+      },
+      "rev": {
+       "cell": "revenue.y3"
+      },
+      "rec": {
+       "cell": "receivables.y3"
+      },
+      "days": {
+       "cell": "days.y3"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY25"
+      },
+      "rev": {
+       "cell": "revenue.y4"
+      },
+      "rec": {
+       "cell": "receivables.y4"
+      },
+      "days": {
+       "cell": "days.y4"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY26"
+      },
+      "rev": {
+       "cell": "revenue.y5"
+      },
+      "rec": {
+       "cell": "receivables.y5"
+      },
+      "days": {
+       "cell": "days.y5"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to read it",
+   "items": [
+    {
+     "claim": "This is roughly how long customers take to pay, on the year-end balance.",
+     "meaning": "They owed {receivables.y5} at the year's end, and a day's sales came to {day.y5}. The first over the second gives the days."
+    },
+    {
+     "claim": "The whole cash cycle is another figure: {cycle}.",
+     "meaning": "It starts when the company pays for goods and ends when the customer pays. FinLit's report has it over the last 12 months."
+    },
+    {
+     "claim": "Fewer days is better for cash.",
+     "meaning": "Rising days with rising sales can mean customers are being given longer to pay. Compare it with companies in the same business, as each trade has its own habits."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, balance sheet, Avenue Supermarts, FY21 to FY26",
+     "link": "/stocks/DMART#financials"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, yearly results, Avenue Supermarts, FY21 to FY26",
+     "link": "/stocks/DMART#financials"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, ratios, Avenue Supermarts",
+     "link": "/stocks/DMART#ratios"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Avenue Supermarts changed over the last five years?"
+    },
+    {
+     "text": "What is working capital?"
+    }
+   ]
+  }
+ ]
+}

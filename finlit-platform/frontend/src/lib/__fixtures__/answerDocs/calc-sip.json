@@ -1,0 +1,370 @@
+{
+ "v": 1,
+ "type": "howto",
+ "subject": {
+  "kind": "concept",
+  "id": "calculation",
+  "name": "Calculation"
+ },
+ "private": true,
+ "cells": {
+  "p": {
+   "value": 10000.0,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹10,000"
+  },
+  "y": {
+   "value": 15,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "15"
+  },
+  "r": {
+   "value": 12.0,
+   "unit": "pctn",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "12%"
+  },
+  "n": {
+   "value": 180,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "180"
+  },
+  "i": {
+   "value": 1.0,
+   "unit": "pct2",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "1.00%"
+  },
+  "paid": {
+   "value": 1800000.0,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹18,00,000"
+  },
+  "v": {
+   "value": 5045759.99511,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹50,45,760"
+  },
+  "grown": {
+   "value": 3245759.99511,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹32,45,760"
+  },
+  "if.0": {
+   "value": 9991479.190412,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹99,91,479"
+  },
+  "if.1": {
+   "value": 6128537.787385,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹61,28,538"
+  },
+  "if.2": {
+   "value": 4179242.657596,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹41,79,243"
+  },
+  "if.3": {
+   "value": 5550335.994621,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹55,50,336"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "A monthly SIP of {p} for {y} years grows to about {v}, if it earns an assumed {r} every year. You'd have paid in {paid}; the other {grown} is growth.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Worked out from the figures in your question. It is a sum, not a forecast of what any investment will return. Each payment is made at the start of the month."
+  },
+  {
+   "kind": "table",
+   "title": "What goes in",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Paid in each month"
+      },
+      "v": {
+       "cell": "p"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Years"
+      },
+      "v": {
+       "cell": "y"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return a year, assumed"
+      },
+      "v": {
+       "cell": "r"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "How it is worked out",
+   "text": "Each payment grows at the month's return for every month it stays in. The value is all the grown payments added up.",
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Step by step",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Step",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Number of monthly payments"
+      },
+      "v": {
+       "cell": "n"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return a month, one twelfth of the year's"
+      },
+      "v": {
+       "cell": "i"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Paid in altogether"
+      },
+      "v": {
+       "cell": "paid"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Value at the end"
+      },
+      "v": {
+       "cell": "v"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Growth: value less what was paid in"
+      },
+      "v": {
+       "cell": "grown"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What changes it most, one change at a time, largest first",
+   "columns": [
+    {
+     "key": "name",
+     "label": "If",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value at the end",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Five more years"
+      },
+      "v": {
+       "cell": "if.0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Two points more return"
+      },
+      "v": {
+       "cell": "if.1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Two points less return"
+      },
+      "v": {
+       "cell": "if.2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "A tenth more each month"
+      },
+      "v": {
+       "cell": "if.3"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Time does much of the work.",
+     "meaning": "Early payments grow for longest, so the later years add more than the first ones."
+    },
+    {
+     "claim": "The return is assumed, not expected.",
+     "meaning": "Markets rise and fall, and no fund earns the same figure every year."
+    },
+    {
+     "claim": "Prices rise too.",
+     "meaning": "The money at the end will buy less than the same money today."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit SIP calculator, opened with these figures",
+     "link": "/sip-calculator?p=10000&y=15&r=12&t=start"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a SIP?"
+    },
+    {
+     "text": "What is the real return after inflation?"
+    }
+   ]
+  }
+ ]
+}

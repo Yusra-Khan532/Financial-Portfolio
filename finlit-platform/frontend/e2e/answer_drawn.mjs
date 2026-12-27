@@ -217,8 +217,23 @@ try {
           }
           for (const u of t.querySelectorAll(".ans-mrow .ans-under, .ans-mrow2 .ans-under")) {
             if (!shown(u) || u.matches(".ans-opt, .ans-drop") && /^[^:]{2,90}: /.test(u.textContent)) continue;
+            // an explanation under its row needs no label: its quieter colour says what it is (the coordinator's point 2, 27 Dec 2026)
+            if (u.matches(".ans-expl")) { const l = u.querySelector(".ans-lab"); if (l && shown(l)) out.push(`an explanation under a row is labelled: "${u.textContent.trim().slice(0, 40)}"`); continue; }
             const lab = u.querySelector(".ans-lab");
             if (!lab || !shown(lab)) out.push(`a table value with no label for its column: "${u.textContent.trim().slice(0, 40)}" in "${cap.slice(0, 40)}"`);
+          }
+          // a figure and its own change on one line (point 1): "Foreign investors  39.40%  −8.99"
+          for (const tr of t.querySelectorAll("tr.ans-pair")) {
+            const f = [...tr.querySelectorAll("td .ans-fig")].filter(shown).map((x) => x.getBoundingClientRect());
+            if (f.length === 2 && Math.abs(f[0].top - f[1].top) > 4) out.push(`a figure and its change on different lines: "${tr.textContent.trim().slice(0, 40)}"`);
+          }
+          // a row's name one word to a line ("Net / interest / income") while its figures are short (point 4)
+          if (!t.matches(".ans-measures, .ans-pairs")) for (const th of t.querySelectorAll("tbody th[scope=row]")) {
+            if (!shown(th)) continue;
+            const g = document.createRange(); g.selectNodeContents(th);
+            const tops = new Set([...g.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top)));
+            const words = th.textContent.trim().split(/\s+/).length;
+            if (tops.size >= 3 && tops.size >= words) out.push(`a row name one word to a line: "${th.textContent.trim()}"`);
           }
           // the first column's head stands over its rows: its text starts where theirs does (the coordinator's point (c))
           const h0 = t.querySelector("thead th:first-child"), r0 = t.querySelector("tbody tr:not(.ans-grp):not(.ans-mrow) > th");
@@ -226,6 +241,17 @@ try {
             const left = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getClientRects()[0]?.left ?? e.getBoundingClientRect().left; };
             if (Math.abs(left(h0) - left(r0)) > 2) out.push(`the first column's head is not over its rows: "${h0.textContent.trim()}" starts ${Math.round(left(h0) - left(r0))}px from them`);
           }
+        }
+        // a source badge never wraps to a line of its own: the first stays joined to the last word before it (point 3)
+        for (const c of doc.querySelectorAll(".ans-cite")) {
+          const b0 = c.querySelector(".ans-cn"); if (!b0 || !shown(b0)) continue;
+          const host = c.parentElement, g = document.createRange();
+          g.setStart(host, 0); g.setEndBefore(c);
+          const rs = [...g.getClientRects()].filter((x) => x.width > 1 && x.height > 4);
+          if (!rs.length) continue;
+          const last = rs.reduce((a, x) => (x.bottom > a.bottom || (x.bottom === a.bottom && x.right > a.right) ? x : a));
+          const br = b0.getBoundingClientRect();
+          if (br.top >= last.bottom - 2) out.push(`a source badge on a line of its own: after "${host.textContent.replace(/\s+/g, " ").trim().slice(0, 40)}"`);
         }
         // a chart of names: every name and its value drawn
         doc.querySelectorAll(".ans-chart").forEach((c) => {

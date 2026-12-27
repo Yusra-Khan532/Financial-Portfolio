@@ -85,8 +85,9 @@ describe("the drawn answer", () => {
     expect([...np.querySelectorAll("td.n")].map((c) => c.textContent.replace(/\u00a0/g, " "))).toEqual(["5,975", "5,524", "loss wider by ₹451 crore"]);
     expect(np.nextElementSibling?.classList.contains("ans-mrow")).toBe(true);
     const means = np.nextElementSibling?.querySelector(".ans-under:not(.ans-opt)");
-    expect(means?.querySelector(".ans-lab")?.textContent).toBe("What it means");      // under the row, the value carries its column's name
-    expect(means?.textContent).toBe("What it means" + np.querySelector("td.m")?.textContent);
+    expect(means?.classList.contains("ans-expl")).toBe(true);                         // an explanation: no label, its quieter colour says it
+    expect(means?.querySelector(".ans-lab")).toBeNull();
+    expect(means?.textContent).toBe(np.querySelector("td.m")?.textContent);
     expect(np.nextElementSibling?.querySelector(".ans-opt")?.textContent).toMatch(/^Sep 2025: /);   // the earlier period, shown there only while its column is dropped
   });
   it("with short forms a phone keeps three figures, the earlier period only while the row fits", () => {
@@ -244,7 +245,10 @@ describe("Auto and Detailed", () => {
     const first = pairs.querySelector("tr.ans-pair")!;
     expect([...first.children].map((c) => c.querySelector(".ans-fig")?.textContent ?? c.textContent)).toEqual(["Foreign investors", "29.0%", "−0.77"]);
     // the change carries its column's name: no bare number under no head
-    expect(first.children[2].querySelector(".ans-lab")?.textContent).toBe("Change in points");                     // "Foreign:" is said by the line's head
+    // the changes' name said once at the top ("Foreign:" is said by each line's head), so figure and change stand on one line
+    expect(pairs.querySelector("thead")?.classList.contains("ans-sr")).toBe(false);
+    expect(pairs.querySelector("thead th:last-child")?.textContent).toBe("Change in points");
+    expect(first.children[2].querySelector(".ans-lab")).toBeNull();
     expect(first.children[1].querySelector(".ans-lab")).toBeNull();                    // the line's head names the figure
   });
 });
@@ -312,6 +316,19 @@ describe("the coordinator's points of 27 Dec 2026", () => {
     const ts = (BANK.blocks as { kind: string; sources?: string[]; title?: string }[]).find((b) => b.kind === "twosides");
     if (ts?.sources && !ts.title) for (const s of sides) expect(s.querySelector(".ans-h .ans-cn")).not.toBeNull();
     else expect(sides.length).toBe(2);
+  });
+  it("a source badge is inline text with a button's role, joined to the word before it, opened by the keyboard too", () => {
+    draw(HDFC);
+    const how = document.querySelector(".ans-how") as HTMLElement;
+    const cite = how.querySelector(".ans-cite")!;
+    expect(cite.firstChild?.textContent).toBe("\u2060");                                // a word joiner: never a line of its own
+    const two = within(how).getByRole("button", { name: /^Source 2:/ });
+    expect(two.tagName).toBe("SPAN");
+    expect(two.getAttribute("tabindex")).toBe("0");
+    fireEvent.keyDown(two, { key: "Enter" });
+    expect(two.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(two, { key: " " });
+    expect(two.getAttribute("aria-expanded")).toBe("false");
   });
   it("a points change written as a bare figure (unit 'pts2') is kept, not dropped", () => {
     const d = checkDoc(OWNERS);

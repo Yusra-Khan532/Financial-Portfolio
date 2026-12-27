@@ -188,7 +188,7 @@ describe("a title may hold a figure", () => {
   it("is filled in; naming a cell the document lacks, the document is not drawn", () => {
     const d = checkDoc(IDEA).doc!;
     const ch = d.blocks.find((b) => b.kind === "chart");
-    expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit has stayed between ₹[\d,]+\u00a0crore and ₹[\d,]+\u00a0crore/);
+    expect(ch && ch.kind === "chart" && ch.title).toMatch(/^Operating profit went up from ₹[\d,]+\u00a0crore to ₹[\d,]+\u00a0crore over eight quarters$/);
     const c = checkDoc(doc(V, { kind: "chart", title: "Between {np.gone} and more", form: "bar", unit: "inr_cr", x: ["a", "b", "c"], series: [{ name: "N", values: [1, 2, 3] }], source: "s1" }));
     expect(c.doc).toBeNull();
   });

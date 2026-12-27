@@ -152,7 +152,8 @@ export function AnswerBars({ b }: { b: Chart }) {
           if (cur) segs.push(cur);
           return <g key={si} className={"ans-line s" + si}>{segs.map((d, k) => <path key={k} d={d} />)}
             {pts.map((p, i) => p && <g key={i} onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((q) => (q === i ? null : i))}>
-              <title>{tip(i)}</title><circle cx={p[0]} cy={p[1]} r={i === n - 1 ? 3.5 : 2.5} /></g>)}</g>;
+              <title>{tip(i)}</title>{/* points closer than 8 px (a monthly line over years): a dot only at the end; the rest are hover targets alone */}
+              <circle cx={p[0]} cy={p[1]} r={i === n - 1 ? 3.5 : band < 8 ? Math.max(1.5, band / 2) : 2.5} className={band < 8 && i !== n - 1 ? "ans-hit" : undefined} /></g>)}</g>;
         })}
         {ends.map((e) => <g key={"e" + e.si}>
           {Math.abs(e.y - endY(e.si)) > 3 && <path className="ans-leader" d={`M${PW + 1},${endY(e.si)}L${PW + 6},${e.y}`} />}{/* a thin leader when the label had to move */}

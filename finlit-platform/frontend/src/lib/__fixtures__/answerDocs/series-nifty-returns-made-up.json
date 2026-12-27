@@ -1,0 +1,373 @@
+{
+ "v": 1,
+ "type": "figure",
+ "subject": {
+  "kind": "concept",
+  "id": "returns",
+  "name": "Nifty 50"
+ },
+ "private": false,
+ "cells": {
+  "now": {
+   "value": 26150.4,
+   "unit": "pts2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "26,150.40"
+  },
+  "ytd": {
+   "value": 6.7956,
+   "unit": "pct",
+   "period": "31 Dec 2025 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+6.8%"
+  },
+  "ytds": {
+   "value": 6.7956,
+   "unit": "pct",
+   "period": "31 Dec 2025 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.8%"
+  },
+  "y3": {
+   "value": 24.204,
+   "unit": "pct",
+   "period": "22 Dec 2023 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+24.2%"
+  },
+  "y3a": {
+   "value": 7.4926,
+   "unit": "pct",
+   "period": "22 Dec 2023 to 24 Dec 2026, a year",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+7.5%"
+  },
+  "y3s": {
+   "value": 7.4926,
+   "unit": "pct",
+   "period": "22 Dec 2023 to 24 Dec 2026, a year",
+   "basis": null,
+   "source": "s1",
+   "display": "7.5%"
+  },
+  "y5": {
+   "value": 47.9564,
+   "unit": "pct",
+   "period": "24 Dec 2021 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+48.0%"
+  },
+  "y5a": {
+   "value": 8.1501,
+   "unit": "pct",
+   "period": "24 Dec 2021 to 24 Dec 2026, a year",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+8.2%"
+  },
+  "y5s": {
+   "value": 8.1501,
+   "unit": "pct",
+   "period": "24 Dec 2021 to 24 Dec 2026, a year",
+   "basis": null,
+   "source": "s1",
+   "display": "8.2%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The Nifty 50 has gained {ytds} this year, and has risen {y3s} a year over 3 years and {y5s} a year over 5 years, up to its close on 24 Dec 2026.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs."
+  },
+  {
+   "kind": "table",
+   "title": "The Nifty 50's price return to 24 Dec 2026",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Period",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "In all",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "c2",
+     "label": "A year",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "c3",
+     "label": "From",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "This year so far"
+      },
+      "c1": {
+       "cell": "ytd"
+      },
+      "c2": {
+       "blank": "A year or less"
+      },
+      "c3": {
+       "text": "31 Dec 2025"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "3 years"
+      },
+      "c1": {
+       "cell": "y3"
+      },
+      "c2": {
+       "cell": "y3a"
+      },
+      "c3": {
+       "text": "22 Dec 2023"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "5 years"
+      },
+      "c1": {
+       "cell": "y5"
+      },
+      "c2": {
+       "cell": "y5a"
+      },
+      "c3": {
+       "text": "24 Dec 2021"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pts2",
+   "title": "The Nifty 50 at each month's end",
+   "x": [
+    "Dec 2021",
+    "Jan 2022",
+    "Feb 2022",
+    "Mar 2022",
+    "Apr 2022",
+    "May 2022",
+    "Jun 2022",
+    "Jul 2022",
+    "Aug 2022",
+    "Sep 2022",
+    "Oct 2022",
+    "Nov 2022",
+    "Dec 2022",
+    "Jan 2023",
+    "Feb 2023",
+    "Mar 2023",
+    "Apr 2023",
+    "May 2023",
+    "Jun 2023",
+    "Jul 2023",
+    "Aug 2023",
+    "Sep 2023",
+    "Oct 2023",
+    "Nov 2023",
+    "Dec 2023",
+    "Jan 2024",
+    "Feb 2024",
+    "Mar 2024",
+    "Apr 2024",
+    "May 2024",
+    "Jun 2024",
+    "Jul 2024",
+    "Aug 2024",
+    "Sep 2024",
+    "Oct 2024",
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025",
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "series": [
+    {
+     "name": "Nifty 50",
+     "values": [
+      17706.9,
+      17843.4,
+      17973.4,
+      18122.9,
+      18259.4,
+      18402.4,
+      18545.4,
+      18681.9,
+      18831.4,
+      18974.4,
+      19110.9,
+      19253.9,
+      19396.9,
+      19539.9,
+      19669.9,
+      19819.4,
+      19949.4,
+      20098.9,
+      20241.9,
+      20378.4,
+      20527.9,
+      20664.4,
+      20807.4,
+      20950.4,
+      21086.9,
+      21236.4,
+      21372.9,
+      21509.4,
+      21652.4,
+      21801.9,
+      21931.9,
+      22081.4,
+      22224.4,
+      22360.9,
+      22510.4,
+      22646.9,
+      22789.9,
+      22939.4,
+      23069.4,
+      23205.9,
+      23348.9,
+      23491.9,
+      23628.4,
+      23777.9,
+      23914.4,
+      24057.4,
+      24206.9,
+      24336.9,
+      24486.4,
+      24629.4,
+      24759.4,
+      24902.4,
+      25045.4,
+      25181.9,
+      25324.9,
+      25474.4,
+      25610.9,
+      25753.9,
+      25896.9,
+      26033.4,
+      26150.4
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "The yearly figure is an average path.",
+     "meaning": "No single year has to look like it, and some of the years in between can be falls.",
+     "source": "s1"
+    },
+    {
+     "claim": "The start date matters.",
+     "meaning": "A period that begins just after a fall looks better than one that begins at a high.",
+     "source": "s1"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so it doesn't show the longest period asked for."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit index history, daily closes",
+     "link": "/premium/markets"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Is the Nifty 50 expensive now compared with its own history?"
+    },
+    {
+     "text": "Where did the Nifty 50 and Sensex close today?"
+    }
+   ]
+  }
+ ]
+}

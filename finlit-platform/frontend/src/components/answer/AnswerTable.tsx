@@ -64,8 +64,10 @@ export function AnswerTable({ b }: { b: Table }) {
     const wrap = box.current, t = wrap?.querySelector<HTMLTableElement>(":scope > table.ans-main");
     if (!t || !wrap || (!optional && !alt)) return;
     const fit = () => {
-      wrap.classList.remove("use-measures"); t.classList.remove("tight");
+      wrap.classList.remove("use-measures"); t.classList.remove("tight", "squeeze");
       if (optional && t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight");
+      // the row names' room for two words a line gives way before the table changes its drawing
+      if (t.scrollWidth > wrap.clientWidth + 1) t.classList.add("squeeze");
       // only then, with the earlier period moved to the line below: a name running to four lines, or a row that still doesn't fit
       if (alt && wrap.clientWidth <= 620 && getComputedStyle(t).display !== "none") {
         const lines = (th: Element) => { const cs = getComputedStyle(th), lh = parseFloat(cs.lineHeight) || 20;
@@ -123,7 +125,7 @@ export function AnswerTable({ b }: { b: Table }) {
         <tr className={means.length ? "has-m" : hasOpt ? "has-o" : undefined}>{b.columns.map((c, j) => j === 0
           ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
         {(means.length > 0 || hasOpt) && <tr className={"ans-mrow" + (means.length ? "" : dropCols.some((c) => r.cells[c.key]) ? " drop-only" : " opt-only")}><td colSpan={keep.length}>{opt}
-          {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{lab(c)}{cellOf(r, c).body}</div> : null))}</td></tr>}
+          {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under ans-expl">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table>;
@@ -138,20 +140,24 @@ export function AnswerTable({ b }: { b: Table }) {
         {g2(r)}
         <tr className="ans-nrow"><th colSpan={figCols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
         <tr className={means.length ? "has-m" : undefined}>{figCols.map((c) => td(r, c, best, true))}</tr>
-        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{lab(c)}{cellOf(r, c).body}</div> : null))}</td></tr>}
+        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under ans-expl">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table> : null;
   // the phone's drawing of a table of short figures in pairs: the row's name, then one line per figure with its change beside it
   const g3 = groupHeads(3);
   const firsts = figCols.filter((c) => ![...pairOf.values()].includes(c.key));
+  // the changes' name, said once at the top when every pair's change says the same ("Change in points"); else each change carries its own
+  const chLabels = firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key)); return ch ? pairLabel(c, ch) : ""; });
+  const chHead = chLabels.length && chLabels.every((l) => l && l === chLabels[0]) ? chLabels[0] : null;
   const paired = pairs ? <table className="ans-tbl ans-pairs">
-    <thead className="ans-sr"><tr><th scope="col">{b.columns[0].label}</th><th scope="col">Figure</th><th scope="col">Change</th></tr></thead>
+    <thead className={chHead ? undefined : "ans-sr"}><tr><th scope="col"><span className="ans-sr">{b.columns[0].label}</span></th>
+      <th scope="col" className="n"><span className="ans-sr">Figure</span></th><th scope="col" className="n">{chHead ?? "Change"}</th></tr></thead>
     <tbody>{rows.map((r, i) => <Fragment key={i}>
       {g3(r)}
       <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
       {firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key));
-        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, pairLabel(c, ch)) : <td />}</tr>; })}
+        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true, chHead ? false : pairLabel(c, ch)) : <td />}</tr>; })}
     </Fragment>)}</tbody>
   </table> : null;
   return <figure ref={box} className={"ans-tblw" + (pairs ? " has-pairs" : "")}>

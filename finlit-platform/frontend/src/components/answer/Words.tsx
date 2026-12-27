@@ -1,6 +1,6 @@
 // The shared parts of a drawn answer: the document in context, words with their cells in place (a figure FinLit worked out shows how on tap),
 // and the small source numbers (a tap shows the source in full, its name a working link; never a web address in the text).
-import { Fragment, createContext, useContext, useId, useState, type ReactNode } from "react";
+import { Fragment, createContext, useContext, useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { AnswerDoc, Cell, Line, Source } from "../../lib/answerDoc";
 
@@ -41,10 +41,15 @@ export function Cites({ ids, always = false }: { ids: (string | undefined)[]; al
   if (!list.length || (!always && doc.sources.size < 2)) return null;
   const s = open ? doc.sources.get(open) : undefined;
   const shown = more || list.length <= 4 ? list : list.slice(0, 4);
-  return <span className="ans-cite">{shown.map((k) => { const src = doc.sources.get(k)!;
-    return <button key={k} type="button" className={"ans-cn" + (open === k ? " on" : "")} aria-expanded={open === k} aria-controls={id}
-      aria-label={`Source ${src.n}: ${src.name}`} onClick={() => setOpen((o) => (o === k ? null : k))}>{src.n}</button>; })}
-    {list.length > 4 && !more && <button type="button" className="ans-cn ans-cn-more" aria-label={`${list.length - 4} more sources`} onClick={() => setMore(true)}>+{list.length - 4}</button>}
+  // a word joiner first: the first badge stays on the line of the word before it, never alone on a line of its own
+  // the badges are inline text with a button's role, not <button>s (a button always draws as an inline block, which a line may break before):
+  // a word joiner then keeps the first badge on the line of the word before it, never alone on a line of its own
+  const press = (go: () => void) => ({ role: "button", tabIndex: 0, onClick: go,
+    onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } });
+  return <span className="ans-cite">{"\u2060"}{shown.map((k) => { const src = doc.sources.get(k)!;
+    return <span key={k} className={"ans-cn" + (open === k ? " on" : "")} aria-expanded={open === k} aria-controls={id}
+      aria-label={`Source ${src.n}: ${src.name}`} {...press(() => setOpen((o) => (o === k ? null : k)))}>{src.n}</span>; })}
+    {list.length > 4 && !more && <span className="ans-cn ans-cn-more" aria-label={`${list.length - 4} more sources`} {...press(() => setMore(true))}>+{list.length - 4}</span>}
     {s && <span className="ans-srccard" id={id} role="note"><b>{s.n}</b> <SourceName s={s} /></span>}
   </span>;
 }
