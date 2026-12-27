@@ -609,14 +609,15 @@ def _close(d: F._Doc, who: Dict[str, Any], typ: str, blocks: List[Dict[str, Any]
             "blocks": [*blocks, {"kind": "sources", "items": [s for s in d.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": x} for x in ask]}]}
 
 
-async def build(gw: Any, pool: Any, sym: str, question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
+async def build(gw: Any, pool: Any, sym: str, question: str, levels: Sequence[str] = ("free",), read: Any = None) -> Optional[Dict[str, Any]]:
     """The document for one company, read as answersend reads the others: the company's figures, the newest call transcript with its checked
     article (answersend._calls), the Concall Monitor's cards (the results call and its quarter) and the promise tracker's claims; None when the
-    question is not one of these or nothing is held. Validation and sources are added by answersend.build."""
+    question is not one of these or nothing is held. `read`: how answersend.build reads a company (its one(), which notes what the member's plan
+    leaves out). Validation and sources are added by answersend.build."""
     from . import answersend as A
     if asked(question) is None:
         return None
-    c = await A._company(gw, sym, pool, levels=levels)
+    c = await (read or A._company)(gw, sym, pool, levels=levels)       # answersend.build's one(): the plan's gate sees the company read
     c["call"] = (await A._calls(pool, [sym])).get(sym)
     c["cards"] = ((await A._read(gw, f"/api/concalls/company/{sym}", "The earnings calls")) or {}).get("items") or []
     c["claims"] = ((await A._read(gw, f"/api/stocks/{sym}/promises", "The promise tracker")) or {}).get("claims") or []

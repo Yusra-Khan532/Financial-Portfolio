@@ -298,3 +298,22 @@ def test_a_reason_or_a_figure_stands_in_line_one_only_in_their_own_words_as_the_
     assert v["quoted"] == {"source": q["source"], "text": q["text"]}
     plain = S.company(who(), "What did management say about demand on the last earnings call?")       # a point with no cause or figure: FinLit's words
     assert "quoted" not in blocks(plain, "verdict")[0] and "\u201c" not in blocks(plain, "verdict")[0]["text"]
+
+
+async def test_build_reads_the_company_through_the_readers_own_one_so_the_plans_gate_sees_it(monkeypatch):
+    from finlit.ask import answersend as A
+    read = []
+
+    async def one(gw, sym, pool, **k):
+        read.append(sym)
+        return {**who(), "symbol": sym}
+
+    async def calls(pool, syms):
+        return {s: who()["call"] for s in syms}
+
+    async def site(gw, path, label, params=None):
+        return {"items": [CARD]} if path.startswith("/api/concalls/company/") else {"claims": []}
+    monkeypatch.setattr(A, "_calls", calls)
+    monkeypatch.setattr(A, "_read", site)
+    doc = await S.build(None, None, "KAPPA", "What did management say about demand on the last earnings call?", ("free",), one)
+    assert read == ["KAPPA"] and doc["type"] == "management"
