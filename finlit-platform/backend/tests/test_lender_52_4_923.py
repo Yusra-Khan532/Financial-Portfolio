@@ -344,3 +344,16 @@ def test_a_row_with_figures_inside_its_label_is_never_read():
 
 def test_a_row_whose_figures_are_all_inside_a_wrapped_formula_is_not_a_figure_in_its_label():
     assert not N.figure_in_label("1. Debt-Equity ratio {Debt securities+Borrowings (other than debt 3.34 3.18 securities)+ Deposits}/ Total Equity")
+
+
+def test_a_figure_ten_times_off_or_a_line_of_one_repeated_figure_proves_no_order():
+    from finlit.kpireg import lender_ratios as LR
+    assert LR._fig("12.447.17") == LR._fig("12,447.17") != LR._fig("1,244.717")
+    tenth = STATEMENT.replace("12,447.17", "1,244.717")                       # the same digits, the decimal point elsewhere
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, tenth, JUMBLED], FILED)
+    assert not [v for v in vals if v["basis"] == "consolidated"]
+    assert checks.get("52(4) table: a jumbled head whose column order no line proves") == 1
+    same = JUMBLED.replace("6,366.57 12.447.17 4,947.76 9,713.05", "6,366.57 6,366.57 4,947.76 4,947.76")
+    stmt = STATEMENT.replace("6,366.57 6,080.60 4,947.76 12,447.17 9,713.05", "6,366.57 6,080.60 4,947.76 6,366.57 4,947.76")
+    vals, checks = N.read_52_4(["cover", HEAD + LINES, stmt, same], FILED)
+    assert not [v for v in vals if v["basis"] == "consolidated"]

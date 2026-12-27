@@ -115,6 +115,13 @@ def _key(token: str) -> str:
     return re.sub(r"\D", "", token)
 
 
+def _fig(token: str) -> str:
+    """A figure to compare by: its digits alone (as _key) and the count of digits after its last mark, so that "12.447.17" and "12,447.17"
+    are one figure while "1,244.717", the same digits ten times smaller, is another (the coordinator, 27 Dec 2026). Pure."""
+    tail = re.search(r"[.,](\d+)\D*$", token)
+    return f"{_key(token)}/{len(tail.group(1)) if tail else 0}"
+
+
 def head_holds(head: str, cols: Sequence[date]) -> bool:
     """Proof (i) for a jumbled head: every day, month and year of the borrowed columns is in it exactly as many times as the columns hold it
     ("ended30 ended ended30 30 September September 2026 30 September 2025 September 2025 2026" holds 30 Sep 2026 twice and 30 Sep 2025
@@ -131,7 +138,8 @@ def head_holds(head: str, cols: Sequence[date]) -> bool:
 def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str], n: int) -> Optional[str]:
     """Proof (ii): a line of the jumbled table (net profit after tax, net worth or total income) with one figure per column gives, column by
     column, the figures of the filing's own consolidated statement on a page whose head was read, at the same dates as the borrowed
-    columns, each figure found once. The proving line, else None. Pure."""
+    columns, each figure found once, compared digit for digit with its decimals in the same place (_fig), and at least three of the line's
+    figures different from each other (a line of one repeated figure proves no order). The proving line, else None. Pure."""
     for ln in lines:
         pm = _PROOF.search(ln)
         if not pm:
@@ -139,7 +147,9 @@ def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str
         figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
         if len(figs) != len(cols):
             continue
-        keys = [_key(t) for t in figs]
+        keys = [_fig(t) for t in figs]
+        if len(set(keys)) < 3:
+            continue
         for k, page in enumerate(texts, 1):
             if k == n or REG52.search(page[:700]) or not _CONS.search(page[:700]) and "consolidated" not in page[:400].lower():
                 continue
@@ -148,7 +158,7 @@ def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str
             if len(sdates) < len(cols):
                 continue
             for sl in page.splitlines():
-                toks = [_key(t) for t in _NUM.findall(sl)][-len(sdates):]
+                toks = [_fig(t) for t in _NUM.findall(sl)][-len(sdates):]
                 if len(toks) == len(sdates) and all(toks.count(x) == 1 for x in keys):
                     return ln if [sdates[toks.index(x)] for x in keys] == list(cols) else None
     return None
@@ -440,16 +450,15 @@ _HEAD_BASIS = re.compile(r"^(?:particu\s?lars|[A-Za-z][A-Za-z ]{2,20})\s+(standa
 _TABLE_ROW = re.compile(r"(?im)^[^\n]*\bratio\b[^\n]*?\d[\d,]*\.\d+\s*%?[^\n]*?\d[\d,]*\.\d+")
 
 
-def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
-    """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
-    Standalone"): no
-    figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing of 30 Apr 2026,
-    p.15). Pure."""
+def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
+    """Each 52(4) table page of a filing (a page naming the regulation near its top, with a ratio row of figures: a letter or an auditor's
+    report naming the regulation is no table): its page (from 1), its rows with figures, its head's column dates and the basis printed in
+    its page's heading or title or on its head ("Particulars Standalone", also as a scan leaves it), "none" when neither or both. Pure."""
     out = []
     for n, page in enumerate(pages, 1):
         text = str(page or "")
         m = REG52.search(text[:700])
-        if not m or not _TABLE_ROW.search(text):              # a letter or an auditor's report naming the regulation is no table
+        if not m or not _TABLE_ROW.search(text):
             continue
         title = text[:m.start() + 260]                        # the page's own heading counts too ("STATEMENT OF STANDALONE ... RESULTS")
         st = bool(re.search(r"\b" + _spaced("standalone") + r"\b", title, re.I))
@@ -457,9 +466,19 @@ def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
         if st == co:
             hb = {mo.group(1).lower() for mo in (_HEAD_BASIS.match(re.sub(r"\s+", " ", ln).strip()) for ln in text.splitlines()[:60]) if mo}
             st, co = "standalone" in hb, "consolidated" in hb
-        if st == co:
-            out.append(n)
+        rows = sum(1 for ln in text.splitlines() if len(re.findall(r"\d[\d,]*\.\d+", ln)) >= 2)
+        out.append({"page": n, "rows": rows, "dates": _head_dates("\n".join(text.splitlines()[:15])),
+                    "basis": "none" if st == co else ("standalone" if st else "consolidated")})
     return out
+
+
+def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
+    """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
+    Standalone"): no figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing
+    of 30 Apr 2026, p.15). Pure."""
+    return [t["page"] for t in table_pages(pages) if t["basis"] == "none"]
+
+
 _PCT_CELL = re.compile(r"^-?\d[\d,]*\.\d+\s*%$")
 
 

@@ -68,9 +68,11 @@ def figure_in_label(quote: str) -> bool:
     return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
 
 
-def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+def read(pages: Sequence[Any], filed: Optional[date] = None,
+         table_checks: Optional[Dict[str, int]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
-    table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. Pure: tested."""
+    table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. `table_checks`, when given, receives
+    the 52(4) table's own checks apart from the shared reader's. Pure: tested."""
     first, checks52 = read_52_4(pages, filed)
     # a 52(4) table whose basis is not printed is read by neither reader: the shared one would give it a neighbouring page's basis
     unnamed = set(LR.unnamed_52_4(pages))
@@ -88,6 +90,8 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
         v["unit"] = UNIT.get(v["kpi"], "%")
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out
     out = first + [v for v in vals if (v["kpi"], v["period_end"]) not in have]
+    if table_checks is not None:
+        table_checks.update(checks52)
     for k, c in checks52.items():
         checks[k] = checks.get(k, 0) + c
     return sorted(out, key=lambda r: (r["kpi"], r["period_end"])), checks

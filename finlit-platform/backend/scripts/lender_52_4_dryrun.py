@@ -1,12 +1,20 @@
-"""The Regulation 52(4) ratios of the 40 largest lenders, read from FinLit's stored filings: a dry run (task #923). Read-only: SELECT only on
-document_pages, in a read-only session with a 60 s statement timeout; it writes nothing anywhere. It reads one filing's pages at a time
-(memory stays under 100 MB; peak printed), stops by itself after 5 minutes, and refuses to start while a long job runs.
+"""The Regulation 52(4) ratios of the ten largest lenders not read yet, and Bajaj Finance beside them as the known answer, read from FinLit's
+stored filings: a dry run (task #923). Read-only on the database: SELECT only on document_pages, in a read-only session with a 60 s
+statement timeout. It reads one filing's pages at a time (memory stays under 100 MB; peak printed) and stops by itself after 5 minutes.
+While a long job runs it waits, checking once a minute for up to 30 minutes, and then says plainly that nothing was read.
 
 The reader is carried inline below (the four reader files exactly as they are on the branch claude/923-lender-ratios; a test there keeps
-them equal), so this needs nothing new on the server. Output: one JSON line per value (company, quarter, basis, page, value, quote), one per
-filing with its gaps, one per kept document of the companies without a named results filing, and a closing line "END, n filings".
+them equal), so this needs nothing new on the server.
 
-Run: bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python - < lender_52_4_dryrun.py"""
+On the screen: at most 120 lines of at most 160 characters. For each company, one line per filing (each 52(4) table page with its rows,
+its column dates and the basis it prints, or "none"), then one line per ratio with its five quarters side by side and their basis; a blank
+quarter shows why: ? not found, - not printed, H held back by a rule, E could not be read; * marks a quarter two filings print differently
+(the newest shown). Then the counts and a last line "END, n filings". Every value, with its quote, page and link, also goes to
+/tmp/lender524.jsonl in the jobs container (the one file this writes), and "--show SYMBOL" prints one company from it, with quotes.
+
+Run (one line, on the server):
+cd /opt/finlit/src && git fetch -q origin claude/923-lender-ratios && git show COMMIT:finlit-platform/backend/scripts/lender_52_4_dryrun.py | bash finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -
+(COMMIT: the commit the coordinator checked), and for one company's quotes, the same line ending "python - --show TATACAP"."""
 import asyncio
 import datetime
 import json
@@ -16,13 +24,16 @@ import sys
 import time
 import types
 
-LENDERS = ['BAJFINANCE', 'SHRIRAMFIN', 'CHOLAFIN', 'TATACAP', 'IRFC', 'MUTHOOTFIN', 'PFC', 'RECLTD', 'LTF', 'BAJAJHFL', 'SBICARD',
-           'POONAWALLA', 'SUNDARMFIN', 'PIRAMALFIN', 'AIIL', 'HDBFS', 'M&MFIN', 'IREDA', 'LICHSGFIN', 'HUDCO', 'PNBHOUSING', 'PEL',
-           'MANAPPURAM', 'CGCL', 'IIFL', 'AADHARHFC', 'SAMMAANCAP', 'CREDITACC', 'IFCI', '512065', 'SVATANTRA', 'FIVESTAR', 'CANFINHOME',
-           'HOMEFIRST', 'SBFC', 'AAVAS', 'APTUS', 'TFCILTD', 'PAISALO', 'INDIASHLTR']          # by market value, 26 Dec 2026
-NO_NAMED = ['PFC', 'PEL', '512065', 'SVATANTRA', 'AAVAS', 'PAISALO']                        # no results filing named in the registry
-SINCE = datetime.date(2025, 10, 1)                                                                        # five quarters: Q2 FY26 (from year-ago columns) to Q2 FY27
-LIMIT_S, LIMIT_MB = 300, 100
+TEN = ['SHRIRAMFIN', 'CHOLAFIN', 'TATACAP', 'IRFC', 'MUTHOOTFIN', 'RECLTD', 'LTF', 'BAJAJHFL', 'SBICARD', 'POONAWALLA']   # by market value
+LENDERS = ['BAJFINANCE'] + TEN                                                       # Bajaj Finance first: its answer is known
+NO_NAMED = ['PFC', 'PEL', '512065', 'SVATANTRA', 'AAVAS', 'PAISALO']                 # no results filing named in the registry: counts only
+SINCE = datetime.date(2025, 10, 1)                                                   # five quarters: Q2 FY26 (from year-ago columns) to Q2 FY27
+QS = [("Q2 FY26", datetime.date(2025, 9, 30)), ("Q3 FY26", datetime.date(2025, 12, 31)), ("Q4 FY26", datetime.date(2026, 3, 31)),
+      ("Q1 FY27", datetime.date(2026, 6, 30)), ("Q2 FY27", datetime.date(2026, 9, 30))]
+KPIS = [("gnpa", "gross S3"), ("nnpa", "net S3"), ("car", "CRAR"), ("pcr", "PCR"), ("debt_equity", "debt/eq"), ("lcr", "LCR")]
+JSONL = "/tmp/lender524.jsonl"
+LIMIT_S, LIMIT_MB, WAIT_MIN, MAX_LINES, WIDTH = 300, 100, 30, 120, 160
+
 SOURCES = {}
 SOURCES['periods'] = r'''"""Task #887 (the coordinator, 27 Dec 2026): a figure of another period is never kept or shown in a quarter's cell. A withdrawal uncovered it
 (Tech Mahindra's "LTM DEAL WINS, $ MILLION … 4,270" shown as Q2 FY27's deal wins), so the rule sits both where a reader keeps a value and at
@@ -669,6 +680,13 @@ def _key(token: str) -> str:
     return re.sub(r"\D", "", token)
 
 
+def _fig(token: str) -> str:
+    """A figure to compare by: its digits alone (as _key) and the count of digits after its last mark, so that "12.447.17" and "12,447.17"
+    are one figure while "1,244.717", the same digits ten times smaller, is another (the coordinator, 27 Dec 2026). Pure."""
+    tail = re.search(r"[.,](\d+)\D*$", token)
+    return f"{_key(token)}/{len(tail.group(1)) if tail else 0}"
+
+
 def head_holds(head: str, cols: Sequence[date]) -> bool:
     """Proof (i) for a jumbled head: every day, month and year of the borrowed columns is in it exactly as many times as the columns hold it
     ("ended30 ended ended30 30 September September 2026 30 September 2025 September 2025 2026" holds 30 Sep 2026 twice and 30 Sep 2025
@@ -685,7 +703,8 @@ def head_holds(head: str, cols: Sequence[date]) -> bool:
 def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str], n: int) -> Optional[str]:
     """Proof (ii): a line of the jumbled table (net profit after tax, net worth or total income) with one figure per column gives, column by
     column, the figures of the filing's own consolidated statement on a page whose head was read, at the same dates as the borrowed
-    columns, each figure found once. The proving line, else None. Pure."""
+    columns, each figure found once, compared digit for digit with its decimals in the same place (_fig), and at least three of the line's
+    figures different from each other (a line of one repeated figure proves no order). The proving line, else None. Pure."""
     for ln in lines:
         pm = _PROOF.search(ln)
         if not pm:
@@ -693,7 +712,9 @@ def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str
         figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
         if len(figs) != len(cols):
             continue
-        keys = [_key(t) for t in figs]
+        keys = [_fig(t) for t in figs]
+        if len(set(keys)) < 3:
+            continue
         for k, page in enumerate(texts, 1):
             if k == n or REG52.search(page[:700]) or not _CONS.search(page[:700]) and "consolidated" not in page[:400].lower():
                 continue
@@ -702,7 +723,7 @@ def proven_order(lines: Sequence[str], cols: Sequence[date], texts: Sequence[str
             if len(sdates) < len(cols):
                 continue
             for sl in page.splitlines():
-                toks = [_key(t) for t in _NUM.findall(sl)][-len(sdates):]
+                toks = [_fig(t) for t in _NUM.findall(sl)][-len(sdates):]
                 if len(toks) == len(sdates) and all(toks.count(x) == 1 for x in keys):
                     return ln if [sdates[toks.index(x)] for x in keys] == list(cols) else None
     return None
@@ -994,16 +1015,15 @@ _HEAD_BASIS = re.compile(r"^(?:particu\s?lars|[A-Za-z][A-Za-z ]{2,20})\s+(standa
 _TABLE_ROW = re.compile(r"(?im)^[^\n]*\bratio\b[^\n]*?\d[\d,]*\.\d+\s*%?[^\n]*?\d[\d,]*\.\d+")
 
 
-def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
-    """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
-    Standalone"): no
-    figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing of 30 Apr 2026,
-    p.15). Pure."""
+def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
+    """Each 52(4) table page of a filing (a page naming the regulation near its top, with a ratio row of figures: a letter or an auditor's
+    report naming the regulation is no table): its page (from 1), its rows with figures, its head's column dates and the basis printed in
+    its page's heading or title or on its head ("Particulars Standalone", also as a scan leaves it), "none" when neither or both. Pure."""
     out = []
     for n, page in enumerate(pages, 1):
         text = str(page or "")
         m = REG52.search(text[:700])
-        if not m or not _TABLE_ROW.search(text):              # a letter or an auditor's report naming the regulation is no table
+        if not m or not _TABLE_ROW.search(text):
             continue
         title = text[:m.start() + 260]                        # the page's own heading counts too ("STATEMENT OF STANDALONE ... RESULTS")
         st = bool(re.search(r"\b" + _spaced("standalone") + r"\b", title, re.I))
@@ -1011,9 +1031,19 @@ def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
         if st == co:
             hb = {mo.group(1).lower() for mo in (_HEAD_BASIS.match(re.sub(r"\s+", " ", ln).strip()) for ln in text.splitlines()[:60]) if mo}
             st, co = "standalone" in hb, "consolidated" in hb
-        if st == co:
-            out.append(n)
+        rows = sum(1 for ln in text.splitlines() if len(re.findall(r"\d[\d,]*\.\d+", ln)) >= 2)
+        out.append({"page": n, "rows": rows, "dates": _head_dates("\n".join(text.splitlines()[:15])),
+                    "basis": "none" if st == co else ("standalone" if st else "consolidated")})
     return out
+
+
+def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
+    """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
+    Standalone"): no figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing
+    of 30 Apr 2026, p.15). Pure."""
+    return [t["page"] for t in table_pages(pages) if t["basis"] == "none"]
+
+
 _PCT_CELL = re.compile(r"^-?\d[\d,]*\.\d+\s*%$")
 
 
@@ -1186,9 +1216,11 @@ def figure_in_label(quote: str) -> bool:
     return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
 
 
-def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+def read(pages: Sequence[Any], filed: Optional[date] = None,
+         table_checks: Optional[Dict[str, int]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
-    table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. Pure: tested."""
+    table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. `table_checks`, when given, receives
+    the 52(4) table's own checks apart from the shared reader's. Pure: tested."""
     first, checks52 = read_52_4(pages, filed)
     # a 52(4) table whose basis is not printed is read by neither reader: the shared one would give it a neighbouring page's basis
     unnamed = set(LR.unnamed_52_4(pages))
@@ -1206,6 +1238,8 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
         v["unit"] = UNIT.get(v["kpi"], "%")
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out
     out = first + [v for v in vals if (v["kpi"], v["period_end"]) not in have]
+    if table_checks is not None:
+        table_checks.update(checks52)
     for k, c in checks52.items():
         checks[k] = checks.get(k, 0) + c
     return sorted(out, key=lambda r: (r["kpi"], r["period_end"])), checks
@@ -1230,8 +1264,82 @@ def peak_mb():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 
 
-def out(**kw):
-    print(json.dumps(kw, default=str, ensure_ascii=False), flush=True)
+class Screen:
+    """At most MAX_LINES lines of at most WIDTH characters; past that, one line says the rest is in the file."""
+    def __init__(self):
+        self.n, self.full = 0, False
+
+    def say(self, text="", last=False):
+        if self.n >= MAX_LINES - 2 and not last:
+            if not self.full:
+                print(f"... more than {MAX_LINES} lines: the rest is in {JSONL} (--show SYMBOL)", flush=True)
+                self.full = True
+            return
+        print(str(text)[:WIDTH], flush=True)
+        self.n += 1
+
+
+def short(d):
+    return d.strftime("%b%y") if isinstance(d, datetime.date) else str(d)
+
+
+def mark(kpi, checks):
+    """Why a quarter of `kpi` is blank, from the 52(4) table's checks of the filings that cover it: H held back by a rule, E could not be
+    read, - not printed; None when they say nothing of it."""
+    got = set()
+    for k in checks:
+        if k.startswith("held:"):
+            if kpi in k.split(",")[0]:
+                got.add("H")
+        elif k.startswith(f"{kpi}:"):
+            got.add("H" if any(w in k for w in ("disagree", "plausible", "inside its label", "flow ratio")) else "E")
+        elif k == f"52(4) table: {kpi} not in it":
+            got.add("-")
+        elif k.startswith(f"52(4) table: {kpi} "):
+            got.add("E")
+        elif k.startswith("52(4) table:") and not any(k.startswith(f"52(4) table: {x} ") for x, _ in KPIS) and "head taken" not in k:
+            got.add("E")                                         # the table as a whole (its basis not printed, its columns not proven)
+    for m in ("H", "E", "-"):
+        if m in got:
+            return m
+    return None
+
+
+def company_lines(sym, filings, vals):
+    """The ratio lines of one company: per ratio its basis with the most quarters (standalone on a tie), the quarters side by side; with
+    the number of quarters shown and blank."""
+    out, shown, blanks = [], 0, 0
+    for kpi, name in KPIS:
+        mine = [v for v in vals if v["kpi"] == kpi]
+        by_basis = {}
+        for v in sorted(mine, key=lambda v: v["filed"], reverse=True):              # the newest filing first
+            by_basis.setdefault(v["basis"], {}).setdefault(v["period_end"], []).append(v["value"])
+        if by_basis:
+            basis = max(by_basis, key=lambda b: (len(by_basis[b]), b == "standalone"))
+        else:
+            basis = "standalone"
+        cells, quiet = [], True
+        for _, end in QS:
+            got = by_basis.get(basis, {}).get(end)
+            if got:
+                cells.append(f"{got[0]:.2f}" + ("*" if len(set(got)) > 1 else ""))
+                quiet = False
+                continue
+            cover = [f for f in filings if end in f["ends"]]
+            m = None
+            for f in cover:
+                m2 = mark(kpi, f["table_checks"])
+                if m2 and (m is None or "HE-".index(m2) < "HE-".index(m)):
+                    m = m2
+            cells.append(m or "?")
+            quiet = quiet and m is None
+        if quiet and not mine:
+            continue                                                               # a ratio this company's tables never show: no line
+        shown += sum(1 for c in cells if c[0].isdigit())
+        blanks += sum(1 for c in cells if not c[0].isdigit())
+        other = [f"{b[:4]} {len(q)}q" for b, q in sorted(by_basis.items()) if b != basis]
+        out.append(f"  {name:9} {basis[:5]:6}" + "".join(f"{c:>9}" for c in cells) + (f"   (also {', '.join(other)})" if other else ""))
+    return out, shown, blanks
 
 
 async def long_jobs():
@@ -1253,44 +1361,128 @@ async def long_jobs():
     return [n for n in (beat.get("running") or []) if cls.get(n) in LONG_CLASSES or n in (beat.get("alone") or [])]
 
 
-async def main(conn=None, gate=True):
+async def wait_quiet(probe=long_jobs, pause=60):
+    """True once no long job runs; it waits up to WAIT_MIN minutes, checking once a minute, and says so in one plain sentence."""
+    busy = []
+    for i in range(WAIT_MIN + 1):
+        busy = await probe()
+        if busy is None:
+            print("Nothing was read: the supervisor's heartbeat could not be read, so it is not known whether a long job is running.")
+            return False
+        if not busy:
+            return True
+        if i == 0:
+            print(f"A long job is running ({', '.join(busy)}): waiting, checking once a minute for up to {WAIT_MIN} minutes.", flush=True)
+        if i < WAIT_MIN:
+            await asyncio.sleep(pause)
+    print(f"A long job is running ({', '.join(busy)}): nothing was read; try again after it ends (/api/jobs/status shows when).")
+    return False
+
+
+def show(sym, path=JSONL):
+    """One company's values from the file of the last run, each with its quote, page and filing link."""
+    scr = Screen()
+    try:
+        fh = open(path)
+    except OSError:
+        print(f"No file {path}: run the dry run first (it writes it).")
+        return 1
+    with fh:
+        rows = [json.loads(ln) for ln in fh if ln.strip()]
+    vals = [r for r in rows if r.get("company") == sym and "kpi" in r]
+    if not vals:
+        print(f"{sym}: no values in {path}.")
+    for r in sorted(vals, key=lambda r: (r["kpi"], r["basis"], r["quarter"], r["filed"])):
+        scr.say(f"{r['kpi']} {r['quarter']} {r['basis']}: {r['value']} (page {r['page']}, filed {r['filed']})")
+        scr.say(f"   \"{r['quote']}\"")
+        scr.say(f"   {r['link']} page {r['page']}")
+    for r in rows:
+        if r.get("company") == sym and "filing" in r:
+            scr.say(f"filing {r['filed']}: {json.dumps(r['tables'])[:120]} checks {json.dumps(r['table_checks'])}")
+    scr.say(f"END, {len(vals)} values of {sym}", last=True)
+    return 0
+
+
+async def main(conn=None, gate=True, path=JSONL):
     t0, base = time.monotonic(), peak_mb()                  # memory is counted from what the process held at the start
-    if gate:
-        busy = await long_jobs()
-        if busy is None or busy:
-            print("not started:", "the supervisor's heartbeat could not be read" if busy is None else "a long job is running: " + ", ".join(busy))
-            return 1
+    if gate and not await wait_quiet():
+        return 1
     NR = load_reader()
+    LR = sys.modules["lender52.lender_ratios"]
     import asyncpg
     own = conn is None
     if own:
         conn = await asyncpg.connect(os.environ["DATABASE_URL"], server_settings={"default_transaction_read_only": "on", "statement_timeout": "60000"})
-    n = 0
-    try:
-        for r in await conn.fetch("SELECT symbol, kind, title, filed, jsonb_array_length(pages) AS pages FROM document_pages "
-                                  "WHERE symbol = ANY($1::text[]) AND filed >= $2 ORDER BY symbol, filed", NO_NAMED, SINCE):
-            out(kept_document=r["symbol"], kind=r["kind"], title=(r["title"] or "")[:120], filed=r["filed"], pages=r["pages"])
-        links = await conn.fetch("SELECT symbol, link, filed FROM document_pages WHERE kind = 'Results filing' AND symbol = ANY($1::text[]) "
-                                 "AND filed >= $2 ORDER BY array_position($1::text[], symbol), filed DESC", LENDERS, SINCE)
-        for f in links:
-            if time.monotonic() - t0 > LIMIT_S or peak_mb() - base > LIMIT_MB:
-                out(stopped=f"after {n} filings: {'5 minutes' if time.monotonic() - t0 > LIMIT_S else 'memory over 100 MB'}", left=len(links) - n)
-                break
-            pages = json.loads(await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", f["link"]) or "[]")
-            vals, checks = NR.read(pages, filed=f["filed"])
-            del pages
-            n += 1
-            for v in vals:
-                out(company=f["symbol"], quarter=v["period"], kpi=v["kpi"], basis=v["basis"], page=v["page"], value=v["value"], quote=v["quote"],
-                    filed=f["filed"], link=f["link"])
-            out(filing=f["link"], company=f["symbol"], filed=f["filed"], values=len(vals),
-                gaps={k: c for k, c in checks.items() if "52(4)" in k or "held" in k or "one figure" in k or "disagree" in k})
-    finally:
-        if own:
-            await conn.close()
-    print(f"END, {n} filings, {time.monotonic() - t0:.0f} s, memory {peak_mb() - base:.0f} MB over the start ({peak_mb():.0f} MB peak)", flush=True)
+    scr, n, stopped = Screen(), 0, ""
+    per = {s: {"filings": [], "vals": []} for s in LENDERS}
+    with open(path, "w") as fh:
+        def keep(**kw):
+            fh.write(json.dumps(kw, default=str, ensure_ascii=False) + "\n")
+        try:
+            kept = {s: 0 for s in NO_NAMED}
+            for r in await conn.fetch("SELECT symbol, kind, title, filed, jsonb_array_length(pages) AS pages FROM document_pages "
+                                      "WHERE symbol = ANY($1::text[]) AND filed >= $2 ORDER BY symbol, filed", NO_NAMED, SINCE):
+                kept[r["symbol"]] += 1
+                keep(kept_document=r["symbol"], kind=r["kind"], title=(r["title"] or "")[:120], filed=r["filed"], pages=r["pages"])
+            links = await conn.fetch("SELECT symbol, link, filed FROM document_pages WHERE kind = 'Results filing' AND symbol = ANY($1::text[]) "
+                                     "AND filed >= $2 ORDER BY array_position($1::text[], symbol), filed DESC", LENDERS, SINCE)
+            for f in links:
+                if time.monotonic() - t0 > LIMIT_S or peak_mb() - base > LIMIT_MB:
+                    stopped = f"stopped after {n} filings ({'5 minutes' if time.monotonic() - t0 > LIMIT_S else 'memory over 100 MB'}), {len(links) - n} left"
+                    break
+                pages = json.loads(await conn.fetchval("SELECT pages FROM document_pages WHERE link = $1", f["link"]) or "[]")
+                tchecks = {}
+                vals, checks = NR.read(pages, filed=f["filed"], table_checks=tchecks)
+                tables = LR.table_pages(pages)
+                del pages
+                n += 1
+                ends = {d for t in tables for d in t["dates"]} | {v["period_end"] for v in vals}
+                for v in vals:
+                    v["filed"] = f["filed"]
+                    keep(company=f["symbol"], quarter=v["period"], kpi=v["kpi"], basis=v["basis"], page=v["page"], value=v["value"],
+                         unit=v["unit"], quote=v["quote"], filed=f["filed"], link=f["link"])
+                keep(filing=f["link"], company=f["symbol"], filed=f["filed"], values=len(vals), table_checks=tchecks,
+                     tables=[{**t, "dates": [str(d) for d in t["dates"]]} for t in tables], checks=checks)
+                per[f["symbol"]]["filings"].append({"filed": f["filed"], "tables": tables, "ends": ends, "table_checks": tchecks})
+                per[f["symbol"]]["vals"] += vals
+        finally:
+            if own:
+                await conn.close()
+    scr.say(f"Lenders' 52(4) ratios from FinLit's stored filings since {SINCE}, read-only.")
+    scr.say("Blank: ? not found, - not printed, H held back by a rule, E could not be read; * two filings print it differently (newest shown).")
+    scr.say(f"{'':12}{'':10}{'basis':6}" + "".join(f"{q:>9}" for q, _ in QS))
+    shown = blanks = 0
+    for sym in LENDERS:
+        fs, vals = per[sym]["filings"], per[sym]["vals"]
+        if not fs:
+            scr.say(f"{sym}: no results filing stored since {SINCE}")
+            continue
+        scr.say(f"{sym}: {len(fs)} filing{'s' if len(fs) != 1 else ''}, {len(vals)} values")
+        for f in fs:
+            listed = {t["page"] for t in f["tables"]}
+            extra = sorted({v["page"] for v in vals if v["filed"] == f["filed"]} - listed)
+            pages = "; ".join(f"p.{p} read by its shape" for p in extra)
+            def dates(t):
+                if t["dates"]:
+                    return " ".join(short(d) for d in t["dates"])
+                got = sorted({v["period_end"] for v in vals if v["filed"] == f["filed"] and v["page"] == t["page"]}, reverse=True)
+                return ("dates from its values " + " ".join(short(d) for d in got)) if got else "no head dates"
+            pages = "; ".join(x for x in ("; ".join(f"p.{t['page']} {t['basis']} {t['rows']} rows {dates(t)}" for t in f["tables"]), pages) if x)
+            pages = pages or "no 52(4) table page"
+            scr.say(f"  filed {f['filed']}: {pages}")
+        lines, s1, b1 = company_lines(sym, fs, vals)
+        shown, blanks = shown + s1, blanks + b1
+        for ln in lines:
+            scr.say(ln)
+    scr.say("Kept documents of the companies with no named results filing: " + ", ".join(f"{s} {c}" for s, c in kept.items()))
+    if stopped:
+        scr.say(stopped)
+    scr.say(f"Quarters shown {shown}, blank {blanks}; every value with its quote and link in {JSONL} (--show SYMBOL).")
+    scr.say(f"END, {n} filings, {time.monotonic() - t0:.0f} s, memory {peak_mb() - base:.0f} MB over the start ({peak_mb():.0f} MB peak)", last=True)
     return 0
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--show":
+        sys.exit(show(sys.argv[2].upper()))
     sys.exit(asyncio.run(main()))
