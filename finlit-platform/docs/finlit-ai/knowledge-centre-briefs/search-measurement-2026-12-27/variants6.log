@@ -1,0 +1,12 @@
+== title-once=all none V0
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_the_full_report_still_leads_where_it_is_the_genuine_match
+2 failed, 196 passed, 1 warning in 463.73s (0:07:43)
+== title-once=K all V0
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+2 failed, 196 passed, 1 warning in 502.36s (0:08:22)
+== title-once=K all V4
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+2 failed, 196 passed, 1 warning in 473.53s (0:07:53)

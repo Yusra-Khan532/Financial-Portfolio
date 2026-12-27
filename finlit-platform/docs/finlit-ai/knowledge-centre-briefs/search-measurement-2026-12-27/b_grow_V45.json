@@ -1,0 +1,2151 @@
+{
+ "concepts": [
+  {
+   "doc": "B94",
+   "q": "Calculate the payoff of a bull call spread at expiry.",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B94",
+    "B94",
+    "K005",
+    "B94",
+    "D19",
+    "B94"
+   ],
+   "refs": [
+    "B94#faq~1",
+    "B94#what~1",
+    "K005#sources~3",
+    "B94#src~1",
+    "D19#shows~1",
+    "B94#faq~4"
+   ]
+  },
+  {
+   "doc": "B94",
+   "q": "How does an iron condor work, and what is its maximum loss?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B94",
+    "B94",
+    "B94",
+    "B94",
+    "B94",
+    "K096"
+   ],
+   "refs": [
+    "B94#faq~2",
+    "B94#what~1",
+    "B94#glance~1",
+    "B94#faq~4",
+    "B94#src~1",
+    "K096#definition~4"
+   ]
+  },
+  {
+   "doc": "B94",
+   "q": "What do delta, gamma, theta and vega tell me about an option?",
+   "need": 3,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B94",
+    "B94",
+    "K013",
+    "B61",
+    "K146",
+    "B61"
+   ],
+   "refs": [
+    "B94#faq~3",
+    "B94#what~1",
+    "K013#faq~6",
+    "B61#faq~1",
+    "K146#faq~2",
+    "B61#what~1"
+   ]
+  },
+  {
+   "doc": "B94",
+   "q": "What changed in SEBI's F&O rules for individual traders, and when do they apply?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B94",
+    "B94",
+    "B94",
+    "B94",
+    "B94",
+    "K192"
+   ],
+   "refs": [
+    "B94#faq~4",
+    "B94#src~1",
+    "B94#what~1",
+    "B94#faq~1",
+    "B94#glance~1",
+    "K192#sources~2"
+   ]
+  },
+  {
+   "doc": "B93",
+   "q": "How do I apply for an IPO through UPI, and how is allotment decided?",
+   "need": 3,
+   "own_in_top3": true,
+   "places": 3,
+   "top6": [
+    "B93",
+    "B93",
+    "B93",
+    "K092",
+    "K092",
+    "D37"
+   ],
+   "refs": [
+    "B93#faq~1",
+    "B93#ipo~3",
+    "B93#ipo~2",
+    "K092#summary~3",
+    "K092#faq~4",
+    "D37#faq~1"
+   ]
+  },
+  {
+   "doc": "B93",
+   "q": "What is an open offer, and when must an acquirer make one in India?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B93",
+    "B93",
+    "B93",
+    "K101",
+    "K069",
+    "B93"
+   ],
+   "refs": [
+    "B93#faq~2",
+    "B93#glance~1",
+    "B93#faq~3",
+    "K101#faq~2",
+    "K069#faq~1",
+    "B93#what~1"
+   ]
+  },
+  {
+   "doc": "B93",
+   "q": "What happens to my shares if the company delists?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B93",
+    "B93",
+    "B93",
+    "B93",
+    "B93",
+    "B93"
+   ],
+   "refs": [
+    "B93#faq~3",
+    "B93#ipo~2",
+    "B93#src~1",
+    "B93#glance~1",
+    "B93#what~1",
+    "B93#faq~4"
+   ]
+  },
+  {
+   "doc": "B93",
+   "q": "What is a QIP, and why do companies use it instead of a rights issue?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B93",
+    "B93",
+    "K114",
+    "K114",
+    "B93",
+    "B93"
+   ],
+   "refs": [
+    "B93#faq~4",
+    "B93#what~1",
+    "K114#faq~3",
+    "K114#faq~4",
+    "B93#ipo~1",
+    "B93#glance~1"
+   ]
+  },
+  {
+   "doc": "B93",
+   "q": "What does the bonus issue or stock split mean for my holding?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B93",
+    "B93",
+    "K110",
+    "K110",
+    "B93",
+    "B93"
+   ],
+   "refs": [
+    "B93#faq~5",
+    "B93#faq~4",
+    "K110#definition~5",
+    "K110#sources~1",
+    "B93#what~1",
+    "B93#src~1"
+   ]
+  },
+  {
+   "doc": "B92",
+   "q": "If yields fall 1%, how much does a bond with a duration of 7 years gain?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B92",
+    "B92",
+    "B92",
+    "B92",
+    "B92",
+    "K175"
+   ],
+   "refs": [
+    "B92#faq~1",
+    "B92#glance~1",
+    "B92#faq~2",
+    "B92#what~1",
+    "B92#src~1",
+    "K175#faq~4"
+   ]
+  },
+  {
+   "doc": "B92",
+   "q": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B92",
+    "B92",
+    "B92",
+    "B92",
+    "K135",
+    "K135"
+   ],
+   "refs": [
+    "B92#faq~2",
+    "B92#glance~1",
+    "B92#faq~4",
+    "B92#what~1",
+    "K135#sources~2",
+    "K135#definition~2"
+   ]
+  },
+  {
+   "doc": "B92",
+   "q": "What does a credit rating downgrade from AA to A mean for a bond?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B92",
+    "B92",
+    "B92",
+    "B92",
+    "B92",
+    "K176"
+   ],
+   "refs": [
+    "B92#faq~3",
+    "B92#what~1",
+    "B92#glance~1",
+    "B92#src~1",
+    "B92#faq~2",
+    "K176#faq~6"
+   ]
+  },
+  {
+   "doc": "B92",
+   "q": "What are target maturity funds, and how do they reduce interest-rate risk?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B92",
+    "B92",
+    "B92",
+    "K177",
+    "B92",
+    "B92"
+   ],
+   "refs": [
+    "B92#faq~4",
+    "B92#what~1",
+    "B92#faq~3",
+    "K177#summary~1",
+    "B92#glance~1",
+    "B92#src~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What is a mutual fund, and how is it different from buying stocks directly?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B91",
+    "K039",
+    "B91",
+    "B91",
+    "B91",
+    "K039"
+   ],
+   "refs": [
+    "B91#faq~1",
+    "K039#faq~1",
+    "B91#faq~2",
+    "B91#what~1",
+    "B91#src~1",
+    "K039#definition~2"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What is the difference between direct and regular plans?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B91",
+    "K148",
+    "B91",
+    "K064",
+    "B91",
+    "B91"
+   ],
+   "refs": [
+    "B91#faq~2",
+    "K148#faq~9",
+    "B91#faq~1",
+    "K064#faq~1",
+    "B91#glance~1",
+    "B91#what~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What is NAV, and does a low NAV make a fund cheap?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B91",
+    "B91",
+    "K065",
+    "B91",
+    "K132",
+    "B91"
+   ],
+   "refs": [
+    "B91#faq~3",
+    "B91#faq~6",
+    "K065#faq~2",
+    "B91#glance~1",
+    "K132#sources~1",
+    "B91#what~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What is the difference between growth and IDCW options?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B91",
+    "B91",
+    "K065",
+    "K065",
+    "B91",
+    "B91"
+   ],
+   "refs": [
+    "B91#faq~4",
+    "B91#faq~2",
+    "K065#definition~1",
+    "K065#faq~2",
+    "B91#what~1",
+    "B91#src~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What is the difference between point-to-point and rolling returns?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B91",
+    "B91",
+    "K075",
+    "K075",
+    "B91",
+    "B91"
+   ],
+   "refs": [
+    "B91#faq~5",
+    "B91#what~1",
+    "K075#summary~2",
+    "K075#faq~7",
+    "B91#faq~2",
+    "B91#src~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "What does the riskometer mean?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B91",
+    "B91",
+    "K071",
+    "B91",
+    "B91",
+    "B91"
+   ],
+   "refs": [
+    "B91#faq~6",
+    "B91#faq~1",
+    "K071#faq~6",
+    "B91#src~1",
+    "B91#glance~1",
+    "B91#what~1"
+   ]
+  },
+  {
+   "doc": "B91",
+   "q": "SIP or lump sum: which works better when markets are high?",
+   "need": 2,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B91",
+    "B91",
+    "K062",
+    "K062",
+    "B82",
+    "A-I-financial-services--capital-markets"
+   ],
+   "refs": [
+    "B91#faq~7",
+    "B91#what~1",
+    "K062#summary~3",
+    "K062#sources~1",
+    "B82#faq~1",
+    "A-I-financial-services--capital-markets:full#faq~5"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is compounding, explained with a simple example?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 3,
+   "top6": [
+    "B90",
+    "B90",
+    "B88",
+    "K092",
+    "K156",
+    "B90"
+   ],
+   "refs": [
+    "B90#faq~1",
+    "B90#what~1",
+    "B88#faq~2",
+    "K092#definition~1",
+    "K156#faq~6",
+    "B90#glance~1"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B90",
+    "B90",
+    "B90",
+    "B90",
+    "K076",
+    "K076"
+   ],
+   "refs": [
+    "B90#faq~2",
+    "B90#faq~4",
+    "B90#glance~1",
+    "B90#what~1",
+    "K076#faq~2",
+    "K076#sources~2"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B90",
+    "B90",
+    "B90",
+    "B90",
+    "K092",
+    "K011"
+   ],
+   "refs": [
+    "B90#faq~3",
+    "B90#glance~1",
+    "B90#what~1",
+    "B90#faq~2",
+    "K092#summary~1",
+    "K011#summary~2"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is the present value of ₹10 lakh received in 10 years at 7%?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B90",
+    "B90",
+    "B90",
+    "B90",
+    "K066",
+    "K184"
+   ],
+   "refs": [
+    "B90#faq~4",
+    "B90#faq~2",
+    "B90#glance~1",
+    "B90#what~1",
+    "K066#faq~4",
+    "K184#faq~4"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "Use the rule of 72: how long does money take to double at 9%?",
+   "need": 2,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B90",
+    "B90",
+    "B76",
+    "K077",
+    "B45",
+    "K184"
+   ],
+   "refs": [
+    "B90#faq~5",
+    "B90#glance~1",
+    "B76#time~1",
+    "K077#summary~2",
+    "B45#faq~5",
+    "K184#faq~6"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "How much do I need to save each month to have ₹2 crore in 20 years?",
+   "need": 2,
+   "own_in_top3": true,
+   "places": 1,
+   "top6": [
+    "B90",
+    "K062",
+    "K187",
+    "B69",
+    "B69",
+    "B69"
+   ],
+   "refs": [
+    "B90#faq~6",
+    "K062#faq~3",
+    "K187#sources~1",
+    "B69#faq~1",
+    "B69#glance~1",
+    "B69#example~1"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B90",
+    "B90",
+    "K103",
+    "B90",
+    "K138",
+    "B90"
+   ],
+   "refs": [
+    "B90#faq~7",
+    "B90#glance~1",
+    "K103#definition~4",
+    "B90#what~1",
+    "K138#summary~1",
+    "B90#faq~3"
+   ]
+  },
+  {
+   "doc": "B90",
+   "q": "What is the real return if my fund earned 12% and inflation was 6%?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B90",
+    "B90",
+    "K120",
+    "K120",
+    "B90",
+    "B90"
+   ],
+   "refs": [
+    "B90#faq~8",
+    "B90#what~1",
+    "K120#sources~1",
+    "K120#definition~3",
+    "B90#faq~6",
+    "B90#glance~1"
+   ]
+  },
+  {
+   "doc": "B89",
+   "q": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B89",
+    "B89",
+    "B89",
+    "B89",
+    "B89",
+    "B89"
+   ],
+   "refs": [
+    "B89#faq~1",
+    "B89#faq~2",
+    "B89#share~1",
+    "B89#what~1",
+    "B89#src~1",
+    "B89#glance~1"
+   ]
+  },
+  {
+   "doc": "B88",
+   "q": "What is my portfolio's XIRR, given these dated cash flows?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B88",
+    "B88",
+    "B88",
+    "B88",
+    "B88",
+    "B88"
+   ],
+   "refs": [
+    "B88#faq~1",
+    "B88#limits~1",
+    "B88#what~1",
+    "B88#src~1",
+    "B88#example~1",
+    "B88#glance~1"
+   ]
+  },
+  {
+   "doc": "B87",
+   "q": "How has the rupee done against the dollar, euro and yuan over 10 years?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B87",
+    "B87",
+    "A-B-textiles--textiles-apparels--garments-apparels",
+    "B87",
+    "B87",
+    "B87"
+   ],
+   "refs": [
+    "B87#faq~1",
+    "B87#what~1",
+    "A-B-textiles--textiles-apparels--garments-apparels:full#overview~6",
+    "B87#glance~1",
+    "B87#ten~1",
+    "B87#src~1"
+   ]
+  },
+  {
+   "doc": "B86",
+   "q": "What did SEBI change at its latest board meeting?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B86",
+    "B86",
+    "B86",
+    "B86",
+    "B86",
+    "B86"
+   ],
+   "refs": [
+    "B86#faq~1",
+    "B86#what~1",
+    "B86#glance~1",
+    "B86#src~1",
+    "B86#faq~2",
+    "B86#sme~1"
+   ]
+  },
+  {
+   "doc": "B85",
+   "q": "Which industries are most cyclical, and how did their profits behave in the last downturn?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B85",
+    "B85",
+    "B85",
+    "B85",
+    "B85",
+    "B85"
+   ],
+   "refs": [
+    "B85#faq~1",
+    "B85#down~1",
+    "B85#what~1",
+    "B85#faq~2",
+    "B85#ind~2",
+    "B85#ind~1"
+   ]
+  },
+  {
+   "doc": "B84",
+   "q": "Is this viral message about a stock tip or a \"guaranteed return\" scheme genuine?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B84",
+    "B84",
+    "B84",
+    "B84",
+    "B84",
+    "B84"
+   ],
+   "refs": [
+    "B84#faq~1",
+    "B84#faq~2",
+    "B84#check~1",
+    "B84#what~1",
+    "B84#flags~1",
+    "B84#glance~1"
+   ]
+  },
+  {
+   "doc": "B83",
+   "q": "What does the Atlanta Fed GDPNow estimate say for this quarter?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B83",
+    "B83",
+    "B83",
+    "B83",
+    "B83",
+    "B83"
+   ],
+   "refs": [
+    "B83#faq~1",
+    "B83#what~1",
+    "B83#now~1",
+    "B83#faq~2",
+    "B83#glance~1",
+    "B83#src~1"
+   ]
+  },
+  {
+   "doc": "B82",
+   "q": "Old or new tax regime: which is better for my salary and deductions?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B82",
+    "B82",
+    "B82",
+    "B82",
+    "B82",
+    "B82"
+   ],
+   "refs": [
+    "B82#faq~1",
+    "B82#be~1",
+    "B82#glance~1",
+    "B82#what~1",
+    "B82#faq~2",
+    "B82#src~1"
+   ]
+  },
+  {
+   "doc": "B81",
+   "q": "Why do credit rating agencies care about a country's fiscal deficit?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B81",
+    "B81",
+    "B81",
+    "B81",
+    "B81",
+    "B81"
+   ],
+   "refs": [
+    "B81#faq~1",
+    "B81#what~1",
+    "B81#faq~2",
+    "B81#src~1",
+    "B81#glance~1",
+    "B81#cmp~1"
+   ]
+  },
+  {
+   "doc": "B80",
+   "q": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B80",
+    "B80",
+    "B80",
+    "B80",
+    "B80",
+    "B80"
+   ],
+   "refs": [
+    "B80#faq~1",
+    "B80#others~1",
+    "B80#eia~1",
+    "B80#what~1",
+    "B80#faq~2",
+    "B80#glance~1"
+   ]
+  },
+  {
+   "doc": "B79",
+   "q": "What are smart-beta or factor ETFs (momentum, low volatility, quality)?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B79",
+    "B79",
+    "B79",
+    "B79",
+    "B79",
+    "B79"
+   ],
+   "refs": [
+    "B79#faq~1",
+    "B79#india~1",
+    "B79#faq~2",
+    "B79#glance~1",
+    "B79#what~1",
+    "B79#year~1"
+   ]
+  },
+  {
+   "doc": "B78",
+   "q": "What is the DuPont breakdown of ROE?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B78",
+    "B78",
+    "B78",
+    "B78",
+    "B78",
+    "B78"
+   ],
+   "refs": [
+    "B78#faq~1",
+    "B78#faq~2",
+    "B78#glance~1",
+    "B78#worked~1",
+    "B78#what~1",
+    "B78#src~1"
+   ]
+  },
+  {
+   "doc": "B77",
+   "q": "What is market capitalisation, and how is it different from enterprise value?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B77",
+    "B77",
+    "B77",
+    "B77",
+    "B77",
+    "B77"
+   ],
+   "refs": [
+    "B77#faq~1",
+    "B77#faq~2",
+    "B77#worked~1",
+    "B77#what~1",
+    "B77#glance~1",
+    "B77#src~1"
+   ]
+  },
+  {
+   "doc": "B76",
+   "q": "How much do I need to earn after a 50% loss to get back to where I started?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B76",
+    "B76",
+    "B76",
+    "B76",
+    "B76",
+    "B76"
+   ],
+   "refs": [
+    "B76#faq~1",
+    "B76#nifty~1",
+    "B76#what~1",
+    "B76#glance~1",
+    "B76#faq~2",
+    "B76#time~1"
+   ]
+  },
+  {
+   "doc": "B75",
+   "q": "What is purchasing power parity, and does it predict exchange rates?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B75",
+    "B75",
+    "B75",
+    "B75",
+    "B75",
+    "B75"
+   ],
+   "refs": [
+    "B75#faq~1",
+    "B75#predict~1",
+    "B75#what~1",
+    "B75#src~1",
+    "B75#rupee~1",
+    "B75#faq~2"
+   ]
+  },
+  {
+   "doc": "B74",
+   "q": "What are the Magnificent Seven, and how much of the index's return came from them?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B74",
+    "B74",
+    "B74",
+    "B74",
+    "B74",
+    "K077"
+   ],
+   "refs": [
+    "B74#faq~1",
+    "B74#glance~1",
+    "B74#how~1",
+    "B74#what~1",
+    "B74#src~1",
+    "K077#faq~4"
+   ]
+  },
+  {
+   "doc": "B73",
+   "q": "Why are European stocks cheaper than US stocks?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B73",
+    "B73",
+    "B73",
+    "B73",
+    "B73",
+    "B53"
+   ],
+   "refs": [
+    "B73#faq~1",
+    "B73#what~1",
+    "B73#glance~1",
+    "B73#mix~1",
+    "B73#src~1",
+    "B53#invest~1"
+   ]
+  },
+  {
+   "doc": "B72",
+   "q": "Are emerging markets expected to do better than developed markets next year?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B72",
+    "B72",
+    "B72",
+    "B72",
+    "K036",
+    "K036"
+   ],
+   "refs": [
+    "B72#faq~1",
+    "B72#glance~1",
+    "B72#what~1",
+    "B72#src~1",
+    "K036#faq~2",
+    "K036#definition~3"
+   ]
+  },
+  {
+   "doc": "B71",
+   "q": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B71",
+    "B71",
+    "B71",
+    "B71",
+    "B71",
+    "K052"
+   ],
+   "refs": [
+    "B71#faq~1",
+    "B71#kkr~1",
+    "B71#glance~1",
+    "B71#src~1",
+    "B71#what~1",
+    "K052#sources~1"
+   ]
+  },
+  {
+   "doc": "B70",
+   "q": "How do I value a pre-revenue startup?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B70",
+    "B70",
+    "B70",
+    "B70",
+    "B70",
+    "B70"
+   ],
+   "refs": [
+    "B70#faq~1",
+    "B70#what~1",
+    "B70#glance~1",
+    "B70#vc~1",
+    "B70#faq~2",
+    "B70#src~1"
+   ]
+  },
+  {
+   "doc": "B69",
+   "q": "How much term life cover do I need?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B69",
+    "B69",
+    "B69",
+    "B69",
+    "B69",
+    "A-B-financial-services--insurance--life-insurance"
+   ],
+   "refs": [
+    "B69#faq~1",
+    "B69#what~1",
+    "B69#glance~1",
+    "B69#src~1",
+    "B69#example~1",
+    "A-B-financial-services--insurance--life-insurance:full#gloss~1"
+   ]
+  },
+  {
+   "doc": "B68",
+   "q": "What is the equity risk premium, and what does it say about valuations now?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B68",
+    "B68",
+    "B68",
+    "B68",
+    "B68",
+    "K177"
+   ],
+   "refs": [
+    "B68#faq~1",
+    "B68#what~1",
+    "B68#src~1",
+    "B68#glance~1",
+    "B68#gap~1",
+    "K177#faq~6"
+   ]
+  },
+  {
+   "doc": "B67",
+   "q": "How often does the market fall 10% or more in a year?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B67",
+    "B67",
+    "B67",
+    "B67",
+    "B67",
+    "B76"
+   ],
+   "refs": [
+    "B67#faq~1",
+    "B67#falls~1",
+    "B67#glance~1",
+    "B67#what~1",
+    "B67#src~1",
+    "B76#nifty~1"
+   ]
+  },
+  {
+   "doc": "B66",
+   "q": "Which markets are growing fastest for Indian engineering goods?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B66",
+    "B66",
+    "A-S-healthcare",
+    "A-M-healthcare",
+    "B66",
+    "B66"
+   ],
+   "refs": [
+    "B66#faq~1",
+    "B66#what~1",
+    "A-S-healthcare#faq~3",
+    "A-M-healthcare#faq~3",
+    "B66#top~1",
+    "B66#top~2"
+   ]
+  },
+  {
+   "doc": "B65",
+   "q": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B65",
+    "B65",
+    "B65",
+    "B65",
+    "B65",
+    "B65"
+   ],
+   "refs": [
+    "B65#faq~1",
+    "B65#faq~2",
+    "B65#what~2",
+    "B65#what~1",
+    "B65#alert~1",
+    "B65#glance~1"
+   ]
+  },
+  {
+   "doc": "B64",
+   "q": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B64",
+    "B64",
+    "B64",
+    "B64",
+    "A-B-services--transport-services--logistics-solution-provider",
+    "A-B-services--transport-services--logistics-solution-provider"
+   ],
+   "refs": [
+    "B64#faq~1",
+    "B64#what~1",
+    "B64#src~1",
+    "B64#glance~1",
+    "A-B-services--transport-services--logistics-solution-provider#demand~1",
+    "A-B-services--transport-services--logistics-solution-provider:full#faq~6"
+   ]
+  },
+  {
+   "doc": "B63",
+   "q": "How much do I need to retire at 50, given my expenses and inflation?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B63",
+    "B63",
+    "B63",
+    "B63",
+    "B63",
+    "B63"
+   ],
+   "refs": [
+    "B63#faq~1",
+    "B63#faq~2",
+    "B63#glance~1",
+    "B63#what~1",
+    "B63#example~1",
+    "B63#src~1"
+   ]
+  },
+  {
+   "doc": "B62",
+   "q": "Why do two ESG rating agencies give the same company very different scores?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B62",
+    "B62",
+    "B62",
+    "B62",
+    "B62",
+    "B62"
+   ],
+   "refs": [
+    "B62#faq~1",
+    "B62#what~1",
+    "B62#glance~1",
+    "B62#faq~2",
+    "B62#sebi~1",
+    "B62#src~1"
+   ]
+  },
+  {
+   "doc": "B61",
+   "q": "Why do option sellers lose money in a sudden spike in volatility?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B61",
+    "B61",
+    "B61",
+    "B61",
+    "B61",
+    "B61"
+   ],
+   "refs": [
+    "B61#faq~1",
+    "B61#what~1",
+    "B61#sebi~1",
+    "B61#spikes~1",
+    "B61#faq~2",
+    "B61#src~1"
+   ]
+  },
+  {
+   "doc": "B60",
+   "q": "What are the \"2 and 20\" fees, hurdle rate and carried interest?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B60",
+    "B60",
+    "B60",
+    "B60",
+    "B60",
+    "B60"
+   ],
+   "refs": [
+    "B60#faq~1",
+    "B60#glance~1",
+    "B60#example~1",
+    "B60#faq~2",
+    "B60#what~1",
+    "B60#sebi~1"
+   ]
+  },
+  {
+   "doc": "B59",
+   "q": "What happens to returns if you miss the 10 best days in the market?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B59",
+    "B59",
+    "B59",
+    "B59",
+    "B59",
+    "B59"
+   ],
+   "refs": [
+    "B59#faq~1",
+    "B59#days~1",
+    "B59#faq~2",
+    "B59#glance~1",
+    "B59#what~1",
+    "B59#src~1"
+   ]
+  },
+  {
+   "doc": "B58",
+   "q": "How much international exposure should an Indian investor have, and why?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B58",
+    "B58",
+    "K060",
+    "B58",
+    "B58",
+    "K099"
+   ],
+   "refs": [
+    "B58#faq~1",
+    "B58#what~1",
+    "K060#summary~1",
+    "B58#glance~1",
+    "B58#faq~2",
+    "K099#faq~3"
+   ]
+  },
+  {
+   "doc": "B58",
+   "q": "Which ETFs give exposure to the Nasdaq 100 from India?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B58",
+    "B58",
+    "B58",
+    "K199",
+    "B79",
+    "B58"
+   ],
+   "refs": [
+    "B58#faq~2",
+    "B58#etf~1",
+    "B58#what~1",
+    "K199#faq~1",
+    "B79#india~1",
+    "B58#glance~1"
+   ]
+  },
+  {
+   "doc": "B42",
+   "q": "When is the next RBI MPC, FOMC and ECB meeting?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B42",
+    "B42",
+    "B42",
+    "B42",
+    "B42",
+    "B03"
+   ],
+   "refs": [
+    "B42#faq~1",
+    "B42#cal~1",
+    "B42#glance~1",
+    "B42#faq~6",
+    "B42#src~1",
+    "B03#how~1"
+   ]
+  },
+  {
+   "doc": "B42",
+   "q": "What is the neutral interest rate, and where do central banks think it is?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B42",
+    "B42",
+    "B42",
+    "B42",
+    "B42",
+    "B42"
+   ],
+   "refs": [
+    "B42#faq~2",
+    "B42#what~1",
+    "B42#faq~3",
+    "B42#est~1",
+    "B42#src~1",
+    "B42#cal~1"
+   ]
+  },
+  {
+   "doc": "B42",
+   "q": "How does fiscal policy affect inflation and interest rates?",
+   "need": 3,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B42",
+    "B42",
+    "B54",
+    "K005",
+    "K005",
+    "B81"
+   ],
+   "refs": [
+    "B42#faq~3",
+    "B42#faq~2",
+    "B54#faq~3",
+    "K005#faq~4",
+    "K005#summary~2",
+    "B81#faq~1"
+   ]
+  },
+  {
+   "doc": "B43",
+   "q": "What are state development loans, and why do they yield more than G-secs?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B43",
+    "B43",
+    "B43",
+    "B68",
+    "B68",
+    "B43"
+   ],
+   "refs": [
+    "B43#faq~1",
+    "B43#glance~1",
+    "B43#src~1",
+    "B68#glance~1",
+    "B68#gap~1",
+    "B43#why~1"
+   ]
+  },
+  {
+   "doc": "B43",
+   "q": "How can I buy government bonds through RBI Retail Direct?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B43",
+    "B43",
+    "A-B-consumer-services--retailing--diversified-retail",
+    "B43",
+    "B43",
+    "B43"
+   ],
+   "refs": [
+    "B43#faq~2",
+    "B43#rdg~1",
+    "A-B-consumer-services--retailing--diversified-retail:full#overview~5",
+    "B43#src~1",
+    "B43#glance~1",
+    "B43#faq~1"
+   ]
+  },
+  {
+   "doc": "B44",
+   "q": "What are the insider trading rules, including the trading window?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B44",
+    "B44",
+    "B44",
+    "B44",
+    "B44",
+    "B44"
+   ],
+   "refs": [
+    "B44#faq~1",
+    "B44#window~1",
+    "B44#faq~2",
+    "B44#what~1",
+    "B44#glance~1",
+    "B44#disc~1"
+   ]
+  },
+  {
+   "doc": "B45",
+   "q": "What is peer-to-peer lending, and what are the RBI's rules for it?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B45",
+    "B45",
+    "B45",
+    "B45",
+    "B45",
+    "B45"
+   ],
+   "refs": [
+    "B45#faq~1",
+    "B45#what~1",
+    "B45#src~1",
+    "B45#faq~3",
+    "B45#rules~1",
+    "B45#glance~1"
+   ]
+  },
+  {
+   "doc": "B46",
+   "q": "When must a company get a credit rating or appoint independent directors?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B46",
+    "B46",
+    "B46",
+    "B46",
+    "B46",
+    "B46"
+   ],
+   "refs": [
+    "B46#faq~1",
+    "B46#faq~2",
+    "B46#board~1",
+    "B46#what~1",
+    "B46#glance~1",
+    "B46#src~1"
+   ]
+  },
+  {
+   "doc": "B47",
+   "q": "How much can a resident Indian send abroad each year under LRS, and what TCS applies?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B47",
+    "B47",
+    "B58",
+    "B47",
+    "K069",
+    "B47"
+   ],
+   "refs": [
+    "B47#faq~1",
+    "B47#glance~1",
+    "B58#faq~1",
+    "B47#what~1",
+    "K069#faq~6",
+    "B47#tcs~1"
+   ]
+  },
+  {
+   "doc": "B48",
+   "q": "What do inflation expectation surveys show?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B48",
+    "B48",
+    "B48",
+    "B48",
+    "B48",
+    "B48"
+   ],
+   "refs": [
+    "B48#faq~1",
+    "B48#what~1",
+    "B48#faq~3",
+    "B48#src~1",
+    "B48#share~1",
+    "B48#glance~1"
+   ]
+  },
+  {
+   "doc": "B49",
+   "q": "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B49",
+    "B49",
+    "B49",
+    "B49",
+    "B49",
+    "B49"
+   ],
+   "refs": [
+    "B49#faq~1",
+    "B49#faq~2",
+    "B49#src~1",
+    "B49#what~1",
+    "B49#glance~1",
+    "B49#india~1"
+   ]
+  },
+  {
+   "doc": "B50",
+   "q": "What share of world reserves is held in dollars, and is it falling?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B50",
+    "B50",
+    "B50",
+    "B50",
+    "B50",
+    "B50"
+   ],
+   "refs": [
+    "B50#faq~1",
+    "B50#trend~1",
+    "B50#what~1",
+    "B50#glance~1",
+    "B50#faq~3",
+    "B50#src~1"
+   ]
+  },
+  {
+   "doc": "B51",
+   "q": "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B51",
+    "B51",
+    "B51",
+    "B51",
+    "B51",
+    "B51"
+   ],
+   "refs": [
+    "B51#faq~1",
+    "B51#what~1",
+    "B51#src~1",
+    "B51#y1991~1",
+    "B51#faq~2",
+    "B51#glance~1"
+   ]
+  },
+  {
+   "doc": "B52",
+   "q": "What are stablecoins, and how are they regulated in the US and India?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B52",
+    "B52",
+    "B52",
+    "B52",
+    "B52",
+    "B52"
+   ],
+   "refs": [
+    "B52#faq~1",
+    "B52#what~1",
+    "B52#us~1",
+    "B52#faq~2",
+    "B52#glance~1",
+    "B52#src~1"
+   ]
+  },
+  {
+   "doc": "B53",
+   "q": "Is the US economy slowing, and which data show it?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B53",
+    "B53",
+    "B53",
+    "B53",
+    "B53",
+    "B53"
+   ],
+   "refs": [
+    "B53#faq~1",
+    "B53#what~1",
+    "B53#invest~1",
+    "B53#faq~2",
+    "B53#glance~1",
+    "B53#changed~1"
+   ]
+  },
+  {
+   "doc": "B53",
+   "q": "What is the US housing market doing (prices, mortgage rates, sales)?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B53",
+    "B53",
+    "K139",
+    "K139",
+    "B53",
+    "B53"
+   ],
+   "refs": [
+    "B53#faq~3",
+    "B53#housing~1",
+    "K139#faq~4",
+    "K139#definition~1",
+    "B53#what~1",
+    "B53#faq~1"
+   ]
+  },
+  {
+   "doc": "B53",
+   "q": "How can someone in India invest in US stocks, and what are the costs and taxes?",
+   "need": 2,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B53",
+    "B53",
+    "K199",
+    "K196",
+    "B84",
+    "B73"
+   ],
+   "refs": [
+    "B53#faq~4",
+    "B53#invest~1",
+    "K199#definition~3",
+    "K196#definition~1",
+    "B84#faq~3",
+    "B73#faq~1"
+   ]
+  },
+  {
+   "doc": "B54",
+   "q": "Is the euro area growing, and which countries are weakest?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B54",
+    "B54",
+    "B54",
+    "B54",
+    "B54",
+    "B54"
+   ],
+   "refs": [
+    "B54#faq~1",
+    "B54#what~1",
+    "B54#faq~2",
+    "B54#germany~1",
+    "B54#src~1",
+    "B54#outlook~1"
+   ]
+  },
+  {
+   "doc": "B54",
+   "q": "How is Germany's fiscal policy changing, and what does it mean for growth?",
+   "need": 2,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B54",
+    "B54",
+    "K005",
+    "K005",
+    "B42",
+    "B81"
+   ],
+   "refs": [
+    "B54#faq~3",
+    "B54#germany~1",
+    "K005#definition~1",
+    "K005#faq~3",
+    "B42#faq~3",
+    "B81#faq~2"
+   ]
+  },
+  {
+   "doc": "B55",
+   "q": "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B55",
+    "B55",
+    "B55",
+    "K194",
+    "K190",
+    "B55"
+   ],
+   "refs": [
+    "B55#faq~1",
+    "B55#tse~1",
+    "B55#src~1",
+    "K194#faq~9",
+    "K190#faq~1",
+    "B55#carry~1"
+   ]
+  },
+  {
+   "doc": "B55",
+   "q": "Is Japan finally out of deflation?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B55",
+    "B55",
+    "B56",
+    "B55",
+    "B55",
+    "B55"
+   ],
+   "refs": [
+    "B55#faq~2",
+    "B55#what~1",
+    "B56#faq~1",
+    "B55#faq~4",
+    "B55#src~1",
+    "B55#carry~1"
+   ]
+  },
+  {
+   "doc": "B55",
+   "q": "What happens to global markets if the yen carry trade unwinds?",
+   "need": 3,
+   "own_in_top3": true,
+   "places": 2,
+   "top6": [
+    "B55",
+    "B55",
+    "A-I-consumer-services--other-consumer-services",
+    "K143",
+    "B59",
+    "K164"
+   ],
+   "refs": [
+    "B55#faq~3",
+    "B55#carry~1",
+    "A-I-consumer-services--other-consumer-services#inside~1",
+    "K143#faq~3",
+    "B59#faq~1",
+    "K164#faq~1"
+   ]
+  },
+  {
+   "doc": "B56",
+   "q": "Is China facing deflation, and why?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B56",
+    "B56",
+    "B55",
+    "B56",
+    "B56",
+    "B56"
+   ],
+   "refs": [
+    "B56#faq~1",
+    "B56#what~1",
+    "B55#faq~2",
+    "B56#faq~2",
+    "B56#activity~1",
+    "B56#src~1"
+   ]
+  },
+  {
+   "doc": "B56",
+   "q": "How deep is China's property crisis, and how exposed are banks and local governments?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B56",
+    "B56",
+    "B56",
+    "B56",
+    "B56",
+    "B56"
+   ],
+   "refs": [
+    "B56#faq~2",
+    "B56#property~1",
+    "B56#faq~1",
+    "B56#activity~1",
+    "B56#src~1",
+    "B56#glance~1"
+   ]
+  },
+  {
+   "doc": "B57",
+   "q": "How much of Taiwan's stock market is TSMC?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B57",
+    "B57",
+    "B57",
+    "B57",
+    "B57",
+    "B57"
+   ],
+   "refs": [
+    "B57#faq~1",
+    "B57#tsmc~1",
+    "B57#faq~4",
+    "B57#glance~1",
+    "B57#src~1",
+    "B57#cbc~1"
+   ]
+  },
+  {
+   "doc": "B57",
+   "q": "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 6,
+   "top6": [
+    "B57",
+    "B57",
+    "B57",
+    "B57",
+    "B57",
+    "B57"
+   ],
+   "refs": [
+    "B57#faq~2",
+    "B57#faq~4",
+    "B57#what~1",
+    "B57#src~1",
+    "B57#glance~1",
+    "B57#cbc~1"
+   ]
+  },
+  {
+   "doc": "B57",
+   "q": "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 4,
+   "top6": [
+    "B57",
+    "B57",
+    "A-B-textiles--textiles-apparels--garments-apparels",
+    "B57",
+    "B57",
+    "K135"
+   ],
+   "refs": [
+    "B57#faq~3",
+    "B57#cbc~1",
+    "A-B-textiles--textiles-apparels--garments-apparels:full#overview~6",
+    "B57#src~1",
+    "B57#faq~1",
+    "K135#sources~2"
+   ]
+  },
+  {
+   "doc": "B57",
+   "q": "How would a conflict over Taiwan affect chip supply and markets?",
+   "need": 4,
+   "own_in_top3": true,
+   "places": 5,
+   "top6": [
+    "B57",
+    "B57",
+    "B57",
+    "K093",
+    "B57",
+    "B57"
+   ],
+   "refs": [
+    "B57#faq~4",
+    "B57#faq~2",
+    "B57#tsmc~1",
+    "K093#faq~4",
+    "B57#src~1",
+    "B57#what~1"
+   ]
+  }
+ ],
+ "gold": [
+  {
+   "qid": "BND-17",
+   "plan": "out",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: Diversified Retail",
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: State development loans and RBI Retail Direct"
+   ]
+  },
+  {
+   "qid": "BND-17",
+   "plan": "gold",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: State development loans and RBI Retail Direct",
+    "FinLit Learn: Diversified Retail",
+    "FinLit Learn: Diversified Retail",
+    "FinLit Learn: Diversified Retail",
+    "FinLit Learn: Diversified Retail"
+   ]
+  },
+  {
+   "qid": "FIS-17",
+   "plan": "out",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: Central bank meetings and the neutral rate",
+    "FinLit Learn: Central bank meetings and the neutral rate",
+    "FinLit Learn: The euro area economy: growth, inflation and jobs",
+    "FinLit Learn: Fiscal Policy and Government Budgeting",
+    "FinLit Learn: Fiscal Policy and Government Budgeting",
+    "FinLit Learn: Why rating agencies watch a country's fiscal deficit"
+   ]
+  },
+  {
+   "qid": "FIS-17",
+   "plan": "gold",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: Central bank meetings and the neutral rate",
+    "FinLit Learn: Central bank meetings and the neutral rate",
+    "FinLit Learn: The euro area economy: growth, inflation and jobs",
+    "FinLit Learn: Fiscal Policy and Government Budgeting",
+    "FinLit Learn: Fiscal Policy and Government Budgeting",
+    "FinLit Learn: Realty"
+   ]
+  },
+  {
+   "qid": "MFD-17",
+   "plan": "out",
+   "ok": false,
+   "top6": [
+    "FinLit Learn: Exit Load, Redemption and Settlement",
+    "FinLit Learn: Exit Load, Redemption and Settlement"
+   ]
+  },
+  {
+   "qid": "MFD-17",
+   "plan": "gold",
+   "ok": false,
+   "top6": [
+    "FinLit Learn: Exit Load, Redemption and Settlement",
+    "FinLit Learn: Exit Load, Redemption and Settlement"
+   ]
+  },
+  {
+   "qid": "M6-20",
+   "plan": "out",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: Software Products",
+    "FinLit Learn: Fast Moving Consumer Goods",
+    "FinLit Learn: Fertilizers & Agrochemicals",
+    "FinLit Learn: FPI and DII flows",
+    "FinLit Learn: Other Food Products",
+    "FinLit Learn: E-Learning"
+   ]
+  },
+  {
+   "qid": "M6-20",
+   "plan": "gold",
+   "ok": true,
+   "top6": [
+    "FinLit Learn: Software Products",
+    "FinLit Learn: Fast Moving Consumer Goods",
+    "FinLit Learn: Financial Institution",
+    "FinLit Learn: Microfinance Institutions",
+    "FinLit Learn: Financial Services",
+    "FinLit Learn: Other Industrial Products"
+   ]
+  }
+ ],
+ "loaded": "K documents expected 199, loaded 199; K pieces 13599; all pieces 46226; variant V45, title-once -",
+ "ms_per_search": 237.8
+}

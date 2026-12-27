@@ -1,0 +1,19 @@
+== title-once=K all V45
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+1 failed, 197 passed, 1 warning in 555.92s (0:09:15)
+== title-once=K grow V0
+FAILED tests/test_learn_640.py::test_search_ranks_docs_by_spec_and_finds_plain_words
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+3 failed, 195 passed, 1 warning in 670.03s (0:11:10)
+== title-once=K grow V4
+FAILED tests/test_learn_640.py::test_search_ranks_docs_by_spec_and_finds_plain_words
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+3 failed, 195 passed, 1 warning in 618.12s (0:10:18)
+== title-once=K grow V45
+FAILED tests/test_learn_640.py::test_search_ranks_docs_by_spec_and_finds_plain_words
+FAILED tests/test_learn_concepts.py::test_each_question_finds_its_own_answer_first_in_learn_search
+FAILED tests/test_learn_pieces_gold_873.py::test_a_gold_reader_gets_the_four_answers_a_visitor_gets
+3 failed, 195 passed, 1 warning in 755.83s (0:12:35)
+ALLDONE

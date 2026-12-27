@@ -1,0 +1,106 @@
+diff --git a/finlit-platform/backend/finlit/learn/loader.py b/finlit-platform/backend/finlit/learn/loader.py
+index fd0698df0..4a6c82a88 100644
+--- a/finlit-platform/backend/finlit/learn/loader.py
++++ b/finlit-platform/backend/finlit/learn/loader.py
+@@ -21,6 +21,7 @@ import asyncio
+ import copy
+ import logging
+ import os
++import re
+ from collections import Counter
+ from datetime import date, datetime, time, timezone
+ from typing import Any, Dict, Iterator, List, Optional, Tuple
+@@ -144,6 +145,12 @@ def stamp_of(data_date: Optional[str]) -> datetime:
+ WRITE_LOCK = 7660640   # task #766: the advisory lock one docs writer holds at a time (pg_advisory_xact_lock)
+ 
+ 
++def _title_once(doc_id: str) -> bool:
++    """Measurement (KC-PLAN): KC_TITLE1=all counts a page's title once, in its first piece only; KC_TITLE1=K does so for K documents only."""
++    t = os.environ.get("KC_TITLE1", "")
++    return t == "all" or (t == "K" and bool(re.match(r"K\d", doc_id)))
++
++
+ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str, int]:
+     now = stamp_of(data_date)
+     docs = tree.doc_list()
+@@ -234,9 +241,11 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
+         await conn.execute("DELETE FROM ai_piece WHERE doc_id = $1 AND view = $2", doc_id, view)
+         prows = [(f"{prefix}#{p['section_key']}~{p['piece_no']}", f"{prefix}#{p['section_key']}", doc_id, view, p["section_key"], p["piece_no"],
+                   p["heading"], p["access"], now, p["text"], p["table_rows"], p["symbols"], p["tokens_est"], page_version,
+-                  f"{doc['title']} {p['section_title']} {p['heading']}", " ".join(p["table_rows"]),
++                  (f"{p['section_title']} {p['heading']}" if os.environ.get("KC_VARIANT") == "V1" or (i > 0 and _title_once(doc_id))
++                   else f"{doc['title']} {p['section_title']} {p['heading']}"),
++                  (f"{doc['title']} " if os.environ.get("KC_VARIANT") == "V1" else "") + " ".join(p["table_rows"]),
+                   chunker.embed_sha(chunker.embed_context(doc["title"], p["section_title"], p["heading"]), chunker.embed_text(p["text"], p["table_rows"])))
+-                 for p in chunker.pieces(doc, now.isoformat()) if p["access"] in ("free", "paid")]
++                 for i, p in enumerate([q for q in chunker.pieces(doc, now.isoformat()) if q["access"] in ("free", "paid")])]
+         if prows:
+             await conn.executemany(
+                 """INSERT INTO ai_piece (piece_id, chunk_id, doc_id, view, section_key, piece_no, heading, access, as_of, text, table_rows, symbols,
+diff --git a/finlit-platform/backend/finlit/learn/search.py b/finlit-platform/backend/finlit/learn/search.py
+index dcdf1ba74..60d0c9218 100644
+--- a/finlit-platform/backend/finlit/learn/search.py
++++ b/finlit-platform/backend/finlit/learn/search.py
+@@ -179,7 +179,10 @@ def spread(refs: Sequence[str], limit: int, per_section: int = MAX_PER_SECTION)
+     Quick view and Full report count as one section (task #844: the same risk row in both views took two of six places). Pure: tested."""
+     seen: Dict[str, int] = {}
+     out: List[str] = []
++    kcap = int(os.environ.get("KC_KCAP", "0") or 0) if os.environ.get("KC_VARIANT") in ("V4", "V45") else 0
+     for r in refs:
++        if kcap and re.match(r"K\d", r) and sum(bool(re.match(r"K\d", o)) for o in out) >= kcap:
++            continue
+         sec = r.rsplit("~", 1)[0]
+         doc, _, rest = sec.partition(":")
+         sec = f"{doc}#{rest.split('#', 1)[-1]}" if "#" in rest else sec
+@@ -273,11 +276,46 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
+     if terms:
+         # each word weighted by how rare it is in the library (BM25's idf), so 'change' (in every "What changed") never outweighs 'h-1b'; a
+         # piece scores the sum over its words of idf x ts_rank (heading A 1.0, text B 0.4, table rows C 0.2)
+-        stats = await conn.fetch(
+-            "SELECT x.term, (SELECT count(*) FROM ai_piece WHERE tsv @@ to_tsquery('english', x.term)) AS df "
+-            "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms)
+-        n = await piece_count(conn)
+-        kept = [(r["term"], idf(n, r["df"])) for r in stats if r["df"]]
++        V = os.environ.get("KC_VARIANT", "V0")
++        if V == "V2":
++            # rarity per family: a word's weight in a piece is its rarity among the pieces of that piece's family (left(doc_id, 1))
++            fam = await conn.fetch("SELECT left(doc_id, 1) AS f, count(*) AS n FROM ai_piece GROUP BY 1")
++            stats = await conn.fetch(
++                "SELECT x.term, left(p.doc_id, 1) AS f, count(*) AS df FROM unnest($1::text[]) x(term) JOIN ai_piece p ON p.tsv @@ to_tsquery('english', x.term) "
++                "WHERE numnode(to_tsquery('english', x.term)) > 0 GROUP BY 1, 2", terms)
++            nf = {r["f"]: r["n"] for r in fam}
++            kf = [(r["term"], r["f"], idf(nf[r["f"]], r["df"])) for r in stats if r["df"]]
++            if kf:
++                rows = await conn.fetch(
++                    "SELECT p.piece_id, sum(t.w * ts_rank(p.tsv, t.q)) AS s FROM ai_piece p "
++                    "JOIN (SELECT to_tsquery('english', x.term) AS q, x.f, x.w FROM unnest($3::text[], $4::text[], $5::float8[]) x(term, f, w)) t "
++                    "ON left(p.doc_id, 1) = t.f AND p.tsv @@ t.q "
++                    "WHERE p.access = ANY($1::text[]) AND ($2::text[] IS NULL OR p.doc_id = ANY($2::text[])) "
++                    "GROUP BY p.piece_id ORDER BY s DESC, p.piece_id LIMIT $6",
++                    *args, [k[0] for k in kf], [k[1] for k in kf], [k[2] for k in kf], CANDIDATES)
++                lists.append([r["piece_id"] for r in rows])
++            stats = []
++        elif V == "V3":
++            # rarity counted in documents, not pieces: a 30-piece document adds 1 to a word's count, not 30
++            stats = await conn.fetch(
++                "SELECT x.term, (SELECT count(DISTINCT doc_id) FROM ai_piece WHERE tsv @@ to_tsquery('english', x.term)) AS df "
++                "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms)
++            n = int(await conn.fetchval("SELECT count(DISTINCT doc_id) FROM ai_piece") or 0)
++        elif V in ("V5", "V45"):
++            # rarity from a reference set that the Knowledge Centre does not change: every piece but the K documents'
++            stats = await conn.fetch(
++                "SELECT x.term, (SELECT count(*) FROM ai_piece WHERE doc_id !~ '^K[0-9]' AND tsv @@ to_tsquery('english', x.term)) AS df, "
++                "(SELECT count(*) FROM ai_piece WHERE tsv @@ to_tsquery('english', x.term)) AS anydf "
++                "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms)
++            n = int(await conn.fetchval("SELECT count(*) FROM ai_piece WHERE doc_id !~ '^K[0-9]'") or 0)
++            # a word found only in K documents ('swp') is as rare as a word can be in the reference set: df 0, kept (V5b, 26 Dec 2026)
++            stats = [{"term": r["term"], "df": r["df"], "keep": r["anydf"] > 0} for r in stats]
++        else:
++            stats = await conn.fetch(
++                "SELECT x.term, (SELECT count(*) FROM ai_piece WHERE tsv @@ to_tsquery('english', x.term)) AS df "
++                "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms)
++            n = await piece_count(conn)
++        kept = [(r["term"], idf(n, r["df"])) for r in stats if (r["keep"] if isinstance(r, dict) else r["df"])]
+         if kept:
+             rows = await conn.fetch(
+                 "SELECT p.piece_id, sum(t.w * ts_rank(p.tsv, t.q)) AS s FROM ai_piece p "
