@@ -600,13 +600,22 @@
    "read": "2026-12-26"
   },
   {
-   "id": "bul",
+   "id": "c2021b",
    "publisher": "SEBI",
-   "document": "SEBI Bulletin, January 2022 issue",
-   "section": "PDF p. 38, circular of December 10, 2021",
-   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1663916470696.pdf",
-   "published": "2022-01",
-   "read": "2026-12-26"
+   "document": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, Guiding principles for bringing uniformity in benchmarks",
+   "section": "paras 1 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2021d",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/683, Circular on Mutual Funds",
+   "section": "paras 3.1, 3.2, 4.1 and 4.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-27"
   },
   {
    "id": "finlit",
@@ -1911,12 +1920,12 @@
   },
   {
    "id": "f142",
-   "text": "SEBI's monthly bulletin of January 2022 records that the start of the risk management framework and of the two-tier benchmark was moved to 1 April 2022.",
+   "text": "SEBI's circular of 10 December 2021 put off the start of the risk management framework from 1 January 2022 to 1 April 2022, and let fund houses adopt it earlier. It gave the same new date to the first-tier benchmarks by risk class for open-ended debt schemes.",
    "value": "2022-04-01",
    "unit": "date",
-   "source": "bul",
-   "locator": "PDF p. 38",
-   "as_of": "2022-01-31"
+   "source": "c2021d",
+   "locator": "paras 3.1, 3.2, 4.1 and 4.2",
+   "as_of": "2021-12-10"
   },
   {
    "id": "f143",
@@ -2016,6 +2025,15 @@
    "source": "ftc",
    "locator": "how to read it",
    "as_of": "2026-12-27"
+  },
+  {
+   "id": "f2021",
+   "text": "SEBI's circular of 27 October 2021 set 1 December 2021 as the start of the first-tier benchmarks by category, and 1 January 2022 for those by risk class in open-ended debt schemes.",
+   "value": "2021-12-01",
+   "unit": "date",
+   "source": "c2021b",
+   "locator": "paras 3 and 5",
+   "as_of": "2021-10-27"
   }
  ],
  "calcs": [
@@ -10791,24 +10809,24 @@
   {
    "id": "r4",
    "rule": "Under the mandatory part of the risk framework a fund house runs a quantitative risk analysis, with metrics such as the Sharpe and information ratios. It is for the house's own risk control, not a figure for investors. The start first set, 1 January 2022, was put off by three months.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, which replaced one of 30 September 2002, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026, Annexure 4, para 2.1.5.1",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, which replaced one of 30 September 2002, with the date moved by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular 2026, Annexure 4, para 2.1.5.1",
    "effective": "2022-04-01",
    "effective_basis": "start",
    "source": "c2021r",
    "applies_to": "fund houses; the framework has \"mandatory elements\" and \"recommendatory elements\"",
-   "start_read": "SEBI Bulletin, January 2022, PDF p. 38: \"extended to April 01, 2022\", citing the circular of December 10, 2021, which was read only there; para 6 of the circular of 2021 had set January 01, 2022",
+   "start_read": "circular of 10 December 2021, para 3.2: \"it has been decided to extend the date of implementation of the circular to April 01, 2022\", and houses could adopt it earlier; para 6 of the circular of 27 September 2021 had set January 01, 2022",
    "other_dates": "1 January 2022 is the start first set; 27 September 2021 and 10 December 2021 are the dates of the circulars; the first replaced one of 30 September 2002"
   },
   {
    "id": "r5",
-   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. The first dates, 1 December 2021 and, for open-ended debt schemes, 1 January 2022, were put off. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026 para 7.22",
-   "effective": "2022-04-01",
-   "source": "bul",
+   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. It started on 1 December 2021. The index by risk class for open-ended debt schemes was first set for 1 January 2022 and put off to 1 April 2022. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, paras 1 to 5, with the date for open-ended debt schemes moved by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, paras 4.1 and 4.2; now Master Circular 2026 para 7.22",
+   "effective": "2021-12-01",
+   "source": "c2021b",
    "effective_basis": "start",
    "applies_to": "\"certain categories of schemes\"; the circular's single-benchmark list also has solution-oriented schemes, which the 2026 text does not name",
-   "start_read": "SEBI Bulletin, PDF p. 38: \"extended to April 01, 2022. Source: SEBI/HO/IMD/DF2/CIR/P/2021/683 dated December 10, 2021\"; the circular of December 10, 2021 was read only there",
-   "other_dates": "1 December 2021 and 1 January 2022 are the dates first set; 27 October 2021 and 10 December 2021 are the dates of the circulars"
+   "start_read": "circular of 27 October 2021, para 5: the framework under para 3(a) \"shall come into force with effect from December 1, 2021\"",
+   "other_dates": "1 April 2022 is the start for open-ended debt schemes by risk class: the circular of 10 December 2021, para 4.2, extends \"the date of implementation of the above\", which in para 4.1 is AMFI's list for those schemes. 1 January 2022 is the date first set for them; 27 October 2021 and 10 December 2021 are the dates of the circulars. SEBI's Bulletin of January 2022 sums the second circular up more widely, as moving the two-tiered structure to 1 April 2022; the circular itself moves only the date for open-ended debt schemes by risk class"
   },
   {
    "id": "r6",
@@ -10999,8 +11017,8 @@
   "date": "2026-12-27",
   "sources_reread": 55,
   "calcs_recomputed": 170,
-  "findings": 9,
-  "fixed": 9,
+  "findings": 10,
+  "fixed": 10,
   "notes": 6,
   "notes_open": [
    "One fund house's way of working out its Sharpe ratio is FinLit's inference from its printed figures; it does not fit one of its foreign funds, and the page tells it as an inference.",

@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "In India no SEBI rule found by FinLit makes a mutual fund publish alpha, beta or R-squared; the beta seen in factsheets rests on guidance from the industry body AMFI.",
-   "body_html": "<h3>What was searched</h3><p>FinLit searched the whole text of SEBI's Master Circular for Mutual Funds of 20 March 2026 and of the SEBI (Mutual Funds) Regulations, 2026, as amended up to 10 October 2026. The words were alpha, beta, R-squared, R squared, Jensen, regression and coefficient, and the search was done on 27 December 2026.</p><p>The Regulations have none of them in this sense. The Master Circular has “beta” once, in an annexure with recommended risk limits for fund houses. “Regression” appears once, for the testing of software. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>What AMFI's guidance says</h3><p>AMFI, the Association of Mutual Funds in India, is a body of the industry. Its guidance is not a SEBI rule. Its circular of 14 September 2015 itself says that a factsheet is a voluntary disclosure that the regulations do not require.</p><ul><li><b>In the list:</b> beta for equity funds that have completed three years. R² and alpha are not in it.</li><li><b>The data:</b> a clarification of 29 October 2015 asks for 36 monthly points.</li><li><b>The index:</b> the same note suggests the price return for beta, because the total return was “not easily available”.</li><li><b>Left out:</b> funds of funds and international equity funds need not show these measures.</li></ul><p>No later AMFI circular on these points was found. Two fund houses have undated method notes that keep the price return wording. One of them takes an overnight repo rate, TREPS, as risk-free rate, and the other an interbank rate, MIBOR. The factsheets read for this page do not say whether the index behind beta is the price or the total return form.</p><h3>What SEBI does ask for</h3><p>SEBI's rules bear on the index and on returns, which are the raw material of the three measures.</p><ul><li><b>The benchmark.</b> Many categories have a first-tier index for the category and may add a second one for the manager's style (now Master Circular 2026 para 7.22). For large cap funds the text gives BSE 100 or NSE 100 as an example of the first and the Nifty 50 as one of the second. The rule was first to start on 1 December 2021, and SEBI moved the day to 1 April 2022.</li><li><b>Its form.</b> Scheme performance is set against the total return index (para 7.23).</li><li><b>One ratio.</b> The information ratio of equity schemes is shown daily (para 6.10). It is a relative of alpha and has its place on <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">the page on Sharpe, Sortino and information ratios</a>.</li><li><b>Advertisements.</b> A return is shown with the scheme's benchmark and with an extra index, Sensex or Nifty for equity schemes (para 14.2.1 and para 14.2.4). A reader can take a plain alpha from that. The text asks for no Jensen's alpha.</li></ul><p>Because two indices can stand in one advertisement, two plain alphas can be read from it. How an index is chosen is the subject of <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">benchmark selection and peer comparison</a>.</p><h3>Outside mutual funds</h3><p>A portfolio manager ties each investment approach to one benchmark out of at most three that the industry body sets for the strategy. Marketing material that shows performance also shows it against that benchmark and against other managers. Both duties rest on the Portfolio Managers Regulations of 2020, which are repealed on 1 April 2027.</p><p>Alternative investment funds are compared through benchmarking agencies, twice a year. An agency recognised by SEBI checks the risk and return figures that investment advisers, research analysts and providers of trading algorithms claim. The texts read for these three groups do not name alpha, beta or R² as a duty.</p><h3>Tax</h3><p>Alpha, beta and R² are not a base for any tax. The figures here come from NAVs, so they are before the exit load, stamp duty and capital gains tax that a unit holder may pay. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual fund taxation in India</a> covers those.</p><h3>Announced, not yet in force</h3><p>On 8 April 2027 a Common Advertisement Code starts to cover fund houses, and the advertisement code in the Fifth Schedule of the Mutual Funds Regulations is omitted. On 1 April 2027 new Portfolio Managers Regulations replace those of 2020. FinLit found no announced duty to publish alpha, beta or R² in these texts.</p>"
+   "body_html": "<h3>What was searched</h3><p>FinLit searched the whole text of SEBI's Master Circular for Mutual Funds of 20 March 2026 and of the SEBI (Mutual Funds) Regulations, 2026, as amended up to 10 October 2026. The words were alpha, beta, R-squared, R squared, Jensen, regression and coefficient, and the search was done on 27 December 2026.</p><p>The Regulations have none of them in this sense. The Master Circular has “beta” once, in an annexure with recommended risk limits for fund houses. “Regression” appears once, for the testing of software. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>What AMFI's guidance says</h3><p>AMFI, the Association of Mutual Funds in India, is a body of the industry. Its guidance is not a SEBI rule. Its circular of 14 September 2015 itself says that a factsheet is a voluntary disclosure that the regulations do not require.</p><ul><li><b>In the list:</b> beta for equity funds that have completed three years. R² and alpha are not in it.</li><li><b>The data:</b> a clarification of 29 October 2015 asks for 36 monthly points.</li><li><b>The index:</b> the same note suggests the price return for beta, because the total return was “not easily available”.</li><li><b>Left out:</b> funds of funds and international equity funds need not show these measures.</li></ul><p>No later AMFI circular on these points was found. Two fund houses have undated method notes that keep the price return wording. One of them takes an overnight repo rate, TREPS, as risk-free rate, and the other an interbank rate, MIBOR. The factsheets read for this page do not say whether the index behind beta is the price or the total return form.</p><h3>What SEBI does ask for</h3><p>SEBI's rules bear on the index and on returns, which are the raw material of the three measures.</p><ul><li><b>The benchmark.</b> Many categories have a first-tier index for the category and may add a second one for the manager's style (now Master Circular 2026 para 7.22). For large cap funds the text gives BSE 100 or NSE 100 as an example of the first and the Nifty 50 as one of the second. The rule started on 1 December 2021. For open-ended debt schemes the index by risk class followed on 1 April 2022.</li><li><b>Its form.</b> Scheme performance is set against the total return index (para 7.23).</li><li><b>One ratio.</b> The information ratio of equity schemes is shown daily (para 6.10). It is a relative of alpha and has its place on <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">the page on Sharpe, Sortino and information ratios</a>.</li><li><b>Advertisements.</b> A return is shown with the scheme's benchmark and with an extra index, Sensex or Nifty for equity schemes (para 14.2.1 and para 14.2.4). A reader can take a plain alpha from that. The text asks for no Jensen's alpha.</li></ul><p>Because two indices can stand in one advertisement, two plain alphas can be read from it. How an index is chosen is the subject of <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">benchmark selection and peer comparison</a>.</p><h3>Outside mutual funds</h3><p>A portfolio manager ties each investment approach to one benchmark out of at most three that the industry body sets for the strategy. Marketing material that shows performance also shows it against that benchmark and against other managers. Both duties rest on the Portfolio Managers Regulations of 2020, which are repealed on 1 April 2027.</p><p>Alternative investment funds are compared through benchmarking agencies, twice a year. An agency recognised by SEBI checks the risk and return figures that investment advisers, research analysts and providers of trading algorithms claim. The texts read for these three groups do not name alpha, beta or R² as a duty.</p><h3>Tax</h3><p>Alpha, beta and R² are not a base for any tax. The figures here come from NAVs, so they are before the exit load, stamp duty and capital gains tax that a unit holder may pay. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual fund taxation in India</a> covers those.</p><h3>Announced, not yet in force</h3><p>On 8 April 2027 a Common Advertisement Code starts to cover fund houses, and the advertisement code in the Fifth Schedule of the Mutual Funds Regulations is omitted. On 1 April 2027 new Portfolio Managers Regulations replace those of 2020. FinLit found no announced duty to publish alpha, beta or R² in these texts.</p>"
   },
   {
    "key": "global",
@@ -482,13 +482,22 @@
    "date_note": "dated by the last NAV date; no release date printed"
   },
   {
-   "id": "bul",
+   "id": "c2021b",
    "publisher": "SEBI",
-   "document": "SEBI Bulletin, January 2022 issue",
-   "section": "PDF p. 38, circular of December 10, 2021",
-   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1663916470696.pdf",
-   "published": "2022-01",
-   "read": "2026-12-26"
+   "document": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, Guiding principles for bringing uniformity in benchmarks",
+   "section": "paras 1 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c2021d",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/683, Circular on Mutual Funds",
+   "section": "paras 4.1 and 4.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-27"
   },
   {
    "id": "finlit",
@@ -1287,12 +1296,12 @@
   },
   {
    "id": "f86",
-   "text": "SEBI's monthly bulletin of January 2022 records that the start of the two-tier benchmark was moved to 1 April 2022.",
+   "text": "SEBI's circular of 10 December 2021 put off the first-tier benchmarks by risk class for open-ended debt schemes from 1 January 2022 to 1 April 2022. It moves no other date of the two-tier benchmark.",
    "value": "2022-04-01",
    "unit": "date",
-   "source": "bul",
-   "locator": "PDF p. 38",
-   "as_of": "2022-01-31"
+   "source": "c2021d",
+   "locator": "paras 4.1 and 4.2",
+   "as_of": "2021-12-10"
   },
   {
    "id": "f87",
@@ -1374,6 +1383,15 @@
    "source": "es20",
    "locator": "section 2.1",
    "as_of": "2020-09-30"
+  },
+  {
+   "id": "f2021",
+   "text": "SEBI's circular of 27 October 2021 set 1 December 2021 as the start of the first-tier benchmarks by category, and 1 January 2022 for those by risk class in open-ended debt schemes.",
+   "value": "2021-12-01",
+   "unit": "date",
+   "source": "c2021b",
+   "locator": "paras 3 and 5",
+   "as_of": "2021-10-27"
   }
  ],
  "calcs": [
@@ -14359,14 +14377,14 @@
   },
   {
    "id": "r3",
-   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. The first dates, 1 December 2021 and, for open-ended debt schemes, 1 January 2022, were put off. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026 para 7.22",
-   "effective": "2022-04-01",
-   "source": "bul",
+   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. It started on 1 December 2021. The index by risk class for open-ended debt schemes was first set for 1 January 2022 and put off to 1 April 2022. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, paras 1 to 5, with the date for open-ended debt schemes moved by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, paras 4.1 and 4.2; now Master Circular 2026 para 7.22",
+   "effective": "2021-12-01",
+   "source": "c2021b",
    "effective_basis": "start",
    "applies_to": "\"certain categories of schemes\"; the circular's single-benchmark list also has solution-oriented schemes, which the 2026 text does not name",
-   "start_read": "SEBI Bulletin, PDF p. 38: \"extended to April 01, 2022. Source: SEBI/HO/IMD/DF2/CIR/P/2021/683 dated December 10, 2021\"; the circular of December 10, 2021 was read only there",
-   "other_dates": "1 December 2021 and 1 January 2022 are the dates first set; 27 October 2021 and 10 December 2021 are the dates of the circulars"
+   "start_read": "circular of 27 October 2021, para 5: the framework under para 3(a) \"shall come into force with effect from December 1, 2021\"",
+   "other_dates": "1 April 2022 is the start for open-ended debt schemes by risk class: the circular of 10 December 2021, para 4.2, extends \"the date of implementation of the above\", which in para 4.1 is AMFI's list for those schemes. 1 January 2022 is the date first set for them; 27 October 2021 and 10 December 2021 are the dates of the circulars. SEBI's Bulletin of January 2022 sums the second circular up more widely, as moving the two-tiered structure to 1 April 2022; the circular itself moves only the date for open-ended debt schemes by risk class"
   },
   {
    "id": "r4",
@@ -14639,8 +14657,8 @@
   "date": "2026-12-27",
   "sources_reread": 42,
   "calcs_recomputed": 154,
-  "findings": 16,
-  "fixed": 16,
+  "findings": 17,
+  "fixed": 17,
   "notes": 9,
   "notes_open": [
    "FinLit's betas for two Franklin Templeton funds are about 0.03 above the printed ones; the reason is not known and the page says so.",

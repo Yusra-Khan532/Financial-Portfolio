@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The page rests on SEBI, AMFI, fund house, court and foreign official texts read between 24 and 26 December 2026; every worked example was computed in code.",
-   "body_html": "<h3>How the page was built</h3><p>The rules come from SEBI's 2026 Regulations, its Master Circular of 20 March 2026, its compilation of letters and the older circulars behind them. A date in the rules table is the day a duty started where the text prints one. Otherwise it is the date of the circular or, for the KIM's two-month limit alone, of the consolidated text, and the table says which.</p><p>The asset tables, costs and returns come from fifteen scheme documents, one KIM and one SAI on AMFI's or the fund houses' sites, and two drafts on SEBI's. They show how documents are worded; they are not a sample of the market and not a view on any scheme.</p><p>The total of new schemes for April to November 2026 is FinLit's own sum of AMFI's eight monthly reports, without domestic funds of funds, which AMFI lists apart. SEBI's annual report counts new schemes on its own basis, so its figures and AMFI's are not combined here. The exit load, filing fee and expense examples use assumed amounts where the text says so.</p><h3>What could not be confirmed</h3><ul><li>The day the KIM's two-month limit began. SEBI's Master Circular of 27 June 2024 still gave one month; the one of 20 March 2026 gives two. The SEBI email of September 2024 that lengthened the time speaks only of the SID.</li><li>The start of the 15-day exit for a scheme that adds InvITs.</li><li>The full text of three older circulars: 11 December 2008, on what close-ended debt schemes may buy, read as SEBI's order of 27 August 2021 quotes it; 15 March 2010, on allotment within five days, read as SEBI's Master Circular of 2011 records it; and 10 December 2021, on benchmarks, read in the SEBI Bulletin.</li><li>The Securities Appellate Tribunal's order of 6 March 2026 in the Kotak matter, and the order of SEBI's adjudicating officer of 30 June 2022. Both are told only as the Supreme Court's judgment of 13 July 2026 records them.</li><li>SEBI's circulars of 21 March to 26 October 2026 were not all read. A later change to a paragraph of the Master Circular in those months cannot be ruled out. The Regulations were read as amended to 10 October 2026.</li><li>How many scheme documents SEBI receives in a year, and how long each takes. No source opened publishes this.</li><li>The American form itself; the federal rule on summary prospectuses and the 2009 release were read instead.</li><li>Whether the European regulation on the key information document has been published in the Official Journal.</li></ul><h3>What is left to other pages</h3><p>How a risk level is calculated, how portfolios are disclosed and how a fund is analysed have pages of their own, as do costs, exits and tax. They are linked where the subject comes up.</p>"
+   "body_html": "<h3>How the page was built</h3><p>The rules come from SEBI's 2026 Regulations, its Master Circular of 20 March 2026, its compilation of letters and the older circulars behind them. A date in the rules table is the day a duty started where the text prints one. Otherwise it is the date of the circular or, for the KIM's two-month limit alone, of the consolidated text, and the table says which.</p><p>The asset tables, costs and returns come from fifteen scheme documents, one KIM and one SAI on AMFI's or the fund houses' sites, and two drafts on SEBI's. They show how documents are worded; they are not a sample of the market and not a view on any scheme.</p><p>The total of new schemes for April to November 2026 is FinLit's own sum of AMFI's eight monthly reports, without domestic funds of funds, which AMFI lists apart. SEBI's annual report counts new schemes on its own basis, so its figures and AMFI's are not combined here. The exit load, filing fee and expense examples use assumed amounts where the text says so.</p><h3>What could not be confirmed</h3><ul><li>The day the KIM's two-month limit began. SEBI's Master Circular of 27 June 2024 still gave one month; the one of 20 March 2026 gives two. The SEBI email of September 2024 that lengthened the time speaks only of the SID.</li><li>The start of the 15-day exit for a scheme that adds InvITs.</li><li>The full text of two older circulars: 11 December 2008, on what close-ended debt schemes may buy, read as SEBI's order of 27 August 2021 quotes it; and 15 March 2010, on allotment within five days, read as SEBI's Master Circular of 2011 records it.</li><li>The Securities Appellate Tribunal's order of 6 March 2026 in the Kotak matter, and the order of SEBI's adjudicating officer of 30 June 2022. Both are told only as the Supreme Court's judgment of 13 July 2026 records them.</li><li>SEBI's circulars of 21 March to 26 October 2026 were not all read. A later change to a paragraph of the Master Circular in those months cannot be ruled out. The Regulations were read as amended to 10 October 2026.</li><li>How many scheme documents SEBI receives in a year, and how long each takes. No source opened publishes this.</li><li>The American form itself; the federal rule on summary prospectuses and the 2009 release were read instead.</li><li>Whether the European regulation on the key information document has been published in the Official Journal.</li></ul><h3>What is left to other pages</h3><p>How a risk level is calculated, how portfolios are disclosed and how a fund is analysed have pages of their own, as do costs, exits and tax. They are linked where the subject comes up.</p>"
   }
  ],
  "sources": [
@@ -974,13 +974,13 @@
    "read": "2026-12-26"
   },
   {
-   "id": "bul",
+   "id": "c2021d",
    "publisher": "SEBI",
-   "document": "SEBI Bulletin, January 2022 issue",
-   "section": "PDF p. 38, circular of December 10, 2021",
-   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2022/1663916470696.pdf",
-   "published": "2022-01",
-   "read": "2026-12-26"
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/683, Circular on Mutual Funds",
+   "section": "paras 4.1 and 4.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-27"
   },
   {
    "id": "let93",
@@ -2876,11 +2876,11 @@
   },
   {
    "id": "f206",
-   "text": "SEBI's circular of 10 December 2021 moved the two-tier benchmark to 1 April 2022, as the SEBI Bulletin records.",
+   "text": "SEBI's circular of 10 December 2021 put off the first-tier benchmarks by risk class for open-ended debt schemes from 1 January 2022 to 1 April 2022. It moves no other date of the two-tier benchmark.",
    "value": "2022-04-01",
    "unit": null,
-   "source": "bul",
-   "locator": "PDF p. 38",
+   "source": "c2021d",
+   "locator": "paras 4.1 and 4.2",
    "as_of": "2021-12-10"
   },
   {
@@ -2981,6 +2981,15 @@
    "source": "sid_pp",
    "locator": "portfolio turnover",
    "as_of": "2026-11-30"
+  },
+  {
+   "id": "f2021",
+   "text": "SEBI's circular of 27 October 2021 set 1 December 2021 as the start of the first-tier benchmarks by category, and 1 January 2022 for those by risk class in open-ended debt schemes.",
+   "value": "2021-12-01",
+   "unit": "date",
+   "source": "c2021b",
+   "locator": "paras 3 and 5",
+   "as_of": "2021-10-27"
   }
  ],
  "calcs": [
@@ -3947,14 +3956,14 @@
   },
   {
    "id": "r45",
-   "rule": "Certain categories have a two-tier benchmark, the second tier optional; hybrid, sectoral and thematic schemes, index funds and ETFs have a single one. The first dates, 1 December 2021 and, for open-ended debt schemes, 1 January 2022, were put off.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026 paras 7.22.2, 7.22.4 and 7.22.5",
-   "effective": "2022-04-01",
-   "source": "bul",
+   "rule": "Certain categories have a two-tier benchmark: a first-tier index for the category, or for the risk class in open-ended debt schemes, and an optional second for the manager's style. It started on 1 December 2021. The index by risk class for open-ended debt schemes was first set for 1 January 2022 and put off to 1 April 2022. Hybrid, sectoral and thematic schemes, index funds and ETFs have a single one.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, paras 1 to 5, with the date for open-ended debt schemes moved by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, paras 4.1 and 4.2; now Master Circular 2026 paras 7.22.2, 7.22.4 and 7.22.5",
+   "effective": "2021-12-01",
+   "source": "c2021b",
    "effective_basis": "start",
    "applies_to": "\"certain categories of schemes\"; the circular's single-benchmark list also has solution-oriented schemes, which the 2026 text does not name",
-   "start_read": "SEBI Bulletin, PDF p. 38: \"extended to April 01, 2022. Source: SEBI/HO/IMD/DF2/CIR/P/2021/683 dated December 10, 2021\"; the circular of December 10, 2021 was read only there",
-   "other_dates": "1 December 2021 is the date first set and 1 January 2022 the one first set for open-ended debt schemes; 27 October 2021 and 10 December 2021 are the dates of the circulars"
+   "start_read": "circular of 27 October 2021, para 5: the framework under para 3(a) \"shall come into force with effect from December 1, 2021\"",
+   "other_dates": "1 April 2022 is the start for open-ended debt schemes by risk class: the circular of 10 December 2021, para 4.2, extends \"the date of implementation of the above\", which in para 4.1 is AMFI's list for those schemes. 1 January 2022 is the date first set for them; 27 October 2021 and 10 December 2021 are the dates of the circulars. SEBI's Bulletin of January 2022 sums the second circular up more widely, as moving the two-tiered structure to 1 April 2022; the circular itself moves only the date for open-ended debt schemes by risk class"
   },
   {
    "id": "r46",
@@ -4195,13 +4204,13 @@
   "date": "2026-12-27",
   "sources_reread": 102,
   "calcs_recomputed": 33,
-  "findings": 59,
-  "fixed": 59,
+  "findings": 60,
+  "fixed": 60,
   "notes": 6,
   "notes_open": [
    "The Securities Appellate Tribunal's order of 6 March 2026 and SEBI's order of 30 June 2022 are unread; the page says so.",
    "The start of the KIM's two-month limit and of the 15-day exit for InvITs is unread; the page says so.",
-   "The circulars of 11 December 2008, 15 March 2010 and 10 December 2021 are known only through other SEBI texts; the page says so.",
+   "The circulars of 11 December 2008 and 15 March 2010 are known only through other SEBI texts; the page says so.",
    "Whether a review of the Supreme Court's judgment of 13 July 2026 was sought: not looked up; the page makes no claim on it.",
    "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so.",
    "The circulars of 1998, 2000 and 2001 that the circular of 23 May 2008 withdrew were not opened, so rules r9, r12 and r13 may be older in other words."
