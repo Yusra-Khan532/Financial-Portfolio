@@ -622,6 +622,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         return None                                               # which company? FinLit asks; no document leads with another one
     pieces = [_dated(_whole_qa({**p, "text": _whole(unframed(str(p.get("text") or "")))})) for p in pieces or [] if isinstance(p, dict)
               and _whole(unframed(str(p.get("text") or ""))).strip()]
+    pieces = [{**p, "text": no_heading(p["text"], p)} if p.get("kind") == "fact" and p is not None else p for p in pieces]
+    pieces = [p for p in pieces if str(p.get("text") or "").strip()]        # "Fintech, growth drivers: UPI ..." reads "UPI ..." (point 6)
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
     if own is not None and (lead is None or faq_lead(question, lead)[0] != "straight"):

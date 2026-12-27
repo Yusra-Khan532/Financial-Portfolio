@@ -863,3 +863,17 @@ def test_xim_25_the_pages_blurb_is_dropped_and_it_takes_the_faqs_subject():
     held = 'Is the "China plus one" shift helping Indian specialty chemical makers?'
     assert G._its_subject("FinLit's sources do not measure it: no official figure shows it.", held) == \
         'FinLit\'s sources do not measure the "China plus one" shift: no official figure shows it.'
+
+
+def test_a_context_facts_page_heading_is_dropped_from_its_block():
+    q = "How many UPI transactions happened last month, and by value?"
+    lead = {"role": "lead", "kind": "faq", "date": "27 Dec 2026", "link": "finlitventures.com/learn/fintech#faq",
+            "source": f"FinLit Learn: Financial Technology (Fintech) › Questions people ask › {q}",
+            "text": f"**{q}** The latest RBI figures FinLit read are for October 2026: 2,547 crore UPI transactions worth ₹31.53 lakh crore."}
+    fact = {"role": "context", "kind": "fact", "date": "27 Dec 2026", "link": "finlitventures.com/learn/fintech#drivers",
+            "source": "FinLit Learn: Financial Technology (Fintech) › Growth drivers",
+            "text": "Financial Technology (Fintech), growth drivers: Paytm's distribution revenue rose 49% in Jul–Sep 2026."}
+    doc = G.general(q, [lead, fact])
+    texts = [D.said(str(b.get("text") or ""), doc["cells"]) for b in doc["blocks"]]
+    assert not any("growth drivers:" in t for t in texts)
+    assert any(t.startswith("Paytm's distribution revenue rose 49%") for t in texts)
