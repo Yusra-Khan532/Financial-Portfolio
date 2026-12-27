@@ -980,7 +980,33 @@ def _read_blocks(n: int, page: str, top: str, m: Any, who: Optional[str], blocks
     return 1
 
 
-_HEAD_BASIS = re.compile(r"^particu\s?lars\s+(standalone|consolidated)\b", re.I)
+# the basis printed on the table's head: "Particulars Standalone", also as a scan leaves the first word ("Pa hien la rs Consolidated")
+_HEAD_BASIS = re.compile(r"^(?:particu\s?lars|[A-Za-z][A-Za-z ]{2,20})\s+(standalone|consolidated)\s*$", re.I)
+
+
+_TABLE_ROW = re.compile(r"(?im)^[^\n]*\bratio\b[^\n]*?\d[\d,]*\.\d+\s*%?[^\n]*?\d[\d,]*\.\d+")
+
+
+def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
+    """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
+    Standalone"): no
+    figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing of 30 Apr 2026,
+    p.15). Pure."""
+    out = []
+    for n, page in enumerate(pages, 1):
+        text = str(page or "")
+        m = REG52.search(text[:700])
+        if not m or not _TABLE_ROW.search(text):              # a letter or an auditor's report naming the regulation is no table
+            continue
+        title = text[:m.start() + 260]                        # the page's own heading counts too ("STATEMENT OF STANDALONE ... RESULTS")
+        st = bool(re.search(r"\b" + _spaced("standalone") + r"\b", title, re.I))
+        co = bool(re.search(r"\b" + _spaced("consolidated") + r"\b", title, re.I))
+        if st == co:
+            hb = {mo.group(1).lower() for mo in (_HEAD_BASIS.match(re.sub(r"\s+", " ", ln).strip()) for ln in text.splitlines()[:60]) if mo}
+            st, co = "standalone" in hb, "consolidated" in hb
+        if st == co:
+            out.append(n)
+    return out
 _PCT_CELL = re.compile(r"^-?\d[\d,]*\.\d+\s*%$")
 
 
@@ -1149,7 +1175,11 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
     table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. Pure: tested."""
     first, checks52 = read_52_4(pages, filed)
-    vals, checks = read_table(pages, filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
+    # a 52(4) table whose basis is not printed is read by neither reader: the shared one would give it a neighbouring page's basis
+    unnamed = set(LR.unnamed_52_4(pages))
+    if unnamed:
+        checks52["52(4) table: basis not printed, its page not read"] = len(unnamed)
+    vals, checks = read_table(["" if n in unnamed else p for n, p in enumerate(pages, 1)], filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
     for v in vals:
         v["unit"] = UNIT.get(v["kpi"], "%")
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out

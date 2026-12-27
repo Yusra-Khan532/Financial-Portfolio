@@ -64,7 +64,11 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
     table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. Pure: tested."""
     first, checks52 = read_52_4(pages, filed)
-    vals, checks = read_table(pages, filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
+    # a 52(4) table whose basis is not printed is read by neither reader: the shared one would give it a neighbouring page's basis
+    unnamed = set(LR.unnamed_52_4(pages))
+    if unnamed:
+        checks52["52(4) table: basis not printed, its page not read"] = len(unnamed)
+    vals, checks = read_table(["" if n in unnamed else p for n, p in enumerate(pages, 1)], filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
     for v in vals:
         v["unit"] = UNIT.get(v["kpi"], "%")
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out

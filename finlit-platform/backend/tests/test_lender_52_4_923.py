@@ -307,3 +307,25 @@ def test_a_grid_whose_repeated_dates_disagree_or_that_does_not_fit_its_labels_is
 def test_a_grid_with_no_basis_on_its_head_or_title_is_not_read():
     vals, checks = N.read_52_4([_grid_page(basis="")], date(2026, 10, 23))
     assert not [v for v in vals if v["kpi"] in ("car", "gnpa")] and checks.get("52(4) table: basis not printed") == 1
+
+
+# ------------------------------------------------------------- a 52(4) table whose basis is printed nowhere (30 Apr 2026, p.15)
+NOBASIS = ("EXAMPLE FINANCE LIMITED\nAppendix3\nRatios disclosed pursuant to regulation 52(4) of SEBI (Listing Obligations and Disclosure "
+           "Requirements) Regulations 2015.\nQuarter ended Year ended\n31.03.2026 31.12.2025 31.03.2025 31.03.2026 31.03.2025\n"
+           "Particulars Audited Un-audited Audited Audited Audited\nDebt Equity Ratio 6.94 7.17 7.40 6.94 7.40\nSector Specific Ratios\n"
+           "Capital Adequacy ratio (as per RBI 19.21% 19.16% guidelines) 19.75% 19.21% 19.75%\n"
+           "Gross Stage 3 % 3.05% 3.36% 2.81% 3.05% 2.81%\nNet Stage 3 % 1.63% 1.94% 1.56% 1.63% 1.56%\n")
+COVER = ("Example Finance Limited\nPlease find enclosed the unaudited standalone and consolidated financial results together with the "
+         "disclosures in accordance with Regulation 52(4) and 54(3) of the Listing Regulations.\n")
+
+
+def test_a_52_4_table_whose_basis_is_printed_nowhere_is_read_by_neither_reader():
+    # the shared reader once paired the capital ratio's last three figures with three dates and called them consolidated
+    vals, checks = N.read(["Example Finance Limited\nStatement of consolidated financial results", NOBASIS], filed=date(2026, 4, 30))
+    assert vals == [] and checks.get("52(4) table: basis not printed, its page not read") == 1
+
+
+def test_a_letter_naming_the_regulation_is_no_table_and_a_scanned_head_basis_counts():
+    from finlit.kpireg import lender_ratios as LR
+    assert LR.unnamed_52_4([COVER, NOBASIS]) == [2]
+    assert LR.unnamed_52_4([NOBASIS.replace("Particulars Audited", "Pa hien la rs Consolidated\nAudited")]) == []
