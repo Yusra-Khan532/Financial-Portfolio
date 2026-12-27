@@ -13,7 +13,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "results": ("keyfigures", "table", "bridge", "twosides", "quote", "chart", "howtoread", "watch"),
     "overview": ("points", "keyfigures", "table", "twosides", "watch"),
     "change": ("table", "chart", "points", "twosides"),
-    "comparison": ("table", "points", "howtoread", "watch"),
+    "comparison": ("table", "chart", "points", "howtoread", "watch"),
     "valuation": ("table", "chart", "points", "howtoread"),
     "sector": ("definition", "table", "points", "twosides", "watch"),
     "concept": ("definition", "table", "howtoread"),

@@ -210,8 +210,7 @@ def test_a_bank_s_result_names_its_core_income_first_and_what_went_against_it():
     weak = " ".join(points(doc, "right"))
     assert "Total expenses rose 9.6%, while total income rose 9.1%" in weak and "25.6% of profit before tax, against 24.3% a year earlier" in weak
     assert "5.6% higher than a year earlier and 7.6% higher than in the Jun 2026 quarter" in " ".join(points(doc, "left"))
-    assert verdict(doc).endswith("Higher net interest income added the most: \u20b94,211 crore, more than the whole \u20b91,920 crore rise in profit before tax. "
-                                 "But costs grew faster than income.")
+    assert verdict(doc).endswith("Higher net interest income added \u20b94,211 crore, but higher other costs took away \u20b94,868 crore.")
     assert [t["name"].split(",")[0] for t in block(doc, "keyfigures")["items"]] == ["Net profit", "Net interest income", "Profit before tax"]
 
 
@@ -237,7 +236,7 @@ def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
         doc = results(sym)
         jump = [p for p in points(doc, "right") if p.startswith("Sales rose but operating profit fell")]
         assert len(jump) == 1 and "don't show why" in jump[0] and not any("kept" in p or "outran" in p for p in points(doc, "right"))
-        assert any("results filing" in i["measure"] for i in block(doc, "watch")["items"])
+        assert any("Why the margin fell" in i["measure"] for i in block(doc, "watch")["items"])
 
 
 def test_a_fall_in_other_income_is_never_told_as_good():
@@ -410,8 +409,17 @@ def test_a_loss_is_named_as_one_and_what_to_watch_says_why_it_matters():
     assert "Net loss" in names and "Net profit" not in names and doc["cells"]["np.sizenow"]["display"] == "\u20b95,975 crore"
     assert block(doc, "keyfigures")["items"][0]["name"].startswith("Net loss")
     assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off (exceptional) items", "Higher operating profit", "Higher other income", "Lower depreciation"]
+    assert block(doc, "keyfigures")["items"][0]["good"] == "down" and all(r["good"] == "down" for r in block(doc, "table")["rows"] if "oss" in r["cells"]["name"]["text"].split(",")[0])
     first = block(doc, "watch")["items"][0]
     assert D.said(first["why"], doc["cells"]) == "It covered 45.9% of them this quarter." and all(i["date"] == "2027-02-10" for i in block(doc, "watch")["items"])
+
+
+def test_a_narrower_loss_is_a_smaller_figure_whose_fall_is_good():
+    fin = copy.deepcopy(FIVE["IDEA"])
+    fin["quarterly"]["pl"]["rows"]["net_profit"][-1] = -3000.0
+    tile = block(results("IDEA", fin), "keyfigures")["items"][0]
+    doc = results("IDEA", fin)
+    assert tile["good"] == "down" and doc["cells"][tile["change"]]["display"].startswith("loss narrower") and doc["cells"][tile["cell"]]["value"] == 3000.0
 
 
 def test_a_weaker_margin_in_the_verdict_names_both_margins():

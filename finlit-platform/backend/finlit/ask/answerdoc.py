@@ -417,7 +417,9 @@ def _table_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     def one(v: Dict[str, Any]) -> str:
         return said("{" + v["cell"] + "}", cells) if v.get("cell") else said(v.get("text") or v.get("blank"), cells)
     return ["| " + " | ".join(c["label"] for c in cols) + " |", "|" + "---|" * len(cols)] + \
-           ["| " + " | ".join(one(r["cells"][c["key"]]).replace("|", "/") for c in cols) + " |" for r in b["rows"]]
+           [line for r, before in zip(b["rows"], [{}, *b["rows"]]) for line in
+            ([f"| **{r['group']}** |" + " |" * (len(cols) - 1)] if r.get("group") and r.get("group") != before.get("group") else [])
+            + ["| " + " | ".join(one(r["cells"][c["key"]]).replace("|", "/") for c in cols) + " |"]]
 
 
 def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
@@ -493,10 +495,10 @@ def schema() -> Dict[str, Any]:
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
-              rows=arr(obj(["cells"], good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
+              rows=arr(obj(["cells"], group=text, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text), 2, 5)),
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),

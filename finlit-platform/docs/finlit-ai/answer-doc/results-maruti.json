@@ -1127,7 +1127,7 @@
      "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {
-     "measure": "The results filing's own notes on revenue and expenses, for what changed in how they are made up.",
+     "measure": "Why the margin fell: the notes on revenue and costs in the results filing.",
      "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     },
     {

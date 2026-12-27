@@ -1,0 +1,342 @@
+{
+ "BAJFINANCE": {
+  "latest": {
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 5.41
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 30.74
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 33.89
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 25.18
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 3.39
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 10.77
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 17.61
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T22:54:56+00:00",
+   "statement": "consolidated",
+   "symbol": "BAJFINANCE"
+  },
+  "notes": []
+ },
+ "HDFCBANK": {
+  "latest": {
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 2.2
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 16.58
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 19.02
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 22.08
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 1.55
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 13.27
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T22:55:02+00:00",
+   "statement": "consolidated",
+   "symbol": "HDFCBANK"
+  },
+  "notes": []
+ },
+ "IDEA": {
+  "latest": {
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 2.74
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 3.18
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 1.36
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 18.72
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 38.47
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-24T00:39:07+00:00",
+   "statement": "consolidated",
+   "symbol": "IDEA"
+  },
+  "notes": []
+ },
+ "ITC": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.0
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 198.77
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 5.19
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 19.61
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 9.47
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 11.09
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 19.6
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 33.01
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 26.44
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T05:13:02+00:00",
+   "statement": "consolidated",
+   "symbol": "ITC"
+  },
+  "notes": [
+   "Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for FY25 (a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements."
+  ]
+ },
+ "MARUTI": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.0
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 65.49
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 3.81
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 30.89
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 27.31
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 21.1
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 8.69
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 15.21
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 12.34
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T04:04:44+00:00",
+   "statement": "consolidated",
+   "symbol": "MARUTI"
+  },
+  "notes": []
+ },
+ "RELIANCE": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.41
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 5.2
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 1.76
+   },
+   "pe": {
+    "basis": "Consolidated, last 4 quarters, attributable profit",
+    "period": "TTM",
+    "unit": "x",
+    "value": 20.24
+   },
+   "profit_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 10.46
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 17.21
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 3.61
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 9.1
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 8.69
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-25T22:58:35+00:00",
+   "statement": "consolidated",
+   "symbol": "RELIANCE"
+  },
+  "notes": []
+ },
+ "TMPV": {
+  "latest": {
+   "debt_to_equity": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.76
+   },
+   "interest_coverage": {
+    "period": "TTM",
+    "unit": "x",
+    "value": 0.17
+   },
+   "pb": {
+    "period": "As of 24 Dec 2026",
+    "unit": "x",
+    "value": 0.87
+   },
+   "revenue_cagr_5y": {
+    "period": "5Y",
+    "unit": "%",
+    "value": 6.08
+   },
+   "roa": {
+    "period": "TTM",
+    "unit": "%",
+    "value": -0.43
+   },
+   "roce": {
+    "period": "TTM",
+    "unit": "%",
+    "value": 0.21
+   },
+   "roe": {
+    "period": "TTM",
+    "unit": "%",
+    "value": -1.46
+   }
+  },
+  "meta": {
+   "generatedAt": "2026-12-26T06:44:02+00:00",
+   "statement": "consolidated",
+   "symbol": "TMPV"
+  },
+  "notes": [
+   "Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for FY25, FY26 (a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements."
+  ]
+ }
+}

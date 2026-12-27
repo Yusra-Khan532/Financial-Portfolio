@@ -16,11 +16,11 @@ from .answerplan import BLOCKS
 
 MOST = 3                                       # a name, three companies and what it means: five columns, the most a table holds
 LETTERS = "abc"
-RATIOS = {"company": (("pe", "P/E", "x"), ("roce", "ROCE", "pct"), ("debt_to_equity", "Debt to equity", "x")),
-          "lender": (("pe", "P/E", "x"), ("pb", "P/B", "x"), ("roe", "ROE", "pct"))}
-RATIO_MEANS = {"pe": "What people pay for each rupee of a year's profit.", "roce": "The yearly profit made on the money put into the business.",
-               "debt_to_equity": "What is borrowed for each rupee of the owners' money.", "pb": "The price against the value of the assets behind each share.",
-               "roe": "The yearly profit made on the owners' money."}
+GROUPS = ("Size and growth", "What it keeps", "Strength", "Price", "The latest quarter")
+# a table has at most ten rows: the ones that give way first
+GIVE_WAY = ("opm.then", "roa", "cover", "nii.chg", "nnpa", "casa", "pb", "np.chg")
+SPAN = {"TTM": "last 12 months", "5Y": "over 5 years", "3Y": "over 3 years"}
+NOT_LIKE = "not like for like"
 METHOD = {
     "bank": ("How to compare two banks", "net-interest-income-and-nim", "Net interest income",
              "Size says little about strength. Compare how fast net interest income grows, then bad loans, and only then the profit: a bank can grow "
@@ -45,6 +45,8 @@ class _Side:
         self.short = who.get("short") or self.name
         self.letter, self.doc, self.own = letter, doc, F._Doc(who["symbol"])
         self.ratios = ((who.get("ratios") or {}).get("latest") or {}) if isinstance(who.get("ratios"), dict) else {}
+        notes = (who.get("ratios") or {}).get("notes") or [] if isinstance(who.get("ratios"), dict) else []
+        self.split = any("discontinued operations" in str(n) for n in notes)       # a business sold, closed or separated in the years behind the ratios
         self.registry, self.industry = who.get("registry"), who.get("industry")
         self.q = F.quarter_of(who.get("fin"), asked)
         self.x: F._Lines = None                                                  # type: ignore[assignment]
@@ -74,6 +76,73 @@ class _Side:
     def pct(self, key: str) -> Optional[float]:
         return self.x.pct(key, "then") if self.x.at["then"] is not None else None
 
+    def year(self, key: str) -> Optional[str]:
+        """The cell id of a line over the last 12 months, the four quarters added up; None when one is not held, or when a one-off or a business
+        sold or closed bends a profit."""
+        cid = f"{key}.y"
+        if f"{key}.y" in self.own.cells:
+            return f"{self.letter}.{cid}"
+        q = self.q or {}
+        idx, back, _ = F._series(q, "net_profit")
+        last = idx[-4:] if len(idx) >= 4 and back[-4:] == [9, 6, 3, 0] else []
+        if len(last) < 4 or None in last or (key == "np" and self.bent()):
+            return None
+        span = f"{q['periods'][last[0]]} to {q['periods'][last[-1]]}"
+        if key == "nii":
+            if self.year("rev") is None or self.year("fin") is None:
+                return None
+            self.own.put(cid, D.derive("difference", "interest and other revenue less interest paid", ["rev.y", "fin.y"], self.own.cells, "inr_cr", span))
+            return f"{self.letter}.{cid}"
+        got = [F._at(q["rows"], dict(F.FIELDS)[key], k) for k in last]
+        if any(v is None for v in got):
+            return None
+        for n, (k, v) in enumerate(zip(last, got)):
+            self.own.put(f"{key}.y{n + 1}", D.cell(v, "inr_cr", q["periods"][k], self.x.src, self.x.basis, loss=key in F.PROFITS))      # type: ignore[index]
+        self.own.put(cid, D.derive("sum", "the four quarters added up", [f"{key}.y{n}" for n in (1, 2, 3, 4)], self.own.cells, "inr_cr", span, loss=key in F.PROFITS))
+        return f"{self.letter}.{cid}"
+
+    def yv(self, key: str) -> Optional[float]:
+        cid = self.year(key)
+        return self.own.cells[cid[2:]]["value"] if cid else None
+
+    def part(self, cid: str, op: str, formula: str, parts: Tuple[str, str], unit: str) -> Dict[str, Any]:
+        """A 12-month share or multiple of two lines, both above zero."""
+        a, b = (self.yv(p) for p in parts)
+        if a is None or b is None or b <= 0:
+            return {"blank": "not held"}
+        if a <= 0:
+            return {"blank": "none, a loss"}
+        self.own.put(cid, D.derive(op, formula, [f"{p}.y" for p in parts], self.own.cells, unit, self.own.cells[f"{parts[0]}.y"]["period"]))
+        return {"cell": f"{self.letter}.{cid}"}
+
+    def _four(self, field: str) -> float:
+        q = self.q or {}
+        return sum(F._at(q["rows"], field, k) or 0 for k in F._series(q, "net_profit")[0][-4:] if k is not None)
+
+    def bent(self) -> bool:
+        """Whether one-off items, or a business sold or closed, are a large part of the last 12 months' result: then a ratio made from that
+        profit (P/E, returns) says nothing about the business."""
+        one = max(abs(self._four("exceptional_items")), abs(self._four("discontinued_profit")))
+        return one >= F.MATERIAL * max(abs(self._four("profit_before_tax") - self._four("exceptional_items")), 1.0)
+
+    def ratio(self, key: str) -> Dict[str, Any]:
+        """One of the company report's own ratios with its period, or why it is not shown."""
+        r = self.ratios.get(key)
+        v = r.get("value") if isinstance(r, dict) else None
+        if key == "pe" and (self._four("net_profit") < 0 or (isinstance(v, (int, float)) and v <= 0)):
+            return {"blank": "none, a loss"}
+        if key in ("pe", "roe", "roa", "roce") and self.kind == "company" and self.bent():
+            return {"blank": "bent by one-off items"}
+        if key.endswith("cagr_5y") and self.split:
+            return {"blank": NOT_LIKE}
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not (r or {}).get("period"):
+            return {"blank": "not held"}
+        if f"{key}.now" not in self.own.cells:
+            src = self.own.source(f"FinLit company report, ratios, {self.name}", link=f"/stocks/{self.sym}#ratios")
+            period = str(r["period"])                                                                                 # type: ignore[index]
+            self.own.put(f"{key}.now", D.cell(round(float(v), 1), "pct" if key in ("roe", "roa", "roce") or key.endswith("cagr_5y") else "x", SPAN.get(period, period), src))
+        return {"cell": f"{self.letter}.{key}.now"}
+
     def close(self) -> None:
         """This company's cells and sources into the shared document, renamed."""
         ids = {s["id"]: self.doc.source(s["name"], **{k: v for k, v in s.items() if k not in ("id", "name")}) for s in self.own.sources}
@@ -94,101 +163,122 @@ def _far(sides: Sequence[_Side], values: Sequence[Optional[float]]) -> Optional[
 
 def _alike(sides: Sequence[_Side]) -> bool:
     """Whether the companies are of one industry: only then does a margin, or a loan book, say which one keeps more."""
-    return len({s.industry for s in sides}) == 1
+    return all(s.kind != "company" for s in sides) or len({s.industry for s in sides}) == 1
 
 
-def _row(label: str, cells: List[Dict[str, Any]], means: str, good: str = "none") -> Optional[Dict[str, Any]]:
-    """A table row, or None when no company holds the figure."""
-    return {"label": label, "cells": cells, "means": means, "good": good} if any("cell" in c for c in cells) else None
+def _row(key: str, group: int, label: str, cells: List[Dict[str, Any]], means: str, good: str = "none") -> Dict[str, Any]:
+    return {"key": key, "group": GROUPS[group], "label": label, "cells": cells, "means": means, "good": good}
 
 
-def _size(sides: Sequence[_Side], key: str, what: str, doc: F._Doc) -> str:
-    """How many times the largest is the smallest: "Tata Motors PV's sales were 1.8 times Maruti Suzuki's"."""
-    hit = _far(sides, [s.x.v(key) for s in sides])
-    if hit is None or (hit[1].x.v(key) or 0) <= 0:
-        return ""
+def _value(s: _Side, c: Dict[str, Any]) -> Optional[float]:
+    return s.own.cells[c["cell"][2:]]["value"] if "cell" in c else None
+
+
+def _more(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], say: str, plain: str, low: bool = False) -> str:
+    """What a row means between the companies: `say` with the name of the one it is true of; the plain meaning when the businesses differ, when
+    a figure is missing, or when they print the same."""
+    vals = [_value(s, c) for s, c in zip(sides, cells)]
+    hit = _far(sides, vals) if _alike(sides) else None
+    return say.format(who=hit[1 if low else 0].short, whose=F.whose(hit[1 if low else 0].short)) if hit else plain
+
+
+def _times(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], what: str, plain: str, doc: F._Doc) -> str:
+    """"Tata Motors PV's sales were 1.7 times Maruti Suzuki's", for two companies in one business."""
+    hit = _far(sides, [_value(s, c) for s, c in zip(sides, cells)]) if _alike(sides) and len(sides) == 2 else None
+    if not hit:
+        return plain
+    ids = {s.letter: c["cell"] for s, c in zip(sides, cells)}
     top, low = hit
-    top.ref(key), low.ref(key)
-    doc.cells[f"{top.letter}.{key}.times"] = {"_times": (f"{top.letter}.{key}.now", f"{low.letter}.{key}.now"), "period": top.x.period("now")}
-    return f"{F.whose(top.short)} {what} {'were' if what.endswith('s') else 'was'} {{{top.letter}.{key}.times}} {F.whose(low.short)}."
+    cid = ids[top.letter] + "times"
+    doc.cells[cid] = {"_times": (ids[top.letter], ids[low.letter]), "period": top.own.cells[ids[top.letter][2:]]["period"]}
+    return f"{F.whose(top.short)} {what} {{{cid}}} {F.whose(low.short)}."
 
 
 def _table(sides: Sequence[_Side], kind: str, doc: F._Doc) -> List[Dict[str, Any]]:
-    rows: List[Optional[Dict[str, Any]]] = []
+    """The rows in their groups, each held for at least two companies (a loss counts as an answer for a P/E), at most ten."""
+    lender, two = kind in ("bank", "nbfc"), len(sides) == 2
+    er, est = ("er", "more") if two else ("est", "most")
+    rows: List[Dict[str, Any]] = []
 
-    def line(key: str, label: str, means: str, good: str = "none", none: str = "not held") -> None:
-        rows.append(_row(label, [s.cell(key, none=none) for s in sides], means, good))
+    def yearly(key: str) -> List[Dict[str, Any]]:
+        return [{"cell": s.year(key)} if s.year(key) else {"blank": "bent by one-off items" if key == "np" and s.bent() else "not held"} for s in sides]
 
-    def growth(key: str, label: str, what: str, good: str) -> None:
-        hit = _far(sides, [s.pct(key) for s in sides])
-        both_down = hit is not None and all((s.pct(key) or 0) < 0 for s in sides)
-        means = f"{F.whose(hit[1].short)} {what} fell the most." if hit and both_down else f"{F.whose(hit[0].short)} {what} {'grew faster' if len(sides) == 2 else 'grew fastest'}." \
-            if hit and (hit[0].pct(key) or 0) > 0 and (hit[1].pct(key) or 0) > 0 else f"{F.whose(hit[0].short)} {what} grew while {F.whose(hit[1].short)} fell." \
-            if hit and (hit[0].pct(key) or 0) > 0 > (hit[1].pct(key) or 0) else "Against the same quarter a year earlier."
-        was = next((s for s in sides if key == "np" and s.x.v("disc", "then")), None)
-        if was:                                        # a year-earlier profit that is not like for like is said where it is compared
-            means = f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
-        rows.append(_row(label, [s.chg(key) for s in sides], means, good))
-    if kind in ("bank", "nbfc"):
-        what = sides[0].x.names["nii"]
-        line("nii", what, _size(sides, "nii", what[0].lower() + what[1:], doc) or F.MEANS[kind]["nii"], "up")
-        growth("nii", f"{what}, change on the year", what[0].lower() + what[1:], "up")
-    elif kind == "company":
-        line("rev", "Sales", _size(sides, "rev", "sales", doc) or F.MEANS["company"]["rev"])
-        growth("rev", "Sales, change on the year", "sales", "none")
-        hit = _far(sides, [s.x.v("opm") for s in sides])
-        line("opm", "Operating margin", f"{hit[0].short} kept more of each rupee of sales, before interest, depreciation and tax." if hit and len(sides) == 2 and _alike(sides) else
-             "How much of each rupee of sales is left after running costs; it compares well only between businesses of the same kind." if not _alike(sides) else F.MEANS["company"]["opm"], "up", "none, a loss")
+    def ratio(key: str, group: int, label: str, say: str, plain: str, good: str = "none", low: bool = False) -> None:
+        cells = [s.ratio(key) for s in sides]
+        periods = {s.own.cells[c["cell"][2:]]["period"] for s, c in zip(sides, cells) if "cell" in c}
+        if len(periods) == 1:                              # two different years are not set side by side
+            p = next(iter(periods))
+            rows.append(_row(key, group, f"{label}, {p[0].lower() + p[1:] if p.startswith('As of') else p}", cells, _more(sides, cells, say, plain, low), good))
+    # ---- size and growth
+    if kind == "company":
+        got = yearly("rev")
+        rows.append(_row("rev.y", 0, "Sales, last 12 months", got, _times(sides, got, "sales were", "What each sold in a year: size, not strength.", doc)))
+        ratio("revenue_cagr_5y", 0, "Sales growth a year", "{whose} sales grew fast" + er + "; businesses bought are counted.", "Growth of sales a year; businesses bought are counted.")
+    elif lender:
+        got = yearly("nii")
+        rows.append(_row("nii.y", 0, sides[0].x.names["nii"] + ", last 12 months", got, _times(sides, got, "was", "What each earns from lending after paying for its money.", doc)))
+    else:
+        rows.append(_row("np.y", 0, "Net profit, last 12 months", yearly("np"), "What each earned for its shareholders in a year."))
+    ratio("profit_cagr_5y", 0, "Profit growth a year", "{whose} profit grew fast" + er + "; businesses bought are counted.", "Growth of net profit a year; businesses bought are counted.", "up")
+    # ---- what it keeps
+    if kind == "company":
+        got = [s.part("opm.y", "share", "operating profit as a share of revenue over four quarters", ("op", "rev"), "pct") for s in sides]
+        rows.append(_row("opm.y", 1, "Operating margin, last 12 months", got, _more(sides, got, f"{{who}} keeps {est} of each rupee of sales, before interest, depreciation and tax.",
+                                                                                 "What is left of each rupee of sales after running costs; it ranks only businesses of one kind."), "up"))
+        ratio("roce", 1, "Return on capital (ROCE)", "{who} earns " + est + " on the money put into the business.", "The yearly profit made on the money put into the business.", "up")
+    else:
+        ratio("roe", 1, "Return on equity (ROE)", "{who} earns " + est + " on its shareholders' money.", "The yearly profit made on the shareholders' money.", "up")
+    if lender:
+        ratio("roa", 1, "Return on assets (ROA)", "{who} earns " + est + " on each rupee of its assets.", "The yearly profit made on all it has lent and holds.", "up")
+    # ---- strength
+    if kind == "company":
+        ratio("debt_to_equity", 2, "Debt against equity", "{who} has borrowed less for each rupee of its owners' money." if two else "{who} has borrowed the least for each rupee of its owners' money.",
+              "What is borrowed for each rupee of the owners' money.", "down", low=True)
+        got = [s.part("cover.y", "times", "operating profit divided by interest paid over four quarters", ("op", "fin"), "x") for s in sides]
+        rows.append(_row("cover", 2, "Operating profit against interest, last 12 months", got, _more(sides, got, "{who} covers its interest more times over." if two else "{who} covers its interest the most times over.",
+                                                                                                  "How many times operating profit covers the interest bill."), "up"))
+    if lender:
+        rows.extend(_bad_loans(sides))
+    # ---- price
+    ratio("pe", 3, "P/E", "{who} costs " + est + " against a year's profit.", "The share price against a year's profit; it ranks only businesses of one kind.")
+    if lender:
+        ratio("pb", 3, "P/B", "{who} costs " + est + " against the value of its assets.", "The share price against the assets behind each share.")
+    # ---- the latest quarter
+    if kind == "company":
+        got = [s.cell("opm", none="none, a loss") for s in sides]
+        rows.append(_row("opm", 4, "Operating margin", got, "The same measure for this quarter alone.", "up"))
         if any(s.x.at["then"] is not None for s in sides):
-            now_then = [(s, s.x.v("opm"), s.x.v("opm", "then"), s.x.v("op", "then")) for s in sides]
-            moves = [f"{F.whose(s.short)} {'recovered from a loss' if b is None and (o or 0) < 0 and a is not None else 'rose' if a is not None and b is not None and a > b else 'fell' if a is not None and b is not None and a < b else 'held steady'}"
-                     for s, a, b, o in now_then if a is not None and (b is not None or (o or 0) < 0)]
-            rows.append(_row("Operating margin a year earlier", [s.cell("opm", "then", "none, a loss" if (s.x.v("op", "then") or 0) < 0 else "not held") for s in sides],
+            moves = [f"{F.whose(s.short)} {'recovered from a loss' if b is None else 'rose' if a > b else 'fell' if a < b else 'held steady'}" for s in sides
+                     for a, b in [(s.x.v("opm"), s.x.v("opm", "then"))] if a is not None and (b is not None or (s.x.v("op", "then") or 0) < 0)]
+            rows.append(_row("opm.then", 4, "Operating margin a year earlier", [s.cell("opm", "then", "none, a loss" if (s.x.v("op", "then") or 0) < 0 else "not held") for s in sides],
                              "; ".join(moves) + "." if moves else "The same measure a year before.", "up"))
+    if lender:
+        rows.append(_row("nii.chg", 4, sides[0].x.names["nii"] + ", change on the year", [s.chg("nii") for s in sides], "How fast the income from lending grows.", "up"))
     if any(abs(s.x.v("exc") or 0) >= F.MATERIAL * abs(s.x.v("pbt") or 1) for s in sides):
-        line("exc", "One-off (exceptional) items", "Gains or charges not expected to repeat; they bend the profit below.", none="none")
-        line("pbx", "Profit before tax, without one-offs", "The result before tax with those items left out, so the two can be compared.", "up")
+        rows.append(_row("pbx", 4, "Profit before tax, without one-offs", [s.cell("pbx") for s in sides], "The result before tax with one-off items left out, so the two can be compared." if two else
+                         "The result before tax with one-off items left out, so they can be compared.", "up"))
     losers = [s for s in sides if (s.x.v("np") or 0) < 0]
-    bent = [s for s in losers if (s.x.v("exc") or 0) < 0 and (s.x.v("pbx") or 0) > 0]
-    line("np", "Net profit", f"{bent[0].short} would have made a profit before tax without its one-off charge." if bent else f"{losers[0].short} made a loss." if len(losers) == 1 else
-         _size(sides, "np", "net profit", doc) or "What was left for shareholders.", "up")
-    growth("np", "Net profit, change on the year", "net profit", "up")
-    return [r for r in rows if r]
-
-
-def _ratio_rows(sides: Sequence[_Side], kind: str) -> List[Dict[str, Any]]:
-    """The company report's own ratios, each with its period; a loss has no P/E, and a ratio the report leaves out for a lender is left out."""
-    out = []
-    for key, label, unit in RATIOS["lender" if kind in ("bank", "nbfc") else "company"]:
-        if kind == "mixed" and key != "pe":
-            continue
-        cells = []
-        for s in sides:
-            r = s.ratios.get(key)
-            v = r.get("value") if isinstance(r, dict) else None
-            if not isinstance(v, (int, float)) or isinstance(v, bool) or (key == "pe" and v <= 0) or not (r or {}).get("period"):
-                cells.append({"blank": "none, a loss" if key == "pe" and ((s.x.v("np") or 0) < 0 or (isinstance(v, (int, float)) and v <= 0)) else "not held"})
-                continue
-            src = s.own.source(f"FinLit company report, ratios, {s.name}", link=f"/stocks/{s.sym}#ratios")
-            s.own.put(f"{key}.now", D.cell(round(float(v), 1), unit, str(r["period"]), src))                          # type: ignore[index]
-            cells.append({"cell": f"{s.letter}.{key}.now"})
-        periods = {s.own.cells[f"{key}.now"]["period"] for s in sides if f"{key}.now" in s.own.cells}
-        if len(periods) != 1:                          # two different years are not set side by side
-            continue
-        row = _row(label + f" ({next(iter(periods))})", cells, RATIO_MEANS[key], "none")
-        if row and sum("cell" in c for c in cells) >= 2:
-            out.append(row)
-    return out
+    saved = [s for s in losers if (s.x.v("exc") or 0) < 0 and (s.x.v("pbx") or 0) > 0]
+    rows.append(_row("np", 4, "Net profit", [s.cell("np") for s in sides], f"{saved[0].short} would have made a profit before tax without its one-off charge." if saved else
+                     f"{losers[0].short} made a loss." if len(losers) == 1 else "What was left for shareholders.", "up"))
+    was = next((s for s in sides if s.x.v("disc", "then")), None)       # a year-earlier profit that is not like for like is said where it is compared
+    rows.append(_row("np.chg", 4, "Net profit, change on the year", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
+                     if was else "Against the same quarter a year earlier.", "up"))
+    rows = [r for r in rows if sum("cell" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
+    for key in GIVE_WAY:
+        if len(rows) > F.MOST_ROWS and not (key == "opm.then" and len(rows) <= F.MOST_ROWS):
+            rows = [r for r in rows if r["key"] != key]
+    return rows[:F.MOST_ROWS]
 
 
 def _bad_loans(sides: Sequence[_Side]) -> List[Dict[str, Any]]:
     """Filed lender ratios of this quarter that at least two of the companies hold, on one basis."""
     held: List[Dict[str, Dict[str, Any]]] = []
     for s in sides:
-        rows = {r["key"]: r for r in F._measure_rows(s.x, s.registry, "", 4)}
+        rows = {r["key"]: r for r in F._measure_rows(s.x, s.registry, "", 6)}
         held.append(rows)
     out = []
-    for key in F.LENDER_FIRST:
+    for key in (*F.LENDER_FIRST, "car", "pcr"):
         got = [h.get(key) for h in held]
         cells = [{"cell": f"{s.letter}.{key}.now"} if g else {"blank": "not held"} for s, g in zip(sides, got)]
         bases = {s.own.cells[f"{key}.now"]["basis"] for s, g in zip(sides, got) if g}
@@ -197,7 +287,7 @@ def _bad_loans(sides: Sequence[_Side]) -> List[Dict[str, Any]]:
         hit = _far(sides, [s.own.cells[f"{key}.now"]["value"] if g else None for s, g in zip(sides, got)])
         first = next(g for g in got if g)
         means = f"{hit[1 if key in F.UP_IS_WEAKER else 0].short} has the {'lower' if key in F.UP_IS_WEAKER else 'higher'} figure." if hit and len(sides) == 2 else first["cells"]["means"]["text"]
-        out.append({"label": first["label"], "cells": cells, "means": means, "good": F._good(key)})
+        out.append(_row(key, 2, first["label"], cells, means, F._good(key)))
     return out
 
 
@@ -211,12 +301,12 @@ def _points(sides: Sequence[_Side], kind: str) -> List[Dict[str, Any]]:
         found.sort(key=lambda f: (f.about != "one-off", -f.effect))
         moved = F.bridge(s.x)
         if moved and s.x.main == "then":
-            picked.append((1.0, {"claim": f"{s.short}: {s.words(_low(moved[1]))}."}))
+            picked.append((1.0, {"claim": f"{s.short}: {s.words(_low(moved[1]))}.", "about": "bridge"}))
         base = abs(s.x.v("pbt") or 0) or 1.0
         for f in found[:2]:
             head, _, body = f.text.partition(". ")
             picked.append((2.0 + min(f.effect / base, 9) if f.about == "one-off" and f.first else min(f.effect / base, 0.9),
-                           {"claim": f"{s.short}: {s.words(_low(head))}.", "meaning": s.words(body)}))
+                           {"claim": f"{s.short}: {s.words(_low(head))}.", "meaning": s.words(body), **({"about": f.about} if f.about else {}), **({"row": f.row} if f.row else {})}))
     picked.sort(key=lambda t: -t[0])
     out: List[Dict[str, Any]] = []
     for s in sides:                                    # each company is heard at least once, then the strongest
@@ -231,32 +321,119 @@ def _low(text: str) -> str:
     return text if text[:2].isupper() else text[0].lower() + text[1:]
 
 
-def _verdict(sides: Sequence[_Side], kind: str, cells: Dict[str, Any]) -> str:
-    """Both sides of the comparison in one or two sentences: how each one's profit moved, then what sets them apart. Names and cells only."""
-    def one(s: _Side, brief: bool) -> str:
+def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], cells: Dict[str, Any]) -> str:
+    """The answer over the groups (who is larger, who keeps more, who grew faster, what costs more against its profit), then the quarter in
+    half a sentence; different kinds of business say so instead of being ranked. Facts with their names, never which is better."""
+    two, by = len(sides) == 2, {r["key"]: r for r in rows}
+    said: List[Tuple[_Side, str]] = []
+
+    def add(key: str, text: str, figures: bool = False, low: bool = False) -> None:
+        r = by.get(key)
+        hit = _far(sides, [_value(s, c) for s, c in zip(sides, r["cells"])]) if r else None
+        if r and hit:
+            at = {s.letter: c["cell"] for s, c in zip(sides, r["cells"])}
+            a, b = hit[::-1] if low else hit
+            said.append((a, text + (f" ({{{at[a.letter]}}}, against {{{at[b.letter]}}})" if figures and two else "")))
+    if _alike(sides):
+        more, er = ("more", "er") if two else ("the most", "est")
+        add("rev.y" if kind == "company" else "nii.y", f"{'is larger' if two else 'is the largest'} by {'sales' if kind == 'company' else 'income from lending'}")
+        add("opm.y", f"keeps {more} of each rupee of sales", True)
+        add("roe", f"earns {more} on its shareholders' money", True)
+        add("profit_cagr_5y", f"grew its profit fast{er} over five years")
+        add("pe", f"costs {more} against a year's profit", True)
+    names: Dict[str, List[str]] = {}
+    for s, t in said:
+        names.setdefault(s.short, []).append(t)
+
+    def lead(n: int) -> str:
+        """The first n findings, each company's together."""
+        kept: Dict[str, List[str]] = {}
+        for s, t in said[:n]:
+            kept.setdefault(s.short, []).append(t)
+        parts = [f"{who} {', '.join(ts[:-1]) + ' and ' + ts[-1] if len(ts) > 1 else ts[0]}" for who, ts in kept.items()]
+        return "; ".join(parts) + ". " if parts else ""
+
+    def one(s: _Side) -> str:
         now, was = s.x.v("np"), s.x.v("np", "then")
         if now is None:
             return f"{F.whose(s.short)} net profit is not held"
         if now < 0:
-            return f"{s.short} made a {s.ref('np')}" + (s.words(s.x.held("now")) if not brief else ", after a one-off charge" if (s.x.v("exc") or 0) < 0 and s.x.held("now") else "")
-        if was is not None and was > 0 and s.pct("np") is not None:
-            return f"{F.whose(s.short)} net profit {F._moved(s.pct('np') or 0)} {s.by('np')} to {s.ref('np')}"
-        return f"{s.short} made a net profit of {s.ref('np')}" + (", after a loss a year earlier" if was is not None and was < 0 else "")
-    period = sides[0].x.period("now")
-    two = len(sides) == 2
-    if kind == "company":
-        hit, more = _far(sides, [s.x.v("opm") for s in sides]) if _alike(sides) else None, f"kept {'more' if two else 'the most'} of each rupee of sales"
-    else:
-        hit, more = _far(sides, [s.pct("nii") for s in sides]) if kind != "mixed" else None, f"grew its lending income {'faster' if two else 'the fastest'}"
-        hit = hit if hit and (hit[0].pct("nii") or 0) > 0 else None
-    lines = []
-    for brief in (False, True):
-        parts = [one(s, brief) for s in sides]
-        body = f"In the {period} quarter, " + (", while ".join(parts) if len(parts) == 2 else ", ".join(parts[:-1]) + " and " + parts[-1])
-        lines += [body + (f". {hit[0].short} {more}." if hit else "."), body + "."]
+            return f"{s.short} made a loss" + (" after a one-off charge" if (s.x.v("exc") or 0) < 0 and s.x.held("now") else "")
+        if s.pct("np") is not None:
+            return f"{F.whose(s.short)} net profit {F._moved(s.pct('np') or 0)} {s.by('np')}"
+        return f"{s.short} made a net profit" + (", after a loss a year earlier" if was is not None and was < 0 else "")
+    parts = [one(s) for s in sides]
+    quarter = f"In the {sides[0].x.period('now')} quarter, " + (" and ".join(parts) if two else ", ".join(parts[:-1]) + " and " + parts[-1]) + "."
+    unlike = "" if _alike(sides) else f"These are {F.NUMBERS[len(sides)]} different businesses, so " + ("only their profits can be set side by side. " if kind == "mixed" else "their margins don't rank. ")
     for s in sides:
         s.close()
-    return next((t for t in lines if D.words_in(t, cells) <= F.VERDICT_WORDS), lines[-1])
+    tries = [unlike + lead(n) + quarter for n in range(len(said), -1, -1)]
+    return next((t for t in tries if D.words_in(t, cells) <= F.VERDICT_WORDS), quarter)
+
+
+def _kinds(sides: Sequence[_Side]) -> str:
+    """What each one does, by its industry on FinLit: why the figures differ."""
+    if any(not s.industry for s in sides):
+        return ""
+    if len({s.industry for s in sides}) == 1:
+        return f"{'Both' if len(sides) == 2 else 'All'} are in one industry: {sides[0].industry}. "
+    return "Industries: " + ", ".join(f"{s.short} ({s.industry})" for s in sides) + ". "
+
+
+def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[str, Any]]:
+    """Two or three lines over the quarters all of them hold: the operating margin, or for lenders and mixed kinds the net profit with the first
+    quarter as 100, so size is never compared on one axis."""
+    q0 = sides[0].q or {}
+    lines: List[List[Optional[float]]] = []
+    back: List[int] = []
+    for s in sides:
+        q = s.q or {}
+        idx, back, np = F._series(q, "net_profit")
+        if kind == "company":
+            pairs = [(F._at(q["rows"], "operating_profit", k), F._at(q["rows"], "revenue", k)) for k in idx]
+            vals = [round(a / b * 100, 1) if a is not None and b is not None and b > 0 else None for a, b in pairs]
+        else:
+            if any(v is None or v <= 0 for v in np) or F._lonely(np) is not None:
+                return None
+            vals = [round(v / np[0] * 100, 1) for v in np]                                                            # type: ignore[operator]
+        lines.append(vals)
+    if len({len(v) for v in lines}) != 1 or any(v[-1] is None or v[0] is None or sum(x is not None for x in v) < 3 for v in lines):
+        return None
+    x = [F._back(q0["ends"][q0["i"]], b) for b in back]
+    ends = [(s, v[0], v[-1]) for s, v in zip(sides, lines)]
+    ways = ["rose" if b > a else "fell" if b < a else "held steady" for _, a, b in ends]                             # type: ignore[operator]
+    what = "operating margin" if kind == "company" else "net profit"
+    title = f"{'Both' if len(sides) == 2 else 'All three'} companies' {what} {ways[0]} from {x[0]} to {x[-1]}" if len(set(ways)) == 1 else \
+        f"{what[0].upper()}{what[1:]} since {x[0]}: " + ", ".join(f"{F.whose(s.short)} {w}" for s, w in zip(sides[:-1], ways)) + f" and {F.whose(sides[-1].short)} {ways[-1]}"
+    note = "Percent of sales left after running costs, each quarter; below zero is an operating loss." if kind == "company" and any((v or 0) < 0 for vs in lines for v in vs) else \
+        "Percent of sales left after running costs, each quarter." if kind == "company" else f"Each company's net profit in {x[0]} is set at a hundred, so the lines show growth, not size."
+    if kind != "company":                              # a gain or charge inside a drawn quarter is named, or its spike would read as growth
+        for s in sides:
+            q = s.q or {}
+            idx, _, np = F._series(q, "net_profit")
+            odd = [q["periods"][k] for k, v in zip(idx, np) if k is not None and v and
+                   max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v)]
+            if odd:
+                note += f" {F.whose(s.short)} {' and '.join(', '.join(odd).rsplit(', ', 1))} holds a large one-off gain or charge."
+    src = doc.source("FinLit company report, quarterly results, " + ", ".join(s.short for s in sides), link=f"/stocks/{sides[0].sym}#financials")
+    return {"kind": "chart", "title": title, "form": "line", "unit": "pct" if kind == "company" else "count", "x": x,
+            "series": [{"name": s.short, "values": v} for s, v in zip(sides, lines)], "source": src, "note": note}
+
+
+def _next(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]], kind: str) -> List[str]:
+    """Follow-ups that go deeper on what was found."""
+    out = []
+    drops = sorted(((s.x.v("opm") or 0) - (s.x.v("opm", "then") or 0), s.short) for s in sides if s.x.v("opm") is not None and s.x.v("opm", "then") is not None) if kind == "company" else []
+    if drops and drops[0][0] <= -1:
+        out.append(f"Why did {F.whose(drops[0][1])} operating margin fall over the year?")
+    out += [f"What was {F.whose(s.short)} one-off charge in the latest quarter?" for s in sides if (s.x.v("exc") or 0) < 0 and s.x.held("now")][:1]
+    pe = next((r for r in rows if r["key"] == "pe"), None)
+    top = _far(sides, [_value(s, c) for s, c in zip(sides, pe["cells"])]) if pe and _alike(sides) else None
+    out.append(f"Why does {top[0].short} trade at a higher P/E than {top[1].short}?" if top else f"How is {sides[0].short} valued against its own history?")
+    if len(out) < 2:
+        slow = min(sides, key=lambda s: s.pct("np") if s.pct("np") is not None else 0)
+        out.append(f"What held back {F.whose(slow.short)} profit in the latest quarter?")
+    return out[:3]
 
 
 def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optional[Dict[str, str]] = None) -> Optional[Dict[str, Any]]:
@@ -283,28 +460,24 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         for s in sides:
             s.x.names["nii"] = "Income after interest paid"
     rows = _table(sides, kind, doc)
-    if kind in ("bank", "nbfc"):
-        rows += _bad_loans(sides)
-    rows += _ratio_rows(sides, kind)
-    if len(rows) > F.MOST_ROWS:                        # the margin's earlier quarter goes first: its move is in the points
-        rows = [r for r in rows if r["label"] != "Operating margin a year earlier"][:F.MOST_ROWS]
     if len(rows) < 2:
         return None
     points = _points(sides, kind)
     watch: List[Dict[str, Any]] = []
     for s in sides:
         found = sorted(F.findings(s.x, s.x.main), key=lambda f: (f.good, -f.effect)) if s.x.main else []
-        w = next((f.watch for f in found if f.watch and not f.watch.startswith("The results filing")), "")
+        w = next((f.watch for f in found if f.watch and not f.watch.startswith("Why the margin")), "")
         if w:
             when = (next_dates or {}).get(s.sym)
             watch.append({"measure": f"{s.short}: {_low(w)}", **({"date": when} if D.day(when) else {})})
-    verdict = _verdict(sides, kind, doc.cells)         # closes each side: its cells are in the shared document from here on
+    follow, picture = _next(sides, rows, kind), _picture(sides, kind, doc)
+    verdict = _verdict(sides, kind, rows, doc.cells)         # closes each side: its cells are in the shared document from here on
     for cid, c in list(doc.cells.items()):
         if "_times" in c:
             doc.cells[cid] = D.derive("times", "the larger figure divided by the smaller", list(c["_times"]), doc.cells, "x", c["period"])
     basis = {s.x.basis or s.q["basis"] for s in sides}                                                                # type: ignore[index]
-    period = sides[0].x.period("now")
-    scope = f"Quarter ended {D.day(sides[0].q['ends'][sides[0].q['i']])}, changes against the same quarter a year earlier; " + \
+    full = "; ".join(f"{s.short} is {s.name}" for s in sides if s.short != s.name)
+    scope = _kinds(sides) + (full + ". " if full else "") + f"Quarter ended {D.day(sides[0].q['ends'][sides[0].q['i']])}, changes on a year earlier; " + \
         (next(iter(basis)) if len(basis) == 1 else ", ".join(f"{s.name} {s.q['basis']}" for s in sides)) + "."        # type: ignore[index]
     title, term, term_name, text = METHOD[kind]
     if len(sides) > 2:
@@ -315,15 +488,16 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         [{"key": s.letter, "label": s.short, "type": "number", "priority": 1 if i < 2 else 2, **unit} for i, s in enumerate(sides)] + \
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]
     blocks: Dict[str, Any] = {
-        "table": {"kind": "table", "title": f"The {period} quarter side by side", "columns": columns,
-                  "rows": [{"good": r["good"], "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
+        "table": {"kind": "table", "title": f"{' and '.join(s.short for s in sides) if len(sides) == 2 else 'The three'} side by side", "columns": columns,
+                  "rows": [{"group": r["group"], "good": r["good"], "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
         "howtoread": how}
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What stands out", "items": points}
+    if picture:
+        blocks["chart"] = picture
     if watch:
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": watch[:3]}
     names = " and ".join(s.name for s in sides[:2])
-    follow = [f"What went well and what did not in {F.whose(s.name)} latest results?" for s in sides[:2]] + [f"How have the net profits of {names} changed over five years?"]
     return {"v": D.VERSION, "type": "comparison", "private": False, "subject": {"kind": "companies", "id": ",".join(s.sym for s in sides), "name": names if len(sides) == 2 else
                                                                                ", ".join(s.name for s in sides)}, "cells": doc.cells,
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in BLOCKS["comparison"] if k in blocks],

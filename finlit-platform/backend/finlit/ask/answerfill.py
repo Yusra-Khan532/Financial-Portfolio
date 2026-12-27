@@ -24,6 +24,8 @@ MATERIAL = 0.15                 # a one-off this large against net profit is nam
 CHART_QUARTERS = 8
 MOST_ROWS = 10
 BAD_LOANS = ("gnpa", "nnpa")
+# a loss is named as one and shows its size, so a larger figure is the weaker one ("good" is "down")
+LOSSES = {"np": "Net loss", "pbt": "Loss before tax", "pbx": "Loss before tax, without one-off items", "npc": "Net loss without discontinued operations"}
 BAD_LOAN_WATCH = "Bad loans (gross NPA) in the results filing."
 LENDER_FIRST = (*BAD_LOANS, "nim", "casa")          # the ratios a lender's results are read by
 MOST_POINTS = 3
@@ -254,6 +256,7 @@ class Finding:
     flips: bool = False         # a one-off turned the direction of the result
     late: bool = False          # against the quarter before, when the main comparison is a year earlier
     why: str = ""               # why that matters, with this quarter's figure
+    row: str = ""               # the industry measure it is about ("gnpa")
 
 
 def _moved(p: float) -> str:
@@ -286,7 +289,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
         size = lambda k, p: f"{x.by(k, when)} {'higher' if (p or 0) > 0 else 'lower'}"          # noqa: E731
         out.append(Finding(up, abs((v("op") or 0) - (then("op") or 0)), f"{head}. Sales were {size('rev', rev)} and operating profit {size('op', op)}{since}; " + UNKNOWN + ".",
                            f"sales {_moved(rev or 0)} {x.by('rev', when)} {'but' if turned else 'and'} operating profit {_moved(op or 0)} {x.by('op', when)}",
-                           "The results filing's own notes on revenue and expenses, for what changed in how they are made up.", "What is operating margin?", about="margin"))
+                           f"Why the margin {'rose' if up else 'fell'}: the notes on revenue and costs in the results filing.", "What is operating margin?", about="margin"))
     elif not lender and rev is not None and op is not None and abs(op - rev) >= 0.5:
         up = op > rev
         out.append(Finding(up, abs(op - rev) / 100 * abs(then("op") or 0),
@@ -465,7 +468,7 @@ def _measure_findings(x: _Lines, rows: Sequence[Dict[str, Any]]) -> List[Finding
         by = f"by {{{size}}}" if c["unit"] == "pct2" or c["unit"] == "pp2" else f"{{{size}}}"
         out.append(Finding(r["better"], (4 if r["key"] in BAD_LOANS else 0.04) * abs(x.v("pbt") or x.v("np") or 0),
                            f"{name} {verb}{f': {so}' if so else ''}. It {verb} {by} to {{{r['key']}.now}}, while {x.low(base)} {_moved(p)} {x.by(base)}.",
-                           f"{low} {verb} {by} to {{{r['key']}.now}}" + (f": {so}" if so else ""), f"{name} in the next results.", "", why=f"It stood at {{{r['key']}.now}} this quarter."))
+                           f"{low} {verb} {by} to {{{r['key']}.now}}" + (f": {so}" if so else ""), f"{name} in the next results.", "", why=f"It stood at {{{r['key']}.now}} this quarter.", about="measure", row=r["key"]))
     return out
 
 
@@ -525,6 +528,10 @@ def bridge(x: _Lines) -> Optional[Tuple[Dict[str, Any], str]]:
     size = f"{{{k}.effby}}"
     said = f"{what} {'added' if total > 0 else 'took away'} the most: {size}" + \
         (f" of the {{pbt.effby}} {whole}" if abs(most) <= abs(total) else f", more than the whole {{pbt.effby}} {whole}")
+    if (parts[0][2] > 0) != (total > 0):   # the largest part went the other way from the profit: both sides are told
+        k2, sign2, p2 = parts[0]
+        other = named(k2, p2 * sign2 > 0) if k2 != "exc" else "One-off items"
+        said = f"{what} {'added' if total > 0 else 'took away'} {size}, but {other[0].lower()}{other[1:]} {'took away' if total > 0 else 'added'} {{{k2}.effby}}"
     return block, said
 
 
@@ -584,7 +591,6 @@ def _means(x: _Lines, k: str) -> str:
 
 def _rows(x: _Lines) -> List[Dict[str, Any]]:
     out: List[Dict[str, Any]] = []
-    losses = {"np": "Net loss", "pbt": "Loss before tax", "pbx": "Loss before tax, without one-off items", "npc": "Net loss without discontinued operations"}
     one_off = bool(x.v("exc") or (x.main and x.v("exc", x.main)))
     split = x.v("npc") is not None and any(x.v("npc", w) != x.v("np", w) for w in ("now", x.main or "now"))
     for k in ROWS[x.kind]:
@@ -601,8 +607,8 @@ def _rows(x: _Lines) -> List[Dict[str, Any]]:
             odd = k == "tax" and min(x.v(k) or 0, x.v(k, x.main) or 0) < 0             # a tax credit: "profit" and "loss" are not its words
             chg = None if k in ("exc", "disc") or odd else x.chg(k)
             cells["chg"] = {"cell": chg} if chg else {"blank": "one-off" if k in ("exc", "disc") else "not comparable"}
-        if k in losses and all((x.v(k, w) or 0) < 0 for w in ("now", x.main or "now")):          # a loss in both: the name says it, the figure is its size
-            cells["name"] = {"text": losses[k]}
+        if k in LOSSES and all((x.v(k, w) or 0) < 0 for w in ("now", x.main or "now")):          # a loss in both: the name says it, the figure is its size
+            cells["name"] = {"text": LOSSES[k]}
             for col, w in (("now", "now"), ("then", x.main)):
                 if col in cells and w:
                     cells[col] = {"cell": x.size(k, w)[1:-1]}
@@ -704,6 +710,8 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "") ->
     up = was is None or now >= was
     a, b = (good, bad) if up else (bad, good)
     said = [f.short for f in (a, b) if f]
+    if ", but " in moved:           # both sides are in it already
+        return f"{lead}. {moved}."
     if moved:                       # the largest part of the change first, then the other side of the story, as far as the length allows
         far = next((f.short for f in found if f.about == "margin" and UNKNOWN in f.text or f.short.startswith("sales ")), "")
         for tail in ([far] if far else []) + ([f"but {b.short}"] if b else []) + ([a.short] if a else []) + [""]:
@@ -853,7 +861,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
 
     def tile(k: str, says: str = "") -> Dict[str, Any]:
         lost = k in ("np", "pbt") and (x.v(k) or 0) < 0
-        return {"name": f"{'Net loss' if lost and k == 'np' else 'Loss before tax' if lost else x.names[k]}, {now_p}", "cell": (x.size(k) if lost else x.c(k))[1:-1], "good": _good(k), **({"change": x.chg(k)} if main and x.chg(k) else {}), **({"says": says} if says else {})}
+        return {"name": f"{'Net loss' if lost and k == 'np' else 'Loss before tax' if lost else x.names[k]}, {now_p}", "cell": (x.size(k) if lost else x.c(k))[1:-1], "good": "down" if lost else _good(k), **({"change": x.chg(k)} if main and x.chg(k) else {}), **({"says": says} if says else {})}
     _, _, seen = _series(q, "net_profit")
     held = [v for v in seen if v is not None]
     place = f"the {'highest' if held[-1] == max(held) else 'lowest'} in {NUMBERS[len(held)]} quarters" if len(held) >= 4 and seen[-1] is not None \
@@ -873,7 +881,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
             columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4, "unit": "\u20b9 crore"}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
         columns.append({"key": "means", "label": "What it means", "type": "text", "priority": 3})
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
-        blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": _good(r["key"]), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
+        blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
     moved = bridge(x)
     if moved:
         blocks["bridge"] = moved[0]

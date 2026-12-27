@@ -28,7 +28,9 @@ def files() -> dict:
     q = short["quarterly"]["pl"]
     q["periods"], q["periodEnds"], q["rows"] = q["periods"][-3:], q["periodEnds"][-3:], {k: v[-3:] for k, v in q["rows"].items()}
     docs["results-no-year-earlier-quarter"] = answerfill.results("RELIANCE", "Reliance Industries", short)
-    who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s]} for s, n, ln in NAMES}
+    ratios = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "ratios.json").read_text())      # the seven companies' own, 24 Dec 2026
+    who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s], "ratios": ratios[s],
+               "short": n.replace("Passenger Vehicles", "PV")} for s, n, ln in NAMES}
     for pair in (("MARUTI", "TMPV"), ("HDFCBANK", "BAJFINANCE"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")):
         docs["comparison-" + "-".join(s.lower() for s in pair)] = answercompare.compare([who[s] for s in pair])
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}

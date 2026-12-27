@@ -923,7 +923,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax. But costs grew faster than income."
+   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added {nii.effby}, but higher other costs took away {oth.effby}."
   },
   {
    "kind": "scope",

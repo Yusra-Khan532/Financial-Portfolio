@@ -87,7 +87,8 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
     for end in (" Limited", " Ltd.", " Ltd"):
         name = name.removesuffix(end)
-    return {"symbol": sym, "name": name, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
+    short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
+    return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
             "ratios": rat, "said": said}
 
 
