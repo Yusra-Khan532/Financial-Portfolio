@@ -31,6 +31,12 @@ HEAD = "Particulars Q2FY26 Q3FY26 Q4FY26 Q1FY27 Q2FY27\n"
     ("Cumulative order inflow 900", "order_inflow"),
     # still caught beside the quarter tokens: a full year named as the figure's own
     ("Revenue for the year FY26 1,200", "us_revenue"), ("Q2 FY27 and FY26 order inflow 45,000", "order_inflow"),
+    # the coordinator's of 06:54Z: nine months, six or twelve months, YTD with an FY tail (with or without a space, hyphen or apostrophe), and a
+    # span of quarters
+    ("Average for 9MFY27 30", "realisation"), ("Order inflow 9MFY27 12,000", "order_inflow"), ("Order inflow 9M-FY27 12,000", "order_inflow"),
+    ("Order inflow 9M'FY27 12,000", "order_inflow"), ("YTDFY27 order inflow 900", "order_inflow"), ("6MFY27 order inflow 900", "order_inflow"),
+    ("12M FY27 deal wins 900", "deal_wins"), ("Q1 to Q3 FY27 order inflow 900", "order_inflow"), ("Q1-Q3FY27 order inflow 900", "order_inflow"),
+    ("1Q-3Q FY27 inflow 900", "order_inflow"),
 ])
 def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     assert other_period(label_of(line), kpi), (line, label_of(line))
@@ -53,6 +59,10 @@ def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     ("2Q FY27 order inflow 1,200", "order_inflow"), ("Q2'FY27 deal wins 1,200", "deal_wins"), ("Q2-FY27 deal wins 1,200", "deal_wins"),
     ("Order inflow (vs FY26 average) 1,200", "order_inflow"), ("Q2/FY27 deal wins 900", "deal_wins"), ("2QFY27 order inflow 900", "order_inflow"),
     ("Q2'27 order inflow 900", "order_inflow"), ("Order inflow, up 12% over FY26 900", "order_inflow"),
+    # three months of FY27 is one quarter; a quarter in words; a bare 12M is a unit, never a period
+    ("3MFY27 order inflow 900", "order_inflow"), ("Second quarter FY27 order inflow 900", "order_inflow"),
+    ("Quarter ended FY27 order inflow 900", "order_inflow"), ("Q2 FY 2026-27 order inflow 900", "order_inflow"), ("2Q27 order inflow 900", "order_inflow"),
+    ("Subscribers 12M", "subscribers"), ("Q2-Q2 FY27 order inflow 900", "order_inflow"),
 ])
 def test_a_quarters_line_and_the_near_misses_are_not_caught(line, kpi):
     assert not other_period(label_of(line), kpi), (line, label_of(line), other_period(label_of(line), kpi))
@@ -104,3 +114,8 @@ def test_at_the_door_a_hidden_row_naming_another_period_is_never_shown_on_either
 
 def test_a_unit_after_a_digit_is_the_figure_never_a_name():
     assert label_of("Revenue 5Cr") == "Revenue " and label_of("Volume 5M tonnes") == "Volume " and label_of("3PL revenue 400") == "3PL revenue "
+
+
+def test_a_quarter_name_with_a_year_range_or_a_short_year_is_read_past_to_the_figure():
+    assert label_of("Q2 FY 2026-27 order inflow 900") == "Q2 FY 2026-27 order inflow "
+    assert label_of("2Q27 order inflow 900") == "2Q27 order inflow "

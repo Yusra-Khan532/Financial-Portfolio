@@ -17,7 +17,8 @@ POINT_IN_TIME = {"order_book", "gnpa", "nnpa", "car", "cet1", "pcr", "casa", "ca
                  "vessels", "headcount", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct", "subscribers", "anda_pending"}
 _N = r"(?:twelve|12|four|4)[\s-]*(?:months?|quarters?|m|q)\b"
 PERIOD = re.compile(r"\bLTM\b|\bTTM\b|\blast\s+(?:twelve|12)[\s-]*months?\b|\btrailing\s+" + _N + r"|\brolling\s+" + _N +
-                    r"|\bYTD\b|\byear[\s-]+to[\s-]+date\b|\b9M\b|\bnine[\s-]+months?\b|\bH[12](?:\s?FY\s?\d{2,4})?\b|\b[12]H(?:\s?FY\s?\d{2,4})?\b|\bhalf[\s-]+year(?:ly)?\b|"
+                    r"|\bYTD(?:\s?['’\-]?\s?FY\s?'?\d{2,4})?\b|\byear[\s-]+to[\s-]+date\b|\b9M(?:\s?['’\-]?\s?FY\s?'?\d{2,4})?\b|"
+                    r"\b(?:6|12)M\s?['’\-]?\s?FY\s?'?\d{2,4}\b|\bnine[\s-]+months?\b|\bH[12](?:\s?FY\s?\d{2,4})?\b|\b[12]H(?:\s?FY\s?\d{2,4})?\b|\bhalf[\s-]+year(?:ly)?\b|"
                     r"\b(?:six|6)[\s-]*months?\b", re.I)
 TWELVE = re.compile(r"\bLTM\b|\bTTM\b|\blast\s+(?:twelve|12)[\s-]*months?\b|\btrailing\s+" + _N + r"|\brolling\s+" + _N, re.I)
 # a full year named in a quarter's cell ("Revenue for the full year FY26", "FY26 order inflow"): another period too, except a figure held at a
@@ -34,7 +35,11 @@ _MONTH = (r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|au
           r"dec(?:ember)?)\b\.?")
 SPAN = re.compile(r"\b" + _MONTH + r"(?:\s*'?\d{2,4})?\s*(?:-|–|—|\bto\b|\btill\b|\buntil\b)\s*" + _MONTH, re.I)
 # a quarter's name is one token ("Q2 FY27", "2Q FY27", "Q2'FY27", "Q2-FY27", "Q2/FY27", "2QFY27", "Q2'27"): masked before a bare FY is looked for
-QUARTER_NAME = re.compile(r"\b(?:Q[1-4]|[1-4]Q)\s?['’\-/]?\s?(?:FY\s?'?\d{2,4}|'\d{2})\b", re.I)
+QUARTER_NAME = re.compile(r"\b(?:Q[1-4]|[1-4]Q)\s?['’\-/]?\s?(?:FY\s?'?\d{2,4}|'\d{2})\b|\b3M\s?['’\-]?\s?FY\s?'?\d{2,4}\b|"
+                          r"\b(?:first|second|third|fourth|1st|2nd|3rd|4th)\s+quarter\s+(?:of\s+)?(?:the\s+)?FY\s?'?\d{2,4}\b|"
+                          r"\bquarter\s+(?:ended|of)\s+(?:the\s+)?FY\s?'?\d{2,4}\b", re.I)
+# a span of quarters ("Q1 to Q3 FY27", "Q1-Q3FY27", "1Q-3Q"): more than one quarter is another period
+QSPAN = re.compile(r"\b(?:Q([1-4])|([1-4])Q)\s*(?:-|–|—|\bto\b|\btill\b|\buntil\b)\s*(?:Q([1-4])|([1-4])Q)", re.I)
 # a year named only to compare with ("vs FY26 average", "over FY26", "against FY26", "compared with FY26"): not the figure's own period
 COMPARED = re.compile(r"\b(?:vs\.?|versus|over|against|compared\s+(?:with|to))\s+(?:the\s+)?(?:FY\s?'?\d{2,4}|full[\s-]+year|previous\s+year|"
                       r"last\s+year)\b", re.I)
@@ -42,7 +47,7 @@ _AS_ON = re.compile(r"\bas\s+(?:on|at|of)\b", re.I)
 # a basis note that names the half year only to say how the columns are written ("not annualised for quarters/half year"): not a period word
 _BASIS_NOTE = re.compile(r"\(?\s*(?:not\s+)?annuali[sz]ed\s+(?:for\s+)?(?:the\s+)?quarters?\s*(?:/|,|and|or)\s*half[\s-]+years?\s*\)?", re.I)
 # names with a digit in them that are not the figure: periods, dates, "2W", "CET 1", "Stage 3", "Tier 1", "Basel III", "12-month"
-_NAMES = re.compile(r"\b(?:Q[1-4]|H[12])\s?(?:FY\s?'?\d{2,4}|'\d{2})\b|\b[1-4]Q\s?FY\s?\d{2,4}\b|\bFY\s?'?\d{2,4}(?:\s?[-–]\s?\d{2,4})?\b|\b9M\b|\bH[12]\b|\bQ[1-4]\b|"
+_NAMES = re.compile(r"\b(?:Q[1-4]|H[12])\s?(?:FY\s?'?\d{2,4}(?:\s?[-–]\s?\d{2,4})?|'\d{2})\b|\b[1-4]Q\s?'?\d{2}\b|\b[1-4]Q\s?FY\s?\d{2,4}\b|\bFY\s?'?\d{2,4}(?:\s?[-–]\s?\d{2,4})?\b|\b9M\b|\b(?:3|6|9|12)M\s?['’\-]?\s?FY\s?'?\d{2,4}\b|\bYTD\s?['’\-]?\s?FY\s?'?\d{2,4}\b|\bH[12]\b|\bQ[1-4]\b|"
                     r"\b\d{1,2}[\s-]*(?:months?|quarters?|years?|yrs?)\b|\b[234]W\b|(?-i:\b[1-9](?!(?:M|B|K|L|T|MN|BN|CR|MT|KL|GW|MW)\b)[A-Z]{1,3}\b)|\b[12]H\b|\bCET\s?-?\s?1\b|\bTier\s?-?\s?(?:1|2|I{1,2})\b|"
                     r"\bStage\s?-?\s?(?:1|2|3|I{1,3})\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{2,4}\b|"
                     r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s'-]+\d{2,4}\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b20\d{2}\b", re.I)
@@ -63,6 +68,10 @@ def other_period(text: str, kpi: str) -> Optional[str]:
     plain = _BASIS_NOTE.sub(" ", text or "")
     m = PERIOD.search(plain)
     if not m:
+        for qs in QSPAN.finditer(plain):
+            a, b = int(qs.group(1) or qs.group(2)), int(qs.group(3) or qs.group(4))
+            if a != b:
+                return qs.group(0)
         for sp in SPAN.finditer(plain):
             a, b = _MONTHS.index(sp.group(1).lower()[:3]), _MONTHS.index(sp.group(2).lower()[:3])
             if (b - a) % 12 + 1 > 3:
