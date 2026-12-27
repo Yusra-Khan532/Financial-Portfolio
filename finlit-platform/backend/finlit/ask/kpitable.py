@@ -355,12 +355,16 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
         rows = sorted([r for r in rows if (caps or {}).get(r["symbol"])], key=lambda r: -float((caps or {})[r["symbol"]]))[:DEFAULT_GROUP]
         note = f"the {len(rows)} largest by market value (FinLit's nightly listing quotes)"
     rows = rows[:MOST_COMPANIES]
-    for k in kpis:
-        if sum(1 for r in rows if _newest(r, k) is not None) < 2:
-            return None
     mids = list(mids) if len(qs) == 1 and not side else []
     for m in mids:
         if sum(1 for r in rows if ((measures or {}).get(r["symbol"]) or {}).get(m) is not None) < 2:
+            return None
+    # Row 24 of the owner's 35 (the coordinator, 27 Dec 2026): companies chosen by size, with the company measures asked held, keep their table
+    # when a KPI is filed by fewer than two of them (the live registry holds one gross NPA among the five largest private banks): each blank
+    # cell gives its reason. Companies chosen by the KPI itself, or with no company measure beside it, still need two filed figures.
+    by_size = how == "size" or (how == "named" and not named)
+    for k in kpis:
+        if sum(1 for r in rows if _newest(r, k) is not None) < 2 and not (by_size and mids):
             return None
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
