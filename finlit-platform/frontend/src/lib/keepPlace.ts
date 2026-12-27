@@ -4,6 +4,7 @@
 // page stays where it is. The request names the path it is for, so a click that does not change the address cannot leave it waiting for a later one.
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
+import { keepsFirstPlace } from "./textFirst";
 
 type Keep = { path: string; place: () => void };
 let pending: Keep | null = null;
@@ -32,9 +33,10 @@ export function useRouteTop(): void {
   const { pathname, hash, key } = useLocation(), how = useNavigationType();
   useBackPlace(pathname, key);
   useEffect(() => {
+    const opened = keepsFirstPlace(window.location.pathname);
     const keep = takeKeepPlace(pathname); if (keep) { keep(); return; }
     if (how === "POP" && restorePlace(pathname, key)) return;
-    if (!hash) window.scrollTo({ top: 0 });
+    if (!hash && !opened) window.scrollTo({ top: 0 });
   }, [pathname, hash]);   // eslint-disable-line react-hooks/exhaustive-deps -- the place is set once per new address, as before
 }
 

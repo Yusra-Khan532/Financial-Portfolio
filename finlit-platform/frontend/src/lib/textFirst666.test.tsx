@@ -1,0 +1,140 @@
+// @vitest-environment jsdom
+// Task #666 (the owner, 27 Dec 2026): a company page opens with the text the server sent, not with the opening logo, and keeps it in its place until the
+// report is there. Every company and figure here is made up.
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("./auth", () => ({ useAuth: () => ({ showcase: [], user: null }) }));
+import { PageLoading } from "../components/LogoLoader";
+import { StockPage } from "../stock/StockPage";
+import { useRouteTop } from "./keepPlace";
+import { forgetServerPage, keepServerPage } from "./serverPage";
+import { SPLASH_MIN_MS, splashWait } from "./splash";
+import { forgetFirstPlace, noLogoWait, textFirst } from "./textFirst";
+
+const FE = join(__dirname, "..", ".."), read = (p: string) => readFileSync(join(FE, p), "utf8");
+const init = read("public/theme-init.js"), css = read("src/styles/logo-loader.css");
+const { JSDOM } = createRequire(import.meta.url)("jsdom") as { JSDOM: new (html: string, o: object) => { window: Window & typeof globalThis } };
+
+/** The page as a browser reads it: theme-init.js runs in the head, above the canonical link the server put there. */
+const opened = async (path: string, canonical: string | null, script = init) => {
+  vi.useRealTimers();
+  const { window } = new JSDOM(`<html><head><script>${script}</script>${canonical ? `<link rel="canonical" href="https://finlitventures.com${canonical}">` : ""}</head><body><div id="root"><main data-seo="1"><h1>Madeup</h1></main></div><div id="ll-boot"></div></body></html>`,
+    { url: `https://finlitventures.com${path}`, runScripts: "dangerously" });
+  await new Promise((r) => setTimeout(r, 20));
+  return window.document.documentElement.getAttribute("data-text-first");
+};
+
+describe("which pages open with their text (public/theme-init.js)", () => {
+  it("a company page whose text is its own; the other kinds of page keep the logo until their turn", async () => {
+    expect(await opened("/stocks/MADEUP", "/stocks/MADEUP")).toBe("page");
+    expect(await opened("/stocks/M%26M", "/stocks/M&M")).toBe("page");
+    for (const p of ["/", "/funds/900001", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
+  });
+  it("never another page's text: offline, the last good page answers any address", async () => {
+    expect(await opened("/stocks/MADEUP", "/stocks/OTHER")).toBe("on");
+    expect(await opened("/stocks/MADEUP", null)).toBe("on");
+  });
+  it("one switch brings the logo screen and its minimum time back", async () => {
+    const off = init.replace(/var TEXT_FIRST = .*;/, "var TEXT_FIRST = null;");
+    expect(off).not.toBe(init);
+    expect(await opened("/stocks/MADEUP", "/stocks/MADEUP", off)).toBeNull();
+  });
+});
+
+describe("the style that shows the text", () => {
+  it("hides the logo only over a page's own text, and adds no movement: header room, no fade, no late font, the table's size", () => {
+    expect(css).toContain('html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: none; }');
+    expect(css).toContain('html[data-text-first="page"] :is(#root > main[data-seo] > *, main > .server-copy) { animation: none; }');
+    expect(css).toContain('html[data-text-first="page"] [data-seo] :is(h1, h2, h3) { font-family: inherit; }');
+    for (const px of [65, 116, 108]) expect(css).toContain(`calc(${px}px + env(safe-area-inset-top, 0px))`);
+    expect(read("src/styles/preparing.css")).toContain(".server-copy :is(th, td) { white-space: normal; padding: 8px 6px; }");   // the same rule for both
+    expect(css).toContain('html[data-text-first="page"] [data-seo] :is(th, td) { white-space: normal; padding: 8px 6px; }');
+  });
+});
+
+const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+let summary: () => Response | Promise<Response>;
+const serverSent = (path: string, mark: string | null) => {
+  window.history.replaceState({}, "", path);
+  document.head.innerHTML = `<link rel="canonical" href="https://finlitventures.com${path}">`;
+  document.body.innerHTML = '<div id="root"><main data-seo="1"><h1>Madeup Works Ltd share price</h1><p>SERVER-FACT-LINE</p></main></div>';
+  if (mark) document.documentElement.setAttribute("data-text-first", mark); else document.documentElement.removeAttribute("data-text-first");
+  keepServerPage(); document.body.innerHTML = "";
+};
+const settle = async (ms: number) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
+const open = () => render(
+  <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retryDelay: 10 } } })}>
+    <MemoryRouter initialEntries={["/stocks/500002"]}><Routes><Route path="/stocks/:symbol" element={<StockPage />} /></Routes></MemoryRouter>
+  </QueryClientProvider>).container;
+
+beforeEach(() => {
+  vi.useFakeTimers(); forgetFirstPlace();
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => /\/api\/stocks\/500002(\?|$)/.test(String(url)) ? summary() : json(404, {})));
+  serverSent("/stocks/500002", "page");
+});
+afterEach(() => { cleanup(); forgetServerPage(); document.documentElement.removeAttribute("data-text-first"); vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+describe("the app keeps the text until the report is there", () => {
+  it("while the page's code loads: the text, no logo over it; elsewhere the loading logo as before", async () => {
+    const text = render(<PageLoading label="Loading the page" route />).container;
+    expect([text.querySelector("[data-server-copy] h1")?.textContent, text.querySelector(".ll-full")]).toEqual(["Madeup Works Ltd share price", null]);
+    await settle(10_500);
+    expect(text.querySelector(".prep-toast button")?.textContent).toBe("Retry");   // late: the same words and Retry as under the loading logo
+    expect(css).toContain(read("src/styles/preparing.css").match(/^\.prep-toast \{.*\}/m)![0]);
+    cleanup();
+    expect(render(<PageLoading label="Loading" />).container.querySelector(".ll-full")).toBeTruthy();   // a part of a page
+    cleanup(); serverSent("/stocks/500002", "on");
+    expect(render(<PageLoading label="Loading the page" route />).container.querySelector(".ll-full")).toBeTruthy();
+  });
+  it("while the report opens: the text alone, one h1, nothing above it; after 4 s a line at the foot of the screen says so", async () => {
+    summary = () => new Promise<Response>(() => {});
+    const page = open(); await settle(1000);
+    expect(page.firstElementChild?.hasAttribute("data-server-copy")).toBe(true);
+    expect(page.querySelectorAll("h1").length).toBe(1);
+    expect([page.querySelector(".prep"), page.querySelector(".prep-toast")]).toEqual([null, null]);
+    expect(screen.getByRole("status").textContent).toBe("Opening the report. One moment.");   // said to screen readers from the start
+    await settle(3500);
+    expect(page.querySelector(".prep-toast")?.textContent).toBe("Opening the report. One moment.");
+    expect(page.firstElementChild?.hasAttribute("data-server-copy")).toBe(true);
+  });
+  it("a report still being built, or a busy server: the text stays, and the line says how far it is", async () => {
+    summary = () => json(202, { status: "queued", done: 2, total: 16, company: { name: "Madeup Works Ltd" } });
+    const page = open(); await settle(10);
+    expect(page.querySelector(".prep-toast")?.textContent).toBe("Preparing this report. Reading statements, ratios and prices… 2 of 16 parts ready");
+    expect([page.querySelectorAll("h1").length, page.querySelector(".prep")]).toEqual([1, null]);
+    cleanup(); summary = () => json(429, { status: "busy" });
+    const busy = open(); await settle(10);
+    expect(busy.querySelector(".prep-toast")?.textContent).toContain("Many reports are being prepared right now.");
+  });
+  it("a report that cannot be built: the card with its words and buttons comes, as before", async () => {
+    summary = () => json(503, { status: "build_failed" });
+    open(); await settle(100);
+    expect([screen.getByText("We could not build this report right now"), screen.getByText("SERVER-FACT-LINE")].every(Boolean)).toBe(true);
+  });
+});
+
+describe("the logo's minimum time and the reader's place", () => {
+  it("no minimum time over a page whose text the server sent; the usual one elsewhere, and everywhere with the switch off", () => {
+    expect(noLogoWait("/stocks/500002")).toBe(true);
+    expect([splashWait(300, { text: true }), splashWait(300, { text: false })]).toEqual([0, SPLASH_MIN_MS - 300]);
+    expect(noLogoWait("/stocks/OTHER")).toBe(false);
+    serverSent("/funds/900001", "on");
+    expect([noLogoWait("/funds/900001"), textFirst("/funds/900001")]).toEqual([true, null]);
+    serverSent("/funds/900001", null);
+    expect(noLogoWait("/funds/900001")).toBe(false);
+  });
+  it("a reader who scrolled the text before the app was there is not put back at the top; any other page still opens at the top", () => {
+    const to = vi.fn(); vi.stubGlobal("scrollTo", to); window.scrollTo = to as never;
+    const Top = () => { useRouteTop(); return null; };
+    const at = (p: string) => render(<MemoryRouter initialEntries={[p]}><Top /></MemoryRouter>);
+    at("/stocks/500002"); expect(to).not.toHaveBeenCalled();
+    cleanup(); at("/stocks/500002"); expect(to).toHaveBeenCalledTimes(1);   // only the page the visit opened with
+    cleanup(); forgetFirstPlace(); serverSent("/funds/900001", "on"); at("/funds/900001"); expect(to).toHaveBeenCalledTimes(2);
+  });
+});
