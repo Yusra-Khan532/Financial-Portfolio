@@ -16,10 +16,13 @@ from finlit.ask import (  # noqa: E402
     answerconcept,
     answerdoc,
     answerfill,
+    answerholders,
     answermove,
     answermeasure,
+    answerrank,
     answerreport,
     answertopic,
+    answervalue,
     answerwords,
     companywords,
 )
@@ -80,6 +83,14 @@ def files() -> dict:
                     ("report-it-shares", "Why have Indian IT stocks moved the way they have over the last three months?"),
                     ("report-reit", "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?")):
         docs[name] = answertopic.topic(q, PAID, {"brent": brent})
+    held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "holders.json").read_text())                    # the same demo company
+    demo_who = {"symbol": "RELIANCE", "name": "Reliance Industries", **held}
+    docs["measure-reliance-dividends"], docs["measure-reliance-owners"] = answerholders.dividends(demo_who), answerholders.holders(demo_who, "How much of it is pledged?")
+    made = {"ALPHA": ("Alpha (made up)", 52.0, 11.0, 24.0), "BETA": ("Beta (made up)", 41.0, 12.0, 18.0), "GAMMA": ("Gamma (made up)", 25.0, 9.5, 9.0), "DELTA": ("Delta (made up)", 33.0, 8.0, 15.0)}          # made-up companies: the shape only
+    docs["valuation-made-up"] = answervalue.value({"symbol": "ALPHA", "name": "Alpha (made up)", "names": {k: v[0] for k, v in made.items()}, "ratios": {},
+        "peers": {"figures": {k: {"pe": v[1], "sales_cagr": v[2], "roe": v[3], "as_of": "2026-12-26"} for k, v in made.items()}}})
+    docs["ranking-made-up"] = answerrank.rank({"level": "basic_industry", "nse": "Private Sector Bank", "label": "private sector banks", "n": 4, "by": "marketCap"}, [
+        {"symbol": k, "name": v[0], "marketCap": 1000 * v[1], "netProfit": None if k == "DELTA" else 100 * v[2], "profitYoY": None if k == "DELTA" else v[3], "periodEnd": "2026-09-30"} for k, v in made.items()], "2026-09-30")
     docs = {k: answerdoc.with_sources(d) for k, d in docs.items()}
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 

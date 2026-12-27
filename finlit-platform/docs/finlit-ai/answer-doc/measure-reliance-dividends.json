@@ -1,0 +1,435 @@
+{
+ "v": 1,
+ "type": "measure",
+ "subject": {
+  "kind": "company",
+  "id": "RELIANCE",
+  "name": "Reliance Industries"
+ },
+ "private": false,
+ "cells": {
+  "d.fy21": {
+   "value": 3.5,
+   "unit": "inr",
+   "period": "FY21",
+   "basis": null,
+   "source": "s1",
+   "display": "₹3.50"
+  },
+  "d.fy22": {
+   "value": 4.0,
+   "unit": "inr",
+   "period": "FY22",
+   "basis": null,
+   "source": "s1",
+   "display": "₹4.00"
+  },
+  "d.fy23": {
+   "value": 4.5,
+   "unit": "inr",
+   "period": "FY23",
+   "basis": null,
+   "source": "s1",
+   "display": "₹4.50"
+  },
+  "d.fy24": {
+   "value": 5.0,
+   "unit": "inr",
+   "period": "FY24",
+   "basis": null,
+   "source": "s1",
+   "display": "₹5.00"
+  },
+  "d.fy25": {
+   "value": 5.5,
+   "unit": "inr",
+   "period": "FY25",
+   "basis": null,
+   "source": "s1",
+   "display": "₹5.50"
+  },
+  "d.fy26": {
+   "value": 6.0,
+   "unit": "inr",
+   "period": "FY26",
+   "basis": null,
+   "source": "s1",
+   "display": "₹6.00"
+  },
+  "p.fy21": {
+   "value": 13.8,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": null,
+   "source": "s2",
+   "display": "13.8%"
+  },
+  "g.fy22": {
+   "value": 14.3,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+14.3%",
+   "derived": {
+    "formula": "this year's dividend against the year before's",
+    "op": "change",
+    "inputs": [
+     "d.fy22",
+     "d.fy21"
+    ]
+   }
+  },
+  "p.fy22": {
+   "value": 12.1,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": null,
+   "source": "s2",
+   "display": "12.1%"
+  },
+  "g.fy23": {
+   "value": 12.5,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+12.5%",
+   "derived": {
+    "formula": "this year's dividend against the year before's",
+    "op": "change",
+    "inputs": [
+     "d.fy23",
+     "d.fy22"
+    ]
+   }
+  },
+  "p.fy23": {
+   "value": 12.2,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": null,
+   "source": "s2",
+   "display": "12.2%"
+  },
+  "g.fy24": {
+   "value": 11.1,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+11.1%",
+   "derived": {
+    "formula": "this year's dividend against the year before's",
+    "op": "change",
+    "inputs": [
+     "d.fy24",
+     "d.fy23"
+    ]
+   }
+  },
+  "p.fy24": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": null,
+   "source": "s2",
+   "display": "14.5%"
+  },
+  "g.fy25": {
+   "value": 10.0,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+10.0%",
+   "derived": {
+    "formula": "this year's dividend against the year before's",
+    "op": "change",
+    "inputs": [
+     "d.fy25",
+     "d.fy24"
+    ]
+   }
+  },
+  "p.fy25": {
+   "value": 19.2,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": null,
+   "source": "s2",
+   "display": "19.2%"
+  },
+  "g.fy26": {
+   "value": 9.1,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+9.1%",
+   "derived": {
+    "formula": "this year's dividend against the year before's",
+    "op": "change",
+    "inputs": [
+     "d.fy26",
+     "d.fy25"
+    ]
+   }
+  },
+  "p.fy26": {
+   "value": 18.5,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "18.5%"
+  },
+  "yield": {
+   "value": 0.51,
+   "unit": "pct2",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s2",
+   "display": "0.51%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Reliance Industries declared dividends of {d.fy26} a share for FY26, up from {d.fy25} for FY25. That was {p.fy26} of its profit for the year.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses."
+  },
+  {
+   "kind": "table",
+   "title": "Dividends declared, FY21 to FY26",
+   "columns": [
+    {
+     "key": "year",
+     "label": "Year",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "dps",
+     "label": "Dividend a share",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "change",
+     "label": "Change",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "payout",
+     "label": "Part of the year's profit",
+     "type": "percent",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY21"
+      },
+      "dps": {
+       "cell": "d.fy21"
+      },
+      "change": {
+       "blank": "first year shown"
+      },
+      "payout": {
+       "cell": "p.fy21"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY22"
+      },
+      "dps": {
+       "cell": "d.fy22"
+      },
+      "change": {
+       "cell": "g.fy22"
+      },
+      "payout": {
+       "cell": "p.fy22"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY23"
+      },
+      "dps": {
+       "cell": "d.fy23"
+      },
+      "change": {
+       "cell": "g.fy23"
+      },
+      "payout": {
+       "cell": "p.fy23"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY24"
+      },
+      "dps": {
+       "cell": "d.fy24"
+      },
+      "change": {
+       "cell": "g.fy24"
+      },
+      "payout": {
+       "cell": "p.fy24"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY25"
+      },
+      "dps": {
+       "cell": "d.fy25"
+      },
+      "change": {
+       "cell": "g.fy25"
+      },
+      "payout": {
+       "cell": "p.fy25"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "year": {
+       "text": "FY26"
+      },
+      "dps": {
+       "cell": "d.fy26"
+      },
+      "change": {
+       "cell": "g.fy26"
+      },
+      "payout": {
+       "cell": "p.fy26"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "title": "Reliance Industries' dividend a share by year",
+   "unit": "inr",
+   "x": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "series": [
+    {
+     "name": "Dividend a share",
+     "values": [
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "The dividend rose every year shown.",
+     "meaning": "It went from {d.fy21} a share for FY21 to {d.fy26} for FY26."
+    },
+    {
+     "claim": "At its present share price the last 12 months' dividends come to {yield} of the price.",
+     "meaning": "This is the dividend yield. It falls when the share price rises, even if the dividend stays the same."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Past dividends don't promise the next one: the board decides each time, from that year's profit and plans."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, dividends, Reliance Industries, FY21 to FY26",
+     "link": "/stocks/RELIANCE#dividends"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, ratios, Reliance Industries",
+     "link": "/stocks/RELIANCE#ratios"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How were Reliance Industries' latest results?"
+    },
+    {
+     "text": "How has Reliance Industries changed over the last five years?"
+    },
+    {
+     "text": "What is dividend yield?"
+    }
+   ]
+  }
+ ]
+}

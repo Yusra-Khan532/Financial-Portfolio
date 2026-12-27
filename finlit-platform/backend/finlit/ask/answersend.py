@@ -22,12 +22,15 @@ from . import (
     answerconcept,
     answerdoc,
     answerfill,
+    answerholders,
     answerlenders,
     answermeasure,
     answermove,
     answerplan,
+    answerrank,
     answerreport,
     answertopic,
+    answervalue,
     companies,
     companywords,
     explainswitch,
@@ -36,7 +39,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
+FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -86,7 +89,14 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
+    if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
+        return await _ranked(gw, pool, question)
+    held = answerholders.asked(question) if len(named) < 2 else None
     plan = answerplan.plan(question, ["company"] if named or page_symbol else [], named=len(named))
+    if held and (named or page_symbol) and (plan is None or plan["type"] in ("measure", "change", "figure", "overview")):
+        plan = {"type": "holders", "blocks": (), "sides": ("", "")}
+    if plan and plan["type"] == "comparison" and len(named) == 1 and _PEERS.search(question) and answercompare.asked_topics(question) == [answercompare.GROUPS[3]]:
+        plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
@@ -107,6 +117,18 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+    elif plan["type"] == "holders":
+        doc = None
+        if len(syms) == 1:
+            c = await _company(gw, syms[0], pool, ratios=held == "dividends", more=held or "", levels=levels)
+            doc = answerholders.dividends(c) if held == "dividends" else answerholders.holders(c, question)
+    elif plan["type"] == "valuation":
+        doc = None
+        if len(syms) == 1:
+            c = await _company(gw, syms[0], pool, ratios=True, more="valuation", levels=levels)
+            near = [str(s) for s in ((c["peers"] or {}).get("figures") or {})]
+            c["names"] = {s: _name(None, s, n) for s, (_, n) in (await companies.names_of(gw, near)).items()} if near else {}
+            doc = answervalue.value(c, question)
     elif plan["type"] == "measure" and syms:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
         # a lender's margin is another measure: two companies then get the whole comparison, one keeps its plain answer
@@ -130,6 +152,23 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
     return answerdoc.with_sources(doc) if doc and not faults else None
+
+
+_PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
+
+
+async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
+    ask = answerrank.asked(question)
+    try:
+        rows, end = await answerrank.read(gw, pool, ask or {})
+        doc = answerrank.rank(ask or {}, rows, end) if rows else None
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the ranked answer is not made (%s)", type(e).__name__)
+        return None
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the ranked document is not sent: %s", "; ".join(faults[:3]))
+    return doc if doc and not faults else None
 
 
 def _today() -> Any:
@@ -275,14 +314,15 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
 
     async def nothing() -> None:
         return None
-    fin, registry, stock, sector, nxt, rat, own, events, prices, peers = await asyncio.gather(
+    fin, registry, stock, sector, nxt, rat, own, events, prices, peers, insights = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
         read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(),
         read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change") else nothing(),
-        read(f"/api/stocks/{sym}/events", "The filings") if more == "lately" else nothing(),
+        read(f"/api/stocks/{sym}/events", "The filings") if more in ("lately", "dividends") else nothing(),
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
-        read(f"/api/stocks/{sym}/peers", "The peers") if more == "advice" else nothing())
+        read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation") else nothing(),
+        read(f"/api/stocks/{sym}/ownership-insights", "The ownership record") if more == "holders" else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
@@ -293,7 +333,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": answerlenders.checked(sym, registry) if industry in KIND_OF else registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers}
+            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers, "insights": insights}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

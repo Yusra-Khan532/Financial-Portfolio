@@ -449,3 +449,25 @@ async def test_a_follow_up_keeps_the_topic_asked_before_the_whole_way(app, monke
     monkeypatch.setenv("ASK_EXPLAIN", "off")
     _, ev = await ask(m, then, history=talk)
     assert not any(e == "doc" for e, _ in ev) and ev[-1][0] == "done"
+
+
+class Whole:
+    """One company with everything the three newer answers read."""
+
+    async def json(self, path, params=None, **k):
+        from test_answer_holders import HELD
+        from test_answer_value import who
+        w = who()
+        if path.endswith("/search-index"):
+            return {"rows": [["ALPHAPNT", "Alpha Paints Limited", "500820", True], *([s, n + " Limited", str(500900 + i), True] for i, (s, n) in enumerate(w["names"].items()))]}
+        return {"/ratios": {**w["ratios"], "latest": {**w["ratios"]["latest"], **HELD["ratios"]["latest"]}}, "/peers": w["peers"], "/events": HELD["events"], "/ownership-insights": HELD["insights"]}.get(path.removeprefix("/api/stocks/ALPHAPNT"))
+
+
+@pytest.mark.parametrize("q, typ, start", [
+    ("How is Alpha Paints valued?", "valuation", "Alpha Paints trades at 52.0 times"), ("Is Alpha Paints expensive compared with its peers?", "valuation", "Alpha Paints trades at 52.0 times"),
+    ("What dividends has Alpha Paints paid?", "measure", "Alpha Paints declared dividends of \u20b96.00 a share"), ("Are any promoter shares of Alpha Paints pledged?", "measure", "Alpha Paints' promoters hold 50.44%")])
+async def test_valuation_dividends_and_owners_go_out_by_the_one_door(q, typ, start):
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    doc = await S.build(Whole(), q)
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    assert doc is not None and doc["type"] == typ and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith(start)

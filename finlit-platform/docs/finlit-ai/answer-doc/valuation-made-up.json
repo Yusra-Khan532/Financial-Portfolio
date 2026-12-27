@@ -1,0 +1,335 @@
+{
+ "v": 1,
+ "type": "valuation",
+ "subject": {
+  "kind": "company",
+  "id": "ALPHA",
+  "name": "Alpha (made up)"
+ },
+ "private": false,
+ "cells": {
+  "alpha.pe": {
+   "value": 52.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "52.0 times"
+  },
+  "alpha.sales_cagr": {
+   "value": 11.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.0%"
+  },
+  "alpha.roe": {
+   "value": 24.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "24.0%"
+  },
+  "beta.pe": {
+   "value": 41.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "41.0 times"
+  },
+  "beta.sales_cagr": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.0%"
+  },
+  "beta.roe": {
+   "value": 18.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "18.0%"
+  },
+  "delta.pe": {
+   "value": 33.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.0 times"
+  },
+  "delta.sales_cagr": {
+   "value": 8.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "8.0%"
+  },
+  "delta.roe": {
+   "value": 15.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "15.0%"
+  },
+  "gamma.pe": {
+   "value": 25.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "25.0 times"
+  },
+  "gamma.sales_cagr": {
+   "value": 9.5,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.5%"
+  },
+  "gamma.roe": {
+   "value": 9.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.0%"
+  },
+  "mid.pe": {
+   "value": 33.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.0 times"
+  },
+  "mid.sales_cagr": {
+   "value": 9.5,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.5%"
+  },
+  "mid.roe": {
+   "value": 15.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "15.0%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Alpha (made up) trades at {alpha.pe} its yearly profit, above all three peers shown ({gamma.pe} to {beta.pe}). Its sales grew {alpha.sales_cagr} a year over five years, against {mid.sales_cagr} in the middle of the same companies.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists."
+  },
+  {
+   "kind": "table",
+   "title": "What is paid for each company, as of 26 Dec 2026",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "pe",
+     "label": "P/E, 12 months",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "sales_cagr",
+     "label": "Sales growth a year, 5 years",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "type": "number",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Alpha (made up)"
+      },
+      "pe": {
+       "cell": "alpha.pe"
+      },
+      "sales_cagr": {
+       "cell": "alpha.sales_cagr"
+      },
+      "roe": {
+       "cell": "alpha.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Beta (made up)"
+      },
+      "pe": {
+       "cell": "beta.pe"
+      },
+      "sales_cagr": {
+       "cell": "beta.sales_cagr"
+      },
+      "roe": {
+       "cell": "beta.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Delta (made up)"
+      },
+      "pe": {
+       "cell": "delta.pe"
+      },
+      "sales_cagr": {
+       "cell": "delta.sales_cagr"
+      },
+      "roe": {
+       "cell": "delta.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Gamma (made up)"
+      },
+      "pe": {
+       "cell": "gamma.pe"
+      },
+      "sales_cagr": {
+       "cell": "gamma.sales_cagr"
+      },
+      "roe": {
+       "cell": "gamma.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Middle of the peers"
+      },
+      "pe": {
+       "cell": "mid.pe"
+      },
+      "sales_cagr": {
+       "cell": "mid.sales_cagr"
+      },
+      "roe": {
+       "cell": "mid.roe"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What the figure goes with",
+   "items": [
+    {
+     "claim": "Its sales growth of {alpha.sales_cagr} a year is above the peers' middle of {mid.sales_cagr}.",
+     "meaning": "Growth is the usual reason for paying more for each rupee of profit."
+    },
+    {
+     "claim": "Its return on equity of {alpha.roe} is above the peers' middle of {mid.roe}.",
+     "meaning": "It is the yearly profit made on the shareholders' own money. It is the highest of those shown."
+    },
+    {
+     "claim": "At {alpha.pe} a year's profit, the price counts on profit growing for years.",
+     "meaning": "If profit grows more slowly than that, the P/E can fall even in a year when profit rises."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read a P/E",
+   "text": "P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.",
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Its P/E in earlier years isn't in this answer, so it is set beside its peers and not beside its own past. A P/E alone doesn't say whether a price is right."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, peers, Alpha (made up)",
+     "link": "/stocks/ALPHA#peers",
+     "date": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Price to Earnings Ratio (P/E)",
+     "link": "/glossary/price-to-earnings-ratio-p-e"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Alpha (made up) changed over the last five years?"
+    },
+    {
+     "text": "How were Alpha (made up)'s latest results?"
+    },
+    {
+     "text": "Compare Alpha (made up) and Beta (made up)"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "Alpha (made up)": "/stocks/ALPHA",
+  "Beta (made up)": "/stocks/BETA",
+  "Gamma (made up)": "/stocks/GAMMA",
+  "Delta (made up)": "/stocks/DELTA"
+ }
+}
