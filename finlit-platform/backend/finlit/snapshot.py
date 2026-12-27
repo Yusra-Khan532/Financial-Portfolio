@@ -459,17 +459,17 @@ def _fill_profitability(ratio_view: dict, pl: dict, bs: dict, lender: bool) -> N
 def _adjust_for_discontinued(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, market_cap: Optional[float]) -> None:
     """When profit from discontinued operations is material (a demerger gain, a sold business), the provider's P/E, return on equity, return on
     assets and net margin are inflated by profit that will not come back (Tata Motors FY26: a P/E of 1.3 and ROE of 71% on a loss-making
-    continuing business). Replace those years with the continuing-operations figure and say so."""
+    continuing business). Replace those years with the continuing-operations figure and say so.
+    The P/E is judged on the last four quarters alone (27 Dec 2026, coordinator): it used to run only when a year of the ratio history also had
+    material discontinued profit, so a company with it in its quarters only (DBOL, 524516) kept a P/E inflated by it."""
     rows = pl.get("rows") or {}
     cont = rows.get("net_profit_continuing")
-    if not cont:
-        return
     hist = ratio_view.get("history") or {}
     periods, hrows = hist.get("periods") or [], hist.setdefault("rows", {})
     ppl = pl.get("periods") or []
-    np_c = dict(zip(ppl, cont)); np_r = dict(zip(ppl, rows.get("net_profit") or []))
+    np_c = dict(zip(ppl, cont or [])); np_r = dict(zip(ppl, rows.get("net_profit") or []))
     changed: List[str] = []
-    for p in periods:
+    for p in (periods if cont else []):
         if p not in np_c or np_c[p] == np_r.get(p):
             continue
         for key, base in (("roe", dict(zip(bs.get("periods") or [], (bs.get("rows") or {}).get("total_equity") or []))),
@@ -480,30 +480,38 @@ def _adjust_for_discontinued(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, m
         if "net_margin" in hrows and inc.get(p):
             hrows["net_margin"][periods.index(p)] = round(np_c[p] / inc[p] * 100, 2)
         changed.append(p)
-    if not changed:
-        return
     latest = ratio_view.get("latest") or {}
-    for key in ("roe", "roa", "net_margin"):
-        if key in latest and key in hrows and periods and periods[-1] in changed:
-            v = hrows[key][-1]
-            if v is None:
-                latest.pop(key, None)
-            else:
-                latest[key]["value"] = v
-    # P/E on the last four quarters' continuing profit (a loss means no P/E at all)
+    if changed:
+        for key in ("roe", "roa", "net_margin"):
+            if key in latest and key in hrows and periods and periods[-1] in changed:
+                v = hrows[key][-1]
+                if v is None:
+                    latest.pop(key, None)
+                else:
+                    latest[key]["value"] = v
+    # P/E on the last four quarters' continuing profit (a loss means no P/E at all), whenever their discontinued profit is material
     qrows = pl_q.get("rows") or {}
     qn, qd = (qrows.get("net_profit") or [])[-4:], (qrows.get("discontinued_profit") or [])[-4:]
+    qp = (pl_q.get("periods") or [])[-4:]
+    pe_note = None
     if "pe" in latest and market_cap and len(qn) == 4 and None not in qn:
-        ttm = sum(qn) - sum(x or 0 for x in qd)
-        if sum(x or 0 for x in qd) and abs(sum(x or 0 for x in qd)) >= MATERIAL_DISCONTINUED_PE * abs(sum(qn)):
+        d = sum(x or 0 for x in qd)
+        ttm = sum(qn) - d
+        if d and abs(d) >= MATERIAL_DISCONTINUED_PE * abs(sum(qn)):
+            what = (f"{'profit' if d > 0 else 'a loss'} from a business it has sold or closed (Rs {abs(d):,.2f} Cr in the four quarters to "
+                    f"{qp[-1] if qp else 'the latest quarter'})")
             if ttm > 0:
                 latest["pe"].update(value=round(market_cap / ttm, 2), period="TTM", rule="override",
-                                    note="FinLit used profit from continuing operations only; FinEdge's P/E includes a one-off gain from a discontinued business.")
+                                    note=f"FinLit used profit from continuing operations only: {what} is left out.")
             else:
                 latest.pop("pe", None)
-    ratio_view.setdefault("notes", []).append(
-        f"Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for {', '.join(changed)} "
-        "(a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements.")
+                pe_note = f"No P/E: without {what}, the last four quarters' profit is a loss (Rs {ttm:,.2f} Cr)."
+    if changed:
+        ratio_view.setdefault("notes", []).append(
+            f"Profit from discontinued operations is excluded from return on equity, return on assets, net margin and P/E for {', '.join(changed)} "
+            "(a one-off such as a demerger gain does not repeat). The reported net profit is unchanged in the statements.")
+    if pe_note:
+        ratio_view.setdefault("notes", []).append(pe_note)
 
 
 MATERIAL_DISCONTINUED_PE = 0.15

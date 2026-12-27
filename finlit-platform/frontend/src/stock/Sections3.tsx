@@ -178,8 +178,10 @@ function ValuationHistory({ r }: { r: Ratios }) {
  *  "unknown" carry no line, and a ratio the plan can't see has none (the backend drops it). */
 export function OneOffLines({ r }: { r: Ratios }) {
   const items = (["pe", "roce"] as const).flatMap((k) => {
-    const e = r.oneOff?.[k], shown = r.latest[k];
-    return e?.line && shown ? [{ k, label: shown.label, line: e.line }] : [];
+    const shown = r.latest[k];
+    // the P/E's line can name both: one-off items inside it, and profit from a business sold or closed left out of it (never both for one item)
+    const text = [r.oneOff?.[k]?.line, k === "pe" ? r.oneOff?.peLeftOut?.line : undefined].filter(Boolean).join(" ");
+    return text && shown ? [{ k, label: shown.label, line: text }] : [];
   });
   if (!items.length) return null;
   return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k}><b>{x.label}</b> {x.line}</li>)}</ul>;
