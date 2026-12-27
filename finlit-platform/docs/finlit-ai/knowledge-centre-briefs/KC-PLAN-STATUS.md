@@ -35,12 +35,12 @@ Invesco's paper: the file marks it standing, because it was read before the host
 
 | Who | Pages | Count |
 |---|---|---|
-| KC-2 | K063 K064 K066 K072 K073 K080 K082 K083 | 8 |
+| KC-2 | K063 K064 K066 K070 K071 K072 K073 K074 K075 K076 K080 K082 K083 (K070, K071, K074, K075, K076 passed full runs 09:32 UTC, after the pause) | 13 |
 | KC-3 | K086 K087 K088 K089 K090 K092 K094 K095 K096 K097 K098 | 11 |
 | KC-1 | K040 K044 K057 | 3 |
 | KC-1, if Invesco stands | K047 K054 K055 K059 | +4 |
 | KC-PLAN | K084 K196 | 2 |
-| **Total** | | **24, or 28 with Invesco** |
+| **Total** | | **29, or 33 with Invesco** |
 
 KC-3 asked for K093 and K195 to count. Both carry RBI sources, so neither counts now.
 
@@ -91,3 +91,7 @@ The owner's pause came first, so none of these has gone out:
 4. Fix K039 r14's date.
 5. Build the owner's list of ten documents from the four row files.
 6. Do the #2836 swap check once #2836 is on main.
+
+## After the pause (09:33 UTC)
+
+KC-2 reported five more full runs, which make 13 for KC-2. Its open questions are unchanged: the dea.gov.in ruling (the coordinator ruled at 08:49 that a 503 is a fault, and the two papers may be asked for once more tomorrow), the 6% safe rate, the go-ahead for the five light pages, the heavier pages, the 24 Dec browser-style requests and K117's synonyms. It has not been answered, because the coordinator asked that no lane be written to during the pause.
