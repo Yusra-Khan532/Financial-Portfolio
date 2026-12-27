@@ -79,8 +79,32 @@ def test_the_three_reports_say_what_the_filings_say():
     nbfc, hfc, fin = _text(NBFC), _text(HFC), _text(FIN)
     assert "Cholamandalam held 20.62%, SBFC Finance 31.27%" in nbfc and "Cholamandalam held 30%" not in nbfc
     assert "read only 44 of its 6,660 cells" in nbfc
-    assert "liquidity coverage ratio of 30%" not in hfc and "holds none of them" in hfc and "holds none of its 450 cells" in hfc
+    assert "liquidity coverage ratio of 30%" not in hfc and "FinLit does not hold any of them yet; every cell is blank with its reason" in hfc and "holds none of its 450 cells" in hfc
     assert "seven of its 566 companies, 68 of its 16,980 cells" in fin and "the seven lenders" in fin
     row = re.search(r"Cholamandalam Investment &amp; Finance\s+3\.25%\s+1\.8%\s+(\S+)", fin) or re.search(r"Cholamandalam Investment & Finance\s+3\.25%\s+1\.8%\s+(\S+)", fin)
     assert row and row.group(1) == "20.62%"
     assert not re.search(r"Sammaan Capital\s+–\s+–\s+–\s+–\s+30%", fin)
+
+
+# Added to the withdrawn list later (coordinator, 27 Dec 2026): company -> its withdrawn values, whatever the KPI or quarter
+ADDED = {"HDFCLIFE": [81.4, 85.5, 83.3, 85.0, 85.9], "BANDHANBNK": [5.0, 1.4], "UTKARSHBNK": [17.0, 17.4411], "NIVABUPA": [3.05, 1.19]}
+GI = "A-B-financial-services--insurance--general-insurance"
+
+
+def test_no_fact_file_holds_a_later_withdrawn_figure():
+    found = []
+    for p in sorted(FACTS.glob("*.json")):
+        for sym, kpi, q, cell in _kpi_cells(json.loads(p.read_text(encoding="utf-8"))):
+            v = cell.get("value")
+            if sym in ADDED and isinstance(v, (int, float)) and any(abs(v - b) < 1e-9 for b in ADDED[sym]):
+                found.append(f"{p.stem}: {sym} {kpi} {q} {v}")
+    assert found == []
+
+
+def test_the_general_insurance_report_no_longer_gives_niva_bupas_return_on_net_worth():
+    gi = _text(GI)
+    assert "return on net worth (1.19%, 3.05%)" not in gi
+    assert "Go Digit's expense of management ratio (41.6%, 43.4%, 41.9%, 39%) and Niva Bupa's net commission ratio (19.3%, 17.98%)" in gi
+    assert "The registry holds 39 of the 270 cells it tracks" in gi
+    cov = json.loads((FACTS / f"{GI}.json").read_text(encoding="utf-8"))["kpis"]["coverage"]
+    assert (cov["filled"], cov["companiesWithAValue"]) == (39, 4)
