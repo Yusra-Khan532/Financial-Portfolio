@@ -201,7 +201,7 @@ def test_line_one_carries_what_the_reports_set_beside_the_quarter():
     # a fall is no companion of a rise: what added and what took come first, and only then what points the other way
     bank = F.results("HDFCBANK", "HDFC Bank", who("HDFCBANK")["fin"], lender="bank", words=W.company_words("HDFCBANK", ALL))
     said = D.said(bank["blocks"][0]["text"], bank["cells"])
-    assert said.index("added \u20b94,211 crore") < said.index("took \u20b94,868 crore") < said.index("It also reported lower treasury income.") and "while" not in said
+    assert said.index("added \u20b94,211 crore") < said.index("took \u20b94,868 crore") < said.index("Other income rose, though treasury income fell.") and "while" not in said          # the coordinator's ruling of 27 Dec 2026
     # another quarter's profit in the sentence, or a fall: nothing is carried
     w = {"facts": [{"text": "HDFC Bank's net profit was \u20b99,999 Cr; the bank reported lower treasury income.", "section": "faq", "title": "", "quarters": [], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": {"text": "x", "name": "HDFC Bank"}}
     assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "20,700") == ("", "") and W.lies(F._Doc("X"), w, "2026-09-30", "down", "9,999") == ("", "")

@@ -1129,6 +1129,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -1149,6 +1150,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -1229,7 +1231,6 @@
     },
     {
      "good": "up",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before tax, without one-off items"
@@ -1271,6 +1272,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"
@@ -1303,7 +1305,7 @@
      "cell": "op.eff"
     },
     {
-     "name": "One-off (exceptional) items",
+     "name": "One-off items: worse than a year earlier",
      "cell": "exc.eff"
     },
     {

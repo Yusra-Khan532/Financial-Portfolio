@@ -33,20 +33,36 @@
    "display": "2.05%"
   },
   "hi": {
-   "value": 7.5,
+   "value": 6.12,
    "unit": "pct2",
-   "period": "Oct 2025",
+   "period": "Oct 2024",
    "basis": null,
    "source": "s1",
-   "display": "7.50%"
+   "display": "6.12%"
   },
   "lo": {
-   "value": 1.5,
+   "value": 2.05,
    "unit": "pct2",
-   "period": "Nov 2024",
+   "period": "Sep 2025",
    "basis": null,
    "source": "s1",
-   "display": "1.50%"
+   "display": "2.05%"
+  },
+  "ch.first": {
+   "value": 6.12,
+   "unit": "pct2",
+   "period": "Oct 2024",
+   "basis": null,
+   "source": "s1",
+   "display": "6.12%"
+  },
+  "ch.last": {
+   "value": 5.54,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.54%"
   },
   "part0": {
    "value": 7.36,
@@ -64,29 +80,13 @@
    "source": "s1",
    "display": "3.10%"
   },
-  "aim": {
-   "value": 4.0,
-   "unit": "pctn",
-   "period": "1 Apr 2026 to 31 Mar 2031",
+  "repo": {
+   "value": 5.25,
+   "unit": "pct2",
+   "period": "Sep 2026",
    "basis": null,
-   "source": "s2",
-   "display": "4%"
-  },
-  "top": {
-   "value": 6.0,
-   "unit": "pctn",
-   "period": "1 Apr 2026 to 31 Mar 2031",
-   "basis": null,
-   "source": "s2",
-   "display": "6%"
-  },
-  "floor": {
-   "value": 2.0,
-   "unit": "pctn",
-   "period": "1 Apr 2026 to 31 Mar 2031",
-   "basis": null,
-   "source": "s2",
-   "display": "2%"
+   "source": "s1",
+   "display": "5.25%"
   }
  },
  "blocks": [
@@ -177,7 +177,7 @@
        "cell": "hi"
       },
       "c2": {
-       "text": "Oct 2025"
+       "text": "Oct 2024"
       }
      }
     },
@@ -191,7 +191,7 @@
        "cell": "lo"
       },
       "c2": {
-       "text": "Nov 2024"
+       "text": "Sep 2025"
       }
      }
     }
@@ -204,7 +204,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct2",
-   "title": "CPI inflation, each month",
+   "title": "CPI inflation went down from {ch.first} to {ch.last}, Oct 2024 to Sep 2026",
    "x": [
     "Oct 2024",
     "Nov 2024",
@@ -235,28 +235,28 @@
     {
      "name": "CPI inflation",
      "values": [
-      4.5,
-      1.5,
-      5.0,
-      2.0,
-      5.5,
-      2.5,
-      6.0,
-      3.0,
-      6.5,
-      3.5,
-      7.0,
+      6.12,
+      5.75,
+      5.38,
+      5.01,
+      4.64,
+      4.27,
+      3.9,
+      3.53,
+      3.16,
+      2.79,
+      2.42,
       2.05,
-      7.5,
-      4.5,
-      1.5,
-      5.0,
-      2.0,
-      5.5,
-      2.5,
-      6.0,
-      3.0,
-      6.5,
+      2.33,
+      2.6,
+      2.88,
+      3.16,
+      3.44,
+      3.71,
+      3.99,
+      4.27,
+      4.55,
+      4.82,
       5.1,
       5.54
      ]
@@ -322,9 +322,9 @@
      "source": "s1"
     },
     {
-     "claim": "It is inside the RBI's range, above its target.",
-     "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}. That is for 1 Apr 2026 to 31 Mar 2031.",
-     "source": "s2"
+     "claim": "It was above the repo rate, which stood at {repo}.",
+     "meaning": "The repo rate is what banks pay to borrow from the RBI. When prices rise faster than that, the rate doesn't make up for them.",
+     "source": "s1"
     },
     {
      "claim": "Lower inflation doesn't mean lower prices.",
@@ -334,13 +334,12 @@
     {
      "claim": "The next inflation figure is due on 12 Jan 2027.",
      "meaning": "The date is from FinLit's economic calendar and can change.",
-     "source": "s3"
+     "source": "s2"
     }
    ],
    "sources": [
     "s1",
-    "s2",
-    "s3"
+    "s2"
    ]
   },
   {
@@ -353,12 +352,6 @@
     },
     {
      "id": "s2",
-     "name": "Government gazette: the RBI's inflation target, on FinLit's India economy page",
-     "link": "/macro",
-     "date": "2026-03-25"
-    },
-    {
-     "id": "s3",
      "name": "FinLit economic calendar",
      "link": "/world/calendar"
     }

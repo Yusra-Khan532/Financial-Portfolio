@@ -99,7 +99,7 @@ def test_a_company_that_owes_more_than_it_owns_says_so():
 def test_a_ratio_made_from_a_year_bent_by_one_offs_is_not_shown():
     assert RATIOS["IDEA"]["latest"]["pe"]["value"] == 3.18                              # a one-off gain in Mar 2026 makes a loss-maker look cheap
     t = table(compare("RELIANCE", "ITC", "IDEA"))
-    assert t["P/E"]["c"] == t["Return on capital"]["c"] == "bent by one-off items"
+    assert t["P/E"]["c"] == t["Return on capital"]["c"] == "Not rated" and all("one-off items bent" in t[k]["means"] for k in ("P/E", "Return on capital"))          # the coordinator's ruling of 27 Dec 2026
     assert "3.2" not in D.to_text(compare("ITC", "IDEA"))
 
 
@@ -110,7 +110,7 @@ def test_years_of_growth_are_not_ranked_across_a_business_sold_or_separated():
 
 def test_margins_are_ranked_only_between_companies_of_one_industry():
     doc = compare("RELIANCE", "IDEA")
-    assert verdict(doc).startswith("These are two different businesses, so their margins don't rank.")
+    assert verdict(doc).startswith("These are two different businesses, so their margins can't be compared.")          # the coordinator's ruling of 27 Dec 2026
     assert "times" not in table(doc)["Sales, 12 months"]["means"] and not any(w in verdict(doc) for w in ("keeps", "larger", "costs"))
 
 

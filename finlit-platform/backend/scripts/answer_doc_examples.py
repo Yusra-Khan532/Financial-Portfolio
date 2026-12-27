@@ -56,6 +56,8 @@ def files() -> dict:
     ratios = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "ratios.json").read_text())      # the seven companies' own, 24 Dec 2026
     who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s], "ratios": ratios[s], "words": companywords.company_words(s, PAID),
                "short": n.replace("Passenger Vehicles", "PV")} for s, n, ln in NAMES}
+    # Vodafone Idea's balance sheet as served on 27 Dec 2026: it owes more than it owns
+    who["IDEA"]["fin"] = {**held["IDEA"], "yearly": {"bs": {"rows": {"total_equity": [-70320.2, -35758.0]}}}}
     for pair in (("MARUTI", "TMPV"), ("HDFCBANK", "BAJFINANCE"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")):
         docs["comparison-" + "-".join(s.lower() for s in pair)] = answercompare.compare([who[s] for s in pair])
     about = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "about.json").read_text())        # as served on 27 Dec 2026

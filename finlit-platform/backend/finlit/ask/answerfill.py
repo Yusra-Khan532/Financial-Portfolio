@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
+from . import answersplit
 from . import companyblock as B
 from .answerplan import BLOCKS
 from . import companywords
@@ -59,7 +60,7 @@ def asked_quarter(question: str) -> Any:
     """The quarter a question names: None (it names none: the newest), (month, year or None), or "other" for a period that is no single
     quarter this filler can answer (a full year, a half year). Pure."""
     q = question or ""
-    m = _QTR.search(q)
+    m = max(_QTR.finditer(q), key=lambda g: (int(g[2] or 0) % 2000, int(g[1])), default=None)          # two quarters named: the later one is the answer's
     if m:
         month = {1: 6, 2: 9, 3: 12, 4: 3}[int(m.group(1))]
         fy = int(m.group(2)) if m.group(2) else None
@@ -88,9 +89,14 @@ def quarter_of(fin: Any, asked: Any = None) -> Optional[Dict[str, Any]]:
     if not held:
         return None
     i = held[-1]
+    own = answersplit.own_from((fin.get("meta") or {}).get("symbol"))
+    whole = next((k for k in range(len(ends)) if str(ends[k])[:10] >= own), 0) if own and str(ends[i])[:10] >= own else 0
+    if whole:                                              # the quarters before the split still hold what left: none of them is a base, or a bar
+        periods, ends, rows = periods[whole:], ends[whole:], {k: v[whole:] if isinstance(v, list) else v for k, v in rows.items()}
+        i, held = i - whole, [k - whole for k in held if k >= whole]
     gaps = {B._gap(ends[i], ends[k]): k for k in held[:-1]}
     against = "year" if 12 in gaps else "quarter" if 3 in gaps else None
-    return {"periods": periods, "ends": ends, "rows": rows, "i": i, "j": gaps[12] if against == "year" else gaps.get(3), "against": against, "before": gaps.get(3),
+    return {"periods": periods, "ends": ends, "rows": rows, "i": i, "j": gaps[12] if against == "year" else gaps.get(3), "against": against, "before": gaps.get(3), "cut": bool(whole) and against != "year",
             "basis": str((fin.get("meta") or {}).get("statement") or "consolidated")}
 
 
@@ -204,7 +210,9 @@ class _Lines:
         """The change in percent, only between two positive figures."""
         when = when or self.main or "then"
         a, b = self.v(key), self.v(key, when)
-        return (a / b - 1) * 100 if a is not None and b is not None and a > 0 and b > 0 else None
+        if a is None or b is None or a <= 0 or b <= 0 or (self.span == "quarter" and a / b >= D.FAR):          # from next to nothing, a percent says nothing
+            return None
+        return (a / b - 1) * 100
 
     def more(self, key: str) -> str:
         """The cell id of a line's change as an amount, where the percent says little."""
@@ -552,8 +560,8 @@ def bridge(x: _Lines) -> Optional[Tuple[Dict[str, Any], str]]:
         return f"{k}.eff"
     def named(k: str, higher: bool) -> str:
         """The part's name with its direction, "Higher interest cost": the sign beside it is its effect on profit."""
-        if k == "exc":
-            return "One-off (exceptional) items"
+        if k == "exc":                                    # the change, not this quarter's own item, which the table gives
+            return f"One-off items: {'better' if higher else 'worse'} than {'a year earlier' if main == 'then' else 'the quarter before'}"
         what = {"fin": "interest cost", "oth": "other costs", "nii": "net interest income" if x.kind == "bank" else "income after interest"}.get(k, x.low(k))
         return f"{'Higher' if higher else 'Lower'} {what}"
     items = [{"name": named(k, p * sign > 0), "cell": cell(k, sign)} for k, sign, p in parts]
@@ -632,12 +640,14 @@ _LAST = ("npc", "rev", "tax", "fin", "oi", "disc", "exc", "pbx")          # the 
 _LAST_COMPANY = ("npc", "tax", "opm", "pbx", "disc", "pbt")
 
 
-def _more(x: _Lines, keys: Sequence[str]) -> set:
-    """The rows for the detailed answer only: tax always, then the least telling ones until six are left; a margin goes only when it stood still."""
+def _more(x: _Lines, keys: Sequence[str], carded: Sequence[str] = ()) -> set:
+    """The rows for the detailed answer only: tax always, those whose figure stands in the three cards above, then the least telling ones until six
+    are left; a margin goes only when it stood still. A short table keeps two rows at least, or it would be no table."""
     still = x.v("opm") is not None and x.main and x.v("opm", x.main) is not None and abs((x.v("opm") or 0) - (x.v("opm", x.main) or 0)) < 0.3
-    if len(keys) < 6:
-        return set()
-    out = {"tax"} & set(keys)
+    out = ({"tax"} | set(carded)) & set(keys)
+    for k in ("tax", *carded[::-1]):
+        if len(keys) - len(out) < 2:
+            out.discard(k)
     for k in _LAST if x.kind != "company" else _LAST_COMPANY:
         if len(keys) - len(out) <= SHORT_ROWS:
             break
@@ -799,12 +809,29 @@ def went(x: _Lines) -> str:
     return "loss" if (x.v("np") or 0) < 0 else "up" if (x.pct("np") or 0) > 0 else "down"
 
 
-def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str) -> Tuple[str, bool]:
+def ran(name: str, first: float, last: float, a: str, b: str, when: str = "") -> str:
+    """A line's finding, for its picture's title: where it began and where it stands (`a`, `b`: their cells). Within two in a hundred of its start it is "about the same"."""
+    if abs(last - first) < 0.02 * abs(first):
+        return f"{name} ended about where it began, at {b}{when}"
+    return f"{name} went {'up' if last > first else 'down'} from {a} to {b}{when}"
+
+
+def both_ran(one: str, a: float, two: str, b: float, when: str) -> str:
+    """Two lines from one start: which way each went. `a`, `b`: their changes in percent."""
+    way = lambda v: "rose" if v > 0 else "fell" if v < 0 else "held steady"          # noqa: E731
+    if way(a) != way(b):
+        return f"{one} {way(a)} and {two} {way(b)} {when}"
+    if abs(a - b) < 0.5 or a == 0:
+        return f"{one} and {two} {way(a)} by about the same {when}"
+    return f"{one} {way(a)} {'more' if abs(a) > abs(b) else 'less'} than {two} {when}"
+
+
+def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str, stem: str = "lies") -> Tuple[str, bool]:
     """(words that follow the result: "on sales up 77.6%: Blinkit's net order value rose 79%", whether they are about its sales), or ('', False)."""
     np = x.v("np")
     if np is None or x.main != "then":
         return "", False
-    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")))
+    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")), stem)
     if kind == "sales":
         return (f"on {x.low('rev')} up {mark(x.by('rev'))}: {told}", True) if (x.pct("rev") or 0) > 0 else ("", False)
     return (told, False) if kind != "against" else ("", False)
@@ -819,7 +846,7 @@ def also(d: Any, words: Any, x: _Lines) -> str:
     if kind != "against" or not told:
         return ""
     if "treasury income" in told and (x.pct("oi") or 0) > 0:          # the table under it shows other income higher: never one without the other
-        return "Other income rose as a whole. " + told[0].upper() + told[1:]
+        return "Other income rose, though treasury income fell"
     return told[0].upper() + told[1:]
 
 
@@ -852,6 +879,11 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
                 lead += f", which held {x.c('disc', str(x.main))} from discontinued operations"
     elif was is not None and x.pct("np") is not None and round(x.pct("np") or 0, 1):
         lead = f"{whose(name)} net profit {_moved(x.pct('np') or 0)} {x.by('np')} to {x.c('np')} in the {period} quarter" + ("" if x.main == "then" else ", against the quarter before")
+        if abs(x.v("disc", str(x.main)) or 0) >= MATERIAL * abs(was) and not x.v("disc") and x.pct("npc") is not None:          # what left was inside the other quarter's profit
+            whole = f"{lead}{' on a year earlier' if x.main == 'then' else ''}, which held {x.c('disc', str(x.main))} from discontinued operations; without them it {_moved(x.pct('npc') or 0)} {x.by('npc')}"
+            return next(t for t in (f"{whole}. {moved}.", f"{whole}.") if ". ." not in t and D.words_in(t, x.d.cells) <= VERDICT_WORDS)
+    elif was is not None and was > 0 and x.pct("np") is None:
+        lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter, against {x.c('np', str(x.main))} {x.vs}"
     elif was is not None and was < 0:
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter, after a {x.c('np', str(x.main))} {x.vs}"
     else:
@@ -958,13 +990,13 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
     elif last in (max(held), min(held)) and max(held) != min(held):
         title = f"{name} was the {'highest' if last == max(held) else 'lowest'} of the {n} quarters shown"
     else:
-        low, high = min(held), max(held)
-        ends = D.show(held[0], "inr_cr"), D.show(last, "inr_cr")
-        if ends[0] == ends[1]:
-            title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
-        else:                                              # the direction first: where it began and where it stands
-            title = f"{name} is about the same as {n} quarters ago, between {at_end('low', low)} and {at_end('high', high)}" if abs(last - held[0]) < 0.02 * abs(held[0]) else \
-                f"{name} went {'up' if last > held[0] else 'down'} from {at_end('first', held[0])} to {at_end('last', last)} over {n} quarters"
+        was = next((v for v, k in zip(vals, back) if k == 12), None)
+        if was is not None:                                # the two bars that carry a figure, so that the title can be found in the picture
+            title = f"{name} is about the same as a year earlier, {at_end('last', last)} against {at_end('was', was)}" if abs(last - was) < 0.02 * abs(was) else \
+                f"{name} was {at_end('last', last)}, against {at_end('was', was)} a year earlier"
+        else:                                              # no year-earlier bar: only the last one carries a figure
+            how = "about the same as" if abs(last - held[0]) < 0.02 * abs(held[0]) else "higher than" if last > held[0] else "lower than"
+            title = f"{name} was {at_end('last', last)}, {how} in {q['periods'][idx[vals.index(held[0])]]}"          # type: ignore[index]
     more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}
@@ -1061,7 +1093,11 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         return {"name": f"{'Net loss' if lost and k == 'np' else 'Loss before tax' if lost else x.names[k]}, {now_p}", "cell": (x.size(k) if lost else x.c(k))[1:-1], "good": "down" if lost else _good(k), **({"change": x.chg(k)} if main and x.chg(k) else {}), **({"says": says} if says else {})}
     _, _, seen = _series(q, "net_profit")
     held = [v for v in seen if v is not None]
-    place = f"the {'highest' if held[-1] == max(held) else 'lowest'} in {NUMBERS[len(held)]} quarters" if len(held) >= 4 and seen[-1] is not None \
+    word = ("largest loss" if held[-1] == min(held) else "") if held and held[-1] < 0 else "highest" if held and held[-1] == max(held) else "lowest"          # "the lowest" of a loss would read as the smallest
+    alone = [(_at(q["rows"], "net_profit", k) or 0) - (_at(q["rows"], "discontinued_profit", k) or 0) for k in range(max(0, q["i"] - 7), q["i"] + 1) if _at(q["rows"], "net_profit", k) is not None]
+    if word and held and alone[-1] != (max(alone) if word == "highest" else min(alone)):
+        word = ""                                          # the place is only the work of a business since gone in the other quarters
+    place = f"the {word} in {NUMBERS[len(held)]} quarters" if word and len(held) >= 4 and seen[-1] is not None \
         and held[-1] in (max(held), min(held)) and max(held) != min(held) else ""
     keys = [k for k in (("np", "nii", "pbt") if kind == "bank" else ("np", "nii", "rev") if kind == "nbfc" else ("np", "rev", "op")) if x.v(k) is not None]
     if len(keys) >= 2:
@@ -1078,7 +1114,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
             columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4, "unit": "\u20b9 crore"}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
         columns.append({"key": "means", "label": "What it means", "type": "text", "priority": 3})
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
-        more = _more(x, [r["key"] for r in rows])
+        shown = {i["cell"].split(".")[0] for i in (blocks.get("keyfigures") or {}).get("items") or []}
+        more = _more(x, [r["key"] for r in rows], [r["key"] for r in rows if r["key"] in shown])
         blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), **({"detail": True} if r["key"] in more else {}), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
     moved = bridge(x)
     if moved and "other costs" in moved[1]:                # the main part of the change is never left as a riddle
@@ -1121,7 +1158,11 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": [{"measure": w, **({"why": look[w]} if look.get(w) else {}), **when} for w in order[:3]]}
     text = f"{name}, quarter ended {ended}" + (f", against the quarter ended {D.day(q['ends'][x.at[main]])} ({'a year earlier' if main == 'then' else 'the quarter before'})" if main else "") + f"; {q['basis']}"
     if main == "prev":
-        text += ". FinLit does not hold the same quarter a year earlier"
+        said = answersplit.SPLITS[sym].says.rstrip(".") if q.get("cut") and sym in answersplit.SPLITS else ""
+        text += f". {said}; quarters before {q['periods'][0]} still hold them" if said else ". FinLit does not hold the same quarter a year earlier"
+    left = answersplit.left_between(q["ends"], q["rows"], x.at[main], q["i"], MATERIAL) if main else None
+    if left is not None and not q.get("cut"):
+        text += f". A business was sold or separated in the {q['periods'][left]} quarter, so the two may not be fully like for like"
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
