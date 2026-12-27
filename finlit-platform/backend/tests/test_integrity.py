@@ -68,7 +68,15 @@ def test_a_bank_and_an_insurer_are_read_in_their_own_layout():
 @pytest.mark.parametrize("wrong", [{"profit_before_tax": 26.0}, {"expenses": 70.0}, {"total_income": 110.0}, {"operating_profit": 46.0}, {"operating_profit": 12.0},
                                    {"operating_profit": 0.29}])
 def test_a_made_up_wrong_bank_is_caught(wrong):
-    assert ig.check_identities(pl(**{**BANK, **wrong}), lender=True)
+    assert ig.check_identities(pl(**{**BANK, "exceptional_items": 0.0, **wrong}), lender=True)
+    # without its exceptional items a wrong operating profit is still caught; a gap in the profit before tax is named, neither right nor wrong
+    y = ig.read_identities(pl(**{**BANK, **wrong}), lender=True)[0]
+    assert y["problems"] if "operating_profit" in wrong else (y["notChecked"].startswith("a bank's exceptional items are not stored") and not y["problems"])
+
+
+def test_a_banks_gap_is_named_with_its_size():
+    y = ig.read_identities(pl(**{**BANK, "profit_before_tax": 16.0}), lender=True)[0]
+    assert "is 7.00 crore under its stored lines" in y["notChecked"] and y["layout"] == "bank"
 
 
 def test_a_wrong_insurer_is_caught_by_the_sign_of_its_eps_only():

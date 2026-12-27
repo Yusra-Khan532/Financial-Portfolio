@@ -85,7 +85,8 @@ def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[st
     A lender's operating profit is struck after its finance costs (task #789); that is accepted for a company FinLit treats as a lender only.
     Two statements have a line the stored table does not hold, so they are held to what can be said:
       a bank      (a lender without a depreciation line) operating profit is before provisions, which are in the expenses but not listed: it may not be
-                  under total income - expenses (less WRITE_BACK), nor over total income - interest; profit before tax ties within BANK_TOLERANCE
+                  under total income - expenses (less WRITE_BACK), nor over total income - interest; profit before tax ties within BANK_TOLERANCE;
+                  a larger gap is "not checked", with its size, while the bank's exceptional items are not stored, and wrong when they are
       an insurer  (total income is its revenue, no other income, no operating profit) the policyholders' surplus is not listed: not checked, but for the EPS sign
     Each sum must hold within the rounding of its lines. A period without the lines a sum needs is not checked, with the reason."""
     rows, periods = (table or {}).get("rows") or {}, (table or {}).get("periods") or []
@@ -101,6 +102,7 @@ def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[st
 
     for i in range(len(periods) - 1, -1, -1):
         per, out, sums = periods[i], [], 0
+        why: Optional[str] = None
         rev, exp, op, eps, np_ = col("revenue", i), col("expenses", i), col("operating_profit", i), col("eps", i), col("net_profit", i)
         fin, dep, other, exc = (col(k, i) or 0.0 for k in ("finance_costs", "depreciation", "other_income", "exceptional_items"))
         income, pbt = col("total_income", i), col("profit_before_tax", i)
@@ -114,6 +116,9 @@ def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[st
             due = income - exp + exc
             if bank and abs(pbt - due) <= BANK_TOLERANCE * abs(income):
                 pass
+            elif bank and col("exceptional_items", i) is None:     # read by hand on 27 Dec 2026: State Bank FY24, Kotak FY25, Axis FY23 and three more, all right
+                why = (f"a bank's exceptional items are not stored, and its profit before tax is {abs(pbt - due):,.2f} crore {'over' if pbt > due else 'under'} "
+                       "its stored lines")
             elif not ties(pbt, due, income):
                 outside = ties(pbt, due - fin - dep, income)
                 if not outside:
@@ -133,7 +138,6 @@ def read_identities(table: Dict[str, Any], lender: bool = False) -> List[Dict[st
                 out.append(f"{per}: operating profit {op:g} but revenue {rev:g} less expenses {exp:g}{parts} is {due:.2f}{twice}")
         if eps and np_ and (eps > 0) != (np_ > 0):
             out.append(f"{per}: EPS {eps:g} has the opposite sign to profit {np_:g}")
-        why = None
         if insurer:
             why = "an insurer's statement: the policyholders' surplus is not stored"
         elif not sums:
