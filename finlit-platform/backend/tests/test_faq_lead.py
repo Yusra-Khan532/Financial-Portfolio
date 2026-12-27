@@ -501,3 +501,8 @@ def test_the_frame_is_one_scope_line_and_never_twice():
                    'FinLit answers this as: "Who may advise?" Only SEBI-registered people.'):
         assert G.unframed(framed) == "Only SEBI-registered people."
     assert G.unframed("Only SEBI-registered people.") == "Only SEBI-registered people."
+
+
+def test_a_figure_asked_that_the_faq_does_not_name_is_never_a_part_of_it():
+    assert not G.straight("If yields fall 2%, how much does a bond with a duration of 7 years gain?",
+                          "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "About 7%.")
