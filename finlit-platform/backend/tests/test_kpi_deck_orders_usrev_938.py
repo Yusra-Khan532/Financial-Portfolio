@@ -172,6 +172,11 @@ def test_a_page_that_names_no_basis_says_so_beside_the_figure():
     assert {v["basis"] for v in vals} == {""}
     assert S.basis_text("") == S.NOT_STATED == "basis not stated on the page"
     assert S.basis_text("qoq") == "basis not stated on the page; qoq" and S.basis_text("consolidated; usa") == "consolidated; usa"
+    # A13's review: a scope stated anywhere counts (the formula KPIs' "worked out ... consolidated column"), and a count has no scope
+    derived = "worked out by FinLit from the results filing's consolidated column: 100 x (revenue - materials) / revenue"
+    assert S.basis_text(derived, "%") == derived
+    assert S.basis_text("", "count") == "" and S.basis_text("as on 30 Sep", "units") == "as on 30 Sep"
+    assert S.basis_text("", "cr") == S.NOT_STATED and S.basis_text("qoq", "%") == "basis not stated on the page; qoq"
     v = {"id": 1, "kpi": "order_book", "value": 853500.0, "unit": "cr", "period": "Q2 FY27", "basis": "", "source": "rules", "made_at": None,
          "kind": "Investor presentation", "filed": FILED, "page": 6, "link": "https://example.com/x.pdf", "quote": "Order Book 6670 8535 28%"}
     assert S.cell(v, {})["basis"] == "basis not stated on the page"
@@ -198,18 +203,19 @@ def test_two_documents_more_than_one_percent_apart_on_one_basis_show_neither_unt
         return {"id": link, "symbol": "KAPPA", "kpi": "us_revenue", "period": "Q2 FY27", "period_end": end, "value": value, "unit": "cr",
                 "basis": basis, "link": link, "source": source, "kind": kind, "filed": date(2026, 11, 2), "page": 3, "quote": "US 1,350",
                 "made_at": None}
-    assert S.disagree([v(1350, "a"), v(1340, "b")]) == set()                                      # 0.7% apart: the usual pick
-    assert S.disagree([v(1350, "a"), v(1500, "b")]) == {("KAPPA", "us_revenue", end)}            # 10% apart: neither
-    assert S.disagree([v(1350, "a"), v(1500, "a")]) == set()                                      # one document: its reader's own rule
-    assert S.disagree([v(1350, "a", "consolidated; gross sales; us"), v(1250, "b", "consolidated; us")]) == set()   # gross and net: not one basis
-    assert S.disagree([v(1350, "a", "standalone; us"), v(1500, "b", "consolidated; us")]) == set()
-    assert S.disagree([v(1350, "a"), v(1500, "b", source="derived")]) == set()                   # a figure FinLit works out is not a document's
-    assert S.disagree([v(1.24, "a"), v(1.2, "b")]) == set()                                      # one rounds coarser: the same figure
-    assert S.disagree([v(4347.1, "a"), v(4347.0, "b")]) == set() and S.disagree([v(1.24, "a"), v(1.3, "b")]) == {("KAPPA", "us_revenue", end)}
+    assert set(S.disagree([v(1350, "a"), v(1340, "b")])) == set()                                      # 0.7% apart: the usual pick
+    assert set(S.disagree([v(1350, "a"), v(1500, "b")])) == {("KAPPA", "us_revenue", end)}            # 10% apart: neither
+    assert set(S.disagree([v(1350, "a"), v(1500, "a")])) == set()                                      # one document: its reader's own rule
+    assert set(S.disagree([v(1350, "a", "consolidated; gross sales; us"), v(1250, "b", "consolidated; us")])) == set()   # gross and net: not one basis
+    assert set(S.disagree([v(1350, "a", "standalone; us"), v(1500, "b", "consolidated; us")])) == set()
+    assert set(S.disagree([v(1350, "a"), v(1500, "b", source="derived")])) == set()                   # a figure FinLit works out is not a document's
+    assert set(S.disagree([v(1.24, "a"), v(1.2, "b")])) == set()                                      # one rounds coarser: the same figure
+    assert set(S.disagree([v(4347.1, "a"), v(4347.0, "b")])) == set() and set(S.disagree([v(1.24, "a"), v(1.3, "b")])) == {("KAPPA", "us_revenue", end)}
     from finlit.kpireg import registry as R
     t = S.table(R.PHARMA, [{"symbol": "KAPPA", "name": "Kappa Pharma"}], [v(1350, "a"), v(1500, "b")], [], {}, date(2026, 12, 27))
     c = next(x for x in t["companies"][0]["kpis"]["us_revenue"] if x["quarter"] == "Q2 FY27")
     assert c["value"] is None and c["reason"] == "documents_disagree" and "1%" in c["why"]
+    assert sorted((d["link"], d["value"], d["page"]) for d in c["documents"]) == [("a", 1350, 3), ("b", 1500, 3)]   # both, for the eye check
 
 
 def test_a_label_that_itself_holds_over_or_to_date_is_not_a_doubt_its_own_words_are_taken_out_first():

@@ -194,7 +194,7 @@ def _basis_key(basis: Optional[str]) -> Tuple[str, str]:
     return scope, "gross" if "gross sales" in b else "net" if "net sales" in b else ""
 
 
-def disagree(values: Sequence[Dict[str, Any]]) -> set:
+def disagree(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], List[Dict[str, Any]]]:
     """Task #938: the (symbol, kpi, period_end) where two documents give figures on one basis more than PAIR_GAP apart; neither is shown until
     the two are read by eye. One document's own two readings are its reader's affair; a figure FinLit works out (derived) is not a document's.
     Pure: tested."""
@@ -203,7 +203,7 @@ def disagree(values: Sequence[Dict[str, Any]]) -> set:
         if v.get("source") == "derived" or v.get("value") is None:
             continue
         groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *_basis_key(v.get("basis"))), []).append(v)
-    out = set()
+    out: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
     for k, vs in groups.items():
         if len({v.get("link") for v in vs}) < 2:
             continue
@@ -215,7 +215,7 @@ def disagree(values: Sequence[Dict[str, Any]]) -> set:
         d = min(_decimals(x) for x in nums)          # one document rounds coarser ("1.2%" beside "1.24%"): the same figure, not a disagreement
         if len({round(x, d) for x in nums}) == 1:
             continue
-        out.add(k[:3])
+        out.setdefault(k[:3], []).extend(vs)
     return out
 
 
@@ -312,10 +312,15 @@ def quote_has_label(quote: Optional[str]) -> bool:
 NOT_STATED = "basis not stated on the page"   # task #938 (the coordinator): said beside a figure whose page names neither consolidated nor standalone
 
 
-def basis_text(basis: Optional[str]) -> str:
-    """The basis as a cell shows it: the stored basis, led by NOT_STATED when it does not say consolidated or standalone. Pure."""
+SCOPED_UNITS = ("cr", "usd_mn", "%", "x", "rs", "rs_t")   # money and ratios: a group's or the company's own; a count (stores, ANDAs) has no scope
+_SCOPE_WORD = re.compile(r"\b(?:consolidated|standalone)\b", re.I)
+
+
+def basis_text(basis: Optional[str], unit: Optional[str] = None) -> str:
+    """The basis as a cell shows it: the stored basis, led by NOT_STATED when it names neither consolidated nor standalone anywhere (A13's
+    review: "worked out by FinLit from the results filing's consolidated column" states its scope), and only for money and ratio KPIs. Pure."""
     b = (basis or "").strip()
-    if b.lower().startswith(("consolidated", "standalone")):
+    if _SCOPE_WORD.search(b) or (unit is not None and unit not in SCOPED_UNITS):
         return b
     return "; ".join(x for x in (NOT_STATED, b) if x)
 
@@ -325,7 +330,7 @@ def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str =
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
             "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
-            "basis": basis_text(v.get("basis")), "source": v["source"], "status": "filed", "checked": True,
+            "basis": basis_text(v.get("basis"), v.get("unit")), "source": v["source"], "status": "filed", "checked": True,
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
@@ -366,7 +371,11 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                     lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
                                 "status": "not_filed", "reason": "documents_disagree",
                                 "why": f"Two of {name}'s documents give {k.name} for this quarter on the same basis more than 1% apart; neither "
-                                       "is shown until both are read by eye."})
+                                       "is shown until both are read by eye.",
+                                "documents": [{"value": d["value"], "unit": d.get("unit"), "basis": d.get("basis"), "kind": d.get("kind"),
+                                               "filed": d["filed"].isoformat() if hasattr(d.get("filed"), "isoformat") else d.get("filed"),
+                                               "page": d.get("page"), "link": d.get("link"), "quote": d.get("quote")}
+                                              for d in split[(sym, k.id, end)]]})
                     continue
                 if v is not None:
                     filled += 1
