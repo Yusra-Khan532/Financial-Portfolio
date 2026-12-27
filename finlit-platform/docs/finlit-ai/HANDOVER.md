@@ -22,7 +22,28 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 07:55 UTC (13:25 IST): first real count of designed answers, 36B rebuilt, two new builders (read first)
+## 27 Dec 2026, 08:27 UTC (13:57 IST): 36B green, the true count of designed answers, closed sites (read first)
+
+Newer than the sections below where they differ.
+- **Tonight's group is ready.** Train 36B (e91b7e886, landing tree 22b5a7b5): every check green, all 35 heads unchanged. Train 40 (d23ffa18) green; it takes
+  #2816's new head. After 36B come #2830, #2829, then C2's two re-cuts R1 `claude/history-chance-recut` 5eb9a6a54 and R2 `claude/deep-auto-chance-recut` fe7d134de
+  (approved; C2 cherry-picks them onto main and opens the PRs once 36B is in; only if green in time, else 28 Dec; live before Sat 2 Jan 23:00 IST). Whole-evening
+  tree without them 6632028ac, with them c9639de0a (#796, update 7624).
+- **Designed answers, read one by one: 101 of 623 (16%).** The 139 below counted 48 documents whose first line doesn't answer. On real data 33 of 71 company
+  questions are right. Rules that came of it: a closest question shares the asked question's SUBJECT; never "doesn't hold a direct answer" over a table that holds
+  it; a question naming a company never gets a general document; an answer shows only what the asker's plan shows on the company page.
+- **Builders that now exist, none merged:** what management said (A12b, #2847), the fund answer (D16), thirteen company facts (RESULTS-READER,
+  `claude/923-answer-facts`, `ask/answerfacts.py`, eight points sent), the general document wired (B7, #2846, NOT TO LAND before the coordinator has read its fresh file).
+- **Sites closed to our readers** (one refusal to any of us closes the site for all; text read before it stands): pib.gov.in from 22 Dec; www.rbi.org.in from
+  23 Dec 12:58 UTC; rbidocs.rbi.org.in and indiabudget.gov.in from 22 Dec; imf.org from 27 Dec. The list is `knowledge_closed_hosts.csv` in #2575 and an audit checks
+  it. **About 30 Knowledge Centre pages rest on RBI text and 8 on Budget text read after that: written, not finished.** Re-source from another official publisher, or a
+  person opens the document in a browser. KC-PLAN sends the strict count and one short list.
+- **Net profit is the shareholders' share** in consolidated statements (read from the filings of Redington and Info Edge): 223 of 1,483 companies above ₹1,000 crore
+  differ over 10% from profit before tax less tax. Right figure, unclear label: data-even's PR after 36B; the results answer gets a bar for minorities and associates.
+- **Approved for train 41 since:** #2838 e04955dd6, #2839, #2840 after #2836, #2841 4b598726b (off), #2843 after five points, #2848 after #2838.
+- **Owner's queue of read-only commands** (one at a time, the bank check first) has one more: RESULTS-READER's `scripts/answer_facts_counts.py` at b941c05b6.
+
+## 27 Dec 2026, 07:55 UTC (13:25 IST): first real count of designed answers, 36B rebuilt, two new builders
 
 Newer than the sections below where they differ.
 - **The real count, through POST /api/ask on a test database: 42 of 623 questions carry a designed answer today, 139 with the general document wired in**
