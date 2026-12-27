@@ -70,20 +70,35 @@ async def _kept_board(app: Any) -> Tuple[bytes, bytes]:
     return await CACHE.get(await _board_key(app, "board"), BOARD_TTL, build, stale=BOARD_STALE)
 
 
-async def theme_pages(app: Any, build: bool = True) -> Optional[Dict[str, Dict[str, Any]]]:
-    """The theme pages' own figures (board.theme_pages) from the kept board, worked out once per built board. None when the board holds no company
-    (its data is not there: a theme then has no figure to state). `build` False: never builds a board; the last one this process worked out, or None."""
+Pages = Dict[str, Dict[str, Any]]
+
+
+async def _page_figures(app: Any, build: bool) -> Tuple[Optional[Pages], Optional[Pages]]:
+    """(board.theme_pages, board.sector_pages) from the kept board, worked out once per built board. None when the board holds no company (its data is
+    not there: a page then has no figure to state). `build` False: never builds a board; the last ones this process worked out, or None."""
     from . import board
     from ..hotcache import CACHE
-    last = getattr(app.state, "theme_pages", None)
+    last = getattr(app.state, "discover_pages", None)
     kept = (await _kept_board(app)) if build else CACHE.peek(await _board_key(app, "board"), stale=True)
     if not kept:
-        return last[1] if last else None
+        return last[1] if last else (None, None)
     body = kept[0]
     if last is None or last[0] is not body:
-        b = await asyncio.to_thread(json.loads, body)
-        last = app.state.theme_pages = (body, await asyncio.to_thread(board.theme_pages, b) if b.get("rows") else None)
+        def work():
+            b = json.loads(body)
+            return (board.theme_pages(b), board.sector_pages(b)) if b.get("rows") else (None, None)
+        last = app.state.discover_pages = (body, await asyncio.to_thread(work))
     return last[1]
+
+
+async def theme_pages(app: Any, build: bool = True) -> Optional[Pages]:
+    """The theme pages' own figures (/discover/themes/<slug>)."""
+    return (await _page_figures(app, build))[0]
+
+
+async def sector_pages(app: Any, build: bool = True) -> Optional[Pages]:
+    """The sector and industry pages' own figures (/discover/sectors/..., /discover/industries/<slug>)."""
+    return (await _page_figures(app, build))[1]
 
 
 @router.get("/board")
