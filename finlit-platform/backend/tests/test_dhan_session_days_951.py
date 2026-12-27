@@ -1,7 +1,8 @@
 """Task #951 (27 Dec 2026, the owner's admin strip: "world-gdelt is overdue ... waiting: lab-flow needs the memory to itself (about 180 MB) and runs
-alone first"). Dhan's market feed answered HTTP 502 on the 25 Dec exchange holiday and over the weekend; lab-flow's closing snapshot fell due on the
-holiday and its retries (19 in a row) each took the run-alone turn that light jobs wait behind, and dhan-check failed the same way on Sunday. The jobs
-that read the live feed now start only on trading days (SESSION_DAYS), retries included, and are due again on the next trading day."""
+alone first"). Dhan's market feed was down over the 25-27 Dec holiday weekend (HTTP 502 to any caller at 20:30 IST on Sunday, answering again by
+23:07 IST); lab-flow's closing snapshot fell due on the holiday and its retries (19 in a row) each took the run-alone turn that light jobs wait behind,
+and dhan-check failed the same way on Sunday. A day without a session has no new snapshot to take, so the jobs that read the live feed now start only
+on trading days (SESSION_DAYS), retries included, and are due again on the next trading day."""
 from datetime import timedelta
 
 from finlit.jobs.due import Ctx, JobState, evaluate
@@ -17,7 +18,7 @@ ENV = {"DHAN_CLIENT_ID": "set"}                # Dhan is set up on the server (t
 
 
 def _failing(now, name):
-    """19 failures in a row (Dhan answered 502), the last 2 minutes ago, a retry already due; last success on 24 Dec."""
+    """19 failures in a row (Dhan's feed was down), the last 2 minutes ago, a retry already due; last success on 24 Dec."""
     return JobState(job=name, first_seen_at=now - timedelta(days=30), last_attempt_at=now - timedelta(minutes=2),
                     last_success_at=ist(2026, 12, 24, 18, 4), last_status="failed", consecutive_failures=19, retry_at=now - timedelta(minutes=1))
 

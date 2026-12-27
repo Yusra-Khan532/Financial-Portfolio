@@ -275,11 +275,12 @@ SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
 
 
 # Task #951 (27 Dec 2026, the owner's admin strip: "world-gdelt is overdue ... waiting: lab-flow needs the memory to itself"). Dhan's market feed
-# (/marketfeed/quote and /marketfeed/ltp) answers HTTP 502 on days without a session: measured on Sunday 27 Dec, to any caller, while its /profile
-# answered normally. lab-flow's closing snapshot fell due on the 25 Dec exchange holiday, failed, and its retries ran all weekend (19 in a row), each
-# taking the run-alone turn (180 MB measured) that light jobs such as world-gdelt wait behind; dhan-check failed the same way on Sunday. The jobs that
+# (/marketfeed/quote and /marketfeed/ltp) was down over the 25-27 Dec holiday weekend: HTTP 502 to any caller at 20:30 IST on Sunday 27 Dec while
+# its /profile answered, and answering again by 23:07 IST. lab-flow's closing snapshot fell due on the 25 Dec exchange holiday, failed, and its
+# retries ran all weekend (19 in a row, the last good one at 22:24 IST on Sunday), each taking the run-alone turn (180 MB measured) that light jobs
+# such as world-gdelt wait behind; dhan-check failed the same way on Sunday. A day without a session has no new snapshot to take, so the jobs that
 # read the live feed now start only on a trading day (Monday to Friday, not a listed exchange holiday: finedge_capture.exchange_holidays, the one
-# list), retries included; nothing is skipped, since a day without a session has no snapshot to take, and Monday's first run reads the feed again.
+# list), retries included; nothing is skipped, and the next trading day's first run reads the feed again.
 def _session_day(t: datetime) -> bool:
     from ..finedge_capture import exchange_holidays   # lazy: the registry is imported by every process; the list reads the environment
     return t.weekday() < 5 and t.date() not in exchange_holidays()
@@ -296,7 +297,7 @@ def _session_day_next(t: datetime) -> datetime:
 
 
 SESSION_DAYS = TimeRule(_session_day, _session_day_next,
-                        "starts only on trading days, Monday to Friday and not an exchange holiday (Dhan's market feed answers HTTP 502 on other days)")
+                        "starts only on trading days, Monday to Friday and not an exchange holiday (a day without a session has no new snapshot to take)")
 
 
 @dataclass(frozen=True)
