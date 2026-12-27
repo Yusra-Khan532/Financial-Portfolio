@@ -55,6 +55,10 @@ LEGACY = {"market_cap": "market_cap", "price": "price", "pe": "pe", "pb": "pb", 
           "pillar_growth": "pillar_growth", "pillar_profitability": "pillar_profitability", "pillar_balance": "pillar_balance", "pillar_technical": "pillar_technical"}
 
 
+# 27 Dec 2026 (coordinator): ROCE is FinLit's own, from the company's statements (snapshot.finlit_roce); the old table's ROCE is the provider's,
+# another basis, so a company without stored statements shows none rather than mixing two bases in one column (and stays out of medians,
+# presets and scores until its own build gives one)
+NOT_FROM_LEGACY = frozenset({"roce"})
 _ZERO = re.compile(r'"(?:price|market_cap)": ?0(?:\.0+)?[,}]')   # a stored report's price or market cap of 0: a missing figure (task #542)
 
 
@@ -203,7 +207,7 @@ class Table:
             for k, col in self.cols.items():
                 v = m.get(k)
                 if v is None:
-                    if k in LEGACY and not m:
+                    if k in LEGACY and not m and k not in NOT_FROM_LEGACY:
                         v = r.get(LEGACY[k])
                     if v is None:
                         col.append(NAN)   # most cells of a listing-only row: no parsing

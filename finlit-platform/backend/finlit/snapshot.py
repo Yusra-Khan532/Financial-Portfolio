@@ -544,7 +544,7 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
         note = (f"FinLit's ROCE: profit before tax plus finance costs for the year to {y_at} (₹{pbt[yp] + (fin.get(yp) or 0):,.2f} crore), over "
                 f"total assets less current liabilities at {y_at} (₹{ta[yp] - cl[yp]:,.2f} crore). FinLit holds fewer than four quarters, so the "
                 "latest full year is shown.")
-        basis = f"Year to {y_at}"
+        basis = f"{yp} · year to {y_end.strftime('%b %Y')}" if y_end else yp      # "FY26 · year to Mar 2026", wherever the number stands
     latest["roce"] = {**ROCE_ENTRY, **{k: old[k] for k in ("label", "unit", "better", "group") if old.get(k)}, "value": value, "period": period,
                       "rule": "finlit", "note": note, "basis": basis}
     blanks.pop("roce", None)

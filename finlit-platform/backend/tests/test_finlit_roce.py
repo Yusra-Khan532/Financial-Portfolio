@@ -1,4 +1,5 @@
 """FinLit's own ROCE (27 Dec 2026, coordinator): one basis for every company, with its working; blank with its reason where it has no meaning."""
+import json
 from datetime import date
 
 from finlit import snapshot
@@ -67,7 +68,7 @@ def test_no_quarters_at_all_gives_the_latest_full_year_labelled():
     pl, pl_q, bs = tables(pbt_q=(), fc_q=(), q_ends=[])
     pl_q["periods"] = []
     e = run(view(), pl, pl_q, bs)["latest"]["roce"]
-    assert e["period"] == "FY26" and e["value"] == round(460 / 1400 * 100, 2) and e["basis"] == "Year to 31 Mar 2026"
+    assert e["period"] == "FY26" and e["value"] == round(460 / 1400 * 100, 2) and e["basis"] == "FY26 · year to Mar 2026"
     assert "FinLit holds fewer than four quarters, so the latest full year is shown." in e["note"]
 
 
@@ -110,3 +111,14 @@ def test_the_one_off_check_reads_the_same_four_quarters():
     v = run(view(), pl, pl_q, bs)
     e = oneoff.one_off(pl, pl_q, bs, v["latest"], None)["roce"]
     assert e["level"] == "some" and e["basis"] == "four_quarters_over_latest_capital" and e["exceptionalCr"] == 200.0 and e["period"] == "the four quarters to Sep 2026"
+
+
+def test_the_screener_never_takes_roce_from_the_old_table():
+    # a company with no stored statements keeps its old-table figures until its own build, but not the provider's ROCE: one basis per column
+    import math
+    from finlit.screener.data import Table
+    t = Table([{"symbol": "OLDROW", "name": "Old Row", "metrics": None, "roe": 12.0, "roce": 51.73, "pe": 10.0},
+               {"symbol": "NEWROW", "name": "New Row", "metrics": json.dumps({"roe": 9.0, "roce": 14.79, "pe": 9.0})}], {}, {})
+    i, j = t.symbols.index("OLDROW"), t.symbols.index("NEWROW")
+    assert math.isnan(t.cols["roce"][i]) and t.cols["roe"][i] == 12.0
+    assert t.cols["roce"][j] == 14.79
