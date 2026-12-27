@@ -253,3 +253,19 @@ def test_run_five_faults_the_meaning_asked_leads_and_no_broken_reported_line():
     doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": {},
            "blocks": [{"kind": "verdict", "text": "A bottler makes, packs and distributes drinks under a brand owner's licence."}]}
     assert G.no_pack(doc) == doc
+
+
+def test_the_reported_line_only_where_nothing_found_speaks_of_the_subject():
+    # the coordinator (27 Dec 2026, 16:33, point C), the two controls: MKT-07 (FinLit's index feed keeps the Nifty's P/E) and the cement
+    # case (pages found); the reported line is sent only when no page found and no feed route speaks of the subject
+    from finlit.ask import ladder
+    q = "What is the Nifty's P/E now, and how does it compare with its 10-year average?"
+    assert D.said(G.honest(q, [])["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."      # the feed route
+    ask = ladder.value_ask(q)
+    lines = ladder.value_lines(ask, None, ladder._value_learn())
+    assert lines[0].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026") and "not 10" in lines[1]               # what it holds leads
+    page = [{"to": "/learn/sectors/materials/cement", "label": "FinLit Learn: Cement"}]
+    q2 = "How quickly do repo rate cuts reach home-loan and deposit rates?"
+    assert D.said(G.honest(q2, page)["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."   # a page found
+    assert D.said(G.honest(q2, [])["blocks"][0]["text"], {}).startswith("FinLit doesn't hold how quickly")          # nothing found
+    assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."

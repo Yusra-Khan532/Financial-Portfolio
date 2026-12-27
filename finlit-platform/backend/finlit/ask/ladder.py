@@ -1029,7 +1029,8 @@ HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answe
 
 
 def have_text(question: str, named: Sequence[str], written: bool = True,
-              nearest: Sequence[Dict[str, str]] = (), opener: Optional[str] = None, gap: Optional[str] = None) -> Tuple[str, List[Dict[str, str]]]:
+              nearest: Sequence[Dict[str, str]] = (), opener: Optional[str] = None, gap: Optional[str] = None,
+              read_failed: bool = False) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
     pages the question's words point to, Learn). Never empty. Pure: tested."""
@@ -1048,6 +1049,15 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
     from . import explain as _explain
+    # the coordinator (27 Dec 2026, 16:33, point C): the line naming the asked part is a stronger claim than "doesn't hold an answer", so it is
+    # sent only when no read failed and no page found for the question speaks of its subject; else the old sentence, with the page as a link
+    try:
+        from .asksubject import speaks_of_question as _speaks, subject as _subject
+        _subj = _subject(question)
+        on_subject = [x for x in links if x["to"].startswith("/stocks/") or (_subj and _speaks(x["label"], question, _subj))]
+    except Exception:  # noqa: BLE001
+        on_subject = list(links)
+    plain = bool(gap) or read_failed or bool(on_subject)
     if _explain.on():   # the coordinator (27 Dec 2026): links only on the question's subject, else none (never amusement parks for a holiday)
         from .asksubject import speaks_of_question, subject
         subj = subject(question)
@@ -1057,7 +1067,7 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         from .nearest import opener_leads
         # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
         # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
-        said = kept or gap or _have_line(question, bool(gap))
+        said = kept or gap or _have_line(question, plain)
         lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
         if links:
             lines += ["The nearest figures FinLit has are on these pages:"]
@@ -1065,12 +1075,12 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     if _explain.on():   # one sentence on what is not held; "could not read it just now" never stands where no read failed
-        lines = [(kept or _have_line(question, bool(gap))) + (" The nearest figures FinLit has are on these pages:" if links else "")]
+        lines = [(kept or _have_line(question, plain)) + (" The nearest figures FinLit has are on these pages:" if links else "")]
         lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
-             f"{_have_line(question, bool(gap))} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             f"{_have_line(question, plain)} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
@@ -3186,6 +3196,83 @@ async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
                 [f"- FinLit could not read its index history right now, so no return is given; nothing is guessed. Ask again in a few minutes."])
 
 
+# WRITER (the coordinator, 27 Dec 2026, 16:33, point A): "What is the Nifty's P/E now, and how does it compare with its 10-year average?"
+# (MKT-07) was "not held", though FinLit's own index feed keeps each index's daily P/E, P/B and dividend yield for five years
+# (/api/indices/{code}/valuation) and Learn's equity-risk-premium page records the Nifty 50's latest reading from it. Line one is the reading
+# with its date and source; a ten-year history is said as not held (the feed keeps five). Never a verdict on cheap or dear.
+_VALUE_ASK = re.compile(r"\bp/?e\b|\bprice[- ]to[- ]earnings\b|\bp/?b\b|\bprice[- ]to[- ]book\b|\bdividend yield\b|\bvaluation\b", re.I)
+_VALUE_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bwill\b|\bwhat is (?:a|the) p/?e ratio\b|"
+                        r"\bexpensive\b|\bcheap\b|\bovervalued\b|\bundervalued\b|\bcompan(?:y|ies)\b|\bstocks?\b|\bfunds?\b", re.I)
+_VALUE_SRC = re.compile(r"(Nifty 50) P/E (\d{1,3}\.\d{1,2}), P/B (\d{1,3}\.\d{1,2}), dividend yield (\d{1,2}\.\d{1,2})%, valuation date "
+                        r"(\d{1,2} [A-Z][a-z]{2} \d{4})")
+
+
+def value_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"code", "name", "long"} for one Indian index's P/E (or P/B, dividend yield) asked; "long": years asked beyond the five the feed keeps.
+    None for a company, a fund, a verdict or the ratio's meaning. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _VALUE_ASK.search(q) or _VALUE_NOT.search(q):
+        return None
+    found = [(m.start(), c, n) for rx, c, n in INDEX_NAMES for m in [re.search(rx, q, re.I)] if m and c != "INDVIX"]
+    if len(found) != 1:
+        return None
+    _, code, name = found[0]
+    long = max([int(n) for n in re.findall(r"\b(\d{1,2})[- ]?(?:years?|yrs?)\b", q)] + [0])
+    return {"code": code, "name": name, "long": long if long > 5 else 0}
+
+
+def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Optional[Tuple[str, str]] = None) -> List[str]:
+    """The index's P/E now with its date, its five-year median and where today sits, from FinLit's index feed; else the feed's latest
+    reading as Learn records it (`learn`: (the recorded text, the page link)); a ten-year history said as not held. Pure: tested."""
+    out: List[str] = []
+    st = ((data or {}).get("stats") or {}).get("pe") if isinstance(data, dict) else None
+    rows = (data or {}).get("rows") or [] if isinstance(data, dict) else []
+    if st and isinstance(st.get("now"), (int, float)) and rows:
+        d = str((rows[-1] or {}).get("d") or "")[:10]
+        try:
+            dd = _dt.date.fromisoformat(d)
+            day = f"{dd.day} {dd:%b %Y}"
+        except ValueError:
+            day = d
+        line = f"- The {ask['name']}'s P/E was {st['now']:.2f} on {day}, from FinLit's index feed (finlitventures.com/premium/markets)"
+        if isinstance(st.get("median"), (int, float)) and isinstance(st.get("pctile"), (int, float)):
+            line += (f"; over the five years FinLit holds, its median was {st['median']:.2f}, and the P/E was lower than today's on "
+                     f"{st['pctile']:.0f}% of those days")
+        out.append(line + ".")
+    elif learn and ask["code"] == "NIF50":
+        m = _VALUE_SRC.search(learn[0])
+        if m:
+            out.append(f"- The Nifty 50's P/E was {m.group(2)} on {m.group(5)}, with a P/B of {m.group(3)} and a dividend yield of {m.group(4)}%, "
+                       f"from FinLit's index feed as FinLit Learn records it (FinLit Learn: The equity risk premium › Sources · "
+                       f"finlitventures.com{learn[1]}).")
+    if not out:
+        return [f"- FinLit could not read the {ask['name']}'s valuation right now, so no P/E is given; nothing is guessed. Ask again in a few minutes."]
+    if ask.get("long"):
+        out.append(f"- FinLit's index feed keeps five years of this history, not {ask['long']}; no {ask['long']}-year average is given.")
+    return out
+
+
+def _value_learn() -> Optional[Tuple[str, str]]:
+    """The Nifty 50's latest valuation as Learn's equity-risk-premium page records it from FinLit's index feed: (text, link), else None."""
+    try:
+        from pathlib import Path
+        doc = json.loads((Path(__file__).resolve().parents[1] / "learn" / "data" / "concepts" / "B68.json").read_text(encoding="utf-8"))
+        src = next((x for x in doc.get("sections") or [] if x.get("key") == "src"), None)
+        text = re.sub(r"<[^>]{0,300}>", " ", str((src or {}).get("body_html") or ""))
+        return (" ".join(text.split()), str(doc.get("path") or "/learn/economy/equity-risk-premium")) if text else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+async def value_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The index route first (as the member: a plan without it, or a failed read, falls to Learn's record), then the lines."""
+    try:
+        data = await gw.json(f"/api/indices/{ask['code']}/valuation", {"years": 5}, subject="FinLit's index valuations")
+    except Exception:
+        data = None
+    return value_lines(ask, data, _value_learn())
+
+
 # OWN-AI (train 25, 23 Dec 2026): "Which data releases are due this week, and what is expected?" (ECO-20) and "What are the big market events
 # this week (data, central banks, results, expiries)?" (NEW-12) were "not held" with no model, though the Global Desk's economic calendar
 # (/api/world/calendar, behind the desk switch) lists each release with its IST time, country, importance for India, the forecast cell as its
@@ -3646,6 +3733,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if indexy:
         jobs.insert(0, ("get_index_levels", {"kind": indexy["kind"]}, index_job()))
+    valuey = value_ask(question) if hasattr(gw, "json") and not named and not indexy else None
+
+    async def value_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_index_valuation", "data": {"lines": await value_read(gw, valuey)}}),   # type: ignore[arg-type]
+                "error": False}
+    if valuey:
+        jobs.insert(0, ("get_index_valuation", {"code": valuey["code"]}, value_job()))
     monthy = monthly_ask(question) if hasattr(gw, "json") and not named else None
 
     async def month_job() -> Dict[str, Any]:
@@ -4809,6 +4903,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
+    read_failed = False
     try:
         if card_hook is not None:                  # B3: the answer cards, when they are in
             try:
@@ -4973,6 +5068,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
+        read_failed = True
     if hidden:
         op = _have_opener(question)
         gap1 = hidden["gap"].split(";")[0].rstrip(".") + "." if hidden.get("gap") else None
@@ -4980,7 +5076,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         if not op and gap1 and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
             text = gap1 + "\n" + text
         return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
-    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question),
+                            read_failed=read_failed)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
 
 

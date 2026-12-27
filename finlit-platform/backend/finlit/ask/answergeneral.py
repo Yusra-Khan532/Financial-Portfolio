@@ -1821,10 +1821,16 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     if phrase and D.typed_figure(phrase):
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
     verdict = held_line(q, phrase, bool(between))
+    # the coordinator (27 Dec 2026, 16:33, point C): the line naming the asked part is a stronger claim than the old sentence: only when no
+    # page found for the question speaks of its subject (the honest reply's links are those pages); else the old sentence, the page linked
+    on_subject = [x for x in links or [] if str((x or {}).get("to") or "").startswith("/") and str((x or {}).get("label") or "").strip()
+                  and str(x.get("to")).rstrip("/") not in ("/glossary", "/learn", "/stocks")]
+    fed = bool(ladder.value_ask(q) or ladder.index_ask(q))          # a feed route FinLit keeps answers it (MKT-07: the index feed's P/E)
+    report = (lambda question: "" if on_subject or fed else reported_line(question))   # noqa: E731
     from .answerseries import asked as _series_asked
     one_term = len(terms) == 1 and not several and not _meaning_asked(q, str(terms[0].get("term") or ""))
     if not between and not _series_asked(q) and (rejected or one_term or verdict == "FinLit doesn't hold an answer to this question."):
-        verdict = reported_line(q) or verdict                     # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
+        verdict = report(q) or verdict                            # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict}]
     kind, name = "concept", subject
     page = page_holding(q)
@@ -1871,7 +1877,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     if terms and not defs and not between and not several and not page:
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     from .answerseries import asked as _series
-    asked_line = "" if _meaning_asked(q, defs[0]["term"] if len(defs) == 1 else "") else reported_line(q)
+    asked_line = "" if _meaning_asked(q, defs[0]["term"] if len(defs) == 1 else "") else \
+        (report(q) or (held_line(q, "", False) if on_subject or fed else ""))
     if not between and not several and len(defs) == 1 and (_series(q) or asked_line):
         # the coordinator (27 Dec 2026, 15:28, points 2 and 3): the meaning leads only when the meaning is asked; a figure or a judgement
         # asked is named first, by its subject ("FinLit doesn't hold how quickly repo rate cuts reach home-loan rates."), and a series that
