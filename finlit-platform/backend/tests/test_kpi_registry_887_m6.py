@@ -144,7 +144,7 @@ def test_a_results_filing_counts_as_read_for_bfsi_only_once_the_segment_reader_h
     r = S.reason(k, "ZZ IT", Q2, today, [res], {"res": "rules"})                 # read by the IT deck reader, not by the segment reader
     assert r["reason"] == "not_read" and r["document"]["link"] == "res"
     r = S.reason(k, "ZZ IT", Q2, today, [res], {"res": "rules", "seg:res": "segments"})
-    assert r["reason"] == "not_printed" and "segment" in r["why"].lower()
+    assert r["reason"] == "not_found" and "segment" in r["why"].lower()
     # every other KPI still goes by its own readers only
     hc = R.IT.kpis[R.IT.kpi_ids.index("headcount")]
     assert S.reason(hc, "ZZ IT", Q2, today, [res], {"seg:res": "segments"})["reason"] == "not_read"

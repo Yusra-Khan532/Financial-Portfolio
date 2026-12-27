@@ -6,7 +6,9 @@ date and the line it was copied from, or no value with the reason (never 0, neve
 - `due`: the quarter's results are not due yet;
 - `no_document`: FinLit keeps no results filing of the company for the quarter;
 - `not_read`: the filing is kept but not read for its segments yet;
-- `not_printed`: the filing was read and prints no segment table FinLit could read by rules (a company with one reportable segment prints none);
+- `not_found` (27 Dec 2026; was `not_printed`): the filing was read and FinLit found no segment table it reads (it may be printed in a form
+  FinLit doesn't read yet; a company with one reportable segment prints none); `not_printed` stays only where the table read names the other
+  kind (business, not geography);
 - `segment_not_printed`: the quarter's table does not name this segment (a segment added, renamed or merged).
 Shares are of the sum of the segments, so they add to 100; inter-segment revenue makes that sum differ from reported revenue, and the table says so.
 """
@@ -56,8 +58,9 @@ def empty_reason(name: str, end: date, today: date, docs: Sequence[Dict[str, Any
         return {"reason": "not_read", "why": f"The results filing of {d['filed']:%d %b %Y} is kept but not read for its segments yet.",
                 "document": _doc(d)}
     d = max(done, key=lambda x: x["filed"] or date.min)
-    return {"reason": "not_printed", "why": f"The results filing of {d['filed']:%d %b %Y} prints no segment revenue table FinLit could read by "
-                                            f"rules. A company with one reportable segment prints none.", "document": _doc(d)}
+    return {"reason": "not_found", "why": f"FinLit hasn't found a segment revenue table in the results filing of {d['filed']:%d %b %Y}; it may be "
+                                          f"printed there in a form FinLit doesn't read yet (a company with one reportable segment prints none).",
+            "document": _doc(d)}
 
 
 def _cell(v: Dict[str, Any], name: str) -> Dict[str, Any]:

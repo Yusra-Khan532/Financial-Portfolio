@@ -61,7 +61,7 @@ def test_an_it_companys_presentation_figure_fills_its_cell_and_the_rest_say_why(
     a = k["attrition"][0]
     assert a["value"] == 14.1 and a["valueText"] == "14.1%" and a["id"] == "filing:7" and a["document"]["page"] == 4 and a["label"] == "Attrition"
     u = k["utilisation"][0]
-    assert u["value"] is None and u["reason"] == "not_printed" and "Many companies stopped printing it" in u["why"]
+    assert u["value"] is None and u["reason"] == "not_found" and "Many companies stopped printing it" in u["why"]
     assert k["headcount"][1]["reason"] == "no_document"
     assert t["coverage"]["cells"] == 10 * 5 and t["coverage"]["filled"] == 1          # 10 IT KPIs: the BFSI share (M6-11), the employee cost share (results_derived)
 
