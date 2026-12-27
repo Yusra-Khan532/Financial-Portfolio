@@ -259,9 +259,9 @@
      "car": {
       "measure": "car",
       "label": "Capital adequacy ratio (CRAR)",
-      "value": 30.0,
+      "value": 20.62,
       "unit": "%",
-      "asPrinted": "30%",
+      "asPrinted": "20.62%",
       "period": "Q2 FY27",
       "basis": "standalone",
       "source": "filing",
@@ -278,7 +278,8 @@
        "page": 37,
        "date": "2026-10-28",
        "kind": "results"
-      }
+      },
+      "checked": "Checked on the filing's page 37 (results filing of 28 Oct 2026): 'The Capital Adequacy Ratio (CAR) of the company as of 30th September 2026, was at 20.62%'; the registry's reader had taken the date's '30' (task #887)."
      },
      "pcr": {
       "measure": "pcr",
@@ -31775,9 +31776,9 @@
      "car": [
       {
        "quarter": "Q2 FY27",
-       "value": 30.0,
+       "value": 20.62,
        "unit": "%",
-       "asPrinted": "30%",
+       "asPrinted": "20.62%",
        "basis": "standalone",
        "reader": "rules",
        "document": {
@@ -31793,7 +31794,8 @@
         "page": 37,
         "date": "2026-10-28",
         "kind": "results"
-       }
+       },
+       "checked": "Checked on the filing's page 37 (results filing of 28 Oct 2026): 'The Capital Adequacy Ratio (CAR) of the company as of 30th September 2026, was at 20.62%'; the registry's reader had taken the date's '30' (task #887)."
       },
       {
        "quarter": "Q1 FY27",
@@ -31827,24 +31829,13 @@
       },
       {
        "quarter": "Q2 FY26",
-       "value": 20.62,
-       "unit": "%",
-       "asPrinted": "20.62%",
-       "basis": "standalone",
-       "reader": "rules",
+       "value": null,
+       "reason": "not_read",
+       "why": "Withdrawn (task #887, A13's audit of results-filing figures, 26 Dec 2026): the reader took the 20.62% printed for 30 Sep 2026 (the next year's quarter) as this quarter's capital adequacy ratio (crar). The filing is kept; the figure returns when its reader is fixed and the line is read again.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
-        "page": 37,
         "link": "https://nsearchives.nseindia.com/corporate/lakshmits_28102026132533_Outcome.pdf"
-       },
-       "quote": "The Capital Adequacy Ratio (CAR) of the company as o f 30th September 2026, was at 20.62%",
-       "src": {
-        "doc": "Cholamandalam Investment & Finance Company Ltd, results for Jul–Sep 2025",
-        "url": "https://nsearchives.nseindia.com/corporate/lakshmits_28102026132533_Outcome.pdf",
-        "page": 37,
-        "date": "2026-10-28",
-        "kind": "results"
        }
       }
      ],
@@ -40011,24 +40002,13 @@
       },
       {
        "quarter": "Q1 FY27",
-       "value": 30.0,
-       "unit": "%",
-       "asPrinted": "30%",
-       "basis": "standalone",
-       "reader": "rules",
+       "value": null,
+       "reason": "not_read",
+       "why": "Withdrawn (task #887, A13's audit of results-filing figures, 26 Dec 2026): the reader took the '30' of the date 'September 30, 2026' (its Q2 FY27 ratio on that line, 303.84%, stays) as this quarter's liquidity coverage ratio. The filing is kept; the figure returns when its reader is fixed and the line is read again.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-23",
-        "page": 73,
         "link": "https://nsearchives.nseindia.com/corporate/Mathew_23102026143441_OutcomeofBoardMeetingOct23.pdf"
-       },
-       "quote": "Liquidity Coverage Ratio was 303.84% as on September 30, 2026",
-       "src": {
-        "doc": "Shriram Finance Ltd, results for Apr–Jun 2026",
-        "url": "https://nsearchives.nseindia.com/corporate/Mathew_23102026143441_OutcomeofBoardMeetingOct23.pdf",
-        "page": 73,
-        "date": "2026-10-23",
-        "kind": "results"
        }
       },
       {
@@ -42936,8 +42916,8 @@
   "coverage": {
    "companies": 222,
    "cells": 6660,
-   "filled": 46,
-   "notFilled": 6614,
+   "filled": 44,
+   "notFilled": 6616,
    "companiesWithAValue": 5,
    "asOf": "2026-12-23"
   },

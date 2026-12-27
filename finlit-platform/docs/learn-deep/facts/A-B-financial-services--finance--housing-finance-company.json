@@ -204,37 +204,7 @@
     "unit": "x"
    }
   ],
-  "companies": [
-   {
-    "symbol": "SAMMAANCAP",
-    "values": {
-     "lcr": {
-      "measure": "lcr",
-      "label": "Liquidity coverage ratio",
-      "value": 30.0,
-      "unit": "%",
-      "asPrinted": "30%",
-      "period": "Q2 FY27",
-      "basis": "standalone",
-      "source": "filing",
-      "reader": "rules",
-      "document": {
-       "kind": "Results filing",
-       "filed": "2026-11-14",
-       "page": 39,
-       "link": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf"
-      },
-      "src": {
-       "doc": "Sammaan Capital Ltd, results for Jul–Sep 2026",
-       "url": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf",
-       "page": 39,
-       "date": "2026-11-14",
-       "kind": "results"
-      }
-     }
-    }
-   }
-  ],
+  "companies": [],
   "table": [
    {
     "symbol": "509650",
@@ -3451,24 +3421,13 @@
      "lcr": [
       {
        "quarter": "Q2 FY27",
-       "value": 30.0,
-       "unit": "%",
-       "asPrinted": "30%",
-       "basis": "standalone",
-       "reader": "rules",
+       "value": null,
+       "reason": "not_read",
+       "why": "Withdrawn (task #887, A13's audit of results-filing figures, 26 Dec 2026): the reader took the '30' of the date 'September 30, 2026' in a note with no ratio as this quarter's liquidity coverage ratio. The filing is kept; the figure returns when its reader is fixed and the line is read again.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-14",
-        "page": 39,
         "link": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf"
-       },
-       "quote": "30, 2026, considered for calculation of Liquidity Coverage Ratio as per applicable RBI notification from cash and cash equivalents as at September 30, 2026. Loa",
-       "src": {
-        "doc": "Sammaan Capital Ltd, results for Jul–Sep 2026",
-        "url": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf",
-        "page": 39,
-        "date": "2026-11-14",
-        "kind": "results"
        }
       },
       {
@@ -3498,24 +3457,13 @@
       },
       {
        "quarter": "Q2 FY26",
-       "value": 30.0,
-       "unit": "%",
-       "asPrinted": "30%",
-       "basis": "standalone",
-       "reader": "rules",
+       "value": null,
+       "reason": "not_read",
+       "why": "Withdrawn (task #887, A13's audit of results-filing figures, 26 Dec 2026): the reader took the '30' of the date 'September 30, 2026' in a note with no ratio as this quarter's liquidity coverage ratio. The filing is kept; the figure returns when its reader is fixed and the line is read again.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-14",
-        "page": 39,
         "link": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf"
-       },
-       "quote": "30, 2026, considered for calculation of Liquidity Coverage Ratio as per applicable RBI notification from cash and cash equivalents as at September 30, 2026. Loa",
-       "src": {
-        "doc": "Sammaan Capital Ltd, results for Jul–Sep 2025",
-        "url": "https://nsearchives.nseindia.in/corporate/IHFL_14112026114149_SCL_Intimation_on_Outcome_of_Board_Meeting__14_11_2026.pdf",
-        "page": 39,
-        "date": "2026-11-14",
-        "kind": "results"
        }
       }
      ],
@@ -3568,9 +3516,9 @@
   "coverage": {
    "companies": 15,
    "cells": 450,
-   "filled": 2,
-   "notFilled": 448,
-   "companiesWithAValue": 1,
+   "filled": 0,
+   "notFilled": 450,
+   "companiesWithAValue": 0,
    "asOf": "2026-12-23"
   },
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."

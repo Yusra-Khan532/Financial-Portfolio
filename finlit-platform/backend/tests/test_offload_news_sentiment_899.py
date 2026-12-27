@@ -138,7 +138,7 @@ def test_the_servers_own_fallback_computes_nothing_and_is_a_reduced_run(monkeypa
 def test_the_client_log_holds_counts_only_never_a_headline(monkeypatch):
     export = {"task": ST.TASK, "asOf": "2026-12-22", "model": MODEL["version"], "modelSha256": SHA, "items": [{"id": 7, "h": "d" * 32, "t": WIN}]}
     posted = []
-    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid: export)
+    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid, sleep=None: export)
     monkeypatch.setattr(client, "post", lambda base, key, task, rid, payload, sleep=None: posted.append(payload) or {"status": "stored", "rows": 1})
     monkeypatch.setitem(client.COMPUTE, ST.TASK, lambda e: R.compute(e, scorer=FakeModel().score))
     buf = io.StringIO()

@@ -302,6 +302,19 @@ column rules taken out, and a short list of misread words and serials mended (`_
 expenses, profit before exceptional items and profit before tax tie, so revenue, every expense line and PBT are kept. Its garbled figures
 ("224328" for 2,243.28) are dropped with their reason, never guessed. Its consolidated head is too garbled to read and is declined.
 
+## Progress in the public job status, and 600 filings a run (26 Dec 2026)
+
+`/api/jobs/status` has a `resultsReader` block: the last run's record (mf_meta `run:results-reader`, written by `worker.record_run`) with numbers and
+the readers' fixed wording only, never the companies it touched (`store.public_progress`).
+- `read`, `withRows`, `noTable` (no profit and loss table found), `none`, `failed`, `kept`, `dropped`, `rows`, `added`, `changes`, `seconds`, `peakMb`.
+- `filings`, `readOnVersion`, `toRead`: every kept results filing, read or not yet read by the current reader versions (`store.progress`, two counts).
+- `droppedWhy`: the eight most frequent reasons figures were dropped in that run, with their counts.
+
+The job reads up to 600 filings a run (it was 120). 120 filings took 16 s on 24 Dec and 9.7 s on 26 Dec; the time went on waiting for a turn. One
+filing's pages are in memory at a time, so the peak does not grow with the limit: in `test_results_reader_progress_923.py` twelve filings of 40
+pages peak no higher than two. `--max-minutes 8` and the declared 170 MB are unchanged. The match rate of `results-reader-check` is not in the block:
+that check reads the stored financials of every company it compares and stays a separate, read-only run.
+
 ## A printed nil and a gap (24 Dec 2026, reader version results-pl-3)
 
 A line counts as nil only when the filing prints it as nil, zero or "-"; a line the filing does not print is a gap (the coordinator's rule).

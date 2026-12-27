@@ -1188,11 +1188,25 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         timing = f"app;dur={(time.perf_counter() - started) * 1000:.2f}"
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
+    async def events_with_words(symbol: str, hit):
+        """Task #899 (27 Dec 2026): the stored events section with "text" and "words" on each filing, read from feed_items when served, so a report
+        stored before the change has them too (finlit/filing_words.py). A failed read serves the section exactly as stored, without the two fields
+        (a missing "words" means not known, never "none")."""
+        from . import filing_words
+        try:
+            body = await filing_words.with_words(app.state.store.pool, symbol, jsonx.loads(hit[0]))
+            return jsonx.dumps(body), filing_words.words_etag(hit[1], body)
+        except Exception:
+            logging.getLogger("finlit.api").exception("events: the filings' words were not read for %s; served as stored", symbol)
+            return hit
+
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
         if name in ("ownership", "financials"):   # task #923: shareholding (Reg 31) and results (Reg 33) due and missing after the feed ended
             hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
+        if name == "events":
+            hit = await events_with_words(symbol, hit)  # task #899: each filing's own words ("text") and where they come from ("words")
         if name in RETIRED_SECTIONS:
             hit = without_retired(name, hit)
         if name == "peers":
