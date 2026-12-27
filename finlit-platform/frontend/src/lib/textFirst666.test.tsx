@@ -10,6 +10,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./auth", () => ({ useAuth: () => ({ showcase: [], user: null }) }));
+import { useKeptText } from "../components/KeptText";
 import { PageLoading } from "../components/LogoLoader";
 import { StockPage } from "../stock/StockPage";
 import { useRouteTop } from "./keepPlace";
@@ -31,10 +32,11 @@ const opened = async (path: string, canonical: string | null, script = init) => 
 };
 
 describe("which pages open with their text (public/theme-init.js)", () => {
-  it("a company page whose text is its own; the other kinds of page keep the logo until their turn", async () => {
+  it("a company page and a fund page whose text is its own; the other kinds of page keep the logo until their turn", async () => {
     expect(await opened("/stocks/MADEUP", "/stocks/MADEUP")).toBe("page");
     expect(await opened("/stocks/M%26M", "/stocks/M&M")).toBe("page");
-    for (const p of ["/", "/funds/900001", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
+    expect(await opened("/funds/900001", "/funds/900001")).toBe("page");
+    for (const p of ["/", "/funds", "/funds/house/madeup", "/funds/900001/similar", "/glossary/roe", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
   });
   it("never another page's text: offline, the last good page answers any address", async () => {
     expect(await opened("/stocks/MADEUP", "/stocks/OTHER")).toBe("on");
@@ -119,6 +121,29 @@ describe("the app keeps the text until the report is there", () => {
   });
 });
 
+describe("a page that waits for one answer (components/KeptText: the fund page)", () => {
+  type Q = Parameters<typeof useKeptText>[0];
+  const q = (o: Partial<Q>): Q => ({ data: null, error: null, failureReason: null, isError: false, isFetching: true, errorUpdatedAt: 0, refetch: () => {}, ...o });
+  const Page = ({ s }: { s: Partial<Q> }) => <div data-testid="p">{useKeptText(q(s), "this scheme").view ?? "PAGE"}</div>;
+  const at = (s: Partial<Q>) => <MemoryRouter initialEntries={["/funds/900001"]}><Page s={s} /></MemoryRouter>;
+  it("the text stands alone from the start, says so after 4 s, and gives way to the page with its data", async () => {
+    serverSent("/funds/900001", "page");
+    const { rerender } = render(at({})), p = screen.getByTestId("p");
+    expect([p.firstElementChild?.hasAttribute("data-server-copy"), p.querySelectorAll("h1").length, p.querySelector(".prep-toast"), p.querySelector("button")]).toEqual([true, 1, null, null]);
+    await settle(4100);
+    expect(p.querySelector(".prep-toast")?.textContent).toBe("The live page is still loading.");
+    rerender(at({ data: {}, isFetching: false }));
+    expect(p.textContent).toBe("PAGE");
+  });
+  it("an answer that fails brings the note and Try again, as before; with the switch off nothing shows for 4 s", async () => {
+    serverSent("/funds/900001", "page");
+    render(at({ failureReason: { status: 500 } }));
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+    cleanup(); serverSent("/funds/900001", null);
+    render(at({})); expect(screen.getByTestId("p").textContent).toBe("PAGE");
+  });
+});
+
 describe("the logo's minimum time and the reader's place", () => {
   it("no minimum time over a page whose text the server sent; the usual one elsewhere, and everywhere with the switch off", () => {
     expect(noLogoWait("/stocks/500002")).toBe(true);
@@ -135,7 +160,7 @@ describe("the logo's minimum time and the reader's place", () => {
     const at = (p: string) => render(<MemoryRouter initialEntries={[p]}><Top /></MemoryRouter>);
     at("/stocks/500002"); expect(to).not.toHaveBeenCalled();
     cleanup(); at("/stocks/500002"); expect(to).toHaveBeenCalledTimes(1);   // only the page the visit opened with
-    cleanup(); forgetFirstPlace(); serverSent("/funds/900001", "on"); at("/funds/900001"); expect(to).toHaveBeenCalledTimes(2);
+    cleanup(); forgetFirstPlace(); serverSent("/glossary/roe", "on"); at("/glossary/roe"); expect(to).toHaveBeenCalledTimes(2);
   });
   it("the next page opened inside the app comes in as pages always do", async () => {
     window.scrollTo = vi.fn() as never;
