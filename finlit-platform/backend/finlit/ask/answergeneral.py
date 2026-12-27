@@ -57,10 +57,20 @@ def _sentences(text: str) -> List[str]:
     return [s for s in out if not (_CITE_LINE.search(s) and (s.startswith("Source") or not _VERB.search(s)))]
 
 
+_ORIGIN = re.compile(r"^\s*FinLit (?:Learn|Glossary|data|pages?)\s*:\s*", re.I)
+
+
+def _levels(source: str) -> str:
+    """A source's path with its levels split by ">": B7's pieces carry " \u203a " (and an escaped one " &gt; " reads the same); the origin
+    ("FinLit Learn: ") is taken off by name, never at the first colon, since a page title can hold one ("Investing outside India: the routes")."""
+    text = html.unescape(str(source or "")).replace("\u203a", ">")
+    return _ORIGIN.sub("", text, count=1) if _ORIGIN.match(text) else text.split(":", 1)[-1]
+
+
 def _heading(source: str) -> str:
     """"FinLit Learn: Bond arithmetic > Questions people ask > What is YTM?" -> "What is YTM?"; the Glossary's term; "" for none. A source
     carried HTML-escaped (" &gt; ") reads the same."""
-    tail = html.unescape(str(source or "")).split(":", 1)[-1]
+    tail = _levels(source)
     return tail.split(">")[-1].strip()
 
 
@@ -221,7 +231,7 @@ _NAMED = re.compile(r"\b[A-Z]{2,}\b|(?<=[a-z,;:] )[A-Z][a-z]+")
 
 def _page(piece: Dict[str, Any]) -> str:
     """"FinLit Learn: Central bank meetings and the neutral rate > Meeting calendar" -> "Central bank meetings and the neutral rate"."""
-    return html.unescape(str(piece.get("source") or "")).split(":", 1)[-1].split(">")[0].strip()
+    return _levels(piece.get("source") or "").split(">")[0].strip()
 
 
 def _whose(piece: Dict[str, Any]) -> str:
@@ -459,7 +469,8 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
     """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
     ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
     ("off", None) when the nearest pair's question names a company or thing the question does not (names_other): the honest reply with the
-    near page; else ("closest_question", pair): CLOSEST_QUESTION, then that pair's answer. ("", None) for a piece that is no FAQ or has no pair."""
+    near page, as is an FAQ sharing no content word with the question in any pair or its page title (the coordinator's floor: on the 60 labelled
+    pairs it loses no SAME); else ("closest_question", pair): CLOSEST_QUESTION, then that pair's answer. ("", None) for a piece that is no FAQ or has no pair."""
     if piece is None or piece.get("kind") != "faq":
         return "", None
     pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
@@ -470,8 +481,9 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
         return "straight", hit
     want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie
     near = max(pairs, key=lambda x: (len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
-    if not near["q"].endswith("?") or names_other(question, near["q"]):
-        return "off", None
+    said = " ".join(x["q"] + " " + x["a"] for x in pairs) + " " + _page(piece)
+    if not near["q"].endswith("?") or names_other(question, near["q"]) or not (want & _stems(said)):
+        return "off", None                                          # another company's FAQ, or not one word of the question in it
     return "closest_question", near
 
 
