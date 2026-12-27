@@ -138,3 +138,9 @@ site serves normally to our plain client may still be read (an OECD report PDF a
 generally (several pages, or a block page naming automated access), treat the whole site as refused for that document's work and say so.
 The owner's closed list (NSE, BSE, CRISIL, NITI Aayog) stays closed whatever a page does. egazette.gov.in, whose certificate curl cannot
 verify here, is read with the fetch tool with verification on; that is not a refusal.
+
+## Measuring funds from AMFI's NAV list (KC-1, 27 Dec 2026)
+
+- AMFI prints several rows with the same fund name and "Regular Plan;Growth": provident fund, retail, institutional and segregated plans stand beside the ordinary growth plan (seen for gilt, multi cap, liquid and short term funds among others). Never pick the row with the most dates. Match the row's NAV with the ordinary regular growth plan in the fund house's own factsheet of the same day, and say which row was used.
+- "How many funds have not regained their high" is tested against each fund's latest high, not against the recovery of its deepest fall.
+- Beta and R-squared (KC-2's K077 checker): a low beta does not mean a fund swings less than the index, and a low R-squared does not make beta or alpha inexact; the standard error shows how exact they are.
