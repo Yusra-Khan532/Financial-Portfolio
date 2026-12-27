@@ -15,7 +15,7 @@ from finlit.jobs.signals import BEAT_KEY
 # PR #2847 (task #938), the coordinator's point 5: of the newest call transcript of each of the 200 largest companies (by listing_quotes.market_cap),
 # how many fall in "FinLit can't tell from the transcript it holds whose words they are" for a subject: the subject is spoken of, but no checked
 # article point and no sentence that is surely the management's speaks of it. (A subject the management spoke of, with no sentence of theirs that
-# answers it on its own, is counted apart as no_answer.) The speaker logic is answersaid.py's at 5097e3bbe (branch
+# answers it on its own, is counted apart as no_answer.) The speaker logic is answersaid.py's at 19f353e0b (branch
 # claude/a12b-answer-said), copied below unchanged, since the server does not have it yet. Read only, from stored transcripts; no site is asked.
 # Prints counts and symbols only, never a transcript's words; a progress line every 50 companies, and END last. Nothing is written.
 # About 0.35 s a call (0.59 s at most) on ten stored transcripts, so some 70 s for the 200 besides the reads.
@@ -259,6 +259,11 @@ class _Call:
         # the quarter and the call's day from the Concall Monitor's card (the results-call rule, #2824), else the filing's day
         self.day = str((card or {}).get("date") or "")[:10]
         self.quarter = str((card or {}).get("quarter") or "") if (card or {}).get("resultsCall", True) else ""
+        if not (card or {}).get("quarter") and (card is None or card.get("resultsCall", True)):
+            # no card of the Concall Monitor's: the quarter the transcript itself names most ("Q2 FY27"), if it names one
+            from collections import Counter
+            named = Counter(re.sub(r"\s+", " ", m).replace("'", "") for m in re.findall(r"\bQ[1-4]\s?FY\s?'?\d{2}\b", self.speakers.text))
+            self.quarter = re.sub(r"Q(\d)\s?FY\s?", r"Q\1 FY", named.most_common(1)[0][0]) if named else ""
         self.results = bool((card or {}).get("resultsCall"))
 
     def when(self) -> str:
@@ -288,7 +293,7 @@ class _Call:
         sp = self.speakers
         for n, page in enumerate(self.pages, 1):
             for _, s in _sentences(page):
-                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] not in ("?", ",", ";", ":", "-") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
+                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] in (".", "!", "\u201d", '"') and not _BOILER.search(s) and not _LEANS.search(s.strip()):
                     who = sp.at(n, s)
                     pos = sp.where(n, s)
                     if who in sp.askers:
@@ -300,7 +305,7 @@ class _Call:
                     opening_part = not who and 0 <= pos < sp.opening_end      # before the first question: the management's opening remarks
                     if role is not None and not who and not opening_part:   # no speaker found: whose words they are is not known
                         continue
-                    s = re.sub(r"^Management:\s*", "", s.strip())
+                    s = _LABEL.sub("", s.strip())           # the turn's own label ("Management:", "Asha Rao:") is not their words
                     out.append({"point": "", "quote": s.strip(), "page": n, "section": "transcript", "opening": opening_part, "name": who,
                                 "hits": len(words.findall(s)) + 3 * (len(strong.findall(s)) if strong else 0)})
         return sorted(out, key=lambda p: -p["hits"])
