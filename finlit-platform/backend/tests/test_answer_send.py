@@ -209,3 +209,24 @@ async def test_the_company_s_reason_is_read_for_the_quarter_answered_and_reaches
     doc = await S.build(GW(), "What went well and what did not in ITC's latest results?")
     assert asked == [("ITC", "2026-09-30", S.answerfill.REASON_TOPICS)]
     assert next(b for b in doc["blocks"] if b["kind"] == "quote")["items"][0]["text"].startswith("Margins were lower")
+
+
+async def test_why_a_share_moved_is_answered_from_its_prices_filings_and_the_index(monkeypatch):
+    from test_answer_move import FILED, NIFTY, PRICES
+    asked = []
+
+    class Moves(GW):
+        async def json(self, path, params=None, **k):
+            asked.append((path, params))
+            if any(f in path for f in self.fail):
+                raise RuntimeError("down")
+            return PRICES if path.endswith("/price-1Y") else FILED if path.endswith("/events") else NIFTY if "NIF50" in path else {"profile": {"name": "ITC Ltd"}}
+
+    async def named(gw, q, limit=2):
+        return ["ITC"]
+    monkeypatch.setattr(S.companies, "named_in", named)
+    doc = await S.build(Moves(), "Why did ITC fall last month?")
+    assert D.validate(doc) == [] and doc["type"] == "move" and "while the Nifty 50 rose" in D.to_text(doc)
+    assert ("/api/indices/NIF50/history", {"years": 2}) in asked and not any("financials" in p for p, _ in asked)
+    assert "is not held" in D.to_text(await S.build(Moves(fail=("NIF50",)), "Why did ITC fall last month?"))
+    assert await S.build(Moves(fail=("price-1Y",)), "Why did ITC fall last month?") is None

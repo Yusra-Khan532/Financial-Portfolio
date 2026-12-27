@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 from test_writer_company_block import BANK_REG, FIN  # noqa: E402
 
-from finlit.ask import answercompare, answerdoc, answerfill, answerwords  # noqa: E402
+from finlit.ask import answercompare, answerdoc, answerfill, answermove, answerwords  # noqa: E402
 
 OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
 NAMES = (("HDFCBANK", "HDFC Bank", "bank"), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
@@ -33,6 +33,9 @@ def files() -> dict:
                "short": n.replace("Passenger Vehicles", "PV")} for s, n, ln in NAMES}
     for pair in (("MARUTI", "TMPV"), ("HDFCBANK", "BAJFINANCE"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")):
         docs["comparison-" + "-".join(s.lower() for s in pair)] = answercompare.compare([who[s] for s in pair])
+    demo = ROOT.parent / "frontend" / "public" / "demo" / "RELIANCE"            # the site's own demo company, as saved on 29 Sep 2026
+    docs["move-reliance"] = answermove.move("RELIANCE", "Reliance Industries", json.loads((demo / "price-1Y.json").read_text()), None,
+                                            json.loads((demo / "events.json").read_text()), "Why did Reliance fall last month?")
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

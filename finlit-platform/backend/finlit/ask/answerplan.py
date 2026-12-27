@@ -17,7 +17,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "valuation": ("table", "chart", "points", "howtoread"),
     "sector": ("definition", "table", "points", "twosides", "watch"),
     "concept": ("definition", "table", "howtoread"),
-    "move": ("keyfigures", "chart", "points"),
+    "move": ("keyfigures", "chart", "timeline", "points", "nothold"),
     "lately": ("timeline", "table", "watch"),
     "ranking": ("table", "points"),
     "measure": ("table", "chart", "points"),
@@ -38,6 +38,7 @@ _MEASURE = re.compile(r"\b(?:dividends?|shareholding|promoter holding|ownership|
 _CHANGED = re.compile(r"\bhow (?:has|have|did) .{1,60}\b(?:chang\w*|evolv\w*|grow\w*|progress\w*|develop\w*)\b|\bover the (?:last|past) (?:\w+ )?(?:years|decade)\b", re.I)
 _WELL = re.compile(r"\b(?:went|go(?:ing|es)?|doing) (?:well|right|good)\b.*\b(?:not|didn'?t|wrong|bad(?:ly)?|poorly)\b", re.I)
 _RISKS = re.compile(r"\bstrengths?\b.*\b(?:risks?|weak\w*)\b|\b(?:risks?|weak\w*)\b.*\bstrengths?\b", re.I)
+_LINE = re.compile(r"\b(?:margins?|profits?|sales|revenue|income|earnings|costs?|loss(?:es)?|npas?|bad loans)\b", re.I)      # "why did its margin fall" is about results
 _FOR = re.compile(r"\b(?:for and against|pros and cons|bull and bear)\b", re.I)
 
 
@@ -55,6 +56,8 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Option
     markets). A one-figure question keeps its one line."""
     q = " ".join((question or "").split())
     kind = blueprints.kind_of(q, kinds, bank)
+    if kind == "move" and _LINE.search(q) and not re.search(r"\b(?:share|stock) ?price\b|\bshares?\b|\bstocks?\b", q, re.I):
+        kind = "results"
     if not q or kind in ("greeting", "mine"):
         return None
     company = bool({"company", "financials"} & set(kinds))

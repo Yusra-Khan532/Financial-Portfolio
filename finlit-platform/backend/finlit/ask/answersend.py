@@ -13,7 +13,7 @@ from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answercompare, answerdoc, answerfill, answerplan, companies, explainswitch, reasons, routing
+from . import answercompare, answerdoc, answerfill, answermove, answerplan, companies, explainswitch, reasons, routing
 
 log = logging.getLogger("finlit.ask")
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -49,16 +49,18 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed."""
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
     plan = answerplan.plan(question, ["company"])
-    if plan is None or len(named) > answercompare.MOST or plan["type"] not in ("results", "comparison"):
+    if plan is None or len(named) > answercompare.MOST or plan["type"] not in ("results", "comparison", "move"):
         return None
     page = ""
-    if page_symbol and not (named and plan["type"] == "results") and len(named) < 2 and not routing.off_company(question):
+    if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and not routing.off_company(question):
         # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
         _, known = await companies.load(gw)
         sent = str(page_symbol).upper()
         page = next((s for s in known if s.upper() == sent), "")
     syms = [page] * bool(page and page not in named) + named
-    if len(syms) > 1:
+    if plan["type"] == "move":
+        doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
+    elif len(syms) > 1:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
         doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]})
     elif len(syms) == 1 and plan["type"] == "results":
@@ -72,13 +74,32 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     return doc if doc and not faults else None
 
 
+async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any]] = None) -> Any:
+    """One of FinLit's own reads, or None: a part not read is left out."""
+    try:
+        return await (gw.json(path, params, subject=subject) if params else gw.json(path, subject=subject))
+    except Exception:                                      # noqa: BLE001
+        return None
+
+
+def _name(stock: Any, sym: str) -> str:
+    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
+    for end in (" Limited", " Ltd.", " Ltd"):
+        name = name.removesuffix(end)
+    return name
+
+
+async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
+    prices, events, index, stock = await asyncio.gather(
+        _read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}/events", "The filings"),
+        _read(gw, "/api/indices/NIF50/history", "FinLit's index history", {"years": 2}), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
+    return answermove.move(sym, _name(stock, sym), prices, index, events, question)
+
+
 async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None) -> Dict[str, Any]:
     """What a filler needs about one company, read together; a part that cannot be read is None."""
-    async def read(path: str, subject: str) -> Any:
-        try:
-            return await gw.json(path, subject=subject)
-        except Exception:                                  # a part not read is left out; without the quarter itself there is no document
-            return None
+    async def read(path: str, subject: str) -> Any:        # without the quarter itself there is no document
+        return await _read(gw, path, subject)
 
     async def nothing() -> None:
         return None
@@ -89,9 +110,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     industry = str((sector or {}).get("industry") or "")
-    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
-    for end in (" Limited", " Ltd.", " Ltd"):
-        name = name.removesuffix(end)
+    name = _name(stock, sym)
     short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
             "ratios": rat, "said": said}
