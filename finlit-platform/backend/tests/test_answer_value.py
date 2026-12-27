@@ -27,9 +27,9 @@ def first(doc):
 def test_beside_its_peers_highest_first_with_the_middle_and_the_limit_once():
     doc = V.value(who())
     text = D.to_text(doc)
-    assert D.validate(doc) == [] and first(doc).startswith("Alpha Paints trades at 52.0 times its yearly profit, above all four peers shown (25.0 times to 41.0 times).")
+    assert D.validate(doc) == [] and first(doc).startswith("Alpha Paints trades at 52.0 times its yearly profit, above all four peers with a P/E (25.0 times to 41.0 times).")
     assert [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]][:2] == ["Alpha Paints", "Beta Paints"] and "34.0 times" in text
-    assert text.count("earlier years isn't in this answer") == 1 and doc["links"]["Beta Paints"] == "/stocks/BETAPNT"
+    assert text.count("FinLit doesn't hold its own P/E of past years") == 1 and "past years" in D.to_text(doc).split("\n\n")[1] and doc["links"]["Beta Paints"] == "/stocks/BETAPNT"
     assert not re.search(r"\b(?:cheap|expensive|attractive|fair|overvalued|undervalued)\b", text, re.I)
 
 
@@ -37,7 +37,7 @@ def test_beside_its_own_years_when_they_are_held():
     past = {"FY22": 90.1, "FY23": 85.2, "FY24": None, "FY25": 58.0, "FY26": 60.3}
     doc = V.value(who(past))
     assert D.validate(doc) == [] and "below its own range of 58.0 times to 90.1 times at the year ends from FY22 to FY26" in first(doc)
-    assert block(doc, "chart")["x"] == ["FY22", "FY23", "FY25", "FY26"] and "isn't in this answer" not in D.to_text(doc)
+    assert block(doc, "chart")["x"] == ["FY22", "FY23", "FY25", "FY26"] and "doesn't hold its own P/E" not in D.to_text(doc)
     alone = V.value(who(past, peers=None))
     assert D.validate(alone) == [] and block(alone, "table") is None and "peers" not in D.to_text(alone)
 

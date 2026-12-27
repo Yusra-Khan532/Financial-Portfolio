@@ -57,6 +57,30 @@ def _checked(paid: Mapping[str, Optional[float]], years: Sequence[Tuple[str, Any
     return out
 
 
+_GOOD = re.compile(r"\b(?:good|great|safe|reliable|best|worth|achh?[aie]|accha|sahi|badhiya)\b", re.I)
+
+
+def _worked(paid: Mapping[str, Optional[float]], years: Sequence[Tuple[str, Any]], fin: Any, basis: str) -> Dict[str, float]:
+    """{year: profit a share} for the years whose part of the profit is not held but can be worked out: the same basis, one year where the held
+    part agrees with the working, and about the same number of shares as in that year (a split or a bonus would bend it)."""
+    f = fin if isinstance(fin, dict) else {}
+    pl = (f.get("yearly") or {}).get("pl") or {}
+    rows, periods = pl.get("rows") or {}, [str(p) for p in pl.get("periods") or []]
+    if basis not in ("consolidated", "standalone") or (f.get("meta") or {}).get("statement") != basis:
+        return {}
+    eps, np = dict(zip(periods, rows.get("eps") or [])), dict(zip(periods, rows.get("net_profit") or []))
+
+    def shares(p: str) -> Optional[float]:
+        e, n = _num(eps.get(p)), _num(np.get(p))
+        return n / e if e and n and e > 0 and n > 0 else None
+    dps = dict(years)
+    sure = [p for p, _ in years if (paid.get(p) or 0) > 0 and shares(p) and abs((paid[p] or 0) - 100 * dps[p] / eps[p]) <= 0.3]
+    if not sure:
+        return {}
+    base = shares(sure[-1]) or 0
+    return {p: float(eps[p]) for p, _ in years if not (paid.get(p) or 0) > 0 and shares(p) and abs((shares(p) or 0) / base - 1) <= 0.1}
+
+
 def _about(part: float) -> str:
     """"about a tenth": a part of a hundred in words, the nearest plain fraction."""
     if part > 100:
@@ -68,7 +92,7 @@ def _about(part: float) -> str:
     return min(names, key=lambda n: abs(n[0] - part))[1]
 
 
-def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     """The dividend a share of each financial year, its change and the part of the profit it came to. None without two finished years."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     ev = who.get("events") if isinstance(who.get("events"), dict) else {}
@@ -88,10 +112,12 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         paid[str(pay["period"])] = _num(pay["value"])                                                                # the newest figure is the restated one
     basis = str((ratios.get("meta") or {}).get("statement") or "")                                                   # type: ignore[union-attr]
     paid = _checked(paid, years, who.get("fin"), basis)
+    worked = _worked(paid, years, who.get("fin"), basis)
     rat = lambda: doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")                 # noqa: E731
     for p, v in years:
         doc.put(f"d.{p.lower()}", D.cell(v, "inr", p, src))
-    any_paid = any(paid.get(p) is not None and paid[p] > 0 for p, _ in years)                                         # type: ignore[operator]
+    told = [p for p, _ in years if (paid.get(p) or 0) > 0 or p in worked]
+    any_paid = len(told) * 2 >= len(years)                 # a column mostly empty says nothing: what is held then stands in the first line
     rows: List[Dict[str, Any]] = []
     for i, (p, v) in enumerate(years):
         before = years[i - 1] if i and int(years[i - 1][0][2:]) + 1 == int(p[2:]) else None                          # a year with no dividend on record is no base
@@ -101,8 +127,15 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         row = {"year": {"text": p}, "dps": {"cell": f"d.{p.lower()}"}, "change": change}
         if any_paid:
             part = paid.get(p)
-            row["payout"] = {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "not held"}
+            if p in worked:
+                e = f"e.{p.lower()}"
+                doc.put(e, D.cell(worked[p], "inr", p, doc.source(f"FinLit company report, yearly results, {name}", link=f"/stocks/{sym}#financials"), basis))
+                doc.put(f"p.{p.lower()}", D.derive("share", "the year's dividend divided by its profit a share", [f"d.{p.lower()}", e], doc.cells, "pct", p))
+            row["payout"] = {"cell": f"p.{p.lower()}"} if p in worked else {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "not held"}
         rows.append({"good": "none", "cells": row})
+    newest = years[-1][0]
+    if not any_paid and (paid.get(newest) or 0) > 0:
+        doc.put(f"p.{newest.lower()}", D.cell(round(paid[newest], 1), "pct", newest, rat(), basis))                  # type: ignore[arg-type]
     columns = [{"key": "year", "label": "Year", "type": "text", "priority": 1}, {"key": "dps", "label": "Dividend a share", "type": "money", "priority": 1},
                {"key": "change", "label": "Change", "type": "percent", "priority": 1, "changeOf": "dps"}, *([{"key": "payout", "label": "Part of the profit", "type": "percent", "priority": 2}] if any_paid else [])]
     table = {"kind": "table", "title": f"Dividends declared, {years[0][0]} to {years[-1][0]}", "columns": columns, "rows": rows}
@@ -139,15 +172,22 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         at = f"At the share price of {on}," if on else "At its latest share price,"
         doc.put("yield", D.cell(round(float(y["value"]), 2), "pct2", "last 12 months" if y["period"] == "TTM" else str(y["period"]), rat()))
         points.append({"claim": f"{at} the last 12 months' dividends come to {{yield}} of the price.", "meaning": "This is the dividend yield. It falls when the share price rises, even if the dividend stays the same."})
+    if _GOOD.search(question or ""):                       # "is it a good dividend share?": what that rests on, from what is held; never a yes or a no
+        facts = [f"it declared one for every year from {years[0][0]} to {last[0]}" if whole else f"it declared one for {F_N.get(len(years), str(len(years)))} of the years held",
+                 "the last 12 months' came to {yield} of the price" if "yield" in doc.cells else "", f"{last[0]}'s took {{p.{end}}} of the year's profit" if f"p.{end}" in doc.cells else ""]
+        cuts = sum(1 for a, b in zip(years, years[1:]) if b[1] < a[1])                                                # type: ignore[operator]
+        facts.append(("it was never cut" if not cuts else f"it was cut {({1: 'once', 2: 'twice'}).get(cuts, F_N.get(cuts, str(cuts)) + ' times')}") if whole else "")
+        held_ = [f for f in facts if f]
+        verdict = f"What decides it for {short}'s dividend: {', '.join(held_[:-1])}, and {held_[-1]}."
     now = next(((p, v) for p, v in got if p in open_ and v), None)
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
         points.append({"claim": f"For {now[0]}, which has not ended, it has declared {{d.open}} a share so far.", "meaning": "More may follow, so it is not set beside the finished years."})
     chart = {"kind": "chart", "form": "bar", "title": f"{F.whose(short)} dividend a share by year", "unit": "inr", "x": [p for p, _ in years], "series": [{"name": "Dividend a share", "values": [v for _, v in years]}], "source": src} if whole and len(years) >= 3 else None
     whose = {"consolidated": " The part of the profit is of the whole group's (consolidated).", "standalone": " The part of the profit is of the company's own, without its subsidiaries (standalone)."}
-    scope = "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses" + ("." if gap or whole else "; a year not shown has no dividend on record.") + (whose[basis] if any_paid else "")
+    scope = "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses" + ("." if gap or whole else "; a year not shown has no dividend on record.") + (whose[basis] if f"p.{end}" in doc.cells else "")
     return _finish("measure", sym, name, doc, verdict, scope, [table, chart, {"kind": "points", "title": "What stands out", "items": points[:5]} if len(points) >= 2 else None,
-                   {"kind": "nothold", "text": "Past dividends don't promise the next one: the board decides each time, from that year's profit and plans."}],
+                   {"kind": "nothold", "text": ("This is not advice, and FinLit doesn't call a share good or bad. " if _GOOD.search(question or "") else "") + "Past dividends don't promise the next one: the board decides each time, from that year's profit and plans."}],
                    (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", "What is dividend yield?"))
 
 

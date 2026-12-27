@@ -234,6 +234,40 @@
     ]
    }
   },
+  "q.op.eff": {
+   "value": 1109.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s2",
+   "signed": true,
+   "display": "+₹1,109 crore",
+   "short": "+1,109",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.op.effby": {
+   "value": 1109.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹1,109 crore",
+   "short": "1,109",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.op.eff"
+    ]
+   }
+  },
   "q.pbt.chg": {
    "value": 97.3,
    "unit": "pct",
@@ -255,7 +289,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
    "sources": [
     "s2"
    ]

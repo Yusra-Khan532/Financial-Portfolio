@@ -180,6 +180,40 @@
     ]
    }
   },
+  "q.op.eff": {
+   "value": 10731.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+₹10,731 crore",
+   "short": "+10,731",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.op.effby": {
+   "value": 10731.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹10,731 crore",
+   "short": "10,731",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.op.eff"
+    ]
+   }
+  },
   "q.pbt.now": {
    "value": 38613.0,
    "unit": "inr_cr",
@@ -221,7 +255,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier.",
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}.",
    "sources": [
     "s2",
     "s5"

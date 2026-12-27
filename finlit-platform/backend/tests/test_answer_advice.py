@@ -58,7 +58,7 @@ def test_line_one_is_what_it_is_best_at_the_price_and_the_main_point_against_it(
     w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
     assert V._history(w) == (61.0, 80.1, "FY23 to FY26", 64.4) and V._history(who("DIXON")) is None
     doc = V.advice(w, "Should I buy Titan?")
-    assert "since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "against it is its operating margin" in first(doc) and D.validate(doc) == []
+    assert "since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "Against it: its other income, 27.2% of profit before tax." in first(doc) and D.validate(doc) == []
 
 
 def test_each_side_is_specific_and_from_the_company_s_own_report():

@@ -309,47 +309,6 @@
    "display": "₹351 crore",
    "short": "351"
   },
-  "ois.now": {
-   "value": 108.7,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "108.7%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "oi.now",
-     "pbt.now"
-    ]
-   }
-  },
-  "oi.then": {
-   "value": 352.0,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "₹352 crore",
-   "short": "352"
-  },
-  "ois.then": {
-   "value": 272.9,
-   "unit": "pct",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "272.9%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "oi.then",
-     "pbt.then"
-    ]
-   }
-  },
   "fin.now": {
    "value": 155.0,
    "unit": "inr_cr",
@@ -430,6 +389,22 @@
     "op": "size",
     "inputs": [
      "np.chg"
+    ]
+   }
+  },
+  "ois.now": {
+   "value": 108.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "108.7%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "oi.now",
+     "pbt.now"
     ]
    }
   },
@@ -642,31 +617,6 @@
     ]
    }
   },
-  "oi.prev": {
-   "value": 375.0,
-   "unit": "inr_cr",
-   "period": "Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "₹375 crore",
-   "short": "375"
-  },
-  "ois.prev": {
-   "value": 137.9,
-   "unit": "pct",
-   "period": "Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "137.9%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "oi.prev",
-     "pbt.prev"
-    ]
-   }
-  },
   "eps.prev": {
    "value": 0.1,
    "unit": "inr",
@@ -827,6 +777,15 @@
      "fin.eff"
     ]
    }
+  },
+  "oi.then": {
+   "value": 352.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹352 crore",
+   "short": "352"
   },
   "oi.eff": {
    "value": -1.0,
@@ -1155,16 +1114,15 @@
     "title": "What went well",
     "points": [
      "Operating profit grew far faster than sales. Sales were {rev.by} higher and operating profit {op.by} higher; FinLit's figures don't show why.",
-     "Profit leaned less on other income. That income was {ois.now} of profit before tax, against {ois.then} a year earlier.",
      "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
     ]
    },
    "right": {
     "title": "What did not",
     "points": [
+     "Without other income it would have made a loss before tax. That income was {oi.now}, more than the whole {pbt.now} of profit before tax.",
      "Tax took more. It was {taxs.now} of profit before tax, against {taxs.then} a year earlier.",
-     "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
-     "Profit for each share lagged the total. Earnings per share rose {eps.by}, while net profit rose {np.by}."
+     "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation."
     ]
    },
    "sources": [
@@ -1225,15 +1183,16 @@
    "title": "What to watch next",
    "items": [
     {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {ois.now} of profit before tax this quarter."
+    },
+    {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {taxs.now} of the profit this quarter."
     },
     {
      "measure": "Whether operating profit gets closer to covering interest and depreciation.",
      "why": "It covered {cov.now} of them this quarter."
-    },
-    {
-     "measure": "The number of shares, and profit for each one."
     }
    ],
    "sources": [
@@ -1259,7 +1218,7 @@
    "kind": "followups",
    "items": [
     {
-     "text": "What is the effective tax rate?"
+     "text": "What is other income?"
     },
     {
      "text": "How has Eternal's net profit changed over five years?"

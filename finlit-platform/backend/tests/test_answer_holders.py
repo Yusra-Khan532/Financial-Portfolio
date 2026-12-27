@@ -102,3 +102,28 @@ def test_a_company_without_promoters_and_a_filing_without_a_year_before():
     doc = H.holders(w)
     assert D.validate(doc) == [] and "a year earlier" not in D.to_text(doc) and len(block(doc, "table")["columns"]) == 2
     assert H.holders(who(insights=None)) is None
+
+
+def _pays(payout, eps, np, question=""):
+    years = ["FY22", "FY23", "FY24", "FY25"]
+    return H.dividends({"symbol": "ACME", "name": "Acme", "events": {"dividendsByFY": {"periods": years, "dps": [10.0, 12.0, 9.0, 15.0]}},
+                        "ratios": {"meta": {"statement": "consolidated"}, "latest": {"dividend_yield": {"value": 4.91, "period": "TTM"}}, "history": {"periods": years, "rows": {"dividend_payout": payout}}},
+                        "fin": {"meta": {"statement": "consolidated"}, "yearly": {"pl": {"periods": years, "rows": {"eps": eps, "net_profit": np}}}}}, question)
+
+
+def test_a_payout_not_held_is_worked_out_only_where_the_shares_are_the_same():
+    def col(doc):
+        t = next(b for b in doc["blocks"] if b["kind"] == "table")
+        return [D.said("{" + r["cells"]["payout"]["cell"] + "}", doc["cells"]) if "cell" in r["cells"].get("payout", {}) else None for r in t["rows"]]
+    doc = _pays([None, None, None, 75.0], [20.0, 20.0, 18.0, 20.0], [200.0, 200.0, 180.0, 200.0])
+    assert D.validate(doc) == [] and col(doc) == ["50.0%", "60.0%", "50.0%", "75.0%"] and doc["cells"]["p.fy22"]["derived"]["inputs"] == ["d.fy22", "e.fy22"]
+    split = _pays([None, None, None, 75.0], [200.0, 200.0, 180.0, 20.0], [200.0, 200.0, 180.0, 200.0])          # ten times the shares since: nothing worked out
+    assert D.validate(split) == [] and not any(c["key"] == "payout" for b in split["blocks"] if b["kind"] == "table" for c in b["columns"])          # and no near-empty column
+    assert "75.0% of its profit" in D.to_text(split).split("\n\n")[0]
+
+
+def test_is_it_a_good_dividend_share_gets_what_decides_it_and_no_verdict_on_it():
+    doc = _pays([50.0, 60.0, 50.0, 75.0], [20.0, 20.0, 18.0, 20.0], [200.0] * 4, "Acme achha dividend stock hai?")
+    assert D.validate(doc) == [] and D.to_text(doc).split("\n\n")[0] == ("What decides it for Acme's dividend: it declared one for every year from FY22 to FY25, the last 12 months' came to 4.91% of the price, "
+                                                                        "FY25's took 75.0% of the year's profit, and it was cut once.")
+    assert "This is not advice" in D.to_text(doc)

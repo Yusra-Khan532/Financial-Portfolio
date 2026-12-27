@@ -299,7 +299,7 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
             p = next(iter(periods))
             means = _more(sides, cells, say, plain, low)
             if key == "pe" and any((_value(s, c) or 0) > 100 for s, c in zip(sides, cells)):
-                means = "Where it is very high, profit is small beside the price."
+                means = "Where it is above a hundred, profit is small beside the price."
             for i, (s, c) in enumerate(zip(sides, cells)):
                 if key == "debt_to_equity" and "cell" in c and abs(_value(s, c) or 0) < 0.05:
                     s.own.cells.pop(c["cell"][2:], None)

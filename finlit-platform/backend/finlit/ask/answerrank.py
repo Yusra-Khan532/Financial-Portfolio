@@ -44,7 +44,7 @@ def asked(question: str) -> Optional[Dict[str, Any]]:
         m = _SIZE.search(q)
         said = next((g for g in m.groups() if g), "") if m else ""
         many = int(said) if said.isdigit() else next((k for k, w in WORDS.items() if w == said.lower()), 5)
-        return {"level": level, "nse": nse, "label": label, "n": min(max(many, 2), 8), "by": "marketCap", "also": also[:2]} if m and not re.search(r"\b(?:highest|lowest|best|rank)\b", q, re.I) else None
+        return {"level": level, "nse": nse, "label": label, "n": min(max(many, 2), MOST), "by": "marketCap", "also": also[:2]} if m and not re.search(r"\b(?:highest|lowest|best|rank)\b", q, re.I) else None
     by = next((k for k, rx in _BY if rx.search(q)), None)
     m = _SIZE.search(q)
     said = next((g for g in m.groups() if g), "") if m else ""

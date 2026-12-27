@@ -1,4 +1,6 @@
 """One measure of one, two or three companies (ask/answermeasure.py), on the figures the site served on 27 Dec 2026."""
+import re
+
 import pytest
 from test_answer_about import NAMES, first, who
 from test_answer_fill import block
@@ -50,13 +52,14 @@ def test_every_company_gives_a_sound_document(sym, q):
 def test_the_answer_leads_with_the_measure_and_carries_the_reason_the_report_gives():
     doc = of(WHY, "DIXON")
     # a "why" is answered in line one, by the reason; our own reports are told, never quoted (both asked for on 27 Dec 2026, before this file was merged)
-    assert first(doc) == ("Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. "
+    assert first(doc) == ("A thin margin comes with the work. Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. "
                           "Its operating margin was 2.7% in the Sep 2026 quarter, against 3.8% a year earlier.")
     assert block(doc, "quote") is None
     told = next(b for b in doc["blocks"] if b.get("title") == "What lies behind the margin")
     said = [D.said(f"{i['claim']} {i.get('meaning', '')}", doc["cells"]) for i in told["items"]]
     assert all(i["source"] in {s["id"] for s in block(doc, "sources")["items"]} for i in told["items"])
-    assert any("for other brands" in t and "thin" in t for t in said) and not any("Whirlpool" in t for t in said)
+    # line one has said what kind of business it is: only what adds a figure to it stands here (the coordinator, 27 Dec: a fact is said once)
+    assert said and not any("for other brands" in t and "thin" in t for t in said) and all(re.search(r"\d", t) for t in said) and not any("Whirlpool" in t for t in said)
     assert [r["cells"]["when"]["text"] for r in block(doc, "table")["rows"]][-2:] == ["Sep 2025 quarter", "Sep 2026 quarter"]
 
 

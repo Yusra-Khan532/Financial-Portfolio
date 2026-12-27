@@ -12,6 +12,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
+from . import answermove as M
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
 AUTO = "A-I-automobile-and-auto-components--automobiles"
@@ -401,15 +402,27 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
               {"claim": f"They kept {'less' if _number(thin[1]) < _number(thin[3]) else 'more'} of each rupee of sales.", "meaning": f"The operating margin was {now} in {thin[2]}, against {was} a year earlier."},
               {"claim": "AI cuts both ways.", "meaning": "It brings new projects, and it lets clients ask for routine work at a lower price."}]
     span = re.search(r"\b(?:last|past) (\w+ (?:days?|weeks?|months?|quarters?))\b", question, re.I)
+    moved_by, index = "", sorted(M._levels({"rows": series.get("it")}).items())
+    kind, n = M.asked_span(question)
+    at = M._start(index, kind, n) if span and "year" not in span[1] and len(index) > 2 else None
+    if at is not None and abs((date.fromisoformat(str(p.as_of)[:10]) - date.fromisoformat(index[-1][0])).days) <= 31:          # the time asked, on FinLit's own closes: both dates and both levels
+        src = m.doc.source("FinLit index page: Nifty IT, daily closes", link="/indices/NIFIT")
+        days = f"{D.day(index[at][0])} to {D.day(index[-1][0])}"
+        m.doc.put("ix.then", D.cell(index[at][1], "count", D.day(index[at][0]), src))
+        m.doc.put("ix.now", D.cell(index[-1][1], "count", D.day(index[-1][0]), src))
+        chg = m.doc.cells[m.doc.put("ix.chg", D.derive("growth", "the change in percent", ["ix.now", "ix.then"], m.doc.cells, "pct", days, signed=True))]
+        m.doc.put("ix.by", D.derive("size", "the size of the change", ["ix.chg"], m.doc.cells, "pct", days))
+        moved_by = f"The Nifty IT index {'rose' if chg['value'] > 0 else 'fell'} {{ix.by}} from {D.day(index[at][0])} to {D.day(index[-1][0])}. "
     gap = "no move for the last " + span[1].lower() if span and "year" not in span[1] else "no move for a shorter time"
     return m.close("it-shares", "IT shares", [
-        {"kind": "verdict", "text": f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
+        {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. Growth at the largest companies was slow; FinLit's reports don't say what moved the shares." if moved_by else
+         f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
         _four(m, p, year),
         {"kind": "points", "title": "What their results show", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Growth without the rupee's effect, at the largest companies.", "why": "It shows whether clients are buying more work."},
                                                                    {"measure": "What each company says it expects for the year.", "why": "A change there is the company's own view of demand."}]},
-        {"kind": "nothold", "text": f"FinLit's report holds {gap}, and no study of what moved the shares. The points above are facts from the same period, not causes."}],
+        {"kind": "nothold", "text": ("FinLit holds" if moved_by else f"FinLit's report holds {gap}, and") + " no study of what moved the shares. The points above are facts from the same period, not causes."}],
         ["What is operating margin?", "What is constant currency growth?"])
 
 

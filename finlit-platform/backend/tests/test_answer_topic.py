@@ -188,3 +188,15 @@ def test_a_reit_answer_opens_with_the_difference_and_says_what_is_not_held_once(
     doc = T.topic(REIT, PAID)
     text = D.to_text(doc)
     assert first(doc).startswith("A bank deposit fixes your interest and returns your money.") and text.count("doesn't hold payout figures") == 1 and "\u20b95 lakh" in text
+
+
+def test_the_it_index_s_own_move_over_the_months_asked_leads_with_both_dates():
+    from datetime import date, timedelta
+    q = "Why have Indian IT stocks fallen over the last three months?"
+    end = date(2026, 12, 24)
+    rows = [{"d": (end - timedelta(days=n)).isoformat(), "c": 40000.0 - (200 - n) * 50} for n in range(200, -1, -1)]
+    doc = T.topic(q, ("free", "paid"), {"it": rows})
+    line = first(doc)
+    assert D.validate(doc) == [] and line.startswith("The Nifty IT index fell 13.2% from 24 Sep 2026 to 24 Dec 2026. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell.")
+    assert doc["cells"]["ix.then"]["period"] == "24 Sep 2026" and "holds no move" not in D.to_text(doc)
+    assert not first(T.topic(q, ("free", "paid"), {"it": rows[:100]})).startswith("The Nifty IT index")          # an old series is not today's

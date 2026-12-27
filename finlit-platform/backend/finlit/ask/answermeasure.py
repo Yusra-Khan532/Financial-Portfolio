@@ -242,11 +242,16 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         each = "; ".join(f"{F.whose(o.short)} {'operating' if line == 'opm' else 'net profit'} margin was " + (f"{{{c['cell']}}}" if "cell" in c else "below zero") + (f", against {{{w['cell']}}} a year earlier" if "cell" in w else "")
                          for o, c in zip(ones, now) for w in [o.quarter("then", line)])
         lead = f"{head}. In the {x.period('now')} quarter {each}."
+        unsaid = " FinLit's reports give no reason for the gap."
+        if len(vals) == len(ones) and hi != lo and not any(re.search(rf"{re.escape(ones[i].short.split()[0])}.*\b(?:higher|better|more)\b", s["text"]) for s in behind) and D.words_in(lead + unsaid, {}) <= F.VERDICT_WORDS:
+            lead += unsaid
     reason = next((m.group(1) for s in behind for m in [_REASON.match(s["text"])] if m), "") if _WHY.search(question) and not two else ""
     if reason and not D.typed_figure(reason) and does and lead.startswith(does["text"]):          # "why": the reason stands in the first line
         whole = f"{does['text']} {reason}. {lead[len(does['text']) + 1:]}"
         short = f"{does['text']} {reason}. {lead[len(does['text']) + 1:].split('. It was between')[0].rstrip('.')}."
-        lead = next((t for t in (whole, short) if D.words_in(t, {}) <= F.VERDICT_WORDS), lead)
+        low = "A thin margin comes with the work. " if line == "opm" and re.search(r"\b(?:low|thin|small|poor)\b", question, re.I) else ""
+        behind = [s for s in behind if re.search(r"\d", s["text"])] or behind          # the kind of business is told: only what adds a figure to it stays
+        lead = next((t for t in (*((low + whole, low + short) if low else ()), whole, short) if D.words_in(t, {}) <= F.VERDICT_WORDS), lead)
     if _WHY.search(question) and not behind:
         lead += " FinLit holds no stated reason for it."
     # what lies in the figures themselves

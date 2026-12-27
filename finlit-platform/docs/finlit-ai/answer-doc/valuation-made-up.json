@@ -132,14 +132,14 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Alpha (made up) trades at {alpha.pe} its yearly profit, above all three peers shown ({gamma.pe} to {beta.pe}). Its sales grew {alpha.sales_cagr} a year over five years, against {mid.sales_cagr} in the middle of the same companies.",
+   "text": "Alpha (made up) trades at {alpha.pe} its yearly profit, above all three peers with a P/E ({gamma.pe} to {beta.pe}). Its sales grew {alpha.sales_cagr} a year over five years, against {mid.sales_cagr} in the middle of the same companies.",
    "sources": [
     "s1"
    ]
   },
   {
    "kind": "scope",
-   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists."
+   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
   },
   {
    "kind": "table",
@@ -293,7 +293,7 @@
   },
   {
    "kind": "nothold",
-   "text": "Its P/E in earlier years isn't in this answer, so it is set beside its peers and not beside its own past. A P/E alone doesn't say whether a price is right."
+   "text": "A P/E alone doesn't say whether a price is right."
   },
   {
    "kind": "sources",

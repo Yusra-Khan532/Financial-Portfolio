@@ -110,3 +110,20 @@ async def test_the_one_door_reads_the_group_and_a_plan_without_the_results_gets_
     doc = await S.build(Page(), FIVE, pool=Pool())
     assert doc["type"] == "ranking" and "Life Insurance" not in D.to_text(doc)
     assert await S.build(Page(locked=True), FIVE, pool=Pool()) is None and await S.build(Page(), FIVE) is None
+
+
+@pytest.mark.parametrize("q, nse, n, also", [
+    ("Make me a simple table of the five largest private banks with their latest net profit, ROE and gross NPA", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("Give me a table of the five largest private banks with profit, return on equity and gross NPAs", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("List the top 5 private banks with their ROE and GNPA", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("Show the 5 biggest private sector banks: net profit, ROE, gross NPA", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("A simple table please: top five private banks, latest profit, ROE, gross NPA", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("Can you make a table of the 3 largest public sector banks with net profit and ROE?", "Public Sector Bank", 3, ["roe"]),
+    ("Top 4 IT companies with net profit and ROCE in a table", "IT - Software", 4, ["roce"]),
+    ("List of the six largest cement companies with their latest profit and ROCE", "Cement & Cement Products", 6, ["roce"]),
+    ("Table: biggest private banks, their quarterly profit and gross NPA", "Private Sector Bank", 5, ["gnpa"]),
+    ("Compare the five largest private banks on net profit, ROE and gross NPA", "Private Sector Bank", 5, ["roe", "gnpa"]),
+    ("I want the ten largest private banks with net profit and return on equity", "Private Sector Bank", 10, ["roe"])])
+def test_a_table_of_the_largest_with_the_measures_named_is_a_ranking_by_size(q, nse, n, also):
+    got = R.asked(q)
+    assert got and (got["nse"], got["n"], got["also"], got["by"]) == (nse, n, also, "marketCap")

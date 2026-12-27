@@ -345,7 +345,9 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     if not lender and oi is not None and op is not None and drop > 0 and fell > 0 and drop >= 0.2 * fell and oi < op:
         out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}.", "other income fell", "Whether other income recovers.", "What is other income?", about="other income"))
     elif not lender and a is not None and b is not None and max(a, b) >= 20 and abs(a - b) >= 3 and pbt:
-        out.append(Finding(a < b, abs(a - b) / 100 * pbt, f"Profit leaned {'less' if a < b else 'more'} on other income. That income was {x.c('ois')} of profit before tax, "
+        out.append(Finding(False, abs(a - b) / 100 * pbt, f"Without other income it would have made a loss before tax. That income was {x.c('oi')}, more than the whole {x.c('pbt')} of profit before tax{x.held(when)}.",
+                           "without other income it would have made a loss", "How much of the profit comes from other income.", "What is other income?", about="other income") if a > 100 else
+                   Finding(a < b, abs(a - b) / 100 * pbt, f"Profit leaned {'less' if a < b else 'more'} on other income. That income was {x.c('ois')} of profit before tax, "
                            f"against {x.c('ois', when)}{tail}{x.held(when)}.", f"profit leaned {'less' if a < b else 'more'} on other income", "How much of the profit comes from other income.",
                            "What is other income?", about="other income"))
     opn, below = v("op"), (v("fin") or 0) + (v("dep") or 0)

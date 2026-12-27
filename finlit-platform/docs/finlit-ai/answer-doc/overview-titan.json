@@ -791,7 +791,7 @@
    "left": {
     "title": "Strengths",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years.",
      "In the Sep 2026 quarter: operating profit grew far faster than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },

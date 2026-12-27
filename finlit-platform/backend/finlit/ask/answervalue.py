@@ -38,7 +38,7 @@ def _past(who: Mapping[str, Any]) -> List[Tuple[str, float]]:
 
 
 def _place(mine: float, theirs: List[float], all_: str) -> str:
-    """"above all four peers shown", or against their middle."""
+    """"above all four peers with a P/E", or against their middle."""
     n = F_NUM.get(len(theirs), str(len(theirs)))
     if mine > max(theirs):
         return f"above all {n} {all_}"
@@ -101,7 +101,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         theirs = [round(float(f["pe"]), 1) for _, f in peers]
         lo, hi = min(peers, key=lambda t: t[1]["pe"])[0], max(peers, key=lambda t: t[1]["pe"])[0]
         pe = round(pe, 1)
-        where = _place(pe, theirs, "peers shown")
+        where = _place(pe, theirs, "peers with a P/E")
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, " + (f"{where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else
                                                                                f"{'above' if pe > mids['pe'] else 'below' if pe < mids['pe'] else 'level with'} the {{mid.pe}} in the middle of its peers.")
         for key, what, plain in (("sales_cagr", "sales growth", "Growth is the usual reason for paying more for each rupee of profit."), ("roe", "return on equity", "It is the yearly profit made on the shareholders' own money.")):
@@ -140,12 +140,13 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     if once.get("level") == "some" and _num(once.get("exceptionalCr")):          # the figure stands, with what is inside it said beside it
         cid = doc.put("once", D.cell(float(once["exceptionalCr"]), "inr_cr", str(once.get("period") or "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
         note = f"The profit under this P/E holds a one-off {'gain' if once.get('kind') == 'gain' else 'charge'} of {{{cid}}}, so without it the P/E would be {'higher' if once.get('kind') == 'gain' else 'lower'}. "
-    limit = "" if len(past) >= 3 else "Its P/E in earlier years isn't in this answer, so it is set beside its peers and not beside its own past. "
-    blocks["nothold"] = {"kind": "nothold", "text": note + limit + "A P/E alone doesn't say whether a price is right."}
+    blocks["nothold"] = {"kind": "nothold", "text": note + "A P/E alone doesn't say whether a price is right."}
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
         verdict = first
     scope = f"P/E on the profit of the last 12 months{', ' + f'as of {D.day(day)}' if day else ''}" + ("; the peers are the ones its FinLit report lists." if near else ".")
+    if len(past) < 3:
+        scope += " FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
     used = {i for b in blocks.values() for i in D._cell_ids(b)} | set(D.refs(verdict))
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in blocks.values() if b.get("source")}

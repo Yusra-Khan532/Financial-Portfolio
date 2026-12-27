@@ -134,7 +134,8 @@ def test_borrowings_that_outgrew_sales_and_a_margin_under_its_best_year_are_alwa
     assert "emptyWhy" not in weaker
     doc = A.change(who("TITAN"))
     said = [D.said(p, doc["cells"]) for p in weaker["points"]]
-    assert said[0] == "Borrowings grew faster than sales. They went from \u20b9164 crore to \u20b911,378 crore, while sales grew to 4.0 times the FY21 figure."
+    assert said[0] == "Borrowings grew faster than sales. They went from \u20b9164 crore to \u20b911,378 crore."
+    assert D.to_text(doc).count("4.0 times") == 1                    # a fact is said once: line one has it
     assert said[1] == "Its operating margin is well under its best year. It was 9.5% in FY26, against 12.0% in FY23."
     over = A.overview(who("TITAN"))
     assert any("\u20b911,378 crore" in D.said(p, over["cells"]) for p in block(over, "twosides")["right"]["points"])
@@ -162,3 +163,10 @@ def test_a_merger_inside_the_years_starts_the_overview_at_the_first_full_year_af
     said = D.to_text(doc)
     assert D.validate(doc) == [] and "FY26 against FY25" in said and "not like for like" not in said and "FY21" not in said
     assert said.count("HDFC Ltd merged into the bank in July 2023") == 1 and any("merger" in s["name"] for s in block(doc, "sources")["items"])
+
+
+def test_a_move_in_the_first_line_of_what_is_new_comes_with_what_moved_it():
+    import json
+    from pathlib import Path
+    doc = json.loads((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc" / "lately-reliance.json").read_text())
+    assert D.validate(doc) == [] and "its net profit rose 40.6% on a year earlier, and higher operating profit added \u20b910,731 crore" in D.to_text(doc).split("\n\n")[0]

@@ -645,6 +645,38 @@
    "basis": null,
    "source": "s3",
    "display": "5"
+  },
+  "y.npm.now": {
+   "value": 2.9,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "2.9%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.np.now",
+     "y.rev.now"
+    ]
+   }
+  },
+  "y.npm.then": {
+   "value": 2.5,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "2.5%",
+   "derived": {
+    "formula": "net profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "y.np.then",
+     "y.rev.then"
+    ]
+   }
   }
  },
  "blocks": [
@@ -886,8 +918,8 @@
    "left": {
     "title": "What got stronger",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
-     "Profit grew faster than sales. Net profit was {y.np.times} the FY21 figure, and sales were {y.rev.times}."
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years.",
+     "Profit grew faster than sales. It kept {y.npm.now} of its sales as net profit in FY26, against {y.npm.then} in FY21."
     ]
    },
    "right": {

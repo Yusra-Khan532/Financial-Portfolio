@@ -194,22 +194,6 @@
    "display": "₹351 crore",
    "short": "351"
   },
-  "q.ois.now": {
-   "value": 108.7,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "display": "108.7%",
-   "derived": {
-    "formula": "other income as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "q.oi.now",
-     "q.pbt.now"
-    ]
-   }
-  },
   "q.fin.now": {
    "value": 155.0,
    "unit": "inr_cr",
@@ -293,6 +277,22 @@
     "inputs": [
      "q.op.then",
      "q.rev.then"
+    ]
+   }
+  },
+  "q.ois.now": {
+   "value": 108.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "108.7%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.now",
+     "q.pbt.now"
     ]
    }
   },
@@ -486,15 +486,16 @@
    "title": "What to watch next",
    "items": [
     {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {q.ois.now} of profit before tax this quarter."
+    },
+    {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     },
     {
      "measure": "Whether operating profit gets closer to covering interest and depreciation.",
      "why": "It covered {q.cov.now} of them this quarter."
-    },
-    {
-     "measure": "The number of shares, and profit for each one."
     }
    ],
    "sources": [
