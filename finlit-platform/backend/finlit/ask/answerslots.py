@@ -335,3 +335,89 @@ def offers(doc: Dict[str, Any], names: Optional[Dict[str, str]] = None) -> Tuple
 def render(doc: Dict[str, Any], offer: Offer) -> str:
     """The phrase as the member reads it."""
     return D.said(offer.text, doc["cells"])
+
+
+# ------------------------------------------------------------------------------------------------ the writer's own words (default-deny)
+SLOT = re.compile(r"\{([fegnb]):([a-z0-9][a-z0-9_.-]*)\}")
+# the only words a writer's own words may use around slots (the coordinator, 27 Dec 2026): joining language, nothing that holds a fact. No number,
+# name, date, place, product, measure, direction, cause, count ("two things stand out") or weighing word ("strong", "only", "despite")
+ALLOWED = set("""
+a an the and or but nor so yet also too as well then here there this that these those it its it's they their them which who whose what when where
+while whereas meanwhile however though although even against set by contrast comparison compared same time other hand turn put way short sum words
+of in on at to for from with within over across between into onto about after before since during per than like unlike both either neither each
+is are was were be been being has have had do does did can could would should may might must shall will not
+same period figures figure picture side sides view look looking reads read shows show showed shown says said sees see seen
+first second next last finally further furthermore moreover addition additionally besides still rest left right below above following
+""".split())
+WEIGHING = re.compile(r"\b(?:strong|stronger|strongest|weak|weaker|healthy|unhealthy|worrying|worried|impressive|robust|solid|poor|good|bad|"
+                      r"great|only|just|despite|merely|mere|sharp|sharply|steep|steeply|modest|modestly|huge|massive|tiny|slight|slightly|"
+                      r"significant|significantly|notably|remarkable|disappointing|encouraging|concerning|alarming)\b", re.I)
+COUNTING = re.compile(r"\b(?:one|two|three|four|five|six|several|many|few|couple|pair|both|dozen|half|twice|double|triple)\b", re.I)
+CAUSE_WORDS = re.compile(r"\b(?:because|due to|owing to|thanks to|driven by|led by|as a result|caused by|on account of|resulted in|the main reason|"
+                         r"the reason|which explains|explains|so that|hence|therefore|thus|since)\b", re.I)
+JOINS = re.compile(r"\b(?:while|whereas|even as|set against|against this|by contrast|in contrast|compared with|compared to|unlike)\b", re.I)
+HEADINGS = ("The quarter", "What changed", "What management said", "The filings", "How the two compare", "How they compare", "What the terms mean")
+# what a cause sentence must name to explain a figure: the figure's own outcome
+OUTCOME = {"np": r"profit|earnings|loss", "pbt": r"profit|loss", "op": r"operating profit|ebitda|margin", "opm": r"margin", "npm": r"margin",
+           "rev": r"revenue|sales|turnover|income", "exp": r"cost|expense", "fin": r"interest|finance cost|borrowing", "oi": r"other income",
+           "debt": r"debt|borrowing", "nii": r"interest income|margin", "inc": r"income"}
+
+
+def own_words(sentence: str, offered: Dict[str, Offer], evidence: Optional[Dict[str, Dict[str, Any]]] = None) -> List[str]:
+    """Why a sentence's own words cannot stand (empty: they can). The sentence may hold slots; outside them only ALLOWED words, and a cause word
+    only where an {e} slot in the sentence states a cause of the same outcome as the figure beside it, and "while"/"set against" only between
+    slots of one company or one measure."""
+    evidence = evidence or {}
+    t = " ".join(str(sentence or "").split())
+    if t in HEADINGS or t.lstrip("# ").strip() in HEADINGS:
+        return []
+    slots = SLOT.findall(t)
+    faults: List[str] = []
+    for k, v in slots:
+        if k in ("f",) and f"f:{v}" not in offered:
+            faults.append(f"{{f:{v}}}: no such figure phrase")
+        if k == "e" and f"e{v}" not in evidence and v not in evidence:
+            faults.append(f"{{e:{v}}}: no such sentence")
+    words_only = SLOT.sub(" ", t)
+    cause = CAUSE_WORDS.search(words_only)
+    if cause:
+        if not _cause_stands(slots, offered, evidence):
+            faults.append(f"\"{cause.group(0)}\": a cause no cited sentence gives for this figure")
+        words_only = words_only[:cause.start()] + " " + words_only[cause.end():]
+    if re.search(r"\d", words_only):
+        faults.append("a number outside a slot")
+    for m in WEIGHING.finditer(words_only):
+        faults.append(f"\"{m.group(0)}\": a weighing word")
+    for m in COUNTING.finditer(words_only):
+        faults.append(f"\"{m.group(0)}\": a counting word")
+    toks = re.findall(r"[A-Za-z][A-Za-z'\u2019-]*", words_only)
+    for i, w in enumerate(toks):
+        lw = w.lower().replace("\u2019", "'")
+        if lw in ALLOWED and not (w[0].isupper() and i > 0 and not re.search(r"(?:^|[.!?:]\s*)" + re.escape(w) + r"\b", words_only)):
+            continue
+        if WEIGHING.fullmatch(w) or COUNTING.fullmatch(w):
+            continue
+        faults.append(f"\"{w}\": not a joining word (a name, measure, period, direction or fact goes in a slot)")
+    if JOINS.search(SLOT.sub(" ", t)):
+        figs = [offered[f"f:{v}"] for k, v in slots if k == "f" and f"f:{v}" in offered]
+        if len(figs) >= 2 and len({o.company for o in figs}) > 1 and len({o.measure for o in figs}) > 1:
+            faults.append(f"\"{JOINS.search(SLOT.sub(' ', t)).group(0)}\" joins figures of different companies and different measures")
+    return list(dict.fromkeys(faults))
+
+
+def _cause_stands(slots: Sequence[Tuple[str, str]], offered: Dict[str, Offer], evidence: Dict[str, Dict[str, Any]]) -> bool:
+    """A cause word may join a figure to a cited sentence only when that sentence states a cause and names the figure's own outcome (the
+    coordinator: "the cause slot's sentence must name the same outcome and give its reason; otherwise the two stand side by side")."""
+    from .citecheck import CAUSE_SAID
+    figs = [offered[f"f:{v}"] for k, v in slots if k == "f" and f"f:{v}" in offered]
+    sents = [evidence.get(f"e{v}") or evidence.get(v) for k, v in slots if k == "e"]
+    sents = [s for s in sents if s]
+    if not figs or not sents:
+        return False
+    for o in figs:
+        rx = OUTCOME.get(o.measure)
+        if not rx:
+            return False
+        if not any(CAUSE_SAID.search(s["text"]) and re.search(r"\b(?:" + rx + r")", s["text"], re.I) for s in sents):
+            return False
+    return True

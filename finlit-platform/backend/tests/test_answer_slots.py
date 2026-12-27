@@ -130,3 +130,55 @@ def test_a_private_document_offers_nothing():
     d = _loss_doc(10.0, 5.0)
     d["private"] = True
     assert S.offers(d)[1] == {}
+
+
+# ------------------------------------------------------------------------------------------------ the writer's own words
+def _offered():
+    # one company, two lines: net profit and revenue
+    rev = {"rev.now": D.cell(900.0, "inr_cr", "Sep 2026", "s1", "standalone"), "rev.then": D.cell(800.0, "inr_cr", "Sep 2025", "s1", "standalone")}
+    d = _loss_doc(120.0, 100.0)
+    d["cells"].update(rev)
+    return S.offers(d)[1]
+
+
+EV = {"e1": {"text": "Net profit rose because the bank set aside less for bad loans.", "kind": "filing"},
+      "e2": {"text": "Deposit costs rose faster than loan yields this quarter.", "kind": "filing"}}
+
+
+@pytest.mark.parametrize("line", [
+    "{f:np.vs}, while {f:rev.vs}.",
+    "Meanwhile, {f:rev.change}.",
+    "In short, {f:np.now}.",
+    "{f:np.vs}, because {e:1}",
+    "What changed",
+    "## What management said",
+    "{e:2}",
+])
+def test_joining_words_around_slots_stand(line):
+    assert S.own_words(line, _offered(), EV) == []
+
+
+@pytest.mark.parametrize("line,why", [
+    ("{f:np.vs}, the best in 12 quarters.", "number"),
+    ("{f:np.vs}, ahead of Kotak Bank.", "joining word"),
+    ("{f:np.vs}, as margins improved.", "joining word"),
+    ("{f:np.vs}, because {e:2}", "cause"),                      # the coordinator: a pressure, not the cause of the profit move
+    ("{f:np.vs}, because of lower provisions.", "cause"),
+    ("{f:np.vs}, a strong showing.", "weighing"),
+    ("Two things stand out: {f:np.vs}.", "counting"),
+    ("{f:np.vs}, despite {f:rev.vs}.", "weighing"),
+    ("{f:np.vs} in Maharashtra.", "joining word"),
+    ("{f:np.vs} last year.", "joining word"),
+    ("{f:np.huge}.", "no such figure"),
+    ("{e:9}", "no such sentence"),
+])
+def test_a_fact_hidden_in_the_writer_s_own_words_is_cut(line, why):
+    got = S.own_words(line, _offered(), EV)
+    assert any(why in f for f in got), got
+
+
+def test_while_joins_one_company_or_one_measure_only():
+    off = {"f:a.np.now": S.Offer("f:a.np.now", "level", "x", ["a"], "np", "Alpha"), "f:b.rev.now": S.Offer("f:b.rev.now", "level", "y", ["b"], "rev", "Beta"),
+           "f:b.np.now": S.Offer("f:b.np.now", "level", "z", ["c"], "np", "Beta")}
+    assert any("joins figures" in f for f in S.own_words("{f:a.np.now}, while {f:b.rev.now}.", off))
+    assert S.own_words("{f:a.np.now}, while {f:b.np.now}.", off) == []
