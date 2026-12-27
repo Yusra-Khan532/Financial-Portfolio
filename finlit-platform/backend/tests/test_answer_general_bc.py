@@ -489,3 +489,15 @@ def test_the_fastest_growing_economy_stays_honest_and_names_indias_growth_page()
     line = D.to_text(G.honest("Is India the fastest-growing large economy this year, and on whose numbers?", [])).split("\n")[0]
     assert line.startswith("FinLit doesn't hold a comparison of the large economies' growth; India's GDP growth each quarter")
     assert "finlitventures.com/macro" in line
+
+
+@pytest.mark.parametrize("a,b,same", [
+    ("intervene", "interest", False), ("interest", "international", False), ("intervene", "international", False),   # three words
+    ("intervene", "intervention", True), ("interest", "interests", True), ("international", "internationally", True),
+    ("interest-rate", "interest", True),
+    ("invest", "investing", True), ("inflate", "inflation", True),                  # near misses: a longer prefix everywhere would split these
+])
+def test_inter_is_a_prefix_not_a_stem(a, b, same):
+    # the coordinator (27 Dec 2026, 21:46): CUR-08's "intervene" read the CBDC FAQ's "interest" as its subject
+    from finlit.ask.asksubject import stem
+    assert (stem(a) == stem(b)) is same

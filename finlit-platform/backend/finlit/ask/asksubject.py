@@ -45,6 +45,8 @@ def stem(word: str) -> str:
         w = w[:-3] + "y"
     elif len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):     # "slabs" is "slab"
         w = w[:-1]
+    if w.startswith("inter") and len(w) > 6:             # "inter" is a prefix, not a stem: "intervene", "interest" and "international" are
+        return w[:7]                                      # three words ("interve", "interes", "interna"; the coordinator, 27 Dec 2026)
     return w[:5] if len(w) > 4 else w
 
 
