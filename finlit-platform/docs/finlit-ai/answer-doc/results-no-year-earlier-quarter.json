@@ -683,6 +683,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -703,6 +704,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -784,6 +786,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"

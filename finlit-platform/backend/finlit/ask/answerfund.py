@@ -29,7 +29,7 @@ from ..mfportfolio.spread import NO_ISIN_MAX, no_isin_weight, pair_overlap, shar
 log = logging.getLogger(__name__)
 
 DOC_TYPE = "fund" if "fund" in D.TYPES else "report"           # ANSWER-FORMAT adds "fund" to the types; until then a report
-SUBJECT = "fund" if "fund" in D.TYPES else "general"         # the schema's subject kinds gain "fund" with the type
+SUBJECT = "fund" if "fund" in D.schema()["properties"]["subject"]["properties"]["kind"]["enum"] else "general"     # the page's subject kinds may gain "fund"
 LIST_SRC = "FinLit fund list (AMFI NAVs, figures worked out by FinLit)"
 NAV_SRC = "AMFI NAV file, on FinLit's fund page"
 TER_SRC = "AMFI expense ratio (TER) file"

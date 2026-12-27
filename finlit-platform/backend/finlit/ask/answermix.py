@@ -266,7 +266,7 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
     gap = {"kind": "nothold", "text": f"FinLit Learn holds no risk line on the industry of {_and(missing)} open to your plan."} if missing and leans else None
     if not spread_points and not leans:            # nothing to set on either side: no empty block, one line says why
         sides = None
-        gap = {"kind": "nothold", "text": "FinLit holds no sector or risk line for these companies to set side by side."}
+        gap = {"kind": "nothold", "text": "FinLit holds no sector or risk line open to your plan for these companies to set side by side."}
     return _close([verdict, _scope(held, "each one's FinLit company report and FinLit Learn's report on its industry."), table, sides, gap], doc,
                   [h["name"] for h in held], ["Tell me the amounts", "Which sectors am I missing?", "What would make it more diversified?"])
 

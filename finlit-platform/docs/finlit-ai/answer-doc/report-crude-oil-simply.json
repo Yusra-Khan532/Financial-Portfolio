@@ -31,6 +31,22 @@
    "basis": null,
    "source": "s1",
    "display": "88.7%"
+  },
+  "ch.first": {
+   "value": "$64.54",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s2",
+   "display": "$64.54"
+  },
+  "ch.last": {
+   "value": "$123.93",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "$123.93"
   }
  },
  "blocks": [
@@ -46,7 +62,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "count",
-   "title": "Brent crude, average for each month, in dollars a barrel",
+   "title": "Brent went up from {ch.first} to {ch.last} a barrel, Oct 2025 to Oct 2026",
    "x": [
     "Oct 2025",
     "Nov 2025",
@@ -83,7 +99,7 @@
     }
    ],
    "source": "s2",
-   "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "note": "Each point is the month's average, in dollars. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
    "sources": [
     "s2"
    ]

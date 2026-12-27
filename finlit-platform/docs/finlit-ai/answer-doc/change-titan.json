@@ -889,7 +889,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "inr_cr",
-   "title": "Titan Company's sales each year, FY21 to FY26",
+   "title": "Titan Company's sales rose every year from FY21 to FY26",
    "x": [
     "FY21",
     "FY22",
@@ -950,7 +950,7 @@
    "right": {
     "title": "What got weaker",
     "points": [
-     "Borrowings grew faster than sales. They went from {y.debt.then} to {y.debt.now}.",
+     "Borrowings went from {y.debt.then} to {y.debt.now}, far faster than sales. FinLit's figures don't show whether what is counted changed.",
      "Its operating margin is well under its best year. It was {y.opm.now} in FY26, against {y.opm.peak} in FY23."
     ]
    },
