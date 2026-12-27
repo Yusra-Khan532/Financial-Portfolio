@@ -8,6 +8,7 @@ import pytest
 
 from finlit import roce_switch
 from finlit.auth.entitlements import redact_section, strip_retired_score
+from finlit.oneoff import UNPROVEN_LINE, period_items
 from test_auth import app  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
 
@@ -61,8 +62,9 @@ def test_on_the_stored_figure_is_swapped_in_at_read_time_for_every_plan():
     r = strip_retired_score("ratios", ratios())
     assert r["latest"]["roce"]["value"] == 6.93 and r["latest"]["roce"]["rule"] == "finlit"
     assert r["history"]["rows"]["roce"] == [8.8, 6.93] and "roce" not in r["blanks"]
-    assert "roceFinlit" not in r and "roceProvider" not in r and "roce" not in r["oneOff"]     # its one-off line was the provider's figure's
+    assert "roceFinlit" not in r and "roceProvider" not in r
     assert r["groups"][0]["keys"] == ["roe", "roce"]
+    assert r["oneOff"]["roce"] == {"kind": None, "level": "unproven", "line": UNPROVEN_LINE}   # found on the provider's: not rated now
     s = strip_retired_score("summary", summary())
     assert s["keyMetrics"][1] == {"key": "roce", "value": 6.93, "unit": "%", "label": "ROCE", "period": "FY26"}   # in its place
     assert [n["key"] for n in s["strengths"]] == ["roe"] and "roceKeep" not in s       # the note on the provider's ROCE goes
@@ -107,7 +109,8 @@ def test_the_summary_keeps_the_other_roce_for_the_change_over(reliance_sections)
 def test_the_guard_says_why_in_plain_words():
     got = {"share": 0.9, "cShare": 0.5, "out": 3, "needShare": 0.95, "needCShare": 0.8, "aboveCr": 1000}
     why = roce_switch.refusal(got, False)
-    assert "90.0% of companies above ₹1,000 Cr; 95% are needed" in why and "50.0% of those" in why and "alerts.basis" in why
+    assert "90.0% of companies above ₹1,000 Cr; 95% are needed" in why and "50.0% of those" in why and "do not remember the basis" in why
+    assert "(rule C)" not in why and "(alerts.basis)" not in why                                    # plain words only (coordinator)
     assert roce_switch.refusal({**got, "share": 0.95, "cShare": 0.8}, True) == ""
 
 
@@ -151,7 +154,7 @@ async def test_the_console_switch_moves_the_page_and_the_score_rows_and_off_give
             return Short()
         monkeypatch.setattr(sdata, "get_table", short)
         r = await admin.put("/api/admin/features/roce_finlit", json={"enabled": True})
-        assert r.status_code == 409 and "are needed" in r.json()["detail"] and "alerts.basis" in r.json()["detail"]
+        assert r.status_code == 409 and "are needed" in r.json()["detail"] and "remember the basis" in r.json()["detail"]
         async with pool.acquire() as conn:
             assert await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = 'roce_finlit'") is False
             assert await conn.fetchval("SELECT roce::float8 FROM scores WHERE symbol = 'RELIANCE' AND statement = $1", rel["statement"]) == 7.29
@@ -207,3 +210,49 @@ def test_high_return_on_equity_is_return_on_equity_alone_so_lenders_come_in_by_t
     from finlit.screener.ready import BY_ID
     r = BY_ID["roe"]
     assert r.label == "High return on equity" and r.says == "Return on equity above 15%." and r.rules == {"roe": {"min": 15, "max": None}}
+
+
+def _idea_ratios():
+    # Vodafone Idea's shape: the P/E made by a gain of Rs 59,718 Cr in the four quarters; the provider's ROCE (38.47, FY26) found "most" too
+    from finlit import oneoff
+    line = "One-off items are inside this figure: a gain of ₹59,718 crore in the four quarters to Sep 2026. Without it, profit before tax would have been a loss of ₹22,740 crore."
+    roce_line = "One-off items are inside this figure: a gain of ₹57,491 crore in FY26. Without it, profit before tax would have been a loss of ₹2,000 crore."
+    v = {"latest": {"pe": {"value": 3.15, "period": "TTM", "label": "P/E"}, "roe": {"value": 25.0, "period": "TTM", "label": "ROE"},
+                    "roce": {"value": 38.47, "period": "FY26", "label": "ROCE", "rule": "finedge"}},
+         "history": {"periods": ["FY26"], "rows": {"roce": [38.47]}}, "groups": [{"id": "returns", "keys": ["roe", "roce"]}], "blanks": {},
+         "oneOff": {"pe": {"kind": "gain", "level": "most", "exceptionalCr": 59718.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0, "line": line},
+                    "roce": {"kind": "gain", "level": "most", "exceptionalCr": 57491.0, "period": "FY26", "pbtWithoutCr": -2000.0, "line": roce_line},
+                    "peLeftOut": None, "ratios": {"roe": {"kind": "gain", "level": "most", "base": "net_profit", "exceptionalCr": 59718.0,
+                                                          "period": "the four quarters to Sep 2026", "pbtWithoutCr": -22740.0, "line": line}}},
+         "roceFinlit": {"latest": {"value": 12.4, "period": "TTM", "label": "ROCE", "unit": "%", "rule": "finlit", "roceBasis": "C"}, "blank": None, "history": [12.4]}}
+    v["oneOff"]["items"] = oneoff.period_items(v["oneOff"], v["latest"])
+    assert any("FY26" in i["text"] and "roce" in i["keys"] for i in v["oneOff"]["items"])        # stored: the provider's ROCE line
+    return v, roce_line
+
+
+@pytest.mark.parametrize("plan", ["gold", "free"])
+def test_on_the_roce_one_off_found_on_the_providers_figure_is_not_rated_and_the_list_is_made_again(plan):
+    roce_switch._cache["on"] = True
+    v, roce_line = _idea_ratios()
+    out = redact_section("ratios", v, plan)
+    items = out["oneOff"]["items"]
+    assert all(roce_line != i["text"] for i in items) and not any("FY26" in i["text"] for i in items)   # never the provider's ROCE line
+    if "roce" in out["latest"]:
+        assert out["latest"]["roce"]["value"] == 12.4
+        assert out["oneOff"]["roce"] == {"kind": "gain", "level": "unproven", "line": UNPROVEN_LINE}     # not rated until the next rebuild
+        assert {"keys": ["roce"], "label": "ROCE", "text": UNPROVEN_LINE} in items
+    else:                                                                                              # a plan that doesn't see ROCE
+        assert out["oneOff"]["roce"] is None and not any("roce" in i["keys"] for i in items)
+    assert items[0]["keys"][0] == "pe"                                                                 # the P/E's gain stays first
+
+
+def test_on_nothing_found_stays_plain_and_no_finlit_figure_takes_the_entry_away():
+    roce_switch._cache["on"] = True
+    v, _ = _idea_ratios()
+    v["oneOff"]["roce"] = {"level": "unknown"}
+    assert strip_retired_score("ratios", v)["oneOff"]["roce"] == {"level": "unknown"}
+    v, _ = _idea_ratios()
+    v["roceFinlit"] = None
+    out = strip_retired_score("ratios", v)
+    assert out["oneOff"]["roce"] is None and out["blanks"]["roce"] == roce_switch.ROCE_PENDING
+    assert not any("roce" in i["keys"] for i in out["oneOff"]["items"])

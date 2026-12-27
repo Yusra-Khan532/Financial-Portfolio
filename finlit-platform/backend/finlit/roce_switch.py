@@ -38,7 +38,7 @@ async def is_on(pool: Any) -> bool:
 # was worked out) is served with ROCE blank and the reason, never with the provider's figure. Off again: the stored reports were never changed,
 # so the provider's is served as before; a report rebuilt while on keeps the provider's beside it ("roceProvider") and is swapped back.
 
-ROCE_PENDING = "No ROCE yet: FinLit's own figure for this company is worked out at its next refresh, which is due within a day."
+ROCE_PENDING = "No ROCE yet: FinLit's own figure for this company is worked out at its next refresh."
 
 
 def served() -> bool:
@@ -90,8 +90,20 @@ def swap(section: str, data: Any) -> Any:
         return data
     if section == "ratios" and "roceProvider" not in data:
         serve_ratios(data, data.get("roceFinlit"))
-        if isinstance(data.get("oneOff"), dict):    # its ROCE line was worked out for the provider's figure
-            data["oneOff"].pop("roce", None)
+        one = data.get("oneOff")
+        if isinstance(one, dict):
+            # its ROCE entry was worked out for the provider's figure. FinLit's own is EBIT-based too, so one-off items found there ("some",
+            # "most" or "unproven") may sit inside it: not rated, with the reason, until the next rebuild checks FinLit's own figure. Nothing
+            # found ("unknown" or none) stays as it is; with no FinLit figure served, the entry goes with the ratio.
+            e = one.get("roce")
+            if not (data.get("latest") or {}).get("roce"):
+                one["roce"] = None
+            elif isinstance(e, dict) and e.get("level") in ("some", "most", "unproven"):
+                from .oneoff import UNPROVEN_LINE
+                one["roce"] = {"kind": e.get("kind"), "level": "unproven", "line": UNPROVEN_LINE}
+            if "items" in one:   # the list under the meters, made again so it never names the provider's ROCE (every plan; Gold included)
+                from .oneoff import period_items
+                one["items"] = period_items(one, data.get("latest") or {})
     elif section == "summary" and (data.get("roceKeep") or {}).get("served") != "finlit":
         km = metric_of(((data.get("roceKeep") or {}).get("finlit")))
         metrics = [m for m in data.get("keyMetrics") or [] if not (isinstance(m, dict) and m.get("key") == "roce")]
@@ -154,10 +166,10 @@ def refusal(got: Dict[str, Any], alerts_basis: bool) -> str:
     if got["share"] < got["needShare"]:
         why.append(f"FinLit's ROCE is held for {got['share'] * 100:.1f}% of companies above ₹{got['aboveCr']:,} Cr; {got['needShare'] * 100:.0f}% are needed.")
     if got["cShare"] < got["needCShare"]:
-        why.append(f"{got['cShare'] * 100:.1f}% of those are on the last four quarters over the newest balance sheet (rule C); "
+        why.append(f"{got['cShare'] * 100:.1f}% of those are on the last four quarters over the newest balance sheet; "
                    f"{got['needCShare'] * 100:.0f}% are needed.")
     if not alerts_basis:
-        why.append("The alerts do not remember the basis of a value yet (alerts.basis), so a changed ROCE basis would set alerts off.")
+        why.append("The alerts do not remember the basis of a value yet, so a changed ROCE basis would set alerts off.")
     return " ".join(why)
 
 
