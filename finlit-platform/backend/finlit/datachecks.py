@@ -11,8 +11,12 @@ figure, they report.
      market cap    the market value FinLit shows (listing_quotes) against the exchange close times the diluted share count of the company's latest
                    annual accounts. Tolerance MCAP_TOL: share counts move with buybacks, ESOPs and fresh issues, and the two figures can be a day apart.
      quarter       the latest quarter's revenue and net profit on the company report (the financials snapshot) against Upstox's quarterly income
-                   statement for the same quarter end, when the server holds an Upstox token. Tolerances REV_TOL and NP_TOL: the two sources word
-                   "revenue" and "profit attributable to owners" slightly differently. Without a token the line says "not checked" and why.
+                   statement for the same quarter end, when the server holds an Upstox token. Tolerances REV_TOL and NP_TOL. What Upstox calls
+                   revenue is TOTAL INCOME, other income included, so it is compared with our total income (27 Dec 2026: on the 22 latest years of 11
+                   companies with large other income its "Total Revenue" was our total income every time, never our revenue). Without a token the line
+                   says "not checked" and why.
+     A close that differs and equals the exchange's LAST TRADE of that day says so ("last trade, not the close"): the day's NSE and BSE files are
+     read again for it, only when a close differs (`explain_closes`).
 2. Splits and bonuses end to end (`check_action`). For up to ACTION_SAMPLE companies whose stored corporate actions hold a split or a bonus in the last
    ACTION_YEARS years (the same date-seeded order):
      its size f    the stored ratio; without one (the provider sends none), the exchange's price jump, the share count or the adjusted dividend before
@@ -42,6 +46,7 @@ company, a time limit, once a night (jobs/registry.py "data-checks").
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -54,6 +59,7 @@ log = logging.getLogger("finlit.datachecks")
 
 META_LAST = "datachecks:last"
 SAMPLE, FUND_SAMPLE, ACTION_SAMPLE = 20, 20, 20
+KEEP = 100               # findings, and parts not checked, kept by name in each check's result
 CLOSE_TOL, MCAP_TOL, REV_TOL, NP_TOL = 0.005, 0.10, 0.02, 0.05
 ADJ_TOL = 0.15           # a ratio within 15% of 1 reads as "adjusted"; within 15% of f as "not adjusted"
 MIN_FACTOR = 1.4         # a split or bonus smaller than this (e.g. 1:10 bonus, 1.1) cannot be told apart from a market move: not checked
@@ -108,15 +114,15 @@ def finding(check: str, symbol: str, field: str, level: str, message: str, ours:
 
 
 def latest_quarter(financials: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The newest quarter the company report shows: {periodEnd, revenue, netProfit} in Rs crore, from the financials section."""
+    """The newest quarter the company report shows: {periodEnd, revenue, totalIncome, netProfit} in Rs crore, from the financials section."""
     pl = ((financials or {}).get("quarterly") or {}).get("pl") or {}
     ends, rows = pl.get("periodEnds") or [], pl.get("rows") or {}
-    rev, np_ = rows.get("revenue") or [], rows.get("net_profit") or []
+    rev, np_, tot = rows.get("revenue") or [], rows.get("net_profit") or [], rows.get("total_income") or []
     for i in range(len(ends) - 1, -1, -1):
         r = _f(rev[i]) if i < len(rev) else None
         n = _f(np_[i]) if i < len(np_) else None
         if r is not None or n is not None:
-            return {"periodEnd": str(ends[i])[:10], "revenue": r, "netProfit": n}
+            return {"periodEnd": str(ends[i])[:10], "revenue": r, "totalIncome": _f(tot[i]) if i < len(tot) else None, "netProfit": n}
     return None
 
 
@@ -132,7 +138,7 @@ def latest_shares_cr(financials: Dict[str, Any]) -> Optional[float]:
 # ---------------------------------------------------------------- check 1: second source
 
 def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """Findings and the parts not checked (with why) for one company. `v` is company_view(); `upstox` is {periodEnd, revenue, netProfit} in crore,
+    """Findings and the parts not checked (with why) for one company. `v` is company_view(); `upstox` is {periodEnd, totalIncome, netProfit} in crore,
     {"why": ...} when the second source could not answer, or None when no token is set."""
     out: List[Dict[str, Any]] = []
     skipped: List[str] = []
@@ -147,6 +153,7 @@ def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]])
         if d is not None and d > CLOSE_TOL:
             out.append(finding("sources", sym, "close", "red", f"{sym} close on {ex['day']}: FinLit ₹{ours:,.2f}, the exchange ({ex.get('exch') or 'NSE/BSE'}) "
                                f"₹{ex['close']:,.2f}, {d * 100:.2f}% apart (tolerance {CLOSE_TOL * 100:.1f}%)", ours, ex["close"], d))
+            out[-1]["day"] = str(ex["day"])[:10]
     mcap, shares = v.get("market_cap"), v.get("shares_cr")
     if ex and mcap and shares:
         implied = ex["close"] * shares
@@ -166,13 +173,29 @@ def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]])
     elif upstox.get("periodEnd") != q["periodEnd"]:
         skipped.append(f"{sym} quarter: FinLit's latest is {q['periodEnd']}, the second source's {upstox.get('periodEnd')}")
     else:
-        for field, tol, label in (("revenue", REV_TOL, "revenue"), ("netProfit", NP_TOL, "net profit")):
+        for field, tol, label in (("totalIncome", REV_TOL, "total income"), ("netProfit", NP_TOL, "net profit")):
             a, b = q.get(field), upstox.get(field)
             d = diff(a, b)
+            if d is None:
+                skipped.append(f"{sym} {label}: " + (f"the company report shows none for the quarter to {q['periodEnd']}" if a is None else "the second source sent none, or zero"))
             if d is not None and d > tol:
                 out.append(finding("sources", sym, field, "red", f"{sym} {label}, quarter to {q['periodEnd']}: FinLit ₹{a:,.2f} Cr, Upstox ₹{b:,.2f} Cr, "
                                    f"{d * 100:.1f}% apart (tolerance {tol * 100:.0f}%)", a, b, d))
     return out, skipped
+
+
+def explain_closes(findings: List[Dict[str, Any]], lasts: Dict[str, Dict[str, float]], codes: Dict[str, Dict[str, Any]]) -> None:
+    """Adds to each close finding what kind of figure ours is, when the exchanges' own files tell: the last trade of the day. `lasts` is
+    eod_bhav.last_trades(); `codes` {symbol: {"NSE": nse_code, "BSE": bse_code}}. Changes the findings in place."""
+    for f in findings:
+        if f["field"] != "close" or f["ours"] is None:
+            continue
+        for exch in ("NSE", "BSE"):
+            last = (lasts.get(exch) or {}).get(str((codes.get(f["symbol"]) or {}).get(exch) or "").upper())
+            if last is not None and abs(last - f["ours"]) < 0.005:
+                f["message"] += f". Ours is {exch}'s last trade of that day, not the close"
+                f["kind"] = "last trade, not the close"
+                break
 
 
 # ---------------------------------------------------------------- check 2: splits and bonuses
@@ -318,7 +341,7 @@ def summarise(key: str, checked: int, findings: List[Dict[str, Any]], skipped: L
     bad = len({f["symbol"] for f in findings})
     msg = (f"{checked} checked, nothing found" if not findings else f"{checked} checked, {bad} with a difference") + (f"; {len(skipped)} parts not checked" if skipped else "")
     return {"key": key, "label": LABELS[key], "level": level, "checked": checked, "bad": bad, "message": msg,
-            "findings": findings[:40], "notChecked": skipped[:40], "examples": [f["message"] for f in findings[:3]]}
+            "findings": findings[:KEEP], "notChecked": skipped[:KEEP], "examples": [f["message"] for f in findings[:3]]}
 
 
 def overall(checks: List[Dict[str, Any]]) -> str:
@@ -456,7 +479,7 @@ async def action_view(conn, sym: str, act: Dict[str, Any], fin: Dict[str, Any], 
 # ---------------------------------------------------------------- the second source for quarters (Upstox, when a token is set)
 
 async def upstox_quarter(client: Any, sym: str, name: Optional[str], isin: Optional[str], statement: str = "consolidated") -> Dict[str, Any]:
-    """{periodEnd, revenue, netProfit} (Rs crore) of Upstox's newest quarter, or {"why": ...}. At most two calls (search, statement), or three when the
+    """{periodEnd, totalIncome, netProfit} (Rs crore; what Upstox calls revenue is total income) of Upstox's newest quarter, or {"why": ...}. At most two calls (search, statement), or three when the
     company publishes standalone accounts only."""
     from .upstox import CRORE, income_rows
     try:
@@ -470,7 +493,7 @@ async def upstox_quarter(client: Any, sym: str, name: Optional[str], isin: Optio
             return {"why": "the second source sent no quarterly results"}
         r = rows[-1]
         rev, np_ = _f(r.get("revenueFromOperations")), _f(r.get("profitLossForPeriod"))
-        return {"periodEnd": str(r["period_end"])[:10], "revenue": rev / CRORE if rev is not None else None, "netProfit": np_ / CRORE if np_ is not None else None}
+        return {"periodEnd": str(r["period_end"])[:10], "totalIncome": rev / CRORE if rev is not None else None, "netProfit": np_ / CRORE if np_ is not None else None}
     except Exception as exc:   # a refused token or a timeout: this company's quarter is not checked tonight, and the line says why
         return {"why": f"the second source did not answer ({type(exc).__name__})"}
 
@@ -530,9 +553,10 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
                 else:
                     act_n += 1
                     act_how.append(f"{sym} {act['type']} on {act['date']}: {how}")
+    await _name_last_trades(store, src_find)
     checks = [summarise("sources", src_n, src_find, src_skip), summarise("actions", act_n, act_find, act_skip), summarise("dates", date_n, date_find, [])]
     if act_how:
-        checks[1]["howKnown"] = act_how[:40]
+        checks[1]["howKnown"] = act_how[:KEEP]
         kinds = Counter(x.rsplit("x from ", 1)[1] for x in act_how)
         checks[1]["message"] += "; sizes known from " + ", ".join(f"{k} ({n})" for k, n in kinds.most_common())
     checks.append(await _share_counts(store, today, min(SHARE_BUDGET_S, max(0.0, budget_s - (time.monotonic() - t0)))))
@@ -543,6 +567,22 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
         await conn.execute("INSERT INTO mf_meta (key, value) VALUES ($1, $2::jsonb) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()",
                            META_LAST, json.dumps(result, default=str))
     return result
+
+
+async def _name_last_trades(store: Any, findings: List[Dict[str, Any]]) -> None:
+    """explain_closes with the files of each day a close differed on (at most two days, two files a day). A failure only loses the explanation."""
+    closes = [f for f in findings if f["field"] == "close"]
+    if not closes:
+        return
+    from . import eod_bhav
+    try:
+        async with store.pool.acquire() as conn:
+            codes = {r["symbol"]: {"NSE": r["nse_code"], "BSE": r["bse_code"]} for r in await conn.fetch(
+                "SELECT symbol, nse_code, bse_code FROM companies WHERE symbol = ANY($1::text[])", [f["symbol"] for f in closes])}
+        for d in sorted({f["day"] for f in closes}, reverse=True)[:2]:
+            explain_closes([f for f in closes if f["day"] == d], await asyncio.wait_for(eod_bhav.last_trades(date.fromisoformat(d)), 60), codes)
+    except Exception:   # noqa: BLE001
+        log.exception("the closes that differ were not explained")
 
 
 async def _share_counts(store: Any, today: date, budget_s: float) -> Dict[str, Any]:
