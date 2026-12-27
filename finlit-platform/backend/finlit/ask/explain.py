@@ -589,7 +589,7 @@ def pieces_for_document(question: str, pieces: Sequence[Dict[str, Any]]) -> List
     piece only when it speaks of the question's subject (a sector's "Growth drivers" or "What to watch" off the question goes); a table only
     its rows naming the subject (with its header), or whole when its title does, else none; never an "At a glance" tile block; text set one
     way. Pure apart from the Glossary and the Learn pack: tested."""
-    from .asksubject import speaks_of, subject
+    from .asksubject import speaks_of_question, subject
     subj = subject(question)
     out: List[Dict[str, Any]] = []
     for p in pieces or []:
@@ -603,13 +603,13 @@ def pieces_for_document(question: str, pieces: Sequence[Dict[str, Any]]) -> List
             continue
         if p.get("kind") == "table":
             rows = [list(map(str, r)) for r in (p.get("rows") or []) if isinstance(r, (list, tuple))]
-            body = [r for r in rows[1:] if speaks_of(" ".join(r), subj)] if subj else rows[1:]
+            body = [r for r in rows[1:] if speaks_of_question(" ".join(r), question, subj)] if subj else rows[1:]
             if body and rows:
                 out.append({**q, "rows": [rows[0], *body]})
-            elif speaks_of(str(p.get("text") or "") + " " + str(p.get("source") or ""), subj) and subj:
+            elif speaks_of_question(str(p.get("text") or "") + " " + str(p.get("source") or ""), question, subj) and subj:
                 out.append(q)
             continue
-        if speaks_of(str(p.get("text") or "") + " " + str(p.get("source") or "").rsplit(" › ", 1)[-1], subj):
+        if speaks_of_question(str(p.get("text") or "") + " " + str(p.get("source") or "").rsplit(" › ", 1)[-1], question, subj):
             out.append(q)
     return out
 
