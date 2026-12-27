@@ -285,9 +285,9 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
           read: Dict[str, str], today: date, titles: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
-    chosen = pick(values)
     seen = [v["period_end"] for v in values] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
+    chosen = pick(one_basis(values, qs))
     by_doc: Dict[str, List[Dict[str, Any]]] = {}
     for d in docs:
         by_doc.setdefault(d["symbol"], []).append(d)
@@ -312,7 +312,9 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
+                    note = basis_note(v) if k.id in BASIS_KPIS else None
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name),
+                                **({"basisNote": note} if note else {})})
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)
@@ -423,6 +425,84 @@ OTHER_READERS_FIGURES: Dict[Tuple[str, str, str, float], str] = {
 }
 
 
+# ---------------------------------------------------------------- the lenders' bases and the quarter-move hold (the coordinator, 27 Dec 2026)
+BASIS_KPIS = ("gnpa", "nnpa", "car", "pcr", "lcr", "debt_equity")     # printed on both bases in a lender's results
+STANDALONE_ONLY = ("car",)                                            # the capital ratio is the regulated entity's own: always standalone
+MOVE_KPIS = ("gnpa", "nnpa", "car")                                   # a move of more than MOVE_POINTS in one quarter is held for the eye
+MOVE_POINTS = 2.0
+
+
+def _basis_kind(v: Dict[str, Any]) -> Optional[str]:
+    b = str(v.get("basis") or "").lower()
+    return "consolidated" if b.startswith("consolidated") else "standalone" if b.startswith("standalone") else None
+
+
+def _qindex(d: date) -> int:
+    return d.year * 4 + (d.month - 1) // 3
+
+
+def one_basis(values: Sequence[Dict[str, Any]], qs: Sequence[date]) -> List[Dict[str, Any]]:
+    """One basis for each company and measure across the quarters shown. Consolidated only when every quarter shown has a consolidated value;
+    otherwise standalone (or the one basis there is). The capital ratio is always standalone. A kept value whose quarter also has the other
+    basis carries it in `otherBasis`, for the cell's note. Values of other measures, or with no named basis, pass as they are. Pure: tested."""
+    groups: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    out: List[Dict[str, Any]] = []
+    for v in values:
+        if v.get("kpi") in BASIS_KPIS and _basis_kind(v):
+            groups.setdefault((v["symbol"], v["kpi"]), []).append(v)
+        else:
+            out.append(v)
+    for (_, kpi), vs in groups.items():
+        kinds = {_basis_kind(v) for v in vs}
+        cons_ends = {v["period_end"] for v in vs if _basis_kind(v) == "consolidated"}
+        if kpi in STANDALONE_ONLY:
+            keep = "standalone" if "standalone" in kinds else "consolidated"
+        elif qs and all(q in cons_ends for q in qs):
+            keep = "consolidated"
+        else:
+            keep = "standalone" if "standalone" in kinds else "consolidated"
+        other = {v["period_end"]: v for v in vs if _basis_kind(v) != keep}
+        for v in vs:
+            if _basis_kind(v) != keep:
+                continue
+            o = other.get(v["period_end"])
+            out.append({**v, "otherBasis": {"basis": _basis_kind(o), "value": o["value"], "unit": o["unit"]}} if o else dict(v))
+    return out
+
+
+def basis_note(v: Dict[str, Any]) -> Optional[str]:
+    """The cell's note on its basis: "Standalone. Consolidated: 1.06%." Pure."""
+    kind = _basis_kind(v)
+    if not kind:
+        return None
+    note = kind.capitalize() + (" (the capital ratio is the company's own)" if v.get("kpi") in STANDALONE_ONLY else "") + "."
+    o = v.get("otherBasis")
+    return note + (f" {o['basis'].capitalize()}: {value_text(o['value'], o['unit'])}." if o else "")
+
+
+def move_holds(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """(rows kept, holds): within one company, measure and basis, two adjacent quarters more than MOVE_POINTS apart are both held for the
+    eye, each hold listing both quarters' values and quotes. Pure: tested."""
+    series: Dict[Tuple[str, str, str], Dict[date, List[Dict[str, Any]]]] = {}
+    for r in rows:
+        if r.get("kpi") in MOVE_KPIS and _basis_kind(r) and hasattr(r.get("period_end"), "year") and isinstance(r.get("value"), (int, float)):
+            series.setdefault((r["symbol"], r["kpi"], _basis_kind(r)), {}).setdefault(r["period_end"], []).append(r)
+    held_ids: set = set()
+    holds: List[Dict[str, Any]] = []
+    for (sym, kpi, basis), by_end in series.items():
+        ends = sorted(by_end)
+        for a, b in zip(ends, ends[1:]):
+            if _qindex(b) - _qindex(a) != 1:
+                continue
+            va, vb = by_end[a][0], by_end[b][0]
+            if abs(vb["value"] - va["value"]) > MOVE_POINTS:
+                held_ids |= {id(r) for r in by_end[a] + by_end[b]}
+                holds.append({"symbol": sym, "kpi": kpi, "basis": basis, "why": f"a move of more than {MOVE_POINTS:g} points in one quarter",
+                              "quarters": [{"period": x["period"], "value": x["value"], "quote": x.get("quote"), "link": x.get("link"),
+                                            "page": x.get("page")} for x in (va, vb)]})
+    return [r for r in rows if id(r) not in held_ids], holds
+
+
 def shown(rows: Sequence[Dict[str, Any]], reader: Optional[str] = None) -> List[Dict[str, Any]]:
     """The one door every read of kpi_rule_values goes through before a member sees it (the registry's tables, the ops table, the ESG block):
     a row of a withheld reader (WITHHELD_READERS), or a figure withdrawn or withheld (WITHDRAWN, WITHDRAWN_FIGURES, WITHHELD_FIGURES,
@@ -433,27 +513,32 @@ def shown(rows: Sequence[Dict[str, Any]], reader: Optional[str] = None) -> List[
         if rid in WITHHELD_READERS or (r.get("kpi"), rid) in WITHDRAWN or _figure_withdrawn(r):
             continue
         out.append(r)
-    return out
+    return move_holds(out)[0]                  # a quarter's move of more than 2 points is held for the eye on every path
 
 
-def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
-    """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
+def withdraw(rows: Sequence[Dict[str, Any]], held: Optional[List[Dict[str, Any]]] = None) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
+    """The rows that may be shown, and (kpi, link) of each row withdrawn or held, so its document reads as not read yet for that KPI; `held`
+    collects the quarter-move holds (move_holds). Pure: tested."""
     keep, gone = [], []
     for r in rows:
         if (r.get("kpi"), r.get("reader")) in WITHDRAWN or r.get("reader") in WITHHELD_READERS or _figure_withdrawn(r):
             gone.append((r["kpi"], r["link"]))
         else:
             keep.append(r)
-    return keep, gone
+    kept, holds = move_holds(keep)
+    gone += [(h["kpi"], q["link"]) for h in holds for q in h["quarters"] if q.get("link")]
+    if held is not None:
+        held.extend(holds)
+    return kept, gone
 
 
 async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date,
-                  withdrawn: Optional[List[Tuple[str, str]]] = None) -> List[Dict[str, Any]]:
+                  withdrawn: Optional[List[Tuple[str, str]]] = None, held: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     to_kpi = {s: k.id for k in ind.kpis for s in k.sources}
     rows = [dict(r, source="rules") for r in await conn.fetch(
         "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at, reader FROM kpi_rule_values "
         "WHERE symbol = ANY($1::text[]) AND period_end >= $2", list(symbols), since)]
-    out, gone = withdraw(rows)
+    out, gone = withdraw(rows, held)
     if withdrawn is not None:
         withdrawn.extend(gone)
     for r in await conn.fetch(
@@ -496,7 +581,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     syms = [c["symbol"] for c in companies]
     since = today - timedelta(days=QUARTERS * 92 + 200)
     withdrawn: List[Tuple[str, str]] = []
-    values = await _values(conn, ind, syms, since, withdrawn) if syms else []
+    held: List[Dict[str, Any]] = []
+    values = await _values(conn, ind, syms, since, withdrawn, held) if syms else []
     if "cost_per_tonne" in ind.kpi_ids:
         values += derive_cost(values)
     if ind.key in RDV.KEYS and syms:                # worked out from the results filing's own lines (#887, 24 Dec 2026)
@@ -512,6 +598,7 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     body = table(ind, companies, values, docs, read, today, titles)
     return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
             "kpis": R.public(ind)["kpis"], "note": ind.note, **body, **({"derived": derived_count} if derived_count is not None else {}),
+            **({"held": held} if held else {}),
             "rule": ("Each figure is the company's own, copied from the document, page and line given with it; a figure marked derived is worked "
                      "out by FinLit from that document's own lines, with its formula in the basis, and only where the company prints none. A blank "
                      "gives its reason. Describes the companies' filings; not a recommendation.")}
@@ -528,7 +615,7 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
     body = await industry_table(conn, ind, level, nse, today, symbols=[symbol])
     row = (body["companies"] or [None])[0]
     return {"symbol": symbol, "industry": ind.name, "basicIndustry": c["basic_industry"], "asOf": body["asOf"], "quarters": body["quarters"],
-            "kpis": body["kpis"], "company": row, "rule": body["rule"]}
+            "kpis": body["kpis"], "company": row, "rule": body["rule"], **({"held": body["held"]} if body.get("held") else {})}
 
 
 # ANSWER-FORMAT's bank results answers (session ANSWER-FORMAT, PR #2732, docs/finlit-ai/answer-doc/schema.json "cells"; the coordinator, 27 Dec
