@@ -662,3 +662,17 @@ def test_offload_task_order_does_not_depend_on_which_module_is_imported_first(fi
     got, order = out.stdout.strip().splitlines()
     assert got.split(",") == ["world-betas", "factor-betas", "analog-stats", "own-writer", "deep-writer", "news-sentiment", "own-embed-learn"]
     assert got == order
+
+
+def test_deep_writer_log_counts_docs_written_held_and_dropped_by_reason():
+    """Task #862 (27 Dec 2026): the deep-writer's log read 'symbols=0' and 'rows=0' every run, its export and payload having docs, not closes or
+    rows. It now prints the docs named, written, held (and slots held) and dropped by each reason; the other tasks keep their counts."""
+    from finlit.world.offload import client, deep_writer
+    assert client.export_counts(deep_writer.TASK, {"docs": [{"doc_id": "a"}, {"doc_id": "b"}, {"doc_id": "c"}]}) == {"docs": 3}
+    payload = {"docs": [{"doc_id": "a", "held": {}}, {"doc_id": "b", "held": {"s1": ["why"], "s2": ["why"]}}], "dropped": {"time": 1}}
+    got = client.compute_counts(deep_writer.TASK, payload)
+    assert got == {"docs": 2, "written": 1, "held": 1, "held_slots": 2, "dropped": 1, "dropped_time": 1, "dropped_refused": 0,
+                   "dropped_facts": 0, "dropped_other": 0}
+    client.say("compute", **got, seconds=1.0)              # counts only: say() accepts every value
+    assert client.compute_counts("world-betas", {"rows": [1, 2], "dropped": {"x": 1}}) == {"rows": 2, "dropped": 1}
+    assert client.export_counts("world-betas", {"closes": {"A": [1]}, "days": [1, 2]})["symbols"] == 1

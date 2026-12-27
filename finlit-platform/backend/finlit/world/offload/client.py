@@ -153,8 +153,7 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
         post(base, key, task, rid, {"task": task, "runId": rid, "runner": runner, "status": "skipped", "error": str(export["nothing"])[:200]}, sleep=sleep)
         say("skipped", nothing=1)
         return 0
-    say("export", symbols=len(export.get("closes") or {}), days=len(export.get("days") or []), factors=len(export.get("factors") or {}),
-        packs=len(export.get("packs") or []), items=len(export.get("items") or []), seconds=fetch_s)
+    say("export", **export_counts(task, export), seconds=fetch_s)
     t1 = time.time()
     try:
         payload = COMPUTE[task](export)
@@ -164,13 +163,41 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
         return 1
     compute_s = time.time() - t1
     payload.update(runId=rid, runner=runner, status="ok", computeSeconds=round(compute_s, 3))
-    say("compute", rows=len(payload.get("rows") or []), dropped=sum(int(v) for v in (payload.get("dropped") or {}).values()), seconds=compute_s)
+    say("compute", **compute_counts(task, payload), seconds=compute_s)
     got = post(base, key, task, rid, payload, sleep=sleep)
     st = got.get("status")
     if st in ("stored", "duplicate"):
         say(st, rows=int(got.get("rows") or 0))
         return 0
     return 1
+
+
+DROP_REASONS = ("time", "refused", "facts")   # deep_writer.run: out of time (BUDGET_S), the facts route refused, the fact file failed its checks
+
+
+def export_counts(task: str, export: Dict[str, Any]) -> Dict[str, int]:
+    """The export's counts for the log. deep-writer (task #862, 27 Dec 2026): its export has docs, not closes or days, so the old line read
+    'symbols=0' for every run; it now counts the docs the server named. Pure: tested."""
+    if task == deep_writer.TASK:
+        return {"docs": len(export.get("docs") or [])}
+    return {"symbols": len(export.get("closes") or {}), "days": len(export.get("days") or []), "factors": len(export.get("factors") or {}),
+            "packs": len(export.get("packs") or []), "items": len(export.get("items") or [])}
+
+
+def compute_counts(task: str, payload: Dict[str, Any]) -> Dict[str, int]:
+    """The results' counts for the log. deep-writer (task #862, 27 Dec 2026): its payload has docs, not rows, so the old line read 'rows=0';
+    it now counts the docs written (every slot filled), the docs held (at least one slot held, with the slots held) and the docs dropped by
+    each reason (time, refused, facts). Counts only. Pure: tested."""
+    dropped = {k: int(v) for k, v in (payload.get("dropped") or {}).items() if isinstance(v, (int, float))}
+    if task == deep_writer.TASK:
+        docs = [d for d in payload.get("docs") or [] if isinstance(d, dict)]
+        held = [d for d in docs if d.get("held")]
+        out = {"docs": len(docs), "written": len(docs) - len(held), "held": len(held),
+               "held_slots": sum(len(d.get("held") or {}) for d in docs), "dropped": sum(dropped.values())}
+        out.update({f"dropped_{r}": dropped.get(r, 0) for r in DROP_REASONS})
+        out["dropped_other"] = sum(v for k, v in dropped.items() if k not in DROP_REASONS)
+        return out
+    return {"rows": len(payload.get("rows") or []), "dropped": sum(dropped.values())}
 
 
 def main(argv: Optional[list] = None) -> int:
