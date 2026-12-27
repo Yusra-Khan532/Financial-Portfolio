@@ -244,7 +244,7 @@ def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
 
 
 def test_a_fall_in_other_income_is_never_told_as_good():
-    assert any("Other income fell 56.3%" in p for p in points(results("MARUTI"), "right"))
+    assert any("Less came from other income. It was \u20b9414 crore, 56.3% less than a year earlier." in p for p in points(results("MARUTI"), "right"))
     assert not any("other income" in p for p in points(results("MARUTI"), "left"))
 
 
@@ -468,3 +468,41 @@ def test_a_ratio_of_the_bank_alone_says_so_and_is_never_set_against_the_group_s(
     same, mixed = doc_with("standalone"), doc_with("consolidated")
     assert same["cells"]["nim.now"]["basis"] == "standalone" and "nim.chg" in same["cells"] and "nim.chg" not in mixed["cells"]
     assert any(r["cells"]["name"]["text"].endswith(", standalone") for r in block(same, "table")["rows"]) and D.validate(same) == D.validate(mixed) == []
+
+
+def _fresh(sym, name):
+    import json
+    from pathlib import Path
+
+    from finlit.ask import companywords
+    held = json.loads((Path(__file__).parent / "fixtures" / "answer_doc" / "about.json").read_text())[sym]["fin"]
+    return F.results(sym, name, held, words=companywords.company_words(sym, ("free", "paid")))
+
+
+def test_growth_is_never_passed_over_and_the_reason_a_report_holds_stands_in_line_one():
+    doc = _fresh("DIXON", "Dixon Technologies")
+    assert D.validate(doc) == [] and verdict(doc) == ("Dixon Technologies' net profit fell 48.7% to \u20b9344 crore in the Sep 2026 quarter, after a smaller fair-value gain on its "
+                                                      "Aditya Infotech stake than a year earlier.")
+    assert points(doc, "left") == ["Sales and operating profit both grew. Operating profit was \u20b935.5 crore more than a year earlier."]
+    assert any(p.startswith("Operating profit grew far more slowly than sales. Sales were 46.7% higher and operating profit 6.3% higher") for p in points(doc, "right"))
+    assert "other owners of group companies" in D.to_text(doc)          # 530 before tax less 121 of tax is not 344
+
+
+def test_a_result_with_a_one_time_gain_in_it_does_not_stand_alone_in_line_one():
+    doc = _fresh("TITAN", "Titan Company")
+    assert D.validate(doc) == [] and verdict(doc) == ("Titan Company's net profit rose 113.7% to \u20b92,393 crore in the Sep 2026 quarter. Titan said profit excluding a non-operating "
+                                                      "fair-value gain rose 54% to \u20b91,722 crore.")
+
+
+def test_the_short_table_has_six_rows_at_most_and_the_why_stands_before_the_two_sides():
+    for sym in ("TMPV", "IDEA", "HDFCBANK", "ITC", "MARUTI"):
+        doc = results(sym)
+        rows = block(doc, "table")["rows"]
+        assert sum(not r.get("detail") for r in rows) <= F.SHORT_ROWS, sym
+        assert all(r.get("detail") for r in rows if r["cells"]["name"].get("text") == "Tax") and not any(r.get("detail") for r in rows if r["cells"]["name"].get("text") in ("Net profit", "Net loss", "Operating profit")), sym
+    kinds = [b.get("title") or b["kind"] for b in _fresh("TITAN", "Titan Company")["blocks"]]
+    assert kinds.index("What lies behind the quarter") < kinds.index("twosides")
+
+
+def test_a_point_better_on_one_base_and_worse_on_the_other_names_both():
+    assert any(p.startswith("Less of each rupee of sales was kept than a year earlier.") for p in points(results("RELIANCE"), "right"))

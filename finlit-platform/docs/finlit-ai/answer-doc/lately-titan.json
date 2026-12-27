@@ -80,6 +80,22 @@
     ]
    }
   },
+  "q.opm.now": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "14.5%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
+    ]
+   }
+  },
   "q.pbt.now": {
    "value": 3001.0,
    "unit": "inr_cr",
@@ -147,22 +163,6 @@
     "inputs": [
      "q.fin.now",
      "q.op.now"
-    ]
-   }
-  },
-  "q.opm.now": {
-   "value": 14.5,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "14.5%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "q.op.now",
-     "q.rev.now"
     ]
    }
   },
@@ -400,7 +400,7 @@
      "why": "Interest took {q.fins.now} of operating profit this quarter."
     },
     {
-     "measure": "Whether the operating margin stays this high.",
+     "measure": "Whether the operating margin stays at the Sep 2026 quarter's {q.opm.now}.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
    ],

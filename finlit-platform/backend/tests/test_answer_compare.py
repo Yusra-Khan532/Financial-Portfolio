@@ -85,9 +85,9 @@ def test_the_best_value_is_named_only_where_a_row_can_be_ranked():
 
 def test_what_stands_out_is_each_one_first_and_the_pair_only_in_the_detailed_answer():
     items = block(compare("MARUTI", "TMPV"), "points")["items"]
-    said = [p["claim"] for p in items]
+    said = [f"{p['claim']} {p.get('meaning', '')}".replace("figure. ", "figure: ") for p in items]
     assert [bool(p.get("detail")) for p in items] == [False] * (len(items) - 1) + [True] and said[-1].startswith("Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.")
-    assert sum("other income" in s for s in said) == 1
+    assert sum("other income" in s for s in said) == 1 and all(len(D.said(p["claim"], compare("MARUTI", "TMPV")["cells"])) <= D.CLAIM for p in items)
 
 
 def test_a_company_that_owes_more_than_it_owns_says_so():

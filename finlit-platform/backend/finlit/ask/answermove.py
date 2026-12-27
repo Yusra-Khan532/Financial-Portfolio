@@ -78,6 +78,7 @@ def _filed(events: Any, rows: Sequence[Tuple[str, float]], a: int) -> List[Dict[
     return out
 
 
+@D.finished
 def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None, question: str = "") -> Optional[Dict[str, Any]]:
     """The document for one share's move, or None when its prices do not cover the time asked, or when a split, bonus or demerger falls inside it
     (the closes on its two sides are not like for like)."""

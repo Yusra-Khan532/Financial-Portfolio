@@ -1637,7 +1637,7 @@
   "say0.1": {
    "value": "12.0%",
    "unit": "text",
-   "period": "Jul–Sep 2026",
+   "period": "the earlier figure beside Jul–Sep 2026",
    "basis": null,
    "source": "s7",
    "display": "12.0%"
@@ -1955,10 +1955,32 @@
   },
   {
    "kind": "points",
+   "title": "What lies behind the quarter",
+   "items": [
+    {
+     "claim": "Maruti Suzuki sold a record {say0.0} vehicles in the quarter.",
+     "meaning": "Its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+     "about": "report",
+     "source": "s7"
+    },
+    {
+     "claim": "Tata Motors PV made a loss after {say1.0} of exceptional charges at JLR.",
+     "meaning": "A year earlier its {say1.1} profit held a one-off demerger gain.",
+     "about": "report",
+     "source": "s7"
+    }
+   ],
+   "sources": [
+    "s7"
+   ]
+  },
+  {
+   "kind": "points",
    "title": "What stands out",
    "items": [
     {
-     "claim": "Maruti Suzuki: lower other income took away the most: {a.oi.effby} of the {a.pbt.effby} fall in profit before tax.",
+     "claim": "Maruti Suzuki: lower other income took away the most.",
+     "meaning": "That was {a.oi.effby} of the {a.pbt.effby} fall in profit before tax.",
      "about": "bridge"
     },
     {
@@ -1972,7 +1994,8 @@
      "about": "margin"
     },
     {
-     "claim": "Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.",
+     "claim": "Where each has the higher or stronger figure.",
+     "meaning": "Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.",
      "about": "pair",
      "detail": true
     }
@@ -1980,25 +2003,6 @@
    "sources": [
     "s2",
     "s4"
-   ]
-  },
-  {
-   "kind": "points",
-   "title": "What lies behind the quarter",
-   "items": [
-    {
-     "claim": "Maruti Suzuki sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
-     "about": "report",
-     "source": "s7"
-    },
-    {
-     "claim": "Tata Motors PV made a loss after {say1.0} of exceptional charges at JLR; a year earlier its {say1.1} profit held a one-off demerger gain.",
-     "about": "report",
-     "source": "s7"
-    }
-   ],
-   "sources": [
-    "s7"
    ]
   },
   {

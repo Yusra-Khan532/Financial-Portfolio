@@ -189,6 +189,11 @@ def _kept(x: Any) -> int:
     return 1 if m > w else -1
 
 
+def x_by(x: Any) -> str:
+    """"a rise of 113.7%", the size a cell."""
+    return f"a {'rise' if (x.pct('np') or 0) > 0 else 'fall'} of {x.by('np')}"
+
+
 def _both(y: _Years, one: str, two: str, name: str, other: str) -> str:
     """Two lines as so many times their earlier figure, the one form used from twice up; '' when one of them is not."""
     a, b = y.times(one), y.times(two)
@@ -397,6 +402,14 @@ class _Base:
             return when + f"its net profit {F._moved(p)} {self.s.words(x.by('np'))} {vs}"
         return when + f"it made a net profit of {self.s.ref('np')}"
 
+    def cause(self) -> str:
+        """", after a smaller fair-value gain than a year earlier": what a report says this quarter's result came after, or ''."""
+        s = self.s
+        if s.q is None or s.x.v("np") is None or s.x.main != "then":
+            return ""
+        told = W.cause(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x))
+        return f", {told}" if told else ""
+
     def watch(self, next_results: Optional[str]) -> Optional[Dict[str, Any]]:
         bad, good = [f for f in self.found if f.watch and not f.good], [f for f in self.found if f.watch and f.good]
         items = list(dict.fromkeys(f.watch for f in bad + good))[:3]
@@ -437,6 +450,7 @@ class _Base:
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
         told = ({self.y.joined_src} if self.y.joined_src and (self.y.joined or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
+        D.short_claims(body, cells)
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
                 "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *body, *([blocks["nothold"]] if blocks.get("nothold") else []),
                            {"kind": "sources", "items": [s for s in self.doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": t} for t in follow[:3]]}]}
@@ -468,7 +482,7 @@ def _story(b: _Base) -> str:
         lead += f"; it {'lost' if now < 0 else 'made'} {x.size('np')} in {y.last}, after {'a loss' if was < 0 else 'a profit'} of {x.size('np', 'then')} in {y.first}"
     elif x.pct("np") is not None:
         tn = y.times("np")
-        lead += f", and its net profit {tn if tn else y.moved('np')}"
+        lead += f", and its net profit {'was ' + tn if tn else y.moved('np')}"
     m, w = x.v("opm"), x.v("opm", "then")
     if x.kind != "company" or m is None or w is None:
         return lead + "."
@@ -490,7 +504,7 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if does and D.words_in(f"{does} {verdict}", {}) <= F.VERDICT_WORDS - 2:
         verdict = f"{does} Its{verdict[len(F.whose(b.name)):]}" if verdict.startswith(F.whose(b.name) + " ") else f"{does} {verdict}"
     elif does:
-        points.append({"claim": does, "about": "business"})
+        points.append({**D.claimed(does, {}, f"What {b.short} does"), "about": "business"})
     if heavy:
         more = y.words(f" Its borrowings went from {x.c('debt', 'then')} to {x.c('debt')}.")
         if D.words_in(verdict + more, {}) <= F.VERDICT_WORDS - 2:
@@ -543,25 +557,32 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
     size = y.words(f"had {word} of {x.c(top)} in {y.last}, and {y.profit()}")
     less = y.words(f"had {word} of {x.c(top)} in {y.last}")
     most = b.most()
-    tail = f". {now}" + (f": {_low(most, b.name).rstrip('.')}" if most and now else "")
+    cause = b.cause() if now else ""
+    room = {**b.doc.cells, **{f"y.{k}": c for k, c in y.own.cells.items()}, **{f"q.{k}": c for k, c in b.s.own.cells.items()}}
+    if does and cause and D.words_in(f"{does} {now}{cause}.", room) > F.VERDICT_WORDS:
+        cause = ""                                         # what the company does is never dropped for it: the reason stands in the points
+    tail = f". {now}" + (cause or (f": {_low(most, b.name).rstrip('.')}" if most and now else ""))
     lead = f"{b.name}" + (f", listed under {who['industry']}," if who.get("industry") else "")
     cut = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", most)            # "lower other income took away ₹427 crore", without what it is a part of
-    short = f". {now}: {_low(cut[1], b.name)} {cut[2]}" if cut and now else tail
+    short = f". {now}: {_low(cut[1], b.name)} {cut[2]}" if cut and now and not cause else tail
     tries = ([f"{does} It {size}{tail}.", f"{does} It {less}{tail}.", f"{does} It {size}{short}.", f"{does} It {less}{short}.", f"{does} It {size}. {now}.", f"{does} It {less}. {now}.", f"{does} It {less}."] if does and now else [f"{does} It {size}."] if does else []) + \
         ([f"{lead} {size}{tail}.", f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
-    room = {**{f"y.{k}": c for k, c in y.own.cells.items()}, **{f"q.{k}": c for k, c in b.s.own.cells.items()}}
+    if cause:                                              # the reason is worth more than the year's size
+        tries = [t for t in tries if cause in t and does in t] + ([f"{does} {now}{cause}."] if does else [t for t in tries if cause in t]) + [f"{b.name} {less}. {now}{cause}.", f"{b.name}: {now[0].lower()}{now[1:]}{cause}."] + tries
     verdict = next((t for t in tries if D.words_in(t, room) <= F.VERDICT_WORDS), f"{b.name} {less}.")
     points: List[Dict[str, Any]] = []
     if does and does not in verdict:
-        points.append({"claim": does, "about": "business"})
+        points.append({**D.claimed(does, {}, f"What {b.short} does"), "about": "business"})
     story = _story(b).split(". ", 1)
     points.append({"claim": y.words(story[0].rstrip(".") + "."), **({"meaning": y.words(story[1])} if len(story) > 1 else {}), "about": "years"})
     if y.since:
         points[-1]["meaning"] = " ".join(t for t in (points[-1].get("meaning"), y.since) if t)
-    behind = W.carried(b.doc, b.behind[0], "b.") if b.behind else ""
-    if now and (now not in verdict or behind or (most and short not in verdict and tail not in verdict)):
+    behind = W.carried(b.doc, b.behind[0], "b.") if b.behind and not (cause and cause in verdict) else ""
+    if now and not (cause and cause in verdict) and (now not in verdict or behind or (most and short not in verdict and tail not in verdict)):
         told = now in verdict and behind                      # the opening line has the figure: here only what lies behind it
-        points.append({"claim": behind if told else now + ".", **({} if told else {"meaning": behind or most} if behind or most else {}), "about": "quarter"})
+        points.append({**D.claimed(behind, b.doc.cells), "about": "quarter"} if told else {"claim": now + ".", **({"meaning": behind or most} if behind or most else {}), "about": "quarter"})
+        if behind and re.search(r"\bexcluding\b|\bone-off\b|\bone-time\b", behind) and (b.s.x.v("ois") or 0) >= 20 and "meaning" not in points[-1] and b.s.x.pct("np") is not None:
+            points[-1]["meaning"] = b.s.words(f"The reported change was {x_by(b.s.x)}; other income was {b.s.x.c('ois')} of the quarter's profit before tax.")
     best = next((f for f in b.found if not f.late), None)
     if best and len(points) < 2:              # else it stands on its side below, and is not told twice
         head, _, body = best.text.partition(". ")
@@ -672,7 +693,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         b.doc.put("px.by", D.derive("size", "the size of the change", ["px.chg"], b.doc.cells, "pct", chg["period"]))
         parts.append(f"The share price {F._moved(chg['value'])} {{px.by}} between {D.day(rows[at][0])} and {D.day(rows[-1][0])}" if chg["value"] else f"The share price did not change between {D.day(rows[at][0])} and {D.day(rows[-1][0])}")
     ended = D.day(b.s.q["ends"][b.s.q["i"]])
-    parts[0] = f"{F.whose(b.name)} latest results are for the {x.period('now')} quarter: {parts[0].split(' quarter ', 1)[1]}"
+    parts[0] = f"{F.whose(b.name)} latest results are for the {x.period('now')} quarter: {parts[0].split(' quarter ', 1)[1]}{b.cause()}"
     items = sorted(sorted(items, key=lambda i: not i["lead"])[:MOST_FILED], key=lambda i: i["date"], reverse=True)
     top = next((i for i in items if i.pop("lead")), items[0]) if items else None
     for i in items:

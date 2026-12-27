@@ -31,8 +31,32 @@ def test_only_a_question_about_that_and_nothing_else(q, key):
 def test_dividends_by_year_with_the_change_and_the_part_of_the_profit():
     doc = H.dividends(who())
     text = D.to_text(doc)
-    assert D.validate(doc) == [] and first(doc) == "Reliance Industries declared dividends of \u20b96.00 a share for FY26, up from \u20b95.50 for FY25. That was 18.5% of its profit for the year."
+    assert D.validate(doc) == [] and first(doc) == "Reliance Industries declared dividends of \u20b96.00 a share for FY26, up from \u20b95.50 for FY25. That was 10.1% of its profit for the year."
     assert "The dividend rose every year shown." in text and "0.51% of the price" in text and "+9.1%" in text and "don't promise the next one" in text
+
+
+def test_the_part_of_the_profit_is_the_years_own_dividend_over_its_own_profit_a_share_on_a_named_basis():
+    eps = {"periods": ["FY24", "FY25", "FY26"], "rows": {"eps": [51.45, 51.45, 59.69]}}
+    fin = {"meta": {"statement": "consolidated"}, "yearly": {"pl": eps}}
+    shown = {r["cells"]["year"]["text"]: r["cells"]["payout"] for r in block(H.dividends(who(fin=fin)), "table")["rows"]}
+    doc = H.dividends(who(fin=fin))
+    assert doc["cells"][shown["FY25"]["cell"]]["value"] == round(5.5 / 51.45 * 100, 1) and doc["cells"][shown["FY25"]["cell"]]["basis"] == "consolidated"
+    assert "the whole group's (consolidated)" in D.to_text(doc) and "It pays out about a tenth of its profit and keeps the rest." in D.to_text(doc)
+    wrong = who(fin=fin)                                   # the dividend paid IN the year is the year before's: 5.00 / 51.45
+    wrong["ratios"]["history"]["rows"]["dividend_payout"][wrong["ratios"]["history"]["periods"].index("FY25")] = 9.72
+    doc = H.dividends(wrong)
+    assert D.validate(doc) == [] and next(r for r in block(doc, "table")["rows"] if r["cells"]["year"]["text"] == "FY25")["cells"]["payout"] == {"blank": "not held"}
+    bare = who()
+    del bare["ratios"]["meta"]
+    assert "of its profit" not in D.to_text(H.dividends(bare))          # no basis named: no part is shown
+
+
+def test_the_yield_names_the_day_of_its_share_price_only_when_both_were_made_together():
+    w = who(stock={"meta": {"generatedAt": "2026-12-26T00:43:09+00:00"}, "quote": {"asOf": "2026-12-24T15:59:02+05:30"}})
+    w["ratios"]["meta"]["generatedAt"] = "2026-12-26T00:43:09+00:00"
+    assert "At the share price of 24 Dec 2026, the last 12 months' dividends" in D.to_text(H.dividends(w))
+    w["ratios"]["meta"]["generatedAt"] = "2026-12-20T00:43:09+00:00"
+    assert "At its latest share price, the last 12 months' dividends" in D.to_text(H.dividends(w))
 
 
 def test_a_year_still_running_is_told_apart_and_a_special_dividend_is_named():

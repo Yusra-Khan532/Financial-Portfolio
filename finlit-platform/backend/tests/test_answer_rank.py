@@ -36,8 +36,8 @@ def test_the_lists_it_leaves_alone(q):
 def test_by_market_value_and_nothing_is_claimed_over_a_blank():
     doc = R.rank(R.asked(FIVE), BANKS, "2026-09-30")
     text = D.to_text(doc)
-    assert D.validate(doc) == [] and first(doc) == ("Of the five largest private sector banks by market value, four have their Sep 2026 quarter in FinLit. "
-                                                    "Ash Bank earned the most, \u20b921,000 crore; Cedar Bank's profit grew the fastest, by 40.0% to \u20b98,000 crore.")
+    assert D.validate(doc) == [] and first(doc) == ("Ash Bank earned the most of the five largest private sector banks, \u20b921,000 crore, and Cedar Bank's profit grew the fastest, by 40.0%. "
+                                                    "That is over the four whose Sep 2026 quarter FinLit has read; Elm Bank's is not in yet.")
     assert [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]] == ["Ash Bank", "Birch Bank", "Cedar Bank", "Deodar Bank", "Elm Bank"]
     assert "FinLit hasn't read Elm Bank's figures" in text and "Fir Bank" not in text and doc["links"]["Cedar Bank"] == "/stocks/CBANK"
     assert block(doc, "chart")["x"] == ["Ash Bank", "Birch Bank", "Cedar Bank", "Deodar Bank"]
@@ -53,6 +53,24 @@ def test_by_growth_among_the_largest_and_a_loss_has_no_change():
     doc = R.rank(R.asked("Compare the results of the three largest IT companies"), down, "2026-09-30")
     text = D.to_text(doc)
     assert D.validate(doc) == [] and "Alpha made a net loss." in text and "loss of \u20b940 crore" in text and "Net profit fell at Beta and Gamma." in text
+
+
+TABLE = "Make me a simple table of the five largest private banks with their latest net profit, ROE and gross NPA."
+
+
+def test_a_table_with_the_ratios_asked_beside_the_results():
+    ask = R.asked(TABLE)
+    assert (ask["n"], ask["by"], ask["also"]) == (5, "marketCap", ["roe", "gnpa"])
+    def held(roe, npa):
+        cell = {"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": npa, "valueText": f"{npa}%", "status": "filed", "document": {"title": "Investor presentation", "filed": "2026-10-20", "page": 7}}
+        return {"ratios": {"meta": {"statement": "consolidated"}, "latest": {"roe": {"value": roe, "period": "TTM"}}}, "registry": {"symbol": "X", "company": {"kpis": {"gnpa": [cell] if npa else []}}}}
+    doc = R.rank(ask, BANKS, "2026-09-30", {"ABANK": held(14.21, 1.2), "BBANK": held(17.0, 1.61), "CBANK": held(12.0, None), "DBANK": held(11.0, 2.4)})
+    text = D.to_text(doc)
+    rows = {r["cells"]["name"]["text"]: r["cells"] for r in block(doc, "table")["rows"]}
+    assert D.validate(doc) == [] and [c["key"] for c in block(doc, "table")["columns"]] == ["name", "np", "npg", "roe", "gnpa"]
+    assert rows["Cedar Bank"]["gnpa"] == {"blank": "not read by FinLit yet"} and rows["Elm Bank"]["roe"] == {"blank": "not held"}
+    assert "Birch Bank earned the most on its shareholders' money: 17.0%." in text and "Ash Bank has the lowest share of bad loans, 1.20%." in text and "The highest is Deodar Bank's, 2.40%." in text
+    assert R.asked("Table of the five largest cement companies with net profit and gross NPA") is None and R.asked("Which private banks have the highest ROE?") is None
 
 
 def test_too_few_results_or_another_quarter_give_no_document():

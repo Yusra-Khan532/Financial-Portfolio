@@ -27,7 +27,7 @@
   "r01.0": {
    "value": "11.6%",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY22",
    "basis": null,
    "source": "s3",
    "display": "11.6%"
@@ -35,7 +35,7 @@
   "r01.1": {
    "value": "9.5%",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s3",
    "display": "9.5%"
@@ -142,6 +142,22 @@
     ]
    }
   },
+  "q.opm.now": {
+   "value": 14.5,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "14.5%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
+    ]
+   }
+  },
   "q.pbt.now": {
    "value": 3001.0,
    "unit": "inr_cr",
@@ -199,22 +215,6 @@
     "inputs": [
      "q.fin.now",
      "q.op.now"
-    ]
-   }
-  },
-  "q.opm.now": {
-   "value": 14.5,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s4",
-   "display": "14.5%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "q.op.now",
-     "q.rev.now"
     ]
    }
   },
@@ -507,7 +507,7 @@
      "why": "Interest took {q.fins.now} of operating profit this quarter."
     },
     {
-     "measure": "Whether the operating margin stays this high.",
+     "measure": "Whether the operating margin stays at the Sep 2026 quarter's {q.opm.now}.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
    ],

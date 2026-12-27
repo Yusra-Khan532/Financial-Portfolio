@@ -11,7 +11,7 @@
   "r13.0": {
    "value": "₹4,192 crore",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY22",
    "basis": null,
    "source": "s2",
    "display": "₹4,192 crore"
@@ -19,7 +19,7 @@
   "r13.1": {
    "value": "₹54,364 crore",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s2",
    "display": "₹54,364 crore"
@@ -27,7 +27,7 @@
   "r13.2": {
    "value": "89.8%",
    "unit": "text",
-   "period": "report of 18 Dec 2026",
+   "period": "FY26",
    "basis": null,
    "source": "s2",
    "display": "89.8%"
@@ -131,6 +131,22 @@
     "op": "size",
     "inputs": [
      "q.op.chg"
+    ]
+   }
+  },
+  "q.opm.now": {
+   "value": 3.1,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "3.1%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
     ]
    }
   },
@@ -261,22 +277,6 @@
     "op": "size",
     "inputs": [
      "q.np.chg"
-    ]
-   }
-  },
-  "q.opm.now": {
-   "value": 3.1,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "display": "3.1%",
-   "derived": {
-    "formula": "operating profit as a share of revenue",
-    "op": "share",
-    "inputs": [
-     "q.op.now",
-     "q.rev.now"
     ]
    }
   },

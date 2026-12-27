@@ -961,6 +961,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"
@@ -995,7 +996,7 @@
        "cell": "np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
       }
      }
     }
@@ -1046,7 +1047,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Less of each rupee of sales was kept. Operating profit rose {op.by}, while revenue rose {rev.by}."
+     "Less of each rupee of sales was kept than a year earlier. Operating profit rose {op.by}, while revenue rose {rev.by}."
     ]
    },
    "sources": [

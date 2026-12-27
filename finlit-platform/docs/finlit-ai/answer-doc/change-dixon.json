@@ -650,7 +650,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
+   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit was {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
    "sources": [
     "s3"
    ]

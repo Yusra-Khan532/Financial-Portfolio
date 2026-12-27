@@ -102,6 +102,7 @@
        "pct2",
        "pp",
        "pp2",
+       "pts2",
        "x",
        "count",
        "days",
@@ -484,6 +485,10 @@
            "type": "string",
            "minLength": 1
           },
+          "changeOf": {
+           "type": "string",
+           "minLength": 1
+          },
           "priority": {
            "type": "integer",
            "minimum": 1
@@ -613,6 +618,7 @@
          "pct2",
          "pp",
          "pp2",
+         "pts2",
          "x",
          "count",
          "days",

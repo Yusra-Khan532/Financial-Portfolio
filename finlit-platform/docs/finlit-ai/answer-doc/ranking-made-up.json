@@ -120,7 +120,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Of the four largest private sector banks by market value, three have their Sep 2026 quarter in FinLit. Beta (made up) earned the most, {beta.np}; Alpha (made up)'s profit grew the fastest, by {alpha.npgs} to {alpha.np}.",
+   "text": "Beta (made up) earned the most of the four largest private sector banks, {beta.np}, and Alpha (made up)'s profit grew the fastest, by {alpha.npgs}. That is over the three whose Sep 2026 quarter FinLit has read; Delta (made up)'s is not in yet.",
    "sources": [
     "s1"
    ]
@@ -262,13 +262,16 @@
    "title": "What stands out",
    "items": [
     {
-     "claim": "Net profit rose at Alpha (made up), Beta (made up) and Gamma (made up).",
-     "meaning": "Each change is against the same quarter a year earlier."
+     "claim": "Alpha (made up) is the largest by market value, but Beta (made up) earns more.",
+     "meaning": "Net profit was {alpha.np} at Alpha (made up). A market value also holds what buyers expect of later years."
     },
     {
-     "claim": "The order is by market value: what all of a company's shares are worth at the present price.",
-     "meaning": "It says how large each company is on the stock market, not how good its results were."
+     "claim": "The order is by market value.",
+     "meaning": "That is what all of a company's shares are worth at the present price. It says how large each company is on the stock market, not how good its results were."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

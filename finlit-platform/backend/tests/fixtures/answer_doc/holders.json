@@ -31,7 +31,7 @@
    {
     "date": "2026-06-05",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b96 per share",
+    "title": "Final dividend · ₹6 per share",
     "amount": 6.0,
     "adjustedAmount": 6.0,
     "ratio": null,
@@ -41,7 +41,7 @@
    {
     "date": "2025-08-14",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b95.5 per share",
+    "title": "Final dividend · ₹5.5 per share",
     "amount": 5.5,
     "adjustedAmount": 5.5,
     "ratio": null,
@@ -51,7 +51,7 @@
    {
     "date": "2024-08-19",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b910 per share",
+    "title": "Final dividend · ₹10 per share",
     "amount": 10.0,
     "adjustedAmount": 5.0,
     "ratio": null,
@@ -61,7 +61,7 @@
    {
     "date": "2023-08-21",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b99 per share",
+    "title": "Final dividend · ₹9 per share",
     "amount": 9.0,
     "adjustedAmount": 4.5,
     "ratio": null,
@@ -71,7 +71,7 @@
    {
     "date": "2022-08-18",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b98 per share",
+    "title": "Final dividend · ₹8 per share",
     "amount": 8.0,
     "adjustedAmount": 4.0,
     "ratio": null,
@@ -81,7 +81,7 @@
    {
     "date": "2021-06-11",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b97 per share",
+    "title": "Final dividend · ₹7 per share",
     "amount": 7.0,
     "adjustedAmount": 3.5,
     "ratio": null,
@@ -91,7 +91,7 @@
    {
     "date": "2020-07-02",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b96.5 per share",
+    "title": "Final dividend · ₹6.5 per share",
     "amount": 6.5,
     "adjustedAmount": 3.25,
     "ratio": null,
@@ -101,7 +101,7 @@
    {
     "date": "2019-08-02",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b96.5 per share",
+    "title": "Final dividend · ₹6.5 per share",
     "amount": 6.5,
     "adjustedAmount": 3.0469,
     "ratio": null,
@@ -111,7 +111,7 @@
    {
     "date": "2018-06-27",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b96 per share",
+    "title": "Final dividend · ₹6 per share",
     "amount": 6.0,
     "adjustedAmount": 2.8125,
     "ratio": null,
@@ -121,7 +121,7 @@
    {
     "date": "2017-07-13",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b911 per share",
+    "title": "Final dividend · ₹11 per share",
     "amount": 11.0,
     "adjustedAmount": 2.5781,
     "ratio": null,
@@ -131,7 +131,7 @@
    {
     "date": "2016-03-17",
     "type": "interim_dividend",
-    "title": "Interim dividend \u00b7 \u20b910.5 per share",
+    "title": "Interim dividend · ₹10.5 per share",
     "amount": 10.5,
     "adjustedAmount": 2.4609,
     "ratio": null,
@@ -141,7 +141,7 @@
    {
     "date": "2015-05-08",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b910 per share",
+    "title": "Final dividend · ₹10 per share",
     "amount": 10.0,
     "adjustedAmount": 2.3437,
     "ratio": null,
@@ -151,7 +151,7 @@
    {
     "date": "2014-05-16",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b99.5 per share",
+    "title": "Final dividend · ₹9.5 per share",
     "amount": 9.5,
     "adjustedAmount": 2.2266,
     "ratio": null,
@@ -161,7 +161,7 @@
    {
     "date": "2013-05-10",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b99 per share",
+    "title": "Final dividend · ₹9 per share",
     "amount": 9.0,
     "adjustedAmount": 2.1094,
     "ratio": null,
@@ -171,7 +171,7 @@
    {
     "date": "2012-05-31",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b98.5 per share",
+    "title": "Final dividend · ₹8.5 per share",
     "amount": 8.5,
     "adjustedAmount": 1.9922,
     "ratio": null,
@@ -181,7 +181,7 @@
    {
     "date": "2011-05-05",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b98 per share",
+    "title": "Final dividend · ₹8 per share",
     "amount": 8.0,
     "adjustedAmount": 1.875,
     "ratio": null,
@@ -191,7 +191,7 @@
    {
     "date": "2010-05-10",
     "type": "final_dividend",
-    "title": "Final dividend \u00b7 \u20b97 per share",
+    "title": "Final dividend · ₹7 per share",
     "amount": 7.0,
     "adjustedAmount": 1.6406,
     "ratio": null,
@@ -211,7 +211,7 @@
     "group": "shareholder"
    },
    "dividend_payout": {
-    "value": 18.52,
+    "value": 10.05,
     "period": "FY26",
     "label": "Dividend payout",
     "unit": "%",
@@ -232,16 +232,19 @@
    ],
    "rows": {
     "dividend_payout": [
-     10.82,
-     13.33,
-     13.76,
-     12.12,
-     12.24,
-     14.48,
-     19.19,
-     16.98
+     null,
+     null,
+     9.63,
+     8.92,
+     9.13,
+     9.72,
+     10.69,
+     10.05
     ]
    }
+  },
+  "meta": {
+   "statement": "consolidated"
   }
  },
  "insights": {

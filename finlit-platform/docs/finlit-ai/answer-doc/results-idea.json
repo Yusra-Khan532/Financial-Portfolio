@@ -1024,6 +1024,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -1104,6 +1105,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"

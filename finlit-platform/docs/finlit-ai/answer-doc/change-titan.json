@@ -671,7 +671,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin rose to {y.opm.now}, from {y.opm.then}.",
+   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit was {y.np.times}. Its operating margin rose to {y.opm.now}, from {y.opm.then}.",
    "sources": [
     "s3"
    ]

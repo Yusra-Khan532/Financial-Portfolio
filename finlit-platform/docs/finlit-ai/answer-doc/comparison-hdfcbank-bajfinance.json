@@ -1562,7 +1562,7 @@
        "cell": "b.pb.now"
       },
       "means": {
-       "text": "Bajaj Finance costs more against the value of its assets."
+       "text": "Bajaj Finance costs more against the value of its net assets."
       }
      }
     },
@@ -1689,11 +1689,13 @@
    "title": "What stands out",
    "items": [
     {
-     "claim": "HDFC Bank: higher net interest income added {a.nii.effby}, but higher other costs took away {a.oth.effby}.",
+     "claim": "HDFC Bank: higher net interest income added {a.nii.effby}.",
+     "meaning": "Higher other costs took away {a.oth.effby}.",
      "about": "bridge"
     },
     {
-     "claim": "Bajaj Finance: higher income after interest added the most: {b.nii.effby}, more than the whole {b.pbt.effby} rise in profit before tax.",
+     "claim": "Bajaj Finance: higher income after interest added the most.",
+     "meaning": "That was {b.nii.effby}, more than the whole {b.pbt.effby} rise in profit before tax.",
      "about": "bridge"
     },
     {
@@ -1701,7 +1703,8 @@
      "meaning": "Income after interest paid rose {a.nii.by}, while net profit rose {a.np.by}."
     },
     {
-     "claim": "Where each has the higher or stronger figure: HDFC Bank on income from lending; Bajaj Finance on profit growth and return on equity.",
+     "claim": "Where each has the higher or stronger figure.",
+     "meaning": "HDFC Bank on income from lending; Bajaj Finance on profit growth and return on equity.",
      "about": "pair",
      "detail": true
     }

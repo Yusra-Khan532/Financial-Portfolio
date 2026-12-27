@@ -4,7 +4,7 @@ and who owns it, with the part of the promoters' shares that is pledged. Both fr
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
@@ -41,6 +41,33 @@ def _finish(kind: str, sym: str, name: str, doc: Any, verdict: str, scope: str, 
         {"kind": "followups", "items": [{"text": t} for t in follow]}]})
 
 
+def _checked(paid: Mapping[str, Optional[float]], years: Sequence[Tuple[str, Any]], fin: Any, basis: str) -> Dict[str, Optional[float]]:
+    """The parts of the profit that may be shown: only on a named basis, and none that is not the year's own dividend over its own profit a share
+    where that is held on the same basis (a part taken from the dividend PAID in a year is the year before's)."""
+    if basis not in ("consolidated", "standalone"):
+        return {}
+    f = fin if isinstance(fin, dict) else {}
+    pl = (f.get("yearly") or {}).get("pl") or {}
+    eps = dict(zip(pl.get("periods") or [], (pl.get("rows") or {}).get("eps") or [])) if (f.get("meta") or {}).get("statement") == basis else {}
+    out = dict(paid)
+    for p, dps in years:
+        e, part = _num(eps.get(p)), paid.get(p)
+        if part is not None and e is not None and (e <= 0 or abs(part - 100 * dps / e) > 0.3):
+            out[p] = None
+    return out
+
+
+def _about(part: float) -> str:
+    """"about a tenth": a part of a hundred in words, the nearest plain fraction."""
+    if part > 100:
+        return "more than all"
+    if part < 4:
+        return "very little"
+    names = ((5, "about a twentieth"), (10, "about a tenth"), (20, "about a fifth"), (25, "about a quarter"), (33.3, "about a third"), (40, "about two fifths"), (50, "about half"), (60, "about three fifths"),
+             (66.7, "about two thirds"), (75, "about three quarters"), (80, "about four fifths"), (90, "about nine tenths"), (100, "nearly all"))
+    return min(names, key=lambda n: abs(n[0] - part))[1]
+
+
 def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     """The dividend a share of each financial year, its change and the part of the profit it came to. None without two finished years."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
@@ -59,6 +86,8 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     pay = latest.get("dividend_payout") or {}
     if pay.get("period") and _num(pay.get("value")) is not None:
         paid[str(pay["period"])] = _num(pay["value"])                                                                # the newest figure is the restated one
+    basis = str((ratios.get("meta") or {}).get("statement") or "")                                                   # type: ignore[union-attr]
+    paid = _checked(paid, years, who.get("fin"), basis)
     rat = lambda: doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")                 # noqa: E731
     for p, v in years:
         doc.put(f"d.{p.lower()}", D.cell(v, "inr", p, src))
@@ -72,10 +101,10 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         row = {"year": {"text": p}, "dps": {"cell": f"d.{p.lower()}"}, "change": change}
         if any_paid:
             part = paid.get(p)
-            row["payout"] = {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat()))} if part is not None and part > 0 else {"blank": "not held"}
+            row["payout"] = {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "not held"}
         rows.append({"good": "none", "cells": row})
     columns = [{"key": "year", "label": "Year", "type": "text", "priority": 1}, {"key": "dps", "label": "Dividend a share", "type": "money", "priority": 1},
-               {"key": "change", "label": "Change", "type": "percent", "priority": 1}, *([{"key": "payout", "label": "Part of the year's profit", "type": "percent", "priority": 2}] if any_paid else [])]
+               {"key": "change", "label": "Change", "type": "percent", "priority": 1, "changeOf": "dps"}, *([{"key": "payout", "label": "Part of the profit", "type": "percent", "priority": 2}] if any_paid else [])]
     table = {"kind": "table", "title": f"Dividends declared, {years[0][0]} to {years[-1][0]}", "columns": columns, "rows": rows}
     last, was = years[-1], years[-2]
     end = last[0].lower()
@@ -85,6 +114,10 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     if f"p.{end}" in doc.cells:
         verdict += f" That was {{p.{end}}} of its profit for the year."
     points: List[Dict[str, Any]] = []
+    if f"p.{end}" in doc.cells:
+        part = float(doc.cells[f"p.{end}"]["value"])
+        points.append({"claim": f"It pays out {_about(part)} of its profit" + (" and keeps the rest." if part < 95 else "."), "meaning": "What a company keeps can go into the business or repay debt; what it pays out goes to its shareholders."
+                       if part <= 100 else "The part above its profit comes from what it had kept in earlier years."})
     whole = all(int(b[0][2:]) - int(a[0][2:]) == 1 for a, b in zip(years, years[1:]))
     if whole and len(years) >= 3:
         ups = sum(1 for a, b in zip(years, years[1:]) if b[1] > a[1])                                                # type: ignore[operator]
@@ -100,15 +133,20 @@ def dividends(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         points.append({"claim": f"The figure for {a['forFY']} includes a special dividend of {{{cid}}} a share.", "meaning": "A special dividend is a one-time payment, so a lower figure the year after need not mean the usual dividend was cut."})
     y = latest.get("dividend_yield") or {}
     if _num(y.get("value")) and y.get("period"):
+        stock = who.get("stock") or {}
+        same = (stock.get("meta") or {}).get("generatedAt") == (ratios.get("meta") or {}).get("generatedAt")         # type: ignore[union-attr]
+        on = D.day(str((stock.get("quote") or {}).get("asOf") or "")[:10]) if same else ""
+        at = f"At the share price of {on}," if on else "At its latest share price,"
         doc.put("yield", D.cell(round(float(y["value"]), 2), "pct2", "last 12 months" if y["period"] == "TTM" else str(y["period"]), rat()))
-        points.append({"claim": "At its present share price the last 12 months' dividends come to {yield} of the price.", "meaning": "This is the dividend yield. It falls when the share price rises, even if the dividend stays the same."})
+        points.append({"claim": f"{at} the last 12 months' dividends come to {{yield}} of the price.", "meaning": "This is the dividend yield. It falls when the share price rises, even if the dividend stays the same."})
     now = next(((p, v) for p, v in got if p in open_ and v), None)
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
         points.append({"claim": f"For {now[0]}, which has not ended, it has declared {{d.open}} a share so far.", "meaning": "More may follow, so it is not set beside the finished years."})
     chart = {"kind": "chart", "form": "bar", "title": f"{F.whose(short)} dividend a share by year", "unit": "inr", "x": [p for p, _ in years], "series": [{"name": "Dividend a share", "values": [v for _, v in years]}], "source": src} if whole and len(years) >= 3 else None
-    scope = "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses" + ("." if gap or whole else "; a year not shown has no dividend on record.")
-    return _finish("measure", sym, name, doc, verdict, scope, [table, chart, {"kind": "points", "title": "What stands out", "items": points[:4]} if len(points) >= 2 else None,
+    whose = {"consolidated": " The part of the profit is of the whole group's (consolidated).", "standalone": " The part of the profit is of the company's own, without its subsidiaries (standalone)."}
+    scope = "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses" + ("." if gap or whole else "; a year not shown has no dividend on record.") + (whose[basis] if any_paid else "")
+    return _finish("measure", sym, name, doc, verdict, scope, [table, chart, {"kind": "points", "title": "What stands out", "items": points[:5]} if len(points) >= 2 else None,
                    {"kind": "nothold", "text": "Past dividends don't promise the next one: the board decides each time, from that year's profit and plans."}],
                    (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", "What is dividend yield?"))
 
@@ -139,14 +177,14 @@ def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
         row = {"who": {"text": NAMED[k]}, "now": {"cell": f"{k}.now"}}
         if year:
             row["then"] = {"cell": doc.put(f"{k}.then", D.cell(round(v - c, 2), "pct2", ago, src))} if c is not None else {"blank": "not held"}
-            row["change"] = {"cell": doc.put(f"{k}.chg", D.derive("difference", "the holding now less the holding a year earlier", [f"{k}.now", f"{k}.then"], doc.cells, "pp2", now, signed=True))} if c is not None else {"blank": "not held"}
+            row["change"] = {"cell": doc.put(f"{k}.chg", D.derive("difference", "the holding now less the holding a year earlier", [f"{k}.now", f"{k}.then"], doc.cells, "pts2", now, signed=True))} if c is not None else {"blank": "not held"}
             if c is not None:
                 big.append((abs(c), k, c))
         rows.append({"good": "none", "cells": row})
     if len(rows) < 2:
         return None
     table = {"kind": "table", "title": f"Who owns {short}, {now}", "columns": [{"key": "who", "label": "Holder", "type": "text", "priority": 1}, {"key": "now", "label": now, "type": "percent", "priority": 1}, *(
-        [{"key": "then", "label": ago, "type": "percent", "priority": 2}, {"key": "change", "label": "Change, points", "type": "percent", "priority": 1}] if year else [])], "rows": rows}
+        [{"key": "then", "label": ago, "type": "percent", "priority": 2}, {"key": "change", "label": "Change, points", "type": "percent", "priority": 1, "changeOf": "now"}] if year else [])], "rows": rows}
     pl = _num(facts.get("promoter_pledged_pct"))                                                                     # type: ignore[union-attr]
     pledge, own = bool(_PLEDGE.search(question)), "promoters.now" in doc.cells
     points: List[Dict[str, Any]] = []

@@ -26,12 +26,12 @@
   },
   "promoters.chg": {
    "value": 0.43,
-   "unit": "pp2",
+   "unit": "pts2",
    "period": "Sep 2026",
    "basis": null,
    "source": "s1",
    "signed": true,
-   "display": "+0.43 percentage points",
+   "display": "+0.43",
    "derived": {
     "formula": "the holding now less the holding a year earlier",
     "op": "difference",
@@ -59,12 +59,12 @@
   },
   "dii.chg": {
    "value": 1.39,
-   "unit": "pp2",
+   "unit": "pts2",
    "period": "Sep 2026",
    "basis": null,
    "source": "s1",
    "signed": true,
-   "display": "+1.39 percentage points",
+   "display": "+1.39",
    "derived": {
     "formula": "the holding now less the holding a year earlier",
     "op": "difference",
@@ -92,12 +92,12 @@
   },
   "fii.chg": {
    "value": -1.98,
-   "unit": "pp2",
+   "unit": "pts2",
    "period": "Sep 2026",
    "basis": null,
    "source": "s1",
    "signed": true,
-   "display": "−1.98 percentage points",
+   "display": "−1.98",
    "derived": {
     "formula": "the holding now less the holding a year earlier",
     "op": "difference",
@@ -125,12 +125,12 @@
   },
   "public.chg": {
    "value": 0.16,
-   "unit": "pp2",
+   "unit": "pts2",
    "period": "Sep 2026",
    "basis": null,
    "source": "s1",
    "signed": true,
-   "display": "+0.16 percentage points",
+   "display": "+0.16",
    "derived": {
     "formula": "the holding now less the holding a year earlier",
     "op": "difference",
@@ -158,12 +158,12 @@
   },
   "government.chg": {
    "value": 0.0,
-   "unit": "pp2",
+   "unit": "pts2",
    "period": "Sep 2026",
    "basis": null,
    "source": "s1",
    "signed": true,
-   "display": "0.00 percentage points",
+   "display": "0.00",
    "derived": {
     "formula": "the holding now less the holding a year earlier",
     "op": "difference",
@@ -212,7 +212,8 @@
      "key": "change",
      "label": "Change, points",
      "type": "percent",
-     "priority": 1
+     "priority": 1,
+     "changeOf": "now"
     }
    ],
    "rows": [

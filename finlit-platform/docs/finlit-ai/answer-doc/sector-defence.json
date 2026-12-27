@@ -19,7 +19,7 @@
   "t5.1": {
    "value": "₹1,722.6 crore",
    "unit": "text",
-   "period": "FY26",
+   "period": "the earlier figure beside FY26",
    "basis": null,
    "source": "s2",
    "display": "₹1,722.6 crore"
@@ -43,7 +43,7 @@
   "t17.1": {
    "value": "₹23,622 crore",
    "unit": "text",
-   "period": "FY19",
+   "period": "FY25",
    "basis": null,
    "source": "s3",
    "display": "₹23,622 crore"
@@ -51,7 +51,7 @@
   "t17.2": {
    "value": "₹38,424 crore",
    "unit": "text",
-   "period": "FY19",
+   "period": "FY26",
    "basis": null,
    "source": "s3",
    "display": "₹38,424 crore"
@@ -59,23 +59,15 @@
   "t17.3": {
    "value": "62.7%",
    "unit": "text",
-   "period": "FY19",
+   "period": "FY26",
    "basis": null,
    "source": "s3",
    "display": "62.7%"
   },
-  "t27.0": {
-   "value": "-28",
-   "unit": "text",
-   "period": "2027",
-   "basis": null,
-   "source": "s5",
-   "display": "-28"
-  },
   "t28.0": {
    "value": "22.0%",
    "unit": "text",
-   "period": "Dec 2026",
+   "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s5",
    "display": "22.0%"
@@ -93,7 +85,6 @@
   {
    "kind": "verdict",
    "text": "The aerospace and defence industry makes what India's armed forces fly, sail, fire and see with. Among its main risks are margins on fixed-price contracts and valuation.",
-   "source": "s1",
    "sources": [
     "s1"
    ]
@@ -216,7 +207,6 @@
      "good": "none"
     }
    ],
-   "source": "s1",
    "sources": [
     "s1"
    ]
@@ -239,7 +229,6 @@
      "Valuation: The median P/E of {t9.0} means prices assume years of growth."
     ]
    },
-   "source": "s2",
    "sources": [
     "s2",
     "s3"
@@ -249,16 +238,13 @@
    "kind": "watch",
    "items": [
     {
-     "measure": "Union Budget 2027{t27.0}: defence capital spending sets orders for years, 1 Feb 2027.",
-     "source": "s5"
+     "measure": "Union Budget 2027-28: defence capital spending sets orders for years, 1 Feb 2027."
     },
     {
-     "measure": "Oct–Dec 2026 results: margins after {t28.0} in Jul–Sep 2026; order inflow and order books, February 2027.",
-     "source": "s5"
+     "measure": "Oct–Dec 2026 results: margins after {t28.0} in Jul–Sep 2026; order inflow and order books, February 2027."
     },
     {
-     "measure": "Bharat Electronics' order book: orders won against deliveries, after {t29.0} on 1 Oct 2026, with each quarter's results.",
-     "source": "s5"
+     "measure": "Bharat Electronics' order book: orders won against deliveries, after {t29.0} on 1 Oct 2026, with each quarter's results."
     }
    ],
    "sources": [

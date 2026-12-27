@@ -1179,6 +1179,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before tax, without one-off items"
@@ -1199,6 +1200,7 @@
     },
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Tax"
@@ -1287,7 +1289,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
+     "Sales rose but operating profit fell on a year earlier. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    },

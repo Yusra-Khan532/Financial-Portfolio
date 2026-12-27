@@ -168,7 +168,12 @@ async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]
     ask = answerrank.asked(question)
     try:
         rows, end = await answerrank.read(gw, pool, ask or {})
-        doc = answerrank.rank(ask or {}, rows, end) if rows else None
+        more: Dict[str, Dict[str, Any]] = {}
+        if rows and (ask or {}).get("also"):               # the ratios asked beside the results, each from the company's own page
+            syms = [str(r["symbol"]).upper() for r in sorted((r for r in rows if str(r.get("periodEnd"))[:10] == end), key=lambda r: -(r.get("marketCap") or 0))[:(ask or {})["n"]]]
+            got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ratios", "The ratios") for s in syms), *(_read(gw, f"/api/kpi-registry/company/{s}", "The KPI registry") for s in syms))
+            more = {s: {"ratios": got[i], "registry": answerlenders.checked(s, got[len(syms) + i])} for i, s in enumerate(syms)}
+        doc = answerrank.rank(ask or {}, rows, end, more) if rows else None
     except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
         log.info("ask: the ranked answer is not made (%s)", type(e).__name__)
         return None

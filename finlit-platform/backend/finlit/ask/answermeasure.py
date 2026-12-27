@@ -268,7 +268,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         does = (o.who.get("words") or {}).get("does")
         if does and key == "margin" and len(points) < 5 and does["text"] not in lead:
             W.sourced(doc, does)
-            points.insert(ones.index(o), {"claim": does["text"], "about": "business"})
+            points.insert(ones.index(o), {**D.claimed(does["text"], {}, f"What {o.short} does"), "about": "business"})
     if len(points) < 2:
         points = []
     picture = _picture(ones, line, doc)
@@ -292,7 +292,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
     cells = {k: v for k, v in doc.cells.items() if k in used}
     texts = {s["text"] for s in behind}
     told = {c["source"] for c in cells.values()} | {b.get("source") for b in blocks} | {i.get("source") for b in blocks for i in b.get("items") or [] if isinstance(i, dict)}
-    told |= {W.sourced(doc, d) for o in ones for d in [(o.who.get("words") or {}).get("does")] if d and (d["text"] in lead or any(p["claim"] == d["text"] for p in points)) and d["text"] not in texts}
+    told |= {W.sourced(doc, d) for o in ones for d in [(o.who.get("words") or {}).get("does")] if d and (d["text"] in lead or any(d["text"] in (p["claim"], p.get("meaning")) or d["text"].startswith(p["claim"].rstrip(".")) for p in points)) and d["text"] not in texts}
     ask = [f"What went well and what did not in {F.whose(one.name)} latest results?", f"How has {one.name} changed over the last five years?", "What is operating margin?" if key == "margin" else "What is debt to equity?"]
     return {"v": D.VERSION, "type": "measure", "subject": {"kind": "company", "id": one.who["symbol"], "name": one.name}, "private": False, "cells": cells,
             "blocks": [*blocks, {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": t} for t in ask]}]}

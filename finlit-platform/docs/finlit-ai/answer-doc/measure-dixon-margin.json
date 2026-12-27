@@ -819,17 +819,20 @@
    "title": "What lies behind the margin",
    "items": [
     {
-     "claim": "Contract manufacturers such as Dixon Technologies (India), Amber Enterprises India and PG Electroplast make phones, TVs, ACs and parts for other brands; their margins are thin and they need very large volumes, so their revenue is large against their profit.",
+     "claim": "How FinLit's report puts it.",
+     "meaning": "Contract manufacturers such as Dixon Technologies (India), Amber Enterprises India and PG Electroplast make phones, TVs, ACs and parts for other brands; their margins are thin and they need very large volumes, so their revenue is large against their profit.",
      "about": "report",
      "source": "s4"
     },
     {
-     "claim": "Dixon's phone incentive has ended, and its operating margin was {say1.0} in Jul–Sep 2026, FinLit's report of 11 Dec 2026 notes.",
+     "claim": "Dixon's phone incentive has ended.",
+     "meaning": "Its operating margin was {say1.0} in Jul–Sep 2026, FinLit's report of 11 Dec 2026 notes.",
      "about": "report",
      "source": "s5"
     },
     {
-     "claim": "Contract makers earn a few paise in the rupee, so a small cost rise or a lost order hits profit hard: Dixon's operating margin was {say2.0} and Amber's {say2.1} in Jul–Sep 2026, and Amber made a loss of {say2.2}.",
+     "claim": "Contract makers earn a few paise in the rupee.",
+     "meaning": "So a small cost rise or a lost order hits profit hard: Dixon's operating margin was {say2.0} and Amber's {say2.1} in Jul–Sep 2026, and Amber made a loss of {say2.2}.",
      "about": "report",
      "source": "s6"
     }

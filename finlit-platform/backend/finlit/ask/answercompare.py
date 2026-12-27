@@ -242,7 +242,7 @@ def _short(rows: Sequence[Dict[str, Any]], topics: Sequence[str]) -> set:
 def _one_name(b: Optional[Dict[str, Any]], sides: Sequence[_Side]) -> None:
     """One name for one company in one answer: the report's longer name is told as the short one the table uses."""
     for i in (b or {}).get("items") or ([b] if b else []):
-        for f in ("claim", "text"):
+        for f in ("claim", "meaning", "text"):
             for s in sides if isinstance(i.get(f), str) else ():
                 for long in sorted({s.name, str((s.told.get("does") or {}).get("name") or s.name), f"{s.short} India"}, key=len, reverse=True):
                     if long != s.short:
@@ -277,8 +277,8 @@ def _aside(who: Dict[str, Any], asked: Any, doc: F._Doc) -> Optional[Dict[str, A
         return None
     result = f"made a net loss of {s.words(s.x.size('np'))}" if now < 0 else f"made a net profit of {s.ref('np')}" + \
         (f", after a loss of {s.words(s.x.size('np', 'then'))} a year earlier" if was is not None and was < 0 else f", {'up' if (s.pct('np') or 0) > 0 else 'down'} {s.by('np')} on the year" if s.pct("np") else "")
-    out = {"claim": f"{s.short} had sales of {{{sales}}} over the last 12 months" + (f" and kept {{{keeps['cell']}}} of them as operating profit." if "cell" in keeps else "."),
-           "meaning": f"In the {s.x.period('now')} quarter it {result}.", "about": "aside"}
+    out = {"claim": f"{s.short} had sales of {{{sales}}} over the last 12 months.",
+           "meaning": (f"It kept {{{keeps['cell']}}} of that as operating profit. " if "cell" in keeps else "") + f"In the {s.x.period('now')} quarter it {result}.", "about": "aside"}
     s.close()
     return out
 
@@ -338,7 +338,7 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
     # ---- price
     ratio("pe", 3, "P/E", "{who} costs " + est + " against a year's profit.", "The share price against a year's profit; it ranks only businesses of one kind.")
     if lender:
-        ratio("pb", 3, "P/B", "{who} costs " + est + " against the value of its assets.", "The share price against the assets behind each share.")
+        ratio("pb", 3, "P/B", "{who} costs " + est + " against the value of its net assets.", "The share price against what is left for each share after all debts are taken off.")
     # ---- the latest quarter
     if kind == "company":
         got = [s.cell("opm", none="none, a loss") for s in sides]
@@ -440,7 +440,9 @@ def _points(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]]) -> List[Dict
         moved, told = F.bridge(s.x) if s.x.main == "then" else None, ()
         saved = [f for f in found if f.about == "one-off" and f.first]
         if moved and not saved:
-            mine.append({"claim": f"{s.short}: {s.words(_low(moved[1]))}.", "about": "bridge"})
+            whole = f"{s.short}: {s.words(_low(moved[1]))}."
+            head, most, size = whole.partition(" the most: ")          # "... took away the most: 532 of the 1,122 fall": the size is the meaning
+            mine.append({"claim": f"{head} the most.", "meaning": f"That was {size}", "about": "bridge"} if most else {**D.claimed(whole, {f"{s.letter}.{k}": c for k, c in s.own.cells.items()}), "about": "bridge"})
             told = SAME.get(re.findall(r"\{(\w+)\.effby\}", moved[1])[0], ())                     # the line it names first
         for f in found:
             if f.about not in told:
@@ -487,7 +489,7 @@ def _pair(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]]) -> Optional[Di
         if k:
             ahead.setdefault(next(s.short for s in sides if s.letter == k), []).append(word)
     said = [f"{who} on {', '.join(ws[:-1]) + ' and ' + ws[-1] if len(ws) > 1 else ws[0]}" for who, ws in ahead.items()]
-    return {"claim": "Where each has the higher or stronger figure: " + "; ".join(said) + ".", "about": "pair"} if said else None
+    return {"claim": "Where each has the higher or stronger figure.", "meaning": "; ".join(said) + ".", "about": "pair"} if said else None
 
 
 def _low(text: str) -> str:
@@ -662,7 +664,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         w = next((f.watch for f in found if f.watch and not f.watch.startswith("Why the margin")), "")
         if w:
             when = (next_dates or {}).get(s.sym)
-            watch.append({"measure": f"{s.short}: {_low(w)}", **({"date": when} if D.day(when) else {})})
+            watch.append({"measure": f"{s.short}: {s.words(_low(w))}", **({"date": when} if D.day(when) else {})})
     for r in rows:
         r["best"] = _best(sides, r)
     follow, picture = _next(sides, rows, kind), _picture(sides, kind, doc)
@@ -694,6 +696,9 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if behind:                                            # what FinLit's own reports say lies behind each one's quarter
         blocks["told"] = W.told(doc, "What lies behind the quarter", [(s.short, w) for s, w in behind])          # our own report: told, not quoted
         _one_name(blocks["told"], sides)
+        for i in blocks["told"].get("items") or [] if blocks["told"] else []:          # with the short name a long sentence may part after all
+            if i["claim"].endswith(", in FinLit's report."):
+                i.update(D.claimed(i["meaning"], doc.cells, i["claim"].rstrip(".")))
         for i in points:
             if any(i["claim"].startswith(s.short + ":") for s, _ in behind) and F.UNKNOWN in i.get("meaning", ""):
                 i["meaning"] = i["meaning"].replace("; " + F.UNKNOWN, "")
@@ -702,5 +707,5 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     names = " and ".join(s.name for s in sides[:2])
     return {"v": D.VERSION, "type": "comparison", "private": False, "subject": {"kind": "companies", "id": ",".join(s.sym for s in sides), "name": names if len(sides) == 2 else
                                                                                ", ".join(s.name for s in sides)}, "cells": doc.cells,
-            "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for kind_ in BLOCKS["comparison"] for k in ((kind_, "told") if kind_ == "quote" else (kind_,)) if blocks.get(k)],
+            "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for kind_ in BLOCKS["comparison"] for k in (("told", kind_) if kind_ == "points" else (kind_,)) if blocks.get(k)],
                        {"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": t} for t in follow]}]}

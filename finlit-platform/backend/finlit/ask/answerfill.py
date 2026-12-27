@@ -295,11 +295,11 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     if jump:
         up = (op or 0) > (rev or 0)
         turned = (rev or 0) * (op or 0) < 0
-        head = f"Sales {_moved(rev or 0)} but operating profit {_moved(op or 0)}" if turned else f"{'Operating profit' if up else 'Sales'} moved far more than {'sales' if up else 'operating profit'}"
+        head = f"Sales {_moved(rev or 0)} but operating profit {_moved(op or 0)}" if turned else (f"Operating profit grew far {'faster' if up else 'more slowly'} than sales" if min(rev or 0, op or 0) > 0 else f"Operating profit {'held up better' if up else 'fell far more'} than sales")
         size = lambda k, p: f"{x.by(k, when)} {'higher' if (p or 0) > 0 else 'lower'}"          # noqa: E731
         out.append(Finding(up, abs((v("op") or 0) - (then("op") or 0)), f"{head}. Sales were {size('rev', rev)} and operating profit {size('op', op)}{since}; " + UNKNOWN + ".",
                            f"sales {_moved(rev or 0)} {x.by('rev', when)} {'but' if turned else 'and'} operating profit {_moved(op or 0)} {x.by('op', when)}",
-                           "Whether the operating margin stays this high." if up else "Whether the operating margin recovers.", "What is operating margin?", about="margin"))
+                           f"Whether the operating margin stays at the {x.period('now')} quarter's {x.c('opm')}." if up and v("opm") is not None else "Whether the operating margin stays this high." if up else "Whether the operating margin recovers.", "What is operating margin?", about="margin"))
     elif not lender and rev is not None and op is not None and abs(op - rev) >= 0.5:
         up = op > rev
         out.append(Finding(up, abs(op - rev) / 100 * abs(then("op") or 0),
@@ -343,7 +343,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     drop = (then("oi") or 0) - (v("oi") or 0)
     fell = (then("pbt") or 0) - (pbt or 0)
     if not lender and oi is not None and op is not None and drop > 0 and fell > 0 and drop >= 0.2 * fell and oi < op:
-        out.append(Finding(False, drop, f"Less came from other income. {_pair(x, 'oi', 'op', when)}{since}.", "other income fell", "Whether other income recovers.", "What is other income?", about="other income"))
+        out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}.", "other income fell", "Whether other income recovers.", "What is other income?", about="other income"))
     elif not lender and a is not None and b is not None and max(a, b) >= 20 and abs(a - b) >= 3 and pbt:
         out.append(Finding(a < b, abs(a - b) / 100 * pbt, f"Profit leaned {'less' if a < b else 'more'} on other income. That income was {x.c('ois')} of profit before tax, "
                            f"against {x.c('ois', when)}{tail}{x.held(when)}.", f"profit leaned {'less' if a < b else 'more'} on other income", "How much of the profit comes from other income.",
@@ -360,8 +360,9 @@ def findings(x: _Lines, when: str) -> List[Finding]:
                                f"interest took {'less' if a < b else 'more'} of operating profit", "Interest as a share of operating profit.", "What is the interest coverage ratio?", about="interest"))
         dep = pct("dep")
         if not lender and dep is not None and op is not None and dep - op >= 5 and abs((v("dep") or 0) - (then("dep") or 0)) >= 0.02 * abs(pbt or 1):
-            out.append(Finding(False, abs((v("dep") or 0) - (then("dep") or 0)), f"Depreciation grew faster than operating profit. {_pair(x, 'dep', 'op', when)}{since}.",
-                               "depreciation grew faster than operating profit", "Whether depreciation keeps growing faster than operating profit.", about="depreciation"))
+            out.append(Finding(False, abs((v("dep") or 0) - (then("dep") or 0)), f"Depreciation grew faster than operating profit. {_pair(x, 'dep', 'op', when)}{since}." if op > 0 else
+                               f"Depreciation, the yearly cost of plants and machines, rose. It was {x.c('dep')}, {x.by('dep', when)} more than {'a year earlier' if when == 'then' else 'the quarter before'}.",
+                               "depreciation grew faster than operating profit" if op > 0 else "depreciation rose", "Whether depreciation keeps growing faster than operating profit." if op > 0 else "Whether depreciation keeps rising.", about="depreciation"))
     if v("exc") or then("exc"):
         a, b, c = v("pbx"), then("pbx"), then("pbt")
         if None not in (a, b, c, pbt) and a != b:
@@ -386,6 +387,10 @@ def findings(x: _Lines, when: str) -> List[Finding]:
         out.append(Finding(e > n, abs(e - n) / 100 * abs(v("np") or 0), f"Profit for each share {'outran' if e > n else 'lagged'} the total. "
                            f"{_pair(x, 'eps', 'npc' if v('npc') is not None else 'np', when)}{since}.",
                            f"profit for each share {'outran' if e > n else 'lagged'} the total", "The number of shares, and profit for each one.", "What is earnings per share?"))
+    if any(f.about == "costs" and not f.good for f in out):           # expenses outran income: whether net interest income outruns them is the same question
+        for f in out:
+            if f.watch.startswith("Whether net interest income keeps"):
+                f.watch = ""
     for f in out:
         f.why = _why(x, f, when)
     if when != x.main:              # the same comparison against another quarter says so, in the point and in the clause
@@ -594,6 +599,25 @@ ROWS = {"bank": ("nii", "rev", "oi", "exp", "exc", "pbt", "pbx", "tax", "disc", 
         "company": ("rev", "op", "opm", "exc", "pbt", "pbx", "tax", "disc", "np", "npc")}
 
 
+SHORT_ROWS = 6                      # what the short answer's table shows at most; the rest stands in the detailed one
+_LAST = ("npc", "rev", "tax", "fin", "oi", "disc", "exc", "pbx")          # the first to go on a lender's table
+_LAST_COMPANY = ("npc", "tax", "opm", "pbx", "disc", "pbt")
+
+
+def _more(x: _Lines, keys: Sequence[str]) -> set:
+    """The rows for the detailed answer only: tax always, then the least telling ones until six are left; a margin goes only when it stood still."""
+    still = x.v("opm") is not None and x.main and x.v("opm", x.main) is not None and abs((x.v("opm") or 0) - (x.v("opm", x.main) or 0)) < 0.3
+    if len(keys) < 6:
+        return set()
+    out = {"tax"} & set(keys)
+    for k in _LAST if x.kind != "company" else _LAST_COMPANY:
+        if len(keys) - len(out) <= SHORT_ROWS:
+            break
+        if k in keys and (k != "opm" or still):
+            out.add(k)
+    return out
+
+
 def _good(k: str) -> str:
     """Which way is good for a line: profits and margins up, bad loans down; sales, costs and tax are neither by themselves."""
     return "up" if k in PROFITS or k == "opm" or k in UP_IS_STRONGER else "down" if k in UP_IS_WEAKER else "none"
@@ -618,6 +642,9 @@ def _means(x: _Lines, k: str) -> str:
         return "A tax credit: tax gave back money instead of taking it."
     if k == "np" and one is not None and one < 0:
         return "What shareholders lost in the quarter." if was is None or was < 0 else "The quarter ended in a loss, after a profit in the quarter it is set against."
+    pbt_, tax = x.v("pbt"), x.v("tax")
+    if k == "np" and one is not None and None not in (pbt_, tax) and x.v("npc") is None and not x.v("disc") and (pbt_ or 0) - (tax or 0) - one >= 0.03 * one:
+        return "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
     return base
 
 
@@ -718,7 +745,20 @@ def _article(display: str) -> str:
     return "a " if display.startswith("loss") else ""
 
 
-def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "") -> str:
+def _without(d: _Doc, words: Any, end: Any) -> str:
+    """What the company said its profit did without a one-time gain or charge, from a report: the sentence, or ''."""
+    for w in companywords.behind(words, end, ("profit",), 3):
+        if re.search(r"\bsaid\b.*\bprofit\b.*\b(?:excluding|without|before)\b.*\b(?:gain|loss|one.off|one.time|charge)", w["text"], re.I) and len(w["text"].split()) <= 24:
+            return companywords.carried(d, w, "less.")
+    return ""
+
+
+def went(x: _Lines) -> str:
+    """How the quarter's net profit stands: "loss", "up" or "down"."""
+    return "loss" if (x.v("np") or 0) < 0 else "up" if (x.pct("np") or 0) > 0 else "down"
+
+
+def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "") -> str:
     """The result, then its main finding with the other side in the same breath."""
     period, now = x.period("now"), x.v("np")
     if now is None:
@@ -738,6 +778,12 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "") ->
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter"
     if x.main is None:
         return lead + ". FinLit holds no earlier quarter to compare it with."
+    if without and D.words_in(f"{lead}. {without}", x.d.cells) <= VERDICT_WORDS:          # the result with a one-time gain in it is never left standing alone
+        return f"{lead}. {without}"
+    if cause and D.words_in(f"{lead}, {cause}", x.d.cells) <= VERDICT_WORDS:               # the reason a report holds stands with the result; the parts of the change after it, where they fit
+        head, vs, rest = lead.partition(", against ")
+        lead = f"{head}, {cause}{vs}{rest}"
+        return f"{lead}. {moved}." if moved and D.words_in(f"{lead}. {moved}.", x.d.cells) <= VERDICT_WORDS else f"{lead}."
     good, bad = next((f for f in found if f.good), None), next((f for f in found if not f.good), None)
     up = was is None or now >= was
     a, b = (good, bad) if up else (bad, good)
@@ -874,13 +920,20 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
             for good in (True, False):
                 if sum(f.good is good for f in found) < 2:
                     found += [f for f in findings(x, "prev") if f.good is good and not f.first and (f.about, good) not in told]
-            for f in found:
+            for f in found:                             # the same thing better on one base and worse on the other: both name their base
+                if not f.late and f.about and any(g.late and g.about == f.about and g.good != f.good for g in found):
+                    head, _, rest = f.text.partition(". ")
+                    f.text = f"{head}{' than' if re.search(r'\b(?:more|less)\b', head, re.I) else ' on'} a year earlier. {rest}"
                 if f.late and f.about in topics:
                     f.watch = ""                        # the year's finding already says what to watch
         ones = [f for f in found if f.about == "one-off"] + ([f for f in findings(x, "prev") if f.about == "one-off"] if x.main == "then" and x.at["prev"] is not None else [])
         keep = next((f for f in ones if f.flips), ones[0] if ones else None)            # one side only: where a one-off turned the result, else the year's
         found = [f for f in found if f.about != "one-off"] + ([keep] if keep else [])
         found.sort(key=lambda f: (not f.first, f.late, -f.effect))
+        if not any(f.good for f in found) and x.main == "then" and min(x.pct("rev") or 0, x.pct("op") or 0) > 0:          # growth is never passed over, slow as it was
+            x.c("op"), x.c("op", "then")
+            d.put("op.more", D.derive("difference", "this quarter's operating profit less the year-earlier quarter's", ["op.now", "op.then"], d.cells, "inr_cr", f"{x.period('now')} against {x.period('then')}"))
+            found.append(Finding(True, 0, "Sales and operating profit both grew. Operating profit was {op.more} more than a year earlier.", "sales and operating profit both grew"))
     now_p, main = x.period("now"), x.main
     blocks: Dict[str, Optional[Dict[str, Any]]] = {}
 
@@ -906,7 +959,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
             columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4, "unit": "\u20b9 crore"}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
         columns.append({"key": "means", "label": "What it means", "type": "text", "priority": 3})
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
-        blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
+        more = _more(x, [r["key"] for r in rows])
+        blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), **({"detail": True} if r["key"] in more else {}), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
     moved = bridge(x)
     if moved and "other costs" in moved[1]:                # the main part of the change is never left as a riddle
         moved = (moved[0], moved[1] + f". Those are {'running costs, money set aside for bad loans and insurance payouts' if x.insures else 'mostly running costs and money set aside for bad loans'}")
@@ -951,8 +1005,9 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         text += ". FinLit does not hold the same quarter a year earlier"
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
-    verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "")
-    body = [blocks[k] for kind_ in BLOCKS["results"] for k in ((kind_, "told") if kind_ == "quote" else (kind_,)) if blocks.get(k)]
+    verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
+                       companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else "", _without(d, words, q["ends"][q["i"]]) if main == "then" else "")
+    body = [blocks[k] for kind_ in BLOCKS["results"] for k in (("told", "quote", kind_) if kind_ == "twosides" else () if kind_ == "quote" else (kind_,)) if blocks.get(k)]          # the why stands straight after the bars
     return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": d.cells,
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": text + "."}, *body, {"kind": "sources", "items": d.sources},
                        {"kind": "followups", "items": [{"text": t} for t in follow[:3]]}]}

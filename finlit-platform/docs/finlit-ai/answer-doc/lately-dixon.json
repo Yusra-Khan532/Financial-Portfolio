@@ -255,7 +255,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies' latest results are for the Sep 2026 quarter: its net profit fell {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "text": "Dixon Technologies' latest results are for the Sep 2026 quarter: its net profit fell {q.np.by} on a year earlier, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
    "sources": [
     "s2"
    ]
@@ -378,7 +378,7 @@
        "cell": "q.np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
       }
      }
     }

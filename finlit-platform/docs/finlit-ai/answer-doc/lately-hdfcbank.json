@@ -475,9 +475,6 @@
     {
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
-    },
-    {
-     "measure": "Whether net interest income keeps growing faster than expenses."
     }
    ],
    "sources": [

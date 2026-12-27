@@ -8,54 +8,6 @@
  },
  "private": false,
  "cells": {
-  "b.0": {
-   "value": "46.7%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "46.7%"
-  },
-  "b.1": {
-   "value": "₹21,794 crore",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "₹21,794 crore"
-  },
-  "b.2": {
-   "value": "₹597 crore",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "₹597 crore"
-  },
-  "b.3": {
-   "value": "2.7%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "2.7%"
-  },
-  "b.4": {
-   "value": "48.7%",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "48.7%"
-  },
-  "b.5": {
-   "value": "₹344 crore",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "₹344 crore"
-  },
   "r0.0": {
    "value": "2.7%",
    "unit": "text",
@@ -67,7 +19,7 @@
   "r0.1": {
    "value": "3.8%",
    "unit": "text",
-   "period": "Jul–Sep 2026",
+   "period": "a year before Jul–Sep 2026",
    "basis": null,
    "source": "s2",
    "display": "3.8%"
@@ -235,6 +187,38 @@
    "display": "₹496 crore",
    "short": "496"
   },
+  "q.oi.chg": {
+   "value": -86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "−86.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.oi.now",
+     "q.oi.then"
+    ]
+   }
+  },
+  "q.oi.by": {
+   "value": 86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "86.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.oi.chg"
+    ]
+   }
+  },
   "q.opm.now": {
    "value": 2.7,
    "unit": "pct",
@@ -332,40 +316,6 @@
     "op": "size",
     "inputs": [
      "q.np.chg"
-    ]
-   }
-  },
-  "q.oi.eff": {
-   "value": -427.01,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "−₹427 crore",
-   "short": "−427",
-   "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
-    "inputs": [
-     "q.oi.now",
-     "q.oi.then"
-    ]
-   }
-  },
-  "q.oi.effby": {
-   "value": 427.01,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹427 crore",
-   "short": "427",
-   "derived": {
-    "formula": "the size of the amount",
-    "op": "size",
-    "inputs": [
-     "q.oi.eff"
     ]
    }
   },
@@ -594,10 +544,9 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier: lower other income took away {q.oi.effby}.",
+   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
    "sources": [
-    "s3",
-    "s5"
+    "s3"
    ]
   },
   {
@@ -609,17 +558,18 @@
    "title": "What to know first",
    "items": [
     {
-     "claim": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}.",
-     "meaning": "Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
+     "claim": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure.",
+     "meaning": "Its net profit was {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
      "about": "years"
     },
     {
-     "claim": "In Jul–Sep 2026 its revenue rose {b.0} to {b.1} and its operating profit to {b.2}, a margin of {b.3}, while net profit attributable to shareholders fell {b.4} to {b.5} after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
-     "about": "quarter"
+     "claim": "In the latest quarter, less came from other income.",
+     "meaning": "It was {q.oi.now}, {q.oi.by} less than a year earlier.",
+     "about": "finding"
     }
    ],
    "sources": [
-    "s1",
+    "s3",
     "s5"
    ]
   },
@@ -801,7 +751,7 @@
     "title": "Risks",
     "points": [
      "Dixon's operating margin was {r0.0} in Jul–Sep 2026, down from {r0.1} a year earlier, and its mobile business kept about {r0.2}.",
-     "In the Sep 2026 quarter: sales moved far more than operating profit. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
+     "In the Sep 2026 quarter: operating profit grew far more slowly than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },
    "sources": [

@@ -67,6 +67,14 @@
    "display": "₹1,47,665 crore",
    "short": "1,47,665"
   },
+  "new.by": {
+   "value": "28%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "28%"
+  },
   "new.chg": {
    "value": "+28%",
    "unit": "text",
@@ -146,8 +154,13 @@
    "title": "What it says about the next two years",
    "items": [
     {
+     "claim": "New orders rose {new.by} on a year earlier.",
+     "meaning": "It won {new} of work in Jul–Sep 2026.",
+     "about": "new orders"
+    },
+    {
      "claim": "The book is {years} the FY26 sales of {sales}.",
-     "meaning": "The sales are the whole group's, its IT services and its finance company included. An order becomes sales only as the work is done, and it can be delayed or cancelled.",
+     "meaning": "The sales are the whole group's, its IT services and its finance company included; those have no order book, so the building work alone is covered for longer. An order becomes sales only as the work is done, and it can be delayed or cancelled.",
      "about": "size"
     },
     {
@@ -172,6 +185,8 @@
     "s1",
     "s2",
     "s3",
+    "s4",
+    "s5",
     "s6",
     "s7"
    ]

@@ -111,12 +111,20 @@
    "basis": null,
    "source": "s1",
    "display": "40%"
+  },
+  "gst.was": {
+   "value": "28%",
+   "unit": "text",
+   "period": "before 22 Sep 2025",
+   "basis": null,
+   "source": "s3",
+   "display": "28%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "The last change FinLit holds is the cut of 22 Sep 2025: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {gst.small}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed.",
+   "text": "The last change FinLit holds is the cut of 22 Sep 2025: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {gst.small}. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed.",
    "sources": [
     "s1"
    ]
@@ -124,6 +132,117 @@
   {
    "kind": "scope",
    "text": "FinLit's reports on automobiles, 17 Dec 2026 and 20 Dec 2026."
+  },
+  {
+   "kind": "table",
+   "title": "GST on vehicles",
+   "columns": [
+    {
+     "key": "what",
+     "label": "Vehicle",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Before 22 Sep 2025",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Since",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "what": {
+       "text": "Small cars, and two-wheelers with smaller engines"
+      },
+      "then": {
+       "cell": "gst.was"
+      },
+      "now": {
+       "cell": "gst.small"
+      }
+     }
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "Larger cars and bikes"
+      },
+      "then": {
+       "blank": "not held"
+      },
+      "now": {
+       "cell": "gst.big"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "How much of each rupee of sales the largest carmakers kept",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Operating margin, Jul–Sep 2026",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "A year earlier",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Maruti Suzuki"
+      },
+      "now": {
+       "cell": "maruti.now"
+      },
+      "then": {
+       "cell": "maruti.then"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Hyundai Motor India"
+      },
+      "now": {
+       "cell": "hyundai.now"
+      },
+      "then": {
+       "cell": "hyundai.then"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -143,7 +262,7 @@
     },
     {
      "claim": "Carmakers kept less of what they sold.",
-     "meaning": "Maruti Suzuki's operating margin was {maruti.now} in Jul–Sep 2026, against {maruti.then} a year earlier; Hyundai's was {hyundai.now}, against {hyundai.then}."
+     "meaning": "In Jul–Sep 2026 the margin was lower than a year earlier at both of the largest listed carmakers."
     },
     {
      "claim": "How much of this is the tax cut is not held.",
@@ -183,6 +302,12 @@
      "name": "FinLit Learn: 2/3 Wheelers",
      "date": "2026-12-20",
      "link": "/learn/sectors/automobile-and-auto-components/automobiles/2-3-wheelers"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Automobile and Auto Components",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/automobile-and-auto-components"
     }
    ]
   },
