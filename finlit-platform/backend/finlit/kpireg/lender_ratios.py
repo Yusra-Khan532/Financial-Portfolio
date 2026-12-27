@@ -114,6 +114,11 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             continue
         cols = _head_dates("\n".join(lines[:first]))
         dates = list(dict.fromkeys(cols))
+        if not cols:
+            blocks = column_blocks(page)
+            if blocks:
+                tables += _read_blocks(n, page, top, m, who, blocks, filed, labels, at_date, unit, skip, got, seen, drop)
+            continue
 
         def short(ln: str) -> bool:
             h = _hit(ln, labels, at_date, skip)
@@ -189,6 +194,121 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
         if tables and k not in seen:
             drop(f"52(4) table: {k} not in it")
     return _sane(got, drop), checks
+
+
+_BLOCK_HEAD = re.compile(r"^for\s+the\s+(quarter|half[\s-]*year|year|nine\s+months)(?:\s+ended)?\s*$", re.I)
+_VALUE = re.compile(r"^\(?-?\d[\d,]*(?:\.\d+)?\s*%?\)?$|^(?:nil|not\s+applicable|n\.?a\.?|-)$", re.I)
+
+
+def block_date(line: str) -> Optional[date]:
+    """A column block's date line ("30 :June 2026", "30 June2026", "30June2025": a scan's colon and missing spaces mended, no digit changed),
+    or None when the line is not one date alone. Pure."""
+    t = re.sub(r"(\d)\s*:\s*(?=[A-Za-z])", r"\1 ", line.strip())
+    t = re.sub(r"(?<=\d)(?=[A-Za-z])|(?<=[A-Za-z])(?=\d)", " ", t)
+    ds = BR.dates_in(t)
+    alone = re.fullmatch(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}", t.strip())
+    return ds[0][1] if len(ds) == 1 and alone else None
+
+
+def column_blocks(page: str) -> List[Tuple[str, date, List[str]]]:
+    """A table whose PDF text gives every label first and then each column on its own ("For the quarter ended / 30 June 2026 / 3.20 / Nil /
+    ..."): [(kind, date, values)], each value one line, in the labels' order. Empty when the page is not of that shape. Pure."""
+    raw = [re.sub(r"\s+", " ", ln).strip() for ln in (page or "").splitlines()]
+    raw = [ln for ln in raw if ln]
+    out: List[Tuple[str, date, List[str]]] = []
+    i = 0
+    while i < len(raw):
+        head = raw[i]
+        j = i + 1
+        if j < len(raw) and re.fullmatch(r"ended", raw[j], re.I):            # "For the quarter" / "ended" on two lines
+            head, j = f"{head} ended", j + 1
+        km = _BLOCK_HEAD.match(head)
+        d = block_date(raw[j]) if km and j < len(raw) else None
+        if not km or d is None:
+            i += 1
+            continue
+        vals: List[str] = []
+        k = j + 1
+        while k < len(raw) and _VALUE.match(raw[k]):
+            vals.append(raw[k])
+            k += 1
+        if vals:
+            out.append((re.sub(r"[\s-]+", " ", km.group(1).lower()), d, vals))
+        i = k
+    return out
+
+
+def _read_blocks(n: int, page: str, top: str, m: Any, who: Optional[str], blocks: List[Tuple[str, date, List[str]]], filed: Optional[date],
+                 labels: Sequence[Label], at_date: Sequence[str], unit: Dict[str, str], skip: Optional[Skip],
+                 got: Dict[Tuple[str, date, str], Dict[str, Any]], seen: set, drop: Callable[[str], None]) -> int:
+    """The 52(4) table in column blocks (Bajaj Finance's filing of 30 Jul 2026, p.7). The labels come first and lose lines in the PDF (an EPS
+    "Basic" line is gone while its figure is not), so a value is never paired by counting from the top. Two anchors only:
+    - the table's last labels, when they are this reader's ratios printed with "%" ("(A) Gross NPA ... ratio" to "(D) Liquidity Coverage
+      Ratio"), pair with the same number of last values of each block, every one of them printed with "%";
+    - the table's first label, when it is this reader's and not a "%" ratio ("1. Debt-Equity ratio"), pairs with each block's first value,
+      a plain number.
+    Every block must hold the same number of values; blocks of one date must agree. Returns 1 when the table was read, else 0."""
+    title = top[m.start():m.start() + 260]
+    st, co = bool(_STAND.search(title)), bool(_CONS.search(title))
+    if st == co:
+        drop("52(4) table: basis not printed")
+        return 0
+    named = set(companies(top[:m.start() + 260]))
+    if named and (who is None or named != {who}):
+        drop("52(4) table: another company's")
+        return 0
+    basis = "standalone" if st else "consolidated"
+    if len({len(v) for _, _, v in blocks}) != 1:
+        drop("52(4) table: column blocks of unequal length")
+        return 0
+    if any(not BR._quarter_end(d) for _, d, _ in blocks) or (filed and any(d > filed for _, d, _ in blocks)):
+        drop("52(4) table: a column block's date not a quarter's end before the filing")
+        return 0
+    body = page[:page.find(blocks[0][2][0])] if blocks[0][2] else page
+    # each label line as printed (never joined: a label without figures is the rule here), a scan's space inside a word read through
+    # ("Capita l to risk"), and a Stage 3 label taken as the ratio only when its line says "ratio" (its figures must still carry "%")
+    lines = [re.sub(r"(?<=[a-z]) (?=[a-z]\b)", "", re.sub(r"\s+", " ", ln).strip()) for ln in body.splitlines()]
+    items = [ln for ln in lines if re.match(r"^(?:\(?[A-Za-z]{1,2}[).\]]|\d{1,2}[.)])\s", ln)]
+
+    def block_skip(kpi: str, line: str, hit: Any) -> bool:
+        return "ratio" not in line.lower() if kpi in ("gnpa", "nnpa") else bool(skip and skip(kpi, line, hit))
+    hits = [(_hit(ln, labels, at_date, block_skip), ln) for ln in items]
+    tail: List[Tuple[str, str]] = []
+    for h, ln in reversed(hits):
+        if not h:
+            break
+        tail.insert(0, (h[0], ln))
+    pairs: List[Tuple[str, str, int]] = []                   # (kpi, label line, index in a block)
+    size = len(blocks[0][2])
+    if tail and all(v[size - len(tail):] and all(x.endswith("%") for x in v[size - len(tail):]) for _, _, v in blocks):
+        pairs += [(k, ln, size - len(tail) + i) for i, (k, ln) in enumerate(tail)]
+    elif tail:
+        drop("52(4) table: the last values of a column block are not the ratios' (%)")
+    if hits and hits[0][0] and hits[0][0][0] not in {k for k, _ in tail} and all(not v[0].endswith("%") for _, _, v in blocks):
+        pairs.append((hits[0][0][0], hits[0][1], 0))
+    for k, ln, idx in pairs:
+        seen.add(k)
+        if k not in at_date:
+            continue
+        lo, hi = next((lo, hi) for kk, _, lo, hi in labels if kk == k)
+        by: Dict[date, set] = {}
+        for _, d, v in blocks:
+            f = BR.tokens_pct(v[idx])
+            by.setdefault(d, set()).add(f[0][0] if len(f) == 1 else "?")
+        for end, vs in by.items():
+            if len(vs) > 1 or "?" in vs:
+                drop(f"{k}: column blocks of one date disagree" if len(vs) > 1 else f"{k}: not one figure")
+                continue
+            v = next(iter(vs))
+            if v is None:
+                continue
+            if not (lo <= v <= hi):
+                drop(f"{k}: outside the plausible range")
+                continue
+            quote = f"{BR._ROMAN.sub('', ln)[:200]} | {end:%d %b %Y}: {blocks[[d for _, d, _ in blocks].index(end)][2][idx]}"
+            got.setdefault((k, end, basis), {"kpi": k, "period": BR._label_of(end), "period_end": end, "value": v, "unit": unit.get(k, "%"),
+                                             "page": n, "quote": quote, "basis": basis})
+    return 1
 
 
 def _sane(got: Dict[Tuple[str, date, str], Dict[str, Any]], drop: Callable[[str], None]) -> List[Dict[str, Any]]:

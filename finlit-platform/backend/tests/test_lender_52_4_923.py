@@ -138,3 +138,43 @@ def test_read_takes_the_52_4_figures_first_and_the_shared_reader_only_for_what_t
     got = _v(vals)
     assert got[("gnpa", date(2026, 9, 30))][:2] == (1.33, "standalone") and got[("debt_equity", date(2025, 9, 30))][0] == 3.18
     assert N.READER == "nbfc-results-4"
+
+
+# ------------------------------------------------------------------------------------------- the same table in column blocks (labels first)
+BLOCKS = ("Example Finance Limited\nDisclosure in compliance with Regulation 52 (4) of the SEBI (Listing Obligation and Disclosure Requirements) "
+          "Regulation, 2015 for\nStandalone financial results\nParticulars\n1. Debt-Equity ratio {Debt securities+Borrowings (other than debt\n"
+          "securities)+Deposits +Subordinated debts}/ Total Equity\n2. Outstanding redeemable preference shares (quantity and value}\n"
+          "5. Net Worth(Rs in crore) [Total Equity]\n7. Earnings per share [not annualised]\nDiluted(Rs)\n9. Net profit margin [Profit after tax / Total Income)\n"
+          "10. Sector specific equivalent ratio. as applicable\n(A) Gross NPA (stage 3 asset. gross) ratio\n(B) Net NPA (stage 3 asset. net) ratio\n"
+          "(C) Capita l to risk - weighted assets ratio (Calculated as per RBI guidelines)\n(D) Liquidity Coverage Ratio (Calculated as per RBI guidelines)\n"
+          "Note:\nFor the quarter ended\n30 :June 2026\n3.20\nNil\n108,862.35\n8.60\n8.57\n26.99%\n1.20%\n0.49%\n20.90%\n231.29%\n"
+          "For the quarter\nended\n30June2025\n3.09\nNil\n91,763.44\n6.66\n6.64\n24.98 %\n1.28%\n0.63%\n21.96%\n224.49%\nDebt service coverage ratio ...\n")
+JUL = date(2026, 7, 30)
+
+
+def test_column_blocks_pair_the_last_ratios_from_the_end_and_the_first_label_with_the_first_value():
+    vals, checks = N.read_52_4(["cover", BLOCKS], JUL)
+    got = _v(vals)
+    j26, j25 = date(2026, 6, 30), date(2025, 6, 30)
+    assert got[("gnpa", j26)][:2] == (1.20, "standalone") and got[("gnpa", j25)][0] == 1.28
+    assert got[("nnpa", j26)][0] == 0.49 and got[("car", j26)][0] == 20.90 and got[("car", j25)][0] == 21.96
+    assert got[("debt_equity", j26)][0] == 3.20 and got[("debt_equity", j25)][0] == 3.09
+    assert not [v for v in vals if v["kpi"] == "lcr"]
+    q = [v for v in vals if v["kpi"] == "gnpa" and v["period_end"] == j26][0]
+    assert q["quote"] == "Gross NPA (stage 3 asset. gross) ratio | 30 Jun 2026: 1.20%"
+
+
+def test_column_blocks_whose_last_values_are_not_percentages_or_unequal_are_never_paired():
+    bad = BLOCKS.replace("231.29%\n", "231.29\n")
+    vals, checks = N.read_52_4([bad], JUL)
+    assert not [v for v in vals if v["kpi"] in ("gnpa", "nnpa", "car")]
+    assert checks.get("52(4) table: the last values of a column block are not the ratios' (%)") == 1
+    short = BLOCKS.replace("0.63%\n", "")
+    vals, checks = N.read_52_4([short], JUL)
+    assert vals == [] and checks.get("52(4) table: column blocks of unequal length") == 1
+
+
+def test_a_block_date_line_mends_a_scans_colon_and_spaces_only():
+    from finlit.kpireg import lender_ratios as LR
+    assert LR.block_date("30 :June 2026") == date(2026, 6, 30) and LR.block_date("30June2025") == date(2025, 6, 30)
+    assert LR.block_date("31 March 2026 and 30 June 2026") is None and LR.block_date("Revenue 30 June 2026 100") is None
