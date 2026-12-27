@@ -547,3 +547,8 @@ def test_line_one_names_what_was_asked_when_the_faq_asks_a_part_of_it():
     assert G.answer_line("4%, with 2% to 6% held acceptable.", "What is the VCB's inflation target?",
                          "What is inflation targeting, and what is the VCB's target band?") == "The VCB's inflation target is 4%, with 2% to 6% held acceptable."
     assert G.answer_line("4.5% a year.", "How fast is Vegaland growing?", "") == "Vegaland: 4.5% a year."          # no question given: as before
+
+
+def test_the_subject_of_a_progressive_question_stops_at_its_verb():
+    assert G.subject_of('Is the "China plus one" shift helping Indian specialty chemical makers?') == 'the "China plus one" shift'
+    assert G.subject_of("Is rural or urban demand stronger?") == "rural or urban demand"

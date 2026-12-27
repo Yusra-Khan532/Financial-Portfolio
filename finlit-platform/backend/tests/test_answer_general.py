@@ -832,3 +832,34 @@ def test_com_03_cmd_01_mfd_29():
     assert G.missing_count("How many SIP accounts are active, and what is the monthly SIP flow?",                                    # MFD-29
                            "SIP contributions reached ₹32,160 crore a month.") == "SIP accounts"
     assert G.missing_count("How many SIP accounts are active?", "There were 9.4 crore SIP accounts in November 2026.") == ""
+
+
+def test_a_piece_cut_off_mid_sentence_keeps_its_whole_sentences():
+    t = "Short options expiring that day carry an extra 2% margin. From 1 Feb 2025, an option\u2026."
+    assert G._whole(t) == "Short options expiring that day carry an extra 2% margin."
+    assert G._whole("A whole text.") == "A whole text."
+    assert G._whole("Only a cut\u2026") == ""
+    p = G._whole_qa({"qa": [{"q": "Q?", "a": "One. Two\u2026."}, {"q": "R?", "a": "Gone\u2026"}]})
+    assert p["qa"] == [{"q": "Q?", "a": "One."}]
+
+
+def test_trd_20_the_pair_that_holds_the_share_asked_leads_and_yes_is_dropped():
+    q = "What share of individual F&O traders lose money, according to SEBI?"
+    lead = {"role": "lead", "kind": "faq", "date": "27 Dec 2026", "link": "finlitventures.com/learn/economy/options-payoffs#faq",
+            "source": "FinLit Learn: Options and SEBI's F&O rules › Questions people ask › What changed in SEBI's F&O rules?",
+            "text": "**What changed in SEBI's F&O rules?** SEBI's circular of 1 Oct 2024 set six measures for equity index derivatives."}
+    other = {"role": "context", "kind": "faq", "date": "27 Dec 2026", "link": "finlitventures.com/learn/economy/stockbroking#faq",
+             "source": "FinLit Learn: Stockbroking › Questions people ask › Do most F&O traders lose money?",
+             "text": "**Do most F&O traders lose money?** Yes. SEBI found that 87.7% of individual F&O traders lost money in FY26."}
+    doc = G.general(q, [lead, other])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "SEBI found that 87.7% of individual F&O traders lost money in FY26."
+    assert not G.answers_asked(q, "SEBI's circular set six measures for equity index derivatives.", lead)     # what share: no figure, no answer
+
+
+def test_xim_25_the_pages_blurb_is_dropped_and_it_takes_the_faqs_subject():
+    p = {"text": "Revenue of the 22 companies rose 34.7% in Jul–Sep 2026; eight common questions on China, margins and exports, answered "
+                 "with figures. FinLit's sources do not measure it: no official figure in them shows orders moving from China to India."}
+    assert G._plain(p).startswith("FinLit's sources do not measure it:")
+    held = 'Is the "China plus one" shift helping Indian specialty chemical makers?'
+    assert G._its_subject("FinLit's sources do not measure it: no official figure shows it.", held) == \
+        'FinLit\'s sources do not measure the "China plus one" shift: no official figure shows it.'

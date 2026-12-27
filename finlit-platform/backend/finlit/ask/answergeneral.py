@@ -26,7 +26,7 @@ from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs
 from .asksubject import _FIRST_CLAUSE
 from .faqlead import _names as _qnames
 from .faqlead import _plain as _page_text
-from .faqlead import ANSWERED_AS, answer_line, shares_subject, unframed
+from .faqlead import ANSWERED_AS, answer_line, shares_subject, subject_of, unframed
 from .faqlead import straight as _straight
 
 LINE_ONE = 45                                    # words, as every document's line one
@@ -97,7 +97,8 @@ def _shown_name(source: Any) -> str:
 
 # FinLit's own talk about its reading is never said to the member (B7's hand-over, point 6): "NPCI's own monthly page could not be read as
 # text", "their sites refuse FinLit's reader"; a circular's file number is the source's business, not line one's (REG-01).
-_OWN_TALK = re.compile(r"could not be read|not be read as text|FinLit's reader|refuses? FinLit|FinLit could not (?:read|open|reach)", re.I)
+_OWN_TALK = re.compile(r"could not be read|not be read as text|FinLit's reader|refuses? FinLit|FinLit could not (?:read|open|reach)"
+                       r"|\b(?:common|key|frequent|everyday) questions\b[^.]{0,120}\banswered\b", re.I)   # the page's own blurb (XIM-25)
 _FILE_NO = re.compile(r"\s?\((?:SEBI|RBI|IRDAI|PFRDA)/[A-Z0-9][A-Za-z0-9/._-]{4,80}\)")
 
 
@@ -507,6 +508,8 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
         return False
     if _KINDS_ASKED.search(first) and not _KINDS_SAID.search(line):
         return False
+    if _SHARE_ASKED.search(first) and not re.search(r"\d|\{", line):
+        return False                                              # "what share ... lose money": a line with no figure is no answer (TRD-20)
     own = _POSSESSED.search(first)
     if own and not (_stems(own.group(1)) & _stems(lead_sentence)):
         return False                                              # "TSMC's largest customers": its customers, not its weight (COM-03)
@@ -515,6 +518,7 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
     return True
 
 
+_SHARE_ASKED = re.compile(r"\b(?:what|which) (?:share|percentage|proportion|fraction|per ?cent)\b|\bhow many\b", re.I)
 _POSSESSED = re.compile(r"\b[A-Z][\w&.-]*(?:'s|\u2019s)\s(?:(?:largest|biggest|main|top|key|major|latest|own|current|five|ten|three)\s)*"
                         r"([a-z][a-z-]{3,30})\b")
 _NOW_ASKED = re.compile(r"\b(?:today|right now|now|currently|at present|this week)\b", re.I)
@@ -564,16 +568,71 @@ def missing_parts(question: str, said: str) -> str:
     return gone[0] if len(gone) == 1 else ", ".join(gone[:-1]) + " and " + gone[-1]
 
 
-def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False) -> Optional[Dict[str, Any]]:
+_YES_NO_ASKED = re.compile(r"(?:is|are|am|do|does|did|can|could|will|would|should|shall|has|have|had|was|were|may|might|must)\b", re.I)
+
+
+_IT_HELD = re.compile(r"\b((?:do|does|did) not (?:measure|show|track|record|hold|split|give|say))\s(it|them)\b(?=[:;,.])")
+
+
+def _its_subject(line: str, held: str) -> str:
+    """ "FinLit's sources do not measure it: ..." names what it is, from the FAQ's own question (XIM-25: the "China plus one" shift)."""
+    m = _IT_HELD.search(line)
+    if not m:
+        return line
+    subject = subject_of(held) if held.endswith("?") else ""
+    return line[:m.start(2)] + subject + line[m.end(2):] if subject else line
+
+
+def _whole(text: str) -> str:
+    """A piece cut off mid-sentence ("... From 1 Feb 2025, an option….") keeps its whole sentences only; nothing is added or changed."""
+    if not re.search(r"(?:\u2026|\.\.\.)\.?\s*$", text):
+        return text
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s+[A-Z(\u20b9$0-9])", text)]
+    return text[:ends[-1]] if ends else ""
+
+
+def _whole_qa(piece: Dict[str, Any]) -> Dict[str, Any]:
+    qa = piece.get("qa")
+    if not isinstance(qa, list):
+        return piece
+    kept = [{**x, "a": _whole(str(x.get("a") or ""))} if isinstance(x, dict) and "a" in x else x for x in qa]
+    return {**piece, "qa": [x for x in kept if not isinstance(x, dict) or "a" not in x or str(x["a"]).strip()]}
+
+
+def _direct(doc: Optional[Dict[str, Any]]) -> bool:
+    """A document that answers outright: no closest question's frame, nothing it says it doesn't hold."""
+    return doc is not None and not any(b.get("kind") == "nothold" or str(b.get("text") or "").startswith("FinLit answers this as")
+                                       for b in doc.get("blocks") or [])
+
+
+def _first_answers(question: str, piece: Dict[str, Any], than: int = 1) -> bool:
+    """A piece whose saying sentence has a figure and answers more of the question than the lead's (TRD-20's 87.7%)."""
+    ss = _sentences(_plain(piece))
+    if len(ss) > 1 and re.fullmatch(r"(?:Yes|No|Mostly|Partly|Not yet|Rarely|Often)[.!]", ss[0]):
+        ss = [ss[1]]                                              # "Yes. SEBI found that 87.7% ...": the sentence that says it
+    return (bool(ss) and re.search(r"\d", ss[0]) is not None and _answering(question, ss[0]) >= max(2, than + 1)
+            and answers_asked(question, ss[0], piece))
+
+
+def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False,
+            _second: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
     if one_company_unnamed(question):
         return None                                               # which company? FinLit asks; no document leads with another one
-    pieces = [_dated({**p, "text": unframed(str(p.get("text") or ""))}) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
+    pieces = [_dated(_whole_qa({**p, "text": _whole(unframed(str(p.get("text") or "")))})) for p in pieces or [] if isinstance(p, dict)
+              and _whole(unframed(str(p.get("text") or ""))).strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
     if own is not None and (lead is None or faq_lead(question, lead)[0] != "straight"):
         lead = own                    # the coordinator, 27 Dec 2026: the FAQ that answers every part asked leads, before a definition
+    if not _second and lead is not None and lead.get("kind") == "faq" and not RANKING.search(question) and faq_lead(question, lead)[0] != "straight":
+        mine = max([_answering(question, x) for x in _sentences(_plain(lead))[:2]] or [0])
+        for alt in (p for p in pieces if p is not lead and p.get("kind") in ("faq", "fact") and _first_answers(question, p, mine)):
+            doc = general(question, [{**alt, "role": "lead"}, *[{**p, "role": "context"} for p in pieces if p is not alt]], followups,
+                          other_company, _second=True)     # TRD-20: the pair that holds the share asked leads, before a closest question
+            if _direct(doc):
+                return doc
     first = lead
     if lead is not None and lead.get("kind") == "faq":
         asked = _asked_pair(question, lead)
@@ -606,7 +665,17 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             line = answer_line(line, held) if held.endswith("?") else line
             line = _with_period(line, held) if line else line
     line = yours(crore(line), question, str(lead.get("asked") or "")) if line else line   # "You still own them" -> "your shares"
+    line = _its_subject(line, str(lead.get("asked") or "") or _heading(lead.get("source") or "")) if line else line
+    if line and not _YES_NO_ASKED.match(question.strip()):
+        line = re.sub(r"^(?:Yes|No)[.,!]\s(?=\S)", "", line)  # "Yes." answers another question's yes or no, never "what share" (TRD-20)
+        line = line[:1].upper() + line[1:]
     if line and not lead.get("asked") and not answers_asked(question, line, lead):   # a straight FAQ asks the same question already
+        if not _second:                                           # TRD-20: the context pair that holds the share asked leads instead
+            for alt in (p for p in pieces if p is not first and p.get("kind") in ("faq", "fact") and _first_answers(question, p, _answering(question, line))):
+                doc = general(question, [{**alt, "role": "lead"}, *[{**p, "role": "context"} for p in pieces if p is not alt]], followups,
+                              other_company, _second=True)
+                if _direct(doc):
+                    return doc
         return closest(question, pieces) or not_held(question, pieces)   # another subject or another measure leads: never line one
     if not sid or not line:
         return None
@@ -968,7 +1037,7 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
         return None
     said = unframed(pair["a"])
     line, rest = _line_one({**lead, "text": said}, question)
-    line = crore(answer_line(_with_subject(line, pair["q"]), pair["q"])) if line else ""
+    line = _its_subject(crore(answer_line(_with_subject(line, pair["q"]), pair["q"])), pair["q"]) if line else ""
     line = line if line and answers_asked(question, line, lead) else ""     # MFD-17, MAC-08: another subject never leads
     if line and not re.search(r"\d", line) and not _answering(question, line):
         line = ""                                                 # ECO-14: "The US figures point in different directions." answers nothing asked

@@ -297,7 +297,10 @@ def subject_of(held: str) -> str:
         return ""
     words = m.group(1).split()
     out: List[str] = []
+    progressive = re.match(r"^(?:is|are|was|were)\s", q, re.I) is not None
     for w in words:
+        if progressive and len(out) >= 2 and out[-1].lower() not in ("the", "a", "an") and re.fullmatch(r"[a-z]{3,}ing", w):
+            break                                                    # "Is the "China plus one" shift helping ...?" -> the shift
         if (out and (w.lower() in _DOING or w.lower() in _COMPARE)) or w.lower().strip(",") in _VERBS or w.lower() in ("in", "on", "for", "to", "at", "by", "from", "since", "after", "before", "now", "today", "done", "against", "over", "with", "about", "into", "like", "versus", "vs",
                                                           "so", "than", "more", "less", "still", "finally", "really"):
             break
