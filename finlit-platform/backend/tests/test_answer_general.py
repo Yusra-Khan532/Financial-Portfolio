@@ -947,3 +947,25 @@ def test_the_honest_line_never_says_answers_this_directly_and_a_held_series_is_n
     doc = _hon("What is India's unemployment rate in the latest labour force survey?")
     assert doc["blocks"][0]["text"] == "FinLit couldn't read India's unemployment rate just now; ask again in a few minutes."
     assert "doesn't hold" not in D.to_text(doc)
+
+
+def test_loans_credit_advances_beside_a_lender_and_projections_forecast_outlook_beside_the_central_bank_are_one_word():
+    # the coordinator, 27 Dec 2026 (12:12, ruling 5): these two sets only, each with its near misses left out
+    assert G._one_word("How fast are bank loans and deposits growing in India?", "Bank credit grew 19.3%.") == \
+        "How fast are bank credit and deposits growing in India?"                                                  # BNK-01
+    assert G._one_word("What is the interest rate on bank loans?", "Bank credit grew 19.3%.") == "What is the interest rate on bank loans?"
+    assert G._one_word("What are the RBI's projections for growth?", "The RBI's forecast for growth is 7.5%.") == \
+        "What are the RBI's forecast for growth?"                                                                  # CBK-08's words
+    assert G._one_word("What do brokers forecast for the RBI's next move?", "The RBI's outlook is cautious.") == \
+        "What do brokers forecast for the RBI's next move?"                                                        # a broker's forecast stays
+
+
+def test_a_reason_asked_and_not_given_is_said_not_held_even_with_blocks_below():
+    q = "What is a QIP, and why do companies use it instead of a rights issue?"                                    # DEA-16
+    lead = {"role": "lead", "kind": "faq", "date": "27 Dec 2026", "link": "finlitventures.com/learn/deals#faq",
+            "source": "FinLit Learn: Deals › Questions people ask › What is a QIP?",
+            "text": "**What is a QIP?** A QIP sells new shares only to qualified institutional buyers such as mutual funds, insurers and banks."}
+    fact = {"role": "context", "kind": "fact", "date": "27 Dec 2026", "link": "finlitventures.com/learn/deals#rules",
+            "source": "FinLit Learn: Deals › What SEBI's rules say", "text": "An open offer is due at 25% of the voting rights."}
+    doc = G.general(q, [lead, fact])
+    assert "FinLit doesn't hold an answer on why companies use a QIP instead of a rights issue." in [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"]

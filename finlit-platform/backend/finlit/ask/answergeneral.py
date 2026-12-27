@@ -76,12 +76,37 @@ def _answers(question: str, lead: Dict[str, Any]) -> bool:
     return False
 
 
+_LENDING = ("loans", "credit", "advances")
+_LENDER = re.compile(r"\b(?:banks?|lenders?|NBFCs?|bank credit)\b", re.I)
+_OUTLOOK = ("projections", "projection", "forecasts", "forecast", "outlook", "projected", "expects")
+_CENTRAL = re.compile(r"\b(?:RBI|Reserve Bank|Fed|Federal Reserve|ECB|central bank|MPC|BoJ|Bank of Japan|Bank of England)\b(?!'s? (?:critics|watchers))")
+
+
+def _one_word(question: str, text: str) -> str:
+    """The question in the page's own word when the two say one thing (the coordinator, 27 Dec 2026, 12:12, these two sets only): beside a
+    bank or lender, "loans", "credit" and "advances" (BNK-01: bank loans are the page's bank credit), but never a loan rate, a loan's EMI
+    or a loan's interest; beside the central bank's own, "projections", "forecast" and "outlook" (CBK-08: the RBI's projections are its
+    forecasts), never a broker's or an economist's forecast."""
+    q = str(question or "")
+    low = str(text or "").lower()
+    if _LENDER.search(q) and _LENDER.search(text or "") and not re.search(r"\b(?:interest|rates?|EMIs?|repay\w*)\b", q, re.I):
+        said = next((w for w in _LENDING if re.search(rf"\b{w}\b", low)), "")
+        if said:
+            q = re.sub(r"\b(loans?|credit|advances)\b(?!\s(?:rates?|EMIs?|interest|apps?|cards?|scores?))",
+                       lambda m: said if not re.search(r"\b(?:rate|EMI|interest)\b", q[m.end():m.end() + 12]) else m.group(0), q, flags=re.I)
+    if _CENTRAL.search(q) and _CENTRAL.search(text or "") and not re.search(r"\b(?:brokers?|economists?|analysts?|banks')\b", q, re.I):
+        said = next((w for w in _OUTLOOK if re.search(rf"\b{w}\b", low)), "")
+        if said:
+            q = re.sub(r"\b(?:projections?|forecasts?|outlook|project(?:ed)?)\b", said, q, flags=re.I)
+    return q
+
+
 def _says_the_subject(question: str, text: str) -> bool:
     """Whether a fact line with no question of its own answers the question: every word of the question's subject (asksubject) stands in it
     (FIS-12's capital-gains tax and MAC-04's IMF outlook are answered by the section's own lead line; ACC's fuel cost is not cement's
     concentration)."""
     from .asksubject import speaks_of, subject
-    subj = subject(question)
+    subj = subject(_one_word(question, text))
     return bool(subj) and speaks_of(text, type(subj)(subj.words, False, subj.also))
 
 
@@ -542,9 +567,9 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
     if _NOW_ASKED.search(first) and _stale(line, str(piece.get("date") or "")):
         return False                                              # "the Brent price today": not October's average (CMD-01)
     if piece.get("kind") in ("fact", "series") and not piece.get("asked"):
-        subject = subject_of(re.split(r",\s|;\s|:\s", first)[0].rstrip("?") + "?")
+        subject = subject_of(re.split(r",\s|;\s|:\s", _one_word(first, line))[0].rstrip("?") + "?")
         words = _stems(re.sub(r"(?:'s|\u2019s)\b", "", subject)) - _GENERAL - _stems("India India's Indian the industry industries sector sectors companies")
-        clause = re.split(r";\s|,\s(?:while|but|and)\s", lead_sentence)[0]
+        clause = re.split(r";\s|,\s(?:but|and)\s", lead_sentence)[0]
         where = _stems(f"{clause} {_heading(piece.get('source') or '')} {_page(piece)}")
         if words and not words <= where:
             return False                                          # a section's line on another subject: XIM-22's seafood, BNK-13's repo rate
@@ -835,7 +860,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     shown = " ".join([line, *rest, said_above])
     later = later_part(question)
     alone = not any(b["kind"] in ("howtoread", "table", "definition", "keyfigures", "twosides", "bridge") for b in blocks)
-    if later and alone and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
+    reason = re.match(r"why\b", later or "", re.I) is not None    # a reason asked is answered only by a reason given (DEA-16)
+    if later and (alone or reason) and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
         blocks.append({"kind": "nothold", "text": part_line(later, question)})     # DEA-16: why a QIP and not a rights issue, not held
     gone, count = missing_parts(question, shown), missing_count(question, shown)
     if gone or count:                                            # REG-12: three sectors asked, one held; the two others named, never left silent
