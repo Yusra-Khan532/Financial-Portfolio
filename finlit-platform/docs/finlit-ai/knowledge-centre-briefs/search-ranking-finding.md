@@ -42,3 +42,12 @@ Time per search (ms, this 2 GB machine): V0 323; V4 142; V45 294; V45 at 199 pag
 
 After the owner's ruling: re-measure V0 and V45 (and V4 for its timing) on the K set written by then and on the 199 stand-ins, with the
 same tests and the loaded-line guard.
+
+## Waiting for search (updated 27 Dec 2026, 02:35 UTC)
+
+- MFD-17 (guard, expects "Asset Management Company"): K067, K070, K071 and K074 each come ahead of it alone. One question for the owner.
+- B91 documents the question word for word under "Questions people ask" and comes first; the K page written for it comes after:
+  K064 "What is the difference between direct and regular plans?", K065 "What is the difference between growth and IDCW options?",
+  K071 "What does the riskometer mean?", K075 "What is the difference between point-to-point and rolling returns?" (checked in
+  concepts/B91.json `ai_answers`). The reader gets a right first answer.
+- No text is changed for any of these.
