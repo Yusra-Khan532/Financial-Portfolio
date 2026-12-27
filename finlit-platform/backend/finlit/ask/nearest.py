@@ -234,10 +234,22 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
                 return _settle(q, last[0][2], last[0][0], q[last[0][0]:last[0][3]])   # "What is Bajaj Finance's ROE, ...": the phrase ends with it
         elif (stop and 0 < len(phrase.split()) <= 2 and re.fullmatch(r"[A-Za-z][A-Za-z -]*", phrase.strip())
               and (re.match(r"\s(?:in|for)\b", stop.group(0))
-                   or re.match(r"(?:,\s*|\s+)(?:and\s+)?(?:how|what|why|which|is|are|does|do)\b", q[end:] if stop.group(0) != "," else q[end:]))):
+                   or _asks_on(q[end:]))):
             return None                                               # "What is a debenture, and how does it compare to ...": not held
     best = max(found, key=lambda f: (f[1], -f[0]), default=None)
     return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
+
+
+_ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})
+
+
+def _asks_on(rest: str) -> bool:
+    """True when the text after the asked phrase goes on to ask something (", and how does it ...", " what is ..."). Read word by word, with
+    no pattern over the member's text (CodeQL, train 39: an alternation of space runs was polynomial). Pure: tested."""
+    words = rest.replace(",", " ").split()
+    if words and words[0].lower() == "and":
+        words = words[1:]
+    return bool(words) and words[0].lower().rstrip("?.!;:'\")") in _ASKING_ON
 
 
 def _clip(text: str, n: int = OPENER_WORDS) -> str:
