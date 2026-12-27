@@ -1,0 +1,149 @@
+[
+ {
+  "source": "proc",
+  "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12181&Mode=0",
+  "title": "Consolidated Procedural Guidelines, Sovereign Gold Bond Scheme, IDMD.CDD.1100/14.04.050/2021-22 of 22 October 2021, updated as on 4 October 2022",
+  "published": "2022-10-04",
+  "publisher": "RBI",
+  "rules": [
+   "K188:r01",
+   "K188:r02",
+   "K188:r03",
+   "K188:r04",
+   "K188:r05"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "text read as updated on 4 October 2022; paras 3 to 13 and 18",
+  "tried": "The RBI's gold bond page, read 27 December 2026, shows no later guidelines or issue notice."
+ },
+ {
+  "source": "terms",
+  "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56906",
+  "title": "Sovereign Gold Bond Scheme 2023-24, press release with the terms table",
+  "published": "2023-12-08",
+  "publisher": "RBI",
+  "rules": [
+   "K188:r06",
+   "K188:r07"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "terms table of the last two series read; it governs bonds already issued, no new issue is open. Row 17 on tax was overtaken by section 43 of the Finance Act, 2026 and is told as such in the text",
+  "tried": "The RBI's gold bond page, read 27 December 2026, shows no later guidelines or issue notice."
+ },
+ {
+  "source": "fa26",
+  "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+  "title": "The Finance Act, 2026 (No. 4 of 2026)",
+  "published": "2026-03-30",
+  "publisher": "Government of India, Gazette of India",
+  "rules": [
+   "K188:r08"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "section 43 read on page 43, section 1(2)(a) on page 1; the finance ministry's memorandum explains the change",
+  "tried": "A word search of Act No. 21 of 2026 found no mention of section 70. Ordinance No. 2 of 2026 was read in full (3 pages): it changes only Schedule IV."
+ },
+ {
+  "source": "ita",
+  "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+  "title": "The Income-tax Act, 2025 (No. 30 of 2025)",
+  "published": "2025-08-21",
+  "publisher": "Parliament of India (Gazette)",
+  "rules": [
+   "K188:r09"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "sections 1(3), 2(101), 70(1)(x) and (y), 73, 92(2)(e) and 197 read in the Act as passed; section 70(1)(x) was replaced by section 43 of the Finance Act, 2026 from 1 April 2026",
+  "tried": "A word search of Act No. 21 of 2026 found no mention of section 70. Ordinance No. 2 of 2026 was read in full (3 pages): it changes only Schedule IV."
+ },
+ {
+  "source": "mcegr",
+  "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719227438473.pdf",
+  "title": "Master Circular for Electronic Gold Receipts, SEBI/HO/MRD/MRD-PoD-1/P/CIR/2024/87",
+  "published": "2024-06-24",
+  "publisher": "SEBI",
+  "rules": [
+   "K188:r10",
+   "K188:r11",
+   "K188:r12",
+   "K188:r13",
+   "K188:r14",
+   "K188:r15",
+   "K188:r16",
+   "K188:r17"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "Master Circular read; it supersedes the Master Circular of 1 June 2023 (page 1) and rescinds six circulars: 10 January 2022, two of 14 February 2022, 28 March 2022, 11 April 2022 and 21 April 2023 (Annexure C, page 56). SEBI's circular of 16 December 2026 carries the framework in a changed form from 7 January 2027 and points back to its paragraphs, without a line that rescinds it: recheck rules r10 to r17 on that day",
+  "tried": "SEBI's public lists saved for this batch (circulars of 27 October to 23 December 2026, consultation papers of 11 August to 24 December 2026, press releases of 5 October to 22 December 2026) show no later change by title beyond the circular of 16 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read."
+ },
+ {
+  "source": "gst9",
+  "url": "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20(RATE)%20-1759486719.pdf",
+  "title": "Notification No. 9/2025-Integrated Tax (Rate)",
+  "published": "2025-09-17",
+  "publisher": "CBIC",
+  "rules": [
+   "K188:r18"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "Schedule IV and para 2 read on pages 80 to 82",
+  "tried": "No later GST rate notification was among the papers read."
+ },
+ {
+  "source": "rbimay",
+  "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24176",
+  "title": "RBI Bulletin, May 2026, State of the Economy",
+  "published": "2026-05-22",
+  "publisher": "RBI",
+  "rules": [
+   "K188:r19"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "a report of the duty change, not the notification; footnote 7 gives 13 May 2026. The RBI Bulletin of June 2026 reports no later change",
+  "tried": "The customs notification of May 2026 was looked for and not found; no later duty paper was among those read."
+ },
+ {
+  "source": "bis",
+  "url": "https://www.bis.gov.in/wp-content/uploads/2020/12/brief-on-Hallmarking.pdf",
+  "title": "Brief on hallmarking",
+  "published": "2026-10",
+  "publisher": "Bureau of Indian Standards",
+  "rules": [
+   "K188:r20"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "BIS brief read, updated 1 October 2026; the order itself was not opened",
+  "tried": "The brief names the change of 3 August 2026 as the latest; the Gazette text was not looked at."
+ },
+ {
+  "source": "gmscir",
+  "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12801&Mode=0",
+  "title": "Amendment to the Master Direction on the Gold Monetization Scheme, 2015, RBI/2024-25/132",
+  "published": "2025-03-25",
+  "publisher": "RBI",
+  "rules": [
+   "K188:r21"
+  ],
+  "status": "in_force",
+  "now_carried_by": "",
+  "now_cite": "",
+  "evidence": "RBI circular of 25 March 2025 read: new medium and long term deposits and renewals stopped from 26 March 2025",
+  "tried": "No later release on the scheme was among the papers read."
+ }
+]
