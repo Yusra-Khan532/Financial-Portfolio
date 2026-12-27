@@ -440,6 +440,12 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
         return False
     day = end.isoformat() if hasattr(end, "isoformat") else str(end)
     kpis = {r.get("kpi"), _KPI_OF_MEASURE.get(r.get("kpi") or "")}
+    # a quarter's cell whose own label names another period (LTM, 9M, H1, YTD, trailing twelve months) is never shown (kpireg/periods.py)
+    if re.match(r"Q[1-4] FY\d{2}$", str(r.get("period") or "")) and r.get("quote"):
+        from .periods import label_of, other_period
+        kid = _KPI_OF_MEASURE.get(r.get("kpi") or "", r.get("kpi") or "")
+        if other_period(label_of(str(r["quote"])), kid):
+            return True
     return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
                for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES))
 
@@ -539,6 +545,63 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
             "kpis": body["kpis"], "company": row, "rule": body["rule"]}
 
 
+# ANSWER-FORMAT's bank results answers (session ANSWER-FORMAT, PR #2732, docs/finlit-ai/answer-doc/schema.json "cells"; the coordinator, 27 Dec
+# 2026): a lender's registry measures as that contract's cells. Only filled cells; a withdrawn or withheld figure never comes (company_table
+# leaves it blank); a figure whose line does not hold its label is left out too.
+LENDER_KPIS = {"banks": ("gnpa", "nnpa", "nim", "casa", "pcr", "credit_cost", "car", "cet1", "roa", "roe"),
+               "nbfc": ("gnpa", "nnpa", "car", "pcr", "lcr", "stage1_pct", "stage2_pct", "ecl_pct", "debt_equity")}
+
+
+def answer_cell(c: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One registry cell as an answer-doc cell (value, unit, period, basis, source, display), or None when it is not a filled, labelled figure
+    with its document. Pure: tested."""
+    doc = c.get("document") or {}
+    if c.get("status") != "filed" or c.get("value") is None or not doc.get("link") or c.get("quoteHasLabel") is False:
+        return None
+    basis = str(c.get("basis") or "").lower()
+    unit = {"%": "pct2", "x": "x", "times": "x"}.get(str(c.get("unit") or ""), None)
+    if unit is None:
+        return None
+    return {"value": c["value"], "unit": unit, "period": c.get("period") or c.get("quarter"),
+            "basis": "consolidated" if basis.startswith("consolidated") else "standalone" if basis.startswith("standalone") else None,
+            "source": doc["link"] + (f"#page={doc['page']}" if doc.get("page") else ""),
+            "display": c.get("valueText") or f"{c['value']}{'%' if unit == 'pct2' else 'x'}"}
+
+
+def lender_answer_cells(block: Dict[str, Any]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """{kpi_id: {quarter: cell}} for a lender's company_table block (banks or NBFCs; {} for any other company). Pure: tested."""
+    key = {"Banks": "banks"}.get(block.get("industry") or "", "nbfc" if str(block.get("industry") or "").startswith("Finance") else "")
+    out: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for kpi in LENDER_KPIS.get(key, ()):
+        for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []:
+            cell = answer_cell(c)
+            if cell:
+                out.setdefault(kpi, {})[cell["period"]] = cell
+    return out
+
+
+def lender_sources(block: Dict[str, Any], name: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
+    """The answer doc's sources entries ({id, name, date, page, link, kind}) for a lender's cells, keyed by each cell's `source`, so a cell's
+    source can be replaced by its entry's id. Pure: tested."""
+    who = name or ((block.get("company") or {}).get("name")) or block.get("symbol") or ""
+    out: Dict[str, Dict[str, Any]] = {}
+    for kpi, by_q in lender_answer_cells(block).items():
+        for cell in by_q.values():
+            if cell["source"] in out:
+                continue
+            doc = next((c.get("document") or {} for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []
+                        if (c.get("period") or c.get("quarter")) == cell["period"]), {})
+            out[cell["source"]] = {"id": f"s{len(out) + 1}", "name": f"{who}, {(doc.get('kind') or 'filing').lower()}".strip(", "),
+                                   "date": doc.get("filed"), "page": doc.get("page"), "link": doc.get("link"), "kind": doc.get("kind")}
+    return out
+
+
+async def lender_cells(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """A lender's registry measures as answer-doc cells, by KPI and quarter (the read is company_table's, withdrawals applied)."""
+    block = await company_table(conn, symbol, today)
+    return lender_answer_cells(block) if block else {}
+
+
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
 # (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
 # its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor
@@ -569,7 +632,13 @@ async def _symbols(conn: Any, industry: str) -> List[str]:
     return [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM company_classification WHERE {col} = $1", name)]   # nosec B608 - col is one of three constants
 
 
-PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
+# a filing of the latest season (filed in the last SEASON_DAYS) before an older one; within the season the largest company first (market value,
+# listing_quotes), so the banks members ask about are read in the first run, not after every smaller bank's later filing (#887, 26 Dec 2026)
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, (d.kind = '{R.RESULTS}') DESC, "
+         "d.filed DESC NULLS LAST, d.link")
+PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
@@ -582,18 +651,36 @@ async def has_work(store: Any) -> bool:
     return False
 
 
-def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
-    """The run's reading order. Each reader's own documents: results filings first (the ratios a regulator's format requires), then the
-    presentations and calls, each newest first, a document without a filing date last. The readers then take turns, one document each, in
+def _key(t: Any, since: date) -> Tuple[bool, bool, float, int]:
+    filed = t["filed"]
+    season = bool(filed and filed >= since)
+    cap = _get(t, "market_cap") if season else None
+    return (not season, -(float(cap) if cap is not None else -1.0), t["kind"] != R.RESULTS, -(filed or date.min).toordinal())
+
+
+def _get(t: Any, k: str) -> Any:
+    try:
+        return t[k]
+    except (KeyError, IndexError):
+        return None
+
+
+def order(todo: Sequence[Tuple[Any, str, Any]], today: Optional[date] = None) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order. Each reader's own documents: the latest season (filed in the last SEASON_DAYS) first, largest company first
+    (market value; a company without one after those with one); a company's results filing before its presentation and call (the ratios a
+    regulator's format requires), then newest; an older filing after the season's, results first, newest first; no filing date last. So the
+    largest company's presentation is read before a small company's results filing (26 Dec: UltraTech's presentation waited behind every
+    cement results filing). The readers then take turns, one document each, in
     READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
     fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
     Pure: tested."""
+    since = (today or date.today()) - timedelta(days=SEASON_DAYS)
     rank = {rid: i for i, (_, rid, _, _) in enumerate(READERS)}
     groups: Dict[str, List[Tuple[Any, str, Any]]] = {}
     for t in todo:
         groups.setdefault(t[1], []).append(t)
     for g in groups.values():
-        g.sort(key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+        g.sort(key=lambda x: _key(x[0], since))
     turns = sorted(groups, key=lambda rid: (rank.get(rid, len(rank)), rid))
     out: List[Tuple[Any, str, Any]] = []
     for i in range(max((len(g) for g in groups.values()), default=0)):
@@ -614,7 +701,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
             if not syms:
                 res["byIndustry"][industry] = "no companies classified"
                 continue
-            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind, q.market_cap {PENDING} {ORDER} LIMIT $4",   # nosec B608
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)

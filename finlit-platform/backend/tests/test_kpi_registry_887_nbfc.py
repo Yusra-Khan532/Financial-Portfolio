@@ -61,7 +61,8 @@ def test_an_nbfcs_ratios_three_quarters_and_never_the_stage_3_amount():
 
 
 def test_net_stage_3_above_gross_drops_both():
-    page = HEAD + "Gross Stage 3 (%) 0.50% 2.21% 2.40% 2.15% 2.40% 2.30%\nNet Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%\n"
+    # the half-year columns repeat the quarter's end ratio, as a filing prints them (27 Dec: columns of one date must agree)
+    page = HEAD + "Gross Stage 3 (%) 0.50% 2.21% 2.40% 0.50% 2.40% 2.30%\nNet Stage 3 (%) 0.98% 1.01% 1.10% 0.98% 1.10% 1.05%\n"
     vals, checks = NR.read([page], date(2026, 10, 25))
     got = _by(vals)
     assert ("gnpa", "Q2 FY27") not in got and ("nnpa", "Q2 FY27") not in got and checks == {"nnpa above gnpa": 1}

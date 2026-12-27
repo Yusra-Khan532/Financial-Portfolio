@@ -22,7 +22,8 @@ import re
 from datetime import date, timedelta
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-READER = "bank-results-3"   # 3 (22 Dec, from the live samples): dates split over two lines, "Common Equity Tier (CET) 1", a scanned "GET 1"
+READER = "bank-results-4"   # 4 (27 Dec): columns of one date must agree; a garbled figure, a sentence or a date never read (the audits)
+#        bank-results-3: 3 (22 Dec, from the live samples): dates split over two lines, "Common Equity Tier (CET) 1", a scanned "GET 1"
                             # 2 (21 Dec): heads on earlier pages, month and quarter heads, wrapped rows, side-by-side blocks, footnote numbers
 
 _MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
@@ -274,6 +275,43 @@ def _lines(page: str, labels: Sequence[Tuple[str, "re.Pattern[str]", float, floa
     return out
 
 
+# a date in a line ("30th September 2026", "September 30, 2026", "30.09.2026"): its day and year are never a column's figure (the results-filing
+# audit of 27 Dec 2026: "as of 30th September 2026, was at 20.62%" was read as 30 and 20.62 for two quarters)
+_DATE_IN_LINE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}\b|"
+                           r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b|"
+                           r"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b", re.I)
+# words a ratio row may carry after its label besides figures: units, a basis, a note reference, a regulator's name for the ratio
+_ROW_WORDS = re.compile(r"\b(?:times|crores?|cr|lakhs?|rs|inr|basel|iii?|ii|annuali[sz]ed|not|non|na|n\.a|nil|refer|note|notes|bps|per|cent|"
+                        r"percent|average|avg|standalone|consolidated|ratio|times|x)\b", re.I)
+
+
+_ORDINAL = re.compile(r"\b\d{1,3}(?:st|nd|rd|th)\b", re.I)     # "13th month", "61st month": a count in words, never a column's figure
+
+
+_SAID = re.compile(r"\b(?:was|were|is|are|stood|stands)(?:\s+at)?\s*[:,]?\s*$", re.I)
+
+
+def _sentence(rest: str, ncols: Optional[int] = None) -> bool:
+    """Whether the text after a label (its dates and ordinals already taken out) is a sentence, not a row of figures (the coordinator's rule,
+    27 Dec 2026): a word of three letters or more, other than the words a row may carry, BETWEEN two figures ("month and month were 67.58% and
+    48.33%"); or "was", "were", "is", "stood at" right before the first figure ("Ratio was 303.84%"); or words after the last figure when the
+    figures are not exactly one per column. Words after the last figure of a full row ("65.1 66.2 excluding technical write-offs", "12.1%
+    12.4% as per RBI norms") and words before the first figure (the label running on) leave it a row. Pure: tested."""
+    text = rest or ""
+    nums = list(re.finditer(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?", text))
+    if not nums:
+        return False
+    if ncols and len(nums) > ncols:
+        nums = nums[-ncols:]                 # a figure in the label ("Stage 3", "CET 1") before the row's own
+    if _SAID.search(text[:nums[0].start()]):
+        return True
+    for a, b in zip(nums, nums[1:]):
+        if re.search(r"[A-Za-z]{3,}", _ROW_WORDS.sub(" ", text[a.end():b.start()])):
+            return True
+    after = _ROW_WORDS.sub(" ", text[nums[-1].end():])
+    return bool(re.search(r"[A-Za-z]{3,}", after)) and (ncols is None or len(nums) != ncols)
+
+
 def fit(vals: List[Tuple[Optional[float], bool]], ncols: int, head: str) -> Tuple[Optional[List[Tuple[Optional[float], bool]]], str]:
     """A ratio line's figures fitted to the table's columns, or (None, why): exactly one per column; or the standalone half of a line holding
     standalone and consolidated side by side (twice the columns, and the head names both: the half the head names first); or the figures after
@@ -310,6 +348,35 @@ def _label_of(end: date) -> str:
 
 
 Label = Tuple[str, "re.Pattern[str]", float, float]
+
+
+# a ratio at the end of a period (NPA, capital, coverage, solvency): two columns of one date must give one figure ("H1 FY27" is "Q2 FY27"'s
+# quarter end); when they disagree the columns are not the head's, and nothing is read (the table-row audit, 27 Dec 2026: "3.1% 5.0% NA 3.1%
+# 5.0% NA", whose second column was the year-earlier quarter's)
+POINT_IN_TIME = {"gnpa", "nnpa", "car", "cet1", "pcr", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct"}   # not LCR: an average
+_HALF = re.compile(r"half[-\s]*year|six\s+months|\bh1\b|nine\s+months|\b9m\b", re.I)   # the head names a half-year (or nine-month) column
+# a figure the scan glued to letters ("17.0SU/u", "17.4411/"): not a figure the filing printed
+_GARBLED = re.compile(r"\d[A-Z]|\d\.\d{4,}|\d/(?!\d)(?!o)(?!a)")
+
+
+def _columns_proven(cols: Sequence[Optional[date]], vals: Sequence[Tuple[Optional[float], bool]]) -> Optional[List[bool]]:
+    """None when no two columns of one date disagree; else, per column, whether a column of the same date gives the same figure (only those
+    are kept: "3.1% 5.0% NA 3.1% 5.0% NA" keeps 3.1 for the quarter its half-year column repeats). Pure: tested."""
+    by: Dict[date, List[Optional[float]]] = {}
+    for end, (v, _) in zip(cols, vals):
+        if end is not None:
+            by.setdefault(end, []).append(v)
+
+    def agree(xs: List[Optional[float]]) -> bool:
+        return all((x is None) == (xs[0] is None) and (x is None or abs(x - xs[0]) <= 1e-9) for x in xs)
+    if all(agree(xs) for xs in by.values()):
+        return None
+    return [end is not None and len(by[end]) > 1 and agree(by[end]) and v is not None for end, (v, _) in zip(cols, vals)]
+
+
+def _columns_disagree(cols: Sequence[Optional[date]], vals: Sequence[Tuple[Optional[float], bool]]) -> bool:
+    """Whether two columns of the same date give different figures (a blank against a figure counts). Pure: tested."""
+    return _columns_proven(cols, vals) is not None
 
 
 def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], pairs: Sequence[Tuple[str, str]] = (),
@@ -352,7 +419,17 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 m = pat.search(ln)
                 if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
-                rest = _wordless(ln[m.end():])
+                from .periods import label_of, other_period
+                if (why := other_period(label_of(ln), kpi)):
+                    drop(f"{kpi}: another period ({why})")
+                    break
+                rest = _ORDINAL.sub(" ", _DATE_IN_LINE.sub(" ", _wordless(ln[m.end():])))
+                if _sentence(rest, len(cols)):
+                    drop(f"{kpi}: a sentence, not a row")
+                    break
+                if _GARBLED.search(rest):
+                    drop(f"{kpi}: a garbled figure")
+                    break
                 figs = tokens_pct(rest)
                 if len(figs) == len(cols) + 1 and figs[0] == (None, False) and _LEAD_DASH.match(rest):
                     figs = figs[1:]                     # "Return on Assets (average) - 0.85% ...": the dash after the label is no column
@@ -360,6 +437,10 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 if vals is None:
                     drop(f"{kpi}: {why}")
                     break
+                proven = _columns_proven(cols, vals) if kpi in POINT_IN_TIME and _HALF.search(head[:1500]) else None
+                if proven is not None:
+                    drop(f"{kpi}: columns of one date disagree")
+                    vals = [(v, pct) if ok else (None, pct) for (v, pct), ok in zip(vals, proven)]
                 for end, (v, pct) in zip(cols[:3], vals[:3]):
                     if v is None:
                         continue

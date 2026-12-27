@@ -29,6 +29,7 @@ from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
 
 from ..ask.kpis import period_of, unit_factor
 from .bank_results import _label_of, tokens_pct
+from .periods import label_of, other_period
 
 MAX_LINE = 1500                 # characters; a longer "line" is a page the PDF did not break, never a KPI line
 HEAD_WORDS = 6                  # words without figures a head of periods may hold besides its periods ("Revenue by market (₹ crore)")
@@ -46,6 +47,75 @@ class Spec:
     context: Optional[Pattern[str]] = None  # words the page must hold (a geography or market split)
     rows_only: bool = False                 # never from a sentence
     implied: str = ""                       # the unit the label itself says ("EBITDA/t" is per tonne), used when nothing else is printed
+    cumulative: bool = False                # the measure is a running total ("ANDAs filed" to date): "cumulative" is its own word, not a doubt
+    lead: Optional[Pattern[str]] = None     # when set, the only words allowed before the label (a bullet, a number, "Bank", "Total"): any other
+    #                                         word ("Retail GNPA", "Domestic NIM", "AMC subsidiary RoA") is another measure, dropped and counted
+
+
+MAX_LEAD = 60                               # characters before a label checked against Spec.lead; a longer lead is never the measure itself
+# a change column after the figures ("-17 bps", "+25 bps"): a difference, never a level; taken out before the figures are matched to the head
+_BPS = re.compile(r"[(+\-–−]?\s?\d[\d,]*(?:\.\d+)?\)?\s*(?:bps|basis\s+points)\b", re.I)
+
+
+_ENUM = re.compile(r"^\s*\(?(?:\d{1,2}|[a-h]|[ivx]{1,4})[.):]\s+", re.I)   # "1. ", "(a) ", "iii) " opening a line: a list number, not a figure
+
+
+# a sentence whose figure is not the quarter's own exact level (the live audit of 26 Dec 2026): cumulative or to date, an average or a monthly
+# figure, a bound ("over", "above", "more than", "nearly", "approximately"), a multiple ("3.5x"), guidance, or an analyst's question
+_CUMULATIVE = re.compile(r"\bcumulative|\bto\s+date\b|\bsince\s+inception\b", re.I)
+_VAGUE = re.compile(r"\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\d|\babove\b|\bmore\s+than\b|"
+                    r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|[<>≥≤]\s*\d|\bcrossed\b|\d\s*x\b|\d\+|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
+
+
+# a sentence read (the results-filing audit, 27 Dec 2026): a list or note number opening the line ("3. The Production ...", "47 Pearl Cargo
+# ...", "2) The market values ...") is never the figure; a duration ("within 9 months") is never the figure; a company's name ("123 Stores,
+# Inc.", "... Private Limited") is never a count; a date that is not the quarter's end ("as on March" in a September quarter's filing) is
+# another period
+_BOUND = re.compile(r"[<>≥≤]\s*\d|\d\s*\+(?![\d(])|\d\s*k\b", re.I)      # ">100k", "1,800+": a bound, never the figure
+_LIST_NO = re.compile(r"^\s*\(?\d{1,3}\s*[.)]\s+(?=[A-Z(])")             # "3. The ...", "2) The ...": always a list number
+_BARE_NO = re.compile(r"^\s*\d{1,3}\s+(?=[A-Z])")                          # "47 Pearl Cargo ...": one unless the label follows it
+_DURATION = re.compile(r"\b\d{1,3}\s+(?:months?|years?|weeks?|days?|hours?)\b", re.I)
+_COMPANY = re.compile(r"\b(?:inc|llc|ltd|limited|pvt|private|plc|gmbh|corp)\b\.?", re.I)
+_AS_ON = re.compile(r"\bas\s+(?:on|at|of)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I)
+_MONTH_NO = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _only_bracketed(text: str, spec: "Spec") -> bool:
+    """Whether every figure of a sentence sits inside brackets with words ("Mode wise OFFTAKE (546 Mill Te)"): a note, a total or a change,
+    not the quarter's own figure (the results-filing audit, 27 Dec 2026). Pure."""
+    plain = _PERIODS.sub(" ", spec.label.sub(" ", text))
+    outside = re.sub(r"\([^()]*\)", " ", plain)
+    return bool(re.search(r"\(\s*[^()]*\d[^()]*\)", plain)) and not re.search(r"\d", outside)
+
+
+def _list_number(text: str, spec: "Spec") -> Optional["re.Match[str]"]:
+    """A list or note number opening a line ("3. The ...", "47 Pearl Cargo ..."), or None; a bare number the label follows at once is the
+    measure's own count ("120 ANDAs ... pending"), not a list number. Pure."""
+    m = _LIST_NO.match(text)
+    if m:
+        return m
+    m = _BARE_NO.match(text)
+    if m:
+        k = spec.label.search(text)
+        return None if k and k.start() == m.end() else m
+    return None
+
+
+def _sentence_doubt(text: str, own_q: Optional[date]) -> str:
+    """Why a sentence's figure is not the quarter's own (a company's name; another period's date), or "". Pure."""
+    if _COMPANY.search(text):
+        return "a company's name"
+    m = _AS_ON.search(text)
+    if m and own_q is not None and _MONTH_NO[m.group(1).lower()[:3]] != own_q.month:
+        return "another date"
+    return ""
+
+
+def lead_ok(spec: "Spec", before: str) -> bool:
+    """Whether the words before a label leave it the measure itself (Spec.lead); True when the spec sets none. Pure."""
+    if spec.lead is None:
+        return True
+    return len(before) <= MAX_LEAD and spec.lead.fullmatch(before.strip()) is not None
 
 
 def _p(rx: str) -> Pattern[str]:
@@ -88,7 +158,7 @@ PHARMA_SPECS: Tuple[Spec, ...] = (
     Spec("anda_pending", _p(r"\bandas?\b[^.\n%]{0,40}?pending|pending\s+(?:us\s*fda\s+|usfda\s+|fda\s+)?approvals?"), "count", 0.0, 3000.0,
          skip=_p(r"approved|received|tentative|nda\b(?!s)")),
     Spec("anda_filed", _p(r"\bandas?\s+(?:filed|filings)|cumulative\s+(?:anda|filings)|anda\s+filings?|total\s+andas?"), "count", 1.0, 3000.0,
-         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter")),
+         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter"), cumulative=True),
 )
 
 CEMENT_SPECS: Tuple[Spec, ...] = (
@@ -322,19 +392,32 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if spec.context and not spec.context.search(page):
                     drop(f"{spec.kpi}: no {('market' if spec.unit == 'cr' else 'geography')} heading on the page")
                     break
-                head, head_line = None, ""
+                head, head_line, head_at = None, "", i
                 for j in range(i - 1, max(-1, i - 1 - HEAD_LOOKBACK), -1):
                     head = head_columns(lines[j])
                     if head:
-                        head_line = lines[j]
+                        head_line, head_at = lines[j], j
                         break
-                after = ln[m.end():]
+                # another period named in the figure's label, its head (its columns taken out: they are read past) or the table's title
+                titled = " ".join([label_of(ln), _PERIODS.sub(" ", head_line)] + (lines[max(0, head_at - 2):head_at] if head_line else []))
+                if (why := other_period(titled, spec.kpi)):
+                    drop(f"{spec.kpi}: another period ({why})")
+                    continue
+                if not lead_ok(spec, ln[:m.start()]) and not any(lead_ok(spec, x[:k.start()]) for x in _sentences(ln)
+                                                                    for k in [spec.label.search(x)] if k):
+                    drop(f"{spec.kpi}: other words before the label")
+                    continue
+                bps = bool(_BPS.search(ln[m.end():]))
+                after = _BPS.sub(" ", ln[m.end():])
                 row_vals = tokens_pct(_PERIODS.sub(" ", after))
                 # a row: no figure before its label, and after it figures only (with units, and qualifiers in brackets such as "(LTM)")
-                row_form = (bool(row_vals) and not re.search(r"\d", ln[:m.start()])
+                row_form = (bool(row_vals) and not re.search(r"\d", _ENUM.sub("", ln[:m.start()], count=1))
                             and not re.search(r"[a-z]{3,}", _UNIT_WORDS.sub(" ", _QUALIFIER.sub(" ", _PERIODS.sub(" ", after))), re.I))
                 line_units = _unit_candidates(ln[:m.start()] + " " + after)
                 head_units = _unit_candidates(head_line) + top_units
+                if row_form and _BOUND.search(after):
+                    drop(f"{spec.kpi}: a bound, not a figure")
+                    break
                 if head and row_form:
                     quarters = [d for d in head if d is not None]
                     if len(row_vals) == len(quarters) != len(head) and all(d is None for d in head[len(quarters):]):
@@ -355,9 +438,25 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if spec.rows_only and not row_form:
                     drop(f"{spec.kpi}: not a row")
                     break
-                text = ln if row_form else next((s for s in _sentences(ln) if spec.label.search(s)), ln)
-                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", spec.label.sub(" ", text)))
+                text = ln if row_form else next((s for s in _sentences(ln) if (k := spec.label.search(s)) and lead_ok(spec, s[:k.start()])), ln)
+                rest = spec.label.sub(" ", text)          # the label's own words ("Average ticket price", "Cumulative ANDAs") are the measure
+                whole = spec.label.sub(" ", ln)          # the whole line: a sentence split on ";" must not hide its "CAGR" or "average"
+                if not row_form and (_VAGUE.search(rest) or _VAGUE.search(whole) or (not spec.cumulative and _CUMULATIVE.search(rest))):
+                    drop(f"{spec.kpi}: not the quarter's own figure")
+                    break
+                if bps and not row_form:
+                    drop(f"{spec.kpi}: a change in bps, not a level")
+                    break
+                if not row_form and (doubt := _sentence_doubt(text, own_q)):
+                    drop(f"{spec.kpi}: {doubt}")
+                    break
+                lead = _list_number(text, spec)
+                body = text[lead.end():] if lead else text
+                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", _DURATION.sub(" ", spec.label.sub(" ", body))))
                 vals = [x for x in vals if x[0] is not None]
+                if not row_form and vals and _only_bracketed(text, spec):
+                    drop(f"{spec.kpi}: a figure in brackets")
+                    break
                 if len(vals) != 1:
                     drop(f"{spec.kpi}: {len(vals)} figures in the line")
                     break
@@ -387,7 +486,8 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-2", "cement-deck-2"   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-3", "pharma-deck-3", "cement-deck-2"   # 3 (26 Dec): a vague sentence or a bps change never kept (their v2 held withdrawn figures)
+#   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
 

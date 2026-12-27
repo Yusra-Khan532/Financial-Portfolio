@@ -100,7 +100,8 @@ def test_every_spec_is_a_registry_kpi_with_its_unit_and_every_kpi_has_a_spec():
         assert {s.kpi for s in specs} == set(ind.kpi_ids), ind.key
         for s in specs:
             assert s.unit == ind.kpis[ind.kpi_ids.index(s.kpi)].unit, s.kpi
-        assert M.READER[ind.key] == f"{ind.key.replace('_', '-')}-deck-1"
+        v = 2 if ind.key in ("capgoods", "airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else 1      # 2 (26-27 Dec): their v1 held a withdrawn figure
+        assert M.READER[ind.key] == f"{ind.key.replace('_', '-')}-deck-{v}"
         assert M.READER[ind.key] in S.SAMPLE_LABELS
     readers = {rid for _, rid, _, _ in S.READERS}
     assert {M.READER[i.key] for i in SIX} <= readers

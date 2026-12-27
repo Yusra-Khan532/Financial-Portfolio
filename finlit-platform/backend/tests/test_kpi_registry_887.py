@@ -148,8 +148,9 @@ def test_dashes_nil_and_brackets_keep_their_column():
 
 
 def test_ranges_and_pairs_drop_what_cannot_be_a_ratio():
-    page = HEAD_Q2 + ("(ii) Capital Adequacy Ratio (Basel III) 1,250.00 19.33 19.83 19.68 19.83 19.55\n"
-                      "(c) % of Gross NPAs to Gross Advances 0.40 1.33 1.36 1.24 1.36 1.33\n"
+    # the half-year columns repeat the quarter's end ratio, as a filing prints them (27 Dec: columns of one date must agree)
+    page = HEAD_Q2 + ("(ii) Capital Adequacy Ratio (Basel III) 1,250.00 19.33 19.83 1,250.00 19.83 19.55\n"
+                      "(c) % of Gross NPAs to Gross Advances 0.40 1.33 1.36 0.40 1.36 1.33\n"
                       "(d) % of Net NPAs to Net Advances 0.42 0.43 0.41 0.42 0.41 0.43\n")
     vals, checks = BR.read([page], date(2026, 10, 18))
     got = _by(vals)
@@ -298,7 +299,7 @@ async def test_the_job_reads_the_banks_results_filings_by_rules_and_never_calls_
     assert n == 16 and st == {"https://x/zza-q2.pdf": "ok", "https://x/zzb-q2.pdf": "none", "https://x/zza-deck.pdf": "ok"}
     async with store.pool.acquire() as c:
         casa = await c.fetchrow("SELECT value, reader, period, page FROM kpi_rule_values WHERE symbol = 'ZZABANK' AND kpi = 'casa'")
-    assert dict(casa) == {"value": 34.1, "reader": "bank-deck-3", "period": "Q2 FY27", "page": 1}
+    assert dict(casa) == {"value": 34.1, "reader": "bank-deck-4", "period": "Q2 FY27", "page": 1}
     assert await S.has_work(store) is False                                                   # nothing read twice
     again = await S.run(store)
     assert again["read"] == 0
