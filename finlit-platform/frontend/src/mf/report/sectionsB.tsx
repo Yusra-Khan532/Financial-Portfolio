@@ -36,10 +36,14 @@ function useNarrow(q = "(max-width: 720px)") {
 
 // ------------------------------------------------------------------------------------------------ peeks
 
+/** "62 holdings, and 3 cash lines": the cash lines are counted beside the holdings, never among them (27 Dec 2026, the coordinator's ruling). */
+export const holdingsHead = (n: number, cash: number) => `${n} ${n === 1 ? "holding" : "holdings"}${cash ? `, and ${cash} cash ${cash === 1 ? "line" : "lines"}` : ""}`;
+const cashOnly = (c: { n: number; pct: number }) => `Only cash and similar: ${c.n} ${c.n === 1 ? "line" : "lines"}, ${nf(c.pct, 2)}% of the fund`;
+
 export function peekHoldings(r: Report) {
   if (!r.portfolio) return r.portfolioLoading ? "" : "Portfolio not on file";
   const m = holdingsModel(r.portfolio);
-  return `${m.count} holdings, top 10 are ${nf(m.top10, 2)}%`;
+  return m.count ? `${m.count} holdings, top 10 are ${nf(m.top10, 2)}%` : m.cash.n ? cashOnly(m.cash) : "No holdings listed";
 }
 export function peekMoves(r: Report) {
   const p = r.portfolio;
@@ -67,7 +71,8 @@ export function HoldingsSec({ r }: { r: Report }) {
   const m = useMemo(() => (p ? holdingsModel(p) : null), [p]);
   if (r.portfolioLoading) return <div className="msr-skel" style={{ height: 360 }} aria-busy="true" />;
   if (!p || !m) return <p className="msr-empty">{r.portfolioWhy || "The fund house's monthly portfolio for this scheme is not on file yet."}</p>;
-  if (!m.count) return <p className="msr-empty">The fund house's disclosure{p.asOf ? ` of ${dateIN(p.asOf)}` : ""} lists no holdings with a share of the fund.</p>;
+  if (!m.rows.length) return <p className="msr-empty">The fund house's disclosure{p.asOf ? ` of ${dateIN(p.asOf)}` : ""} lists no holdings with a share of the fund.</p>;
+  if (!m.count) return <p className="msr-empty">The fund house's disclosure{p.asOf ? ` of ${dateIN(p.asOf)}` : ""} lists no securities. {cashOnly(m.cash)} (tri-party repo, net receivables and similar).</p>;
   const tm = top10Metric(r);
   const indMax = m.industries[0]?.pct || 1;
   const indBar = (x: (typeof m.industries)[number]) => (
@@ -76,7 +81,8 @@ export function HoldingsSec({ r }: { r: Report }) {
   const other = m.kinds.find((k) => k.kind === "other");
   const src = `${house(p)} monthly portfolio disclosure${p.asOf ? `, as of ${dateIN(p.asOf)}` : ""}`;
   return (<>
-    <Lead t={`${m.count} holdings. The 10 largest make up ${nf(m.top10, 2)}% of the fund.`} sub={m.small ? `The ${m.small} smallest, each below 1%, make up ${nf(m.smallPct, 2)}%.` : "Every holding is 1% of the fund or more."} />
+    <Lead t={`${holdingsHead(m.count, m.cash.n)}. The 10 largest make up ${nf(m.top10, 2)}% of the fund.`} sub={m.small ? `The ${m.small} smallest, each below 1%, make up ${nf(m.smallPct, 2)}%.` : "Every holding is 1% of the fund or more."} />
+    {m.cash.n > 0 && <p className="msr-small msr-muted">Cash and similar ({m.cash.n === 1 ? "one line" : `${m.cash.n} lines`}, such as tri-party repo and net receivables), {nf(m.cash.pct, 2)}% of the fund, is not counted among the holdings or the 10 largest. It is in By asset type and in the full list below, marked as cash.</p>}
     <div className="msr-figs msr-three">
       <Fig label="Holdings" value={String(m.count)} sub={`${m.big} are 1% or more`} />
       <Fig label="10 largest together" value={`${nf(m.top10, 2)}%`} sub={tm ? `similar-fund median ${nf(tm.peer!, 1)}%` : r.score?.locked ? "the similar-fund median is part of Gold" : "of the fund"} />

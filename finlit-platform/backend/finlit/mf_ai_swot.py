@@ -9,7 +9,7 @@ What the spec asks, and how this file does it:
 - **The cheapest fast model** (claude-haiku-5-5; MF_SWOT_MODEL changes it), one short call per fund, within a daily cap (MF_SWOT_PER_DAY,
   MF_SWOT_USD_PER_DAY); its cost is kept per fund and in the AI cost log (feature "mf-swot").
 - **Input: only what the fund page shows**: category, plan, fund house, returns over 1, 3 and 5 years, the similar-fund medians the page compares
-  them with ("At a glance"), volatility, the largest fall, the expense ratio, exit load, fund size, managers, and the holdings (count, top 10
+  them with ("At a glance"), volatility, the largest fall, the expense ratio, exit load, fund size, managers, and the holdings (count of securities without cash, number of cash lines, top 10
   share, the five largest, the largest sectors). The Mutual Fund Score, its parts and rank are left out: they are Gold only, and this card is the
   same for every visitor (decision D-07 in docs/design/change-spec-751/CHECKLIST.md).
 - **Nothing invented, nothing advised**: every line passes the guard before it is kept: no advice or prediction word (the portfolio SWOT's list,
@@ -127,7 +127,7 @@ def build_input(row: Dict[str, Any], facts: Optional[Dict[str, Any]], portfolio:
         hs = [h for h in portfolio["holdings"] if h.get("pct") is not None and h.get("assetClass") != "cash"]
         hs.sort(key=lambda h: -float(h["pct"]))
         sm = portfolio.get("summary") or {}
-        data["holdings"] = {"asOf": portfolio.get("asOf"), "count": sm.get("count"), "top10Share": _pct(sm.get("top10Pct")),
+        data["holdings"] = {"asOf": portfolio.get("asOf"), "count": sm.get("count"), "cashLines": sm.get("cashLines"), "top10Share": _pct(sm.get("top10Pct")),
                             "largest": [f"{h['name']} {_pct(h['pct'])}" for h in hs[:5]],
                             "largestSectors": [f"{s['sector']} {_pct(s['pct'])}" for s in (sm.get("sectors") or [])[:3] if s.get("sector")]}
     return data

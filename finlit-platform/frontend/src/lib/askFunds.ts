@@ -107,7 +107,7 @@ type Detail = { code: number; name: string; isin: string | null; isinReinvest: s
   history?: { from: string; to: string; complete: boolean }; family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; active: boolean }[] };
 type Fact = { value?: string; asOf?: string; source?: string; note?: string; unavailable?: string };
 type Facts = { facts: Record<string, Fact> };
-type Holding = { name: string; weight?: number | null; pct?: number | null; sector?: string | null };
+type Holding = { name: string; weight?: number | null; pct?: number | null; sector?: string | null; assetClass?: string | null };
 type Portfolio = { unavailable?: string; asOf?: string; holdings?: Holding[]; sectors?: { name: string; weight?: number; pct?: number }[]; summary?: Record<string, unknown> };
 type Insights = { month: string; asOf: string; series: { t: string[]; aum: number[]; netFlow: number[]; folios: number[]; equityAum: number[] }; kpis: { aum: { value: number; change: number; changePct: number | null }; netFlow: { value: number; prev: number; mobilized: number; redemption: number }; folios: { value: number; change: number } };
   groups: { key: string; label: string; schemes: number; folios: number; netFlow: number; aum: number; share: number; items: { name: string; schemes: number; folios: number; netFlow: number; aum: number; mobilized?: number; redemption?: number }[] }[] };
@@ -330,7 +330,9 @@ async function oneFund(q: FundQ, f: Picked): Promise<Answer> {
     const p = await get<Portfolio>(`/api/mf/${f.code}/portfolio`);
     if (p.unavailable || !p.holdings?.length) return done([`• FinLit does not have ${d.name}'s holdings: ${p.unavailable ?? "its fund house's monthly portfolio file is not read yet."}`], link);
     const w = (h: Holding) => (isNum(h.weight) ? h.weight : isNum(h.pct) ? h.pct : null);
-    const top = p.holdings.slice(0, 10), top10 = top.reduce((a, h) => a + (w(h) ?? 0), 0);
+    // 27 Dec 2026: the 10 largest holdings that are not cash (TREPS, net receivables), the basis of the fund page and the similar-fund median
+    const top = p.holdings.filter((h) => (h.assetClass || "").toLowerCase() !== "cash" && w(h) != null).sort((a, b) => (w(b) ?? 0) - (w(a) ?? 0)).slice(0, 10),
+      top10 = top.reduce((a, h) => a + (w(h) ?? 0), 0);
     const sec = /bank|it\b|pharma|auto|fmcg|energy|metal|real estate|infra|defence/.exec(t)?.[0];
     if (sec) {
       const hit = (p.sectors ?? []).filter((x) => x.name.toLowerCase().includes(sec === "it" ? "information" : sec)).map((x) => `${x.name} ${pct(x.weight ?? x.pct, 1)}`);
