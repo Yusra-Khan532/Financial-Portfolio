@@ -3544,7 +3544,11 @@ def asked_words(question: str, named: str = "") -> set:
         words -= O._words(named)
     # only a MEASURE named decides (the coordinator, 27 Dec 2026): the one measure vocabulary (ask/pages.SYNONYMS), the on-topic test's
     # measures, and a sector asked for; a question that names none keeps main's reading (empty: every line may go out)
-    return {w for w in words if w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)}
+    out = {w for w in words if w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)}
+    from .pages import SYNONYMS                         # a measure said in several words ("electric vehicle", "bad loans"): its group's name
+    low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", (question or "").lower())) + " "
+    out |= {grp[0] for grp in SYNONYMS for g in grp if " " in g and f" {g} " in low}
+    return out
 
 
 _SECTOR_WORDS = frozenset({"sector", "industry"})
@@ -3582,7 +3586,10 @@ def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
     asked = asked_words(question, named)
     if not asked:
         return True
-    text = line.split(_LEARN_LINE, 1)[0]
+    body, _, cite = line.partition(_LEARN_LINE)
+    # the citation's document and section name what the line is about ("GST collections › History"); its date and link do not
+    where = re.split(r"\s·\s|,\s*finlitventures\.com", cite, maxsplit=1)[0]
+    text = f"{body} {where}"
     low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", text.lower())) + " "
     said = O._words(text)
     stems = {w[:5] for w in said}
