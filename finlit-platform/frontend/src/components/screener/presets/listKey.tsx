@@ -193,7 +193,7 @@ export const KEY_HEADER: Record<string, { header: string; about?: string }> = {
   "sector-strong-healthy": { header: "6 months", about: "Price change over the last 6 months" }, "sector-rebound-leaders": { header: "Place in ind.", about: "Place in its industry by 6-month change" },
   "sector-turning-up": { header: "Ranks climbed", about: "Places its industry climbed on Sector Rotation in 4 weeks" },
   "pattern-tight_range": { header: "Days in range", about: "Sessions the price has stayed inside a 6% range" }, "pattern-big_reversal": { header: "Day’s move", about: "The biggest one-day rise in the last 5 sessions" },
-  turnarounds: { header: "Profit growth", about: "Profit against the same quarter a year ago" }, "low-volatility": { header: "Volatility", about: "How much the price swings in a year" },
+  turnarounds: { header: "Profit growth", about: "Profit against the same quarter a year ago" }, "low-volatility": { header: "Volatility", about: "How much the price moves from day to day, as a yearly figure" },
   "institutions-buying": { header: "Inst. stake", about: "Institutions’ stake change: foreign and domestic together, last quarter (points)" },
   "pattern-ema50_pullback": { header: "Vs 50-day avg", about: "Price against its 50-day average" }, "pattern-shakeout": { header: "Fall to low", about: "How far it fell under its recent range before coming back" },
   "quality-fair-price": { header: "P/E vs 5-yr", about: "P/E against its own 5-year median" }, "low-risk-compounders": { header: "Risk score", about: RISK_SAY },

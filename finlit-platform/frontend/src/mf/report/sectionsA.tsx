@@ -46,7 +46,7 @@ export function peekReturns(r: Report) {
 }
 export function peekRisk(r: Report) {
   const dc = figures(r).dc;
-  if (dc != null) return `Fell ${nf(dc, 0)}% as much as similar funds`;
+  if (dc != null) return `Fell ${nf(dc, 0)}% as much as similar funds in their falling months`;
   const v = r.d.risk.vol3y.value ?? r.d.risk.vol1y.value;
   return v != null ? `Volatility ${pctU(v)} a year` : figures(r).rom ? `Risk-o-meter: ${figures(r).rom}` : "Not enough NAV history";
 }
