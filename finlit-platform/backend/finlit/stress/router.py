@@ -25,7 +25,7 @@ S = engine()
 log = logging.getLogger("finlit.stress")
 router = APIRouter(prefix="/api/stress")
 NO_STORE = {"Cache-Control": "private, no-store", "Vary": "Cookie"}
-SHARES_OK = ("pass_through", "crude_rm", "import_rm", "export_rev", "demand_beta", "floating_debt")   # the six settings a Gold reader may try with their own value
+SHARES_OK = ("pass_through", "crude_rm", "import_rm", "export_rev", "crude_rev", "demand_beta", "floating_debt")   # the seven settings a Gold reader may try with their own value
 RANGES = {"crude": (-90.0, 300.0), "usdinr": (1 / 1.4 * 100 - 100, 1 / 0.67 * 100 - 100), "cpi": (-5.0, 15.0), "wpi": (-10.0, 25.0), "agri": (-10.0, 25.0), "metals": (-90.0, 300.0),
           "rate_bp": (-500.0, 1000.0), "demand": (-60.0, 30.0), "erp_bp": (-300.0, 600.0)}
 
@@ -83,6 +83,8 @@ def scenario_from(body: "ScenarioIn", base: Optional[S.Scenario] = None) -> S.Sc
         if (k in ("crude", "demand") and v < -100) or (k == "usdinr" and v <= -100):
             raise fail(422, "impossible_value", IMPOSSIBLE[k])
         setattr(sc, k, v)
+        if k == "demand":
+            sc.travel = 0.0           # the reader's own demand number is the volume, for an airline too
     if body.persistence in ("one_year", "permanent"):
         sc.persistence = body.persistence
     sc.name = "Custom"
@@ -110,10 +112,10 @@ class CompareIn(ScenarioIn):
 
 
 def with_settings(co: "S.Company", settings: Optional[Dict[str, float]]) -> "S.Company":
-    """The company with the reader's own values for the six settings; a value that breaks the share rules is refused."""
+    """The company with the reader's own values for the seven settings; a value that breaks the share rules is refused."""
     if not settings:
         return co
-    ranges = {"pass_through": (0, 1), "crude_rm": (0, 1), "import_rm": (0, 1), "export_rev": (0, 1), "demand_beta": (0.2, 2.5), "floating_debt": (0, 1)}
+    ranges = {"pass_through": (0, 1), "crude_rm": (0, 1), "import_rm": (0, 1), "export_rev": (0, 1), "crude_rev": (0, 1), "demand_beta": (0.2, 2.5), "floating_debt": (0, 1)}
     new = {}
     for k, v in settings.items():
         if k not in SHARES_OK:

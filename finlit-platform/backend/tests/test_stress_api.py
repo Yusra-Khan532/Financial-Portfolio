@@ -226,7 +226,7 @@ def test_latest_quarter_check_gives_the_margin_the_model_put_and_the_one_reporte
     pack, macro = _json.loads((fx / "ASIANPAINT.json").read_text()), _json.loads((fx / "macro_2026-11-04.json").read_text())
     co = S.company_from_pack(pack)
     lq = P.latest_quarter_check(pack, co, macro["series"], macro["brent_quarterly"], macro["usdinr_monthly"])
-    assert lq == {"from": "Jul to Sep 2025", "to": "Jul to Sep 2026", "margin_before": 17.6, "predicted": 13.9, "reported": 15.6}
+    assert lq == {"from": "Jul to Sep 2025", "to": "Jul to Sep 2026", "margin_before": 17.6, "predicted": 15.3, "reported": 15.6}
     # no price in the windows: a blank, never a guess
     assert P.latest_quarter_check(pack, co, macro["series"], [], macro["usdinr_monthly"]) is None
     short = {**pack, "quarterly": {**pack["quarterly"], "periods": pack["quarterly"]["periods"][:4]}}

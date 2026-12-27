@@ -53,7 +53,7 @@ describe("Stress Lab page", () => {
   });
   it("draws the model into a shadow root: Today's result and eight scenario chips, from the engine", async () => {
     st.status = 200; open();
-    await waitFor(() => expect(document.querySelector(".sl-host")?.shadowRoot?.getElementById("head")?.textContent).toMatch(/Asian Paints’ earnings per share fall 10\.5%, from ₹52\.77 to ₹47\.25/));
+    await waitFor(() => expect(document.querySelector(".sl-host")?.shadowRoot?.getElementById("head")?.textContent).toMatch(/Asian Paints’ earnings per share fall 3\.8%, from ₹52\.77 to ₹50\.78/));
     const root = document.querySelector(".sl-host")!.shadowRoot!;
     expect(root.querySelectorAll(".chip").length).toBe(8);
     expect(root.textContent).toMatch(/illustrative stress test/i);
@@ -110,7 +110,7 @@ describe("Stress Lab page", () => {
     st.status = 200; open();
     await waitFor(() => expect(document.querySelector(".sl-host")?.shadowRoot?.getElementById("head")?.textContent).toMatch(/earnings per share/));
     const root = document.querySelector(".sl-host")!.shadowRoot!;
-    expect(root.textContent).toMatch(/Latest quarter: margin 13\.9% by the model, 15\.6% reported \(from 17\.6%\), the right direction, over-stated\./);   // task #482: the shorter wording
+    expect(root.textContent).toMatch(/Latest quarter: margin 15\.3% by the model, 15\.6% reported \(from 17\.6%\), the right direction, over-stated\./);   // task #482: the shorter wording
     expect(root.textContent).toMatch(/about 120 days of inventory/);
     expect(root.querySelector(".costrip small")?.textContent).toBe("ASIANPAINT · Paints · Large cap");
     expect(root.querySelector(".costrip .logo")?.textContent).toBe("A");   // no logo on file: the initial shows

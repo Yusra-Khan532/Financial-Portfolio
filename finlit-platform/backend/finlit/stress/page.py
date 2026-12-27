@@ -36,8 +36,8 @@ EPISODES: List[Tuple[str, str, str]] = [
 BASED_ON = {
     "today": "Crude, the rupee, inflation, rates and growth now against their {w0} to {w1} average, held for a year.",
     "today_eia": "As Today, with crude on the U.S. EIA outlook.",
-    "2022": "FY22 to FY23: Brent US$45 to US$96 a barrel, the rupee 74 to 80, the repo rate 4.0% to 6.5%.",
-    "2020": "April to June 2020: lockdown, demand and crude collapse, repo cut to 4.0%.",
+    "2022": "Between FY21 and FY23: Brent from US$44 to US$96 a barrel on average, taken as one year of that rise; the rupee 74 to 80, the repo rate 4.0% to 6.5%.",
+    "2020": "April 2020 to March 2021, the lockdown quarter and the recovery after it: the economy 6% smaller over the year (airlines, hotels and cinemas lost 60% to 90% of their business), Brent US$61 to US$44 on average, repo cut to 4.0%.",
     "oil": "A supply shock on its own, like 2026: crude up by half with a slightly weaker rupee.",
     "rupee": "The rupee loses about 9% against the dollar; imported materials cost more.",
     "rates": "Borrowing costs rise 150 bp; nothing else moves.",
@@ -59,8 +59,9 @@ def field_sources(co: S.Company, table: Optional[S.ExposureTable] = None, *, sym
     for k in sorted(S._EXPOSURE_KEYS - {"excluded"}):
         src = "Default for all companies"
         for lvl, name, word in levels:
-            if name and k in (norm[lvl].get(S._norm(name)) or {}):
-                src = word
+            row = (norm[lvl].get(S._norm(name)) or {}) if name else {}
+            if k in row:
+                src = "This company (its segment results)" if lvl == "companies" and "segment results" in str(row.get("note")) else word
         out[k] = src
     for k, where in (getattr(co.exposure, "cited", None) or {}).items():    # Global Desk Part 13a: a verified figure from the company's own report
         if k in out:
@@ -85,7 +86,7 @@ def window_words(window: Tuple[str, str]) -> Tuple[str, str]:
 def scenario_json(key: str, sc: S.Scenario, window: Tuple[str, str]) -> Dict[str, Any]:
     return {"id": key, "name": SHORT.get(key, sc.name), "crude": sc.crude, "usdinr": sc.usdinr, "cpi": sc.cpi,
             "wpi": sc.wpi, "rate_bp": sc.rate_bp, "demand": sc.demand, "erp_bp": sc.erp_bp, "metals": sc.metals,
-            "agri": sc.agri, "persistence": sc.persistence,
+            "agri": sc.agri, "travel": sc.travel, "persistence": sc.persistence,
             "based_on": BASED_ON.get(key, sc.description).format(w0=window_words(window)[0], w1=window_words(window)[1])}
 
 
@@ -189,7 +190,7 @@ def company_json(co: S.Company, pack: dict, sources: Dict[str, str], **extra) ->
          "exposure": {k: getattr(e, k) for k in sorted(S._EXPOSURE_KEYS - {"excluded"})},
          "exposure_source": e.source,      # SL-11 (13 Nov 2026): co.notes and e.notes are for the team (the build logs them); they never leave the server
          "calibration": {k: {"from_history": bool((co.calibration[k] or {}).get("years_used"))}
-                        for k in ("pass_through", "var_opex", "demand_beta") if k in co.calibration},
+                        for k in (*S.FITTED, "demand_beta") if k in co.calibration},
          "field_source": sources}
     prof = pack.get("profile", {}) or {}
     d.update({"sector": prof.get("sector"), "industry": prof.get("industry"), "market_cap_cr": prof.get("marketCapCr"),
@@ -226,15 +227,14 @@ def latest_quarter_check(pack: dict, co: S.Company, series: dict, brent: Sequenc
         return None
     base = S.company_from_pack(pack, base=f"q:{per[4]}", calibrate_history=False)
     base.exposure = replace(co.exposure, notes=[], source=[])
-    volume = ((rev[0] / rev[4]) / (1 + wpi / 100) - 1) * 100
     sc = S.Scenario(name="Latest quarter as it happened", crude=(crude_b / crude_a - 1) * 100, usdinr=(fx_b / fx_a - 1) * 100, cpi=cpi, wpi=wpi,
-                    agri=agri if agri is not None else wpi, demand=volume / base.exposure.demand_beta if base.exposure.demand_beta else 0.0)
-    x = S._engine(base, sc)
+                    agri=agri if agri is not None else wpi)
+    predicted, _ = S.implied_margin(base, sc, rev[0])       # the volume is what the reported revenue implies, as in the yearly back-test
     def span(end: str) -> str:   # "Jul to Sep 2025"
         first = S._shift_month_end(end, -2)
         return f"{date.fromisoformat(first).strftime('%b')} to {date.fromisoformat(end).strftime('%b %Y')}"
     return {"from": span(end_a), "to": span(end_b), "margin_before": round(base.ebitda / base.revenue * 100, 1),
-            "predicted": round(x["E1"] / x["R1"] * 100, 1), "reported": round(op[0] / rev[0] * 100, 1)}
+            "predicted": round(predicted, 1), "reported": round(op[0] / rev[0] * 100, 1)}
 
 
 def public_inputs(inputs: Dict[str, Any]) -> Dict[str, Any]:

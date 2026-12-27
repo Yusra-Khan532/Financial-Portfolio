@@ -23,7 +23,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-MODEL_VERSION = "stress-1.0"
+MODEL_VERSION = "stress-1.1"
 DATA = Path(__file__).parent / "data"
 DISCLAIMER = ("Illustrative stress test built from reported financials and the stated assumptions. "
               "It is not a forecast and not investment advice.")
@@ -32,6 +32,13 @@ RF_DEFAULT = 7.0              # % risk-free rate for the value step (no 10-year 
 ERP_DEFAULT = 6.0             # % equity risk premium
 LONG_RATE_SHARE = 0.5         # long rates move about half as much as the policy rate
 COVER_FLOOR = 1.5             # interest cover below this = "Debt cover at risk"
+EXPORT_KEEP = 0.5             # share of a weaker rupee an exporter keeps within the year (hedges, prices agreed again with customers)
+# How costs and prices answer a shock, as companies' own past years show it (stress-1.1, 26 Dec 2026: 1,576 company-years of 222 companies, docs/STRESS.md):
+# (share of pay and other expenses that moves with volume, share of an input-price rise recovered, share of general inflation recovered)
+GENERAL = (0.8, 0.85, 0.95)
+CANDIDATES = [(a, p, i) for a in (0.0, 0.25, 0.5, 0.8, 1.0) for p in (0.3, 0.5, 0.7, 0.85, 1.0) for i in (0.6, 0.8, 0.95)]
+PULL = 5.0                    # margin points of evidence a company's own years must bring to move a setting a full step away from the general one
+MISS_CAP = 15.0               # one freak year counts for at most this many points
 
 
 # --------------------------------------------------------------------------------------------- small helpers
@@ -71,13 +78,16 @@ class Exposure:
     agri_rm: float = 0.0
     energy_opex: float = 0.15
     energy_beta: float = 0.3
-    var_opex: float = 0.5
+    var_opex: float = 0.8
+    var_emp: float = 0.8
     export_rev: float = 0.05
     crude_rev: float = 0.0
     crude_rev_beta: float = 1.0
     demand_beta: float = 1.0
-    pass_through: float = 0.6
+    pass_through: float = 0.85
+    infl_pass: float = 0.95
     floating_debt: float = 0.6
+    travel: float = 0.0
     excluded: bool = False
     notes: List[str] = field(default_factory=list)
     source: List[str] = field(default_factory=list)
@@ -96,9 +106,16 @@ class Exposure:
         return max(0.0, 1.0 - self.crude_rm - self.import_rm - self.metal_rm - self.agri_rm)
 
     @property
+    def spread(self) -> bool:
+        """Buys crude-linked materials and sells crude-linked products (refiners, fuel and gas sellers, petrochemicals): it earns a spread in rupees, so its
+        selling prices follow the cost of those materials rupee for rupee. stress-1.0 moved revenue and materials by the same percentage, which made every
+        rise in crude a large profit."""
+        return self.crude_rm > 0 and self.crude_rev > 0
+
+    @property
     def domestic_rev(self) -> float:
         """Share of revenue priced at home in rupees, where a cost rise can be passed on."""
-        return max(0.0, 1.0 - self.export_rev - self.crude_rev)
+        return max(0.0, 1.0 - self.export_rev - (0.0 if self.spread else self.crude_rev))
 
 
 _EXPOSURE_KEYS = {f.name for f in fields(Exposure)} - {"notes", "source", "cited"}
@@ -405,9 +422,9 @@ def company_from_pack(pack: dict, *, table: Optional[ExposureTable] = None, over
     if calibrate_history:
         cal = calibrate(pack, exp, macro_fy=macro_fy)
         co.calibration = cal
-        co.exposure = replace(exp, pass_through=cal["pass_through"]["value"], var_opex=cal["var_opex"]["value"],
-                              demand_beta=cal["demand_beta"]["value"], notes=list(exp.notes), source=list(exp.source),
-                              cited=dict(exp.cited))
+        keep = set(exp.cited) | {k for k in (override or {}) if k in _EXPOSURE_KEYS}        # a figure given for this company is never replaced by an estimate
+        co.exposure = replace(exp, **{k: cal[k]["value"] for k in FITTED + ("demand_beta",) if k not in keep}, notes=list(exp.notes),
+                              source=list(exp.source), cited=dict(exp.cited))
     return co
 
 
@@ -444,24 +461,87 @@ def _slope(xs: Sequence[float], ys: Sequence[float]) -> Optional[float]:
     return None if vx <= 1e-12 else sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / vx
 
 
-def calibrate(pack: dict, e: Exposure, *, macro_fy: Optional[dict] = None, min_shock: float = 0.04) -> dict:
-    """Pass-through, variable share of other expenses and demand sensitivity from the company's own yearly history,
-    each shrunk towards the industry value by how much evidence there is. Returns values and the working."""
+FITTED = ("pass_through", "var_opex", "var_emp", "infl_pass")
+
+
+def _with(e: Exposure, c: Tuple[float, float, float]) -> Exposure:
+    return replace(e, var_opex=c[0], var_emp=c[0], pass_through=c[1], infl_pass=c[2])
+
+
+def implied_margin(co: Company, sc: Scenario, revenue: float) -> Tuple[float, float]:
+    """(EBITDA margin %, volume change) the model gives when its revenue is the reported one. Revenue is a straight line in volume, so two runs find the volume.
+    (stress-1.0 took revenue growth less wholesale inflation as volume, then added the price rises again: twice for a company whose own prices had moved.)"""
+    r0, r1 = _engine(co, sc, 0.0)["R1"], _engine(co, sc, 1.0)["R1"]
+    q = max(-0.95, (revenue - r0) / (r1 - r0)) if abs(r1 - r0) > 1e-9 else 0.0
+    x = _engine(co, sc, q)
+    return (x["E1"] / x["R1"] * 100 if x["R1"] else float("nan")), q
+
+
+def past_years(pack: dict, e: Exposure, *, macro_fy: Optional[dict] = None) -> List[Dict[str, Any]]:
+    """Each past year as it happened: the company at the end of year A, the moves in crude, the rupee and prices from A to B, and what B reported.
+    basis_change: FY20 for a company whose rent moved into depreciation and interest under the new lease rule (Ind AS 116, 1 April 2019), so its margin rose
+    without anything happening in the business."""
     mf = macro_fy or load_macro_fy()
-    years = mf["years"]
-    col = {k: dict(zip(years, mf[k])) for k in mf if isinstance(mf.get(k), list) and k != "years"}
+    col = {k: dict(zip(mf["years"], mf[k])) for k in mf if isinstance(mf.get(k), list) and k != "years"}
+    y = pack.get("yearly") or {}
+    per = [str(p) for p in y.get("periods", [])]
+    rev, op, dep, intr = (dict(zip(per, _row(y, k))) for k in ("revenue", "operating_profit", "depreciation", "interest"))
+    out = []
+    for a, b in zip(sorted(per), sorted(per)[1:]):
+        fa, fb = _fy_label(a), _fy_label(b)
+        if fa not in col["usdinr"] or fb not in col["usdinr"] or not (rev.get(a) and rev.get(b)) or rev[a] <= 0 or rev[b] <= 0 or op.get(b) is None or op.get(a) is None:
+            continue
+        try:
+            co = company_from_pack(pack, base=f"fy:{a}", calibrate_history=False)
+        except ValueError:            # no cost split for that year
+            continue
+        co.exposure = replace(e, notes=[], source=[])
+        sc = Scenario(name=f"{fa} to {fb} as it happened", crude=(col["brent_usd"][fb] / col["brent_usd"][fa] - 1) * 100,
+                      usdinr=(col["usdinr"][fb] / col["usdinr"][fa] - 1) * 100, cpi=col["cpi"][fb], wpi=col["wpi_mfg"][fb], agri=col["wpi_primary"][fb])
+        below = [((dep.get(p) or 0.0) + (intr.get(p) or 0.0)) / rev[p] * 100 for p in (a, b)]
+        out.append({"from": fa, "to": fb, "co": co, "sc": sc, "revenue": rev[b], "margin_before": co.ebitda / co.revenue * 100,
+                    "margin_reported": op[b] / rev[b] * 100, "basis_change": fb == "FY20" and below[1] - below[0] >= 2.0})
+    return out
+
+
+def fit_candidates(rows: List[Dict[str, Any]]) -> None:
+    """Each year's miss under every candidate setting (rows[i]["miss"]), worked out once."""
+    for r in rows:
+        if "miss" not in r:
+            co = r["co"]
+            r["miss"] = [min(MISS_CAP, abs(implied_margin(replace(co, exposure=_with(co.exposure, c)), r["sc"], r["revenue"])[0] - r["margin_reported"]))
+                         for c in CANDIDATES]
+
+
+def own_settings(rows: List[Dict[str, Any]]) -> Tuple[Tuple[float, float, float], int]:
+    """(settings, years used): the candidate that explains these years best, pulled to the general settings unless the years clearly say otherwise."""
+    use = [r for r in rows if not r["basis_change"]]
+    fit_candidates(use)
+    if not use:
+        return GENERAL, 0
+    def cost(i: int) -> float:
+        c = CANDIDATES[i]
+        away = 1.2 * abs(c[0] - GENERAL[0]) + abs(c[1] - GENERAL[1]) + abs(c[2] - GENERAL[2])
+        return sum(r["miss"][i] for r in use) + PULL * away
+    g = CANDIDATES.index(GENERAL)
+    best = min(range(len(CANDIDATES)), key=lambda i: (round(cost(i), 9), i != g))
+    return CANDIDATES[best], (len(use) if best != g else 0)
+
+
+def calibrate(pack: dict, e: Exposure, *, macro_fy: Optional[dict] = None, min_shock: float = 0.04) -> dict:
+    """How this company's costs and prices answer a shock (pass_through, infl_pass, var_opex, var_emp) and how its volumes follow demand (demand_beta), from its
+    own past years, each pulled towards the general value. `years`: the input inflation of each year, and the years prices were still catching up."""
+    mf = macro_fy or load_macro_fy()
+    col = {k: dict(zip(mf["years"], mf[k])) for k in mf if isinstance(mf.get(k), list) and k != "years"}
     y = pack.get("yearly") or {}
     per = [_fy_label(p) for p in y.get("periods", [])]
     rev = dict(zip(per, _row(y, "revenue")))
     cogs = dict(zip(per, _cost_split_series(y)))
-    opx = dict(zip(per, _row(y, "opex")))
     chron = [p for p in sorted(per, key=lambda s: int(s[2:])) if p in col.get("usdinr", {})]
 
-    pass_rows, w_sum, wp_sum = [], 0.0, 0.0
-    lev_x, lev_y, dem_x, dem_y = [], [], [], []
-    prev = None                                        # the previous year's row, to spot catch-up years
+    years, dem_x, dem_y, prev = [], [], [], None
     for a, b in zip(chron, chron[1:]):
-        if not all(v for v in (rev.get(a), rev.get(b))):
+        if not all(v and v > 0 for v in (rev.get(a), rev.get(b))):
             continue
         fx = col["usdinr"][b] / col["usdinr"][a] - 1
         crude_inr = (col["brent_usd"][b] * col["usdinr"][b]) / (col["brent_usd"][a] * col["usdinr"][a]) - 1
@@ -470,55 +550,30 @@ def calibrate(pack: dict, e: Exposure, *, macro_fy: Optional[dict] = None, min_s
         s0 = cogs.get(a) / rev[a] if cogs.get(a) else None
         s1 = cogs.get(b) / rev[b] if cogs.get(b) else None
         row = {"year": b, "input_inflation_pct": _r(pi * 100), "rm_share_before": _r(s0, 4), "rm_share_after": _r(s1, 4)}
-        if s0 and s1 and abs(pi) >= min_shock:
-            implied_price = (1 + pi) * s0 / s1 - 1
-            p = implied_price / (pi * s0)
-            row.update(implied_price_rise_pct=_r(implied_price * 100), pass_through=_r(p, 3))
-            catch_up = (prev is not None and prev.get("pass_through") is not None and prev["pass_through"] < 0.9
-                        and abs(prev["_pi"]) >= abs(pi))
-            if catch_up:
-                # prices still catching up on last year's bigger shock: report the two-year figure instead
-                cum = (1 + prev["_pi"]) * (1 + pi) - 1
-                p2 = ((1 + cum) * prev["_s0"] / s1 - 1) / (cum * prev["_s0"])
+        p = None
+        if s0 and s1 and abs(pi) >= min_shock:            # prices still catching up on last year's bigger, not fully recovered shock
+            p = ((1 + pi) * s0 / s1 - 1) / (pi * s0)
+            if prev is not None and prev[0] < 0.9 and abs(prev[1]) >= abs(pi):
                 row["catch_up_year"] = True
-                prev["two_year_pass_through"] = _r(p2, 3)
-            else:
-                p = _clip(p, -0.2, 1.2)
-                w_sum += abs(pi)
-                wp_sum += abs(pi) * p
-            row["_pi"], row["_s0"] = pi, s0
-        pass_rows.append(row)
-        prev = row if "_pi" in row else None
-        g_rev = math.log(rev[b] / rev[a])
-        if opx.get(a) and opx.get(b):
-            lev_x.append(g_rev - col["wpi_mfg"][b] / 100)
-            lev_y.append(math.log(opx[b] / opx[a]) - col["cpi"][b] / 100)
+        prev = (p, pi) if p is not None else None
+        years.append(row)
         if "gdp" in col:
             dem_x.append(col["gdp"][b])
-            dem_y.append((g_rev - col["wpi_mfg"][b] / 100) * 100)
+            dem_y.append((math.log(rev[b] / rev[a]) - col["wpi_mfg"][b] / 100) * 100)
 
-    def shrink(est: Optional[float], prior: float, n: int, k: float, lo: float, hi: float) -> dict:
-        if est is None or n == 0:
-            return {"value": prior, "estimate": None, "years_used": 0, "weight_on_history": 0.0, "industry_value": prior}
-        w = n / (n + k)
-        return {"value": _r(_clip(w * _clip(est, lo, hi) + (1 - w) * prior, lo, hi), 3), "estimate": _r(est, 3),
-                "years_used": n, "weight_on_history": _r(w, 2), "industry_value": prior}
-
-    n_pass = sum(1 for r in pass_rows if "pass_through" in r and not r.get("catch_up_year"))
-    for r in pass_rows:
-        r.pop("_pi", None)
-        r.pop("_s0", None)
-    out = {
-        "pass_through": shrink(wp_sum / w_sum if w_sum else None, e.pass_through, n_pass, 2.0, 0.1, 1.0),
-        "var_opex": shrink(_slope(lev_x, lev_y), e.var_opex, len(lev_x), 4.0, 0.2, 0.9),
-        "demand_beta": shrink(_slope([x - _mean(dem_x) for x in dem_x], dem_y) if dem_x else None, e.demand_beta,
-                              len(dem_x), 6.0, 0.2, 2.5),
-        "years": pass_rows,
-        "method": "pass-through = implied price rise / (input inflation x raw-material share), weighted by the size "
-                  "of the input shock; years with input inflation under 4% and catch-up years (prices still adjusting "
-                  "to the previous year's larger shock) are left out; then shrunk to the industry value",
-    }
-    out["pass_through"]["value"] = _r(out["pass_through"]["value"], 3)
+    best, n = own_settings(past_years(pack, e, macro_fy=mf))
+    fitted = {"var_opex": (best[0], GENERAL[0]), "var_emp": (best[0], GENERAL[0]), "pass_through": (best[1], GENERAL[1]), "infl_pass": (best[2], GENERAL[2])}
+    out: Dict[str, Any] = {k: {"value": v, "years_used": n if v != g else 0, "industry_value": g} for k, (v, g) in fitted.items()}
+    est, k = _slope([x - _mean(dem_x) for x in dem_x], dem_y) if dem_x else None, len(dem_x)
+    if est is None:
+        out["demand_beta"] = {"value": e.demand_beta, "estimate": None, "years_used": 0, "weight_on_history": 0.0, "industry_value": e.demand_beta}
+    else:
+        w = k / (k + 6.0)
+        out["demand_beta"] = {"value": _r(_clip(w * _clip(est, 0.2, 2.5) + (1 - w) * e.demand_beta, 0.2, 2.5), 3), "estimate": _r(est, 3), "years_used": k,
+                              "weight_on_history": _r(w, 2), "industry_value": e.demand_beta}
+    out["years"] = years
+    out["method"] = ("pass-through, general inflation recovered and the share of pay and other expenses that moves with volume: the set that explains the company's "
+                     "own past EBITDA margins best, at the revenue it reported, kept at the general set unless its years clearly say otherwise")
     return out
 
 
@@ -545,6 +600,7 @@ class Scenario:
     erp_bp: float = 0.0         # change in the equity risk premium, basis points
     metals: Optional[float] = None  # % change in metal prices (None = same as wpi)
     agri: Optional[float] = None    # pp extra farm-price inflation (None = same as wpi)
+    travel: float = 0.0         # 100 = people cannot travel or gather for the year's worst months, as in FY21: a business with a `travel` share loses that share of its volume
     persistence: str = "one_year"   # "one_year": earnings return to the base path after a year; "permanent"
     description: str = ""
     as_of: Optional[str] = None
@@ -559,8 +615,9 @@ class Scenario:
 PRESETS: Dict[str, Scenario] = {
     "2022": Scenario("2022 commodity and rate shock", crude=45, usdinr=8.7, cpi=2.5, wpi=5.0, rate_bp=250, demand=-3,
                      erp_bp=50, description="Crude up by half, rupee down 8%, RBI hiking 250 bp: FY22 to FY23"),
-    "2020": Scenario("2020 lockdown", crude=-50, usdinr=5.3, cpi=1.0, wpi=0.0, rate_bp=-115, demand=-25, erp_bp=200,
-                     description="Demand collapse with crude halving and rates cut: Q1 FY21"),
+    # a scenario runs for 12 months, so this is the 12 months: stress-1.0 held the April to June 2020 quarter (demand -25%, crude -50%) for a whole year
+    "2020": Scenario("2020 lockdown", crude=-27.5, usdinr=4.7, cpi=1.4, wpi=2.5, rate_bp=-115, demand=-6, travel=100, erp_bp=200,
+                     description="The lockdown quarter and the recovery after it: FY21 averages against FY20"),
     "oil": Scenario("Oil spike", crude=50, usdinr=3.0, cpi=1.0, wpi=2.0,
                     description="Crude up by half with a slightly weaker rupee; nothing else moves"),
     "rupee": Scenario("Rupee slide", usdinr=10.0, cpi=0.5, wpi=1.0, description="Rupee 9% weaker against the dollar"),
@@ -729,7 +786,8 @@ def macro_fy_from_series(macro: dict, brent: Sequence, usdinr: Optional[Sequence
 
 
 # --------------------------------------------------------------------------------------------- the model
-def _engine(co: Company, sc: Scenario) -> Dict[str, Any]:
+def _engine(co: Company, sc: Scenario, volume: Optional[float] = None) -> Dict[str, Any]:
+    """The next 12 months under a scenario. `volume` (a fraction) replaces the demand shock's volume change: the back-test uses the volume the reported revenue implies."""
     e = co.exposure
     c, f = sc.crude / 100, sc.usdinr / 100
     cpi = sc.cpi / 100
@@ -737,31 +795,45 @@ def _engine(co: Company, sc: Scenario) -> Dict[str, Any]:
     agri = wpi if sc.agri is None else sc.agri / 100
     met = wpi if sc.metals is None else sc.metals / 100
     q = e.demand_beta * sc.demand / 100
+    if sc.travel and e.travel:                            # airlines, hotels, cinemas: a lockdown takes far more than the economy's fall
+        q = -e.travel * sc.travel / 100
+    if volume is not None:
+        q = volume
     c_inr = (1 + c) * (1 + f) - 1
     cr_part, fx_part = c * (1 + f), f                     # c_inr = crude part + rupee part
 
     R, RM, EMP, OPX = co.revenue, co.rm, co.emp, co.opex
     v = e.var_opex
-    opex_vol = OPX * ((1 - v) + v * (1 + q))
+    opex_vol = OPX * (1 + v * q)
+    emp_vol = EMP * (1 + e.var_emp * q)
+    crude_rm = RM * (1 + q) * e.crude_rm * e.crude_beta
+    energy = opex_vol * e.energy_opex * e.energy_beta
     # input-price cost increase at the new volume, split by cause
     dC = {
-        "crude": RM * (1 + q) * e.crude_rm * e.crude_beta * cr_part + opex_vol * e.energy_opex * e.energy_beta * cr_part,
-        "rupee": RM * (1 + q) * (e.crude_rm * e.crude_beta + e.import_rm) * fx_part
-                 + opex_vol * e.energy_opex * e.energy_beta * fx_part,
+        "crude": (crude_rm + energy) * cr_part,
+        "rupee": (crude_rm + energy) * fx_part + RM * (1 + q) * e.import_rm * fx_part,
         "commodities": RM * (1 + q) * (e.metal_rm * met + e.agri_rm * agri),
-        "inflation": RM * (1 + q) * e.domestic_rm * wpi + opex_vol * (1 - e.energy_opex) * cpi + EMP * cpi,
+        "inflation": RM * (1 + q) * e.domestic_rm * wpi + opex_vol * (1 - e.energy_opex) * cpi + emp_vol * cpi,
     }
     dC_total = sum(dC.values())
-    pass_share = e.pass_through * e.domestic_rev
-    price_gain = pass_share * dC_total
-    rev_fx = R * (1 + q) * (e.export_rev * f + e.crude_rev * e.crude_rev_beta * fx_part)
-    rev_crude = R * (1 + q) * e.crude_rev * e.crude_rev_beta * cr_part
+    home = e.pass_through * e.domestic_rev
+    passed = crude_rm if e.spread else 0.0                # a spread business: these materials' cost moves go into its selling prices in full
+    back = {
+        "crude": (passed + home * (crude_rm - passed + energy)) * cr_part,
+        "rupee": (passed + home * (crude_rm - passed + energy)) * fx_part + home * RM * (1 + q) * e.import_rm * fx_part,
+        "commodities": home * dC["commodities"],
+        "inflation": e.infl_pass * dC["inflation"],
+    }
+    price_gain = sum(back.values())
+    own_crude = 0.0 if e.spread else R * (1 + q) * e.crude_rev * e.crude_rev_beta      # a producer: its own oil's price
+    rev_crude = own_crude * cr_part
+    rev_fx = R * (1 + q) * e.export_rev * EXPORT_KEEP * f + own_crude * fx_part
 
     R1 = R * (1 + q) + rev_fx + rev_crude + price_gain
     RM1 = RM * (1 + q) + RM * (1 + q) * (e.crude_rm * e.crude_beta * c_inr + e.import_rm * f + e.metal_rm * met
                                          + e.agri_rm * agri + e.domestic_rm * wpi)
     OPX1 = opex_vol * (1 + e.energy_opex * e.energy_beta * c_inr + (1 - e.energy_opex) * cpi)
-    EMP1 = EMP * (1 + cpi)
+    EMP1 = emp_vol * (1 + cpi)
     E1 = R1 - RM1 - OPX1 - EMP1
     dr = sc.rate_bp / 10000
     I1 = max(0.0, co.interest + co.debt * e.floating_debt * dr)
@@ -770,18 +842,17 @@ def _engine(co: Company, sc: Scenario) -> Dict[str, Any]:
     t = co.tax_rate
     eps0, eps1 = co.eps, PBT1 * (1 - t) / co.shares
 
-    volume = q * (R - RM - v * OPX)                       # contribution margin on the extra / lost volume
     drivers_rs = {
-        "demand": volume,
-        "crude": rev_crude - dC["crude"] * (1 - pass_share),
-        "rupee": rev_fx - dC["rupee"] * (1 - pass_share),
-        "inflation": -dC["inflation"] * (1 - pass_share),
-        "commodities": -dC["commodities"] * (1 - pass_share),
+        "demand": q * (R - RM - v * OPX - e.var_emp * EMP),       # contribution margin on the extra / lost volume
+        "crude": rev_crude + back["crude"] - dC["crude"],
+        "rupee": rev_fx + back["rupee"] - dC["rupee"],
+        "inflation": back["inflation"] - dC["inflation"],
+        "commodities": back["commodities"] - dC["commodities"],
         "interest": -(I1 - co.interest) + (OI1 - co.other_income),
     }
     return dict(R1=R1, RM1=RM1, OPX1=OPX1, EMP1=EMP1, E1=E1, I1=I1, OI1=OI1, PBT1=PBT1, eps0=eps0, eps1=eps1,
-                q=q, c_inr=c_inr, dC=dC, dC_total=dC_total, price_gain=price_gain, pass_share=pass_share,
-                drivers_rs=drivers_rs)
+                q=q, c_inr=c_inr, dC=dC, dC_total=dC_total, price_gain=price_gain,
+                pass_share=price_gain / dC_total if abs(dC_total) > 1e-9 else home, rev_fx=rev_fx, rev_crude=rev_crude, drivers_rs=drivers_rs)
 
 
 def _cover(ebitda: float, oi: float, dep: float, interest: float) -> Optional[float]:
@@ -862,7 +933,8 @@ def run(co: Company, sc: Scenario) -> Dict[str, Any]:
                     "cost_increase_rs_cr": {k: _r(v, 1) for k, v in x["dC"].items()},
                     "cost_increase_total_rs_cr": _r(x["dC_total"], 1),
                     "recovered_through_prices_rs_cr": _r(x["price_gain"], 1),
-                    "share_recovered": _r(x["pass_share"], 3)},
+                    "share_recovered": _r(x["pass_share"], 3),
+                    "export_gain_rs_cr": _r(x["rev_fx"], 1), "crude_revenue_rs_cr": _r(x["rev_crude"], 1)},
         "assumptions": company_dict(co),
         "model": MODEL_VERSION, "disclaimer": DISCLAIMER,
     }
@@ -957,47 +1029,29 @@ def sensitivities(co: Company) -> Dict[str, Optional[float]]:
 
 
 # --------------------------------------------------------------------------------------------- back-tests
-def backtest_years(pack: dict, *, macro_fy: Optional[dict] = None, pass_through: str = "industry",
-                   min_shock: float = 4.0) -> List[Dict[str, Any]]:
-    """Replay each past year: base = year A as reported, scenario = what actually happened to crude, the rupee and
-    prices between A and B, volume = revenue growth less WPI manufactured-products inflation. Compares the
-    predicted EBITDA margin with the reported one. pass_through='industry' keeps the industry value (out of
-    sample); 'calibrated' uses the company's own estimate (in sample, flatters the model)."""
-    mf = macro_fy or load_macro_fy()
-    col = {k: dict(zip(mf["years"], mf[k])) for k in mf if isinstance(mf.get(k), list) and k != "years"}
-    y = pack.get("yearly") or {}
-    per = [str(p) for p in y.get("periods", [])]
-    rev = dict(zip(per, _row(y, "revenue")))
-    op = dict(zip(per, _row(y, "operating_profit")))
-    out = []
-    base_co = company_from_pack(pack, base="fy", calibrate_history=(pass_through == "calibrated"), macro_fy=mf)
-    for a, b in zip(sorted(per), sorted(per)[1:]):
-        fa, fb = _fy_label(a), _fy_label(b)
-        if fa not in col["usdinr"] or fb not in col["usdinr"] or not (rev.get(a) and rev.get(b) and op.get(b)):
-            continue
-        co = company_from_pack(pack, base=f"fy:{a}", calibrate_history=False)
-        co.exposure = replace(base_co.exposure, notes=[], source=[])
-        crude = (col["brent_usd"][fb] / col["brent_usd"][fa] - 1) * 100
-        fx = (col["usdinr"][fb] / col["usdinr"][fa] - 1) * 100
-        vol = ((rev[b] / rev[a]) / (1 + col["wpi_mfg"][fb] / 100) - 1) * 100
-        sc = Scenario(name=f"{fa} to {fb} as it happened", crude=crude, usdinr=fx, cpi=col["cpi"][fb],
-                      wpi=col["wpi_mfg"][fb], agri=col["wpi_primary"][fb],
-                      demand=vol / co.exposure.demand_beta if co.exposure.demand_beta else 0.0)
-        x = _engine(co, sc)
-        pi, _ = input_inflation(co.exposure, crude_inr=x["c_inr"], fx=fx / 100, wpi=col["wpi_mfg"][fb] / 100,
-                                cpi=col["cpi"][fb] / 100, agri=col["wpi_primary"][fb] / 100)
-        m0 = co.ebitda / co.revenue * 100
-        pred, act = x["E1"] / x["R1"] * 100, op[b] / rev[b] * 100
-        out.append({"from": fa, "to": fb, "input_inflation_pct": _r(pi * 100), "volume_pct": _r(vol),
+def backtest_years(pack: dict, *, macro_fy: Optional[dict] = None, min_shock: float = 4.0) -> List[Dict[str, Any]]:
+    """Replay each past year: base = year A as reported, scenario = what actually happened to crude, the rupee and prices between A and B, volume = what the
+    revenue reported for B implies. Compares the predicted EBITDA margin with the reported one. Each year is tested with settings taken from the company's EARLIER
+    years only (the general ones when it has none), so no year helps to predict itself."""
+    e = company_from_pack(pack, base="fy", calibrate_history=False).exposure
+    rows, out = past_years(pack, e, macro_fy=macro_fy), []
+    for k, r in enumerate(rows):
+        best, _ = own_settings(rows[:k])
+        co, sc = replace(r["co"], exposure=_with(r["co"].exposure, best)), r["sc"]
+        pred, q = implied_margin(co, sc, r["revenue"])
+        pi, _ = input_inflation(co.exposure, crude_inr=(1 + sc.crude / 100) * (1 + sc.usdinr / 100) - 1, fx=sc.usdinr / 100, wpi=sc.wpi / 100, cpi=sc.cpi / 100,
+                                agri=sc.agri / 100)
+        m0, act = r["margin_before"], r["margin_reported"]
+        out.append({"from": r["from"], "to": r["to"], "input_inflation_pct": _r(pi * 100), "volume_pct": _r(q * 100),
                     "margin_before": _r(m0), "margin_predicted": _r(pred), "margin_reported": _r(act),
                     "change_predicted_pts": _r(pred - m0), "change_reported_pts": _r(act - m0),
                     "error_pts": _r(pred - act), "shock_year": abs(pi * 100) >= min_shock,
-                    "pass_through_used": co.exposure.pass_through})
+                    "pass_through_used": co.exposure.pass_through, **({"basis_change": True} if r["basis_change"] else {})})
     return out
 
 
 def backtest_summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Direction hit rate and mean absolute error of the margin change, all years and shock years only."""
+    """Direction hit rate and mean absolute error of the margin change, all years and shock years only. A year whose accounting basis changed is left out."""
     def stats(rs):
         if not rs:
             return {"years": 0}
@@ -1005,6 +1059,7 @@ def backtest_summary(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         return {"years": len(rs), "direction_right": hits,
                 "mean_abs_error_pts": _r(sum(abs(r["error_pts"]) for r in rs) / len(rs)),
                 "mean_abs_change_reported_pts": _r(sum(abs(r["change_reported_pts"]) for r in rs) / len(rs))}
+    rows = [r for r in rows if not r.get("basis_change")]
     return {"all_years": stats(rows), "shock_years": stats([r for r in rows if r["shock_year"]])}
 
 
@@ -1027,7 +1082,7 @@ def company_dict(co: Company) -> Dict[str, Any]:
         "reported_eps_ttm": _r(co.reported_eps), "model_eps": _r(co.eps),
         "exposure": {k: getattr(e, k) for k in sorted(_EXPOSURE_KEYS) if k != "excluded"},
         "exposure_source": e.source, "exposure_notes": e.notes,
-        "calibration": {k: co.calibration[k] for k in ("pass_through", "var_opex", "demand_beta") if k in co.calibration},
+        "calibration": {k: co.calibration[k] for k in FITTED + ("demand_beta",) if k in co.calibration},
         "notes": co.notes,
     }
 

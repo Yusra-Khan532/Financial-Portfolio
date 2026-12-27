@@ -81,6 +81,6 @@ describe("words for gains and losses (bugs 1 to 3), the score scale", () => {
     const t = root.querySelector(".sl-root")!.textContent!;
     expect(t).not.toMatch(/hit lasts/i);
     expect(root.querySelector(".rscale")?.textContent).toBe("0–100; higher holds up better");
-    expect(t).toMatch(/but only on sales priced in India, 50% of revenue; export and crude-linked sales follow world prices/);
+    expect(t).toMatch(/Input costs are passed on only on sales priced in India, 50% of revenue\./);
   });
 });

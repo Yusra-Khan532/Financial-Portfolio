@@ -16,7 +16,7 @@ const HOW = (fx: string, basis: string) => `<details class="fold" style="border-
 <ul>
 <li><b>Volumes</b> follow demand, as strongly as this company's have in the past.</li>
 <li><b>Input costs</b> follow crude, the rupee, metals, farm prices and wholesale inflation; wages and services follow consumer inflation.</li>
-<li><b>Prices</b> recover part of a cost rise within the year, as the company and its industry did before. Exports earn more when the rupee is weaker.</li>
+<li><b>Prices</b> recover part of a cost rise within the year, as companies did in past years. Fuel and petrochemical prices follow crude. Exports earn more when the rupee is weaker; about half of that gain is kept.</li>
 <li><b>Interest</b> on floating-rate debt and income on cash move with rates. Tax stays at the rate paid.</li>
 <li class="vmove"><b>Value</b> discounts earnings at a cost of equity that rises with rates and investor caution; a rough guide, not a price estimate.</li>
 </ul>
