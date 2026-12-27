@@ -397,6 +397,17 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": base + u} for i, (n, u) in enumerate([("Home", "/")] + trail)]}
 
 
+# Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026); the About page shows the same names and titles
+# (frontend/src/content/site.ts COFOUNDERS; tests/test_team_784.py keeps the two equal). Nobody is added without their own yes.
+COFOUNDERS = (
+    ("Chinmay Jain", "Co-founder and Chief Operating Officer (COO)"),
+    ("Rochak Jain", "Co-founder and Chief Business Officer (CBO)"),
+    ("Pranshu Mishra", "Co-founder and Chief Technology Officer (CTO)"),
+    ("Vedant Borse", "Co-founder and Chief Marketing Officer (CMO)"),
+    ("Yusra Khan", "Co-founder, Product & Analytics"),
+)
+
+
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
@@ -404,7 +415,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
                            "sameAs": list(PROFILES),
-                           "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
+                           "founder": [{"@type": "Person", "name": "Nishant Jain", "jobTitle": "Founder", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"}]
+                           + [{"@type": "Person", "name": n, "jobTitle": t} for n, t in COFOUNDERS],
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     # task #679 (S11): the editorial policy and the corrections policy (schema.org: publishingPrinciples and correctionsPolicy, both on Organization)
     org["publishingPrinciples"], org["correctionsPolicy"] = base + "/editorial-policy", base + "/corrections"
