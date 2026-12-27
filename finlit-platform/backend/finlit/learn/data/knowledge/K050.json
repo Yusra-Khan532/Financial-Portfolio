@@ -1,0 +1,3149 @@
+{
+ "schema": 1,
+ "doc_id": "K050",
+ "path": "/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds",
+ "title": "Liquid, Overnight and Money-Market Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What these short-term debt funds own, when the money arrives, how instant access and exit loads work, why cash leaves at quarter ends, and how they compare with savings accounts and fixed deposits.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Liquid, overnight and money market funds are debt funds that lend for very short periods, so their value moves little and money can usually be taken out within days. Together they had ₹11,15,220 crore at the end of November 2026, by AMFI's count.",
+   "body_html": "<p>The three kinds differ in how long they lend. <a href=\"/learn/economy/mutual-fund-categories\">Mutual fund categories</a> gives the limit for each. The shorter the loan, the less a change in interest rates can take away, and the less the fund earns.</p>\n<p>What the rules and the record show:</p>\n<ul><li>SEBI gives a fund three working days to pay. One fund house says its liquid fund pays on the next working day, written as T+1.</li>\n<li>Instant access pays the same day, up to ₹50,000 or 90% of the value, whichever is lower. A fund house may offer it and may suspend it.</li>\n<li>Taking money out of a liquid fund in the first six days costs a little: ₹7 on ₹1,00,000 on day 1, nothing from day 7.</li>\n<li>These funds can lose money. Most liquid funds fell for some days in July 2013 and March 2020, by less than 0.4%. Three separate liquid funds lost 3.3% to 7.2% in 2017 and 2018.</li>\n<li>Money leaves liquid funds at the end of a quarter: in 28 of the 30 quarter-end months from June 2019 to September 2026 more went out than came in.</li>\n<li>A bank deposit is insured up to ₹5 lakh for each depositor in each bank. The insurer, DICGC, lists mutual funds among the things it does not cover.</li></ul>\n<p>The wider subject, from bond prices to credit risk, is in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A liquid, overnight or money market fund is an open ended debt scheme that pools investors' money and lends it for a short time to governments, banks and companies, in the form of money market paper.",
+   "body_html": "<p>Money market paper is a promise to repay within a year. The Regulations name commercial paper, commercial bills, treasury bills, government securities with up to one year left, call or notice money, certificates of deposit and usance bills. <a href=\"/learn/knowledge/financial-instruments/treasury-bills\">Treasury Bills</a> and <a href=\"/learn/knowledge/financial-instruments/commercial-paper-and-certificates-of-deposit\">Commercial Paper and Certificates of Deposit</a> cover the main ones.</p>\n<p>Most of this paper pays no interest along the way. It is issued below its face value and repaid at face value, and the gap is the return. A fund that owns it counts a small part of that gap each day, which is called accrual. It also marks the paper to the price it would fetch that day.</p>\n<h3>What the three names mean</h3>\n<p>The name tells how long the money is lent for and nothing about who borrows it. A liquid fund may buy debt and money market securities of up to 91 calendar days. An overnight fund buys paper that is repaid in one day, apart from a small allowance for collateral. A money market fund may go up to one year.</p>\n<p>The word \"liquid\" describes the paper and the time to payment. It is not a promise that the value cannot fall, and it is not a bank deposit. The investor owns units, whose value is the net asset value or NAV. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> shows how a NAV is worked out.</p>\n<h3>How large they are</h3>\n<p>At the end of November 2026 there were 44 liquid funds with ₹7,27,980 crore, 27 money market funds with ₹2,77,619 crore and 40 overnight funds with ₹1,09,621 crore. The three together made up 59.8% of the money in open ended debt funds.</p>\n<p>Assets per account averaged ₹16.1 lakh in liquid funds, ₹13.0 lakh in overnight funds and ₹50.5 lakh in money market funds in November 2026. Those are far above what a small saver keeps. RBI counted companies, banks, financial institutions and wealthy individuals as owners of more than 95% of liquid and money market fund money in September 2018, the latest split read for this document.</p>\n<h3>What they are not</h3>\n<p>They are not savings accounts: no bank owes the money back at a set value. They are not fixed deposits either, since no rate is agreed at the start. The return is whatever the paper earns, less the fund's cost and less any loss on a borrower who fails to pay.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A short-term fund collects money, lends it overnight or for some weeks, adds the interest to its NAV day by day, and pays investors who leave from cash, from maturing paper or by selling paper.",
+   "body_html": "<h3>From paper to NAV</h3>\n<p>Each day the fund adds one day of accrual, takes off one day of its expense ratio, and adjusts for the day's prices. Since 30 June 2020 debt and money market securities are valued at the average of prices given by valuation agencies, whatever time they have left. Before that date paper close to maturity could be carried at a value that rose evenly, which hid small price moves.</p>\n<p>SEBI makes fund houses work out a NAV for liquid and overnight funds on every calendar day, Sundays and holidays included. Other schemes, money market funds among them, have one for each business day.</p>\n<h3>Buying: whose NAV applies</h3>\n<p>Two times count: when the application is made and when the money reaches the fund. For liquid and overnight funds the line is 1:30 pm on a business day. If both are in by then, the units come at the NAV of the day before. If the money is there by 1:30 pm but the application comes later, the NAV is that of the day before the next business day. If the money arrives after 1:30 pm, it is the NAV of the day before the money is available for use.</p>\n<p>The effect is that money starts to earn from the day it can be put to work. A money market fund follows the general rule: the closing NAV of the day the money is available before 3 pm. A sale by 3 pm gets that day's closing NAV.</p>\n<h3>Selling: whose NAV applies</h3>\n<p>A redemption request made by 3 pm in a liquid or overnight fund gets the NAV of the day before the next business day. A request on Friday by 3 pm therefore still earns Saturday and Sunday, if Monday is a business day. After 3 pm the NAV is that of the next business day itself. An online request in an overnight fund has until 7 pm.</p>\n<p>SEBI's annual report gives the reason for the later hour: it helps brokers move clients' money, placed in pledged overnight fund units, to the clearing corporations.</p>\n<h3>When the money arrives</h3>\n<p>\"T+1\" means one working day after the day the request counts for. It is what fund houses print and not what the rule says. The rule is payment within three working days of redemption. UTI Mutual Fund says its liquid fund redemptions are processed on a T+1 basis, with the money credited on the following working day. Axis Liquid Fund's document promises dispatch within three working days under normal circumstances. TRUSTMF Overnight Fund prints one to three working days.</p>\n<p>If a fund house pays later than the rule allows, it owes the investor interest of 15% a year for the delay, at its own cost. AMFI publishes a list of exceptional circumstances with their own time limits.</p>\n<h3>Instant access and its limit</h3>\n<p>A fund house may let resident individuals take money out of a liquid or overnight fund online and be paid the same day. The limit is ₹50,000 or 90% of the latest value of the investment, whichever is lower, for each day, scheme and investor.</p>\n<p>PPFAS Mutual Fund's notice gives two cases. With ₹2,10,000 in the scheme the limit is ₹50,000. With ₹50,000 it is ₹45,000. The two limits meet at ₹55,556: below that value the 90% binds, above it the ₹50,000 does.</p>\n<p>The price of speed is a NAV that never favours the investor. A request up to 3 pm gets the lower of the previous day's NAV and that day's. After 3 pm it is the lower of that day's NAV and the next day's.</p>\n<p>The facility can stop. The fund house may not borrow to pay for it. When it is suspended, the request is handled as a normal redemption. The same notice lists the cases: requests above the cash set aside, trouble at RBI or the clearing bank, a market short of liquidity, a failure of markets or technology, or a restriction on normal redemptions. It leaves out sole proprietors and minors, and the investor's bank has to be on IMPS, the instant payment system.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "The three kinds are told apart by the longest loan each may make, and the rules on price, timing, exit load and ready cash follow from that difference.",
+   "body_html": "<p>The table sets the rules side by side. The dates and circulars behind them are in the section on India.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Feature</th><th>Overnight fund</th><th>Liquid fund</th><th>Money market fund</th></tr></thead><tbody><tr><td>Longest paper</td><td>1 day; up to 5% of net assets in government securities or treasury bills of up to 30 calendar days, to place as margin and collateral</td><td>91 calendar days</td><td>1 year</td></tr><tr><td>NAV worked out</td><td>Every calendar day</td><td>Every calendar day</td><td>Business days</td></tr><tr><td>Time limit for buying</td><td>1:30 pm</td><td>1:30 pm</td><td>3:00 pm</td></tr><tr><td>Time limit for selling</td><td>3:00 pm; 7:00 pm online</td><td>3:00 pm</td><td>3:00 pm</td></tr><tr><td>Exit load</td><td>None in the three schemes read, 30 November 2026</td><td>Graded, days 1 to 6</td><td>None in SBI Money Market Fund, 30 November 2026</td></tr><tr><td>Least share in liquid assets</td><td>No percentage in this rule</td><td>20%</td><td>10%</td></tr><tr><td>Instant access allowed</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>SEBI stress test</td><td>Left out</td><td>At least monthly</td><td>At least monthly</td></tr></tbody></table></div><h3>Overnight funds</h3>\n<p>An overnight fund lends today and is repaid tomorrow, so it has almost nothing to reprice when rates change. SBI Overnight Fund had 97.21% of its assets in cash, cash equivalents and other assets on 30 November 2026. ICICI Prudential Overnight Fund had three treasury bills with 3 to 10 days left, 2.30% of its assets in all, which is inside the 5% allowance.</p>\n<p>The rate it earns resets daily. When RBI changes its policy rate, an overnight fund's return follows quickly in both directions. <a href=\"/learn/economy/rbi-monetary-policy\">RBI monetary policy</a> has the current rate.</p>\n<h3>Liquid funds</h3>\n<p>A liquid fund buys paper of banks and companies with up to 91 days left. For paper repaid in parts the test uses weighted average maturity. Paper with a put or call option may not have more than 91 days left. The limit also applies to paper taken over from another scheme of the house.</p>\n<p>On 30 November 2026 ICICI Prudential Liquid Fund's largest issuers were Punjab National Bank at 6.56%, Union Bank of India at 6.52%, Reliance Retail Ventures at 6.42% and HDFC Bank at 6.31% of its assets. The average maturity was 30.76 days. These largest borrowers are banks and a company, and the investor carries their credit risk.</p>\n<h3>Money market funds</h3>\n<p>A money market fund can lend for up to a year, so it earns a little more and moves a little more. SBI Money Market Fund's average maturity was 0.20 years on 30 November 2026 against 0.07 years for the same house's liquid fund. It is not in the group that may offer instant access, and its NAV can fall on ordinary days more often.</p>\n<p>In India the term is the name of one SEBI category. In the United States and Europe \"money market fund\" covers the whole family, liquid funds included, so foreign rules and figures do not match one to one.</p>\n<h3>Quality of the paper</h3>\n<p>Factsheets split a fund's assets by credit rating. SBI Mutual Fund's figures for 30 November 2026 are an example of the three kinds.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Share of assets</th><th>SBI Overnight Fund</th><th>SBI Liquid Fund</th><th>SBI Money Market Fund</th></tr></thead><tbody><tr><td>Government paper (sovereign)</td><td>1.60%</td><td>6.08%</td><td>11.05%</td></tr><tr><td>Short-term paper rated A1+ or below</td><td>1.19%</td><td>78.31%</td><td>84.61%</td></tr><tr><td>AA, AA+, AAA and equivalent</td><td>None</td><td>0.67%</td><td>None</td></tr><tr><td>Cash, cash equivalents, derivatives and others</td><td>97.21%</td><td>14.94%</td><td>4.34%</td></tr></tbody></table></div><p>One row joins paper rated A1+ with paper rated lower, so the table does not show how much is in each.</p>\n<p>The Potential Risk Class says how far a scheme may go, whatever it owns today. The fund house places each debt scheme in one of nine cells set by SEBI: three steps for interest rate risk and three for credit risk. A move to a riskier cell counts as a change in the basic terms of the scheme. The liquid funds of SBI and ICICI Prudential are in cell B-I, relatively low interest rate risk and moderate credit risk. The overnight funds of both houses are in A-I, relatively low on both. SBI Money Market Fund is in B-I. All are as printed for 30 November 2026.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Five figures describe a short-term fund: its yield, its cost, the average time left on its paper, its duration and its exit load, and each can be turned into rupees.",
+   "body_html": "<p>SBI Mutual Fund runs all three kinds, so its factsheet allows a comparison inside one house. The figures are for 30 November 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Measure</th><th>SBI Overnight Fund</th><th>SBI Liquid Fund</th><th>SBI Money Market Fund</th></tr></thead><tbody><tr><td>Yield to maturity, a year</td><td>5.63%</td><td>7.03%</td><td>7.65%</td></tr><tr><td>Average maturity</td><td>1 day</td><td>0.07 years</td><td>0.20 years</td></tr><tr><td>Total expense ratio, regular plan</td><td>0.15%</td><td>0.29%</td><td>0.65%</td></tr><tr><td>Total expense ratio, direct plan</td><td>0.09%</td><td>0.20%</td><td>0.26%</td></tr></tbody></table></div><p>Yield to maturity is what the paper would earn if kept to the end and paid in full, before the fund's cost. It is a snapshot and not a forecast.</p>\n<h3>Earnings in a day</h3>\n<p>Net accrual for a day = amount × (yield − expense ratio) ÷ 365</p>\n<p>On ₹1,00,000 in SBI Liquid Fund's regular plan that is ₹18.47 a day. In the overnight fund it is ₹15.01. Both sums use the yields above and assume that they stay the same. Actual NAVs show the same size of step: on 17 December 2026 ICICI Prudential Liquid Fund's NAV rose from 422.4058 to 422.5059, a gain of ₹23.70 on ₹1,00,000, and its overnight fund's rose from 1496.3068 to 1496.5541, or ₹16.53.</p>\n<h3>Exit load of a liquid fund</h3>\n<p>Exit load = amount taken out × load for that day. The scale is in a SEBI letter of 15 October 2019, listed as current on 20 March 2026. The letter counts the days from subscription, and ICICI Prudential's factsheet from the date of allotment.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Taken out on day</th><th>Load</th><th>On ₹1,00,000</th></tr></thead><tbody><tr><td>1</td><td>0.0070%</td><td>₹7.00</td></tr><tr><td>2</td><td>0.0065%</td><td>₹6.50</td></tr><tr><td>3</td><td>0.0060%</td><td>₹6.00</td></tr><tr><td>4</td><td>0.0055%</td><td>₹5.50</td></tr><tr><td>5</td><td>0.0050%</td><td>₹5.00</td></tr><tr><td>6</td><td>0.0045%</td><td>₹4.50</td></tr><tr><td>7 or later</td><td>Nil</td><td>Nil</td></tr></tbody></table></div><p>The load is smaller than what the fund earns meanwhile. On day 1 it is ₹7 against about ₹18 of net accrual. On day 6 it is ₹4.50 against about ₹111.</p>\n<h3>What a change in yields does</h3>\n<p>First estimate of the fall = duration in years × rise in yield. With a duration of 0.07 years, a rise of 1 percentage point takes about ₹70 off ₹1,00,000, which is about 4 days of net accrual at the daily figure above.</p>\n<p>One paper shows the same thing. A 91-day paper that repays ₹1,00,000 is worth ₹98,284.73 at a yield of 7% and ₹98,044.48 at 8%, a fall of 0.24%. It recovers by the day it matures, if the borrower pays.</p>\n<h3>Return over a year</h3>\n<p>In the year to 30 November 2026 the regular growth plans returned 6.40% in ICICI Prudential Liquid Fund, 6.43% in SBI Liquid Fund, 5.22% in ICICI Prudential Overnight Fund and 5.20% in SBI Overnight Fund. Those are past returns after cost and before tax.</p>\n<p>These funds may also print a return for 7, 15 or 30 days stretched to a year by simple multiplication, as long as that does not mislead. ICICI Prudential Liquid Fund's factsheet shows why the period matters: 5.68% on seven days, 6.67% on thirty days and 6.40% on the year, all to 30 November 2026.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI sets what these funds may own, how much they keep in ready cash, when a NAV applies and how soon investors are paid, through rules added step by step since 2006.",
+   "body_html": "<h3>What the funds may own</h3>\n<p>The 91-day limit for liquid funds began on 1 May 2009, after a step at 182 days from 1 February that year. Liquid and overnight funds may not put waiting money in short-term deposits of scheduled commercial banks. They may not buy debt whose rating leans on a structure or on another party's support, called structured obligations and credit enhancement. Debt with a government guarantee is excepted. These two bans have applied to fresh investments since 20 September 2019.</p>\n<p>The limits on what one issuer, group or sector may take are common to debt funds and are set out in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. The list of categories is in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">Mutual Fund Categories in India</a>.</p>\n<h3>Cash for those who leave</h3>\n<p>A liquid fund keeps at least 20% of its net assets in liquid assets: cash, government securities, treasury bills and repo on government securities. Repo is a loan against such securities for a short time. If the share falls below 20% because of redemptions or otherwise, the fund restores it before any further investment. A money market fund comes under the 10% rule for other debt schemes. A second framework, set by AMFI, sizes the ready assets to the kind of investors the scheme has. Overnight funds are outside it.</p>\n<p>Fund houses stress test liquid and money market funds at least once a month, and more often if the market requires it, for interest rate, credit and liquidity risk.</p>\n<h3>Help in a market-wide crisis</h3>\n<p>Liquid and money market funds put 0.25% of their assets in the Corporate Debt Market Development Fund. In a market dislocation it buys listed investment-grade paper from the funds that contributed. Overnight funds do not contribute.</p>\n<p>A fund can restrict redemptions, and only when a systemic crisis or event severely constricts market liquidity or the efficient functioning of markets. The cases named are a market that turns illiquid at large, a failure or closure of markets, and an unforeseeable operational breakdown. One illiquid holding is not a reason. The restriction may last at most 10 working days in any 90 calendar days, and needs the approval of the boards of the fund house and the trustees, with SEBI informed. The first ₹2 lakh of each request is paid all the same.</p>\n<p>Swing pricing lowers the NAV when much money leaves, so that those who leave bear the cost of forced sales. Investors who come in then get the same lower NAV. When SEBI declares a market dislocation it is compulsory for debt schemes that show high or very high risk on the Risk-o-meter and sit in one of six riskier cells. For the cell of the two liquid funds above, B-I, it is optional. Overnight funds are left out, and redemptions of up to ₹2 lakh in a scheme are exempt. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a> has the detail.</p>\n<p>From 1 September 2026 a mutual fund may borrow within the day under new conditions. The loan covers payouts, purchases and margin calls while money due the same day is on its way. It is repaid by the end of the day, or anything carried overnight comes within the normal borrowing limit. The fund house bears the cost.</p>\n<h3>Exit load, and who is outside it</h3>\n<p>The graded load applies to fresh investments in liquid funds from 20 October 2019. SEBI asked AMFI to review the scale every year. The Master Circular speaks of a minimum load \"in a liquid and overnight fund\". The scale itself names liquid funds, and the three overnight schemes read here print no load. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a> covers loads on other funds.</p>\n<h3>Tax on units and on deposits</h3>\n<p>Units of these funds bought on or after 1 April 2023 give a short-term gain however long they are owned, taxed at the investor's slab rate. The section covers a fund with more than 65% of its money in debt and money market instruments. No tax is deducted from a resident's gain on units. The tax falls due when units are sold. Interest on a deposit is taxed year by year, as it is received or as it builds up, by the method of accounting the investor follows.</p>\n<p>Once interest on time deposits, such as fixed deposits, from a bank passes ₹50,000 in a tax year, or ₹1,00,000 for a senior citizen, the bank deducts 10% from the whole of it, not from the excess alone. In the old tax regime an individual who is not a senior citizen, or a Hindu undivided family, may deduct up to ₹10,000 of savings account interest a year, and a senior citizen up to ₹50,000 of interest on any deposits. The new regime takes that deduction away. At a savings rate of 2.50%, the rate on RBI's page as read on 26 December 2026, it takes ₹4,00,000 for a full year to earn ₹10,000.</p>\n<p>Buying units also costs stamp duty of 0.005%, or ₹5 on ₹1,00,000. The number of units allotted is reduced by that much. Units bought before April 2023 and other cases are in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p>\n<h3>Changes on the way</h3>\n<p>Nothing found changes what these three kinds of fund may own, when they pay or what they charge. Two general changes reach their investors in April 2027. A person entitled to have no tax deducted will be able to give one electronic declaration to a depository for units and listed securities held there. A common code for advertisements by several kinds of SEBI-regulated firms, mutual funds included, also starts then.</p>\n<p>The lists read were SEBI's circulars of 27 October to 23 December 2026, its consultation papers of 11 August to 24 December 2026 and its press releases of 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States and the European Union also cap maturities and set a share of ready assets, but they let some money market funds show a fixed price, which India's daily market valuation does not.",
+   "body_html": "<h3>United States</h3>\n<p>A US government or retail money market fund may keep a steady price, usually $1.00 a share. Institutional prime and tax-exempt funds have to use a price that floats, worked out to four decimals.</p>\n<p>The rule of August 2023 raised the least share in assets that can be turned into cash in a day to 25%, and within a week to 50%. From 2 October 2023 funds can no longer use redemption gates under that rule. Institutional prime and tax-exempt funds have to charge a fee when net redemptions in a day pass 5% of net assets, unless the cost of selling is below 0.01%. US changes after August 2023 were not searched.</p>\n<h3>European Union</h3>\n<p>Funds with a stable price have to keep at least 10% in assets maturing within a day and 30% within a week. For funds with a variable price the figures are 7.5% and 15%. At the end of 2024 there were 455 such funds in the Union with about €1.95 trillion.</p>\n<p>In March 2020 no EU money market fund brought in redemption fees or gates or stopped redemptions. The European Commission adds that central banks were supporting the markets. In May 2026 the Commission named 40% and 20% of weekly liquid assets as benchmarks for supervisors, for stable and variable price funds in turn. It said that making them binding minimums would not be proportionate.</p>\n<h3>How India compares</h3>\n<p>The table sets the three side by side on price, ready assets and the cost of leaving.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India</th><th>United States</th><th>European Union</th></tr></thead><tbody><tr><td>Price</td><td>Market value; no fixed price</td><td>Fixed or floating, by kind of fund</td><td>Stable or variable, by kind of fund</td></tr><tr><td>Least ready assets</td><td>20% for liquid funds, 10% for money market funds</td><td>25% daily and 50% weekly</td><td>10% daily and 30% weekly; 7.5% and 15% for variable price</td></tr><tr><td>Cost for leaving</td><td>Graded load in the first six days of a liquid fund</td><td>Liquidity fee under heavy redemptions, for institutional prime and tax-exempt funds</td><td>Not compared here</td></tr></tbody></table></div><p>The percentages measure different things. India's rule counts kinds of asset: cash, government securities, treasury bills and repo on government securities. The US and EU rules count how soon an asset turns into cash or matures. So 20% in India and 50% in the United States cannot be ranked against each other.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Five episodes, four in India and one in the United States, cover a jump in interest rates, a run of withdrawals, borrowers that failed, and two falls in 2018 whose cause no primary source found here states.",
+   "body_html": "<p>NAV figures for India come from AMFI's history files. Those files carry today's scheme names, and schemes since merged or closed may be missing.</p>\n<h3>July 2013: interest rates jump overnight</h3>\n<p>On 15 July 2013 RBI moved to steady the rupee. It set the marginal standing facility rate, at which banks borrow in a pinch, at 10.25%. That was 3 percentage points above the repo rate, in place of the usual 1. It also limited what banks could borrow overnight at the repo rate.</p>\n<p>The next day 63 of the 67 liquid fund growth plans in AMFI's file fell. The deepest fall was 0.383%, in Tata Liquidity Management Fund. Higher short-term yields made the paper already owned worth less.</p>\n<p>On 17 July RBI opened a special window of ₹25,000 crore for banks to lend to mutual funds, and let banks borrow a further 0.5% of their deposit base for it. SBI Liquid Fund's NAV, 1889.2991 on 15 July, was back above that level on 22 July, at 1889.5960.</p>\n<h3>February 2017: one liquid fund loses 7.2% in a day</h3>\n<p>On 22 February 2017 the NAV of one option of Taurus Liquid Fund went from 1001.2209 to 928.9616, a fall of 7.22%. The other options of the scheme fell by about the same share. The NAV file gives no reason.</p>\n<p>The background is in an order by a SEBI adjudicating officer of 22 December 2021. It imposed a penalty on the fund's registrar over the registrar's own sale of units on 20 February 2017. The registrar had denied the charge, and the company it became part of says that the penalty was paid. By that order the fund owned commercial paper of Ballarpur Industries. The company did not repay ₹40 crore of it on 20 February and ₹31.25 crore on 22 February, and on that day the fund house marked the paper down to zero. The order gives the NAV of one option as ₹1,751.63 on 20 February and, after the default, ₹1,625.51 on 22 February. It counts the difference as the loss that the registrar avoided on each unit, and notes that the NAV of 20 February was worked out without the default.</p>\n<p>On the day of the fall the boards of the fund house and its trustee company met. They stopped new purchases in the scheme and in three other debt schemes from 23 February, \"on account of certain unavoidable circumstances\". Their notice does not say what those were. The order of December 2021 says the boards acted on the default, and also decided to provide for the whole amount.</p>\n<p>SEBI later took up a case against the fund house. On 23 July 2020 it passed a settlement order for Taurus Asset Management Company. It says that four of the company's schemes had debt of Ballarpur Industries, which defaulted in February 2017. SEBI alleged breaches of the rules on fair valuation and on fraudulent and unfair trade practices. The company settled \"without admitting or denying the findings of fact and conclusions of law\" and paid ₹1,94,82,201 from its own funds. It told SEBI it had already compensated unitholders with ₹9,63,883.61. The order disposes of the proceedings against the company, subject to SEBI's right to act if what it was told proves untrue or an undertaking is broken. It does not name the four schemes. The order of December 2021 does, and Taurus Liquid Fund is one of them.</p>\n<h3>September 2018: two funds fall as the IL&FS group defaults</h3>\n<p>Union Liquid Fund's regular growth plan lost 3.30% between 13 and 18 September 2018. Principal Cash Management Fund, a liquid fund, lost 7.12% between 16 and 24 September. Each fell in two steps. Leaving out options that pay income out, no other house's liquid fund in AMFI's file fell by more than 0.5% in those weeks.</p>\n<p>The schemes of Principal Mutual Fund were later merged into those of Sundaram Mutual Fund. Sundaram's note of July 2026 says Principal Cash Management Fund had ₹56.50 crore of commercial paper of IL&FS Financial Services, which matured on 24 September 2018. The issuer defaulted and the paper was carried at \"Nil\" value. By 16 July 2026 the fund had recovered 18.81% of that amount, in cash and in units of a trust. The note says nothing about the fall in NAV in September 2018. For the fall in Union's fund no primary source was found.</p>\n<p>The IL&FS group defaulted that month. RBI put mutual funds' share of the group's debt at about ₹65 billion out of about ₹900 billion. Net withdrawals from liquid and money market funds came to ₹2,11,050 crore in September, which is also a quarter-end month.</p>\n<p>SEBI's annual report for 2019-20 says it reviewed the rules in the light of credit events in September 2018. The circular of 20 September 2019 brought the 20% rule, the exit load, the earlier cut-off and the two bans.</p>\n<h3>March 2020: a quarter of the money leaves in a month</h3>\n<p>Net withdrawals from liquid funds in March 2020 were ₹1,10,037 crore, or 24.8% of what they had at the end of February. Between 9 and 31 March, 71 of 80 liquid fund growth plans fell at some point. The deepest fall was 0.288%, in HSBC Liquid Fund, from 17 to 24 March, regained by 27 March.</p>\n<p>Longer paper moved more. Of 37 money market fund plans 36 fell, and the deepest, DSP Money Market Fund, lost 1.684% from 11 to 24 March and had it back by 30 March. Of 54 overnight fund plans one slipped, by about 0.0002%.</p>\n<p>On 27 April RBI opened a ₹50,000 crore facility for mutual funds and said the stress was confined to the high-risk debt segment. Banks had drawn ₹2,430 crore of it on 22 June 2020.</p>\n<h3>September 2008: a dollar becomes 97 cents</h3>\n<p>Reserve Primary Fund, a US money market fund, had $785 million of Lehman Brothers debt when that bank failed. On 16 September 2008 it said it would price its shares at $0.97, below the dollar investors expected, and it stopped redemptions from the next day. About $300 billion, or 14% of the assets of US prime funds, left them that week.</p>\n<p>On 19 September the US Treasury announced a temporary guarantee for funds that joined, and the Federal Reserve a lending facility. Investors in Reserve Primary later got back more than $0.98 on the dollar. The loss on each dollar was small beside the run it set off.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For investors these funds are a place where money waits; for the market they are large lenders to banks and companies whose cash leaves and returns with the tax calendar.",
+   "body_html": "<h3>The quarter-end pattern</h3>\n<p>Companies park cash in these funds and draw it for taxes and other dues. From 2020 to 2026 each March saw net money leave liquid funds and each April saw net money come in.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Year</th><th>March, ₹ crore, net</th><th>April, ₹ crore, net</th></tr></thead><tbody><tr><td>2020</td><td>−₹1,10,037</td><td>+₹68,848</td></tr><tr><td>2021</td><td>−₹19,384</td><td>+₹41,507</td></tr><tr><td>2022</td><td>−₹44,604</td><td>+₹28,731</td></tr><tr><td>2023</td><td>−₹56,924</td><td>+₹63,219</td></tr><tr><td>2024</td><td>−₹1,57,970</td><td>+₹1,02,752</td></tr><tr><td>2025</td><td>−₹1,33,034</td><td>+₹1,18,656</td></tr><tr><td>2026</td><td>−₹1,34,988</td><td>+₹1,65,105</td></tr></tbody></table></div><p>Over the 30 quarter-end months from June 2019 to September 2026, liquid funds had a net outflow in 28 and money market funds in 26. In the other 62 months to November 2026 the counts were 18 and 10. Overnight funds show less of a pattern: 18 of 30 against 25 of 62.</p>\n<p>SEBI put the outflows of September 2026 down to quarter-end tax and institutions' need for cash. That month ₹95,743 crore left liquid funds and ₹50,846 crore left money market funds. An RBI staff article of October 2022 found a correlation of −0.67 between monthly net flows into debt funds and companies' tax payments. The latest month is on <a href=\"/learn/economy/mutual-fund-and-sip-flows\">Mutual fund and SIP flows</a>.</p>\n<h3>Why large owners matter to small ones</h3>\n<p>All investors in a scheme share one pool. If large owners leave together, the fund sells what sells quickly first and those who stay own the rest. A study in the BIS Quarterly Review of 68 US prime institutional funds over 6 to 26 March 2020 found cumulative outflows 26% higher in funds with large investors. It covers 21 days in another country, and its authors use the least amount a fund accepts to stand in for investor size.</p>\n<h3>Emergency money: four places side by side</h3>\n<p>People often ask how much to keep for emergencies and where. The amount depends on a household's own bills, income and insurance, and no rule sets it. The places can be compared on facts.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>Savings account</th><th>Fixed deposit</th><th>Liquid fund</th><th>Overnight fund</th></tr></thead><tbody><tr><td>Time to get the money</td><td>At once</td><td>On early closure, at the bank</td><td>Next working day at one house; three working days by rule</td><td>Three working days by rule</td></tr><tr><td>Instant limit</td><td>Set by the bank</td><td>Not compared</td><td>Where offered: ₹50,000 or 90% of value a day, whichever is lower</td><td>The same, where offered</td></tr><tr><td>Insurance</td><td>Up to ₹5 lakh for each depositor in each bank</td><td>The same limit, shared with the savings account</td><td>Not covered</td><td>Not covered</td></tr><tr><td>Can the value fall?</td><td>No; the bank owes a fixed sum</td><td>No, but early closure can cut the interest</td><td>Yes</td><td>Yes; one of 54 plans slipped in March 2020</td></tr><tr><td>Cost of leaving</td><td>None in the sources read</td><td>At Bank of Baroda, for deposits below ₹1 crore, 1% off the rate; none on up to ₹5 lakh kept for 12 months</td><td>Up to 0.0070% in the first six days</td><td>None in three schemes read</td></tr><tr><td>Rate or return</td><td>2.50% a year, RBI page as read on 26 December 2026</td><td>6.25% for 1 year, compounded each quarter, from 14 December 2026, Bank of Baroda, below ₹3 crore</td><td>6.40% in the year to 30 November 2026</td><td>5.22% in the same year</td></tr></tbody></table></div><p>The last row mixes two things. The deposit rates are promised for the future, and the fund figures are what ICICI Prudential's two funds earned in the past.</p>\n<p>The next table shows what is left of a year's earnings on ₹1,00,000 after tax. The deposit is kept to the end. Compounded each quarter, 6.25% turns ₹1,00,000 into ₹1,06,398, which is 6.40% over the year. The savings figure is simple interest. Cess is 4%, with no savings deduction, surcharge or rebate.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Tax slab</th><th>Liquid fund</th><th>1-year deposit</th><th>Overnight fund</th><th>Savings account</th></tr></thead><tbody><tr><td>5%</td><td>₹6,066</td><td>₹6,065</td><td>₹4,945</td><td>₹2,370</td></tr><tr><td>20%</td><td>₹5,068</td><td>₹5,067</td><td>₹4,131</td><td>₹1,980</td></tr><tr><td>30%</td><td>₹4,402</td><td>₹4,402</td><td>₹3,589</td><td>₹1,720</td></tr></tbody></table></div><p>In each slab the liquid fund's past year and the one-year deposit come out within ₹1 of each other. The deposit's rate is fixed, and the deposit is insured up to the limit. The fund has neither a fixed return nor insurance, but its units can be sold in part on any business day. <a href=\"/learn/knowledge/financial-instruments/fixed-deposits\">Fixed Deposits in India</a> covers deposits in full.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Five things can go wrong in a short-term fund: a borrower fails to pay, yields jump, many investors leave at once, payment is delayed, or falling rates cut what the fund earns.",
+   "body_html": "<h3>Credit risk</h3>\n<p>A borrower that fails to pay can take its whole share of the portfolio with it, however short the paper. That can cost far more than a move in yields does. RBI has said that mutual funds pass default risk on to their investors. A yield well above that of similar funds is a sign of weaker borrowers or longer paper.</p>\n<h3>Interest rate risk</h3>\n<p>It is small and real. From January 2013 to 24 December 2026 ICICI Prudential Liquid Fund's NAV went down from one published day to the next 24 times, six of them in 2026. The worst step was 0.16%. The house's money market fund went down 112 times, 43 of them in 2026. Its overnight fund had no such day from its start in November 2018.</p>\n<h3>Liquidity risk</h3>\n<p>Even short paper may find few buyers on a bad day. In the stress tests of March 2026, 44 of 326 open ended debt schemes crossed a threshold: 22 for interest rate risk, 22 for credit risk and 7 for liquidity risk, some for more than one. The report does not say how many were liquid funds.</p>\n<h3>Access risk</h3>\n<p>T+1 is a practice, and a holiday or a late request adds days. Instant access depends on the fund house's cash, the payment system and the investor's bank, and can be suspended. The two can fail together, since a restriction on normal redemptions also stops instant ones.</p>\n<h3>Reinvestment risk</h3>\n<p>Short paper has to be replaced often. When rates fall, the return of these funds falls within days or weeks, while a fixed deposit made earlier keeps its rate.</p>\n<h3>Protection a deposit has and a unit does not</h3>\n<p>Deposit insurance covers up to ₹5 lakh for each depositor in each bank, principal and interest together. When RBI places a bank under All Inclusive Directions, which can freeze withdrawals, the insurer pays insured depositors up to that limit within 90 days, and the bank has 45 days to send its list of depositors. DICGC, the insurer, lists mutual funds among the things it does not cover. On the other side, a deposit above the limit in one bank depends on that bank, while a fund spreads its loans over many borrowers.</p>\n<h3>Limits of the figures used here</h3>\n<p>The returns are those of a few large funds in one year. The falls are measured on plans that AMFI's files still carry. The daily sums assume that yields stay the same. The split of owners is from 2018.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The signs worth following are the fund's own monthly factsheet, the days around a quarter end, RBI's decisions, and any notice about instant access or loads.",
+   "body_html": "<ul><li><b>Yield against similar funds.</b> A liquid fund yielding clearly more than others has weaker borrowers or longer paper.</li>\n<li><b>The largest issuers.</b> The factsheet lists them. One name with a large share is where a default would hurt.</li>\n<li><b>Average maturity.</b> A rise means more sensitivity to interest rates.</li>\n<li><b>The Risk-o-meter.</b> On 30 November 2026 it read low to moderate for ICICI Prudential Liquid Fund and low for its overnight fund.</li>\n<li><b>The size of the fund at a quarter end.</b> AMFI's monthly report, out around the 10th, shows money moving by category.</li>\n<li><b>RBI's rate decisions.</b> Overnight funds reflect them first, then liquid funds, then money market funds.</li>\n<li><b>Notices of the fund house.</b> These carry changes to instant access, cut-off times and the exit load. AMFI's load scale is due for review each year.</li>\n<li><b>RBI's Financial Stability Report.</b> The report of June 2026 has the stress tests of debt schemes for March 2026.</li></ul>\n<h3>FinLit's live pages for this topic</h3>\n<p>Figures that change are kept on these pages.</p>\n<ul><li><a href=\"/learn/economy/interest-rates-and-bond-yields\">Interest rates and bond yields</a>: overnight rates, treasury bills and deposit rates.</li><li><a href=\"/learn/economy/rbi-monetary-policy\">RBI monetary policy</a>: the repo rate and the corridor around it.</li><li><a href=\"/learn/economy/bank-credit-and-deposits\">Bank credit and deposits</a>: how fast deposits grow.</li><li><a href=\"/learn/economy/mutual-fund-and-sip-flows\">Mutual fund and SIP flows</a>: money in and out each month.</li><li><a href=\"/learn/tools/mutual-funds-etfs\">Mutual funds and ETFs</a>: cost, assets and returns of each scheme.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Short answers to common questions about liquid, overnight and money market funds come first, from payment times to tax, and the terms used in this document follow.",
+   "body_html": "<p>Each answer stands on its own. The figures and their dates are given in full in the sections above.</p><details class=\"kd-dd\"><summary>How long does a liquid fund take to pay redemption money?</summary><div><p>A liquid fund has three working days to pay under SEBI's rule. UTI Mutual Fund says its liquid fund credits the money on the next working day, known as T+1. Interest of 15% a year is owed by the fund house if it pays later than the rule allows, apart from exceptional cases on AMFI's list.</p></div></details><details class=\"kd-dd\"><summary>How much can be withdrawn instantly from a liquid fund?</summary><div><p>Instant access is capped at ₹50,000 or 90% of the latest value of the investment, whichever is lower, for each day, scheme and investor. It is open to resident individuals, online, in liquid and overnight funds whose fund house offers it. It can be suspended, and the request then becomes a normal redemption.</p></div></details><details class=\"kd-dd\"><summary>Can a liquid fund lose money?</summary><div><p>Liquid funds can lose money when yields jump or a borrower fails to pay. In March 2020 the deepest fall among 80 plans was 0.288%, regained within days. Falls of 3.30% and 7.12% in two funds in September 2018, and 7.22% in one fund in February 2017, were far larger. The fund of February 2017 had marked a defaulted borrower's paper down to zero that day. One of the two funds of September 2018 owned IL&FS group paper that was not repaid when due.</p></div></details><details class=\"kd-dd\"><summary>Is money in a liquid fund insured like a bank deposit?</summary><div><p>Money in a liquid fund has no deposit insurance: DICGC, the insurer, lists mutual funds as not covered. The ₹5 lakh cover, in force since 4 February 2020, is for bank deposits, counted for each depositor in each bank with principal and interest together. A fund investor owns units and shares the gains and losses of the paper in the fund.</p></div></details><details class=\"kd-dd\"><summary>What does it cost to leave a liquid fund in the first week?</summary><div><p>A liquid fund takes a small charge, called an exit load, on money taken out within six days of allotment: 0.0070% on day 1, falling to 0.0045% on day 6. From day 7 there is none. On ₹1,00,000 the most it comes to is ₹7. The scale is the one SEBI listed as current on 20 March 2026.</p></div></details><details class=\"kd-dd\"><summary>How do savings accounts, fixed deposits and liquid funds compare for emergency money?</summary><div><p>Savings accounts give money at once with insurance up to ₹5 lakh, and paid 2.50% a year on RBI's page as read on 26 December 2026. A one-year deposit at Bank of Baroda paid 6.25%, compounded each quarter, from 14 December 2026, with the same insurance and usually a cut in interest on early closure. ICICI Prudential Liquid Fund returned 6.40% in the year to 30 November 2026, uninsured, with payment in up to three working days. Which matters more, speed, certainty or return, differs from one household to the next.</p></div></details><details class=\"kd-dd\"><summary>Does a liquid fund earn on weekends and holidays?</summary><div><p>Liquid and overnight funds have a NAV for every calendar day, so they earn on weekends and holidays. A redemption request made by 3 pm on a Friday gets Sunday's NAV if Monday is a business day. Money market funds have a NAV on business days, and Monday's NAV carries the weekend's interest.</p></div></details><details class=\"kd-dd\"><summary>Why does money leave liquid funds in March?</summary><div><p>Companies draw cash from liquid funds for advance tax and year-end dues in March. Net money left in each March from 2020 to 2026, and came back in each April. In March 2026 ₹1,34,988 crore went out, and in April 2026 ₹1,65,105 crore came in.</p></div></details><details class=\"kd-dd\"><summary>How are gains on liquid and overnight funds taxed?</summary><div><p>Gains on liquid and overnight fund units bought on or after 1 April 2023 are taxed at the investor's slab rate, whatever the holding period. The tax arises when units are sold and not each year. No tax is deducted from a resident's gain. The rule is in section 76 of the Income-tax Act, 2025, in force from 1 April 2026.</p></div></details><details class=\"kd-dd\"><summary>Which is less risky, an overnight fund or a liquid fund?</summary><div><p>An overnight fund moves less, because its loans fall due the next day. In March 2020 one of 54 overnight plans slipped, by about 0.0002%, while 71 of 80 liquid plans fell. The price of that is return: in the year to 30 November 2026 ICICI Prudential's overnight fund earned 5.22% and its liquid fund 6.40%.</p></div></details><details class=\"kd-dd\"><summary>Can a liquid fund stop investors from taking money out?</summary><div><p>A liquid fund can restrict redemptions in a systemic crisis that severely constricts market liquidity or the working of markets, and not because one holding is hard to sell. The limit is 10 working days in any 90 calendar days, and the first ₹2 lakh of a request is paid.</p></div></details><h3>Terms used in this document</h3><p>These words belong to short-term funds; terms with a page of their own are linked where they appear.</p><ul><li><b>T+1.</b> One working day after the day a request counts for. Fund houses use it for the day they pay.</li><li><b>Instant access facility.</b> A same-day online payout from a liquid or overnight fund, up to a daily limit.</li><li><b>Money market.</b> The market for loans and paper that are repaid within a year.</li><li><b>Treasury bill.</b> A short-term loan to the Government of India, issued below face value.</li><li><b>Commercial paper.</b> A short-term promise to pay, issued by a company below face value.</li><li><b>Certificate of deposit.</b> A tradable short-term deposit receipt issued by a bank.</li><li><b>Repo.</b> A short loan in which the borrower sells a security and agrees to take it back at a set price.</li><li><b>Accrual.</b> The part of a paper's return that belongs to each day that passes.</li><li><b>Liquid assets.</b> In SEBI's rule for these funds: cash, government securities, treasury bills and repo on government securities.</li><li><b>Average maturity.</b> The average time until a fund's paper is repaid, weighted by size.</li><li><b>Quarter end.</b> The end of March, June, September or December; companies' advance tax falls due in the same months.</li><li><b>All Inclusive Directions.</b> RBI orders that can stop or limit withdrawals from a bank in trouble.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Built from SEBI's circulars and orders, RBI, AMFI and SEBI reports, fund house documents, the tax law, and US, European and BIS papers, read up to 27 December 2026.",
+   "body_html": "<p>Method. The sources listed below are where the facts come from. A figure FinLit worked out from them is called a calculation. Each carries the date its source prints, and words taken from a source stand in quotation marks.</p>\n<p>Falls in NAV. Counted on the growth options that AMFI's history files list under a liquid, overnight or money market heading, for 12 to 26 July 2013, 20 February to 3 March 2017, 12 to 28 September 2018 and 9 to 31 March 2020. A fall is measured from a high inside the window to a later low inside it. Names and headings are today's, merged and closed schemes may be missing, and some rows print no option name. Each count is of rows, one for each plan or option with its own scheme code, so one scheme can count more than once.</p>\n<p>Flows. Net flows are AMFI's monthly figures from April 2019 to November 2026, 92 reports. Quarter-end months are March, June, September and December.</p>\n<p>Returns and daily sums. One-year returns use NAVs of 30 November 2025 and 30 November 2026, regular plans with the growth option. Results are rounded once, from the full figure. The after-tax table uses slab rates of 5%, 20% and 30% with 4% cess, compounds the deposit's interest each quarter as Bank of Baroda states, takes savings interest as simple, leaves out stamp duty, the charge for leaving in the first week, surcharge and rebate, and treats a year's gain or interest as taxed once.</p>\n<h3>Orders and cases</h3>\n<p>SEBI's settlement order of 23 July 2020 on Taurus Asset Management Company was read itself on 27 December 2026. The order of 22 December 2021 records two more SEBI orders in the matter: one of 18 August 2020 on the time stamps of sale requests, and a settlement of 30 July 2021 by the trustee company and others. Neither was found, and their contents are not told. The order of 22 December 2021 on the fund's registrar is used here for the dates and figures of the default. It was read in full on 27 December 2026. The company that the registrar became part of says in offer documents of 31 March 2022 and 10 December 2022 that it paid the penalty; a word search of both found no appeal against it. Web searches found no later step on the settlement order of 23 July 2020. FinLit could not search the Supreme Court's site, and a later order may exist. An order of the US regulator on the Reserve funds was seen only as a footnote and is not told.</p>\n<h3>Not covered, and why</h3>\n<p>SEBI's circulars of 21 March to 26 October 2026 were not all read. RBI's page prints no date beside the savings rate and DICGC's guide prints none at all, so both are given as read. No primary source was found for why Union Liquid Fund fell in September 2018. A primary source shows a default in Principal Cash Management Fund's holdings but does not tie it to the fall in NAV. SEBI's circular of 19 January 2009 was not found, and its limit is dated through the Master Circular of 2012. No newer split of who owns these funds than September 2018 was looked up. US changes after August 2023 and EU changes after May 2026 were not searched.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "3.8.2, 5.2, 5.3, 5.6, 5.7, 5.8, 6.18, 9.3.1, 9.4.3, 10.2.3, 13.2, 14.2.3, 15.3, 15.4, 15.11 and chapter 18; pages as cited",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulation 2(1)(ff)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "liq19",
+   "publisher": "SEBI",
+   "document": "Risk management framework for liquid and overnight funds, SEBI/HO/IMD/DF2/CIR/P/2019/101",
+   "section": "paras on liquid assets, the charge for leaving early and credit enhanced paper",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2019/1568988295926.pdf",
+   "published": "2019-09-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "liq20",
+   "publisher": "SEBI",
+   "document": "Holding of liquid assets in open ended debt schemes and stress testing, SEBI/HO/IMD/DF3/CIR/P/2020/229",
+   "section": "paras 1, 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604665207954.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "lrm21",
+   "publisher": "SEBI",
+   "document": "Prudential norms for liquidity risk management for open ended debt schemes, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583",
+   "section": "paras 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1624625715439.pdf",
+   "published": "2021-06-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "apr20",
+   "publisher": "SEBI",
+   "document": "Relaxation in compliance with requirements pertaining to Mutual Funds, SEBI/HO/IMD/DF3/CIR/P/2020/76",
+   "section": "tables of extended dates",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2020/1588245165674.pdf",
+   "published": "2020-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cdinv",
+   "publisher": "SEBI",
+   "document": "Investment by Mutual Fund Schemes and AMCs in units of Corporate Debt Market Development Fund, SEBI/HO/IMD/PoD2/P/CIR/2023/129",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1690448149986.pdf",
+   "published": "2023-07-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "intra26",
+   "publisher": "SEBI",
+   "document": "Intraday borrowing facility availed by mutual funds, HO/(92)2026-IMD-POD-2/I/16006/2026",
+   "section": "paras 1 to 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1783685402131.pdf",
+   "published": "2026-07-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "red16",
+   "publisher": "SEBI",
+   "document": "Restriction on redemption in Mutual Funds, circular of 31 May 2016",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1464693701007.pdf",
+   "published": "2016-05-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 1(3), 76, 92, 153, 202, 276 and 393; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "section 84 (page 56); First Schedule Part II",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dicgc",
+   "publisher": "RBI",
+   "document": "Press release: DICGC increases the insurance coverage for depositors in all insured banks to ₹5 lakh",
+   "section": "whole release (2019-2020/1878)",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49330",
+   "published": "2020-02-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rbihome",
+   "publisher": "RBI",
+   "document": "Home page, current rates",
+   "section": "lending and deposit rates; no date is printed beside the savings rate, so it is dated by the day read",
+   "url": "https://www.rbi.org.in/",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar14",
+   "publisher": "RBI",
+   "document": "Annual Report 2013-14, chronology of policy measures",
+   "section": "measures of 15 and 17 July 2013",
+   "url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1121",
+   "published": "2014-08-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "slf",
+   "publisher": "RBI",
+   "document": "Press release: RBI announces special liquidity facility for mutual funds",
+   "section": "whole release",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=49728",
+   "published": "2020-04-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fsr18",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, December 2018, chapter I",
+   "section": "para 1.20",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=912",
+   "published": "2018-12",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "fsr26",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, June 2026, chapter II",
+   "section": "paras 2.69 and 2.70, Table 2.10",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1325",
+   "published": "2026-06-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "open ended debt rows, index fund and ETF rows; data as on 30 November 2026, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, same address pattern: am<mon><yyyy>repo.pdf)",
+   "section": "debt rows in every report, checked against the printed sub-totals; dated by the latest report",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "am18",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, September 2018",
+   "section": "sales, redemptions and assets by category; released on 8 October 2018",
+   "url": "https://portal.amfiindia.com/spages/amsep2018repo.pdf",
+   "published": "2018-10-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "daily NAVs, one request per scheme and period; no release date printed",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pages 93, 95, 97 and 101; data as on 30 November 2026",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "pages 185, 187 and 188 to 190; data as on 30 November 2026",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ar20",
+   "publisher": "SEBI",
+   "document": "Annual Report 2019-20",
+   "section": "Risk Management by Mutual Funds (page 102 of the file)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2021/1612940539512.pdf",
+   "published": "2020",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc12",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, SEBI/IMD/MC No.3/10554/2012",
+   "section": "paras 8.3.5, 12.2 and footnotes 248 to 251, pages 71 to 73, 113 and 114",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1337083696184.pdf",
+   "published": "2012-05-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "val19",
+   "publisher": "SEBI",
+   "document": "Valuation of money market and debt securities, SEBI/HO/IMD/DF4/CIR/P/2019/102",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2019/1569342616444.pdf",
+   "published": "2019-09-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "iaf17",
+   "publisher": "SEBI",
+   "document": "Instant Access Facility and use of e-wallet, SEBI/HO/IMD/DF2/CIR/P/2017/39",
+   "section": "part A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2017/1494243774802.pdf",
+   "published": "2017-05-08",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "iaf21",
+   "publisher": "SEBI",
+   "document": "Instant Access Facility in overnight schemes and other matters, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608",
+   "section": "part on IAF",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2021/1627646976077.pdf",
+   "published": "2021-07-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "stress15",
+   "publisher": "SEBI",
+   "document": "Stress testing of Liquid Funds and Money Market Mutual Fund schemes, CIR/IMD/DF/03/2015",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1430384191858.pdf",
+   "published": "2015-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cut06",
+   "publisher": "SEBI",
+   "document": "Uniform cut-off timings for applicability of NAV, SEBI/IMD/CIR No.11/78450/06",
+   "section": "clauses 5 and 11",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2006/uniform-cut-off-timings-for-applicability-of-net-asset-value-nav-of-mutual-fund-scheme-s-plan-s-_14660.html",
+   "published": "2006-10-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dec21",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/683 on mutual funds",
+   "section": "paras 1.3.2 and 5.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1639136728133.pdf",
+   "published": "2021-12-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "let26",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "item 44, pages 44 and 45: letter of 15 October 2019; item 185.2, page 255",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sbul26",
+   "publisher": "SEBI",
+   "document": "SEBI Monthly Bulletin, October 2026",
+   "section": "page 14 of the file, mutual funds",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793185067723.pdf",
+   "published": "2026-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sar26",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, chapter 5",
+   "section": "page 4 of the file, item N",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi13",
+   "publisher": "RBI",
+   "document": "Notification: Maintenance of SLR, MSF, RBI/2013-14/144",
+   "section": "paras 1 and 2",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=8248&Mode=0",
+   "published": "2013-07-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul21",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, July 2020: article on liquidity measures",
+   "section": "paragraph on SLF-MF and table of measures",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=19658",
+   "published": "2020-07-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul22",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, October 2022: article on flows into debt mutual funds",
+   "section": "text at Charts 10a and 10b; conclusion; staff article",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21335",
+   "published": "2022-10-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul18",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, October 2018: article on mutual funds",
+   "section": "text at Chart 7; staff article",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=17819",
+   "published": "2018-10-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr26a",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, June 2026, chapter I",
+   "section": "para 1.44",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1324",
+   "published": "2026-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bob",
+   "publisher": "Bank of Baroda",
+   "document": "Fixed deposits callable and non-callable up to ₹10 crore",
+   "section": "domestic term deposits below ₹3 crore, w.e.f. 14-12-2026",
+   "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/deposits-interest-rates/fixed-deposits-callable-and-non-callable-upto-ten-crores",
+   "published": "2026-12-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "axis",
+   "publisher": "Axis Mutual Fund",
+   "document": "Scheme Information Document, Axis Liquid Fund",
+   "section": "pages 3, 5, 52, 53 and 55; dated 27 November 2026",
+   "url": "https://portal.amfiindia.com/spages/4406.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "trust",
+   "publisher": "Trust Mutual Fund",
+   "document": "Scheme Information Document, TRUSTMF Overnight Fund",
+   "section": "pages 3, 4, 5, 7 and 9; data as on 31 October 2026",
+   "url": "https://portal.amfiindia.com/spages/12704.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ppiaf",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Notice cum addendum: introduction of Instant Access Facility under Parag Parikh Liquid Fund",
+   "section": "whole notice; effective 28 December 2023",
+   "url": "https://amc.ppfas.com/downloads/addendum/2023/notice-cum-addendum-for-introduction-of-instant-access-facility-under-parag-parikh-liquid-fund.pdf?27122023=",
+   "published": "2023-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "uti",
+   "publisher": "UTI Mutual Fund",
+   "document": "Liquid funds page",
+   "section": "answers on redemption; NAVs on the page as on 26 December 2026",
+   "url": "https://www.utimf.com/mutual-funds/liquid-funds",
+   "published": "2026-12-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "navh",
+   "publisher": "AMFI",
+   "document": "NAV history of all schemes, by date range",
+   "section": "windows of 12 to 26 July 2013, 20 February to 3 March 2017, 12 to 28 September 2018 and 9 to 31 March 2020; downloaded 26 December 2026",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?tp=1&frmdt=12-Sep-2018&todt=28-Sep-2018",
+   "published": "2026-12-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "usmmf",
+   "publisher": "US Securities and Exchange Commission, Federal Register",
+   "document": "Money Market Fund Reforms, final rule, 88 FR 51404",
+   "section": "pages 1, 3, 13, 48 and 49 of the file",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-08-03/pdf/2023-15124.pdf",
+   "published": "2023-08-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us10",
+   "publisher": "US Securities and Exchange Commission, Federal Register",
+   "document": "Money Market Fund Reform, final rule, 75 FR 10060",
+   "section": "page 2 of the file (10061) and footnotes 11 and 12",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2010-03-04/pdf/2010-4059.pdf",
+   "published": "2010-03-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "eu23",
+   "publisher": "European Commission",
+   "document": "Report on the adequacy of Regulation (EU) 2017/1131 on money market funds, COM(2023) 452",
+   "section": "pages 5 to 13 and 21",
+   "url": "https://finance.ec.europa.eu/system/files/2023-07/230720-report-money-market-funds_en.pdf",
+   "published": "2023-07-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "eu26",
+   "publisher": "European Commission",
+   "document": "Report on the adequacy of Regulation (EU) 2017/1131 on money market funds, COM(2026) 350",
+   "section": "pages 2, 5 to 8, 12 and 13 of the file",
+   "url": "https://ec.europa.eu/finance/docs/law/260511-money-market-funds-report_en.pdf",
+   "published": "2026-05-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bisq21",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Quarterly Review, March 2021: Avalos and Xia, Investor size, liquidity and prime money market fund stress",
+   "section": "full text, pages 17 to 29; views of the authors",
+   "url": "https://www.bis.org/publications/investor-size-liquidity-and-prime-money-market-fund-stress.pdf",
+   "published": "2021-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit calculation from published figures",
+   "document": "FinLit calculations for this document",
+   "section": "worked from published figures; method in the Sources section; inputs are the AMFI, fund house, bank and tax sources listed here",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "flm",
+   "publisher": "FinLit",
+   "document": "Liquid, Overnight and Money-Market Funds",
+   "section": "terms, general mechanics, assumptions of the worked examples and the record of pages searched, in this document",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/liquid-overnight-and-money-market-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pay22",
+   "publisher": "SEBI",
+   "document": "Timelines for transfer of dividend and redemption proceeds to unitholders, SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161",
+   "section": "paras 2(II) and III",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2022/1669373687117.pdf",
+   "published": "2022-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib22",
+   "publisher": "Press Information Bureau, Government of India",
+   "document": "Release on interim payments to depositors under the DICGC Act (PRID 1882869)",
+   "section": "whole release",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1882869",
+   "published": "2022-12-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tord",
+   "publisher": "SEBI",
+   "document": "Settlement order in respect of Taurus Asset Management Company Limited, SO/EFD-2/SD/352/JULY/2020",
+   "section": "whole order, 4 pages",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2020/1595587998188.PDF",
+   "published": "2020-07-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "paras 2 and 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dicgcg",
+   "publisher": "Deposit Insurance and Credit Guarantee Corporation",
+   "document": "A Guide to Deposit Insurance",
+   "section": "What's not covered; the page prints no date, so it is dated by the day read",
+   "url": "https://www.dicgc.org.in/guide-to-deposit-insurance",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sund",
+   "publisher": "Sundaram Mutual Fund",
+   "document": "Update on IL&FS notes: rationale for valuation",
+   "section": "whole note, 3 pages; it prints no issue date, the latest date in it is 16 July 2026",
+   "url": "https://www.sundarammutual.com/pdf2/2026/Rationale_for_Valuation/Update_on_ILFS_Notes_16_07_2026.pdf",
+   "published": "2026-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tadd",
+   "publisher": "Taurus Mutual Fund",
+   "document": "Notice cum addendum No. 13/2016-17",
+   "section": "whole notice",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2018-12/addendum_23_02_2017.pdf",
+   "published": "2017-02-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "kao",
+   "publisher": "SEBI",
+   "document": "Adjudication order in respect of Karvy Computershare P. Ltd. in the matter of Taurus Mutual Fund",
+   "section": "read in full; paras 5 to 11, 37, 43, 55, 57, 78 and 80",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2021/1640175608235_1.pdf",
+   "published": "2021-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "kdr",
+   "publisher": "KFin Technologies Limited, filed with SEBI",
+   "document": "Draft red herring prospectus",
+   "section": "page 39",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2022/1649061896992.PDF",
+   "published": "2022-03-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "krh",
+   "publisher": "KFin Technologies Limited",
+   "document": "Red herring prospectus",
+   "section": "page 50 of the file",
+   "url": "https://investor.kfintech.com/wp-content/uploads/2023/10/Red-Herring-Prospectus.pdf",
+   "published": "2022-12-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cut25",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/56, change in cut-off timings for overnight schemes",
+   "section": "paras 3 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1745324364753.pdf",
+   "published": "2025-04-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "prc",
+   "publisher": "SEBI",
+   "document": "Potential Risk Class Matrix for debt schemes based on Interest Rate Risk and Credit Risk, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573",
+   "section": "para 28",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623068571719.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "swingx",
+   "publisher": "SEBI",
+   "document": "Swing pricing framework for mutual fund schemes, Extension of timeline, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2022/1645783179462.pdf",
+   "published": "2022-02-25",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "A liquid fund may invest only in debt and money market securities with maturity of up to 91 calendar days.",
+   "value": 91,
+   "unit": "days",
+   "source": "mc26",
+   "locator": "para 3.8.2, page 33",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "An overnight fund invests in securities maturing in 1 day, but may put up to 5% of net assets in government securities or treasury bills of up to 30 calendar days, to place as margin and collateral.",
+   "value": 5,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.2, page 32",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "A money market fund invests in money market instruments with maturity up to 1 year.",
+   "value": 1,
+   "unit": "year",
+   "source": "mc26",
+   "locator": "para 3.8.2, page 33",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "Money market instruments include commercial paper, commercial bills, treasury bills, government securities with up to one year left, call or notice money, certificates of deposit and usance bills.",
+   "value": null,
+   "unit": "definition",
+   "source": "regs26",
+   "locator": "regulation 2(1)(ff), page 4",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f005",
+   "text": "For paper repaid in several parts, the 91-day test uses weighted average maturity; with a put or call option the residual maturity must not exceed 91 calendar days; a maturity on a holiday settles on the next business day.",
+   "value": 91,
+   "unit": "days",
+   "source": "mc26",
+   "locator": "para 13.2.2, pages 204 and 205",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "From 1 February 2009 liquid funds could buy only up to 182 days; the 91-day limit began on 1 May 2009.",
+   "value": 91,
+   "unit": "days",
+   "source": "mc12",
+   "locator": "footnotes 249 and 251, pages 113 and 114",
+   "as_of": "2009-05-01"
+  },
+  {
+   "id": "f007",
+   "text": "SEBI makes fund houses work out a NAV for liquid and overnight funds on every calendar day; for all other schemes, money market funds included, only on business days.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "para 9.3.1, page 161",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "Buying a liquid or overnight fund: application and money by 1:30 pm on a business day gets the NAV of the day before.",
+   "value": "1:30 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3(a), page 164",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "If the money reaches a liquid or overnight fund after 1:30 pm, the NAV is that of the day before the day the money is available for use.",
+   "value": "1:30 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3(a), page 165",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "Selling a liquid or overnight fund by 3 pm gets the NAV of the day before the next business day, so a Friday request earns Saturday and Sunday when Monday is a business day.",
+   "value": "3:00 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3(b), page 165; the Friday example follows from the wording",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "An online sale of an overnight fund has until 7 pm; after the cut-off the NAV is that of the next business day.",
+   "value": "7:00 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3(b), page 165",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f012",
+   "text": "SEBI says the later overnight cut-off is to help move clients' money held by brokers and clearing members to clearing corporations through pledged overnight fund units.",
+   "value": null,
+   "unit": "reason",
+   "source": "sar26",
+   "locator": "item N, page 4 of the file",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f013",
+   "text": "Money market funds follow the general rule: the NAV of the day the money is available before 3 pm when buying, and the application day's NAV when selling by 3 pm on a business day.",
+   "value": "3:00 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3, pages 165 and 166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f014",
+   "text": "UTI Mutual Fund says it processes liquid fund redemptions on a T+1 basis, with the money credited on the next working day.",
+   "value": 1,
+   "unit": "working day",
+   "source": "uti",
+   "locator": "answer on redemption",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f015",
+   "text": "The rule itself allows three working days. Axis Liquid Fund's document promises dispatch within 3 working days under normal circumstances.",
+   "value": 3,
+   "unit": "working days",
+   "source": "axis",
+   "locator": "pages 3 and 55",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f016",
+   "text": "TRUSTMF Overnight Fund says it will endeavour to dispatch within 1 to 3 working days, and the limit is 3.",
+   "value": 3,
+   "unit": "working days",
+   "source": "trust",
+   "locator": "page 3",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f017",
+   "text": "Instant access pays on the same day, at most ₹50,000 or 90% of the latest value of the investment, whichever is lower, per day, per scheme, per investor.",
+   "value": 50000,
+   "unit": "₹",
+   "source": "mc26",
+   "locator": "para 15.11.1(b)(ii), page 245",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f018",
+   "text": "Instant access is allowed only in overnight and liquid schemes, only online and only for resident individuals. A fund house may offer it; it need not.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "para 15.11.1 and (a), page 244",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f019",
+   "text": "An instant sale up to 3 pm gets the lower of the previous day's and the same day's NAV; after 3 pm the lower of that day's and the next day's.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "para 15.11.1(b)(i), page 244",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f020",
+   "text": "A fund house may not borrow to pay instant requests; SEBI's example is cash of at least 3 times the higher of the last one month's or three months' daily average.",
+   "value": 3,
+   "unit": "times",
+   "source": "mc26",
+   "locator": "para 15.11.1(c), page 245",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f021",
+   "text": "Instant access can be suspended, and the request is then handled as a normal redemption.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "para 15.11.1(d)(ii), page 245",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f027",
+   "text": "Exit load on a liquid fund on day 1: 0.0070% of the money taken out, or ₹7.00 on ₹1,00,000.",
+   "value": 0.007,
+   "unit": "%",
+   "source": "let26",
+   "locator": "item 44.2, page 44; rupee amount is l × 1,00,000",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f032",
+   "text": "Exit load on a liquid fund on day 6: 0.0045% of the money taken out, or ₹4.50 on ₹1,00,000.",
+   "value": 0.0045,
+   "unit": "%",
+   "source": "let26",
+   "locator": "item 44.2, page 44; rupee amount is l × 1,00,000",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f033",
+   "text": "From day 7 onwards a liquid fund's exit load is nil. SEBI's letter says AMFI should review the scale every year with it.",
+   "value": 0,
+   "unit": "%",
+   "source": "let26",
+   "locator": "items 44.2 and 44.4, pages 44 and 45",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f034",
+   "text": "TRUSTMF Overnight Fund charges no exit load.",
+   "value": 0,
+   "unit": "%",
+   "source": "trust",
+   "locator": "page 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f035",
+   "text": "Axis Liquid Fund prints the same six-day load scale, in force from 20 October 2019.",
+   "value": null,
+   "unit": "terms",
+   "source": "axis",
+   "locator": "page 5",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f036",
+   "text": "If a liquid fund's liquid assets fall below 20%, it must fix that before making any further investment.",
+   "value": 20,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 5.6.2, page 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f038",
+   "text": "Money market funds are under the 10% liquid asset rule for other debt schemes, not the 20% rule.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 5.7.1, page 79",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f039",
+   "text": "Liquid and money market funds put 0.25% of their assets in the backstop fund for corporate debt; overnight and gilt funds do not.",
+   "value": 0.25,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 18.2.2, page 274",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f040",
+   "text": "The backstop fund buys investment-grade corporate debt, listed money market instruments included, from mutual funds when the market is dislocated.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "paras 18.1.1 and 18.1.3(d), pages 272 and 273",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f042",
+   "text": "In the March 2026 stress tests 44 of 326 open ended debt schemes crossed a threshold: 22 for interest rate, 22 for credit and 7 for liquidity risk. The report does not split out liquid funds.",
+   "value": 44,
+   "unit": "schemes",
+   "source": "fsr26",
+   "locator": "para 2.69 and Table 2.10",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f043",
+   "text": "Overnight funds, November 2026: 40 schemes, 843891 accounts (folios), assets of ₹109621.41 crore.",
+   "value": 109621.41,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "open ended debt rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f044",
+   "text": "Liquid funds, November 2026: 44 schemes, 4522059 accounts (folios), assets of ₹727980.1 crore.",
+   "value": 727980.1,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "open ended debt rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f045",
+   "text": "Money market funds, November 2026: 27 schemes, 550093 accounts (folios), assets of ₹277618.74 crore.",
+   "value": 277618.74,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "open ended debt rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f046",
+   "text": "Together the three kinds held ₹11,15,220 crore, 59.8% of open ended debt fund money.",
+   "value": 59.8,
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI rows of November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f050",
+   "text": "RBI: companies, banks, financial institutions and wealthy people held more than 95% of liquid and money market fund money in September 2018.",
+   "value": 95,
+   "unit": "%",
+   "source": "fsr18",
+   "locator": "para 1.20, Chart 1.27",
+   "as_of": "2018-09-30"
+  },
+  {
+   "id": "f052",
+   "text": "More money left liquid funds than came in, in 28 of 30 quarter-end months from June 2019 to September 2026. The two exceptions: December 2020 (+₹5,102 crore) and June 2021 (+₹2,078 crore).",
+   "value": 28,
+   "unit": "of 30 months",
+   "source": "calc",
+   "locator": "AMFI monthly reports April 2019 to November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f053",
+   "text": "In the other 62 months liquid funds saw a net outflow in 18.",
+   "value": 18,
+   "unit": "of 62 months",
+   "source": "calc",
+   "locator": "AMFI monthly reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "Every March from 2020 to 2026 saw net money leave liquid funds, and every April saw it return.",
+   "value": 7,
+   "unit": "years",
+   "source": "calc",
+   "locator": "AMFI monthly reports",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f055",
+   "text": "Liquid funds, March 2020: ₹110,037 crore net out; April 2020: ₹68,848 crore net in.",
+   "value": -110037,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2020, rounded",
+   "as_of": "2020-04-30"
+  },
+  {
+   "id": "f056",
+   "text": "Liquid funds, March 2021: ₹19,384 crore net out; April 2021: ₹41,507 crore net in.",
+   "value": -19384,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2021, rounded",
+   "as_of": "2021-04-30"
+  },
+  {
+   "id": "f057",
+   "text": "Liquid funds, March 2022: ₹44,604 crore net out; April 2022: ₹28,731 crore net in.",
+   "value": -44604,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2022, rounded",
+   "as_of": "2022-04-30"
+  },
+  {
+   "id": "f058",
+   "text": "Liquid funds, March 2023: ₹56,924 crore net out; April 2023: ₹63,219 crore net in.",
+   "value": -56924,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2023, rounded",
+   "as_of": "2023-04-30"
+  },
+  {
+   "id": "f059",
+   "text": "Liquid funds, March 2024: ₹157,970 crore net out; April 2024: ₹102,752 crore net in.",
+   "value": -157970,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2024, rounded",
+   "as_of": "2024-04-30"
+  },
+  {
+   "id": "f060",
+   "text": "Liquid funds, March 2025: ₹133,034 crore net out; April 2025: ₹118,656 crore net in.",
+   "value": -133034,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2025, rounded",
+   "as_of": "2025-04-30"
+  },
+  {
+   "id": "f061",
+   "text": "Liquid funds, March 2026: ₹134,988 crore net out; April 2026: ₹165,105 crore net in.",
+   "value": -134988,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "liquid fund row, March and April 2026, rounded",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f063",
+   "text": "Money market funds saw a net outflow in 26 of 30 quarter-end months and 10 of the other 62; overnight funds in 18 of 30 and 25 of 62, so overnight funds show much less of a quarter-end pattern.",
+   "value": 26,
+   "unit": "of 30 months",
+   "source": "calc",
+   "locator": "AMFI monthly reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "September 2026: liquid -₹95,743 crore, money market -₹50,846 crore, overnight -₹7,281 crore.",
+   "value": -95743.2,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "September 2026 report",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f065",
+   "text": "SEBI said the September 2026 outflows from liquid and money market funds reflected quarter-end tax and institutional liquidity requirements.",
+   "value": null,
+   "unit": "reason",
+   "source": "sbul26",
+   "locator": "page 14 of the file",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f066",
+   "text": "RBI said net ₹1.8 lakh crore left open ended debt schemes in the half year to March 2026, partly because of advance-tax pressure at the quarter end and year end.",
+   "value": null,
+   "unit": "reason",
+   "source": "fsr26a",
+   "locator": "para 1.44",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f067",
+   "text": "An RBI Bulletin article found a correlation of -0.67 between monthly net flows into debt funds and corporation tax payments.",
+   "value": -0.67,
+   "unit": "correlation",
+   "source": "bul22",
+   "locator": "text at Chart 10",
+   "as_of": "2022-10-17"
+  },
+  {
+   "id": "f068",
+   "text": "An RBI Bulletin article of 2018 tied quarter-end pressure on liquid and money market schemes to company tax and dividend payments.",
+   "value": null,
+   "unit": "reason",
+   "source": "bul18",
+   "locator": "text at Chart 7",
+   "as_of": "2018-10-11"
+  },
+  {
+   "id": "f069",
+   "text": "SBI Liquid Fund, 30 November 2026: yield to maturity 7.03%, average maturity 0.07 years, total expense ratio 0.29% regular and 0.20% direct.",
+   "value": 7.03,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "page 93 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f070",
+   "text": "SBI Overnight Fund, same day: yield 5.63%, average maturity 1 day, total expense ratio 0.15% regular and 0.09% direct.",
+   "value": 5.63,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "page 93 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "SBI Money Market Fund, same day: yield 7.65%, average maturity 0.20 years, total expense ratio 0.65% regular and 0.26% direct.",
+   "value": 7.65,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "page 93 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f077",
+   "text": "ICICI Prudential Liquid Fund (regular, growth): NAV 422.4058 on 16 December 2026 and 422.5059 on 17 December, a gain of ₹23.70 on ₹1,00,000 in a day.",
+   "value": 23.7,
+   "unit": "₹",
+   "source": "nav",
+   "locator": "scheme 103340",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f078",
+   "text": "ICICI Prudential Overnight Fund (regular, growth): NAV 1496.3068 to 1496.5541 over the same day, ₹16.53 on ₹1,00,000.",
+   "value": 16.53,
+   "unit": "₹",
+   "source": "nav",
+   "locator": "scheme 145535",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f079",
+   "text": "Year to 30 November 2026, regular growth plans: ICICI Prudential Liquid 6.40%, SBI Liquid 6.43%, ICICI Prudential Overnight 5.22%, SBI Overnight 5.20%. NAVs of 30 November 2025 and 2026: 395.7837 and 421.1087; 4178.3333 and 4446.7923; 1418.5429 and 1492.5401; 4249.7869 and 4470.6556.",
+   "value": 6.4,
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAVs of 30 November 2025 and 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "Liquid, overnight and money market funds may show returns by simple annualisation for 7, 15 and 30 days if it does not mislead.",
+   "value": null,
+   "unit": "rule",
+   "source": "mc26",
+   "locator": "para 14.2.3, page 233",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f082",
+   "text": "ICICI Prudential Liquid Fund held ₹66,449.19 crore; its largest issuers were Punjab National Bank 6.56%, Union Bank of India 6.52%, Reliance Retail Ventures 6.42% and HDFC Bank 6.31%. Average maturity 30.76 days.",
+   "value": 30.76,
+   "unit": "days",
+   "source": "icfs",
+   "locator": "page 188",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f084",
+   "text": "SBI Overnight Fund held ₹22,363.59 crore: 97.21% cash, cash equivalents and other assets, 2.79% money market instruments.",
+   "value": 97.21,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "page 93 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f085",
+   "text": "ICICI Prudential Overnight Fund held three treasury bills with 3 to 10 days left, 2.30% of its assets in all, inside the 5% allowance.",
+   "value": 2.3,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "page 185: 1.46%, 0.72% and 0.12%",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f086",
+   "text": "Risk-o-meter on 30 November 2026: ICICI Prudential Liquid Fund low to moderate, ICICI Prudential Overnight Fund low.",
+   "value": null,
+   "unit": "level",
+   "source": "icfs",
+   "locator": "pages 185 and 188",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f087",
+   "text": "16 July 2013: 63 of 67 liquid fund growth rows in AMFI's file fell; 65 fell at some point from 12 to 26 July. The deepest fall was Tata Liquidity Management Fund, 0.383%, from 1623.5352 to 1617.3213.",
+   "value": -0.383,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit count on AMFI NAV history; names and headings are today's, merged schemes may be missing",
+   "as_of": "2013-07-26"
+  },
+  {
+   "id": "f088",
+   "text": "22 February 2017: Taurus Liquid Fund lost 7.22% in a day. NAV of one option went from 1001.2209 to 928.9616; all nine rows of the scheme with a NAV that day fell by the same share.",
+   "value": -7.22,
+   "unit": "%",
+   "source": "navh",
+   "locator": "scheme codes 104240, 118891 and seven others; option names not printed",
+   "as_of": "2017-02-22"
+  },
+  {
+   "id": "f089",
+   "text": "September 2018: Union Liquid Fund (regular, growth) lost 3.30%, from 1782.5107 on 13 September to 1723.7046 on 18 September, in two steps of 0.79% and 2.58%.",
+   "value": -3.3,
+   "unit": "%",
+   "source": "navh",
+   "locator": "scheme 115398",
+   "as_of": "2018-09-18"
+  },
+  {
+   "id": "f090",
+   "text": "September 2018: Principal Cash Management Fund lost 7.12%, from 1721.7005 on 16 September to 1599.0507 on 24 September, in two steps of 1.60% and 5.72%.",
+   "value": -7.12,
+   "unit": "%",
+   "source": "navh",
+   "locator": "scheme 100898, listed under liquid fund; option not printed",
+   "as_of": "2018-09-24"
+  },
+  {
+   "id": "f091",
+   "text": "In 12 to 28 September 2018 Union and Principal were the only two houses whose liquid funds show a fall of more than 0.5% that is not a payout option.",
+   "value": 2,
+   "unit": "houses",
+   "source": "calc",
+   "locator": "AMFI file, falls read against option names; rows without a name were checked by hand",
+   "as_of": "2018-09-28"
+  },
+  {
+   "id": "f092",
+   "text": "9 to 31 March 2020: 71 of 80 liquid growth rows, from 30 of 33 houses, fell. The deepest was HSBC Liquid Fund, 0.288%, from 17 to 24 March, regained by 27 March.",
+   "value": -0.288,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit count on AMFI NAV history; names and headings are today's, merged schemes may be missing",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f093",
+   "text": "In the same days 36 of 37 money market fund rows fell. The deepest was DSP Money Market Fund, 1.684%, from 11 to 24 March, regained by 30 March.",
+   "value": -1.684,
+   "unit": "%",
+   "source": "calc",
+   "locator": "FinLit count on AMFI NAV history; names and headings are today's, merged schemes may be missing",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f094",
+   "text": "Of 54 overnight fund rows in March 2020 one slipped, by about 0.0002%, and regained it the next day.",
+   "value": 1,
+   "unit": "of 54 rows",
+   "source": "calc",
+   "locator": "FinLit count on AMFI NAV history; names and headings are today's, merged schemes may be missing",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f095",
+   "text": "From 1 January 2013 to 24 December 2026 ICICI Prudential Liquid Fund's NAV went down from one published day to the next 24 times; six were in 2026. The worst step was -0.16%, on 16 July 2013.",
+   "value": 24,
+   "unit": "times",
+   "source": "calc",
+   "locator": "scheme 103340, regular growth",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f097",
+   "text": "ICICI Prudential Overnight Fund's NAV has not gone down from one published day to the next since it began on 15 November 2018.",
+   "value": 0,
+   "unit": "times",
+   "source": "calc",
+   "locator": "scheme 145535, 2,668 NAVs",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f099",
+   "text": "Net money out of liquid funds in March 2020, ₹1,10,037 crore, was 24.8% of what they held at the end of February.",
+   "value": 24.8,
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI: 1,10,037 ÷ 4,43,108.33",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f100",
+   "text": "In September 2018 net ₹2,11,050 crore left liquid and money market funds, then one line in AMFI's report.",
+   "value": -211050,
+   "unit": "₹ crore",
+   "source": "am18",
+   "locator": "Tables 2.3 and 3",
+   "as_of": "2018-09-30"
+  },
+  {
+   "id": "f101",
+   "text": "Mutual funds held about ₹65 billion of the IL&FS group's debt out of about ₹900 billion.",
+   "value": 65,
+   "unit": "₹ billion",
+   "source": "fsr18",
+   "locator": "para 1.20",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f102",
+   "text": "On 15 July 2013 RBI set the MSF rate at 10.25%, 3 percentage points above the repo rate instead of the usual 1, and limited overnight money to banks at the repo rate.",
+   "value": 10.25,
+   "unit": "%",
+   "source": "ar14",
+   "locator": "chapter III text and chronology, 15 July 2013",
+   "as_of": "2013-07-15"
+  },
+  {
+   "id": "f103",
+   "text": "On 17 July 2013 RBI opened a special repo window of ₹25,000 crore (₹250 billion) at the Bank Rate for banks to lend to mutual funds.",
+   "value": 25000,
+   "unit": "₹ crore",
+   "source": "ar14",
+   "locator": "chronology, entry for 17 July 2013",
+   "as_of": "2013-07-17"
+  },
+  {
+   "id": "f104",
+   "text": "The same day RBI let banks borrow a further 0.5% of their deposits base under the MSF, only for that window.",
+   "value": 0.5,
+   "unit": "% of NDTL",
+   "source": "rbi13",
+   "locator": "para 2",
+   "as_of": "2013-07-17"
+  },
+  {
+   "id": "f105",
+   "text": "On 27 April 2020 RBI opened a ₹50,000 crore facility for mutual funds, at the repo rate for 90 days. RBI said the stress was confined to the high-risk debt fund segment.",
+   "value": 50000,
+   "unit": "₹ crore",
+   "source": "slf",
+   "locator": "paras 1 to 3",
+   "as_of": "2020-04-27"
+  },
+  {
+   "id": "f106",
+   "text": "Of that ₹50,000 crore, banks had ₹2,430 crore outstanding with RBI on 22 June 2020.",
+   "value": 2430,
+   "unit": "₹ crore",
+   "source": "bul21",
+   "locator": "table of measures, entry of 27 April 2020 and its footnote; article by RBI staff",
+   "as_of": "2020-06-22"
+  },
+  {
+   "id": "f107",
+   "text": "Bank savings accounts paid 2.50% a year on RBI's home page as read on 26 December 2026.",
+   "value": 2.5,
+   "unit": "%",
+   "source": "rbihome",
+   "locator": "current rates, savings deposit rate",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f109",
+   "text": "Bank of Baroda, deposits below ₹3 crore from 14 December 2026, general public: 3.50% for 7 to 45 days, 5.00% for 46 to 180 days, 6.25% for 1 year.",
+   "value": 6.25,
+   "unit": "%",
+   "source": "bob",
+   "locator": "domestic term deposits table",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "f114",
+   "text": "An individual who is not a senior citizen, or a Hindu undivided family, can deduct up to ₹10,000 of savings account interest a year, a senior citizen up to ₹50,000 of interest on any deposits.",
+   "value": 10000,
+   "unit": "₹",
+   "source": "ita",
+   "locator": "section 153(2), page 185",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f115",
+   "text": "The new tax regime takes away that deduction: it bars Chapter VIII deductions other than sections 124(1), 124(2), 125(2) and 146.",
+   "value": null,
+   "unit": "rule",
+   "source": "ita",
+   "locator": "section 202(2)(a)(xii), page 227",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f117",
+   "text": "Interest not charged under another head is income from other sources, computed on the cash or mercantile system the person regularly follows; a gain on units arises on transfer or redemption.",
+   "value": null,
+   "unit": "comparison",
+   "source": "ita",
+   "locator": "sections 92(1), 276(1) and 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f122",
+   "text": "United States, September 2008: Reserve Primary Fund held $785 million of Lehman Brothers debt. On 16 September it said it would price its shares at $0.97, and it stopped redemptions from 17 September.",
+   "value": 0.97,
+   "unit": "$ a share",
+   "source": "us10",
+   "locator": "page 2 of the file",
+   "as_of": "2008-09-17"
+  },
+  {
+   "id": "f123",
+   "text": "Investors in that fund later got back more than $0.98 on the dollar.",
+   "value": 0.98,
+   "unit": "$",
+   "source": "us10",
+   "locator": "footnote 11, page 2 of the file",
+   "as_of": "2010-03-04"
+  },
+  {
+   "id": "f124",
+   "text": "On 19 September 2008 the US Treasury announced a temporary guarantee for money market funds that joined, and the Federal Reserve a lending facility.",
+   "value": null,
+   "unit": "event",
+   "source": "us10",
+   "locator": "page 2 of the file; the guarantee has ended",
+   "as_of": "2008-09-19"
+  },
+  {
+   "id": "f125",
+   "text": "A US government or retail money market fund may keep a steady price, usually $1.00; institutional prime and tax-exempt funds must use a floating price to four decimals.",
+   "value": null,
+   "unit": "rule",
+   "source": "usmmf",
+   "locator": "page 3 of the file",
+   "as_of": "2023-08-03"
+  },
+  {
+   "id": "f126",
+   "text": "The 2023 US rule raises daily liquid assets to 25% and weekly liquid assets to 50% of a money market fund.",
+   "value": 25,
+   "unit": "%",
+   "source": "usmmf",
+   "locator": "page 1 of the file",
+   "as_of": "2023-08-03"
+  },
+  {
+   "id": "f127",
+   "text": "From 2 October 2023 US money market funds can no longer use redemption gates under rule 2a-7.",
+   "value": null,
+   "unit": "rule",
+   "source": "usmmf",
+   "locator": "page 49 of the file (51452)",
+   "as_of": "2023-10-02"
+  },
+  {
+   "id": "f128",
+   "text": "US institutional prime and tax-exempt funds must charge a liquidity fee when net redemptions pass 5% of net assets, unless the cost is below 0.01%.",
+   "value": 5,
+   "unit": "%",
+   "source": "usmmf",
+   "locator": "pages 3 and 13 of the file",
+   "as_of": "2023-08-03"
+  },
+  {
+   "id": "f129",
+   "text": "European Union: stable-price money market funds must hold at least 10% in daily and 30% in weekly maturing assets, variable-price funds 7.5% and 15%.",
+   "value": 30,
+   "unit": "%",
+   "source": "eu26",
+   "locator": "Table 1, page 6 of the file",
+   "as_of": "2026-05-11"
+  },
+  {
+   "id": "f130",
+   "text": "In the EU 455 money market funds held about €1.95 trillion at the end of 2024.",
+   "value": 1.95,
+   "unit": "€ trillion",
+   "source": "eu26",
+   "locator": "page 5 of the file",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f131",
+   "text": "In March 2020 no EU money market fund brought in redemption fees or gates or stopped redemptions; the Commission adds that central banks were supporting the markets.",
+   "value": 0,
+   "unit": "funds",
+   "source": "eu23",
+   "locator": "page 13 of the file",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f132",
+   "text": "In May 2026 the Commission named 40% (stable price) and 20% (variable price) of weekly liquid assets as benchmarks for supervisors, and said making them binding minimums would not be proportionate.",
+   "value": 40,
+   "unit": "%",
+   "source": "eu26",
+   "locator": "pages 2 and 13 of the file",
+   "as_of": "2026-05-11"
+  },
+  {
+   "id": "f133",
+   "text": "One BIS study of 68 US prime institutional funds, 6 to 26 March 2020: funds with large investors had cumulative outflows 26% higher.",
+   "value": 26,
+   "unit": "%",
+   "source": "bisq21",
+   "locator": "page 23; Table A, page 24; the authors use a fund's minimum investment as a stand-in for investor size",
+   "as_of": "2020-03-26"
+  },
+  {
+   "id": "f136",
+   "text": "Its limits: US funds only, 21 days, 1,020 fund-day readings, and an R-squared of 0.08 at most. The authors give their own views, not the bank's.",
+   "value": 0.081,
+   "unit": "R-squared",
+   "source": "bisq21",
+   "locator": "Table A, page 24; footnote 1, page 17",
+   "as_of": "2021-03-01"
+  },
+  {
+   "id": "g01",
+   "text": "When market yields rise, paper already issued is worth less; paper that pays in full returns to its face value at maturity. Paper issued below face value earns the gap day by day.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics; size shown by the 91-day example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g02",
+   "text": "Terms used here: a fund investor owns units and shares every gain and loss; a deposit is owed by the bank; repo is a short loan against a security; the other words are explained in the glossary.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g03",
+   "text": "A fund that replaces its paper often earns the rate of the day soon after it changes: overnight funds first, then liquid funds, then money market funds. A deposit keeps the rate it was made at.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g03b",
+   "text": "A NAV worked out on business days carries the interest of the days since the last one.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g04",
+   "text": "In India \"Money Market Fund\" is one SEBI category; the US and EU rules read here use the term for the whole family of such funds.",
+   "value": null,
+   "source": "flm",
+   "locator": "comparison of the SEBI, US and EU texts listed here",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g05",
+   "text": "Yield to maturity leaves out cost, defaults and later changes of paper; a higher yield than similar funds comes from weaker borrowers, longer paper or both.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g06",
+   "text": "A default is a loss of the share of the portfolio lent to that borrower, to the extent money is not recovered; when large owners leave, a fund tends to sell its most liquid paper first.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g07",
+   "text": "Savings money can be used at once within the limits a bank sets; a deposit can be closed early at the bank on its terms; units can be sold in part. The size of an emergency reserve depends on a household's bills, income and insurance.",
+   "value": null,
+   "source": "flm",
+   "locator": "general statements, no figure rests on them",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g08",
+   "text": "Assumptions of the after-tax table: ₹1,00,000 for one year; slabs of 5%, 20% and 30%; cess of 4%; deposit interest compounded each quarter, savings interest simple; no savings deduction, surcharge, rebate, stamp duty or exit load.",
+   "value": 100000,
+   "source": "flm",
+   "locator": "assumptions chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "k05",
+   "text": "Liquid funds keep at least 20% of net assets in cash, government securities, treasury bills and repo on government securities.",
+   "value": 20,
+   "source": "mc26",
+   "locator": "para 5.6.1, page 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k06",
+   "text": "Stress tests cover open ended debt schemes except overnight funds, at least once a month, more often if market conditions require.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.2, pages 70 and 71",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k06b",
+   "text": "The liquidity framework set by AMFI applies to open ended debt schemes except overnight, gilt and 10-year gilt funds.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.7.4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k07",
+   "text": "Debt and money market securities are valued at the average of the prices given by the valuation agencies, whatever their residual maturity, since 30 June 2020.",
+   "value": null,
+   "source": "apr20",
+   "locator": "table, extended date; Master Circular para 10.2.3",
+   "as_of": "2020-06-30"
+  },
+  {
+   "id": "k07b",
+   "text": "Valuation by amortisation, which spreads the gain evenly to maturity, ended with that change.",
+   "value": null,
+   "source": "val19",
+   "locator": "whole circular; date extended by the circular of 30 April 2020",
+   "as_of": "2020-06-30"
+  },
+  {
+   "id": "k09",
+   "text": "Redemption money is transferred within 3 working days from the date of redemption; AMFI lists exceptional circumstances with their own time frame.",
+   "value": 3,
+   "source": "mc26",
+   "locator": "paras 15.3.1 and 15.3.3, page 237",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k10",
+   "text": "A fund house that pays late owes the unitholder interest at 15% a year for the delay, borne by the fund house.",
+   "value": 15,
+   "source": "mc26",
+   "locator": "para 15.4, pages 238 and 239",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k14",
+   "text": "Redemptions may be restricted only when circumstances lead to a systemic crisis or an event that severely constricts market liquidity or the efficient functioning of markets, not for one issuer's illiquid security; at most 10 working days in any 90 calendar days; approval of both boards, SEBI informed; ₹2 lakh always payable.",
+   "value": 90,
+   "source": "mc26",
+   "locator": "para 5.3, pages 71 and 72",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "k20",
+   "text": "Section 76: gains on a fund with more than 65% of its proceeds in debt and money market instruments (or 65% or more in units of such a fund), acquired on or after 1 April 2023, are short-term gains; the share is a yearly average of daily closing figures.",
+   "value": 65,
+   "source": "ita",
+   "locator": "section 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "k23",
+   "text": "Tax deducted at 10% on the entire amount of interest on time deposits with a bank once it exceeds ₹50,000 in a tax year (₹1,00,000 for senior citizens); none on a resident's capital gain on units.",
+   "value": 50000,
+   "source": "ita",
+   "locator": "section 393(1) and (4) (pages 400, 401, 411 and 413)",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "k24",
+   "text": "Deposit insurance: up to ₹5 lakh for each depositor in each bank, principal and interest together.",
+   "value": 500000,
+   "source": "dicgc",
+   "locator": "whole release",
+   "as_of": "2020-02-04"
+  },
+  {
+   "id": "f034b",
+   "text": "SBI Overnight Fund charges no exit load.",
+   "value": 0,
+   "source": "sbifs",
+   "locator": "page 93",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f034c",
+   "text": "ICICI Prudential Overnight Fund charges no exit load.",
+   "value": 0,
+   "source": "icfs",
+   "locator": "page 185",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f069b",
+   "text": "SBI Liquid Fund, 30 November 2026: modified duration 0.07 years.",
+   "value": 0.07,
+   "source": "sbifs",
+   "locator": "page 93",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n01",
+   "text": "If the money is available by 1:30 pm but the application comes after 1:30 pm, a liquid or overnight fund gives the NAV of the day before the next business day.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 9.4.3(a), pages 164 and 165",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n02",
+   "text": "PPFAS notice on Parag Parikh Liquid Fund: with ₹2,10,000 invested the instant limit is ₹50,000, with ₹50,000 it is ₹45,000. Sole proprietors and minors are left out; the bank has to be on IMPS. Cases for suspension: requests above the cash set aside, trouble at RBI or the clearing bank, market illiquidity, market or technical failure, a restriction on normal redemptions.",
+   "value": 45000,
+   "source": "ppiaf",
+   "locator": "whole notice",
+   "as_of": "2023-12-27"
+  },
+  {
+   "id": "n03",
+   "text": "SBI Money Market Fund charges no exit load.",
+   "value": 0,
+   "source": "sbifs",
+   "locator": "page 93",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n04",
+   "text": "The 91-day limit applies also to securities taken over from another scheme.",
+   "value": 91,
+   "source": "mc26",
+   "locator": "para 13.2, page 204",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n05",
+   "text": "ICICI Prudential Money Market Fund: the NAV went down from one published day to the next 112 times from 2013 to 24 December 2026, 43 of them in 2026.",
+   "value": 112,
+   "source": "calc",
+   "locator": "scheme 103633, AMFI NAVs",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "n06",
+   "text": "The load scale is in a SEBI letter of 15 October 2019, by day of exit upon subscription; the steps are 0.0070%, 0.0065%, 0.0060%, 0.0055%, 0.0050% and 0.0045% on days 1 to 6.",
+   "value": 0.007,
+   "source": "let26",
+   "locator": "item 44, pages 44 and 45",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n07",
+   "text": "ICICI Prudential Liquid Fund, regular plan, to 30 November 2026: 5.68% on 7 days, 6.67% on 30 days, 6.40% on 1 year.",
+   "value": 6.67,
+   "source": "icfs",
+   "locator": "page 188",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n08",
+   "text": "Liquid and overnight funds: no parking of funds in short term deposits of scheduled commercial banks.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.6.3, page 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n09",
+   "text": "SEBI's circular of 20 September 2019 brought the 20% liquid asset rule, the two bans for fresh investments, the graded exit load and the 1:30 pm cut-off for liquid funds; government-guaranteed debt is outside the ban on credit support.",
+   "value": 20,
+   "source": "liq19",
+   "locator": "paras A-1 to A-5",
+   "as_of": "2019-09-20"
+  },
+  {
+   "id": "n10",
+   "text": "Liquid and money market funds are stress tested at least once a month for interest rate, credit, liquidity and redemption risk.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.2, pages 70 and 71",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n11",
+   "text": "Borrowing within the day, from 1 September 2026: for payouts, purchases, margin and similar payments, against receivables due the same day, with more allowed for redemptions and payouts; repaid by the end of the day, anything carried overnight comes within regulation 42(1); cost borne by the fund house.",
+   "value": null,
+   "source": "intra26",
+   "locator": "paras 2 and 3",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "n12",
+   "text": "The graded exit load applies to fresh investments in liquid funds from the 30th day after 20 September 2019; the Master Circular speaks of a minimum exit load \"in a liquid and overnight fund\".",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.6.5, page 79; first start in the circular of 20 September 2019, para A-4",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n13",
+   "text": "Stamp duty of 0.005% of the transaction value applies to fund purchases, and the number of units allotted is reduced to that extent.",
+   "value": 0.005,
+   "source": "axis",
+   "locator": "page 58",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "n14",
+   "text": "SBI Liquid Fund, regular plan: NAV 1889.2991 on 15 July 2013, 1886.0524 on 16 July, 1889.5960 on 22 July; it slipped once more on 24 July.",
+   "value": 1889.596,
+   "source": "nav",
+   "locator": "scheme 105280",
+   "as_of": "2013-07-24"
+  },
+  {
+   "id": "n15",
+   "text": "SEBI settlement order of 23 July 2020, Taurus Asset Management Company: four schemes had debt of Ballarpur Industries, which defaulted in February 2017; alleged breaches of valuation norms and of the rules on fraudulent and unfair trade practices; settled \"without admitting or denying the findings of fact and conclusions of law\" on payment of ₹1,94,82,201; the company said unitholders were already compensated with ₹9,63,883.61. The order names no scheme.",
+   "value": 19482201,
+   "source": "tord",
+   "locator": "paras 1 to 6",
+   "as_of": "2020-07-23"
+  },
+  {
+   "id": "n16",
+   "text": "SEBI's annual report for 2019-20 says it reviewed the rules \"in light of a few credit events in the fixed income market in September 2018\".",
+   "value": null,
+   "source": "ar20",
+   "locator": "Risk Management by Mutual Funds (page 102 of the file)",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "n17",
+   "text": "About $300 billion, 14% of the assets of US taxable prime money market funds, left in the week of 15 September 2008.",
+   "value": 300,
+   "source": "us10",
+   "locator": "page 2 of the file",
+   "as_of": "2008-09-19"
+  },
+  {
+   "id": "n18",
+   "text": "Bank of Baroda, premature withdrawal of term deposits: no penalty on deposits up to ₹5 lakh that stayed at least 12 months; otherwise, below ₹1 crore, 1% off the rate for the period the deposit stayed.",
+   "value": 1,
+   "source": "bob",
+   "locator": "notes on premature withdrawal",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "n19",
+   "text": "RBI: mutual funds pass the default risk on to investors \"as a pass-through vehicle\".",
+   "value": null,
+   "source": "fsr18",
+   "locator": "para 1.20",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "n20",
+   "text": "Under the DICGC Act as amended in 2021, depositors get up to ₹5 lakh within 90 days of All Inclusive Directions; the bank sends its list of depositors within 45 days.",
+   "value": 90,
+   "source": "pib22",
+   "locator": "whole release",
+   "as_of": "2022-12-12"
+  },
+  {
+   "id": "h01",
+   "text": "A person who asks for no tax to be deducted from income on units, interest on securities or dividends will be able to give the declaration electronically to a depository, from 1 April 2027, for units and listed securities held there.",
+   "value": null,
+   "source": "fa26",
+   "locator": "section 84 (page 56)",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "h02",
+   "text": "The common advertisement code of 18 December 2026 starts on 8 April 2027.",
+   "value": null,
+   "source": "adcode",
+   "locator": "paras 2 and 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "h03",
+   "text": "Lists read for announced changes: SEBI circulars of 27 October to 23 December 2026, consultation papers of 11 August to 24 December 2026, press releases of 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "h04",
+   "text": "US changes after August 2023 were not searched.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "h05",
+   "text": "AMFI's history files carry today's scheme names and headings; schemes merged or closed since may be missing.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of the method",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "h06",
+   "text": "No primary source was found for the cause of the fall in Union Liquid Fund in September 2018; searched on 26 and 27 December 2026.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n21",
+   "text": "Bank of Baroda: interest on term deposits is calculated at quarterly compounding intervals.",
+   "value": null,
+   "source": "bob",
+   "locator": "Interest Payment",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "n22",
+   "text": "DICGC lists mutual funds and exchange traded funds under what deposit insurance does not cover.",
+   "value": null,
+   "source": "dicgcg",
+   "locator": "What's not covered",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n23",
+   "text": "ICICI Prudential Liquid Fund: the load depends on the day of exit counted from the date of allotment.",
+   "value": null,
+   "source": "icfs",
+   "locator": "page 188",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n24",
+   "text": "The boards of Taurus Asset Management Company and Taurus Investment Trust Company met on 22 February 2017 and suspended subscriptions from 23 February 2017 in Taurus Liquid Fund, Ultra Short Term Bond Fund, Short Term Income Fund and Dynamic Income Fund \"on account of certain unavoidable circumstances\".",
+   "value": null,
+   "source": "tadd",
+   "locator": "whole notice",
+   "as_of": "2017-02-23"
+  },
+  {
+   "id": "n26",
+   "text": "Taurus Liquid Fund held commercial paper of Ballarpur Industries: ₹40 crore not repaid on 20 February 2017 and ₹31.25 crore on 22 February 2017; the fund house marked the paper down to zero on 22 February. NAV ₹1,751.63 on 20 February and ₹1,625.51 on 22 February 2017, the difference counted as loss the fund's registrar avoided on each unit by its sale on 20 February; the order imposed a penalty on the registrar, which had denied the charge. The NAV of 20 February was computed without the default. The boards decided on 22 February on full provision and to stop fresh sales in the four schemes, which the order names.",
+   "value": 1625.51,
+   "source": "kao",
+   "locator": "paras 5 to 11, 43, 55, 57, 78 and 80, pages 2 to 5 and 54",
+   "as_of": "2021-12-22"
+  },
+  {
+   "id": "n26b",
+   "text": "The company that Taurus's registrar became part of says that it denied the allegations and that the penalty of ₹15 million in SEBI's order of 22 December 2021 was paid within the prescribed time.",
+   "value": 15,
+   "unit": "₹ million",
+   "source": "kdr",
+   "locator": "page 39",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "n26c",
+   "text": "The company that Taurus's registrar became part of says that it denied the allegations and that the penalty of ₹15 million in SEBI's order of 22 December 2021 was paid within the prescribed time.",
+   "value": 15,
+   "unit": "₹ million",
+   "source": "krh",
+   "locator": "page 50 of the file",
+   "as_of": "2022-12-10"
+  },
+  {
+   "id": "n25",
+   "text": "Principal Cash Management Fund, now Sundaram Liquid Fund, had ₹56.50 crore of commercial paper of IL&FS Financial Services that matured on 24 September 2018; the issuer defaulted and it was carried at \"Nil\" value; total recovery 18.81% as on 16 July 2026, in cash and infrastructure trust units. The note does not mention the NAV of September 2018.",
+   "value": 56.5,
+   "source": "sund",
+   "locator": "pages 1 to 3",
+   "as_of": "2026-07-16"
+  },
+  {
+   "id": "p01",
+   "text": "Composition by ratings, 30 November 2026. SBI Overnight Fund: sovereign 1.60%, \"Below A1+, A1+\" 1.19%, cash, cash equivalents, derivatives and others 97.21%. SBI Liquid Fund: AA, AA+, AAA and equivalent 0.67%, sovereign 6.08%, \"Below A1+, A1+\" 78.31%, cash and others 14.94%. SBI Money Market Fund: sovereign 11.05%, \"Below A1+, A1+\" 84.61%, cash and others 4.34%.",
+   "value": 78.31,
+   "source": "sbifs",
+   "locator": "page 93, Composition by Ratings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "p02",
+   "text": "Every debt scheme is placed in one of 9 cells of the Potential Risk Class matrix, by the most interest rate risk and the most credit risk it may take; a move to a riskier cell is a fundamental attribute change.",
+   "value": 9,
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 101",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "p03",
+   "text": "SBI Overnight Fund: relatively low interest rate risk and relatively low credit risk. SBI Liquid Fund and SBI Money Market Fund: relatively low interest rate risk and moderate credit risk (B-I).",
+   "value": null,
+   "source": "sbifs",
+   "locator": "pages 95, 97 and 101",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "p04",
+   "text": "ICICI Prudential Overnight Fund: relatively low interest rate risk and relatively low credit risk (A-I). ICICI Prudential Liquid Fund: relatively low interest rate risk and moderate credit risk (B-I).",
+   "value": null,
+   "source": "icfs",
+   "locator": "pages 187 and 190",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "p05",
+   "text": "Swing pricing covers open ended debt schemes except overnight, gilt and 10-year gilt funds. In a market dislocation it is mandated for schemes with high or very high risk on the Risk-o-meter in cells A-III, B-II, B-III, C-I, C-II and C-III; optional in A-I, A-II and B-I; incoming and outgoing investors get the adjusted NAV; redemptions up to ₹2 lakh for each scheme are exempt.",
+   "value": 2,
+   "source": "mc26",
+   "locator": "para 5.8, pages 80 to 82",
+   "as_of": "2026-03-20"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c_three",
+   "fn": "total",
+   "args": {
+    "values": [
+     109621.41,
+     727980.1,
+     277618.74
+    ]
+   },
+   "result": 1115220.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,15,220"
+  },
+  {
+   "id": "c_share",
+   "fn": "ratio",
+   "args": {
+    "part": 1115220.25,
+    "whole": 1864615.58
+   },
+   "result": 0.598,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "59.8%"
+  },
+  {
+   "id": "c_avl",
+   "fn": "ratio",
+   "args": {
+    "part": 72798010.0,
+    "whole": 4522059
+   },
+   "result": 16.1,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "₹16.1 lakh"
+  },
+  {
+   "id": "c_avo",
+   "fn": "ratio",
+   "args": {
+    "part": 10962141.0,
+    "whole": 843891
+   },
+   "result": 13.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "₹13.0 lakh"
+  },
+  {
+   "id": "c_avm",
+   "fn": "ratio",
+   "args": {
+    "part": 27761874.0,
+    "whole": 550093
+   },
+   "result": 50.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "₹50.5 lakh"
+  },
+  {
+   "id": "c_iaf",
+   "fn": "ratio",
+   "args": {
+    "part": 50000,
+    "whole": 0.9
+   },
+   "result": 55556.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹55,556"
+  },
+  {
+   "id": "c_l1",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 7e-05
+   },
+   "result": 7.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹7.00"
+  },
+  {
+   "id": "c_l2",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 6.5e-05
+   },
+   "result": 6.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹6.50"
+  },
+  {
+   "id": "c_l3",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 6e-05
+   },
+   "result": 6.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹6.00"
+  },
+  {
+   "id": "c_l4",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 5.5e-05
+   },
+   "result": 5.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹5.50"
+  },
+  {
+   "id": "c_l5",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 5e-05
+   },
+   "result": 5.0,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹5.00"
+  },
+  {
+   "id": "c_l6",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 4.5e-05
+   },
+   "result": 4.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹4.50"
+  },
+  {
+   "id": "c_tb",
+   "fn": "total",
+   "args": {
+    "values": [
+     1.46,
+     0.72,
+     0.12
+    ]
+   },
+   "result": 2.3,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.30%"
+  },
+  {
+   "id": "c_dl",
+   "fn": "ratio",
+   "args": {
+    "part": 6740,
+    "whole": 365
+   },
+   "result": 18.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹18.47"
+  },
+  {
+   "id": "c_do",
+   "fn": "ratio",
+   "args": {
+    "part": 5480,
+    "whole": 365
+   },
+   "result": 15.01,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹15.01"
+  },
+  {
+   "id": "c_six",
+   "fn": "ratio",
+   "args": {
+    "part": 40440,
+    "whole": 365
+   },
+   "result": 111.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹111"
+  },
+  {
+   "id": "c_n1",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.00023697591273608154
+   },
+   "result": 23.7,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹23.70"
+  },
+  {
+   "id": "c_n2",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.00016527359228746263
+   },
+   "result": 16.53,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "₹16.53"
+  },
+  {
+   "id": "c_70",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0007
+   },
+   "result": 70.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹70"
+  },
+  {
+   "id": "c_4d",
+   "fn": "ratio",
+   "args": {
+    "part": 25550,
+    "whole": 6740
+   },
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "4 days"
+  },
+  {
+   "id": "c_p7",
+   "fn": "ratio",
+   "args": {
+    "part": 100000,
+    "whole": 1.0174520547945205
+   },
+   "result": 98284.73,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹98,284.73"
+  },
+  {
+   "id": "c_p8",
+   "fn": "ratio",
+   "args": {
+    "part": 100000,
+    "whole": 1.019945205479452
+   },
+   "result": 98044.48,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹98,044.48"
+  },
+  {
+   "id": "c_pd",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1.019945205479452,
+    "end": 1.0174520547945205
+   },
+   "result": -0.0024,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.24%"
+  },
+  {
+   "id": "c_r1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 395.7837,
+    "end": 421.1087
+   },
+   "result": 0.064,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.40%"
+  },
+  {
+   "id": "c_r2",
+   "fn": "absolute_return",
+   "args": {
+    "start": 4178.3333,
+    "end": 4446.7923
+   },
+   "result": 0.0643,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.43%"
+  },
+  {
+   "id": "c_r3",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1418.5429,
+    "end": 1492.5401
+   },
+   "result": 0.0522,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.22%"
+  },
+  {
+   "id": "c_r4",
+   "fn": "absolute_return",
+   "args": {
+    "start": 4249.7869,
+    "end": 4470.6556
+   },
+   "result": 0.052,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.20%"
+  },
+  {
+   "id": "c_sav",
+   "fn": "ratio",
+   "args": {
+    "part": 10000,
+    "whole": 0.025
+   },
+   "result": 400000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,00,000"
+  },
+  {
+   "id": "c_sd",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 5e-05
+   },
+   "result": 5.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹5"
+  },
+  {
+   "id": "c_tau",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1001.2209,
+    "end": 928.9616
+   },
+   "result": -0.0722,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.22%"
+  },
+  {
+   "id": "c_uni",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1782.5107,
+    "end": 1723.7046
+   },
+   "result": -0.033,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.30%"
+  },
+  {
+   "id": "c_pri",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1721.7005,
+    "end": 1599.0507
+   },
+   "result": -0.0712,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.12%"
+  },
+  {
+   "id": "c_mar",
+   "fn": "ratio",
+   "args": {
+    "part": 110037.06,
+    "whole": 443108.33
+   },
+   "result": 0.248,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "24.8%"
+  },
+  {
+   "id": "c_a05l",
+   "fn": "less",
+   "args": {
+    "amount": 6398.697066099479,
+    "minus": 332.73224743717293
+   },
+   "result": 6066.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,066"
+  },
+  {
+   "id": "c_a05d",
+   "fn": "less",
+   "args": {
+    "amount": 6398.0162143707275,
+    "minus": 332.69684314727783
+   },
+   "result": 6065.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,065"
+  },
+  {
+   "id": "c_a05o",
+   "fn": "less",
+   "args": {
+    "amount": 5216.423133907333,
+    "minus": 271.25400296318134
+   },
+   "result": 4945.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,945"
+  },
+  {
+   "id": "c_a05s",
+   "fn": "less",
+   "args": {
+    "amount": 2500.0,
+    "minus": 130.0
+   },
+   "result": 2370.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,370"
+  },
+  {
+   "id": "c_a20l",
+   "fn": "less",
+   "args": {
+    "amount": 6398.697066099479,
+    "minus": 1330.9289897486917
+   },
+   "result": 5068.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,068"
+  },
+  {
+   "id": "c_a20d",
+   "fn": "less",
+   "args": {
+    "amount": 6398.0162143707275,
+    "minus": 1330.7873725891113
+   },
+   "result": 5067.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,067"
+  },
+  {
+   "id": "c_a20o",
+   "fn": "less",
+   "args": {
+    "amount": 5216.423133907333,
+    "minus": 1085.0160118527253
+   },
+   "result": 4131.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,131"
+  },
+  {
+   "id": "c_a20s",
+   "fn": "less",
+   "args": {
+    "amount": 2500.0,
+    "minus": 520.0
+   },
+   "result": 1980.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,980"
+  },
+  {
+   "id": "c_a30l",
+   "fn": "less",
+   "args": {
+    "amount": 6398.697066099479,
+    "minus": 1996.3934846230375
+   },
+   "result": 4402.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,402"
+  },
+  {
+   "id": "c_a30d",
+   "fn": "less",
+   "args": {
+    "amount": 6398.0162143707275,
+    "minus": 1996.181058883667
+   },
+   "result": 4402.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,402"
+  },
+  {
+   "id": "c_a30o",
+   "fn": "less",
+   "args": {
+    "amount": 5216.423133907333,
+    "minus": 1627.524017779088
+   },
+   "result": 3589.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,589"
+  },
+  {
+   "id": "c_a30s",
+   "fn": "less",
+   "args": {
+    "amount": 2500.0,
+    "minus": 780.0
+   },
+   "result": 1720.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,720"
+  },
+  {
+   "id": "c_fd",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.015625,
+    "years": 4
+   },
+   "result": 106398.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,06,398"
+  },
+  {
+   "id": "c_fdr",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100000,
+    "end": 106398.01621437073
+   },
+   "result": 0.064,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.40%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "Liquid funds buy debt and money market securities with maturity of up to 91 days, and take none longer from another scheme.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.13/150975/09 of 19 January 2009, which set 182 days from 1 February 2009 and then 91 days, with transfers between schemes covered from 1 November 2009, as carried by the 2012 Master Circular; now Master Circular of 20 March 2026, para 13.2 (pages 204 and 205)",
+   "effective": "2009-05-01",
+   "source": "mc12",
+   "applies_to": "liquid fund schemes and plans",
+   "effective_basis": "start",
+   "start_read": "2012 Master Circular, footnote 251: \"w.e.f May 01, 2009\"; the 2009 circular itself was not found",
+   "other_dates": "182 days from 1 February 2009; transfers between schemes from 1 November 2009"
+  },
+  {
+   "id": "r02",
+   "rule": "Overnight funds may put up to 5% of net assets in government securities or treasury bills of up to 30 days, to place as margin and collateral.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 1.3.2; now Master Circular of 20 March 2026, para 3.8.2 (page 32)",
+   "effective": "2022-01-09",
+   "source": "dec21",
+   "applies_to": "overnight funds",
+   "effective_basis": "count",
+   "other_dates": "issued 10 December 2021; effective from the 30th day (para 5.1)"
+  },
+  {
+   "id": "r03",
+   "rule": "A NAV is worked out for every calendar day.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.11/78450/06, clause 5(3); now Master Circular of 20 March 2026, para 9.3.1 (page 161)",
+   "effective": "2006-10-16",
+   "source": "cut06",
+   "applies_to": "liquid fund schemes and plans; overnight funds are named in the present text",
+   "effective_basis": "start",
+   "start_read": "clause 11: \"effective from October 16, 2006\""
+  },
+  {
+   "id": "r04",
+   "rule": "Purchase cut-off of 1:30 pm, in place of 2:00 pm, for both the application and the money.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101 of 20 September 2019, para A-5 and C-3; now Master Circular of 20 March 2026, para 9.4.3(a) (pages 164 and 165)",
+   "effective": "2019-10-20",
+   "source": "liq19",
+   "applies_to": "purchase of units in liquid and overnight funds",
+   "effective_basis": "count",
+   "other_dates": "issued 20 September 2019; effective from the 30th day"
+  },
+  {
+   "id": "r05",
+   "rule": "Redemption requests by 3 pm get the NAV of the day before the next business day.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No.11/78450/06, clause 5(2); now Master Circular of 20 March 2026, para 9.4.3(b) (page 165)",
+   "effective": "2006-10-16",
+   "source": "cut06",
+   "applies_to": "repurchase of units in liquid fund schemes and plans; overnight funds are named in the present text",
+   "effective_basis": "start",
+   "start_read": "clause 11: \"effective from October 16, 2006\""
+  },
+  {
+   "id": "r26",
+   "rule": "Online redemption requests in overnight funds have until 7 pm for the NAV of the day before the next business day.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2025/56 of 22 April 2025, paras 3 and 4; now Master Circular of 20 March 2026, para 9.4.3(b) (page 165)",
+   "effective": "2025-06-01",
+   "source": "cut25",
+   "applies_to": "overnight fund units, for requests received online",
+   "effective_basis": "start",
+   "start_read": "para 4: \"shall come into force from June 01, 2025\""
+  },
+  {
+   "id": "r06",
+   "rule": "Instant access: same-day payment up to ₹50,000 or 90% of the latest value, whichever is lower, per day, per scheme, per investor.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2017/39, part A; now Master Circular of 20 March 2026, para 15.11 (pages 244 and 245)",
+   "effective": "2017-05-08",
+   "source": "iaf17",
+   "applies_to": "resident individual investors in liquid schemes, where the fund house offers it",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r07",
+   "rule": "Instant access may also be offered in overnight schemes.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/608; now Master Circular of 20 March 2026, para 15.11.1(a) (page 244)",
+   "effective": "2021-07-30",
+   "source": "iaf21",
+   "applies_to": "overnight schemes",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r08",
+   "rule": "Redemption money is paid within three working days. AMFI lists exceptional circumstances with their own time frame.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para 2(II), which prints no start date; now Master Circular of 20 March 2026, paras 15.3.1 and 15.3.3 (page 237)",
+   "effective": "2022-11-25",
+   "source": "pay22",
+   "applies_to": "unitholders redeeming units, except in schemes with at least 80% in overseas investments, which have five days",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r09",
+   "rule": "A fund house that pays redemption money late owes interest of 15% a year for the delay, at its own cost.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-I DOF2/P/CIR/2022/161 of 25 November 2022, para III, which prints no start date and replaced a circular of 19 May 2000; now Master Circular of 20 March 2026, para 15.4 (page 238)",
+   "effective": "2022-11-25",
+   "source": "pay22",
+   "applies_to": "fund houses, for redemption and repurchase proceeds paid late",
+   "effective_basis": "issue",
+   "other_dates": "19 May 2000 is the date of the circular replaced, which was not read"
+  },
+  {
+   "id": "r10",
+   "rule": "A graded exit load applies to money taken out within seven days: 0.0070% on day 1 down to 0.0045% on day 6, none from day 7.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101 of 20 September 2019, para A-4; scale in SEBI's letter of 15 October 2019 (policy letters, item 44); now Master Circular of 20 March 2026, para 5.6.5 (page 79)",
+   "effective": "2019-10-20",
+   "source": "liq19",
+   "applies_to": "fresh investments in liquid funds",
+   "effective_basis": "count",
+   "other_dates": "issued 20 September 2019; fresh investments from the 30th day; scale of 15 October 2019"
+  },
+  {
+   "id": "r11",
+   "rule": "Liquid funds hold at least 20% of net assets in liquid assets: cash, government securities, treasury bills and repo on government securities.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101, which printed 1 April 2020; timeline moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 5.6",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "liquid funds",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed start; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r12",
+   "rule": "Liquid and overnight funds may not park waiting money in short-term deposits of scheduled commercial banks.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101, para A-2; now Master Circular of 20 March 2026, para 5.6.3 (page 78)",
+   "effective": "2019-09-20",
+   "source": "liq19",
+   "applies_to": "liquid and overnight funds, for fresh investments",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r13",
+   "rule": "Liquid and overnight funds may not buy debt with structured obligations or credit enhancement; debt with a government guarantee is excepted.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/101, para A-3; now Master Circular of 20 March 2026, para 5.6.4 (pages 78 and 79)",
+   "effective": "2019-09-20",
+   "source": "liq19",
+   "applies_to": "liquid and overnight funds, for fresh investments",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r14",
+   "rule": "Other open ended debt schemes hold at least 10% of net assets in liquid assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 4; now Master Circular of 20 March 2026, para 5.7",
+   "effective": "2021-02-01",
+   "source": "liq20",
+   "applies_to": "open ended debt schemes except overnight, liquid, gilt and 10-year gilt funds; money market funds are inside",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r15",
+   "rule": "Stress tests of liquid and money market funds at least once a month.",
+   "instrument": "SEBI circular CIR/IMD/DF/03/2015; now Master Circular of 20 March 2026, para 5.2 (pages 70 and 71)",
+   "effective": "2015-04-30",
+   "source": "stress15",
+   "applies_to": "liquid and money market schemes",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r16",
+   "rule": "A further liquidity framework set by AMFI (redemption at risk and conditional redemption at risk) sizes liquid assets to the investors a scheme has.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583, para 4; now Master Circular of 20 March 2026, para 5.7.4",
+   "effective": "2021-12-01",
+   "source": "lrm21",
+   "applies_to": "open ended debt schemes, existing on that date or launched later, except overnight, gilt and 10-year gilt funds",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r17",
+   "rule": "Debt and money market securities are valued at the average of the prices given by the valuation agencies; spreading a gain evenly to maturity (amortisation) ended.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102, which printed 1 April 2020; timeline moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 10.2.3 (pages 173 to 178)",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "all money market and debt securities irrespective of residual maturity",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed start; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r18",
+   "rule": "Specified debt schemes put 0.25% of their assets, and their fund houses 0.02% of those assets once, in the Corporate Debt Market Development Fund, which buys listed investment-grade paper from them in a market dislocation.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; now Master Circular of 20 March 2026, chapter 18 (pages 272 to 276)",
+   "effective": "2023-07-27",
+   "source": "cdinv",
+   "applies_to": "open ended debt oriented schemes and conservative hybrid funds, excluding overnight funds, gilt funds, index funds and ETFs, and their AMCs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r19",
+   "rule": "Redemptions may be restricted only in circumstances leading to a systemic crisis, or an event that severely constricts market liquidity or the efficient functioning of markets; at most 10 working days in 90 calendar days, with ₹2 lakh always payable.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57; now Master Circular of 20 March 2026, para 5.3 (pages 71 and 72)",
+   "effective": "2016-05-31",
+   "source": "red16",
+   "applies_to": "schemes launched on or after 31 May 2016",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r20",
+   "rule": "The same limits on restricting redemptions apply to schemes that already existed on 31 May 2016.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); now Master Circular of 20 March 2026, para 5.3",
+   "effective": "2016-07-01",
+   "source": "red16",
+   "applies_to": "existing schemes on the date of the circular",
+   "effective_basis": "start",
+   "other_dates": "31 May 2016 is the circular's date, which marks the schemes covered, not a second start"
+  },
+  {
+   "id": "r21",
+   "rule": "Intraday borrowing by a mutual fund, including for redemptions, is to be repaid by the end of the day, anything carried overnight comes within regulation 42(1), and any cost of the intraday borrowing is borne by the AMC.",
+   "instrument": "SEBI circular HO/(92)2026-IMD-POD-2/I/16006/2026 of 10 July 2026, paras 2 and 3; later than the Master Circular",
+   "effective": "2026-09-01",
+   "source": "intra26",
+   "applies_to": "mutual funds that avail intraday borrowings, and their AMCs",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r22",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "r23",
+   "rule": "Savings account interest up to ₹10,000 a year can be deducted by an individual who is not a senior citizen and by a Hindu undivided family; a senior citizen can deduct up to ₹50,000 of interest on any deposits. Not in the new regime.",
+   "instrument": "Income-tax Act, 2025, sections 153 and 202(2) (earlier sections 80TTA, 80TTB and 115BAC)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "individuals and Hindu undivided families with interest from a bank, co-operative bank or post office",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r24",
+   "rule": "Once interest on time deposits with a bank exceeds ₹50,000 in a tax year (₹1,00,000 for senior citizens), tax is deducted at 10% on the entire amount. No tax is deducted on a resident's capital gain from fund units.",
+   "instrument": "Income-tax Act, 2025, section 393(1) table and 393(4) (pages 400, 401, 411 and 413); rate in the Finance Act, 2026, First Schedule Part II",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "payments to residents",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "r25",
+   "rule": "A bank deposit is insured up to ₹5 lakh for each depositor in each bank, principal and interest together. The guide of DICGC, the insurer, lists mutual funds as not covered.",
+   "instrument": "DICGC limit announced in the RBI press release of 4 February 2020",
+   "effective": "2020-02-04",
+   "source": "dicgc",
+   "applies_to": "depositors in insured banks",
+   "effective_basis": "start",
+   "start_read": "RBI press release 2019-2020/1878: raised \"with effect from February 4, 2020\""
+  },
+  {
+   "id": "r27",
+   "rule": "Each debt scheme sits in one of nine cells of the Potential Risk Class matrix: the most interest rate risk it may take (Macaulay duration up to 1 year, up to 3 years, any) against the most credit risk it may take (credit risk value of 12 or more, 10 or more, below 10). Moving to a riskier cell is a change of a fundamental attribute.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573, para 28; now Master Circular of 20 March 2026, para 6.18 (pages 98 to 103)",
+   "effective": "2021-12-01",
+   "source": "prc",
+   "applies_to": "all the existing debt schemes and all the debt schemes to be launched",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r28",
+   "rule": "Swing pricing: when SEBI declares a market dislocation, the NAV of high risk debt schemes in cells A-III, B-II, B-III, C-I, C-II and C-III is cut by at least 1% to 2%, so those who leave bear the cost of selling; those who enter get the same adjusted NAV. Redemptions up to ₹2 lakh per investor per scheme are exempt.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, which printed 1 March 2022; start moved to 1 May 2022 by circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24 of 25 February 2022; now Master Circular of 20 March 2026, para 5.8 (pages 80 to 83)",
+   "effective": "2022-05-01",
+   "source": "swingx",
+   "applies_to": "open ended debt schemes except overnight funds, gilt funds and 10-year gilt funds; compulsory for those with high or very high risk in the cells named",
+   "effective_basis": "start",
+   "other_dates": "1 March 2022 was the first printed start; the circular of 25 February 2022 put it off"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "A person who asks for no tax to be deducted from income on units, interest on securities or dividends will be able to give one electronic declaration to the depository for units and listed securities held there.",
+   "stage": "enacted, effective later",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "fa26"
+  },
+  {
+   "id": "a2",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  }
+ ],
+ "questions": [
+  {
+   "q": "How long does a liquid fund take to pay redemption money?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much can be withdrawn instantly from a liquid fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a liquid fund lose money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is money in a liquid fund insured like a bank deposit?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does it cost to leave a liquid fund in the first week?",
+   "bank_ids": []
+  },
+  {
+   "q": "How do savings accounts, fixed deposits and liquid funds compare for emergency money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a liquid fund earn on weekends and holidays?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does money leave liquid funds in March?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are gains on liquid and overnight funds taxed?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which is less risky, an overnight fund or a liquid fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a liquid fund stop investors from taking money out?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/mutual-fund-and-sip-flows",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/economy/rbi-monetary-policy",
+   "/learn/economy/bank-credit-and-deposits",
+   "/learn/tools/mutual-funds-etfs"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A liquid fund may buy debt and money market securities of up to 91 calendar days."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Each day the fund adds one day of accrual, takes off one day of its expense ratio, and adjusts for the day's prices."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "A liquid fund buys paper of banks and companies with up to 91 days left."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Net accrual for a day = amount × (yield − expense ratio) ÷ 365"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A liquid fund keeps at least 20% of its net assets in liquid assets: cash, government securities, treasury bills and repo on government securities."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Two general changes reach their investors in April 2027."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Units of these funds bought on or after 1 April 2023 give a short-term gain however long they are owned, taxed at the investor's slab rate."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "A US government or retail money market fund may keep a steady price, usually $1.00 a share."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The next day 63 of the 67 liquid fund growth plans in AMFI's file fell."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "From 2020 to 2026 each March saw net money leave liquid funds and each April saw net money come in."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Even short paper may find few buyers on a bad day."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A liquid fund yielding clearly more than others has weaker borrowers or longer paper."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 62,
+  "calcs_recomputed": 47,
+  "findings": 24,
+  "fixed": 24,
+  "notes": 11
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report and one house's factsheet each quarter, after the quarter-end month is out; redo the count of falls and the one-year returns; check the deposit and savings rates; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "AMFI report for December 2026 and March 2027: quarter-end flows",
+   "Any SEBI circular on instant access, cut-off times, exit load or liquid assets of these funds",
+   "AMFI review of the exit load scale",
+   "RBI Financial Stability Report: stress tests of debt schemes",
+   "Finance Bill, 2027: sections 76, 153, 202 and 393 of the Income-tax Act, 2025",
+   "DICGC insurance limit"
+  ]
+ },
+ "glossary": {
+  "T+1": "One working day after the day a request counts for. Fund houses use it for the day they pay.",
+  "Instant access facility": "A same-day online payout from a liquid or overnight fund, up to a daily limit.",
+  "Money market": "The market for loans and paper that are repaid within a year.",
+  "Treasury bill": "A short-term loan to the Government of India, issued below face value.",
+  "Commercial paper": "A short-term promise to pay, issued by a company below face value.",
+  "Certificate of deposit": "A tradable short-term deposit receipt issued by a bank.",
+  "Repo": "A short loan in which the borrower sells a security and agrees to take it back at a set price.",
+  "Accrual": "The part of a paper's return that belongs to each day that passes.",
+  "Liquid assets": "In SEBI's rule for these funds: cash, government securities, treasury bills and repo on government securities.",
+  "Average maturity": "The average time until a fund's paper is repaid, weighted by size.",
+  "Quarter end": "The end of March, June, September or December; companies' advance tax falls due in the same months.",
+  "All Inclusive Directions": "RBI orders that can stop or limit withdrawals from a bank in trouble."
+ }
+}
