@@ -1,0 +1,3023 @@
+{
+ "schema": 1,
+ "doc_id": "K059",
+ "path": "/learn/knowledge/mutual-funds/fund-of-funds",
+ "title": "Fund of Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What a scheme that owns other funds costs in both layers, why some international funds are feeders, how an ETF's market price gets into its NAV, when the door closes, and how it is taxed.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A fund of funds is a mutual fund that puts its money into other funds, not directly into shares, bonds or gold. In India at least 95% of its assets go into those funds, by SEBI's rules, and investors bear the costs of both layers.",
+   "body_html": "<p>The idea is simple: one scheme on top, one or more funds below. What needs care is what the extra layer does to cost, price, timing and tax. This page follows a rupee through both layers, with the papers of Indian fund houses at hand.</p><ul><li><b>What it is for.</b> It lets a person reach a gold ETF without a demat account, own a mix of funds through one folio, or reach a foreign fund in rupees.</li><li><b>Why some international funds use one.</b> An Indian house can pass the money to one foreign fund whose manager already picks the shares. Such a scheme is often called a feeder.</li><li><b>Two layers of cost.</b> The scheme charges its own expenses, and the fund below has already taken its own. SEBI caps the two together at 0.90%, 2.10% or 1.85% a year, by type, before levies.</li><li><b>Price.</b> A fund of funds values ETF units at their market price, not at their NAV. If the ETF trades above its NAV, that gap is inside the fund of funds too.</li><li><b>Doors that close.</b> Overseas ones have been shut to new money when a limit was near. In October 2026 five houses stopped fresh money into gold ones on the same day.</li><li><b>Tax.</b> It follows what is inside. On FinLit's reading most kinds do not get the tax treatment of share funds.</li></ul><p>India had 164 domestic funds of funds with ₹2,08,879.20 crore on 30 November 2026, and 52 that invest overseas with ₹40,741.01 crore (AMFI). Schemes are named here as examples, because their papers could be read. The page describes; it suggests no scheme and no action. Funds of funds that invest in private equity or venture capital funds are a different thing, and <a href=\"/learn/knowledge/alternative-investments/fund-of-funds-in-private-markets\">a page of their own</a> is set aside for them.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "SEBI's regulations define a fund of funds as a scheme that invests primarily in other schemes, either of the same mutual fund or of other mutual funds.",
+   "body_html": "<p>The word \"primarily\" is given a number elsewhere. In SEBI's list of scheme types, the minimum investment in the fund below is 95% of total assets. The same 95% applies when there are several funds below. What is left over is small, and the regulations tie it to paying people who redeem.</p><h3>A fund of funds as a basket of baskets</h3><p>Think of a basket that contains other baskets. The person carries one handle. Inside are, say, four smaller baskets, and only in those are the shares, bonds or bars of gold. Someone packs each small basket and is paid for it. Someone else chooses the small baskets, and is paid for that too. The handle is convenient. The two payments are the price of it.</p><h3>Words used on this page</h3><ul><li><b>Underlying fund</b>, or the fund below: a fund that the fund of funds owns units of.</li><li><b>Top layer</b>: the fund of funds itself, with its own expenses and its own NAV.</li><li><b>Feeder fund</b>: a fund of funds built on one single fund. SEBI's format for scheme documents uses the word in this sense, and asks that the complete name of the fund below be part of the scheme's name.</li><li><b>Weighted average</b>: an average in which a bigger holding counts for more. If three quarters of the money is in one fund, that fund's cost makes up three quarters of the average.</li></ul><h3>What it may not do</h3><p>A fund of funds may not invest in another fund of funds, and no other scheme may invest in one. So one fund of funds may not sit on another. Both bans have been in SEBI's regulations since 29 May 2003, the day on which funds of funds got their first definition there. An ordinary fund may still own units of an ETF: Aditya Birla Sun Life Multi Asset Allocation Fund had 9.01% in its house's gold ETF on 30 November 2026.</p><h3>How it differs from its neighbours</h3><p>A hybrid fund also mixes assets, but it owns the shares and bonds itself; <a href=\"/learn/knowledge/mutual-funds/hybrid-mutual-funds\">hybrid mutual funds</a> have their own page. A <a href=\"/learn/knowledge/mutual-funds/multi-asset-allocation-funds\">multi-asset allocation fund</a> does the same with three or more kinds of asset. An index fund copies an index directly, and an <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">exchange-traded fund</a> is traded on an exchange. A fund of funds can sit on top of any of these. It is an ordinary fund to deal with: units come from the fund house at NAV, in a folio, and a demat account is not needed for that.</p><h3>How large they are</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>AMFI, end of November</th><th>2021</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><td>Domestic: schemes</td><td>61</td><td>121</td><td>164</td></tr><tr><td>Domestic: money, ₹ crore</td><td>42,215.51</td><td>1,70,138.67</td><td>2,08,879.20</td></tr><tr><td>Overseas: schemes</td><td>41</td><td>52</td><td>52</td></tr><tr><td>Overseas: money, ₹ crore</td><td>24,189.44</td><td>35,964.97</td><td>40,741.01</td></tr></tbody></table></div><p>Domestic funds of funds grew 22.8% in the year to November 2026, and to about 4.9 times their size of five years before. Folios went from 71,16,095 to 1,41,67,936 in one year, about 2.0 times as many. AMFI prints the domestic line for information only, because the same money is already counted in the funds below. Adding it to the industry's total would count it twice.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Money in a fund of funds makes two journeys: the investor's rupees become units of the scheme on top, and that scheme turns them into units of the funds below.",
+   "body_html": "<h3>How money passes through a fund of funds</h3><ol><li>The investor sends money to the fund house, as for any mutual fund, and gets units of the fund of funds at its NAV.</li><li>The scheme uses the money to get units of the underlying fund or funds. A small part stays in cash to pay those who leave.</li><li>The funds below invest in shares, bonds, metal or foreign securities, and take their own expenses out of their own NAVs every day.</li><li>At the end of the day the fund of funds adds up what its units are worth, takes off its own expenses and divides by the number of its units. That is its NAV.</li><li>When an investor redeems, the scheme pays from cash or gives up units of the funds below.</li></ol><p>Leaving early can cost an exit load, which each document sets. Tata's gold ETF fund of fund prints 0.5% up to 7 days from allotment, and payment within three working days. Axis Global Innovation Fund of Fund prints 1% within 12 months, with 10% of the investment free of it, and payment within five working days.</p><p>Nobody sends a bill for either layer. The lower cost is already inside the value of the units below; the upper cost is taken from the fund of funds. The investor sees one NAV with both inside.</p><h3>Why its NAV comes a day later</h3><p>Most schemes publish their NAV by 11 pm on the same day. A fund of funds has until 10 am on the next business day. One that cannot get same-day values prints its own time, with the reason: Tata's gold one gives 11 pm on that next day. FinLit's reasoning for the later hours is plain: a fund of funds cannot finish its sum before the funds below have finished theirs. The NAV still has to rest on their value of the day itself, not of the day on which it is published.</p><h3>How units of an ETF are valued</h3><p>For an ETF there are two possible values: its NAV, which is what the ETF owns, and its closing price on the exchange. SEBI's rule since 1 July 2022 is that a fund of funds uses the closing price. In calm markets the two are close. When they are not, the difference passes straight into the fund of funds.</p><p>An example with assumed numbers: an ETF has a NAV of ₹100, but trades at ₹140. A person puts ₹10,000 into a fund of funds on it. At the ETF's own NAV, the assets behind that money are worth only ₹7,142.86. If the market price later falls back to NAV and the assets themselves do not move, the loss is 28.6%. Costs are left out. No order on the exchange was ever placed by this person, and yet the exchange price decided the result.</p><p>Why an ETF can stand far from its NAV, and for how long, is told on the page on <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">exchange-traded funds</a>.</p><h3>Why some international funds use a feeder</h3><p>An Indian fund house has two ways to offer foreign shares. It can pick them itself, or it can start a fund of funds that puts nearly all its money into one foreign fund. Axis Global Innovation Fund of Fund is an example of the second way: its document names one fund below it, Schroder International Selection Fund Global Innovation.</p><p>No paper read here states why a house chose this way. The reasons below are FinLit's reasoning, set beside what the rules ask:</p><ul><li><b>The picking is already done.</b> For overseas investments SEBI asks a house's board and trustees to be satisfied that it has experienced people, research facilities and infrastructure. With a feeder, choosing shares in many markets is the foreign manager's work.</li><li><b>One holding in place of many.</b> The Indian scheme follows one fund, not dozens of companies in several time zones and currencies.</li><li><b>A small scheme can still be spread out.</b> Money that would be too little for a broad portfolio of foreign shares can own a slice of a large one.</li><li><b>The investor stays in the Indian system.</b> Units are bought and redeemed in rupees with an Indian house, under SEBI's rules. Sending money abroad in one's own name is another route, described on the page on the <a href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>.</li></ul><p>The way has a price: a second layer of cost, dependence on one foreign manager and, as told below, a door that can close.</p><h3>Currency and clocks</h3><p>The foreign fund is counted in a foreign currency. Axis turns its value into rupees at a published reference rate at the close of banking hours in India. So the NAV in rupees moves with two things: the foreign fund, and the exchange rate. The Axis document names this risk and says that the scheme has the option to hedge it.</p><p>SEBI's common cut-off times do not apply to international schemes, so each document sets its own; Axis prints 3 pm. Domestic funds of funds follow the common rule: 3 pm, and the NAV of the day on which the money can be used.</p><h3>When the manager switches the funds below</h3><p>In a fund of funds with several funds below, the manager can move money from one to another. The investor has transferred nothing, so on FinLit's reading no tax falls on the investor at that moment. It falls when units of the fund of funds are redeemed. A person who made the same move alone, from one fund to another, would have a gain or loss to report each time.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Funds of funds in India fall into two groups, those built on one fund and those built on several, and SEBI sorts the second group into six kinds.",
+   "body_html": "<h3>Built on one fund</h3><p>Here the fund of funds is a doorway. The scheme follows one fund and uses that fund's benchmark.</p><ul><li><b>On an Indian ETF.</b> Gold and silver funds of funds are examples. Nippon India Gold Savings Fund had 99.99% in the house's own gold ETF on 31 October 2026, and Aditya Birla Sun Life Gold Fund had 99.95% in its house's one a month later. Others follow a share index or a bond index. The metals themselves are the subject of the page on <a href=\"/learn/knowledge/mutual-funds/gold-and-silver-funds\">gold and silver funds</a>.</li><li><b>On a foreign fund with a manager who picks shares.</b> Invesco India - Invesco Global Consumer Trends Fund of Fund had 96.76% in one Invesco fund abroad. Aditya Birla Sun Life Global Emerging Opportunities Fund had 99.11% in one Julius Baer fund.</li><li><b>On a foreign ETF.</b> Invesco India - Invesco EQQQ Nasdaq-100 ETF Fund of Fund had 99.14% in a European ETF. Aditya Birla Sun Life US Equity Passive FOF had 99.19% in an iShares one. The foreign shares behind such funds belong to the page on <a href=\"/learn/knowledge/mutual-funds/international-mutual-funds\">international mutual funds</a>.</li></ul><p>Not every overseas scheme is a fund of funds. Some Indian schemes own foreign shares directly. The type of scheme printed under the name tells which it is.</p><h3>Built on several funds: the six kinds</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>What it holds</th></tr></thead><tbody><tr><td>Domestic equity</td><td>Share funds: a spread across company sizes, or one or more sectors or themes</td></tr><tr><td>Domestic debt</td><td>Debt funds of one category or of several</td></tr><tr><td>Domestic hybrid</td><td>Five forms, set out below</td></tr><tr><td>Commodity</td><td>Funds of gold, silver or both, or of another commodity that SEBI permits</td></tr><tr><td>Overseas</td><td>Foreign share or debt funds, by country, region or theme</td></tr><tr><td>Domestic and overseas</td><td>At least 35% in each</td></tr></tbody></table></div><p>The hybrid kind has the most detailed limits:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Hybrid form</th><th>Mix of the funds below</th></tr></thead><tbody><tr><td>Aggressive</td><td>65% to 80% in equity schemes, 20% to 35% in debt schemes</td></tr><tr><td>Conservative</td><td>10% to 25% in equity schemes, 75% to 90% in debt schemes</td></tr><tr><td>Income plus arbitrage</td><td>Up to 65% in debt schemes, the balance only in arbitrage schemes</td></tr><tr><td>Dynamic asset allocation</td><td>Equity and debt schemes, in a mix that the manager changes</td></tr><tr><td>Multi asset allocation</td><td>At least 10% each in equity, debt and commodity schemes</td></tr></tbody></table></div><p>Each kind can come in up to three options, by what is below: only active funds, only passive funds, or both. The word \"Omni\" in a name marks the option with both. A house may run one scheme for each hybrid form and option, and two for a diversified equity one. Schemes above the number at the start could be allowed to stay.</p><h3>Own funds, or funds of other houses</h3><p>The rules allow both, and the papers show both. Aditya Birla Sun Life Multi-Asset Omni FOF listed only its own house's funds among its ten largest holdings, with 10.01% in the house's gold ETF. The same house's Dynamic Asset Allocation Omni FOF listed five funds from outside: Kotak Multicap at 12.30%, HDFC Corporate Bond at 10.87%, Nippon India Growth Mid Cap at 10.18%, DSP Small Cap at 9.41% and ICICI Prudential Bluechip at 8.91%.</p><p>ICICI Prudential Diversified Equity All Cap Omni FOF had its own Focused Fund on top at 28.15%, and five funds of other houses among its ten largest, from Bandhan at 9.56% to HDFC at 3.86%. Who chooses the funds below, and from how wide a field, differs from scheme to scheme. The list of holdings in the factsheet shows it.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "The full cost of a fund of funds is its own expense ratio plus the weighted average of the ratios below it, which came to 0.81% a year in the regular plan of one gold fund in November 2026.",
+   "body_html": "<h3>Adding the two layers</h3><p><b>Both layers</b> = own ratio + (share of fund 1 × its ratio) + (share of fund 2 × its ratio) and so on. The figures here are base expense ratios, which leave out GST, other levies and trading costs. A total expense ratio includes them. The two kinds are different measures, so they are not mixed in this table. The terms are explained on the page on <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and expense ratio</a>.</p><p>All ten schemes are taken at 30 November 2026. They are a selection. Three of the houses read were used, because they print base ratios of both layers at that date: Aditya Birla on the scheme's own page, SBI and Invesco on the ETF's. Seven of the Aditya Birla schemes were picked, to show gold, silver, foreign and mixed ones. The sums are FinLit's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Below it</th><th>Own ratio, regular</th><th>Own ratio, direct</th><th>Fund or funds below</th><th>Both layers, regular</th><th>Both layers, direct</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life Gold Fund</td><td>one gold ETF</td><td>0.44%</td><td>0.18%</td><td>0.37%</td><td>0.81%</td><td>0.55%</td></tr><tr><td>SBI Gold Fund</td><td>one gold ETF</td><td>0.35%</td><td>0.20%</td><td>0.55%</td><td>0.90%</td><td>0.75%</td></tr><tr><td>Invesco India Gold ETF Fund of Fund</td><td>one gold ETF</td><td>0.47%</td><td>0.09%</td><td>0.42%</td><td>0.89%</td><td>0.51%</td></tr><tr><td>Aditya Birla Sun Life Silver ETF Fund of Fund</td><td>one silver ETF</td><td>0.56%</td><td>0.27%</td><td>0.30%</td><td>0.86%</td><td>0.57%</td></tr><tr><td>SBI Silver ETF Fund of Fund</td><td>one silver ETF</td><td>0.55%</td><td>0.27%</td><td>0.35%</td><td>0.90%</td><td>0.62%</td></tr><tr><td>Aditya Birla Sun Life US Equity Passive FOF</td><td>one foreign ETF</td><td>0.60%</td><td>0.29%</td><td>0.30%</td><td>0.90%</td><td>0.59%</td></tr><tr><td>Aditya Birla Sun Life Global Emerging Opportunities Fund</td><td>one foreign fund</td><td>0.93%</td><td>0.46%</td><td>0.88%</td><td>1.81%</td><td>1.34%</td></tr><tr><td>Aditya Birla Sun Life Income Plus Arbitrage Active FOF</td><td>several funds</td><td>0.36%</td><td>0.05%</td><td>0.25%</td><td>0.61%</td><td>0.30%</td></tr><tr><td>Aditya Birla Sun Life Dynamic Asset Allocation Omni FOF</td><td>several funds</td><td>0.99%</td><td>0.33%</td><td>0.52%</td><td>1.51%</td><td>0.85%</td></tr><tr><td>Aditya Birla Sun Life Multi-Asset Omni FOF</td><td>several funds</td><td>1.14%</td><td>0.31%</td><td>0.64%</td><td>1.78%</td><td>0.95%</td></tr></tbody></table></div><p>Three things stand out. In every row the regular plan costs more than the direct one, and the whole difference sits in the top layer; <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">direct and regular plans</a> have their own page. The lower layer can be the larger of the two, as in SBI's gold fund. And a low figure for the top layer alone says little: 0.05% became 0.30% once the funds below were counted.</p><p>The foreign fund with a manager who picks shares was the dearest here. A second case is Axis Global Innovation Fund of Fund. AMFI's table shows 1.35% for its regular plan on 30 November 2026, and its document of 27 November gives 0.75% for the fund below. Together that is 2.10%, with three days between the two dates. It equals SEBI's ceiling for funds of funds on equity schemes, which the rule allows.</p><h3>SEBI's two tests, worked out</h3><p>The first test looks at the sum. For a fund of funds on ETFs, index funds or liquid funds the ceiling is 0.90%. The second looks at the top layer alone: at most twice the weighted average below.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Regular plan</th><th>Sum against 0.90%</th><th>Top layer</th><th>Twice the layer below</th></tr></thead><tbody><tr><td>Aditya Birla Sun Life Gold Fund</td><td>0.81%</td><td>0.44%</td><td>0.74%</td></tr><tr><td>SBI Gold Fund</td><td>0.90%</td><td>0.35%</td><td>1.10%</td></tr><tr><td>Aditya Birla Sun Life US Equity Passive FOF</td><td>0.90%</td><td>0.60%</td><td>0.60%</td></tr></tbody></table></div><p>All three pass. The third reaches both limits at once. In the big table, three regular plans came to exactly 0.90%, which the rule allows. The second test bites when the fund below is very cheap: twice a small number is a small number.</p><h3>Both layers of cost in rupees</h3><p>On ₹1,00,000 in Aditya Birla Sun Life Gold Fund, a year's base cost is about ₹810 in the regular plan and ₹550 in the direct plan. In the ETF alone it is ₹370, before what a broker and a demat account cost.</p><p>Over ten years the layers compound. Assume ₹1,00,000 growing at 10% a year before costs, with today's ratios unchanged. The ETF alone would reach ₹2,50,781, the direct plan ₹2,46,693 and the regular plan ₹2,40,895. The 10% is an assumed rate, not a forecast.</p><h3>How far it trails the ETF below</h3><p>Another measure is the result itself: the yearly growth of the fund of funds' NAV less that of the ETF it holds. A minus sign means that the fund of funds was behind. The table has 12 funds of funds on Indian ETFs, a selection: each follows one ETF of the same house by its name or its papers, and both have NAVs from November 2021 that FinLit took from AMFI. Others pass the same test and are not in it. Three were worked out later, in the direct plan: Aditya Birla Sun Life Gold Fund at 0.19 points a year behind, Invesco India Gold ETF Fund of Fund at 0.22 and ICICI Prudential Nifty Alpha Low-Volatility 30 ETF FOF at 0.51.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund of funds, to 30 November 2026</th><th>1 year, direct</th><th>3 years, direct</th><th>5 years, direct</th><th>5 years, regular</th></tr></thead><tbody><tr><td>Nippon India Gold Savings Fund</td><td>−0.39</td><td>−0.27</td><td>−0.11</td><td>−0.37</td></tr><tr><td>HDFC Gold ETF Fund of Fund</td><td>−0.44</td><td>−0.47</td><td>−0.13</td><td>−0.50</td></tr><tr><td>SBI Gold Fund</td><td>−0.44</td><td>−0.24</td><td>+0.07</td><td>−0.21</td></tr><tr><td>Kotak Gold Fund</td><td>−0.20</td><td>−0.38</td><td>−0.39</td><td>−0.79</td></tr><tr><td>ICICI Prudential Gold ETF FOF</td><td>−0.33</td><td>−0.34</td><td>−0.27</td><td>−0.60</td></tr><tr><td>Quantum Gold ETF FOF</td><td>+0.01</td><td>−0.15</td><td>−0.05</td><td>−0.33</td></tr><tr><td>Axis Gold Fund</td><td>−0.28</td><td>−0.62</td><td>−0.25</td><td>not worked out</td></tr><tr><td>Nippon India Junior BeES FoF</td><td>−1.37</td><td>−0.57</td><td>−0.47</td><td>−0.70</td></tr><tr><td>ICICI Prudential Nifty 100 Low Volatility 30 ETF FOF</td><td>−1.14</td><td>−0.63</td><td>−0.54</td><td>−1.01</td></tr><tr><td>Mirae Asset Nifty 100 ESG Sector Leaders FoF</td><td>−0.47</td><td>−0.13</td><td>−0.23</td><td>not worked out</td></tr><tr><td>BHARAT Bond FOF April 2030</td><td>−0.37</td><td>−0.18</td><td>−0.11</td><td>not worked out</td></tr><tr><td>BHARAT Bond FOF April 2031</td><td>−0.30</td><td>−0.16</td><td>−0.14</td><td>not worked out</td></tr></tbody></table></div><p>Figures are points a year. Over five years the direct plans ran from 0.54 points behind to 0.07 ahead, with 0.18 behind in the middle. The 8 regular plans worked out ran from 1.01 to 0.21 behind, with 0.55 in the middle.</p><p>Why would a fund of funds ever be ahead of its own ETF, after costs? Because the two NAVs are not made in the same way. One uses the ETF's market price and the other the value of its assets. A small change in the gap between them moves the result. Over one year that noise is large; over five it is spread thinner. This is FinLit's reasoning, not a finding of the houses.</p><p>Three pairs with three years of NAVs, but not five, were worked out too. ICICI Prudential BSE 500 ETF FOF trailed by 0.35 points a year over three years, ICICI Prudential Silver ETF FOF by 0.65 and Nippon India Silver ETF FOF by 0.63, in the direct plan. Overseas pairs behave differently, and are told as a case below.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI limits the cost of a fund of funds in two ways at once: both layers together may cost at most 0.90%, 2.10% or 1.85% a year by type, and the top layer at most twice the one below.",
+   "body_html": "<p>The rules stand in two places: the SEBI (Mutual Funds) Regulations, 2026, in force from 1 April 2026, and the Master Circular for Mutual Funds of 20 March 2026. The table after this text gives each start date that FinLit could read.</p><h3>What it may own</h3><p>At least 95% goes into the fund or funds below, a floor set by SEBI's circular of 6 October 2017 and restated since. Another fund of funds is barred. For schemes with several funds below, SEBI sent a framework to AMFI on 30 June 2025. It asked houses to bring existing schemes into the six kinds by 31 August 2025. The framework is now an annexure of the Master Circular.</p><h3>The three ceilings and the twice test</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What the fund of funds invests in</th><th>Both layers together, at most</th></tr></thead><tbody><tr><td>Liquid schemes, index funds and ETFs</td><td>0.90%</td></tr><tr><td>At least 65% in equity oriented schemes</td><td>2.10%</td></tr><tr><td>Everything else</td><td>1.85%</td></tr></tbody></table></div><p>These are ceilings on the base expense ratio, as a share of daily net assets. GST and other levies come on top. The fees and expenses of a foreign fund count as well: together with the Indian scheme's own costs they stay inside the same limits.</p><p>The ceilings have changed in number and in meaning over time. From July 2010 until March 2019 a single ceiling of 2.50% covered every fund of funds, the charges below included. From 1 April 2019 there were three, at 1.00%, 2.25% and 2.00% of total expense ratio. The new figures leave levies out, so the two sets cannot be compared as they stand.</p><p>In May 2023 SEBI asked for views on easing the twice test for schemes that invest only in international funds. Some in the industry had said that large foreign funds cost so little that Indian houses had little room left, and that costlier foreign funds reached Indian investors as a result. The 2026 Regulations keep the test and name no such easing. They leave SEBI free to specify otherwise.</p><h3>What investors are to be told</h3><p>The scheme document and advertisements have to disclose that investors bear the expenses of the fund of funds in addition to those of the funds below. A house may not share revenue with the funds it picks, and any commission from them goes to the scheme.</p><p>For a fund of funds on one Indian ETF, AMFI's guidelines of March 2022, advised by SEBI, offer a faster path. The ETF's name has to show in the scheme's name. The same list says that on one index a house should launch either an index fund or a fund of funds on its ETF, not both.</p><h3>Overseas ones: a shared limit</h3><p>Indian funds share an industry limit on overseas investment, and each house has one of its own; the figures are on FinLit's page on <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">investing outside India</a>. Holdings are reported against it at the cost of acquisition. A foreign fund held by an Indian scheme may itself have up to 25% of its assets in Indian securities. If it goes above, the scheme watches for six months without adding money, and then has six more to leave.</p><h3>Tax: three groups, on FinLit's reading</h3><p>The Income-tax Act, 2025 looks at what the fund of funds owns, not at its name. The grouping is FinLit's reading, set beside what fund houses print. A tax adviser can settle a given case.</p><ul><li><b>Equity oriented.</b> This asks for two things: at least 90% in units of a fund that is traded on an exchange, and at least 90% of that fund in listed shares of Indian companies. A fund of funds on a Nifty ETF can qualify. Gains within 12 months are taxed at 20%, and later gains at 12.5% above ₹1,25,000 a tax year. The Act also asks that securities transaction tax was paid on the transfer.</li><li><b>Specified mutual fund.</b> This is a fund with 65% or more in units of funds that have over 65% in debt and money market instruments, on yearly averages. Gains on units bought from 1 April 2023 are short-term however long they are kept, and taxed at the person's slab rate.</li><li><b>Everything else.</b> Gold, silver and foreign funds of funds fall here, and so does one on ordinary share funds, since those funds are not traded on an exchange. Gains after 24 months are taxed at 12.5%, without the ₹1,25,000 allowance; earlier gains at the slab rate.</li></ul><p>Sections 196, 198, 76 and 197 of the new Act carry these rules (earlier sections 111A, 112A, 50AA and 112 of the 1961 Act). What houses print agrees with the grouping. SBI Mutual Fund and ICICI Prudential give the 90% test for ETFs and over 24 months at 12.5% for gold, silver and international ones. Mirae Asset prints the same for commodity and foreign ones, and Tata for its gold one.</p><p>Assume a gain of ₹2,00,000 and a slab rate of 30%, with surcharge and cess left out:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Units kept for</th><th>Equity oriented</th><th>Everything else</th><th>Specified, bought from 1 April 2023</th></tr></thead><tbody><tr><td>8 months</td><td>₹40,000</td><td>₹60,000</td><td>₹60,000</td></tr><tr><td>18 months</td><td>₹9,375</td><td>₹60,000</td><td>₹60,000</td></tr><tr><td>30 months</td><td>₹9,375</td><td>₹25,000</td><td>₹60,000</td></tr></tbody></table></div><p>For equity oriented units kept over a year, ₹75,000 of the gain is above the allowance. The table shows why the group matters more than the name \"equity\". It also shows a gap with ETFs: listed gold ETF units reach the 12.5% rate after 12 months, and units of a gold fund of funds after 24. The wider subject is on the page on <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation</a>.</p><p>The income plus arbitrage form shows how fine the line is. SEBI allows it up to 65% in debt schemes, and the tax test starts at 65%. In Aditya Birla's scheme the four debt funds listed came to 63.98% on 30 November 2026, with 35.93% in arbitrage. If the yearly average stays under 65%, it falls into the third group on FinLit's reading. ICICI Prudential prints the same treatment for funds of funds with less than 65% in debt.</p><h3>What is announced</h3><p>One change is notified and starts later. From 1 April 2027 the daily price band of an ETF is to rest on its NAV of the day before; now it rests on the last closing price. A band limits how far a price can move in a day. Since funds of funds use the ETF's closing price, FinLit reasons that a price tied more closely to NAV would show in them too. SEBI's circular does not speak of funds of funds in this.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "The United States asks the adviser to find that fees do not overlap before a fund goes past certain limits in other funds, and in general it allows two tiers only.",
+   "body_html": "<h3>United States: a finding on fees</h3><p>American law limits how far one fund may invest in others. Two of the worries behind it are familiar: Congress was concerned about \"duplicative and excessive fees\", and about structures too complex for investors to follow.</p><p>A rule of the Securities and Exchange Commission from 2020 sets the terms for going past those limits. The adviser of the investing fund has to look at the fees and expenses of the whole structure. It has to find that its own do not duplicate those of the fund below. The rule in general allows two tiers only. A fund below may still put up to 10% of its assets in other funds, with some exceptions.</p><p>The market is large. Open-end funds of funds had $680 billion in December 2009 and $2.54 trillion in December 2019. The Commission printed these figures from an industry fact book; later ones were not looked up.</p><h3>How India compares</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th></tr></thead><tbody><tr><td>How is the double cost handled?</td><td>A ceiling on the sum of both layers, and a test on the top one</td><td>A finding by the adviser that fees do not duplicate</td></tr><tr><td>How much in one fund?</td><td>At least 95% in the fund below, where there is one</td><td>Not looked at here</td></tr><tr><td>How many layers?</td><td>No fund of funds inside another</td><td>Two in general, with exceptions</td></tr></tbody></table></div><p>The comparison is FinLit's reading of the texts named. On cost the two part ways. India prints a number that the sum may not pass. The American rule asks the adviser to look at the whole and find that nothing is charged twice.</p><h3>A study of funds that own only sister funds</h3><p>Three researchers at Indiana University looked at American funds of funds that invest only in funds of their own family. The data ran from October 2002 to January 2008, and by their own comparison covered more than 90% of such funds. The paper was read in its version of January 2012.</p><p>When a sister fund faced heavy withdrawals, these funds tended to put money into it. That spared the sister fund a hurried sale of its assets. The family gained; the investors in the fund of funds bore the cost. The authors call their sum of costs and benefits a rough one, because the data are infrequent. The study is about American funds of that time. It says nothing on any Indian house. It does show a question that a second layer raises: for whom are the funds below chosen?</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Mirae Asset's fund of funds on American technology shares gained 38.04% in a year while the NAV of the ETF below it gained 3.89%, a gap that FinLit reads as the ETF's market premium.",
+   "body_html": "<h3>November 2025 to November 2026: a fund of funds far ahead of its own ETF</h3><p>Three Mirae Asset funds of funds each put their money into one ETF of the same house on foreign shares. If both layers were valued alike, the fund of funds would lag a little. AMFI's NAVs show something else. The direct plan is used, for the year to 30 November 2026:</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Pair</th><th>NAV of the ETF</th><th>NAV of the fund of funds</th></tr></thead><tbody><tr><td>NYSE FANG+</td><td>+3.89%</td><td>+38.04%</td></tr><tr><td>S&amp;P 500 Top 50</td><td>+2.24%</td><td>+30.53%</td></tr><tr><td>Hang Seng TECH</td><td>−32.40%</td><td>−20.94%</td></tr></tbody></table></div><p>In the first pair the fund of funds grew 32.9% more than what it owns. FinLit reads this as an estimate of how much the ETF's market price rose against its NAV in the year. The method assumes that the fund of funds is nothing but the ETF at its closing price. It leaves out cash, costs and the different hours at which NAVs are struck. No exchange price was held to confirm it.</p><p>The gain was real for those who were inside and left at that NAV. But on this reading most of it did not come from the shares. It came from people paying more for each ETF unit than its assets were worth. The same path runs the other way: if the price goes back to NAV, the fund of funds falls though the shares have not. Part of the lead went back within weeks: from 30 November to 24 December 2026 the FANG+ fund of funds lost 3.47%, while the NAV of its ETF rose 7.58%. On the same reading, the premium shrank. What comes next, no paper read here says.</p><h3>January 2022 to November 2026: overseas doors close, open and close</h3><p>On 28 January 2022 SEBI advised AMFI to tell fund houses to stop subscriptions meant for overseas securities. The reason it gave was to avoid a breach of the industry limit. By Mirae Asset's account, a letter of 17 June 2022 let houses take money again, but only up to the level each had used at the end of 1 February 2022.</p><p>Mirae Asset took money again from 27 March 2023. Then it shut three funds of funds to fresh lump sums and new plans after 5 January 2024, so as not to breach that level. Existing plans went on. In March 2024 SEBI advised a stop for subscriptions meant for overseas ETFs too, from 1 April 2024, with about 95% of their limit used.</p><p>The old level still mattered in 2026. Axis Global Innovation Fund of Fund took no fresh subscriptions from 13 May 2026. Its document of 27 November 2026 still carried the stop. A note on another page of it says that fresh and additional subscriptions, switches and new plans stopped after the cut-off on 19 November 2026, and does not say how the two dates fit. The document told investors that overseas investment was capped at the amount of 1 February 2022. Redemptions stayed open. So a fund of funds can be shut at home while the market it follows is open. The state of the three Mirae Asset schemes today was not read.</p><h3>16 October 2026: five houses close gold funds of funds</h3><p>Nippon India had put a brake on its Gold Savings Fund in June 2026. From 8 June lump sums were limited to ₹10 lakh a month and new plans to ₹50,000 a day for each PAN. That notice named prevailing market conditions.</p><p>On 15 October five houses printed notices with one start date: from 16 October no fresh money in a gold ETF fund of funds. They were Nippon India, Aditya Birla Sun Life, Tata, Mirae Asset and ICICI Prudential. Mirae Asset closed its gold and silver one as well. Plans already running went on in all five houses.</p><p>None of the five notices gives a reason. Nippon India's says that a fund of funds is valued at the ETF's closing price, and leaves it there. FinLit adds no cause of its own. Nippon India's list of notices, read on 27 December 2026, showed no reopening; the later notices of the other four were not read.</p><p>A stop can also end. Nippon India reopened its silver ETF fund of funds from 12 December 2025, without a limit, \"keeping in view\" current market conditions. Its notice points back to one of 15 October 2025.</p><h3>June 2025: inspectors find the second layer missing from the papers</h3><p>On 30 June 2025 SEBI wrote to the industry about what its inspections for 2022-23 and 2023-24 had found. Two points concern funds of funds. In a few of them, scheme papers did not disclose the expense ratio of the fund below. And the document of a fund of funds on an ETF had not said that investors bear both sets of expenses.</p><p>The letter names no house and gives no reason for the gaps. It is a list of findings, not an order against anyone. What it shows is practical: the lower cost is the one that can go missing. The Master Circular of 20 March 2026 asks for both today: a plain statement that investors bear two sets of expenses, and the ratio of the fund below in the scheme document. Of the houses read for this page, Aditya Birla prints the average of the funds below on the scheme's own page of its factsheet. SBI prints it on the ETF's.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For an investor a fund of funds trades some cost and some control for convenience: one folio and one NAV in place of several funds, a demat account or an account abroad.",
+   "body_html": "<h3>What the person gains</h3><ul><li><b>Access.</b> A gold or silver ETF can be reached in small monthly sums, without a broker. A foreign fund can be reached in rupees.</li><li><b>One decision in place of many.</b> The mix of equity, debt and gold is kept in shape by the manager.</li><li><b>Tax later, not at each change.</b> On FinLit's reading, changes among the funds below are not the investor's own transfers.</li></ul><h3>What the person gives up</h3><ul><li><b>Cost.</b> The top layer is paid every year, also in years when nothing below is changed.</li><li><b>Say over the parts.</b> No one can leave one of the funds below and stay in the others.</li><li><b>The share-fund tax rate</b>, in most kinds. A mix of ordinary share funds owned one by one can be equity oriented; the same mix inside a fund of funds is not, on FinLit's reading.</li><li><b>A price of one's own.</b> The person in the fund of funds gets the ETF's closing price of the day, premium or discount included, whether noticed or not.</li></ul><h3>What it does to the funds below</h3><p>A fund of funds is a large single investor. When it moves, the fund below feels it. A house that runs both sides decides for both, and the American study shows why the interests of the two need not be the same.</p><p>For a gold or silver ETF, the fund of funds is a source of demand that reaches people without demat accounts. When five houses closed that route on one day in October 2026, the ETFs themselves could still be traded on the exchange. FinLit has no figure for what the stop did to their prices.</p><h3>Flows can turn</h3><p>In November 2025 domestic funds of funds took in a net ₹5,081.81 crore. In November 2026 a net ₹640.54 crore went out: ₹3,349.82 crore came in and ₹3,990.36 crore left. Overseas ones lost ₹764.54 crore net in the same month. AMFI's report gives no reasons. The gold stops of October fall in between, and so do other things; FinLit does not tie the figures to any one of them.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "A fund of funds carries every risk of the funds below it, and adds four of its own: a second cost, a price it does not control, a door that can close, and a tax group that surprises.",
+   "body_html": "<h3>Risks that the second layer adds</h3><ul><li><b>Cost on cost.</b> The factsheets of Nippon India's and Invesco's gold funds of funds list a layered expense risk among their major risks.</li><li><b>A premium that shrinks.</b> A fund of funds on an ETF above its NAV can fall when the premium goes, with the assets unchanged. In the example above, a premium of 40% that vanished took 28.6%.</li><li><b>A closed door.</b> New money can be refused for months. A person who planned to add each month may be able to go on with an existing plan, but not to start one. Running plans can be paused too: Nippon India did so from the close of 11 December 2026 in three overseas equity schemes, which are not funds of funds.</li><li><b>The wrong tax idea.</b> The word \"equity\" in a name does not make a scheme equity oriented for tax.</li></ul><h3>Risks of a feeder</h3><ul><li><b>One manager, one fund.</b> Nearly all the money follows one foreign fund. The Axis document says that a change in that fund's investment policy will affect the scheme.</li><li><b>Currency.</b> A foreign fund that gains 5% can still give a loss in rupees if its currency falls by more. It works the other way too.</li><li><b>Two sets of rules.</b> The foreign fund answers to its own regulator, and the Indian scheme to SEBI and to India's limits on money going out.</li><li><b>Time.</b> Foreign markets open and close at other hours. News can reach the investor before it reaches the NAV.</li></ul><h3>Spread that is less wide than it looks</h3><p>Five share funds are not five times the variety of one. Large companies can be in all of them. A fund of funds that lists ten schemes may own the same well-known shares many times over. Neither the number of funds nor the word \"diversified\" measures this; only the holdings of the funds below do. FinLit did not measure the overlap in any scheme named here.</p><h3>Limits of this page</h3><p>The cost table covers ten schemes of three houses, and the results 21 pairs on ETFs of the same house. They say nothing on schemes that were left out. No study of Indian funds of funds was found in the searches made. The results compare NAV with NAV; they leave out what an ETF investor pays a broker and the gap between the price paid and NAV. Past gaps do not tell what comes next.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Five papers tell most of what changes in a fund of funds: the factsheet, the expense tables, the notices of the house, AMFI's monthly report and SEBI's circulars.",
+   "body_html": "<h3>Where each figure is found</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>What</th><th>Where</th><th>What it tells</th></tr></thead><tbody><tr><td>Own ratio and the average of the funds below</td><td>Factsheet; scheme document; AMFI's expense table for each fund</td><td>Both layers, if the same kind of ratio and the same date are used</td></tr><tr><td>Holdings</td><td>Factsheet, list of the largest</td><td>One fund or many, own house or others</td></tr><tr><td>Price of the ETF against its NAV</td><td>The exchange, or a page that shows both</td><td>Whether a premium is inside the NAV of the fund of funds</td></tr><tr><td>Stops and limits</td><td>Notices of the fund house</td><td>Whether new money is taken, and since when</td></tr><tr><td>Money in and out</td><td>AMFI's monthly report</td><td>How the whole group moves</td></tr></tbody></table></div><p>FinLit's page on <a href=\"/learn/tools/mutual-funds-etfs\">mutual funds and ETFs</a> lists schemes by plan with their NAV, returns and expense ratio, and has ETFs on a tab of their own. The <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> compares a scheme only with others of the same category and plan. A score or a ratio shown for a fund of funds is that of the scheme itself. This page has not checked whether the cost of the funds below is counted there.</p><h3>Questions that sort a fund of funds</h3><ol><li>How many funds are below, and whose are they?</li><li>What do both layers cost together, in the plan in question?</li><li>Is the fund below an ETF, and is it trading near its NAV?</li><li>Into which tax group does the mix put it, on a yearly average?</li><li>Does the latest notice say that new money is taken?</li></ol><h3>Dates and papers</h3><ul><li><b>1 April 2027:</b> the day from which an ETF's price band is to rest on its NAV of the day before.</li><li><b>SEBI's letters and circulars</b> on overseas limits. A change of the level of 1 February 2022 would matter to feeders.</li><li><b>Notices of the five houses</b> on their gold funds of funds.</li><li><b>AMFI's report,</b> each month, for the domestic and the overseas line.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "In one breath: a fund of funds is one scheme that owns other funds, it costs two layers, and its price, its open door and its tax all depend on what lies below.",
+   "body_html": "<p>Each answer below stands on its own. The papers and dates behind it are in the sections above.</p><details class=\"kd-dd\"><summary>What is a fund of funds, and why do some international funds use one?</summary><div><p>A fund of funds is a mutual fund that invests in units of other funds; in India at least 95% of its assets go there. Some international funds use one as a feeder: the Indian scheme passes nearly all its money to one foreign fund, whose manager already picks the shares. The Indian house need not choose shares market by market, and investors deal in rupees with an Indian house. That is FinLit's reasoning, not the houses' own statement. The price is a second layer of cost, and new money can be stopped when overseas limits are near.</p></div></details><details class=\"kd-dd\"><summary>Are expenses paid twice in a fund of funds?</summary><div><p>Expenses are paid in both layers, though not the same expense twice. The fund below takes its costs from its NAV, and the fund of funds takes its own on top. In Aditya Birla Sun Life Gold Fund the two came to 0.81% a year in the regular plan and 0.55% in the direct plan on 30 November 2026, before levies. SEBI caps the sum at 0.90%, 2.10% or 1.85%, by type.</p></div></details><details class=\"kd-dd\"><summary>Is a demat account needed for a gold ETF fund of fund?</summary><div><p>No demat account is needed to own units of a fund of funds on a gold ETF, since they come from the fund house in a folio. The gold ETF itself is traded on an exchange, through a broker and a demat account. The fund of funds adds its own cost for that access.</p></div></details><details class=\"kd-dd\"><summary>Why can a fund of funds stop taking new money?</summary><div><p>New money can be stopped by a limit or by a decision of the house. Overseas funds of funds have closed to stay within limits on foreign investment. In October 2026 five houses closed gold ones on the same day and printed no reason. In the fund of funds notices read here, plans already running went on; the Axis document speaks only of fresh subscriptions and registrations.</p></div></details><details class=\"kd-dd\"><summary>Why does a fund of funds not match the ETF it owns?</summary><div><p>The fund of funds has its own cost, some cash, and a different way of valuing. It uses the ETF's closing price, while the ETF's NAV uses the value of its assets. Among 12 funds of funds on Indian ETFs, the direct plans ran from 0.54 points a year behind to 0.07 ahead over five years to November 2026.</p></div></details><details class=\"kd-dd\"><summary>How is a fund of funds taxed in India?</summary><div><p>Tax on a fund of funds depends on what it owns, on FinLit's reading of the Income-tax Act, 2025. If at least 90% is in an exchange-traded fund with at least 90% in Indian shares, gains are taxed at 20% within 12 months. After that the rate is 12.5% on what is above ₹1,25,000 in a tax year. Gold, silver, foreign and most other kinds reach 12.5% after 24 months, with no allowance. Gains on units bought from 1 April 2023 in those with 65% or more in debt funds are taxed at the slab rate. A tax adviser can settle a given case.</p></div></details><details class=\"kd-dd\"><summary>What does Omni mean in the name of a fund of funds?</summary><div><p>Omni marks a fund of funds that owns both active and passive funds. SEBI's framework gives each kind up to three options: active funds only, passive funds only, or both. The word tells what is below, and says nothing on cost or quality.</p></div></details><details class=\"kd-dd\"><summary>Can a fund of funds invest in schemes of other fund houses?</summary><div><p>Yes, a fund of funds may own schemes of its own house or of others. Some mix them: ICICI Prudential Diversified Equity All Cap Omni FOF listed five funds of other houses among its ten largest on 30 November 2026. Others listed only funds of their own house. The factsheet's holdings show which it is.</p></div></details><details class=\"kd-dd\"><summary>Can one fund of funds invest in another?</summary><div><p>No, SEBI's regulations bar a fund of funds from investing in another fund of funds, and bar other schemes from investing in one. The bans date from 29 May 2003. They stop one fund of funds from being stacked on another.</p></div></details><details class=\"kd-dd\"><summary>When is the NAV of a fund of funds published?</summary><div><p>The NAV of a fund of funds is due by 10 am on the next business day, against 11 pm the same day for most schemes. A scheme that cannot get same-day values prints its own later time. Either way the NAV is that of the business day before, and rests on the values of that day. FinLit reasons that the extra hours are there because the funds below have to publish first.</p></div></details><h3>Glossary</h3><p>The words below are used on this page in the sense given here.</p><ul><li><b>Fund of funds:</b> A mutual fund scheme that invests primarily in units of other schemes.</li><li><b>Underlying fund:</b> A fund whose units a fund of funds owns.</li><li><b>Feeder fund:</b> A fund of funds built on one single fund.</li><li><b>Top layer:</b> The fund of funds itself, with its own expenses, as against the funds below it.</li><li><b>Weighted average:</b> An average in which each part counts according to its size.</li><li><b>Twice test:</b> SEBI's rule that the top layer may cost at most two times the weighted average below; the short name is FinLit's.</li><li><b>Omni:</b> The word in a scheme's name that marks a mix of active and passive funds below.</li><li><b>Specified mutual fund:</b> In the Income-tax Act, a fund mostly in debt and money market instruments, or one with 65% or more in units of such funds.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page rests on SEBI's regulations, circulars and letters, AMFI's tables, papers of eight Indian fund houses, the Income-tax Act and official American texts, all read on 27 December 2026.",
+   "body_html": "<h3>How the two layers were added</h3><p>Only schemes whose house prints the ratio of the fund below for the same date were put in the cost table, and only base expense ratios. Aditya Birla prints that average beside the scheme's own ratio. For SBI and Invesco the ETF's own page was used. One ETF has one ratio for all, so the same lower figure serves both plans. Where several funds are below, the house's average was used as printed; the holdings lists read show direct plans of those funds.</p><p>Nippon India's factsheet gives total expense ratios at 31 October 2026, a month earlier and with levies inside. For its gold fund of funds and ETF they are 0.25% regular and 0.81%, and for the Nifty Next 50 pair 0.30% and 0.26%. They were kept out of the table for that reason.</p><p>The sheets of ICICI Prudential, and Invesco's for its foreign funds, were not used for a sum because no ratio of the foreign or mixed funds below was read there. ICICI Prudential Income plus Arbitrage Omni FOF, with ₹3,301.17 crore, printed 0.22% and 0.06% for the top layer alone.</p><h3>How the results were measured</h3><p>Each pair is a fund of funds and the one ETF it follows, from the same house. Of the 12 pairs in the results table, a house paper read here names the ETF for five; for the other seven FinLit went by the name of the scheme. For each fund of funds and for its ETF, the yearly growth of NAV was taken from AMFI's history up to 30 November 2026. The start is the last day with a NAV up to 30 November of the earlier year. The gap is the first growth rate less the second.</p><p>A one-day fall to a tenth, a fiftieth or a hundredth is a unit split and was undone. FinLit worked out 18 pairs first and three more later. A split was undone for three ETFs in the first 18 pairs: Quantum's gold ETF in December 2021, SBI's gold ETF in January 2022 and ICICI Prudential's low volatility ETF in March 2024. Of the three pairs added later, two needed it: Invesco's gold ETF and ICICI Prudential's alpha low-volatility ETF.</p><p>In all 21 pairs were worked out: the 12 of the results table, three more on Indian ETFs with three years of NAVs but not five, three of Mirae Asset on foreign shares, and the three added later, for five years in the direct plan only. Over five years the direct plans of the FANG+ and S&amp;P 500 pairs were 11.11 and 9.49 points a year ahead of their ETFs. Regular plans were worked out only where FinLit held their NAVs.</p><h3>Reasoning marked as such</h3><p>FinLit's own readings are called so where they appear. The main ones are why a house may prefer a feeder, why the NAV is due a day later, that the lead of the overseas pairs is a market premium, and the tax grouping. The rupee examples use invented round numbers and were worked out in code.</p><h3>Tax papers</h3><p>The three tax tables of fund houses print no date of their own; the date shown is that of the file. Mirae Asset's table still cites sections of the 1961 Act, so the new section numbers here come from the 2025 Act itself. Word searches of the Finance Act, 2026 and Act No. 21 of 2026 found no change to sections 2(101), 76, 196, 197 or 198. The Acts were not read in full.</p><h3>What was not found or not read</h3><ul><li>SEBI's circulars of 21 March to 26 October 2026 were not all read.</li><li>SEBI's communication of 30 June 2025 on funds of funds was read as the annexure of two later circulars, not in its own copy. The older circulars that the Master Circular names in its footnotes were not opened, so those rules carry the date of the Master Circular.</li><li>No order against a named house about a fund of funds was found in one web search of SEBI's site and in its press releases of 5 October to 22 December 2026. SEBI's own search page was not used, and the Securities Appellate Tribunal was not searched.</li><li>Which funds of funds take new money today. The latest papers read are of November and December 2026.</li><li>Pages of Edelweiss Mutual Fund, and Invesco Mutual Fund's notice of May 2026 on its overseas funds, refused FinLit's plain request.</li><li>The American text after the version named, the British rulebook, and the European Union's rules, because its law site gave no text when FinLit asked for it.</li><li>Exit loads beyond the two documents named, and private-market funds of funds.</li></ul>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8.5 to 3.8.7, 3.10.1, 4.1, 7.22.5, 9.3.4, 9.3.5, 9.4.3, 10.10.1 and 13.11; Annexure 1C (pages 341 to 351); format of the scheme document (pages 611 and 624)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 1(2), 2(1)(t), 66(7)(b) and 66(8); Sixth Schedule, clauses 4 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "items 70, 72, 140, 141 and 185, printed pages 69 to 74, 161, 162, 255 and 256",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cat26",
+   "publisher": "SEBI",
+   "document": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, Categorization and Rationalization of Mutual Fund Schemes",
+   "section": "clause 2.6.4 (page 11); Annexure C (page 18)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cat17",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, Categorization and Rationalization of Mutual Fund Schemes",
+   "section": "Annexure, other schemes, item 2, page 8 of the file",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cp23",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Review of Total Expense Ratio",
+   "section": "para 5.4.2, printed page 27",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2023/1684756281533.pdf",
+   "published": "2023-05-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "band",
+   "publisher": "SEBI",
+   "document": "Norms for base price, price bands, call auction in pre-open session and close-out procedure for ETFs, HO/47/11/11(1)2026-MRD-POD3/I/13804/2026",
+   "section": "para 4, page 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1781524158363.pdf",
+   "published": "2026-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi",
+   "publisher": "AMFI",
+   "document": "Monthly Report for the month of November 2026",
+   "section": "page 1, rows for funds of funds; data as on 30 November 2026, as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Expense ratios of mutual fund schemes, November 2026 daily table",
+   "section": "row of 30 November 2026 for Axis Global Innovation Fund of Fund; dated by the data, no release date printed",
+   "url": "https://www.amfiindia.com/ter-of-mf-schemes",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "rows of the scheme codes named in each fact, November 2021 to 24 December 2026; no release date printed",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "absl",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "pages 118, 290, 293, 305, 308, 311, 314 and 320; the two ETFs on pages 231 and 234",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "pages 152, 170, 176 and 328 of the file",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 107 to 110, 115 and 121",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbipas",
+   "publisher": "SBI Mutual Fund",
+   "document": "Passives factsheet, November 2026",
+   "section": "pages 4, 95 and 97 of the file",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/sbi-mf-passives-(index-etf-fof)-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipfs",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Factsheet, November 2026 issue (data of 31 October 2026)",
+   "section": "pages 288, 291, 370 and 371 to 373 of the file",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactSheetsDocuments/Nippon-FS-November-2026.pdf",
+   "published": "2026-10-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "axis",
+   "publisher": "Axis Mutual Fund",
+   "document": "Scheme Information Document, Axis Global Innovation Fund of Fund",
+   "section": "pages 1, 3, 4, 5, 7, 8, 19, 20, 24, 29 and 47 of the file",
+   "url": "https://www.axismf.com/1/5/464/2243/4297/NF_Axis_Global_Innovation_Fund_of_Fund_fe098ce221.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tata",
+   "publisher": "Tata Mutual Fund",
+   "document": "Scheme Information Document, Tata Gold ETF Fund of Fund",
+   "section": "pages 3, 4, 17, 46 and 47 of the file",
+   "url": "https://portal.amfiindia.com/spages/13829.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nip79",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Notice cum addendum No. 79: Nippon India Gold Savings Fund",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/Addenda/79-Restriction-on-subsscription-of-Gold-savings-fund.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nip25",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Notice cum addendum No. 25: limits in ETF Gold BeES and Gold Savings Fund",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/Addenda/25-Limit-subscription-in-NipponIndia-ETF-Gold-BeES-GOLDBEES-and-NipponIndia-Gold-Savings-Fund.pdf",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nip71",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Notice cum addendum No. 71: reopening of the silver fund of fund",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/Addenda/71-Resumption-of-subscription-in-units-of-Nippon-India-Silver-Fund-of-Fund-FOF.pdf",
+   "published": "2025-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nip92",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Notice cum addendum No. 92: existing plans in certain overseas schemes",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/Addenda/92-Temporary-Suspension-of-existing-subscription-in-certain-overseas-Schemes.pdf",
+   "published": "2026-12-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslg",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Addendum No. 60/2026: Aditya Birla Sun Life Gold Fund",
+   "section": "page 1",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/addendums/2026/151026-suspension-of-fresh-subscriptions-in-absl-gold-fund.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tatag",
+   "publisher": "Tata Mutual Fund",
+   "document": "Addendum: temporary restrictions, Tata Gold ETF Fund of Fund",
+   "section": "page 1",
+   "url": "https://www.tatamutualfund.com/system/files/2026-10/Addendum_Temporary%20Restrictions%20on%20Subscriptions%20and%20Systematic%20Registrations_TGETF-FOF.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mirg",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Notice cum addendum No. AD/90/2026",
+   "section": "page 1",
+   "url": "https://www.miraeassetmf.co.in/docs/default-source/addendum-2019/ad-no-90--temporary-suspension-on-subscriptions-in-mirae-asset-gold-etf-fund-of-fund-mirea-asset-gold-silver-passive-fof-1_2_15102026.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icoct",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Notice-cum-addendum No. 012/10/2026, ICICI Prudential Gold ETF FOF",
+   "section": "page 1",
+   "url": "https://www.icicipruamc.com/blob/announcements/ICICI_012_Notice%20cum%20Addendum_15%20Oct%202026%202.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mirae24",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Notice cum addendum No. 02/2024: temporary suspension of subscription in overseas schemes",
+   "section": "page 1",
+   "url": "https://www.miraeassetmf.co.in/docs/default-source/addendum-2019/ad-no-02--temporary-suspension-of-subscription-in-overseas-schemes-of-mirae-asset-mutual-fund.pdf?sfvrsn=d499ee53_2",
+   "published": "2024-01-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 76, 196, 197 and 198",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "sections 35 to 122, searched for the sections used here: none amended",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "act21",
+   "publisher": "Ministry of Law and Justice, on India Code",
+   "document": "The Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "sections 3 to 6, searched for the sections used here: none amended",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content",
+   "published": "2026-08-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbitax",
+   "publisher": "SBI Mutual Fund",
+   "document": "Mutual Funds Tax Reckoner 2026-27",
+   "section": "page 1, table and notes 1 to 5; no date printed, file made 12 May 2026",
+   "url": "https://www.sbimf.com/docs/default-source/pdf/sbi-mf-tax-reckoner-fy-2026-27.pdf",
+   "published": "2026-05-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mirtax",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Tax Reckoner FY 2026-27",
+   "section": "page 1; no date printed, file made 21 April 2026",
+   "url": "https://www.miraeassetmf.co.in/docs/default-source/tax-reckoner/tax-reckoner-2026-27.pdf",
+   "published": "2026-04-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ictax",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Snapshot of mutual funds taxation 2026-27",
+   "section": "item 3B; no date printed, file made 17 June 2026",
+   "url": "https://www.icicipruamc.com/blob/knowledgecentre/tax_reckoner/Tax%20Reckoner%202026-27.pdf",
+   "published": "2026-06-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sec20f",
+   "publisher": "US Securities and Exchange Commission (Federal Register)",
+   "document": "Fund of Funds Arrangements, final rule 12d1-4, 85 FR 73924",
+   "section": "printed pages 73925, 73953, 73970 and 74006",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2020-11-19/html/2020-23355.htm",
+   "published": "2020-11-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "study",
+   "publisher": "U. Bhattacharya, J. H. Lee and V. K. Pool, Indiana University",
+   "document": "Conflicting Family Values in Mutual Fund Families, working paper",
+   "section": "abstract; printed pages 2, 5 and 6",
+   "url": "https://finance.unibocconi.eu/sites/default/files/files/media/attachments/20120125_Conflicting_Family_Values20120222095345.pdf",
+   "published": "2012-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit",
+   "document": "FinLit's own calculations and readings for this document",
+   "section": "method told in this section",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/fund-of-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi25",
+   "publisher": "AMFI",
+   "document": "Monthly Report for the month of November 2025",
+   "section": "page 1, rows for funds of funds; data as on 30 November 2025, as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2025repo.pdf",
+   "published": "2025-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi21",
+   "publisher": "AMFI",
+   "document": "Monthly Report for the month of November 2021",
+   "section": "page 1, rows for funds of funds; data as on 30 November 2021, as printed; no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2021repo.pdf",
+   "published": "2021-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, last consolidated text, with amendment footnotes",
+   "section": "regulation 2(ma), page 9; regulation 52(6) and footnote 276, pages 76 and 77; Seventh Schedule, clauses 9A and 12, page 131; no release date printed, so the date of the latest amendment printed (1 November 2025) is used",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pas22",
+   "publisher": "SEBI",
+   "document": "Circular on Development of Passive Funds, SEBI/HO/IMD/DOF2/P/CIR/2022/69",
+   "section": "part VI, page 10; para 3 on the start date, page 13",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "SEBI defines a fund of funds as a scheme that invests primarily in other schemes of the same mutual fund or of other mutual funds.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "regulation 2(1)(t), page 3",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f002",
+   "text": "The minimum investment of a fund of funds, overseas or domestic, in the fund below it is 95% of total assets.",
+   "value": 95,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.5, page 39",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "The same 95% floor covers funds of funds that hold more than one fund.",
+   "value": 95,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, note 3, page 343",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "A fund of funds may not invest in another fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Sixth Schedule, clause 5(a), page 77",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f005",
+   "text": "No ordinary scheme may invest in a fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "Sixth Schedule, clause 4, page 77",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f006",
+   "text": "SEBI sorts funds of funds holding more than one fund into six kinds: domestic equity, domestic debt, domestic hybrid, commodity, overseas, and domestic with overseas.",
+   "value": 6,
+   "unit": "kinds",
+   "source": "mc26",
+   "locator": "Annexure 1C, pages 341 and 342",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "The hybrid kind has five forms: aggressive, conservative, income plus arbitrage, dynamic asset allocation and multi asset allocation.",
+   "value": 5,
+   "unit": "forms",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 3, page 341",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "An aggressive hybrid fund of funds holds 65% to 80% in equity schemes and 20% to 35% in debt schemes.",
+   "value": "65 to 80",
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 3, page 341",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "Income plus arbitrage holds up to 65% in debt schemes, and the balance only in arbitrage schemes.",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 3, page 341",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "A multi asset one holds at least 10% each in equity, debt and commodity schemes.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 3, page 341",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "The commodity kind holds funds of gold, silver or both, or of another commodity that SEBI permits.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 4, page 342",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n04",
+   "text": "Aditya Birla Sun Life Multi Asset Allocation Fund had 9.01% in the house's gold ETF on 30 November 2026.",
+   "value": 9.01,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 118",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n05",
+   "text": "Tata Gold ETF Fund of Fund prints an exit load of 0.5% on or before 7 days from allotment, and payment within three working days.",
+   "value": 0.5,
+   "unit": "%",
+   "source": "tata",
+   "locator": "pages 3, 4 and 17",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n06",
+   "text": "Axis Global Innovation Fund of Fund prints an exit load of 1% within 12 months, with 10% of the investment free of it, and payment within five working days.",
+   "value": 1,
+   "unit": "%",
+   "source": "axis",
+   "locator": "pages 3 and 5",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "n07",
+   "text": "The Axis document prints 13 May 2026 as the stop of the scheme on two pages. It also ended fresh subscriptions under the IDCW option from 20 November 2026. A note on page 7 says that all fresh and additional subscriptions stopped after the cut-off on 19 November 2026, and does not say how this fits the earlier date. FinLit uses the date printed twice.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "pages 8 and 47; pages 4 and 5; note on page 7",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f012",
+   "text": "The kind that mixes India and abroad holds at least 35% in each.",
+   "value": 35,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 6, page 342",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f013",
+   "text": "Each kind can come in three options: active funds only, passive funds only, or both. The word \"Omni\" in a name marks the option that holds both.",
+   "value": 3,
+   "unit": "options",
+   "source": "mc26",
+   "locator": "Annexure 1C, pages 343 and 348",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f014",
+   "text": "SEBI first set out the framework for funds of funds with several underlying funds in a communication of 30 June 2025. It asked houses to fit existing schemes into it by 31 August 2025.",
+   "value": null,
+   "unit": "",
+   "source": "cat26",
+   "locator": "clause 2.6.4, page 11; Annexure C, page 18",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f015",
+   "text": "A house may run more than one fund of funds in a kind where the funds below them differ. Schemes above the permitted number at the start could stay.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.10.1(b), page 41; Annexure 1C, page 344",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f016",
+   "text": "A fund of funds on one fund uses that fund's benchmark.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 7.22.5, page 148",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f017",
+   "text": "Domestic funds of funds numbered 164 on 30 November 2026.",
+   "value": 164,
+   "unit": "schemes",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f018",
+   "text": "They held ₹2,08,879.20 crore.",
+   "value": 208879.2,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f019",
+   "text": "Domestic funds of funds had 1,41,67,936 folios.",
+   "value": 14167936,
+   "unit": "folios",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f020",
+   "text": "Money came into domestic funds of funds at ₹3,349.82 crore in November 2026 and left at ₹3,990.36 crore, a net outflow of ₹640.54 crore.",
+   "value": -640.54,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f021",
+   "text": "Overseas funds of funds numbered 52 on 30 November 2026.",
+   "value": 52,
+   "unit": "schemes",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f022",
+   "text": "Overseas funds of funds held ₹40,741.01 crore.",
+   "value": 40741.01,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f023",
+   "text": "Overseas funds of funds had 19,34,825 folios.",
+   "value": 1934825,
+   "unit": "folios",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f024",
+   "text": "Overseas funds of funds took in ₹111.97 crore in November 2026 and paid out ₹876.51 crore, a net outflow of ₹764.54 crore.",
+   "value": -764.54,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f025",
+   "text": "AMFI shows domestic funds of funds for information only, since their data is already included in the schemes below them.",
+   "value": null,
+   "unit": "",
+   "source": "amfi",
+   "locator": "November 2026 report, page 1, note **",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f026",
+   "text": "A year earlier domestic funds of funds held ₹1,70,138.67 crore in 121 schemes and had 71,16,095 folios.",
+   "value": 170138.67,
+   "unit": "₹ crore",
+   "source": "amfi25",
+   "locator": "November 2025 report, page 1",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f027",
+   "text": "In November 2025 domestic funds of funds had a net inflow of ₹5,081.81 crore, against the net outflow of November 2026.",
+   "value": 5081.81,
+   "unit": "₹ crore",
+   "source": "amfi25",
+   "locator": "November 2025 report, page 1",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f028",
+   "text": "Five years earlier domestic funds of funds held ₹42,215.51 crore in 61 schemes.",
+   "value": 42215.51,
+   "unit": "₹ crore",
+   "source": "amfi21",
+   "locator": "November 2021 report, page 1",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f029",
+   "text": "Overseas funds of funds held ₹35,964.97 crore a year earlier, also in 52 schemes.",
+   "value": 35964.97,
+   "unit": "₹ crore",
+   "source": "amfi25",
+   "locator": "November 2025 report, page 1",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f030",
+   "text": "Five years earlier overseas funds of funds held ₹24,189.44 crore in 41 schemes.",
+   "value": 24189.44,
+   "unit": "₹ crore",
+   "source": "amfi21",
+   "locator": "November 2021 report, page 1",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f031",
+   "text": "Domestic funds of funds grew 22.8% in assets and about doubled in folios in the year to 30 November 2026.",
+   "value": 22.8,
+   "unit": "%",
+   "source": "calc",
+   "locator": "2,08,879.20 / 1,70,138.67; 1,41,67,936 / 71,16,095, both from AMFI",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f032",
+   "text": "Assets of domestic funds of funds were about 4.9 times their level of five years before.",
+   "value": 4.9,
+   "unit": "times",
+   "source": "calc",
+   "locator": "2,08,879.20 / 42,215.51, both from AMFI",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f033",
+   "text": "The investor pays twice: the fund of funds charges its own expenses, and the fund below has already taken its own from its NAV.",
+   "value": null,
+   "unit": "",
+   "source": "nipfs",
+   "locator": "page 370, note on fund of funds; the split is general meaning",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f034",
+   "text": "Scheme documents and advertisements must tell investors that they bear the fund of funds' recurring expenses on top of those of the funds below.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.1.1, page 44",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f035",
+   "text": "SEBI caps the two layers together. A fund of funds on liquid funds, index funds or ETFs may cost up to 0.90% a year, the weighted average of the funds below included.",
+   "value": 0.9,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(b)(ii), page 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f036",
+   "text": "The cap is 2.10% for one that puts at least 65% in equity oriented schemes.",
+   "value": 2.1,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(b)(iii), page 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f037",
+   "text": "All other funds of funds have a cap of 1.85%, both layers together.",
+   "value": 1.85,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7)(b)(iv), page 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f038",
+   "text": "A second test limits the top layer alone. It may not exceed twice the weighted average base expense ratio of the funds below.",
+   "value": 2,
+   "unit": "times",
+   "source": "regs26",
+   "locator": "regulation 66(8), page 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f039",
+   "text": "These caps are on the base expense ratio, so GST and other levies come on top.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "regulation 66, pages 55 and 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f040",
+   "text": "Until the 2026 Regulations the overall caps were 1.00%, 2.25% and 2.00% of total expense ratio for the same three groups, with the same twice test on total expense ratios. That text was in force from 1 April 2019.",
+   "value": "1.00, 2.25 and 2.00",
+   "unit": "%",
+   "source": "regs96",
+   "locator": "regulation 52(6)(a), page 77; start in footnote 276, page 76",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f042",
+   "text": "In May 2023 SEBI consulted on easing the twice test for schemes that invest only in international funds. Some industry participants had said that large foreign funds cost little and left Indian houses less room, and that this led to costlier foreign funds reaching Indian investors.",
+   "value": null,
+   "unit": "",
+   "source": "cp23",
+   "locator": "paras 5.4.2.2 and 5.4.2.3, printed page 27",
+   "as_of": "2023-05-18"
+  },
+  {
+   "id": "f043",
+   "text": "Regulation 66(8) of the 2026 Regulations keeps the twice test and names no easing for international funds; it leaves SEBI room to specify otherwise.",
+   "value": 2,
+   "unit": "times",
+   "source": "regs26",
+   "locator": "regulation 66(8), page 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f044",
+   "text": "Management fees and other expenses charged by a foreign fund also count. With the Indian scheme's own costs they must stay inside the same limit.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.11.8(b), page 214",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f045",
+   "text": "A fund of funds may not enter a revenue sharing deal with the funds it holds. Any commission it gets goes to the scheme.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 4.1.2, page 44",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f046",
+   "text": "SEBI's letter of 30 June 2025 on inspections for 2022-23 and 2023-24 lists a few funds of funds whose papers did not disclose the ratio of the fund below. It also lists the scheme document of a fund of funds on an ETF that had not said that investors bear both sets of expenses. No house is named.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 185, points (o) and (r), pages 255 and 256",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f047",
+   "text": "Aditya Birla Sun Life Gold Fund charged a base expense ratio of 0.44% in the regular plan and 0.18% in the direct plan on 30 November 2026. The funds below averaged 0.37%, so both layers came to 0.81% and 0.55%.",
+   "value": 0.81,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 308; ETF page 234; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f048",
+   "text": "Aditya Birla Sun Life Silver ETF Fund of Fund charged a base expense ratio of 0.56% in the regular plan and 0.27% in the direct plan on 30 November 2026. The funds below averaged 0.30%, so both layers came to 0.86% and 0.57%.",
+   "value": 0.86,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 311; ETF page 231; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f049",
+   "text": "Aditya Birla Sun Life US Equity Passive FOF charged a base expense ratio of 0.60% in the regular plan and 0.29% in the direct plan on 30 November 2026. The funds below averaged 0.30%, so both layers came to 0.90% and 0.59%.",
+   "value": 0.9,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 320; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f050",
+   "text": "Aditya Birla Sun Life Global Emerging Opportunities Fund charged a base expense ratio of 0.93% in the regular plan and 0.46% in the direct plan on 30 November 2026. The funds below averaged 0.88%, so both layers came to 1.81% and 1.34%.",
+   "value": 1.81,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 314; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f051",
+   "text": "Aditya Birla Sun Life Multi-Asset Omni FOF charged a base expense ratio of 1.14% in the regular plan and 0.31% in the direct plan on 30 November 2026. The funds below averaged 0.64%, so both layers came to 1.78% and 0.95%.",
+   "value": 1.78,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 290; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f052",
+   "text": "Aditya Birla Sun Life Dynamic Asset Allocation Omni FOF charged a base expense ratio of 0.99% in the regular plan and 0.33% in the direct plan on 30 November 2026. The funds below averaged 0.52%, so both layers came to 1.51% and 0.85%.",
+   "value": 1.51,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 293; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f053",
+   "text": "Aditya Birla Sun Life Income Plus Arbitrage Active FOF charged a base expense ratio of 0.36% in the regular plan and 0.05% in the direct plan on 30 November 2026. The funds below averaged 0.25%, so both layers came to 0.61% and 0.30%.",
+   "value": 0.61,
+   "unit": "% a year, regular, both layers",
+   "source": "absl",
+   "locator": "page 305; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "SBI Gold Fund charged 0.35% regular and 0.20% direct on 30 November 2026. SBI Gold ETF below it charged 0.55%, so both layers came to 0.90% and 0.75%.",
+   "value": 0.9,
+   "unit": "% a year, regular, both layers",
+   "source": "sbipas",
+   "locator": "pages 95 and 4 of the file; base expense ratios, sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f055",
+   "text": "SBI Silver ETF Fund of Fund charged 0.55% regular and 0.27% direct, over an ETF at 0.35%: 0.90% and 0.62% for both layers.",
+   "value": 0.9,
+   "unit": "% a year, regular, both layers",
+   "source": "sbipas",
+   "locator": "pages 97 and 4 of the file; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f056",
+   "text": "Invesco India Gold ETF Fund of Fund charged 0.47% regular and 0.09% direct over an ETF at 0.42%: 0.89% and 0.51% for both layers.",
+   "value": 0.89,
+   "unit": "% a year, regular, both layers",
+   "source": "invfs",
+   "locator": "pages 115 and 121; sum by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f057",
+   "text": "Nippon India Gold Savings Fund printed total expense ratios of 0.25% regular and 0.06% direct on 31 October 2026, against 0.81% for ETF Gold BeES below it. These include levies.",
+   "value": 0.81,
+   "unit": "% a year, total expense ratio of the ETF",
+   "source": "nipfs",
+   "locator": "Annexure 1, pages 371 to 373 of the file",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f058",
+   "text": "Nippon India Nifty Next 50 Junior BeES FoF printed 0.30% regular and 0.13% direct on 31 October 2026, over an ETF at 0.26%. These are total expense ratios.",
+   "value": 0.26,
+   "unit": "% a year, total expense ratio of the ETF",
+   "source": "nipfs",
+   "locator": "Annexure 1, pages 371 to 373 of the file",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f059",
+   "text": "Axis Global Innovation Fund of Fund charged 1.35% regular and 0.72% direct on 30 November 2026.",
+   "value": 1.35,
+   "unit": "% a year, base expense ratio",
+   "source": "ter",
+   "locator": "row of the scheme, 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f060",
+   "text": "Its document puts the base expense ratio of the Schroder fund below it at 0.75%. Both layers came to 2.10% in the regular plan, which is the ceiling.",
+   "value": 2.1,
+   "unit": "% a year, both layers",
+   "source": "axis",
+   "locator": "page 20; 1.35 + 0.75 by FinLit",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f061",
+   "text": "Of the regular plans in the table, three came to exactly 0.90%: SBI Gold Fund, SBI Silver ETF Fund of Fund and Aditya Birla Sun Life US Equity Passive FOF.",
+   "value": 3,
+   "unit": "plans",
+   "source": "calc",
+   "locator": "sums of the base expense ratios above",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "In the Aditya Birla US Equity Passive fund the top layer of 0.60% was also exactly twice the 0.30% below, so both limits were reached together.",
+   "value": 2,
+   "unit": "times",
+   "source": "calc",
+   "locator": "0.60 / 0.30, absl page 320",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f063",
+   "text": "In the holdings lists read for three Aditya Birla funds of funds, \"Direct Plan\" stands beside the open-ended funds held.",
+   "value": null,
+   "unit": "",
+   "source": "absl",
+   "locator": "pages 290, 293 and 305, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "On ₹1,00,000 for a year, the base cost of Aditya Birla Sun Life Gold Fund was about ₹810 in the regular plan and ₹550 in the direct plan, against ₹370 for the ETF alone.",
+   "value": 810,
+   "unit": "₹ a year",
+   "source": "calc",
+   "locator": "0.81%, 0.55% and 0.37% of ₹1,00,000; before levies and brokerage",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f065",
+   "text": "Nippon India Gold Savings Fund held 99.99% in the house's own ETF, Gold BeES.",
+   "value": 99.99,
+   "unit": "%",
+   "source": "nipfs",
+   "locator": "page 288 of the file",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f066",
+   "text": "Aditya Birla Sun Life Gold Fund held 99.95% in the house's own gold ETF and had ₹1,513.31 crore.",
+   "value": 99.95,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 308",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f067",
+   "text": "Since 1 March 2022 AMFI's guidelines, advised by SEBI, give a faster path to a fund of funds with one Indian ETF below it. The name of the ETF has to show in the name of the fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 72, para 72.4 and point 3, pages 70 and 71; letter of 3 February 2022",
+   "as_of": "2022-02-03"
+  },
+  {
+   "id": "f068",
+   "text": "The list of points for that faster path says that on one index a house should launch either an index fund or a fund of funds on its ETF, not both.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 72, point 37, page 74",
+   "as_of": "2022-02-03"
+  },
+  {
+   "id": "f069",
+   "text": "A fund of funds values ETF units at the exchange closing price, not at the ETF's NAV.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.10.1, page 183",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f070",
+   "text": "Aditya Birla Sun Life Income Plus Arbitrage Active FOF held 35.93% in its own arbitrage fund and the rest mostly in four debt funds of the house.",
+   "value": 35.93,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 305, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "ICICI Prudential Income plus Arbitrage Omni FOF held ₹3,301.17 crore on 30 November 2026. It charged 0.22% regular and 0.06% direct before the cost below.",
+   "value": 3301.17,
+   "unit": "₹ crore",
+   "source": "icfs",
+   "locator": "page 170 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f072",
+   "text": "Aditya Birla Sun Life Dynamic Asset Allocation Omni FOF listed funds of other houses beside its own: Kotak Multicap Fund at 12.30%, HDFC Corporate Bond Fund at 10.87%, Nippon India Growth Mid Cap Fund at 10.18%, DSP Small Cap Fund at 9.41% and ICICI Prudential Bluechip Fund at 8.91%.",
+   "value": 12.3,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 293, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f073",
+   "text": "ICICI Prudential Diversified Equity All Cap Omni FOF listed five funds of other houses among its ten largest holdings: Bandhan 9.56%, Helios 8.62%, Parag Parikh 5.56%, PGIM India 5.00% and an HDFC ETF 3.86%. Its largest holding was its own Focused Fund at 28.15%.",
+   "value": 28.15,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "page 152 of the file, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "Aditya Birla Sun Life Multi-Asset Omni FOF listed only its own house's funds among the ten largest, its Gold ETF at 10.01% among them.",
+   "value": 10.01,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 290, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f075",
+   "text": "Switching between the funds inside is done by the scheme, so the investor sells nothing. Tax falls when the investor redeems units of the fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "reasoning from sections 76 and 196 to 198, which tax a transfer of units",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f076",
+   "text": "An overseas fund of funds is often a feeder: one Indian fund buys units of one foreign fund. Axis Global Innovation Fund of Fund buys Schroder International Selection Fund Global Innovation.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "page 1",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f077",
+   "text": "SEBI lets Indian schemes buy units of foreign mutual funds or unit trusts registered with a foreign regulator. Such a fund may hold up to 10% of its net assets in unlisted securities.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.11.1(j), page 211",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f078",
+   "text": "Through a feeder the foreign manager picks the shares, so the Indian house does not have to pick them market by market. This is FinLit's reasoning; no paper read here states a house's reasons.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning, no paper held",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f079",
+   "text": "Invesco India - Invesco Global Consumer Trends Fund of Fund held 96.76% in one Invesco foreign fund and charged 1.25% regular and 0.50% direct before the cost below.",
+   "value": 96.76,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "pages 107 and 108",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f080",
+   "text": "Invesco India - Invesco EQQQ Nasdaq-100 ETF Fund of Fund held 99.14% in a European ETF, at 0.59% regular and 0.40% direct before the cost below.",
+   "value": 99.14,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "pages 109 and 110",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "A foreign fund held by an Indian scheme may have up to 25% of its assets in Indian securities. If it goes above, the scheme watches for six months with no new money into that fund, and then has six more months to leave it.",
+   "value": 25,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.11.9, pages 214 to 216",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f082",
+   "text": "The Axis document names currency risk: the fund below is in foreign currencies, so exchange rates affect its income and value. It says that the scheme has the option to hedge.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "page 29, currency risk",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f083",
+   "text": "The Axis fund converts foreign assets into rupees at the FBIL reference rate at the close of banking hours in India.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "page 19",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f084",
+   "text": "The NAV of a fund of funds is due by 10 am on the next business day, against 11 pm the same day for most schemes. A scheme unable to get same-day values discloses at the time its document prints, with reasons. It has to rest on the value of the funds below on the day of the investment itself.",
+   "value": "10 am, next business day",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "paras 9.3.4 and 9.3.5, page 162",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n09",
+   "text": "Tata Gold ETF Fund of Fund says that its NAV is disclosed by 11 pm on the next business day, because it cannot get same-day values of what it holds.",
+   "value": "11 pm, next business day",
+   "unit": "",
+   "source": "tata",
+   "locator": "page 3",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f085",
+   "text": "SEBI's cut-off timing rules do not apply to international schemes, so each scheme's own document sets the time.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 9.4.3(c), page 166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f086",
+   "text": "Axis Global Innovation Fund of Fund prints a cut-off of 3 pm.",
+   "value": "3 pm",
+   "unit": "time",
+   "source": "axis",
+   "locator": "page 47",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f087",
+   "text": "Domestic funds of funds follow the common cut-off of 3 pm and take the NAV of the day the money can be used.",
+   "value": "3 pm",
+   "unit": "time",
+   "source": "mc26",
+   "locator": "para 9.4.3, pages 164 to 166",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f088",
+   "text": "Overseas investing by mutual funds runs under an industry limit and a limit for each house, with a separate pair for overseas ETFs.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.11.2, page 211",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f089",
+   "text": "In the monthly report on the overseas limits, holdings are valued at the cost of acquisition.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 141, page 162; email of 20 March 2024",
+   "as_of": "2024-03-20"
+  },
+  {
+   "id": "f090",
+   "text": "On 28 January 2022 SEBI advised AMFI to inform all houses to stop subscriptions meant for overseas securities, so that the industry limit was not breached. Overseas ETFs could go on.",
+   "value": null,
+   "unit": "",
+   "source": "let",
+   "locator": "item 70, page 69",
+   "as_of": "2022-01-28"
+  },
+  {
+   "id": "f091",
+   "text": "By Mirae Asset's account, a SEBI letter of 17 June 2022 let houses take money again, up to the level each had used at the end of 1 February 2022.",
+   "value": null,
+   "unit": "",
+   "source": "mirae24",
+   "locator": "page 1",
+   "as_of": "2024-01-04"
+  },
+  {
+   "id": "f092",
+   "text": "On 19 March 2024 SEBI advised AMFI to inform houses to stop subscriptions meant for overseas ETFs from 1 April 2024, as about 95% of that industry limit was used.",
+   "value": 95,
+   "unit": "%",
+   "source": "let",
+   "locator": "item 140, page 161",
+   "as_of": "2024-03-19"
+  },
+  {
+   "id": "f093",
+   "text": "So an overseas fund of funds can shut to new money although its foreign market is open. This is FinLit's inference from SEBI's letters and the papers of Mirae Asset and Axis.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "inference from the let, mirae24 and axis papers",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f094",
+   "text": "Mirae Asset stopped fresh lump sums and new plans after 5 January 2024 in its NYSE FANG+, S&P 500 Top 50 and Hang Seng TECH ETF funds of funds, to avoid breaching its level of 1 February 2022. It had taken money again from 27 March 2023, and existing plans went on.",
+   "value": null,
+   "unit": "",
+   "source": "mirae24",
+   "locator": "page 1",
+   "as_of": "2024-01-04"
+  },
+  {
+   "id": "f095",
+   "text": "Axis Global Innovation Fund of Fund stopped fresh subscriptions from 13 May 2026. Its document of 27 November 2026 still said so and named the level of 1 February 2022.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "page 8",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f097",
+   "text": "Nippon India limited lump sums in its Gold Savings Fund to ₹10 lakh a month and new plans to ₹50,000 a day for each PAN from 8 June 2026, naming prevailing market conditions.",
+   "value": 10,
+   "unit": "₹ lakh a month",
+   "source": "nip25",
+   "locator": "page 1",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f098",
+   "text": "From 16 October 2026 Nippon India Gold Savings Fund took no fresh money. The notice gave no reason. It noted that the ETF's closing price is used to value a fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "nip79",
+   "locator": "page 1",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f099",
+   "text": "Aditya Birla Sun Life, Tata, Mirae Asset and ICICI Prudential stopped fresh money into a gold ETF fund of funds each from the same day, 16 October 2026. Mirae Asset also closed its gold and silver one. None of the four notices printed a reason.",
+   "value": 4,
+   "unit": "houses",
+   "source": "abslg",
+   "locator": "page 1; also tatag, mirg and icoct, page 1 each",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f100",
+   "text": "Existing monthly plans went on in the gold funds of all five houses.",
+   "value": 5,
+   "unit": "houses",
+   "source": "nip79",
+   "locator": "page 1; also abslg, tatag, mirg and icoct",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f101",
+   "text": "Nippon India reopened its silver ETF fund of funds without a limit from 12 December 2025, keeping in view current market conditions. The notice refers to an earlier one of 15 October 2025.",
+   "value": null,
+   "unit": "",
+   "source": "nip71",
+   "locator": "page 1",
+   "as_of": "2025-12-11"
+  },
+  {
+   "id": "n03",
+   "text": "Nippon India paused running SIPs and STPs from the close of 11 December 2026 in three overseas equity schemes that are not funds of funds.",
+   "value": 3,
+   "unit": "schemes",
+   "source": "nip92",
+   "locator": "page 1",
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "f102",
+   "text": "Nippon India Gold Savings Fund, direct plan, was 0.39 points behind over 1 year, 0.27 points behind over 3 years and 0.11 points behind over 5 years against Nippon India ETF Gold BeES, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.37 points behind over 5 years.",
+   "value": -0.11,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 118663, 114616, 140088; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f103",
+   "text": "HDFC Gold ETF Fund of Fund, direct plan, was 0.44 points behind over 1 year, 0.47 points behind over 3 years and 0.13 points behind over 5 years against HDFC Gold ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.50 points behind over 5 years.",
+   "value": -0.13,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 119132, 115934, 113049; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "SBI Gold Fund, direct plan, was 0.44 points behind over 1 year, 0.24 points behind over 3 years and 0.07 points ahead over 5 years against SBI Gold ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.21 points behind over 5 years.",
+   "value": 0.07,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 119788, 115676, 111954; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "Kotak Gold Fund, direct plan, was 0.20 points behind over 1 year, 0.38 points behind over 3 years and 0.39 points behind over 5 years against Kotak Gold ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.79 points behind over 5 years.",
+   "value": -0.39,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 119781, 114758, 106193; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "ICICI Prudential Gold ETF FOF, direct plan, was 0.33 points behind over 1 year, 0.34 points behind over 3 years and 0.27 points behind over 5 years against ICICI Prudential Gold ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.60 points behind over 5 years.",
+   "value": -0.27,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 120685, 115833, 113076; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f107",
+   "text": "Quantum Gold ETF FOF, direct plan, was 0.01 points ahead over 1 year, 0.15 points behind over 3 years and 0.05 points behind over 5 years against Quantum Gold ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.33 points behind over 5 years.",
+   "value": -0.05,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 115132, 141064, 107693; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f108",
+   "text": "Axis Gold Fund, direct plan, was 0.28 points behind over 1 year, 0.62 points behind over 3 years and 0.25 points behind over 5 years against Axis Gold ETF, by yearly growth of NAV to 30 November 2026.",
+   "value": -0.25,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 120473, 113434; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f109",
+   "text": "Nippon India Junior BeES FoF, direct plan, was 1.37 points behind over 1 year, 0.57 points behind over 3 years and 0.47 points behind over 5 years against Nippon India ETF Nifty Next 50 Junior BeES, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.70 points behind over 5 years.",
+   "value": -0.47,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 146513, 146514, 140085; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f110",
+   "text": "Mirae Asset Nifty 100 ESG Sector Leaders FoF, direct plan, was 0.47 points behind over 1 year, 0.13 points behind over 3 years and 0.23 points behind over 5 years against Mirae Asset Nifty 100 ESG Sector Leaders ETF, by yearly growth of NAV to 30 November 2026.",
+   "value": -0.23,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 148574, 148572; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f111",
+   "text": "BHARAT Bond FOF April 2030, direct plan, was 0.37 points behind over 1 year, 0.18 points behind over 3 years and 0.11 points behind over 5 years against BHARAT Bond ETF April 2030, by yearly growth of NAV to 30 November 2026.",
+   "value": -0.11,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 147857, 147849; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f112",
+   "text": "BHARAT Bond FOF April 2031, direct plan, was 0.30 points behind over 1 year, 0.16 points behind over 3 years and 0.14 points behind over 5 years against BHARAT Bond ETF April 2031, by yearly growth of NAV to 30 November 2026.",
+   "value": -0.14,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 148450, 148445; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f113",
+   "text": "Mirae Asset NYSE FANG+ ETF FoF, direct plan, was 34.15 points ahead over 1 year, 20.84 points ahead over 3 years and 11.11 points ahead over 5 years against Mirae Asset NYSE FANG+ ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 10.61 points ahead over 5 years.",
+   "value": 11.11,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 148928, 148929, 148927; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "Mirae Asset S&P 500 Top 50 ETF FoF, direct plan, was 28.30 points ahead over 1 year, 17.63 points ahead over 3 years and 9.49 points ahead over 5 years against Mirae Asset S&P 500 Top 50 ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 8.99 points ahead over 5 years.",
+   "value": 9.49,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 149170, 149171, 149169; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f115",
+   "text": "Mirae Asset Hang Seng TECH ETF FoF, direct plan, was 11.46 points ahead over 1 year and 11.50 points ahead over 3 years against Mirae Asset Hang Seng TECH ETF, by yearly growth of NAV to 30 November 2026.",
+   "value": 11.5,
+   "unit": "points a year, 3 years",
+   "source": "nav",
+   "locator": "codes 149381, 149379; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f116",
+   "text": "ICICI Prudential Nifty 100 Low Volatility 30 ETF FOF, direct plan, was 1.14 points behind over 1 year, 0.63 points behind over 3 years and 0.54 points behind over 5 years against ICICI Prudential Nifty 100 Low Volatility 30 ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 1.01 points behind over 5 years.",
+   "value": -0.54,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 148822, 148821, 141596; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f117",
+   "text": "ICICI Prudential BSE 500 ETF FOF, direct plan, was 0.92 points behind over 1 year and 0.35 points behind over 3 years against ICICI Prudential BSE 500 ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 0.84 points behind over 3 years.",
+   "value": -0.35,
+   "unit": "points a year, 3 years",
+   "source": "nav",
+   "locator": "codes 149331, 149334, 143247; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f118",
+   "text": "ICICI Prudential Silver ETF FOF, direct plan, was 0.49 points behind over 1 year and 0.65 points behind over 3 years against ICICI Prudential Silver ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 1.19 points behind over 3 years.",
+   "value": -0.65,
+   "unit": "points a year, 3 years",
+   "source": "nav",
+   "locator": "codes 149775, 149777, 149464; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f119",
+   "text": "Nippon India Silver ETF FOF, direct plan, was 0.77 points behind over 1 year and 0.63 points behind over 3 years against Nippon India Silver ETF, by yearly growth of NAV to 30 November 2026. Its regular plan was 1.01 points behind over 3 years.",
+   "value": -0.63,
+   "unit": "points a year, 3 years",
+   "source": "nav",
+   "locator": "codes 149760, 149759, 149758; yearly growth and gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n02",
+   "text": "Aditya Birla Sun Life Gold Fund was 0.19 points a year behind its ETF over five years to 30 November 2026, Invesco India Gold ETF Fund of Fund 0.22 and ICICI Prudential Nifty Alpha Low-Volatility 30 ETF FOF 0.51, in the direct plan.",
+   "value": -0.19,
+   "unit": "points a year, 5 years",
+   "source": "nav",
+   "locator": "codes 120546 and 115127; 120531 and 112368; 149158 and 148456; two ETF unit splits undone; gap by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n10",
+   "text": "House papers name the ETF below for five of the 12 pairs: Nippon India Gold Savings Fund, Nippon India Junior BeES FoF, SBI Gold Fund, ICICI Prudential Gold ETF FOF and ICICI Prudential Nifty 100 Low Volatility 30 ETF FOF.",
+   "value": 5,
+   "unit": "pairs",
+   "source": "icfs",
+   "also": [
+    "nipfs",
+    "sbipas"
+   ],
+   "locator": "pages 176 and 328; nipfs pages 288 and 291; sbipas page 95",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f120",
+   "text": "Over five years to 30 November 2026, 12 funds of funds on Indian ETFs ran from 0.54 points a year behind their ETF to 0.07 points ahead, in the direct plan. The middle value, taken before rounding, was 0.18 points behind.",
+   "value": -0.18,
+   "unit": "points a year",
+   "source": "calc",
+   "locator": "NAV yearly growth of each pair, scheme codes in the facts above; Nippon India Gold Savings Fund, HDFC Gold ETF Fund of Fund, SBI Gold Fund, Kotak Gold Fund, ICICI Prudential Gold ETF FOF, Quantum Gold ETF FOF, Axis Gold Fund, Nippon India Junior BeES FoF, Mirae Asset Nifty 100 ESG Sector Leaders FoF, BHARAT Bond FOF April 2030, BHARAT Bond FOF April 2031, ICICI Prudential Nifty 100 Low Volatility 30 ETF FOF",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f121",
+   "text": "One-year gaps are noisier. The fund of funds uses the ETF's market close, while the ETF's own NAV uses the value of its holdings. So a small premium or discount on either date shows up as a gap. This is FinLit's reasoning.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "reasoning from para 10.10.1 of the Master Circular",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f122",
+   "text": "FinLit reads the large leads of the overseas pairs as the ETF's market premium passing into the fund of funds. It is an inference: no exchange price was held.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "inference from para 10.10.1 and the NAV gaps in the facts above",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n01",
+   "text": "From 30 November to 24 December 2026 Mirae Asset NYSE FANG+ ETF FoF, direct plan, lost 3.47%, while the NAV of Mirae Asset NYSE FANG+ ETF rose 7.58%.",
+   "value": -3.47,
+   "unit": "%",
+   "source": "nav",
+   "locator": "codes 148928 (50.902 to 49.134) and 148927 (151.9276 to 163.4421); change by FinLit",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f123",
+   "text": "In the regular plan, the 8 of those funds with NAVs held ran from 1.01 to 0.21 points a year behind over five years, with the middle at 0.55.",
+   "value": -0.55,
+   "unit": "points a year",
+   "source": "calc",
+   "locator": "middle of the regular plan gaps in the facts above",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f124",
+   "text": "Three ETFs of the first 18 pairs split their units in the period: Quantum Gold ETF 50 for 1 in December 2021, SBI Gold ETF 100 for 1 in January 2022 and ICICI Prudential Nifty 100 Low Volatility 30 ETF 10 for 1 in March 2024. FinLit undid each before measuring.",
+   "value": 3,
+   "unit": "ETFs",
+   "source": "nav",
+   "locator": "codes 107693 (first new NAV 20 December 2021), 111954 (10 January 2022), 141596 (4 March 2024); read from the one-day change in NAV",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f126",
+   "text": "Tax follows what the fund of funds holds, not its name. FinLit reads three groups in the Income-tax Act, 2025.",
+   "value": 3,
+   "unit": "groups",
+   "source": "ita",
+   "locator": "FinLit's reading of sections 2(101), 76 and 196 to 198",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f127",
+   "text": "A fund of funds counts as equity oriented only when it keeps at least 90% in units of a fund traded on a recognised exchange, and that fund keeps at least 90% in shares of Indian companies listed there.",
+   "value": 90,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198(8), page 223",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f128",
+   "text": "For that group, gains within 12 months are taxed at 20%.",
+   "value": 20,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 196, pages 220 and 221; section 2(101), page 20",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f129",
+   "text": "Gains on equity oriented units held over 12 months are taxed at 12.5% above ₹1,25,000 in a tax year, where securities transaction tax was paid on the transfer.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198, pages 222 and 223",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f130",
+   "text": "A fund of funds on ordinary equity funds misses this group, since units of those funds are not traded on an exchange. FinLit reads it as other units: 12.5% after 24 months, and the slab rate before.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "FinLit's reading of sections 198(8), 197 and 2(101), pages 223, 221 and 20",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f131",
+   "text": "A fund that puts 65% or more in units of funds with over 65% in debt and money market instruments is a specified mutual fund. Gains on units bought from 1 April 2023 are short-term however long they are held.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 76(5)(b), page 124",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f132",
+   "text": "An income plus arbitrage fund of funds that keeps under 65% in debt funds, as a yearly average, falls outside that rule on FinLit's reading. Gains after 24 months are then taxed at 12.5%.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "FinLit's reading of sections 76(5)(b) and 197, pages 124 and 221",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f133",
+   "text": "Funds of funds on gold, silver or foreign funds go to the same group on FinLit's reading: 12.5% after 24 months, slab rate before. The ₹1,25,000 allowance does not apply.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "FinLit's reading of sections 2(101) and 197, pages 20 and 221",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "n08",
+   "text": "No change to sections 2(101), 76, 196, 197 or 198 of the Income-tax Act, 2025 was found in Act No. 21 of 2026.",
+   "value": null,
+   "unit": "",
+   "source": "act21",
+   "locator": "sections 3 to 6 searched",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "n11",
+   "text": "No change to sections 2(101), 76, 196, 197 or 198 of the Income-tax Act, 2025 was found in the Finance Act, 2026.",
+   "value": null,
+   "unit": "",
+   "source": "fa26",
+   "locator": "sections 35 to 122 searched",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f134",
+   "text": "Listed gold ETF units need only 12 months, while units of the gold fund of funds need 24.",
+   "value": 12,
+   "unit": "months",
+   "source": "ictax",
+   "locator": "items 3B and 4",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f135",
+   "text": "SBI Mutual Fund prints the same 90% and 90% test. It puts gold, silver and international funds of funds at over 24 months for 12.5% if unlisted.",
+   "value": 24,
+   "unit": "months",
+   "source": "sbitax",
+   "locator": "page 1, item 4 and note 1",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "f136",
+   "text": "ICICI Prudential prints over 12 months for funds of funds with at least 90% in Indian equity ETFs. For gold, silver or international funds below, it prints over 24 months at 12.5%.",
+   "value": 12,
+   "unit": "months",
+   "source": "ictax",
+   "locator": "item 3B",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "f137",
+   "text": "Mirae Asset prints 20% and 12.5%, the second after one year, for its domestic equity ETF funds of funds, and 12.5% after two years for its commodity and foreign ones.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "mirtax",
+   "locator": "page 1, table",
+   "as_of": "2026-04-21"
+  },
+  {
+   "id": "f138",
+   "text": "Tata prints 24 months and 12.5% for its gold ETF fund of fund.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "tata",
+   "locator": "pages 46 and 47 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f139",
+   "text": "In the US, Congress was concerned about \"duplicative and excessive fees\" when one fund invests in another, and about structures too complex for investors.",
+   "value": null,
+   "unit": "",
+   "source": "sec20f",
+   "locator": "page 73925",
+   "as_of": "2020-11-19"
+  },
+  {
+   "id": "f140",
+   "text": "A US rule of 2020 makes the adviser of the investing fund judge the structure's fees and find that they do not duplicate those of the fund below, before it goes above the legal limits.",
+   "value": null,
+   "unit": "",
+   "source": "sec20f",
+   "locator": "page 74006, rule 12d1-4(b)(2)(i)(A)",
+   "as_of": "2020-11-19"
+  },
+  {
+   "id": "f141",
+   "text": "The US rule in general keeps such arrangements to two tiers. A fund below may put up to 10% of its assets in other funds, with some exceptions.",
+   "value": 10,
+   "unit": "%",
+   "source": "sec20f",
+   "locator": "pages 73953 and 74006, rule 12d1-4(b)(3)",
+   "as_of": "2020-11-19"
+  },
+  {
+   "id": "f142",
+   "text": "Net assets of US open-end funds of funds grew from $680 billion in December 2009 to $2.54 trillion in December 2019.",
+   "value": 2.54,
+   "unit": "US$ trillion",
+   "source": "sec20f",
+   "locator": "page 73970, citing the 2020 ICI Fact Book",
+   "as_of": "2019-12-31"
+  },
+  {
+   "id": "f145",
+   "text": "India caps the sum of both layers in per cent. The US rule read here asks the adviser to find that the fees of the two layers do not duplicate.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "comparison of regs26 and sec20f; a reading",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f146",
+   "text": "A study by three Indiana University researchers looked at US funds of funds that hold only their own family's funds, from October 2002 to January 2008.",
+   "value": "October 2002 to January 2008",
+   "unit": "period",
+   "source": "study",
+   "locator": "printed page 6; January 2012 version",
+   "as_of": "2012-01-01"
+  },
+  {
+   "id": "f147",
+   "text": "Its sample covers more than 90% of US funds of mutual funds in that period, by its own comparison with an industry fact book.",
+   "value": 90,
+   "unit": "%",
+   "source": "study",
+   "locator": "printed page 6",
+   "as_of": "2012-01-01"
+  },
+  {
+   "id": "f148",
+   "text": "It found that these funds put money into sister funds facing heavy withdrawals. The family gained, and the cost fell on the fund of funds' own investors.",
+   "value": null,
+   "unit": "",
+   "source": "study",
+   "locator": "abstract and printed page 2",
+   "as_of": "2012-01-01"
+  },
+  {
+   "id": "f149",
+   "text": "The authors call their comparison of cost and benefit a rough calculation from infrequent data. The study is on US funds and says nothing about any Indian house.",
+   "value": null,
+   "unit": "",
+   "source": "study",
+   "locator": "printed page 5; the second sentence is FinLit's",
+   "as_of": "2012-01-01"
+  },
+  {
+   "id": "x12",
+   "text": "From 29 July 2010 to 31 March 2019 one ceiling of 2.50% of daily net assets covered every fund of funds, the charges of the funds below included.",
+   "value": 2.5,
+   "unit": "%",
+   "source": "regs96",
+   "locator": "footnote 276, page 76",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "x04",
+   "text": "The other four holdings listed for Aditya Birla Sun Life Income Plus Arbitrage Active FOF were debt funds of the house: 23.53%, 20.78%, 10.54% and 9.13%.",
+   "value": null,
+   "unit": "%",
+   "source": "absl",
+   "locator": "page 305, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "x02",
+   "text": "For overseas investments SEBI asks a fund house's board and trustees to satisfy themselves that the house has experienced key personnel, research facilities and infrastructure.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.11.5(b)(ii), page 212",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "x01",
+   "text": "SEBI's format for scheme documents calls a fund of funds on a single fund a feeder fund, and asks for the complete name of the fund below in its name.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "format of the scheme information document, front page note 6, page 611",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "x03",
+   "text": "The factsheets of Nippon India Gold Savings Fund and Invesco India Gold ETF Fund of Fund name a layered expense risk among their major risks.",
+   "value": null,
+   "unit": "",
+   "source": "nipfs",
+   "locator": "page 288 of the file; Invesco sheet, page 115",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "x11",
+   "text": "Aditya Birla Sun Life US Equity Passive FOF had 99.19% in one iShares Nasdaq 100 ETF set up in Europe, and Global Emerging Opportunities Fund had 99.11% in one Julius Baer fund.",
+   "value": 99.19,
+   "unit": "%",
+   "source": "absl",
+   "locator": "pages 320 and 314, top holdings",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "x13",
+   "text": "The Axis document says that a change in the investment policy of the fund below will affect the scheme's performance.",
+   "value": null,
+   "unit": "",
+   "source": "axis",
+   "locator": "page 24",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "x15",
+   "text": "The tax papers of ICICI Prudential print 12.5% after 24 months, and the slab rate before, for a fund of funds whose funds below hold less than 65% in debt.",
+   "value": 24,
+   "unit": "months",
+   "source": "ictax",
+   "locator": "item 3B, page 1",
+   "as_of": "2026-06-17"
+  },
+  {
+   "id": "x06",
+   "text": "Over the year to 30 November 2026 the NAV of Mirae Asset NYSE FANG+ ETF rose 3.89% and that of the fund of funds on it 38.04% (direct plan). For the S&P 500 Top 50 pair the figures were 2.24% and 30.53%. For the Hang Seng TECH pair they were falls of 32.40% and 20.94%.",
+   "value": 38.04,
+   "unit": "%",
+   "source": "nav",
+   "locator": "codes 148927 and 148928; 149169 and 149170; 149379 and 149381; from the NAV of 28 November 2025",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "z1",
+   "text": "An assumed ₹1,00,000, 10% a year before costs, for ten years: chosen for the example, not a forecast.",
+   "value": 10,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "z2",
+   "text": "An assumed ETF with a NAV of ₹100 and a market price of ₹140, and an assumed ₹10,000 put into a fund of funds on it: chosen for the example.",
+   "value": 140,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "z3",
+   "text": "An assumed gain of ₹2,00,000 and an assumed slab rate of 30%, with surcharge and cess left out: chosen for the example.",
+   "value": 200000,
+   "unit": "₹",
+   "source": "calc",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "z4",
+   "text": "FinLit found no reason for the October 2026 stops in the five notices read. Nippon India's list of notices, read on 27 December 2026, showed no reopening of its gold fund of funds; the later notices of the other four houses were not read.",
+   "value": null,
+   "unit": "",
+   "source": "nip79",
+   "locator": "page 1; the other four notices in the facts above; list of notices on the same site",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "y2",
+   "text": "A conservative hybrid fund of funds holds 10% to 25% in equity schemes and 75% to 90% in debt schemes.",
+   "value": 75,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "Annexure 1C, item 3, page 341",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "y9",
+   "text": "The format for scheme documents asks for the expense ratio of the underlying schemes of a fund of funds.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "format of the scheme information document, page 624",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "y3",
+   "text": "The 95% minimum for funds of funds was set in the annexure of the circular of 6 October 2017.",
+   "value": 95,
+   "unit": "%",
+   "source": "cat17",
+   "locator": "Annexure, other schemes",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "y4",
+   "text": "The rule that a fund of funds values ETF units at the closing price on the exchange came into force on 1 July 2022.",
+   "value": null,
+   "unit": "",
+   "source": "pas22",
+   "locator": "part VI, page 10; para 3, page 13",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "y5",
+   "text": "From 1 April 2027 the base price of an ETF's price band is to be its closing NAV of the day before.",
+   "value": null,
+   "unit": "",
+   "source": "band",
+   "locator": "para 4.4, page 2",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "y6",
+   "text": "Tata stopped fresh money into its gold ETF fund of fund from 16 October 2026 and printed no reason.",
+   "value": null,
+   "unit": "",
+   "source": "tatag",
+   "locator": "page 1",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "y7",
+   "text": "Mirae Asset stopped fresh money into its gold ETF fund of funds, and its gold and silver one, from 16 October 2026 and printed no reason.",
+   "value": null,
+   "unit": "",
+   "source": "mirg",
+   "locator": "page 1",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "y8",
+   "text": "ICICI Prudential stopped fresh money into its gold ETF fund of funds from 16 October 2026 and printed no reason.",
+   "value": null,
+   "unit": "",
+   "source": "icoct",
+   "locator": "page 1",
+   "as_of": "2026-10-15"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0044,
+     0.0037
+    ]
+   },
+   "result": 0.0081,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.81%"
+  },
+  {
+   "id": "c02",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0018,
+     0.0037
+    ]
+   },
+   "result": 0.0055,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.55%"
+  },
+  {
+   "id": "c03",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0035,
+     0.0055
+    ]
+   },
+   "result": 0.009,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.90%"
+  },
+  {
+   "id": "c04",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.002,
+     0.0055
+    ]
+   },
+   "result": 0.0075,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.75%"
+  },
+  {
+   "id": "c05",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0047,
+     0.0042
+    ]
+   },
+   "result": 0.0089,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.89%"
+  },
+  {
+   "id": "c06",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0009,
+     0.0042
+    ]
+   },
+   "result": 0.0050999999999999995,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.51%"
+  },
+  {
+   "id": "c07",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0056,
+     0.003
+    ]
+   },
+   "result": 0.0086,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.86%"
+  },
+  {
+   "id": "c08",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0027,
+     0.003
+    ]
+   },
+   "result": 0.0057,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.57%"
+  },
+  {
+   "id": "c09",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0055,
+     0.0035
+    ]
+   },
+   "result": 0.009,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.90%"
+  },
+  {
+   "id": "c10",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0027,
+     0.0035
+    ]
+   },
+   "result": 0.006200000000000001,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.62%"
+  },
+  {
+   "id": "c11",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.006,
+     0.003
+    ]
+   },
+   "result": 0.009000000000000001,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.90%"
+  },
+  {
+   "id": "c12",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0029,
+     0.003
+    ]
+   },
+   "result": 0.0059,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.59%"
+  },
+  {
+   "id": "c13",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0093,
+     0.0088
+    ]
+   },
+   "result": 0.018099999999999998,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.81%"
+  },
+  {
+   "id": "c14",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0046,
+     0.0088
+    ]
+   },
+   "result": 0.0134,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.34%"
+  },
+  {
+   "id": "c15",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0036,
+     0.0025
+    ]
+   },
+   "result": 0.0060999999999999995,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.61%"
+  },
+  {
+   "id": "c16",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0005,
+     0.0025
+    ]
+   },
+   "result": 0.003,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.30%"
+  },
+  {
+   "id": "c17",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0099,
+     0.0052
+    ]
+   },
+   "result": 0.0151,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.51%"
+  },
+  {
+   "id": "c18",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0033,
+     0.0052
+    ]
+   },
+   "result": 0.0085,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.85%"
+  },
+  {
+   "id": "c19",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0114,
+     0.0064
+    ]
+   },
+   "result": 0.0178,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.78%"
+  },
+  {
+   "id": "c20",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0031,
+     0.0064
+    ]
+   },
+   "result": 0.0095,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.95%"
+  },
+  {
+   "id": "c21",
+   "fn": "absolute_return",
+   "args": {
+    "start": 170138.67,
+    "end": 208879.2
+   },
+   "result": 0.227699734575332,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "22.8%"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 208879.2,
+    "whole": 42215.51
+   },
+   "result": 4.947925537320288,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "4.9 times"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 14167936,
+    "whole": 7116095
+   },
+   "result": 1.9909706095829243,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.0 times"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 10000,
+    "whole": 1.4
+   },
+   "result": 7142.857142857143,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹7,142.86"
+  },
+  {
+   "id": "c25",
+   "fn": "absolute_return",
+   "args": {
+    "start": 140,
+    "end": 100
+   },
+   "result": -0.2857142857142857,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "28.6%"
+  },
+  {
+   "id": "c26",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0135,
+     0.0075
+    ]
+   },
+   "result": 0.020999999999999998,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.10%"
+  },
+  {
+   "id": "c27",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0037,
+     0.0037
+    ]
+   },
+   "result": 0.0074,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.74%"
+  },
+  {
+   "id": "c28",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.0055,
+     0.0055
+    ]
+   },
+   "result": 0.011,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.10%"
+  },
+  {
+   "id": "c29",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.003,
+     0.003
+    ]
+   },
+   "result": 0.006,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.60%"
+  },
+  {
+   "id": "c30",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0081
+   },
+   "result": 810.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹810"
+  },
+  {
+   "id": "c31",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0055
+   },
+   "result": 550.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹550"
+  },
+  {
+   "id": "c32",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100000,
+    "rate": 0.0037
+   },
+   "result": 370.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹370"
+  },
+  {
+   "id": "c33",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.0037,
+    "ter_b": 0.0081
+   },
+   "result": 250780.7177858687,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,50,781",
+   "key": "value_a"
+  },
+  {
+   "id": "c34",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.0055,
+    "ter_b": 0.0081
+   },
+   "result": 246693.4729620324,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,46,693",
+   "key": "value_a"
+  },
+  {
+   "id": "c35",
+   "fn": "expense_drag",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10,
+    "ter_a": 0.0037,
+    "ter_b": 0.0081
+   },
+   "result": 240895.48479245085,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,40,895",
+   "key": "value_b"
+  },
+  {
+   "id": "c36",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 0.2
+   },
+   "result": 40000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹40,000"
+  },
+  {
+   "id": "c37",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 0.3
+   },
+   "result": 60000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹60,000"
+  },
+  {
+   "id": "c38",
+   "fn": "charge_at",
+   "args": {
+    "amount": 75000,
+    "rate": 0.125
+   },
+   "result": 9375.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹9,375"
+  },
+  {
+   "id": "c39",
+   "fn": "charge_at",
+   "args": {
+    "amount": 200000,
+    "rate": 0.125
+   },
+   "result": 25000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹25,000"
+  },
+  {
+   "id": "c40",
+   "fn": "less",
+   "args": {
+    "amount": 200000,
+    "minus": 125000
+   },
+   "result": 75000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹75,000"
+  },
+  {
+   "id": "c41",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.2353,
+     0.2078,
+     0.1054,
+     0.0913
+    ]
+   },
+   "result": 0.6398,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "63.98%"
+  },
+  {
+   "id": "c42",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1.0389,
+    "end": 1.3804
+   },
+   "result": 0.32871306189238636,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "32.9%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "The minimum investment in the underlying fund is 95% of total assets.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114 of 6 October 2017, Annexure; restated on 26 February 2026; now Master Circular of 20 March 2026, para 3.8.5",
+   "effective": "2017-10-06",
+   "source": "cat17",
+   "applies_to": "FoFs (Overseas/ Domestic)",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "A fund of funds scheme may not invest in any other fund of funds scheme. Its assets go only into schemes of mutual funds, apart from what it needs to pay redemptions.",
+   "instrument": "SEBI (Mutual Funds) (Amendment) Regulations, 2003, which put clause 12 into the Seventh Schedule of the 1996 Regulations; now Sixth Schedule, clause 5, of the SEBI (Mutual Funds) Regulations, 2026",
+   "effective": "2003-05-29",
+   "source": "regs96",
+   "applies_to": "a fund of funds scheme",
+   "effective_basis": "start",
+   "start_read": "1996 Regulations, consolidated text, page 131, footnote 394: \"w.e.f. 29-5-2003\""
+  },
+  {
+   "id": "r03",
+   "rule": "No scheme of a mutual fund may invest in a fund of funds scheme.",
+   "instrument": "SEBI (Mutual Funds) (Amendment) Regulations, 2003, which put clause 9A into the Seventh Schedule of the 1996 Regulations; now Sixth Schedule, clause 4, of the SEBI (Mutual Funds) Regulations, 2026",
+   "effective": "2003-05-29",
+   "source": "regs96",
+   "applies_to": "schemes of a mutual fund",
+   "effective_basis": "start",
+   "start_read": "1996 Regulations, consolidated text, page 131, footnote 388: \"w.e.f. 29-5-2003\""
+  },
+  {
+   "id": "r04",
+   "rule": "Funds of funds with several underlying funds come in six kinds, each with its own mix and its own number of schemes for a house.",
+   "instrument": "SEBI communication of 30 June 2025 to AMFI, attached to circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.6 and Annexure 1C",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "all Fund of Fund Schemes having more than one underlying funds",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r05",
+   "rule": "The scheme document and advertisements disclose that investors bear the recurring expenses of the scheme in addition to those of the underlying schemes.",
+   "instrument": "circular MFD/CIR. No.04/11488/2003 of 12 June 2003; now Master Circular of 20 March 2026, para 4.1.1",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "Fund of Funds Scheme",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r06",
+   "rule": "No revenue sharing arrangement with the underlying funds; any commission or brokerage from them is credited to the scheme.",
+   "instrument": "circular SEBI/IMD/CIR No 18/198647/2010 of 15 March 2010; now Master Circular of 20 March 2026, para 4.1.2",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "AMCs, for their Fund of Funds schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r07",
+   "rule": "The base expense ratio is at most 0.90%, the weighted average of the underlying schemes included.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7)(b)(ii)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended Fund of Funds investing in liquid schemes, index fund scheme and exchange traded funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r08",
+   "rule": "The base expense ratio is at most 2.10%, the weighted average of the underlying schemes included.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7)(b)(iii)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended Fund of Funds, other than those on liquid schemes, index funds and ETFs, investing a minimum of 65% in equity oriented schemes",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r09",
+   "rule": "The base expense ratio is at most 1.85%, the weighted average of the underlying schemes included.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7)(b)(iv)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended Fund of Funds not covered at regulation 66(7)(b)(ii) and (iii)",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r10",
+   "rule": "What the fund of funds charges on top is at most two times the weighted average base expense ratio of the underlying schemes, within the overall ceilings.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(8), which carries on a test that regulation 52(6) of the 1996 Regulations made in total expense ratios",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "Fund of Funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1(2): in force from 1 April 2026"
+  },
+  {
+   "id": "r11",
+   "rule": "A fund of funds values ETF units at their closing price on the exchange.",
+   "instrument": "circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, part VI; now Master Circular of 20 March 2026, para 10.10.1",
+   "effective": "2022-07-01",
+   "source": "pas22",
+   "applies_to": "funds of funds investing in ETFs",
+   "effective_basis": "start",
+   "start_read": "circular of 23 May 2022, para 3, page 13: 'shall come into force with effect from July 01, 2022'"
+  },
+  {
+   "id": "r12",
+   "rule": "NAV is declared by 10 AM on the next business day. A scheme that cannot get same-day values does so at the time printed in its document, with reasons.",
+   "instrument": "circular SEBI/HO/IMD/IMD-I POD2/P/CIR/2023/48 of 29 March 2023; now Master Circular of 20 March 2026, para 9.3.4",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "Fund of Fund (FOFs) Schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r13",
+   "rule": "A scheme on a single fund uses the benchmark of that fund.",
+   "instrument": "Master Circular of 20 March 2026, para 7.22.5",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "Fund of Funds schemes investing in a single fund",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r14",
+   "rule": "The uniform cut-off timings for NAV do not apply.",
+   "instrument": "Master Circular of 20 March 2026, para 9.4.3(c)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "international schemes, and transactions in fund units on a recognised stock exchange",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r15",
+   "rule": "Fees and expenses of the foreign fund and of the Indian scheme together stay within the limits of regulation 66(7).",
+   "instrument": "Master Circular of 20 March 2026, para 13.11.8(b)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "domestic schemes investing in mutual funds in foreign countries",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r16",
+   "rule": "The foreign fund may have at most 25% of its assets in Indian securities.",
+   "instrument": "circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/149 of 4 November 2024; now Master Circular of 20 March 2026, para 13.11.9",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "Indian mutual fund schemes investing in overseas funds or unit trusts that have exposure to Indian securities",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "t1",
+   "rule": "A fund that invests in units of another fund traded on a recognised stock exchange is equity oriented when at least 90% of its proceeds are in that fund, and that fund has at least 90% in listed shares of domestic companies.",
+   "instrument": "Income-tax Act, 2025, section 198(8)(i) (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "a fund set up under a scheme of a mutual fund that invests in units of an exchange-traded fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t3",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t4",
+   "rule": "Units of a specified mutual fund bought on or after 1 April 2023 give short-term gains however long they are kept. A fund with 65% or more in units of funds that have over 65% in debt and money market instruments is one, on yearly averages.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "t5",
+   "rule": "Units of a fund that is neither equity oriented nor a specified mutual fund are long-term after 24 months, or after 12 months if listed on an exchange, and then taxed at 12.5% before cess.",
+   "instrument": "Income-tax Act, 2025, sections 2(101) and 197 (earlier sections 2(42A) and 112 of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "The base price of an ETF's price band is to be its closing NAV of the day before, in place of the last closing price (para 4.4 of the June 2026 circular). Funds of funds value ETF units at the closing price, so FinLit reasons that the change can reach their NAV too.",
+   "stage": "notified, effective later",
+   "announced": "2026-06-15",
+   "expected": "2027-04-01",
+   "source": "band"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a fund of funds, and why do some international funds use one?",
+   "bank_ids": [
+    "ETF-05"
+   ]
+  },
+  {
+   "q": "Are expenses paid twice in a fund of funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a demat account needed for a gold ETF fund of fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why can a fund of funds stop taking new money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does a fund of funds not match the ETF it owns?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is a fund of funds taxed in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does Omni mean in the name of a fund of funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a fund of funds invest in schemes of other fund houses?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can one fund of funds invest in another?",
+   "bank_ids": []
+  },
+  {
+   "q": "When is the NAV of a fund of funds published?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/investing-outside-india-routes-and-limits",
+   "/learn/economy/liberalised-remittance-scheme",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/tools/mutual-fund-score"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "the minimum investment in the fund below is 95% of total assets."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The scheme uses the money to get units of the underlying fund or funds."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The hybrid kind has the most detailed limits:"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "= own ratio + (share of fund 1 × its ratio) + (share of fund 2 × its ratio) and so on."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "At least 95% goes into the fund or funds below, a floor set by SEBI's circular of 6 October 2017 and restated since."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 1 April 2027 the daily price band of an ETF is to rest on its NAV of the day before"
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The Income-tax Act, 2025 looks at what the fund of funds owns, not at its name."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "None of the five notices gives a reason."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "A fund of funds is a large single investor."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Nearly all the money follows one foreign fund."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "How many funds are below, and whose are they?"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "lists schemes by plan with their NAV, returns and expense ratio"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The adviser of the investing fund has to look at the fees and expenses of the whole structure."
+  }
+ },
+ "refresh": {
+  "rule": "Redo the two-layer costs and AMFI's rows each quarter; redo the NAV gaps, re-read the notices, scheme documents and tax papers twice a year and on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Notices of the five houses on their gold funds of funds",
+   "Any new SEBI letter or circular on overseas limits or the level of 1 February 2022",
+   "Regulation 66(7)(b) and 66(8), and any easing of the twice test",
+   "Annexure 1C of the Master Circular",
+   "The ETF price band's base from 1 April 2027",
+   "Sections 76, 196, 197 and 198 of the Income-tax Act, 2025"
+  ]
+ },
+ "glossary": {
+  "Fund of funds": "A mutual fund scheme that invests primarily in units of other schemes.",
+  "Underlying fund": "A fund whose units a fund of funds owns.",
+  "Feeder fund": "A fund of funds built on one single fund.",
+  "Top layer": "The fund of funds itself, with its own expenses, as against the funds below it.",
+  "Weighted average": "An average in which each part counts according to its size.",
+  "Twice test": "SEBI's rule that the top layer may cost at most two times the weighted average below; the short name is FinLit's.",
+  "Omni": "The word in a scheme's name that marks a mix of active and passive funds below.",
+  "Specified mutual fund": "In the Income-tax Act, a fund mostly in debt and money market instruments, or one with 65% or more in units of such funds."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 39,
+  "calcs_recomputed": 42,
+  "findings": 26,
+  "fixed": 26,
+  "notes": 10,
+  "notes_open": []
+ }
+}
