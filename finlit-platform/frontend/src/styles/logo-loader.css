@@ -22,10 +22,16 @@ html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: n
 /* it is there whole, without the fade a page comes in with (styles/luxe.css main > *), and so is the app's page around its copy: faded in again, the text
    went away under the reader's eyes and came back. The next page opened in the app fades in as always (lib/textFirst.ts pageLeft). */
 html[data-text-first="page"] main > * { animation: none; }
-/* the header's room (65 px, 57 on a phone) and the section chips' under it (51 px), so the text does not move when they come (styles/mobile-app.css .ma-hub) */
+/* a page's title card fades in as well (styles/page-header.css): in the text's place that left the reader with nothing for half a second */
+html[data-text-first="page"] .ph { animation: none; }
+/* the header's room (65 px, 57 on a phone) and, up to 860 px where a kind of page has them, the section chips' under it (51 px), so the text does not move
+   when they come (styles/mobile-app.css .ma-hub; data-text-chips is set in public/theme-init.js) */
 html[data-text-first="page"] #root > main[data-seo] { border-top: calc(65px + env(safe-area-inset-top, 0px)) solid transparent; }
-@media (max-width: 860px) { html[data-text-first="page"] #root > main[data-seo] { border-top-width: calc(116px + env(safe-area-inset-top, 0px)); } }
-@media (max-width: 760px) { html[data-text-first="page"] #root > main[data-seo] { border-top-width: calc(108px + env(safe-area-inset-top, 0px)); } }
+@media (max-width: 860px) { html[data-text-first="page"][data-text-chips] #root > main[data-seo] { border-top-width: calc(116px + env(safe-area-inset-top, 0px)); } }
+@media (max-width: 760px) {
+  html[data-text-first="page"] #root > main[data-seo] { border-top-width: calc(57px + env(safe-area-inset-top, 0px)); }
+  html[data-text-first="page"][data-text-chips] #root > main[data-seo] { border-top-width: calc(108px + env(safe-area-inset-top, 0px)); }
+}
 /* the line at the foot of the screen when the page's own code is late: the rule of styles/preparing.css, which comes with that code */
 .prep-toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; max-width: min(560px, calc(100vw - 32px)); background: var(--s2); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); padding: 9px 16px; font-size: var(--fs-13); box-shadow: var(--lift); display: flex; gap: 10px; align-items: center; }
 .prep-toast i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }

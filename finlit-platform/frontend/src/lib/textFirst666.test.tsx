@@ -14,6 +14,7 @@ import { useKeptText } from "../components/KeptText";
 import { PageLoading } from "../components/LogoLoader";
 import { StockPage } from "../stock/StockPage";
 import { useRouteTop } from "./keepPlace";
+import { chipFor } from "./mobileNav";
 import { forgetServerPage, keepServerPage } from "./serverPage";
 import { SPLASH_MIN_MS, splashWait } from "./splash";
 import { forgetFirstPlace, noLogoWait, textFirst } from "./textFirst";
@@ -32,11 +33,13 @@ const opened = async (path: string, canonical: string | null, script = init) => 
 };
 
 describe("which pages open with their text (public/theme-init.js)", () => {
-  it("a company page and a fund page whose text is its own; the other kinds of page keep the logo until their turn", async () => {
+  it("a company, a fund, an IPO, a Glossary term and a Learn doc whose text is its own; the other kinds of page keep the logo until their turn", async () => {
     expect(await opened("/stocks/MADEUP", "/stocks/MADEUP")).toBe("page");
     expect(await opened("/stocks/M%26M", "/stocks/M&M")).toBe("page");
     expect(await opened("/funds/900001", "/funds/900001")).toBe("page");
-    for (const p of ["/", "/funds", "/funds/house/madeup", "/funds/900001/similar", "/glossary/roe", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
+    expect(await opened("/ipo/900001", "/ipo/900001")).toBe("page");
+    for (const p of ["/glossary/roe", "/learn/sectors/chemicals", "/learn/sectors/chemicals/paints", "/learn/economy/gdp"]) expect(await opened(p, p)).toBe("page");
+    for (const p of ["/", "/glossary", "/learn", "/learn/sectors", "/learn/paths/x", "/screener", "/ipo", "/ipo/year/2026", "/funds", "/funds/house/madeup", "/funds/900001/similar", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
   });
   it("never another page's text: offline, the last good page answers any address", async () => {
     expect(await opened("/stocks/MADEUP", "/stocks/OTHER")).toBe("on");
@@ -49,12 +52,20 @@ describe("which pages open with their text (public/theme-init.js)", () => {
   });
 });
 
+describe("the room kept for the header's section chips", () => {
+  const room = async (path: string) => { const { window } = new JSDOM(`<html><head><script>${init}</script></head></html>`, { url: `https://finlitventures.com${path}`, runScripts: "dangerously" }); return window.document.documentElement.hasAttribute("data-text-chips"); };
+  it("is kept where the page has them, as the app says (lib/mobileNav chipFor)", async () => {
+    for (const p of ["/stocks/MADEUP", "/funds/900001", "/ipo/900001", "/glossary/roe", "/learn/sectors/chemicals", "/learn/economy/gdp"]) expect([p, await room(p)]).toEqual([p, !!chipFor(p)]);
+  });
+});
+
 describe("the style that shows the text", () => {
   it("hides the logo only over a page's own text, and adds no movement: header room, no fade, no late font, the table's size", () => {
     expect(css).toContain('html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: none; }');
     expect(css).toContain('html[data-text-first="page"] main > * { animation: none; }');   // the server's <main> and the app's: the text never fades twice
+    expect(css).toContain('html[data-text-first="page"] .ph { animation: none; }');   // nor does the page that takes its place
     expect(css).toContain('html[data-text-first="page"] [data-seo] :is(h1, h2, h3) { font-family: inherit; }');
-    for (const px of [65, 116, 108]) expect(css).toContain(`calc(${px}px + env(safe-area-inset-top, 0px))`);
+    for (const px of [65, 57, 116, 108]) expect(css).toContain(`calc(${px}px + env(safe-area-inset-top, 0px))`);
     expect(read("src/styles/preparing.css")).toContain(".server-copy :is(th, td) { white-space: normal; padding: 8px 6px; }");   // the same rule for both
     expect(css).toContain('html[data-text-first="page"] [data-seo] :is(th, td) { white-space: normal; padding: 8px 6px; }');
   });
@@ -160,7 +171,7 @@ describe("the logo's minimum time and the reader's place", () => {
     const at = (p: string) => render(<MemoryRouter initialEntries={[p]}><Top /></MemoryRouter>);
     at("/stocks/500002"); expect(to).not.toHaveBeenCalled();
     cleanup(); at("/stocks/500002"); expect(to).toHaveBeenCalledTimes(1);   // only the page the visit opened with
-    cleanup(); forgetFirstPlace(); serverSent("/glossary/roe", "on"); at("/glossary/roe"); expect(to).toHaveBeenCalledTimes(2);
+    cleanup(); forgetFirstPlace(); serverSent("/screener", "on"); at("/screener"); expect(to).toHaveBeenCalledTimes(2);
   });
   it("the next page opened inside the app comes in as pages always do", async () => {
     window.scrollTo = vi.fn() as never;

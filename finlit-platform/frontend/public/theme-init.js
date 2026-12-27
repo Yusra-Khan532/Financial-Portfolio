@@ -16,7 +16,7 @@
   // null brings the logo screen and its minimum time back everywhere (lib/textFirst.ts reads only what is set here). The kinds of page join one by one.
   // The text must be this address's own, which the canonical link the server sent with it says: offline, the last good page answers any address (sw.js).
   // That link stands below this script, so it is read as it arrives, before anything is painted.
-  var TEXT_FIRST = /^\/(stocks\/[^/]+|funds\/\d+)\/?$/;
+  var TEXT_FIRST = /^\/(stocks\/[^/]+|(funds|ipo)\/\d+|glossary\/[^/]+|learn\/(sectors|economy|indices|tools)\/.+?)\/?$/;
   if (TEXT_FIRST) {
     root.setAttribute("data-text-first", "on");
     try {
@@ -29,6 +29,8 @@
           if (c && plain(new URL(c.href, location.href).pathname) === plain(location.pathname)) root.setAttribute("data-text-first", "page");
         });
         seen.observe(document.head, { childList: true });
+        // the Glossary and Learn have no row of section chips under the header on a phone (lib/mobileNav.ts HUBS), so their text starts higher (styles/logo-loader.css)
+        if (!/^\/(glossary|learn)\//.test(location.pathname)) root.setAttribute("data-text-chips", "");
       }
     } catch (e) {}
   }
