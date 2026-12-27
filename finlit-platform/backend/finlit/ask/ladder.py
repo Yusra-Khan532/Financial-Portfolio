@@ -4701,8 +4701,8 @@ async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until:
             return out, gone
         for _ in range(3):
             lead = next((x for x in out if x.startswith("- ") and not x.rstrip().endswith(":") and faq_question_of(x) is None), None)
-            if lead is None:
-                break
+            if lead is None or "(FinLit Learn:" not in lead:
+                break                                     # only a Learn line: the member's own holdings, a card or a desk line are what was asked
             said = lead[2:_cite_at(lead)]
             syms = await asyncio.wait_for(named_in(gw, said), timeout=max(0.5, until - time.monotonic()))
             if not syms:
