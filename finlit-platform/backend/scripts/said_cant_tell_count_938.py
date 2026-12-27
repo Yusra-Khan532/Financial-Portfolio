@@ -16,7 +16,8 @@ from finlit.jobs.signals import BEAT_KEY
 # how many fall in "FinLit can't tell from the transcript it holds whose words they are" for a subject: the subject is spoken of, but no checked
 # article point and no sentence that is surely the management's speaks of it. The speaker logic is answersaid.py's at bf9ba3e64 (branch
 # claude/a12b-answer-said), copied below unchanged, since the server does not have it yet. Read only, from stored transcripts; no site is asked.
-# Prints counts and symbols only, never a transcript's words. Nothing is written.
+# Prints counts and symbols only, never a transcript's words; a progress line every 50 companies, and END last. Nothing is written.
+# About 0.35 s a call (0.59 s at most) on ten stored transcripts, so some 70 s for the 200 besides the reads.
 TOP = 200
 
 # ---- copied unchanged from finlit/ask/answersaid.py ----
@@ -340,7 +341,9 @@ async def m():
     cant_any, no_speaker, no_call, thin = [], [], [], []
     try:
         syms = [r["symbol"] for r in await c.fetch("SELECT symbol FROM listing_quotes WHERE market_cap > 0 ORDER BY market_cap DESC, symbol LIMIT $1", TOP)]
-        for sym in syms:
+        for n, sym in enumerate(syms, 1):
+            if n % 50 == 0:
+                print(f"progress: {n} of {len(syms)} companies", flush=True)
             r = await c.fetchrow(LAST_CALL, sym)
             if not r:
                 no_call.append(sym)
@@ -373,6 +376,7 @@ async def m():
         print(f"  {k}: " + ", ".join(f"{o} {by_key[k][o]}" for o in ("quoted", "cant_tell", "not_mentioned")))
     print("can't tell, by company (subjects):", "; ".join(cant_any) or "none")
     print("no speaker found:", ", ".join(no_speaker) or "none")
+    print("END")
 
 
 asyncio.run(m())
