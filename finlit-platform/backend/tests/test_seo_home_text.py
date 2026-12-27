@@ -36,6 +36,15 @@ def test_the_names_it_lists_are_on_the_page():
         assert words(area) in text and words(area) in data, area
 
 
+def test_it_says_first_what_finlit_ventures_is_in_the_sites_own_words():
+    body = html.unescape(seo.render_static(BASE, "").body)
+    assert re.findall(r"<h2>(.*?)</h2>", body)[0] == "What is FinLit Ventures?"
+    part = body[body.index("<h2>What is FinLit Ventures?</h2>"):]
+    assert re.findall(r"<p>(.*?)</p>", part)[:2] == [seo.ABOUT_FIRST, seo.DISAMBIGUATION]
+    assert body.count(seo.ABOUT_FIRST) == body.count(seo.DISAMBIGUATION) == body.count(seo.PUBLIC[""].description) == 1       # each said once
+    assert "What is FinLit Ventures?" not in seo.render_static(BASE, "screener").body
+
+
 def test_it_keeps_its_links_and_its_heading():
     body = seo.render_static(BASE, "").body
     assert re.findall(r"<h1>(.*?)</h1>", body) == ["Every listed Indian stock, scored and explained"]
