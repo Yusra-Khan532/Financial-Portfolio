@@ -1539,6 +1539,12 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     p = faq_match(question, lib, levels)
     if p is not None:
         return passes_guard(faq_card(p, lib))
+    from .sectorcard import sector_ask, sector_card      # train-36 item 4 (M9 O2, Q7): two or more parts of one sector's doc
+    sa = sector_ask(question, lib)
+    if sa is not None:
+        got = passes_guard(await sector_card(conn, sa[0], sa[1], levels))
+        if got is not None:
+            return got
     s = section_ask(question, lib)
     if s is not None:
         return passes_guard(await section_card(conn, s[0], s[1], levels))
