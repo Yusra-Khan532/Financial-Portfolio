@@ -82,7 +82,8 @@ async def test_switch_on_a_figure_question_keeps_the_gap_first_and_the_meaning_f
     got = await ladder.no_model(GW({}, []), IV, intro=ladder.DATA_INTRO_NO_MODEL)
     lines = [x for x in got["text"].split("\n") if x.strip()]
     assert got["rung"] == "have", got["text"][:500]
-    assert lines[0].startswith(ladder.HAVE_INTRO + ' on "') and lines[0].endswith("nothing is guessed."), lines[:3]   # the gap names the question
+    assert lines[0] == ladder.HAVE_INTRO + " on Implied volatility (IV); nothing is guessed.", lines[:3]   # the gap names its subject, not the
+    assert IV not in lines[0]                                                          # whole question quoted back (the coordinator, 27 Dec 2026)
     assert lines[1] == explain.HEADINGS[0] and lines[2].startswith("- Implied volatility"), lines[:4]           # then what the term means
     assert honest_gap(got["text"])                                              # still an honest gap: the meaning is not passed off as the answer
     assert sum(1 for x in lines if ladder.HAVE_INTRO in x) <= 1                 # the gap is said once
