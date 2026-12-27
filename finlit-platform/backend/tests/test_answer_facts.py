@@ -245,6 +245,7 @@ def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
     doc = AF.institutions(TH.who(), "Have FIIs or mutual funds been buying or selling this stock?")
     assert D.validate(doc) == [], D.validate(doc)
     assert "Mutual funds are counted inside the Indian institutions" in D.to_text(doc)
+    assert doc["blocks"][0]["text"].startswith("Foreign institutions held {fii.now} of ") and "Indian institutions, mutual funds among them, held {dii.now}" in doc["blocks"][0]["text"]
     plain = AF.institutions(TH.who(), "Have FIIs been buying this stock?")
     assert "Mutual funds" not in D.to_text(plain)
 

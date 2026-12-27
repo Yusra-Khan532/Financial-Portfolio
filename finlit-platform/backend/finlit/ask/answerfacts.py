@@ -993,6 +993,13 @@ def institutions(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     doc = answerholders.holders(who, question)
     if not doc:
         return None
+    c = doc["cells"]
+    if all(k in c for k in ("fii.now", "fii.then", "dii.now", "dii.then")):   # line one answers the question: the institutions, then the rest
+        name = doc["subject"]["name"]
+        def way(k: str) -> str:
+            return "up from" if c[f"{k}.now"]["value"] > c[f"{k}.then"]["value"] else "down from" if c[f"{k}.now"]["value"] < c[f"{k}.then"]["value"] else "the same as"
+        doc["blocks"][0]["text"] = (f"Foreign institutions held {{fii.now}} of {F.whose(name)} shares in {c["fii.now"]["period"]}, {way('fii')} {{fii.then}} a year "
+                                    f"earlier; Indian institutions, mutual funds among them, held {{dii.now}}, {way('dii')} {{dii.then}}.")
     if re.search(r"\bmutual funds?\b|\bfunds?\b", question or "", re.I):
         note = {"kind": "nothold", "text": "Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold "
                                            "their part apart, or which funds bought or sold."}
