@@ -17,7 +17,7 @@ import re
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence
 
-from ..normalize.sanity import no_sales_of, no_sales_text
+from ..normalize.sanity import no_sales_of, no_sales_text, total_only_of, total_only_text
 from ..report_format import day_text, fmt_unit
 from . import companies as C
 
@@ -120,6 +120,10 @@ def figure_lines(fin: Dict[str, Any], lender: bool) -> List[str]:
         vals = rows.get(key) or []
         now = _num(vals[latest]) if latest < len(vals) else None
         none = no_sales_of(q).get(str(per[latest])) if key == "revenue" else None   # task #940: said plainly, never the other income as revenue
+        only = total_only_of(q).get(str(per[latest])) if key == "revenue" else None
+        if only:   # task #944: the total income under its own name
+            out.append(f"- Revenue: not shown: {total_only_text(only)} [{src}]")
+            continue
         if now is None:
             if none:
                 out.append(f"- {label}: {no_sales_text(none)} [{src}]")

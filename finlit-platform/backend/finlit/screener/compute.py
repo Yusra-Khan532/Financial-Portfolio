@@ -16,7 +16,7 @@ from ..advanced.derive import latest as ax_latest
 from ..normalize.common import consecutive_quarters, months_apart
 from ..normalize.duplicates import guard_financials
 from .price_fields import price_fields
-from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, ratio_revenue   # task #789
+from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, ratio_revenue, total_only_of, unsold_of   # task #789
 
 Num = Optional[float]
 METRICS_VERSION = 3.0   # (the setup-scan price fields, screener/price_fields.py, did NOT bump this: the nightly rebuild adds them, and a bump would put every company's advanced charts into "being prepared"); 3: advanced-chart figures (ax_*); 2: annual operating profit metrics
@@ -147,6 +147,9 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
         end = out.get("q_period_end")
         if any(e.get("periodEnd") and _ymd(e["periodEnd"]) == end for e in no_sales_of(qpl).values()):
             out["q_no_sales"] = 1.0
+        for e in total_only_of(qpl).values():   # task #944: this quarter's total income, whose revenue is not known (for the results page's note only)
+            if e.get("periodEnd") and _ymd(e["periodEnd"]) == end:
+                out["q_total_only"] = _n(e.get("totalIncome"))
     return out
 
 
@@ -282,7 +285,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # so the screener, the report and the score all show the same number
     out["operating_margin"] = latest.get("opm") if latest.get("opm") is not None else latest.get("operating_margin")
     out["net_margin"] = latest.get("npm") if latest.get("npm") is not None else latest.get("net_margin")
-    none = {i for i, p in enumerate(pl.get("periods") or []) if p in no_sales_of(pl)}   # task #940: years without revenue from operations
+    none = {i for i, p in enumerate(pl.get("periods") or []) if p in unsold_of(pl)}   # tasks #940, #944: years without a revenue from operations
     unsold = lambda back: no_ratio(_last(rev, back)) or len(rev) - 1 - back in none   # noqa: E731
     if unsold(0):   # task #789: the latest year's revenue is negative: no margin over it ("not meaningful with negative revenue")
         for k in ("gross_margin", "ebitda_margin", "ebit_margin", "pretax_margin", "operating_margin", "net_margin"):
@@ -331,7 +334,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
 
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))
-    out.update({k: v for k, v in quarter_block(qpl).items() if k != "q_no_sales"})
+    out.update({k: v for k, v in quarter_block(qpl).items() if k not in ("q_no_sales", "q_total_only")})
     # task #789: the last four quarters make a year only when they follow one another (a skipped quarter is no year: Allcargo, Dec 2025)
     year = consecutive_quarters(qpl.get("periodEnds"))
     out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]

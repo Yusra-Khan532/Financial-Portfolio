@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
-from .normalize.sanity import NO_SALES_RATIOS, no_sales_of
+from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, unsold_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -1048,8 +1048,9 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = rows.get(key) or []
             return [_num(vals[-1]), _num(vals[-5])] if len(vals) == len(per) else None
         out["quarter"] = {"now": per[-1], "before": per[-5], "revenue": pair("revenue"), "profit": pair("net_profit")}
-        if per[-1] in no_sales_of(q):   # task #940: said plainly, never the other income as revenue
-            out["quarter"]["noSales"] = {"income": _num(no_sales_of(q)[per[-1]].get("totalIncome"))}
+        e = unsold_of(q).get(str(per[-1]))
+        if e:   # tasks #940 and #944: said plainly, never other income or total income as revenue
+            out["quarter"]["noSales"] = {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
     y = ((fin.get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
     yp, yr = y.get("periods") or [], y.get("rows") or {}
     if len(yp) >= 6:
@@ -1057,7 +1058,8 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = yr.get(key) or []
             return [_num(vals[-6]), _num(vals[-1])] if len(vals) == len(yp) else None
         out["years"] = {"from": yp[-6], "to": yp[-1], "revenue": span("revenue"), "profit": span("net_profit")}
-        none = {k: {"income": _num(e.get("totalIncome"))} for k, e in no_sales_of(y).items() if k in (yp[-6], yp[-1])}
+        none = {k: {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
+                for k, e in unsold_of(y).items() if k in (yp[-6], yp[-1])}
         if none:   # task #940
             out["years"]["noSales"] = none
     own = sections.get("ownership") or {}
@@ -1096,6 +1098,8 @@ def _change(word: str, now: float, before: Optional[float]) -> str:
 
 def _no_sales(e: Dict[str, Any]) -> str:
     """Task #940: a period without revenue from operations, with its total income: "no revenue from operations; its total income was ₹96 crore"."""
+    if e.get("only"):   # task #944: its revenue is not known, which is not "none"
+        return f"a total income of ₹{inr(e.get('income') or 0, 2)} crore (its source gives total income only, so revenue from operations is not known)"
     return "no revenue from operations" + (f"; its total income was ₹{inr(e['income'], 2)} crore" if e.get("income") else "")
 
 
@@ -1217,7 +1221,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
         if none:   # task #940: a year without revenue from operations is said to have none, and gives no growth
             ys += [f"In {p} it had {_no_sales(none[p])}." if p in none else f"Revenue was ₹{inr(v)} crore in {p}."
                    for p, v in ((yd["from"], a), (yd["to"], b)) if p in none or v is not None]
-            ys.append(f"A growth rate in revenue is {NO_SALES_RATIOS}.")
+            ys.append(f"A growth rate in revenue is {TOTAL_ONLY_RATIOS if any(e.get('only') for e in none.values()) else NO_SALES_RATIOS}.")
             continue
         if a is not None and b is not None:
             ys.append(f"{word} went from ₹{inr(a)} crore in {yd['from']} to ₹{inr(b)} crore in {yd['to']}.")

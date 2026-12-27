@@ -466,7 +466,8 @@ class _Report:
         hdr = ["Line"] + [per[i] + (" (latest)" if j == 0 else " (last quarter)" if j == 1 else " (year ago)") for j, i in enumerate(cols)] + [
             "vs last quarter", "vs year ago"]
         rows, bold, tones = [hdr], [], {}
-        for label, key, tot in QUARTER_LINES:
+        total = (("Total income", "total_income", False),) if sanity.total_only_of(q) else ()
+        for label, key, tot in (*QUARTER_LINES[:1], *total, *QUARTER_LINES[1:]):
             v = row(key)
             if not any(x is not None for x in v):
                 continue
@@ -489,6 +490,11 @@ class _Report:
         """Task #940: the periods without revenue from operations, with their total income, in plain words."""
         for e in sanity.no_sales_of(tbl).values():
             self.story.append(_p(f"{e['period']}: {sanity.no_sales_text(e)}. Its margins and growth rates are {sanity.NO_SALES_RATIOS}.", self.st["tiny"]))
+
+        only = list(sanity.total_only_of(tbl).values())
+        if only:   # task #944
+            self.story.append(_p(f"{', '.join(str(e['period']) for e in only)}: {sanity.TOTAL_ONLY_NOTE}. The total income is in its own row; margins and "
+                                 f"growth rates in revenue are {sanity.TOTAL_ONLY_RATIOS}.", self.st["tiny"]))
 
     def financials(self) -> None:
         f = self.sec.get("financials") or {}
@@ -535,6 +541,8 @@ class _Report:
                 self.story.append(_p(f"Our data sources hold {len(per)} year{'s' if len(per) != 1 else ''} of {'balance sheet' if kind == 'bs' else 'cash flow'} "
                                      f"figures for this company, against {pl_years} of profit and loss.", self.st["tiny"]))
         spec = FIN_ROWS["pl" if kind == "q" else kind]
+        if kind in ("pl", "q") and sanity.total_only_of(tbl):
+            spec = (spec[0], ("total_income", "Total income", False), *spec[1:])
         keys = [(k, lab, tot) for k, lab, tot in spec if rows_.get(k)]
         width = landscape(A4)[0] - 24 * mm
         for a, b in _chunks(len(per), 12):
