@@ -22,7 +22,43 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 00:55 UTC (06:25 IST): the 23 are live, the answer presentation system is the first priority (read first)
+## 27 Dec 2026, 02:25 UTC (07:55 IST): the presentation work measured on the owner's 35 questions, trains 37 and 36B (read first)
+
+Newer than the sections below where they differ.
+- **Live:** website 565abee8, jobs container ec26509. **Main is 576e6754** (#2736, the .gitleaksignore line for the known false alarm); its checks
+  are running and the server deploys it by itself once they are green.
+- **Answers, measured on the owner's 35 test questions** (#2732 at abae0eab, B3's pack, read word for word): 12 get a designed answer, 23 don't yet.
+  Every one of the 23 has an owner. ANSWER-FORMAT builds a REPORT kind (questions our own reports answer: 06, 12, 14, 18, 19, 20, 22, 23, C2.1, C2.2,
+  C2.3) and sends its first three to the coordinator before the rest; it also makes documents from existing cards' facts for 07, 11, 16, 03. B3 has
+  10, 15, 21, 24, C3.1 to C3.3. The target before the side-by-side test with Multibagg is 27 to 30 of 35.
+- **Rules settled for answers:** the text is the designed answer's own words, with no working notes ("No plain-words reading", "answered from FinLit's
+  data, without a written answer"). A "why" question gets the reason in line 1, or line 1 says it isn't held. What FinLit has comes first and the
+  limit last. Every block shows all its sources. A bank never gets the company frame. A one-off gain of half the profit or more is never used to
+  lead, rank or compare.
+- **Drawing (A14, draft #2756, 0b16575c):** the base is approved; layout points are open. After its next head, all 38 documents are drawn again and
+  looked at. A block that is left out must turn the check red.
+- **Bad-loan figures:** there is no usable figure for Bajaj Finance, HDFC Bank or State Bank of India in the last five quarters. The answer says so.
+  The way out is one read-only server command (it prints how those pages are laid out), then the layout fix, then #2686 and #2740. That command now
+  goes FIRST in the owner's queue, when no long job runs.
+- **#2739 (hides 39 wrong figures and one unproven):** f020e2a9, all green, approved and frozen. The owner has been asked whether it may go live before
+  #2598; there is no answer yet. Without a yes it lands after #2598. If it lands first, tell TRAIN3: its next build is ready.
+- **Train 37** (#2210, fae21e6f) = main + #2598 + #2706: all green, tree 780b754d. 21:30 IST tonight is proposed for #2598 and not confirmed. #2706 is
+  needed before Monday 09:15 IST.
+- **Train 36B** (TRAIN4, #2224) = 39 pull requests on top of #2598, tree 3192967f, no conflict; pushed when main's checks end. Landing as MERGE
+  commits: 2692 2694 2691 2697 2698 2707 2711 2713 2712 2714 2719 2717 2716 2723 2727 2686; the rest squash. #2723 failed one test that passes alone
+  (the company block missing from the writer's first message); WRITER is finding the cause. Without a fix by 03:00 UTC, 36B goes without #2723 and
+  #2726. Fallback: 36A4 (922a11d5, 26 pull requests, all green).
+- **After #2598, small changes:** #2755, #2758, #2759, #2752, #2743, #2753, #2742, #2718 (after its three wrongs are proven closed), #2754 (not approved
+  yet), #2740 once retargeted. Then train 38: B3's seven, put on top of #2748, as merge commits. #2734 is approved at 42b3937c once green, as a merge
+  commit before #2732.
+- **Not passed on unseen questions:** #2741 (comparisons) and #2749 (the gate that lets only describing questions reach the outside writer). Both get a
+  NEW unseen set at their next head; used sets are never used again.
+- **Both switches stay OFF** (own AI's better answers; the outside writer).
+- **Knowledge Centre:** 30 of 199 past every check, none published.
+- **FinEdge capture is complete:** 616,713 lines exported, every count matches. The second safe copy still needs the owner's commands.
+- **Waiting on the owner:** the #2739 question; whether the legal adviser has reviewed the Privacy notice; a screenshot of Console, FinLit AI, Engine.
+
+## 27 Dec 2026, 00:55 UTC (06:25 IST): the 23 are live, the answer presentation system is the first priority
 
 Newer than the sections below where they differ.
 - **The owner's first priority (27 Dec):** how an answer is PRESENTED, "make a full system", so that FinLit AI can be compared with Multibagg. The
