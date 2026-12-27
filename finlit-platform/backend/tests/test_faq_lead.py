@@ -461,3 +461,35 @@ def test_the_same_subject_in_other_words_stays_the_closest_question(asked, held,
     """BND-01, NEW-16 and BNK-15 read as the same question but ask a word the FAQ's question and answer lack (government, viral, lenders):
     the one-sided class the coordinator ruled for #2836 opens with the closest question; the subject rule keeps them there, never off."""
     assert G.faq_lead(asked, _one(held, answer))[0] == "closest_question"
+
+
+# ---- line one with its subject; the frame in the scope line, never twice (the coordinator, 27 Dec 2026)
+
+@pytest.mark.parametrize("line,held,want", [
+    ("They bought a net ₹1,35,912 Cr on the exchanges.", "Did foreign investors buy or sell in November 2026?",                     # MKT-17
+     "Foreign investors bought a net ₹1,35,912 Cr on the exchanges."),
+    ("Both give you more shares at a lower price.", "What does the bonus issue or stock split mean for my holding?",
+     "Both the bonus issue and stock split give you more shares at a lower price."),
+    ("It grew 4.6% in the year to November 2026.", "How fast is China's industrial output growing?",
+     "China's industrial output grew 4.6% in the year to November 2026."),
+    ("Its P/E was 17.93 against 21.30.", "Is the Nifty Next 50 cheaper than the Nifty 50?", "The Nifty Next 50's P/E was 17.93 against 21.30."),
+    ("Their margins fell.", "Why did Varun Beverages' profit fall?", "Varun Beverages' margins fell."),
+    ("6.00%, from 4 Dec 2026, after a 0.5-point rise.", "What is the repo rate now?", "The repo rate is 6.00%, from 4 Dec 2026, after a 0.5-point rise."),
+    ("$19.2 bn, 2.0% of GDP.", "What is India's current account deficit?", "India's current account deficit is $19.2 bn, 2.0% of GDP."),
+    ("Real GDP grew 8.2% in Jul–Sep 2026.", "How fast did India's GDP grow?", "Real GDP grew 8.2% in Jul–Sep 2026."),            # stands as it is
+])
+def test_line_one_never_stands_without_its_subject(line, held, want):
+    assert G.answer_line(line, held) == want
+
+
+def test_a_pronoun_whose_subject_cannot_be_read_gives_no_line():
+    assert G.answer_line("They did.", "Explain the market to me") == ""
+
+
+def test_the_frame_is_one_scope_line_and_never_twice():
+    assert G.ANSWERED_AS.format(ask="Who may advise?") == 'FinLit answers this as: "Who may advise?"'
+    assert G.CLOSEST_QUESTION == G.ANSWERED_AS
+    for framed in ('The closest question FinLit answers is: "Who may advise?" Only SEBI-registered people.',      # REG-06, XIM-25
+                   'FinLit answers this as: "Who may advise?" Only SEBI-registered people.'):
+        assert G.unframed(framed) == "Only SEBI-registered people."
+    assert G.unframed("Only SEBI-registered people.") == "Only SEBI-registered people."
