@@ -1010,6 +1010,14 @@ def _have_line(question: str) -> str:
         phrase = whole if whole and stems(whole) > stems(re.sub(r"\([^)]*\)", "", phrase)) and "," not in whole else ""
     if phrase and re.match(r"[A-Z][a-z]+\b", phrase) and not re.match(r"(?:India|Indian|Nifty|Sensex|Basel|SEBI|RBI)\b", phrase):
         phrase = phrase[:1].lower() + phrase[1:]                    # a Glossary term is a common noun: "implied volatility (IV)"
+    if not phrase and not re.match(r"\s{0,3}what\s(?:is|are|was|were)\b", question or "", re.I):
+        try:                                                        # "What is X": the old line stands (test_ask_771); a ruling is asked
+            from .answergeneral import reported_line
+            said = reported_line(question)
+        except Exception:  # noqa: BLE001
+            said = ""
+        if said.startswith("FinLit doesn't hold "):
+            return said                                             # the asked part, with its subject (M5-Q9: "which ... promoter pledging rise")
     return HAVE_SUBJECT.format(subject=phrase) if phrase else f"{HAVE_INTRO}."
 
 

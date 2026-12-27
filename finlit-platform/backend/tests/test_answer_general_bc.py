@@ -178,3 +178,11 @@ def test_a_back_reference_with_nothing_before_it_gets_no_honest_document(questio
 
 def test_explain_a_subject_still_gets_its_honest_document():
     assert G.honest("Explain the put-call ratio telling us about the Nifty.", []) is not None
+
+
+def test_the_honest_reply_names_the_asked_part_when_it_has_no_subject():
+    # smoke M5-Q9: the reply with the explained answers off names what was asked about, never only "this question"
+    from finlit.ask import ladder
+    q = "Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?"
+    assert ladder._have_line(q) == "FinLit doesn't hold which Nifty 500 companies saw promoter pledging rise in the latest quarter."
+    assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."   # as before
