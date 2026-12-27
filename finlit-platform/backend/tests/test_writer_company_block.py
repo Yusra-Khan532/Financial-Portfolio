@@ -325,6 +325,9 @@ def test_two_wordings_of_one_sector_ask_read_the_same_doc():
 @pytest.mark.integration
 async def test_the_writer_s_first_message_holds_the_company_block(app, ingested):  # noqa: F811
     from test_ask import FakeClient, FakeStream, ask, enable
+    from finlit.ask import companies
+    companies._cache.update(at=None, names=[], symbols=set(), codes={})   # not another test's company list (tests/test_results_card.py's
+    #                                                                       fake three-company list stayed for its hour: #2723 shard 1)
 
     class Recorder(FakeClient):
         def __init__(self):
@@ -437,6 +440,8 @@ async def test_a_block_read_that_runs_out_of_time_is_said_to_the_writer_and_coun
 
     from finlit.ask import api, service
     from test_ask import FakeClient, FakeStream, ask, enable
+    from finlit.ask import companies
+    companies._cache.update(at=None, names=[], symbols=set(), codes={})   # not another test's company list
 
     class Recorder(FakeClient):
         def __init__(self):
