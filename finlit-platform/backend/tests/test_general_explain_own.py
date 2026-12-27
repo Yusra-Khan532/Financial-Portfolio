@@ -324,8 +324,9 @@ def test_growth_against_dividend_plans_is_the_growth_option_against_idcw_never_a
     assert a["term"] == "Growth option" and b["term"].startswith("IDCW")
 
 
-def test_profit_against_cash_flow_holds_neither_side_and_gives_no_table():
-    assert G.side_meanings(G.sides_of("What is the difference between profit and cash flow?")) == (None, None)
+def test_sides_the_glossary_does_not_hold_give_no_table():
+    assert G.side_meanings(G.sides_of("What is the difference between a zorvane and a velvet ladder?")) == (None, None)   # (profit and cash
+                                                                                                                      # flow: entries since #2735)
 
 
 @pytest.mark.parametrize("side,not_term", [
@@ -368,15 +369,16 @@ def test_stock_against_bond_is_a_share_against_a_bond_never_inventory():
     assert G.exact_entry("securities")["term"] == G.exact_entry("security")["term"] == "Securities"
 
 
-@pytest.mark.parametrize("word", ["interest", "investing", "financing", "offer", "sponsor", "carry", "retention", "gap", "average", "terms",
-                                  "pipeline", "sovereign", "investments", "reserves", "profit", "float"])
+@pytest.mark.parametrize("word", ["interest", "financing", "offer", "sponsor", "carry", "retention", "gap", "average", "terms",
+                                  "pipeline", "sovereign", "investments", "reserves", "float"])
+# (investing and profit left this list when #2735, train 36B, made each its own Glossary entry)
 def test_an_everyday_word_listed_only_as_another_entry_s_alias_holds_no_side(word):
     assert G.exact_entry(word) is None
 
 
 def test_a_support_meaning_is_never_another_entry_s_corner():
     assert [x["term"] for x in G.terms_in("How does a security get listed?")] == []
-    assert [x["term"] for x in G.terms_in("What are the risks of investing in small caps?")] == ["Large cap, mid cap, small cap and micro cap"]
+    assert [x["term"] for x in G.terms_in("What are the risks of buying small caps?")] == ["Large cap, mid cap, small cap and micro cap"]
 
 
 @pytest.mark.parametrize("a,b,term", [("large cap", "mid cap", "Large cap, mid cap, small cap and micro cap"),
