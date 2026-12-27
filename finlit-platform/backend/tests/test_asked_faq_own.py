@@ -89,6 +89,15 @@ def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were():
     assert ladder.CLOSEST_QUESTION == 'The closest question FinLit answers is: "{ask}"'      # faqlead's words, one sentence for both
 
 
+def test_the_question_asked_is_faqleads_straight_without_another_name():
+    # from the 623: a stray letter or two words more are still the question (faqlead.straight); another company's name is not
+    assert ladder.faq_is_the_question("Is Japan finally out of deflation? E", "Is Japan finally out of deflation?")
+    assert ladder.faq_is_the_question("What does Titan do, and where does most of its revenue come from?",
+                                      "What does Titan do, and where does its revenue come from?")
+    assert not ladder.faq_is_the_question("What were the highlights of Tata Motors' latest quarterly results?",
+                                          "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?")
+
+
 # the industry doc the question names is read first (task #866); an open-search FAQ asked by one of the question's clauses leads instead
 Q = "Why are fertilizer subsidies called a lifeline for farmers, and what do they cost?"
 FERT = [{"doc": "Fertilizers & Agrochemicals", "heading": "Key highlights", "text": "Fertilizer makers' revenue rose 12.0% in Jul–Sep 2026."}]

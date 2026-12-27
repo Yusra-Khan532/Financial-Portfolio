@@ -33,6 +33,8 @@ import datetime as _dt
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
+from .faqlead import CLOSEST_QUESTION, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
+
 log = logging.getLogger("finlit.ask.ladder")
 
 FAILED_KEY = "ask:failed:{day}"
@@ -378,21 +380,19 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     return bare
 
 
-try:          # the one framing rule is faqlead's (WRITER, 27 Dec 2026); until it is on main, its sentence word for word and a strict match
-    from .faqlead import CLOSEST_QUESTION, straight as _faqlead_straight
-except ImportError:       # pragma: no cover - faqlead not yet merged
-    CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
-    _faqlead_straight = None
 
 
 def faq_is_the_question(question: str, heading: Any) -> bool:
-    """A FAQ heading that is the question asked: word for word (case, spacing and the final "?" aside), or faqlead's straight rule once it is
-    on main. Pure: tested."""
+    """A FAQ heading that is the question asked: word for word (case, spacing and the final "?" aside), or faqlead's straight rule, without a
+    name or acronym in capitals that the question lacks ("Tata Motors Passenger Vehicles" for "Tata Motors"). Pure: tested."""
     def norm(x: Any) -> str:
         return " ".join(re.findall(r"[a-z0-9&%₹.]+", str(x or "").lower())).rstrip(".")
     if norm(question) and norm(question) == norm(heading):
         return True
-    return bool(_faqlead_straight and _faqlead_straight(str(question or ""), str(heading or "")))
+    if not _faqlead_straight(str(question or ""), str(heading or "")):
+        return False
+    low_q = str(question or "").lower()
+    return all(re.search(r"\b" + re.escape(x) + r"\b", low_q) for x in _heading_names(" ".join(str(heading or "").split())))
 
 
 _LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
@@ -506,8 +506,10 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
                         plain = plain_pieces(d2["learn"])
-                        mine = [x for x in plain if written_for(x, question)
-                                or (isinstance(x, dict) and faq_reached(question, x.get("heading"), x.get("link")))]
+                        mine = [x for x in plain if written_for(x, question)]
+                        if not mine:      # a FAQ reached by a clause leads; the pieces on the question's subject still follow it (M6-1)
+                            reached = [x for x in plain if isinstance(x, dict) and faq_reached(question, x.get("heading"), x.get("link"))]
+                            mine = reached + [x for x in relevant(plain, question) if x not in reached] if reached else []
                         if mine or by_word:
                             first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
