@@ -295,21 +295,63 @@ def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[D
 # company snapshot), or one carrying two thirds of its words, is on it whichever words it uses for the measure. Leaving filler words out of the count was
 # measured on the 623 and dropped: it lowered the half-the-words bar, so weak pieces got in, and dropped right ones.
 _MEASURES = [   # (the measure as a question names it, the words of its family a piece must carry)
-    (re.compile(r"\b(?:debt(?! (?:mutual )?funds?\b)|borrowings?|leverage[ds]?|deleverag\w*|net[- ]cash)\b", re.I),
-     re.compile(r"\b(?:debt|borrowing|leverag|deleverag|net[- ]cash)", re.I)),
-    (re.compile(r"\b(?:npas?|gnpa|nnpa|bad loans?|non-performing|asset quality|slippages?)\b", re.I),
-     re.compile(r"\b(?:npa|gnpa|nnpa|bad loan|non-performing|asset quality|slippage|stressed)", re.I)),
-    (re.compile(r"\broe\b|return on equity", re.I), re.compile(r"\broe\b|return on equity", re.I)),
-    (re.compile(r"\broce\b|return on capital", re.I), re.compile(r"\broce\b|return on capital", re.I)),
-    (re.compile(r"\bmargins?\b", re.I), re.compile(r"\bmargin|\bnim\b|net interest", re.I)),
-    (re.compile(r"\border (?:book|backlog|inflows?)\b", re.I), re.compile(r"\border (?:book|backlog|inflow)", re.I)),
-    (re.compile(r"\b(?:dividends?|payouts?)\b", re.I), re.compile(r"\b(?:dividend|payout)", re.I)),
+    # The families are wide on purpose (the coordinator, 27 Dec 2026: a right piece in the trade's other words must never be called off the
+    # measure, since the guard then says FinLit holds nothing): each takes the names and aliases our own Glossary and the Industry KPI registry
+    # use for the measure, and the ways our reports and filings word it ("net gearing", "stage 3", "PAR 30", "unexecuted orders",
+    # "encumbered", "capital outlay", "sold 38% of all two-wheelers").
+    (re.compile(r"\b(?:debt(?! (?:mutual )?funds?\b)|borrowings?|leverage[ds]?|deleverag\w*|net[- ]cash|gearing)\b", re.I),
+     re.compile(r"\b(?:debt|borrow|leverag|deleverag|gearing|net[- ]cash|owe[sd]?\b|owing|liabilit|repa(?:y|id|ying|yment)|paid down|pay down|"
+                r"d/e\b|finance cost|interest cost|debentures?\b|ncds?\b|bonds? (?:issued|raised)|loans? (?:taken|raised|outstanding))", re.I)),
+    (re.compile(r"\b(?:npas?|gnpa|nnpa|bad loans?|non-performing|asset quality|slippages?|stage[- ]?3|credit cost|write[- ]?offs?)\b", re.I),
+     re.compile(r"\b(?:npa|gnpa|nnpa|bad loan|non-perform|asset quality|loan quality|credit quality|slippage|stressed|stage[- ]?[23]\b|"
+                r"par ?(?:30|60|90)\b|portfolio at risk|write[- ]?offs?|written off|credit cost|delinquen|default|overdue|"
+                r"provision(?:ing| coverage)|pcr\b|restructur|expected credit loss|\becl\b|sma[- ]?[012]\b|loan loss|bad debt)", re.I)),
+    (re.compile(r"\broe\b|return on (?:average )?equity", re.I), re.compile(r"\broa?e\b|return on (?:average )?equity", re.I)),
+    (re.compile(r"\broce\b|return on capital", re.I), re.compile(r"\broa?ce\b|return on (?:average )?capital|\broic\b", re.I)),
+    (re.compile(r"\bmargins?\b", re.I),
+     re.compile(r"\bmargin|\bnim\b|net interest|\bebit|\bopm\b|\bnpm\b|operating profit|\bspread\b|per tonne|"
+                r"\b\d+(?:\.\d+)?\s*(?:%|per ?cent) of (?:its |the )?(?:revenue|sales|turnover|income)", re.I)),
+    (re.compile(r"\border (?:book|backlog|inflows?)\b", re.I),
+     re.compile(r"\border(?:s)? ?(?:book|backlog|inflow|intake|pipeline|wins?|won|received|bagged)|\bbacklog|unexecuted|book[- ]to[- ]bill|"
+                r"contracts? (?:won|awarded|in hand)|orders? (?:worth|of ₹)", re.I)),
+    (re.compile(r"\b(?:dividends?|payouts?)\b", re.I),
+     re.compile(r"\b(?:dividend|payout|\bdps\b|idcw|buyback|distribut)|\byield\b|₹\s?[\d.,]+ (?:a|per) share", re.I)),
     (re.compile(r"\bcapex\b|capital expenditure", re.I),
-     re.compile(r"\bcapex\b|capital expenditure|capital spending|capacity addition|\bspend|\binvest", re.I)),
-    (re.compile(r"\brevenues?\b", re.I), re.compile(r"\b(?:revenue|sales|turnover|income|earn|profit)", re.I)),
-    (re.compile(r"\b(?:promoter )?pledg\w*", re.I), re.compile(r"\bpledg", re.I)),
-    (re.compile(r"\bmarket share\b", re.I), re.compile(r"\b(?:market|revenue|volume|value) share|\bshare of\b", re.I)),
+     re.compile(r"\bcapex\b|capital (?:expenditure|spending|outlay)|\boutlay|capacity|\bspend|\binvest|\bplants?\b|greenfield|brownfield|"
+                r"commission(?:ed|ing)|expan(?:d|sion)", re.I)),
+    (re.compile(r"\brevenues?\b", re.I), re.compile(r"\b(?:revenue|sales|turnover|income|earn|profit|top[- ]?line|volumes?|billing)", re.I)),
+    (re.compile(r"\b(?:promoter )?pledg\w*", re.I), re.compile(r"\bpledg|encumb|invo(?:ked|cation)", re.I)),
+    (re.compile(r"\bmarket share\b", re.I),
+     re.compile(r"\b(?:market|revenue|volume|value) share|\bshare of\b|\b\d+(?:\.\d+)?\s*(?:%|per ?cent) of (?:all|the|india|total|its industry)|"
+                r"\bthe most\b|\blargest\b|\bmarket leader|\bleading\b|\bnumber one\b|\bno\.? ?1\b|\branks?\b", re.I)),
 ]
+
+
+_GENERIC_INDUSTRY_WORDS = {"sector", "industry", "products", "product", "services", "service", "company", "companies", "other", "others",
+                           "financial", "finance", "equipment", "consulting", "materials", "allied", "related", "public", "private"}
+
+
+def registry_holds(question: str) -> bool:
+    """True when the question names an industry (its name or an NSE level's, by its own words) whose Industry KPI registry entry holds a
+    KPI of the measure the question names: FinLit may hold the figure through its cards or reports, so the guard does not say it holds
+    nothing (the coordinator, 27 Dec 2026: in doubt the reply stays as today). Pure over the registry: tested."""
+    head = re.split(r",\s+(?:and|but|or)\s+|;\s*|\?\s+", question or "")[0]
+    named = [has for asked, has in _MEASURES if asked.search(head)]
+    if not named:
+        return False
+    q = (question or "").lower()
+    try:
+        from ..kpireg import registry
+    except Exception:  # noqa: BLE001
+        return True                              # in doubt, as today
+    for ind in registry.INDUSTRIES:
+        words = {w for n in [ind.name, ind.key] + [nse for _, nse in ind.levels] for w in re.findall(r"[a-z]{4,}", n.lower())}
+        words -= _GENERIC_INDUSTRY_WORDS
+        if not any(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), q) for w in words):
+            continue
+        if any(has.search(f"{k.id.replace('_', ' ')} {k.name} {k.definition}") for k in ind.kpis for has in named):
+            return True
+    return False
 
 
 _NOT_A_NAME = {"nifty", "sensex", "bank", "banks", "india", "indian", "bse", "nse", "rbi", "sebi", "midcap", "smallcap"}   # an index or a body, not a company
@@ -3495,7 +3537,7 @@ def topic_score(question: str, text: str, named: str = "") -> Optional[float]:
     figures are built for their question. Pure apart from the switch: tested."""
     if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
         return None
-    if not named and not measure_held({"text": text}, question):
+    if not named and not measure_held({"text": text}, question) and not registry_holds(question):
         return 0.0                  # the question's measure (debt, NPAs, margins ...) is nowhere in the answer: not an answer to it (B3, 27 Dec 2026)
     try:
         from . import ontopic

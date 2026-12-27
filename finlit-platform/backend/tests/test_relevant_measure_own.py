@@ -2,6 +2,8 @@
 (B3's finding from the owner's 35, 27 Dec 2026; the coordinator: the reply must hold the question's particular subject and its measure)."""
 from __future__ import annotations
 
+import pytest
+
 from finlit.ask import ladder
 
 DRAWDOWN = {"doc": "Nifty 50", "heading": "Falls", "cite": "FinLit Learn: Nifty 50 › Falls",
@@ -52,3 +54,33 @@ def test_with_no_piece_on_the_measure_the_list_stays_and_the_guard_holds_the_ans
     assert ladder.relevant([DRAWDOWN], q) == [DRAWDOWN]
     assert ladder.topic_score(q, "From FinLit Learn:\n- " + DRAWDOWN["text"]) == 0.0
     assert ladder.topic_score(q, "From FinLit Learn:\n- " + DEBT["text"]) != 0.0
+
+
+@pytest.mark.parametrize("q,text", [
+    # the coordinator's pieces, 27 Dec 2026: right pieces in the trade's other words are on the measure
+    ("What is the bank's asset quality trend?", "Gross stage 3 loans fell to 2.1%"),
+    ("How are bad loans at microfinance lenders?", "PAR 30 rose to 6.2% and write-offs doubled"),
+    ("How have margins moved at Infosys?", "EBIT was 24.5% of revenue"),
+    ("Which companies have the most debt?", "The company owes ₹2.1 lakh crore"),
+    ("Which companies have the most debt?", "Net gearing stood at 4.1 times"),
+    ("Which companies have the most debt?", "This is what a company has borrowed"),
+    ("Which PSUs pay the highest dividends?", "It paid ₹26.5 a share, a yield of 6%"),
+    ("Who has the highest market share in two-wheelers?", "It sold 38% of all two-wheelers, the most"),
+    ("What is L&T's order book?", "Its unexecuted orders were ₹8,53,514 crore"),
+    ("What is the railway capex this year?", "₹2.62 lakh crore of capital outlay"),
+    ("Which promoters have pledged shares?", "4.0% of promoters' shares are encumbered"),
+])
+def test_the_trades_other_words_are_on_the_measure(q, text):
+    assert ladder.measure_held({"text": text}, q)
+
+
+def test_the_guard_says_nothing_is_held_only_when_the_registry_holds_no_such_kpi_for_the_industry_named(monkeypatch):
+    assert not ladder.registry_holds("Which Nifty 50 companies have reduced their debt the most over the last three years?")
+    assert ladder.registry_holds("Which banks have the lowest NPAs?")                 # a bank KPI: in doubt, the reply stays as today
+    assert ladder.registry_holds("What is the cement industry's margin trend?")
+    assert not ladder.registry_holds("Why is the rupee weak?")                         # no measure named
+    q, text = "Which banks have the lowest NPAs?", "From FinLit Learn:\n- Banks' loans grew 12% in the year as deposits rose."
+    from finlit.ask import ontopic
+    assert ladder.topic_score(q, text) == float(ontopic.on_topic(q, text, ""))       # B7's test decides, as today
+    monkeypatch.setattr(ladder, "registry_holds", lambda question: False)
+    assert ladder.topic_score(q, text) == 0.0                                         # no such KPI held: the measure rule says nothing is
