@@ -28,6 +28,7 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+import functools
 import asyncio
 import copy
 import hashlib
@@ -48,6 +49,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
+from . import answermeasure, answermix, answersend, answertopic, companyblock, evidence
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -336,7 +338,77 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
                          "recent": [{**dict(r), "asked_at": r["asked_at"].isoformat()} for r in rows]}, headers=NO_STORE)
 
 
+def with_document(handler):
+    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
+    @functools.wraps(handler)
+    async def answered(request: Request, body: AskIn, ctx: Ctx):
+        request.state.general_reply = None              # the FinLit-data reply's question and pieces, once composed (data_answer)
+        request.state.general_ready = ready = asyncio.Event()
+        resp = await handler(request, body, ctx)
+        from . import explainswitch
+        data_reply = bool(getattr(resp, "finlit_data", False)) and explainswitch.on()
+        if data_reply:                                  # a FinLit-data reply is known by its `done` (or the stream's end): the general document
+            inner = resp.body_iterator                  # waits for it, never longer; a written answer's stream is never held for it
+
+            async def watched() -> AsyncIterator[Any]:
+                try:
+                    async for chunk in inner:
+                        raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+                        if raw.startswith((b"event: done\n", b"event: error\n")):
+                            ready.set()
+                        yield chunk
+                finally:
+                    ready.set()
+                    close = getattr(inner, "aclose", None)
+                    if close is not None:
+                        await close()
+            resp.body_iterator = watched()
+
+        async def make() -> Optional[Dict[str, Any]]:
+            if body.kind != "question":
+                return None
+            doc = await company_side()
+            if doc is not None or not data_reply:       # ANSWER-FORMAT's documents first (company, report, calculator, series, concept)
+                return doc
+            await ready.wait()
+            return general_document(request.state.general_reply)
+
+        async def company_side() -> Optional[Dict[str, Any]]:
+            from ..learn.access import doc_plan
+            from ..learn.search import access_levels
+            gw = gateway_of(request, request.app.state.settings, ctx)
+            try:
+                turns = carryover.user_turns(body.history)
+                asked = answertopic.carried(body.question.strip(), turns)                          # "explain that to me like I am a beginner": on the topic asked before
+                asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
+                asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
+                asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
+                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
+            finally:
+                await gw.aclose()
+        return answersend.with_doc(resp, make)
+    return answered
+
+
+def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """WRITER's general answer document (ask/answergeneral.py), last in the order, from the pieces of the FinLit-data reply just composed: no
+    second search, and the same line one as the text (the one FAQ-lead rule, faqlead, framed both). None (the text stands as it is) for no
+    reply, a reply without pieces, or a document the check refuses. Never raises. Pure: tested."""
+    if not reply or not reply.get("pieces"):
+        return None
+    try:
+        from . import answergeneral
+        from .explain import pieces_for_document
+        question = str(reply.get("question") or "")
+        pieces = pieces_for_document(question, list(reply["pieces"]))
+        return answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
+    except Exception:  # noqa: BLE001
+        log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
+        return None
+
+
 @router.post("")
+@with_document
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
@@ -545,6 +617,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         and (body.depth != "deep" or no_writer) else None
     if cd is not None and body.history:
         cd = carryover.card_fits(cd, question, carried_q, body.history)
+    # WRITER PR 1 (the coordinator, 26 Dec 2026): with the writer on, a card stands in for the written answer only when it answers the question:
+    # never a bare price, never a card that opens with what FinLit does not hold (ask/evidence.answers). With no writer the card stays first.
+    if cd is not None and not (no_writer or (kind == "question" and owndata.asks(question, body.history, wn))) \
+            and not evidence.answers(cd, question):
+        log.info("ask: the %s card does not answer the question; the written answer runs", cd.get("kind"))
+        cd = None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -916,12 +994,33 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             feed_args = {"kind": "news", "symbol": subj, "limit": 12}
             if subj:
                 await emit("status", {"text": tools.label("get_news_and_filings", feed_args)})
-            both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:READ_FIRST]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else []),
-                                until)
+            # WRITER PR 1 (the coordinator, 26 Dec 2026): beside each company's card, FinLit's own figures for it (ask/companyblock.py, the one
+            # builder FinLit's own AI uses too): the About line, the quarter against a year earlier, the industry's registry measures with both
+            # periods, filing and meaning, the last dividend, and the Glossary meaning of the terms the question names. Read with the cards.
+            block_syms = want[:READ_FIRST] if kind == "question" and wn is None else []
+            both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:READ_FIRST]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else [])
+                                + [companyblock.read(gw, s, question, terms=i == 0, until=until) for i, s in enumerate(block_syms)], until)
             got = [g or LATE for g in both[:len(want[:READ_FIRST])]]
             feed = both[len(want[:READ_FIRST])] if subj else None
+            co_blocks = [b for b in both[len(want[:READ_FIRST]) + (1 if subj else 0):] if b]
             cards = [g["text"] for g in got if not g["error"]]
-            card = "\n".join(cards) or None
+            co_text = [companyblock.render(b) for b in co_blocks]
+            if kind == "question" and wn is None:
+                if want:              # a second company the question names that FinLit does not hold is said so by name (set 5 Q12)
+                    unheld = companyblock.unheld_names(question, [b["name"] for b in co_blocks])
+                    try:
+                        index = await companies.load(gw) if unheld else ([], set())
+                    except Exception:   # the index cannot be read: no name is said to be missing
+                        index, unheld = ([], set()), []
+                    for cand in unheld:     # only a name the company index does not know in any form (an alias, a short or old name)
+                        if not companyblock.known_name(cand, *index) and not await companies.named_in(gw, cand, limit=1):
+                            co_text.append(companyblock.not_held(cand))
+                if not co_blocks:     # no company block: the Glossary meanings of the terms the question names, on their own
+                    co_text.append(companyblock.render_terms(companyblock.terms_of(question)))
+            card = "\n".join(cards + [t for t in co_text if t]) or None
+            # the block's figures count as read for the figure check (memory.tool_results_of), like the card they sit beside
+            co_reads = [("get_company_block", {"symbol": b["symbol"]}, {"text": t, "error": False}) for b, t in zip(co_blocks, co_text)] + \
+                [("lookup_glossary", {}, {"text": t, "error": False}) for t in co_text[len(co_blocks):] if t]
             # Task #253: the kind of question (a company, the economy, a company's financials, daily news, a term, valuation, rules, funds, a
             # sector) decides which sources come first and which of the team's sites the web search keeps to (named in the note with the question).
             # The AI summary is about the page's company only.
@@ -940,8 +1039,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             lens = question
             if doc_sym and service.bank_like(got[want.index(doc_sym)]["text"] if doc_sym in want[:READ_FIRST] and not got[want.index(doc_sym)]["error"] else None):
                 lens = f"{question[:150]} {pages.BANK_TERMS}"          # a bank, an NBFC or an insurer is read for its own measures
-            doc_reads = [{"symbol": doc_sym, "document": k, "question": lens[:200], "max_chars": c}
-                         for k, c in zip(doc_kinds, service.document_shares(doc_kinds, lens != question))] if doc_sym else []
+            # WRITER PR 1: the 2nd and 3rd companies the question names get their best documents too, inside the same total (ask/evidence.doc_plan)
+            doc_syms = ([doc_sym] + [s for s in named if s != doc_sym]) if doc_sym and kind == "question" else [doc_sym]
+            doc_reads = [{"symbol": s, "document": k, "question": lens[:200], "max_chars": c}
+                         for s, k, c in evidence.doc_plan(doc_syms, doc_kinds, service.document_shares(doc_kinds, lens != question))] if doc_sym else []
             extra: List[Any] = []
             if doc_sym and "company" in kinds and service.ISSUE_WORDS.search(question):
                 extra = [("get_finlit_prism", {"symbol": doc_sym}), ("get_company_section", {"symbol": doc_sym, "section": "ownership_insights"})]
@@ -971,6 +1072,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if own and not (here and here[0] == "learn_docs"):
                 asked.append(own[0])
                 await emit("status", {"text": "Reading FinLit's own industry report"})
+            elif not own and not here and kind == "question" and wn is None:
+                theme = evidence.theme_search(question, kinds, named, False, page, followup=bool(body.history))   # WRITER PR 1: a theme question with no Learn doc
+                if theme:
+                    asked.append(theme)
+                    await emit("status", {"text": tools.label(*theme)})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
@@ -1042,7 +1148,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 log.info("ask: a heavy question: %ss and %d tool rounds", int(budget.deadline), budget.rounds)
             log.info("ask: level=%s deadline=%ss write_until=%ss room=%s effort=%s", level, int(budget.deadline), int(budget.write_until), room, effort)
             # task #771: what was read before the model, kept for the no-model rungs if every engine fails
-            pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
+            pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads + co_reads,
                        named=named, want=want, page=page)
             result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
                                           on_failure=heard, redis=cap_redis, pool=store.pool, holds=holds)
@@ -1521,6 +1627,9 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
+                    # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
+                    request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
@@ -1548,7 +1657,9 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                                          "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
                                          "fallback": fb["rung"], "reason": reason, **shaped_check(fb)}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
-    return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp = StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp.finlit_data = True                         # with_document: this reply may carry the general document, built from its own pieces
+    return resp
 
 
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:

@@ -1,0 +1,497 @@
+{
+ "v": 1,
+ "type": "advice",
+ "subject": {
+  "kind": "company",
+  "id": "DIXON",
+  "name": "Dixon Technologies"
+ },
+ "private": false,
+ "cells": {
+  "roce.edge": {
+   "value": 19.4,
+   "unit": "pct",
+   "period": "FY19 to FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "19.4%"
+  },
+  "q.rev.now": {
+   "value": 21793.64,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹21,794 crore",
+   "short": "21,794"
+  },
+  "q.rev.then": {
+   "value": 14855.04,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹14,855 crore",
+   "short": "14,855"
+  },
+  "q.op.now": {
+   "value": 596.82,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹597 crore",
+   "short": "597"
+  },
+  "q.op.then": {
+   "value": 561.33,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹561 crore",
+   "short": "561"
+  },
+  "q.tax.now": {
+   "value": 121.48,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹121 crore",
+   "short": "121"
+  },
+  "q.pbt.now": {
+   "value": 529.54,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹530 crore",
+   "short": "530"
+  },
+  "q.taxs.now": {
+   "value": 22.9,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "22.9%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.now",
+     "q.pbt.now"
+    ]
+   }
+  },
+  "q.oi.now": {
+   "value": 68.73,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹68.7 crore",
+   "short": "68.7"
+  },
+  "q.oi.then": {
+   "value": 495.74,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹496 crore",
+   "short": "496"
+  },
+  "q.opm.now": {
+   "value": 2.7,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "2.7%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
+    ]
+   }
+  },
+  "q.opm.then": {
+   "value": 3.8,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "3.8%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.then",
+     "q.rev.then"
+    ]
+   }
+  },
+  "q.ois.now": {
+   "value": 13.0,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "13.0%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.now",
+     "q.pbt.now"
+    ]
+   }
+  },
+  "q.np.now": {
+   "value": 343.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹344 crore",
+   "short": "344"
+  },
+  "q.np.then": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
+  },
+  "q.np.chg": {
+   "value": -48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "−48.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 48.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "48.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "q.pe.now": {
+   "value": 48.8,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "48.8 times"
+  },
+  "q.roce.now": {
+   "value": 28.8,
+   "unit": "pct",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "28.8%"
+  },
+  "q.debt_to_equity.now": {
+   "value": 0.1,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s4",
+   "display": "0.1 times"
+  },
+  "q.oi.eff": {
+   "value": -427.01,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "−₹427 crore",
+   "short": "−427",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "q.oi.now",
+     "q.oi.then"
+    ]
+   }
+  },
+  "q.oi.effby": {
+   "value": 427.01,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹427 crore",
+   "short": "427",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "q.oi.eff"
+    ]
+   }
+  },
+  "y.rev.now": {
+   "value": 48872.8,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹48,873 crore",
+   "short": "48,873"
+  },
+  "y.rev.then": {
+   "value": 6448.17,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹6,448 crore",
+   "short": "6,448"
+  },
+  "y.rev.times": {
+   "value": 7.6,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "7.6 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Dixon Technologies earned {q.np.now} in the Sep 2026 quarter, down {q.np.by} on the year, and lower other income took away {q.oi.effby}. Its price is {q.pe.now} a year's profit. Against it: operating margin {q.opm.now}, down from {q.opm.then}.",
+   "sources": [
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Dixon Technologies: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated."
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What stands for it",
+    "points": [
+     "Sales in FY26 were {y.rev.times} the FY21 figure, and grew every year.",
+     "In every year held from FY19 to FY26 it earned at least {roce.edge} on the money put into the business (ROCE)."
+    ]
+   },
+   "right": {
+    "title": "What stands against it",
+    "points": [
+     "Its operating margin fell to {q.opm.now} in the Sep 2026 quarter, from {q.opm.then} a year earlier.",
+     "Net profit fell {q.np.by} in the Sep 2026 quarter on a year earlier."
+    ]
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "claims": false
+  },
+  {
+   "kind": "table",
+   "title": "What is paid, and for what, last 12 months",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Now",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "P/E"
+      },
+      "now": {
+       "cell": "q.pe.now"
+      },
+      "means": {
+       "text": "The share price against a year's profit: a higher number means more is paid for each rupee of it."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Return on capital (ROCE)"
+      },
+      "now": {
+       "cell": "q.roce.now"
+      },
+      "means": {
+       "text": "The yearly profit made on the money put into the business."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Debt against equity"
+      },
+      "now": {
+       "cell": "q.debt_to_equity.now"
+      },
+      "means": {
+       "text": "What is borrowed for each rupee of the owners' money."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s4"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What the decision depends on",
+   "items": [
+    {
+     "claim": "Whether its operating margin gets back to {q.opm.then}.",
+     "meaning": "It was {q.opm.now} in the Sep 2026 quarter: each further point of margin is one more rupee kept from every hundred of sales."
+    },
+    {
+     "claim": "How much growth the price already counts on: it is {q.pe.now} a year's profit.",
+     "meaning": "The more is paid for each rupee of profit, the more the profit has to grow to match it."
+    },
+    {
+     "claim": "How long the money can stay invested, and how much of the whole is in one company.",
+     "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
+    }
+   ],
+   "sources": [
+    "s3",
+    "s4"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {q.ois.now} of profit before tax this quarter."
+    },
+    {
+     "measure": "Whether the operating margin recovers.",
+     "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
+    },
+    {
+     "measure": "Tax as a share of profit before tax.",
+     "why": "Tax took {q.taxs.now} of the profit this quarter."
+    }
+   ],
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s2",
+     "name": "FinLit company report, ratios by year, Dixon Technologies",
+     "link": "/stocks/DIXON#ratios"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, quarterly results, Dixon Technologies, quarter ended 30 Sep 2026",
+     "link": "/stocks/DIXON#financials"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit company report, ratios, Dixon Technologies",
+     "link": "/stocks/DIXON#ratios"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit company report, yearly results, Dixon Technologies, FY21 to FY26",
+     "link": "/stocks/DIXON#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How is Dixon Technologies valued against its own history?"
+    },
+    {
+     "text": "What went well and what did not in Dixon Technologies' latest results?"
+    },
+    {
+     "text": "How has Dixon Technologies changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}
