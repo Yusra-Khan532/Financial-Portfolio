@@ -4924,6 +4924,11 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             text = "\n".join(([gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
             if explain.on() and text.startswith("From FinLit Learn:"):
                 text = text[len("From FinLit Learn:"):].strip()           # a bare header is never line one (the coordinator, 27 Dec 2026)
+            if explain.on() and not shaped:                               # ALT-07, CMD-11: a heading over only "holds no" points is no line one
+                rows = text.split("\n")
+                points = [x for x in rows[1:] if x.startswith("- ")]
+                if rows and rows[0].rstrip().endswith(":") and points and all(explain._NOT_HELD.search(x) for x in points[:2]):
+                    text = "\n".join(rows[1:]).strip()
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
