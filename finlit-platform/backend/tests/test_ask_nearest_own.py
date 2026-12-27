@@ -278,7 +278,7 @@ def test_the_asked_term_ends_its_phrase(q, want):
 @pytest.mark.parametrize("q", [
     # what is asked about is not held: a later term is never defined in its place
     "What is alpha in a mutual fund's expense ratio?",
-    "What is a bear trap, and how does it differ from a fixed deposit?",   # (debenture joined the Glossary in train 36B, #2735)
+    "What is a zorvane, and how does it differ from a fixed deposit?",     # a made-up term, so no Glossary entry can ever hold it
     "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
 ])
 def test_an_unheld_asked_term_is_not_replaced_by_a_later_one(q):
