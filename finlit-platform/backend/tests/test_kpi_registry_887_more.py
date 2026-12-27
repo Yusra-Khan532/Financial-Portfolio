@@ -33,7 +33,9 @@ def test_every_spec_is_a_registry_kpi_with_its_unit_and_every_kpi_of_the_twelve_
         units = {k.id: k.unit for k in ind.kpis}
         spec_units = {s.kpi: s.unit for s in specs}
         # 2 (26 Dec): the three readers whose v1 held a withdrawn figure read their documents again under the fixed rules
-        assert all(units.get(k) == u for k, u in spec_units.items()) and rid.endswith("-deck-2" if key in ("capgoods", "airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else "-deck-1")
+        # 3 for capgoods and 2 for construction (27 Dec, task #938): order book and inflow from mid-row tables (withheld until audited)
+        want = {"capgoods": "-deck-3", "construction": "-deck-2"}.get(key) or ("-deck-2" if key in ("airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else "-deck-1")
+        assert all(units.get(k) == u for k, u in spec_units.items()) and rid.endswith(want)
         assert set(units) == set(spec_units) | {k for k in units if (key, k) in RDV.FORMULAS}
     assert {r for _, r, _, _ in S.READERS} >= set(M.READER.values())
 

@@ -105,9 +105,9 @@ REALTY_SPECS: Tuple[Spec, ...] = (
 
 CAPGOODS_SPECS: Tuple[Spec, ...] = (
     Spec("order_book", _p(r"order\s+(?:book|backlog)|unexecuted\s+orders?|orders?\s+in\s+hand|outstanding\s+orders?"), "cr", 1.0, 1_000_000.0,
-         skip=_p(_MOVE + r"|" + _GUIDE + r"|to\s+bill|inflow|intake|ratio|\btimes\b|cover|" + _PCT_LABEL)),
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|to\s+bill|inflow|intake|ratio|\btimes\b|cover|" + _PCT_LABEL), mid_row=True),
     Spec("order_inflow", _p(r"order\s+(?:inflows?|intake|wins?|bookings?)|new\s+orders?(?:\s+(?:received|won))?"), "cr", 1.0, 500_000.0,
-         skip=_p(_MOVE + r"|" + _GUIDE + r"|pipeline|prospect|" + _PCT_LABEL)),
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|pipeline|prospect|" + _PCT_LABEL), mid_row=True),
     Spec("book_to_bill", _p(r"book[-\s]to[-\s]bill|order\s+book\s*(?:/|to)\s*(?:revenue|sales)|order\s+book\s+cover"), "x", 0.1, 20.0,
          skip=_p(_GUIDE), implied="x"),
 )
@@ -251,12 +251,12 @@ ITES_SPECS: Tuple[Spec, ...] = tuple(s for s in IT_SPECS if s.kpi == "headcount"
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("autos", "autos-deck-2", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-2", TELECOM_SPECS),
     ("steel", "steel-deck-1", STEEL_SPECS), ("nonferrous", "nonferrous-deck-1", NONFERROUS_SPECS), ("fmcg", "fmcg-deck-1", FMCG_SPECS),
-    ("chemicals", "chemicals-deck-1", CHEMICALS_SPECS), ("realty", "realty-deck-1", REALTY_SPECS), ("capgoods", "capgoods-deck-2", CAPGOODS_SPECS),
+    ("chemicals", "chemicals-deck-1", CHEMICALS_SPECS), ("realty", "realty-deck-1", REALTY_SPECS), ("capgoods", "capgoods-deck-3", CAPGOODS_SPECS),
     ("airlines", "airlines-deck-2", AIRLINE_SPECS), ("hotels", "hotels-deck-2", HOTEL_SPECS), ("retail", "retail-deck-2", RETAIL_SPECS),
     ("oil", "oil-deck-1", OIL_SPECS), ("petroleum", "petroleum-deck-1", PETROLEUM_SPECS), ("gas", "gas-deck-1", GAS_SPECS),
     ("coal", "coal-deck-2", COAL_SPECS), ("hospitals", "hospitals-deck-1", HOSPITAL_SPECS),
     ("transport_infra", "transport-infra-deck-2", TRANSPORT_INFRA_SPECS),
-    ("construction", "construction-deck-1", CAPGOODS_SPECS), ("capmarkets", "capmarkets-deck-1", CAPMARKET_SPECS),
+    ("construction", "construction-deck-2", CAPGOODS_SPECS), ("capmarkets", "capmarkets-deck-1", CAPMARKET_SPECS),
     ("fertilizers", "fertilizers-deck-1", FERTILIZER_SPECS), ("logistics", "logistics-deck-1", LOGISTICS_SPECS),
     ("cinemas", "cinemas-deck-2", CINEMA_SPECS), ("restaurants", "restaurants-deck-2", RESTAURANT_SPECS),
     ("minerals", "minerals-deck-2", MINERAL_SPECS),

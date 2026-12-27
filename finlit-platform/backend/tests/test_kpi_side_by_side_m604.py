@@ -49,9 +49,9 @@ def test_m6_04_each_company_on_its_own_basis_with_its_words_never_ranked():
     assert lines[0] == ("Realisation per tonne of these companies, each on its own basis, not ranked (Q2 FY27): each company's own figure as it "
                         "prints it, copied from its filings (FinLit KPI registry):")
     assert [l.split(",")[0][2:] for l in lines[1:4]] == ["UltraTech Cement Ltd", "Ambuja Cements Ltd", "Shree Cement Ltd"]   # as named, never sorted
-    assert lines[1] == ("- UltraTech Cement Ltd, Realisation per tonne: Q2 FY27 ₹5,410/t (grey cement, domestic), “Realisation Rs 5,410/t” "
+    assert lines[1] == ("- UltraTech Cement Ltd, Realisation per tonne: Q2 FY27 ₹5,410/t (basis not stated on the page; grey cement, domestic), “Realisation Rs 5,410/t” "
                         "[Investor presentation, filed 18 Oct 2026, p.14]")
-    assert lines[3] == "- Shree Cement Ltd, Realisation per tonne: Q2 FY27 ₹4,890/t, “Realisation (Rs/t) 4,890” [Investor presentation, filed 18 Oct 2026, p.14]"
+    assert lines[3] == "- Shree Cement Ltd, Realisation per tonne: Q2 FY27 ₹4,890/t (basis not stated on the page), “Realisation (Rs/t) 4,890” [Investor presentation, filed 18 Oct 2026, p.14]"
     assert any(l.startswith("- Not ranked: each company prints Realisation per tonne on its own basis.") and l.endswith("[FinLit KPI registry: Realisation per tonne]")
                for l in lines)
     assert "highest" not in c["text"] and "largest" not in c["text"] and c["kind"] == "kpi_table"
@@ -90,9 +90,9 @@ async def test_nim_of_two_named_banks_side_by_side_from_the_database_and_a_ranki
         t = await KT.kpi_table_card(c, "NIM of ZZ Beta Bank and ZZ Alpha Bank", names, symbols, today=TODAY)
         lines = t["text"].splitlines()
         assert lines[0].startswith("Net interest margin of these companies, each on its own basis, not ranked (Q2 FY27")
-        assert lines[1] == ("- ZZ Beta Bank Ltd, Net interest margin: Q2 FY27 2.95% (annualised, global), “NIM 2.95%” "
+        assert lines[1] == ("- ZZ Beta Bank Ltd, Net interest margin: Q2 FY27 2.95% (basis not stated on the page; annualised, global), “NIM 2.95%” "
                             "[Investor presentation, filed 5 Nov 2026, p.11]")
-        assert lines[2].startswith("- ZZ Alpha Bank Ltd, Net interest margin: Q2 FY27 3.12% (annualised, domestic)")
+        assert lines[2].startswith("- ZZ Alpha Bank Ltd, Net interest margin: Q2 FY27 3.12% (basis not stated on the page; annualised, domestic)")
         assert await KT.kpi_table_card(c, "Which of ZZ Beta Bank and ZZ Alpha Bank has the higher NIM?", names, symbols, today=TODAY) is None
         assert await KT.kpi_table_card(c, "NIM of public sector banks", names, symbols, today=TODAY) is None        # a group: never side by side
 

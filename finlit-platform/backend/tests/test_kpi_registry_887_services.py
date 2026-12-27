@@ -111,11 +111,12 @@ def test_every_spec_is_a_registry_kpi_and_every_reader_is_wired():
         assert {s.kpi for s in specs} | {k for k in ind.kpi_ids if (ind.key, k) in RDV.FORMULAS} == set(ind.kpi_ids), ind.key
         for s in specs:
             assert s.unit == ind.kpis[ind.kpi_ids.index(s.kpi)].unit, s.kpi
-        v = 2 if ind.key in ("capgoods", "airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else 1      # 2 (26 Dec): their v1 held a withdrawn figure
+        v = 2 if ind.key in ("airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else 1      # 2 (26 Dec): their v1 held a withdrawn figure
+        v = {"capgoods": 3, "construction": 2}.get(ind.key, v)    # 27 Dec (task #938): order book and inflow from mid-row tables
         assert M.READER[ind.key] == f"{ind.key}-deck-{v}" and M.READER[ind.key] in S.SAMPLE_LABELS
     assert {M.READER[i.key] for i in SIX} <= {rid for _, rid, _, _ in S.READERS}
     lvl = {rid: ind for ind, rid, _, _ in S.READERS}
-    assert lvl["logistics-deck-1"] == "basic_industry:Logistics Solution Provider" and lvl["construction-deck-1"] == "Construction"
+    assert lvl["logistics-deck-1"] == "basic_industry:Logistics Solution Provider" and lvl["construction-deck-2"] == "Construction"
 
 
 def test_growth_additions_pipelines_and_guidance_are_never_read_as_the_kpi():

@@ -139,7 +139,8 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("employee_cost_pct", "Employee cost, % of revenue", "%", "employee benefits expense as a % of revenue from operations"),
     ),
     "pharma": (
-        Measure("us_revenue", "US revenue", "cr", "revenue from the US or North America formulations"),
+        Measure("us_revenue", "US revenue", "cr", "revenue from the US formulations (the US alone)"),
+        Measure("na_revenue", "North America revenue", "cr", "revenue from North America, as the company prints it"),
         Measure("india_revenue", "India revenue", "cr", "revenue from India (branded generics or domestic formulations)"),
         Measure("rnd_spend", "R&D spend", "cr", "research and development expense"),
         Measure("rnd_pct", "R&D spend, % of revenue", "%", "research and development expense as a % of revenue"),

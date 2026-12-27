@@ -184,6 +184,46 @@ def segment_values(ind: R.Industry, rows: Sequence[Dict[str, Any]]) -> List[Dict
     return out
 
 
+PAIR_GAP = 0.01        # task #938 (the coordinator, 27 Dec 2026): two documents more than 1% apart on one basis: neither is shown until read
+
+
+def _basis_key(basis: Optional[str]) -> Tuple[str, str]:
+    """The part of a basis that makes two figures one measure: the scope (consolidated, standalone or not stated) and gross or net sales."""
+    b = (basis or "").lower()
+    scope = "consolidated" if b.startswith("consolidated") else "standalone" if b.startswith("standalone") else ""
+    return scope, "gross" if "gross sales" in b else "net" if "net sales" in b else ""
+
+
+def disagree(values: Sequence[Dict[str, Any]]) -> set:
+    """Task #938: the (symbol, kpi, period_end) where two documents give figures on one basis more than PAIR_GAP apart; neither is shown until
+    the two are read by eye. One document's own two readings are its reader's affair; a figure FinLit works out (derived) is not a document's.
+    Pure: tested."""
+    groups: Dict[Tuple[Any, ...], List[Dict[str, Any]]] = {}
+    for v in values:
+        if v.get("source") == "derived" or v.get("value") is None:
+            continue
+        groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *_basis_key(v.get("basis"))), []).append(v)
+    out = set()
+    for k, vs in groups.items():
+        if len({v.get("link") for v in vs}) < 2:
+            continue
+        nums = [float(v["value"]) for v in vs]
+        hi, lo = max(nums), min(nums)
+        top = max(abs(hi), abs(lo))
+        if not top or (hi - lo) / top <= PAIR_GAP:
+            continue
+        d = min(_decimals(x) for x in nums)          # one document rounds coarser ("1.2%" beside "1.24%"): the same figure, not a disagreement
+        if len({round(x, d) for x in nums}) == 1:
+            continue
+        out.add(k[:3])
+    return out
+
+
+def _decimals(x: float) -> int:
+    t = f"{x:.4f}".rstrip("0")
+    return len(t.split(".")[1]) if "." in t else 0
+
+
 def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
     """One value per company, KPI and quarter: a printed figure before a worked-out one; a results filing before a presentation before a call;
     the rule reader before the model on the same document kind; then the newest filing. Pure."""
@@ -269,12 +309,23 @@ def quote_has_label(quote: Optional[str]) -> bool:
     return len(re.findall(r"[A-Za-z]{3,}", quote or "")) >= 2
 
 
+NOT_STATED = "basis not stated on the page"   # task #938 (the coordinator): said beside a figure whose page names neither consolidated nor standalone
+
+
+def basis_text(basis: Optional[str]) -> str:
+    """The basis as a cell shows it: the stored basis, led by NOT_STATED when it does not say consolidated or standalone. Pure."""
+    b = (basis or "").strip()
+    if b.lower().startswith(("consolidated", "standalone")):
+        return b
+    return "; ".join(x for x in (NOT_STATED, b) if x)
+
+
 def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
     """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
             "valueText": value_text(v["value"], v["unit"]), "unit": v["unit"], "period": v["period"], "periodKind": "quarter",
-            "basis": v.get("basis"), "source": v["source"], "status": "filed", "checked": True,
+            "basis": basis_text(v.get("basis")), "source": v["source"], "status": "filed", "checked": True,
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
@@ -286,7 +337,8 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
     chosen = pick(values)
-    seen = [v["period_end"] for v in values] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
+    split = disagree(values)
+    seen = [v["period_end"] for v in values if not str(v.get("period") or "").startswith("as given")] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
     by_doc: Dict[str, List[Dict[str, Any]]] = {}
     for d in docs:
@@ -309,6 +361,13 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                                        f"{name} is {('a ' + c['basic_industry'].lower() + ' company') if c.get('basic_industry') else 'not one of them'}."})
                     continue
                 v = chosen.get((sym, k.id, end))
+                if v is not None and (sym, k.id, end) in split:
+                    by_reason["documents_disagree"] = by_reason.get("documents_disagree", 0) + 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
+                                "status": "not_filed", "reason": "documents_disagree",
+                                "why": f"Two of {name}'s documents give {k.name} for this quarter on the same basis more than 1% apart; neither "
+                                       "is shown until both are read by eye."})
+                    continue
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
@@ -406,6 +465,10 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
 # until it is rebuilt and 60 random values read by eye find none wrong; its rows stay stored and its job keeps running
 WITHHELD_READERS: Dict[str, str] = {
     "ops-generic-1": "not yet checked against its line: the reader's audit of 27 Dec 2026 found 8 of its 10 live values wrong",
+    # task #938: order book and inflow from tables whose label sits mid-row; shown only after 60 random values are read by eye with none wrong
+    "pharma-deck-4": "new reader version (us_revenue the US alone, na_revenue apart), not yet audited against its lines",
+    "capgoods-deck-3": "new reader version (order book and inflow from mid-row tables), not yet audited against its lines",
+    "construction-deck-2": "new reader version (order book and inflow from mid-row tables), not yet audited against its lines",
 }
 # figures of the BRSR reader (brsr-1, annual reports) found wrong or unproven in the same audit: (symbol, kpi, year end, value) -> why
 OTHER_READERS_FIGURES: Dict[Tuple[str, str, str, float], str] = {

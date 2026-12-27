@@ -47,6 +47,11 @@ class Spec:
     rows_only: bool = False                 # never from a sentence
     implied: str = ""                       # the unit the label itself says ("EBITDA/t" is per tonne), used when nothing else is printed
     cumulative: bool = False                # the measure is a running total ("ANDAs filed" to date): "cumulative" is its own word, not a doubt
+    mid_row: bool = False                   # task #938: a table row may put the label in the middle (the quarters' columns before it, the half
+    #                                         year's after) or fill only the head's first columns; matched to the head's first columns exactly
+    label_basis: bool = False               # task #938: the label's own words ("US generics", "North America") go into the basis
+    as_given: bool = False                  # task #938: a count at a point in time; with no period printed on its line it is never a quarter's,
+    #                                         but "as given in the document of <its date>" (the coordinator, 27 Dec 2026)
     lead: Optional[Pattern[str]] = None     # when set, the only words allowed before the label (a bullet, a number, "Bank", "Total"): any other
     #                                         word ("Retail GNPA", "Domestic NIM", "AMC subsidiary RoA") is another measure, dropped and counted
 
@@ -62,6 +67,9 @@ _ENUM = re.compile(r"^\s*\(?(?:\d{1,2}|[a-h]|[ivx]{1,4})[.):]\s+", re.I)   # "1.
 # a sentence whose figure is not the quarter's own exact level (the live audit of 26 Dec 2026): cumulative or to date, an average or a monthly
 # figure, a bound ("over", "above", "more than", "nearly", "approximately"), a multiple ("3.5x"), guidance, or an analyst's question
 _CUMULATIVE = re.compile(r"\bcumulative|\bto\s+date\b|\bsince\s+inception\b", re.I)
+# a row with no head of periods that is not the quarter's own (the first eye check, 27 Dec 2026, task #938): "YTD Order Intake of ~Rs. 1,200 Cr"
+_ROW_DOUBT = re.compile(r"\bytd\b|year[-\s]to[-\s]date|\bto\s+date\b|~|\bover\s+(?:rs|₹|inr|\d)|\babove\b|\bmore\s+than\b|\bnearly\b|\bapprox|"
+                        r"\babout\s+(?:rs|₹|\d)|\baround\s+(?:rs|₹|\d)|\bup\s+to\b", re.I)
 _VAGUE = re.compile(r"\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\d|\babove\b|\bmore\s+than\b|"
                     r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|[<>≥≤]\s*\d|\bcrossed\b|\d\s*x\b|\d\+|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
 
@@ -146,8 +154,13 @@ IT_SPECS: Tuple[Spec, ...] = (
 
 _MARKET = _p(r"revenue|sales|formulations|business|market")
 PHARMA_SPECS: Tuple[Spec, ...] = (
-    Spec("us_revenue", _p(r"\b(?:us(?!\s*\$)|usa|u\.s\.?|united\s+states|north\s+america)\b(?:\s+(?:formulations?|generics?|business|sales|revenue|market))?"),
-         "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, skip=_p(r"\bfda\b|\bdollar|exchange|growth|grew|\banda|approval|inspection")),
+    # the US alone (the coordinator, 27 Dec 2026, task #938): a line that also names Canada or North America is neither; North America is na_revenue
+    Spec("us_revenue", _p(r"\b(?:us(?!\s*\$)|usa|u\.s\.?|united\s+states)\b(?:\s+(?:formulations?|generics?|business|sales|revenue|market))?"),
+         "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, label_basis=True,
+         skip=_p(r"\bfda\b|\bdollar|exchange|growth|grew|\banda|approval|inspection|canada|north\s+america|americas")),
+    Spec("na_revenue", _p(r"\bnorth\s+america\b(?:\s+(?:formulations?|generics?|business|sales|revenue|market))?"),
+         "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, label_basis=True,
+         skip=_p(r"\bfda\b|\bdollar|exchange|growth|grew|\banda|approval|inspection|excluding|excl\.?\b|latin|south\s+america")),
     Spec("india_revenue", _p(r"\bindia\b(?:\s+(?:formulations?|branded|business|sales|revenue|market))?|domestic\s+(?:formulations?|business|sales)"),
          "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, skip=_p(r"growth|grew|\bipm\b|rank|market\s+share|rest\s+of|ex[-\s]india")),
     Spec("rnd_pct", _p(r"(?:r\s*&\s*d|research\s+and\s+development|research\s+&\s+development)\s*(?:expenses?|spend|investment|cost)?\s*"
@@ -155,9 +168,9 @@ PHARMA_SPECS: Tuple[Spec, ...] = (
     Spec("rnd_spend", _p(r"(?:r\s*&\s*d|research\s+and\s+development|research\s+&\s+development)\s*(?:expenses?|expenditure|spend|investment|cost)"),
          "cr", 0.5, 50_000.0, skip=_p(r"%\s+(?:of|to)|as\s+a\s+%|percentage|capitali[sz]")),
     Spec("anda_pending", _p(r"\bandas?\b[^.\n%]{0,40}?pending|pending\s+(?:us\s*fda\s+|usfda\s+|fda\s+)?approvals?"), "count", 0.0, 3000.0,
-         skip=_p(r"approved|received|tentative|nda\b(?!s)")),
+         skip=_p(r"approved|received|tentative|nda\b(?!s)"), as_given=True),
     Spec("anda_filed", _p(r"\bandas?\s+(?:filed|filings)|cumulative\s+(?:anda|filings)|anda\s+filings?|total\s+andas?"), "count", 1.0, 3000.0,
-         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter"), cumulative=True),
+         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter"), cumulative=True, as_given=True),
 )
 
 CEMENT_SPECS: Tuple[Spec, ...] = (
@@ -309,6 +322,24 @@ _BASIS_WORDS = re.compile(r"voluntary|last\s+twelve\s+months|\bltm\b|annuali[sz]
                           r"q\s*-?\s*o\s*-?\s*q|sequential|y\s*-?\s*o\s*-?\s*y|year[-\s]on[-\s]year|cumulative|including\s+clinker", re.I)
 
 
+_TABLE_GROSS = re.compile(r"\bgross\s+(?:sales|revenues?|turnover)\b", re.I)
+_TABLE_NET = re.compile(r"\bnet\s+(?:sales|revenues?|turnover)\b", re.I)
+TABLE_LOOKAHEAD = 15
+
+
+def _table_basis(lines: Sequence[str], i: int, head_line: str) -> str:
+    """Task #938 (the coordinator): an amount row's table says gross or net in its head or its total line ("Gross Sales 1,61,000 ..."), read
+    from the table itself, never by company: the lines after the row up to the next head of periods. "" when it says neither. Pure."""
+    block = [head_line]
+    for ln in lines[i + 1:i + 1 + TABLE_LOOKAHEAD]:
+        if head_columns(ln):
+            break
+        block.append(ln)
+    text = " ".join(block)
+    gross, net = bool(_TABLE_GROSS.search(text)), bool(_TABLE_NET.search(text))
+    return "gross sales" if gross and not net else "net sales" if net and not gross else ""
+
+
 def _basis_words(line: str) -> str:
     seen: List[str] = []
     for m in _BASIS_WORDS.finditer(line):
@@ -354,7 +385,7 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
     got: Dict[Tuple[str, date], Dict[str, Any]] = {}
     clash: set = set()
 
-    def keep(spec: Spec, end: date, value: float, n: int, line: str, basis: str) -> None:
+    def keep(spec: Spec, end: date, value: float, n: int, line: str, basis: str, period: Optional[str] = None) -> None:
         if filed and end > filed:
             drop(f"{spec.kpi}: a period after the document")
             return
@@ -363,7 +394,7 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
             return
         words = _basis_words(line)
         full = "; ".join(x for x in (basis, words) if x)
-        row = {"kpi": spec.kpi, "period": _label_of(end), "period_end": end, "value": round(value, 4), "unit": spec.unit, "page": n,
+        row = {"kpi": spec.kpi, "period": period or _label_of(end), "period_end": end, "value": round(value, 4), "unit": spec.unit, "page": n,
                "quote": line[:300], "basis": full}
         cur = got.get((spec.kpi, end))
         if cur is None:
@@ -388,6 +419,8 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 m = spec.label.search(ln)
                 if not m or (spec.skip and spec.skip.search(ln)):
                     continue
+                lab = re.sub(r"\s+", " ", m.group(0).strip().lower()) if spec.label_basis else ""
+                bas = "; ".join(x for x in (basis, lab) if x)
                 if spec.context and not spec.context.search(page):
                     drop(f"{spec.kpi}: no {('market' if spec.unit == 'cr' else 'geography')} heading on the page")
                     break
@@ -397,6 +430,7 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                     if head:
                         head_line = lines[j]
                         break
+                bas_t = "; ".join(x for x in (basis, _table_basis(lines, i, head_line) if (head and spec.unit == "cr") else "", lab) if x)
                 if not lead_ok(spec, ln[:m.start()]) and not any(lead_ok(spec, x[:k.start()]) for x in _sentences(ln)
                                                                     for k in [spec.label.search(x)] if k):
                     drop(f"{spec.kpi}: other words before the label")
@@ -409,9 +443,37 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                             and not re.search(r"[a-z]{3,}", _UNIT_WORDS.sub(" ", _QUALIFIER.sub(" ", _PERIODS.sub(" ", after))), re.I))
                 line_units = _unit_candidates(ln[:m.start()] + " " + after)
                 head_units = _unit_candidates(head_line) + top_units
+                doubt_txt = spec.label.sub(" ", ln)
+                if spec.cumulative:
+                    doubt_txt = _CUMULATIVE.sub(" ", doubt_txt)
+                if row_form and _ROW_DOUBT.search(doubt_txt):
+                    drop(f"{spec.kpi}: not the quarter's own figure")
+                    break
                 if row_form and _BOUND.search(after):
                     drop(f"{spec.kpi}: a bound, not a figure")
                     break
+                if spec.mid_row and head:
+                    before_txt = _ENUM.sub("", ln[:m.start()], count=1)
+                    pre_vals = tokens_pct(_PERIODS.sub(" ", before_txt))
+                    mid = bool(pre_vals) and not re.search(r"[a-z]{3,}", _UNIT_WORDS.sub(" ", before_txt), re.I)
+                    short = row_form and len(row_vals) < len(head)
+                    if mid or short:
+                        vals_ = pre_vals if mid else row_vals
+                        cols = head[:len(vals_)]
+                        # exactly lined up: an amount on a quarter's column, a "%" (the change) on an empty one, and at least one quarter
+                        if len(cols) != len(vals_) or not any(d is not None for d in cols) or any(
+                                (d is None) != bool(pct) for d, (_v, pct) in zip(cols, vals_)):
+                            drop(f"{spec.kpi}: the row does not line up with its head")
+                            break
+                        for end, (v, pct) in zip(cols, vals_):
+                            if end is None or v is None:
+                                continue
+                            f, why = _factor(spec, line_units, head_units, pct)
+                            if f is None:
+                                drop(f"{spec.kpi}: {why}")
+                                continue
+                            keep(spec, end, v * f, n, ln, bas_t)
+                        break
                 if head and row_form:
                     quarters = [d for d in head if d is not None]
                     if len(row_vals) == len(quarters) != len(head) and all(d is None for d in head[len(quarters):]):
@@ -426,7 +488,7 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                         if f is None:
                             drop(f"{spec.kpi}: {why}")
                             continue
-                        keep(spec, end, v * f, n, ln, basis)
+                        keep(spec, end, v * f, n, ln, bas_t)
                     break
                 # no head of periods: one figure, for the quarter the line names or the document reports on
                 if spec.rows_only and not row_form:
@@ -458,7 +520,14 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if said and not re.match(r"Q[1-4] FY\d{2}$", said[0]):
                     drop(f"{spec.kpi}: not a quarter")
                     break
-                end = said[1] if said else own_q
+                as_of = None
+                if spec.as_given and not said:          # a count at a point in time with no date of its own: the document's date, never a quarter
+                    if not filed:
+                        drop(f"{spec.kpi}: no date")
+                        break
+                    end, as_of = filed, f"as given in the document of {filed.day} {filed.strftime('%b')} {filed.year}"
+                else:
+                    end = said[1] if said else own_q
                 if end is None:
                     drop(f"{spec.kpi}: no period")
                     break
@@ -467,7 +536,7 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if f is None:
                     drop(f"{spec.kpi}: {why}")
                     break
-                keep(spec, end, v * f, n, ln, basis)
+                keep(spec, end, v * f, n, ln, bas, as_of)
                 break
     for k in clash:
         got.pop(k, None)
@@ -480,7 +549,7 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-3", "pharma-deck-3", "cement-deck-2"   # 3 (26 Dec): a vague sentence or a bps change never kept (their v2 held withdrawn figures)
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-3", "pharma-deck-4", "cement-deck-2"   # 4 (27 Dec, #938): us_revenue the US alone, na_revenue apart, the label's words in the basis; 3 (26 Dec): a vague sentence or a bps change never kept (their v2 held withdrawn figures)
 #   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
