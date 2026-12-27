@@ -119,7 +119,7 @@ def test_the_unproven_figures_are_withheld_on_both_doors_and_an_older_proven_val
 
     # 19 unproven by their quote, and (27 Dec 2026, the late presentations) one said only in a later call with no results filing to check it
     later_call = {("EICHERMOT", "vol_2w", "2025-09-30", 327067.0)}
-    assert len(S.WITHHELD_FIGURES) == 20 and all("does not show which measure or quarter" in w for k, w in S.WITHHELD_FIGURES.items()
+    assert len(S.WITHHELD_FIGURES) == 23 and all("does not show which measure or quarter" in w for k, w in S.WITHHELD_FIGURES.items()
                                                  if k not in later_call)
     assert all("no results filing of the quarter kept" in S.WITHHELD_FIGURES[k] for k in later_call)
     base = {"industry": "banks", "unit": "%", "unit_std": "%", "source": "filing", "link": "https://x/centralbk-deck.pdf", "kind": R.DECK,

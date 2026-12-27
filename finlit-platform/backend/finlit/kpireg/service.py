@@ -415,6 +415,9 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
                                               "return on equity, not Q2 FY27's",
     ("CENTRALBK", "nim", "2026-09-30", 3.07): "\"Net Interest Margin: 3.07%\" in the snapshot \"For the Financial Year ended 31st Mar'2026\" (p.8 of "
                                              "the presentation of 7 Dec 2026): FY26's margin, not Q2 FY27's",
+    # a year on a timeline slide read as a count (27 Dec 2026, live read of 19:51Z)
+    ("PVSL", "vol_cv", "2026-09-30", 1997.0): "\"• 1997 : Commenced Tata Motors CV dealership in Kerala\" (p.15 of the presentation of 11 Nov "
+                                             "2026): the year the dealership began, not a number of vehicles",
 }
 
 
@@ -441,6 +444,10 @@ WITHHELD_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     # that quarter to check it against (the coordinator, 27 Dec 2026: it stays only if that quarter's results filing gives the same number)
     ("EICHERMOT", "vol_2w", "2025-09-30", 327067.0): "said only in a later call as the year-earlier quarter's; no results filing of the "
                                                      "quarter kept to check it",
+    # three figures under five heads ("Q2FY26 Q1FY27 Q2FY27 H1FY26 H1FY27", p.25 of the presentation of 3 Nov 2026): which columns they sit in
+    # is not in the text (the coordinator, 27 Dec 2026: withheld until a person reads the page)
+    **{("SBIN", "roe", e, v): _UNPROVEN + " (the row has fewer figures than its columns: three figures under five heads)"
+       for e, v in (("2025-09-30", 17.87), ("2026-06-30", 20.21), ("2026-09-30", 18.68))},
 }
 # a model row (company_kpis) names its measure; the registry's KPI id it feeds (Kpi.sources) is what the lists above are keyed by
 _KPI_OF_MEASURE: Dict[str, str] = {}
