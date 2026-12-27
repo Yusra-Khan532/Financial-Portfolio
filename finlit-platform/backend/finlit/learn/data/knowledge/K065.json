@@ -706,10 +706,10 @@
   {
    "id": "s71",
    "publisher": "SEBI",
-   "document": "SEBI (Mutual Funds) Regulations, 1996, SEBI's older text with amendments noted up to 29 May 2001",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, SEBI's older text with amendments noted up to 30 July 2002",
    "section": "Ninth Schedule, clause a",
    "url": "https://www.sebi.gov.in/acts/act101.html",
-   "published": "2001-05-29",
+   "published": "2002-07-30",
    "read": "2026-12-27"
   },
   {
@@ -2246,12 +2246,12 @@
   },
   {
    "id": "f181",
-   "text": "SEBI's text of the 1996 Regulations with amendments up to 29 May 2001 already said, in the Ninth Schedule, clause a, that unrealised gain cannot be distributed. The clause carries no amendment note there.",
+   "text": "SEBI's text of the 1996 Regulations with amendments up to 30 July 2002 already said, in the Ninth Schedule, clause a, that unrealised gain cannot be distributed. The clause carries no amendment note there.",
    "value": null,
    "unit": null,
    "source": "s71",
    "locator": "Ninth Schedule, clause a",
-   "as_of": "2001-05-29"
+   "as_of": "2002-07-30"
   },
   {
    "id": "f182",
@@ -4318,12 +4318,12 @@
   {
    "id": "r8",
    "rule": "Unrealised gains cannot be distributed. The bar has stood since the 1996 Regulations began, and the 2026 Regulations carry it on.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Ninth Schedule, clause (a), which carries no amendment note in SEBI's text to 29 May 2001, with reg 1(2) and the Gazette date of the notification; reworded from 25 January 2022 (footnote 421) with the bar kept; now SEBI (Mutual Funds) Regulations, 2026, Eighth Schedule para (a)",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Ninth Schedule, clause (a), which carries no amendment note in SEBI's text to 30 July 2002, with reg 1(2) and the Gazette date of the notification; reworded from 25 January 2022 (footnote 421) with the bar kept; now SEBI (Mutual Funds) Regulations, 2026, Eighth Schedule para (a)",
    "effective": "1996-12-09",
    "source": "s67",
    "start_read": "reg 1(2) of the 1996 Regulations: 'They shall come into force on the date of their publication in the Official Gazette'; notification dated 9 December 1996",
    "applies_to": "mutual funds, when they work out the distributable income of their schemes",
-   "other_dates": "25 January 2022 is when the clause was reworded with the bar kept; 29 May 2001 is the date of SEBI's older text; the 1996 Regulations replaced those of 1993, which are not held, so the bar may be older still"
+   "other_dates": "25 January 2022 is when the clause was reworded with the bar kept; 30 July 2002 is the date of SEBI's older text; the 1996 Regulations replaced those of 1993, which are not held, so the bar may be older still"
   },
   {
    "id": "r9",
@@ -4616,8 +4616,8 @@
   "date": "2026-12-27",
   "sources_reread": 69,
   "calcs_recomputed": 127,
-  "findings": 70,
-  "fixed": 70,
+  "findings": 71,
+  "fixed": 71,
   "notes": 27,
   "notes_open": [
    "Whether an appeal was filed against SEBI's adjudication order of 23 December 2019 in the matter of ICICI Prudential Mutual Fund: not verified; the tribunal's site did not open on 24 December 2026, and the page says so.",

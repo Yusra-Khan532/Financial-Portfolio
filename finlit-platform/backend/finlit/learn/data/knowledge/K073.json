@@ -670,10 +670,10 @@
   {
    "id": "act101",
    "publisher": "SEBI",
-   "document": "SEBI (Mutual Funds) Regulations, 1996, SEBI's older text with amendments noted up to 29 May 2001",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, SEBI's older text with amendments noted up to 30 July 2002",
    "section": "Sixth Schedule, clauses 10 and 13",
    "url": "https://www.sebi.gov.in/acts/act101.html",
-   "published": "2001-05-29",
+   "published": "2002-07-30",
    "read": "2026-12-26"
   }
  ],
@@ -1939,12 +1939,12 @@
   },
   {
    "id": "f147",
-   "text": "SEBI's older text of the 1996 Mutual Fund Regulations, with amendments noted up to 29 May 2001, already asked every fund advertisement to state that mutual fund and securities investments are subject to market risks.",
+   "text": "SEBI's older text of the 1996 Mutual Fund Regulations, with amendments noted up to 30 July 2002, already asked every fund advertisement to state that mutual fund and securities investments are subject to market risks.",
    "value": "market-risk statement",
    "unit": "rule",
    "source": "act101",
    "locator": "Sixth Schedule, clauses 10 and 13",
-   "as_of": "2001-05-29"
+   "as_of": "2002-07-30"
   }
  ],
  "calcs": [
@@ -6171,7 +6171,7 @@
    "source": "r1996",
    "effective_basis": "start",
    "applies_to": "advertisements of mutual funds and asset management companies; in local language advertisements the warning is in that language",
-   "start_read": "footnote 368: the schedule was substituted \"w.e.f. 21-2-2012\"; the earlier schedule, read in SEBI's text with amendments up to 29 May 2001, already asked for a market-risk statement (clauses 10 and 13)",
+   "start_read": "footnote 368: the schedule was substituted \"w.e.f. 21-2-2012\"; the earlier schedule, read in SEBI's text with amendments up to 30 July 2002, already asked for a market-risk statement (clauses 10 and 13)",
    "other_dates": "8 April 2027 is the day the Fifth Schedule is omitted"
   },
   {
@@ -6439,11 +6439,11 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "sources_reread": 62,
   "calcs_recomputed": 57,
-  "findings": 29,
-  "fixed": 29,
+  "findings": 30,
+  "fixed": 30,
   "notes": 8,
   "notes_open": [
    "The outcome of the appeals against SEBI's orders of 7 and 14 June 2021 on Franklin Templeton: the tribunal's site was closed on 26 December 2026; the pending status is told from the fund house's page of 30 November 2026.",
