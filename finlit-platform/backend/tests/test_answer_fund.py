@@ -492,3 +492,44 @@ def test_a_portfolio_read_that_fails_says_nothing_about_overlap():
     q = "Compare Mirae Asset Large Cap and ICICI Prudential Large Cap on returns, risk and cost."
     doc = asyncio.run(F.build(Fails(gw.fx), None, F.asked(q), q))
     assert D.validate(doc) == [] and "overlap" not in D.to_text(doc).split("In falls:")[0].lower()
+
+
+BANK_ON_A_FUND_PAGE = {"MFD-06", "MFD-10", "MFD-11", "MFD-12", "MFD-14", "MFD-16", "MFD-17", "MFD-18"}
+BANK_ON_AN_ETF_PAGE = {"MFD-06", "ETF-07", "ETF-09"}
+
+
+def test_every_fund_question_of_the_bank():
+    """The coordinator, 27 Dec: every fund question of the bank. Asked on a fund's page and on an ETF's page, the ones FinLit's data answers come
+    back as a valid document; ideas, sums, rankings, other markets and funds in general are left to the other answers (none is routed here)."""
+    from finlit.ask import qbank
+    bank = [x for x in qbank.bank()["questions"] if x["id"][:3] in ("MFD", "ETF")]
+    assert len(bank) == 46
+    for page, want in (("/funds/122639", BANK_ON_A_FUND_PAGE), ("/etfs/NIFTYBEES", BANK_ON_AN_ETF_PAGE)):
+        got = set()
+        for x in bank:
+            ask = F.asked(x["question"], page=page)
+            doc = asyncio.run(F.build(_found(), None, ask, x["question"])) if ask else None
+            if doc is not None:
+                assert D.validate(doc) == [], x["id"]
+                got.add(x["id"])
+        assert got == want, (page, got ^ want)
+
+
+def test_a_fund_page_question_without_this_fund():
+    page = "/funds/122639"
+    assert F.asked("Is there an exit load, and when does it end?", page=page)["what"] == "cost"
+    assert F.asked("What are the Sharpe ratio, standard deviation and maximum drawdown?", page=page)["what"] == "risk"
+    for q in ("What is an exit load?", "What does maximum drawdown mean?", "What is the difference between point-to-point and rolling returns?",
+              "What are smart-beta or factor ETFs (momentum, low volatility, quality)?", "How can an Indian investor buy US ETFs directly (LRS), and what does it cost?",
+              "What is in this sector or thematic ETF, and how concentrated is it?", "Which categories saw the largest inflows and outflows last month?"):
+        assert F.asked(q, page=page) is None, q
+    assert F.asked("Is there an exit load?") is None                                           # off a fund's page: no fund
+
+
+def test_exit_load_leads_and_a_long_run_sum_is_said_not_worked_out():
+    _, text = run("Is there an exit load, and when does it end?", page="/funds/122639")
+    assert text.startswith("Parag Parikh Flexi Cap Fund charges an exit load of up to 2% if sold within 730 days. Its Direct plan costs 0.68% a year.")
+    doc, text = run("What is this fund's expense ratio, and what does it cost me over 20 years?", page="/funds/122639")
+    assert text.startswith("Parag Parikh Flexi Cap Fund's Direct plan costs 0.68% a year")
+    assert "no rupee sum is worked out" in text
+    assert F.asked("What does a fund costing 1% cost me over 20 years?") is None                 # a sum without a fund stays the calculator's

@@ -609,3 +609,81 @@ Sources
 6. AMFI expense ratio (TER) file, UTI Nifty 50 Index Fund, 6 Nov 2026
 7. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
+
+## Asked on a fund's page without naming it (MFD-12, MFD-16, MFD-17)
+
+## fund-page-risk-ppfas
+
+```
+Q (on Parag Parikh Flexi Cap Fund's page): What are the Sharpe ratio, standard deviation and maximum drawdown?
+
+Over the three years to 24 Dec 2026, Parag Parikh Flexi Cap Fund had a Sharpe ratio of 0.48, a volatility of 10.7% a year and a largest fall of −10.0%.
+
+Direct plan, Growth option. Benchmark: Nifty 500 TRI. Risk level Very High, by the fund house. Worked out by FinLit from the fund's NAVs.
+
+- Sharpe ratio, 3 years: 0.48
+- Volatility a year, 3 years: 10.7%
+- Largest fall, 3 years: −10.0%
+
+The Sharpe ratio is the return above a safe rate for each unit of ups and downs: higher means more return for the swings taken. Volatility is how much the NAV swings in a year. The largest fall is from a month-end high to a later month-end low.
+
+Sources
+1. AMFI NAV file, on FinLit's fund page, 24 Dec 2026
+2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+```
+
+## fund-page-cost-sum-ppfas
+
+```
+Q (on Parag Parikh Flexi Cap Fund's page): What is this fund's expense ratio, and what does it cost me over 20 years?
+
+Parag Parikh Flexi Cap Fund's Direct plan costs 0.68% a year; the median flexi cap fund's Direct plan costs 0.96%.
+
+Direct plan, Growth option. Benchmark: Nifty 500 TRI. Risk level Very High, by the fund house. The Regular plan returns less, because it costs more: 1.29% a year.
+
+What costs take from ₹1,00,000 in 20 years, at a made-up 10% a year before costs
+| Fund | Cost a year | Value after 20 years | Lost to costs |
+|---|---|---|---|
+| No cost, for comparison | none | ₹6,72,750 | nothing |
+| This fund, Direct plan | 0.68% | ₹5,94,282 | ₹78,468 |
+| Median flexi cap fund | 0.96% | ₹5,64,569 | ₹1,08,181 |
+Costs as of 8 Nov 2026, from AMFI's expense ratio file.
+
+Other costs and its size
+- An exit load of up to 2% if sold within 730 days. The fund house's terms set the steps; after that none is charged.
+- It manages ₹1,47,064 crore, the largest of 40 flexi cap funds. A quarterly average to 30 Sep 2026, all plans together.
+
+What it costs over the years asked depends on the money put in and on the fund's returns, which the question doesn't give, so no rupee sum is worked out. The expense ratio is taken from the fund's assets every year, so it compounds.
+
+Sources
+1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
+2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+3. AMFI expense ratio (TER) file, 8 Nov 2026
+```
+
+## fund-page-exit-load-ppfas
+
+```
+Q (on Parag Parikh Flexi Cap Fund's page): Is there an exit load, and when does it end?
+
+Parag Parikh Flexi Cap Fund charges an exit load of up to 2% if sold within 730 days. Its Direct plan costs 0.68% a year.
+
+Direct plan, Growth option. Benchmark: Nifty 500 TRI. Risk level Very High, by the fund house. The Regular plan returns less, because it costs more: 1.29% a year.
+
+What costs take from ₹1,00,000 in 20 years, at a made-up 10% a year before costs
+| Fund | Cost a year | Value after 20 years | Lost to costs |
+|---|---|---|---|
+| No cost, for comparison | none | ₹6,72,750 | nothing |
+| This fund, Direct plan | 0.68% | ₹5,94,282 | ₹78,468 |
+| Median flexi cap fund | 0.96% | ₹5,64,569 | ₹1,08,181 |
+Costs as of 8 Nov 2026, from AMFI's expense ratio file.
+
+Other costs and its size
+- An exit load of up to 2% if sold within 730 days. The fund house's terms set the steps; after that none is charged.
+- It manages ₹1,47,064 crore, the largest of 40 flexi cap funds. A quarterly average to 30 Sep 2026, all plans together.
+
+Sources
+1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026
+2. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
+3. AMFI expense ratio (TER) file, 8 Nov 2026
+```

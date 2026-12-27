@@ -73,6 +73,11 @@ _RANKING = re.compile(r"\bwhich (?:mutual )?funds? should\b|\bbest\b|\btop \d+ f
 _HOLDS = re.compile(r"\b(?:which|what|how many) (?:mutual )?funds? (?:hold|own|have)\b|\bfunds? (?:that )?(?:hold|own)s? (?:the most of )?(?:this|the|it)\b|"
                     r"\bwho holds\b", re.I)
 _OVERLAP = re.compile(r"\boverlap", re.I)
+_COST_SUM = re.compile(r"\bcost me over\b", re.I)
+PAGE_WHATS = ("risk", "cost", "managers", "falls", "holdings")       # things only a fund has, asked on its page without "this fund"
+_IDEA = re.compile(r"\bwhat (?:is|are) (?:a|an)\b|\bwhat does\b[^?]*\bmean\b|\bdifference between\b|\bwhy does it matter\b|\bhow (?:is|are)\b[^?]*\bworked out\b|"
+                   r"\bexplain\b|\bmeaning of\b", re.I)
+_MANY = re.compile(r"\b(?:funds|etfs|schemes)\b|\bmutual funds\b", re.I)     # funds in general, not the page's
 _THIS = re.compile(r"\b(?:this|the) (?:fund|scheme|etf)\b", re.I)
 _REGULAR = re.compile(r"\bregular\b", re.I)
 WHAT = (("premium", r"\bpremium\b|\bdiscount\b"), ("liquidity", r"\bliquid(?:ity)?\b(?! fund)|\bvolume\b|bid-ask|market makers?"),
@@ -104,7 +109,8 @@ def asked(question: str, page_symbol: Optional[str] = None, page: Optional[str] 
     funds overlap, or asks which funds hold the stock of the page. A sum (SIP, CAGR, EMI), a ranking ("which fund should I buy", "the lowest
     tracking error") and an idea ("what is NAV") are not this file's. Pure."""
     q = " ".join(str(question or "").split())
-    if not q or _CALC.search(q):
+    sum_too = bool(_COST_SUM.search(q)) and bool(re.search(r"\bexpense ratio\b|\bter\b", q, re.I))   # MFD-16: the ratio is held, the sum is said not to be
+    if not q or (_CALC.search(q) and not sum_too):
         return None
     if _HOLDS.search(q) and not names_in(q):
         return {"shape": "holds", "symbol": str(page_symbol).upper()} if page_symbol and not _PAGE_FUND.match(page or "") else None
@@ -112,11 +118,15 @@ def asked(question: str, page_symbol: Optional[str] = None, page: Optional[str] 
         return None
     names = names_in(q)
     on_page = _PAGE_FUND.match(page or "") or _PAGE_ETF.match(page or "")
-    if not names and not (on_page and _THIS.search(q)):
+    whats_seen = [k for k, rx in WHAT if re.search(rx, q, re.I)]
+    of_page = on_page and (_THIS.search(q) or (whats_seen and whats_seen[0] in PAGE_WHATS and not _IDEA.search(q) and not _MANY.search(q)))
+    if _PAGE_FUND.match(page or "") and not names and re.search(r"\betfs?\b", q, re.I):
+        of_page = False                                    # an ETF asked about on a fund's page is not that fund
+    if not names and not of_page:                          # on a fund's page, "Is there an exit load?" asks of that fund; "What is an exit load?" doesn't
         return None
     plan = "Regular" if _REGULAR.search(q) else "Direct"
     whats = [k for k, rx in WHAT if re.search(rx, q, re.I)]
-    base = {"names": names, "plan": plan, "page": page if on_page and not names else None}
+    base = {"names": names, "plan": plan, "page": page if on_page and not names else None, **({"sum": True} if sum_too else {})}
     if _OVERLAP.search(q):
         return {**base, "shape": "overlap"} if len(names) == 2 else None
     if len(names) >= 2:
@@ -744,7 +754,7 @@ def fund_doc(f: _Fund) -> Optional[Dict[str, Any]]:
     return _doc(f.d, f.code, f.name, blocks, f.offers("returns"))
 
 
-def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
+def single_doc(f: _Fund, what: str, question: str, ask_sum: bool = False) -> Optional[Dict[str, Any]]:
     """One thing asked, first and alone (shape d): returns, cost, holdings, managers, falls or risk."""
     scope = f"{f.plan} plan, Growth option." + (f.facts_words() if what in ("returns", "cost", "falls", "risk") else "")
     follow = f.offers(what)
@@ -769,10 +779,17 @@ def single_doc(f: _Fund, what: str, question: str) -> Optional[Dict[str, Any]]:
         if not own:
             return None
         v = f"{f.name}'s {f.plan} plan costs {{ter}} a year" + (f"; the median {f.cat} fund's {f.plan} plan costs {{mter}}." if med else ".")
+        if re.search(r"\bexit load\b", question, re.I) and not re.search(r"\bexpense ratio\b|\bter\b|\bcosts?\b(?! me)", question, re.I):
+            claim = f.exit_point()["claim"]                # MFD-17: the exit load asked leads, the yearly cost follows
+            v = (claim.replace("An exit load", f"{f.name} charges an exit load").replace("No exit load is charged when it is sold.", f"{f.name} charges no exit load when it is sold.")
+                 .replace("FinLit hasn't read its exit load.", f"FinLit hasn't read {F_whose(f.name)} exit load; the fund house's scheme page names it.")) + \
+                f" Its {f.plan} plan costs {{ter}} a year."
         table = f.cost_table()
         more = [p for p in (f.exit_point(), f.size_point()) if p]
         blocks = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope + f.regular_words()}, table,
-                  {"kind": "points", "title": "Other costs and its size", "items": more} if len(more) >= 2 else None]
+                  {"kind": "points", "title": "Other costs and its size", "items": more} if len(more) >= 2 else None,
+                  {"kind": "nothold", "text": "What it costs over the years asked depends on the money put in and on the fund's returns, which the question doesn't give, so "
+                                              "no rupee sum is worked out. The expense ratio is taken from the fund's assets every year, so it compounds."} if ask_sum else None]
     elif what == "holdings":
         table = f.holdings_table()
         if not table:
@@ -1217,4 +1234,4 @@ async def build(gw: Any, pool: Any, ask: Dict[str, Any], question: str, page_sym
     f = await _fund(gw, d, int(v["code"]), v["fund"], v.get("plan") or ask.get("plan") or "Direct")
     if f is None:
         return None
-    return single_doc(f, ask["what"], question) if shape == "single" else fund_doc(f)
+    return single_doc(f, ask["what"], question, bool(ask.get("sum"))) if shape == "single" else fund_doc(f)
