@@ -166,6 +166,14 @@ def test_a_one_way_block_sale_is_a_real_move():
     assert GH.head_change(sale) is None
 
 
+def test_a_swap_between_heads_after_a_real_move_in_the_same_year_is_still_found():
+    # the coordinator's second read of #2784: a real move (a one-way block sale in the second quarter) must not stop the look; a swap between
+    # heads in the third quarter, back the next quarter, is still a quarter that is not like for like.
+    both = _series([30.0, 24.0, 19.0, 24.1, 24.3], [40.0, 40.0, 35.0, 40.0, 40.2], [30.0, 36.0, 46.0, 35.9, 35.5])
+    assert GH.head_change(both) == {"kind": "heads", "quarter": "Mar 2026", "head": "retail and others", "step": 10.0, "others": "institutions",
+                                    "back": -10.0}
+
+
 def test_a_jump_in_the_latest_quarter_cannot_be_called_reversed():
     late = _series([30.0, 30.2, 30.1, 30.3, 23.9], [40.0, 40.1, 40.3, 40.2, 40.4], [30.0, 29.7, 29.6, 29.5, 35.7])
     assert GH.head_change(late) == {"kind": "latest", "quarter": "Sep 2026", "head": "foreign institutions", "step": -6.4}

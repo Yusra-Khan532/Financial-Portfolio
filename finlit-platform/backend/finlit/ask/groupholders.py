@@ -43,11 +43,12 @@ LABEL = {"fii": "foreign institutions", "dii": "domestic institutions", "public"
 
 
 def head_change(own: Any) -> Optional[Dict[str, Any]]:
-    """The coordinator's read of #2784 (point 1). In the first quarter of the year with a step of JUMP points or more: when the heads moving the
+    """The coordinator's read of #2784 (point 1). In each quarter of the year with a step of JUMP points or more: when the heads moving the
     other way moved by a like amount in that quarter (within a quarter of it) and both came back within BACK points the next quarter, holders
     moved between heads (the live ICICI Bank pattern of Mar 2026: retail and others +16.22 against institutions -16.16, back by 1.48 and 1.53):
     {"kind": "heads", ...}. A step in the latest quarter cannot have come back yet: {"kind": "latest", ...}, said in its row, counted. Anything
-    else (a one-way block sale, a fresh issue) is a real move: None. Pure: tested."""
+    else (a one-way block sale, a fresh issue) is a real move, and the later quarters are still looked at; none found:
+    None. Pure: tested."""
     per = list((own or {}).get("periods") or [])[-5:]
     ser = {k: list(((own or {}).get("series") or {}).get(k) or [])[-5:] for k in LABEL}
     n = min([len(per)] + [len(v) for v in ser.values() if v])
@@ -70,7 +71,8 @@ def head_change(own: Any) -> Optional[Dict[str, Any]]:
         if like and came:
             group = "institutions" if set(others) == {"fii", "dii"} else " and ".join(LABEL[k] for k in others)
             return {"kind": "heads", "quarter": per[i], "head": LABEL[head], "step": step, "others": group, "back": back}
-        return None
+        # a real move (a block sale, a fresh issue): keep looking, a later quarter of the year may still hold a move between heads
+        # (the coordinator's second read of #2784)
     return None
 
 
