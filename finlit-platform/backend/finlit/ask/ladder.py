@@ -4103,6 +4103,37 @@ class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
 
+_FAQ_OF = re.compile(r"Questions people ask › ([^·()]{3,250}?\?)\s{0,3}(?:·|\))")
+
+
+def faq_question_of(line: str) -> Optional[str]:
+    """The question a Learn FAQ line answers, read off its cite ("… › Questions people ask › Who owns La Opala? · …"), or None for any other line.
+    Pure: tested."""
+    m = _FAQ_OF.search(str(line or "")) if str(line or "").startswith("- ") else None
+    return " ".join(m.group(1).split()) if m else None
+
+
+WHICH_COMPANY = ("Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the "
+                 "question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.")
+
+
+async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> bool:
+    """Whether the line that would lead is a Learn FAQ whose own question names a company the question asked does not (the coordinator, 27 Dec
+    2026: a company's FAQ never leads a question that names no company; COM-30 got La Opala's promoters). An unreadable company list means
+    no: the answer stands."""
+    asked = faq_question_of(next((x for x in lines if x.startswith("- ")), ""))
+    if not asked or gw is None:
+        return False
+    from .companies import named_in
+    try:
+        theirs = await asyncio.wait_for(named_in(gw, asked), timeout=max(0.5, until - time.monotonic()))
+        ours = await asyncio.wait_for(named_in(gw, question), timeout=max(0.5, until - time.monotonic())) if theirs else []
+    except Exception:
+        log.warning("ask ladder: the companies a FAQ names could not be read", exc_info=True)
+        return False
+    return bool(theirs) and not ours
+
+
 class _Unnamed(Exception):
     """Raised inside no_model to go straight to the honest reply."""
 
@@ -4204,6 +4235,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         lines, no_attr = attribute_unheld(lines, used, question)               # an asked tax, fee, lock-in ... that no line speaks of
         lines, terms = sector_terms_lead(lines, used, question, named_as)     # a sector's glossary block leads only its own sector's question
         not_asked = not_asked + off_lead + no_attr + terms
+        if not who and await company_faq_lead(gw, lines, question, until):   # another company's FAQ: ask which company, never answer with it
+            return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
