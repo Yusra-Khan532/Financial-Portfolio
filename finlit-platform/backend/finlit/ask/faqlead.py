@@ -139,13 +139,22 @@ _EQUAL = {"moved": "trans", "move": "trans", "moves": "trans", "transf": "trans"
           "sold": "sell", "selli": "sell", "payme": "pay", "paid": "pay", "pays": "pay"}
 
 
+_EMPTY = {"come", "comes", "came", "coming", "get", "gets", "got", "go", "goes", "went"}   # verbs that ask nothing ("come close" = "are close")
+
+
 def _content(text: str) -> set:
     """A question's content words for the swap test: no stop word, every short word in _SHORT or in capitals kept, plurals and the equal
     words of _EQUAL read as one, the when-words (this month, last week) left out, an aside in brackets left out."""
     out = set()
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9&'-]*", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or "")))):
+    for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&/+'-]*", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or "")))):
+        w = w.strip("'-/+")
         low = w.lower().rstrip("'").removesuffix("'s")
-        if low in _STOP and low not in _SHORT:
+        if not low or re.fullmatch(r"[\d.,]+", low):
+            continue                                                # a figure: the figure marks decide those
+        if re.search(r"[\d/+&]", low) or (w.isupper() and len(w) >= 2):
+            out.add(low)                                            # a short name kept whole: P/E, 80C, T+1, F&O, Q2, 10-year, IT, US
+            continue
+        if (low in _STOP or low in _EMPTY) and low not in _SHORT:
             continue
         if len(low) < 3 and low not in _SHORT and not (w.isupper() and len(w) >= 2):
             continue
@@ -166,13 +175,20 @@ def swapped(asked: str, held: str) -> bool:
     return bool(x - y) and bool(y - x)
 
 
+_NOT = re.compile(r"\b(?:not|no|never|without|none|nor)\b|n't\b", re.I)
+
+
 def straight(asked: str, held: str, answer: str = "") -> bool:
     """The page's own question is the one asked: word for word (case and punctuation aside: "What is 112?"); else no word swapped (one
-    question's content words all stand in the other's) and asks_same or strict_match, never across India and the world."""
+    question's content words all stand in the other's), "not" on both sides or neither, every asked word the FAQ's question lacks standing in
+    the FAQ's answer ("What is a preference share?" is not "What is a share?" unless its answer speaks of preference shares), and asks_same
+    or strict_match, never across India and the world."""
     if _said(asked) and _said(asked) == _said(held):
         return True
-    if swapped(asked, held):
-        return False
+    if swapped(asked, held) or bool(_NOT.search(asked)) != bool(_NOT.search(held)):
+        return False                                                # a word swapped, or "not" on one side only
+    if not (_content(asked) - _content(held)) <= _content(answer):
+        return False                                                # every asked word the FAQ's question lacks stands in its answer
     return _places(asked) == _places(held) and (asks_same(asked, held) or strict_match(asked, held, answer))
 
 
