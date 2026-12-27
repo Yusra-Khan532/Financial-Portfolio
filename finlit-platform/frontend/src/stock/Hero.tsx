@@ -17,7 +17,7 @@ import { TIP_CAP, TIP_CLASS } from "./reportTips";
 import { LeadLine } from "./Leadership";
 import { type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
-import { OneOffMark } from "./oneOffMark";
+import { OneOffMark, oneOffOf } from "./oneOffMark";
 import { TradingFacts } from "./TradingFacts";
 import { NameDots, PrismLock } from "./HeaderScore";
 import { DocLine, DocLineRoom, useCompanyDoc } from "../learn/EntryPoints";   // task #640 (E1)
@@ -209,7 +209,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
                   : <div className="s">{basis ?? (period === "latest" ? "Latest" : period || "")}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
                 {/* #2778: a P/E or ROCE made mostly of one-off items says so at the head of the page, leading to the line under the ratios; #2786: so does a
                     P/E that leaves out a sold business's profit (ABB's nearly doubles in one night: the reader sees why where they meet it) */}
-                {val != null && (ratios?.oneOff?.[key as "pe" | "roce"]?.level === "most" || (key === "pe" && ratios?.oneOff?.peLeftOut?.line)) && <OneOffMark r={ratios} k={key} />}
+                {val != null && (oneOffOf(ratios, key)?.level === "most" || (key === "pe" && ratios?.oneOff?.peLeftOut?.line)) && <OneOffMark r={ratios} k={key} />}
               </div>
             );
           })}

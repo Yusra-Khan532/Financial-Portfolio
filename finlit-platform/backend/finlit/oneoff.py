@@ -251,4 +251,121 @@ def with_lines(one: Dict[str, Any]) -> Dict[str, Any]:
     """The entries with their page line added ("line"), for "some" and "most" only: the page shows the text as given, so the wording lives here
     once, for the page and for FinLit AI. Pure."""
     say = {"peLeftOut": left_out_line}
-    return {k: ({**v, "line": say.get(k, line)(v)} if say.get(k, line)(v) else v) for k, v in (one or {}).items()}
+    out = {}
+    for k, v in (one or {}).items():
+        if k == "ratios":   # the other profit ratios, each with its own line
+            out[k] = {rk: ({**rv, "line": ratio_line(rv)} if ratio_line(rv) else rv) for rk, rv in (v or {}).items()}
+        else:
+            out[k] = {**v, "line": say.get(k, line)(v)} if say.get(k, line)(v) else v
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the other profit ratios (27 Dec 2026, coordinator)
+# Each ratio built on the company's profit carries the same four levels, worked out on ITS OWN base and period, never copied from the P/E:
+#   net profit  - ROE, ROA, return on tangible assets, net margin, payout and retention, cash from operations (and free cash) over profit
+#   PBT         - pre-tax margin
+#   EBIT        - EBIT margin, interest coverage
+#   growth      - profit and EPS growth: the end year and the year it's compared with, each tested; the line says which end holds the one-off
+# Shares are pre-tax, as for the P/E: on a net-profit base the exceptional items' share of profit before tax stands for their share of the
+# profit after tax (the tax on them is not split in the statements). A ratio's period decides its inputs: "TTM" the last four quarters, "FY26"
+# that year.
+#   EBITDA      - EV/EBITDA, EBITDA margin: the EBITDA behind them holds the exceptional items (checked on Vodafone Idea, Hester, Kiri, Rana
+#                 Sugars and Sadbhav, 27 Dec 2026: the implied EBITDA equals profit before tax + finance costs + depreciation with them)
+NET_BASE = ("roe", "roa", "rota", "net_margin", "npm", "dividend_payout", "retention_ratio", "cfo_to_pat", "fcf_to_pat")
+PBT_BASE = ("pretax_margin",)
+EBIT_BASE = ("ebit_margin", "interest_coverage")
+EBITDA_BASE = ("ev_ebitda", "ebitda_margin")
+GROWTH = {"profit_cagr_3y": 3, "profit_cagr_5y": 5, "profit_cagr": 5, "eps_cagr_5y": 5, "profit_growth_latest": 1}
+
+
+def _period_inputs(pl: Optional[dict], pl_q: Optional[dict], period: str, with_fc: bool, with_dep: bool = False) -> Optional[Tuple[float, float, str]]:
+    """(exceptional items, profit before tax [+ finance costs [+ depreciation]], period words) for a ratio's period, None where a figure is
+    missing."""
+    if period == "TTM":
+        exc, pbt, fc = _rows(pl_q, "exceptional_items")[-4:], _rows(pl_q, "profit_before_tax")[-4:], _rows(pl_q, "finance_costs")[-4:]
+        dep = _rows(pl_q, "depreciation")[-4:]
+        if len(exc) < 4 or len(pbt) < 4 or None in exc + pbt:
+            return None
+        periods = list((pl_q or {}).get("periods") or [])[-4:]
+        return (sum(exc), sum(pbt) + (sum(x or 0 for x in fc) if with_fc else 0.0) + (sum(x or 0 for x in dep) if with_dep else 0.0),
+                (f"the four quarters to {periods[-1]}" if periods else "the last four quarters"))
+    periods = list((pl or {}).get("periods") or [])
+    if period not in periods:
+        return None
+    i = periods.index(period)
+    exc, pbt, fc = _rows(pl, "exceptional_items"), _rows(pl, "profit_before_tax"), _rows(pl, "finance_costs")
+    e = exc[i] if i < len(exc) else None
+    p = pbt[i] if i < len(pbt) else None
+    if e is None or p is None:
+        return None
+    f = (fc[i] if i < len(fc) else None) or 0.0
+    dep = _rows(pl, "depreciation")
+    d = (dep[i] if i < len(dep) else None) or 0.0
+    return e, p + (f if with_fc else 0.0) + (d if with_dep else 0.0), period
+
+
+def _entry_for(inputs: Optional[Tuple[float, float, str]], base: str) -> Optional[Dict[str, Any]]:
+    if inputs is None:
+        return {"level": "unknown"}
+    e, p, words = inputs
+    found = _kind(e, p)
+    if not found:
+        return None
+    return {"kind": found[0], "level": found[1], "base": base, "exceptionalCr": round(abs(e), 2), "period": words, "pbtWithoutCr": round(p - e, 2)}
+
+
+def ratio_entries(pl: Optional[dict], pl_q: Optional[dict], latest: Dict[str, Any], pl_rows: Optional[list] = None,
+                  pl_q_rows: Optional[list] = None) -> Dict[str, Any]:
+    """{ratio key: entry or None} for every profit-based ratio the page shows, on its own base and period. Pure."""
+    q_table, q_unknown = _raw_checked(pl_q, pl_q_rows, 4)
+    y_table, _ = _raw_checked(pl, pl_rows, 1)
+    out: Dict[str, Any] = {}
+    for key, e in (latest or {}).items():
+        if not isinstance(e, dict) or e.get("value") is None:
+            continue
+        period = str(e.get("period") or "")
+        if key in NET_BASE or key in PBT_BASE or key in EBIT_BASE or key in EBITDA_BASE:
+            base = "ebitda" if key in EBITDA_BASE else "ebit" if key in EBIT_BASE else "pbt" if key in PBT_BASE else "net_profit"
+            if period == "TTM" and q_unknown:
+                out[key] = {"level": "unknown"}
+                continue
+            if period != "TTM" and not period.startswith("FY"):
+                continue
+            out[key] = _entry_for(_period_inputs(y_table, q_table, period, base in ("ebit", "ebitda"), base == "ebitda"), base)
+        elif key in GROWTH:
+            years = list((pl or {}).get("periods") or [])
+            if len(years) < GROWTH[key] + 1:
+                out[key] = {"level": "unknown"}
+                continue
+            end, start = years[-1], years[-1 - GROWTH[key]]
+            ends = {"end": _entry_for(_period_inputs(y_table, q_table, end, False), "net_profit"),
+                    "start": _entry_for(_period_inputs(y_table, q_table, start, False), "net_profit")}
+            held = {k: v for k, v in ends.items() if v}
+            if not held:
+                out[key] = None
+                continue
+            if any(v.get("level") == "unknown" for v in held.values()) and not any(v.get("level") in ("some", "most") for v in held.values()):
+                out[key] = {"level": "unknown"}
+                continue
+            worst = "most" if any(v.get("level") == "most" for v in held.values()) else "some"
+            out[key] = {"level": worst, "growth": {k: v for k, v in held.items() if v.get("level") in ("some", "most")}, "base": "net_profit"}
+    return out
+
+
+def ratio_line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The line beside a profit ratio, the same neutral words as the P/E's; a growth figure says which end holds the one-off. Pure."""
+    if not entry or entry.get("level") not in ("some", "most"):
+        return None
+    if "growth" in entry:
+        parts = []
+        for end, e in (entry["growth"] or {}).items():
+            what = "gain" if e["kind"] == "gain" else "charge"
+            parts.append(f"The latest year of this growth figure ({e['period']}) held a one-off {what} of {_cr(e['exceptionalCr'])}." if end == "end" else
+                         f"The year it's compared with ({e['period']}) held a one-off {what} of {_cr(e['exceptionalCr'])}.")
+        return " ".join(parts) or None
+    what = "a gain" if entry["kind"] == "gain" else "a charge"
+    y = entry["pbtWithoutCr"]
+    without = f"a loss of {_cr(y)}" if y < 0 else _cr(y)
+    profit = {"ebit": "profit before interest and tax", "ebitda": "EBITDA"}.get(entry.get("base") or "", "profit before tax")
+    return (f"One-off items are inside this figure: {what} of {_cr(entry['exceptionalCr'])} in {entry['period']}. "
+            f"Without it, {profit} would have been {without}.")

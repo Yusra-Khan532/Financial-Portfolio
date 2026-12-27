@@ -62,7 +62,9 @@ export type Ratios = {
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
   /** #2754: one-off items inside the P/E and the ROCE shown; absent on reports built before it, null where checked and nothing found. */
-  oneOff?: { pe?: OneOff | null; roce?: OneOff | null; peLeftOut?: { kind: "profit" | "loss"; amountCr: number; period: string; line?: string } | null };   // peLeftOut: profit from a business sold or closed left out of the P/E
+  oneOff?: { pe?: OneOff | null; roce?: OneOff | null; peLeftOut?: { kind: "profit" | "loss"; amountCr: number; period: string; line?: string } | null;
+    /** the other profit ratios (ROE, margins, payout, growth), each on its own base and period (backend oneoff.ratio_entries) */
+    ratios?: Record<string, (OneOff & { base?: "net_profit" | "pbt" | "ebit" | "ebitda"; growth?: Record<string, OneOff> }) | null> };   // peLeftOut: profit from a business sold or closed left out of the P/E
   glossary: Record<string, Glossary>;
   blanks?: Record<string, string>;   // why a valuation figure has no number (backend snapshot._valuation_blanks)
 };
