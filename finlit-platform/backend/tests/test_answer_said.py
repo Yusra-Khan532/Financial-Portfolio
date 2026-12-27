@@ -177,3 +177,76 @@ def test_the_planner_hands_over_capex_volume_and_share_questions_and_keeps_its_o
     # market share is the planner's "report" (FinLit's own industry reports): it stays there
     assert answerplan.plan("Is Kappa gaining or losing market share?", ["company"], named=1)["type"] == "report"
     assert answerplan.plan("What went well and what did not in Kappa's latest results?", ["company"], named=1)["type"] != "management"
+
+
+# ---------------------------------------------------------------------------------------------------- the coordinator's review of db7ce9bdc
+NOLIST = ["Delta Ltd. Sub: Transcript of the Earnings Call.",
+          "Moderator: Good evening. Ravi Menon: Thank you. Our capex this year is 300 crores, funded from internal accruals. Moderator: The first "
+          "question is from the line of Asha Iyer from Alpha Capital. Asha Iyer: What is the capex for next year? Neha Shah: We expect the capex "
+          "programme to be funded by debt as well as accruals over the next few years, and we will share the amount next quarter."]
+
+
+def _nolist(pages=NOLIST):
+    w = who()
+    w["call"] = {**w["call"], "article": {}, "pages": pages}
+    return w
+
+
+def test_with_no_management_list_a_named_speaker_with_no_role_is_never_taken_for_the_company():
+    """Neha Shah is not on any list and has no role on her line: her words are not quoted as the company's; the opening remarks (Ravi Menon's,
+    before the first question) are, and are attributed as the opening remarks only if Ravi Menon has no role either."""
+    doc = S.company(_nolist(), "What is Kappa's capex plan and how is it funded?")
+    assert D.validate(doc) == []
+    texts = [q["text"] for b in blocks(doc, "quote") for q in b["items"]]
+    assert not any("funded by debt as well as accruals" in t for t in texts)
+    q = next(q for b in blocks(doc, "quote") for q in b["items"] if "300 crores" in q["text"])
+    assert q["speaker"].startswith("Kappa's management, opening remarks")
+    only_qa = [NOLIST[0], "Moderator: The first question is from the line of Asha Iyer from Alpha Capital. Neha Shah: We expect the capex programme "
+                          "to be funded by debt as well as accruals over the next few years."]
+    doc = S.company(_nolist(only_qa), "What is Kappa's capex plan and how is it funded?")
+    assert "can't tell from the transcript it holds whose words they are" in blocks(doc, "verdict")[0]["text"]
+
+
+def test_one_surname_on_two_people_gives_no_role():
+    assert S._role_of("Shah", {"Neha Shah": "chief financial officer", "Raj Shah": "chairman"}) == ""
+    assert S._role_of("Shah", {"Neha Shah": "chief financial officer"}) == "chief financial officer"
+
+
+def test_a_measure_is_a_whole_phrase_or_as_in_its_words_never_cut():
+    long = ("Capex for the greenfield expansion of the specialty chemicals plant at the western coastal site in the next financial year")
+    claims = [{"link": LINK, "point": long, "quote": "capex of about 200 crores", "metric": None, "low": None, "high": None, "period": "FY28", "verdict": "not reported yet"},
+              {"link": LINK, "point": "Capex of Rs 500 crore for the new plant", "quote": "500 crores", "metric": None, "low": None, "high": None, "period": "Q4 FY27", "verdict": "not measured"}]
+    doc = S.company(who(claims=claims), "What is Kappa's capex plan and how is it funded?")
+    assert blocks(doc, "table")[0]["rows"][0]["cells"]["measure"]["text"] == "As in its words"
+
+
+def test_line_one_says_first_when_the_call_gives_no_amount_or_no_figure():
+    pages = PAGES[:3] + ["Vikram Sen: On the capex front, the new plant will be funded entirely from internal accruals and should start in Q4 FY27."]
+    w = who()
+    w["call"] = {**w["call"], "article": {}, "pages": pages}
+    lead = blocks(S.company(w, "What is Kappa's capex plan and how is it funded?"), "verdict")[0]["text"]
+    assert "gave no amount for its capex plan" in lead
+    bank = PAGES[:2] + ["Vikram Sen: The credit cost will stay within our comfort range as the book seasons over the coming quarters."]
+    w["call"] = {**w["call"], "pages": bank}
+    assert "gave no credit-cost figure" in blocks(S.company(w, "What is Kappa's management guiding on credit cost?"), "verdict")[0]["text"]
+
+
+def test_a_sentence_that_leans_on_the_one_before_is_never_a_quote():
+    pages = PAGES[:2] + ["Asha Rao: Our share in the category rose to 14% in the quarter. Corresponding market share for the previous period was 12%."]
+    w = who()
+    w["call"] = {**w["call"], "article": {}, "pages": pages}
+    doc = S.company(w, "What did management say about market share on the call?")
+    texts = [q["text"] for b in blocks(doc, "quote") for q in b["items"]]
+    assert not any(t.startswith("Corresponding") for t in texts)
+
+
+def test_the_companys_filed_volume_growth_sits_beside_the_quote_when_held():
+    w = who()
+    w["registry"] = {"company": {"kpis": {"volume_growth": [{"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "value": 4.0, "valueText": "4%",
+                                                          "document": {"kind": "Investor presentation", "filed": "2026-10-28", "page": 6,
+                                                                       "link": "https://nsearchives.nseindia.com/corporate/KAPPA_deck.pdf"}}]}}}
+    doc = S.company(w, "Is Kappa's growth coming from volume or price?")
+    assert D.validate(doc) == []
+    pts = blocks(doc, "points")[0]["items"]
+    assert any(p["claim"] == "Volume growth in Q2 FY27: {volume_growth.now}, as the company filed it." for p in pts)
+    assert doc["cells"]["volume_growth.now"]["value"] == 4.0
