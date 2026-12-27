@@ -1941,7 +1941,8 @@
    "instrument": "Finance (No. 2) Act, 2024 s.3(a) (s.2(22)(f)) and s.18 (s.46A proviso)",
    "effective": "2024-10-01",
    "source": "s4",
-   "applies_to": "shareholders in buybacks under the 1961 Act"
+   "applies_to": "shareholders in buybacks under the 1961 Act",
+   "history": true
   },
   {
    "id": "r24",
