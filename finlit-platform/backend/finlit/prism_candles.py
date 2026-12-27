@@ -86,12 +86,10 @@ async def mark_down(redis: Any) -> None:
 
 
 def expected_session(now: datetime) -> date:
-    """The latest weekday whose session should be complete: today only from 16:00 IST. Holidays are not guessed (no row simply stays absent)."""
-    ist = now.astimezone(IST)
-    day = ist.date() if (ist.hour, ist.minute) >= (16, 0) else ist.date() - timedelta(days=1)
-    while day.weekday() >= 5:
-        day -= timedelta(days=1)
-    return day
+    """The latest session that should be complete: today only from 16:00 IST; a weekend or a listed exchange holiday is no session. The one rule,
+    jobs/schedule.expected_session (27 Dec 2026, for #899: this copy skipped weekends only). A holiday not in the list is still expected."""
+    from .jobs.schedule import expected_session as one_rule
+    return one_rule(now)
 
 
 def _num(v: Any) -> bool:

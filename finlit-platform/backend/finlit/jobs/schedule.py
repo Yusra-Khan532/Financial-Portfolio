@@ -130,13 +130,33 @@ def next_active_start(after: datetime, span: Tuple[int, int]) -> datetime:
     return cand if cand >= i else cand + timedelta(days=1)
 
 
-def expected_session(now: datetime) -> date:
-    """The latest weekday whose session should be complete: today only from 16:00 IST (same rule as prism_candles.expected_session)."""
-    i = ist(now)
-    day = i.date() if (i.hour, i.minute) >= (16, 0) else i.date() - timedelta(days=1)
-    while day.weekday() >= 5:
+def is_session(d: date) -> bool:
+    """A weekday that is not a listed exchange holiday (finedge_capture.exchange_holidays, the one list). A holiday NOT in the list is still a
+    session here, so a day that is really missing keeps warning."""
+    from ..finedge_capture import exchange_holidays
+    return d.weekday() < 5 and d not in exchange_holidays()
+
+
+def session_on_or_before(day: date) -> date:
+    """`day`, or the nearest earlier session (is_session)."""
+    for _ in range(30):
+        if is_session(day):
+            return day
         day -= timedelta(days=1)
     return day
+
+
+def previous_session(day: date) -> date:
+    """The session before `day` (is_session)."""
+    return session_on_or_before(day - timedelta(days=1))
+
+
+def expected_session(now: datetime) -> date:
+    """The latest session that should be complete: today only from 16:00 IST. The one rule for every reader (prism_candles.expected_session is this).
+    27 Dec 2026 (for #899): it skipped weekends only, so after Christmas (Friday 25 Dec 2026, an NSE holiday) the candles job waited all weekend for
+    "the exchange's 2026-12-25 candles" that would never come; a listed holiday is now no session (is_session)."""
+    i = ist(now)
+    return session_on_or_before(i.date() if (i.hour, i.minute) >= (16, 0) else i.date() - timedelta(days=1))
 
 
 def session_ready_at(day: date) -> datetime:

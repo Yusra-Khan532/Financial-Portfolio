@@ -409,11 +409,8 @@ def trading_day_on_or_before(day: date) -> date:
     For #881 (26 Dec 2026): after Christmas, an NSE holiday, Dhan did not answer, so the technicals job had stored no holiday-aware find and the
     weekday rule asked for a session of 25 Dec that never was: each good build of 24 Dec ended "behind" and was built again. A holiday that is not
     in the list changes nothing: the technicals job's find is still the way to learn of it."""
-    from .finedge_capture import exchange_holidays
-    closed = exchange_holidays()
-    while day.weekday() >= 5 or day in closed:
-        day -= timedelta(days=1)
-    return day
+    from .jobs.schedule import session_on_or_before
+    return session_on_or_before(day)
 
 
 async def expected_data_date(store: Any, now: datetime) -> date:
