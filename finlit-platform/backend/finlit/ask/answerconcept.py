@@ -192,9 +192,8 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
         if {a.get("id"), b.get("id")} == set(ids):
             flip = a.get("id") != ids[0]
             names = [_short_name(t) for t in pair]
-            for t in pair:
-                _source(doc, t)
-            return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead},
+            both = [_source(doc, t) for t in pair]
+            return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead, "sources": both},
                           _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told])],
                           [f"What is {names[0]}?", f"What is {names[1]}?"])
     means = [_plain(t.get("meaning")) for t in pair]
@@ -217,7 +216,7 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
     shown = [{"kind": "definition", "term": t["term"], "text": f"{n}, worked through once.", "source": s, "example": _worked(t)}
              for t, s, n in zip(pair, srcs, names, strict=True) if _worked(t) and len(_worked(t).split()) <= 90]
     return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [
-        {"kind": "verdict", "text": lead}, _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), rows),
+        {"kind": "verdict", "text": lead, "sources": srcs}, _table(f"{names[0]} and {names[1]}, side by side", (("name", "Question"), ("a", names[0]), ("b", names[1])), rows),
         *shown], [f"What is {names[0]}?", f"What is {names[1]}?"])
 
 

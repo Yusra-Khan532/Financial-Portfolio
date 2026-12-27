@@ -1126,7 +1126,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Profit leaned more on other income. That income was {ois.now} of profit before tax, against {ois.then} a year earlier.",
+     "Profit leaned more on other income. That income was {ois.now} of profit before tax, against {ois.then} a year earlier. It includes a fair-value gain.",
      "Interest took more of operating profit. It was {fins.now}, against {fins.then} a year earlier."
     ]
    },
@@ -1166,13 +1166,15 @@
     }
    ],
    "source": "s1",
+   "sources": [
+    "s1",
+    "s2"
+   ],
    "marks": [
     3,
     7
    ],
-   "sources": [
-    "s1"
-   ]
+   "note": "Not like for like: a fair-value gain is inside Sep 2026."
   },
   {
    "kind": "howtoread",
@@ -1188,7 +1190,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "How much of the profit comes from other income.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {

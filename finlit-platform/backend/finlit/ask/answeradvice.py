@@ -109,8 +109,13 @@ def _quarter(b: A._Base) -> List[_Point]:
                           w(f"operating profit rose {x.by('op', main)} in the latest quarter")))
     share, pbt = x.v("ois"), x.v("pbt")
     if share is not None and pbt and pbt > 0 and share >= 20:
-        said = w(f"{x.c('oi')} of the {when} quarter's profit before tax, {x.c('ois')}, came from other income and not from what it sells")
-        out.append(_Point(False, 6.2, "other income", said + ".", w(f"its other income: {x.c('ois')} of the {when} quarter's profit before tax")))
+        gain = f", which includes {x.gain('now')}" if x.gain("now") else ""
+        said = w(f"{x.c('oi')} of the {when} quarter's profit before tax, {x.c('ois')}, came from other income{gain} and not from what it sells")
+        if share > 100:                                    # more than the whole profit: without it there is none
+            out.append(_Point(False, 6.2, "other income", w(f"Without other income it would have made a loss before tax in the {when} quarter. That income was {x.c('oi')}, more than the whole {x.c('pbt')} of profit before tax."),
+                              "without other income it would have made a loss before tax"))
+        else:
+            out.append(_Point(False, 6.2, "other income", said.replace("gain and not", "gain, and not") + ".", w(f"{x.c('ois')} of the {when} quarter's profit before tax came from other income{gain}")))
     if np is not None and np <= -10:
         out.append(_Point(False, 6.4, "profit", w(f"Net profit fell {x.by('np', main)} in the {when} quarter on {ago}."), w(f"net profit fell {x.by('np', main)} in the {when} quarter")))
     if (x.v("np") or 0) < 0:
@@ -295,9 +300,12 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     short_price = re.sub(r", which .*$", ".", price)
     tries = [" ".join(t for t in (f, p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""]) for f in (fors or [""])]
     tries += [" ".join(t for t in (p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""])] + fors + against
-    brief = [re.sub(r" of the \w{3} \d{4} quarter's profit before tax", " of profit before tax", a) for a in against]          # the line has just named the quarter
+    brief = [re.sub(r" of the \w{3} \d{4} quarter's profit before tax", " of profit before tax", a).replace("of profit before tax came", "of profit before tax came" if "np.own" in doc.cells else "of the profit before tax came") for a in against]          # the line has just named the quarter
+    if "np.own" in doc.cells:                              # the line has just told of that gain
+        brief = [re.sub(r", which includes an? [\w -]*gain", ", that gain included", a) for a in brief]
+        brief += [a.replace("tax came from other income, that gain included", "tax is other income") for a in brief[:1]]
     room |= doc.cells
-    joined = [f"{o} {a}".strip() for o in opening for a in dict.fromkeys(against[:1] + brief[:1] + [re.sub(r"^The main point against it is (its [^:]+):", r"Against it: \1,", a) for a in brief[:1]])] if "np.own" in doc.cells else []
+    joined = [f"{o} {a}".strip() for o in opening for a in dict.fromkeys(against[:1] + brief[:1] + brief[len(against):] + [re.sub(r"^The main point against it is (its [^:]+):", r"Against it: \1,", a) for a in brief[:1]])] if "np.own" in doc.cells else []
     tries = joined + [f"{o} {a}".strip() for o in opening for a in (against or [""])] + tries
     verdict = next((f"{lead}{t}{last}" for t in tries if t and D.words_in(f"{lead}{t}{last}", room) <= F.VERDICT_WORDS), f"{lead}What stands for {name} and what stands against it are below.{last}")
     sides = {"kind": "twosides", **{side: {"title": title, "points": [t for _, t in got], **({} if got else {"emptyWhy": A.NOTHING})}

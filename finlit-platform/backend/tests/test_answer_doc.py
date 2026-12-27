@@ -150,3 +150,25 @@ def test_a_change_column_names_a_column_that_stands_beside_it():
     assert [c.get("changeOf") for c in cols] == [None, None, "f", None, "d"] and D.validate(doc) == []
     cols[2]["changeOf"] = "gone"
     assert any("the change of a column that is not there" in p for p in D.validate(doc))
+
+
+def test_every_source_an_example_lists_is_cited_by_a_block_and_every_figure_shown_has_its_own_beside_it():
+    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+        d = json.loads(f.read_text())
+        if "blocks" not in d:
+            continue
+        listed = {s["id"] for b in d["blocks"] if b["kind"] == "sources" for s in b["items"]}
+        assert listed == {i for b in d["blocks"] for i in b.get("sources") or []}, f.name
+        for b in d["blocks"]:
+            if b["kind"] not in ("sources", "followups"):
+                assert set(D._block_sources(b, d["cells"])) <= set(b.get("sources") or []), (f.name, b["kind"])
+
+
+def test_a_line_with_no_figure_still_names_the_report_it_came_from_and_a_report_no_line_kept_is_not_listed():
+    kept, dropped = D.Source({"id": "s2", "name": "A report", "link": "/learn/a"}), D.Source({"id": "s3", "name": "Another"})
+    kept.words, dropped.words = ("Alpha makes phones for other brands.",), ("Beta runs hotels in the hills.",)
+    d = doc()
+    d["blocks"][0]["text"] += " Alpha makes phones for other brands."
+    d["blocks"][-1]["items"] = [SRC, kept, dropped]
+    out = D.with_sources(d)
+    assert out["blocks"][0]["sources"] == ["s1", "s2"] and [s["id"] for s in out["blocks"][-1]["items"]] == ["s1", "s2"] and D.validate(out) == []

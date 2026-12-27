@@ -13,6 +13,7 @@ from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
 from . import answermove as M
+from . import companywords as W
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
 AUTO = "A-I-automobile-and-auto-components--automobiles"
@@ -463,10 +464,18 @@ def _gst(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
     hy, hy0, ma, ma0 = m.cell(p, "hyundai.now", thin[1], thin[2]), m.cell(p, "hyundai.then", thin[3], ago), m.cell(p, "maruti.now", thin[4], thin[2]), m.cell(p, "maruti.then", thin[5], ago)
     if _number(thin[1]) >= _number(thin[3]) or _number(thin[4]) >= _number(thin[5]):
         raise _Gone("carmakers' margins no longer fell")
+    mm = next((x for x in (W.company_words("M&M", levels).get("said") or []) if x["quarters"] == [thin[2]] and re.search(r"margin of ([\d.]+%).*against ([\d.]+%) a year earlier", x["text"])), None)
+    third = re.search(r"margin of ([\d.]+%).*against ([\d.]+%) a year earlier", mm["text"]) if mm else None
+    makers = [("Maruti Suzuki", ma, ma0), ("Hyundai Motor India", hy, hy0)]
+    if mm and third and _number(third[1]) < _number(third[2]):
+        src = W.sourced(m.doc, mm)
+        for cid, v, when in (("mahindra.now", third[1], thin[2]), ("mahindra.then", third[2], ago)):
+            m.doc.cells[cid] = D.cell(v, "text", when, src)
+        makers.append(("Mahindra & Mahindra", "{mahindra.now}", "{mahindra.then}"))
     engine = m.cell(p, "engine", "350cc", f"since {cut[2]}")
     points = [{"claim": "Registrations have set records since.", "meaning": f"{bikes} two-wheelers were registered in {sold[2]}, {up2} more than a year earlier, and {cars} cars and SUVs, {up4} more."},
               {"claim": "Makers of two-wheelers sold and earned more.", "meaning": f"In {part[1]} their sales rose {rev2} and their profit {np2}, with three-wheeler makers counted in."},
-              {"claim": "Carmakers kept less of what they sold.", "meaning": f"In {thin[2]} the margin was lower than a year earlier at both of the largest listed carmakers."},
+              {"claim": "Carmakers kept less of what they sold.", "meaning": f"In {thin[2]} the margin was lower than a year earlier at {" and ".join(", ".join(x[0] for x in makers).rsplit(", ", 1))}."},
               {"claim": "How much of this is the tax cut is not held.", "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."}]
     if big:
         points.insert(0, {"claim": "Larger models pay a higher rate.", "meaning": f"Bigger cars and bikes pay {m.cell(p, 'gst.big', big[1], f'since {cut[2]}')}, so the cut reaches makers of small cars and commuter bikes most."})
@@ -474,7 +483,7 @@ def _gst(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
         {"kind": "verdict", "text": f"The last change FinLit holds is the cut of {cut[2]}: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {rate}. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."},
         {"kind": "scope", "text": f"FinLit's reports on automobiles, {D.day(p.as_of)} and {D.day(two.as_of)}."},
         *_rates(m, levels, rate, cut[2], big),
-        _table("How much of each rupee of sales the largest carmakers kept", (("name", "Company"), ("now", f"Operating margin, {thin[2]}"), ("then", "A year earlier")), [("Maruti Suzuki", ma, ma0), ("Hyundai Motor India", hy, hy0)]),
+        _table("How much of each rupee of sales these carmakers kept", (("name", "Company"), ("now", f"Operating margin, {thin[2]}"), ("then", "A year earlier")), makers),
         {"kind": "points", "title": "What has happened since", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Monthly registrations against months that already had the lower rate.", "why": "The first year's comparison was with dearer months."},
                                                                    {"measure": "Carmakers' operating margins.", "why": "They show whether higher sales turn into profit."}]}],

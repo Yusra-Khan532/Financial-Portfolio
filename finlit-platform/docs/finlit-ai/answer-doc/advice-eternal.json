@@ -357,7 +357,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: without other income it would have made a loss before tax.",
    "sources": [
     "s5",
     "s6"
@@ -380,10 +380,11 @@
    "right": {
     "title": "What stands against it",
     "points": [
-     "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income and not from what it sells."
+     "Without other income it would have made a loss before tax in the Sep 2026 quarter. That income was {q.oi.now}, more than the whole {q.pbt.now} of profit before tax."
     ]
    },
    "sources": [
+    "s1",
     "s2",
     "s5"
    ]

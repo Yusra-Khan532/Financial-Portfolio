@@ -523,12 +523,6 @@
    "kind": "sources",
    "items": [
     {
-     "id": "s1",
-     "name": "FinLit Learn: Private Sector Bank, company snapshots",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/financial-services/banks/private-sector-bank?view=full"
-    },
-    {
      "id": "s2",
      "name": "FinLit company report, quarterly results, HDFC Bank, quarter ended 30 Sep 2026",
      "link": "/stocks/HDFCBANK#financials"

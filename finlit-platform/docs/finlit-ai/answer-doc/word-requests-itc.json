@@ -4,7 +4,7 @@
   "block": "verdict",
   "ask": "The direct answer in one or two sentences, with the weaker side in the same breath.",
   "limit": 45,
-  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
   "cells": [
    {
     "id": "rev.now",
@@ -786,6 +786,14 @@
     "unit": "text",
     "value": "18.5%",
     "measure": "say1.1"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
    }
   ]
  },
@@ -2429,6 +2437,14 @@
     "unit": "text",
     "value": "18.5%",
     "measure": "say1.1"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
    }
   ]
  },
@@ -3906,6 +3922,14 @@
     "unit": "text",
     "value": "18.5%",
     "measure": "say1.1"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
    }
   ]
  },
@@ -4696,6 +4720,14 @@
     "unit": "text",
     "value": "18.5%",
     "measure": "say1.1"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
    }
   ]
  },
@@ -5486,6 +5518,14 @@
     "unit": "text",
     "value": "18.5%",
     "measure": "say1.1"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
    }
   ]
  }

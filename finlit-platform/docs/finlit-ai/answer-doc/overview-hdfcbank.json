@@ -589,6 +589,7 @@
    "kind": "verdict",
    "text": "HDFC Bank is India's largest private bank, lending across homes, cars, cards, small businesses and companies. It had net interest income of {y.nii.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
    "sources": [
+    "s1",
     "s2",
     "s5"
    ]
@@ -614,6 +615,7 @@
    ],
    "sources": [
     "s2",
+    "s4",
     "s5"
    ]
   },

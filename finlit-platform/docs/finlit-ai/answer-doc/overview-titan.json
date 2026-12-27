@@ -591,6 +591,7 @@
    "kind": "verdict",
    "text": "Titan Company sells Tanishq jewellery, watches and eyewear. It had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
    "sources": [
+    "s1",
     "s3",
     "s5"
    ]
@@ -813,7 +814,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "How much of the profit comes from other income.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {

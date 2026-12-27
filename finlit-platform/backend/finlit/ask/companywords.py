@@ -295,6 +295,20 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
     return out[:most]
 
 
+_GAIN = re.compile(r"\b(?:included|includes|excluding|without) an? (?:non-operating |larger |smaller )?((?:fair-value |investment )?gain)\b", re.I)
+
+
+def gains(words: Any) -> Dict[str, Tuple[str, Dict[str, Any]]]:
+    """{"Jul-Sep 2025": ("a fair-value gain", the sentence)}: the quarters whose profit a report says held a gain on an investment."""
+    out: Dict[str, Tuple[str, Dict[str, Any]]] = {}
+    for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])]:
+        m = _GAIN.search(w["text"])
+        if m and len(w["quarters"]) == 1 and re.search(r"\bprofit\b", w["text"], re.I) and ("fair-value" in m[1] or w["quarters"][0] not in out):
+            if w["quarters"][0] not in out or "fair-value" not in out[w["quarters"][0]][0]:
+                out[w["quarters"][0]] = (f"a{'n' if m[1][0] in 'iI' else ''} {m[1].lower()}", w)
+    return out
+
+
 _AFTER = (re.compile(r"\bnet profit\b(?:[^.;]|\.(?=\d))*?\b(rose|grew|jumped|fell|dropped|declined)\b(?:[^.;]|\.(?=\d))*?\b(after (?:[^.;,]|[.,](?=\d))+)", re.I), re.compile(r"\bmade a (loss) (after (?:[^.;,]|[.,](?=\d))+)", re.I))
 
 
@@ -308,6 +322,32 @@ def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
                 told = carried(doc, {**w, "text": m[2]}, f"{stem}.")
                 if told:
                     return told
+    return _stated(doc, words, quarter_name(end), went, stem)
+
+
+# what a company said lies behind its quarter, where no report puts it as "net profit fell after ...": (the way profit went, what is read, how it is told)
+_STATED = (("down", re.compile(r"\bAfter (the [^,.;]{3,50}), (?:[A-Z][\w&.-]*(?: [A-Z][\w&.-]*)*)(?:'s|\u2019s|') ([a-z][\w -]{2,40} profit) fell (\d[\d.]*%)"), "as its {2} fell {3} after {1}"),
+           ("up", re.compile(r"\bsaid (?:its )?([a-z][\w -]{2,40} (?:earnings|profit|EBITDA)) rose (\d[\d.]*%)(?: to [^,.;]*?Cr)? (on [a-z][\w -]{3,40}?)(?=[,.;])"), "and the company said its {1} rose {2} {3}"),
+           ("down", re.compile(r"\b(?:cited|named) ((?:higher |lower )?[a-z][^.;,\d]{5,110}?)(?=[.;]|, and )"), "and the company named {1}"))
+
+
+def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str) -> str:
+    """The reason the company gave for this very quarter, told only as strongly as the report tells it; '' when none is held."""
+    name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]
+    own = [w for w in (words or {}).get("said") or [] if w["quarters"][:1] == [quarter]]
+    named = [w for w in (words or {}).get("beside") or [] if w["quarters"][:1] == [quarter] and name and re.search(rf", {re.escape(name)}\b", w["text"])]
+    for way, rx, told in _STATED:
+        if way != ("down" if went == "loss" else went):
+            continue
+        hits = [(w, m) for w in (own if "named" in told else own + named) for m in [rx.search(w["text"])] if m]
+        for w, m in sorted(hits, key=lambda h: (len(h[1][0]), h[0]["date"])):
+            if "{2}" in told and way == "down" and name not in m[0]:
+                continue
+            text = re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told)
+            if len(text.split()) <= 24 and not D.CAUSAL.search(text):
+                out = carried(doc, {**w, "text": text}, f"{stem}.")
+                if out:
+                    return out
     return ""
 
 
@@ -328,7 +368,7 @@ def topics_of(w: Dict[str, Any]) -> List[str]:
 
 def sourced(doc: Any, w: Dict[str, Any]) -> str:
     """The report's section as a source of an answer document."""
-    return doc.source(f"FinLit Learn: {w['report']}, {w['title'][0].lower() + w['title'][1:]}" if w["title"] else f"FinLit Learn: {w['report']}", date=w["date"], link=w["link"])
+    return doc.source(f"FinLit Learn: {w['report']}, {w['title'][0].lower() + w['title'][1:]}" if w["title"] else f"FinLit Learn: {w['report']}", words=w.get("text") or "", date=w["date"], link=w["link"])
 
 
 def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:

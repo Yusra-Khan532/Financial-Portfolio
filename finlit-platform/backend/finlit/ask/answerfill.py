@@ -102,12 +102,15 @@ class _Doc:
         self.cells: Dict[str, Any] = {}
         self.sources: List[Dict[str, Any]] = []
 
-    def source(self, name: str, **more: Any) -> str:
+    def source(self, name: str, words: str = "", **more: Any) -> str:
+        """The source's id. `words`: what was read there, so that a block that tells it is given this source though it holds none of its figures."""
         item = {"name": name, **{k: v for k, v in more.items() if v}}
         for s in self.sources:
             if {k: v for k, v in s.items() if k != "id"} == item:
+                s.words += (words,) if words and words not in s.words else ()                                        # type: ignore[attr-defined]
                 return s["id"]
-        self.sources.append({"id": f"s{len(self.sources) + 1}", **item})
+        self.sources.append(D.Source({"id": f"s{len(self.sources) + 1}", **item}))
+        self.sources[-1].words = (words,) if words else ()                                                          # type: ignore[attr-defined]
         return self.sources[-1]["id"]
 
     def put(self, cid: str, c: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -246,6 +249,19 @@ class _Lines:
             return ""
         return f", which held a one-off {'gain' if v > 0 else 'charge'} of {self.size('exc', when)}"
 
+    def know(self, doc: "_Doc", words: Any) -> None:
+        """What FinLit's reports say was inside other income in a quarter: a gain on an investment, which the results lines do not name."""
+        self.reports, self.gains = doc, companywords.gains(words)
+
+    def gain(self, when: str) -> str:
+        """"a fair-value gain", held in that quarter's other income by a report of FinLit's, or ''."""
+        i = self.at.get(when)
+        got = getattr(self, "gains", {}).get(companywords.quarter_name(self.q["ends"][i])) if i is not None and self.span == "quarter" else None
+        if not got:
+            return ""
+        companywords.sourced(self.reports, {**got[1], "text": f"which held {got[0]}"})
+        return got[0]
+
     def low(self, key: str) -> str:
         """The line's name inside a sentence."""
         n = self.names[key].split(" (")[0].split(",")[0]
@@ -343,12 +359,14 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     drop = (then("oi") or 0) - (v("oi") or 0)
     fell = (then("pbt") or 0) - (pbt or 0)
     if not lender and oi is not None and op is not None and drop > 0 and fell > 0 and drop >= 0.2 * fell and oi < op:
-        out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}.", "other income fell", "Whether other income recovers.", "What is other income?", about="other income"))
+        out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}{f', which held {x.gain(when)}' if x.gain(when) else ''}.", "other income fell",
+                           f"How much other income is left without {x.gain(when).split(' ', 1)[1]}s." if x.gain(when) else "How much of the profit comes from other income.", "What is other income?", about="other income"))
     elif not lender and a is not None and b is not None and max(a, b) >= 20 and abs(a - b) >= 3 and pbt:
         out.append(Finding(False, abs(a - b) / 100 * pbt, f"Without other income it would have made a loss before tax. That income was {x.c('oi')}, more than the whole {x.c('pbt')} of profit before tax{x.held(when)}.",
                            "without other income it would have made a loss", "How much of the profit comes from other income.", "What is other income?", about="other income") if a > 100 else
                    Finding(a < b, abs(a - b) / 100 * pbt, f"Profit leaned {'less' if a < b else 'more'} on other income. That income was {x.c('ois')} of profit before tax, "
-                           f"against {x.c('ois', when)}{tail}{x.held(when)}.", f"profit leaned {'less' if a < b else 'more'} on other income", "How much of the profit comes from other income.",
+                           f"against {x.c('ois', when)}{tail}{x.held(when)}{f'. It includes {x.gain(chr(110) + "ow")}' if x.gain('now') else ''}.", f"profit leaned {'less' if a < b else 'more'} on other income",
+                           f"How much other income is left without {x.gain('now').split(' ', 1)[1]}s." if x.gain("now") else "How much of the profit comes from other income.",
                            "What is other income?", about="other income"))
     opn, below = v("op"), (v("fin") or 0) + (v("dep") or 0)
     if not lender and opn is not None and 0 < opn < below and v("fin") is not None and v("dep") is not None:
@@ -864,6 +882,7 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
     else:
         low, high = min(held), max(held)
         title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
+    more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}
         for k, v in zip(idx, vals):
@@ -871,9 +890,20 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
                 o = _at(q["rows"], f, k)
                 if o and k is not None and v is not None and abs(o) >= MATERIAL * abs(v):
                     ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])
-        note = "Not like for like: " + "; ".join(f"a large {what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "." if ones else ""
+        for k, v in zip(idx, vals):                       # a gain inside other income, which a report of FinLit's names
+            got = getattr(x, "gains", {}).get(companywords.quarter_name(q["ends"][k])) if k is not None and v is not None else None
+            if got:
+                ones.setdefault(got[0].removeprefix("a "), []).append(q["periods"][k])
+                more.append(companywords.sourced(x.reports, got[1]))
+        note = "Not like for like: " + "; ".join(f"a {'' if what.endswith('value gain') else 'large '}{what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "." if ones else ""
+        told_ = {p for ps in ones.values() for p in ps}
+        oi = {k: _at(q["rows"], "other_income", k) or 0 for k in idx if k is not None}
+        usual = sorted(abs(v) for v in oi.values())[len(oi) // 2] if oi else 0
+        far = [q["periods"][k] for k, v in oi.items() if x.kind == "company" and v >= 3 * usual > 0 and v >= 0.25 * abs(_at(q["rows"], "profit_before_tax", k) or 0) and q["periods"][k] not in told_]
+        if far:
+            note = f"{note} Other income was also far above its usual size in {' and '.join(', '.join(far).rsplit(', ', 1))}; FinLit doesn't hold what it was.".strip().replace(" also", " also" if ones else "")
     return {"kind": "chart", "title": title, "form": "bar", "unit": "inr_cr", "x": [q["periods"][k] if k is not None else _back(q["ends"][q["i"]], b) for k, b in zip(idx, back)],
-            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, "marks": [i for i, b in enumerate(back) if b in (0, 12) and vals[i] is not None], **({"note": note} if note else {})}
+            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, **({"sources": list(dict.fromkeys([x.src, *more]))} if more else {}), "marks": [i for i, b in enumerate(back) if b in (0, 12) and vals[i] is not None], **({"note": note} if note else {})}
 
 
 # how to read a quarter of this kind of company: the method in plain words, with the Glossary entry it rests on
@@ -908,6 +938,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     ended = D.day(q["ends"][q["i"]])
     x = _Lines(d, q, kind, d.source(f"{RESULTS_SRC}, quarter ended {ended}", link=f"/stocks/{sym}#financials"))
     x.insures = kind == "bank" and any(_INSURES.search(w["text"]) for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])])
+    x.know(d, words)
     rows = _rows(x)
     measures = _measure_rows(x, registry, question, 4 if kind != "company" else max(0, min(3, MOST_ROWS - len(rows))))
     if len(rows) + len(measures) > MOST_ROWS:

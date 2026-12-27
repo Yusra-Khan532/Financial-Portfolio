@@ -163,7 +163,7 @@ class _Years:
     def close(self, doc: F._Doc) -> None:
         if (self.joined or self.since) and self.who["symbol"] in JOINED_SRC:
             name, day, link = JOINED_SRC[self.who["symbol"]]
-            self.joined_src = doc.source(name, date=day, link=link)
+            self.joined_src = doc.source(name, words=self.joined or self.since or "", date=day, link=link)
         ids = {s["id"]: doc.source(s["name"], **{k: v for k, v in s.items() if k not in ("id", "name")}) for s in self.own.sources}
         for cid, c in self.own.cells.items():
             c = {**c, "source": ids[c["source"]]}
@@ -726,7 +726,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     blocks["nothold"] = {"kind": "nothold", "text": (f"Also filed, with only a heading to show, newest of each kind: {also}. " if also else "") + "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
     room |= {f"q.{k}": c for k, c in b.s.own.cells.items()}
     tail = full.removeprefix(bare)
-    for told in (f"{b.quarter()}{tail}", bare):            # the shorter way to say it, and only then without what moved it
+    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []), bare):            # the shorter way to say it, and only then without what moved it
         if D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS:
             parts = [told if p == full else p for p in parts]
             full = told

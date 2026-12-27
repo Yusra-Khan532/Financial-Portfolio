@@ -159,6 +159,13 @@ def _point(head: str, told: str) -> str:
     return f"{head.replace(': ', ', ')}: {told}" if head else told
 
 
+def _bare(text: str, name: str) -> str:
+    """What a company does, without its name again: the row starts with it."""
+    left = text.removeprefix(name).lstrip(" ,")
+    left = re.sub(r"^is (?=an? |the |one )", "", left)
+    return left[:1].upper() + left[1:] if left != text and left else text
+
+
 def _kept(does: Any) -> Optional[Dict[str, Any]]:
     return {"quarters": [], "title": "company snapshots", **does} if does else None
 
@@ -166,9 +173,14 @@ def _kept(does: Any) -> Optional[Dict[str, Any]]:
 def _companies(r: _Report, levels: Sequence[str]) -> Tuple[List[Tuple[str, str, Optional[Dict[str, Any]]]], Dict[str, str]]:
     """The listed companies the open parts of the report name, in its order, each with what it does where a report says it."""
     seen: Dict[str, str] = {}
+    snaps = W._snapshots(r.body("cos"))                    # the report's own snapshots, which it sets in order of value; else the companies its open parts name
+    for sym, name, _ in snaps if len(snaps) >= 5 else ():
+        seen.setdefault(sym, name)
     for key in ("key", "overview", "cos"):
         for sym, name in re.findall(r'<a [^>]*href="/stocks/([A-Z0-9&_-]+)"[^>]*>(.*?)</a>', html.unescape(r.body(key))):
-            seen.setdefault(sym, re.sub(r"^Open the (.+) company report$", r"\1", _text(name)))
+            said = re.sub(r"^Open the (.+) company report$", r"\1", _text(name))
+            if not re.search(r"\b(?:open|report)\b", said, re.I):          # a link's own words ("Open the company report") are no company's name
+                seen.setdefault(sym, said)
     out: List[Tuple[str, str, Optional[Dict[str, Any]]]] = []
     for sym, name in list(seen.items())[:MOST_NAMES]:
         try:
@@ -226,7 +238,7 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
     for sym, who, does in companies:
         text = W.carried(r.doc, does, f"c{re.sub(r'[^a-z0-9]', '', sym.lower())}.") if does else ""
         if text and "{" not in text:
-            rows.append({"cells": {"name": {"text": who}, "does": {"text": text}}, "good": "none"})
+            rows.append({"cells": {"name": {"text": who}, "does": {"text": _bare(text, does["name"])}}, "good": "none"})
             W.sourced(r.doc, does)
     if len(rows) >= 3:
         blocks.append({"kind": "table", "title": "The listed companies its report names first", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "does", "label": "What it does", "type": "text", "priority": 1}],

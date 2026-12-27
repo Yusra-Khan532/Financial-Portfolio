@@ -2087,6 +2087,8 @@
     }
    ],
    "sources": [
+    "s1",
+    "s2",
     "s5",
     "s6",
     "s7",
@@ -2218,7 +2220,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Maruti Suzuki: whether other income recovers."
+     "measure": "Maruti Suzuki: how much of the profit comes from other income."
     },
     {
      "measure": "Tata Motors PV: whether operating profit gets closer to covering interest and depreciation."

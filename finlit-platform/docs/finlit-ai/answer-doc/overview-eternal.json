@@ -538,6 +538,7 @@
    "kind": "verdict",
    "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
    "sources": [
+    "s1",
     "s2",
     "s4"
    ]

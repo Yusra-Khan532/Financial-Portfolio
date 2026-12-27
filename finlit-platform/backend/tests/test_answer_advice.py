@@ -54,11 +54,11 @@ def side(doc, s):
 def test_line_one_is_what_it_is_best_at_the_price_and_the_main_point_against_it():
     w, doc = told("TITAN")
     assert first(doc) == ("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year, or 54% without a one-time gain. Its price is 60.4 times a year's profit. "
-                          "The main point against it is its other income: 27.2% of profit before tax.")
+                          "Against it: 27.2% of profit before tax came from other income, that gain included.")
     w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
     assert V._history(w) == (61.0, 80.1, "FY23 to FY26", 64.4) and V._history(who("DIXON")) is None
     doc = V.advice(w, "Should I buy Titan?")
-    assert "since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "Against it: its other income, 27.2% of profit before tax." in first(doc) and D.validate(doc) == []
+    assert "since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "Against it: 27.2% of profit before tax is other income." in first(doc) and D.validate(doc) == []
 
 
 def test_each_side_is_specific_and_from_the_company_s_own_report():

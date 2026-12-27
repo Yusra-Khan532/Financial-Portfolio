@@ -67,6 +67,7 @@ class _Side:
         q = self.q or {}
         src = self.own.source(f"{F.RESULTS_SRC}, {self.name}, quarter ended {D.day(q['ends'][q['i']])}", link=f"/stocks/{self.sym}#financials")
         self.x = F._Lines(self.own, q, self.kind, src)                                                               # type: ignore[arg-type]
+        self.x.know(self.doc, self.told)
 
     def words(self, text: str) -> str:
         return D.REF.sub(lambda m: "{" + f"{self.letter}.{m.group(1)}" + "}", text)

@@ -99,7 +99,8 @@
    "text": "Its listed companies build fighter jets, helicopters and aircraft engines; radars, communication and electronic warfare systems; missiles; warships; special alloys; drones, simulators and thermal cameras; and the circuit boards, cables, structures and machined parts that go into all of them. A smaller part of the industry serves civil aerospace, making parts for the world's aircraft makers. The main customer is the Ministry of Defence, which buys for the Army, Navy and Air Force on long contracts; the paramilitary forces, foreign governments and the defence PSUs themselves, which buy parts from private suppliers, are the others.",
    "source": "s1",
    "sources": [
-    "s1"
+    "s1",
+    "s4"
    ]
   },
   {
@@ -135,7 +136,7 @@
        "text": "Hindustan Aeronautics"
       },
       "does": {
-       "text": "Hindustan Aeronautics, state-owned, makes fighter jets, helicopters and aircraft engines."
+       "text": "State-owned, makes fighter jets, helicopters and aircraft engines."
       }
      },
      "good": "none"
@@ -146,7 +147,7 @@
        "text": "Bharat Electronics"
       },
       "does": {
-       "text": "Bharat Electronics, state-owned, makes radars, missile systems and other defence electronics."
+       "text": "State-owned, makes radars, missile systems and other defence electronics."
       }
      },
      "good": "none"
@@ -157,7 +158,7 @@
        "text": "Bharat Dynamics"
       },
       "does": {
-       "text": "Bharat Dynamics, state-owned, makes missiles, such as the Akash and Astra, and related systems."
+       "text": "State-owned, makes missiles, such as the Akash and Astra, and related systems."
       }
      },
      "good": "none"
@@ -168,7 +169,7 @@
        "text": "Data Patterns (India)"
       },
       "does": {
-       "text": "Data Patterns (India) designs and makes defence electronics and radars."
+       "text": "Designs and makes defence electronics and radars."
       }
      },
      "good": "none"
@@ -179,7 +180,7 @@
        "text": "Garden Reach Shipbuilders & Engineers"
       },
       "does": {
-       "text": "Garden Reach Shipbuilders & Engineers is a state-owned shipyard that builds warships."
+       "text": "A state-owned shipyard that builds warships."
       }
      },
      "good": "none"
@@ -187,10 +188,10 @@
     {
      "cells": {
       "name": {
-       "text": "Open the company report"
+       "text": "Astra Microwave Products"
       },
       "does": {
-       "text": "Astra Microwave Products makes microwave and radar electronics."
+       "text": "Makes microwave and radar electronics."
       }
      },
      "good": "none"
@@ -198,17 +199,18 @@
     {
      "cells": {
       "name": {
-       "text": "Open the company report"
+       "text": "Zen Technologies"
       },
       "does": {
-       "text": "Zen Technologies makes training simulators and anti-drone systems."
+       "text": "Makes training simulators and anti-drone systems."
       }
      },
      "good": "none"
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s4"
    ]
   },
   {
@@ -307,6 +309,7 @@
   "Bharat Dynamics": "/stocks/BDL",
   "Data Patterns (India)": "/stocks/DATAPATTNS",
   "Garden Reach Shipbuilders & Engineers": "/stocks/GRSE",
-  "Open the company report": "/stocks/ZENTEC"
+  "Astra Microwave Products": "/stocks/ASTRAMICRO",
+  "Zen Technologies": "/stocks/ZENTEC"
  }
 }
