@@ -432,10 +432,10 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
             s = x["symbol"]
             if lender:
                 rows.append([link(s, short_name(x["name"])), c(f"c.{s}.roe"), c(f"c.{s}.pb"), c(f"c.{s}.div_yield"),
-                             c.num(f"r.{s}.net_profit_fy", why="not among the largest 25 with results in the fact file")])
+                             c.num(f"r.{s}.net_profit_fy", why="not among the largest 25 with results in this report's data")])
             else:
                 rows.append([link(s, short_name(x["name"])), c(f"c.{s}.debt_equity"), c(f"c.{s}.roce"), c(f"c.{s}.roe"), c(f"c.{s}.div_yield"),
-                             c.num(f"r.{s}.net_profit_fy", why="not among the largest 25 with results in the fact file")])
+                             c.num(f"r.{s}.net_profit_fy", why="not among the largest 25 with results in this report's data")])
         head = (["Bank", "ROE", "P/B", "Dividend yield", f"Net profit {fy or 'last year'} ₹ Cr"] if lender else
                 ["Company", "Debt / equity", "ROCE", "ROE", "Dividend yield", f"Net profit {fy or 'last year'} ₹ Cr"])
         cap = f"Balance sheets and returns of the {len(L)} largest, FinLit data, {reg.day}"
@@ -486,7 +486,7 @@ def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dic
 
     def cell(v: Optional[float], unit: str = "") -> str:
         if v is None:
-            return dash("not in the company's stored statements for that year, or withheld (see the fact file's reason)")
+            return dash("not in the company's stored statements for that year, or withheld")
         return esc(f"{inr(v)}{unit}") if unit != "%" else esc(f"{v:.1f}%")
 
     for r in f.get("results_top") or []:
@@ -677,7 +677,7 @@ def _cos(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
     ev: Dict[str, str] = {}
     if rest:
         rows = [[link(x["symbol"], short_name(x["name"])), c.num(f"c.{x['symbol']}.value"), c(f"c.{x['symbol']}.pe"),
-                 c(f"r.{x['symbol']}.revenue_yoy", "signed", why="not among the largest 25 with results in the fact file"),
+                 c(f"r.{x['symbol']}.revenue_yoy", "signed", why="not among the largest 25 with results in this report's data"),
                  c(f"c.{x['symbol']}.ret_1y", "signed")] for x in rest]
         cap = f"The next largest companies by market value, {reg.day}"
         blocks.append(Block(html=table(cap, ["Company", "Value ₹ Cr", "P/E", "Revenue YoY", "1 year"], rows, wide=True)))
@@ -783,7 +783,7 @@ def _meth(f, reg, c, w, owed: Dict[str, Tuple[str, str]]) -> Tuple[List[Block], 
     if isinstance(lt, dict) and lt:
         p.append("<p><b>Listed twice.</b> " + "; ".join(f"{esc(k)} is the same company as {esc(v)} and is counted once" for k, v in lt.items()) + ".</p>")
     # every linked source carries a date (task #872's audit check, #1945): the day the fact builder read these pages, the fact file's own day
-    read = reg.day or "the fact file's day"
+    read = reg.day or "the day this report's data was gathered"
     p.append("<p><b>Sources.</b></p><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a> (page read {esc(read)})</li>'
                                                     for t, u in SOURCES) + "</ul>")
     if owed:
@@ -800,7 +800,7 @@ LEADS = {
 LEAD_FALLBACK = {
     "key": "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}.",
     "overview": "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}.",
-    "demand": "Demand for the {{g.word}} is read from the official figures in the team's pack and the companies' results.",
+    "demand": "Demand for the {{g.word}} is read from dated official figures and the companies' results.",
     "money": "The worked example follows one of the largest companies' latest quarter from revenue to net profit.",
     "drivers": "Five years of revenue, company by company, show how the {{g.word}} has grown.",
     "policy": "The dated rules and measures that matter for the {{g.word}}.",
@@ -875,11 +875,11 @@ def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted:
         if aid in covered or aid in slotted:
             continue
         if aid in ("kpis", "kpi_table"):
-            why = f"the companies' own operating figures from their filings: {re.sub(r'[(][^)]*[)]', '', k.get('status') or 'not in the fact file yet').strip()}."
+            why = f"the companies' own operating figures from their filings: {re.sub(r'[(][^)]*[)]', '', k.get('status') or 'not in this report\'s data yet').strip()}."
             if k.get("table"):
                 why += " The table of each company's KPIs in the balance sheets section gives each blank's reason."
         else:
-            why = f"{spec['what']}: from {spec['source']}, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+            why = f"{spec['what']}: FinLit doesn't hold this yet."    # the wording PR: no internal names in a member's text
         out[aid] = (spec["title"], why)
     titles = {**{a: v[1] for a, v in aspects_mod.ASPECTS.items()}, **{a: v[1] for lv in aspects_mod.LEVEL_ASPECTS.values() for a, v in lv.items()}}
     for aid, why in aspects_mod.not_applicable(level, industry).items():

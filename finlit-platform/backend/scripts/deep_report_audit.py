@@ -615,6 +615,28 @@ def leftovers(doc: Any) -> List[str]:
     return out
 
 
+# Internal names a member cannot read (the coordinator, 27 Dec 2026, the wording PR): the team's analyst pack, the fact file and its builder,
+# the KPI registry's build state, plan layers and task numbers. A report names what FinLit holds, its own pages and its data instead. Words
+# inside quotation marks (a source's own words) are left alone.
+INTERNAL = re.compile(r"\b(?:the )?team's (?:dated )?pack\b|\bthe pack(?:'s)?\b|\bfact (?:file|builder)s?\b|\bregistry is not built\b"
+                      r"|\bstored on FinLit when\b|\bUPGRADE-PLAN\b|\btask #\d+|\bthe team's figures\b|\bFinLit's files?\b"
+                      r"|\baggregate\.\w+|\bresults_top\b|\(plan A\d+", re.I)
+_QUOTED = re.compile(r"[\"\u201c][^\"\u201d]{0,400}[\"\u201d]")
+
+
+def internal_words(doc: Dict[str, Any]) -> List[str]:
+    """Every internal name in the report's text (each section's lead and body, and the aspects' reasons and evidence), outside quotations."""
+    out: List[str] = []
+    parts = [(f"{s.get('key')}", (s.get("lead") or "") + " " + (s.get("body_html") or "")) for s in doc.get("sections") or []]
+    parts += [(f"aspects.{k}", (a.get("reason") or "") + " " + (a.get("evidence") or "")) for k, a in (doc.get("aspects") or {}).items()
+              if isinstance(a, dict)]
+    for where, h in parts:
+        t = _QUOTED.sub(" ", text_of(h))
+        for m in INTERNAL.finditer(t):
+            out.append(f"error: internal name {m.group(0)!r} in {where}: ...{t[max(0, m.start() - 50):m.end() + 50]}... (say what FinLit holds)")
+    return out
+
+
 def _num(t: str) -> float:
     return float(t.replace(",", ""))
 
@@ -1085,6 +1107,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
     errors += leftovers(doc)
+    errors += internal_words(doc)                 # the wording PR: no internal names in a member's text
     warns += depth_warnings(doc, facts)
     warns += mark_coverage(doc, facts)            # task #890: filing marks a report can carry
     f_errors, f_warns = faults(doc, facts)        # task #872
