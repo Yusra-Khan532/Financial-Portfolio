@@ -49,18 +49,34 @@
    "display": "₹94.50"
   },
   "lo": {
-   "value": 91.9,
+   "value": 91.89,
    "unit": "inr",
-   "period": "25 Dec 2025",
+   "period": "24 Dec 2025",
    "basis": null,
    "source": "s1",
-   "display": "₹91.90"
+   "display": "₹91.89"
+  },
+  "ch.first": {
+   "value": 89.33,
+   "unit": "inr",
+   "period": "Dec 2024",
+   "basis": null,
+   "source": "s1",
+   "display": "₹89.33"
+  },
+  "ch.last": {
+   "value": 94.5,
+   "unit": "inr",
+   "period": "Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹94.50"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "One US dollar cost {now} on 24 Dec 2026, up from {prev} on 23 Dec 2026. A year earlier it was {year}, so it has risen {chg} since.",
+   "text": "One US dollar cost {now} on 24 Dec 2026, up from {prev} on 23 Dec 2026. A year earlier it was {year}, so a dollar costs {chg} more.",
    "sources": [
     "s1"
    ]
@@ -159,7 +175,7 @@
        "cell": "lo"
       },
       "c2": {
-       "text": "25 Dec 2025"
+       "text": "24 Dec 2025"
       }
      }
     }
@@ -172,7 +188,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "inr",
-   "title": "Rupees for one US dollar",
+   "title": "A US dollar went up from {ch.first} to {ch.last}, Dec 2024 to Dec 2026",
    "x": [
     "Dec 2024",
     "Jan 2025",

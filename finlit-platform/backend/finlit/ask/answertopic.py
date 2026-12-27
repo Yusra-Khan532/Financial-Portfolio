@@ -92,6 +92,11 @@ def _text(raw: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split()).replace(" ,", ",")
 
 
+def _called(name: str) -> str:
+    """A company's name without the register's mark for India: "Berger Paints (I)" is Berger Paints, and a name that ends in a bracket is not found when its link is drawn."""
+    return re.sub(r"\s*\((?:I|India)\)$", "", name)
+
+
 def _number(printed: str) -> float:
     m = re.search(r"[\d,]+(?:\.\d+)?", printed)
     if not m:
@@ -109,7 +114,7 @@ class _Made:
     def named(self, p: _Page, key: str) -> None:
         """The companies a section links, so that their names in the answer can lead to their pages."""
         for sym, name in re.findall(r'<a [^>]*href="/stocks/([A-Z0-9&_-]+)"[^>]*>(.*?)</a>', html.unescape(p.body.get(key, ""))):
-            self.links[_text(name)] = f"/stocks/{sym}"
+            self.links[_called(_text(name))] = f"/stocks/{sym}"
 
     def source(self, p: _Page) -> str:
         return self.doc.source(f"FinLit Learn: {p.title}", date=p.as_of, link=p.path)
@@ -173,8 +178,10 @@ def _brent_chart(m: _Made, series: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if len(x) < 3:
         return None
     src = m.doc.source("FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month", link="/macro")
-    return {"kind": "chart", "form": "line", "unit": "count", "title": "Brent crude, average for each month, in dollars a barrel", "x": x, "series": [{"name": "Brent", "values": v}], "source": src,
-            "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same."}
+    for cid, n in (("ch.first", 0), ("ch.last", -1)):
+        m.doc.cells[cid] = D.cell(f"${v[n]:.2f}", "text", x[n], src)
+    return {"kind": "chart", "form": "line", "unit": "count", "title": F.ran("Brent", v[0], v[-1], "{ch.first}", "{ch.last}", f" a barrel, {x[0]} to {x[-1]}"), "x": x, "series": [{"name": "Brent", "values": v}], "source": src,
+            "note": "Each point is the month's average, in dollars. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same."}
 
 
 def _refiners(m: _Made, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
@@ -245,7 +252,7 @@ def _crude_companies(m: _Made, p: _Page, levels: Sequence[str], up: bool, series
     for who, page, how in _REACHED:
         q = _Page(page, levels)
         only = q.rows("inside")
-        names = [n for r in only[:2] for n in re.split(r", ", r[1])][:4]
+        names = [_called(n) for r in only[:2] for n in re.split(r", ", r[1])][:4]
         label, profit, _ = q.tile("Net profit")
         quarter = label.partition(", ")[2]
         loss = re.fullmatch(r"Loss (\u20b9[\d,]+ Cr)", only[0][4]) if len(only) == 1 and len(only[0]) > 4 else None
@@ -484,6 +491,13 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
 _LARGEST_IT = (("Tata Consultancy Services", "TCS"), ("Infosys", "INFY"), ("HCL Technologies", "HCLTECH"), ("Wipro", "WIPRO"))
 
 
+def _ways(values: Sequence[float], year: str) -> str:
+    down = sum(v < 0 for v in values)
+    if down in (0, len(values)):
+        return f"The share prices of all {F.NUMBERS[len(values)]} of the largest companies {'fell' if down else 'rose'} over {year}"
+    return f"Over {year}, {F.NUMBERS[down]} of the {F.NUMBERS[len(values)]} largest companies' share prices fell"
+
+
 def _four_drawn(m: _Made, p: _Page, year: str) -> List[Dict[str, Any]]:
     """The four largest companies' share prices over the year as bars, then the table with their results."""
     table = _four(m, p, year)
@@ -492,7 +506,7 @@ def _four_drawn(m: _Made, p: _Page, year: str) -> List[Dict[str, Any]]:
     held = [(r["cells"]["name"]["text"], m.doc.cells[r["cells"]["price"]["cell"]]) for r in table["rows"]]
     held.sort(key=lambda h: _number(str(h[1]["value"])) * (-1 if str(h[1]["value"]).startswith(D.MINUS) else 1))
     values = [_number(str(c["value"])) * (-1 if str(c["value"]).startswith(D.MINUS) and _number(str(c["value"])) > 0 else 1) for _, c in held]
-    return [{"kind": "chart", "form": "bar", "unit": "pct", "title": f"The four largest companies' share prices over {year}, change in percent", "x": [n for n, _ in held], "series": [{"name": "Share price, one year", "values": values}],
+    return [{"kind": "chart", "form": "bar", "unit": "pct", "title": _ways(values, year), "x": [n for n, _ in held], "series": [{"name": "Share price, one year", "values": values}],
              "source": held[0][1]["source"]}, table]
 
 

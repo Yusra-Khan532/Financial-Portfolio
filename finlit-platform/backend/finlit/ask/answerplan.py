@@ -11,7 +11,7 @@ from .advice import advice_intent
 _CLOSE = ("nothold", "sources", "followups")
 BLOCKS: Dict[str, Tuple[str, ...]] = {
     "results": ("keyfigures", "table", "bridge", "twosides", "quote", "chart", "howtoread", "watch"),
-    "overview": ("points", "keyfigures", "table", "twosides", "watch"),
+    "overview": ("points", "keyfigures", "table", "chart", "twosides", "watch"),
     "change": ("table", "chart", "points", "twosides"),
     "comparison": ("table", "chart", "points", "quote", "howtoread", "watch"),
     "valuation": ("table", "chart", "points", "howtoread"),

@@ -129,7 +129,13 @@ def _picture(ones: Sequence[_One], line: str, doc: F._Doc) -> Optional[Dict[str,
         vals = [F._at(x.q["rows"], "borrowings", i) for i in at]
         if sum(v is not None for v in vals) < 3:
             return None
-        return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"{F.whose(ones[0].name)} borrowings each year, {ones[0].periods[at[0]]} to {ones[0].periods[-1]}", "x": [ones[0].periods[i] for i in at],
+        title = f"{F.whose(ones[0].name)} borrowings each year, {ones[0].periods[at[0]]} to {ones[0].periods[-1]}"
+        if vals[0] is not None and vals[-1] is not None and vals[0] > 0:
+            own = doc.source(ones[0].own.sources[0]["name"], link=ones[0].own.sources[0]["link"])
+            for cid, v, p in (("ch.first", vals[0], ones[0].periods[at[0]]), ("ch.last", vals[-1], ones[0].periods[-1])):
+                doc.put(cid, D.cell(v, "inr_cr", p, own))
+            title = F.ran(f"{F.whose(ones[0].name)} borrowings", vals[0], vals[-1], "{ch.first}", "{ch.last}", f", {ones[0].periods[at[0]]} to {ones[0].periods[-1]}")
+        return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": title, "x": [ones[0].periods[i] for i in at],
                 "series": [{"name": "Borrowings", "values": vals}], "source": doc.source(ones[0].own.sources[0]["name"], link=ones[0].own.sources[0]["link"])}
     top = {"opm": "operating_profit", "npm": "net_profit"}[line]
     lines, back = [], []
@@ -143,8 +149,17 @@ def _picture(ones: Sequence[_One], line: str, doc: F._Doc) -> Optional[Dict[str,
     x_ = [F._back(q["ends"][q["i"]], b) for b in back]
     what = "Operating margin" if line == "opm" else "Net profit margin"
     note = f"Percent of sales left {'after running costs' if line == 'opm' else 'for shareholders'}, each quarter" + ("; below zero is a loss." if any((u or 0) < 0 for v in lines for u in v) else ".")
-    return {"kind": "chart", "form": "line", "unit": "pct", "title": f"{what}, {x_[0]} to {x_[-1]}" + ("" if len(ones) > 1 else f": {ones[0].short}"), "x": x_,
-            "series": [{"name": o.short, "values": v} for o, v in zip(ones, lines)], "source": doc.source("FinLit company report, quarterly results, " + ", ".join(o.short for o in ones), link=f"/stocks/{ones[0].who['symbol']}#financials"), "note": note}
+    src = doc.source("FinLit company report, quarterly results, " + ", ".join(o.short for o in ones), link=f"/stocks/{ones[0].who['symbol']}#financials")
+    title = f"{what}, {x_[0]} to {x_[-1]}" + ("" if len(ones) > 1 else f": {ones[0].short}")
+    if all(v[0] is not None for v in lines):
+        if len(ones) == 1:
+            for cid, v, p in (("ch.first", lines[0][0], x_[0]), ("ch.last", lines[0][-1], x_[-1])):
+                doc.put(cid, D.cell(v, "pct", p, src))
+            title = F.ran(f"{F.whose(ones[0].short)} {what.lower()}", lines[0][0], lines[0][-1], "{ch.first}", "{ch.last}", f", {x_[0]} to {x_[-1]}")
+        elif len(ones) == 2:
+            title = F.both_ran(f"{F.whose(ones[0].short)} {what.lower()}", lines[0][-1] - lines[0][0], F.whose(ones[1].short), lines[1][-1] - lines[1][0], f"from {x_[0]} to {x_[-1]}")
+    return {"kind": "chart", "form": "line", "unit": "pct", "title": title, "x": x_,
+            "series": [{"name": o.short, "values": v} for o, v in zip(ones, lines)], "source": src, "note": note}
 
 
 def _said(o: _One, line: str) -> str:

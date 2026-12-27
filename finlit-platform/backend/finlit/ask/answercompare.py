@@ -26,6 +26,7 @@ GROUPS = ("Size and growth", "What it keeps", "Strength", "Price", "The latest q
 GIVE_WAY = ("opm.then", "roa", "cover", "nii.chg", "nnpa", "casa", "pb", "np.chg")
 SPAN = {"TTM": "last 12 months", "5Y": "over 5 years", "3Y": "over 3 years"}
 NOT_LIKE = "not like for like"
+NOT_RATED = "Not rated"          # a ratio whose profit one-off items bent: the reason stands in the last column
 NO_DEBT = "almost none"                                 # what "0.0 times" says
 METHOD = {
     "bank": ("How to compare two banks", "net-interest-income-and-nim", "Net interest income",
@@ -61,6 +62,7 @@ class _Side:
         self.told = who.get("words") or {}
         self.does = self.told.get("does")                          # what it does, from FinLit's own report (companywords)
         self.q = F.quarter_of(who.get("fin"), asked)
+        self.why, self.why_src = "", ""                             # what a report says this quarter came after, and the report
         self.x: F._Lines = None                                                  # type: ignore[assignment]
 
     def open(self) -> None:
@@ -68,6 +70,18 @@ class _Side:
         src = self.own.source(f"{F.RESULTS_SRC}, {self.name}, quarter ended {D.day(q['ends'][q['i']])}", link=f"/stocks/{self.sym}#financials")
         self.x = F._Lines(self.own, q, self.kind, src)                                                               # type: ignore[arg-type]
         self.x.know(self.doc, self.told)
+        if self.x.v("np") is None or self.x.main != "then":
+            return
+        end = q["ends"][q["i"]]
+        self.why = W.cause(self.doc, self.told, end, F.went(self.x), f"{self.letter}why") or F.lies(self.doc, self.told, end, self.x, self.words, f"{self.letter}lies")[0]
+        self.why_src = str(getattr(self.doc, "told", "")) if self.why else ""
+
+    def because(self) -> Dict[str, Any]:
+        """The same reason as a point of its own, for the list under the table."""
+        way = F.went(self.x)
+        said = f"{self.short} {self.why.removeprefix('and the company ')}." if self.why.startswith("and the company ") else \
+            f"{self.short} made a net loss {self.why}." if way == "loss" else f"{F.whose(self.short)} net profit {'rose' if way == 'up' else 'fell'} {self.why}."
+        return {**D.claimed(said, self.doc.cells, f"{self.short}, in FinLit's report"), "about": "report", "source": self.why_src}
 
     def words(self, text: str) -> str:
         return D.REF.sub(lambda m: "{" + f"{self.letter}.{m.group(1)}" + "}", text)
@@ -145,7 +159,7 @@ class _Side:
         if key == "pe" and (self._four("net_profit") < 0 or (isinstance(v, (int, float)) and v <= 0)):
             return {"blank": "none, a loss"}
         if key in ("pe", "roe", "roa", "roce") and self.kind == "company" and self.bent():
-            return {"blank": "bent by one-off items"}
+            return {"blank": NOT_RATED}
         level = (self.once.get(key) or {}).get("level") if isinstance(self.once, dict) else None
         if level in ("most", "unproven") and isinstance(v, (int, float)):          # half of the profit or more, or a share that can't be proved: never compared
             return {"blank": "mostly one-off items" if level == "most" else "may rest on one-off items"}
@@ -305,6 +319,12 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
                 if key == "debt_to_equity" and "cell" in c and abs(_value(s, c) or 0) < 0.05:
                     s.own.cells.pop(c["cell"][2:], None)
                     cells[i] = {"text": NO_DEBT}
+            low_ = [s.short for s in sides if s.sunk]
+            if key == "debt_to_equity" and low_:
+                means = f"{' and '.join(low_)}: the owners' money is below zero, so the ratio has no meaning."
+            odd = [s.short for s, c in zip(sides, cells) if c.get("blank") == NOT_RATED]
+            if odd:
+                means = f"{means.rstrip('.')}. {' and '.join(odd)}: one-off items bent the year's profit, so the ratio says little."
             rows.append(_row(key, group, f"{label}, {p[0].lower() + p[1:] if p.startswith('As of') else p}", cells, means, good))
     # ---- size and growth
     if kind == "company":
@@ -413,6 +433,8 @@ def _titled(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
                 r["label"] = r["label"][: -len(t) - 2] + ("" if one else ", " + SPAN_WORDS[t])
             if one:
                 r["group"] = f"{g}, {t}"
+            if t:                                          # on a page that shows one row of the group, `when` stands beside that row's name
+                r["when"] = t
             if len(mine) == 1:                             # one row needs no heading over it: whoever draws it puts `when` beside its name instead
                 r["solo"], r["when"] = True, t
     return rows
@@ -537,24 +559,29 @@ def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], 
         parts = [f"{who} {', '.join(ts[:-1]) + ' and ' + ts[-1] if len(ts) > 1 else ts[0]}" for who, ts in kept.items()]
         return "; ".join(parts) + ". " if parts else ""
 
-    def one(s: _Side) -> str:
+    def one(s: _Side, why: bool = False) -> str:
         now, was = s.x.v("np"), s.x.v("np", "then")
         if now is None:
             return f"{F.whose(s.short)} net profit is not held"
         if now < 0:
             return f"{s.short} made a loss" + (" after a one-off charge" if (s.x.v("exc") or 0) < 0 and s.x.held("now") else "")
         if s.pct("np") is not None:
-            return f"{F.whose(s.short)} net profit {F._moved(s.pct('np') or 0)} {s.by('np')}"
+            return f"{F.whose(s.short)} net profit {F._moved(s.pct('np') or 0)} {s.by('np')}" + (f", {s.why}" if why and s.why else "")
         if not two and was is not None and was < 0:
             return f"{s.short} swung to a profit"
         return f"{s.short} made a net profit" + (", after a loss a year earlier" if was is not None and was < 0 else "")
-    parts = [one(s) for s in sides]
-    quarter = f"In the {sides[0].x.period('now')} quarter, " + (" and ".join(parts) if two else "; ".join(parts)) + "."
+    def told(why: Sequence[_Side]) -> str:
+        parts = [one(s, s in why) for s in sides]
+        return f"In the {sides[0].x.period('now')} quarter, " + (" and ".join(parts) if two and not why else "; ".join(parts)) + "."
+    quarter = told([])
     unlike = "" if _alike(sides) else ("These are not all one kind of business, so " if len({s.industry for s in sides}) < len(sides) else
-                                           f"These are {F.NUMBERS[len(sides)]} different businesses, so ") + ("only their profits can be set side by side. " if kind == "mixed" else "their margins don't rank. ")
+                                           f"These are {F.NUMBERS[len(sides)]} different businesses, so ") + ("only their profits can be set side by side. " if kind == "mixed" else "their margins can't be compared. ")
     for s in sides:
         s.close()
-    tries = [unlike + lead(n) + quarter for n in range(len(said), -1, -1)]
+    # with the reason held for each one's quarter where they fit beside at least one finding; they stand under the table either way
+    held = sorted((s for s in sides if s.why), key=lambda s: D.words_in(s.why, cells))          # where not all of them fit, the longest is left to the list
+    reasons = [unlike + lead(n) + told(held[:k]) for k in range(len(held), 0, -1) for n in range(len(said), 0 if said else -1, -1)]
+    tries = reasons + [unlike + lead(n) + quarter for n in range(len(said), -1, -1)]
     return next((t for t in tries if D.words_in(t, cells) <= F.VERDICT_WORDS), quarter)
 
 
@@ -695,7 +722,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]
     blocks: Dict[str, Any] = {
         "table": {"kind": "table", "title": f"{' and '.join(s.short for s in sides) if len(sides) == 2 else 'The three'} side by side", "columns": columns,
-                  "rows": [{"group": r["group"], **({"solo": True, **({"when": r["when"]} if r.get("when") else {})} if r.get("solo") else {}), **({"best": r["best"]} if r["best"] else {}), "good": r["good"], **({} if r["key"] in short else {"detail": True}), "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
+                  "rows": [{"group": r["group"], **({"solo": True} if r.get("solo") else {}), **({"when": r["when"]} if r.get("when") else {}), **({"best": r["best"]} if r["best"] else {}), "good": r["good"], **({} if r["key"] in short else {"detail": True}), "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
         "howtoread": how}
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What stands out", "items": points}
@@ -711,6 +738,16 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
         for i in points:
             if any(i["claim"].startswith(s.short + ":") for s, _ in behind) and F.UNKNOWN in i.get("meaning", ""):
                 i["meaning"] = i["meaning"].replace("; " + F.UNKNOWN, "")
+    reasoned = [s for s in sides if s.why and s not in [b[0] for b in behind]]
+    silent = [s.short for s in sides if not s.why and s not in [b[0] for b in behind]]
+    if behind or reasoned:                                # a reason for every company that has one, and the others named
+        got = blocks.get("told") or {}
+        held = got.get("items") or ([{**D.claimed(got["text"], doc.cells, f"{behind[0][0].short}, in FinLit's report"), "about": "report", "source": got["source"]}] if got.get("text") else [])
+        held = held + [s.because() for s in reasoned]
+        if silent:
+            held.append({"claim": f"{' and '.join(silent)}: no reason is held.", "meaning": f"FinLit's reports don't say what lies behind {'its' if len(silent) == 1 else 'their'} quarter. The parts that moved {'it' if len(silent) == 1 else 'them'} are in the points below."})
+        if len(held) >= 2:
+            blocks["told"] = {"kind": "points", "title": "What lies behind the quarter", "items": held[:5]}
     if watch:
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": watch[:3]}
     names = " and ".join(s.name for s in sides[:2])

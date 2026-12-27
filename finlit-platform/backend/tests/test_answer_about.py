@@ -136,7 +136,7 @@ def test_borrowings_that_outgrew_sales_and_a_margin_under_its_best_year_are_alwa
     assert "emptyWhy" not in weaker
     doc = A.change(who("TITAN"))
     said = [D.said(p, doc["cells"]) for p in weaker["points"]]
-    assert said[0] == "Borrowings grew faster than sales. They went from \u20b9164 crore to \u20b911,378 crore."
+    assert said[0].startswith("Borrowings went from \u20b9164 crore to \u20b911,378 crore") and said[0].endswith("FinLit's figures don't show whether what is counted changed.")          # the coordinator's ruling of 27 Dec 2026
     assert D.to_text(doc).count("4.0 times") == 1                    # a fact is said once: line one has it
     assert said[1] == "Its operating margin is well under its best year. It was 9.5% in FY26, against 12.0% in FY23."
     over = A.overview(who("TITAN"))

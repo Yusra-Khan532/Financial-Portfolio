@@ -184,7 +184,7 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
         points.append({"claim": f"For {now[0]}, which has not ended, it has declared {{d.open}} a share so far.", "meaning": "More may follow, so it is not set beside the finished years."})
-    chart = {"kind": "chart", "form": "bar", "title": f"{F.whose(short)} dividend a share by year", "unit": "inr", "x": [p for p, _ in years], "series": [{"name": "Dividend a share", "values": [v for _, v in years]}], "source": src} if whole and len(years) >= 3 else None
+    chart = {"kind": "chart", "form": "bar", "title": F.ran(f"{F.whose(short)} dividend a share", years[0][1], years[-1][1], f"{{d.{years[0][0].lower()}}}", f"{{d.{years[-1][0].lower()}}}", f", {years[0][0]} to {years[-1][0]}"), "unit": "inr", "x": [p for p, _ in years], "series": [{"name": "Dividend a share", "values": [v for _, v in years]}], "source": src} if whole and len(years) >= 3 else None
     whose = {"consolidated": " The part of the profit is of the whole group's (consolidated).", "standalone": " The part of the profit is of the company's own, without its subsidiaries (standalone)."}
     scope = "Dividends are counted for the year they were declared for, adjusted for later splits and bonuses" + ("." if gap or whole else "; a year not shown has no dividend on record.") + (whose[basis] if f"p.{end}" in doc.cells else "")
     return _finish("measure", sym, name, doc, verdict, scope, [table, chart, {"kind": "points", "title": "What stands out", "items": points[:5]} if len(points) >= 2 else None,

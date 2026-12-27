@@ -107,7 +107,7 @@
   },
   {
    "kind": "scope",
-   "text": "Worked out from the figures in your question. It is a sum, not a forecast of what any investment will return. The rate stays the same for the whole term, with no fees and no early payments."
+   "text": "Worked out from the figures in your question. The rate stays the same for the whole term, with no fees and no early payments."
   },
   {
    "kind": "table",
@@ -178,7 +178,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "inr0",
-   "title": "What each year's payments go to",
+   "title": "Interest takes less, and the loan more, of each year's payments",
    "x": [
     "Year 1",
     "Year 2",

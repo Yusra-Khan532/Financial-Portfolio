@@ -81,7 +81,8 @@ def _years(b: A._Base) -> List[_Point]:
         said = f"it owed {x.c('debt')} at the end of {y.last}, against an operating profit of {x.c('op')} in the year"
         out.append(_Point(False, 5.5, "debt", said[0].upper() + said[1:] + ".", said))
     if y.owes_faster():
-        out.append(_Point(False, 3, "debt", f"Borrowings grew faster than sales: from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
+        out.append(_Point(False, 2, "debt", y.unsure_words()) if y.unsure() else
+                   _Point(False, 3, "debt", f"Borrowings grew faster than sales: from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
     if (x.v("np") or 0) < 0:
         out.append(_Point(False, 8, "loss", f"It made a net loss of {x.size('np')} in {y.last}.", f"its net loss of {x.size('np')} in {y.last}"))
     return out
@@ -380,7 +381,7 @@ def _depends(b: A._Base, right: List[_Point], pe: Optional[float], held: Any = N
     if x is not None and x.main and about == "margin":
         out.append({"claim": w(f"Whether its operating margin gets back to {x.c('opm', x.main)}."), "meaning": w(f"It was {x.c('opm')} in the {x.period('now')} quarter: each further point of margin is one more rupee kept from every hundred of sales.")})
     elif x is not None and about == "other income":
-        out.append({"claim": "Whether profit holds up without other income of this size.", "meaning": w(f"It brought {x.c('oi')} in the {x.period('now')} quarter, {x.c('ois')} of profit before tax. Gains of that kind need not come again.")})
+        out.append({"claim": "Whether profit holds up without other income of this size.", "meaning": w(f"It brought {x.c('oi')} in the {x.period('now')} quarter, {x.c('ois')} of profit before tax. {'Gains of that kind need not come again.' if x.gain('now') else "FinLit doesn't hold what it is made of."}")})
     elif about == "loss":
         out.append({"claim": "Whether, and when, it makes a profit.", "meaning": "Until then it needs money from lenders or shareholders, or from what it already has."})
     elif about == "debt" and not A.unsure_debt(b.who):

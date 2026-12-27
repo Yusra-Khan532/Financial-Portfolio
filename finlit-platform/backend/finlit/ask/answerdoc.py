@@ -240,7 +240,7 @@ def words_in(text: Any, cells: Dict[str, Any]) -> int:
 def _texts(b: Dict[str, Any]) -> List[Tuple[str, str]]:
     """(where, words) for every string of a block in which a cell may be named."""
     k, out = b.get("kind"), []
-    for f in ("title", "text", "note", "term", "formula", "example", "emptyWhy", "claim"):
+    for f in ("title", "text", "detail", "note", "term", "formula", "example", "emptyWhy", "claim"):
         if isinstance(b.get(f), str):
             out.append((f, b[f]))
     for i, x in enumerate(b.get("items") or []):
@@ -386,7 +386,7 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
 
 CHECKS: Dict[str, Callable[..., List[str]]] = {
     "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
-    "definition": _text_block(120, ("text", "formula", "example")),
+    "definition": _text_block(120, ("text", "detail", "formula", "example")),
     "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,
     "twosides": _check_sides, "timeline": _items(2, 6, ("date", "what", "source")), "quote": _items(1, 3, ("text", "speaker", "source")),
     "watch": _items(1, 3, ("measure",)), "sources": _items(1, 30, ("id", "name")), "followups": _items(2, 3, ("text",)),
@@ -635,7 +635,7 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
             out += [s(side["title"])] + ["- " + s(x) for x in side.get("points") or []] + (["- " + s(side["emptyWhy"])] if side.get("emptyWhy") else [])
         return head + out
     if k == "definition":
-        return head + [s(b["text"])] + ([f"How it is worked out: {s(b['formula'])}"] if b.get("formula") else []) \
+        return head + [s(b["text"]) + (f" {s(b['detail'])}" if b.get("detail") else "")] + ([f"How it is worked out: {s(b['formula'])}"] if b.get("formula") else []) \
             + ([f"Example (made-up figures): {s(b['example'])}"] if b.get("example") else [])
     if k == "timeline":
         return head + [f"- {day(x['date']) or x['date']}: {s(x['what'])}" + (f" {s(x['why'])}" if x.get("why") else "") for x in b["items"]]
@@ -687,7 +687,8 @@ def schema() -> Dict[str, Any]:
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
         block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
-        block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
+        block("definition", ["text"], term=text, text=text, detail=text, formula=text,          # `detail`: the rest of the text, one press away
+               example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
         block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text, about=text), 1, 3)),
         block("watch", ["items"], title=text, items=arr(obj(["measure"], measure=text, why=text, date=text), 1, 3)),

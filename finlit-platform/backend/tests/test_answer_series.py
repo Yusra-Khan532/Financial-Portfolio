@@ -116,7 +116,7 @@ async def test_inflation_gives_the_month_before_the_year_before_and_food():
     assert lead(doc) == "India's CPI inflation was 5.54% in Sep 2026, up from 5.10% in Aug 2026 and 2.05% a year earlier."
     said = D.to_text(doc)
     assert "Food prices rose 7.36% on a year earlier." in said and "It doesn't hold which foods drove it." in said
-    assert "It is inside the RBI's range, above its target. The government has set the target at 4%, and inflation has to stay between 2% and 6%." in said
+    assert "It was above the repo rate, which stood at 5.25%." in said          # the coordinator's ruling of 27 Dec 2026: no target until its notification has been read
     assert "The next inflation figure is due on 12 Jan 2027." in said          # not the one already out, nor another country's
 
 
@@ -170,7 +170,7 @@ async def test_a_line_that_starts_later_than_asked_says_so():
 
 async def test_the_rupee_gives_the_day_before_and_the_year():
     doc = await made("CUR-01")
-    assert lead(doc) == "One US dollar cost \u20b994.50 on 24 Dec 2026, up from \u20b994.49 on 23 Dec 2026. A year earlier it was \u20b991.89, so it has risen 2.8% since."
+    assert lead(doc) == "One US dollar cost \u20b994.50 on 24 Dec 2026, up from \u20b994.49 on 23 Dec 2026. A year earlier it was \u20b991.89, so a dollar costs 2.8% more."          # the coordinator's ruling of 27 Dec 2026
     assert "A higher figure means a weaker rupee." in D.to_text(doc)
 
 
@@ -182,7 +182,7 @@ async def test_gold_is_the_exchange_s_ten_grams_and_no_jeweller_s_price():
 
 async def test_the_two_indices_at_their_last_close():
     doc = await made("MKT-01")
-    assert lead(doc) == "At the close on 24 Dec 2026: the Nifty 50 at 26,150.40, up 0.42% and the Sensex at 85,410.15, down 0.10%."
+    assert lead(doc) == "The Nifty 50 closed at 26,150.40 on 24 Dec 2026, up 0.42%, and the Sensex at 85,410.15, down 0.10%."          # the coordinator's ruling of 27 Dec 2026
     chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
     assert len(chart["series"]) == 2 and all(90 < v < 130 for s in chart["series"] for v in s["values"] if v is not None)
 
@@ -216,16 +216,10 @@ def test_other_questions_are_left_alone(q):
     assert A.asked(q) is None
 
 
-async def test_the_inflation_target_has_its_own_source_and_the_years_it_is_set_for():
-    from finlit import macro
-    assert A.TARGET[:2] == (macro.TARGET, macro.BAND)
-    line = next(ln for ln in Path(macro.__file__).read_text().splitlines() if ln.startswith("TARGET, BAND"))
-    assert "1 April 2026 to 31 March 2031 (gazette, 25 March 2026)" in line          # where the years and the source are held
-    doc = await made("ECO-07")
-    assert "That is for 1 Apr 2026 to 31 Mar 2031." in D.to_text(doc) and "gazette" in D.to_text(doc)
-    old = page()          # another figure on the page than the one whose years are held: no target is told
-    old["targetWatch"] = {"target": 5.0, "band": [2.0, 6.0]}
-    assert "target" not in D.to_text(await made("ECO-07", **{"/api/macro": old}))
+async def test_no_inflation_target_is_told_while_its_notification_is_unread():
+    # the coordinator's ruling of 27 Dec 2026: the page's own target has no source read first-hand, so the answer leaves it out
+    said = D.to_text(await made("ECO-07"))
+    assert "target" not in said and "gazette" not in said and page()["targetWatch"]["target"] == 4.0
 
 
 async def test_both_indices_start_at_a_hundred_exactly():
@@ -235,4 +229,4 @@ async def test_both_indices_start_at_a_hundred_exactly():
 
 async def test_a_period_not_held_is_said_under_line_one():
     doc = await made("MKT-02")
-    assert "The return over 10 years isn't held: FinLit's closes start on 12 Dec 2017." in doc["blocks"][1]["text"] and D.to_text(doc).index("isn't held") < D.to_text(doc).index("| Period")
+    assert "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so ten years isn't held." in lead(doc) and D.to_text(doc).count("isn't held") == 1          # the coordinator's ruling of 27 Dec 2026: in line one, once

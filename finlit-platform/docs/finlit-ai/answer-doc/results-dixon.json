@@ -884,16 +884,6 @@
    "source": "s3",
    "display": "₹344 crore"
   },
-  "np.first": {
-   "value": 171.19,
-   "unit": "inr_cr",
-   "period": "Dec 2024",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹171 crore",
-   "short": "171"
-  },
   "np.last": {
    "value": 343.66,
    "unit": "inr_cr",
@@ -903,6 +893,16 @@
    "loss": true,
    "display": "₹344 crore",
    "short": "344"
+  },
+  "np.was": {
+   "value": 670.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹670 crore",
+   "short": "670"
   }
  },
  "blocks": [
@@ -1162,7 +1162,7 @@
   },
   {
    "kind": "chart",
-   "title": "Net profit went up from {np.first} to {np.last} over eight quarters",
+   "title": "Net profit was {np.last}, against {np.was} a year earlier",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

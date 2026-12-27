@@ -80,7 +80,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "At the close on 24 Dec 2026: the Nifty 50 at {now0}, up {day0} and the Sensex at {now1}, down {day1}.",
+   "text": "The Nifty 50 closed at {now0} on 24 Dec 2026, up {day0}, and the Sensex at {now1}, down {day1}.",
    "sources": [
     "s1"
    ]
@@ -162,7 +162,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "num",
-   "title": "The past year, each starting at a hundred",
+   "title": "The Nifty 50 and the Sensex rose by about the same over the past year",
    "x": [
     "Dec 2025",
     "Jan 2026",
@@ -217,7 +217,7 @@
     }
    ],
    "source": "s1",
-   "note": "Each point is the month's last close, so different levels can be compared.",
+   "note": "Each line starts at a hundred, so different levels can be compared. Each point is the month's last close.",
    "sources": [
     "s1"
    ]

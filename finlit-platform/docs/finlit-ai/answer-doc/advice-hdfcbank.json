@@ -13,7 +13,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹95,132 crore"
   },
   "r10.1": {
@@ -21,7 +21,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "9.4%"
   },
   "q.exp.now": {
@@ -439,7 +439,7 @@
     ]
    },
    "sources": [
-    "s2",
+    "s3",
     "s4"
    ],
    "claims": false
@@ -557,7 +557,7 @@
    "kind": "sources",
    "items": [
     {
-     "id": "s2",
+     "id": "s3",
      "name": "FinLit Learn: Private Sector Bank, how companies here make money",
      "date": "2026-12-18",
      "link": "/learn/sectors/financial-services/banks/private-sector-bank?view=full"

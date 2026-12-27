@@ -407,6 +407,7 @@
    "kind": "verdict",
    "text": "Eternal told the exchange on 4 Dec 2026: “Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited”. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}.",
    "sources": [
+    "s4",
     "s5"
    ]
   },
@@ -421,17 +422,17 @@
     {
      "date": "2026-12-25",
      "what": "“The order received from Deputy Commissioner of State Tax, Pune, Maharashtra”",
-     "source": "s2"
+     "source": "s3"
     },
     {
      "date": "2026-12-04",
      "what": "“Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited”",
-     "source": "s3"
+     "source": "s4"
     }
    ],
    "sources": [
-    "s2",
-    "s3"
+    "s3",
+    "s4"
    ]
   },
   {
@@ -608,13 +609,13 @@
    "kind": "sources",
    "items": [
     {
-     "id": "s2",
+     "id": "s3",
      "name": "General Updates, filed with the exchange",
      "date": "2026-12-25",
      "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_25122026102247_EternaltaxDec2026signed.pdf"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "name": "General Updates, filed with the exchange",
      "date": "2026-12-04",
      "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_04122026120709_signedUpdateonAcquisitionandSale.pdf"

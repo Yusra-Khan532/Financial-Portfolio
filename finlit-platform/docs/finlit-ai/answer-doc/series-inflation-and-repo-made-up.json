@@ -89,7 +89,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct2",
-   "title": "CPI inflation and the repo rate, each month since Jan 2014",
+   "title": "Inflation was above the repo rate in {months} of {all} months since Jan 2014",
    "x": [
     "Jan 2014",
     "Feb 2014",
@@ -608,10 +608,10 @@
        "cell": "cnow"
       },
       "c2": {
-       "cell": "chi"
+       "text": "{chi} (Dec 2014)"
       },
       "c3": {
-       "cell": "clo"
+       "text": "{clo} (Jan 2014)"
       }
      }
     },
@@ -625,10 +625,10 @@
        "cell": "rnow"
       },
       "c2": {
-       "cell": "rhi"
+       "text": "{rhi} (Jan 2014)"
       },
       "c3": {
-       "cell": "rlo"
+       "text": "{rlo} (May 2020)"
       }
      }
     }

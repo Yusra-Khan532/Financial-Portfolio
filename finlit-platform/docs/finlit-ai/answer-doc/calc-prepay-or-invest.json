@@ -72,6 +72,38 @@
    "source": "s1",
    "display": "₹26,109"
   },
+  "at6": {
+   "value": 6,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "6%"
+  },
+  "at8": {
+   "value": 8,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "8%"
+  },
+  "at10": {
+   "value": 10,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "10%"
+  },
+  "at12": {
+   "value": 12,
+   "unit": "pctn",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "12%"
+  },
   "if.0": {
    "value": -54180,
    "unit": "inr0",
@@ -197,7 +229,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "inr0",
-   "title": "Investing less prepaying, by what the investment earns a year",
+   "title": "Investing ends ahead only where it earns more a year than the loan costs",
    "x": [
     "5%",
     "6%",
@@ -297,7 +329,7 @@
   },
   {
    "kind": "table",
-   "title": "Where each one ends ahead: above nought investing, below nought prepaying",
+   "title": "Investing less prepaying: a minus means prepaying ends ahead",
    "columns": [
     {
      "key": "name",
@@ -317,7 +349,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "The investment earns six in a hundred a year"
+       "text": "The investment earns {at6} a year"
       },
       "v": {
        "cell": "if.0"
@@ -328,7 +360,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "The investment earns eight in a hundred a year"
+       "text": "The investment earns {at8} a year"
       },
       "v": {
        "cell": "if.1"
@@ -339,7 +371,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "The investment earns ten in a hundred a year"
+       "text": "The investment earns {at10} a year"
       },
       "v": {
        "cell": "if.2"
@@ -350,7 +382,7 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "The investment earns twelve in a hundred a year"
+       "text": "The investment earns {at12} a year"
       },
       "v": {
        "cell": "if.3"

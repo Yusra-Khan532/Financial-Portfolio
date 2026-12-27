@@ -8,12 +8,20 @@
   "name": "HDFC Bank and ITC"
  },
  "cells": {
+  "bwhy.0": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "27%"
+  },
   "a.np.y1": {
    "value": 19806.63,
    "unit": "inr_cr",
    "period": "Dec 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹19,807 crore",
    "short": "19,807"
@@ -23,7 +31,7 @@
    "unit": "inr_cr",
    "period": "Mar 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹20,351 crore",
    "short": "20,351"
@@ -33,7 +41,7 @@
    "unit": "inr_cr",
    "period": "Jun 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹19,245 crore",
    "short": "19,245"
@@ -43,7 +51,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹20,700 crore",
    "short": "20,700"
@@ -53,7 +61,7 @@
    "unit": "inr_cr",
    "period": "Dec 2025 to Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹80,102 crore",
    "short": "80,102",
@@ -73,7 +81,7 @@
    "unit": "pct",
    "period": "over 5 years",
    "basis": null,
-   "source": "s3",
+   "source": "s5",
    "display": "19.0%"
   },
   "a.roe.now": {
@@ -81,7 +89,7 @@
    "unit": "pct",
    "period": "last 12 months",
    "basis": null,
-   "source": "s3",
+   "source": "s5",
    "display": "13.3%"
   },
   "a.pe.now": {
@@ -89,7 +97,7 @@
    "unit": "x",
    "period": "last 12 months",
    "basis": null,
-   "source": "s3",
+   "source": "s5",
    "display": "16.6 times"
   },
   "a.np.now": {
@@ -97,7 +105,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹20,700 crore",
    "short": "20,700"
@@ -107,7 +115,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹19,611 crore",
    "short": "19,611"
@@ -117,7 +125,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+5.6%",
    "derived": {
@@ -134,7 +142,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹1,00,696 crore",
    "short": "1,00,696"
   },
@@ -143,7 +151,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹91,902 crore",
    "short": "91,902"
   },
@@ -152,7 +160,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+9.6%",
    "derived": {
@@ -169,7 +177,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "9.6%",
    "derived": {
     "formula": "the size of the change",
@@ -184,7 +192,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹1,29,359 crore",
    "short": "1,29,359"
   },
@@ -193,7 +201,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹1,18,561 crore",
    "short": "1,18,561"
   },
@@ -202,7 +210,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+9.1%",
    "derived": {
@@ -219,7 +227,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "9.1%",
    "derived": {
     "formula": "the size of the change",
@@ -234,7 +242,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹95,132 crore",
    "short": "95,132"
   },
@@ -243,7 +251,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹50,667 crore",
    "short": "50,667"
   },
@@ -252,7 +260,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹44,464 crore",
    "short": "44,464",
@@ -270,7 +278,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹86,994 crore",
    "short": "86,994"
   },
@@ -279,7 +287,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹46,741 crore",
    "short": "46,741"
   },
@@ -288,7 +296,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹40,253 crore",
    "short": "40,253",
@@ -306,7 +314,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+10.5%",
    "derived": {
@@ -323,7 +331,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "10.5%",
    "derived": {
     "formula": "the size of the change",
@@ -338,7 +346,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "5.6%",
    "derived": {
     "formula": "the size of the change",
@@ -353,7 +361,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹7,125 crore",
    "short": "7,125"
   },
@@ -362,7 +370,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹27,825 crore",
    "short": "27,825"
@@ -372,7 +380,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "25.6%",
    "derived": {
     "formula": "tax as a share of profit before tax",
@@ -388,7 +396,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹6,295 crore",
    "short": "6,295"
   },
@@ -397,7 +405,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "loss": true,
    "display": "₹25,906 crore",
    "short": "25,906"
@@ -407,7 +415,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "24.3%",
    "derived": {
     "formula": "tax as a share of profit before tax",
@@ -423,7 +431,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹50,029 crore",
    "short": "50,029",
    "derived": {
@@ -440,7 +448,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹45,161 crore",
    "short": "45,161",
    "derived": {
@@ -457,7 +465,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "−₹4,868 crore",
    "short": "−4,868",
@@ -475,7 +483,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹4,868 crore",
    "short": "4,868",
    "derived": {
@@ -491,7 +499,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+₹4,211 crore",
    "short": "+4,211",
@@ -509,7 +517,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹4,211 crore",
    "short": "4,211",
    "derived": {
@@ -525,7 +533,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹34,227 crore",
    "short": "34,227"
   },
@@ -534,7 +542,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹31,567 crore",
    "short": "31,567"
   },
@@ -543,7 +551,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+₹2,660 crore",
    "short": "+2,660",
@@ -561,7 +569,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹2,660 crore",
    "short": "2,660",
    "derived": {
@@ -577,7 +585,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "+₹1,919 crore",
    "short": "+1,919",
@@ -595,7 +603,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "display": "₹1,919 crore",
    "short": "1,919",
    "derived": {
@@ -611,7 +619,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s4",
    "signed": true,
    "display": "−₹84 crore",
    "short": "−84",
@@ -631,7 +639,7 @@
    "unit": "inr_cr",
    "period": "Dec 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹4,931 crore",
    "short": "4,931"
@@ -641,7 +649,7 @@
    "unit": "inr_cr",
    "period": "Mar 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹5,388 crore",
    "short": "5,388"
@@ -651,7 +659,7 @@
    "unit": "inr_cr",
    "period": "Jun 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹4,394 crore",
    "short": "4,394"
@@ -661,7 +669,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹4,168 crore",
    "short": "4,168"
@@ -671,7 +679,7 @@
    "unit": "inr_cr",
    "period": "Dec 2025 to Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹18,882 crore",
    "short": "18,882",
@@ -691,7 +699,7 @@
    "unit": "pct",
    "period": "last 12 months",
    "basis": null,
-   "source": "s5",
+   "source": "s7",
    "display": "26.4%"
   },
   "b.pe.now": {
@@ -699,7 +707,7 @@
    "unit": "x",
    "period": "last 12 months",
    "basis": null,
-   "source": "s5",
+   "source": "s7",
    "display": "19.6 times"
   },
   "b.np.now": {
@@ -707,7 +715,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹4,168 crore",
    "short": "4,168"
@@ -717,7 +725,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹5,126 crore",
    "short": "5,126"
@@ -727,7 +735,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−18.7%",
    "derived": {
@@ -744,7 +752,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹30,578 crore",
    "short": "30,578"
   },
@@ -753,7 +761,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹21,256 crore",
    "short": "21,256"
   },
@@ -762,7 +770,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "+43.9%",
    "derived": {
@@ -779,7 +787,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "43.9%",
    "derived": {
     "formula": "the size of the change",
@@ -794,7 +802,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹5,645 crore",
    "short": "5,645"
@@ -804,7 +812,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹6,695 crore",
    "short": "6,695"
@@ -814,7 +822,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−15.7%",
    "derived": {
@@ -831,7 +839,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "15.7%",
    "derived": {
     "formula": "the size of the change",
@@ -846,7 +854,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹5,598 crore",
    "short": "5,598"
@@ -856,7 +864,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "−₹25.7 crore",
    "short": "−25.7"
   },
@@ -865,7 +873,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹5,623 crore",
    "short": "5,623",
@@ -883,7 +891,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹6,912 crore",
    "short": "6,912"
@@ -893,7 +901,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹88.1 crore",
    "short": "88.1"
   },
@@ -902,7 +910,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "loss": true,
    "display": "₹6,824 crore",
    "short": "6,824",
@@ -920,7 +928,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−17.6%",
    "derived": {
@@ -937,7 +945,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "17.6%",
    "derived": {
     "formula": "the size of the change",
@@ -952,7 +960,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−19.0%",
    "derived": {
@@ -969,7 +977,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "19.0%",
    "derived": {
     "formula": "the size of the change",
@@ -984,7 +992,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "18.5%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -1000,7 +1008,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "31.5%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -1016,7 +1024,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹25.7 crore",
    "short": "25.7",
    "derived": {
@@ -1032,7 +1040,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹1,050 crore",
    "short": "−1,050",
@@ -1050,7 +1058,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹1,050 crore",
    "short": "1,050",
    "derived": {
@@ -1066,7 +1074,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹114 crore",
    "short": "−114",
@@ -1084,7 +1092,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹114 crore",
    "short": "114",
    "derived": {
@@ -1100,7 +1108,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹507 crore",
    "short": "507"
   },
@@ -1109,7 +1117,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹584 crore",
    "short": "584"
   },
@@ -1118,7 +1126,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹77 crore",
    "short": "−77",
@@ -1136,7 +1144,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹77 crore",
    "short": "77",
    "derived": {
@@ -1152,7 +1160,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹491 crore",
    "short": "491"
   },
@@ -1161,7 +1169,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹435 crore",
    "short": "435"
   },
@@ -1170,7 +1178,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹56 crore",
    "short": "−56",
@@ -1188,7 +1196,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹56 crore",
    "short": "56",
    "derived": {
@@ -1204,7 +1212,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹38.3 crore",
    "short": "38.3"
   },
@@ -1213,7 +1221,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹20.1 crore",
    "short": "20.1"
   },
@@ -1222,7 +1230,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹18.2 crore",
    "short": "−18.2",
@@ -1240,7 +1248,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹18.2 crore",
    "short": "18.2",
    "derived": {
@@ -1256,7 +1264,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "signed": true,
    "display": "−₹1,314 crore",
    "short": "−1,314",
@@ -1274,7 +1282,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "₹1,314 crore",
    "short": "1,314",
    "derived": {
@@ -1290,7 +1298,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s6",
    "display": "18.7%",
    "derived": {
     "formula": "the size of the change",
@@ -1305,7 +1313,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s7",
+   "source": "s9",
    "display": "₹20,454 crore"
   },
   "say0.1": {
@@ -1313,7 +1321,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s7",
+   "source": "s9",
    "display": "+5.1%"
   },
   "say0.2": {
@@ -1321,17 +1329,19 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s7",
+   "source": "s9",
    "display": "27%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "These are two different businesses, so only their profits can be set side by side. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by} and ITC's net profit fell {b.np.by}.",
+   "text": "These are two different businesses, so only their profits can be set side by side. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by}; ITC's net profit fell {b.np.by}, as its cigarette segment profit fell {bwhy.0} after the excise of 1 Feb 2026.",
    "sources": [
     "s2",
-    "s4"
+    "s4",
+    "s6",
+    "s9"
    ]
   },
   {
@@ -1468,10 +1478,10 @@
     }
    ],
    "sources": [
-    "s2",
-    "s3",
     "s4",
-    "s5"
+    "s5",
+    "s6",
+    "s7"
    ]
   },
   {
@@ -1517,23 +1527,34 @@
      ]
     }
    ],
-   "source": "s1",
+   "source": "s3",
    "marks": [
     0,
     7
    ],
    "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size. ITC's Mar 2025 holds a large one-off gain or charge. It is left out, as a gap.",
    "sources": [
-    "s1"
+    "s3"
    ]
   },
   {
-   "kind": "howtoread",
+   "kind": "points",
    "title": "What lies behind the quarter",
-   "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-   "source": "s7",
+   "items": [
+    {
+     "claim": "ITC's revenue includes the cigarette excise from 1 Feb 2026.",
+     "meaning": "Net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+     "about": "report",
+     "source": "s9"
+    },
+    {
+     "claim": "HDFC Bank: no reason is held.",
+     "meaning": "FinLit's reports don't say what lies behind its quarter. The parts that moved it are in the points below."
+    }
+   ],
    "sources": [
-    "s7"
+    "s2",
+    "s9"
    ]
   },
   {
@@ -1561,17 +1582,17 @@
     }
    ],
    "sources": [
-    "s2",
-    "s4"
+    "s4",
+    "s6"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to compare a lender with another company",
    "text": "A lender's interest is its raw material, so its sales, margin and debt do not mean what they mean elsewhere. Only the profit, how it moved and what is paid for it can be set side by side.",
-   "source": "s6",
+   "source": "s8",
    "sources": [
-    "s6"
+    "s8"
    ]
   },
   {
@@ -1587,44 +1608,52 @@
    ],
    "sources": [
     "s2",
-    "s4"
+    "s4",
+    "s6",
+    "s9"
    ]
   },
   {
    "kind": "sources",
    "items": [
     {
-     "id": "s1",
+     "id": "s2",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, risks and who is most exposed",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
+    },
+    {
+     "id": "s3",
      "name": "FinLit company report, quarterly results, HDFC Bank, ITC",
      "link": "/stocks/HDFCBANK#financials"
     },
     {
-     "id": "s2",
+     "id": "s4",
      "name": "FinLit company report, quarterly results, HDFC Bank, quarter ended 30 Sep 2026",
      "link": "/stocks/HDFCBANK#financials"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "name": "FinLit company report, ratios, HDFC Bank",
      "link": "/stocks/HDFCBANK#ratios"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "name": "FinLit company report, quarterly results, ITC, quarter ended 30 Sep 2026",
      "link": "/stocks/ITC#financials"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "name": "FinLit company report, ratios, ITC",
      "link": "/stocks/ITC#ratios"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "name": "FinLit Glossary: Net profit",
      "link": "/glossary/net-profit"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "name": "FinLit Learn: Fast Moving Consumer Goods, company snapshots",
      "date": "2026-12-20",
      "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"

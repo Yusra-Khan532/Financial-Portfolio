@@ -191,7 +191,7 @@ def test_a_quarter_missing_from_the_middle_is_a_gap_on_the_chart():
     keep = [i for i in range(12) if i != 9]                                # Mar 2026 is not held
     ch = block(results("RELIANCE", cut("RELIANCE", keep)), "chart")
     assert ch["x"] == ["Dec 2024", "Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
-    assert ch["series"][0]["values"][5] is None and "seven quarters" in ch["title"]
+    assert ch["series"][0]["values"][5] is None and ch["title"].endswith("a year earlier")          # the coordinator's ruling of 27 Dec 2026: the two marked bars, no count of quarters
 
 
 # ------------------------------------------------------------------------------------------------ findings, not rows said again
@@ -365,9 +365,9 @@ def test_an_earlier_quarter_bent_by_a_one_off_says_so():
 
 def test_a_chart_s_title_gives_the_direction_when_the_latest_is_no_extreme():
     doc = results("IDEA")
-    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit went up from \u20b94,712 crore to \u20b94,981 crore over eight quarters"
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit was \u20b94,981 crore, against \u20b94,685 crore a year earlier"          # the coordinator's ruling of 27 Dec 2026
     doc = results("RELIANCE")
-    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Net profit went up from \u20b918,540 crore to \u20b925,548 crore over eight quarters"
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Net profit was \u20b925,548 crore, against \u20b918,165 crore a year earlier"          # the coordinator's ruling of 27 Dec 2026
 
 
 # ------------------------------------------------------------------------------------------------ the company's own words
@@ -550,7 +550,7 @@ def FIVE_MORE(sym):
 
 def test_a_chart_s_two_ends_within_two_percent_are_about_the_same():
     fin = copy.deepcopy(FIVE["RELIANCE"])
-    for last, says in ((18_700.0, "Net profit is about the same as eight quarters ago, between "), (19_000.0, "Net profit went up from ")):          # the first is 18,540
+    for last, says in ((18_400.0, "Net profit is about the same as a year earlier, "), (18_700.0, "Net profit was \u20b918,700 crore, against \u20b918,165 crore a year earlier"), (19_000.0, "Net profit was \u20b919,000 crore, against \u20b918,165 crore a year earlier")):          # the coordinator's ruling of 27 Dec 2026
         fin["quarterly"]["pl"]["rows"]["net_profit"][-1] = last
         doc = F.results("RELIANCE", "Reliance Industries", fin)
         assert D.validate(doc) == [] and D.said(block(doc, "chart")["title"], doc["cells"]).startswith(says)

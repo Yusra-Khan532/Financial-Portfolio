@@ -884,16 +884,6 @@
     ]
    }
   },
-  "op.first": {
-   "value": 4712.4,
-   "unit": "inr_cr",
-   "period": "Dec 2024",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹4,712 crore",
-   "short": "4,712"
-  },
   "op.last": {
    "value": 4981.0,
    "unit": "inr_cr",
@@ -903,6 +893,16 @@
    "loss": true,
    "display": "₹4,981 crore",
    "short": "4,981"
+  },
+  "op.was": {
+   "value": 4685.1,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,685 crore",
+   "short": "4,685"
   }
  },
  "blocks": [
@@ -1205,7 +1205,7 @@
   },
   {
    "kind": "chart",
-   "title": "Operating profit went up from {op.first} to {op.last} over eight quarters",
+   "title": "Operating profit was {op.last}, against {op.was} a year earlier",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

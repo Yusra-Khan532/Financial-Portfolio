@@ -799,12 +799,29 @@ def went(x: _Lines) -> str:
     return "loss" if (x.v("np") or 0) < 0 else "up" if (x.pct("np") or 0) > 0 else "down"
 
 
-def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str) -> Tuple[str, bool]:
+def ran(name: str, first: float, last: float, a: str, b: str, when: str = "") -> str:
+    """A line's finding, for its picture's title: where it began and where it stands (`a`, `b`: their cells). Within two in a hundred of its start it is "about the same"."""
+    if abs(last - first) < 0.02 * abs(first):
+        return f"{name} ended about where it began, at {b}{when}"
+    return f"{name} went {'up' if last > first else 'down'} from {a} to {b}{when}"
+
+
+def both_ran(one: str, a: float, two: str, b: float, when: str) -> str:
+    """Two lines from one start: which way each went. `a`, `b`: their changes in percent."""
+    way = lambda v: "rose" if v > 0 else "fell" if v < 0 else "held steady"          # noqa: E731
+    if way(a) != way(b):
+        return f"{one} {way(a)} and {two} {way(b)} {when}"
+    if abs(a - b) < 0.5 or a == 0:
+        return f"{one} and {two} {way(a)} by about the same {when}"
+    return f"{one} {way(a)} {'more' if abs(a) > abs(b) else 'less'} than {two} {when}"
+
+
+def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str, stem: str = "lies") -> Tuple[str, bool]:
     """(words that follow the result: "on sales up 77.6%: Blinkit's net order value rose 79%", whether they are about its sales), or ('', False)."""
     np = x.v("np")
     if np is None or x.main != "then":
         return "", False
-    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")))
+    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")), stem)
     if kind == "sales":
         return (f"on {x.low('rev')} up {mark(x.by('rev'))}: {told}", True) if (x.pct("rev") or 0) > 0 else ("", False)
     return (told, False) if kind != "against" else ("", False)
@@ -819,7 +836,7 @@ def also(d: Any, words: Any, x: _Lines) -> str:
     if kind != "against" or not told:
         return ""
     if "treasury income" in told and (x.pct("oi") or 0) > 0:          # the table under it shows other income higher: never one without the other
-        return "Other income rose as a whole. " + told[0].upper() + told[1:]
+        return "Other income rose, though treasury income fell"
     return told[0].upper() + told[1:]
 
 
@@ -958,13 +975,13 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
     elif last in (max(held), min(held)) and max(held) != min(held):
         title = f"{name} was the {'highest' if last == max(held) else 'lowest'} of the {n} quarters shown"
     else:
-        low, high = min(held), max(held)
-        ends = D.show(held[0], "inr_cr"), D.show(last, "inr_cr")
-        if ends[0] == ends[1]:
-            title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
-        else:                                              # the direction first: where it began and where it stands
-            title = f"{name} is about the same as {n} quarters ago, between {at_end('low', low)} and {at_end('high', high)}" if abs(last - held[0]) < 0.02 * abs(held[0]) else \
-                f"{name} went {'up' if last > held[0] else 'down'} from {at_end('first', held[0])} to {at_end('last', last)} over {n} quarters"
+        was = next((v for v, k in zip(vals, back) if k == 12), None)
+        if was is not None:                                # the two bars that carry a figure, so that the title can be found in the picture
+            title = f"{name} is about the same as a year earlier, {at_end('last', last)} against {at_end('was', was)}" if abs(last - was) < 0.02 * abs(was) else \
+                f"{name} was {at_end('last', last)}, against {at_end('was', was)} a year earlier"
+        else:                                              # no year-earlier bar: only the last one carries a figure
+            how = "about the same as" if abs(last - held[0]) < 0.02 * abs(held[0]) else "higher than" if last > held[0] else "lower than"
+            title = f"{name} was {at_end('last', last)}, {how} in {q['periods'][idx[vals.index(held[0])]]}"          # type: ignore[index]
     more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}
@@ -1061,7 +1078,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         return {"name": f"{'Net loss' if lost and k == 'np' else 'Loss before tax' if lost else x.names[k]}, {now_p}", "cell": (x.size(k) if lost else x.c(k))[1:-1], "good": "down" if lost else _good(k), **({"change": x.chg(k)} if main and x.chg(k) else {}), **({"says": says} if says else {})}
     _, _, seen = _series(q, "net_profit")
     held = [v for v in seen if v is not None]
-    place = f"the {'highest' if held[-1] == max(held) else 'lowest'} in {NUMBERS[len(held)]} quarters" if len(held) >= 4 and seen[-1] is not None \
+    word = ("largest loss" if held[-1] == min(held) else "") if held and held[-1] < 0 else "highest" if held and held[-1] == max(held) else "lowest"          # "the lowest" of a loss would read as the smallest
+    place = f"the {word} in {NUMBERS[len(held)]} quarters" if word and len(held) >= 4 and seen[-1] is not None \
         and held[-1] in (max(held), min(held)) and max(held) != min(held) else ""
     keys = [k for k in (("np", "nii", "pbt") if kind == "bank" else ("np", "nii", "rev") if kind == "nbfc" else ("np", "rev", "op")) if x.v(k) is not None]
     if len(keys) >= 2:

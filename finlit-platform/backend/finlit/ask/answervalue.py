@@ -116,6 +116,10 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
             if key == "sales_cagr":
                 second = f"Its sales grew {{{sym.lower()}.{key}}} a year over five years, against {{mid.{key}}} in the middle of the same companies."
         links = {names[s]: f"/stocks/{s}" for s, _ in held}
+        bars = sorted([(names[s], round(float(f["pe"]), 1)) for s, f in [held[0], *peers]] + [("Middle of the peers", mids["pe"])], key=lambda t: -t[1])
+        side = where or ("above the middle of its peers" if pe > mids["pe"] else "below the middle of its peers" if pe < mids["pe"] else "level with the middle of its peers")
+        blocks["bars"] = {"kind": "chart", "form": "bar", "unit": "x", "title": f"{F.whose(short)} P/E is {side}", "x": [n for n, _ in bars], "series": [{"name": "P/E", "values": [v for _, v in bars]}],
+                          "marks": [i for i, (n, _) in enumerate(bars) if n in (short, "Middle of the peers")], "source": src}
     else:
         got = who["ratios"]["latest"]["pe"]
         doc.put(f"{sym.lower()}.pe", D.cell(round(pe, 1), "x", str(got.get("period") or "").replace("TTM", "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
@@ -126,11 +130,13 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         vals = [v for _, v in past]
         for cid, v in (("own.low", min(vals)), ("own.high", max(vals)), ("own.mid", round(median(vals), 1))):
             doc.put(cid, D.cell(v, "x", span, src))
+        for cid, (p, v) in (("own.first", past[0]), ("own.last", past[-1])):
+            doc.put(cid, D.cell(v, "x", p, src))
         side = "above" if pe > max(vals) else "below" if pe < min(vals) else "inside"
         own = f"That is {side} its own range of {{own.low}} to {{own.high}} at the year ends from {span}."
         second = own
         points.insert(0, {"claim": "In the middle of its own past years it traded at {own.mid} a year's profit.", "meaning": f"The figures are for the year ends from {span}; loss years are left out."})
-        blocks["chart"] = {"kind": "chart", "form": "line", "title": f"{F.whose(short)} P/E at each year end", "unit": "x", "x": [p for p, _ in past], "series": [{"name": "P/E", "values": vals}], "source": src}
+        blocks["chart"] = {"kind": "chart", "form": "line", "title": F.ran(f"{F.whose(short)} P/E", vals[0], vals[-1], "{own.first}", "{own.last}", f" at the year ends, {past[0][0]} to {past[-1][0]}"), "unit": "x", "x": [p for p, _ in past], "series": [{"name": "P/E", "values": vals}], "source": src}
     points.append({"claim": f"At {{{sym.lower()}.pe}} a year's profit, the price counts on profit " + ("growing for years." if pe >= 30 else "growing steadily." if pe >= 15 else "growing little."),
                    "meaning": "If profit grows more slowly than that, the P/E can fall even in a year when profit rises."})
     if len(points) >= 2:
@@ -151,7 +157,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in blocks.values() if b.get("source")}
     out = {"v": D.VERSION, "type": "valuation", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": cells,
-           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("table", "chart", "points", "howtoread", "nothold") if k in blocks],
+           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("table", "chart", "bars", "points", "howtoread", "nothold") if k in blocks],
                       {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]},
                       {"kind": "followups", "items": [{"text": t} for t in (f"How has {short} changed over the last five years?", f"How were {F.whose(short)} latest results?", *([f"Compare {short} and {names[peers[0][0]]}"] if near else []))]}]}
     if links:

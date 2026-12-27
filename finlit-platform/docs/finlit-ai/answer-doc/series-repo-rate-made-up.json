@@ -34,11 +34,11 @@
   },
   "c0": {
    "value": 0.5,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "4 Dec 2026",
    "basis": null,
    "source": "s1",
-   "display": "0.5 percentage points"
+   "display": "0.50 percentage points"
   },
   "r1": {
    "value": 5.5,
@@ -50,7 +50,7 @@
   },
   "c1": {
    "value": 0.25,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "7 Oct 2026",
    "basis": null,
    "source": "s1",
@@ -66,7 +66,7 @@
   },
   "c2": {
    "value": 0.25,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "5 Dec 2025",
    "basis": null,
    "source": "s1",
@@ -82,11 +82,11 @@
   },
   "c3": {
    "value": 0.5,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "6 Jun 2025",
    "basis": null,
    "source": "s1",
-   "display": "0.5 percentage points"
+   "display": "0.50 percentage points"
   },
   "r4": {
    "value": 6.0,
@@ -98,7 +98,7 @@
   },
   "c4": {
    "value": 0.25,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "9 Apr 2025",
    "basis": null,
    "source": "s1",
@@ -114,11 +114,27 @@
   },
   "c5": {
    "value": 0.25,
-   "unit": "ppn",
+   "unit": "pp2",
    "period": "7 Feb 2025",
    "basis": null,
    "source": "s1",
    "display": "0.25 percentage points"
+  },
+  "ch.first": {
+   "value": 4.0,
+   "unit": "pct2",
+   "period": "Oct 2021",
+   "basis": null,
+   "source": "s1",
+   "display": "4.00%"
+  },
+  "ch.last": {
+   "value": 5.25,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.25%"
   },
   "cpi": {
    "value": 5.54,
@@ -283,7 +299,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct2",
-   "title": "Repo rate at each month's end",
+   "title": "The repo rate went up from {ch.first} to {ch.last}, Oct 2021 to Sep 2026",
    "x": [
     "Oct 2021",
     "Nov 2021",
@@ -414,6 +430,7 @@
     }
    ],
    "source": "s1",
+   "note": "Each point is the rate at the month's end.",
    "sources": [
     "s1"
    ]
