@@ -80,6 +80,36 @@ def test_two_finance_meanings_go_to_the_senses_table(monkeypatch):
     fake.pick = lambda a, q: (("term", "Earnings per share") if "share" in q else ("none",)) if a == "EPS" else None
     fake.term_named = lambda name, terms: next((t for t in terms if t.get("term", "").startswith(name)), None)
     monkeypatch.setitem(sys.modules, "finlit.ask.senses", fake)
+    import finlit.ask
+    monkeypatch.setattr(finlit.ask, "senses", fake, raising=False)     # once the real table is imported, "from . import" reads the attribute
     assert term_of("What is the EPS of one share of Vega Foods?") == "Earnings per share (EPS)"
     assert term_of("What is EPS for Vega Foods?") is None
     assert term_of("what is the nav of this fund") == "Net asset value (NAV)"          # not in the table: as before
+
+
+ARC = "Asset reconstruction company (ARC)"
+
+
+@pytest.mark.parametrize("question", ["story arc of paytm", "Will the arc of growth continue?", "paytm's arc since listing",
+                                      "the arc for the year ahead", "an arc of good results"])
+def test_arc_in_plain_use_is_never_the_asset_reconstruction_company(question):
+    assert not (E.glossary_meaning(question, "") or "").startswith(ARC), question
+
+
+@pytest.mark.parametrize("question", ["what is an arc", "What is an ARC?", "ARC", "an arc and the bad loans of yes bank",
+                                      "an arc for stressed assets", "an arc and npas", "an arc and the lenders"])
+def test_arc_is_the_term_in_capitals_asked_or_as_an_arc_beside_bad_loans_or_a_lender(question):
+    assert (E.glossary_meaning(question, "") or "").startswith(ARC), question
+
+
+@pytest.mark.parametrize("question", ["ev sales in october", "EV sales in Oct 2026", "EV sales of two-wheeler makers", "ev registrations and ev sales",
+                                      "ev sales of tata motors", "evs sales units this year"])
+def test_ev_before_sales_with_a_month_a_maker_or_registrations_is_electric_vehicles_so_no_term(question):
+    assert E.ev_vehicles(question)
+    assert not (E.glossary_meaning(question, "") or "").startswith(("EV/sales", "Enterprise value")), question
+
+
+def test_ev_sales_as_the_valuation_still_reads():
+    assert not E.ev_vehicles("ev sales multiple of itc") and not E.ev_vehicles("what is the ev sales of itc")
+    assert (E.glossary_meaning("ev sales and ev cfo of itc", "") or "").startswith("EV/sales and EV/CFO"), "the valuation alias"
+    assert (E.glossary_meaning("car of yes bank", "") or "").startswith("Capital adequacy ratio (CAR)")   # "X of" still makes car the term

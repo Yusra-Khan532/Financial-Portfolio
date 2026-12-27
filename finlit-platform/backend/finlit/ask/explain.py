@@ -359,12 +359,30 @@ EVERYDAY_FIRST = frozenset("abs arc car cape ira mad pi re safe sam spa swift sd
 PLAIN_ACRONYMS = frozenset(FINANCE_FIRST) | EVERYDAY_FIRST
 
 
+_ARC_FIELD = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\bstressed\b|\blenders?\b|\bbanks?\b|\bnbfcs?\b|\bdefaults?\b")
+# EV before "sales" with a month, a maker or registrations is electric vehicles sold, never EV/sales (the coordinator, 27 Dec 2026); the
+# Glossary's "ev sales" alias is two words, so the acronym groups above never see it
+_EV_SOLD = re.compile(r"\bevs? sales\b")
+_EV_FRAME = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|\bregistrations?\b|\bmakers?\b|\bmanufacturers?\b|"
+                       r"\bautomakers?\b|\boems?\b|\bmotors?\b|\bauto\b|\bautomobiles?\b|\btwo[- ]wheelers?\b|\bscooters?\b|\bcars?\b|"
+                       r"\bbuses\b|\bunits\b|\bvolumes?\b")
+
+
+def ev_vehicles(question: str) -> bool:
+    """"ev sales in october", "EV sales of two-wheeler makers": electric vehicles sold, so no EV term. Pure: tested."""
+    low = " ".join((question or "").lower().split())
+    return bool(_EV_SOLD.search(low) and _EV_FRAME.search(low))
+
+
 def _asked_as_term(key: str, low: str) -> bool:
     """The everyday-first word asked as a term: "what is an arc", "what does car mean", "Titan's car", "car of / for a lender", "car ratio"."""
     k = re.escape(key)
     if key == "safe":
         return bool(re.search(r"\bsafe (?:note|notes|agreement|agreements)\b", low))
-    return bool(re.search(r"\b(?:what(?:'s| is| are| does)|define|meaning of|explain)\s(?:an?\s|the\s)?" + k + r"\b|\b\w+'s " + k + r"\b|"
+    asked = r"\b(?:what(?:'s| is| are| does)|define|meaning of|explain)\s(?:an?\s|the\s)?" + k + r"\b"
+    if key == "arc":                         # "story arc of", "the arc of growth": asked, or "an arc" beside bad loans or a lender only
+        return bool(re.search(asked, low) or (re.search(r"\ban arcs?\b", low) and _ARC_FIELD.search(low)))
+    return bool(re.search(asked + r"|\b\w+'s " + k + r"\b|"
                           r"\b" + k + r" (?:of|for) \w|\b" + k + r" ratio\b|\b" + k + r" means?\b", low))
 
 
@@ -432,6 +450,8 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
             if " " not in k and not acronym:            # one generic word ("peers", "trend", "account") is no measure named
                 continue
             if acronym and not acronym_ok(k, text, t):  # "car" is not CAR, "sip" of tea is not a SIP (the coordinator's two groups)
+                continue
+            if re.match(r"evs?\b", k) and ev_vehicles(text):  # electric vehicles sold, not an EV measure
                 continue
             if acronym:                                 # two finance meanings (LTV, PCR, EV ...): the words beside it decide, or none
                 t = _sense_of(k, text, t)
