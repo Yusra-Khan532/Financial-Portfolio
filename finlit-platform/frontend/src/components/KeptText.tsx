@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { serverPage } from "../lib/serverPage";
 import { keptDelay } from "../lib/retryRules";
-import { ServerCopy } from "../stock/ServerCopy";
+import { textFirst } from "../lib/textFirst";
+import { ServerCopy, TextWhileLoading } from "../stock/ServerCopy";
 import "../styles/preparing.css";
 
 type Query = { data: unknown; error: unknown; failureReason: unknown; isError: boolean; isFetching: boolean; errorUpdatedAt: number; refetch: () => unknown };
@@ -44,6 +45,8 @@ export function useKeptText(q: Query, what: string): { view: ReactNode; title: s
   }, [wait, q.isFetching, q.errorUpdatedAt]);
 
   if (!waiting) return { view: null, title: null };
+  // task #666: the page opened with that text, so it stays where it is until the data is in, with the same words at the foot of the screen once it is late
+  if (textFirst(pathname) && !failure && !failed) return { title: page.title, view: <TextWhileLoading page={page} after={KEPT_AFTER_MS} note="The live page is still loading." /> };
   if (up !== pathname && !failure) return { view: null, title: page.title };
   const bad = failed || !!failure;
   return { title: page.title, view: (

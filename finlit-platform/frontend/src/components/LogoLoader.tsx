@@ -12,6 +12,8 @@ import { SlowNote, useSlow } from "./LoadState";
 import { routeTitle } from "../lib/routeTitle";
 import { isLongPage } from "../lib/nav";
 import { servedTitle } from "../lib/title";
+import { textFirst } from "../lib/textFirst";
+import { TextWhileLoading } from "../stock/ServerCopy";
 
 export function LogoMark({ play = false, className = "" }: { play?: boolean; className?: string }) {
   return (
@@ -48,6 +50,9 @@ export function LogoLoader({ size = "md", label = "Loading", className = "" }: {
 export function PageLoading({ label = "Loading", size = "lg", route = false }: { label?: string; size?: Size; /** the router's loading screen: it names the page being opened in the tab (task #660, SW-16) */ route?: boolean }) {
   const slow = useSlow(true);
   useEffect(() => { if (route) document.title = servedTitle() ?? routeTitle(location.pathname); }, [route]);
+  // task #666: the page opened with the server's text on screen: it stays, and no logo comes over it, while the page's code loads
+  const text = route ? textFirst(location.pathname) : null;
+  if (text) return <TextWhileLoading page={text} note={slow ? <SlowNote /> : label} after={slow ? 0 : 20_000} />;
   const box = <div className="ll-full"><div className="ll-stack"><LogoLoader size={size} label={label} />{slow && <SlowNote />}</div></div>;
   // S6 (task #666): while a long page's code loads, the loader keeps a screen's height below its logo box (which does not move), so the page
   // note, the questions and the footer under it wait below the fold. They sat on a phone's screen and were pushed off it when the report came:
