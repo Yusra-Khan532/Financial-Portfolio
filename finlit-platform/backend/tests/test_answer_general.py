@@ -777,3 +777,15 @@ def test_the_parts_a_question_lists_that_the_document_lacks_are_named():
                            "Foreign ownership of insurers of up to 100% is allowed.") == "defence and banking"                # REG-12
     assert G.missing_parts("What are the FDI caps for insurance, defence and banking?", "Nothing of them.") == ""          # none: not a part
     assert G.missing_parts("What is the repo rate?", "6.00%") == ""
+
+
+def test_finlit_s_own_talk_about_reading_and_a_circular_s_file_number_are_never_said():
+    lead = _p("lead", "faq", "SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. "
+              "NPCI's own monthly page could not be read as text, so later months are not given here. "
+              "Their sites refuse FinLit's reader, so FinLit does not quote them. The measures began on 20 Nov 2024.",
+              "Questions people ask > What changed in SEBI's F&O rules for individual traders?", "fo")
+    doc = G.general("What changed in SEBI's F&O rules for individual traders?", [lead], [])
+    assert doc is not None and D.validate(doc) == []
+    text = D.to_text(doc)
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("SEBI's circular of 1 Oct 2024 set six measures")
+    assert "CIR/" not in text and "could not be read" not in text and "FinLit's reader" not in text

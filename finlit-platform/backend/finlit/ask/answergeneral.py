@@ -21,10 +21,11 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
-from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
+from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _sentences, _stems, asks_same,  # noqa: F401
                       faq_lead, strict_match)
 from .asksubject import _FIRST_CLAUSE
 from .faqlead import _names as _qnames
+from .faqlead import _plain as _page_text
 from .faqlead import ANSWERED_AS, answer_line, shares_subject, unframed
 from .faqlead import straight as _straight
 
@@ -92,6 +93,20 @@ def _show(text: str) -> str:
 def _shown_name(source: Any) -> str:
     """A source as the member reads it: its levels split by "›", never by an escaped "&gt;" (the coordinator, 27 Dec 2026)."""
     return re.sub(r"\s+>\s+", " \u203a ", html.unescape(" ".join(str(source or "").split())))
+
+
+# FinLit's own talk about its reading is never said to the member (B7's hand-over, point 6): "NPCI's own monthly page could not be read as
+# text", "their sites refuse FinLit's reader"; a circular's file number is the source's business, not line one's (REG-01).
+_OWN_TALK = re.compile(r"could not be read|not be read as text|FinLit's reader|refuses? FinLit|FinLit could not (?:read|open|reach)", re.I)
+_FILE_NO = re.compile(r"\s?\((?:SEBI|RBI|IRDAI|PFRDA)/[A-Z0-9][A-Za-z0-9/._-]{4,80}\)")
+
+
+def _plain(piece: Dict[str, Any]) -> str:
+    """A piece's words as the member may read them: without FinLit's own talk about reading, and without a circular's file number."""
+    text = _FILE_NO.sub("", _page_text(piece))
+    if not _OWN_TALK.search(text):
+        return text
+    return " ".join(x for x in _sentences(text) if not _OWN_TALK.search(x))
 
 
 class _Made:
