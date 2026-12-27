@@ -932,8 +932,10 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         found.sort(key=lambda f: (not f.first, f.late, -f.effect))
         if not any(f.good for f in found) and x.main == "then" and min(x.pct("rev") or 0, x.pct("op") or 0) > 0:          # growth is never passed over, slow as it was
             x.c("op"), x.c("op", "then")
-            d.put("op.more", D.derive("difference", "this quarter's operating profit less the year-earlier quarter's", ["op.now", "op.then"], d.cells, "inr_cr", f"{x.period('now')} against {x.period('then')}"))
-            found.append(Finding(True, 0, "Sales and operating profit both grew. Operating profit was {op.more} more than a year earlier.", "sales and operating profit both grew"))
+            span = f"{x.period('now')} against {x.period('then')}"          # the very cells the bars use, so one amount is never shown two ways
+            d.cells["op.eff"] = D.derive("difference", "this quarter less the other quarter", ["op.now", "op.then"], d.cells, "inr_cr", span, signed=True)
+            d.cells["op.effby"] = D.derive("size", "the size of the amount", ["op.eff"], d.cells, "inr_cr", span)
+            found.append(Finding(True, 0, "Sales and operating profit both grew. Operating profit was {op.effby} more than a year earlier.", "sales and operating profit both grew"))
     now_p, main = x.period("now"), x.main
     blocks: Dict[str, Optional[Dict[str, Any]]] = {}
 
@@ -1005,8 +1007,15 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         text += ". FinLit does not hold the same quarter a year earlier"
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
+    cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
+    without = _without(d, words, q["ends"][q["i"]]) if main == "then" else ""
     verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
-                       companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else "", _without(d, words, q["ends"][q["i"]]) if main == "then" else "")
+                       cause, without)
+    # what line one already gives is not told again under the bars
+    given = [D.said(t, d.cells).rstrip(".") for t in (cause, without) if t and t.rstrip(".") in verdict]
+    rest = [w for w in behind if not any(g in re.sub(r"\bCr\b", "crore", w["text"]) for g in given)]
+    if given and len(rest) < len(behind):
+        blocks["told"] = companywords.told(d, "What lies behind the quarter", [("", w) for w in rest]) if rest else None
     body = [blocks[k] for kind_ in BLOCKS["results"] for k in (("told", "quote", kind_) if kind_ == "twosides" else () if kind_ == "quote" else (kind_,)) if blocks.get(k)]          # the why stands straight after the bars
     return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": d.cells,
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": text + "."}, *body, {"kind": "sources", "items": d.sources},

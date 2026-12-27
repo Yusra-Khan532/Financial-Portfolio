@@ -483,8 +483,9 @@ def test_growth_is_never_passed_over_and_the_reason_a_report_holds_stands_in_lin
     doc = _fresh("DIXON", "Dixon Technologies")
     assert D.validate(doc) == [] and verdict(doc) == ("Dixon Technologies' net profit fell 48.7% to \u20b9344 crore in the Sep 2026 quarter, after a smaller fair-value gain on its "
                                                       "Aditya Infotech stake than a year earlier.")
-    assert points(doc, "left") == ["Sales and operating profit both grew. Operating profit was \u20b935.5 crore more than a year earlier."]
+    assert points(doc, "left") == ["Sales and operating profit both grew. Operating profit was \u20b936 crore more than a year earlier."]
     assert any(p.startswith("Operating profit grew far more slowly than sales. Sales were 46.7% higher and operating profit 6.3% higher") for p in points(doc, "right"))
+    assert "What lies behind the quarter" not in D.to_text(doc)          # line one has given it
     assert "other owners of group companies" in D.to_text(doc)          # 530 before tax less 121 of tax is not 344
 
 

@@ -959,20 +959,20 @@
    }
   },
   "say0.0": {
-   "value": "₹6,738 crore",
+   "value": "34.0%",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
-   "display": "₹6,738 crore"
+   "source": "s3",
+   "display": "34.0%"
   },
   "say0.1": {
-   "value": "₹76,170 crore",
+   "value": "₹96,920 crore",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
-   "display": "₹76,170 crore"
+   "source": "s3",
+   "display": "₹96,920 crore"
   },
   "say1.0": {
    "value": "34.0%",
@@ -1012,6 +1012,22 @@
    "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s2",
+   "display": "₹6,738 crore"
+  },
+  "say0.2": {
+   "value": "₹5,531 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹5,531 crore"
+  },
+  "say0.3": {
+   "value": "₹6,738 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
    "display": "₹6,738 crore"
   }
  },
@@ -1337,24 +1353,11 @@
    ]
   },
   {
-   "kind": "points",
+   "kind": "howtoread",
    "title": "What lies behind the quarter",
-   "items": [
-    {
-     "claim": "How FinLit's report puts it.",
-     "meaning": "Tata Motors Passenger Vehicles made a loss after {say0.0} of exceptional charges at JLR; a year earlier its {say0.1} profit held a one-off demerger gain.",
-     "about": "report",
-     "source": "s2"
-    },
-    {
-     "claim": "Jul–Sep 2026 revenue rose {say1.0} to {say1.1}.",
-     "meaning": "It reported a loss of {say1.2} after {say1.3} of exceptional charges for JLR job cuts and write-downs.",
-     "about": "report",
-     "source": "s3"
-    }
-   ],
+   "text": "Jul–Sep 2026 revenue rose {say0.0} to {say0.1}, but it reported a loss of {say0.2} after {say0.3} of exceptional charges for JLR job cuts and write-downs.",
+   "source": "s3",
    "sources": [
-    "s2",
     "s3"
    ]
   },
