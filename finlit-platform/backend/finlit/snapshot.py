@@ -213,6 +213,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     one = oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows)
     one["ratios"] = oneoff.ratio_entries(pl, pl_q, ratio_view.get("latest") or {}, pl_rows, pl_q_rows)   # ROE, margins, growth: own base each
     ratio_view["oneOff"] = oneoff.with_lines(one)
+    ratio_view["oneOff"]["items"] = oneoff.period_items(ratio_view["oneOff"], ratio_view.get("latest") or {})   # the list under the meters
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})

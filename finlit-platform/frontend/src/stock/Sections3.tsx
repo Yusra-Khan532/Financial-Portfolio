@@ -12,7 +12,7 @@ import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
-import { OneOffMark, notRated, peNotCompared, peNotComparedWithPast } from "./oneOffMark";
+import { OneOffMark, notRated, oneOffOf, peNotCompared, peNotComparedWithPast } from "./oneOffMark";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -183,6 +183,11 @@ function ValuationHistory({ r }: { r: Ratios }) {
 /** The meter's plain sentence; for a figure made mostly of one-off items it says so (#2778). */
 export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
   const x = r.latest[m.key].value;
+  if (notRated(r, m.key) === "most" && oneOffOf(r, m.key)?.kind === "charge") {   // a charge cut the profit: no one-off is left in it
+    if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, after a large one-off charge.`;
+    if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, after a large one-off charge.`;
+    if (m.key === "roe") return `It earned ₹${nf(x, 1)} for every ₹100 of shareholders' money, after a large one-off charge.`;
+  }
   if (notRated(r, m.key) === "most") {
     if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, most of it one-off.`;
     if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, most of it from one-off items.`;
@@ -192,6 +197,17 @@ export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
 }
 
 export function OneOffLines({ r }: { r: Ratios }) {
+  // 27 Dec 2026 (coordinator): one item per one-off and period, naming every ratio it is inside, made by the backend; every ratio's mark
+  // leads to its item (an anchor per key, the first item a key appears in). A report built before then lists one item per ratio, as below.
+  const listed = r.oneOff?.items?.filter((x) => x.keys.some((k) => r.latest[k]));
+  if (listed) {
+    if (!listed.length) return null;
+    const seen = new Set<string>();
+    return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{listed.map((x, i) => {
+      const ids = x.keys.filter((k) => !seen.has(k)); ids.forEach((k) => seen.add(k));
+      return <li key={i} id={ids[0] ? `oneoff-${ids[0]}` : undefined}>{ids.slice(1).map((k) => <span key={k} id={`oneoff-${k}`} />)}{x.label && <><b>{x.label}</b> </>}{x.text}</li>;
+    })}</ul>;
+  }
   const items = (["pe", "roce"] as const).flatMap((k) => {
     const shown = r.latest[k];
     // the P/E's line can name both: one-off items inside it, and profit from a business sold or closed left out of it (never both for one item)

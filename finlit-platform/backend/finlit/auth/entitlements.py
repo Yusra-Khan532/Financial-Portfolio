@@ -203,6 +203,9 @@ def redact_section(section: str, data: Dict[str, Any], plan: str) -> Dict[str, A
         if isinstance(one, dict):   # the one-off line of a ratio this plan cannot see goes with the ratio (finlit/oneoff.py)
             data["oneOff"] = {k: ({rk: rv for rk, rv in (v or {}).items() if rk in latest} if k == "ratios"   # each profit ratio's entry goes with it
                                   else v if {"peLeftOut": "pe"}.get(k, k) in latest else None) for k, v in one.items()}   # peLeftOut goes with the P/E
+            if "items" in one:   # the list under the meters, made again from what this plan sees, so an item never names a ratio it can't
+                from ..oneoff import period_items
+                data["oneOff"]["items"] = period_items(data["oneOff"], latest)
     elif section == "stats":
         if not silver:  # the price-statistics charts are a Silver feature
             data.clear()

@@ -26,7 +26,8 @@ The test, on the figure's own inputs (the stored statements, as the page's ratio
   The level (coordinator, 27 Dec 2026), one rule for the page and for FinLit AI's answers:
     "some" - 15% up to 50%: the figure is shown with the line beside it, on the page and in answers;
     "most" - 50% or more, or a loss without them: the page still shows the figure with the line (never hidden), but an answer does not use it
-             in its first line, a ranking or a comparison (the cell says "mostly one-off items" and the line gives the figure and the amounts).
+             in its first line, a ranking or a comparison (the cell says "mostly one-off items", or for a charge "large one-off charge inside":
+             the profit left holds no one-off, a charge cut it; the line gives the figure and the amounts).
   The line is given only where these inputs reproduce the figure shown within 1% (P/E: market value / the four quarters' net profit; ROCE:
   EBIT over total assets less current liabilities, FinLit's own basis, or over equity plus borrowings): where the figure rests on another
   basis (a provider's own, another period) the level is "unproven", with no amounts.
@@ -135,7 +136,9 @@ def roce_entry(pl: Optional[dict], bs: Optional[dict], roce: Optional[float]) ->
         return None
     if not periods or not exc or not pbt or exc[-1] is None or pbt[-1] is None:
         return {"level": "unknown"}
-    f = (fc[-1] if fc else None) or 0.0
+    f = fc[-1] if fc else None
+    if f is None:                                          # finance costs blank: EBIT unknown, never PBT alone
+        return {"level": "unknown"}
     ebit = pbt[-1] + f
     caps = []                                              # the two capital bases a ROCE on the page is built on
     if assets and cl and assets[-1] is not None and cl[-1] is not None:
@@ -193,6 +196,31 @@ def _raw_checked(table: Optional[dict], raw_rows: Optional[list], n: int) -> Tup
     return table, False
 
 
+# the provider's fields behind the rows a base adds to profit before tax
+ZERO_FIELDS = {"finance_costs": ("financeCosts", "interestExpended"), "depreciation": ("depreciationAndAmortisation",)}
+
+
+def _zero_rows(table: Optional[dict], raw_rows: Optional[list]) -> Optional[dict]:
+    """The table with a finance costs or depreciation row of zeros where the normaliser dropped it because every raw period carries it as 0
+    (a company with no borrowings): zero stays zero. A row not reported stays missing, so the base needing it reads "unknown". Pure."""
+    if not table or not raw_rows:
+        return table
+    rows = table.get("rows") or {}
+    ends = [parse_date(e) for e in table.get("periodEnds") or []]
+    keyed = {parse_date(r.get("period_end")): r for r in raw_rows if isinstance(r, dict) and parse_date(r.get("period_end"))}
+    add = {}
+    for key, fields in ZERO_FIELDS.items():
+        if rows.get(key) or not ends or len(ends) != len(table.get("periods") or []):
+            continue
+        vals = []
+        for end in ends:
+            r = keyed.get(end)
+            got = [_num(r.get(f)) for f in fields] if r else []
+            vals.append(0.0 if got and any(v == 0 for v in got) and not any(v not in (None, 0) for v in got) else None)
+        add[key] = vals
+    return {**table, "rows": {**rows, **add}} if add else table
+
+
 def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest: Dict[str, Any], market_cap: Optional[float],
             pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None) -> Dict[str, Any]:
     """{"pe": entry or None, "roce": entry or None} for the ratios shown in `latest` (the page's ratio entries); pl_rows and pl_q_rows are
@@ -200,6 +228,7 @@ def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest
     out = {}
     for key, table, raw, n in (("pe", pl_q, pl_q_rows, 4), ("roce", pl, pl_rows, 1)):
         table, unknown = _raw_checked(table, raw, n)
+        table = _zero_rows(table, raw)
         shown = _value(latest, key)
         if unknown and shown is not None and (key != "pe" or shown > 0):
             out[key] = {"level": "unknown"}
@@ -228,10 +257,15 @@ def crore_text(v: float) -> str:
     return _cr(v)
 
 
+UNPROVEN_LINE = "FinLit can't rebuild this figure from the statements it holds, and one-off items fell in its period, so it isn't rated."
+
+
 def line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
     """The one line beside the ratio, the same neutral opening for every case (coordinator's wording). Pure."""
+    if entry and entry.get("level") == "unproven":         # not rated: the page says why, beside the grey badge (coordinator, 27 Dec 2026)
+        return UNPROVEN_LINE
     if not entry or entry.get("level") not in ("some", "most"):
-        return None                                        # nothing, "unproven" or "unknown": no line
+        return None                                        # nothing or "unknown": no line
     what = "a gain" if entry["kind"] == "gain" else "a charge"
     y = entry["pbtWithoutCr"]
     without = f"a loss of {_cr(y)}" if y < 0 else _cr(y)
@@ -248,7 +282,7 @@ def left_out_line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
 
 
 def with_lines(one: Dict[str, Any]) -> Dict[str, Any]:
-    """The entries with their page line added ("line"), for "some" and "most" only: the page shows the text as given, so the wording lives here
+    """The entries with their page line added ("line"), for "some", "most" and "unproven" (why it isn't rated) only: the page shows the text as given, so the wording lives here
     once, for the page and for FinLit AI. Pure."""
     say = {"peLeftOut": left_out_line}
     out = {}
@@ -281,13 +315,17 @@ GROWTH = {"profit_cagr_3y": 3, "profit_cagr_5y": 5, "profit_cagr": 5, "eps_cagr_
 def _period_inputs(pl: Optional[dict], pl_q: Optional[dict], period: str, with_fc: bool, with_dep: bool = False) -> Optional[Tuple[float, float, str]]:
     """(exceptional items, profit before tax [+ finance costs [+ depreciation]], period words) for a ratio's period, None where a figure is
     missing."""
+    # a figure the base needs (finance costs for EBIT, and depreciation for EBITDA) that is blank makes the base unknown, never 0: a base too small
+    # would make a one-off look bigger than it is (coordinator, 27 Dec 2026). Zero stays zero (_zero_rows fills a row dropped as all nil).
     if period == "TTM":
         exc, pbt, fc = _rows(pl_q, "exceptional_items")[-4:], _rows(pl_q, "profit_before_tax")[-4:], _rows(pl_q, "finance_costs")[-4:]
         dep = _rows(pl_q, "depreciation")[-4:]
         if len(exc) < 4 or len(pbt) < 4 or None in exc + pbt:
             return None
+        if (with_fc and (len(fc) < 4 or None in fc)) or (with_dep and (len(dep) < 4 or None in dep)):
+            return None
         periods = list((pl_q or {}).get("periods") or [])[-4:]
-        return (sum(exc), sum(pbt) + (sum(x or 0 for x in fc) if with_fc else 0.0) + (sum(x or 0 for x in dep) if with_dep else 0.0),
+        return (sum(exc), sum(pbt) + (sum(fc) if with_fc else 0.0) + (sum(dep) if with_dep else 0.0),
                 (f"the four quarters to {periods[-1]}" if periods else "the last four quarters"))
     periods = list((pl or {}).get("periods") or [])
     if period not in periods:
@@ -298,9 +336,11 @@ def _period_inputs(pl: Optional[dict], pl_q: Optional[dict], period: str, with_f
     p = pbt[i] if i < len(pbt) else None
     if e is None or p is None:
         return None
-    f = (fc[i] if i < len(fc) else None) or 0.0
+    f = fc[i] if i < len(fc) else None
     dep = _rows(pl, "depreciation")
-    d = (dep[i] if i < len(dep) else None) or 0.0
+    d = dep[i] if i < len(dep) else None
+    if (with_fc and f is None) or (with_dep and d is None):
+        return None
     return e, p + (f if with_fc else 0.0) + (d if with_dep else 0.0), period
 
 
@@ -319,6 +359,7 @@ def ratio_entries(pl: Optional[dict], pl_q: Optional[dict], latest: Dict[str, An
     """{ratio key: entry or None} for every profit-based ratio the page shows, on its own base and period. Pure."""
     q_table, q_unknown = _raw_checked(pl_q, pl_q_rows, 4)
     y_table, _ = _raw_checked(pl, pl_rows, 1)
+    q_table, y_table = _zero_rows(q_table, pl_q_rows), _zero_rows(y_table, pl_rows)
     out: Dict[str, Any] = {}
     for key, e in (latest or {}).items():
         if not isinstance(e, dict) or e.get("value") is None:
@@ -369,3 +410,75 @@ def ratio_line(entry: Optional[Dict[str, Any]]) -> Optional[str]:
     profit = {"ebit": "profit before interest and tax", "ebitda": "EBITDA"}.get(entry.get("base") or "", "profit before tax")
     return (f"One-off items are inside this figure: {what} of {_cr(entry['exceptionalCr'])} in {entry['period']}. "
             f"Without it, {profit} would have been {without}.")
+
+
+# ------------------------------------------------------------------------------------------------ the list under the meters (27 Dec 2026, coordinator)
+# One item per one-off and period, not one per ratio: on a phone five paragraphs repeated the same gain. An item names every ratio the one-off
+# is inside and each base's profit without it: "A one-off gain of ₹59,718 crore in the four quarters to Sep 2026 is inside: P/E, ROA and net
+# margin. Without it: profit before tax would have been a loss of ₹22,740 crore, profit before interest and tax ₹1,260 crore." The four
+# quarters first, then the years (newest first), then growth figures, then the ratios that aren't rated. A one-off inside one ratio only keeps
+# that ratio's own line ("this figure"). Each ratio's mark leads to its item (every key is an anchor there).
+_WITHOUT = {"pbt": "profit before tax", "net_profit": "profit before tax", "ebit": "profit before interest and tax", "ebitda": "EBITDA"}
+
+
+def _and(words: List[str]) -> str:
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _mid(label: str) -> str:
+    """A ratio's label inside a sentence: "Net margin" -> "net margin"; "P/E", "ROA" and "EBIT margin" stay as they are."""
+    return label[0].lower() + label[1:] if len(label) > 1 and label[0].isupper() and label[1].islower() else label
+
+
+def period_items(one: Optional[Dict[str, Any]], latest: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """[{"keys": [ratio keys], "label": the ratio's label or None, "text": the item}] for the ratios shown in `latest`. Pure."""
+    if not isinstance(one, dict):
+        return []
+    entries = [(k, one.get(k)) for k in ("pe", "roce")] + [(k, v) for k, v in (one.get("ratios") or {}).items()]
+    entries = [(k, e) for k, e in entries if isinstance(e, dict) and e.get("line") and isinstance(latest.get(k), dict)]
+
+    def label(k: str) -> str:
+        return str(latest[k].get("label") or k)
+    groups: Dict[tuple, List[tuple]] = {}
+    growth: Dict[str, List[str]] = {}
+    unrated: List[str] = []
+    for k, e in entries:
+        if e.get("level") == "unproven":
+            unrated.append(k)
+        elif "growth" in e:
+            growth.setdefault(e["line"], []).append(k)
+        elif e.get("level") in ("some", "most"):
+            groups.setdefault((e.get("kind"), e.get("exceptionalCr"), e.get("period")), []).append((k, e))
+
+    def order(key: tuple) -> tuple:
+        period = str(key[2] or "")
+        return (0 if not period.startswith("FY") else 1, "" if not period.startswith("FY") else "".join(chr(255 - ord(c)) for c in period))
+    out: List[Dict[str, Any]] = []
+    for key in sorted(groups, key=order):
+        members = groups[key]
+        keys = [k for k, _ in members]
+        if len(members) == 1:
+            out.append({"keys": keys, "label": label(keys[0]), "text": members[0][1]["line"]})
+            continue
+        kind, amount, period = key
+        withouts, seen = [], set()
+        for _, e in members:
+            base = e.get("base") or "pbt"
+            words = _WITHOUT.get(base, "profit before tax")
+            if words in seen:
+                continue
+            seen.add(words)
+            y = e["pbtWithoutCr"]
+            amount_without = f"a loss of {_cr(y)}" if y < 0 else _cr(y)
+            withouts.append(f"{words} would have been {amount_without}" if not withouts else f"{words} {amount_without}")
+        text = (f"A one-off {'gain' if kind == 'gain' else 'charge'} of {_cr(amount)} in {period} is inside: "
+                f"{_and([label(keys[0])] + [_mid(label(k)) for k in keys[1:]])}. Without it: {', '.join(withouts)}.")
+        out.append({"keys": keys, "label": None, "text": text})
+    for line_text, keys in growth.items():
+        out.append({"keys": keys, "label": _and([label(keys[0])] + [_mid(label(k)) for k in keys[1:]]), "text": line_text})
+    for k in unrated:
+        out.append({"keys": [k], "label": label(k), "text": UNPROVEN_LINE})
+    left = one.get("peLeftOut")
+    if isinstance(left, dict) and left.get("line") and isinstance(latest.get("pe"), dict):
+        out.append({"keys": ["pe"], "label": label("pe"), "text": left["line"]})
+    return out
