@@ -489,6 +489,192 @@ def default_opens(question: str) -> bool:
     return True
 
 
+# The coordinator (26 Dec 2026): decided by what is ASKED FOR, never by a word that is present. A question asking for a figure, a money
+# measure or how the company is doing is the explainer's whatever else it mentions; the ladder's own evidence answers only when the thing
+# asked is one the explainer has no line for. today, recently, lately, this week, filed, say, disclosed, in case, index, management and
+# board never decide alone. CodeQL care: literal alternations with word edges, bounded gaps ({0,40}) between literals, nothing unbounded.
+_MONEY = re.compile(
+    r"\b(?:revenues?|sales|turnover|top ?line|profits?|profitab\w*|earn\w*|income|loss(?:es)?|margins?|ebitda|ebit|cash|debt|borrow\w*|"
+    r"liabilit\w*|assets?|equity|eps|dividends?|valuations?|valued|pe ratio|roe|roce|roa|nim|npas?|bad loans?|capital|interest|costs?|"
+    r"expenses?|spend\w*|growth|grew|grow\w*|perform\w*|results?|numbers|figures?|quarter\w*|balance sheet|working capital|capex|"
+    r"inventor\w*|receivables?|payables?|tax|munafa|kamai|kamaai|kamaya|kamayi|kamata|kamati|kamate|bikri|karz|karza|karze|karj|karja|udhaar|"
+    r"order book|order inflow|book value|net worth|fcf|ratios?)\b|"
+    r"\bp ?/ ?e\b|\bhow (?:has|have|did|is|are|was) .{0,40}?\b(?:done|doing|do|fared|performed|performing)\b", re.I)
+# asked for, and never the explainer's whatever else is said: (pattern, what was asked in FinLit's own words)
+_ASKED_ALWAYS = (
+    (r"\bwhen (?:is|was|will|does|did) .{0,40}?\b(?:agm|egm|annual general meeting|record date|ex-date|ex date|book closure|listed|listing|ipo|"
+     r"board meeting|results? date)\b|\b(?:agm|egm|record date|ex-date|book closure) (?:date|kab)\b|\bdividend (?:date|record date|payment date|kab)\b|"
+     r"\bex-dividend\b|\bwhen is (?:the |its )?(?:agm|egm)\b|\b(?:agm|egm)\b", "its meeting, record and listing dates"),
+    (r"\bwhen (?:are|is|will|do|does) .{0,40}?\bresults?\b|\bresults? (?:date|kab)\b|\bresults? kab\b", "the date of its next results"),
+    (r"\b(?:what|how much|which) dividends?\b|\bdividends? (?:paid|declared|history|kitna|per share)\b|"
+     r"\b(?:did|has|have|will|when) .{0,40}?\b(?:pay|paid|declare\w*|announce\w*) .{0,20}?\bdividends?\b|\b(?:last|latest|recent|interim|final) dividends?\b|"
+     r"\bdividends? (?:diya|diye|di|mila|mile|de\w*)\b",
+     "its dividends and their dates"),
+    (r"\bwho (?:runs|heads|leads|manages|founded|owns the company)\b|\bwho (?:is|are|was|were) (?:the |its )?(?:ceo|cfo|md|chairman|chairperson|"
+     r"founders?|promoters?|independent directors?|directors?|board|management|key managerial)\b|\b(?:name|names) of (?:the|its) (?:ceo|cfo|"
+     r"md|chairman|chairperson|directors?|founders?)\b", "who runs it (its management and board)"),
+    (r"\b(?:isin|face value|lot size|bse code|nse code|scrip code)\b", "its identifiers (ISIN, codes, face value)"),
+    (r"\bcredit ratings?\b|\brating agenc\w*\b|\b(?:its|the) rating\b|\brated by\b", "its credit rating"),
+    (r"\b(?:court|nclt|lawsuits?|litigation|legal cases?|cases? against|sebi order|penalt(?:y|ies) (?:on|from|by))\b", "legal cases"),
+    (r"\bin (?:the )?(?:nifty|sensex)\b|\bnifty ?50\b|\bindex (?:member\w*|constituent\w*|inclusion)\b", "index membership"),
+    (r"\b(?:mutual funds?|which funds|fiis?|diis?|institutions?) (?:hold|own|holding|bought|sold)\b|\bwho (?:holds|owns)\b|"
+     r"\bshareholding( pattern)?\b|\bpromoter (?:holding|stake)\b|\bpledg\w*\b", "who holds its shares"),
+    (r"\bpromoters? (?:sell|sold|selling|buy|bought|buying)\b|\binsiders? (?:sell|sold|buy|bought)\b", "what its promoters and insiders traded"),
+    (r"\bhow many (?:employees|people work|staff|plants|factories)\b", "counts of its employees or plants"),
+    (r"\b(?:annual report|presentation|transcript|filing)\b.{0,40}?\b(?:say|said|says|mention\w*|talk\w*)\b", "the text of its reports and presentations"),
+    (r"\b(?:management|ceo|cfo|md|chairman|chairperson|promoters?|the call|concall|con-call|earnings call)\b"
+     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b", "what its management said in calls or guidance"),
+    (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b|\bkhabar\w*\b|\bsamachar\b",
+     "its latest news and announcements"),
+    (r"\bauditors?\b", "its auditors"),
+)
+# asked for when the question asks for no figure or money measure at all
+_ASKED_IF_NO_MONEY = (
+    (r"\b(?:news|announce\w*)\b", "its latest news and announcements"),
+    (r"\b(?:annual report|investor presentation|presentation|transcript)\b", "the text of its reports and presentations"),
+    (r"\bconcalls?\b|\bcon-calls?\b|\bearnings calls?\b|\bthe call\b|\bguidance\b|\boutlook\b|\bcommentary\b",
+     "what its management said in calls or guidance"),
+    (r"\b(?:management|board)\b.{0,20}?\b(?:kaisa|kaisi|kaise|good|bad|quality|trustworthy|honest|capable)\b|"
+     r"\bhow (?:is|good is) (?:the|its) (?:management|board)\b", "who runs it (its management and board)"),
+    (r"\b(?:subsidiar\w*|joint ventures?|associates?)\b", "its subsidiaries and associates"),
+    (r"\b(?:who|which) (?:are|is)\b.{0,40}?\b(?:customers|clients|customer|client)\b|\b(?:main|biggest|top|key) (?:customers|clients)\b", "its customers"),
+    (r"\b(?:won|win|wins|bagged|secured) .{0,20}?\borders?\b|\border wins?\b|\bnew orders?\b|\bcontracts? (?:won|bagged)\b", "its order wins"),
+    (r"\b(?:plants?|factor(?:y|ies)|employees)\b", "its plants and employees"),
+    (r"\b(?:bonus|split|buyback|rights issue|merger|demerger)\b", "its corporate actions"),
+)
+
+
+def asked_no_line(question: str) -> Optional[str]:
+    """What was asked, in FinLit's own words, when it is something the explainer has no line for; None when the question asks for a figure,
+    a money measure or how the company is doing (or makes a claim), or asks for nothing of the kind. Pure: tested."""
+    q = " ".join((own_part(question) or "").lower().replace("’", "'").split())
+    if not q or len(q) > 300:
+        return None
+    for rx, said in _ASKED_ALWAYS:
+        if re.search(rx, q):
+            return said
+    if claim_of(q) is not None or _MONEY.search(q):
+        return None
+    for rx, said in _ASKED_IF_NO_MONEY:
+        if re.search(rx, q):
+            return said
+    return None
+
+
+def no_line_said(question: str, name: str) -> Optional[str]:
+    """The honest first line for a question the explainer has no line for (the same reading as owns(), so it never contradicts the figures
+    under it): what was asked, in FinLit's own words, then that what follows is what FinLit's figures show. It says what this answer covers,
+    never that FinLit holds nothing (a filing may hold it). None for any other question. Pure: tested."""
+    said = asked_no_line(question)
+    return f"This answer doesn't include {said} for {name}; what FinLit's figures show follows." if said else None
+
+
+def face(question: str, sym: str, text: str, intro: str) -> str:
+    """The ladder's reply to a one-company question the explainer has no line for, never opened by the lead-in or the bare price card (the
+    coordinator, 26 Dec 2026): that opening gives way to no_line_said's line. Any other reply is returned as it is. Pure: tested."""
+    m = re.search(r"\*\*([^*\n]{2,80})\*\* \(" + re.escape(sym) + r"\)", text or "")
+    said = no_line_said(question, m.group(1) if m else sym)
+    if not said or not text:
+        return text
+    led_in = bool(intro) and text.startswith(intro)
+    body = text[len(intro):].lstrip("\n") if led_in else text
+    if not led_in and not text.startswith("**"):
+        return text
+    # the line says what THIS reply covers, so it goes in only when the reply holds nothing but the company card, FinLit Learn or the
+    # Glossary; when the ladder found evidence of its own, the lead-in is only taken away
+    facts = [x for x in body.split("\n") if x.startswith("- ")]
+    bare = all(x.startswith(("- Price:", "- 52-week range:", "- Market cap", "- P/E", "- P/B", "- Dividend yield", "- **")) or
+               "FinLit Learn" in x or "FinLit Glossary" in x for x in facts)
+    return (said + "\n\n" + body) if bare else body
+
+
+# The coordinator (26 Dec 2026, 77 questions on b7cc2904): a question is owned only on a POSITIVE sign that it asks about the business or its
+# money; a question with no such sign is the ladder's (held filings, events, insider trades: OWN-AI's rung), whatever it is. The signs: a
+# money word or measure (_MONEY), a measure of the Industry KPI registry by name, a claim about the business, how the company is doing, or
+# what the business is (what it does, an overview, an explain verb). Literal alternations with word edges and bounded gaps only (CodeQL).
+_BUSINESS = re.compile(
+    r"\bwhat (?:does|do) .{0,40}?\b(?:do|make|sell|offer|manufacture)\b|\bwhat is .{0,40}?\bbusiness\b|\bhow does .{0,40}?\b(?:make|earn) money\b|"
+    r"\bbusiness\w*\b|\bsegments?\b|\bproducts?\b|\boverview\b|\bsummar\w*\b|\bexplain\w*\b|\bwalk me through\b|\btell me about\b|"
+    r"\bbreak\w* (?:it |this )?down\b|\bsamjha\w*\b|\bbata\w*\b|\bkya kart[ai] h(?:ai|e|ain)\b|\bkaam kya\b|\bfundamentals?\b|"
+    r"\bhealth\w*\b|\bdoing\b|\bkais[aie] (?:hai|raha|rahi|rha|chal\w*)\b|\bstrong\b|\bweak\b|\bstab(?:le|ility)\b|\bpressure\b|\bmoney\b|"
+    # what a reader checks first, or the whole company in a few lines
+    r"\b(?:look at|watch|track|check|monitor)\b|\bkey things\b|\banalysts?\b|\bin (?:one|two|three|four|five|a few|\d+) (?:lines?|points?|words?|sentences?)\b|"
+    r"\bshort please\b|\bbriefly\b|\bin short\b|\bgood (?:company|business|shape)\b|\bin (?:good|bad|poor) shape\b|"
+    # the everyday words of the registry's operating measures (volumes, capacity, deposits, loan book, claims, people, occupancy, orders)
+    r"\bsell(?:s|ing)?\b|\bsold\b|\bship(?:s|ped|ping|ments?)?\b|\bproduc\w*\b|\bcapacity\b|\butili[sz]\w*\b|\bvolumes?\b|\bdeposits?\b|"
+    r"\bloans?\b|\bloan book\b|\blending\b|\bclaims?\b|\bpremiums?\b|\bhir(?:e|es|ed|ing)\b|\bheadcount\b|\battrition\b|\bleaving\b|"
+    r"\bfull\b|\boccupancy\b|\bload factor\b|\bsubscribers?\b|\busers\b|\bcustomers? (?:pay\w*|spend\w*)\b|\bpaying more\b|\bin hand\b|"
+    r"\border book\b|\bstores?\b|\bbranches\b|\bbookings?\b|\bprices? (?:hike|rise|increase)\w*\b|\braising prices\b", re.I)
+
+
+_MEASURE_NAMES: List[Any] = []
+
+
+def _measure_named(q: str) -> bool:
+    """Whether the question names a measure of the Industry KPI registry (its name without the bracket, or the bracket's abbreviation), as
+    whole words. Read once. Pure apart from the registry."""
+    if not _MEASURE_NAMES:
+        from ..kpireg import registry as R
+        names = set()
+        for ind in R.INDUSTRIES:
+            for k in ind.kpis:
+                bare = " ".join(re.sub(r"\([^()]*\)", " ", k.name).lower().split())
+                ab = re.search(r"\(([^()]*)\)", k.name)
+                names.update(x for x in (bare, ab.group(1).lower().strip() if ab else "") if len(x) >= 3)
+        _MEASURE_NAMES.append(re.compile(r"\b(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")\b"))
+    return bool(_MEASURE_NAMES[0].search(q.lower()))
+
+
+def own_sign(question: str) -> bool:
+    """The positive sign that a one-company question asks about the business or its money (see _BUSINESS above). Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())
+    return bool(q) and bool(_MONEY.search(q) or _BUSINESS.search(q) or claim_of(q) is not None or _measure_named(q))
+
+
+_OWN_PERIODS = re.compile(r"\b(?:this|last|previous|prior|same|latest) (?:quarter|year)\b|\b(?:quarter|year) (?:and|vs|versus|on|to) (?:the )?"
+                          r"(?:last|previous|prior)\b|\bq[1-4]\b.{0,20}?\bq[1-4]\b|\bfy ?\d{2,4}\b.{0,20}?\bfy ?\d{2,4}\b|\byear on year\b|"
+                          r"\bquarter on quarter\b|\byoy\b|\bqoq\b|\bpichhl[aei] (?:quarter|saal)\b", re.I)
+_OTHERS = re.compile(r"\bpeers?\b|\brivals?\b|\bcompetitors?\b|\bcompetition\b|\bindustry\b|\bsector\b|\bothers\b|\bother (?:companies|banks|firms)\b|"
+                     r"\bindex\b|\bnifty\b|\bsensex\b|\bmarket\b", re.I)
+
+
+def own_periods(question: str) -> bool:
+    """A comparison of one company's own periods ("Compare X's profit this quarter and last"): the explainer's, unlike a comparison with
+    peers, an index or another company (the comparison path). The company count is the caller's. Pure: tested."""
+    q = " ".join((question or "").split())
+    return bool(_OWN_PERIODS.search(q)) and not _OTHERS.search(q)
+
+
+def owns(question: str) -> bool:
+    """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
+    the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
+    Not owned: the price or a share move (the price card is right for it), the member's own holding, a comparison (the comparison path), a
+    definition (the ladder's meaning-first, OWN-AI's), a general topic naming a company only as an example, and advice (answered before).
+    Nor a question whose thing ASKED FOR is one the explainer has no line for (asked_no_line: who, what news, what someone said, when an
+    event is, who holds, counts of employees or plants, index membership, a rating, a case or an identifier); a question asking for a
+    figure, a money measure or how the company is doing stays owned whatever else it mentions. A one-figure lookup IS owned now. And only on
+    a positive sign (own_sign): a question with none is the ladder's. The company count is checked by the caller. Pure: tested."""
+    from . import answershape
+    from .advice import advice_intent
+    from .blueprints import is_comparison
+    from .cards import define_term
+    if not answershape.enabled():
+        return False
+    q = " ".join((question or "").split())
+    if not q or len(q) > 300:
+        return False
+    term = concept_term(q)                              # "What is EBITDA?" is a definition; "What is the outlook for X's margins?" is not
+    if term is not None and re.search(r"\w(?:'s|’s|s')(?:\s|$)", term):
+        term = None
+    if _MINE.search(q) or _EXAMPLE.search(q) or (is_comparison(q) and not own_periods(q)) or advice_intent(q) or define_term(q) or term:
+        return False
+    if asked_no_line(q):                                # people, news, what was said, dates, holders...: the ladder's own evidence answers
+        return False
+    if _PRICE.search(q) and claim_of(q) is None:
+        return False
+    return own_sign(q)                                  # no positive sign: the ladder answers (the coordinator, 26 Dec 2026)
+
+
 # the coordinator's (b), 26 Dec 2026: a measure asked ("bad loans going up or down") is read from the Industry KPI registry's served row for
 # the company; "before reading its annual report" gets the sector's reading points from FinLit Learn, tied to the company's held figures
 _BAD_LOANS = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bstressed (?:loans?|assets?)\b", re.I)
@@ -525,6 +711,17 @@ def no_reason(period: Optional[str]) -> str:
     "FinLit holds no reason" may be untrue; the answer says only what was read. Pure: tested."""
     when = f" for {period}" if period else ""
     return f"The figures read here don't give a reason; the results press release and the call{when} may."
+
+
+_OUTLOOK = re.compile(r"\boutlook\b|\bguidance\b|\bguided\b|\bnext (?:quarter|year)\b|\bgoing forward\b|\bahead\b|\bwill .{0,30}?\b(?:rise|fall|improve|grow|recover)\b|"
+                      r"\baage\b|\bage chal\w*\b", re.I)
+
+
+def no_outlook() -> str:
+    """The line after the held figure when the question asks what comes next (the coordinator, 26 Dec 2026: "What is the outlook for X's
+    margins?" opens with the held margin and its direction, then says guidance is not among the figures read). Like no_reason: it says what
+    was read, never that FinLit holds nothing. Pure: tested."""
+    return "These are filed figures and give no outlook; any guidance from management is in the results press release and the call."
 
 
 def measure_parts(question: str) -> List[str]:
@@ -593,6 +790,9 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
     lead = set(tokens(first_line)) | set(tokens(" ".join(labels or [])))
     covered = [w for w in asked if any(_same(_stem(w), t) for t in lead)]
     if asked and not covered:
+        said = no_line_said(question, name)              # what was asked, in FinLit's words: people, news, documents, dates...
+        if said:
+            return said
         return f"FinLit didn't find a figure that answers \"{' '.join(asked[:6])}\" for {name}; here is what it holds:"
     if _VIEW.search(own_part(question) or "") and lead_kind not in ("measure",):
         return f"FinLit gives no view on whether {name} is doing well or badly; here is what its figures show:"
@@ -604,7 +804,7 @@ def honesty_line(question: str, name: str, sym: str, first_line: str, lead_kind:
 def _measure_text(k: Dict[str, Any]) -> str:
     from .cards import term_of
     name = str(k.get("name") or "")
-    t = term_of(re.sub(r" ?\([^)]*\)", "", name)) or term_of(name)
+    t = term_of(re.sub(r" ?\([^()]*\)", "", name)) or term_of(name)
     return f"{name} {k.get('definition') or ''} {(t or {}).get('meaning') or ''}"
 
 
@@ -757,7 +957,7 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
     # (a pattern restarting at every "did" would be quadratic)
     before = re.split(r"[.?]", q[:m.start()])[-1] if m else ""
     # a question form ("did sales fall", "has profit risen") is asked, not claimed; "profit has been falling" is claimed
-    if m and not re.search(r"\b(?:did|does|will)\b", before, re.I) and not re.match(r"\s*(?:has|have|is|are)\b", before, re.I):
+    if m and not re.search(r"\b(?:did|does|will)\b", before, re.I) and not re.match(r"(?:has|have|is|are)\b", before.lstrip(), re.I):
         w = m.group(1).lower()
         return {"kind": "direction", "down": w in _DOWNW, "prog": w.endswith("ing") or bool(re.search(r"\bbeen\s*$", before, re.I)),
                 "judged": w in ("improved", "improving", "worsened", "deteriorated"), "said": w}
@@ -917,8 +1117,8 @@ def claim_figure(phrase: str, block: Dict[str, Any]) -> Optional[Tuple[str, Any]
         if not k.get("id") or not applies(k, block):
             continue
         nm = str(k.get("name") or "").lower()
-        bare = re.sub(r" ?\([^)]*\)", "", nm).strip()
-        abbr = (re.search(r"\(([^)]*)\)", nm) or [None, None])[1]
+        bare = re.sub(r" ?\([^()]*\)", "", nm).strip()
+        abbr = (re.search(r"\(([^()]*)\)", nm) or [None, None])[1]
         words = re.findall(r"[a-z0-9]+", bare)
         initials = "".join(w[0] for w in words) if len(words) >= 2 else ""      # "net interest margin" is "nim"
         if p and p in {nm, bare, (abbr or "").strip(), bare + "s"} | ({initials, initials + "s"} if initials else set()):
@@ -1191,7 +1391,7 @@ def _nearest(phrase: str, name: str, fin: Dict[str, Any], block: Dict[str, Any],
                 return f"{name}'s {lab.lower()} is {val}{per} [FinLit's {sym} company page]"
         row = (block or {}).get("company") or {}
         for k in (block or {}).get("kpis") or []:        # a registry measure whose own name holds the subject's words
-            nm = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", "", str(k.get("name") or "").lower())))
+            nm = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\([^()]*\)", "", str(k.get("name") or "").lower())))
             if p and re.fullmatch(r"[a-z0-9 ]+", p) and f" {p} " in f" {nm} ":     # the subject's words, in order, inside the measure's name
                 cells = KC._filed(row, k["id"])
                 if cells:
@@ -2015,6 +2215,7 @@ def part_items(name: str, sym: str, part: str, fin: Dict[str, Any], ratios: Dict
     basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
     b = f" · {basis}" if basis else ""
     why = " " + no_reason(None) if _WHY.search(question or "") else ""
+    why += " " + no_outlook() if _OUTLOOK.search(question or "") else ""
 
     def item(part_, text):
         return {"part": part_, "text": text, "source": "FinLit company report", "date": None}
@@ -2400,7 +2601,66 @@ def finish(question: str, card: Optional[Dict[str, Any]], sym: str, kind_: Optio
     held = card.pop("registry_line", None)
     if pre:
         card["text"] = pre + ("\n\n" + held if held and not pre.startswith("FinLit gives no view") else "") + "\n\n" + card["text"]
-    return card
+    return _unfiled_never_opens(question, card, measure_led=kind_ == "measure")
+
+
+_UNFILED = "FinLit's KPI registry holds no filed "
+
+
+def _definition_shares(name: str, question: str) -> bool:
+    """Whether the registry definition of the measure called `name` shares a content word with the question ("cheap deposits" and the CASA
+    ratio's "...savings account deposits as a share of total deposits"). Pure apart from the registry module."""
+    from ..kpireg import registry as R
+    want = " ".join(re.sub(r"\([^()]*\)", " ", name or "").split()).lower()      # CodeQL care: no \s* before the bracket
+    defs = [k.definition for v in vars(R).values() if type(v).__name__ == "Industry" for k in v.kpis
+            if " ".join(re.sub(r"\([^()]*\)", " ", k.name).split()).lower() == want]
+    def content(text: str) -> set:
+        return {w for w in tokens(text) if w not in _GENERIC and w not in _STOP and len(w) > 3}
+    ask = content(question)
+    # the definition's own words only: "Worked out by FinLit from the results filing's own lines (...):" says how, not what
+    defs = [df.split("):", 1)[1] if df.startswith("Worked out by FinLit") and "):" in df else df for df in defs]
+    return any(any(_same(w, d) for w in ask for d in content(df)) for df in defs)
+
+
+def _unfiled_never_opens(question: str, card: Dict[str, Any], measure_led: bool = False) -> Optional[Dict[str, Any]]:
+    """The coordinator's ruling (26 Dec 2026): a line saying a registry measure is not filed never opens a reply, unless it is the measure the
+    question asks for: its name's words, or its bracketed form, in the question; or, when the explainer led with the measure it judged meant,
+    that one when its registry definition shares a word with the question ("cheap deposits": the CASA ratio) or by the stated lender rule (a
+    lender's margin or profitability is its net interest margin). Every other such sentence is taken out of
+    the first line; when nothing is left of it, the next line leads; when nothing is left at all, None (the caller's other answer). Pure:
+    tested."""
+    rows = card["text"].split("\n")
+    i = next((k for k, x in enumerate(rows) if x.strip()), None)
+    if i is None or "FinLit's KPI registry holds no filed" not in rows[i]:
+        return card
+    asked = set(tokens(question))
+
+    def wanted(name: str) -> bool:
+        bare = " ".join(re.sub(r"\([^()]*\)", " ", name).split())      # CodeQL care: no \s* before it, no "(" inside it
+        inner = (re.search(r"\(([^()]*)\)", name) or [None, ""])[1]
+        return any(ws and all(any(_same(w, a) for a in asked) for w in ws) for ws in (tokens(bare), tokens(inner)))
+    # CodeQL care: cut into sentences at "] " (each registry sentence ends with its source in brackets), no pattern over the line
+    parts = re.split(r"(?<=\]) ", rows[i])
+    keep = [not p.startswith(_UNFILED) or wanted(p[len(_UNFILED):].split(" for ", 1)[0]) for p in parts]
+    unfiled = [k for k, p in enumerate(parts) if p.startswith(_UNFILED)]
+    if measure_led and unfiled and not any(keep[k] for k in unfiled):
+        first_name = parts[unfiled[0]][len(_UNFILED):].split(" for ", 1)[0]
+        lender_rule = "margin" in measure_parts(question) and first_name == "net interest margin"
+        if lender_rule or _definition_shares(first_name, question):
+            keep[unfiled[0]] = True                      # the measure the explainer judged meant, by its definition or the lender rule
+    kept = " ".join(p for p, k in zip(parts, keep) if k)
+    rows[i] = kept
+    rows = [r for r in "\n".join(rows).split("\n")]
+    while rows and not rows[0].strip():
+        rows.pop(0)
+    if rows and re.match(r"^(?:\d+\. |- |\|)", rows[0]):  # a section header, a point or a table would open it: the quarter's line leads
+        k = next((j for j, r in enumerate(rows) if r.startswith("- In the ") and " quarter" in r), None)
+        if k is None:
+            return None
+        lead = rows.pop(k)[2:]
+        rows = [lead, ""] + rows
+    text = "\n".join(rows).strip()
+    return dict(card, text=text) if text else None
 
 
 def _name_in(card: Dict[str, Any], sym: str) -> str:
@@ -2409,17 +2669,21 @@ def _name_in(card: Dict[str, Any], sym: str) -> str:
     return m.group(1).strip() if m else sym
 
 
-async def default_card(gw: Any, question: str, sym: str) -> Optional[Dict[str, Any]]:
+async def default_card(gw: Any, question: str, sym: str, own: bool = False) -> Optional[Dict[str, Any]]:
     """The one-company default (the ladder calls it where it would give the bare price card for `sym`): None when the switch is off (no read at
     all), when a must-not rule holds (default_opens), or when the question does not name exactly this one company; else the explainer, led as
     the question's shape asks (lead_of)."""
     from . import answershape, companies as C
     if not answershape.enabled():
         return None
-    if not default_opens(question):
+    if not (owns(question) if own else default_opens(question)):     # own: the ladder hands the question over before it gathers (the ruling)
         return None
     names, symbols = await C.load(gw)
-    if asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
+    if own:                                      # the ladder named this one company; the question must not name another, or two
+        found = C.find(own_part(question), names, symbols, limit=2)
+        if len(found) > 1 or (found and found[0] != sym):
+            return None
+    elif asks_about_company(question, names, symbols) != sym:   # two companies, another one, or none named: never a guess (A1, #2621)
         return None
     kind_ = lead_of(question)
     card = await _explain(gw, question, sym, kind_, short=asks_short(question))
