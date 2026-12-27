@@ -287,10 +287,90 @@ def shown_pages(links: Sequence[Dict[str, str]], lines: Sequence[str]) -> List[D
     return [x for x in links if not str(x.get("to") or "").startswith("/learn/") or cited(str(x["to"]))]
 
 
+# OWN-AI (B3's finding from the owner's 35, 27 Dec 2026: "Which Nifty 50 companies have reduced their debt the most over the last three
+# years?" kept the Nifty drawdown line, which carried "over", "years", "nifty" and "three", half of its words, and nothing on debt). A
+# measure the question names must be in the piece (the coordinator: the reply must hold the question's particular subject and its measure,
+# else it is not an answer to it); with several named ("revenue and margins"), any one of them. Off-measure pieces are dropped beside
+# on-measure ones; when none carries the measure, the list stays and the guard (topic_score) holds the answer back with the honest reply. A piece about a name the question names (a
+# company snapshot), or one carrying two thirds of its words, is on it whichever words it uses for the measure. Leaving filler words out of the count was
+# measured on the 623 and dropped: it lowered the half-the-words bar, so weak pieces got in, and dropped right ones.
+_MEASURES = [   # (the measure as a question names it, the words of its family a piece must carry)
+    # The families are wide on purpose (the coordinator, 27 Dec 2026: a right piece in the trade's other words must never be called off the
+    # measure, since the guard then says FinLit holds nothing): each takes the names and aliases our own Glossary and the Industry KPI registry
+    # use for the measure, and the ways our reports and filings word it ("net gearing", "stage 3", "PAR 30", "unexecuted orders",
+    # "encumbered", "capital outlay", "sold 38% of all two-wheelers").
+    (re.compile(r"\b(?:debt(?! (?:mutual )?funds?\b)|borrowings?|leverage[ds]?|deleverag\w*|net[- ]cash|gearing)\b", re.I),
+     re.compile(r"\b(?:debt|borrow|leverag|deleverag|gearing|net[- ]cash|owe[sd]?\b|owing|liabilit|repa(?:y|id|ying|yment)|paid down|pay down|"
+                r"d/e\b|finance cost|interest cost|debentures?\b|ncds?\b|bonds? (?:issued|raised)|loans? (?:taken|raised|outstanding))", re.I)),
+    (re.compile(r"\b(?:npas?|gnpa|nnpa|bad loans?|non-performing|asset quality|slippages?|stage[- ]?3|credit cost|write[- ]?offs?)\b", re.I),
+     re.compile(r"\b(?:npa|gnpa|nnpa|bad loan|non-perform|asset quality|loan quality|credit quality|slippage|stressed|stage[- ]?[23]\b|"
+                r"par ?(?:30|60|90)\b|portfolio at risk|write[- ]?offs?|written off|credit cost|delinquen|default|overdue|"
+                r"provision(?:ing| coverage)|pcr\b|restructur|expected credit loss|\becl\b|sma[- ]?[012]\b|loan loss|bad debt)", re.I)),
+    (re.compile(r"\broe\b|return on (?:average )?equity", re.I), re.compile(r"\broa?e\b|return on (?:average )?equity", re.I)),
+    (re.compile(r"\broce\b|return on capital", re.I), re.compile(r"\broa?ce\b|return on (?:average )?capital|\broic\b", re.I)),
+    (re.compile(r"\bmargins?\b", re.I),
+     re.compile(r"\bmargin|\bnim\b|net interest|\bebit|\bopm\b|\bnpm\b|operating profit|\bspread\b|per tonne|"
+                r"\b\d+(?:\.\d+)?\s*(?:%|per ?cent) of (?:its |the )?(?:revenue|sales|turnover|income)", re.I)),
+    (re.compile(r"\border (?:book|backlog|inflows?)\b", re.I),
+     re.compile(r"\border(?:s)? ?(?:book|backlog|inflow|intake|pipeline|wins?|won|received|bagged)|\bbacklog|unexecuted|book[- ]to[- ]bill|"
+                r"contracts? (?:won|awarded|in hand)|orders? (?:worth|of ₹)", re.I)),
+    (re.compile(r"\b(?:dividends?|payouts?)\b", re.I),
+     re.compile(r"\b(?:dividend|payout|\bdps\b|idcw|buyback|distribut)|\byield\b|₹\s?[\d.,]+ (?:a|per) share", re.I)),
+    (re.compile(r"\bcapex\b|capital expenditure", re.I),
+     re.compile(r"\bcapex\b|capital (?:expenditure|spending|outlay)|\boutlay|capacity|\bspend|\binvest|\bplants?\b|greenfield|brownfield|"
+                r"commission(?:ed|ing)|expan(?:d|sion)", re.I)),
+    (re.compile(r"\brevenues?\b", re.I), re.compile(r"\b(?:revenue|sales|turnover|income|earn|profit|top[- ]?line|volumes?|billing)", re.I)),
+    (re.compile(r"\b(?:promoter )?pledg\w*", re.I), re.compile(r"\bpledg|encumb|invo(?:ked|cation)", re.I)),
+    (re.compile(r"\bmarket share\b", re.I),
+     re.compile(r"\b(?:market|revenue|volume|value) share|\bshare of\b|\b\d+(?:\.\d+)?\s*(?:%|per ?cent) of (?:all|the|india|total|its industry)|"
+                r"\bthe most\b|\blargest\b|\bmarket leader|\bleading\b|\bnumber one\b|\bno\.? ?1\b|\branks?\b", re.I)),
+]
+
+
+_GENERIC_INDUSTRY_WORDS = {"sector", "industry", "products", "product", "services", "service", "company", "companies", "other", "others",
+                           "financial", "finance", "equipment", "consulting", "materials", "allied", "related", "public", "private"}
+
+
+def registry_holds(question: str) -> bool:
+    """True when the question names an industry (its name or an NSE level's, by its own words) whose Industry KPI registry entry holds a
+    KPI of the measure the question names: FinLit may hold the figure through its cards or reports, so the guard does not say it holds
+    nothing (the coordinator, 27 Dec 2026: in doubt the reply stays as today). Pure over the registry: tested."""
+    head = re.split(r",\s+(?:and|but|or)\s+|;\s*|\?\s+", question or "")[0]
+    named = [has for asked, has in _MEASURES if asked.search(head)]
+    if not named:
+        return False
+    q = (question or "").lower()
+    try:
+        from ..kpireg import registry
+    except Exception:  # noqa: BLE001
+        return True                              # in doubt, as today
+    for ind in registry.INDUSTRIES:
+        words = {w for n in [ind.name, ind.key] + [nse for _, nse in ind.levels] for w in re.findall(r"[a-z]{4,}", n.lower())}
+        words -= _GENERIC_INDUSTRY_WORDS
+        if not any(re.search(r"\b" + re.escape(w[:max(4, len(w) - 2)]), q) for w in words):
+            continue
+        if any(has.search(f"{k.id.replace('_', ' ')} {k.name} {k.definition}") for k in ind.kpis for has in named):
+            return True
+    return False
+
+
+_NOT_A_NAME = {"nifty", "sensex", "bank", "banks", "india", "indian", "bse", "nse", "rbi", "sebi", "midcap", "smallcap"}   # an index or a body, not a company
+
+
+def measure_held(p: Dict[str, Any], question: str) -> bool:
+    """True unless the question names measures (debt, NPAs, ROE, margins, order book, dividends ...) and the piece carries none of their families.
+    Pure: tested."""
+    body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}"
+    head = re.split(r",\s+(?:and|but|or)\s+|;\s*|\?\s+", question or "")[0]     # the question's first clause: "..., and what does it do to margins?" asks
+    named = [has for asked, has in _MEASURES if asked.search(head)]                # about the first part; the measure after it is secondary
+    return not named or any(has.search(body) for has in named)
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
-    order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
+    order; a measure the question names must be in the piece (measure_held). A
+    question with no words of its own (or none given) keeps every piece. Pure: tested."""
     rows = [p for p in pieces if isinstance(p, dict)]
     words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
     if not words:
@@ -309,7 +389,14 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
         rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
-    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+    strong = -(-2 * len(words) // 3)            # two thirds of the question's own words: the piece is on it, whichever words it uses for the measure
+
+    def about_name(p: Dict[str, Any]) -> bool:  # a piece about a company or name the question names (a snapshot need not use the measure's word)
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
+        return any(re.search(r"\b" + re.escape(a.lower()) + r"\b", title) for a in anchors if len(a) > 2 and a.lower() not in _NOT_A_NAME)
+    kept = [p for p in rows if hits(p) >= need or named_in_title(p)]
+    on_measure = [p for p in kept if measure_held(p, question) or hits(p) >= strong or about_name(p)]
+    return on_measure or kept       # none carries the measure: the list as before, and the guard (topic_score) says what is not held
 
 
 # OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
@@ -3450,6 +3537,8 @@ def topic_score(question: str, text: str, named: str = "") -> Optional[float]:
     figures are built for their question. Pure apart from the switch: tested."""
     if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
         return None
+    if not named and not measure_held({"text": text}, question) and not registry_holds(question):
+        return 0.0                  # the question's measure (debt, NPAs, margins ...) is nowhere in the answer: not an answer to it (B3, 27 Dec 2026)
     try:
         from . import ontopic
         return float(ontopic.on_topic(question, text, named))
