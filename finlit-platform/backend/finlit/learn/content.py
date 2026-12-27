@@ -149,6 +149,12 @@ RETIRED_LINES: Dict[Tuple[str, str], str] = {
     # crore; the pack's figure left out the close-ended ELSS row (net -86.01). The pack's line now says ₹4,179 Cr (data/pack_errata.json;
     # coordinator and KC-1, 24 Dec 2026)
     ("B25", "6e265f8f45d04e4407dd"): "replaced by AMFI's Grand Total for November 2026, a net outflow of Rs 4,179 Cr (the close-ended ELSS row was left out)",
+    # L&T, 27 Oct: "orders Rs 1.48 lakh Cr (+28%), 60% international; ..." in the three construction pages. Its Outcome of Board Meeting of 27 Oct
+    # 2026 (page 4) gives 63% for the quarter (Rs 92,375 of Rs 147,665 crore); 60% is the half-year's share. The pack's lines now say 63%
+    # (data/pack_errata.json; coordinator, 27 Dec 2026, task #909)
+    ("A-B-construction--construction--civil-construction", "1565345344c34c6029a4"): "replaced by L&T's quarterly international order share, 63% (60% was the half-year's)",
+    ("A-I-construction--construction", "b89e3d0604466a7201dc"): "replaced by L&T's quarterly international order share, 63% (60% was the half-year's)",
+    ("A-S-construction", "b95f055e2ac4b201c80e"): "replaced by L&T's quarterly international order share, 63% (60% was the half-year's)",
 }
 
 
