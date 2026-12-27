@@ -191,12 +191,15 @@ def test_each_blank_says_why_and_never_zero():
     r = S.reason(GNPA, "ABC Bank", Q2, today, [res], {})
     assert r["reason"] == "not_read" and r["document"]["link"] == "r"
     r = S.reason(GNPA, "ABC Bank", Q2, today, [res], {"r": "rules"})
-    assert r["reason"] == "not_printed" and "could not read the line" in r["why"]          # a required ratio: the blank is FinLit's
+    assert r["reason"] == "not_found" and "hasn't read this figure" in r["why"] and "requires this line, so the filing should hold it" in r["why"]       # a required ratio: the blank is FinLit's
+    assert r["required"] is True                                                                     # the answers go by the field, not the words
     deck = _d("p", R.DECK, date(2026, 10, 19))
     r = S.reason(CASA, "ABC Bank", Q2, today, [res, deck], {"r": "rules", "p": "model"})
-    assert r["reason"] == "not_printed" and "investor presentation of 19 Oct 2026" in r["why"]
+    assert r["reason"] == "not_found" and "investor presentation of 19 Oct 2026" in r["why"] and r["required"] is False
     for x in (r,):
         assert "0.00" not in json.dumps(x)
+    for x in (S.reason(GNPA, "ABC Bank", Q2, today, [res], {"r": "rules"}), r):
+        assert "not printed" not in json.dumps(x).lower() and "isn't printed" not in json.dumps(x).lower()   # a read that found nothing never says the line isn't there
 
 
 def test_the_table_has_every_company_five_quarters_and_its_coverage():
@@ -219,7 +222,7 @@ def test_the_table_has_every_company_five_quarters_and_its_coverage():
     assert blank_cell["status"] == "not_filed" and blank_cell["label"] == "CASA ratio" and blank_cell["kpi"] == "casa"
     assert abc["car"][1]["value"] == 19.33 and abc["car"][4]["value"] == 19.83 and abc["car"][2]["value"] is None
     assert abc["car"][2]["reason"] == "no_document"
-    assert abc["casa"][0]["value"] is None and abc["casa"][0]["reason"] == "not_printed"
+    assert abc["casa"][0]["value"] is None and abc["casa"][0]["reason"] == "not_found"
     xyz = t["companies"][1]["kpis"]
     assert all(c["value"] is None and c["why"] for lst in xyz.values() for c in lst)
     cov = t["coverage"]
@@ -235,7 +238,7 @@ def test_a_document_belongs_to_the_one_quarter_it_reports_on():
     deck = _d("p", R.DECK, date(2026, 10, 19))
     t = S.table(R.BANKS, [{"symbol": "ABCBANK", "name": "ABC Bank"}], [], [deck], {"p": "model"}, date(2026, 12, 20))
     casa = t["companies"][0]["kpis"]["casa"]
-    assert casa[0]["reason"] == "not_printed" and casa[1]["reason"] == "no_document"
+    assert casa[0]["reason"] == "not_found" and casa[1]["reason"] == "no_document"
 
 
 def test_value_text_is_the_house_format():
@@ -326,9 +329,9 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert g[0]["id"].startswith("rules:") and g[0]["updatedAt"] and g[0]["checked"] is True
         casa = b["company"]["kpis"]["casa"][0]                                                  # the deck, read by the bank deck reader
         assert casa["value"] == 34.1 and casa["document"]["link"] == "https://x/zza-deck.pdf" and casa["id"].startswith("rules:")
-        assert b["company"]["kpis"]["nim"][0]["reason"] == "not_printed"                      # read, and it prints no margin
+        assert b["company"]["kpis"]["nim"][0]["reason"] == "not_found"                      # read, and it prints no margin
         zb = (await out.get("/api/kpi-registry/company/ZZBBANK")).json()["company"]["kpis"]["gnpa"][0]
-        assert zb["value"] is None and zb["reason"] == "not_printed"
+        assert zb["value"] is None and zb["reason"] == "not_found"
         zc = (await out.get("/api/kpi-registry/company/ZZCBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zc["value"] is None and zc["reason"] == "no_document"
         rd = (await out.get("/api/kpi-registry/readers")).json()["readers"]             # what the rule readers read and dropped, counts only

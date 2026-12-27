@@ -7,7 +7,8 @@ from, or no value with the reason, worked out from what FinLit keeps (never 0.00
 - `no_document`: FinLit keeps no results filing, presentation or call transcript of the company for the quarter;
 - `not_kept`: the KPI is printed in another document (a CASA ratio is in the presentation) and FinLit keeps only the results filing;
 - `not_read`: the document is kept but not read for its KPIs yet;
-- `not_printed`: the documents were read and do not print it (with the registry's reason; for a KPI the regulator's format requires, the reason
+- `not_found` (27 Dec 2026; was `not_printed`): the documents were read and FinLit took no line for it; it may be printed there in a form
+  FinLit doesn't read yet (with the registry's reason; for a KPI the regulator's format requires, the reason
   says FinLit could not read the line, so the blank is FinLit's, never the company's).
 The coverage (cells filled and not, by reason and by KPI) is measured from the same table, so a pull request states it from the live data.
 """
@@ -104,6 +105,11 @@ def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
     return d["link"] in read
 
 
+def _outside_results_format(kpi: R.Kpi) -> bool:
+    """The registry says the KPI is no line of the results format (its note opens "Not in the results format"). Pure."""
+    return kpi.not_filed.lower().startswith("not in the results format")
+
+
 def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[str, Any]], read: Dict[str, str]) -> Dict[str, Any]:
     """Why a cell has no value, from the documents FinLit keeps for that company and quarter and which of them were read. Pure: tested."""
     q = quarter_label(end)
@@ -123,10 +129,30 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
                 "document": _doc(d)}
     d = min(done, key=lambda x: KIND_RANK.get(x["kind"], 9))
     said = ", ".join(f"the {x['kind'].lower()} of {x['filed']:%d %b %Y}" for x in sorted(done, key=lambda x: KIND_RANK.get(x["kind"], 9)))
+    # read, nothing taken: never "not printed" (the coordinator, 27 Dec 2026: 1,768 such blanks, none checked against its page). Only a person,
+    # or a reader that found the ratios' own table, may say a line is not in it.
+    # `required`: the regulator's format (SEBI, RBI, IRDAI) demands the line in this filing, so an answer can say "the filing should hold it" by
+    # the field, never by reading the words (the coordinator, 27 Dec 2026). `why` is the member's own text: no working names.
     if kpi.required and d["kind"] == R.RESULTS:
-        return {"reason": "not_printed", "why": f"Not read from {said}: its format requires {kpi.name}, so FinLit could not read the line by rules; "
-                                                f"the figure is in the filing.", "document": _doc(d)}
-    return {"reason": "not_printed", "why": f"Not printed in {said}. {kpi.not_filed}", "document": _doc(d)}
+        return {"reason": "not_found", "required": True, "why": f"FinLit hasn't read this figure from the results filing of {d['filed']:%d %b %Y} "
+                f"yet. The filing's format requires this line, so the filing should hold it.", "document": _doc(d)}
+    if all(x["kind"] == R.RESULTS for x in done):
+        on = f"{d['filed']:%d %b %Y}"
+        if kpi.id in {k for _, k in RDV.FORMULAS}:          # worked out from the filing's own lines: its note says when
+            why = f"FinLit hasn't worked this figure out from the results filing of {on}. {kpi.not_filed}"
+        elif _outside_results_format(kpi):                   # not a line of the results format (headcount, R&D spend, volumes)
+            why = (f"The results filing of {on} has no line for this figure in its format. A company that publishes it does so in its investor "
+                   f"presentation, press release or call.")
+        else:                                                # a segment table or a ratio block of the filing may hold it
+            why = (f"FinLit hasn't found this figure in the results filing of {on}; it may be printed there in a form FinLit doesn't read yet. "
+                   f"{kpi.not_filed}")
+        return {"reason": "not_found", "required": False, "why": why.strip(), "document": _doc(d)}
+    if _outside_results_format(kpi):                          # the results filing has no line for it: name only the documents that may
+        held = [x for x in done if x["kind"] != R.RESULTS]
+        said = ", ".join(f"the {x['kind'].lower()} of {x['filed']:%d %b %Y}" for x in sorted(held, key=lambda x: KIND_RANK.get(x["kind"], 9)))
+        d = min(held, key=lambda x: KIND_RANK.get(x["kind"], 9))
+    return {"reason": "not_found", "required": False, "why": f"FinLit hasn't found this figure in {said}; it may be printed there in a form "
+            f"FinLit doesn't read yet. {kpi.not_filed}".strip(), "document": _doc(d)}
 
 
 def derive_cost(values: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:

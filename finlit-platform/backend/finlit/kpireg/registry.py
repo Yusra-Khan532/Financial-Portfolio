@@ -154,37 +154,37 @@ IT = Industry(
             "company reports them in (its share of the segments' total).", "%", (RESULTS, DECK),
             "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
             "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
-            "Infosys report them), else from the investor presentation's revenue-by-vertical block (kpireg/deck_results.py); a company that "
+            "Infosys report them), else from the investor presentation's revenue-by-vertical block; a company that "
             "prints neither has no figure.",
             sources=("vertical_bfsi",), comparable=False,
             segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
                                  r"(?: \(bfsi\))?")),
         # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
-        Kpi("employee_cost_pct", "Employee cost, % of revenue", "Worked out by FinLit from the results filing's own lines "
-            "(kpireg/results_derived.py): 100 x employee benefits expense / revenue from operations.", "%",
+        Kpi("employee_cost_pct", "Employee cost, % of revenue", "Worked out by FinLit from the results filing's own lines: "
+            "100 x employee benefits expense / revenue from operations.", "%",
             (RESULTS,), "How much of the revenue goes to the people who deliver the work.",
-            "Only when the results filing prints both lines (RESULTS-READER's reader, tied to the filing's totals); a line not printed leaves "
-            "no figure, never a guess. A figure the company prints itself for the quarter is shown first.",
+            "FinLit works this out only when the results filing gives both lines and they agree with its totals; a missing line "
+            "leaves no figure, never a guess. A figure the company prints itself for the quarter is shown first.",
             sources=("employee_cost_pct",)),
     ),
 )
 
 # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern, second batch): the EBITDA margin worked out from the results filing's own lines,
 # the same formula for every company (kpireg/results_derived.py); in capital goods, construction, cement, steel and non-ferrous metals
-EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+EBITDA_MARGIN = Kpi("ebitda_margin", "EBITDA margin", "Worked out by FinLit from the results filing's own lines: "
                     "100 x (revenue from operations - total expenses + finance costs + depreciation and amortisation) / revenue from operations.",
                     "%", (RESULTS,), "What the business earns from operations before interest, depreciation and other income, as a % of revenue.",
-                    "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line "
-                    "printed as zero counts as zero, a line not printed (finance costs or depreciation included) leaves no figure, never a guess. "
+                    "FinLit works this out only when the results filing gives every line of the formula and they agree with its totals: a line "
+                    "printed as zero counts as zero, a missing line (finance costs or depreciation included) leaves no figure, never a guess. "
                     "A figure the company prints itself for the quarter is shown first.",
                     sources=("ebitda_margin",))
 
 # A13 (24 Dec 2026, the third batch): pharma's gross margin, worked out from the results filing's own lines, the same formula for every company
-PHARMA_GROSS_MARGIN = Kpi("gross_margin", "Gross margin", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+PHARMA_GROSS_MARGIN = Kpi("gross_margin", "Gross margin", "Worked out by FinLit from the results filing's own lines: "
                           "100 x (revenue from operations - (cost of materials consumed + purchases of stock-in-trade + changes in inventories)) / "
                           "revenue from operations.", "%", (RESULTS,), "What is left of revenue after the cost of materials and bought-in goods.",
-                          "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a "
-                          "line printed as zero counts as zero, a line not printed leaves no figure, never a guess.", sources=("gross_margin",))
+                          "FinLit works this out only when the results filing gives every line of the formula and they agree with its totals: a "
+                          "line printed as zero counts as zero, a missing line leaves no figure, never a guess.", sources=("gross_margin",))
 
 PHARMA = Industry(
     key="pharma", name="Pharmaceuticals & Biotechnology",
@@ -261,11 +261,11 @@ AUTOS = Industry(
         Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
             "How much of the volume is electric.", _OWN, sources=("ev_share",), comparable=False),
         # A13 (24 Dec 2026, the coordinator: L1a, the Banks pattern): worked out from the results filing's lines, the same formula for every company
-        Kpi("material_cost_pct", "Material cost, % of revenue", "Worked out by FinLit from the results filing's own lines (kpireg/results_derived.py): "
+        Kpi("material_cost_pct", "Material cost, % of revenue", "Worked out by FinLit from the results filing's own lines: "
             "100 x (cost of materials consumed + purchases of stock-in-trade + changes in inventories) / revenue from operations.", "%",
             (RESULTS,), "How much of the revenue goes on materials and bought-in goods; it moves with commodity prices and the mix.",
-            "Only when the results filing prints every line of the formula (RESULTS-READER's reader, tied to the filing's totals): a line printed "
-            "as zero counts as zero, a line not printed leaves no figure, never a guess. A figure the company prints itself for the quarter is "
+            "FinLit works this out only when the results filing gives every line of the formula and they agree with its totals: a line printed "
+            "as zero counts as zero, a missing line leaves no figure, never a guess. A figure the company prints itself for the quarter is "
             "shown first.",
             sources=("material_cost_pct",)),
     ),

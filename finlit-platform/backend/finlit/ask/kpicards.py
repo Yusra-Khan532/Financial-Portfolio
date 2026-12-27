@@ -187,9 +187,10 @@ def doc_links(row: Dict[str, Any], kpis: Sequence[str]) -> List[Dict[str, str]]:
 
 
 # A blank KPI (UPGRADE-PLAN §2 "a missing value shows its reason, never 0.00"; §3.2 "never a dead end", #866): a settled reason is said on the
-# card in the registry's own words; a reason the written answer can still do better on (the document is kept but not read yet, or the required
-# line is in the filing but could not be read by rules) gives no card, so the answer reads the document itself.
-SETTLED = ("due", "no_document", "not_kept", "not_printed", "not_applicable")
+# card in the registry's own words; a reason the written answer can still do better on (the document is kept but not read yet, or the regulator's
+# format requires the line, the cell's `required` field) gives no card, so the answer reads the document itself. Decided by the code and the
+# field, never by the words (the coordinator, 27 Dec 2026: "not_found" replaced "not_printed" for a read that found nothing).
+SETTLED = ("due", "no_document", "not_kept", "not_found", "not_printed", "not_applicable")
 
 
 def blank_line(row: Dict[str, Any], kpi: str, label: str) -> Optional[str]:
@@ -200,7 +201,7 @@ def blank_line(row: Dict[str, Any], kpi: str, label: str) -> Optional[str]:
         return None
     c = cells[0]
     why = " ".join(str(c.get("why") or "").split())
-    if c.get("reason") not in SETTLED or not why or "the figure is in the filing" in why:
+    if c.get("reason") not in SETTLED or not why or c.get("required") is True:
         return None
     if c.get("reason") in ("no_document", "due") and any(x.get("quarter") == c.get("quarter") and x.get("status") == "filed"
                                                           for k2, lst in (row.get("kpis") or {}).items() if k2 != kpi for x in lst or []):

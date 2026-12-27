@@ -144,7 +144,7 @@ async def test_the_job_reads_a_kept_presentation_once_by_rules_and_never_calls_o
         a = b["company"]["kpis"]["attrition"][0]
         assert b["industry"] == "IT - Software" and a["quarter"] == "Q2 FY27" and a["value"] == 12.6 and a["source"] == "rules"
         assert a["document"]["kind"] == R.DECK and a["document"]["page"] == 1 and a["quoteHasLabel"] is True
-        assert b["company"]["kpis"]["deal_wins"][0]["reason"] == "not_printed"         # read, and the presentation does not print it
+        assert b["company"]["kpis"]["deal_wins"][0]["reason"] == "not_found"         # read, and the presentation does not print it
         rd = (await out.get("/api/kpi-registry/readers")).json()["readers"]
         assert rd[D.IT_READER]["values"]["rows"] >= 18
         smp = (await out.get(f"/api/kpi-registry/readers/sample?reader={D.IT_READER}&reason=x")).json()

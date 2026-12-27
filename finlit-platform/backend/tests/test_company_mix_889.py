@@ -213,7 +213,7 @@ def test_no_filing_kept_or_not_read_gives_the_reason_for_both_kinds():
     assert t["mix"] == {} and t["missing"]["business"]["reason"] == "no_document" and t["missing"]["geography"]["reason"] == "no_document"
     docs = [{"link": "https://x/q2.pdf", "kind": "Results filing", "filed": date(2026, 10, 9)}]
     t = MX.mix_table("XYZ", [], docs, {"https://x/q2.pdf": "rules"}, date(2026, 12, 21))
-    assert t["missing"]["business"]["reason"] == "not_printed" and "one reportable segment" in t["missing"]["business"]["why"]
+    assert t["missing"]["business"]["reason"] == "not_found" and "one reportable segment" in t["missing"]["business"]["why"]
 
 
 # ---------------------------------------------------------------------------------------------------- the job and the routes (database)
@@ -284,7 +284,7 @@ async def test_the_public_route_gives_the_mix_and_the_reader_counts(app):  # noq
         assert seg["segment"].startswith("Banking") and q["Q2 FY27"]["share"] == 50.0 and q["Q2 FY27"]["document"]["page"] == 2
         assert b["missing"]["geography"]["reason"] == "not_printed"
         zb = (await out.get("/api/company-mix/ZZMIXB")).json()
-        assert zb["mix"] == {} and zb["missing"]["business"]["reason"] == "not_printed"
+        assert zb["mix"] == {} and zb["missing"]["business"]["reason"] == "not_found"
         assert (await out.get("/api/company-mix/bad%20sym")).status_code == 400
         rd = (await out.get("/api/company-mix/reader")).json()
         assert rd["reader"] == SG.READER and rd["files"].get("ok", 0) >= 1 and rd["rows"]["business"]["companies"] >= 1

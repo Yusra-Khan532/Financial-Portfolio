@@ -59,4 +59,4 @@ def test_a_hotel_table_fills_from_a_presentation_and_says_why_elsewhere():
     t = S.table(R.HOTELS, [{"symbol": "ZZHOTEL", "name": "ZZ Hotels", "basic_industry": "Hotels & Resorts"}], [row], [deck], {deck["link"]: "model"},
                 date(2026, 12, 20))
     k = t["companies"][0]["kpis"]
-    assert k["revpar"][0]["valueText"] == "₹7,850" and k["occupancy"][0]["reason"] == "not_printed" and t["coverage"]["filled"] == 1
+    assert k["revpar"][0]["valueText"] == "₹7,850" and k["occupancy"][0]["reason"] == "not_found" and t["coverage"]["filled"] == 1

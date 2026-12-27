@@ -6,7 +6,7 @@ export type KpiDef = { id: string; name: string; definition: string; unit: strin
 export type KpiDoc = { kind: string; filed: string | null; page?: number | null; link: string; title?: string };
 export type KpiCell = {
   quarter: string; periodEnd: string; value: number | null; unit?: string; basis?: string | null; source?: "rules" | "filing";
-  document?: KpiDoc; quote?: string | null; reason?: "due" | "no_document" | "not_kept" | "not_read" | "not_printed"; why?: string;
+  document?: KpiDoc; quote?: string | null; reason?: "due" | "no_document" | "not_kept" | "not_read" | "not_found" | "not_printed"; why?: string; required?: boolean;
 };
 export type KpiCompany = {
   symbol: string; industry: string | null; why?: string; basicIndustry?: string | null; asOf?: string;
@@ -51,7 +51,7 @@ export function exchangeLink(c: KpiCell): string | null {
 
 const SHORT: Record<string, string> = {
   due: "Not due yet", no_document: "No filing kept for this quarter", not_kept: "Printed in a document not kept",
-  not_read: "Filing kept, not read yet", not_printed: "Not printed in the filings read",
+  not_read: "Filing kept, not read yet", not_found: "Not found by FinLit yet", not_printed: "Not found by FinLit yet",
 };
 
 /** A blank's reason as shown: the server's words, else the short form of its code. */
