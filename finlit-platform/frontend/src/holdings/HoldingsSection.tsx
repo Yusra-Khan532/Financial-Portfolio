@@ -4,7 +4,7 @@ import { CoLogo } from "../components/CoLogo";
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../lib/format";
-import { arcPath, assetRows, classifyChanges, groupHoldings, SMALL_BELOW_PCT, industryRows, sliceFractions, sliceList, sortHoldings, topNPct, type ChangeKind, type SortDir } from "./logic";
+import { arcPath, assetRows, classifyChanges, groupHoldings, isCashLine, largestTen, SMALL_BELOW_PCT, industryRows, sliceFractions, sliceList, sortHoldings, topNPct, type ChangeKind, type SortDir } from "./logic";
 import { isPortfolio, type Holding, type PortfolioResult } from "./types";
 import "./holdings.css";
 import { ChartZoom } from "../components/ChartZoom";
@@ -16,8 +16,8 @@ const KIND_TEXT: Record<ChangeKind, string> = { new: "New", exited: "Exited", in
 const PATTERNS = ["", "stripe", "dots", "cross"] as const;
 
 /** NSE's industry of a line; "Not classified" and "Listed abroad" carry their reason on hover, and the fund house's own name when it differs. */
-function IndustryText({ h }: { h: Pick<Holding, "industry" | "industryNote" | "amfiIndustry"> }) {
-  if (!h.industry) return <>—</>;
+function IndustryText({ h }: { h: Pick<Holding, "industry" | "industryNote" | "amfiIndustry"> & { assetClass?: string | null } }) {
+  if (!h.industry) return <>{isCashLine(h) ? "Cash line, not a holding" : "—"}</>;
   const own = h.amfiIndustry && h.amfiIndustry.trim().toLowerCase() !== h.industry.toLowerCase() ? `The fund house calls it "${h.amfiIndustry.trim()}".` : "";
   const why = [h.industryNote, own].filter(Boolean).join(" ");
   return why ? <span className="hd-why" title={why}>{h.industry}</span> : <>{h.industry}</>;
@@ -89,9 +89,10 @@ function SmallTable({ rows, label }: { rows: Holding[]; label?: string }) {
   );
 }
 
-/** The 10 largest holdings as bars (the ETF page, task #134: the donut becomes bars), longest first, scaled to the largest. */
+/** The 10 largest holdings as bars (the ETF page, task #134: the donut becomes bars), longest first, scaled to the largest. Cash lines are not
+ *  holdings to rank (27 Dec 2026: the same basis as "Top 10 together", summary.top10Pct). */
 function TopBars({ rows }: { rows: Holding[] }) {
-  const top = [...rows].filter((h) => h.pct != null).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, 10);
+  const top = largestTen(rows);
   const max = Math.max(1e-9, ...top.map((h) => h.pct ?? 0));
   return (
     <div className="hd-topbars">
@@ -123,7 +124,9 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
       </section>);
   }
   const top10 = p.summary.top10Pct ?? topNPct(p.holdings, 10);
-  const count = p.summary.count || p.holdings.length;
+  // 27 Dec 2026 (the coordinator's ruling): "Holdings" counts securities, without cash; the cash lines are counted beside them
+  const count = g.major.length + g.small.length, cashN = g.cash.length;
+  const allOf = `${nf(count, 0)} holdings${cashN ? ` and ${cashN} cash ${cashN === 1 ? "line" : "lines"}` : ""}`;
   const maxIndustry = Math.max(1, ...industries.map((s) => s.pct));
   const moved = (changes || []).filter((c) => c.kind !== "unchanged");
   const COUNT_KINDS = ["new", "exited", "increased", "decreased"] as const;
@@ -137,7 +140,7 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
       <div className="card-h"><h3 id="hd-h">{title}</h3><span className="s">{p.asOf ? `as of ${dateIN(p.asOf)}` : "date not published"}</span></div>
 
       <dl className="hd-kpis">
-        <div><dt>Holdings</dt><dd>{nf(count, 0)}</dd></div>
+        <div><dt>Holdings</dt><dd>{nf(count, 0)}{cashN ? <small className="hd-cashn">{`, and ${cashN} cash ${cashN === 1 ? "line" : "lines"}`}</small> : null}</dd></div>
         <div><dt>Top 10 together</dt><dd>{pct(top10)}</dd></div>
         {!fundPage && <div><dt>{layout === "bars" ? `At ${SMALL_BELOW_PCT}% or more` : "Shown in the chart"}</dt><dd>{layout === "bars" ? nf(g.major.length, 0) : `${g.major.length} at ${SMALL_BELOW_PCT}% or more`}</dd></div>}
         <div><dt>Small holdings</dt><dd>{g.otherCount} below {SMALL_BELOW_PCT}%, {pct(g.otherPct)} together</dd></div>
@@ -148,7 +151,7 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
         <div className="hd-two hd-main">
           <div>
             <TopBars rows={p.holdings} />
-            <button type="button" className="hd-more" aria-expanded={allHoldings} onClick={() => setAllHoldings((v) => !v)}>{allHoldings ? "Hide the full list" : `All ${nf(count, 0)} holdings, and those below ${SMALL_BELOW_PCT}% →`}</button>
+            <button type="button" className="hd-more" aria-expanded={allHoldings} onClick={() => setAllHoldings((v) => !v)}>{allHoldings ? "Hide the full list" : `All ${allOf}, and those below ${SMALL_BELOW_PCT}% →`}</button>
           </div>
           <div>
             <h4 className="hd-h4">By industry</h4>
@@ -166,15 +169,15 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
         </div>
         </ChartZoom>
         {allHoldings && <>
-          <h4 className="hd-h4">All {nf(count, 0)} holdings</h4>
-          <SmallTable rows={p.holdings} label={`All ${p.holdings.length} holdings, largest first`} />
+          <h4 className="hd-h4">All {allOf}</h4>
+          <SmallTable rows={p.holdings} label={`All ${allOf}, largest first`} />
           <p className="hd-fine">{g.otherCount ? `${g.otherCount} of them are below ${SMALL_BELOW_PCT}%, ${pct(g.otherPct)} of the ${unit} together.` : `Every holding is at ${SMALL_BELOW_PCT}% or more.`}</p>
         </>}
       </>) : (<>
       {layout === "bars" ? (<>
         <TopBars rows={p.holdings} />
-        <button type="button" className="hd-more" aria-expanded={allHoldings} onClick={() => setAllHoldings((v) => !v)}>{allHoldings ? "Hide the full list" : `All ${nf(count, 0)} holdings, with quantity and value →`}</button>
-        {allHoldings && <SmallTable rows={p.holdings} label={`All ${p.holdings.length} holdings`} />}
+        <button type="button" className="hd-more" aria-expanded={allHoldings} onClick={() => setAllHoldings((v) => !v)}>{allHoldings ? "Hide the full list" : `All ${allOf}, with quantity and value →`}</button>
+        {allHoldings && <SmallTable rows={p.holdings} label={`All ${allOf}`} />}
       </>) : (
       <ChartZoom label="Share of each major holding" className="cz-top">
       <div className="hd-grid">
