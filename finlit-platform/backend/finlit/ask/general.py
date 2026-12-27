@@ -230,10 +230,11 @@ def _gloss_forms() -> List[Tuple["re.Pattern[str]", Dict[str, Any], bool]]:
     return _GLOSS_RX["forms"]
 
 
-def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Dict[str, Any]]:
+def terms_in(question: str, limit: int = TERMS, strict: bool = False, asked: Optional[str] = None) -> List[Dict[str, Any]]:
     """The Glossary entries the question names, in the question's order, each once, never two over the same words (the longest name wins). A
     name of five letters or fewer with no space counts only as written (NAV, REIT, CRR), so 'units' or 'cost' never pulls an entry in; strict,
-    a one-word name counts only in capitals ('payouts' is no Glossary term then). Pure over the Glossary: tested."""
+    a one-word name counts only in capitals ('payouts' is no Glossary term then). `asked`, the whole question, says what an everyday activity
+    word hangs on (_support_word). Pure over the Glossary: tested."""
     q = " ".join((question or "").split())          # one space between words: the patterns read single spaces (CodeQL, 27 Dec 2026)
     taken: List[Tuple[int, int]] = []
     found: List[Tuple[int, Dict[str, Any]]] = []
@@ -255,7 +256,35 @@ def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Di
         taken.append((m.start(), m.end()))
         if all(x.get("term") != t.get("term") for _, x in found):
             found.append((m.start(), t))
+    found = [(at, t) for at, t in found if not _support_word(q, at, t, found, question=asked)]
     return [t for _, t in sorted(found, key=lambda x: x[0])][:limit]
+
+
+# An everyday activity word that is a Glossary entry of its own (#2735) gives its meaning only when it is what the question asks about,
+# never as a support meaning beside the term it acts on (the coordinator, 27 Dec 2026). It is a support word when it hangs on another head
+# ("the RISKS of investing in small caps", "how to EARN profit from trading") and is followed by in, into or from and then another entry the
+# question names. Asked about, it stays: "What is investing in an index fund?", "meaning of investing in stocks", "saving and investing"
+# (two sides), "accounting profit for valuation" (a purpose). Only the activity words below: "What is diversification (volatility,
+# liquidity, rebalancing, leverage, dilution) in Y?" asks about the first word, whatever follows it.
+EVERYDAY_ACTIVITY = frozenset({"investing", "saving", "savings", "trading", "profit", "profits"})
+_SUPPORT_LINK = re.compile(r"\s+(?:in|into|from)\s+[^;,?.!]*$")
+_ASKING_OF = re.compile(r"\b(?:meaning|definition|concept|idea|purpose|role|use)\s+of\s+$", re.I)
+_HEAD_VERB = re.compile(r"\b(?:earn|earns|earning|make|makes|making|book|books|booking|generate|generates|start|starts|starting|begin|keep|do)"
+                        r"(?:\s+(?:a|an|the|some|more|any|good|real))?\s+$", re.I)
+
+
+def _support_word(q: str, at: int, t: Dict[str, Any], found: List[Tuple[int, Dict[str, Any]]], question: Optional[str] = None) -> bool:
+    word = q[at:].split(" ", 1)[0].strip("?.!,;:'\"")
+    if word not in EVERYDAY_ACTIVITY:          # small letters only: "Saving" opening a question is asked about
+        return False
+    if not any(at2 > at and t2 is not t and _SUPPORT_LINK.match(q[at + len(word):at2] + "x")
+               and not re.search(r"[;,?.!]", q[at + len(word):at2]) for at2, t2 in found):
+        return False
+    full = " ".join((question or q).split())
+    m = re.search(r"\b" + re.escape(word) + r"\b", full)
+    before = full[:m.start()] if m else ""
+    hangs = (re.search(r"\bof\s+$", before) and not _ASKING_OF.search(before)) or _HEAD_VERB.search(before)
+    return bool(hangs)
 
 
 def _meaning_line(t: Dict[str, Any], words: int = MEANING_WORDS, bullet: bool = True) -> str:
@@ -785,7 +814,7 @@ async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optiona
             return None
         page = pick_page(question, kind=kind)
         subj = " ; ".join(subjects_of(question, kind))
-        terms = terms_in(subj)            # the meanings of what the question is about, never of a word elsewhere in it
+        terms = terms_in(subj, asked=question)   # the meanings of what the question is about, never of a word elsewhere in it
         names = sides_of(question) if kind in ("diff", "choice") else None
         sides = side_meanings(names)
         if page is None and not (sides and all(sides)):
