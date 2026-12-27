@@ -85,7 +85,8 @@ def build(rows: List[Dict[str, Any]], opens: Dict[str, bool], moved: Optional[Di
         out_secs.append(item)
     earlier = len({r["section_key"] for r in changed + added if _day(r["as_of"]) != latest})
     mv = moved or {}
-    lines = [str(x) for x in (mv.get("moved") or []) if x]
+    from .nightfacts import tidy                 # here: lines stored before the count's noun agreed read as moved() writes them now (#862)
+    lines = [tidy(str(x)) for x in (mv.get("moved") or []) if x]
     if not out_secs and not lines:
         return None
     return {"latest": latest, "sections": out_secs, "earlier": earlier, "first_published": first,
