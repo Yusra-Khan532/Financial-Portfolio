@@ -2,7 +2,7 @@
  "v": 1,
  "type": "fund",
  "subject": {
-  "kind": "general",
+  "kind": "fund",
   "id": "120716",
   "name": "UTI Nifty 50 Index Fund"
  },
@@ -136,6 +136,62 @@
    "source": "s2",
    "display": "0.30%"
   },
+  "lump": {
+   "value": 100000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,00,000"
+  },
+  "gross": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "made-up return a year, before costs",
+   "basis": null,
+   "source": "s2",
+   "display": "10%"
+  },
+  "v0": {
+   "value": 672750,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,72,750"
+  },
+  "vown": {
+   "value": 642822,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,42,822"
+  },
+  "lown": {
+   "value": 29928,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹29,928"
+  },
+  "vmed": {
+   "value": 636990,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,36,990"
+  },
+  "lmed": {
+   "value": 35760,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹35,760"
+  },
   "top10": {
    "value": 54.7,
    "unit": "pct",
@@ -247,62 +303,6 @@
    "basis": null,
    "source": "s6",
    "display": "50"
-  },
-  "lump": {
-   "value": 100000,
-   "unit": "inr0",
-   "period": "made-up sum",
-   "basis": null,
-   "source": "s2",
-   "display": "₹1,00,000"
-  },
-  "gross": {
-   "value": 10.0,
-   "unit": "pctn",
-   "period": "made-up return a year, before costs",
-   "basis": null,
-   "source": "s2",
-   "display": "10%"
-  },
-  "v0": {
-   "value": 672750,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹6,72,750"
-  },
-  "vown": {
-   "value": 642822,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹6,42,822"
-  },
-  "lown": {
-   "value": 29928,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹29,928"
-  },
-  "vmed": {
-   "value": 636990,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹6,36,990"
-  },
-  "lmed": {
-   "value": 35760,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹35,760"
   },
   "aum": {
    "value": 29284.79,
@@ -629,7 +629,7 @@
     {
      "cells": {
       "name": {
-       "text": "HDFC Bank Limited"
+       "text": "HDFC Bank"
       },
       "pct": {
        "cell": "h1"
@@ -642,7 +642,7 @@
     {
      "cells": {
       "name": {
-       "text": "ICICI Bank Ltd"
+       "text": "ICICI Bank"
       },
       "pct": {
        "cell": "h2"
@@ -655,7 +655,7 @@
     {
      "cells": {
       "name": {
-       "text": "Reliance Industries Ltd."
+       "text": "Reliance Industries"
       },
       "pct": {
        "cell": "h3"
@@ -668,7 +668,7 @@
     {
      "cells": {
       "name": {
-       "text": "Bharti Airtel Ltd."
+       "text": "Bharti Airtel"
       },
       "pct": {
        "cell": "h4"
@@ -681,7 +681,7 @@
     {
      "cells": {
       "name": {
-       "text": "Larsen & Toubro Ltd."
+       "text": "Larsen & Toubro"
       },
       "pct": {
        "cell": "h5"
@@ -707,7 +707,7 @@
     {
      "cells": {
       "name": {
-       "text": "Infosys Ltd."
+       "text": "Infosys"
       },
       "pct": {
        "cell": "h7"
@@ -721,7 +721,7 @@
     {
      "cells": {
       "name": {
-       "text": "Axis Bank Ltd."
+       "text": "Axis Bank"
       },
       "pct": {
        "cell": "h8"
@@ -735,7 +735,7 @@
     {
      "cells": {
       "name": {
-       "text": "Kotak Mahindra Bank Ltd."
+       "text": "Kotak Mahindra Bank"
       },
       "pct": {
        "cell": "h9"
@@ -749,7 +749,7 @@
     {
      "cells": {
       "name": {
-       "text": "Mahindra & Mahindra Ltd."
+       "text": "Mahindra & Mahindra"
       },
       "pct": {
        "cell": "h10"
@@ -842,7 +842,8 @@
       "lost": {
        "blank": "nothing"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -858,7 +859,8 @@
       "lost": {
        "cell": "lown"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -874,7 +876,8 @@
       "lost": {
        "cell": "lmed"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "sources": [
@@ -888,11 +891,13 @@
    "items": [
     {
      "claim": "FinLit hasn't read its exit load.",
-     "meaning": "The fund house's scheme page names it."
+     "meaning": "The fund house's scheme page names it.",
+     "detail": true
     },
     {
      "claim": "It manages {aum}, the largest of {aumof} index funds.",
-     "meaning": "A quarterly average to 30 Sep 2026, all plans together."
+     "meaning": "A quarterly average to 30 Sep 2026, all plans together.",
+     "detail": true
     }
    ],
    "sources": [

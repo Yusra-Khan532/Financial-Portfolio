@@ -30,23 +30,21 @@ What ₹10,000 put in five years ago is worth now
 What it holds: the largest of its 102 holdings, 56 of them shares, 30 Nov 2026
 | Holding | Share of the fund | Sector |
 |---|---|---|
-| HDFC Bank Limited | 8.59% | Financial Services |
-| ICICI Bank Limited | 6.00% | Financial Services |
-| ITC Limited | 5.83% | Fast Moving Consumer Goods |
-| Power Grid Corporation of India Limited | 5.40% | Power |
-| Bajaj Holdings & Investment Limited | 5.19% | Financial Services |
-| Coal India Limited | 4.97% | Oil, Gas & Consumable Fuels |
-| Kotak Mahindra Bank Limited | 4.90% | Financial Services |
-| Mahindra & Mahindra Limited | 4.36% | Automobile and Auto Components |
-| HCL Technologies Limited | 4.14% | Information Technology |
-| DLF Limited | 3.87% | Realty |
+| HDFC Bank | 8.59% | Financial Services |
+| ICICI Bank | 6.00% | Financial Services |
+| ITC | 5.83% | Fast Moving Consumer Goods |
+| Power Grid Corporation of India | 5.40% | Power |
+| Bajaj Holdings & Investment | 5.19% | Financial Services |
+| Coal India | 4.97% | Oil, Gas & Consumable Fuels |
+| Kotak Mahindra Bank | 4.90% | Financial Services |
+| Mahindra & Mahindra | 4.36% | Automobile and Auto Components |
+| HCL Technologies | 4.14% | Information Technology |
+| DLF | 3.87% | Realty |
 The ten largest are 53.2% of the fund.
 
 Its largest sectors, 30 Nov 2026
 - Share of the fund: 29.0% (Financial Services) to 7.0% (Fast Moving Consumer Goods)
-
-What its money is in, 30 Nov 2026
-- Share of the fund: 79.1% (Indian shares) to 5.8% (Other)
+What its money is in: 79.1% Indian shares, 9.4% shares abroad, 3.0% debt and deposits, 2.7% cash, 5.8% other.
 
 What costs take from ₹1,00,000 in 20 years, at a made-up 10% a year before costs
 | Fund | Cost a year | Value after 20 years | Lost to costs |
@@ -77,7 +75,6 @@ Sources
 5. AMFI expense ratio (TER) file, 8 Nov 2026
 6. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
-
 ## fund-uti-nifty50-index
 
 ```
@@ -105,16 +102,16 @@ What ₹10,000 put in five years ago is worth now
 What it holds: the largest of its 51 holdings, 50 of them shares, 30 Nov 2026
 | Holding | Share of the fund | Sector |
 |---|---|---|
-| HDFC Bank Limited | 11.09% | Financial Services |
-| ICICI Bank Ltd | 10.00% | Financial Services |
-| Reliance Industries Ltd. | 7.66% | Oil, Gas & Consumable Fuels |
-| Bharti Airtel Ltd. | 5.40% | Telecommunication |
-| Larsen & Toubro Ltd. | 4.07% | Construction |
+| HDFC Bank | 11.09% | Financial Services |
+| ICICI Bank | 10.00% | Financial Services |
+| Reliance Industries | 7.66% | Oil, Gas & Consumable Fuels |
+| Bharti Airtel | 5.40% | Telecommunication |
+| Larsen & Toubro | 4.07% | Construction |
 | State Bank of India | 3.98% | Financial Services |
-| Infosys Ltd. | 3.46% | Information Technology |
-| Axis Bank Ltd. | 3.31% | Financial Services |
-| Kotak Mahindra Bank Ltd. | 3.12% | Financial Services |
-| Mahindra & Mahindra Ltd. | 2.59% | Automobile and Auto Components |
+| Infosys | 3.46% | Information Technology |
+| Axis Bank | 3.31% | Financial Services |
+| Kotak Mahindra Bank | 3.12% | Financial Services |
+| Mahindra & Mahindra | 2.59% | Automobile and Auto Components |
 The ten largest are 54.7% of the fund.
 
 Its largest sectors, 30 Nov 2026
@@ -142,7 +139,6 @@ Sources
 5. AMFI expense ratio (TER) file, 6 Nov 2026
 6. UTI Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
-
 ## fund-mirae-largecap
 
 ```
@@ -170,16 +166,16 @@ What ₹10,000 put in five years ago is worth now
 What it holds: the largest of its 73 holdings, 70 of them shares, 30 Nov 2026
 | Holding | Share of the fund | Sector |
 |---|---|---|
-| HDFC Bank Ltd. | 10.36% | Financial Services |
-| ICICI Bank Ltd. | 9.76% | Financial Services |
-| Reliance Industries Ltd. | 5.94% | Oil, Gas & Consumable Fuels |
-| Bharti Airtel Ltd. | 5.37% | Telecommunication |
-| Infosys Ltd. | 4.03% | Information Technology |
-| Axis Bank Ltd. | 3.81% | Financial Services |
+| HDFC Bank | 10.36% | Financial Services |
+| ICICI Bank | 9.76% | Financial Services |
+| Reliance Industries | 5.94% | Oil, Gas & Consumable Fuels |
+| Bharti Airtel | 5.37% | Telecommunication |
+| Infosys | 4.03% | Information Technology |
+| Axis Bank | 3.81% | Financial Services |
 | State Bank of India | 3.65% | Financial Services |
-| Larsen & Toubro Ltd. | 3.42% | Construction |
-| Mahindra & Mahindra Ltd. | 2.98% | Automobile and Auto Components |
-| Eternal Ltd. | 2.74% | Consumer Services |
+| Larsen & Toubro | 3.42% | Construction |
+| Mahindra & Mahindra | 2.98% | Automobile and Auto Components |
+| Eternal | 2.74% | Consumer Services |
 The ten largest are 52.1% of the fund.
 
 Its largest sectors, 30 Nov 2026
@@ -284,14 +280,14 @@ Each fund's latest monthly portfolio.
 The largest stocks both hold
 | Stock | Parag Parikh Flexi Cap Fund | UTI Nifty 50 Index Fund |
 |---|---|---|
-| HDFC Bank Limited | 8.59% | 11.09% |
-| ICICI Bank Limited | 6.00% | 10.00% |
-| Bharti Airtel Limited | 3.19% | 5.40% |
-| Infosys Limited | 3.13% | 3.46% |
-| Kotak Mahindra Bank Limited | 4.90% | 3.12% |
-| Axis Bank Limited | 2.90% | 3.31% |
-| Mahindra & Mahindra Limited | 4.36% | 2.59% |
-| ITC Limited | 5.83% | 2.48% |
+| HDFC Bank | 8.59% | 11.09% |
+| ICICI Bank | 6.00% | 10.00% |
+| Bharti Airtel | 3.19% | 5.40% |
+| Infosys | 3.13% | 3.46% |
+| Kotak Mahindra Bank | 4.90% | 3.12% |
+| Axis Bank | 2.90% | 3.31% |
+| Mahindra & Mahindra | 4.36% | 2.59% |
+| ITC | 5.83% | 2.48% |
 
 Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings. A stock is matched by its ISIN, so two share classes of one company are one stock.
 
@@ -299,7 +295,6 @@ Sources
 1. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 2. UTI Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
-
 ## fund-overlap-mirae-icici-largecap
 
 ```
@@ -317,14 +312,14 @@ Each fund's latest monthly portfolio.
 The largest stocks both hold
 | Stock | Mirae Asset Large Cap Fund | ICICI Prudential Large Cap Fund |
 |---|---|---|
-| HDFC Bank Ltd. | 10.36% | 9.96% |
-| ICICI Bank Ltd. | 9.76% | 10.16% |
-| Reliance Industries Ltd. | 5.94% | 5.14% |
-| Axis Bank Ltd. | 3.81% | 4.28% |
-| Larsen & Toubro Ltd. | 3.42% | 3.65% |
-| Bharti Airtel Ltd. | 5.37% | 3.13% |
-| Mahindra & Mahindra Ltd. | 2.98% | 2.65% |
-| Maruti Suzuki India Ltd. | 2.45% | 2.56% |
+| HDFC Bank | 10.36% | 9.96% |
+| ICICI Bank | 9.76% | 10.16% |
+| Reliance Industries | 5.94% | 5.14% |
+| Axis Bank | 3.81% | 4.28% |
+| Larsen & Toubro | 3.42% | 3.65% |
+| Bharti Airtel | 5.37% | 3.13% |
+| Mahindra & Mahindra | 2.98% | 2.65% |
+| Maruti Suzuki India | 2.45% | 2.56% |
 
 Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings. A stock is matched by its ISIN, so two share classes of one company are one stock.
 
@@ -342,7 +337,6 @@ Not known: FinLit can't say how much Parag Parikh Flexi Cap Fund and HDFC Flexi 
 
 HDFC Flexi Cap Fund's holdings: the fund house's monthly portfolio disclosure is not loaded yet.
 ```
-
 ## fund-holders-hdfcbank
 
 ```
@@ -429,7 +423,6 @@ Sources
 3. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
 4. Worked out by FinLit from the fund's NAVs, 24 Dec 2026
 ```
-
 ## fund-cost-mirae-largecap
 
 ```
@@ -478,7 +471,6 @@ Sources
 3. AMFI fund performance (amfiindia.com/otherdata/fund-performance), 23 Dec 2026
 4. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
-
 ## fund-etf-premium-niftybees
 
 ```
@@ -504,7 +496,6 @@ FinLit doesn't hold who manages Parag Parikh Flexi Cap Fund, so it can't say whe
 
 Its managers: the fund house names them in the scheme's monthly factsheet.
 ```
-
 ## fund-managers-mirae
 
 ```
@@ -540,7 +531,7 @@ Returns side by side to 24 Dec 2026
 | HDFC Flexi Cap Fund | 7.0% | 14.8% | 18.9% |
 | Median flexi cap fund | 4.9% | 11.1% | 12.2% |
 
-Returns side by side
+HDFC Flexi Cap Fund returned more over all three periods
 - Parag Parikh Flexi Cap Fund: 0.3% (1 year) to 12.3% (5 years, a year)
 - HDFC Flexi Cap Fund: 7.0% (1 year) to 18.9% (5 years, a year)
 
@@ -563,7 +554,6 @@ Sources
 5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), HDFC Flexi Cap Fund, 24 Dec 2026
 6. AMFI expense ratio (TER) file, HDFC Flexi Cap Fund, 4 Nov 2026
 ```
-
 ## fund-compare-ppfas-uti-nifty50
 
 ```
@@ -579,7 +569,7 @@ Returns side by side to 24 Dec 2026
 | Parag Parikh Flexi Cap Fund | 0.3% | 11.1% | 12.3% |
 | UTI Nifty 50 Index Fund | −2.5% | 6.8% | 9.3% |
 
-Returns side by side
+Parag Parikh Flexi Cap Fund returned more over all three periods
 - Parag Parikh Flexi Cap Fund: 0.3% (1 year) to 12.3% (5 years, a year)
 - UTI Nifty 50 Index Fund: −2.5% (1 year) to 9.3% (5 years, a year)
 
@@ -609,7 +599,6 @@ Sources
 6. AMFI expense ratio (TER) file, UTI Nifty 50 Index Fund, 6 Nov 2026
 7. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
-
 ## Asked on a fund's page without naming it (MFD-12, MFD-16, MFD-17)
 
 ## fund-page-risk-ppfas

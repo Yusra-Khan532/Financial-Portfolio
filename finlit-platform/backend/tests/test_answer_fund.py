@@ -161,7 +161,14 @@ def test_one_fund():
     kinds = [b["kind"] for b in doc["blocks"]]
     assert kinds[:4] == ["verdict", "scope", "table", "points"] and doc["blocks"][3]["title"] == "What stands out" and len(doc["blocks"][3]["items"]) <= 3
     charts = [b["title"] for b in doc["blocks"] if b["kind"] == "chart"]
-    assert charts == ["What {k10} put in five years ago is worth now", "Its largest sectors, 30 Nov 2026", "What its money is in, 30 Nov 2026"]
+    assert charts == ["What {k10} put in five years ago is worth now", "Its largest sectors, 30 Nov 2026"]          # the money mix is a sentence now
+    sectors = next(b for b in doc["blocks"] if b["kind"] == "chart" and b["title"].startswith("Its largest sectors"))
+    assert re.fullmatch(r"What its money is in: (\{mx\.\d\} [a-zA-Z ]+, )+\{mx\.\d\} [a-zA-Z ]+\.", sectors["note"]) and "{mx.0} Indian shares" in sectors["note"]
+    assert D.said(sectors["note"], doc["cells"]).startswith("What its money is in: 79.1% Indian shares, 9.4% shares abroad")
+    costs = next(b for b in doc["blocks"] if b["kind"] == "table" and b["title"].startswith("What costs take from"))
+    other = next(b for b in doc["blocks"] if b["kind"] == "points" and b["title"] == "Other costs and its size")
+    assert all(r.get("detail") for r in costs["rows"]) and all(i.get("detail") for i in other["items"])        # shown on Detailed only
+    assert any(i["claim"].startswith("It costs {ter} a year") for i in doc["blocks"][3]["items"])               # the cost stays in "What stands out"
     growth = next(b for b in doc["blocks"] if b["kind"] == "chart")
     assert growth["x"][0] == "24 Dec 2021" and growth["x"][-1] == "24 Dec 2026"
     assert "102 holdings, 56 of them shares" in text and "Costs as of 8 Nov 2026" in text and "the largest of 40 flexi cap funds" in text
@@ -178,7 +185,7 @@ def test_an_index_fund_is_set_against_funds_on_the_same_index():
     assert "median Nifty 50 index fund" in text and "not with every index fund" in text
     assert "of 306" not in text and "of 151" not in text                                       # never "29th of 306 index funds"
     assert "| 1 year | −2.5% | −2.5% | 18th of 32 |" in text
-    assert "HDFC Bank Limited" in text and "EQ - " not in text
+    assert "| HDFC Bank |" in text and "HDFC Bank Limited" not in text and "EQ - " not in text           # one name per company within FinLit
 
 
 def test_one_thing_asked_comes_first_and_alone():
@@ -345,7 +352,8 @@ def test_overlap_says_what_it_means():
 def test_names_as_a_reader_writes_them():
     assert F.tidy("UTI - Large Cap Fund") == "UTI Large Cap Fund"
     assert F.tidy("ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund)") == "ICICI Prudential Large Cap Fund"
-    assert F.holding_name("EQ - HDFC BANK LIMITED") == "HDFC Bank Limited" and F.holding_name("EQ - STATE BANK OF INDIA") == "State Bank of India"
+    assert F.holding_name("EQ - HDFC BANK LIMITED") == "HDFC Bank" and F.holding_name("EQ - STATE BANK OF INDIA") == "State Bank of India"
+    assert F.holding_name("Dixon Technologies (India) Ltd") == "Dixon Technologies" and F.holding_name("ITC Limited") == "ITC"
 
 
 QUESTIONS = ["How has Parag Parikh Flexi Cap done?", "How has UTI Nifty 50 Index Fund done?", "Tell me about Mirae Asset Large Cap Fund",
@@ -536,3 +544,18 @@ def test_exit_load_leads_and_a_long_run_sum_is_said_not_worked_out():
     assert text.startswith("Parag Parikh Flexi Cap Fund's Direct plan costs 0.68% a year")
     assert "no rupee sum is worked out" in text
     assert F.asked("What does a fund costing 1% cost me over 20 years?") is None                 # a sum without a fund stays the calculator's
+
+
+
+def test_the_compare_chart_names_the_finding_only_when_it_holds_for_every_period():
+    doc = asyncio.run(F.build(_found(), None, F.asked(Q := "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost."), Q))
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    c = doc["cells"]
+    gaps = [c[f"a.r{p}"]["value"] - c[f"b.r{p}"]["value"] for p in ("1y", "3y", "5y")]
+    assert all(g < 0 for g in gaps) and chart["title"] == "HDFC Flexi Cap Fund returned more over all three periods"
+    doc = asyncio.run(F.build(GW(), None, F.asked(Q := "Compare Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund on returns, risk and cost."), Q))
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    c = doc["cells"]
+    gaps = [c[f"a.r{p}"]["value"] - c[f"b.r{p}"]["value"] for p in ("1y", "3y", "5y")]
+    assert chart["title"] == ("Returns side by side" if not (all(g > 0 for g in gaps) or all(g < 0 for g in gaps)) else chart["title"])
+    assert D.validate(doc) == []

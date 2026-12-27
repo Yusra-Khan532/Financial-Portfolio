@@ -2,7 +2,7 @@
  "v": 1,
  "type": "fund",
  "subject": {
-  "kind": "general",
+  "kind": "fund",
   "id": "122639",
   "name": "Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund"
  },
@@ -213,7 +213,7 @@
     {
      "cells": {
       "name": {
-       "text": "HDFC Bank Limited"
+       "text": "HDFC Bank"
       },
       "a": {
        "cell": "sa0"
@@ -226,7 +226,7 @@
     {
      "cells": {
       "name": {
-       "text": "ICICI Bank Limited"
+       "text": "ICICI Bank"
       },
       "a": {
        "cell": "sa1"
@@ -239,7 +239,7 @@
     {
      "cells": {
       "name": {
-       "text": "Bharti Airtel Limited"
+       "text": "Bharti Airtel"
       },
       "a": {
        "cell": "sa2"
@@ -252,7 +252,7 @@
     {
      "cells": {
       "name": {
-       "text": "Infosys Limited"
+       "text": "Infosys"
       },
       "a": {
        "cell": "sa3"
@@ -265,7 +265,7 @@
     {
      "cells": {
       "name": {
-       "text": "Kotak Mahindra Bank Limited"
+       "text": "Kotak Mahindra Bank"
       },
       "a": {
        "cell": "sa4"
@@ -278,7 +278,7 @@
     {
      "cells": {
       "name": {
-       "text": "Axis Bank Limited"
+       "text": "Axis Bank"
       },
       "a": {
        "cell": "sa5"
@@ -291,7 +291,7 @@
     {
      "cells": {
       "name": {
-       "text": "Mahindra & Mahindra Limited"
+       "text": "Mahindra & Mahindra"
       },
       "a": {
        "cell": "sa6"
@@ -304,7 +304,7 @@
     {
      "cells": {
       "name": {
-       "text": "ITC Limited"
+       "text": "ITC"
       },
       "a": {
        "cell": "sa7"

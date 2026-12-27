@@ -2,7 +2,7 @@
  "v": 1,
  "type": "fund",
  "subject": {
-  "kind": "general",
+  "kind": "fund",
   "id": "122639",
   "name": "Parag Parikh Flexi Cap Fund"
  },
@@ -168,6 +168,118 @@
    "source": "s1",
    "display": "₹95.64"
   },
+  "mx.0": {
+   "value": 79.1,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "79.1%"
+  },
+  "mx.1": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "9.4%"
+  },
+  "mx.2": {
+   "value": 3.0,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.0%"
+  },
+  "mx.3": {
+   "value": 2.7,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "2.7%"
+  },
+  "mx.4": {
+   "value": 5.8,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.8%"
+  },
+  "ter": {
+   "value": 0.68,
+   "unit": "pct2",
+   "period": "a year, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "0.68%"
+  },
+  "mter": {
+   "value": 0.96,
+   "unit": "pct2",
+   "period": "a year, median of flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.96%"
+  },
+  "lump": {
+   "value": 100000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,00,000"
+  },
+  "gross": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "made-up return a year, before costs",
+   "basis": null,
+   "source": "s2",
+   "display": "10%"
+  },
+  "v0": {
+   "value": 672750,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,72,750"
+  },
+  "vown": {
+   "value": 594282,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,94,282"
+  },
+  "lown": {
+   "value": 78468,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹78,468"
+  },
+  "vmed": {
+   "value": 564569,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,64,569"
+  },
+  "lmed": {
+   "value": 108181,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,08,181"
+  },
   "gap1abs": {
    "value": 4.6,
    "unit": "pp",
@@ -199,22 +311,6 @@
    "basis": null,
    "source": "s2",
    "display": "−16.6%"
-  },
-  "ter": {
-   "value": 0.68,
-   "unit": "pct2",
-   "period": "a year, as of 8 Nov 2026",
-   "basis": null,
-   "source": "s5",
-   "display": "0.68%"
-  },
-  "mter": {
-   "value": 0.96,
-   "unit": "pct2",
-   "period": "a year, median of flexi cap funds, Direct plans",
-   "basis": null,
-   "source": "s2",
-   "display": "0.96%"
   },
   "outside": {
    "value": 11.5,
@@ -335,62 +431,6 @@
    "basis": null,
    "source": "s6",
    "display": "56"
-  },
-  "lump": {
-   "value": 100000,
-   "unit": "inr0",
-   "period": "made-up sum",
-   "basis": null,
-   "source": "s2",
-   "display": "₹1,00,000"
-  },
-  "gross": {
-   "value": 10.0,
-   "unit": "pctn",
-   "period": "made-up return a year, before costs",
-   "basis": null,
-   "source": "s2",
-   "display": "10%"
-  },
-  "v0": {
-   "value": 672750,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹6,72,750"
-  },
-  "vown": {
-   "value": 594282,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹5,94,282"
-  },
-  "lown": {
-   "value": 78468,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹78,468"
-  },
-  "vmed": {
-   "value": 564569,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹5,64,569"
-  },
-  "lmed": {
-   "value": 108181,
-   "unit": "inr0",
-   "period": "after 20 years",
-   "basis": null,
-   "source": "s2",
-   "display": "₹1,08,181"
   },
   "exitpct": {
    "value": 2.0,
@@ -738,7 +778,7 @@
     {
      "cells": {
       "name": {
-       "text": "HDFC Bank Limited"
+       "text": "HDFC Bank"
       },
       "pct": {
        "cell": "h1"
@@ -751,7 +791,7 @@
     {
      "cells": {
       "name": {
-       "text": "ICICI Bank Limited"
+       "text": "ICICI Bank"
       },
       "pct": {
        "cell": "h2"
@@ -764,7 +804,7 @@
     {
      "cells": {
       "name": {
-       "text": "ITC Limited"
+       "text": "ITC"
       },
       "pct": {
        "cell": "h3"
@@ -777,7 +817,7 @@
     {
      "cells": {
       "name": {
-       "text": "Power Grid Corporation of India Limited"
+       "text": "Power Grid Corporation of India"
       },
       "pct": {
        "cell": "h4"
@@ -790,7 +830,7 @@
     {
      "cells": {
       "name": {
-       "text": "Bajaj Holdings & Investment Limited"
+       "text": "Bajaj Holdings & Investment"
       },
       "pct": {
        "cell": "h5"
@@ -803,7 +843,7 @@
     {
      "cells": {
       "name": {
-       "text": "Coal India Limited"
+       "text": "Coal India"
       },
       "pct": {
        "cell": "h6"
@@ -816,7 +856,7 @@
     {
      "cells": {
       "name": {
-       "text": "Kotak Mahindra Bank Limited"
+       "text": "Kotak Mahindra Bank"
       },
       "pct": {
        "cell": "h7"
@@ -830,7 +870,7 @@
     {
      "cells": {
       "name": {
-       "text": "Mahindra & Mahindra Limited"
+       "text": "Mahindra & Mahindra"
       },
       "pct": {
        "cell": "h8"
@@ -844,7 +884,7 @@
     {
      "cells": {
       "name": {
-       "text": "HCL Technologies Limited"
+       "text": "HCL Technologies"
       },
       "pct": {
        "cell": "h9"
@@ -858,7 +898,7 @@
     {
      "cells": {
       "name": {
-       "text": "DLF Limited"
+       "text": "DLF"
       },
       "pct": {
        "cell": "h10"
@@ -902,35 +942,7 @@
     }
    ],
    "source": "s6",
-   "sources": [
-    "s6"
-   ]
-  },
-  {
-   "kind": "chart",
-   "title": "What its money is in, 30 Nov 2026",
-   "form": "bar",
-   "unit": "pct",
-   "x": [
-    "Indian shares",
-    "Shares abroad",
-    "Debt and deposits",
-    "Cash",
-    "Other"
-   ],
-   "series": [
-    {
-     "name": "Share of the fund",
-     "values": [
-      79.1,
-      9.4,
-      3.0,
-      2.7,
-      5.8
-     ]
-    }
-   ],
-   "source": "s6",
+   "note": "What its money is in: {mx.0} Indian shares, {mx.1} shares abroad, {mx.2} debt and deposits, {mx.3} cash, {mx.4} other.",
    "sources": [
     "s6"
    ]
@@ -980,7 +992,8 @@
       "lost": {
        "blank": "nothing"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -996,7 +1009,8 @@
       "lost": {
        "cell": "lown"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -1012,7 +1026,8 @@
       "lost": {
        "cell": "lmed"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "sources": [
@@ -1026,11 +1041,13 @@
    "items": [
     {
      "claim": "An exit load of up to {exitpct} if sold within {exitdays}.",
-     "meaning": "The fund house's terms set the steps; after that none is charged."
+     "meaning": "The fund house's terms set the steps; after that none is charged.",
+     "detail": true
     },
     {
      "claim": "It manages {aum}, the largest of {aumof} flexi cap funds.",
-     "meaning": "A quarterly average to 30 Sep 2026, all plans together."
+     "meaning": "A quarterly average to 30 Sep 2026, all plans together.",
+     "detail": true
     }
    ],
    "sources": [

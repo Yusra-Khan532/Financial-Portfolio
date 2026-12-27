@@ -245,6 +245,8 @@ def holding_name(name: Any) -> str:
         words = n.split()
         n = " ".join(w.lower() if w.lower() in _SMALL and i else w if w.strip(".,()") in SHOUTED or (len(w) <= 3 and w.isalpha() and w != "LTD") else w.capitalize()
                      for i, w in enumerate(words))
+    for end in (" Limited", " Ltd.", " Ltd", " (India)"):  # the name FinLit uses for the company elsewhere: "HDFC Bank", not "HDFC Bank Limited"
+        n = n.removesuffix(end)
     return n or "Not named"
 
 
@@ -588,6 +590,17 @@ class _Fund:
         src = self.hold_src()
         return self.d.put("outside", D.cell(round(100 - m["Indian shares"] - m["Shares abroad"], 1), "pct", f"outside shares, {D.day((self.port or {}).get('asOf'))}", src))
 
+    def mix_words(self) -> str:
+        """What its money is in, as one sentence of cells: "{mx.0} Indian shares, {mx.1} shares abroad, ..."; '' when nearly all is Indian shares."""
+        m = self.mix()
+        if not m or m["Indian shares"] > 99.0:
+            return ""
+        parts = []
+        for i, (k, v) in enumerate((k, v) for k, v in m.items() if v >= 0.1):
+            self.d.put(f"mx.{i}", D.cell(v, "pct", f"share of the fund, {D.day((self.port or {}).get('asOf'))}", self.hold_src()))
+            parts.append(f"{{mx.{i}}} {k[0].lower() + k[1:] if k != 'Indian shares' else k}")
+        return "What its money is in: " + ", ".join(parts) + "."
+
     def mix_chart(self) -> Optional[Dict[str, Any]]:
         """What its money is in: only when a part other than Indian shares is at least 1% of the fund."""
         m = self.mix()
@@ -636,7 +649,7 @@ class _Fund:
             items.append({"claim": f"On {D.day((self.port or {}).get('asOf'))}, {{outside}} of the fund was outside shares."})
         return {"kind": "points", "title": title, "items": items} if len(items) >= 2 else None
 
-    def standout(self, r: Dict[str, Dict[str, Optional[str]]]) -> Optional[Dict[str, Any]]:
+    def standout(self, r: Dict[str, Dict[str, Optional[str]]], keep_cost: bool = False) -> Optional[Dict[str, Any]]:
         """What stands out (the coordinator, 7): at most three points, each with its figure, only from what is held: the long run against the last
         year, how it did in falls, its cost against the median, how concentrated it is or how much isn't in shares."""
         pts: List[Dict[str, str]] = []
@@ -659,7 +672,8 @@ class _Fund:
         elif self.hold_src() and isinstance(((self.port or {}).get("summary") or {}).get("top10Pct"), (int, float)):
             self.d.put("top10", D.cell(round(self.port["summary"]["top10Pct"], 1), "pct", f"share of the fund, {D.day(self.port.get('asOf'))}", self.hold_src()))
             pts.append({"claim": "Its ten largest holdings are {top10} of the fund."})
-        pts = pts[:3]
+        cost = next((p for p in pts if p["claim"].startswith("It costs {ter}")), None)
+        pts = pts[:3] if not (keep_cost and cost and cost not in pts[:3]) else pts[:2] + [cost]
         return {"kind": "points", "title": "What stands out", "items": pts} if len(pts) >= 2 else None
 
     # follow-ups ------------------------------------------------------------------------------------------------------
@@ -733,11 +747,18 @@ def fund_doc(f: _Fund) -> Optional[Dict[str, Any]]:
     f.put("nav", f.row.get("nav") or f.detail.get("nav"), "inr", f"NAV, {D.day(f.row.get('navDate') or f.detail.get('navDate'))}", f.nav_src)
     if "nav" not in c:
         scope = scope.replace(" NAV {nav}.", "")
-    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, f.returns_table(r), f.standout(r), f.growth_chart(),
-                                              f.holdings_table(), f.sector_chart(), f.mix_chart(), f.cost_table()]
+    sectors = f.sector_chart()                             # the coordinator (27 Dec): the sectors kept, the money mix one sentence under them
+    words = f.mix_words() if sectors else ""
+    if sectors and words:
+        sectors["note"] = words
+    costs = f.cost_table()
+    if costs:                                              # the cost stays in "What stands out"; the table shows on Detailed only
+        costs["rows"] = [{**row, "detail": True} for row in costs["rows"]]
+    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, f.returns_table(r), f.standout(r, keep_cost=True),
+                                              f.growth_chart(), f.holdings_table(), sectors or f.mix_chart(), costs]
     more = [p for p in (f.exit_point(), f.size_point()) if p]
     if len(more) >= 2:
-        blocks.append({"kind": "points", "title": "Other costs and its size", "items": more})
+        blocks.append({"kind": "points", "title": "Other costs and its size", "items": [{**p, "detail": True} for p in more]})
     blocks.append(f.falls())
     held_not: List[str] = []
     if not f.hold_src():
@@ -1001,7 +1022,10 @@ def compare_doc(a: _Fund, b: _Fund) -> Optional[Dict[str, Any]]:
                         {"key": "sharpe", "label": "Sharpe ratio, 3 years", "type": "number", "priority": 2}, {"key": "ter", "label": "Cost a year", "type": "percent", "priority": 1}]}
     blocks: List[Optional[Dict[str, Any]]] = [{"kind": "verdict", "text": v}, {"kind": "scope", "text": scope}, returns]
     if all(f"{x}.r{p}" in c for x in ("a", "b") for p in ("1y", "3y", "5y")):
-        blocks.append({"kind": "chart", "title": "Returns side by side", "form": "bar", "unit": "pct", "x": ["1 year", "3 years, a year", "5 years, a year"],
+        gaps = [c[f"a.r{p}"]["value"] - c[f"b.r{p}"]["value"] for p in ("1y", "3y", "5y")]
+        lead = a.name if all(g > 0 for g in gaps) else b.name if all(g < 0 for g in gaps) else ""
+        blocks.append({"kind": "chart", "title": f"{lead} returned more over all three periods" if lead else "Returns side by side", "form": "bar", "unit": "pct",
+                       "x": ["1 year", "3 years, a year", "5 years, a year"],
                        "series": [{"name": f.name, "values": [c[f"{x}.r{p}"]["value"] for p in ("1y", "3y", "5y")]} for x, f in (("a", a), ("b", b))],
                        "source": srcs["a"].get(a.nav_src, a.nav_src), "sources": [srcs["a"].get(a.nav_src, a.nav_src), srcs["b"].get(b.nav_src, b.nav_src)]})
     blocks.append(risk)
