@@ -43,6 +43,7 @@ from . import (
     answerrank,
     answerseries,
     answerreport,
+    answersaid,
     answersector,
     answertopic,
     answervalue,
@@ -54,7 +55,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held")
+FILLED = ("report", "management", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -159,6 +160,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+    elif plan["type"] == "management":                     # what the management said (ask/answersaid.py, task #938)
+        doc = await answersaid.build(gw, pool, syms[0], question, levels) if len(syms) == 1 else None
     elif plan["type"] == "held":
         doc = answerheld.make(behind or "", await _company(gw, syms[0], pool, ratios=True, levels=levels), levels, question) if len(syms) == 1 else None
     elif plan["type"] == "holders":

@@ -133,3 +133,30 @@ def test_the_companys_words_stay_its_own_and_follow_ups_are_ones_finlit_answers(
     assert "Kappa's chief executive and managing director said" in lead and "FinLit" not in lead
     assert [f["text"] for f in blocks(doc, "followups")[0]["items"]] == [
         "What went well and what did not in Kappa's latest results?", "What are Kappa's strengths and risks?", "How has Kappa changed over the last five years?"]
+
+
+def test_the_planner_gives_these_questions_this_type_and_build_reads_the_call_cards_and_claims(monkeypatch):
+    import asyncio
+    from finlit.ask import answerplan, answersend
+    assert answerplan.plan("What did management say about demand on the last earnings call?", ["company"], named=1)["type"] == "management"
+    assert "management" in answersend.FILLED
+    read = []
+
+    async def company(gw, sym, pool, **kw):
+        read.append(("company", sym))
+        return {k: v for k, v in who().items() if k not in ("call", "cards", "claims")}
+
+    async def calls(pool, syms):
+        read.append(("calls", tuple(syms)))
+        return {"KAPPA": who()["call"]}
+
+    async def fetch(gw, path, subject, params=None):
+        read.append(("read", path))
+        return {"items": [CARD]} if "concalls" in path else {"claims": []}
+    monkeypatch.setattr(answersend, "_company", company)
+    monkeypatch.setattr(answersend, "_calls", calls)
+    monkeypatch.setattr(answersend, "_read", fetch)
+    doc = asyncio.run(S.build(None, None, "KAPPA", "What did management say about demand on the last earnings call?"))
+    assert D.validate(doc) == [] and doc["type"] == "management"
+    assert ("read", "/api/concalls/company/KAPPA") in read and ("read", "/api/stocks/KAPPA/promises") in read and ("calls", ("KAPPA",)) in read
+    assert asyncio.run(S.build(None, None, "KAPPA", "What is Kappa's revenue?")) is None
