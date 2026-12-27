@@ -497,7 +497,8 @@ _MONEY = re.compile(
     r"\b(?:revenues?|sales|turnover|top ?line|profits?|profitab\w*|earn\w*|income|loss(?:es)?|margins?|ebitda|ebit|cash|debt|borrow\w*|"
     r"liabilit\w*|assets?|equity|eps|dividends?|valuations?|valued|pe ratio|roe|roce|roa|nim|npas?|bad loans?|capital|interest|costs?|"
     r"expenses?|spend\w*|growth|grew|grow\w*|perform\w*|results?|numbers|figures?|quarter\w*|balance sheet|working capital|capex|"
-    r"inventor\w*|receivables?|payables?|tax|munafa|kamai|bikri|karz|order book|order inflow|book value|net worth|fcf|ratios?)\b|"
+    r"inventor\w*|receivables?|payables?|tax|munafa|kamai|kamaai|kamaya|kamayi|kamata|kamati|kamate|bikri|karz|karza|karze|karj|karja|udhaar|"
+    r"order book|order inflow|book value|net worth|fcf|ratios?)\b|"
     r"\bp ?/ ?e\b|\bhow (?:has|have|did|is|are|was) .{0,40}?\b(?:done|doing|do|fared|performed|performing)\b", re.I)
 # asked for, and never the explainer's whatever else is said: (pattern, what was asked in FinLit's own words)
 _ASKED_ALWAYS = (
@@ -506,7 +507,8 @@ _ASKED_ALWAYS = (
      r"\bex-dividend\b|\bwhen is (?:the |its )?(?:agm|egm)\b|\b(?:agm|egm)\b", "its meeting, record and listing dates"),
     (r"\bwhen (?:are|is|will|do|does) .{0,40}?\bresults?\b|\bresults? (?:date|kab)\b|\bresults? kab\b", "the date of its next results"),
     (r"\b(?:what|how much|which) dividends?\b|\bdividends? (?:paid|declared|history|kitna|per share)\b|"
-     r"\b(?:did|has|have|will|when) .{0,40}?\b(?:pay|paid|declare\w*|announce\w*) .{0,20}?\bdividends?\b|\b(?:last|latest|recent|interim|final) dividends?\b",
+     r"\b(?:did|has|have|will|when) .{0,40}?\b(?:pay|paid|declare\w*|announce\w*) .{0,20}?\bdividends?\b|\b(?:last|latest|recent|interim|final) dividends?\b|"
+     r"\bdividends? (?:diya|diye|di|mila|mile|de\w*)\b",
      "its dividends and their dates"),
     (r"\bwho (?:runs|heads|leads|manages|founded|owns the company)\b|\bwho (?:is|are|was|were) (?:the |its )?(?:ceo|cfo|md|chairman|chairperson|"
      r"founders?|promoters?|independent directors?|directors?|board|management|key managerial)\b|\b(?:name|names) of (?:the|its) (?:ceo|cfo|"
@@ -521,7 +523,7 @@ _ASKED_ALWAYS = (
     (r"\bhow many (?:employees|people work|staff|plants|factories)\b", "counts of its employees or plants"),
     (r"\b(?:annual report|presentation|transcript|filing)\b.{0,40}?\b(?:say|said|says|mention\w*|talk\w*)\b", "the text of its reports and presentations"),
     (r"\b(?:management|ceo|cfo|md|chairman|chairperson|promoters?|the call|concall|con-call|earnings call)\b"
-     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b|\bguidance\b|\boutlook\b|\bcommentary\b", "what its management said in calls or guidance"),
+     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b", "what its management said in calls or guidance"),
     (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b|\bkhabar\w*\b|\bsamachar\b",
      "its latest news and announcements"),
     (r"\bauditors?\b", "its auditors"),
@@ -530,7 +532,8 @@ _ASKED_ALWAYS = (
 _ASKED_IF_NO_MONEY = (
     (r"\b(?:news|announce\w*)\b", "its latest news and announcements"),
     (r"\b(?:annual report|investor presentation|presentation|transcript)\b", "the text of its reports and presentations"),
-    (r"\bconcalls?\b|\bcon-calls?\b|\bearnings calls?\b|\bthe call\b", "what its management said in calls or guidance"),
+    (r"\bconcalls?\b|\bcon-calls?\b|\bearnings calls?\b|\bthe call\b|\bguidance\b|\boutlook\b|\bcommentary\b",
+     "what its management said in calls or guidance"),
     (r"\b(?:management|board)\b.{0,20}?\b(?:kaisa|kaisi|kaise|good|bad|quality|trustworthy|honest|capable)\b|"
      r"\bhow (?:is|good is) (?:the|its) (?:management|board)\b", "who runs it (its management and board)"),
     (r"\b(?:subsidiar\w*|joint ventures?|associates?)\b", "its subsidiaries and associates"),
@@ -633,6 +636,20 @@ def own_sign(question: str) -> bool:
     return any(MM.match(q, ind)["id"] for ind in MM.written())
 
 
+_OWN_PERIODS = re.compile(r"\b(?:this|last|previous|prior|same|latest) (?:quarter|year)\b|\b(?:quarter|year) (?:and|vs|versus|on|to) (?:the )?"
+                          r"(?:last|previous|prior)\b|\bq[1-4]\b.{0,20}?\bq[1-4]\b|\bfy ?\d{2,4}\b.{0,20}?\bfy ?\d{2,4}\b|\byear on year\b|"
+                          r"\bquarter on quarter\b|\byoy\b|\bqoq\b|\bpichhl[aei] (?:quarter|saal)\b", re.I)
+_OTHERS = re.compile(r"\bpeers?\b|\brivals?\b|\bcompetitors?\b|\bcompetition\b|\bindustry\b|\bsector\b|\bothers\b|\bother (?:companies|banks|firms)\b|"
+                     r"\bindex\b|\bnifty\b|\bsensex\b|\bmarket\b", re.I)
+
+
+def own_periods(question: str) -> bool:
+    """A comparison of one company's own periods ("Compare X's profit this quarter and last"): the explainer's, unlike a comparison with
+    peers, an index or another company (the comparison path). The company count is the caller's. Pure: tested."""
+    q = " ".join((question or "").split())
+    return bool(_OWN_PERIODS.search(q)) and not _OTHERS.search(q)
+
+
 def owns(question: str) -> bool:
     """The hand-off (the coordinator's ruling, 26 Dec 2026): with the switch on, the explainer owns every question that names one company once
     the guard, the advice rule and a card that matched the whole question have had their turn; the ladder's gathering never opens the reply.
@@ -651,7 +668,10 @@ def owns(question: str) -> bool:
     q = " ".join((question or "").split())
     if not q or len(q) > 300:
         return False
-    if _MINE.search(q) or _EXAMPLE.search(q) or is_comparison(q) or advice_intent(q) or define_term(q) or concept_term(q):
+    term = concept_term(q)                              # "What is EBITDA?" is a definition; "What is the outlook for X's margins?" is not
+    if term is not None and re.search(r"\w(?:'s|’s|s')(?:\s|$)", term):
+        term = None
+    if _MINE.search(q) or _EXAMPLE.search(q) or (is_comparison(q) and not own_periods(q)) or advice_intent(q) or define_term(q) or term:
         return False
     if asked_no_line(q):                                # people, news, what was said, dates, holders...: the ladder's own evidence answers
         return False
@@ -696,6 +716,17 @@ def no_reason(period: Optional[str]) -> str:
     "FinLit holds no reason" may be untrue; the answer says only what was read. Pure: tested."""
     when = f" for {period}" if period else ""
     return f"The figures read here don't give a reason; the results press release and the call{when} may."
+
+
+_OUTLOOK = re.compile(r"\boutlook\b|\bguidance\b|\bguided\b|\bnext (?:quarter|year)\b|\bgoing forward\b|\bahead\b|\bwill .{0,30}?\b(?:rise|fall|improve|grow|recover)\b|"
+                      r"\baage\b|\bage chal\w*\b", re.I)
+
+
+def no_outlook() -> str:
+    """The line after the held figure when the question asks what comes next (the coordinator, 26 Dec 2026: "What is the outlook for X's
+    margins?" opens with the held margin and its direction, then says guidance is not among the figures read). Like no_reason: it says what
+    was read, never that FinLit holds nothing. Pure: tested."""
+    return "These are filed figures and give no outlook; any guidance from management is in the results press release and the call."
 
 
 def measure_parts(question: str) -> List[str]:
@@ -2211,6 +2242,7 @@ def part_items(name: str, sym: str, part: str, fin: Dict[str, Any], ratios: Dict
     basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
     b = f" · {basis}" if basis else ""
     why = " " + no_reason(None) if _WHY.search(question or "") else ""
+    why += " " + no_outlook() if _OUTLOOK.search(question or "") else ""
 
     def item(part_, text):
         return {"part": part_, "text": text, "source": "FinLit company report", "date": None}

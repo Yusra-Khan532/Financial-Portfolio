@@ -208,3 +208,26 @@ def test_the_new_patterns_stay_linear_on_long_runs_of_tabs_and_brackets():
     X._unfiled_never_opens("q", {"text": "FinLit's KPI registry holds no filed " + "(" * 20000 + " for X"})
     X.asked_no_line("who is " + "\t" * 20000 + "the ceo")
     assert time.monotonic() - t0 < 1.0
+
+
+# The coordinator (26 Dec 2026, on 966a38ca): four misses, with near-misses beside them
+@pytest.mark.parametrize("q,owned", [
+    ("What is the outlook for Freshfield Power's margins?", True),        # margins asked: the held margin opens, then no outlook is read
+    ("Freshfield Power ne is saal kitna kamaya", True),                   # kamaya: profit
+    ("Freshfield Power pe karza kitna hai", True),                        # karza: debt
+    ("Compare Freshfield Power's profit this quarter and last", True),    # the company's own periods
+    ("Freshfield Power ne kitna dividend diya", False),                   # a dividend paid: the held rung
+    ("Freshfield Power ne kitne log rakhe", False),                       # people hired: no money sign
+    ("Compare Freshfield Power with its peers", False),                   # the comparison path
+    ("What is Freshfield Power's guidance?", False),                      # guidance alone: what management said
+    ("What is EBITDA?", False), ("What is meant by CASA?", False),        # definitions stay the ladder's meaning-first
+])
+def test_the_four_misses_and_their_near_misses(three, q, owned):
+    assert X.owns(q) is owned, (q, X.own_sign(q), X.asked_no_line(q))
+
+
+async def test_the_outlook_for_a_measure_opens_with_the_held_measure_then_says_no_outlook_was_read(three):
+    card = await X.default_card(GW(ROUTES), "What is the outlook for Freshfield Power's margins?", "FRPOWER", own=True)
+    first = card["text"].split("\n")[0]
+    assert first.startswith("Freshfield Power Ltd's") and "operating margin was 24.4%" in first, first
+    assert X.no_outlook() in first and "doesn't hold" not in first
