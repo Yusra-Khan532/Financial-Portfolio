@@ -65,8 +65,8 @@ async def test_q21_the_five_largest_banks_one_row_each_and_one_sentence_on_the_d
     assert lines[3] == "| HDFC Bank Ltd | 39.40% | down 8.99 pts | 43.63% | up 7.37 pts |"
     assert lines[6].split(" | ")[2] == "unchanged"
     direction = next(l for l in lines if l.startswith("- Over the year"))
-    assert direction == ("- Over the year to Sep 2026, foreign institutions' share fell in 3 of the 5 and rose in 1; domestic institutions' share "
-                         "rose in 4 and fell in 1. [FinLit shareholding pattern]")
+    assert direction == ("- Over the year to Sep 2026, foreign institutions' share fell in 3 of the 5 shown and rose in 1; domestic institutions' "
+                         "share rose in 4 and fell in 1. [FinLit shareholding pattern]")
     mf = next(l for l in lines if "Mutual funds" in l)
     assert mf.startswith("- Mutual funds are part of the domestic institutions") and "on their own" in mf
     assert c["kind"] == "group_holders" and len(c["pages"]) == 3
@@ -76,6 +76,8 @@ async def test_a_company_whose_pattern_is_not_read_is_named_and_the_rest_stand()
     own = {k: v for k, v in OWN.items() if k != "SBIN"}
     c = await GH.group_holders_card(_gw(own), Conn(), Q21)
     assert "| State Bank of India |" not in c["text"] and "Not shown: State Bank of India (its shareholding pattern was not read)." in c["text"]
+    assert c["text"].startswith("Foreign and domestic institutions in the 5 largest banks")     # the five chosen, never "the 4 largest"
+    assert "fell in 2 of the 4 shown and rose in 1" in c["text"]                          # HDFC and ICICI down, Kotak unchanged, Axis up
 
 
 async def test_fewer_than_two_patterns_is_no_card():

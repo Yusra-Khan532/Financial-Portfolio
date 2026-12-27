@@ -77,7 +77,7 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
     from .kpicards import _when
     day = _when(when.date().isoformat() if hasattr(when, "date") else when) if when else ""
     level_word = "basic industry" if level == "basic_industry" else "industry"
-    lines = [f"Foreign and domestic institutions in the {len(held)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly "
+    lines = [f"Foreign and domestic institutions in the {len(top)} largest {label} (NSE {level_word}: {nse}) by market value (FinLit's nightly "
              f"listing quotes" + (f", {day}" if day else "") + "), from each one's shareholding pattern:",
              f"| Company | Foreign institutions, {as_of} | Change since {since} | Domestic institutions, {as_of} | Change since {since} |",
              "|---|---|---|---|---|"]
@@ -101,8 +101,8 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
         return up, down
     fu, fd = counts("fii")
     du, dd = counts("dii")
-    lines.append(f"- Over the year to {as_of}, foreign institutions' share fell in {fd} of the {len(held)} and rose in {fu}; domestic institutions' "
-                 f"share rose in {du} and fell in {dd}. [FinLit shareholding pattern]")
+    lines.append(f"- Over the year to {as_of}, foreign institutions' share fell in {fd} of the {len(held)} shown and rose in {fu}; domestic "
+                 f"institutions' share rose in {du} and fell in {dd}. [FinLit shareholding pattern]")
     if re.search(r"\b(?:mutual funds?|mfs?)\b", q):
         lines.append("- Mutual funds are part of the domestic institutions; the shareholding pattern FinLit holds does not show them on their own. "
                      "[FinLit shareholding pattern]")
