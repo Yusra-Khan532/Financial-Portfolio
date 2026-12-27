@@ -35,14 +35,38 @@ def _body(answer: str) -> list:
 
 def honest_gap(answer: str) -> bool:
     """The coordinator's decision (22 Dec 2026): an answer that opens (after the fixed no-model intro) with one of FinLit's honest not-held
-    lines is an honest gap, not an answer: "doesn't hold an answer to this question" or "doesn't hold X" (ask/ladder.HAVE_INTRO, HAVE_SUBJECT;
+    lines is an honest gap, not an answer: "doesn't hold an answer to this question" or "doesn't hold X" when the Glossary doesn't hold X (ask/ladder.HAVE_INTRO, HAVE_SUBJECT;
     the old "does not hold a figure that answers this directly", HAVE_INTRO_OLD, in stored conversations), "holds nothing on X"
     (ladder.UNHELD) or "does not keep" (ask/nodata). They repeat the question, so they scored as direct, and the head-to-head overstated FinLit's
     own path. Pure: tested."""
-    from .ladder import HAVE_INTRO_OLD, HAVE_LEAD, UNHELD
-    leads = (HAVE_LEAD, HAVE_INTRO_OLD, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
+    from .ladder import HAVE_INTRO, HAVE_INTRO_OLD, HAVE_LEAD, UNHELD
+    leads = (HAVE_INTRO, HAVE_INTRO_OLD, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
     body = _body(answer)
-    return bool(body) and body[0].lower().startswith(tuple(x.lower() for x in leads))
+    if not body:
+        return False
+    first = body[0]
+    if first.lower().startswith(tuple(x.lower() for x in leads)):
+        return True
+    # the coordinator (27 Dec 2026, 12:33, D): "FinLit doesn't hold <subject>." is the old line's equal, never wider: a subject the Glossary
+    # holds said "not held" is no honest gap ("FinLit doesn't hold Inflation." is graded as any other answer, and fails)
+    m = re.match(re.escape(HAVE_LEAD) + r" ([^.;:]{2,120})\.", first)
+    return bool(m) and not _glossary_holds(m.group(1))
+
+
+def _glossary_holds(subject: str) -> bool:
+    """Whether a subject said not held is a term the Glossary holds ("Inflation", "the put-call ratio (PCR)", "Basel III")."""
+    try:
+        from .nearest import glossary_term
+        t = glossary_term(f"What is {subject}?")
+    except Exception:  # noqa: BLE001
+        return False
+    if not t:
+        return False
+    name = lambda x: re.sub(r"^(?:the|a|an)\s", "", " ".join(str(x or "").lower().split()))      # noqa: E731
+    term, said = name(t.get("term")), name(subject)
+    bare = re.sub(r"\s{0,2}\([^)]*\)", "", term).strip()
+    acro = re.findall(r"\(([^)]*)\)", term)
+    return said in (term, bare) or said in [a.strip() for x in acro for a in x.split("/")]
 
 
 ON_TOPIC = 0.1          # below this on every line, an answer says nothing on the question (the hand-read of 22 Dec 2026)

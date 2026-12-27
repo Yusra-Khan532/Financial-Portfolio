@@ -26,3 +26,17 @@ def test_a_glossary_term_is_never_said_not_held(monkeypatch):
     assert ladder._have_line("What is the global growth outlook for 2027?") == "FinLit doesn't hold the global growth outlook."
     text, _ = ladder.have_text("Is the stock market open on this holiday?", [])
     assert text.startswith("FinLit doesn't hold an answer to this question.") and "answers this directly" not in text
+
+
+def test_a_held_subject_said_not_held_is_no_honest_gap_and_still_fails(monkeypatch):
+    # the coordinator (27 Dec 2026, 12:33, D): the grader learns the new opening only as the old one's equal, never wider
+    from finlit.ask import irischeck
+    monkeypatch.setattr(nearest, "glossary_term", lambda q: {"term": "Inflation"} if "Inflation" in q else
+                        ({"term": "Put-call ratio (PCR)"} if "put-call" in q.lower() or "PCR" in q else None))
+    ok = {"own": {"ok": True}}
+    for held in ("FinLit doesn't hold Inflation.", "FinLit doesn't hold the put-call ratio (PCR).", "FinLit doesn't hold PCR."):
+        assert not honest_gap(held), held
+        assert irischeck.verdict(40, ok, True, held) == "fail", held                    # graded as any other answer
+    for gap in ("FinLit doesn't hold an answer to this question.", "FinLit doesn't hold the implied volatility of Infosys options.",
+                'FinLit does not hold a figure that answers this directly on "X?". Nothing is guessed.'):
+        assert honest_gap(gap) and irischeck.verdict(40, ok, True, gap) == irischeck.GAP, gap
