@@ -20,7 +20,7 @@ With these three the server makes its own 24-hour token every day: nothing to pa
 Simpler fallback (needs a new token pasted every day): `DHAN_CLIENT_ID` and `DHAN_ACCESS_TOKEN` (Generate Access Token on web.dhan.co).
 
 ## 3. Check it works
-Each time the service starts with `DHAN_CLIENT_ID` set, it runs the check by itself and writes the result (no secret) to `https://<your site>/api/mf/status`, under `run:dhan-check`. A good result reads `"status": "ok"` with `"data_plan": "Active"`, the number of instruments, and RELIANCE's last price. `"failed"` names the problem (client ID, PIN or secret wrong; token refused); `"incomplete"` usually means the Data API subscription is not active yet.
+Each time the service starts with `DHAN_CLIENT_ID` set, it runs the check by itself and writes the result (no secret) to `https://<your site>/api/mf/status`, under `run:dhan-check`. A good result reads `"status": "ok"` with `"data_plan": "Active"`, the number of instruments, and RELIANCE's last price. `"failed"` names the problem (client ID, PIN or secret wrong; token refused) and the step it stopped at (`step`), and still shows what it proved before that step: `token`, `data_plan`, `data_valid_until` and `instruments` (so a failed price call with `"data_plan": "Active"` is a Dhan-side fault, not a lapsed subscription). An answer that is not Dhan's own JSON, such as a gateway's `HTTP 502` page, is named by its content type and answering server, never its body; `"incomplete"` usually means the Data API subscription is not active yet.
 On a plan with a Render Shell tab you can also run `python -m finlit.worker dhan-check` yourself. During market hours the last price is live; outside them it is the last close.
 
 ## 4. Before using Dhan prices on the public site
