@@ -63,7 +63,37 @@ _ENUM = re.compile(r"^\s*\(?(?:\d{1,2}|[a-h]|[ivx]{1,4})[.):]\s+", re.I)   # "1.
 # figure, a bound ("over", "above", "more than", "nearly", "approximately"), a multiple ("3.5x"), guidance, or an analyst's question
 _CUMULATIVE = re.compile(r"\bcumulative|\bto\s+date\b|\bsince\s+inception\b", re.I)
 _VAGUE = re.compile(r"\baverage\b|\bavg\b|\bmonthly\b|\bper\s+month\b|\bover\s+\d|\babove\b|\bmore\s+than\b|"
-                    r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|\d\s*x\b|\d\+|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
+                    r"\bnearly\b|\bapprox|\babout\s+\d|\baround\s+\d|\bup\s+to\b|~|[<>≥≤]\s*\d|\bcrossed\b|\d\s*x\b|\d\+|\bguid|\banalyst\b|\?|\bcagr\b", re.I)
+
+
+# a sentence read (the results-filing audit, 27 Dec 2026): a list or note number opening the line ("3. The Production ...", "47 Pearl Cargo
+# ...", "2) The market values ...") is never the figure; a duration ("within 9 months") is never the figure; a company's name ("123 Stores,
+# Inc.", "... Private Limited") is never a count; a date that is not the quarter's end ("as on March" in a September quarter's filing) is
+# another period
+_BOUND = re.compile(r"[<>≥≤]\s*\d|\d\s*\+(?![\d(])|\d\s*k\b", re.I)      # ">100k", "1,800+": a bound, never the figure
+_LIST_NO = re.compile(r"^\s*\(?\d{1,3}\s*[.)]?\s+(?=[A-Z(])")
+_DURATION = re.compile(r"\b\d{1,3}\s+(?:months?|years?|weeks?|days?|hours?)\b", re.I)
+_COMPANY = re.compile(r"\b(?:inc|llc|ltd|limited|pvt|private|plc|gmbh|corp)\b\.?", re.I)
+_AS_ON = re.compile(r"\bas\s+(?:on|at|of)\s+(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I)
+_MONTH_NO = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _only_bracketed(text: str, spec: "Spec") -> bool:
+    """Whether every figure of a sentence sits inside brackets with words ("Mode wise OFFTAKE (546 Mill Te)"): a note, a total or a change,
+    not the quarter's own figure (the results-filing audit, 27 Dec 2026). Pure."""
+    plain = _PERIODS.sub(" ", spec.label.sub(" ", text))
+    outside = re.sub(r"\([^()]*\)", " ", plain)
+    return bool(re.search(r"\(\s*[^()]*\d[^()]*\)", plain)) and not re.search(r"\d", outside)
+
+
+def _sentence_doubt(text: str, own_q: Optional[date]) -> str:
+    """Why a sentence's figure is not the quarter's own (a company's name; another period's date), or "". Pure."""
+    if _COMPANY.search(text):
+        return "a company's name"
+    m = _AS_ON.search(text)
+    if m and own_q is not None and _MONTH_NO[m.group(1).lower()[:3]] != own_q.month:
+        return "another date"
+    return ""
 
 
 def lead_ok(spec: "Spec", before: str) -> bool:
@@ -365,6 +395,9 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                             and not re.search(r"[a-z]{3,}", _UNIT_WORDS.sub(" ", _QUALIFIER.sub(" ", _PERIODS.sub(" ", after))), re.I))
                 line_units = _unit_candidates(ln[:m.start()] + " " + after)
                 head_units = _unit_candidates(head_line) + top_units
+                if row_form and _BOUND.search(after):
+                    drop(f"{spec.kpi}: a bound, not a figure")
+                    break
                 if head and row_form:
                     quarters = [d for d in head if d is not None]
                     if len(row_vals) == len(quarters) != len(head) and all(d is None for d in head[len(quarters):]):
@@ -393,8 +426,14 @@ def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]
                 if bps and not row_form:
                     drop(f"{spec.kpi}: a change in bps, not a level")
                     break
-                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", spec.label.sub(" ", text)))
+                if not row_form and (doubt := _sentence_doubt(text, own_q)):
+                    drop(f"{spec.kpi}: {doubt}")
+                    break
+                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", _DURATION.sub(" ", spec.label.sub(" ", _LIST_NO.sub(" ", text, count=1)))))
                 vals = [x for x in vals if x[0] is not None]
+                if not row_form and vals and _only_bracketed(text, spec):
+                    drop(f"{spec.kpi}: a figure in brackets")
+                    break
                 if len(vals) != 1:
                     drop(f"{spec.kpi}: {len(vals)} figures in the line")
                     break

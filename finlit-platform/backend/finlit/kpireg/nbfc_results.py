@@ -19,7 +19,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .bank_results import Label, read_table
 
-READER = "nbfc-results-2"   # 2 (22 Dec): dates split over two lines (bank_results.head_columns)
+READER = "nbfc-results-3"   # 3 (27 Dec): a sentence is never a row; a date's day never a figure (the results-filing audit)
+#        nbfc-results-2: 2 (22 Dec): dates split over two lines (bank_results.head_columns)
 
 _S3 = r"(?:stage\s*-?\s*(?:3|iii)(?:\s+assets?)?|n\.?p\.?a\.?s?|non[-\s]performing\s+assets?)"
 LABELS: Tuple[Label, ...] = (

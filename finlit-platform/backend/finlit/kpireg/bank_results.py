@@ -274,6 +274,29 @@ def _lines(page: str, labels: Sequence[Tuple[str, "re.Pattern[str]", float, floa
     return out
 
 
+# a date in a line ("30th September 2026", "September 30, 2026", "30.09.2026"): its day and year are never a column's figure (the results-filing
+# audit of 27 Dec 2026: "as of 30th September 2026, was at 20.62%" was read as 30 and 20.62 for two quarters)
+_DATE_IN_LINE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{4}\b|"
+                           r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b|"
+                           r"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b", re.I)
+# words a ratio row may carry after its label besides figures: units, a basis, a note reference, a regulator's name for the ratio
+_ROW_WORDS = re.compile(r"\b(?:times|crores?|cr|lakhs?|rs|inr|basel|iii?|ii|annuali[sz]ed|not|non|na|n\.a|nil|refer|note|notes|bps|per|cent|"
+                        r"percent|average|avg|standalone|consolidated|ratio|times|x)\b", re.I)
+
+
+_ORDINAL = re.compile(r"\b\d{1,3}(?:st|nd|rd|th)\b", re.I)     # "13th month", "61st month": a count in words, never a column's figure
+
+
+def _sentence(rest: str) -> bool:
+    """Whether the text after a label (its dates and ordinals already taken out) is a sentence, not a row of figures: a word of three letters
+    or more, other than the words a row may carry, after its first figure ("was 303.84% as on"; "month and month were 67.58% and 48.33%").
+    Words before the first figure are the label running on ("to required solvency margin ratio 196% ..."). Pure: tested."""
+    m = re.search(r"\(?-?\d", rest or "")
+    if not m:
+        return False
+    return bool(re.search(r"[A-Za-z]{3,}", _ROW_WORDS.sub(" ", rest[m.start():])))
+
+
 def fit(vals: List[Tuple[Optional[float], bool]], ncols: int, head: str) -> Tuple[Optional[List[Tuple[Optional[float], bool]]], str]:
     """A ratio line's figures fitted to the table's columns, or (None, why): exactly one per column; or the standalone half of a line holding
     standalone and consolidated side by side (twice the columns, and the head names both: the half the head names first); or the figures after
@@ -352,7 +375,10 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 m = pat.search(ln)
                 if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
-                rest = _wordless(ln[m.end():])
+                rest = _ORDINAL.sub(" ", _DATE_IN_LINE.sub(" ", _wordless(ln[m.end():])))
+                if _sentence(rest):
+                    drop(f"{kpi}: a sentence, not a row")
+                    break
                 figs = tokens_pct(rest)
                 if len(figs) == len(cols) + 1 and figs[0] == (None, False) and _LEAD_DASH.match(rest):
                     figs = figs[1:]                     # "Return on Assets (average) - 0.85% ...": the dash after the label is no column

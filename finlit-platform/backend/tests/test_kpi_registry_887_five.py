@@ -88,10 +88,11 @@ def test_every_spec_is_a_registry_kpi_and_every_reader_is_wired():
         assert {s.kpi for s in specs} == set(ind.kpi_ids), ind.key
         for s in specs:
             assert s.unit == ind.kpis[ind.kpi_ids.index(s.kpi)].unit, s.kpi
-        assert M.READER[ind.key] == f"{ind.key}-deck-1" and M.READER[ind.key] in S.SAMPLE_LABELS
+        v = 2 if ind.key in ("capgoods", "airlines", "cinemas", "autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels", "transport_infra") else 1      # 2 (26-27 Dec): their v1 held a withdrawn figure
+        assert M.READER[ind.key] == f"{ind.key}-deck-{v}" and M.READER[ind.key] in S.SAMPLE_LABELS
     assert {M.READER[i.key] for i in FIVE} <= {rid for _, rid, _, _ in S.READERS}
     lvl = {rid: ind for ind, rid, _, _ in S.READERS}
-    assert lvl["shipping-deck-1"] == "basic_industry:Shipping" and lvl["durables-deck-1"] == "Consumer Durables"
+    assert lvl["shipping-deck-2"] == "basic_industry:Shipping" and lvl["durables-deck-1"] == "Consumer Durables"
     assert lvl["fintech-deck-1"] == "Financial Technology (Fintech)" and lvl["ites-deck-1"] == "basic_industry:IT Enabled Services"
 
 

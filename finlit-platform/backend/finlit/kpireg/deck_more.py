@@ -230,7 +230,7 @@ DURABLE_SPECS: Tuple[Spec, ...] = (RETAIL_SPECS[0], FMCG_SPECS[0])
 SHIPPING_SPECS: Tuple[Spec, ...] = (
     Spec("vessels", _p(r"(?:owned\s+|operated\s+|total\s+|current\s+)?fleet(?:\s+(?:size|strength|count))?(?:\s*\(\s*(?:vessels|ships|nos?\.?)\s*\))?|"
                         r"(?:number\s+of\s+)?(?:vessels|ships)(?:\s+(?:owned|operated|in\s+(?:the\s+)?fleet))?"), "count", 1.0, 500.0,
-         skip=_p(r"on\s+order|order\s*book|ordered|addition|added|acqui|sold|sale|deliver|induct|\bage\b|utili[sz]|dwt|deadweight|\bgt\b|"
+         skip=_p(r"impairment|market\s+values?|on\s+order|order\s*book|ordered|addition|added|acqui|sold|sale|deliver|induct|\bage\b|utili[sz]|dwt|deadweight|\bgt\b|"
                  r"tonnage|revenue|per\s+|days?\b|" + _MOVE + r"|" + _GUIDE)),
 )
 PAPER_SPECS: Tuple[Spec, ...] = (
@@ -249,18 +249,18 @@ ITES_SPECS: Tuple[Spec, ...] = tuple(s for s in IT_SPECS if s.kpi == "headcount"
 
 # (registry key, reader version, specs)
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
-    ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
+    ("autos", "autos-deck-2", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-2", TELECOM_SPECS),
     ("steel", "steel-deck-1", STEEL_SPECS), ("nonferrous", "nonferrous-deck-1", NONFERROUS_SPECS), ("fmcg", "fmcg-deck-1", FMCG_SPECS),
     ("chemicals", "chemicals-deck-1", CHEMICALS_SPECS), ("realty", "realty-deck-1", REALTY_SPECS), ("capgoods", "capgoods-deck-2", CAPGOODS_SPECS),
-    ("airlines", "airlines-deck-2", AIRLINE_SPECS), ("hotels", "hotels-deck-1", HOTEL_SPECS), ("retail", "retail-deck-1", RETAIL_SPECS),
+    ("airlines", "airlines-deck-2", AIRLINE_SPECS), ("hotels", "hotels-deck-2", HOTEL_SPECS), ("retail", "retail-deck-2", RETAIL_SPECS),
     ("oil", "oil-deck-1", OIL_SPECS), ("petroleum", "petroleum-deck-1", PETROLEUM_SPECS), ("gas", "gas-deck-1", GAS_SPECS),
-    ("coal", "coal-deck-1", COAL_SPECS), ("hospitals", "hospitals-deck-1", HOSPITAL_SPECS),
-    ("transport_infra", "transport-infra-deck-1", TRANSPORT_INFRA_SPECS),
+    ("coal", "coal-deck-2", COAL_SPECS), ("hospitals", "hospitals-deck-1", HOSPITAL_SPECS),
+    ("transport_infra", "transport-infra-deck-2", TRANSPORT_INFRA_SPECS),
     ("construction", "construction-deck-1", CAPGOODS_SPECS), ("capmarkets", "capmarkets-deck-1", CAPMARKET_SPECS),
     ("fertilizers", "fertilizers-deck-1", FERTILIZER_SPECS), ("logistics", "logistics-deck-1", LOGISTICS_SPECS),
-    ("cinemas", "cinemas-deck-2", CINEMA_SPECS), ("restaurants", "restaurants-deck-1", RESTAURANT_SPECS),
-    ("minerals", "minerals-deck-1", MINERAL_SPECS),
-    ("durables", "durables-deck-1", DURABLE_SPECS), ("shipping", "shipping-deck-1", SHIPPING_SPECS), ("paper", "paper-deck-1", PAPER_SPECS),
+    ("cinemas", "cinemas-deck-2", CINEMA_SPECS), ("restaurants", "restaurants-deck-2", RESTAURANT_SPECS),
+    ("minerals", "minerals-deck-2", MINERAL_SPECS),
+    ("durables", "durables-deck-1", DURABLE_SPECS), ("shipping", "shipping-deck-2", SHIPPING_SPECS), ("paper", "paper-deck-1", PAPER_SPECS),
     ("fintech", "fintech-deck-1", FINTECH_SPECS), ("ites", "ites-deck-1", ITES_SPECS),
 )
 SPECS = {key: specs for key, _, specs in SETS}

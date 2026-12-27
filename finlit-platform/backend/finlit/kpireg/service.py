@@ -497,6 +497,47 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
             "kpis": body["kpis"], "company": row, "rule": body["rule"]}
 
 
+# ANSWER-FORMAT's bank results answers (session ANSWER-FORMAT, PR #2732, docs/finlit-ai/answer-doc/schema.json "cells"; the coordinator, 27 Dec
+# 2026): a lender's registry measures as that contract's cells. Only filled cells; a withdrawn or withheld figure never comes (company_table
+# leaves it blank); a figure whose line does not hold its label is left out too.
+LENDER_KPIS = {"banks": ("gnpa", "nnpa", "nim", "casa", "pcr", "credit_cost", "car", "cet1", "roa", "roe"),
+               "nbfc": ("gnpa", "nnpa", "car", "pcr", "lcr", "stage1_pct", "stage2_pct", "ecl_pct", "debt_equity")}
+
+
+def answer_cell(c: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One registry cell as an answer-doc cell (value, unit, period, basis, source, display), or None when it is not a filled, labelled figure
+    with its document. Pure: tested."""
+    doc = c.get("document") or {}
+    if c.get("status") != "filed" or c.get("value") is None or not doc.get("link") or c.get("quoteHasLabel") is False:
+        return None
+    basis = str(c.get("basis") or "").lower()
+    unit = {"%": "pct2", "x": "x", "times": "x"}.get(str(c.get("unit") or ""), None)
+    if unit is None:
+        return None
+    return {"value": c["value"], "unit": unit, "period": c.get("period") or c.get("quarter"),
+            "basis": "consolidated" if basis.startswith("consolidated") else "standalone" if basis.startswith("standalone") else None,
+            "source": doc["link"] + (f"#page={doc['page']}" if doc.get("page") else ""),
+            "display": c.get("valueText") or f"{c['value']}{'%' if unit == 'pct2' else 'x'}"}
+
+
+def lender_answer_cells(block: Dict[str, Any]) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """{kpi_id: {quarter: cell}} for a lender's company_table block (banks or NBFCs; {} for any other company). Pure: tested."""
+    key = {"Banks": "banks"}.get(block.get("industry") or "", "nbfc" if str(block.get("industry") or "").startswith("Finance") else "")
+    out: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for kpi in LENDER_KPIS.get(key, ()):
+        for c in ((block.get("company") or {}).get("kpis") or {}).get(kpi) or []:
+            cell = answer_cell(c)
+            if cell:
+                out.setdefault(kpi, {})[cell["period"]] = cell
+    return out
+
+
+async def lender_cells(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """A lender's registry measures as answer-doc cells, by KPI and quarter (the read is company_table's, withdrawals applied)."""
+    block = await company_table(conn, symbol, today)
+    return lender_answer_cells(block) if block else {}
+
+
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
 # (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
 # its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor

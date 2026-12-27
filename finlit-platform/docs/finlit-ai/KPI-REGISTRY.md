@@ -307,3 +307,27 @@ From the live bank count of 26 Dec (19 of 41 banks blank for Q2 FY27, the larges
 4. **Every presentation reader:** a change column ("-17 bps") is taken out before the figures are matched to the head of periods, so it can never move a figure onto another quarter. A figure in a sentence is never kept as the quarter's own if the sentence makes it cumulative or to date (unless the measure is a running total, such as ANDAs filed), an average or monthly figure, a bound ("over", "above", "more than", "300+", "~"), a multiple ("3.5x"), a CAGR, guidance or an analyst's question. The label's own words don't count: "Average ticket price" is a measure in its own right.
 5. **The live audit of 26 Dec (16:07Z, version 6cb245d):** every one of the 77 values shown from a presentation or a call, in all 36 industries, was read against its quote. 15 were wrong. They are withdrawn at read time in `service.WITHDRAWN_FIGURES` (#2680): nothing is deleted, and the document reads as not read yet for that KPI.
 6. **Readers read again** (no model cost): every rules reader that held a withdrawn or withheld figure has a new version, so its documents are read again under the fixed rules and the right value can fill the cell: `bank-deck-4`, `nbfc-deck-2`, `it-deck-3`, `pharma-deck-3`, `capgoods-deck-2`, `airlines-deck-2` and `cinemas-deck-2`. From the live /readers count of 26 Dec, about 162 documents are read again: 18 bank, 18 lender, 15 IT, 15 pharma, 64 capital goods, 15 airline and 17 cinema. Each read takes milliseconds. The limit is runs: the readers take turns within each run's 200 documents, the latest season and the largest companies first, so the in-season documents of these readers are read within a few runs, and capital goods' 64 within about a dozen. The model's figures among those withheld (TMPV, CENTRALBK, ALLETEC, AKUMS, WANBURY, SUNPHARMA R&D %) stay withheld until their page proves them; no model reading is repeated.
+
+## The results-filing audit (27 Dec 2026)
+
+The audit of 26 Dec covered the values read from presentations and calls. The 439 values read from results filings were then checked the same way: every sentence-type quote, and every value from the industry readers. 28 were wrong and 1 isn't proven. They are withdrawn or withheld at read time by PR #2739 (data lines only, on main). In all, 49 live figures were wrong and 19 unproven. The readers are fixed and read again:
+
+- **Lender and insurer results readers** (`bank_results.read_table`; `nbfc-results-3`, `insurance-results-4`): a date's day and year are never a column's figure ("as of 30th September 2026, was at 20.62%"), and neither is an ordinal ("13th month"). A line with words after its first figure is a sentence, not a row, and is dropped as "a sentence, not a row" ("the 13th month and 61st month were 67.58% and 48.33%"). A label that runs on in words before its figures is still a row.
+- **Industry readers on results filings** (`deck_results.read_deck`):
+  - a list or note number opening the line is never the figure ("3. The Production ...", "47 Pearl Cargo ...");
+  - a duration is never the figure ("within 9 months");
+  - a sentence naming a company ("Inc.", "Private Limited") is never a count;
+  - a sentence dated another month than the quarter's end ("as on March") is another period;
+  - a bound is never the figure, in a row as in a sentence (">100k", "1,800+", "crossed").
+  - Shipping's vessel count skips impairment and market-value lines.
+  - In a sentence, a figure that appears only in brackets is a note, a total or a change, never the quarter's own ("OFFTAKE (546 Mill Te)").
+- Each of the 22 stored lines behind the 28 figures is a regression case, and near misses must still read: a true 30.0% ratio row, a real 3.0 MT row, a real count of 400 stores.
+- **Read again:** `nbfc-results-3`, `insurance-results-4`, and the autos, coal, minerals, shipping, telecom, retail, restaurants, hotels and transport-infra readers (version 2).
+
+## ANSWER-FORMAT's cells (27 Dec 2026)
+
+`service.lender_cells(conn, symbol)` returns a bank's or an NBFC's registry measures as the answer-doc contract's cells (`docs/finlit-ai/answer-doc/schema.json`), as `{kpi_id: {quarter: {value, unit, period, basis, source, display}}}`:
+
+- Only filled cells with their document, and whose line holds its label.
+- A withdrawn or withheld figure never comes, because the read is `company_table`'s.
+- `%` becomes `pct2`, times becomes `x`; the basis becomes consolidated, standalone or null; the source is the document's link with `#page=`.
