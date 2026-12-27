@@ -419,7 +419,7 @@
    "keyColumn": "52-week range",
    "listKey": {
     "header": "Volatility",
-    "about": "How much the price swings in a year"
+    "about": "How much the price moves from day to day, as a yearly figure"
    }
   },
   {
