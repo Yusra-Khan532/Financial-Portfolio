@@ -224,6 +224,7 @@ class Plan:
     live: List[str] = field(default_factory=list)       # due live-price jobs whose prices are behind now: looked at first, may take the run-alone turn
     close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
     first_before: List[str] = field(default_factory=list)  # due light jobs that start before a job that steps aside for them (R1, #899)
+    weekly: List[str] = field(default_factory=list)       # due jobs inside the only start window of their week (TimeRule.weekly_chance: deep-auto)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
     has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
@@ -475,6 +476,15 @@ class Supervisor:
             raised = raised or job.name in plan.close_owed
             # R1 (#899): a due light job that would cut a stepping-aside job's run short takes the turn itself, so it goes first
             raised = raised or job.name in plan.first_before
+            # 27 Dec 2026 (#899): its one weekly chance (TimeRule.weekly_chance), never ahead of a late job or one in its deadline hours
+            weekly = job.name in plan.weekly and not raised
+            if weekly:
+                ahead = [n for n in plan.late_due + plan.deadline if n != job.name and n not in self.running]
+                if ahead:
+                    self._alone_since.pop(job.name, None)
+                    return (f"waiting for memory: {int(avail)} MB free, needs about {need} MB; its weekly window is open, but {', '.join(ahead)} "
+                            "(late or in its deadline hours) keeps the turn")
+                raised = True
             # 25 Dec 2026, from the live table: with #2573 live, quotes last ran at 09:31 IST and still waited at 10:55 ("-88 MB free, needs about 220
             # MB"). It was looked at first, but at 220 MB it is lighter than the most the container had free (338 MB), so it waited for that much to
             # be free at the moment, and at 10:19 score, starved, took the run-alone turn instead. In market hours a live-price job past its slower
@@ -904,6 +914,12 @@ class Supervisor:
         # deadline hours by the end of max_runtime_min: due.urgent_waiting, the rule dochistory reads) starts first, early rather than late, and may take the run-alone turn
         # itself. Only the order changes: no promise, limit, window, weight or schedule; both get more, not less.
         plan.first_before = self._first_before(verdicts, states, now)
+        # 27 Dec 2026 (for #899, the coordinator): deep-auto's only start of the week (Saturday 23:00 to 01:00 IST) passed on 26 Dec with no attempt:
+        # it was due, but waited for 150 MB to be free, which on the 2 GB server rarely happens at night, and none of the rules that take the turn
+        # applied to it (not late, not starved, not raised). Inside such a window it takes the run-alone turn itself, unless a job past its
+        # promise or one inside its own deadline hours is due and waiting: those keep their turn (TimeRule.weekly_chance).
+        plan.weekly = sorted(n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.time_rule is not None
+                             and j.time_rule.weekly_chance and j.time_rule.ok(ist(now)))
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
             market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}

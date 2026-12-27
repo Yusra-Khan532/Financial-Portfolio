@@ -85,6 +85,10 @@ class TimeRule:
     # from this IST time until continue_until (due.catches_up_after_hours). The sector job: its 03:30 to 07:30 start fell in a night the server spent
     # out of memory, so the board would have stayed on the older session until the next morning. None: a missed morning waits for the next hours.
     catch_up_from: Optional[tuple[int, int]] = None
+    # 27 Dec 2026 (for #899, the coordinator: deep-auto's Saturday run of 26 Dec never started): the only start of the week. Inside these hours a due
+    # job of this rule takes the run-alone turn itself when it does not fit (Supervisor plan.weekly), as the sector build does in its own hours, so it
+    # gets its one weekly chance; never ahead of a job past its promise or one inside its own deadline hours. SATURDAY_NIGHT only.
+    weekly_chance: bool = False
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -271,7 +275,7 @@ def _saturday_night_next(t: datetime) -> datetime:
 
 
 SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
-                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
+                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)", weekly_chance=True)
 
 
 @dataclass(frozen=True)
