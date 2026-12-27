@@ -68,7 +68,8 @@ def test_one_call_named_in_its_own_letter_within_30_days_is_the_results_call_whe
     other_q = [_card("ACME", "2026-11-25", quarter="Q1 FY27", says=True)]         # its letter names another quarter
     S.results_calls(other_q, {"ACME": [date(2026, 11, 5)]})
     assert not other_q[0]["resultsCall"]
-    for says, why in ((None, "1 not read yet for this"), (False, "no later call's own letter says it is the results call")):
+    for says, why in ((None, "FinLit can't tell from the letter it holds which call was about the results"),
+                      (False, "no later call's own letter says it is the results call")):
         c = [_card("ACME", "2026-11-25", says=says)]                              # "Earnings call" by quarter alone is not enough
         S.results_calls(c, {"ACME": [date(2026, 11, 5)]})
         assert not c[0]["resultsCall"] and c[0]["kind"] == "Investor call"
@@ -223,6 +224,18 @@ async def test_the_job_judges_stored_transcripts_words_without_fetching_and_mark
                                "VALUES ($1, $2, 'transcript', 't', $3, $3, true, 'Q2 FY27', 'read', 1, now())", link, sym, date(2026, 11, 20))
     await docstore.put_pages(app.state.store, kept, "ACME", "Call transcript", "t", date(2026, 11, 20), ["Q2 FY27 Earnings Conference Call", "p2"])
     await docstore.put_pages(app.state.store, plain, "BETA", "Call transcript", "t", date(2026, 11, 20), ["Q2 FY27 Investor Meet with analysts", "p2"])
+    said = "https://nsearchives.nseindia.com/corporate/DELTA_sched_said.pdf"
+    generic = "https://nsearchives.nseindia.com/corporate/EPS_sched_generic.pdf"
+    async with app.state.store.pool.acquire() as conn:
+        for link, sym, title in ((said, "DELTA", "Delta Ltd has informed the Exchange about Intimation of Earnings Call Invite to discuss operational "
+                                                 "and financial performance of Q2 & H1 FY27"),
+                                 (generic, "EPS", "Analysts/Institutional Investor Meet/Con. Call Updates: Eps Ltd has informed the Exchange about "
+                                                  "Schedule of meet")):
+            await conn.execute("INSERT INTO concall_docs (link, symbol, kind, title, filed, call_date, earnings, quarter, status, tries, read_at) "
+                               "VALUES ($1, $2, 'schedule', 't', $3, $3, true, 'Q2 FY27', 'read', 1, now())", link, sym, date(2026, 11, 20))
+            await conn.execute("INSERT INTO feed_items (kind, title, symbol, company, source, link, item_date, auto, dedupe) "
+                               "VALUES ('document', $1, $2, $2, 'Exchange filing', $3, $4, true, $3) ON CONFLICT (dedupe) DO NOTHING",
+                               title, sym, link, date(2026, 11, 20))
     fetched = []
 
     async def pages_of(link):
@@ -230,11 +243,20 @@ async def test_the_job_judges_stored_transcripts_words_without_fetching_and_mark
         raise S.asyncio.TimeoutError()
 
     res = await S.run(app.state.store, pages_of=pages_of)
-    assert not set(fetched) & {kept, plain, gone}                                 # judged from the kept text only: nothing fetched
+    assert not set(fetched) & {kept, plain, gone, said, generic}                                 # judged from the kept text only: nothing fetched
     async with app.state.store.pool.acquire() as conn:
         got = {r["link"]: (r["letter_earnings"], r["why"]) for r in await conn.fetch("SELECT link, letter_earnings, why FROM concall_docs")}
     assert got[kept][0] is True and got[plain][0] is False
     assert got[gone] == (None, S.NO_STORED_TEXT)                                  # no kept text: never judged on nothing
-    assert res["letterWordsJudged"] == 2 and res["letterWordsToJudge"] == 0
+    assert got[said][0] is True                                                   # (a) the subject line's own words say so
+    assert got[generic] == (None, S.GENERIC_SUBJECT)                             # (b) a generic subject line: left NULL
+    assert res["letterWordsJudged"] == 3 and res["letterWordsToJudge"] == 0
     again = await S.run(app.state.store, pages_of=pages_of)
     assert again["letterWordsJudged"] == 0
+
+
+def test_the_subject_lines_own_words_are_the_companys_never_the_exchanges_label():
+    assert S.subject_words("Analysts/Institutional Investor Meet/Con. Call Updates: Eps Ltd has informed the Exchange about Schedule of meet",
+                           None) == "Schedule of meet"
+    assert not P.letter_earnings(S.subject_words("Eps Ltd has informed the Exchange about Schedule of meet", ""))
+    assert P.letter_earnings(S.subject_words("Delta Ltd has informed the Exchange about Intimation of Earnings Call", None))

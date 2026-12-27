@@ -126,33 +126,54 @@ async def keep_presentation(store, row: Dict[str, Any], pages_of=_pages) -> Dict
 
 JUDGE_PER_RUN = 300          # task #938: stored filings whose own words are judged for letter_earnings per run (database reads only, no fetch)
 NO_STORED_TEXT = "letter words: FinLit keeps no text of this filing"
-JUDGE_SQL = ("SELECT link, kind FROM concall_docs WHERE status = 'read' AND letter_earnings IS NULL AND kind = 'transcript' "   # nosec B608 - fixed
-             "AND coalesce(why, '') <> $2 {only}ORDER BY filed DESC LIMIT $1")
+GENERIC_SUBJECT = "letter words: FinLit holds only the exchange's subject line, which does not say"
+# the coordinator (27 Dec 2026): (a) a schedule or recording letter, whose text FinLit does not keep, is judged from the exchange's subject line it
+# stores (feed_items), (b) left NULL where that line is generic; no file is fetched again
+JUDGED_KINDS = ("transcript", "schedule", "recording")
+JUDGE_SQL = ("SELECT c.link, c.kind, c.why, f.title, f.summary FROM concall_docs c LEFT JOIN LATERAL (SELECT title, summary FROM feed_items "  # nosec B608
+             "WHERE link = c.link ORDER BY id LIMIT 1) f ON true WHERE c.status = 'read' AND c.letter_earnings IS NULL "
+             "AND c.kind = ANY($3::text[]) AND coalesce(c.why, '') NOT IN ($2, $4) {only}ORDER BY c.filed DESC LIMIT $1")
+_EXCHANGE_LABEL = re.compile(r"analysts?\s*/\s*institutional investors?\s*meet\s*/\s*con\.?\s*call updates?\s*:?", re.I)
+_EXCHANGE_LEAD = re.compile(r"^.{0,120}?has informed the exchange about\s*", re.I)
+
+
+def subject_words(title: Optional[str], summary: Optional[str]) -> str:
+    """The company's own words in the exchange's subject line for a filing: the exchange's category label and its "X has informed the Exchange
+    about" lead taken out ("Schedule of meet" is then all that is left of a generic one). Pure."""
+    return " ".join(_EXCHANGE_LEAD.sub("", _EXCHANGE_LABEL.sub(" ", x or "").strip()).strip() for x in (title, summary)).strip()
 
 
 async def _judge_stored(store, t0: float, max_minutes: float, symbols: Optional[Sequence[str]]) -> Tuple[int, int]:
-    """Task #938 (the coordinator): fills concall_docs.letter_earnings for filings read before the column, from the text FinLit keeps (a
-    transcript's pages in document_pages), JUDGE_PER_RUN a run, newest first; no file is fetched. A filing with no kept text is marked in
-    `why` and left NULL (never judged on nothing). Returns (judged this run, still to judge)."""
+    """Task #938 (the coordinator): fills concall_docs.letter_earnings for filings read before the column, from what FinLit keeps: a
+    transcript's pages (document_pages); for a schedule or recording letter, whose text is not kept, the exchange's subject line (true only
+    when its own words say so). JUDGE_PER_RUN a run, newest first; no file is fetched. Where nothing kept says either way, `why` is marked and
+    the column stays NULL (never judged on nothing). Returns (judged this run, still to judge)."""
     from ..ask import docstore
-    only = "AND symbol = ANY($3::text[]) " if symbols else ""
+    only = "AND c.symbol = ANY($5::text[]) " if symbols else ""
     async with store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch(JUDGE_SQL.format(only=only), JUDGE_PER_RUN, NO_STORED_TEXT, *([list(symbols)] if symbols else []))]
+        rows = [dict(r) for r in await conn.fetch(JUDGE_SQL.format(only=only), JUDGE_PER_RUN, NO_STORED_TEXT, list(JUDGED_KINDS), GENERIC_SUBJECT,
+                                                  *([list(symbols)] if symbols else []))]
     n = 0
     for row in rows:
         if time.monotonic() - t0 > max_minutes * 60:
             break
-        pages = await docstore.get_pages(store, row["link"])
+        pages = await docstore.get_pages(store, row["link"]) if row["kind"] == "transcript" else None
+        subject = subject_words(row.get("title"), row.get("summary"))
         async with store.pool.acquire() as conn:
             if pages:
                 await conn.execute("UPDATE concall_docs SET letter_earnings = $2 WHERE link = $1", row["link"],
                                    P.letter_earnings(" ".join(p for p in pages[:LETTER_PAGES] if p)))
                 n += 1
-            else:
-                await conn.execute("UPDATE concall_docs SET why = $2 WHERE link = $1", row["link"], NO_STORED_TEXT)
+            elif P.letter_earnings(subject):          # (a) the subject line carries the company's own words: they say so
+                await conn.execute("UPDATE concall_docs SET letter_earnings = true WHERE link = $1", row["link"])
+                n += 1
+            elif not (row.get("why") or "").startswith("relabel:"):   # (b) nothing kept says either way: left NULL, never judged on nothing
+                await conn.execute("UPDATE concall_docs SET why = $2 WHERE link = $1", row["link"],
+                                   GENERIC_SUBJECT if row["kind"] != "transcript" else NO_STORED_TEXT)
     async with store.pool.acquire() as conn:
-        left = await conn.fetchval(f"SELECT count(*) FROM concall_docs WHERE status = 'read' AND letter_earnings IS NULL AND kind = 'transcript' "  # nosec B608
-                                   f"AND coalesce(why, '') <> $1 {only.replace('$3', '$2')}", NO_STORED_TEXT, *([list(symbols)] if symbols else []))
+        left = await conn.fetchval("SELECT count(*) FROM concall_docs c WHERE c.status = 'read' AND c.letter_earnings IS NULL "  # nosec B608 - fixed
+                                   "AND c.kind = ANY($2::text[]) AND coalesce(c.why, '') NOT IN ($1, $3) " + only.replace("$5", "$4"),
+                                   NO_STORED_TEXT, list(JUDGED_KINDS), GENERIC_SUBJECT, *([list(symbols)] if symbols else []))
     return n, int(left or 0)
 
 
@@ -487,11 +508,15 @@ def results_calls(cards: List[Dict[str, Any]], results: Dict[str, Sequence[Any]]
                     hit = (named[0], r0, "named in its letter, within 30 days")
                 else:
                     unread = sum(1 for c in near if c.get("letterEarnings") is None)
-                    why = (f"two or more later calls' letters say they are the results call" if named else
-                           f"no later call's own letter says it is the results call" +
-                           (f" ({unread} not read yet for this)" if unread else "") if near else "no later call within 30 days")
-                    unpicked[(sym, qend)] = (f"No call within 10 days of the results filing of {_day(r0)}, and {why}, so FinLit doesn't call "
-                                             "any of them the results call.")
+                    if named:
+                        why = "two or more later calls' letters say they are the results call, so FinLit doesn't call any of them so."
+                    elif unread:
+                        why = "FinLit can't tell from the letter it holds which call was about the results."
+                    elif near:
+                        why = "no later call's own letter says it is the results call, so FinLit doesn't call any of them so."
+                    else:
+                        why = "no call within 30 days after, so FinLit doesn't call any call the results call."
+                    unpicked[(sym, qend)] = f"No call within 10 days of the results filing of {_day(r0)}; {why}"
             if hit:
                 chosen[id(hit[0])] = (qend, hit[1], hit[2])
     for c in cards:
