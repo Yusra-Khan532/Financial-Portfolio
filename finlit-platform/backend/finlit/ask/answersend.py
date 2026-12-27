@@ -452,6 +452,7 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
     elif fact == "redflags" and answerfacts.opens(tier, answerfacts.CHECKS_GATE):
         who["checks"] = await _read(gw, f"/api/stocks/{sym}/checks", "The accounting checks")
     doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
+    doc = answersplit.told(doc, sym)                       # a company split from another says so in one line, as every answer does
     faults = answerdoc.validate(doc) if doc else []
     if faults:
         log.warning("ask: the facts document is not sent: %s", "; ".join(faults[:3]))

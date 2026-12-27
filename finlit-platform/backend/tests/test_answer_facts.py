@@ -712,3 +712,17 @@ def test_the_group_is_read_three_at_a_time_and_kept_a_day_by_industry(monkeypatc
     assert k == "ask:facts:group:v1:refineries-marketing" and ex == 86400 and js.loads(v) == group
     redis.kept[k] = v
     assert asyncio.run(S._peer_group(gw, pool, "RELIANCE")) == group and len(reads) == 5      # kept: no read again
+
+
+@pytest.mark.parametrize("question", ["What are the biggest risks for Indian small-cap investors right now?", "How volatile is the Nifty?",
+                                      "When are results due this week?", "How are insider trades reported?", "What are the red flags in an annual report?",
+                                      "What are red flags I should check before I buy any stock?"])
+def test_a_general_question_on_a_page_is_never_the_pages_company(question):
+    assert not AF.page_meant(question) or AF.asked(question) is None
+
+
+def test_its_risks_and_a_plan_line_for_every_paid_plan():
+    assert AF.asked("What are its risks?") == "risks" and AF.page_meant("What are its risks?")
+    free = AF.volatility(_co(stock=STOCK, stats=STATS, prism=PRISM), Q43, "basic")
+    plans = {b["plan"]: b["text"] for b in free["blocks"] if b["kind"] == "plan"}
+    assert D.validate(free) == [] and "every paid plan" in plans["silver"] and "Gold" in plans["gold"]

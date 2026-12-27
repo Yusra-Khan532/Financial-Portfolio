@@ -464,7 +464,7 @@ ASKS = {
                         re.compile(r"\brelated[- ]part(?:y|ies)\b|\brpts?\b", re.I)),
     "auditor": ("auditor", "the auditor's opinion", ("Auditor change",),
                 re.compile(r"\bauditors?\b|\baudit (?:opinion|qualification|report)\b|\bqualified (?:opinion|the accounts)\b", re.I)),
-    "risks": ("risks", "the risks it names", (), re.compile(r"\b(?:main |key |biggest )risks\b|\brisks? (?:to|facing|for) (?:the |this |its |\w+'s? )?(?:company|business|firm)\b|\brisk factors\b|\bbusiness risks?\b", re.I)),
+    "risks": ("risks", "the risks it names", (), re.compile(r"\b(?:main |key |biggest )risks\b|\b(?:its|the company's|the stock's) (?:main |key |biggest )?risks\b|\brisks? (?:to|facing|for) (?:the |this |its |\w+'s? )?(?:company|business|firm)\b|\brisk factors\b|\bbusiness risks?\b", re.I)),
     "management": ("governance", "who runs it", ("Management change",),
                    re.compile(r"\bwho (?:runs|manages|leads)\b|\bmanagement\b|\b(?:ceo|cfo|md|managing director|chairman|chairperson|board of directors)\b|\btrack record\b", re.I)),
 }
@@ -1157,17 +1157,21 @@ _GENERAL = re.compile(r"\brules?\b|\bframework\b|\btaxed\b|\bsectors?\b|\beconom
 
 
 # on a company's page with no company named: the page's company is meant only when a word points to it, or nothing else is the subject
-_POINTS = re.compile(r"\b(?:its|this|the company|the company's|the stock|the stock's|the share|the shares|here)\b", re.I)
+_POINTS = re.compile(r"\b(?:its|this (?:company|stock|share|business|firm)|the company|the company's|the stock|the stock's|the share|the shares|here)\b", re.I)
 _ELSE = re.compile(r"\b(?:nifty|sensex|index|indices|(?:the )?markets?|small[- ]?caps?|mid[- ]?caps?|large[- ]?caps?|stocks|equities|companies|rbi|sebi|"
                    r"government|econom\w+|sectors?|industry|banks|funds?|indian (?:shares|stocks|equities|companies)|an? (?:auditor|company|ceo|director|"
-                   r"bank|promoter|insider|board))\b", re.I)
+                   r"bank|promoter|insider|board|annual report|stock|share)|any stocks?|this (?:week|month)|today|tomorrow)\b", re.I)
+
+
+_HOW_DONE = re.compile(r"\bhow (?:are|is|do|does) .{0,30}?\b(?:reported|disclosed|filed|calculated|worked out|regulated)\b", re.I)   # how a thing is done in general
 
 
 def page_meant(question: str) -> bool:
     """Whether a question asked on a company's page, naming no company, is about that company: a word points to it ("its", "this company",
     "the stock"), or nothing else is its subject ("What are the main risks?"). Pure: tested."""
+    from .companies import points_at_page
     q = question or ""
-    return bool(_POINTS.search(q)) or not _ELSE.search(q)
+    return bool(_POINTS.search(q)) or points_at_page(q, strong_only=True) or not _ELSE.search(q)
 
 
 def asked(question: str) -> Optional[str]:
@@ -1181,7 +1185,7 @@ def asked(question: str) -> Optional[str]:
             return None
     except ImportError:
         pass
-    if _DEFINE.match(q) or _GENERAL.search(q):             # a term, a rule, a market or a fund: not one company's figure
+    if _DEFINE.match(q) or _GENERAL.search(q) or _HOW_DONE.search(q):             # a term, a rule, a market or a fund: not one company's figure
         return None
     if FLAGS.search(q):
         return "redflags"
