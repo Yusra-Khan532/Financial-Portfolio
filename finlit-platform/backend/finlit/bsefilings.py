@@ -110,7 +110,7 @@ def with_bse(verdict: Dict[str, Any], m: Optional[Dict[str, Any]]) -> Dict[str, 
 # ------------------------------------------------------------------------------------------------ the row
 COUNT_SQL = ("SELECT f.item_date AS day, count(*) FILTER (WHERE f.link ILIKE '%nseindia.%') AS nse, "
              f"count(*) FILTER (WHERE f.link ILIKE '%bseindia.com/%' AND {BSE_ONLY.format('c')}) AS bse "
-             "FROM feed_items f JOIN companies c ON c.symbol = f.symbol WHERE f.source = $1 AND f.item_date BETWEEN $2 AND $3 GROUP BY 1")
+             "FROM feed_items f JOIN companies c ON c.symbol = f.symbol WHERE f.source = $1 AND f.item_date BETWEEN $2 AND $3 GROUP BY 1")     # nosec B608 - BSE_ONLY is a constant of this module; every value is a parameter
 
 
 async def refresh(conn: Any, today: date) -> Dict[str, Any]:
