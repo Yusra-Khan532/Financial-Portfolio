@@ -1892,6 +1892,15 @@
    "source": "disc11",
    "locator": "Para 6",
    "as_of": "2011-05-16"
+  },
+  {
+   "id": "f190",
+   "text": "SEBI's Annual Report 2025-26 gives no figure for how often issues are priced at the cap, or for the average width of price bands.",
+   "value": null,
+   "unit": null,
+   "source": "ar26",
+   "locator": "Whole report, searched by words",
+   "as_of": "2026-08-06"
   }
  ],
  "calcs": [
