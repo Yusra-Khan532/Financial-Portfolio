@@ -21,6 +21,7 @@ not-held lines alone: the lines are left as they are. OWN-AI's conditions for th
 before the text is joined, behind ASK_EXPLAIN (off by default, so today's text is unchanged byte for byte)."""
 from __future__ import annotations
 
+import html as html_lib
 import html.parser as html_parser
 import re
 from functools import lru_cache
@@ -478,6 +479,42 @@ def faq_pairs(text: str, source: str = "") -> List[Dict[str, str]]:
     return [x for x in pairs if x["a"]]
 
 
+_DETAILS = re.compile(r"<summary>(.{3,300}?)</summary>\s{0,20}<div>(.{1,8000}?)</div>\s{0,20}</details>", re.S)
+
+
+def _plain_html(text: str) -> str:
+    return " ".join(html_lib.unescape(re.sub(r"<[^>]{0,500}>", " ", str(text or ""))).split())
+
+
+def faq_whole(link: str, text: str) -> Optional[str]:
+    """A FAQ piece's whole answer, as the Learn pack serves it, when the shown line was cut ("…" at its end): the answer under the same question
+    in the section the link points at, taken only when the cut text is its start word for word (a cut line is refused by the answer document
+    check; words are never changed). None when the line is not cut, or no answer in that section starts with it.
+    Pure apart from the Learn pack: tested."""
+    body = " ".join(str(text or "").split())
+    if not body.endswith("…") or not link or "/learn/" not in link or "#" not in link:
+        return None
+    m = re.match(r"\*\*([^*]{3,200}\?)\*\*\s{0,5}", body)
+    asked = m.group(1).strip() if m else None
+    cut = body[m.end() if m else 0:-1].strip()
+    if len(cut.split()) < 5:
+        return None
+    path = "/" + link.split("finlitventures.com/", 1)[-1].split("#")[0].split("?")[0].lstrip("/")
+    anchor = link.split("#", 1)[1]
+    view = "full" if "view=full" in link else "quick"
+    try:
+        from ..learn import pack
+    except Exception:
+        return None
+    for did, v in sorted(_learn_paths().get(path, ()), key=lambda x: x[1] != view):
+        sec = next((x for x in (pack.doc(did, v) or {}).get("sections") or [] if x.get("key") == anchor), None)
+        for q, a in _DETAILS.findall(str((sec or {}).get("body_html") or "")):
+            q, a = _plain_html(q), _plain_html(a)
+            if a.startswith(cut) and len(a) > len(cut) and (asked is None or q == asked):
+                return (f"**{q}** " if m else "") + a
+    return None
+
+
 def pieces_of(shown: Sequence[Tuple[str, str]], tables: bool = True) -> List[Dict[str, Any]]:
     """The shown lines (role, line), in the text answer's order, as data ("shown": True); a table's separator row ("|---|") is no piece. After a
     Learn piece whose own section holds a table (in the section, under its heading), that table follows as a table piece with its rows
@@ -489,6 +526,9 @@ def pieces_of(shown: Sequence[Tuple[str, str]], tables: bool = True) -> List[Dic
         if not str(y).strip() or re.fullmatch(r"\|?(?:\s*:?-{2,}:?\s*\|)+\s*", str(y).strip()):
             continue
         p = dict(piece_of(y, role), shown=True)
+        whole = faq_whole(p.get("link") or "", p["text"]) if p["kind"] == "faq" else None
+        if whole:                                # a cut FAQ line: its whole answer from the Learn pack, the text answer unchanged
+            p.update(text=whole, qa=faq_pairs(whole, p.get("source") or ""))
         out.append(p)
         link = p.get("link") or ""
         if not tables or "/learn/" not in link or "#" not in link or tuple(link.split("#", 1)) in seen:

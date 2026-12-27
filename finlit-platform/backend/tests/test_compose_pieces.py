@@ -94,7 +94,11 @@ PAGE = {"path": "/learn/economy/vega-rates", "sections": [
      '</tr></thead><tbody><tr><td>Vega Central Bank</td><td>3.1% <span class="kd-term">real</span><button class="kd-i">i</button></td></tr>'
      '<tr><td>Udaan Reserve</td><td>2.4%</td></tr></tbody></table>'},
     {"key": "what", "title": "What it is", "body_html": "<p>No table here.</p>"},
-    {"key": "one", "title": "One row", "body_html": "<table><tr><td>Only</td><td>row</td></tr></table>"}]}
+    {"key": "one", "title": "One row", "body_html": "<table><tr><td>Only</td><td>row</td></tr></table>"},
+    {"key": "faq", "title": "Questions people ask", "body_html": '<details class="kd-dd" open><summary>What is the Vega rate?</summary><div><p>The'
+     ' rate at which Vega Central Bank lends to banks overnight, 3.1% from 4 Dec 2026. It moved 0.25 points, the first move this year.</p></div>'
+     '</details><details class="kd-dd"><summary>Why does the Vega rate matter?</summary><div><p>The rate at which Vega Central Bank lends sets'
+     ' what banks charge, so loans &amp; deposits follow it within weeks.</p></div></details>'}]}
 VEGA = "- The Vega rate is 3.1%. (FinLit Learn: Vega rates › Where each bank puts it · 24 Dec 2026, finlitventures.com/learn/economy/vega-rates#est)"
 
 
@@ -143,3 +147,32 @@ def test_a_bold_question_leads_the_first_pair():
     assert explain.faq_pairs("**Is it rising?** It rose 2%. Is it high? Not against 2025.", "Rates › Questions people ask › Other?") == [
         {"q": "Is it rising?", "a": "It rose 2%."}, {"q": "Is it high?", "a": "Not against 2025."}]
 
+
+FAQ_LINK = "finlitventures.com/learn/economy/vega-rates#faq"
+CUT = "**What is the Vega rate?** The rate at which Vega Central Bank lends to banks overnight, 3.1% from 4 Dec 2026. It moved 0.25…"
+WHOLE = ("**What is the Vega rate?** The rate at which Vega Central Bank lends to banks overnight, 3.1% from 4 Dec 2026. It moved 0.25 points, the"
+         " first move this year.")
+
+
+def test_a_cut_faq_line_carries_its_whole_answer_from_the_learn_pack(pack):
+    assert explain.faq_whole(FAQ_LINK, CUT) == WHOLE
+    line = "- " + CUT + " (FinLit Learn: Vega rates › Questions people ask › What is the Vega rate? · 24 Dec 2026, " + FAQ_LINK + ")"
+    got = explain.pieces_of([("lead", line)], tables=False)
+    assert got[0]["kind"] == "faq" and got[0]["text"] == WHOLE
+    assert got[0]["qa"] == [{"q": "What is the Vega rate?", "a": WHOLE.split("** ", 1)[1]}]
+
+
+@pytest.mark.parametrize("link, text", [
+    (FAQ_LINK, WHOLE),                                                                          # not cut: kept as it is
+    (FAQ_LINK, "**Why does the Vega rate matter?** The rate at which Vega Central Bank lends to banks overnight, 3.1%…"),   # another question
+    (FAQ_LINK, "**What is the Vega rate?** The rate at which Udaan Reserve lends to banks…"),                               # not its start
+    (FAQ_LINK, "**What is the Vega rate?** The rate at…"),                                                                  # too little to tell
+    ("finlitventures.com/learn/economy/vega-rates#est", CUT),                                   # another section
+    ("finlitventures.com/learn/economy/other#faq", CUT), ("", CUT)])
+def test_no_whole_answer_unless_the_cut_text_is_its_start_under_the_same_question(pack, link, text):
+    assert explain.faq_whole(link, text) is None
+
+
+def test_the_entities_of_the_pack_are_read_as_text_and_an_unbold_cut_line_is_matched_on_its_answer(pack):
+    got = explain.faq_whole(FAQ_LINK, "The rate at which Vega Central Bank lends sets what banks charge, so loans & deposits…")
+    assert got == "The rate at which Vega Central Bank lends sets what banks charge, so loans & deposits follow it within weeks."
