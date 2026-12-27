@@ -111,36 +111,36 @@ def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     return n
 
 
-async def own_ranges(store, mixed: Any) -> Dict[str, dict]:
-    """Task #936: {share: its 52-week range}, as its stored report has it (the year of its own candles), so its page, the screener and the lists say the
-    same; a share with no stored report has none. Only the few mixed shares are read."""
+async def own_reports(store, mixed: Any) -> Dict[str, dict]:
+    """Task #936: {share: what its stored report says of it}: the 52-week range (the year of its own candles) and the quote with its market value, so its
+    page, the screener and the lists say the same; a share with no stored report has none. Only the few mixed shares are read."""
     out: Dict[str, dict] = {}
     for s in sorted(mixed):
         for statement in ("consolidated", "standalone"):
             try:
                 hit = await store.get_section(s, statement, "summary")
-                got = (jsonx.loads(hit[0]) or {}).get("range52") if hit else None
+                got = jsonx.loads(hit[0]) if hit else None
             except Exception:
-                log.warning("the 52-week range of %s could not be read", s, exc_info=True)
+                log.warning("the stored report of %s could not be read", s, exc_info=True)
                 got = None
             if got:
-                out[s] = got
+                out[s] = {"range": got.get("range52") or {}, "quote": got.get("quote") or {}}
                 break
     return out
 
 
-def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any, ranges: Optional[Dict[str, dict]] = None) -> int:
-    """Task #936: a share the provider calls by another share's code keeps the price held (with its day change, volume and time) instead of the list's,
-    which can be the other share's, and has its own 52-week range (own_ranges). With no price held it has none until the exchange's own quote. Pure."""
+def hold_mixed(records: List[dict], held: Dict[str, dict], mixed: Any, reports: Dict[str, dict]) -> int:
+    """Task #936: a share the provider calls by another share's code takes nothing from the list, which can be the other share's: its price (with its day
+    change, volume and time) is the one held, its 52-week range and its share count (value / price) are its stored report's. What neither has stays
+    empty until the exchange's own quote or the next report build. Runs before anything reads the list's own figures. Pure."""
     n = 0
     for r in records:
         if r["symbol"] not in mixed:
             continue
-        h = held.get(r["symbol"]) or {}
-        own = (ranges or {}).get(r["symbol"]) or {}
-        cap = round(r["market_cap"] * h["price"] / r["price"], 2) if r["market_cap"] and r["price"] and h.get("price") else r["market_cap"]
-        r.update(price=h.get("price"), change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap,
-                 high52=own.get("high"), low52=own.get("low"))
+        h, own = held.get(r["symbol"]) or {}, reports.get(r["symbol"]) or {}
+        q, span, price = own.get("quote") or {}, own.get("range") or {}, h.get("price")
+        cap = round(q["marketCapCr"] * price / q["price"], 2) if price and q.get("price") and q.get("marketCapCr") else None
+        r.update(price=price, change_pct=h.get("change_pct"), volume=h.get("volume"), traded_at=h.get("traded_at"), market_cap=cap, high52=span.get("high"), low52=span.get("low"))
         n += 1
     return n
 
@@ -215,10 +215,10 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
         return {"refused": True, "quotes": len(records), "listed": len(universe)}
     async with store.pool.acquire() as conn:
         held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
-    kept = keep_newest(records, held)
     from ..store import mixed_shares
     mixed = await mixed_shares(store)
-    hold_mixed(records, held, mixed, await own_ranges(store, mixed))
+    hold_mixed(records, held, mixed, await own_reports(store, mixed))      # first: nothing after it sees the list's figures for these shares
+    kept = keep_newest(records, held)
     from_dhan = await dhan_overlay(records, store, dhan_client, mixed)
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"]) for r in records]
     async with store.pool.acquire() as conn:

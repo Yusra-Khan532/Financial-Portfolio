@@ -694,6 +694,9 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 live = None
             else:
                 live = dict(live)
+                if symbol in mixed:
+                    old = old if old.get("ownShare") else market.first_own(old)
+                    live["ownShare"] = True
                 if old.get("marketCapCr") and old.get("price"):       # shares do not change intraday: market cap moves with the price
                     live["marketCapCr"] = round(old["marketCapCr"] * live["price"] / old["price"], 2)
                 if old.get("high52") and live.get("high") and live["high"] > old["high52"]:

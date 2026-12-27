@@ -175,17 +175,26 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
     return newest_count(out, live, held), why
 
 
+def first_own(held: dict) -> dict:
+    """Task #936: a held quote that may be the company's other share's (it has no `ownShare` mark), ready to be followed by the share's first own price:
+    without its time, so the step between the two prices is not taken for a bonus or split (capmove), and with the market value a hold that began on
+    such a step had put aside. Its share count (value / price) is the share's own: the provider sends each share its own value. Pure."""
+    out, hold = {k: v for k, v in held.items() if k != "capHold"}, held.get("capHold") or {}
+    if hold.get("cap") and hold.get("shares"):
+        out.update(marketCapCr=hold["cap"], price=round(hold["cap"] / hold["shares"], 4))
+    return {**out, "asOf": None}
+
+
 def own_share_quote(held: Optional[dict], history: dict) -> Tuple[dict, Optional[dict]]:
-    """Task #936: (the bundle's quote, the held quote) for a share the provider calls by another share's code: its quote is not used, and the price
-    held, which may have come from it, gives way to the exchange's own candle of the same day or later (newest_quote takes the candle for a quote with
-    no time, and moves the market value with it). A newer held price stays; with no candle at all the held one stays as it is. The held 52-week high and
-    low go in every case: they came from the provider, perhaps for the other share, and nothing would ever end them; the range is then the year of the
-    share's own candles (snapshot.py range52). Pure."""
-    held = {k: v for k, v in held.items() if k not in ("high52", "low52")} if held else held
-    days = [parse_date(t) for t in (history.get("t") or [])[-1:]]
-    at = _moment((held or {}).get("asOf"))
-    if held and days and days[0] and (at is None or at.astimezone(_IST).date() <= days[0]):
-        held = {**held, "asOf": None}
+    """Task #936: (the bundle's quote, the held quote) for a share the provider calls by another share's code. Its quote is not used. A held price marked
+    `ownShare` (from Dhan's quote for the share's own symbol, or an exchange candle) is judged by its day like any other; one without the mark may be the
+    other share's and gives way to the exchange's own candle (newest_quote takes it for a quote with no time, and moves the market value with it). With
+    no candle at all the held one stays as it is. The held 52-week high and low go in every case: they came from the provider, perhaps for the other
+    share, and nothing would ever end them; the range is then the year of the share's own candles (snapshot.py range52). Pure."""
+    if held:
+        held = {k: v for k, v in held.items() if k not in ("high52", "low52")}
+        if history.get("t") and not held.get("ownShare"):
+            held = first_own(held)
     return {}, held
 
 

@@ -134,19 +134,23 @@ async def test_the_quotes_job_keeps_the_held_price_without_dhan_and_takes_dhans_
     await worker.refresh_quotes(provider, store, both, dhan_client=_Dhan(16.24))                    # 32% below the held price, which was the other share's
     q = await quote("JISLDVREQS")
     assert q["price"] == 16.24 and q["volume"] == 4424 and q["marketCapCr"] == round(46.06 * 16.24 / 23.87, 2)
-    from finlit.screener.listing import own_ranges
-    assert await own_ranges(store, {"JISLDVREQS", "GATECH"}) == {}                                  # a report without a range, and no report
-    await store.save_snapshot("GATECH", "standalone", {"summary": {"meta": {"symbol": "GATECH", "generatedAt": "2026-12-24T14:00:00+05:30"}, "range52": {"high": 0.79, "low": 0.32}}})
-    assert await own_ranges(store, {"JISLDVREQS", "GATECH"}) == {"GATECH": {"high": 0.79, "low": 0.32}}
+    assert q["ownShare"] is True and "ownShare" not in await quote("TCS")
+    from finlit.screener.listing import own_reports
+    got = await own_reports(store, {"JISLDVREQS", "GATECH"})
+    assert set(got) == {"JISLDVREQS"} and got["JISLDVREQS"]["quote"]["price"] == 16.24 and got["JISLDVREQS"]["range"] == {}      # GATECH has no stored report here
 
 
-def test_the_price_list_keeps_the_held_price_and_has_none_without_one():
+def test_the_price_list_takes_nothing_from_the_list_for_a_mixed_share():
     from finlit.screener.listing import hold_mixed
     row = lambda s: {"symbol": s, "price": 23.8, "change_pct": -1.0, "market_cap": 47.6, "high52": 42.8, "low52": 22.9, "volume": 39436, "traded_at": "today"}   # noqa: E731
-    recs = [row("JISLDVREQS"), row("TCS"), row("GATECH")]
-    assert hold_mixed(recs, {"JISLDVREQS": {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "volume": 10, "traded_at": "before"}}, {"JISLDVREQS", "GATECH"}) == 2
-    assert recs[0] == {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "market_cap": 32.4, "high52": None, "low52": None, "volume": 10, "traded_at": "before"}
-    assert recs[1] == row("TCS") and recs[2]["price"] is None and recs[2]["market_cap"] == 47.6
+    recs = [row("JISLDVREQS"), row("TCS"), row("GATECH"), row("GATECHDVR")]
+    held = {"JISLDVREQS": {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "volume": 10, "traded_at": "before"}, "GATECHDVR": {"price": 0.4}}
+    reports = {"JISLDVREQS": {"range": {"high": 22.0, "low": 15.1}, "quote": {"price": 16.24, "marketCapCr": 32.48}}, "GATECHDVR": {"range": {}, "quote": {"price": 0.39, "marketCapCr": None}}}
+    assert hold_mixed(recs, held, {"JISLDVREQS", "GATECH", "GATECHDVR"}, reports) == 3
+    assert recs[0] == {"symbol": "JISLDVREQS", "price": 16.2, "change_pct": 0.5, "market_cap": 32.4, "high52": 22.0, "low52": 15.1, "volume": 10, "traded_at": "before"}      # 2 crore shares
+    assert recs[1] == row("TCS")
+    assert recs[2] == {**dict.fromkeys(row("GATECH")), "symbol": "GATECH"}                         # nothing held, no report: no price and no value, never the other share's
+    assert recs[3]["price"] == 0.4 and recs[3]["market_cap"] is None                                # the page holds its value back: so does the list
 
 
 def _report(symbol, held, candles, codes):
@@ -172,7 +176,7 @@ def test_a_high_older_than_a_year_leaves_the_range_and_page_screener_and_list_ag
     m = compute(built)
     assert (m["high_52w"], m["low_52w"]) == (22.0, 20.0)
     row = {"symbol": "JISLDVREQS", "price": 23.8, "change_pct": 0.1, "market_cap": 47.6, "high52": 42.81, "low52": 22.93, "volume": 1, "traded_at": "today"}
-    hold_mixed([row], {}, {"JISLDVREQS"}, {"JISLDVREQS": built["summary"]["range52"]})
+    hold_mixed([row], {}, {"JISLDVREQS"}, {"JISLDVREQS": {"range": built["summary"]["range52"], "quote": built["summary"]["quote"]}})
     assert (row["high52"], row["low52"]) == (22.0, 20.0)
     again = _report("JISLDVREQS", built["summary"]["quote"], closes, "{}")                  # the next night: still its own
     assert again["summary"]["range52"] == {"high": 22.0, "low": 20.0}
@@ -185,11 +189,29 @@ def test_a_report_build_takes_the_candle_not_the_providers_quote():
     held = {"price": 23.87, "marketCapCr": 46.06, "asOf": "2026-12-24T13:55:32+05:30"}
     q, why = newest_quote(*own_share_quote(held, candles), candles)
     assert (q["price"], q["previousClose"], q["asOf"], why) == (16.24, 16.44, "2026-12-24", "candle") and q["marketCapCr"] == round(46.06 * 16.24 / 23.87, 2)
-    newer = {**held, "price": 16.5, "asOf": "2026-12-28T10:00:00+05:30"}
-    assert newest_quote(*own_share_quote(newer, candles), candles)[0]["price"] == 16.5              # today's live price is newer than the last candle
+    newer = {**held, "price": 24.1, "asOf": "2026-12-28T10:00:00+05:30"}
+    assert newest_quote(*own_share_quote(newer, candles), candles)[0]["price"] == 16.24             # newer, but not known to be its own
+    mine = {**newer, "price": 16.5, "ownShare": True}
+    assert newest_quote(*own_share_quote(mine, candles), candles)[0]["price"] == 16.5               # today's live price from Dhan for its own symbol
     assert newest_quote(*own_share_quote(held, {}), {})[0]["price"] == 23.87                        # no candle: the page keeps its price
     assert newest_quote(*own_share_quote(None, candles), candles)[0]["price"] == 16.24
     assert newest_quote(*own_share_quote(None, {}), {})[0].get("price") is None
+
+
+def test_the_step_to_its_own_price_is_no_bonus_and_keeps_the_market_value():
+    """23.87 to 16.24 is a fall of 32%: to the rule for bonuses and splits (task #935, capmove) that would hold the market value back, and the provider's
+    count that ends such a hold never comes for these shares."""
+    from finlit.normalize.market import first_own, newest_quote, own_share_quote
+    candles = {"t": ["2026-12-23", "2026-12-24"], "c": [16.44, 16.24]}
+    held = {"price": 23.87, "marketCapCr": 46.06, "asOf": "2026-12-24T13:55:32+05:30"}
+    right = round(46.06 * 16.24 / 23.87, 2)
+    put_aside = {"price": 16.24, "marketCapCr": None, "asOf": "2026-12-26T10:00:00+05:30", "capHold": {"since": "2026-12-26", "cap": 46.06, "shares": round(46.06 / 23.87, 6), "why": "jump"}}
+    for h in (held, put_aside):
+        q = newest_quote(*own_share_quote(h, candles), candles)[0]
+        assert abs(q["marketCapCr"] - right) < 0.02 and not q.get("capHold")
+        assert first_own(h)["asOf"] is None and "capHold" not in first_own(h)
+    later = {"price": 16.24, "marketCapCr": right, "asOf": "2026-12-24", "ownShare": True, "capHold": {"since": "2026-12-24", "cap": 31, "shares": 2, "why": "action"}}
+    assert own_share_quote(later, candles)[1] == later                                              # a hold of its own, on its own price, is kept
 
 
 # ---------------------------------------------------------------- migration 347: the copy before the correction

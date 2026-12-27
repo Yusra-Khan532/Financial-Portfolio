@@ -112,6 +112,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if (bundle.get("symbol_row") or {}).get("provider_codes"):      # task #936: the provider's quote may be the company's other share's
         given, held = market.own_share_quote(held, history)
     live, quote_from = market.newest_quote(given, held, history)
+    if (bundle.get("symbol_row") or {}).get("provider_codes") and quote_from == "candle":
+        live = {**live, "ownShare": True}
     if quote_from:
         logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
