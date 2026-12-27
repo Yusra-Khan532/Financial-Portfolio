@@ -4113,6 +4113,36 @@ def faq_question_of(line: str) -> Optional[str]:
     return " ".join(m.group(1).split()) if m else None
 
 
+def _cite_at(line: str) -> int:
+    """Where a line's own cite starts (its last "(FinLit"), or the line's length for none."""
+    at = line.rfind(" (FinLit")
+    return at if at >= 0 and line.rstrip().rstrip(".").endswith(")") else len(line)
+
+
+def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """The one FAQ-lead rule (faqlead.faq_lead, WRITER's, the coordinator's ruling of 27 Dec 2026) on the line that would lead, when it is a
+    Learn FAQ: "straight" keeps only the pair asked, under its question; "closest_question" makes it open with CLOSEST_QUESTION and that pair's answer, words unchanged, its cite
+    kept; "off" takes it out (another line leads, or the honest reply follows). Returns (lines, taken out). Pure: tested."""
+    from .faqlead import CLOSEST_QUESTION, faq_lead
+    out = list(lines)
+    at = next((i for i, x in enumerate(out) if x.startswith("- ")), None)
+    if at is None or faq_question_of(out[at]) is None:
+        return out, []
+    line = out[at]
+    cut = _cite_at(line)
+    cite = line[cut:]
+    inner = cite.strip().lstrip("(").rstrip(".").rstrip(")")
+    source = inner.split(" · ")[0].split(", finlitventures")[0].strip()
+    how, pair = faq_lead(question, {"kind": "faq", "text": line[2:cut].strip(), "source": source})
+    if how == "off":
+        return out[:at] + out[at + 1:], [line]
+    if how == "closest_question" and pair:
+        out[at] = "- " + CLOSEST_QUESTION.format(ask=pair["q"]) + " " + pair["a"] + cite
+    elif how == "straight" and pair:                # the pair asked, and no other question's pair (the coordinator's rule 4)
+        out[at] = "- **" + pair["q"] + "** " + pair["a"] + cite
+    return out, []
+
+
 WHICH_COMPANY = ("Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the "
                  "question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.")
 
@@ -4237,6 +4267,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         not_asked = not_asked + off_lead + no_attr + terms
         if not who and await company_faq_lead(gw, lines, question, until):   # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
+        lines, faq_off = faq_lead_lines(lines, question)                     # the one FAQ-lead rule: straight, the closest question, or off
+        not_asked = not_asked + faq_off
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
