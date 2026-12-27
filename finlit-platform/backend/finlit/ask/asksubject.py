@@ -35,7 +35,7 @@ _STOP = set("what which when where does about with from that this have will ther
             "are how why who is it its of to in on a an do did can could would should my me i you your our between explain explained example "
             "simple tell give list compare some top item items way ways kind kinds use uses used or nor according sudden suddenly often usually really "
             "actually currently recently mostly typically generally exactly also still ever just even so affect affects affected work works get gets "
-            "getting got make makes mean means matter matters drive drives drove driven driving doing done far".split())
+            "getting got make makes mean means matter matters drive drives drove driven driving doing done far hold holds held".split())
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'/-]{1,}")
 
 
