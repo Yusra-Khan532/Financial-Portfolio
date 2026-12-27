@@ -453,7 +453,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release", "get_mf_category_flows", "get_option_chain") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1803,6 +1803,136 @@ def fund_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]
     out = [f"- {ask['label']} funds, Direct plan, Growth option, {by}, from {src}. Past returns do not say what a fund will do; this is a list, "
            "not a recommendation (finlitventures.com/funds):"]
     return out + [_fund_line(r, ask["years"]) for r in rows[:FUNDS_SHOWN]]
+
+
+# OWN-AI (the coordinator's C5, 27 Dec 2026, from WRITER's 252 not-held list): FinLit keeps two data sets no answer read. AMFI's monthly
+# category report (mf_insights: each category's money in, money out and net flow, on finlitventures.com/funds/insights) answers "Which
+# categories saw the largest inflows and outflows last month?" (MFD-28). The option chain (options.py, Gold: every strike's call and put open
+# interest, the put-call ratio and max pain, from Dhan) answers "Where is the highest call and put open interest for this week's Nifty expiry?"
+# (TRD-08) and "What is the max-pain level for this expiry?" (TRD-09). Both are described with their date and source; neither says what to buy
+# or where a price will go. A question about what a term means, a forecast or a reason is left to the other rungs.
+_MF_FLOW = re.compile(r"\b(?:categor(?:y|ies)|scheme types?|fund types?)\b[^?]{0,80}\b(?:inflows?|outflows?|net (?:flows?|inflows?|outflows?)|"
+                      r"redemptions?)\b|\b(?:inflows?|outflows?|net flows?|redemptions?)\b[^?]{0,80}\b(?:categor(?:y|ies)|scheme types?|fund types?)\b",
+                      re.I)
+_MF_FLOW_NOT = re.compile(r"\b(?:will|would|should|forecast\w*|predict\w*|expect\w*|why|fii|fiis|fpi|fpis|dii|diis|foreign|etfs?|sectors?|stocks?|"
+                          r"shares?)\b", re.I)
+MF_FLOW_SHOWN = 3
+
+
+def mf_flow_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"side": "in" | "out" | "both"} for a question about which mutual fund categories took in or lost the most money in AMFI's latest monthly
+    report; None for a term's meaning, a forecast, a reason, or flows of foreign investors, sectors or shares. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _MF_FLOW.search(q) or _MF_FLOW_NOT.search(q) or _CONCEPT_ASK.search(q):
+        return None
+    ins, outs = bool(re.search(r"\binflows?\b", q, re.I)), bool(re.search(r"\boutflows?\b|\bredemptions?\b", q, re.I))
+    return {"side": "both" if ins == outs else ("in" if ins else "out")}
+
+
+def _month_name(ym: Any) -> str:
+    try:
+        return _dt.datetime.strptime(str(ym)[:7], "%Y-%m").strftime("%B %Y")
+    except ValueError:
+        return str(ym or "the latest month")
+
+
+def mf_flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """AMFI's latest month, the categories with the largest net inflows and outflows (amounts in crore, as AMFI gives them), and the net flow of
+    all categories, with the report's source. A report not loaded, or a read that failed, is said so. Pure: tested."""
+    page = "finlitventures.com/funds/insights"
+    if not isinstance(data, dict) or data.get("status") != "ok":
+        return [f"- FinLit could not read AMFI's monthly category report right now, so no category is listed; nothing is guessed ({page})."]
+    items = [i for g in data.get("groups") or [] if isinstance(g, dict) for i in g.get("items") or []
+             if isinstance(i, dict) and i.get("name") and isinstance(i.get("netFlow"), (int, float))]
+    if not items:
+        return [f"- FinLit's AMFI category report holds no category flows for {_month_name(data.get('month'))}; nothing is guessed ({page})."]
+    month = _month_name(data.get("month"))
+    def named(rows: List[Dict[str, Any]]) -> str:
+        return ", ".join(f"{r['name']} ({_cr(r['netFlow'])})" for r in rows)
+    ins = sorted((i for i in items if i["netFlow"] > 0), key=lambda i: -i["netFlow"])[:MF_FLOW_SHOWN]
+    outs = sorted((i for i in items if i["netFlow"] < 0), key=lambda i: i["netFlow"])[:MF_FLOW_SHOWN]
+    parts = []
+    if ask.get("side") in ("in", "both"):
+        parts.append(f"the largest net inflows went to {named(ins)}" if ins else "no category had a net inflow")
+    if ask.get("side") in ("out", "both"):
+        parts.append(f"the largest net outflows came from {named(outs)}" if outs else "no category had a net outflow")
+    total = ((data.get("kpis") or {}).get("netFlow") or {}).get("value")
+    src = data.get("sourceUrl") or data.get("sourcePage") or "amfiindia.com"
+    line = f"- In {month}, AMFI's monthly report by scheme category shows that " + " and ".join(parts) + "."
+    if isinstance(total, (int, float)):
+        line += f" The net flow across all categories was {_cr(total)}."
+    return [line + f" Source: AMFI's monthly report ({src}), as kept on {page}. A net flow is money put in less money taken out; it says nothing "
+                   "about how a fund will do."]
+
+
+_OC = re.compile(r"\b(?:calls?|puts?)\b[^?]{0,40}\b(?:oi|open interest)\b|\b(?:oi|open interest)\b[^?]{0,40}\b(?:calls?|puts?|strikes?)\b|"
+                 r"\bmax(?:imum)?[- ]?pain\b|\bput[- ]call ratio\b|\bpcr\b|\boption chain\b", re.I)
+_OC_NOT = re.compile(r"\b(?:should|buy|sell|target|forecast\w*|predict\w*|will|would|expect\w*)\b", re.I)
+_OC_UNDERLYING = (("BANKNIFTY", r"\bbank\s?nifty\b|\bnifty bank\b"), ("FINNIFTY", r"\bfin\s?nifty\b|\bnifty financial\b"),
+                  ("MIDCPNIFTY", r"\bmidcap\s?nifty\b|\bmidcpnifty\b|\bnifty midcap select\b"), ("SENSEX", r"\bsensex\b"), ("NIFTY", r"\bnifty\b"))
+_OC_NAMES = {"NIFTY": "Nifty 50", "BANKNIFTY": "Nifty Bank", "FINNIFTY": "Nifty Financial Services", "MIDCPNIFTY": "Nifty Midcap Select",
+             "SENSEX": "BSE Sensex"}
+
+
+def options_ask(question: str, named: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+    """{"u": the index underlying, "said": whether the question named it} for a question about an index option chain's open interest by strike,
+    put-call ratio or max pain; None for a stock (named), a term's meaning, a forecast or a trade. An index not named is the Nifty 50, and the
+    answer says so. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if named or not _OC.search(q) or _OC_NOT.search(q) or _CONCEPT_ASK.search(q):
+        return None
+    u = next((k for k, rx in _OC_UNDERLYING if re.search(rx, q, re.I)), None)
+    return {"u": u or "NIFTY", "said": u is not None}
+
+
+def _top_oi(rows: List[Dict[str, Any]], side: str) -> Optional[Dict[str, Any]]:
+    got = [r for r in rows if isinstance(r, dict) and isinstance(r.get(side), dict) and isinstance(r[side].get("oi"), int)
+           and isinstance(r.get("strike"), (int, float))]
+    return max(got, key=lambda r: (r[side]["oi"], -r["strike"]), default=None)
+
+
+def options_lines(ask: Dict[str, Any], chain: Optional[Dict[str, Any]], why: str = "") -> List[str]:
+    """The expiry read, the strikes with the highest call and put open interest, the put-call ratio and max pain, as FinLit's option chain shows
+    them (from Dhan, with the time read); a chain not read is said so, with the reason. Pure: tested."""
+    name, page = _OC_NAMES.get(ask.get("u"), ask.get("u")), "finlitventures.com/premium/options"
+    if not isinstance(chain, dict) or not isinstance(chain.get("rows"), list):
+        return [f"- FinLit could not read the {name} option chain{': ' + why if why else ' right now'}; nothing is guessed ({page})."]
+    calls, puts = _top_oi(chain["rows"], "ce"), _top_oi(chain["rows"], "pe")
+    if not calls and not puts:
+        return [f"- FinLit's option chain holds no open interest yet for the {name} expiry of {chain.get('expiry')}; nothing is guessed ({page})."]
+    summ = chain.get("summary") or {}
+    when = str(chain.get("asOf") or "")[:16].replace("T", " ")
+    head = f"{name} options expiring {chain.get('expiry')}" + ("" if ask.get("said") else " (no index was named, so the Nifty 50's nearest expiry)")
+    bits = []
+    if calls:
+        bits.append(f"the highest call open interest is at the {calls['strike']:,g} strike ({calls['ce']['oi']:,})")
+    if puts:
+        bits.append(f"the highest put open interest at the {puts['strike']:,g} strike ({puts['pe']['oi']:,})")
+    line = f"- {head}, from FinLit's option chain (Dhan's data, read {when} IST" + ("" if chain.get("marketOpen") else ", market closed") + "): " + \
+        " and ".join(bits) + "."
+    pcr, mp, spot = summ.get("pcrOi"), (summ.get("maxPain") or {}).get("strike"), chain.get("spot")
+    if isinstance(pcr, (int, float)):
+        line += f" The put-call ratio by open interest is {pcr:.2f}."
+    if isinstance(mp, (int, float)):
+        line += f" Max pain, the expiry level at which option buyers together would be paid least on today's open interest, is {mp:,g}."
+    if isinstance(spot, (int, float)):
+        line += f" The index was at {spot:,.2f}."
+    return [line + f" Open interest shows where positions sit; it does not say where the index will settle ({page})."]
+
+
+async def options_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The nearest expiry of the underlying, then its chain (both cached and paced by options.py); a plan without the option chain or a read
+    that failed gives the line that says so."""
+    try:
+        exp = await gw.json("/api/options/expiries", {"u": ask["u"]}, subject="The option chain")
+        first = next(iter((exp or {}).get("expiries") or []), None) if isinstance(exp, dict) else None
+        if not first:
+            return options_lines(ask, None, "no open expiry was listed")
+        chain = await gw.json("/api/options/chain", {"u": ask["u"], "expiry": first}, subject="The option chain")
+    except Exception as e:                       # ToolError: the option chain is part of the Gold plan, or the provider did not answer
+        why = str(e).strip().rstrip(".")[:160]
+        return options_lines(ask, None, why[:1].lower() + why[1:] if why else "")
+    return options_lines(ask, chain if isinstance(chain, dict) else None)
 
 
 # OWN-AI B12 (the coordinator's queue, 23 Dec 2026): IPOs with no model. "Which IPOs open this week, and what are their price bands and lot sizes?"
@@ -3236,6 +3366,23 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_ipo_calendar", "data": {"lines": lines}}), "error": False}
     if ipoy:
         jobs.insert(0, ("get_ipo_calendar", {"kind": ipoy["kind"]}, ipo_job()))
+    mfy = mf_flow_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def mf_job() -> Dict[str, Any]:
+        try:
+            data = await gw.json("/api/mf/insights", subject="AMFI's monthly category report")
+        except Exception:
+            data = None
+        lines = mf_flow_lines(mfy, data if isinstance(data, dict) else None)    # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_mf_category_flows", "data": {"lines": lines}}), "error": False}
+    if mfy:
+        jobs.insert(0, ("get_mf_category_flows", {"side": mfy["side"]}, mf_job()))
+    ocy = options_ask(question, named) if hasattr(gw, "json") else None
+
+    async def oc_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_option_chain", "data": {"lines": await options_read(gw, ocy)}}), "error": False}  # type: ignore[arg-type]
+    if ocy:
+        jobs.insert(0, ("get_option_chain", {"u": ocy["u"]}, oc_job()))
     fundy = fund_ask(question) if hasattr(gw, "json") and not named else None
 
     async def funds_job() -> Dict[str, Any]:
