@@ -200,3 +200,34 @@ def test_the_it_index_s_own_move_over_the_months_asked_leads_with_both_dates():
     assert D.validate(doc) == [] and line.startswith("The Nifty IT index fell 13.2% from 24 Sep 2026 to 24 Dec 2026. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell.")
     assert doc["cells"]["ix.then"]["period"] == "24 Sep 2026" and "holds no move" not in D.to_text(doc)
     assert not first(T.topic(q, ("free", "paid"), {"it": rows[:100]})).startswith("The Nifty IT index")          # an old series is not today's
+
+
+QUARTERS = ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+
+
+def _held(fii, dii, public=(9.0, 9.0, 9.0, 9.0, 9.0), periods=QUARTERS):
+    return {"periods": list(periods), "series": {"fii": list(fii), "dii": list(dii), "public": list(public)}}
+
+
+MADE_BANKS = {          # made-up holdings: the shape only
+    "HDFCBANK": _held((50.0, 48.0, 46.0, 44.0, 41.5), (30.0, 32.0, 34.0, 36.0, 38.5)),
+    "ICICIBANK": _held((45.0, 44.0, 34.0, 49.0, 50.0), (45.0, 46.0, 40.0, 42.0, 41.0), (9.0, 9.0, 25.0, 8.0, 8.0)),
+    "KOTAKBANK": _held((30.0, 29.0, 28.0, 27.0, 26.0), (31.0, 32.0, 33.0, 34.0, 35.0)),
+    "AXISBANK": _held((42.0, 42.0, 42.0, 41.0, 41.0), (42.0, 42.0, 43.0, 43.0, 44.0), periods=["Jun 2025", *QUARTERS[1:4], "Jun 2026"])}
+
+
+def test_the_large_banks_stand_one_by_one_and_a_year_with_holders_put_under_other_heads_is_not_compared():
+    doc = T.topic(OWNERS, PAID, {"banks": MADE_BANKS})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc).endswith("The fall was in private banks: HDFC Bank's went from 50.00% to 41.50%.")
+    table = [b for b in doc["blocks"] if b["kind"] == "table"][1]
+    assert [r["cells"]["name"]["text"] for r in table["rows"]] == ["HDFC Bank", "ICICI Bank", "Kotak Mahindra Bank"]          # Axis Bank's newest filing is of another quarter: left out
+    assert "| ICICI Bank | 50.00% | not like for like | 41.00% | not like for like |" in text and "ICICI Bank's Mar 2026 filing put some holders under other heads" in text
+    assert "Foreign investors hold less and Indian institutions more in both that can be compared. They are HDFC Bank and Kotak Mahindra Bank." in text and "\u22128.50" in text
+    assert {"FinLit company report, ownership, HDFC Bank, Sep 2026"} <= {s["name"] for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
+    assert "one by one" not in D.to_text(T.topic(OWNERS, PAID, {})) and T.topic(OWNERS, ("free",), {"banks": MADE_BANKS}) is None
+
+
+def test_a_leap_that_goes_back_is_a_filing_under_another_head_and_a_steady_fall_is_not():
+    assert T.refiled(MADE_BANKS["ICICIBANK"]) == "Mar 2026" and T.refiled(MADE_BANKS["HDFCBANK"]) == "" and T.refiled(None) == "" and T.refiled({"periods": QUARTERS, "series": {"fii": [1, None]}}) == ""

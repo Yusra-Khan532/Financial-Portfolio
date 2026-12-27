@@ -261,6 +261,9 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     if key == "it":
         got = await _read(gw, "/api/indices/NIFIT/history", "FinLit's index history", {"years": 2})
         return {"it": (got or {}).get("rows")}
+    if key == "owners":                                    # the large banks one by one, from each one's own filings
+        got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ownership", "The shareholding") for s, _ in answertopic.LARGE_BANKS))
+        return {"banks": {s: b for (s, _), b in zip(answertopic.LARGE_BANKS, got, strict=True)}}
     return {}
 
 
@@ -365,7 +368,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
         read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(),
-        read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change") else nothing(),
+        read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change", "holders") else nothing(),
         read(f"/api/stocks/{sym}/events", "The filings") if more in ("lately", "dividends") else nothing(),
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
         read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation") else nothing(),

@@ -8,6 +8,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import answertopic
 
 DIVIDENDS = re.compile(r"\bdividends?\b", re.I)
 HOLDERS = re.compile(r"\bpromoters?(?:'s?)? (?:holding|stake|shareholding|share|ownership)\b|\bpledg\w*\b|\bshareholding\b|\bwho owns\b|\bownership\b|"
@@ -251,5 +252,8 @@ def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
         if k in said_of and size >= 0.5 and len(points) < 4:
             points.append({"claim": f"{said_of[k]} hold {'more' if c > 0 else 'less'} than a year ago: {{{k}.now}} of the shares, against {{{k}.then}}.", **({} if any("not why it changed" in p.get("meaning", "") for p in points) else {"meaning": "The filing shows the holding at the quarter's end, not why it changed."})})
     scope = f"From its shareholding filing for the quarter to {now}" + (f", beside {ago}." if year else ".")
+    moved = answertopic.refiled(who.get("ownership")) if year else ""
+    if moved:
+        scope += f" The {moved} filing put some holders under other heads, so the changes are not fully like for like."
     return _finish("measure", sym, name, doc, first, scope, [table, {"kind": "points", "title": "What stands out", "items": points} if len(points) >= 2 else None],
                    (f"What dividends has {short} paid?", f"How were {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?"))

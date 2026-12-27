@@ -550,6 +550,63 @@ def rural(calls: Dict[str, Any], levels: Sequence[str]) -> Optional[Dict[str, An
 
 
 # ------------------------------------------------------------------------------------------------ who owns the banks
+LARGE_BANKS = (("HDFCBANK", "HDFC Bank"), ("ICICIBANK", "ICICI Bank"), ("KOTAKBANK", "Kotak Mahindra Bank"), ("AXISBANK", "Axis Bank"), ("INDUSINDBK", "IndusInd Bank"))
+MOVED_HEADS = 5.0                  # points: a kind of holder that leaps this much in one quarter and goes back in the next was filed under another head
+
+
+def refiled(own: Any) -> str:
+    """The quarter, in the last year, whose filing put holders under another head (they leapt, and went back in the next filing); '' when none did."""
+    periods, series = (own or {}).get("periods") or [], (own or {}).get("series") or {}
+    for i in range(max(1, len(periods) - 4), len(periods) - 1):
+        for v in series.values():
+            a, b, c = (F.B._num(x) for x in v[i - 1:i + 2]) if isinstance(v, list) and len(v) == len(periods) else (None, None, None)
+            if a is not None and b is not None and c is not None and abs(b - a) >= MOVED_HEADS and abs(c - b) >= MOVED_HEADS and (b - a) * (c - b) < 0:
+                return str(periods[i])
+    return ""
+
+
+def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """The large banks one by one from their own shareholding filings of the same quarter: the table, its points and the opening's sentence on the largest fall."""
+    now, rows, same, odd = " ".join(day.split()[1:]), [], [], []          # type: ignore[var-annotated]
+    for sym, name in LARGE_BANKS:
+        own = (held or {}).get(sym) or {}
+        periods, series = own.get("periods") or [], own.get("series") or {}
+        if len(periods) < 5 or periods[-1] != now or periods[-5] != f"{now[:3]} {int(now[-4:]) - 1}":
+            continue
+        got = {k: (F.B._num(v[-1]), F.B._num(v[-5])) for k in ("fii", "dii") for v in [series.get(k)] if isinstance(v, list) and len(v) == len(periods)}
+        if len(got) < 2 or any(x is None for v in got.values() for x in v):
+            continue
+        src, k, moved = m.doc.source(f"FinLit company report, ownership, {name}, {now}", link=f"/stocks/{sym}#ownership"), sym.lower(), refiled(own)
+        m.links[name] = f"/stocks/{sym}"
+        row = [name]
+        for head, (a, b) in got.items():
+            m.doc.put(f"{k}.{head}", D.cell(round(float(a), 2), "pct2", day, src))                                  # type: ignore[arg-type]
+            row.append(f"{{{k}.{head}}}")
+            if moved:
+                row.append("not like for like")
+            else:
+                m.doc.put(f"{k}.{head}.then", D.cell(round(float(b), 2), "pct2", periods[-5], src))                  # type: ignore[arg-type]
+                m.doc.put(f"{k}.{head}.chg", D.derive("difference", "the share now less the share a year earlier", [f"{k}.{head}", f"{k}.{head}.then"], m.doc.cells, "pts2", f"the year to {day}", signed=True))
+                row.append(f"{{{k}.{head}.chg}}")
+        rows.append(row)
+        if moved:
+            odd.append((name, moved))
+        else:
+            same.append((name, k, float(got["fii"][0]) - float(got["fii"][1]), float(got["dii"][0]) - float(got["dii"][1])))          # type: ignore[arg-type]
+    if len(rows) < 2:
+        return None, [], ""
+    note = " ".join(f"{F.whose(n)} {q} filing put some holders under other heads, so its year is not compared." for n, q in odd)
+    table = _table("Five large private banks, one by one" if len(rows) == len(LARGE_BANKS) else "Large private banks, one by one",
+                   (("name", "Bank"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows, note)
+    points: List[Dict[str, Any]] = []
+    if len(same) >= 2 and all(f < 0 < d for _, _, f, d in same):
+        count = {2: "both", 3: "all three", 4: "all four", 5: "all five"}[len(same)]
+        points.append({"claim": f"Foreign investors hold less and Indian institutions more in {count} {'large banks' if not odd else 'that can be compared'}.",
+                       "meaning": f"They are {', '.join(n for n, *_ in same[:-1])} and {same[-1][0]}. The filings show who held the shares, not why."})
+    low = min(same, key=lambda s: s[2]) if same else None
+    return table, points, f"{F.whose(low[0])} went from {{{low[1]}.fii.then}} to {{{low[1]}.fii}}." if low and low[2] < 0 else ""
+
+
 def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
     """The stakes stand in the reports' paid part: without it there is no document."""
     m, rows = _Made(), []                                  # type: ignore[var-annotated]
@@ -562,11 +619,15 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
     day = one[2]
     for n, (name, p, hit, f, d) in enumerate((("All listed banks", a, one, D.MINUS, "+"), ("Private banks", b, two, D.MINUS, "+"), ("State-owned banks", c, six, "+", D.MINUS))):
         rows.append((name, m.cell(p, f"f{n}", hit[1], day), m.cell(p, f"f{n}.chg", f + hit[3], f"the year to {day}"), m.cell(p, f"d{n}", hit[4], day), m.cell(p, f"d{n}.chg", d + hit[5], f"the year to {day}")))
+    each, more, fell = _each_bank(m, series.get("banks"), day)
+    fall = f"The fall was in private banks: {fell}" if fell else "The fall was in private banks; in state-owned banks foreign investors' share rose."
     return m.close("bank-owners", "Who owns the banks", [
-        {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose."},
+        {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. " + fall},
         {"kind": "scope", "text": f"Shares held at {day}, weighted by each bank's value, against a year earlier."},
         _table("Who holds the banks", (("name", "Banks"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows),
+        each,
         {"kind": "points", "title": "How to read it", "items": [
+            *more,
             {"claim": "A share can fall without selling.", "meaning": "These are parts of the whole, so a price move or new shares can shift them too."},
             {"claim": "In state-owned banks the government holds most.", "meaning": "That leaves less for either group, so small changes there matter more than they look."},
             {"claim": "Mutual funds are not shown apart.", "meaning": "They are counted with insurers and other Indian institutions here."}]},
