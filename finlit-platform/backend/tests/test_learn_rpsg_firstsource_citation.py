@@ -11,6 +11,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "backend" / "finlit" / "learn" / "data" / "deep" / \
@@ -40,7 +41,9 @@ def test_rpsg_holding_is_cited_to_firstsources_shareholding_filing():
 
 def test_rpsg_annual_report_backs_only_the_subsidiary_statement():
     line = _rpsg_source_line()
-    assert "rpsgventuresltd.com" in line, "the annual report link is kept (a known warning), not removed"
+    hosts = [urlparse(h).hostname or "" for h in re.findall(r'href="([^"]+)"', line)]
+    assert any(h == "rpsgventuresltd.com" or h.endswith(".rpsgventuresltd.com") for h in hosts), \
+        f"the annual report link is kept (a known warning), not removed: {hosts}"
     assert "Firstsource Solutions as its subsidiary" in _text(line)
 
 
