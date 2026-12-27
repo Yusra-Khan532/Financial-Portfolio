@@ -195,8 +195,9 @@ def total(fixed: float, g: Optional[Dict[str, Any]]) -> float:
 
 
 async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
-    """The events of one /api/ask answer: the text as the member finally sees it, the "done" payload, or the error."""
-    text, done, error, event = "", None, None, None
+    """The events of one /api/ask answer: the text as the member finally sees it, the "done" payload, the answer document when one is sent,
+    or the error."""
+    text, done, error, event, doc = "", None, None, None, None
     async for line in resp.aiter_lines():
         if line.startswith("event:"):
             event = line[6:].strip()
@@ -211,9 +212,11 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
                 text = data.get("text", "")
             elif event == "done":
                 done = data
+            elif event == "doc" and isinstance(data, dict) and isinstance(data.get("blocks"), list):
+                doc = data              # the answer document (answersend.with_doc), drawn as blocks on the page
             elif event == "error":
                 error = data.get("text") or data.get("code") or "error"
-    return {"text": text, "done": done, "error": error}
+    return {"text": text, "done": done, "error": error, "doc": doc}
 
 
 async def ask_one(http: httpx.AsyncClient, payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -304,6 +307,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                 got = await ask_one(http, {"question": question, "variant": style, "check": True, "engine": engine, **({"cards": True} if cards else {})})
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
+                if got.get("doc"):      # an answer document is graded from its blocks, on the same points as a text (answershape.doc_text)
+                    info = {**info, "doc": got["doc"]}
+                graded_text = answershape.doc_text(got["doc"], answershape.followups_of(info)) if got.get("doc") else got["text"]
                 if qset in ("bank", "iris", "members", "recheck") and unmeasured(got):
                     # not measured (22 Dec 2026, for #899): kept with score NULL and its own verdict, out of the average; re-asked later
                     row = by_id[qid]
@@ -319,15 +325,15 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     extra = {"verdict": graded["verdict"], "checks": graded["checks"]}
                 elif qset in ("bank", "iris", "members"):     # task #821 (D9): "members" are bank questions, graded the same way
                     row = by_id[qid]
-                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"), await _graded_term(pool, info))
+                    fixed = bankcheck.fixed(graded_text, got["error"], row, info.get("engine"), await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, row.get("symbol"), info.get("engine")))
-                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
+                    fixed = answershape.apply(fixed, graded_text, info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
                     if qset == "iris":
-                        fixed = irischeck.adjust(fixed, got["text"], row)
-                    g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
+                        fixed = irischeck.adjust(fixed, graded_text, row)
+                    g = await bankcheck.grade(st, grader, o_model, row, graded_text) if got["text"] and info.get("engine") != "guard" and any(engines.keys(st).values()) else None
                     if g is None and got["text"] and info.get("engine") != "guard" and not any(engines.keys(st).values()):
                         from .graders_local import bank_grade    # plan F3 (NO-API.md row 13): no grader model at all, graded by code
-                        g = bank_grade(row, got["text"], fixed["score"])
+                        g = bank_grade(row, graded_text, fixed["score"])
                     score = bankcheck.total(fixed["score"], g) if got["text"] else 0.0
                     lab = info.get("bank") or {}
                     extra = {"bank": {k: row.get(k) for k in ("id", "bucket", "intent", "freshness", "persona", "refusal", "risk_level", "entities")},
@@ -337,17 +343,17 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"],
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], graded_text, row["question"],
                                                              engine=info.get("engine"), named=row.get("entities"))   # #873: a clarify judged by its prompt
                 else:
-                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
+                    fixed = fixed_score(graded_text, got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"),
                                         await _graded_term(pool, info))
                     fixed = own_apply(fixed, got["text"], await held_for(pool, question, None, info.get("engine")))
-                    fixed = answershape.apply(fixed, got["text"], info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
-                    g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
+                    fixed = answershape.apply(fixed, graded_text, info, question)     # P2 (24 Dec 2026): the "explains" check, report-only
+                    g = await grade(client, st.ask_model, question, graded_text) if client and got["text"] else None
                     if g is None and got["text"] and client is None:
                         from .graders_local import answer_grade  # plan F3 (NO-API.md row 13): no grader model, graded by code
-                        g = answer_grade(question, got["text"])
+                        g = answer_grade(question, graded_text)
                     score = total(fixed["score"], g) if got["text"] else 0.0
                     extra = {}
                 if score is not None:
@@ -367,7 +373,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                     **({"cardTerm": info.get("cardTerm")} if info.get("cardTerm") else {}),
                                     **({"level": info.get("level")} if info.get("level") else {}),
                                     # the qualitative shape's follow-ups, kept so the ten-point grade (ask/explainsgrade.py) reads them later
-                                    **({"followups": list(info.get("followups"))[:3]} if isinstance(info.get("followups"), list) else {}), **extra}),
+                                    **({"followups": list(info.get("followups"))[:3]} if isinstance(info.get("followups"), list) else {}),
+                                    # an answer sent as a document: graded from its blocks (the graded text kept, so a reader sees what was graded)
+                                    **({"document": {"type": got["doc"].get("type"), "graded": graded_text}} if got.get("doc") else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
                     if score is not None and qset != "recheck":     # a recheck score is the share of checks met, not a grade: no training pair
                         qbank_pair(qset, qid, question, got["text"], score, info)

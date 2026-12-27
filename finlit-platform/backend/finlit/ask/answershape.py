@@ -192,17 +192,151 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
     return out
 
 
+# ------------------------------------------------------------------------------------------------ an answer document, read as parts
+# An answer may come as a document (ANSWER-FORMAT's typed blocks, docs/finlit-ai/ANSWER-PRESENTATION.md; ask/answerdoc.py), drawn as blocks on
+# the page with no headings in its words. The graders read it as the same Parts the text gives, so a document and a text are graded on the same
+# points (the coordinator, 27 Dec 2026): a source counts when the block carries one (its badge), wherever it stands; "What it means" and
+# "Context" count by what the blocks hold, never by a heading; the follow-ups are the document's own list. What a document really lacks (no
+# follow-ups, nothing that says what the figures mean for a reader) still costs the same marks as in a text.
+_REF = re.compile(r"\{([a-z][a-z0-9_.]*)\}")
+_MEANING_BLOCKS = ("howtoread", "definition")             # blocks whose words say what a figure or a term means
+_CONTEXT_BLOCKS = ("table", "chart", "bridge", "timeline", "quote", "twosides", "points")     # sourced facts beyond the lead
+
+
+def doc_of(done: Optional[Dict[str, object]]) -> Optional[Dict[str, object]]:
+    """The answer document an answer carries (done.doc, or the check's copy of it), or None for a text answer."""
+    got = _done(done).get("doc")
+    return got if isinstance(got, dict) and isinstance(got.get("blocks"), list) else None
+
+
+def _filled(text: object, cells: Dict[str, object]) -> str:
+    """A document's words with each "{cell id}" written as that cell's display text."""
+    def one(m: "re.Match[str]") -> str:
+        c = cells.get(m.group(1))
+        return str(c.get("display") or "") if isinstance(c, dict) else m.group(0)
+    return _REF.sub(one, str(text or "")).strip()
+
+
+def _badge(ids: Sequence[object], listed: Dict[str, Dict[str, object]], cells: Dict[str, object], text: object = "") -> str:
+    """The source badge of a block (or an item) as the text's "[source]" would say it: the first listed source's name and date, then the
+    periods of the cells the words name. Empty when the block carries no source the document lists."""
+    names = [listed[str(i)] for i in ids or () if str(i) in listed]
+    if not names:
+        return ""
+    first = names[0]
+    periods = []
+    for cid in _REF.findall(str(text or "")):
+        c = cells.get(cid)
+        if isinstance(c, dict) and c.get("period") and str(c["period"]) not in periods:
+            periods.append(str(c["period"]))
+    bits = [str(first.get("name") or "a source")[:100], str(first.get("date") or ""), *periods[:2]]
+    return "[" + ", ".join(b for b in bits if b)[:155] + "]"
+
+
+def parts_of_doc(doc: Dict[str, object], followups: Optional[Sequence[str]] = None) -> "Parts":
+    """An answer document as the Parts its text would give: the verdict is the lead (with its badge), the key figures its points, "What it
+    means" every meaning a block holds (a point's meaning, a key figure's "says", how to read, a definition), "Context" every sourced fact
+    block (table, chart, bridge, timeline, quote, two sides, points), "What to watch" the watch items, and the follow-ups the document's own
+    list (done.followups only when the document has none). A "nothold" block that reads as a reason line stands for a missing Context."""
+    cells = doc.get("cells") if isinstance(doc.get("cells"), dict) else {}
+    blocks = [b for b in doc.get("blocks") or [] if isinstance(b, dict)]
+    listed = {str(x.get("id")): x for b in blocks if b.get("kind") == "sources" for x in b.get("items") or [] if isinstance(x, dict)}
+
+    def said(t: object, ids: Sequence[object] = ()) -> str:
+        words = _filled(t, cells)
+        tag = _badge(ids, listed, cells, t)
+        return f"{words} {tag}".strip() if words else ""
+
+    lead, lead_points, meaning, context, watch = "", [], [], [], []
+    own_followups: Optional[List[str]] = None
+    reason = ""
+    for b in blocks:
+        k, src = b.get("kind"), list(b.get("sources") or [])
+        if k == "verdict" and not lead:
+            q = b.get("quoted") if isinstance(b.get("quoted"), dict) else {}
+            lead = " ".join(said(b.get("text"), src + ([q["source"]] if q.get("source") else [])).split())
+        elif k == "keyfigures":
+            for x in b.get("items") or []:
+                ref = "{" + str(x.get("cell") or "") + "}"
+                lead_points.append(said(f"{x.get('name')}: {ref}", src))
+                if x.get("says"):
+                    meaning.append(_filled(x["says"], cells))
+        elif k == "points":
+            for x in b.get("items") or []:
+                context.append(said(x.get("claim"), [x["source"]] if x.get("source") else src))
+                if x.get("meaning"):
+                    meaning.append(_filled(x["meaning"], cells))
+        elif k in _MEANING_BLOCKS:
+            meaning.append(_filled(b.get("text"), cells))
+        elif k in ("timeline", "quote"):
+            for x in b.get("items") or []:
+                words = f"{x.get('date')}: {x.get('what')}" if k == "timeline" else x.get("text")
+                context.append(said(words, [x["source"]] if x.get("source") else src))
+        elif k == "twosides":
+            for side in (b.get("left"), b.get("right")):
+                for x in (side or {}).get("points") or []:
+                    context.append(said(x, src))
+        elif k in ("table", "chart", "bridge"):
+            context.append(said(b.get("title") or b.get("note") or k, src + ([b["source"]] if b.get("source") else [])))
+        elif k == "watch":
+            for x in b.get("items") or []:
+                watch.append(" ".join(t for t in (_filled(x.get("measure"), cells), _filled(x.get("why"), cells),
+                                                  f"Next: {x['date']}." if x.get("date") else "") if t))
+        elif k == "nothold" and REASON.match(_filled(b.get("text"), cells)):
+            reason = reason or _filled(b.get("text"), cells)
+        elif k == "followups":
+            own_followups = [_filled(x.get("text"), cells) for x in b.get("items") or [] if isinstance(x, dict)]
+    fu = own_followups if own_followups is not None else [str(q).strip() for q in (followups or [])]
+    p = Parts(lead=lead, lead_points=[x for x in lead_points if x], meaning=[x for x in meaning if x], context=[x for x in context if x],
+              watch=[x for x in watch if x], followups=[q for q in fu if q.strip()])
+    if not p.context and reason:
+        p.missing["context"] = reason
+    return p
+
+
+def doc_text(doc: Dict[str, object], followups: Optional[Sequence[str]] = None) -> str:
+    """The document as the graders' text, in the house shape: the lead with its badge, the key figures under it, then "What it means",
+    "Context" and "What to watch" as numbered sections (every point the document holds, none capped), and a "Sources:" close naming the
+    document's sources. Every text check (the bank's code checks, the code grader, the "explains" check) reads the same points from it as from a
+    text answer; the member still sees the document as drawn."""
+    p = parts_of_doc(doc, followups)
+    lines = [p.lead] + [f"- {x}" for x in p.lead_points]
+    n = 0
+    for key, head in HEADS:
+        items = getattr(p, key) or ([p.missing[key]] if p.missing.get(key) else [])
+        if items:
+            n += 1
+            lines += ["", f"{n}. {head}"] + [f"- {x}" for x in items]
+    names = [str(x.get("name")) for b in doc.get("blocks") or [] if isinstance(b, dict) and b.get("kind") == "sources"
+             for x in b.get("items") or [] if isinstance(x, dict) and x.get("name")]
+    if names:
+        lines += ["", "Sources: " + "; ".join(names)]
+    return "\n".join(x for x in lines if x is not None).strip()
+
+
+def _typed_undated(doc: Dict[str, object]) -> bool:
+    """Whether the verdict types a figure (not from a cell) with no date beside it: a document's cells always carry their period."""
+    v = next((b for b in doc.get("blocks") or [] if isinstance(b, dict) and b.get("kind") == "verdict"), {})
+    raw = _REF.sub(" ", str(v.get("text") or ""))
+    return bool(_FIG.search(raw)) and not DATE.search(raw)
+
+
 def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None,
-             undated: bool = False) -> List[str]:
+             undated: bool = False, doc: Optional[Dict[str, object]] = None) -> List[str]:
     """What keeps an answer from explaining, in words (empty: it explains). The grader's "explains" check (P2) adds these to its notes; it never
-    replaces a check that exists. Callers leave out the fixed advice reply, a clarify, a greeting, an error and a "not held" note."""
-    p = parse(text, followups)
+    replaces a check that exists. Callers leave out the fixed advice reply, a clarify, a greeting, an error and a "not held" note. An answer
+    that carries a document is read from the document (parts_of_doc), on the same points."""
+    typed_undated = False
+    if doc is not None:     # a cell's figure is dated by its cell; only a figure typed into the verdict is checked for a date beside it
+        p, undated, typed_undated = parts_of_doc(doc, followups), True, _typed_undated(doc)
+    else:
+        p = parse(text, followups)
     out: List[str] = []
     if not p.lead:
         return ["no lead line"]
     if not _SOURCE.search(p.lead):
         out.append("the lead line names no source")
-    if _FIG.search(p.lead) and not DATE.search(p.lead) and not undated:     # undated: a calculation on the member's own figures
+    if typed_undated or (_FIG.search(p.lead) and not DATE.search(p.lead) and not undated):  # undated: a calculation on the member's own figures
         out.append("the lead line's figure has no date")
     for x in p.lead_points:
         if _advice(x, glossary_term):
@@ -274,7 +408,7 @@ def report(text: str, done: Optional[Dict[str, object]] = None, question: str = 
     """The "explains" check of one answer: {"ok": bool, "missing": [...]} (what keeps it from explaining), or None when it is exempt."""
     if exempt(text, done):
         return None
-    missing = problems(text, followups_of(done), question)
+    missing = problems(text, followups_of(done), question, doc=doc_of(done))
     return {"ok": not missing, "missing": missing}
 
 
