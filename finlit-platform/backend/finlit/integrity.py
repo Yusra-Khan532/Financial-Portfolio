@@ -34,6 +34,7 @@ DECLARED_GRACE_DAYS = 3
 MIN_BARS_FOR_RISK = 250      # a year of daily prices
 META_LAST, META_CURSOR = "integrity:last", "integrity:cursor"
 EXAMPLES = 5
+KEEP = 100                   # the names kept of each check's findings (`all`)
 LEVELS = ("green", "amber", "red")
 
 
@@ -194,7 +195,8 @@ def make_check(key: str, checked: int, bad_items: List[str]) -> Dict[str, Any]:
     bad = len(bad_items)
     level = grade(checked, bad) if checked else "green"
     text = msg.format(bad=bad, checked=checked) if bad else (OK_TEXT.format(checked=checked) if checked else "Nothing to check yet.")
-    return {"key": key, "label": label, "level": level, "checked": checked, "bad": bad, "message": text, "examples": bad_items[:EXAMPLES]}
+    return {"key": key, "label": label, "level": level, "checked": checked, "bad": bad, "message": text, "examples": bad_items[:EXAMPLES],
+            "all": bad_items[:KEEP]}
 
 
 def overall(checks: List[Dict[str, Any]]) -> str:
