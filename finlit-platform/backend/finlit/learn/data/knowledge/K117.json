@@ -1,0 +1,3008 @@
+{
+ "schema": 1,
+ "doc_id": "K117",
+ "path": "/learn/knowledge/alternative-investments/venture-capital",
+ "title": "Venture Capital",
+ "category": "Alternative Investments & Private Capital",
+ "sub": "How investors fund young unlisted companies, how notes and SAFEs turn into shares, what founders keep after each round, what venture funds have returned, and the Indian rules on funds, recognition and tax",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Venture capital is money that investors put into young, unlisted companies in return for shares, knowing that many will fail. SEBI's data show that venture capital funds registered in India had invested ₹29,336 crore by 30 September 2026.",
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>A few winners carry the rest.</b> One study of US companies first funded between 1985 and 2009 found that about 55% ended at a loss. Another 6% paid back more than five times the money and made about half of the total return.</li><li><b>The first money often arrives before a price is set.</b> A convertible note is a loan that can turn into shares. A SAFE is a contract for shares later. Indian rules name the first. FinLit found none that names the second.</li><li><b>The contract decides who is paid first.</b> Liquidation preference, anti-dilution and pro-rata rights are explained below, the first two with small sums.</li><li><b>A founder's share shrinks as new shares are sold.</b> The three founders of Urban Company held 68.52% together after the first venture money, and 19.95% ten years later, just before the company's public offer.</li><li><b>The wait is long.</b> In the US the middle company that listed in 2025 did so 7.85 years after its first venture money: half took longer, half less. No official Indian figure was found.</li><li><b>No Indian return figure can be given.</b> FinLit found no open, dated number for what Indian venture funds have earned.</li><li><b>DPIIT recognition is not the tax holiday.</b> The holiday needs a second certificate, and only a small part of recognised startups has it.</li></ul><p>Young companies of this kind are called startups. A fund that backs them is open only to people who can put in large sums, and SEBI's rules set the floor. This page explains how the money works. It is no advice to anyone on investing in a fund, or to founders on what to sign.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Venture capital is long-term money for young, unlisted companies, given in exchange for a share of the ownership instead of a promise of fixed repayments.",
+   "body_html": "<h3>The words that come first</h3><p>A <b>startup</b> is a young company trying to grow fast with a new product, service or way of doing business. <b>Equity</b> means ownership, held as shares. A <b>stake</b> is one holder's part of the shares, stated as a percentage.</p><p>Money comes in steps called <b>rounds</b>. In each round the company sells new shares, or a contract for shares, and the two sides agree a price or a way to find one. The <b>seed</b> round is an early one, when there may be little more than a team and a first version of the product. The rounds after it are named by letter: <b>Series A</b>, Series B and so on.</p><p>Two values are quoted in every priced round. The <b>pre-money value</b> is what the company is agreed to be worth before the new money comes in. The <b>post-money value</b> is that figure plus the new money. How anyone reaches such a value for a company without sales is the subject of <a href=\"/learn/economy/valuing-a-pre-revenue-startup\">valuing a pre-revenue startup</a>, which also shows how a stake is worked out from it.</p><h3>How it differs from a loan and from private equity</h3><p>A bank lends against income or property and wants the loan back on time. A young company often has neither. A venture investor accepts that risk and, in return, owns a part of whatever the company becomes. If the company fails, there may be nothing to collect.</p><p>Private equity is the wider family of investing in companies that are not listed. It often buys large or controlling stakes in grown businesses. Venture capital usually takes smaller stakes at an earlier point, when it is not yet known whether the business will work. <a href=\"/learn/knowledge/alternative-investments/private-equity\">Private equity: the complete guide</a> covers how such funds are set up and how their results are measured, and <a href=\"/learn/knowledge/alternative-investments/private-vs-public-markets\">private and public markets</a> compares the two worlds.</p><h3>What SEBI's rules call a venture capital fund</h3><p>In India the fund itself has a legal meaning. SEBI's rules place it among Alternative Investment Funds, or AIFs, which are private pools of money. A venture capital fund is an AIF that invests mainly in unlisted securities of startups and other early-stage companies built on new products, services, technology or a new business model. A company it backs has to be a domestic one and unlisted when the fund invests.</p><h3>How big it is in India, and which number means what</h3><p>Three figures are often mixed up. <b>Commitments</b> are what investors have promised. <b>Funds raised</b> is what they have paid in so far. <b>Investments</b> is what the funds have put to work.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>SEBI data, 30 September 2026</th><th>Commitments (₹ crore)</th><th>Raised (₹ crore)</th><th>Invested (₹ crore)</th></tr></thead><tbody><tr><td>Venture capital funds, Category I</td><td>51,832</td><td>35,061</td><td>29,336</td></tr><tr><td>All AIFs</td><td>18,68,457</td><td>7,98,675</td><td>7,50,148</td></tr></tbody></table></div><p>So venture capital funds hold 2.77% of all AIF commitments, by FinLit's sum. They had put 83.7% of the money raised to work. Yet they are not the whole of startup funding. The same data show ₹21,905 crore of AIF money in startups, of which ₹15,218 crore came through Category II funds, the group that includes private equity. Venture capital funds held ₹3,646 crore of it and angel funds ₹3,028 crore.</p><p>Why do venture capital funds show ₹29,336 crore invested but only ₹3,646 crore in startups? SEBI's page does not explain the gap, and FinLit offers no guess. FinLit's page on <a href=\"/learn/economy/private-capital\">private capital</a> follows these totals over time.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Venture capital works in stages: a fund collects money from investors, buys into many young companies round by round, and hopes to sell its shares years later for more than it paid.",
+   "body_html": "<h3>From the first cheque to the exit</h3><p>A fund manager first raises a pool of money for a fixed number of years. The manager then looks for companies, invests, takes part in some later rounds, and in the end has to turn the shares back into cash. That last step is the <b>exit</b>. It can be a sale to a larger company, a sale to another investor, or a listing on a stock exchange. Often there is no buyer, and the holding is written off.</p><p>Investors in the fund pay a yearly fee and give the manager a part of the profit. <a href=\"/learn/economy/private-fund-fees-hurdle-and-carried-interest\">Private fund fees, the hurdle and carried interest</a> works through those charges.</p><p>Money goes to the company in rounds because neither side knows much at the start. Each round buys time to reach a result, such as a working product or paying customers. If the result comes, the next round tends to be at a higher price. If it does not, the next round may be cheaper or may never come.</p><h3>The convertible note: a loan that can become shares</h3><p>Agreeing a price for a company with no sales is slow and uncertain. Early investors can put that off. A <b>convertible note</b> is recorded as debt on day one. Later, usually when the company sells shares at a fixed price, the note and its interest turn into shares.</p><p>Two terms reward the note holder for coming early. A <b>valuation cap</b> is the highest company value at which the note converts. A <b>discount</b> lets it convert at a set percentage below the new investors' price. Where a note has both, the usual term gives the holder whichever price is lower, not both added together. The note's own words decide.</p><p>FinLit's example uses invented terms. An investor lends ₹50 lakh by a note at 8% simple interest a year. The cap is ₹20 crore and the discount is 20%. The company has 1 crore shares. Eighteen months later it raises a round at a pre-money value of ₹40 crore.</p><ul><li>Interest for a year and a half is 12% of ₹50 lakh, or ₹6,00,000. The amount that converts is ₹56,00,000.</li><li>New investors pay ₹40 crore divided by 1 crore shares, which is ₹40 a share.</li><li>The cap price is ₹20 crore divided by 1 crore shares, or ₹20. The discount price is 20% off ₹40, or ₹32.</li><li>The cap gives the lower price, so the holder receives 2,80,000 shares. At the full price it would have been 1,40,000.</li></ul><p>Had the round been weaker, at a pre-money value of ₹18 crore, new investors would have paid ₹18. The cap price of ₹20 would then have been no help. The discount price of ₹14.40 would apply, and the holder would receive 3,88,889 shares.</p><h3>The SAFE: no loan, no interest, no end date</h3><p>A <b>SAFE</b>, short for Simple Agreement for Future Equity, was introduced in the US in 2013 by the startup programme Y Combinator. The investor pays now and receives shares at the next priced round. It is not a loan. It carries no interest and has no date by which it has to be repaid or converted. Under the standard form, conversion is automatic once the company raises a priced round, whatever its size.</p><p>The first form was the pre-money SAFE. Its cap was a value before the SAFE money came in. All such SAFEs diluted one another, and the extra employee shares agreed at the priced round were counted in too. So nobody could say how much had been sold until that round. In Y Combinator's own example, $500,000 at a pre-money cap of $4.5 million looks like 10% but comes to about 7% after other SAFEs are counted.</p><p>The form in use since 2018 is the post-money SAFE. Its cap is a value that already counts all the SAFE money, though not the new money or the extra employee shares of the priced round. That makes the part sold easy to see: divide the amount by the cap. In the guide's own example, $200,000 at a $4 million cap buys 5% and $800,000 at an $8 million cap buys 10%. That is before the priced round, which then dilutes everyone. If that round comes in below the cap, holders convert at the new investors' price instead.</p><p>If the company is sold first, the holder receives the larger of two sums: the money back, or what the shares would have fetched. Y Combinator took its version with both a cap and a discount off its site in August 2021.</p><h3>Notes and SAFEs under Indian law</h3><p>Indian rules know the convertible note. A startup may take ₹25 lakh or more from one person in a single payment by such a note, and the money does not count as a public deposit. The note has to be repaid or turned into shares within ten years.</p><p>The SAFE stands differently. The Companies Act knows two kinds of share capital, equity and preference, and Y Combinator's forms are written for companies in the US, Canada, the Cayman Islands and Singapore. Readers may meet the word iSAFE for a version meant for Indian companies. FinLit found that word in no Indian law or official text that it read, so it can give no official meaning. That is a statement about what was read. It does not say whether such a paper is valid, which would depend on its wording and the law that applies to it.</p><h3>What founders keep after three rounds</h3><p><b>Dilution</b> is the fall in a holder's percentage when new shares are created. The holder keeps the same number of shares, but the total has grown. A <b>cap table</b> lists every holder with shares and percentage. The <b>option pool</b> is a block of shares set aside for employees, and <a href=\"/learn/knowledge/ipo-and-capital-raising/esops-and-sweat-equity\">ESOPs and sweat equity</a> explains how options work.</p><p>The table below is FinLit's own illustration. Every input is assumed: new investors take 20% at seed, 20% at Series A and 15% at Series B. In each round the option pool is brought back to 10% of the enlarged company, with none of it handed out yet. No earlier investor adds money. All figures are percentages.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>After</th><th>Founders</th><th>Seed investors</th><th>Series A</th><th>Series B</th><th>Option pool</th></tr></thead><tbody><tr><td>Start</td><td>100</td><td></td><td></td><td></td><td></td></tr><tr><td>Seed</td><td>70</td><td>20</td><td></td><td></td><td>10</td></tr><tr><td>Series A</td><td>54.44</td><td>15.56</td><td>20</td><td></td><td>10</td></tr><tr><td>Series B</td><td>45.37</td><td>12.96</td><td>16.67</td><td>15</td><td>10</td></tr></tbody></table></div><p>Take the Series A row. New investors and the pool together take 30%, so the founders and the seed investors share the other 70%. Before the round these two groups held 90% between them, 70 and 20. The founders' new share is 70 divided by 90, times 70%, or 54.44%.</p><p>A US trade body, the NVCA, prints a rougher illustration of the same path: 100%, then about 70, 50 and 35. Neither table is a norm. A larger pool or a cheaper round takes more, and a smaller one takes less.</p><h3>One real Indian cap table</h3><p>Urban Company's offer document lets a reader follow a real case. The company began in December 2014 with 12,000 shares, held equally by three founders. FinLit counted each preference share as one share and left employee options out, so the percentages would be lower if options were counted.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Date</th><th>All shares counted</th><th>The three founders together</th></tr></thead><tbody><tr><td>December 2014</td><td>12,000</td><td>100%</td></tr><tr><td>After April 2015 (Series A)</td><td>17,513</td><td>68.52%</td></tr><tr><td>After July 2015 (Series A1)</td><td>25,993</td><td>46.17%</td></tr><tr><td>After November 2015 (Series B)</td><td>3,53,211</td><td>33.97%</td></tr><tr><td>Before the 2025 offer, options counted</td><td></td><td>19.95%</td></tr></tbody></table></div><p>The percentages for 2015 are FinLit's sums. The last one is in the document itself, as 6.65% for each founder. The total jumps in November 2015 because each share was split into ten. The path between 2015 and 2025 was not rebuilt. These founders were diluted faster than those in the invented table, which shows how much depends on the terms of each round.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Venture capital can be sorted in four ways: by the stage of the company, by the kind of investor, by the paper the investor receives, and by the rights written into the contract.",
+   "body_html": "<h3>By stage</h3><ul><li><b>Seed.</b> Money for a team, a first product and the first users. Notes and SAFEs are common here.</li><li><b>Series A.</b> Usually the first large priced round, made once there are signs that customers want the product.</li><li><b>Series B and later.</b> Money to grow something that already works.</li><li><b>Late stage.</b> Large rounds in companies that may be close to a listing or a sale.</li></ul><p>The labels are habits, not legal terms. One company's Series A can be larger than another's Series B.</p><h3>By investor</h3><p>An <b>angel investor</b> puts in personal money, alone or through an angel fund. A <b>venture capital fund</b> invests a pool collected from others. A <b>foreign venture capital investor</b> is registered with SEBI under its own rules and invests from abroad. A <b>fund of funds</b> does not pick companies. It puts money into other funds, as the government's schemes run through SIDBI do. SIDBI is the state-backed development bank for small businesses.</p><h3>By paper</h3><p>Investors may receive ordinary equity shares, preference shares that later convert into equity, a convertible note or, abroad, a SAFE. Venture investors often choose <b>convertible preference shares</b>: until conversion they carry rights that ordinary shares lack. The offer documents of Urban Company and Tracxn, both used on this page, show the same pattern, with funds holding preference shares that later became equity.</p><h3>By right: who is paid first</h3><p><b>Liquidation preference</b> settles how money is split when the company is sold or closed. A preference of 1x means that the investor's own money comes back before ordinary shareholders receive anything. After that the forms differ.</p><ul><li><b>Non-participating:</b> the investor takes either the money back or its percentage of the whole sale price, whichever is more.</li><li><b>Participating:</b> the investor takes the money back and then also a percentage of what is left.</li><li><b>Participating with a cap:</b> the same, but only up to a set multiple of the money put in. The investor gives up the preference once its plain percentage is worth more than the cap.</li></ul><p>Suppose an investor puts in ₹100 crore for 25%, with a 1x preference and no debts in the company. The terms are invented, and the amounts are in ₹ crore.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Company sold for</th><th>Investor receives, non-participating</th><th>Investor receives, participating</th><th>The same, capped at 2x</th></tr></thead><tbody><tr><td>50</td><td>50</td><td>50</td><td>50</td></tr><tr><td>100</td><td>100</td><td>100</td><td>100</td></tr><tr><td>200</td><td>100</td><td>125</td><td>125</td></tr><tr><td>400</td><td>100</td><td>175</td><td>175</td></tr><tr><td>800</td><td>200</td><td>275</td><td>200</td></tr><tr><td>1,000</td><td>250</td><td>325</td><td>250</td></tr></tbody></table></div><p>Founders and other holders get the rest. At a price of ₹50 crore they get nothing, although they own three quarters of the shares. With the non-participating form the investor gains from giving up the preference only above ₹400 crore, where 25% of the price passes ₹100 crore. With the cap, the investor stops at ₹200 crore in all once the price reaches ₹500 crore, and does better by giving up the preference only above ₹800 crore. The model term sheet of the US trade body, dated December 2026, starts from the 1x non-participating form. The same body's model charter also prints a participating form, with a cap as an option.</p><h3>By right: protection against a cheaper round</h3><p>A <b>down round</b> is a round at a lower price than the one before. <b>Anti-dilution</b> then gives the earlier investor more shares on conversion. It does so by lowering the price at which that investor's preference shares turn into equity.</p><p>Take an investor who paid ₹100 each for 2,50,000 preference shares, in a company with 10,00,000 shares in all. The company now sells 2,00,000 new shares at ₹50.</p><ul><li><b>Weighted average.</b> The old price is multiplied by (A + B) and divided by (A + C). A is the shares before the round. B is the number the new money would have bought at the old price, here 1,00,000. C is the number actually issued. The new conversion price is ₹91.67, and the investor converts into 2,72,727 shares.</li><li><b>Full ratchet.</b> The old price drops all the way to ₹50, and the investor converts into 5,00,000 shares.</li></ul><p>The investor owned 25% before. After the round it owns 20.83% with no protection, 22.30% with the weighted average and 34.48% with the full ratchet. The extra comes from everyone without such a right, founders and employees included. Notes to the US model charter call the broad weighted average the most customary form and the full ratchet the most investor-friendly one.</p><h3>By right: keeping one's percentage</h3><p>A <b>pro-rata right</b> lets an investor buy enough of each new round to keep the same percentage. It is a right, not a duty. A holder of 10% may buy 10% of the new shares and stay at 10%. The US model agreement gives this first offer to larger holders in proportion to their stake as if converted. Other common terms cover a board seat, regular information, and matters that need the investor's consent.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Venture capital results are measured by the multiple of money returned, the yearly rate that multiple stands for, and the part that has already come back in cash.",
+   "body_html": "<h3>Ten deals, and what one of them does</h3><p>Here is an invented fund. It puts ₹10 crore into each of ten companies. Five return nothing. The others return 5, 10, 10, 25 and 200, in ₹ crore.</p><ul><li>Total returned is ₹250 crore on ₹100 crore, or 2.50 times.</li><li>One company brought 80% of it.</li><li>Without that company, the other nine would have returned ₹50 crore on ₹90 crore, or 0.56 times.</li><li>Now add costs. Say investors paid in ₹125 crore, of which ₹25 crore went on fees over ten years. The profit is ₹125 crore. The manager takes 20% of it, ₹25 crore.</li><li>Investors keep ₹225 crore on ₹125 crore, or 1.80 times.</li></ul><p>The first multiple is <b>gross</b>, before fees and the manager's part of the profit. The last is <b>net</b>. Setting a gross figure beside a net one makes the gross one look better than it is.</p><h3>Time changes everything</h3><p>Three times the money sounds the same whenever it arrives. It is not. Reached in five years, it is 24.57% a year. Reached in ten, it is 11.61% a year. The formula is the multiple raised to the power of one divided by the years, minus one. Real funds pay in and out on many dates, and <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR, the return on dated cash flows</a> handles that.</p><h3>What funds have returned: a British and US count</h3><p>The British Business Bank, a state-owned bank, publishes one of the few open counts. Its 2026 report covers funds started from 2002 to 2021, with results up to 31 December 2025: 186 in the UK and 1,331 in the US. Fees are already taken off.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Funds started 2002 to 2021, net of fees</th><th>UK</th><th>US</th></tr></thead><tbody><tr><td>Total value against money paid in, all funds pooled</td><td>1.78 times</td><td>1.78 times</td></tr><tr><td>Part of it already paid back in cash</td><td>0.62 times</td><td>0.83 times</td></tr><tr><td>Yearly return of the middle fund</td><td>8.1%</td><td>10.0%</td></tr><tr><td>Yearly return at which the upper quarter begins</td><td>16.1%</td><td>18.2%</td></tr></tbody></table></div><p>Two gaps stand out. Much of the value is still on paper: it rests on estimates of what unsold companies are worth. And the middle fund is far from the good ones. The report shows how much one fund can move an average. Among UK funds started in 2014 and 2015, two funds above 15 times pulled the pooled value to 3.5 times, while the middle fund stood at 2.2.</p><p>FinLit found no open, dated figure of this kind for Indian funds. SEBI's rules have AIF schemes compared with agency benchmarks once a year has passed since their first closing. Those reports were not open to read.</p><h3>How uneven single deals are: two studies</h3><p>One study, by three academics and published in 2014, took US companies whose first early-stage venture round fell between 1985 and 2009. About 55% of them ended at a loss. The 6% that returned more than five times the money made about half of the gross return. Many sale values were missing, and the authors filled them with assumptions, which they tested.</p><p>Another, published by the European Investment Fund in 2017, looked at 3,592 investments made from 1996 to 2015 by funds that it had backed itself. Of those that had ended, 70% were written off or sold below cost. The best 4% paid more than five times cost and brought almost half of all proceeds. The average, weighted by money, was 1.16 times cost, after allowing for inflation and before fees. The middle investment returned 0.12 times. At the time 42.5% of the investments were still held, so later winners are missing, and funds backed by one institution may not stand for all of Europe.</p><p>The two differ in place, years and method. Both find that most deals lose money and that a small group brings the gain.</p><h3>How long until the money comes back</h3><p>In US data for 2025, the middle time from first venture money to a listing was 7.85 years, the longest on record. To a sale to another company it was 5.08 years, and the average there was 6.08. These count only companies that did list or were sold. British companies sold in 2025 had been held for almost 7 years on average.</p><p>The European study measured from the fund's own first investment, not from the company's first venture money. The middle case took 7.0 years to a listing, 4.3 to a profitable sale and 4.2 to a write-off. Listings, the slowest of the three, came well after the failures.</p><p>For India, FinLit found no official figure. Two listed companies serve as examples on this page: Tracxn took about seven and a half years from first venture money to its listing, and Urban Company about ten and a half to its offer.</p><h3>Software companies at Series A: what is measured</h3><p>Companies that sell software by subscription are called SaaS, for software as a service. Investors ask such a company for a few measures. FinLit found no official standard for how they are worked out or what counts as good. Each document therefore has to be read with its own definitions.</p><ul><li><b>ARR, annual recurring revenue:</b> subscription income at its present yearly pace. One US venture firm defined it in 2021 as 12 times the monthly figure. Capillary Technologies, an Indian software company, defined it in its draft offer document of June 2025 as the latest quarter's net revenue times four, and showed ₹6,083.33 million.</li><li><b>NRR, net revenue retention:</b> this year's revenue from last year's customers, divided by what the same customers paid last year. Capillary showed 121.25% for the year to March 2025, against 112.68% a year before.</li><li><b>Payback period:</b> the months of gross margin needed to earn back the cost of winning customers. Gross margin is what is left of revenue after the direct cost of the service. Capillary showed 16 months.</li><li><b>Burn multiple:</b> the cash a company uses up, divided by the ARR it adds in the same period.</li><li><b>Growth and customer mix:</b> how quickly ARR rises, and how much of it rests on a few customers.</li></ul><p>Capillary is a grown company, so its numbers are not Series A numbers. They show how a real issuer words the definitions.</p><p>An invented company shows the sums. It starts the year with ARR of ₹10 crore. It wins ₹5 crore from new customers, gains ₹1.5 crore from old ones and loses ₹1 crore. NRR is 10.5 divided by 10, or 105%. ARR added is ₹5.5 crore. If it burned ₹8 crore, the burn multiple is 1.45. If it spent ₹6 crore on sales and marketing and keeps 75% as gross margin, new customers bring ₹3.75 crore of margin a year, and payback takes 19.2 months.</p><p>Do investors expect a certain level? The same US firm gave its own examples: a burn multiple of 3 at seed and 2 after Series A, written in 2020, and an NRR of 120% or more for the strongest companies, written in 2021. That is one investor's view from the US, some years old. FinLit sets no bar.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Venture capital in India stands on four sets of rules: SEBI's for the funds, company law for the shares and notes, DPIIT's for recognising startups, and the tax law for both.",
+   "body_html": "<h3>Who may invest in a venture capital fund</h3><p>The SEBI (Alternative Investment Funds) Regulations, 2012 set the terms. A fund collects money only by private placement, which means that it does not offer itself to the public at large. An ordinary investor puts in at least ₹1 crore. For employees and directors of the fund or its manager the floor is ₹25 lakh. A scheme needs at least ₹20 crore in all and may have no more than 1,000 investors.</p><p>An <b>accredited investor</b> is a person or body certified as having enough income or wealth to take larger risks. For an individual one test is income of ₹2 crore a year. Another is net worth of ₹7.5 crore, at least half of it in financial assets. Since 15 October 2026 securities market exposure of ₹5 crore also qualifies, counted in the way SEBI specifies. The ₹1 crore floor does not bind such investors, and they are left out of the count of 1,000.</p><p>The rules for all kinds of these funds are set out in <a href=\"/learn/knowledge/alternative-investments/aifs-in-india\">AIFs in India</a>.</p><h3>What the fund itself may do</h3><ul><li>It is closed: investors cannot take their money out at will. Its life is at least three years, counted from the first closing.</li><li>Two thirds of its investors, by value, can extend that life by up to two years. A fund for accredited investors only can go up to five.</li><li>At least 75% of its investable money goes into unlisted equity, or paper linked to it, of young companies, or into companies listed on an exchange for small firms. The fund has until the end of its life to reach that level.</li><li>No more than 25% may go into one company. The limit is 50% for a fund whose investors are all accredited and put in at least ₹25 crore each.</li><li>It may not borrow to invest. For a short gap in cash it may borrow up to 10%, for 30 days at most and four times a year at most.</li><li>The manager or sponsor keeps its own money in: 2.5% of the fund or ₹5 crore, whichever is lower.</li></ul><p>When the life ends, one year is allowed to sell what is left and pay investors. If shares remain unsold, 75% of investors by value can agree to receive them in kind. They can also agree to a dissolution period, which may not be longer than the fund's first life.</p><h3>Angel funds since September 2025</h3><p>An angel fund is a kind of venture capital fund that lets wealthy people join single deals. Since 9 September 2025 it raises money from accredited investors only, and each deal needs at least two of them. It may put between ₹10 lakh and ₹25 crore in one company.</p><p>Angel funds registered by 10 September 2025 have more time. SEBI's circular of 7 September 2026 lets them take money from others, at most 200 of them, until 31 March 2027. At the end of September 2026 angel funds had commitments of ₹11,527 crore and investments of ₹6,248 crore.</p><h3>Shares, notes and foreign money</h3><p>New shares in a company are first offered to its existing equity holders in proportion. Others come in by a special resolution, at a price based on a registered valuer's report. Shares sold privately go to named persons and are allotted within 60 days. Preference shares have to be redeemable within 20 years, apart from those for infrastructure projects. A class of shares can have its rights changed only if three quarters of that class agrees.</p><p>In a liquidation under the Insolvency and Bankruptcy Code, preference shareholders come after all debts and before equity shareholders. A preference written in a contract therefore helps only once lenders, workers and tax offices have been paid.</p><p>The ten-year limit on convertible notes needs a word of care. It was five years at first. DPIIT's annual report for 2021-22 says that a ministry notification of 7 September 2020 raised it to ten, and an answer given in Parliament on 21 December 2026 repeats ten. FinLit read these two, not the notification itself.</p><p>Investors abroad may buy a startup's notes too, again from ₹25 lakh in one payment. Citizens and entities of Pakistan and Bangladesh are left out. In sectors where foreign investment needs approval, the note needs it as well. <a href=\"/learn/knowledge/market-concepts/fdi-vs-fpi\">FDI and FPI compared</a> explains the routes, and <a href=\"/learn/economy/fdi-into-india\">foreign direct investment into India</a> shows the amounts.</p><h3>Recognition by DPIIT</h3><p>DPIIT is the central government department for industry and internal trade. Its notification of 4 February 2026 defines who counts as a startup.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Test</th><th>Startup</th><th>Deep tech startup</th></tr></thead><tbody><tr><td>Age, from incorporation</td><td>Up to 10 years</td><td>Up to 20 years</td></tr><tr><td>Turnover, not passed in any year</td><td>₹200 crore</td><td>₹300 crore</td></tr><tr><td>Form</td><td>Private limited company, registered partnership, limited liability partnership (LLP) or cooperative society</td><td>The same</td></tr><tr><td>Nature</td><td>New or improved products, processes or services, or a scalable model</td><td>Also heavy research spending, new intellectual property and long development</td></tr></tbody></table></div><p>A business made by splitting up an old one does not qualify. The company applies on DPIIT's portal with its certificate of incorporation and a note on what it does. By 30 June 2026 there were 2,40,092 recognised startups, with Maharashtra (41,440) and Karnataka (24,026) in front.</p><h3>The tax holiday is a separate step</h3><p>Section 140 of the Income-tax Act, 2025 lets an eligible startup deduct 100% of its business profit for three tax years in a row, chosen from its first ten. It has replaced section 80-IAC of the 1961 Act since 1 April 2026. The conditions are narrower than those for recognition.</p><ul><li>It has to be a company or an LLP. A partnership firm does not count.</li><li>It was incorporated on or after 1 April 2016 and before 1 April 2030.</li><li>Turnover is within ₹300 crore in the year of the claim. The Act was passed with ₹100 crore, and the Finance Act, 2026 raised it.</li><li>It holds a certificate from the Inter-Ministerial Board, a panel of government officials.</li></ul><p>Only 4,237 startups had that certificate on 31 January 2026. The choice of years matters because early years often bring losses or small profits. In an invented company that earns 2, 6, 10, 14 and 20, in ₹ crore, over five years, the first three years would free ₹18 crore of profit from tax and the last three ₹44 crore.</p><p>Employees gain something as well. Tax on shares received under a stock option plan of an eligible startup can wait: it falls due within 14 days of the earliest of three events. These are the end of sixty months after the tax year, the sale of the shares, or leaving the company.</p><h3>Angel tax and the tax on fund income</h3><p>Angel tax was the everyday name of section 56(2)(viib) of the 1961 Act. It taxed a company that issued shares above their fair market value, and recognised startups could be exempted. The clause does not apply on or after 1 April 2025. FinLit did not read anything that wipes out demands for earlier years.</p><p>A venture capital fund mostly passes its income through. Under section 224 of the 2025 Act, investors are taxed as if they had earned it directly, business income apart.</p><h3>Public money</h3><p>Three schemes feed the field. The Seed Fund Scheme has ₹945 crore, of which ₹706.33 crore had been approved for 4,245 startups by 30 June 2026. SIDBI reports commitments of ₹12,423 crore to 161 AIFs from the first Fund of Funds by 31 March 2026. A second Fund of Funds has ₹10,000 crore. It invests only through Category I and II funds, and can supply up to 40% of a deep tech fund, at most ₹500 crore.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Venture capital rises and falls in waves: world investment dropped for two years after 2021, while in the United States the first nine months of 2026 passed the whole of 2021.",
+   "body_html": "<h3>The United States</h3><p>The US figures come from the NVCA, the trade body of US venture firms. Deal value was $357.9 billion in 2021 and $166.0 billion in 2023. It recovered to $215.3 billion in 2024 and $319.7 billion in 2025. The first nine months of 2026 brought an estimated $515.8 billion, more than any earlier full year in that data. The record is narrow: companies working on artificial intelligence took 82.7% of the money.</p><p>Exits also show how much stays hidden. In 2025 there were 49 listings of venture-backed companies and 1,396 sales. Only 13.8% of those sales had a published price, so most results are not known to outsiders. Of the deals done that year, 15.9% were down rounds, the highest share in a decade.</p><p>US law has a definition of its own, used in the rules for fund advisers. A venture capital fund may keep no more than 20% in assets outside its main purpose. It may borrow up to 15% for no longer than 120 days. Its investors have no right to withdraw except in extraordinary circumstances. India's rules rest on similar ideas, with different numbers.</p><h3>The United Kingdom</h3><p>About £8 billion went into venture-backed companies in the UK in 2025. The state is active there too, through the British Business Bank. Its return figures are used on this page, and it is itself the largest investor in UK venture funds. In that data British funds have paid back less cash than American ones. The bank points out that the British funds are on average 21 months younger.</p><p>Its report also asks whether good results repeat, with data from around the world. Among managers whose last fund was in the top quarter, 39% had the next one there too, when chance alone would give 25%. So a good past fund raised the odds, yet most of the next funds fell outside the top quarter.</p><h3>Japan and the world</h3><p>Japanese venture firms invested ¥305.9 billion in 2025, of which ¥226.9 billion stayed at home. The first half of 2026 brought ¥187.1 billion, 26.6% more than a year earlier.</p><p>For the world, an OECD report puts 2021 at $669 billion in 30,500 startups. The OECD is a body of mostly rich countries that publishes economic data. Investment then fell by 19% in 2022 and by 34% in 2023, and edged up in 2024. By FinLit's sum the two falls together took away 46.5%.</p><h3>What does not carry over to India</h3><p>Papers and habits travel from the US, and rules do not. US model contracts assume US company law. American time and return figures describe American companies. This page gives them because they are open and dated, not because they predict what Indian startups will do.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Six real venture capital stories, told from offer documents, accounts, laws and SEBI's own orders, show gains, losses, a tax that ended and funds that outlived their term.",
+   "body_html": "<h3>Urban Company: from first venture money to offer document, 2015 to 2025</h3><p><b>What happened.</b> Venture money first came in on 2 March 2015, at ₹18,932.69 a share. The company later split its shares and gave free bonus shares, so that price equals about ₹0.81 per share of today. Later rounds, restated the same way, were at ₹29.50 in 2018, ₹50.24 in 2019 and ₹106.22 in 2021. On 4 September 2025, days before the public offer opened, one fund sold shares at ₹103 each.</p><p><b>What it shows.</b> At ₹103, a share from the first round was worth about 127 times its unrounded price of ₹0.8126, or 58.5% a year over ten and a half years. The 2019 round stood at 2.05 times. The 2021 round stood at 0.97 times, a small loss after more than four years. These are FinLit's sums per share, before tax, fund fees and currency. The same company was a very large gain or a loss, depending on the day of entry.</p><p><b>What changed after.</b> The founders went into the offer with 19.95% together. FinLit did not find the final offer price in an open official file and does not state one.</p><h3>Tracxn: a listing in which only old holders sold, October 2022</h3><p><b>What happened.</b> Tracxn Technologies sold shares to the public at ₹80 in October 2022. All of them came from existing holders, and the company received nothing. The average cost was ₹18.22 for Elevation Capital and ₹40.32 for Accel India IV, two venture funds.</p><p><b>Why.</b> A venture fund has a fixed life and has to turn shares into money. An offer for sale does that. <a href=\"/learn/knowledge/ipo-and-capital-raising/why-companies-go-public\">Why companies go public</a> covers the other reasons to list, and <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-introduction\">the introduction to IPOs</a> the steps.</p><p><b>What it shows.</b> At ₹80 the two funds had 4.39 and 1.98 times their average cost. The first venture shares, issued in April 2015 at ₹678.25, became 53 shares each, so they cost ₹12.80 per share. That is 6.25 times in seven and a half years, or 27.8% a year before costs. Both this company and Urban Company reached the market. They say nothing about the many that never did.</p><h3>Prosus: an Indian stake written down to nothing, March 2024</h3><p><b>What happened.</b> Prosus, a listed Dutch technology investor, held an interest of 9.6% in an Indian education company. In its accounts for the year to 31 March 2024 it wrote the value of that stake down to nothing and recorded a loss of $493 million.</p><p><b>Why.</b> The accounts give one reason: a significant decrease in value for equity investors. This page tells the accounting entry and nothing more about the company.</p><p><b>What it shows.</b> The value of an unlisted holding is an estimate until it is sold. Such an estimate can go to zero in one set of accounts.</p><h3>The fall after 2021 and the record of 2026</h3><p><b>What happened.</b> US venture deals fell from $357.9 billion in 2021 to $166.0 billion in 2023, a fall of 53.6% by FinLit's sum. By 2025 they were near the old level again, and the first nine months of 2026 went past it.</p><p><b>Why.</b> The OECD ties the long boom to very low interest rates, which sent large institutions looking for riskier investments. It ties the turn in 2022 to inflation and then higher rates, which drew investors back to bonds.</p><p><b>What changed after.</b> The money came back to fewer places. More than four fifths of US deal value in 2026 went to artificial intelligence companies, so a record total can hide a thin year for the rest.</p><h3>The end of angel tax, 1 April 2025</h3><p><b>What happened.</b> Section 23 of the Finance (No. 2) Act, 2024 added one sentence to section 56(2)(viib): the clause does not apply on or after 1 April 2025.</p><p><b>Why it mattered.</b> A startup's price rests on hopes. Under the clause, the part of the price above fair market value was treated as income of the company. Recognised startups could be exempted, but others could not rely on that. FinLit did not read the reasons given in Parliament and states none.</p><h3>A fund that outlived its term, SEBI order of 25 June 2026</h3><p><b>What happened.</b> A scheme of Exfinity Technology Fund reached the end of its extended term on 14 August 2021 and had one year to wind up. SEBI later allowed more time, until 24 April 2025. An adjudicating officer of SEBI found that the scheme was not wound up by either date. By the fund's own statement, recorded in the order, investments of ₹6.34 crore, at cost, were still unsold on 30 December 2024.</p><p><b>What was argued, and what the officer said.</b> The fund's side said that a forced sale would have hurt investors and that they had agreed to more time. It added that four of the last six holdings were sold by January 2024, that investors had received more than they put in, and that no management fee was charged from July 2020. The officer held that investors' consent cannot set aside the regulation, and that waiting for a better price was a commercial choice, not an impossibility. The order also found other breaches, among them a late quarterly report and foreign holdings above the limit. The manager and the trustee were fined ₹10 lakh each. The fund was not fined, because that would have fallen on its investors. The order says that neither a gain from the breach nor a loss to investors could be worked out.</p><p><b>Stage.</b> This is an order at first instance. FinLit has not confirmed whether it was appealed. FinLit could not search the Supreme Court's site, and a later order may exist.</p><p><b>A wider pattern.</b> On 9 March 2026 SEBI issued a settlement order for 29 older venture funds, over schemes that in SEBI's view had run past their permitted time. They paid to settle and had moved to the present rules. A settlement is not a finding: the order speaks of violations only on first view, and SEBI may reopen a case if a statement made to it proves untrue or a condition is broken.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Venture capital reaches people who never invest in a fund, because the companies it pays for later sell shares to the public, employ people and shape what gets built.",
+   "body_html": "<h3>For people who buy listed shares</h3><p>Some new companies on Indian exchanges arrive with venture funds among their owners. Those funds need to turn their shares into cash one day, at the listing or later. An offer document shows it: the cover lists who sells and their average cost, and the capital history gives the price of every earlier round.</p><p>The price of the last private round is not a floor. The buyers of Urban Company's 2021 round had paid ₹106.22 a share, and a fund sold at ₹103 four years later. FinLit's page on <a href=\"/learn/sectors/consumer-services\">consumer services companies</a> follows several businesses of this kind after listing.</p><h3>For founders and employees</h3><p>Founders exchange ownership for speed. A smaller part of a larger company can be worth more than all of a small one, and it can also be worth nothing. The order of payment matters most at modest sale prices. In the example above, with the company sold for ₹200 crore, the investor with 25% of the shares receives half of the money or more.</p><p>Employees with options stand at the end of the same line. Their options are for ordinary shares, which come after every preference. A headline value for the company is therefore a poor guide to what an option is worth.</p><h3>For the wider economy</h3><p>Venture money reaches firms that banks tend to refuse, because they have ideas and people but no property to pledge. That is the case governments make for public schemes. In India the state's money goes into other funds, and the choice of companies stays with their managers.</p><p>It is still a small channel here. Startups account for 2.92% of everything AIFs have invested, by FinLit's sum on SEBI's data for September 2026. The flow is also uneven, as the US figures show: it more than halved in two years and then more than tripled in under three, with most of the new money in one field.</p><h3>For the prices people read about</h3><p>A company value in the news usually comes from one round. It takes the price of the newest shares, which carry extra rights, and applies it to all shares, most of which lack them. It is a figure from a negotiation, not from a market where anyone can sell. A new record value may also include protection that the reader cannot see, such as a high preference for the last investor.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risk in venture capital is losing the whole amount in many of the companies backed, and the way results are reported can make that risk look smaller than it is.",
+   "body_html": "<h3>Risks to the money</h3><ul><li><b>Failure.</b> In the European study 57% of the investments that had ended returned less than a quarter of their cost.</li><li><b>No way out.</b> Investors in a fund cannot leave when they like. The fund is closed for years, and unlisted shares may find no buyer at a price that the fund will accept. In SEBI's order of June 2026, told above, a scheme still held shares more than three years after its term.</li><li><b>Dependence on a few.</b> If a fund misses the one company that carries its result, the rest rarely make up for it.</li><li><b>Dilution.</b> An investor who cannot join later rounds owns a shrinking part.</li><li><b>Terms.</b> A later investor may ask to be paid before earlier ones, or to bring in a ratchet. The order of payment can change with every round.</li><li><b>Rules and tax.</b> The rules for angel funds, the tests for recognition and the turnover limit of the tax holiday all changed between September 2025 and April 2026.</li></ul><h3>Limits of the figures</h3><ul><li><b>Winners are seen, failures are not.</b> A list of companies that went public leaves out those that closed. The years to an exit have the same flaw, since only companies that had one are counted.</li><li><b>Paper value.</b> Of the 1.78 times shown for UK funds, 0.62 had been paid in cash. The rest is an estimate.</li><li><b>Averages mislead.</b> With a few huge results, the average lies far above the middle.</li><li><b>Gross against net.</b> The two studies of deals on this page are gross, and the British report on funds is net.</li><li><b>Filled gaps.</b> The US study had to assume values for sales with no published price. The European one could not say how the 42.5% still held would end.</li><li><b>Age.</b> Both studies stop years ago. Nothing says that the next ten years will look the same.</li></ul><h3>Common mistakes</h3><ul><li>Reading commitments as money invested. For Indian venture capital funds the figures were ₹51,832 crore and ₹29,336 crore.</li><li>Adding a cap and a discount together when a note converts.</li><li>Leaving the option pool out of a cap table, which makes everyone's part look larger than it will be.</li><li>Taking recognition by DPIIT for the tax holiday.</li><li>Using ₹100 crore as the turnover limit for the holiday. It has been ₹300 crore since 1 April 2026.</li><li>Treating an American median as an Indian forecast.</li></ul><h3>What this page leaves out</h3><p>It does not cover funds in GIFT City, India's zone for international finance, or the tax of investors abroad. It has no count of Indian venture deals from an industry body, because none was found in the open. The usual size of option pools in India is not known to FinLit either.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The state of venture capital in India shows in a handful of dated releases: SEBI's quarterly fund data, its circulars and board decisions, DPIIT's startup counts and Parliament's answers.",
+   "body_html": "<h3>Dates and releases</h3><ul><li><b>SEBI's AIF data</b> come out every quarter. The three columns to compare are commitments, funds raised and investments. Between June and September 2026 the invested amount of venture capital funds went from ₹28,988 crore to ₹29,336 crore, while commitments slipped from ₹52,970 crore to ₹51,832 crore.</li><li><b>31 March 2027</b> is the last day on which older angel funds may take money from people who are not accredited.</li><li><b>DPIIT's recognition count</b> is given in answers to Parliament. The number of certificates for the tax holiday is worth reading beside it.</li><li><b>1 April 2030</b> closes the window for the tax holiday: a startup has to be incorporated before that day.</li><li><b>The NVCA's reports</b> give the years from first money to exit in a yearbook, and deal values every quarter. Past figures are revised.</li><li><b>The British Business Bank</b> publishes a report on fund returns, most recently in September 2026.</li></ul><h3>Announced and not yet in force</h3><p>SEBI's board approved two changes on 22 December 2026. The first sets one level of investor consent for AIFs, 75% by value. It would replace the two-thirds level, for example when a fund's life is extended. A scheme would choose one of three ways to count consent, and one of them treats silence as a yes. The second widens the meaning of a related party and lets angel funds invest in related parties if this is disclosed.</p><p>Neither had been notified when this page was written, and no date was announced. Until then the two-thirds rule stays the law.</p><h3>In a company, the lines that matter</h3><p>For a single company, the useful signs are the months of cash left, the price of the last round against the one before, and who has which rights. A company that lists prints its past rounds in its offer document. An unlisted one usually shares such details only with its investors.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "The questions people ask most about venture capital are answered here briefly, with the terms of the page listed after them.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is venture capital, in simple words?</summary><div><p>Venture capital is money given to a young, unlisted company in return for part of its ownership. The investor earns only if the company is later sold, listed or bought out for more. Many such companies fail. The few that do very well have to pay for the rest.</p></div></details><details class=\"kd-dd\"><summary>How do a SAFE and a convertible note turn into shares?</summary><div><p>A SAFE and a convertible note both take money now and turn into shares, usually when the company next sells shares at a fixed price. A note is a loan: it can earn interest and has a last date, at most ten years away in India. A SAFE is not a loan and not yet a share, with no interest and no last date. A cap sets the highest company value used for conversion. A post-money cap already counts all the SAFE money, and a pre-money cap does not. A discount sets a price below that of the new investors. A ₹50 lakh note with a ₹20 crore cap turned into 2,80,000 shares in FinLit's example, against 1,40,000 at the full price.</p></div></details><details class=\"kd-dd\"><summary>What are liquidation preference, anti-dilution and pro-rata rights for?</summary><div><p>Liquidation preference decides who is paid first when a company is sold: with a 1x preference, the investor's money comes back before ordinary holders get anything. In a participating form the investor then shares in the rest as well, at times up to a cap. Anti-dilution gives the investor more shares if a later round is cheaper, by a weighted average or, more harshly, a full ratchet. Pro-rata rights let the investor buy into later rounds to keep the same percentage. The first two shift money or ownership from founders and employees to the investor. The third costs the investor new money.</p></div></details><details class=\"kd-dd\"><summary>What is left with founders after the seed, Series A and Series B rounds?</summary><div><p>Founders in FinLit's illustration go from 100% to 70% after seed, 54.44% after Series A and 45.37% after Series B. It assumes that investors take 20%, 20% and 15%, and that the option pool is refilled to 10% each time. A real case went faster: the three founders of Urban Company together held 33.97% after their Series B round in November 2015, options left out.</p></div></details><details class=\"kd-dd\"><summary>Which numbers come up when a software startup raises a Series A?</summary><div><p>A software startup at Series A is usually asked for annual recurring revenue and its growth, net revenue retention, gross margin, the payback period on sales spending, and the burn multiple. FinLit found no official standard for how to work them out or what level is good. One US venture firm wrote in 2020 that the burn multiple might be 3 at seed and 2 after Series A. That is one investor's example, not a rule, and FinLit sets no bar.</p></div></details><details class=\"kd-dd\"><summary>How many years pass between first venture funding and an IPO or a sale?</summary><div><p>The time from first venture funding to an IPO was 7.85 years for the middle US company that listed in 2025, and 5.08 years for the middle one that was bought. Those count only companies that got there. No official Indian figure was found. As examples, Tracxn took about seven and a half years to its listing and Urban Company about ten and a half to its offer.</p></div></details><details class=\"kd-dd\"><summary>What have venture capital funds returned, and how uneven is it?</summary><div><p>Venture capital funds started from 2002 to 2021 showed 1.78 times the money paid in, in both the UK and the US, by the end of 2025, after fees. In cash they had paid back 0.62 and 0.83 times. The middle UK fund made 8.1% a year, and the upper quarter began at 16.1%. Single deals are far more uneven. In one US study, before fees, 6% of the companies made about half of the return and about 55% ended at a loss. No Indian figure was found.</p></div></details><details class=\"kd-dd\"><summary>What does DPIIT recognition give a startup, and is it the tax holiday?</summary><div><p>DPIIT recognition marks a business as a startup under the government's definition: up to ten years old with turnover up to ₹200 crore, or twenty years and ₹300 crore for deep tech. It is not the tax holiday. That needs a second certificate and is open to companies and LLPs incorporated from 1 April 2016 and before 1 April 2030, with turnover up to ₹300 crore. It frees all business profit from tax for three years in a row out of the first ten. Angel tax ended on 1 April 2025, recognised or not.</p></div></details><details class=\"kd-dd\"><summary>Who may put money into a venture capital fund in India?</summary><div><p>A venture capital fund in India takes at least ₹1 crore from an ordinary investor and does not offer itself to the public at large. The floor is lower for its own staff and does not apply to accredited investors, who are certified by income or wealth. New angel funds take accredited investors only. These are SEBI's rules on who may join. They say nothing about whether it suits anyone.</p></div></details><details class=\"kd-dd\"><summary>What is an iSAFE?</summary><div><p>An iSAFE is usually meant as an Indian version of the American SAFE. The name has no official meaning that FinLit could find: the word is in no Indian law or official text that it read. Company law names equity shares and preference shares, and the deposit rules name the convertible note. How a given iSAFE is treated depends on what the paper itself says and on the law that applies to it.</p></div></details><h3>Terms</h3><ul><li><b>Anti-dilution:</b> A right that gives an earlier investor more shares when a later round is sold at a lower price.</li><li><b>ARR:</b> Annual recurring revenue, the subscription income of a company at its present yearly pace.</li><li><b>Burn multiple:</b> The cash a company uses up divided by the recurring revenue it adds in the same period.</li><li><b>Cap table:</b> A list of everyone who owns or may receive shares in a company, with numbers and percentages.</li><li><b>Convertible note:</b> A loan to a young company that can turn into shares, usually at its next priced round.</li><li><b>Dilution:</b> The fall in a holder's percentage when a company creates new shares.</li><li><b>Discount:</b> A set percentage by which a note or SAFE converts below the price paid by new investors.</li><li><b>Down round:</b> A sale of new shares at a lower price than in the round before.</li><li><b>Exit:</b> The point at which an investor turns shares into money, by a sale of the company, a sale of the shares or a listing.</li><li><b>Liquidation preference:</b> A right to be paid before ordinary shareholders when a company is sold or closed.</li><li><b>NRR:</b> Net revenue retention, this year's revenue from last year's customers as a percentage of what they paid last year.</li><li><b>Option pool:</b> Shares set aside for employees.</li><li><b>Pro-rata right:</b> A right to buy enough of a new round to keep the same percentage of the company.</li><li><b>SAFE:</b> A contract that takes money now and gives shares at the next priced round, without being a loan.</li><li><b>Series A:</b> Usually the first large round in which a young company sells shares at a fixed price.</li><li><b>Valuation cap:</b> The highest company value at which a note or SAFE converts into shares.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The facts on venture capital come from SEBI, DPIIT, Parliament, Indian law, offer documents, and US, British, Japanese and European reports, all read on 27 December 2026.",
+   "body_html": "<h3>How the page was built</h3><p>Rules were read in the consolidated texts, with the footnotes that date each change. Figures carry the date of the data. Two studies of returns are used, and both were read whole: the paper in the Journal of Economic Perspectives of 2014 and Working Paper 2017/41 of the European Investment Fund, whose views are its author's own. From the British Business Bank's report the summary, the chapter on the whole market and the notes on fees were used. A third study, on selection bias, was left out because it was not read in full.</p><p>The two SEBI orders are told from the orders themselves. The fund rules are those of SEBI's text as amended up to 15 October 2026.</p><h3>FinLit's own sums</h3><p>The convertible note, the cap table, the split of a sale price, the down round, the ten deals, the software company and the tax holiday are invented examples. The founder percentages of 2015, the results per share in two companies and the shares of SEBI's totals are FinLit's arithmetic on published figures. Yearly rates use the days between two dates divided by 365.</p><h3>What could not be checked</h3><p>The Startup India site was closed to FinLit, so recognition is told from the Gazette and from answers in Parliament. The Gazette text of 7 September 2020 on convertible notes was not read. Several documents print no publication date: DPIIT's presentation, the guidelines of the second Fund of Funds and Y Combinator's pages. The year or date shown for them is the latest one printed inside, as noted in the list.</p><p>SEBI's circulars of 21 March to 26 October 2026 were not all read, and one that was not read may touch venture funds. No open return figure for Indian venture funds was found.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "aifregs",
+   "publisher": "SEBI",
+   "document": "SEBI (Alternative Investment Funds) Regulations, 2012, as amended up to 15 October 2026",
+   "section": "regs 2, 3, 10, 13, 15, 16, 17A, 19A-19H, 19V-19AH, 23, 29, 29B, 39",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792668513871.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "aifmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Alternative Investment Funds, 3 June 2026, updated to 5 November 2026",
+   "section": "chapters 8, 12, 14, 18, 22, 23, 24",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793875212889.pdf",
+   "published": "2026-11-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "aifstat",
+   "publisher": "SEBI",
+   "document": "Data relating to activities of Alternative Investment Funds, quarter ended 30 September 2026",
+   "section": "all tables; data as on 30 September 2026, as printed; no release date printed",
+   "url": "https://www.sebi.gov.in/statistics/1392982252002.html",
+   "published": "2026-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "gsr108",
+   "publisher": "DPIIT (Gazette of India)",
+   "document": "G.S.R. 108(E), definition of startup",
+   "section": "paras 1-8",
+   "url": "https://www.dpiit.gov.in/static/uploads/2026/02/119e52e2a36f652215a32c3ccc5f9c66.pdf",
+   "published": "2026-02-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ls1446",
+   "publisher": "Lok Sabha",
+   "document": "Unstarred Question 1446, answer of the Ministry of Commerce and Industry",
+   "section": "answer and annexure",
+   "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1446_N4i3CT.pdf",
+   "published": "2026-07-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dpiit49",
+   "publisher": "DPIIT",
+   "document": "DPIIT presentation on Startup India schemes",
+   "section": "80-IAC slide",
+   "url": "https://www.dpiit.gov.in/static/uploads/2026/06/49f7add9aa10fd05bde09f544366e76c.pdf",
+   "published": "2026-02-06",
+   "read": "2026-12-27",
+   "date_note": "the presentation prints no publication date; this is the latest data date printed in it"
+  },
+  {
+   "id": "sidbiar",
+   "publisher": "SIDBI",
+   "document": "Draft Annual Report FY 2025-26, Part I",
+   "section": "Equity Finance, p. 40",
+   "url": "https://www.sidbi.in/uploads/announcements/Approved_SIDBI_Annual_Report_F_2026_Part_I.pdf",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "draft annual report for the year to 31 March 2026; no day of publication printed"
+  },
+  {
+   "id": "ffs2g",
+   "publisher": "DPIIT",
+   "document": "Operational Guidelines for Startup India Fund of Funds 2.0, P-38015/17/2025-STARTUP INDIA",
+   "section": "paras 1-9, Annexure I",
+   "url": "https://www.dpiit.gov.in/static/uploads/2026/04/8949d8e0dabf11cb9291b00ec1d1f727.pdf",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the guidelines print no date; they name a notification of 4 February 2026"
+  },
+  {
+   "id": "ls64",
+   "publisher": "Lok Sabha",
+   "document": "Unstarred Question 64, answer of the Ministry of Corporate Affairs",
+   "section": "Annexure",
+   "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU64_BY8TjZ.pdf",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbimd",
+   "publisher": "RBI",
+   "document": "Master Direction: Foreign Investment in India, updated to 15 June 2026",
+   "section": "paras 2.2, 2.5, 6.14",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=11200",
+   "published": "2026-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ca13",
+   "publisher": "India Code",
+   "document": "Companies Act, 2013, as on 1 September 2026",
+   "section": "sections 42, 43, 47, 48, 53, 55, 62; commencement notes",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/95902c38-5947-4457-a431-5062e234cab0/content",
+   "published": "2026-09-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ibc16",
+   "publisher": "India Code",
+   "document": "Insolvency and Bankruptcy Code, 2016",
+   "section": "section 53; commencement notes",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/bf689ae0-08e3-47e2-92f2-1711a774254e/content",
+   "published": "2026-05-26",
+   "read": "2026-12-27",
+   "date_note": "the text prints no as-on date; this is the date of the latest amendment noted in it"
+  },
+  {
+   "id": "ycug",
+   "publisher": "Y Combinator",
+   "document": "Post-Money Safe User Guide",
+   "section": "body and Q&A; Appendix II, Example 1; Appendix III",
+   "url": "https://bookface-static.ycombinator.com/assets/ycdc/SAFE%20User%20Guide-a47c6588327d73aa2799e61ed7c2cae9f1a0ee9acfa9c43b62039dc06e715832.pdf",
+   "published": "2023-02",
+   "read": "2026-12-27",
+   "date_note": "release date of the latest version listed in its Appendix III"
+  },
+  {
+   "id": "ycdocs",
+   "publisher": "Y Combinator",
+   "document": "Safe financing documents",
+   "section": "page",
+   "url": "https://www.ycombinator.com/documents",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "only the copyright year is printed"
+  },
+  {
+   "id": "nvcadoc",
+   "publisher": "National Venture Capital Association (US)",
+   "document": "Model Term Sheet, December 2026",
+   "section": "option pool; liquidation preference",
+   "url": "https://nvca.org/wp-content/uploads/2026/12/NVCA-Model-Term-Sheet-December-2026-1.docx",
+   "published": "2026-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nvcacoi",
+   "publisher": "National Venture Capital Association (US)",
+   "document": "Model Certificate of Incorporation, November 2026",
+   "section": "Article Fourth B, sections 2.1, 2.2, 4.4.4 and its footnote",
+   "url": "https://nvca.org/wp-content/uploads/2026/11/NVCA-Model-COI-Fall-2026.docx",
+   "published": "2026-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nvcaira",
+   "publisher": "National Venture Capital Association (US)",
+   "document": "Model Investors' Rights Agreement, November 2026",
+   "section": "section 4, right of first offer",
+   "url": "https://nvca.org/wp-content/uploads/2026/11/NVCA-Model-IRA-Fall-2026.docx",
+   "published": "2026-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nvcayb",
+   "publisher": "National Venture Capital Association (US)",
+   "document": "NVCA 2026 Yearbook (data by PitchBook)",
+   "section": "exits; how venture works; data tables",
+   "url": "https://nvca.org/wp-content/uploads/2026/04/NVCA-2026-Yearbook-4.9.26.pdf",
+   "published": "2026-04-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nvcaq3",
+   "publisher": "National Venture Capital Association (US)",
+   "document": "PitchBook-NVCA Venture Monitor, Q3 2026",
+   "section": "Dealmaking, p. 8",
+   "url": "https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf",
+   "published": "2026-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cfr203",
+   "publisher": "US Government Publishing Office",
+   "document": "17 CFR 275.203(l)-1, Venture capital fund defined, edition of 1 April 2025",
+   "section": "paras (a)-(c), p. 578",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol5/pdf/CFR-2025-title17-vol5-sec275-203-3.pdf",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "oecd26",
+   "publisher": "OECD",
+   "document": "Financing SMEs and Entrepreneurs 2026",
+   "section": "chapter 2",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/03/financing-smes-and-entrepreneurs-2026_9098969d/075d8058-en.pdf",
+   "published": "2026-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bbb26",
+   "publisher": "British Business Bank",
+   "document": "UK Venture Capital Financial Returns 2026",
+   "section": "executive summary; chapter 1; notes on fees and measures, p. 50",
+   "url": "https://www.british-business-bank.co.uk/sites/g/files/sovrnj166/files/2026-09/report-uk-venture-capital-financial-returns-2026.pdf",
+   "published": "2026-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ukvc26",
+   "publisher": "UK Private Capital",
+   "document": "Venture Capital in the UK",
+   "section": "section 1",
+   "url": "https://www.ukprivatecapital.co.uk/static/b37e818c-cf8d-4714-a399dccd3fe64e6e/63c669af-d16f-45ea-a6df01d94a201a19/Venture-Capital-in-the-UK-2026.pdf",
+   "published": "2026-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vecq2",
+   "publisher": "Venture Enterprise Center, Japan",
+   "document": "Quarterly survey, second quarter of 2026",
+   "section": "Figures 1 and 2",
+   "url": "https://www.vec.or.jp/data/202610/bin6acdcc12baabd.pdf",
+   "published": "2026-10-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "eif41",
+   "publisher": "European Investment Fund",
+   "document": "Working Paper 2017/41, Liquidity events and returns of EIF-backed VC investments",
+   "section": "whole paper",
+   "url": "https://www.eif.org/news_centre/publications/eif_wp_41.pdf",
+   "published": "2017-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "kerr",
+   "publisher": "Harvard University (DASH repository)",
+   "document": "Kerr, Nanda and Rhodes-Kropf, Entrepreneurship as Experimentation, Journal of Economic Perspectives 28(3), 2014",
+   "section": "whole paper",
+   "url": "https://dash.harvard.edu/server/api/core/bitstreams/7312037d-c110-6bd4-e053-0100007fdf3b/content",
+   "published": "2014",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "urban",
+   "publisher": "SEBI (issuer's filing)",
+   "document": "Urban Company Limited, Red Herring Prospectus",
+   "section": "cover; Capital Structure, pp. 104-150",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757482211827.pdf",
+   "published": "2025-09-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "urbadd",
+   "publisher": "SEBI (issuer's filing)",
+   "document": "Urban Company Limited, addendum to the Red Herring Prospectus",
+   "section": "items 1-6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1757482398181.pdf",
+   "published": "2025-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tracxn",
+   "publisher": "SEBI (issuer's filing)",
+   "document": "Tracxn Technologies Limited, Prospectus",
+   "section": "cover; Capital Structure",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2022/1665736784528.pdf",
+   "published": "2022-10-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "prosus",
+   "publisher": "Prosus N.V.",
+   "document": "Summary consolidated financial statements for the year ended 31 March 2024",
+   "section": "Edtech review",
+   "url": "https://www.prosus.com/~/media/Files/P/Prosus-CORP/AR2024/2resultsarchive/05summaryfinancialstatements/fy2024summaryconsolidatedfinancialstatements.pdf",
+   "published": "2024-03-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cap",
+   "publisher": "SEBI (issuer's filing)",
+   "document": "Capillary Technologies India Limited, Draft Red Herring Prospectus",
+   "section": "Definitions; Key Performance Indicators",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750419007609_820.pdf",
+   "published": "2025-06-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "craft1",
+   "publisher": "Craft Ventures",
+   "document": "The SaaS Metrics That Matter",
+   "section": "whole",
+   "url": "https://www.craftventures.com/articles/the-saas-metrics-that-matter",
+   "published": "2021-10-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "craft2",
+   "publisher": "Craft Ventures",
+   "document": "The Burn Multiple",
+   "section": "whole",
+   "url": "https://www.craftventures.com/articles/the-burn-multiple",
+   "published": "2020-04-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dpa1",
+   "publisher": "DPIIT",
+   "document": "Annual Report 2021-22",
+   "section": "Startup India chapter, item xxiii, p. 43",
+   "url": "https://www.dpiit.gov.in/static/uploads/2025/06/5ba02aee722ce9b81f474ec6b5e4d700.pdf",
+   "published": "2022",
+   "read": "2026-12-27",
+   "date_note": "annual report for 2021-22; the report prints no day of publication"
+  },
+  {
+   "id": "vcfset",
+   "publisher": "SEBI",
+   "document": "Settlement order under the Venture Capital Funds Settlement Scheme 2025, PSD/SD/SettScheme/1/2025-26",
+   "section": "whole order",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1773057404213.pdf",
+   "published": "2026-03-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "exfin",
+   "publisher": "SEBI",
+   "document": "Adjudication order in the matter of Exfinity Technology Fund, No. Order/JS/DP/2026-27/32450-32456",
+   "section": "background, findings and order: paras 1-8 and 28-77",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/ORDER_1782382958.pdf",
+   "published": "2026-06-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "angsep26",
+   "publisher": "SEBI",
+   "document": "Circular HO/19/34/11(7)2025-AFD-POD1/I/20626/2026, more time for the accredited investor mandate of angel funds",
+   "section": "paras 1-7",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788788875715.pdf",
+   "published": "2026-09-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "held_itbill25",
+   "publisher": "Parliament of India",
+   "document": "The Income-tax Bill, 2025 as passed by both Houses, assented to 21 August 2025 (Act 30 of 2025)",
+   "section": "clauses 1(3), 140, 224, 289(3)",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "held_fa26",
+   "publisher": "India Code",
+   "document": "Finance Act, 2026",
+   "section": "sections 1(2), 46",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Gazette of India",
+   "document": "Finance (No. 2) Act, 2024 (No. 15 of 2024)",
+   "section": "section 23",
+   "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+   "published": "2024-08-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "board_2026_12_22",
+   "publisher": "SEBI",
+   "document": "Press release 85/2026 on the SEBI board meeting of 22 December 2026",
+   "section": "item C",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI's rules define a venture capital fund as an AIF that invests mainly in unlisted securities of start-ups and emerging or early-stage venture capital undertakings, mainly in new products, services, technology or a new business model.",
+   "value": "",
+   "unit": "",
+   "source": "aifregs",
+   "locator": "reg 2(1)(z)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f2",
+   "text": "A venture capital undertaking is a domestic company that is not listed when the fund invests.",
+   "value": "",
+   "unit": "",
+   "source": "aifregs",
+   "locator": "reg 2(1)(za)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f3",
+   "text": "Venture capital funds, SME funds and angel funds sit in Category I.",
+   "value": "",
+   "unit": "",
+   "source": "aifregs",
+   "locator": "reg 3(4)(a)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f4",
+   "text": "A scheme of an AIF needs at least ₹20 crore.",
+   "value": "20",
+   "unit": "₹ crore",
+   "source": "aifregs",
+   "locator": "reg 10(b)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f5",
+   "text": "The smallest investment is ₹1 crore for an ordinary investor in an AIF, ₹25 lakh for staff and directors of the fund or manager. The floor does not bind accredited investors.",
+   "value": "1",
+   "unit": "₹ crore",
+   "source": "aifregs",
+   "locator": "reg 10(c)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f6",
+   "text": "A scheme may have at most 1,000 investors, not counting accredited ones.",
+   "value": "1000",
+   "unit": "investors",
+   "source": "aifregs",
+   "locator": "reg 10(f)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f7",
+   "text": "The manager or sponsor of a Category I fund must keep its own stake of at least 2.5% of the corpus or ₹5 crore, whichever is lower.",
+   "value": "2.5",
+   "unit": "% of corpus",
+   "source": "aifregs",
+   "locator": "reg 10(d)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f8",
+   "text": "A Category I fund is close-ended and must run for at least three years.",
+   "value": "3",
+   "unit": "years",
+   "source": "aifregs",
+   "locator": "reg 13(1)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f9",
+   "text": "Tenure can be stretched by up to two years with the approval of two-thirds of unit holders by value. A fund for accredited investors only may be extended by up to five years.",
+   "value": "2",
+   "unit": "years",
+   "source": "aifregs",
+   "locator": "reg 13(5)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f10",
+   "text": "A fund may put at most 25% of its investable funds in one company.",
+   "value": "25",
+   "unit": "%",
+   "source": "aifregs",
+   "locator": "reg 15(1)(c)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f11",
+   "text": "A venture capital fund puts at least 75% of its investable funds in unlisted equity or equity-linked instruments of venture capital undertakings, or in companies listed or to be listed on an SME exchange. The level is to be reached by the end of the fund's life.",
+   "value": "75",
+   "unit": "%",
+   "source": "aifregs",
+   "locator": "reg 16(2)(a)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f12",
+   "text": "Short-term borrowing is allowed only for temporary needs: up to 30 days, up to four times a year and up to 10% of investable funds.",
+   "value": "10",
+   "unit": "%",
+   "source": "aifregs",
+   "locator": "reg 16(1)(c)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f13",
+   "text": "After tenure ends, a fund has a liquidation period of one year to sell assets and pay investors.",
+   "value": "1",
+   "unit": "year",
+   "source": "aifregs",
+   "locator": "regs 2(1)(pb), 29(7)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f14",
+   "text": "With approval of 75% of investors by value, unsold holdings can be handed to investors or moved to a dissolution period no longer than the original tenure.",
+   "value": "75",
+   "unit": "% by value",
+   "source": "aifregs",
+   "locator": "regs 29(9), 29B(3)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f15",
+   "text": "An angel fund may put between ₹10 lakh and ₹25 crore in one company.",
+   "value": "25",
+   "unit": "₹ crore, upper limit",
+   "source": "aifregs",
+   "locator": "reg 19F(2)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f16",
+   "text": "Each angel fund investment needs money from at least two accredited investors, and the fund needs five before its first close.",
+   "value": "5",
+   "unit": "accredited investors",
+   "source": "aifregs",
+   "locator": "regs 19D(6), 19F(5)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f17",
+   "text": "One test for an individual to be an accredited investor is annual income of ₹2 crore; another is net worth of ₹7.5 crore, at least half of it in financial assets.",
+   "value": "2",
+   "unit": "₹ crore income",
+   "source": "aifregs",
+   "locator": "reg 2(1)(ab)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f18",
+   "text": "Since 15 October 2026 securities market exposure of ₹5 crore also qualifies an individual.",
+   "value": "5",
+   "unit": "₹ crore",
+   "source": "aifregs",
+   "locator": "reg 2(1)(ab)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f19",
+   "text": "The first close of a scheme must come within 12 months, and tenure is counted from the first close.",
+   "value": "12",
+   "unit": "months",
+   "source": "aifmc",
+   "locator": "paras 12.1.1, 12.2.1",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f20",
+   "text": "AIF schemes are measured against benchmark reports of agencies once a year has passed since the first close.",
+   "value": "1",
+   "unit": "year",
+   "source": "aifmc",
+   "locator": "chapter 22",
+   "as_of": "2026-11-05"
+  },
+  {
+   "id": "f21",
+   "text": "Venture capital funds in Category I had commitments of ₹51,832 crore.",
+   "value": "51832",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "Category I, VCF row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f22",
+   "text": "They had raised ₹35,061 crore.",
+   "value": "35061",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "Category I, VCF row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f23",
+   "text": "They had invested ₹29,336 crore.",
+   "value": "29336",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "Category I, VCF row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f24",
+   "text": "Angel funds had commitments of ₹11,527 crore and investments of ₹6,248 crore.",
+   "value": "11527",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "Category I, angel row",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f26",
+   "text": "All AIFs together had commitments of ₹18,68,457 crore, ₹7,98,675 crore raised and ₹7,50,148 crore invested.",
+   "value": "1868457",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "grand total",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f27",
+   "text": "Investments of all AIFs in start-ups stood at ₹21,905 crore. Category II held ₹15,218 crore of it, venture capital funds ₹3,646 crore and angel funds ₹3,028 crore.",
+   "value": "21905",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "start-up table",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f28",
+   "text": "Three months earlier the venture capital fund row read ₹52,970 crore of commitments and ₹28,988 crore invested.",
+   "value": "52970",
+   "unit": "₹ crore",
+   "source": "aifstat",
+   "locator": "older quarter on the same page",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f30",
+   "text": "A start-up for DPIIT recognition is a private limited company, registered partnership, LLP or a multi-state or state cooperative society, up to 10 years old.",
+   "value": "10",
+   "unit": "years",
+   "source": "gsr108",
+   "locator": "para 1",
+   "as_of": "2026-02-04"
+  },
+  {
+   "id": "f31",
+   "text": "Its turnover must not have passed ₹200 crore in any year.",
+   "value": "200",
+   "unit": "₹ crore",
+   "source": "gsr108",
+   "locator": "para 1",
+   "as_of": "2026-02-04"
+  },
+  {
+   "id": "f32",
+   "text": "A deep tech start-up may be up to 20 years old with turnover up to ₹300 crore.",
+   "value": "300",
+   "unit": "₹ crore",
+   "source": "gsr108",
+   "locator": "para 1(n)",
+   "as_of": "2026-02-04"
+  },
+  {
+   "id": "f33",
+   "text": "A business formed by splitting up or rebuilding an old one does not qualify.",
+   "value": "",
+   "unit": "",
+   "source": "gsr108",
+   "locator": "para 1",
+   "as_of": "2026-02-04"
+  },
+  {
+   "id": "f34",
+   "text": "Recognition is applied for on the DPIIT portal with the certificate of incorporation and a write-up on the business.",
+   "value": "",
+   "unit": "",
+   "source": "gsr108",
+   "locator": "recognition paragraph",
+   "as_of": "2026-02-04"
+  },
+  {
+   "id": "f35",
+   "text": "India had 2,40,092 recognised start-ups.",
+   "value": "240092",
+   "unit": "start-ups",
+   "source": "ls1446",
+   "locator": "answer",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f36",
+   "text": "Maharashtra had 41,440, Karnataka 24,026, Uttar Pradesh 23,678, Delhi 22,336 and Gujarat 21,019.",
+   "value": "41440",
+   "unit": "start-ups",
+   "source": "ls1446",
+   "locator": "annexure",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f37",
+   "text": "4,237 startups had the Inter-Ministerial Board's certificate for the tax holiday.",
+   "value": "4237",
+   "unit": "start-ups",
+   "source": "dpiit49",
+   "locator": "80-IAC slide",
+   "as_of": "2026-01-31"
+  },
+  {
+   "id": "f38",
+   "text": "The seed fund scheme has ₹945 crore; ₹706.33 crore was approved for 4,245 start-ups through 219 incubators.",
+   "value": "706.33",
+   "unit": "₹ crore",
+   "source": "ls1446",
+   "locator": "answer",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f39",
+   "text": "SIDBI reports gross commitments of ₹12,423 crore to 161 AIFs from the first Fund of Funds.",
+   "value": "12423",
+   "unit": "₹ crore",
+   "source": "sidbiar",
+   "locator": "p. 40",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f41",
+   "text": "The second Fund of Funds has ₹10,000 crore, run first by SIDBI, and invests only through Category I and II AIFs.",
+   "value": "10000",
+   "unit": "₹ crore",
+   "source": "ffs2g",
+   "locator": "paras 1, 2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f42",
+   "text": "It can give a deep tech AIF up to 40% of corpus, at most ₹500 crore, and a small early-stage AIF up to 30%, at most ₹100 crore.",
+   "value": "500",
+   "unit": "₹ crore",
+   "source": "ffs2g",
+   "locator": "Annexure I",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f43",
+   "text": "A start-up may take ₹25 lakh or more from a person by convertible note in one tranche, turning into shares or repaid within ten years, and it is not a deposit.",
+   "value": "25",
+   "unit": "₹ lakh",
+   "source": "ls64",
+   "locator": "Annexure, rule 2(1)(c)(xvii)",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f44",
+   "text": "RBI defines a convertible note as money first received as debt, repayable at the holder's option or convertible into equity shares within ten years.",
+   "value": "10",
+   "unit": "years",
+   "source": "rbimd",
+   "locator": "para 2.5",
+   "as_of": "2026-06-15"
+  },
+  {
+   "id": "f45",
+   "text": "Indian law on share capital knows two kinds, equity and preference. Preference capital has first claim to dividend and to repayment in a winding up.",
+   "value": "2",
+   "unit": "kinds",
+   "source": "ca13",
+   "locator": "section 43",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f46",
+   "text": "Preference shares must be redeemable within 20 years, infrastructure projects apart.",
+   "value": "20",
+   "unit": "years",
+   "source": "ca13",
+   "locator": "section 55",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f47",
+   "text": "Rights of a class of shares can be changed with the written consent of holders of three-fourths of that class, or a special resolution of the class.",
+   "value": "75",
+   "unit": "%",
+   "source": "ca13",
+   "locator": "section 48",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f48",
+   "text": "New shares are first offered to existing equity holders in proportion, or to others by special resolution at a price set by a registered valuer's report.",
+   "value": "",
+   "unit": "",
+   "source": "ca13",
+   "locator": "section 62(1)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f49",
+   "text": "In a liquidation preference shareholders are paid after all debts and before equity shareholders.",
+   "value": "",
+   "unit": "",
+   "source": "ibc16",
+   "locator": "section 53(1)(g), (h)",
+   "as_of": "2026-05-26"
+  },
+  {
+   "id": "f50",
+   "text": "The post-money SAFE states its cap after all SAFE money but before the new money of the priced round and before the option pool added in it.",
+   "value": "",
+   "unit": "",
+   "source": "ycug",
+   "locator": "What do we mean by post-money",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f51",
+   "text": "YC's example: $200,000 at a $4 million cap and $800,000 at an $8 million cap sell 5% and 10%.",
+   "value": "15",
+   "unit": "% in all",
+   "source": "ycug",
+   "locator": "Appendix II, Example 1",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f53",
+   "text": "A SAFE has no maturity date and no interest.",
+   "value": "",
+   "unit": "",
+   "source": "ycug",
+   "locator": "Why",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f54",
+   "text": "YC removed its version with both a cap and a discount in August 2021.",
+   "value": "",
+   "unit": "",
+   "source": "ycug",
+   "locator": "Appendix III, version 1.1",
+   "as_of": "2021-08-28"
+  },
+  {
+   "id": "f55",
+   "text": "YC introduced the SAFE in 2013 and the post-money form in 2018. Its forms cover the US, Canada, the Cayman Islands and Singapore. None is for an Indian company.",
+   "value": "2013",
+   "unit": "year",
+   "source": "ycdocs",
+   "locator": "page",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f57",
+   "text": "The US model term sheet starts from a 1x non-participating preference.",
+   "value": "1",
+   "unit": "times",
+   "source": "nvcadoc",
+   "locator": "Liquidation Preference",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f58",
+   "text": "The US model charter sets out both a non-participating and a participating form. It offers a cap on participation as an option, with two times the issue price in brackets.",
+   "value": "",
+   "unit": "",
+   "source": "nvcacoi",
+   "locator": "sections 2.1, 2.2",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f59",
+   "text": "Its weighted average formula is CP2 = CP1 × (A + B) ÷ (A + C).",
+   "value": "",
+   "unit": "",
+   "source": "nvcacoi",
+   "locator": "section 4.4.4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f60",
+   "text": "Its notes call the broad-based weighted average the most customary form and the full ratchet the most investor-friendly.",
+   "value": "",
+   "unit": "",
+   "source": "nvcacoi",
+   "locator": "footnote to 4.4.4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f61",
+   "text": "Its investors' rights agreement gives a holder first offer of new shares in proportion to its stake as converted.",
+   "value": "",
+   "unit": "",
+   "source": "nvcaira",
+   "locator": "section 4",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f62",
+   "text": "NVCA gives an illustration of a founder holding 100%, then about 70% after seed, 50% after Series A and 35% after Series B.",
+   "value": "35",
+   "unit": "% after Series B",
+   "source": "nvcayb",
+   "locator": "How valuation works, p. 66",
+   "as_of": "2026-04-13"
+  },
+  {
+   "id": "f63",
+   "text": "US venture deals came to $357.9 billion in 2021.",
+   "value": "357.9",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "VC deal activity chart, p. 8",
+   "as_of": "2021-12-31"
+  },
+  {
+   "id": "f64",
+   "text": "US venture deals came to $236.7 billion in 2022.",
+   "value": "236.7",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "VC deal activity chart, p. 8",
+   "as_of": "2022-12-31"
+  },
+  {
+   "id": "f65",
+   "text": "US venture deals came to $166.0 billion in 2023.",
+   "value": "166.0",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "VC deal activity chart, p. 8",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f66",
+   "text": "US venture deals came to $215.3 billion in 2024.",
+   "value": "215.3",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "VC deal activity chart, p. 8",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f67",
+   "text": "US venture deals came to $319.7 billion in 2025.",
+   "value": "319.7",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "VC deal activity chart, p. 8",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f68",
+   "text": "US venture deals reached $515.8 billion across an estimated 14,199 deals in the first nine months of 2026.",
+   "value": "515.8",
+   "unit": "US$ billion",
+   "source": "nvcaq3",
+   "locator": "Dealmaking, p. 8",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f69",
+   "text": "AI companies took 82.7% of US deal value in those nine months.",
+   "value": "82.7",
+   "unit": "%",
+   "source": "nvcaq3",
+   "locator": "Dealmaking",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f70",
+   "text": "Median time from first venture money to IPO in the US was 7.85 years in 2025, the longest on record.",
+   "value": "7.85",
+   "unit": "years",
+   "source": "nvcayb",
+   "locator": "Exits",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f71",
+   "text": "Median time from first venture money to acquisition in the US was 5.08 years in 2025, and the average 6.08.",
+   "value": "5.08",
+   "unit": "years",
+   "source": "nvcayb",
+   "locator": "US VC-backed M&A table",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f72",
+   "text": "The US had 49 venture-backed IPOs and 1,396 acquisitions in 2025.",
+   "value": "49",
+   "unit": "IPOs",
+   "source": "nvcayb",
+   "locator": "Exits",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f73",
+   "text": "Only 13.8% of those acquisitions had a published price.",
+   "value": "13.8",
+   "unit": "%",
+   "source": "nvcayb",
+   "locator": "Exits",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f74",
+   "text": "15.9% of US deals in 2025 were down rounds, the highest share in a decade.",
+   "value": "15.9",
+   "unit": "%",
+   "source": "nvcayb",
+   "locator": "p. 66",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f75",
+   "text": "US law's venture capital fund may hold at most 20% in assets that are not qualifying investments, may borrow at most 15% for up to 120 days, and gives holders no right to withdraw except in extraordinary circumstances.",
+   "value": "20",
+   "unit": "%",
+   "source": "cfr203",
+   "locator": "para (a)(2)-(4)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f76",
+   "text": "World venture investment was $669 billion in 2021, in 30,500 start-ups.",
+   "value": "669",
+   "unit": "US$ billion",
+   "source": "oecd26",
+   "locator": "chapter 2, p. 57",
+   "as_of": "2021-12-31"
+  },
+  {
+   "id": "f77",
+   "text": "World venture investment fell by 19% in 2022 and by 34% in 2023, then edged up in 2024.",
+   "value": "34",
+   "unit": "% fall in 2023",
+   "source": "oecd26",
+   "locator": "chapter 2, p. 56",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f78",
+   "text": "UK venture funds started in 2002 to 2021 show a total value of 1.78 times money paid in, but only 0.62 times had been paid back in cash.",
+   "value": "1.78",
+   "unit": "times paid-in capital",
+   "source": "bbb26",
+   "locator": "executive summary, finding 3",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f79",
+   "text": "US funds of the same years show 1.78 times in value and 0.83 times in cash.",
+   "value": "0.83",
+   "unit": "times, cash",
+   "source": "bbb26",
+   "locator": "executive summary, finding 3",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f80",
+   "text": "Median IRR was 8.1% for UK funds and 10.0% for US funds; the upper quarter of funds started at 16.1% and 18.2%.",
+   "value": "8.1",
+   "unit": "% a year",
+   "source": "bbb26",
+   "locator": "chapter 1",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f81",
+   "text": "Worldwide, among managers whose last fund was in the top quarter, 39% had the next fund there too. Chance alone gives 25%.",
+   "value": "39",
+   "unit": "%",
+   "source": "bbb26",
+   "locator": "executive summary, finding 2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f82",
+   "text": "Two UK funds above 15 times lifted one group's pooled value to 3.5 times while its median fund stood at 2.2.",
+   "value": "3.5",
+   "unit": "times paid-in capital",
+   "source": "bbb26",
+   "locator": "chapter 1",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f83",
+   "text": "About £8 billion went into UK venture-backed businesses in 2025.",
+   "value": "8",
+   "unit": "£ billion",
+   "source": "ukvc26",
+   "locator": "At a glance",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f84",
+   "text": "UK companies sold in 2025 had been held for almost 7 years on average.",
+   "value": "7",
+   "unit": "years",
+   "source": "ukvc26",
+   "locator": "Investment",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f85",
+   "text": "Japanese venture firms invested ¥305.9 billion in 2025, ¥226.9 billion of it at home.",
+   "value": "305.9",
+   "unit": "¥ billion",
+   "source": "vecq2",
+   "locator": "Figure 2",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f86",
+   "text": "They invested ¥187.1 billion in the first half of 2026, 26.6% more than a year earlier. 117 firms answered the latest survey.",
+   "value": "187.1",
+   "unit": "¥ billion",
+   "source": "vecq2",
+   "locator": "Figure 2",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f87",
+   "text": "One study of European investments made from 1996 to 2015 found that 70% of those that had ended were written off or sold below cost.",
+   "value": "70",
+   "unit": "% of exits",
+   "source": "eif41",
+   "locator": "summary; Figure 4",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f88",
+   "text": "In that study 4% of exits paid more than five times cost and brought almost half of all proceeds.",
+   "value": "4",
+   "unit": "% of exits",
+   "source": "eif41",
+   "locator": "summary",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f89",
+   "text": "Its average exit, weighted by money and corrected for inflation, paid 1.16 times cost before fees. The middle one paid 0.12 times.",
+   "value": "1.16",
+   "unit": "times cost, gross",
+   "source": "eif41",
+   "locator": "summary",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f90",
+   "text": "It measured a median of 7.0 years from the fund's first investment to an IPO, 4.3 to a profitable sale and 4.2 to a write-off.",
+   "value": "7.0",
+   "unit": "years",
+   "source": "eif41",
+   "locator": "Table 5",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f91",
+   "text": "42.5% of the study's 3,592 investments had not ended.",
+   "value": "42.5",
+   "unit": "%",
+   "source": "eif41",
+   "locator": "Table 1",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f92",
+   "text": "A study of US companies whose first early-stage venture round fell in 1985 to 2009 found that about 55% ended at a loss. Missing sale values were filled with assumptions.",
+   "value": "55",
+   "unit": "%",
+   "source": "kerr",
+   "locator": "section on skewed returns",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "f93",
+   "text": "In it 6% returned more than five times and made about half of the gross return.",
+   "value": "6",
+   "unit": "%",
+   "source": "kerr",
+   "locator": "section on skewed returns",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "f96",
+   "text": "Urban Company was set up on 23 December 2014 with 12,000 shares, 4,000 for each of its three founders.",
+   "value": "12000",
+   "unit": "shares",
+   "source": "urban",
+   "locator": "Capital Structure, p. 104",
+   "as_of": "2014-12-23"
+  },
+  {
+   "id": "f97",
+   "text": "Its first venture round was on 2 March 2015 at ₹18,932.69 a share, which the issuer restates as ₹0.81 per present equity share. One share of that day equals 23,300 present shares.",
+   "value": "0.81",
+   "unit": "₹ per equity share",
+   "source": "urban",
+   "locator": "Capital Structure, p. 126",
+   "as_of": "2015-03-02"
+  },
+  {
+   "id": "f98",
+   "text": "Later rounds, restated the same way, were at ₹3.19 in July 2015, ₹6.89 in November 2015, ₹12.26 in 2017, ₹29.50 in 2018, ₹50.24 in 2019 and ₹106.22 in 2021.",
+   "value": "106.22",
+   "unit": "₹ per equity share",
+   "source": "urban",
+   "locator": "Capital Structure, pp. 126-131",
+   "as_of": "2021-05-06"
+  },
+  {
+   "id": "f99",
+   "text": "After the April 2015 allotments it had 12,849 equity and 4,664 Series A preference shares.",
+   "value": "4664",
+   "unit": "Series A shares",
+   "source": "urban",
+   "locator": "Capital Structure",
+   "as_of": "2015-04-30"
+  },
+  {
+   "id": "f100",
+   "text": "In July 2015 it issued 8,438 Series A1 shares and in November 2015, after a ten-for-one split, 93,025 Series B shares.",
+   "value": "93025",
+   "unit": "shares",
+   "source": "urban",
+   "locator": "Capital Structure, pp. 127-128",
+   "as_of": "2015-11-19"
+  },
+  {
+   "id": "f101",
+   "text": "Each founder held 6.65% on a fully diluted basis before the offer.",
+   "value": "6.65",
+   "unit": "%",
+   "source": "urban",
+   "locator": "Capital Structure, p. 148",
+   "as_of": "2025-09-02"
+  },
+  {
+   "id": "f103",
+   "text": "Internet Fund V sold 3,14,19,735 shares at ₹103 each on 4 September 2025, days before the offer opened.",
+   "value": "103",
+   "unit": "₹ per equity share",
+   "source": "urbadd",
+   "locator": "item 1",
+   "as_of": "2025-09-04"
+  },
+  {
+   "id": "f104",
+   "text": "Tracxn listed through an offer for sale at ₹80 a share.",
+   "value": "80",
+   "unit": "₹ per share",
+   "source": "tracxn",
+   "locator": "cover",
+   "as_of": "2022-10-13"
+  },
+  {
+   "id": "f105",
+   "text": "Average cost per share was ₹18.22 for Elevation Capital, ₹37.36 for SCI Investments V and ₹40.32 for Accel India IV.",
+   "value": "18.22",
+   "unit": "₹ per share",
+   "source": "tracxn",
+   "locator": "cover",
+   "as_of": "2022-10-13"
+  },
+  {
+   "id": "f106",
+   "text": "Tracxn issued its Series A shares on 23 April 2015 at ₹678.25 each. Each later became 53 equity shares.",
+   "value": "678.25",
+   "unit": "₹ per share",
+   "source": "tracxn",
+   "locator": "preference share capital history",
+   "as_of": "2015-04-23"
+  },
+  {
+   "id": "f107",
+   "text": "Prosus wrote its 9.6% interest in an Indian education company down to nothing and booked a fair value loss of $493 million in the year.",
+   "value": "493",
+   "unit": "US$ million",
+   "source": "prosus",
+   "locator": "Edtech",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f108",
+   "text": "Capillary's draft prospectus defines ARR as net revenue of the latest quarter multiplied by four and shows ₹6,083.33 million.",
+   "value": "6083.33",
+   "unit": "₹ million",
+   "source": "cap",
+   "locator": "KPI table and note 21",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f109",
+   "text": "It shows net revenue retention of 121.25%, against 112.68% a year before.",
+   "value": "121.25",
+   "unit": "%",
+   "source": "cap",
+   "locator": "KPI table and note 23",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f110",
+   "text": "It shows a payback period of 16 months, computed on subscription gross margin.",
+   "value": "16",
+   "unit": "months",
+   "source": "cap",
+   "locator": "KPI table and note 25",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f111",
+   "text": "A US venture firm wrote in 2021 that ARR is always 12 times monthly recurring revenue.",
+   "value": "12",
+   "unit": "times",
+   "source": "craft1",
+   "locator": "Growth",
+   "as_of": "2021-10-18"
+  },
+  {
+   "id": "f112",
+   "text": "The same firm defined the burn multiple in 2020 as net burn divided by net new ARR and gave 3 at seed and 2 after Series A as examples.",
+   "value": "2",
+   "unit": "times",
+   "source": "craft2",
+   "locator": "How to measure; by stage",
+   "as_of": "2020-04-23"
+  },
+  {
+   "id": "f113",
+   "text": "That firm said the best SaaS companies keep 120% or more of a cohort's revenue each year.",
+   "value": "120",
+   "unit": "%",
+   "source": "craft1",
+   "locator": "Retention",
+   "as_of": "2021-10-18"
+  },
+  {
+   "id": "f114",
+   "text": "The angel tax clause, section 56(2)(viib), applied when a company issued shares above their fair market value. DPIIT-recognised start-ups could be exempt.",
+   "value": "",
+   "unit": "",
+   "source": "dpa1",
+   "locator": "Startup India chapter, angel tax",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f115",
+   "text": "29 venture funds of the 1996 regime settled with SEBI over schemes that, in SEBI's view, had run past their permitted time. The settlement is not a finding.",
+   "value": "29",
+   "unit": "funds",
+   "source": "vcfset",
+   "locator": "paras 1-11",
+   "as_of": "2026-03-09"
+  },
+  {
+   "id": "f116",
+   "text": "By the fund's own statement, recorded in SEBI's order, a scheme of Exfinity Technology Fund still had investments of ₹6.34 crore at cost unsold on 30 December 2024.",
+   "value": "6.34",
+   "unit": "₹ crore",
+   "source": "exfin",
+   "locator": "para 6(d)",
+   "as_of": "2024-12-30"
+  },
+  {
+   "id": "f117",
+   "text": "The order fined the manager and the trustee ₹10 lakh each and put no penalty on the fund itself. It is an order at first instance.",
+   "value": "10",
+   "unit": "₹ lakh each",
+   "source": "exfin",
+   "locator": "paras 70, 75",
+   "as_of": "2026-06-25"
+  },
+  {
+   "id": "f118",
+   "text": "In the European study 57% of the investments that had ended returned less than a quarter of their cost.",
+   "value": "57",
+   "unit": "% of exits",
+   "source": "eif41",
+   "locator": "Figure 4",
+   "as_of": "2015-12-31"
+  },
+  {
+   "id": "f119",
+   "text": "The British Business Bank's sample has 186 UK and 1,331 US venture funds started from 2002 to 2021. Its return figures are net of fees. The UK funds are on average 21 months younger. The bank is the largest investor in UK venture funds.",
+   "value": "186",
+   "unit": "UK funds",
+   "source": "bbb26",
+   "locator": "executive summary; chapter 1; notes on fees, p. 50",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f120",
+   "text": "After July 2015 Urban Company had 12,891 equity shares. After November 2015 it had 1,29,166 equity shares, 46,640 Series A, 84,380 Series A1 and 93,025 Series B preference shares.",
+   "value": "12891",
+   "unit": "equity shares",
+   "source": "urban",
+   "locator": "Capital Structure, pp. 104-128",
+   "as_of": "2015-11-19"
+  },
+  {
+   "id": "f121",
+   "text": "The three founders together held 19.95% of Urban Company on a fully diluted basis before the offer.",
+   "value": "19.95",
+   "unit": "%",
+   "source": "urban",
+   "locator": "Capital Structure, p. 148",
+   "as_of": "2025-09-02"
+  },
+  {
+   "id": "f122",
+   "text": "In the scheme of Exfinity Technology Fund the extended term ended on 14 August 2021. SEBI had allowed further time for liquidation until 24 April 2025.",
+   "value": "2021-08-14",
+   "unit": "",
+   "source": "exfin",
+   "locator": "paras 6 and 28-77",
+   "as_of": "2026-06-25"
+  },
+  {
+   "id": "f123",
+   "text": "YC's guide says a SAFE converts by itself at a priced round of any size, at the new investors' price if that gives more shares than the cap. In a sale of the company the holder gets the larger of the money back or its share as converted.",
+   "value": "",
+   "unit": "",
+   "source": "ycug",
+   "locator": "Q&A, A.1 to A.3 and B.2 to B.3",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f124",
+   "text": "The fund's side told SEBI that four of the last six holdings were sold between July 2023 and January 2024, that investors had received more than they put in, and that no management fee was charged from 1 July 2020. The officer called the wait on the other two a commercial judgment and not an impossibility.",
+   "value": "4",
+   "unit": "holdings",
+   "source": "exfin",
+   "locator": "submissions (a)-(c); paras 20, 32, 73",
+   "as_of": "2026-06-25"
+  },
+  {
+   "id": "f125",
+   "text": "Under the original, pre-money SAFE the SAFEs diluted one another and the option pool increase of the priced round was counted in. In YC's example $500,000 at a $4.5 million pre-money cap looks like 10% and comes to about 7% after other SAFEs.",
+   "value": "7",
+   "unit": "% about",
+   "source": "ycug",
+   "locator": "Why; What if I'm an investor, question 1",
+   "as_of": "2023-02-28"
+  },
+  {
+   "id": "f126",
+   "text": "A large value fund, in which every investor is accredited and puts in at least ₹25 crore, may put up to 50% of its investable funds in one company.",
+   "value": "50",
+   "unit": "%",
+   "source": "aifregs",
+   "locator": "regs 2(1)(pa), 15(1)(c) proviso",
+   "as_of": "2026-10-15"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "n_int",
+   "fn": "charge_at",
+   "args": {
+    "amount": 5000000,
+    "rate": 0.12
+   },
+   "key": null,
+   "result": 600000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "6,00,000"
+  },
+  {
+   "id": "n_amt",
+   "fn": "total",
+   "args": {
+    "values": [
+     5000000,
+     600000
+    ]
+   },
+   "key": null,
+   "result": 5600000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "56,00,000"
+  },
+  {
+   "id": "n_cap",
+   "fn": "ratio",
+   "args": {
+    "part": 200000000,
+    "whole": 10000000
+   },
+   "key": null,
+   "result": 20.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "20"
+  },
+  {
+   "id": "n_px",
+   "fn": "ratio",
+   "args": {
+    "part": 400000000,
+    "whole": 10000000
+   },
+   "key": null,
+   "result": 40.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "40"
+  },
+  {
+   "id": "n_dis",
+   "fn": "after_charge",
+   "args": {
+    "amount": 40,
+    "charge": 0.2
+   },
+   "key": null,
+   "result": 32.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "32"
+  },
+  {
+   "id": "n_sh",
+   "fn": "ratio",
+   "args": {
+    "part": 5600000,
+    "whole": 20
+   },
+   "key": null,
+   "result": 280000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,80,000"
+  },
+  {
+   "id": "n_full",
+   "fn": "ratio",
+   "args": {
+    "part": 5600000,
+    "whole": 40
+   },
+   "key": null,
+   "result": 140000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,40,000"
+  },
+  {
+   "id": "n_low",
+   "fn": "after_charge",
+   "args": {
+    "amount": 18,
+    "charge": 0.2
+   },
+   "key": null,
+   "result": 14.4,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "14.40"
+  },
+  {
+   "id": "n_lowsh",
+   "fn": "ratio",
+   "args": {
+    "part": 5600000,
+    "whole": 14.4
+   },
+   "key": null,
+   "result": 388888.8888888889,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,88,889"
+  },
+  {
+   "id": "t_f1",
+   "fn": "after_charge",
+   "args": {
+    "amount": 100,
+    "charge": 0.3
+   },
+   "key": null,
+   "result": 70.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "70"
+  },
+  {
+   "id": "t_f2",
+   "fn": "ratio",
+   "args": {
+    "part": 4900,
+    "whole": 90
+   },
+   "key": null,
+   "result": 54.44444444444444,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "54.44"
+  },
+  {
+   "id": "t_s2",
+   "fn": "ratio",
+   "args": {
+    "part": 1400,
+    "whole": 90
+   },
+   "key": null,
+   "result": 15.555555555555555,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "15.56"
+  },
+  {
+   "id": "t_f3",
+   "fn": "ratio",
+   "args": {
+    "part": 4083.333333333333,
+    "whole": 90
+   },
+   "key": null,
+   "result": 45.37037037037037,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "45.37"
+  },
+  {
+   "id": "t_s3",
+   "fn": "ratio",
+   "args": {
+    "part": 1166.6666666666667,
+    "whole": 90
+   },
+   "key": null,
+   "result": 12.962962962962964,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "12.96"
+  },
+  {
+   "id": "t_a3",
+   "fn": "ratio",
+   "args": {
+    "part": 1500,
+    "whole": 90
+   },
+   "key": null,
+   "result": 16.666666666666668,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "16.67"
+  },
+  {
+   "id": "u_t1",
+   "fn": "total",
+   "args": {
+    "values": [
+     12849,
+     4664
+    ]
+   },
+   "key": null,
+   "result": 17513.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "17,513"
+  },
+  {
+   "id": "u_t2",
+   "fn": "total",
+   "args": {
+    "values": [
+     12891,
+     4664,
+     8438
+    ]
+   },
+   "key": null,
+   "result": 25993.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "25,993"
+  },
+  {
+   "id": "u_t3",
+   "fn": "total",
+   "args": {
+    "values": [
+     129166,
+     46640,
+     84380,
+     93025
+    ]
+   },
+   "key": null,
+   "result": 353211.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,53,211"
+  },
+  {
+   "id": "u_p1",
+   "fn": "ratio",
+   "args": {
+    "part": 12000,
+    "whole": 17513
+   },
+   "key": null,
+   "result": 0.6852052760806259,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "68.52"
+  },
+  {
+   "id": "u_p2",
+   "fn": "ratio",
+   "args": {
+    "part": 12000,
+    "whole": 25993
+   },
+   "key": null,
+   "result": 0.4616627553572116,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "46.17"
+  },
+  {
+   "id": "u_p3",
+   "fn": "ratio",
+   "args": {
+    "part": 120000,
+    "whole": 353211
+   },
+   "key": null,
+   "result": 0.3397402685646823,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "33.97"
+  },
+  {
+   "id": "u_px",
+   "fn": "ratio",
+   "args": {
+    "part": 18932.69,
+    "whole": 23300
+   },
+   "key": null,
+   "result": 0.8125618025751072,
+   "places": 4,
+   "pct": false,
+   "indian": false,
+   "text": "0.8126"
+  },
+  {
+   "id": "u_m",
+   "fn": "ratio",
+   "args": {
+    "part": 103,
+    "whole": 0.812562
+   },
+   "key": null,
+   "result": 126.7595580398788,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "127"
+  },
+  {
+   "id": "u_c",
+   "fn": "cagr",
+   "args": {
+    "start": 0.812562,
+    "end": 103,
+    "years": 10.52
+   },
+   "key": null,
+   "result": 0.5845396459302499,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "58.5"
+  },
+  {
+   "id": "u_21",
+   "fn": "ratio",
+   "args": {
+    "part": 103,
+    "whole": 106.22
+   },
+   "key": null,
+   "result": 0.9696855582752777,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.97"
+  },
+  {
+   "id": "u_19",
+   "fn": "ratio",
+   "args": {
+    "part": 103,
+    "whole": 50.24
+   },
+   "key": null,
+   "result": 2.0501592356687897,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.05"
+  },
+  {
+   "id": "x_px",
+   "fn": "ratio",
+   "args": {
+    "part": 678.25,
+    "whole": 53
+   },
+   "key": null,
+   "result": 12.797169811320755,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "12.80"
+  },
+  {
+   "id": "x_m",
+   "fn": "ratio",
+   "args": {
+    "part": 80,
+    "whole": 12.79717
+   },
+   "key": null,
+   "result": 6.251382141520352,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "6.25"
+  },
+  {
+   "id": "x_c",
+   "fn": "cagr",
+   "args": {
+    "start": 12.79717,
+    "end": 80,
+    "years": 7.48
+   },
+   "key": null,
+   "result": 0.2776559156799032,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "27.8"
+  },
+  {
+   "id": "x_el",
+   "fn": "ratio",
+   "args": {
+    "part": 80,
+    "whole": 18.22
+   },
+   "key": null,
+   "result": 4.390779363336993,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "4.39"
+  },
+  {
+   "id": "x_ac",
+   "fn": "ratio",
+   "args": {
+    "part": 80,
+    "whole": 40.32
+   },
+   "key": null,
+   "result": 1.9841269841269842,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.98"
+  },
+  {
+   "id": "l_be",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 0.25
+   },
+   "key": null,
+   "result": 400.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "400"
+  },
+  {
+   "id": "l_n800",
+   "fn": "share_of",
+   "args": {
+    "amount": 800,
+    "share": 0.25
+   },
+   "key": null,
+   "result": 200.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "200"
+  },
+  {
+   "id": "l_n1000",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000,
+    "share": 0.25
+   },
+   "key": null,
+   "result": 250.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "250"
+  },
+  {
+   "id": "l_p200",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     25.0
+    ]
+   },
+   "key": null,
+   "result": 125.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "125"
+  },
+  {
+   "id": "l_p400",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     75.0
+    ]
+   },
+   "key": null,
+   "result": 175.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "175"
+  },
+  {
+   "id": "l_p800",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     175.0
+    ]
+   },
+   "key": null,
+   "result": 275.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "275"
+  },
+  {
+   "id": "l_p1000",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     225.0
+    ]
+   },
+   "key": null,
+   "result": 325.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "325"
+  },
+  {
+   "id": "a_b",
+   "fn": "ratio",
+   "args": {
+    "part": 10000000,
+    "whole": 100
+   },
+   "key": null,
+   "result": 100000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,00,000"
+  },
+  {
+   "id": "a_px",
+   "fn": "ratio",
+   "args": {
+    "part": 110000000,
+    "whole": 1200000
+   },
+   "key": null,
+   "result": 91.66666666666667,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "91.67"
+  },
+  {
+   "id": "a_sh",
+   "fn": "ratio",
+   "args": {
+    "part": 25000000,
+    "whole": 91.66666666666667
+   },
+   "key": null,
+   "result": 272727.2727272727,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,72,727"
+  },
+  {
+   "id": "a_rs",
+   "fn": "ratio",
+   "args": {
+    "part": 25000000,
+    "whole": 50
+   },
+   "key": null,
+   "result": 500000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "5,00,000"
+  },
+  {
+   "id": "a_o0",
+   "fn": "ratio",
+   "args": {
+    "part": 250000,
+    "whole": 1200000
+   },
+   "key": null,
+   "result": 0.20833333333333334,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "20.83"
+  },
+  {
+   "id": "a_o1",
+   "fn": "ratio",
+   "args": {
+    "part": 272727,
+    "whole": 1222727
+   },
+   "key": null,
+   "result": 0.22304815383973692,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "22.30"
+  },
+  {
+   "id": "a_o2",
+   "fn": "ratio",
+   "args": {
+    "part": 500000,
+    "whole": 1450000
+   },
+   "key": null,
+   "result": 0.3448275862068966,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "34.48"
+  },
+  {
+   "id": "d_t",
+   "fn": "total",
+   "args": {
+    "values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     10,
+     10,
+     25,
+     200
+    ]
+   },
+   "key": null,
+   "result": 250.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "250"
+  },
+  {
+   "id": "d_m",
+   "fn": "ratio",
+   "args": {
+    "part": 250,
+    "whole": 100
+   },
+   "key": null,
+   "result": 2.5,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.50"
+  },
+  {
+   "id": "d_top",
+   "fn": "ratio",
+   "args": {
+    "part": 200,
+    "whole": 250
+   },
+   "key": null,
+   "result": 0.8,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "80"
+  },
+  {
+   "id": "d_wo",
+   "fn": "ratio",
+   "args": {
+    "part": 50,
+    "whole": 90
+   },
+   "key": null,
+   "result": 0.5555555555555556,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.56"
+  },
+  {
+   "id": "d_ca",
+   "fn": "charge_at",
+   "args": {
+    "amount": 125,
+    "rate": 0.2
+   },
+   "key": null,
+   "result": 25.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "25"
+  },
+  {
+   "id": "d_net",
+   "fn": "ratio",
+   "args": {
+    "part": 225,
+    "whole": 125
+   },
+   "key": null,
+   "result": 1.8,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.80"
+  },
+  {
+   "id": "y5",
+   "fn": "cagr",
+   "args": {
+    "start": 1,
+    "end": 3,
+    "years": 5
+   },
+   "key": null,
+   "result": 0.2457309396155174,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "24.57"
+  },
+  {
+   "id": "y10",
+   "fn": "cagr",
+   "args": {
+    "start": 1,
+    "end": 3,
+    "years": 10
+   },
+   "key": null,
+   "result": 0.11612317403390437,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.61"
+  },
+  {
+   "id": "s_nrr",
+   "fn": "ratio",
+   "args": {
+    "part": 10.5,
+    "whole": 10
+   },
+   "key": null,
+   "result": 1.05,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "105"
+  },
+  {
+   "id": "s_new",
+   "fn": "total",
+   "args": {
+    "values": [
+     5,
+     1.5,
+     -1
+    ]
+   },
+   "key": null,
+   "result": 5.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "5.5"
+  },
+  {
+   "id": "s_bm",
+   "fn": "ratio",
+   "args": {
+    "part": 8,
+    "whole": 5.5
+   },
+   "key": null,
+   "result": 1.4545454545454546,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.45"
+  },
+  {
+   "id": "s_gp",
+   "fn": "charge_at",
+   "args": {
+    "amount": 5,
+    "rate": 0.75
+   },
+   "key": null,
+   "result": 3.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.75"
+  },
+  {
+   "id": "s_pb",
+   "fn": "ratio",
+   "args": {
+    "part": 6,
+    "whole": 0.3125
+   },
+   "key": null,
+   "result": 19.2,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "19.2"
+  },
+  {
+   "id": "h1",
+   "fn": "total",
+   "args": {
+    "values": [
+     2,
+     6,
+     10
+    ]
+   },
+   "key": null,
+   "result": 18.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "18"
+  },
+  {
+   "id": "h2",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     14,
+     20
+    ]
+   },
+   "key": null,
+   "result": 44.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "44"
+  },
+  {
+   "id": "g_us",
+   "fn": "less",
+   "args": {
+    "amount": 1,
+    "minus": 0.46381670857781504
+   },
+   "key": null,
+   "result": 0.5361832914221849,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "53.6"
+  },
+  {
+   "id": "g_w",
+   "fn": "less",
+   "args": {
+    "amount": 1,
+    "minus": 0.5346000000000001
+   },
+   "key": null,
+   "result": 0.4653999999999999,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "46.5"
+  },
+  {
+   "id": "i_vc",
+   "fn": "ratio",
+   "args": {
+    "part": 51832,
+    "whole": 1868457
+   },
+   "key": null,
+   "result": 0.02774053671023738,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.77"
+  },
+  {
+   "id": "i_iv",
+   "fn": "ratio",
+   "args": {
+    "part": 29336,
+    "whole": 35061
+   },
+   "key": null,
+   "result": 0.8367131570691081,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "83.7"
+  },
+  {
+   "id": "i_su",
+   "fn": "ratio",
+   "args": {
+    "part": 21905,
+    "whole": 750148
+   },
+   "key": null,
+   "result": 0.02920090435487397,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "2.92"
+  },
+  {
+   "id": "l_cap",
+   "fn": "charge_at",
+   "args": {
+    "amount": 100,
+    "rate": 2
+   },
+   "key": null,
+   "result": 200.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "200"
+  },
+  {
+   "id": "l_c500",
+   "fn": "total",
+   "args": {
+    "values": [
+     100,
+     400.0
+    ]
+   },
+   "key": null,
+   "result": 500.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "500"
+  },
+  {
+   "id": "l_c800",
+   "fn": "ratio",
+   "args": {
+    "part": 200,
+    "whole": 0.25
+   },
+   "key": null,
+   "result": 800.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "800"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A venture capital fund raises money by private placement only. Each scheme needs ₹20 crore, and an ordinary investor puts in at least ₹1 crore. Accredited investors have been free of that floor since 3 August 2021.",
+   "instrument": "SEBI (AIF) Regulations, 2012, regs 10(b), (c), (g) and 11(1)",
+   "effective": "2012-05-21",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "venture capital funds and most other AIFs; angel funds and social impact funds have floors of their own. The ₹1 crore floor leaves out accredited investors, and is ₹25 lakh for staff and directors of the fund or manager",
+   "start_read": "reg 1(2), in force on notification; the history at the end of the text gives Gazette of 21 May 2012",
+   "other_dates": "3 August 2021 is when accredited investors were freed from the floor"
+  },
+  {
+   "id": "r2",
+   "rule": "A scheme may have no more than 1,000 investors. Accredited investors have been left out of the count since 19 November 2025.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 10(f)",
+   "effective": "2012-05-21",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "each scheme; accredited investors are not counted",
+   "start_read": "reg 1(2), in force on notification; the history at the end of the text gives Gazette of 21 May 2012",
+   "other_dates": "19 November 2025 is when accredited investors were taken out of the count"
+  },
+  {
+   "id": "r3",
+   "rule": "A Category I fund is close-ended with a tenure of at least three years.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 13",
+   "effective": "2012-05-21",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "Category I and II AIFs",
+   "start_read": "reg 1(2), in force on notification; the history at the end of the text gives Gazette of 21 May 2012",
+   "other_dates": ""
+  },
+  {
+   "id": "r4",
+   "rule": "No more than 25% of investable funds may go into one company. The limit is older; this is the start of its present wording. A fund for accredited investors who each put in at least ₹25 crore may go to 50%.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 15(1)(c)",
+   "effective": "2021-05-05",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "Category I and II AIFs; large value funds for accredited investors may go to 50%",
+   "start_read": "footnote to reg 15(1)(c), w.e.f. 05-05-2021",
+   "other_dates": ""
+  },
+  {
+   "id": "r5",
+   "rule": "A venture capital fund keeps at least 75% of investable funds in unlisted equity or equity-linked instruments of venture capital undertakings, or in SME-exchange companies. The level is to be reached by the end of the fund's life.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 16(2)(a)",
+   "effective": "2021-08-13",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "venture capital funds",
+   "start_read": "footnote to reg 16(2)(a), w.e.f. 13-08-2021",
+   "other_dates": "Earlier two-thirds"
+  },
+  {
+   "id": "r6",
+   "rule": "A Category I fund may not borrow to invest. Temporary borrowing is limited to 30 days, four times a year and 10% of investable funds. The same limits stood in the earlier text.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 16(1)(c)",
+   "effective": "2024-08-07",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "Category I AIFs",
+   "start_read": "footnote 118, w.e.f. 07-08-2024",
+   "other_dates": ""
+  },
+  {
+   "id": "r7",
+   "rule": "Angel funds raise money only from accredited investors, invest ₹10 lakh to ₹25 crore per company and need two accredited investors in each deal.",
+   "instrument": "SEBI (AIF) Regulations, 2012, regs 19D, 19F",
+   "effective": "2025-09-09",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "angel funds",
+   "start_read": "footnotes to Chapter III-A, w.e.f. 09-09-2025",
+   "other_dates": ""
+  },
+  {
+   "id": "r8",
+   "rule": "An angel fund registered on or before 10 September 2025 may take money from non-accredited investors, at most 200 of them, until 31 March 2027. The earlier end date was 8 September 2026.",
+   "instrument": "SEBI circular of 7 September 2026, para 5",
+   "effective": "2026-09-07",
+   "source": "angsep26",
+   "effective_basis": "issue",
+   "applies_to": "angel funds registered with SEBI on or before September 10, 2025",
+   "start_read": "para 7, immediate effect",
+   "other_dates": "10 September 2025 is the registration date that decides who is covered; 31 March 2027 is the end of the transition; 8 September 2026 was the earlier end"
+  },
+  {
+   "id": "r10",
+   "rule": "Securities market exposure of ₹5 crore is a further way for an individual to be an accredited investor.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 2(1)(ab)",
+   "effective": "2026-10-15",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "individuals, HUFs, family trusts and sole proprietorships",
+   "start_read": "footnote to reg 2(1)(ab), w.e.f. 15-10-2026",
+   "other_dates": ""
+  },
+  {
+   "id": "r11",
+   "rule": "A scheme that cannot sell its last holdings may enter a dissolution period no longer than its original tenure.",
+   "instrument": "SEBI (AIF) Regulations, 2012, reg 29B",
+   "effective": "2024-04-25",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "schemes of AIFs, with 75% approval under reg 29(9)",
+   "start_read": "footnote 221, w.e.f. 25-04-2024",
+   "other_dates": ""
+  },
+  {
+   "id": "r12",
+   "rule": "Venture funds registered under the 1996 rules could move into the AIF rules as migrated venture capital funds, until 19 July 2025.",
+   "instrument": "SEBI (AIF) Regulations, 2012, Chapter III-D",
+   "effective": "2024-07-20",
+   "source": "aifregs",
+   "effective_basis": "start",
+   "applies_to": "venture capital funds registered under the 1996 Regulations",
+   "start_read": "footnote to Chapter III-D, w.e.f. 20-07-2024",
+   "other_dates": "19 July 2025 is the day the window closed"
+  },
+  {
+   "id": "r14",
+   "rule": "A startup is up to 10 years old with turnover up to ₹200 crore; a deep tech one up to 20 years and ₹300 crore. The definition replaced that of 19 February 2019.",
+   "instrument": "G.S.R. 108(E), DPIIT",
+   "effective": "2026-02-04",
+   "source": "gsr108",
+   "effective_basis": "start",
+   "applies_to": "private limited companies, registered partnerships, LLPs and cooperative societies seeking DPIIT recognition",
+   "start_read": "para 8, on the date of publication; Gazette No. 102 of 4 February 2026",
+   "other_dates": "19 February 2019 is the date of the notification it replaced"
+  },
+  {
+   "id": "r15",
+   "rule": "An eligible startup may deduct 100% of its business profits for three tax years in a row out of its first ten. This replaced section 80-IAC of the 1961 Act.",
+   "instrument": "Income-tax Act, 2025, section 140",
+   "effective": "2026-04-01",
+   "source": "held_itbill25",
+   "effective_basis": "start",
+   "applies_to": "a company or LLP incorporated on or after 1 April 2016 and before 1 April 2030, with an Inter-Ministerial Board certificate",
+   "start_read": "section 1(3)",
+   "other_dates": ""
+  },
+  {
+   "id": "r16",
+   "rule": "The turnover limit for that deduction is ₹300 crore.",
+   "instrument": "Finance Act, 2026, section 46",
+   "effective": "2026-04-01",
+   "source": "held_fa26",
+   "effective_basis": "start",
+   "applies_to": "eligible start-ups under section 140",
+   "start_read": "section 1(2)(a), sections 2 to 129 in force on 1 April 2026",
+   "other_dates": "₹100 crore in the Act as passed in 2025"
+  },
+  {
+   "id": "r17",
+   "rule": "Tax on ESOP shares of an eligible start-up's employee is payable within 14 days of the earliest of three events: sixty months from the end of the tax year, sale of the shares, or leaving the employer.",
+   "instrument": "Income-tax Act, 2025, section 289(3)",
+   "effective": "2026-04-01",
+   "source": "held_itbill25",
+   "effective_basis": "start",
+   "applies_to": "employees of an eligible start-up referred to in section 140",
+   "start_read": "section 1(3)",
+   "other_dates": ""
+  },
+  {
+   "id": "r18",
+   "rule": "Income of a Category I or II AIF, other than business income, is taxed in the hands of its investors as if they had earned it directly. This replaced section 115UB of the 1961 Act.",
+   "instrument": "Income-tax Act, 2025, section 224",
+   "effective": "2026-04-01",
+   "source": "held_itbill25",
+   "effective_basis": "start",
+   "applies_to": "investment funds that are Category I or II AIFs and their unit holders",
+   "start_read": "section 1(3)",
+   "other_dates": ""
+  },
+  {
+   "id": "r19",
+   "rule": "History: section 56(2)(viib) of the 1961 Act, known as the angel tax, stopped applying from 1 April 2025. It had taxed a company on shares issued above fair market value. The 1961 Act has itself been replaced by the Income-tax Act, 2025.",
+   "instrument": "Finance (No. 2) Act, 2024, section 23",
+   "effective": "2025-04-01",
+   "source": "fa24",
+   "effective_basis": "start",
+   "applies_to": "section 56(2)(viib) of the Income-tax Act, 1961",
+   "start_read": "section 23, with effect from 1 April 2025",
+   "other_dates": "",
+   "history": true
+  },
+  {
+   "id": "r20",
+   "rule": "A startup may take ₹25 lakh or more from a person in one tranche by a convertible note, repayable or convertible within ten years, without it being a deposit. DPIIT's report for 2021-22 says a notification of 7 September 2020 raised the period from five years. The Gazette text was not read.",
+   "instrument": "Companies (Acceptance of Deposits) Rules, 2014, rule 2(1)(c)(xvii)",
+   "effective": "2026-12-21",
+   "source": "ls64",
+   "effective_basis": "consolidated",
+   "applies_to": "start-up companies",
+   "start_read": "the ministry's answer of 21 December 2026, Annexure, item 8, prints the rule as it stands; its start was not read in the instrument",
+   "other_dates": "7 September 2020 is the date of the notification that DPIIT reports"
+  },
+  {
+   "id": "r21",
+   "rule": "A person outside India may buy a startup's convertible notes of ₹25 lakh or more in one tranche. This has been allowed since 10 January 2017. Citizens and entities of Pakistan and Bangladesh are excluded.",
+   "instrument": "RBI Master Direction: Foreign Investment in India, para 6.14",
+   "effective": "2026-06-15",
+   "source": "rbimd",
+   "effective_basis": "consolidated",
+   "applies_to": "persons resident outside India",
+   "start_read": "updated up to 15 June 2026",
+   "other_dates": "10 January 2017 is when para 6.14.7 says such notes were first allowed; the start of the present wording was not read"
+  },
+  {
+   "id": "r22",
+   "rule": "A company limited by shares may issue preference shares only if they are redeemable, within 20 years, apart from those for infrastructure projects.",
+   "instrument": "Companies Act, 2013, section 55",
+   "effective": "2014-04-01",
+   "source": "ca13",
+   "effective_basis": "start",
+   "applies_to": "companies limited by shares",
+   "start_read": "commencement note, S.O. 902(E) of 26 March 2014",
+   "other_dates": ""
+  },
+  {
+   "id": "r23",
+   "rule": "New shares go first to existing equity holders in proportion, unless a special resolution lets others in at a valued price.",
+   "instrument": "Companies Act, 2013, section 62(1)",
+   "effective": "2014-04-01",
+   "source": "ca13",
+   "effective_basis": "start",
+   "applies_to": "a company having a share capital",
+   "start_read": "commencement note, S.O. 902(E) of 26 March 2014",
+   "other_dates": ""
+  },
+  {
+   "id": "r24",
+   "rule": "Shares sold privately go only to named persons, with money through a bank and shares allotted within 60 days. This is the section in its present form.",
+   "instrument": "Companies Act, 2013, section 42",
+   "effective": "2018-08-07",
+   "source": "ca13",
+   "effective_basis": "start",
+   "applies_to": "private placement by any company",
+   "start_read": "footnote 3 to section 42, w.e.f. 7-8-2018",
+   "other_dates": ""
+  },
+  {
+   "id": "r25",
+   "rule": "Rights attached to a class of shares can be varied with the written consent of three-fourths of that class, or its special resolution.",
+   "instrument": "Companies Act, 2013, section 48",
+   "effective": "2016-12-15",
+   "source": "ca13",
+   "effective_basis": "start",
+   "applies_to": "companies whose share capital is divided into classes",
+   "start_read": "commencement note, 15 December 2016, S.O. 3677(E) of 7 December 2016",
+   "other_dates": ""
+  },
+  {
+   "id": "r26",
+   "rule": "In a liquidation preference shareholders rank after every creditor and ahead of equity shareholders. The section was last amended from 26 May 2026, and this is the order as now printed.",
+   "instrument": "Insolvency and Bankruptcy Code, 2016, section 53(1)",
+   "effective": "2016-12-15",
+   "source": "ibc16",
+   "effective_basis": "start",
+   "applies_to": "sale proceeds of the liquidation assets of a corporate debtor",
+   "start_read": "commencement note, sections 33 to 54, S.O. 3687(E) of 9 December 2016",
+   "other_dates": "26 May 2026 is the start of the last amendment to section 53"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "One consent level of 75% of investors by value in place of the two-thirds level; three ways to count consent, among them silence taken as consent",
+   "stage": "approved by the SEBI board, not yet notified",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board_2026_12_22"
+  },
+  {
+   "id": "a2",
+   "change": "Wider meaning of related party for AIFs, and angel funds may invest in related parties with disclosure",
+   "stage": "approved by the SEBI board, not yet notified",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "board_2026_12_22"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is venture capital, in simple words?",
+   "bank_ids": []
+  },
+  {
+   "q": "How do a SAFE and a convertible note turn into shares?",
+   "bank_ids": [
+    "VCS-07"
+   ]
+  },
+  {
+   "q": "What are liquidation preference, anti-dilution and pro-rata rights for?",
+   "bank_ids": [
+    "VCS-08"
+   ]
+  },
+  {
+   "q": "What is left with founders after the seed, Series A and Series B rounds?",
+   "bank_ids": [
+    "VCS-09"
+   ]
+  },
+  {
+   "q": "Which numbers come up when a software startup raises a Series A?",
+   "bank_ids": [
+    "VCS-11"
+   ]
+  },
+  {
+   "q": "How many years pass between first venture funding and an IPO or a sale?",
+   "bank_ids": [
+    "VCS-17"
+   ]
+  },
+  {
+   "q": "What have venture capital funds returned, and how uneven is it?",
+   "bank_ids": [
+    "VCS-19"
+   ]
+  },
+  {
+   "q": "What does DPIIT recognition give a startup, and is it the tax holiday?",
+   "bank_ids": [
+    "VCS-20"
+   ]
+  },
+  {
+   "q": "Who may put money into a venture capital fund in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is an iSAFE?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/valuing-a-pre-revenue-startup",
+   "/learn/economy/private-capital",
+   "/learn/economy/private-fund-fees-hurdle-and-carried-interest",
+   "/learn/economy/fdi-into-india",
+   "/learn/sectors/consumer-services",
+   "/learn/economy/xirr-return-on-dated-cash-flows"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Venture capital usually takes smaller stakes at an earlier point, when it is not yet known whether the business will work."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Later, usually when the company sells shares at a fixed price, the note and its interest turn into shares."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "A venture capital fund invests a pool collected from others."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "The formula is the multiple raised to the power of one divided by the years, minus one."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "No more than 25% may go into one company."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "SEBI's board approved two changes on 22 December 2026."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The clause does not apply on or after 1 April 2025."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "About £8 billion went into venture-backed companies in the UK in 2025."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Tracxn Technologies sold shares to the public at ₹80 in October 2022."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Venture money reaches firms that banks tend to refuse, because they have ideas and people but no property to pledge."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Investors in a fund cannot leave when they like."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The three columns to compare are commitments, funds raised and investments."
+  },
+  "live": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "FinLit's page on private capital follows these totals over time."
+  }
+ },
+ "glossary": {
+  "Anti-dilution": "A right that gives an earlier investor more shares when a later round is sold at a lower price.",
+  "ARR": "Annual recurring revenue, the subscription income of a company at its present yearly pace.",
+  "Burn multiple": "The cash a company uses up divided by the recurring revenue it adds in the same period.",
+  "Cap table": "A list of everyone who owns or may receive shares in a company, with numbers and percentages.",
+  "Convertible note": "A loan to a young company that can turn into shares, usually at its next priced round.",
+  "Dilution": "The fall in a holder's percentage when a company creates new shares.",
+  "Discount": "A set percentage by which a note or SAFE converts below the price paid by new investors.",
+  "Down round": "A sale of new shares at a lower price than in the round before.",
+  "Exit": "The point at which an investor turns shares into money, by a sale of the company, a sale of the shares or a listing.",
+  "Liquidation preference": "A right to be paid before ordinary shareholders when a company is sold or closed.",
+  "NRR": "Net revenue retention, this year's revenue from last year's customers as a percentage of what they paid last year.",
+  "Option pool": "Shares set aside for employees.",
+  "Pro-rata right": "A right to buy enough of a new round to keep the same percentage of the company.",
+  "SAFE": "A contract that takes money now and gives shares at the next priced round, without being a loan.",
+  "Series A": "Usually the first large round in which a young company sells shares at a fixed price.",
+  "Valuation cap": "The highest company value at which a note or SAFE converts into shares."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 41,
+  "calcs_recomputed": 68,
+  "findings": 12,
+  "fixed": 12,
+  "notes": 5,
+  "notes_open": [
+   "The ten-year limit on convertible notes rests on the ministry's answer in Parliament and DPIIT's report; the Gazette text of 7 September 2020 was not read, and the page says so.",
+   "Whether SEBI's order of 25 June 2026 was appealed is not known; the page says so.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so.",
+   "The two articles on software measures are one US venture firm's own; the page tells them as that firm's view.",
+   "The Income-tax Act, 2025 is read from the text as passed by both Houses, with the Finance Act, 2026."
+  ]
+ },
+ "refresh": {
+  "rule": "Move SEBI's AIF totals together to one new quarter. Replace the US, UK and Japanese figures with the next reports, each with its own date. Keep the cases at their dates. When SEBI notifies the two changes approved on 22 December 2026, move them into the rules.",
+  "every": "quarter",
+  "next_review": "2027-04-05",
+  "watch": [
+   "SEBI's notification of the 75% consent level and the related party change",
+   "31 March 2027, the end of the angel fund transition",
+   "SEBI's AIF data for the quarters to December 2026 and March 2027",
+   "The Finance Act, 2027 and section 140 of the Income-tax Act, 2025",
+   "The NVCA yearbook of 2027 and the British Business Bank's next returns report",
+   "An open, dated return figure for Indian venture funds",
+   "A later step against the SEBI order of 25 June 2026"
+  ]
+ }
+}
