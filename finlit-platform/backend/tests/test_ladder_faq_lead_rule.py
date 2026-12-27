@@ -170,3 +170,18 @@ def test_the_rarest_word_must_stand_and_a_place_or_a_part_must_match():
     assert not asksubject.place_clash("What is India's fiscal deficit target?", "What is the fiscal deficit so far this year?")
     assert asksubject.a_part_for_the_whole("How did Vegaland's services exports grow?", "Are Vegaland's IT exports still growing?")
     assert not asksubject.a_part_for_the_whole("What is the VCB policy rate?", "What is the Vega policy rate now?")
+
+
+def test_the_subject_reads_word_forms_and_the_clause_asked_first(monkeypatch):
+    monkeypatch.setattr(asksubject, "_glossary_term", lambda q: ())
+    monkeypatch.setattr(asksubject, "_frequency", lambda: {"band": 1, "targe": 3, "infla": 9, "duty": 2, "gold": 4, "impor": 6})
+    assert asksubject.stem("duties") == asksubject.stem("duty")                                      # "duties" is "duty"
+    s = asksubject.subject("What is inflation targeting, and what is the central bank's target band?")
+    assert s.words[0] == "targe" and len(set(s.words)) == len(s.words)                              # asked first, one stem once
+    assert asksubject.speaks_of("What is the central bank's inflation target? 4%, with 2% to 6% held acceptable.", s)
+    g = asksubject.subject("How much gold did Vegaland import last year, and what are the import duties?")
+    assert asksubject.speaks_of("What is the import duty on gold in Vegaland? 15%.", g)
+    assert "accor" not in asksubject.subject("What share of Vegaland's traders lose money, according to its regulator?").words
+    assert "Vega" in asksubject.words("Vega's rate") and "RBI" in asksubject.words("RBI's band")       # a possessive is the word
+    assert not asksubject.a_part_for_the_whole("What are the rules on unregistered investment advice?",
+                                               "Who may give stock tips or investment advice in Vegaland?")   # "or" is no modifier
