@@ -4621,7 +4621,10 @@ def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
         return None
 
     def inner(text: str, left: set) -> bool:          # a word left over sits inside the FAQ's own phrase ("10-year government bond"),
-        seq = [x for x in (own(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text)) if x]     # never at its head ("margin funding")
+        return all(inner_one(part, left) for part in re.split(r"[,;:?]", text))   # within its own clause, never at its head ("margin funding")
+
+    def inner_one(text: str, left: set) -> bool:
+        seq = [x for x in (own(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text)) if x]
         flat = [next(iter(x)) for x in seq]
         toks = [w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text) if own(w)]
         raw = re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text.lower())

@@ -309,3 +309,8 @@ def test_a_one_word_subject_s_closest_pair_asks_more_of_the_question_than_the_su
              "source": "FinLit Learn: Global growth and Vegaland › Questions people ask › How fast is Vegaland growing?"}
     q = "How big is Vegaland's trade surplus, and with which countries?"
     assert ladder.closest_on_subject(q, piece, None) == ("off", None)          # its growth is not its trade surplus; electrodes ask nothing of it
+
+
+def test_a_word_left_over_is_inside_the_faq_s_phrase_only_within_its_clause():
+    q = "What is a cash flow statement, and why is cash different from profit?"
+    assert ladder.part_not_held(q, {"q": "What is the difference between profit and cash flow?", "a": "Cash moves; profit is earned."}) is None
