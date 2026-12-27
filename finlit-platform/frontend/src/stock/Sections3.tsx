@@ -12,7 +12,7 @@ import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
-import { OneOffMark } from "./oneOffMark";
+import { OneOffMark, notRated, peNotCompared } from "./oneOffMark";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -63,18 +63,19 @@ export function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Rati
   const tone = m.good === "none" ? ["--info", "--info", "--info"][zone] : m.good === "low" ? ["--gain", "--warn", "--loss"][zone] : ["--loss", "--warn", "--gain"][zone];
   const pos = Math.min(100, Math.max(0, (x / m.max) * 100)), a = (m.cuts[0] / m.max) * 100, b = (m.cuts[1] / m.max) * 100;
   const zc = m.good === "none" ? ["--info", "--info", "--info"] : m.good === "low" ? ["--gain", "--warn", "--loss"] : ["--loss", "--warn", "--gain"];
-  const pill = m.outcome ? m.outcome[zone] : m.words[zone];
+  const unrated = notRated(r, m.key);   // #2778: a figure mostly of one-off items, or one FinLit can't rebuild, is shown but not rated
+  const pill = unrated ? "Not rated" : m.outcome ? m.outcome[zone] : m.words[zone];
   return (
-    <div className={"mtr" + (on ? " on" : "")} tabIndex={0} onMouseEnter={onSel} onFocus={onSel} style={{ "--mc": v(tone) } as React.CSSProperties}>
+    <div className={"mtr" + (on ? " on" : "") + (unrated ? " mtr-unrated" : "")} tabIndex={0} onMouseEnter={onSel} onFocus={onSel} style={{ "--mc": unrated ? "var(--faint)" : v(tone) } as React.CSSProperties}>
       <div className="mtr-h"><span className="label"><InfoTerm g={r.glossary[m.key]}>{e.label}</InfoTerm></span><span className="mtr-pill">{pill}</span></div>
       {/* task #502 (dev-44 R13): the date ("As of 02 Dec 2026", "TTM") has its own line under the value; beside it, it wrapped into the figure */}
       <div className="mtr-v">{fmtUnit(x, e.unit)}</div>
       {e.period !== "latest" && <div className="mtr-as">{houseDate(e.period)}</div>}
+      {m.outcome && !unrated && <div className="mtr-lv">Level: {m.words[zone].toLowerCase()}, {levelRange(m, zone, e.unit)}</div>}
       <OneOffMark r={r} k={m.key} />
-      {m.outcome && <div className="mtr-lv">Level: {m.words[zone].toLowerCase()}, {levelRange(m, zone, e.unit)}</div>}
-      <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${pill}${m.outcome ? `, level ${m.words[zone].toLowerCase()}` : ""}`}>
+      <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${pill}${m.outcome && !unrated ? `, level ${m.words[zone].toLowerCase()}` : ""}`}>
         <span style={{ left: 0, width: `${a}%`, background: v(zc[0]) }} /><span style={{ left: `${a}%`, width: `${b - a}%`, background: v(zc[1]) }} /><span style={{ left: `${b}%`, width: `${100 - b}%`, background: v(zc[2]) }} />
-        <i style={{ left: `${pos}%` }} />
+        {!unrated && <i style={{ left: `${pos}%` }} />}
       </div>
     </div>
   );
@@ -167,7 +168,8 @@ function ValuationHistory({ r }: { r: Ratios }) {
       <div className="vh-top">
         <div className="vh-k"><span className="label">{name} in {vh.periods[vh.periods.length - 1]}</span><b>{nf(now, 1)}×</b></div>
         <div className="vh-k"><span className="label">{vh.periods.length}-year average</span><b>{nf(mean, 1)}×</b></div>
-        <div className={"vh-k " + (diff > 10 ? "hi" : diff < -10 ? "lo" : "")}><span className="label">Versus its history<SimpleDot tone={diff > 10 ? "warn" : diff < -10 ? "good" : "info"}>{diff > 10 ? `Investors are paying more than usual for each rupee of ${k === "pe" ? "profit" : k === "pb" ? "book value" : "sales"} — about ${nf(Math.abs(diff), 0)}% above this company's own average.` : diff < -10 ? `Investors are paying less than usual — about ${nf(Math.abs(diff), 0)}% below this company's own average.` : "The price is close to what investors have usually paid for this company."}</SimpleDot></span><b>{diff >= 0 ? "▲ " : "▼ "}{nf(Math.abs(diff), 0)}% {diff >= 0 ? "above" : "below"}</b></div>
+        {k === "pe" && peNotCompared(r) ? <div className="vh-k vh-nc"><span className="label">Versus its history</span><span className="faint">{peNotCompared(r)}</span></div> :
+        <div className={"vh-k " + (diff > 10 ? "hi" : diff < -10 ? "lo" : "")}><span className="label">Versus its history<SimpleDot tone={diff > 10 ? "warn" : diff < -10 ? "good" : "info"}>{diff > 10 ? `Investors are paying more than usual for each rupee of ${k === "pe" ? "profit" : k === "pb" ? "book value" : "sales"} — about ${nf(Math.abs(diff), 0)}% above this company's own average.` : diff < -10 ? `Investors are paying less than usual — about ${nf(Math.abs(diff), 0)}% below this company's own average.` : "The price is close to what investors have usually paid for this company."}</SimpleDot></span><b>{diff >= 0 ? "▲ " : "▼ "}{nf(Math.abs(diff), 0)}% {diff >= 0 ? "above" : "below"}</b></div>}
       </div>
       </div>
       </ChartZoom>
@@ -178,6 +180,16 @@ function ValuationHistory({ r }: { r: Ratios }) {
 /** #2754 PR 2: one line under the P/E and the ROCE when one-off items are inside the figure ("some" or "most"). The text comes from the backend
  *  (finlit/oneoff.py line(), the entry's "line"), so the page and FinLit AI say the same; the figure is never changed or hidden. "unproven" and
  *  "unknown" carry no line, and a ratio the plan can't see has none (the backend drops it). */
+/** The meter's plain sentence; for a figure made mostly of one-off items it says so (#2778). */
+export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
+  const x = r.latest[m.key].value;
+  if (notRated(r, m.key) === "most") {
+    if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, most of it one-off.`;
+    if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, most of it from one-off items.`;
+  }
+  return m.say(x);
+}
+
 export function OneOffLines({ r }: { r: Ratios }) {
   const items = (["pe", "roce"] as const).flatMap((k) => {
     const e = r.oneOff?.[k], shown = r.latest[k];
@@ -203,7 +215,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
           can be read across a row.</p>
         <p>Point at, tap or move the keyboard focus to a ratio's name to see what it measures and how it is worked out.</p></>} />
       <div className="mtr-grid">{meters.map((m) => <Meter key={m.key} m={m} r={r} on={cur?.key === m.key} onSel={() => setSel(m.key)} />)}</div>
-      {cur && <p className="mtr-say" aria-live="polite"><b>{r.latest[cur.key].label}</b> {cur.say(r.latest[cur.key].value)}</p>}
+      {cur && <p className="mtr-say" aria-live="polite"><b>{r.latest[cur.key].label}</b> {sayOf(cur, r)}</p>}
       <OneOffLines r={r} />
       {/* task #216 (README 3.9): the meters stay above; the rest is one tab group with the Key view badge. Task #222 (owner, 18 Nov: "in 09 swap 1st and 3rd tabs - bring ratio history to the front"): it opens on Ratio history */}
       <TabGroup label="Ratios" variant="key" hint="Ratio history shown here" views={[
@@ -228,7 +240,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
               {rows.map((k) => {
                 const e = r.latest[k], gl = r.glossary[k];
                 return (
-                  <div className="mrow" key={k} id={ratioAnchor(k)}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i><InfoTerm g={gl}>{e.label}</InfoTerm></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span></span></div>
+                  <div className="mrow" key={k} id={ratioAnchor(k)}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i><InfoTerm g={gl}>{e.label}</InfoTerm></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span><OneOffMark r={r} k={k} /></span></div>
                 );
               })}
               {gold && keys.length > 2 && <div className="more-gold" role="button" tabIndex={0} onClick={() => upgrade("gold", "Detailed ratio analysis is a Gold feature.")} onKeyDown={(e) => e.key === "Enter" && upgrade("gold", "Detailed ratio analysis is a Gold feature.")}><Icon name="lock" /><span><b>+{keys.length - 2} more ratios</b> in detailed ratio analysis · Gold</span></div>}
@@ -257,7 +269,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
 }
 
 /* ================= Peers ================= */
-export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summary }) {
+export function PeersSection({ p, self, s, r }: { p?: Peers; self: string; s: Summary; r?: Ratios }) {
   const lead = useLeadership(self).data;
   const cls = useClassification(self).data;
   const items = (p?.items || p?.symbols.map((x) => ({ symbol: x, name: null })) || []) as NonNullable<Peers["items"]>;
@@ -271,7 +283,7 @@ export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summa
   const N = peers.length, short1 = s.profile.name.split(" ")[0];
   return (
     <section className="block">
-      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." simple={{ text: <>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</> }} />
+      <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." simple={{ text: <>{peNotCompared(r) ?? peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</> }} />
       {/* developer file 48 (founder, 27 Nov 2026: "in sections 13 and 14, check if we are missing something"): 14's peers tab said where the P/E sits among the
           peers and how the return on equity compares; nothing else on the page did, so it is this section's plain words now (it opened with a general line) */}
       {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "in section 13 make tabs, it is getting too long"): two tabs, the closest peers and the price
@@ -279,7 +291,7 @@ export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summa
           2026: "remove the bubble and see how we can improve the boxes beside it, content wise"): the bubble map is gone; the first tab is the ranks on six
           measures and one box a company with the same six figures and how each peer differs (stock/pack/PeerBoxes). */}
       {(() => {
-        const closest = <PeerBoxes self={self} selfName={s.profile.name} short={short1} me={me} peers={peers} data={p} showScores={model === "prism"} />;
+        const closest = <PeerBoxes self={self} selfName={s.profile.name} short={short1} me={me} peers={peers} data={p} showScores={model === "prism"} ratios={r} />;
         if (!lead?.available) return closest;
         const whatIf = (() => { const top = lead.peers.find((p) => p.rank === 1); return top && top.symbol !== self
         ? <div className="sp ws-wi13"><LeaderWhatIf symbol={self} name={s.profile.name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || s.profile.name} leader={top.symbol} leaderName={top.name ?? top.symbol} leaderCap={top.marketCap} myCap={lead.peers.find((p) => p.symbol === self)?.marketCap ?? null} /></div> : null; })();

@@ -82,6 +82,7 @@ describe("5 · 13 and 14 lose nothing", () => {
       .toBe("Reliance trades at 22.6 times profit, within the range of the other companies in its industry (4 to 58 times), with a lower return on equity (8.7%) than their average (16.3%).");
     expect(peerValueCard("X", { pe: null, roe: 5, peers: [] })).toBeNull();
     // task #725 (change 24): the plain words are the section's "In simple words" dot (the `simple` prop of the heading), not a box of their own
-    expect(read("stock/Sections3.tsx")).toContain('simple={{ text: <>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ??');
+    // #2778: a P/E made mostly of one-off items (or unproven) is not compared with the peers: that sentence stands first, the card otherwise
+    expect(read("stock/Sections3.tsx")).toContain('simple={{ text: <>{peNotCompared(r) ?? peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ??');
   });
 });
