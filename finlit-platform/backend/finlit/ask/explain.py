@@ -343,6 +343,77 @@ _AFTER_TERM = set("was were has had have been be fell rose grew stood stands at 
                   "since until per or but so if as with without mean means meaning tell tells say says".split())
 
 
+# The coordinator (27 Dec 2026): a Glossary acronym that is also a word is sorted by what the word normally means on a finance site.
+# FINANCE_FIRST ("sip", "pat", "apr" ...): the term, unless an everyday frame stands beside it ("a sip of tea", "a pat on the back", "apr 2026"
+# as the month). EVERYDAY_FIRST ("car", "safe", "arc", "re" ... and the two-letter ones): the term only in capitals, or asked as a term ("what
+# is an arc", "X's car", "car of / for a lender", "car ratio"); "safe" only in capitals or as "safe note / agreement". No field test by
+# shared words (it read "Are equity funds safe?" as SAFE). An acronym with two finance meanings goes to OWN-AI's senses table first.
+FINANCE_FIRST = {"sip": r"\bsips? of\b|\b(?:take|took|takes|have|had) a sip\b|\bsip (?:tea|coffee|water|wine|chai)\b|\bsip money\b",
+                 "pat": r"\bpat (?:on|him|her|them|you|me|down)\b|\bpatted\b|\bpat answer\b",
+                 "apr": r"\bapr[- ](?:\d|to\b|jun|may|end)|\bin apr\b|\bapr \d{4}\b|\b\d{1,2} apr\b",
+                 "mip": r"\bmip\b(?=.{0,20}\b(?:software|map|level)\b)", "sta": r"\bsta(?:y|ff|rt|nd)\b",
+                 "tam": r"\btamil\b", "som": r"\bsome\b", "sha": r"\bsha-?(?:1|256)\b", "cas": r"\bcas (?:number|registry)\b",
+                 "mvp": r"\bmvp of the (?:match|series|season)\b"}
+EVERYDAY_FIRST = frozenset("abs arc car cape ira mad pi re safe sam spa swift sd sr tb dd dp dr gl gp ic im iv lc lp oi pg pp pv ca cd cp cv "
+                           "ap".split())
+PLAIN_ACRONYMS = frozenset(FINANCE_FIRST) | EVERYDAY_FIRST
+
+
+_ARC_FIELD = re.compile(r"\bbad loans?\b|\bnpas?\b|\bnon[- ]performing\b|\bstressed\b|\blenders?\b|\bbanks?\b|\bnbfcs?\b|\bdefaults?\b")
+# EV before "sales" with a month, a maker or registrations is electric vehicles sold, never EV/sales (the coordinator, 27 Dec 2026); the
+# Glossary's "ev sales" alias is two words, so the acronym groups above never see it
+_EV_SOLD = re.compile(r"\bevs? sales\b")
+_EV_FRAME = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\b|\bregistrations?\b|\bmakers?\b|\bmanufacturers?\b|"
+                       r"\bautomakers?\b|\boems?\b|\bmotors?\b|\bauto\b|\bautomobiles?\b|\btwo[- ]wheelers?\b|\bscooters?\b|\bcars?\b|"
+                       r"\bbuses\b|\bunits\b|\bvolumes?\b")
+
+
+def ev_vehicles(question: str) -> bool:
+    """"ev sales in october", "EV sales of two-wheeler makers": electric vehicles sold, so no EV term. Pure: tested."""
+    low = " ".join((question or "").lower().split())
+    return bool(_EV_SOLD.search(low) and _EV_FRAME.search(low))
+
+
+def _asked_as_term(key: str, low: str) -> bool:
+    """The everyday-first word asked as a term: "what is an arc", "what does car mean", "Titan's car", "car of / for a lender", "car ratio"."""
+    k = re.escape(key)
+    if key == "safe":
+        return bool(re.search(r"\bsafe (?:note|notes|agreement|agreements)\b", low))
+    asked = r"\b(?:what(?:'s| is| are| does)|define|meaning of|explain)\s(?:an?\s|the\s)?" + k + r"\b"
+    if key == "arc":                         # "story arc of", "the arc of growth": asked, or "an arc" beside bad loans or a lender only
+        return bool(re.search(asked, low) or (re.search(r"\ban arcs?\b", low) and _ARC_FIELD.search(low)))
+    return bool(re.search(asked + r"|\b\w+'s " + k + r"\b|"
+                          r"\b" + k + r" (?:of|for) \w|\b" + k + r" ratio\b|\b" + k + r" means?\b", low))
+
+
+def acronym_ok(key: str, question: str, t: Dict[str, Any]) -> bool:
+    """Whether an acronym the question names may be read as that Glossary term (the coordinator's two groups above). Pure: tested."""
+    if key not in PLAIN_ACRONYMS:
+        return True
+    if re.search(r"(?<![A-Za-z0-9])" + re.escape(key.upper()) + r"(?![a-z0-9])", question or ""):
+        return True
+    low = " ".join((question or "").lower().replace("’", "'").split())
+    if key in FINANCE_FIRST:
+        return not re.search(FINANCE_FIRST[key], low)
+    return _asked_as_term(key, low)
+
+
+def _sense_of(key: str, question: str, t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """OWN-AI's senses table (#2779, ask/senses.py) for an acronym with two finance meanings: the term the words beside it choose, None for
+    none; `t` itself when the acronym is not in the table (or the table is not installed yet)."""
+    try:
+        from . import senses
+    except ImportError:
+        return t
+    got = senses.pick(key.upper(), question or "")
+    if got is None:
+        return t
+    if got[0] != "term":
+        return None
+    from .pages import glossary_terms
+    return senses.term_named(got[1], glossary_terms())
+
+
 def _gloss_phrases() -> List[Tuple[str, Dict[str, Any]]]:
     """FinLit's Glossary names and aliases as lower-case phrases of two words or more, or acronyms ("ROE", "P/E"), longest first, each with
     whether it is an acronym."""
@@ -378,6 +449,14 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
         for k, t, acronym in _gloss_phrases():
             if " " not in k and not acronym:            # one generic word ("peers", "trend", "account") is no measure named
                 continue
+            if acronym and not acronym_ok(k, text, t):  # "car" is not CAR, "sip" of tea is not a SIP (the coordinator's two groups)
+                continue
+            if re.match(r"evs?\b", k) and ev_vehicles(text):  # electric vehicles sold, not an EV measure
+                continue
+            if acronym:                                 # two finance meanings (LTV, PCR, EV ...): the words beside it decide, or none
+                t = _sense_of(k, text, t)
+                if t is None:
+                    continue
             i = low.find(f" {k} ")
             while i >= 0:
                 nxt = low[i + len(k) + 2:].split(" ", 1)[0]
