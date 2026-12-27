@@ -22,18 +22,29 @@ def pg(f):
     return pytest.mark.integration(f)
 
 
-def test_the_newest_listed_filing_inside_the_window_is_the_one_named():
-    assert FL.first_listed(LISTED, date(2026, 3, 31), date(2027, 7, 24))["link"] == DB_LINK
-    assert FL.first_listed(LISTED, date(2026, 3, 31), date(2026, 6, 30))["filed"] == date(2026, 5, 12)
-    assert FL.first_listed(LISTED, date(2026, 10, 15), date(2027, 1, 1)) is None          # filed ON the start day is not after it
-    assert FL.first_listed([], date(2026, 3, 31), date(2027, 7, 24)) is None
+def test_the_period_s_own_filing_comes_first_then_a_later_one_printing_its_column():
+    fy26_end, q2_end = date(2026, 3, 31), date(2026, 9, 30)
+    # both listed for FY26: the year's own results (12 May 2026) win over the newer quarter filing (15 Oct 2026)
+    assert FL.filing_for_period(LISTED, fy26_end, FL.YEAR_OWN_DAYS)["filed"] == date(2026, 5, 12)
+    # the quarter ended 30 Sep 2026: its own filing of 15 Oct 2026
+    assert FL.filing_for_period(LISTED, q2_end, FL.QUARTER_OWN_DAYS)["link"] == DB_LINK
+    # FY25 (ended 31 Mar 2025): no own filing within 90 days; the newest within 480 days that prints its column (12 May 2026)
+    assert FL.filing_for_period(LISTED, date(2025, 3, 31), FL.YEAR_OWN_DAYS)["filed"] == date(2026, 5, 12)
+    assert FL.filing_for_period(LISTED, date(2025, 3, 31), FL.YEAR_OWN_DAYS, also_days=None) is None
+    # two in the own window (a revision): the earliest, the declaration
+    twice = LISTED + [{"filed": date(2026, 5, 30), "link": "https://x/revised.pdf", "title": "Financial results (revised)"}]
+    assert FL.filing_for_period(twice, fy26_end, FL.YEAR_OWN_DAYS)["filed"] == date(2026, 5, 12)
+    assert FL.filing_for_period(LISTED, date(2026, 10, 15), FL.QUARTER_OWN_DAYS) is None      # filed ON the end day is not after it
+    assert FL.filing_for_period([], fy26_end, FL.YEAR_OWN_DAYS) is None
     assert FL.not_read_text(LISTED[0]) == "FinLit hasn't read the results filing of 15 Oct 2026 yet"
 
 
 def test_a_year_whose_filing_is_listed_but_unread_says_so_with_its_link():
     got = S.missing_reasons(["FY26"], [], {}, TODAY, LISTED)["FY26"]
-    assert got == {"reason": "FinLit hasn't read the results filing of 15 Oct 2026 yet, so the company's own figure for this year is not held yet",
-                   "link": DB_LINK, "filed": "2026-10-15"}
+    assert got == {"reason": "FinLit hasn't read the results filing of 12 May 2026 yet, so the company's own figure for this year is not held yet",
+                   "link": "https://nsearchives.nseindia.com/corporate/DBCORP_12052026.pdf", "filed": "2026-05-12"}   # the year's own results, not the newer quarter
+    only_q2 = S.missing_reasons(["FY26"], [], {}, TODAY, LISTED[:1])["FY26"]                                       # only the Oct filing listed: it prints FY26
+    assert only_q2["link"] == DB_LINK and only_q2["filed"] == "2026-10-15"
     assert "holds no" not in got["reason"]
 
 
@@ -51,7 +62,7 @@ def test_holds_no_only_when_none_is_listed_and_the_other_reasons_are_unchanged()
 
 def test_the_block_carries_the_link_and_date_beside_the_reason():
     pl = {"periods": ["FY25", "FY26"], "rows": {"eps": [10.0, 11.0]}}
-    rep, _ = A.block(pl, [], None, "consolidated", {"FY25": "FinLit holds no results filing", "FY26": S.missing_reasons(["FY26"], [], {}, TODAY, LISTED)["FY26"]})
+    rep, _ = A.block(pl, [], None, "consolidated", {"FY25": "FinLit holds no results filing", "FY26": S.missing_reasons(["FY26"], [], {}, TODAY, LISTED[:1])["FY26"]})
     gaps = {g["fiscalYear"]: g for g in rep["missing"]}
     assert gaps["FY25"] == {"fiscalYear": "FY25", "reason": "FinLit holds no results filing"}
     assert gaps["FY26"]["link"] == DB_LINK and gaps["FY26"]["filed"] == "2026-10-15" and gaps["FY26"]["reason"].startswith("FinLit hasn't read")

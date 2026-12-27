@@ -124,7 +124,7 @@ two fields. Every existing field is unchanged.
     Since 27 Dec 2026 (for #899): when no document's text is held for the year but FinLit lists a results filing from the months after it (the
     Documents page's rule, `finlit/filing_listed.py`), the reason is "FinLit hasn't read the results filing of 15 Oct 2026 yet, so the company's own
     figure for this year is not held yet", and the entry also carries that filing's `link` and `filed` date. "Holds no results filing" is said only
-    when FinLit lists none either. The same helper (`listed_results`, `first_listed`, `not_read_text`) is for every reader that says so.
+    when FinLit lists none either. The filing named is the year's own results (filed within 90 days of the year's end, the earliest there), else the newest within 480 days that also prints the year's column. The same helper (`listed_results`, `filing_for_period`, `not_read_text`; a quarter uses `QUARTER_OWN_DAYS`, 60) is for every reader that says so.
   - `note`.
 - **`epsBasis`:** `provider` (the note in section 2), `providerKind`, `shareCountsCr` (profit ÷ EPS by year), `reported` and `use`.
 

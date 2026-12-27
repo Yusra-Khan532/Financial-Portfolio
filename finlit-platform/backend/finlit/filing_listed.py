@@ -7,13 +7,16 @@ filing" for a quarter whose filing is listed (D.B. Corp, 15 Oct 2026). The rule:
 
 One helper answers it for every reader (reported EPS here; the KPI registry's and FinLit AI's cards use the same):
   listed_results(conn, symbol, since)   the company's listed results filings filed on or after `since`, newest first (one read)
-  first_listed(listed, after, until)    the newest of them filed after `after` and on or before `until` (pure)
+  filing_for_period(listed, end, own_days, also_days)
+                                        the filing that reports the period ending `end` (pure): the one filed within `own_days` of the end (the
+                                        period's own results; the earliest there, i.e. the declaration), else the newest within `also_days` (a later
+                                        filing that also prints the period's column). YEAR_OWN_DAYS / QUARTER_OWN_DAYS / ALSO_DAYS are the windows.
   not_read_text(item)                   the words to say for one of them
 A results filing is the Documents page's own rule (ask/docstore.KIND_RULES "Results filing": kind 'result', an https link, "financial results",
 "outcome of board meeting" or "results for the quarter/period/year", never an intimation, call, recording, transcript, press release or newspaper)."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence
 
 from .ask.docstore import KIND_RULES
@@ -33,10 +36,23 @@ async def listed_results(conn: Any, symbol: str, since: date) -> List[Dict[str, 
     return [dict(r) for r in await conn.fetch(LISTED_SQL, symbol, _KIND, since, _WANT, _AVOID)]
 
 
-def first_listed(listed: Sequence[Dict[str, Any]], after: date, until: date) -> Optional[Dict[str, Any]]:
-    """The newest listed filing filed after `after` and on or before `until`, or None. Pure."""
-    got = [x for x in listed if x.get("filed") and after < x["filed"] <= until]
-    return max(got, key=lambda x: x["filed"]) if got else None
+YEAR_OWN_DAYS = 90         # a year's own results: due within 60 days of the year's end (SEBI LODR 33), with room for a late one
+QUARTER_OWN_DAYS = 60      # a quarter's own results: due within 45 days of its end, with the same room
+ALSO_DAYS = 480            # a later filing that also prints the period's column (the next year's annual report, as repeps already reads)
+
+
+def filing_for_period(listed: Sequence[Dict[str, Any]], end: date, own_days: int, also_days: Optional[int] = ALSO_DAYS) -> Optional[Dict[str, Any]]:
+    """The listed filing that reports the period ending `end`, or None. Pure.
+    1. the period's own filing: filed after `end` and within `own_days` of it, the EARLIEST there (the declaration; a later one in the window is a
+       revision or a second exchange's copy);
+    2. else the NEWEST filed after `end` and within `also_days` of it (a later filing that also prints the period's column)."""
+    def within(days: int) -> List[Dict[str, Any]]:
+        return [x for x in listed if x.get("filed") and end < x["filed"] <= end + timedelta(days=days)]
+    own = within(own_days)
+    if own:
+        return min(own, key=lambda x: x["filed"])
+    later = within(also_days) if also_days else []
+    return max(later, key=lambda x: x["filed"]) if later else None
 
 
 def not_read_text(item: Dict[str, Any]) -> str:

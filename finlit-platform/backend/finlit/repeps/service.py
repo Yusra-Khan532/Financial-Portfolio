@@ -133,9 +133,10 @@ def missing_reasons(years: Sequence[str], docs: Sequence[Dict[str, Any]], reads:
                     listed: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
     """The reason each year has no reported EPS, from the documents FinLit holds for the company and what reading them gave. Pure.
     Task #899 (27 Dec 2026): when no document's text is held for the year but FinLit LISTS a results filing from the months after it
-    (`listed`, filing_listed.listed_results), the reason says that filing has not been read yet, with its date and link
+    (`listed`, filing_listed.listed_results; the year's own results filing first, filing_for_period), the reason says that filing has not been read
+    yet, with its date and link
     ({"reason", "link", "filed"}); "holds no results filing" only when none is listed either."""
-    from ..filing_listed import first_listed, not_read_text
+    from ..filing_listed import ALSO_DAYS, YEAR_OWN_DAYS, filing_for_period, not_read_text
     out: Dict[str, Any] = {}
     for fy in years:
         end = A._fy_end(fy)
@@ -143,7 +144,7 @@ def missing_reasons(years: Sequence[str], docs: Sequence[Dict[str, Any]], reads:
             continue
         near = [d for d in docs if d.get("filed") and end < d["filed"] <= end + timedelta(days=480)]
         if not near:
-            seen = first_listed(listed, end, end + timedelta(days=480))
+            seen = filing_for_period(listed, end, YEAR_OWN_DAYS, ALSO_DAYS)   # the year's own results first, else a later filing printing its column
             if end + timedelta(days=60) > today:
                 out[fy] = "the year's results are not due yet"
             elif seen is not None:
