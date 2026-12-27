@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "Abroad the questions are the same: whether a name has to match the portfolio, how a yield may be advertised, and why savers turn to dividends when interest rates fall.",
-   "body_html": "<h3>United States: the name and the yield</h3><p>The American regulator changed its rule on fund names in 2023. The start dates were 11 June 2026 for large fund groups and 11 December 2026 for the others, and an existing open-end fund has to comply from its first yearly prospectus update after its date. A fund whose name suggests investments with \"particular characteristics\" adopts a policy to keep at least 80% of its assets in them. The release does not use the word dividend, and neither do the published answers of the regulator's staff. Those answers say that the word income alone does not call for an 80% policy, while growth and value generally do. How a name with dividend is treated is therefore not stated.</p><p>India's 80% works on another line. It is a minimum in equity for the category, and most scheme documents add how much has to be in dividend payers.</p><p>American rules also reach the figure itself. A fund that advertises a yield uses the regulator's method, and shows its total return for one, five and ten years with equal prominence. The reader sees the income next to the full result. The two Indian factsheets that print a portfolio yield do not say whether it looks back or ahead. FinLit searched SEBI's Master Circular of March 2026 and AMFI's circular of October 2007 on factsheets, and found no method for the dividend yield of an equity portfolio. The method papers of the two houses give none either.</p><h3>Research: savers who reach for income</h3><p>A Federal Reserve staff memo of January 2020 sums up a study of American investors from 2018. A 1 percent cut in the policy rate went with a 1 percent rise in holdings of high dividend shares, and with a 5 percent rise in the assets of high income equity funds. The effect was larger among retired people. The memo calls the shift \"fairly modest\".</p><p>This is about the United States. No study by the RBI or SEBI of dividend yield investing in India was found by web search on 26 December 2026, so the figures are not carried over.</p><h3>Research: why banks pay</h3><p>Banks weigh heavily in the Indian portfolios read, and much of the foreign research is about them. The authors' views are their own.</p><ul><li>A paper of the Bank for International Settlements (BIS) from 2020 looked at 271 banks of advanced economies in 30 jurisdictions. The lower a bank's share price against its book value, the more likely it was to pay a dividend. The link was steeper below 0.7 times book. A dividend from a lowly priced bank is therefore not always a sign of strength.</li><li>A working paper published by the European Central Bank in January 2023 gives three motives that fit the record of European banks: to signal good profits to come, to ease owners' worries about managers, and to respond to pressure from supervisors to keep the money.</li><li>A BIS paper of 2023 found that euro area banks which paid no dividend in 2020 raised their lending 5% more than those which paid. It calls the halt mostly a delay of dividends and not a cut.</li><li>A BIS bulletin of March 2021 found that bank shares fell when such limits were announced.</li></ul><p>India had a halt of the same kind in the same year, and the next section tells it.</p>"
+   "body_html": "<h3>United States: the name and the yield</h3><p>The American regulator changed its rule on fund names in 2023. The start dates were 11 June 2026 for large fund groups and 11 December 2026 for the others, and an existing open-end fund has to comply from its first yearly prospectus update after its date. A fund whose name suggests investments with \"particular characteristics\" adopts a policy to keep at least 80% of its assets in them. The release does not use the word dividend, so it does not say how a name with that word is treated.</p><p>India's 80% works on another line. It is a minimum in equity for the category, and most scheme documents add how much has to be in dividend payers.</p><p>American rules also reach the figure itself. A fund that advertises a yield uses the regulator's method, and shows its total return for one, five and ten years with equal prominence. The reader sees the income next to the full result. The two Indian factsheets that print a portfolio yield do not say whether it looks back or ahead. FinLit searched SEBI's Master Circular of March 2026 and AMFI's circular of October 2007 on factsheets, and found no method for the dividend yield of an equity portfolio. The method papers of the two houses give none either.</p><h3>Research: savers who reach for income</h3><p>A Federal Reserve staff memo of January 2020 sums up a study of American investors from 2018. A 1 percent cut in the policy rate went with a 1 percent rise in holdings of high dividend shares, and with a 5 percent rise in the assets of high income equity funds. The effect was larger among retired people. The memo calls the shift \"fairly modest\".</p><p>This is about the United States. No study by the RBI or SEBI of dividend yield investing in India was found by web search on 26 December 2026, so the figures are not carried over.</p><h3>Research: why banks pay</h3><p>Banks weigh heavily in the Indian portfolios read, and much of the foreign research is about them. The authors' views are their own.</p><ul><li>A paper of the Bank for International Settlements (BIS) from 2020 looked at 271 banks of advanced economies in 30 jurisdictions. The lower a bank's share price against its book value, the more likely it was to pay a dividend. The link was steeper below 0.7 times book. A dividend from a lowly priced bank is therefore not always a sign of strength.</li><li>A working paper published by the European Central Bank in January 2023 gives three motives that fit the record of European banks: to signal good profits to come, to ease owners' worries about managers, and to respond to pressure from supervisors to keep the money.</li><li>A BIS paper of 2023 found that euro area banks which paid no dividend in 2020 raised their lending 5% more than those which paid. It calls the halt mostly a delay of dividends and not a cut.</li><li>A BIS bulletin of March 2021 found that bank shares fell when such limits were announced.</li></ul><p>India had a halt of the same kind in the same year, and the next section tells it.</p>"
   },
   {
    "key": "cases",
@@ -818,15 +818,6 @@
    "section": "whole paper; it prints no date, so it is dated by the day read",
    "url": "https://www.icicipruamc.com/blob/documents/Calculation_Methodology.pdf",
    "published": "2026-12-26",
-   "read": "2026-12-26"
-  },
-  {
-   "id": "secf",
-   "publisher": "US Securities and Exchange Commission, staff of the Division of Investment Management",
-   "document": "2025-26 Names Rule FAQs",
-   "section": "questions 8 and 10; page last updated on 19 February 2026",
-   "url": "https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/2025-26-names-rule-faqs",
-   "published": "2026-02-19",
    "read": "2026-12-26"
   }
  ],
@@ -2612,15 +2603,6 @@
    "source": "mfic",
    "locator": "items 7 and 9 and whole paper",
    "as_of": "2026-12-26"
-  },
-  {
-   "id": "w47",
-   "text": "United States: staff answers on the names rule say that \"income\" in a fund's name would not, alone, require an 80% policy, while \"growth\" or \"value\" generally does. The word dividend is not on the page.",
-   "value": null,
-   "unit": "",
-   "source": "secf",
-   "locator": "questions 8 and 10, read through a web reader",
-   "as_of": "2026-02-19"
   },
   {
    "id": "w48",
