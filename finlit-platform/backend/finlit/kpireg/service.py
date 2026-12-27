@@ -406,6 +406,15 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     ("UTKARSHBNK", "car", "2026-06-30", 17.4411): "a garbled scan (\"17.4411/\"): the filing prints 17.44%",
     ("NIVABUPA", "ronw", "2025-12-31", 3.05): "printed in brackets \"(3.05%)\": negative, shown positive",
     ("NIVABUPA", "ronw", "2025-09-30", 1.19): "printed in brackets \"(1.19%)\": negative, shown positive",
+    # the late presentations (27 Dec 2026, read by eye from their pages through the filing page): a column of another period
+    ("TECHM", "deal_wins", "2026-09-30", 4270.0): "\"LTM DEAL WINS, $ MILLION\" (p.34 of the presentation of 7 Dec 2026): the last twelve months' "
+                                                "deal wins, not the quarter's",
+    ("CENTRALBK", "credit_cost", "2026-09-30", 0.47): "the \"Half Year ended Sep'26\" column (p.15 of the presentation of 7 Dec 2026): the half "
+                                                      "year's credit cost, not Q2 FY27's",
+    ("CENTRALBK", "roe", "2026-09-30", 15.5): "the \"Half Year ended Sep'26\" column (p.15 of the presentation of 7 Dec 2026): the half year's "
+                                              "return on equity, not Q2 FY27's",
+    ("CENTRALBK", "nim", "2026-09-30", 3.07): "\"Net Interest Margin: 3.07%\" in the snapshot \"For the Financial Year ended 31st Mar'2026\" (p.8 of "
+                                             "the presentation of 7 Dec 2026): FY26's margin, not Q2 FY27's",
 }
 
 
@@ -428,6 +437,10 @@ WITHHELD_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     ("SUNPHARMA", "rnd_pct", "2026-09-30", 4.8): _UNPROVEN + " (four figures, none named as the quarter's)",
     ("UFO", "screens", "2026-09-30", 3946.0): _UNPROVEN + " (the advertising footprint, which may include partners' screens)",
     ("ROHLTD", "rooms", "2026-09-30", 11000.0): _UNPROVEN + " (\"11,000 rooms.\" with nothing else on the line)",
+    # said in the next year's call as the year-earlier quarter's (p.4 of the call transcript of 17 Nov 2026); FinLit keeps no results filing of
+    # that quarter to check it against (the coordinator, 27 Dec 2026: it stays only if that quarter's results filing gives the same number)
+    ("EICHERMOT", "vol_2w", "2025-09-30", 327067.0): "said only in a later call as the year-earlier quarter's; no results filing of the "
+                                                     "quarter kept to check it",
 }
 # a model row (company_kpis) names its measure; the registry's KPI id it feeds (Kpi.sources) is what the lists above are keyed by
 _KPI_OF_MEASURE: Dict[str, str] = {}

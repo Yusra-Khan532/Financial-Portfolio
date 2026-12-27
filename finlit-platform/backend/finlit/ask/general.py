@@ -63,13 +63,13 @@ _DIFF = re.compile(r"\bdifferen(?:ce|ces|t) (?:between|from)\b|\bcompared? (?:wi
                    + _HI_DIFF, re.I)
 _RISKS = re.compile(r"^ ?(?:what are (?:the )?(?:main |biggest |key )?risks?\b|what (?:is|are) the risks?\b|"
                     r"what can go wrong\b|risks? (?:of|in)\b)|\b(?:risks?|khatre|jokhim) (?:kya|hain|hai)\b", re.I)
-_WHY = re.compile(r"^ ?why (?:do|does|is|are|did|would|can)\b|^ ?what makes\b|" + _HI_WHY, re.I)
+_WHY = re.compile(r"^ ?why (?:do|does|is|are|did|would|can|should)\b|^ ?what makes\b|" + _HI_WHY, re.I)
 _HOW = re.compile(r"^ ?(?:how (?:does|do|can|is|are) (?:an? |the )?[^?]{2,80}? (?:work|works|affect|affects|move|moves|matter|set|"
-                  r"decided|calculated|worked out|taxed|regulated|used|reach|feed|differ|happen|make money|earn)\b|"
+                  r"decided|calculated|worked out|taxed|priced|regulated|used|reach|feed|differ|happen|make money|earn)\b|"
                   r"how (?:does|do) (?:an? |the )?[^?]{2,60}? work\b|explain\b|walk me through\b|"
                   r"what happens (?:to|when|if)\b|what does [^?]{2,60}? mean for\b|tell me (?:about|how)\b)|" + _HI_HOW, re.I)
-_WHAT = re.compile(r"^ ?(?:what(?:'s|s| is| are) (?:an? |the )?(?!difference|risk|best|top|price|level|rate\b|yield\b|current|latest|"
-                   r"outlook|forecast|probability)[a-z]|what does [^?]{2,60}? (?:mean|stand for)\b|define\b|meaning of\b)|" + _HI_WHAT, re.I)
+_WHAT = re.compile(r"^ ?(?:what(?:'s|s| is| are) (?:an? |the )?(?!difference|risks? (?:of|for|in|to|with)\b|best|top|price|level|rate\b|yield\b|current|latest|"
+                   r"outlook|forecast|probability)[a-z]|what do i (?:own|get) when i buy\b|what does [^?]{2,60}? (?:mean|stand for)\b|define\b|meaning of\b)|" + _HI_WHAT, re.I)
 
 # what makes it NOT general: the member's own money, a count or a list of companies, a forecast; for "what" and "why", a figure or a day's move
 _MINE = re.compile(r"\b(?:my|mine|i (?:own|hold|bought|invested)|i have (?:a|an|some|\d|₹|rs|shares?|stocks?|units|money|invested)|our portfolio)\b|\bmera\b|\bmeri\b|\bmere\b", re.I)
@@ -79,8 +79,23 @@ _FORECAST = re.compile(r"\b(?:outlook|forecasts?|will (?:the|it|they|rates?|pric
                        r"targets?|predictions?|predict|implying|signall?ing|showing)\b", re.I)
 _NOW = re.compile(r"\b(?:now|today|right now|this (?:week|month|year|quarter)|latest|current(?:ly)?|at the moment|so far this|aaj|abhi|"
                   r"doing|happening)\b", re.I)
-_THIS = re.compile(r"\b(?:the|this|that) (?:company|stock|share|fund|etf|bank|deal|ipo|scheme)(?:'s)?\b", re.I)
-_YESNO = re.compile(r"^ ?(?:is|are|has|have|does|do|did|was|were|can|could|will|would)\s", re.I)
+_THIS = re.compile(r"\b(?:the|this|that) (?:company|stock|share|fund|etf|bank|deal|ipo|scheme)(?:'s)?\b(?! (?:markets?|exchanges?)\b)", re.I)
+_YESNO = re.compile(r"^ ?(?:is|are|has|have|does|do|did|was|were|can|could|will|would|should|shall)\s", re.I)
+# 27 Dec 2026 (the coordinator): any "how does/do/is/are X <verb>" with no company, figure, date or day's move ("How do banks react when the RBI
+# changes rates?"); the old closing-verb list above stays as it was
+_HOW_WIDE = re.compile(r"^ ?how (?:does|do|can) (?:an? |the )?[a-z][^?]{2,90}? [a-z]{3,}", re.I)
+_CAPS_OK = {"India", "Indian", "Indians", "I"}
+# a decision asked ("why should I buy ...", "lena chahiye"): the advice gate's, never an explanation
+_ADVICE = re.compile(r"\b(?:should|shall) (?:i|we) (?:\w+ ){0,2}?(?:buy|sell|hold|exit|invest|switch|add|book|avoid|accumulate|keep)\b|"
+                     r"\bchahiye\b|\bgood time to\b|\bworth (?:buying|it)\b|\bkhareed\w*|\bbech\w*", re.I)
+# one day's or one stock's move ("why is TCS falling", "kyun gir raha hai"): data, not a mechanism
+_MOVE = re.compile(r"\b(?:falling|rising|trending|positioned|positioning|projected|crashing|surging|slumping|rallying|tanking|fell|rose|jumped|dropped|tanked|crashed|look(?:s|ing)?|"
+                   r"perform(?:s|ing)?|gir (?:raha|rahe|rahi)|gira|badh (?:raha|rahe|rahi)|chadh (?:raha|rahe|rahi))\b", re.I)
+# a first-person "I"/"my" that is anyone's, not the member's own money: "what do I own when I buy one", "my first share", "my loan rates"
+# FinLit's own service: a plan, an account, the site itself is never a general money subject
+_SELF = re.compile(r"\bfinlit\b|\b(?:platinum|gold|silver) (?:plan|member(?:ship)?|tier)\b|\bupgrade to\b|\bmy (?:account|plan|subscription)\b|"
+                   r"\b(?:subscription|membership)\b|\bto platinum\b", re.I)
+_ANYONE = re.compile(r"\bwhat do i (?:own|get) when i buy\b|\bmy first\b|\bmy (?:home )?loans?(?: and (?:fd|deposit)s?)? rates?\b", re.I)
 _EVENT = re.compile(r"^ ?why did\b", re.I)          # one event's reason ("why did India restrict rice exports"): not a general mechanism
 _ENTITY = re.compile(r"\b[A-Z][\w&.-]*(?:'s|s')(?=\s)|\b(?:of|for) (?:the )?[A-Z][a-z]", 0)
 
@@ -96,7 +111,7 @@ def _plain(question: str) -> str:
 def kind_of(question: str) -> Optional[str]:
     """The kind of general question, or None. Pure: tested."""
     q = _plain(question)
-    if len(q) < 6 or _MINE.search(q) or _LISTING.search(q) or _FORECAST.search(q) or _THIS.search(q) or _EVENT.search(q):
+    if len(q) < 6 or _SELF.search(q) or _MINE.search(_ANYONE.sub(" ", q)) or _ADVICE.search(q) or _LISTING.search(q) or _FORECAST.search(q) or _THIS.search(q) or _EVENT.search(q):
         return None
     if _CHOICE.search(q):
         return "choice"
@@ -107,9 +122,14 @@ def kind_of(question: str) -> Optional[str]:
     if _RISKS.search(q):
         return "risks"
     if _WHY.search(q):
-        return None if _NOW.search(q) else "why"
+        return None if _NOW.search(q) or _MOVE.search(q) else "why"
     if _HOW.search(q):
-        return "how"
+        earns = re.search(r"\b(?:make|makes|making) money\b|\bearns?\b", q, re.I)
+        names = [w for w in re.findall(r"\b[A-Z][a-z][\w&.-]*", q)[1:] if w not in _CAPS_OK]
+        return None if earns and names else "how"     # "How does Reliance make money?": one company's business, the company's path
+    if _HOW_WIDE.search(q) and not (_NOW.search(q) or _MOVE.search(q)):
+        names = [w for w in re.findall(r"\b[A-Z][a-z][\w&.-]*", q)[1:] if w not in _CAPS_OK]
+        return None if names else "how"   # a capitalised name (Reliance, Gulf) is a company's or a place's own story
     if _WHAT.search(q):
         subj = " ".join(subjects_of(q, "what"))
         return None if _NOW.search(q) or _ENTITY.search(subj) else "what"
@@ -374,6 +394,15 @@ def _heads() -> Dict[str, Dict[str, Any]]:
                     k = " ".join(_sing(w) for w in _words_of(n))
                     if k and k not in idx:
                         parts.setdefault(k, []).append(e)
+        shorts: Dict[str, Any] = {}
+        for e in glossary_terms():
+            for inside in re.findall(r"\(([^)]*)\)", str(e.get("term") or "")):
+                for n in re.split(r", ?| ?/ ?", inside):
+                    k = " ".join(_sing(w) for w in _words_of(n))
+                    if k and n.strip().isupper():
+                        shorts.setdefault(k, []).append(e)
+        # an entry's own short form in its bracket ("FII" of "Foreign institutional investors (FII / FPI)"): before any joint entry's part
+        _HEADS["shorts"] = {k: v[0] for k, v in shorts.items() if len({str(x.get("term")) for x in v}) == 1}
         # one listed part of a joint entry: "mid cap" of "Large cap, mid cap, small cap and micro cap", "put" of "Option (call and put)"
         _HEADS["parts"] = {k: v[0] for k, v in parts.items() if len({str(x.get("term")) for x in v}) == 1}
         _HEADS["idx"] = idx
@@ -398,6 +427,9 @@ def exact_entry(side: str) -> Optional[Dict[str, Any]]:
     head = _heads().get(" ".join(re.sub(r"(?<=[a-z]{3})ie$", "y", w) for w in asked)) or _heads().get(" ".join(asked))
     if head:
         return head                        # an entry named so ("Stock (share)") beats one that only lists the word ("Inventory (stock)")
+    own = _HEADS["shorts"].get(" ".join(_sing(w) for w in asked)) if side.strip().isupper() else None
+    if own:
+        return own
     part = _part_of(asked)
     if part and len(asked) > 1 or part and side.strip().isupper():
         return part                        # a joint entry's own listed part, of two words or more, or in capitals (CPI)
@@ -477,14 +509,78 @@ def _first_sentence(text: str) -> str:
     return t[:m.start()] if m else t
 
 
+_CONCEPT_IDS: Dict[str, Any] = {}
+
+
+def _unhyphen(text: str) -> str:
+    """Hyphens between words read as spaces ("price-return" is "price return"), for the last guard only: the grader itself is untouched."""
+    return re.sub(r"(?<=\w)-(?=\w)", " ", text or "")
+
+
+_DIFF_FRAME = {"difference", "differences", "different", "differ", "between", "compare", "compared", "comparison", "versus", "vs"}
+
+
+def _grader_blind(question: str, names: Any) -> bool:
+    """The grader keeps no word of its own from a difference question: its own words (neither generic nor how a question asks) are only the
+    frame of the difference and the words of the two sides as asked (MKT-27: "price-return and total-return indices": price, return and total
+    are generic to it, so its 0 judges nothing). Then it cannot judge, and the two sides decide."""
+    from . import ontopic as O
+    q = _unhyphen(question)
+    own = {w for w in O._words(q) - O.subject_of(q) - O._NOT_SUBJECT - O._GENERIC - O._FRAME if not w.isdigit()}
+    side_words = O._words(_unhyphen(" ".join(names or ())))
+    return not (own - _DIFF_FRAME - side_words)
+
+
+def _both_sides_stand(question: str, kind: Optional[str], names: Any, sides: Any, text: str) -> bool:
+    """A difference reply the grader cannot judge stands when both sides' Glossary names stand in it; any other reply the grader rejects goes."""
+    if kind not in ("diff", "choice") or not names or not sides or len(sides) != 2 or not all(sides) or not _grader_blind(question, names):
+        return False
+    low = text.lower()
+    return all(_unhyphen(str(m.get("term") or "")).lower() in low for m in sides)
+
+
+def _concept_ids() -> frozenset:
+    """The concept docs (data/concept_docs.csv: B42 onwards, written to explain); B01-B41 are the economy's data pages. Read once."""
+    if "ids" not in _CONCEPT_IDS:
+        try:
+            import csv
+            from ..learn import tree
+            with open(tree.DATA / "concept_docs.csv", newline="", encoding="utf-8") as f:
+                _CONCEPT_IDS["ids"] = frozenset(r["doc_id"] for r in csv.DictReader(f) if r.get("doc_id"))
+        except Exception:  # noqa: BLE001  (unread: no page counts as an explainer, the strict rule holds)
+            _CONCEPT_IDS["ids"] = frozenset()
+    return _CONCEPT_IDS["ids"]
+
+
+def _explainer_page(p: Dict[str, Any]) -> bool:
+    """A Knowledge Centre document (family K) or a concept doc: pages written to explain, whose rates, limits and dates are the explanation
+    itself ("Listed-share gains above ₹1.25 lakh a year are taxed at 12.5%"). Not the economy's data pages (B01-B41) nor the company tree."""
+    d = str(p.get("doc_id") or "")
+    return bool(re.match(r"K\d", d)) or d in _concept_ids()
+
+
+def _opens_with_figure(sentence: str) -> bool:
+    """The sentence's first word is a figure ("12.5% is ...", "₹1.25 lakh ...", "2024 saw ..."): not "SEBI's 2026 Regulations define ..." nor
+    "The Russell 2000 takes ...", whose figures come later (KC-PLAN's 688 first sentences, 27 Dec 2026)."""
+    first = (sentence.split() or [""])[0]
+    return bool(re.match(r"[₹$€£¥]|\d|US\$|(?:rs\.?|inr)\d", first, re.I))
+
+
 def _usable(pieces: Any) -> List[Dict[str, Any]]:
+    """The pieces a general answer may show. A part whose first sentence carries a figure is the page's data, dropped; on an explainer page
+    (K, B) only a part that OPENS with a figure is dropped, and one that carries a figure is kept only with its page's as-of date, which its
+    cite shows beside the source."""
     out = []
     for p in pieces if isinstance(pieces, list) else []:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
         if re.search(r"#src\b", str(p.get("link") or "")) or str(p.get("section") or "").lower().startswith("sources"):
             continue                      # the page's list of sources explains nothing
-        if _FIGURE.search(_first_sentence(str(p["text"]))):
+        first = _first_sentence(str(p["text"]))
+        if _explainer_page(p):
+            if _opens_with_figure(first) or _FIGURE.search(first) and not p.get("as_of"):
+                continue                  # an explainer page's figure is shown only dated, and never as the part's opening words
+        elif _FIGURE.search(first):
             continue                      # a general question asks no figure: a part that opens with this period's figure is the page's data
         out.append(p)
     return out
@@ -498,7 +594,31 @@ def on_topic(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict[str, 
         from .ontopic import ON_TOPIC, on_topic as score
     except Exception:  # noqa: BLE001
         return []
-    return [p for p in pieces if score(question, f"- {_clip(str(p.get('text') or ''), LEAD_WORDS)} {_cite(p)}") >= ON_TOPIC]   # as it is shown
+    out = []
+    for p in pieces:
+        if score(question, f"- {_shown(p, LEAD_WORDS, head=False)} {_cite(p)}") >= ON_TOPIC:              # as it is shown
+            out.append(p)
+            continue
+        head = _head_of(p) if _explainer_page(p) else ""          # the heading counts on a page written to explain (K, concept docs) only
+        if head and score(question, f"- {_shown({**p, '_head': head}, LEAD_WORDS)} {_cite(p)}") >= ON_TOPIC:
+            out.append({**p, "_head": head})          # its heading or FAQ question names the topic: then it is shown with the part, as judged
+    return out
+
+
+def _head_of(p: Dict[str, Any]) -> str:
+    """The piece's own heading (an FAQ item's question) or else its section's, when it is more than the page's title."""
+    for h in (p.get("heading"), p.get("section")):
+        h = " ".join(str(h or "").split()).rstrip(":")
+        if h and h.lower() != str(p.get("doc") or "").strip().lower() and len(h) <= 120:
+            return h
+    return ""
+
+
+def _shown(p: Dict[str, Any], words: int, head: bool = True) -> str:
+    """A piece as the reply shows it: its text, led by its heading when the on-topic check needed the heading to find it about the question."""
+    h = str(p.get("_head") or "").rstrip(" ?") if head else ""
+    lead = f"{h}: " if h else ""          # an FAQ item's question as a lead-in, its "?" left off: a line led by a question reads as no answer
+    return lead + _clip(str(p.get("text") or ""), words)
 
 
 _NAMED = re.compile(r"\b((?:[A-Z][\w&.]* ){1,5}(?:REIT|InvIT|Fund|Trust|Ltd|Limited|Bank|ETF|[A-Z][\w&.]*))'s\b")
@@ -550,7 +670,7 @@ def compose(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Se
         elif not pieces:
             return None                   # one side or neither held, and nothing from the page: both sides or neither
         if pieces:
-            lines += [""] + [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[:2]]
+            lines += [""] + [f"- {_shown(p, MORE_WORDS)} {_cite(p)}" for p in pieces[:2]]
     elif kind == "what":
         main = next(iter(terms), None)
         if main is None and not pieces:
@@ -560,12 +680,12 @@ def compose(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Se
             used_terms.append(main["term"])
         if pieces:
             lines.append(("" if main is None else "- ") + f"{_clip(str(pieces[0]['text']), LEAD_WORDS)} {_cite(pieces[0])}")
-            lines += [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
+            lines += [f"- {_shown(p, MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
     else:                                  # how / why / risks: the page's answering part first, the meanings as support
         if not pieces:
             return None
         lines.append(f"{_clip(str(pieces[0]['text']), LEAD_WORDS)} {_cite(pieces[0])}")
-        lines += [f"- {_clip(str(p['text']), MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
+        lines += [f"- {_shown(p, MORE_WORDS)} {_cite(p)}" for p in pieces[1:2]]
     support = [t for t in terms if t.get("term") not in used_terms][:TERMS]
     if support:
         lines += ["", "What the terms mean"] + [_meaning_line(t) for t in support]
@@ -596,7 +716,7 @@ def shaped(question: str, kind: str, page: Optional[Dict[str, Any]], pieces: Seq
             head = [_meaning_line(terms[0])]
         else:
             head = []
-        lines = head + [f"- {_clip(str(p['text']), LEAD_WORDS if i == 0 and not head else MORE_WORDS)} {_cite(p)}" for i, p in enumerate(list(pieces)[:2])]
+        lines = head + [f"- {_shown(p, LEAD_WORDS if i == 0 and not head else MORE_WORDS)} {_cite(p)}" for i, p in enumerate(list(pieces)[:2])]
         got = explain.compose(question, lines) if lines else None
     except Exception:  # noqa: BLE001
         got = None
@@ -685,6 +805,10 @@ async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optiona
         if out is None:
             return None
         out = shaped(question, kind, page, pieces, terms, out, sides)
+        from .ontopic import ON_TOPIC, on_topic as topic
+        text = _unhyphen(str(out.get("text") or ""))
+        if topic(_unhyphen(question), text) < ON_TOPIC and not _both_sides_stand(question, kind, names, sides, text):
+            return None                   # the reply as shown is not about the question (a heading the house shape left off): today's reply stays
         return {**out, "kind": kind, "page": (page or {}).get("doc_id"),
                 "calls": [("search_documents", {"query": question[:200], "page": (page or {}).get("slug")})] if pieces else []}
     except Exception:  # noqa: BLE001  (never the reason a reply fails: the ladder goes on as before)
