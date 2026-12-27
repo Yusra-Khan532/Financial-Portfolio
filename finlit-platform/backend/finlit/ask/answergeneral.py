@@ -191,6 +191,35 @@ def _about(question: str, piece: Dict[str, Any]) -> bool:
     return bool(_stems(question) & _stems(said))
 
 
+_GENERAL = {w[:5] for w in "growth grow grew sector sectors market markets economy economic economies rate rates price prices india indian world "
+            "global change changed changes higher lower gain gains most least affect affects effect index data figure figures latest new".split()}
+_NAMED = re.compile(r"\b[A-Z]{2,}\b|(?<=[a-z,;:] )[A-Z][a-z]+")
+
+
+def _page(piece: Dict[str, Any]) -> str:
+    """"FinLit Learn: Central bank meetings and the neutral rate > Meeting calendar" -> "Central bank meetings and the neutral rate"."""
+    return str(piece.get("source") or "").split(":", 1)[-1].split(">")[0].strip()
+
+
+def _whose(piece: Dict[str, Any]) -> str:
+    """A table's title that says whose it is (the coordinator, 27 Dec 2026): its own when it or its header names someone (an acronym or a
+    name inside the words), else with its page's name in front."""
+    title = _heading(piece.get("source") or "") or str(piece.get("text") or "").strip()
+    if _NAMED.search(title) or any(_NAMED.search(str(h)) for h in ((piece.get("rows") or [[]])[0] or [])):
+        return title
+    page = _page(piece)
+    return f"{page}: {title[:1].lower() + title[1:]}" if page and page != title else title
+
+
+def _names_subject(question: str, piece: Dict[str, Any]) -> bool:
+    """A table whose title, page or header names the question's subject: at least half the question's own words, the general ones (growth,
+    sector, market ...) left aside, since any page shares them ("Other Bank: policy and regulation" does not name the People's Bank of China)."""
+    head = " ".join(str(h) for h in ((piece.get("rows") or [[]])[0] or []))
+    said = " ".join([_heading(piece.get("source") or ""), _page(piece), str(piece.get("text") or ""), head])
+    asked = _stems(question) - _GENERAL
+    return bool(asked) and len(asked & _stems(said)) >= max(1, len(asked) / 2)
+
+
 def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, Any]]:
     rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
     if not str(piece.get("date") or "").strip() or len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
@@ -198,10 +227,11 @@ def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, A
     head, body = rows[0], rows[1:1 + TABLE_ROWS]
     keys = ["name"] + [chr(ord("a") + i) for i in range(len(head) - 1)]
     date = str(piece.get("date") or "")
-    return {"kind": "table", "title": _heading(piece.get("source") or "") or "As FinLit's page has it",
+    return {"kind": "table", "title": made.named(_whose(piece), sid, date),
             "columns": [{"key": k, "label": str(h).strip(), "type": "text", "priority": i + 1} for i, (k, h) in enumerate(zip(keys, head))],
             "rows": [{"good": "none", "cells": {k: {"text": made.named(str(v), sid, date)} for k, v in zip(keys, r)}} for r in body],
-            "sources": [sid], **({"note": made.count(len(rows) - 1 - TABLE_ROWS, sid, date) + " more rows on the page"} if len(rows) - 1 > TABLE_ROWS else {})}
+            "sources": [sid], **({"note": made.count(len(rows) - 1 - TABLE_ROWS, sid, date) + (" more row on the page" if len(rows) - 1 - TABLE_ROWS == 1 else
+                                                                                       " more rows on the page")} if len(rows) - 1 > TABLE_ROWS else {})}
 
 
 def _read(piece: Dict[str, Any], sentences: Sequence[str], made: _Made, sid: str, title: str = "") -> Optional[Dict[str, Any]]:
@@ -243,7 +273,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         pieces = [asked if p is lead else p for p in pieces] if asked else pieces
         lead = asked
     if lead is None or not _answers(question, lead):
-        return None
+        return closest(question, pieces)
     made = _Made()
     sid = made.source(lead)
     line, rest = _line_one(lead)
@@ -313,6 +343,32 @@ def _day(text: str) -> Tuple[int, str]:
         return datetime.strptime(text.strip(), "%d %b %Y").toordinal(), text
     except ValueError:
         return 0, text
+
+
+def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """No sentence answers, but a table whose title, page or header names the question's subject is held (the coordinator, 27 Dec 2026):
+    the document says so in the words of FinLit's closest-figure answers, shows that table and its page, and claims nothing else. None when
+    no such table is held."""
+    for p in pieces:
+        if p.get("kind") != "table" or not _names_subject(question, p):
+            continue
+        made = _Made()
+        sid = made.source(p)
+        date = str(p.get("date") or "")
+        t = _table(p, made, sid) if sid else None
+        if t is None:
+            continue
+        title = _whose(p)
+        blocks = [{"kind": "verdict", "text": made.named(f"FinLit doesn't hold a direct answer to this. The closest it holds is {title}, as of {date}.",
+                                                         sid, date), "sources": [sid]}]
+        if made.cells:
+            blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(p.get("source") or "").startswith("FinLit Learn:")
+                           else f"From FinLit's own pages, as of {date}."})
+        doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(title), "name": title}, "private": False,
+               "cells": made.cells, "blocks": [*blocks, t, {"kind": "sources", "items": made.sources}]}
+        if not D.validate(doc):
+            return doc
+    return None
 
 
 def _slug(text: str) -> str:

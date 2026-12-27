@@ -173,3 +173,38 @@ def test_an_faq_of_several_pairs_answers_by_the_pair_asked_and_only_that_one():
     doc = G.general("How fast is China growing?", [glued, GLANCE], ASKS)
     assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "4.5% a year in Jul–Sep 2026." and "IMF expects" not in D.to_text(doc)
     assert G.general("How fast is India growing?", [glued, GLANCE], ASKS) is None
+
+
+def _imf(**kw):
+    return {"role": "context", "kind": "table", "text": "IMF forecasts by economy", "source": "FinLit Learn: Global growth and China > IMF forecasts by economy",
+            "link": "finlitventures.com/learn/economy/global-growth-and-china#brk", "date": "24 Dec 2026",
+            "rows": [["Economy", "2025", "2026"], ["World", "3.5%", "3.1%"], ["China", "5.0%", "4.5%"], ["India (fiscal year)", "7.8%", "7.0%"]], **kw}
+
+
+OFF = {"role": "lead", "kind": "faq", "text": "China's industrial output grew 4.6% in the year to November 2026.",
+       "source": "FinLit Learn: China: prices, property and the economy > Questions people ask > How is China's economy doing now?",
+       "link": "finlitventures.com/learn/economy/china-prices-property-and-the-economy#faq", "date": "24 Dec 2026"}
+
+
+def test_no_answer_but_a_table_naming_the_subject_says_so_and_shows_only_that_table():
+    doc = G.general("How did the IMF change its growth forecasts in the latest World Economic Outlook?", [OFF, _imf()], [])
+    assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "table", "sources"]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("FinLit doesn't hold a direct answer to this. The closest it holds is IMF forecasts "
+                                                               "by economy, as of 24 Dec 2026.")
+    assert "industrial output" not in D.to_text(doc)                       # the FAQ that answers another question is not printed
+
+
+def test_a_table_sharing_only_general_words_is_no_closest_answer():
+    for q in ("Is the world economy growing faster than markets expect?",        # growth, world, market only
+              "How exposed is the world economy to a slowdown in China?"):       # one word of three
+        assert G.general(q, [OFF, _imf()], []) is None, q
+    bank = {**_imf(), "text": "Policy and regulation", "source": "FinLit Learn: Other Bank > Policy and regulation",
+            "rows": [["Measure", "Date"], ["Repo rate raised", "4 Dec 2026"], ["Licence rules", "28 Nov 2025"]]}
+    assert G.general("How is the People's Bank of China easing policy, and what tools does it use?", [OFF, bank], []) is None
+
+
+def test_a_table_says_whose_it_is():
+    cal = {**_imf(), "text": "Meeting calendar", "source": "FinLit Learn: Central bank meetings and the neutral rate > Meeting calendar",
+           "rows": [["Meeting", "New economic projections"], ["26–27 Jan", "No"], ["16–17 Mar", "Yes"]]}
+    assert G._whose(cal) == "Central bank meetings and the neutral rate: meeting calendar"
+    assert G._whose(_imf()) == "IMF forecasts by economy"                   # it names whose already
