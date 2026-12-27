@@ -21,8 +21,8 @@ LINES = ("1. Debt-Equity ratio {Debt securities+Borrowings (other than debt 3.34
 FILED = date(2026, 10, 19)
 
 
-def _v(vals):
-    return {(v["kpi"], v["period_end"]): (v["value"], v["basis"], v["unit"], v["page"]) for v in vals}
+def _v(vals, basis="standalone"):
+    return {(v["kpi"], v["period_end"]): (v["value"], v["basis"], v["unit"], v["page"]) for v in vals if v["basis"] == basis}
 
 
 def test_the_52_4_table_with_a_repeated_head_is_read_one_figure_per_distinct_date():
@@ -33,18 +33,21 @@ def test_the_52_4_table_with_a_repeated_head_is_read_one_figure_per_distinct_dat
     assert got[("nnpa", s26)][0] == 0.53 and got[("nnpa", s25)][0] == 0.77
     assert got[("car", s26)][0] == 20.33 and got[("car", s25)][0] == 21.23
     assert got[("debt_equity", s26)] == (3.34, "standalone", "x", 2) and got[("debt_equity", s25)][0] == 3.18
-    assert not any(k == "lcr" for k, _ in got)                 # an average over the period: never from this table's columns
+    assert not any(v["kpi"] == "lcr" for v in vals)            # an average over the period: not from this table's columns yet
+    assert checks.get("lcr: a flow ratio, not read from this table yet") == 1
     assert "pcr" not in {k for k, _ in got} and checks.get("52(4) table: pcr not in it") == 1
     q = [v for v in vals if v["kpi"] == "gnpa" and v["period_end"] == s26][0]
     assert q["period"] == "Q2 FY27" and q["quote"].startswith("Gross NPA (stage 3 asset, gross) ratio 1.33% 1.59%")
 
 
-def test_the_consolidated_table_says_so_and_standalone_is_kept_when_both_print_a_date():
+def test_both_bases_are_kept_each_named():
     cons = HEAD.replace("for Standalone financial results", "for Consolidated financial\nresults") + LINES.replace("1.33% 1.59%", "1.06% 1.24%")
     vals, _ = N.read_52_4([HEAD + LINES, cons], FILED)
     assert _v(vals)[("gnpa", date(2026, 9, 30))][:2] == (1.33, "standalone")
-    only_cons, _ = N.read_52_4([cons], FILED)
-    assert _v(only_cons)[("gnpa", date(2026, 9, 30))][:2] == (1.06, "consolidated")
+    assert _v(vals, "consolidated")[("gnpa", date(2026, 9, 30))][:2] == (1.06, "consolidated")
+    full, _ = N.read([HEAD + LINES, cons], FILED)                                 # and through read(): both, the shared reader adds none
+    assert {(v["basis"], v["value"]) for v in full if v["kpi"] == "gnpa" and v["period_end"] == date(2026, 9, 30)} == \
+        {("standalone", 1.33), ("consolidated", 1.06)}
 
 
 def test_a_table_whose_title_names_no_basis_is_not_read():
@@ -83,6 +86,45 @@ def test_a_head_of_distinct_dates_is_left_to_the_shared_reader_without_a_check()
 def test_a_date_after_the_filing_or_not_a_quarter_end_is_never_a_column():
     vals, checks = N.read_52_4([HEAD + LINES], date(2026, 9, 1))
     assert vals == [] and checks.get("52(4) table: a date after the filing") == 1
+
+
+def test_a_subsidiarys_table_inside_the_parents_filing_is_never_the_parents():
+    parent = "Example Finance Limited\nStatement of unaudited standalone financial results\n"
+    sub = HEAD.replace("Example Finance Limited", "Example Housing Finance Limited").replace("1.33% 1.59%", "0.29% 0.26%")
+    vals, checks = N.read_52_4([parent, parent, HEAD + LINES, sub + LINES.replace("1.33% 1.59%", "0.29% 0.26%")], FILED)
+    assert {v["page"] for v in vals} == {3} and checks.get("52(4) table: another company's") == 1
+    # a head naming no company is the filer's; a head naming the filer beside another is not read
+    bare = HEAD.replace("Example Finance Limited\n", "")
+    assert _v(N.read_52_4([parent, parent, bare + LINES], FILED)[0])[("gnpa", date(2026, 9, 30))][0] == 1.33
+    both = HEAD.replace("Example Finance Limited", "Example Finance Limited and Example Housing Finance Limited")
+    assert N.read_52_4([parent, parent, both + LINES], FILED)[0] == []
+
+
+@pytest.mark.parametrize("cons_line,held", [("(A) Gross NPA (stage 3 asset, gross) ratio 5.06% 1.24%", "held: gnpa standalone and consolidated"),
+                                            ("(Bl Net NPA (stage 3 asset. net) ratio 2.53% 0.77%", "held: nnpa above gnpa")])
+def test_values_that_fail_a_sanity_check_are_held_and_listed(cons_line, held):
+    cons = HEAD.replace("for Standalone financial results", "for Consolidated financial results")
+    other = "(A) Gross NPA (stage 3 asset, gross) ratio 1.06% 1.24%\n" if "Net" in cons_line else "(Bl Net NPA (stage 3 asset. net) ratio 0.42% 0.60%\n"
+    vals, checks = N.read_52_4([HEAD + LINES, cons + other + cons_line + "\n"], FILED)
+    assert any(k.startswith(held) for k in checks)
+    gone = ("gnpa",) if "gnpa standalone" in held else ("gnpa", "nnpa")            # the values the check names, both of a pair
+    assert not [v for v in vals if v["period_end"] == date(2026, 9, 30) and v["kpi"] in gone and v["basis"] == "consolidated"]
+
+
+def test_two_lines_of_one_table_that_disagree_are_neither_read():
+    vals, checks = N.read_52_4([HEAD + LINES + "(A) Gross NPA (stage 3 asset, gross) ratio 1.40% 1.59%\n"], FILED)
+    assert ("gnpa", date(2026, 9, 30)) not in _v(vals) and checks.get("gnpa: two lines of one table disagree") == 1
+    assert _v(vals)[("gnpa", date(2025, 9, 30))][0] == 1.59                     # the date both lines agree on is still read
+
+
+def test_a_capital_ratio_under_ten_percent_is_held():
+    vals, checks = N.read_52_4([HEAD + LINES.replace("20.33% 21.23%", "8.10% 21.23%")], FILED)
+    assert ("car", date(2026, 9, 30)) not in _v(vals) and checks.get("held: car under 10%, Q2 FY27 standalone") == 1
+
+
+def test_a_scan_damaged_figure_drops_its_line_and_is_never_repaired():
+    vals, checks = N.read_52_4([HEAD + LINES.replace("20.33% 21.23%", "2O.33% 21.23%")], FILED)
+    assert ("car", date(2026, 9, 30)) not in _v(vals) and ("car", date(2025, 9, 30)) not in _v(vals)
 
 
 def test_a_subsidiarys_sentence_and_a_page_without_the_disclosure_are_never_read():
