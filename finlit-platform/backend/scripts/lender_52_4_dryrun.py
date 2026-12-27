@@ -1085,6 +1085,46 @@ def proven_basis(text: str, texts: Sequence[str], n: int) -> Optional[str]:
     return None
 
 
+def page_columns(text: str) -> List[date]:
+    """A 52(4) table page's column dates: its head line with the most dates, or, where the head prints each date on a line of its own (the
+    grid, Shriram Finance's filing of 23 Oct 2026), those lines between "Particulars" and the first numbered row. Pure."""
+    cols = _head_dates("\n".join(text.splitlines()[:15]))
+    if len(cols) >= 2:
+        return cols
+    raw = [ln for ln in (re.sub(r"\s+", " ", x).strip() for x in text.splitlines()) if ln]
+    part = next((i for i, ln in enumerate(raw) if re.match(r"^particu\s?lars\b", ln, re.I)), None)
+    if part is None:
+        return []
+    first = next((i for i in range(part + 1, len(raw)) if re.match(r"^[0-9Il]{1,2}\s+[A-Za-z]", raw[i])), len(raw))
+    return [d for d in (block_date(ln) for ln in raw[part:first]) if d]
+
+
+def net_worth(text: str) -> List[Tuple[date, float, str]]:
+    """The net worth line of a 52(4) table page, one figure per column: (date, crore, the line) for each date, its columns of one date
+    agreeing; empty when the line, its figures or its columns are not all there. For the capital ratio's release rule only (the
+    coordinator, 27 Dec 2026): never shown. Pure: tested."""
+    cols = page_columns(text)
+    if len(cols) < 2:
+        return []
+    for ln in text.splitlines():
+        pm = _WORTH.search(ln)
+        if not pm or re.search(r"=", ln):                     # a formula's note ("Net worth = Total equity - ...") is no row
+            continue
+        figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
+        if len(figs) != len(cols):
+            continue
+        by: Dict[date, float] = {}
+        for d, t in zip(cols, figs):
+            if t.count(".") > 1:                                  # a scan's "32.078.39": not read as a figure here
+                return []
+            v = float(t.replace(",", ""))
+            if d in by and by[d] != v:
+                return []
+            by[d] = v
+        return [(d, v, ln.strip()) for d, v in by.items()]
+    return []
+
+
 def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
     """Each 52(4) table page of a filing (a page naming the regulation near its top, with a ratio row of figures: a letter or an auditor's
     report naming the regulation is no table): its page (from 1), its rows with figures, its head's column dates and the basis printed in
@@ -1295,6 +1335,8 @@ def figure_in_label(quote: str) -> bool:
     return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
 
 
+RBI_GNPA = "gnpa_rbi_norms"                                           # kept for the gnpa cell's note only (service.basis_note)
+NET_WORTH = "net_worth"                                               # kept for the capital ratio's release rule only (service.move_holds)
 _RBI_NORMS = re.compile(r"r\s?b\s?i\s+asset\s+class", re.I)        # "As per RBI asset classification norms", also as a scan leaves it
 _GROSS_NPA = re.compile(r"^\s*gross\s+npa\b", re.I)
 
@@ -1362,10 +1404,23 @@ def read(pages: Sequence[Any], filed: Optional[date] = None,
         table_checks.update(checks52)
     for k, c in checks52.items():
         checks[k] = checks.get(k, 0) + c
-    for v in out:                            # the RBI-norms figure the same table prints beside Gross Stage 3: told, never read as gnpa
-        also = rbi.get(v.get("page"), {}).get(v["period_end"]) if v["kpi"] == "gnpa" else None
-        if also:
-            v["note"] = f"The company also prints {also}% on RBI's norms."
+    # the net worth the same table prints at each column's date, beside its capital ratio: kept for the capital ratio's release rule (a
+    # move of more than 2 points passes when the same filing's net worth moves the same way by 15%), never shown (not a registry KPI)
+    for pg in sorted({v["page"] for v in out if v["kpi"] == "car" and v.get("page")}):
+        basis = next(v["basis"] for v in out if v["kpi"] == "car" and v.get("page") == pg)
+        for d, crore, line in LR.net_worth(str(pages[pg - 1] or "")):
+            if filed is None or d <= filed:
+                out.append({"kpi": NET_WORTH, "period": LR.BR._label_of(d), "period_end": d,
+                            "value": crore, "unit": "crore", "page": pg, "quote": line, "basis": basis})
+    # the gross NPA the same table prints on RBI's norms beside Gross Stage 3: kept under its own name for the gnpa cell's note ("The company
+    # also prints 4.44% on RBI's norms."), never read as gnpa and never shown as a figure of its own (not a registry KPI)
+    bases = {t["page"]: t["basis"] for t in LR.table_pages(pages)}
+    for pg, at in rbi.items():
+        if bases.get(pg) in ("standalone", "consolidated"):
+            for d, fig in at.items():
+                if filed is None or d <= filed:
+                    out.append({"kpi": RBI_GNPA, "period": LR.BR._label_of(d), "period_end": d, "value": float(fig), "unit": "%", "page": pg,
+                                "quote": f"Gross NPA on RBI's asset classification norms | {d:%d %b %Y}: {fig}%", "basis": bases[pg]})
     return sorted(out, key=lambda r: (r["kpi"], r["period_end"])), checks
 '''
 

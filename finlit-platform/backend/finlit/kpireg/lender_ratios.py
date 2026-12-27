@@ -520,6 +520,46 @@ def proven_basis(text: str, texts: Sequence[str], n: int) -> Optional[str]:
     return None
 
 
+def page_columns(text: str) -> List[date]:
+    """A 52(4) table page's column dates: its head line with the most dates, or, where the head prints each date on a line of its own (the
+    grid, Shriram Finance's filing of 23 Oct 2026), those lines between "Particulars" and the first numbered row. Pure."""
+    cols = _head_dates("\n".join(text.splitlines()[:15]))
+    if len(cols) >= 2:
+        return cols
+    raw = [ln for ln in (re.sub(r"\s+", " ", x).strip() for x in text.splitlines()) if ln]
+    part = next((i for i, ln in enumerate(raw) if re.match(r"^particu\s?lars\b", ln, re.I)), None)
+    if part is None:
+        return []
+    first = next((i for i in range(part + 1, len(raw)) if re.match(r"^[0-9Il]{1,2}\s+[A-Za-z]", raw[i])), len(raw))
+    return [d for d in (block_date(ln) for ln in raw[part:first]) if d]
+
+
+def net_worth(text: str) -> List[Tuple[date, float, str]]:
+    """The net worth line of a 52(4) table page, one figure per column: (date, crore, the line) for each date, its columns of one date
+    agreeing; empty when the line, its figures or its columns are not all there. For the capital ratio's release rule only (the
+    coordinator, 27 Dec 2026): never shown. Pure: tested."""
+    cols = page_columns(text)
+    if len(cols) < 2:
+        return []
+    for ln in text.splitlines():
+        pm = _WORTH.search(ln)
+        if not pm or re.search(r"=", ln):                     # a formula's note ("Net worth = Total equity - ...") is no row
+            continue
+        figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
+        if len(figs) != len(cols):
+            continue
+        by: Dict[date, float] = {}
+        for d, t in zip(cols, figs):
+            if t.count(".") > 1:                                  # a scan's "32.078.39": not read as a figure here
+                return []
+            v = float(t.replace(",", ""))
+            if d in by and by[d] != v:
+                return []
+            by[d] = v
+        return [(d, v, ln.strip()) for d, v in by.items()]
+    return []
+
+
 def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
     """Each 52(4) table page of a filing (a page naming the regulation near its top, with a ratio row of figures: a letter or an auditor's
     report naming the regulation is no table): its page (from 1), its rows with figures, its head's column dates and the basis printed in

@@ -68,6 +68,8 @@ def figure_in_label(quote: str) -> bool:
     return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
 
 
+RBI_GNPA = "gnpa_rbi_norms"                                           # kept for the gnpa cell's note only (service.basis_note)
+NET_WORTH = "net_worth"                                               # kept for the capital ratio's release rule only (service.move_holds)
 _RBI_NORMS = re.compile(r"r\s?b\s?i\s+asset\s+class", re.I)        # "As per RBI asset classification norms", also as a scan leaves it
 _GROSS_NPA = re.compile(r"^\s*gross\s+npa\b", re.I)
 
@@ -135,8 +137,21 @@ def read(pages: Sequence[Any], filed: Optional[date] = None,
         table_checks.update(checks52)
     for k, c in checks52.items():
         checks[k] = checks.get(k, 0) + c
-    for v in out:                            # the RBI-norms figure the same table prints beside Gross Stage 3: told, never read as gnpa
-        also = rbi.get(v.get("page"), {}).get(v["period_end"]) if v["kpi"] == "gnpa" else None
-        if also:
-            v["note"] = f"The company also prints {also}% on RBI's norms."
+    # the net worth the same table prints at each column's date, beside its capital ratio: kept for the capital ratio's release rule (a
+    # move of more than 2 points passes when the same filing's net worth moves the same way by 15%), never shown (not a registry KPI)
+    for pg in sorted({v["page"] for v in out if v["kpi"] == "car" and v.get("page")}):
+        basis = next(v["basis"] for v in out if v["kpi"] == "car" and v.get("page") == pg)
+        for d, crore, line in LR.net_worth(str(pages[pg - 1] or "")):
+            if filed is None or d <= filed:
+                out.append({"kpi": NET_WORTH, "period": LR.BR._label_of(d), "period_end": d,
+                            "value": crore, "unit": "crore", "page": pg, "quote": line, "basis": basis})
+    # the gross NPA the same table prints on RBI's norms beside Gross Stage 3: kept under its own name for the gnpa cell's note ("The company
+    # also prints 4.44% on RBI's norms."), never read as gnpa and never shown as a figure of its own (not a registry KPI)
+    bases = {t["page"]: t["basis"] for t in LR.table_pages(pages)}
+    for pg, at in rbi.items():
+        if bases.get(pg) in ("standalone", "consolidated"):
+            for d, fig in at.items():
+                if filed is None or d <= filed:
+                    out.append({"kpi": RBI_GNPA, "period": LR.BR._label_of(d), "period_end": d, "value": float(fig), "unit": "%", "page": pg,
+                                "quote": f"Gross NPA on RBI's asset classification norms | {d:%d %b %Y}: {fig}%", "basis": bases[pg]})
     return sorted(out, key=lambda r: (r["kpi"], r["period_end"])), checks

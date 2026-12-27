@@ -433,16 +433,16 @@ CHOLA_FILED = date(2026, 10, 28)
 
 def test_a_table_printing_no_basis_reads_as_standalone_when_net_worth_and_profit_match_the_standalone_statements_alone():
     vals, checks = N.read(["cover", CHOLA_ST, CHOLA_CO, CHOLA_SEG, CHOLA_TABLE], CHOLA_FILED)
-    got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+    got = {(v["kpi"], v["period"]): v["value"] for v in vals if v["kpi"] not in (N.RBI_GNPA, N.NET_WORTH)}
     assert got == {("gnpa", "Q2 FY27"): 3.25, ("gnpa", "Q1 FY27"): 3.29, ("gnpa", "Q2 FY26"): 3.35,        # the twelve A13 read by eye
                    ("nnpa", "Q2 FY27"): 1.80, ("nnpa", "Q1 FY27"): 1.81, ("nnpa", "Q2 FY26"): 1.93,
                    ("pcr", "Q2 FY27"): 45.32, ("pcr", "Q1 FY27"): 45.73, ("pcr", "Q2 FY26"): 43.23,
                    ("debt_equity", "Q2 FY27"): 6.72, ("debt_equity", "Q1 FY27"): 6.87, ("debt_equity", "Q2 FY26"): 7.24}
     assert {v["basis"] for v in vals} == {"standalone"} and {v["page"] for v in vals} == {5}
+    assert not [v for v in vals if v["kpi"] == N.NET_WORTH]                    # kept only beside a capital ratio read (none here)
     assert checks.get("52(4) table: basis not printed, proven by its own figures") == 1
-    notes = {v["period"]: v.get("note") for v in vals if v["kpi"] == "gnpa"}                           # RBI's norms: told, never read
-    assert notes == {"Q2 FY27": "The company also prints 4.44% on RBI's norms.", "Q1 FY27": "The company also prints 4.50% on RBI's norms.",
-                     "Q2 FY26": "The company also prints 4.57% on RBI's norms."}
+    rbi = {v["period"]: v["value"] for v in vals if v["kpi"] == N.RBI_GNPA}                            # RBI's norms: kept apart, never gnpa
+    assert rbi == {"Q2 FY27": 4.44, "Q1 FY27": 4.50, "Q2 FY26": 4.57, "Q4 FY26": 4.36}
 
 
 def test_one_matching_line_or_figures_both_bases_print_prove_no_basis():
@@ -468,3 +468,14 @@ def test_a_label_calculated_as_per_rbi_guidelines_is_no_rbi_norms_heading():
     lines = ["Disclosure under Regulation 52(4)", "Gross Stage 3 assets ratio 1.20%", "(C) Capital to risk-weighted assets ratio "
              "(Calculated as per RBI guidelines)", "(D) Liquidity Coverage Ratio (Calculated as per RBI guidelines)", "20.90%"]
     assert N.rbi_norms("\n".join(lines)) == ("\n".join(lines), {}) and N.rbi_norms(page)[0] == page
+
+
+def test_the_net_worth_beside_a_capital_ratio_is_kept_column_by_column():
+    from finlit.kpireg import lender_ratios as LR
+    page = ("Statement of standalone results\nRegulation 52(4)\nParticulars 30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+            "8 Net worth 3 (Rs. in crores) 110,563.29 108,297.48 60,610.02 110,563.29 60,610.02 65,244.09\n"
+            "3 Net worth = Total equity - Capital reserve\n")
+    assert LR.net_worth(page) == [(date(2026, 9, 30), 110563.29, page.splitlines()[3]), (date(2026, 6, 30), 108297.48, page.splitlines()[3]),
+                                  (date(2025, 9, 30), 60610.02, page.splitlines()[3]), (date(2026, 3, 31), 65244.09, page.splitlines()[3])]
+    assert LR.net_worth(page.replace("60,610.02 65,244.09", "60,610.03 65,244.09")) == []          # columns of one date disagree
+    assert LR.net_worth(page.replace("108,297.48", "108.297.48")) == []                            # a scan-damaged figure
