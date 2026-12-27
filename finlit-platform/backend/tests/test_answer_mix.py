@@ -111,3 +111,20 @@ async def test_the_answer_document_is_built_from_the_companies_routes():
     d = await answersend.build(FakeGateway(routes), C31, None, None, GOLD)
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
     assert d is not None and d["private"] is True and D.to_text(d).startswith("These three companies are in three different sectors")
+
+
+# The local run of the 35 (27 Dec 2026): with a company FinLit has not classified, the verdict counted "2 sectors" (a typed figure) and with
+# none classified "0 sectors" and two empty sides; C3.3 failed outright. A company with no sector is named as such, never counted as one.
+def _unclassified(*syms):
+    return [dict(h, sector=None, industry=None, basic_industry=None) if h["symbol"] in syms else dict(h) for h in HELD]
+
+
+@pytest.mark.parametrize("q", [C31, C32, C33])
+@pytest.mark.parametrize("missing", [("ITC",), ("HDFCBANK", "INFY", "ITC")])
+def test_a_company_with_no_sector_is_named_never_counted(q, missing):
+    d = M.mix(q if "I hold" in q else M.carried(q, [C31]), _unclassified(*missing), GOLD)
+    assert d is not None and D.validate(d) == [], D.validate(d) if d else None
+    text = D.to_text(d)
+    assert "0 sectors" not in text and "2 sectors" not in text
+    if q != C32:
+        assert "isn't in FinLit's classification" in text or "aren't in FinLit's classification" in text

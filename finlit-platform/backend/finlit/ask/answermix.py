@@ -112,7 +112,20 @@ def index_mix(levels: Sequence[str]) -> Optional[Tuple[List[Tuple[str, float]], 
 
 def _and(items: Sequence[str]) -> str:
     items = list(items)
+    if not items:
+        return ""
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" and {items[-1]}"
+
+
+WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _unclassified(held: Sequence[Dict[str, Any]]) -> str:
+    """'ITC isn't in FinLit's classification yet' for the companies with no NSE sector (never counted as a sector); '' when all have one."""
+    names = [h["name"] for h in held if not h.get("sector")]
+    if not names:
+        return ""
+    return f"{_and(names)} {'is' if len(names) == 1 else 'are'}n't in FinLit's classification yet"
 
 
 def _table(title: str, columns: Sequence[Tuple[str, str, str]], rows: Sequence[Sequence[str]], note: str = "") -> Dict[str, Any]:
@@ -168,13 +181,20 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
     sectors = _sectors(held)
     caps = [h["market_cap"] for h in held if isinstance(h.get("market_cap"), (int, float))]
     n = len(held)
-    word = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(n, str(n))
-    if len(sectors) == n:
+    word = WORD.get(n, "these")
+    placed = [h for h in held if h.get("sector")]
+    unc = _unclassified(held)
+    if not placed:
+        spread = f"{unc}, so their sectors can't be set side by side"
+        spread = spread[0].upper() + spread[1:]
+    elif len(placed) == n and len(sectors) == n:
         spread = f"These {word} companies are in {word} different sectors"
-    elif len(sectors) == 1:
+    elif len(placed) == n and len(sectors) == 1:
         spread = f"All {word} companies are in one sector, {sectors[0]}"
     else:
-        spread = f"These {word} companies are in {len(sectors)} sectors"
+        k = len(placed)
+        spread = (f"The {WORD.get(k, 'ones')} FinLit classifies {'is' if k == 1 else 'are'} in {WORD.get(len(sectors), 'several')} "
+                  f"{'sector' if len(sectors) == 1 else 'sectors'}; {unc}")
     big = ""
     if len(caps) == n and min(caps) >= 100000:          # every one worth ₹1 lakh crore or more: a fall in the whole market reaches them all
         least = min(held, key=lambda h: h["market_cap"])
@@ -196,15 +216,17 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
         if h.get("industry"):
             spreads.append(f"{h['name']}: {h['industry']}")
     if len(sectors) > 1:
-        words = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
-        spread_points = [f"{words.get(len(sectors), 'Several')} sectors: {_and(sectors)}."] + [f"{p}." for p in spreads][:3]
+        spread_points = [f"{WORD.get(len(sectors), 'several').capitalize()} sectors: {_and(sectors)}."] + [f"{p}." for p in spreads][:3]
     else:
         spread_points = []
-    sides = {"kind": "twosides", "title": "What this mix spreads, and what it leans on",
+    sides: Optional[Dict[str, Any]] = {"kind": "twosides", "title": "What this mix spreads, and what it leans on",
              "left": {"title": "What this mix spreads", "points": spread_points[:4], **({} if spread_points else {"emptyWhy": "All the companies are in one sector."})},
              "right": {"title": "What it leans on", "points": leans[:4],
                        **({} if leans else {"emptyWhy": "FinLit's reports on these industries hold no risk line open to your plan."})}}
     gap = {"kind": "nothold", "text": f"FinLit Learn holds no risk line on the industry of {_and(missing)} open to your plan."} if missing and leans else None
+    if not spread_points and not leans:            # nothing to set on either side: no empty block, one line says why
+        sides = None
+        gap = {"kind": "nothold", "text": "FinLit holds no sector or risk line for these companies to set side by side."}
     return _close([verdict, _scope(held, "each one's FinLit company report and FinLit Learn's report on its industry."), table, sides, gap], doc,
                   [h["name"] for h in held], ["Tell me the amounts", "Which sectors am I missing?", "What would make it more diversified?"])
 
@@ -248,10 +270,18 @@ def _missing(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[
     doc = F._Doc()
     m, rest, mine_w = _not_held(held, levels)
     sectors = _sectors(held)
+    unc = _unclassified(held)
+    if not sectors:
+        for h in held:
+            doc.source(f"FinLit company report, NSE classification: {h['name']}", link=f"/stocks/{h['symbol']}")
+        return _close([{"kind": "verdict", "text": f"{unc[0].upper() + unc[1:]}, so FinLit can't say which sectors they're in or missing."},
+                       _scope(held, "their NSE sectors from FinLit's classification."),
+                       {"kind": "nothold", "text": "FinLit's classification doesn't place these companies in a sector yet."}], doc,
+                      [h["name"] for h in held], ["Tell me the amounts", "What are the main risks in this mix?"])
     if not m:
         for h in held:
             doc.source(f"FinLit company report, NSE classification: {h['name']}", link=f"/stocks/{h['symbol']}")
-        return _close([{"kind": "verdict", "text": f"These companies are in {_and(sectors)}."},
+        return _close([{"kind": "verdict", "text": f"These companies are in {_and(sectors)}." + (f" {unc}." if unc else "")},
                        _scope(held, "their NSE sectors from FinLit's classification."),
                        {"kind": "nothold", "text": "The Nifty 500's sector weights, which show what else the market holds, are in a part of FinLit "
                                                    "Learn your plan doesn't open."}], doc, [h["name"] for h in held],
@@ -262,7 +292,8 @@ def _missing(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[
     for i, (s, w) in enumerate(rest[:3]):
         doc.cells[f"top{i}"] = D.cell(w, "pct", when, src)
     verdict = {"kind": "verdict", "text": f"These companies are in {_and(sectors)}, which together weigh {{mine}} of the Nifty 500. The largest "
-                                          f"sectors they're not in are " + _and([f"{s} ({{top{i}}})" for i, (s, _) in enumerate(rest[:3])]) + "."}
+                                          f"sectors they're not in are " + _and([f"{s} ({{top{i}}})" for i, (s, _) in enumerate(rest[:3])]) + "."
+                                          + (f" {unc[0].upper() + unc[1:]}." if unc else "")}
     rows = []
     shown = [x for x in m[0] if x[0] in sectors] + rest[:max(0, 10 - len([x for x in m[0] if x[0] in sectors]))]
     shown = [x for x in m[0] if x in shown]                                   # in the page's own order, the heaviest first
