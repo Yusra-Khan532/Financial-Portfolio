@@ -101,12 +101,18 @@ def _one_word(question: str, text: str) -> str:
     return q
 
 
+# where the figure comes from, asking no other thing (the coordinator, 27 Dec 2026, 12:22: CBK-08's "in its latest policy", like ladder's
+# "in the latest labour force survey")
+_POLICY_TAIL = re.compile(r"\s{1,3}in\s{1,3}(?:its|the|their)\s{1,3}(?:latest|last|most recent)\s{1,3}(?:monetary\s{1,3})?"
+                          r"(?:policy|policy statement|policy review|review|meeting)\s{0,3}\?$", re.I)
+
+
 def _says_the_subject(question: str, text: str) -> bool:
     """Whether a fact line with no question of its own answers the question: every word of the question's subject (asksubject) stands in it
     (FIS-12's capital-gains tax and MAC-04's IMF outlook are answered by the section's own lead line; ACC's fuel cost is not cement's
     concentration)."""
     from .asksubject import speaks_of, subject
-    subj = subject(_one_word(question, text))
+    subj = subject(_one_word(_POLICY_TAIL.sub("?", question or ""), text))
     return bool(subj) and speaks_of(text, type(subj)(subj.words, False, subj.also))
 
 

@@ -1000,3 +1000,10 @@ def test_a_closest_questions_line_names_its_group_and_what_is_not_held():
                               "How is the fiscal deficit tracking?", target, "Fiscal deficit") == target           # the target is said: nothing added
     cpi = "From the January 2026 data, CPI uses 2024 as the base year."
     assert G._neighbour_named(cpi, "How has the CPI basket changed with the new base year?", "What changed in the CPI?", cpi, "Inflation") == cpi
+
+
+def test_in_its_latest_policy_is_where_the_figure_comes_from():
+    # the coordinator, 27 Dec 2026 (12:22): CBK-08's "in its latest policy" is a trailing source phrase; the word sets stay as they are
+    text = "The RBI expects inflation above 6% in Oct–Mar and growth of 7.5% for the year; it raised both in December."
+    assert G._says_the_subject("What did the RBI project for growth and inflation in its latest policy?", text)
+    assert G._POLICY_TAIL.sub("?", "What is in the RBI's latest policy?") == "What is in the RBI's latest policy?"   # the policy is the subject
