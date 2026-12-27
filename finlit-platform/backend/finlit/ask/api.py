@@ -356,7 +356,8 @@ def with_document(handler):
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
+                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
+                                                                        tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols)
             finally:
                 await gw.aclose()
         return answersend.with_doc(resp, make)

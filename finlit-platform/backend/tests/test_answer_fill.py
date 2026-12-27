@@ -191,7 +191,7 @@ def test_a_quarter_missing_from_the_middle_is_a_gap_on_the_chart():
     keep = [i for i in range(12) if i != 9]                                # Mar 2026 is not held
     ch = block(results("RELIANCE", cut("RELIANCE", keep)), "chart")
     assert ch["x"] == ["Dec 2024", "Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
-    assert ch["series"][0]["values"][5] is None and "seven quarters" in ch["title"]
+    assert ch["series"][0]["values"][5] is None and ch["title"].endswith("a year earlier")          # the coordinator's ruling of 27 Dec 2026: the two marked bars, no count of quarters
 
 
 # ------------------------------------------------------------------------------------------------ findings, not rows said again
@@ -365,9 +365,9 @@ def test_an_earlier_quarter_bent_by_a_one_off_says_so():
 
 def test_a_chart_s_title_gives_the_direction_when_the_latest_is_no_extreme():
     doc = results("IDEA")
-    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit went up from \u20b94,712 crore to \u20b94,981 crore over eight quarters"
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit was \u20b94,981 crore, against \u20b94,685 crore a year earlier"          # the coordinator's ruling of 27 Dec 2026
     doc = results("RELIANCE")
-    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Net profit went up from \u20b918,540 crore to \u20b925,548 crore over eight quarters"
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Net profit was \u20b925,548 crore, against \u20b918,165 crore a year earlier"          # the coordinator's ruling of 27 Dec 2026
 
 
 # ------------------------------------------------------------------------------------------------ the company's own words
@@ -428,7 +428,7 @@ def test_a_loss_is_named_as_one_and_what_to_watch_says_why_it_matters():
     names = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
     assert "Net loss" in names and "Net profit" not in names and doc["cells"]["np.sizenow"]["display"] == "\u20b95,975 crore"
     assert block(doc, "keyfigures")["items"][0]["name"].startswith("Net loss")
-    assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off (exceptional) items", "Higher operating profit", "Higher other income", "Lower depreciation"]
+    assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off items: worse than a year earlier", "Higher operating profit", "Higher other income", "Lower depreciation"]          # the item's name says it is the change: the coordinator's ruling of 27 Dec 2026
     assert block(doc, "keyfigures")["items"][0]["good"] == "down" and all(r["good"] == "down" for r in block(doc, "table")["rows"] if "oss" in r["cells"]["name"]["text"].split(",")[0])
     first = block(doc, "watch")["items"][0]
     assert D.said(first["why"], doc["cells"]) == "It covered 45.9% of them this quarter." and all(i["date"] == "2027-02-10" for i in block(doc, "watch")["items"])
@@ -502,7 +502,11 @@ def test_the_short_table_has_six_rows_at_most_and_the_why_stands_before_the_two_
         doc = results(sym)
         rows = block(doc, "table")["rows"]
         assert sum(not r.get("detail") for r in rows) <= F.SHORT_ROWS, sym
-        assert all(r.get("detail") for r in rows if r["cells"]["name"].get("text") == "Tax") and not any(r.get("detail") for r in rows if r["cells"]["name"].get("text") in ("Net profit", "Net loss", "Operating profit")), sym
+        assert all(r.get("detail") for r in rows if r["cells"]["name"].get("text") == "Tax"), sym
+        # what the three cards show stands in the detailed table only: the coordinator's ruling of 27 Dec 2026
+        cards = {i["cell"].split(".")[0] for i in block(doc, "keyfigures")["items"]}
+        assert not any(r["cells"]["now"].get("cell", "").split(".")[0] in cards for r in rows if not r.get("detail")), sym
+        assert sum(not r.get("detail") for r in rows) >= 2, sym
     kinds = [b.get("title") or b["kind"] for b in _fresh("TITAN", "Titan Company")["blocks"]]
     assert kinds.index("What lies behind the quarter") < kinds.index("twosides")
 
@@ -550,7 +554,7 @@ def FIVE_MORE(sym):
 
 def test_a_chart_s_two_ends_within_two_percent_are_about_the_same():
     fin = copy.deepcopy(FIVE["RELIANCE"])
-    for last, says in ((18_700.0, "Net profit is about the same as eight quarters ago, between "), (19_000.0, "Net profit went up from ")):          # the first is 18,540
+    for last, says in ((18_400.0, "Net profit is about the same as a year earlier, "), (18_700.0, "Net profit was \u20b918,700 crore, against \u20b918,165 crore a year earlier"), (19_000.0, "Net profit was \u20b919,000 crore, against \u20b918,165 crore a year earlier")):          # the coordinator's ruling of 27 Dec 2026
         fin["quarterly"]["pl"]["rows"]["net_profit"][-1] = last
         doc = F.results("RELIANCE", "Reliance Industries", fin)
         assert D.validate(doc) == [] and D.said(block(doc, "chart")["title"], doc["cells"]).startswith(says)

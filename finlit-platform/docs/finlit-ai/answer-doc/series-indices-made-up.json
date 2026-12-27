@@ -80,7 +80,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "At the close on 24 Dec 2026: the Nifty 50 at {now0}, up {day0} and the Sensex at {now1}, down {day1}.",
+   "text": "The Nifty 50 closed at {now0} on 24 Dec 2026, up {day0}, and the Sensex at {now1}, down {day1}.",
    "sources": [
     "s1"
    ]
@@ -161,8 +161,8 @@
   {
    "kind": "chart",
    "form": "line",
-   "unit": "num",
-   "title": "The past year, each starting at a hundred",
+   "unit": "pts2",
+   "title": "The Nifty 50 and the Sensex rose by about the same over the past year",
    "x": [
     "Dec 2025",
     "Jan 2026",
@@ -183,41 +183,41 @@
      "name": "Nifty 50",
      "values": [
       100.0,
-      100.58,
-      101.11,
-      101.7,
-      102.28,
-      102.84,
-      103.42,
-      104.03,
-      104.59,
-      105.18,
-      105.76,
-      106.32,
-      106.8
+      100.72,
+      101.25,
+      101.83,
+      102.42,
+      102.98,
+      103.56,
+      104.17,
+      104.73,
+      105.32,
+      105.9,
+      106.46,
+      106.94
      ]
     },
     {
      "name": "Sensex",
      "values": [
       100.0,
-      100.55,
-      101.05,
-      101.59,
-      102.14,
-      102.67,
-      103.21,
-      103.79,
-      104.31,
-      104.86,
-      105.41,
-      105.93,
-      106.38
+      100.67,
+      101.17,
+      101.72,
+      102.27,
+      102.79,
+      103.34,
+      103.92,
+      104.44,
+      104.99,
+      105.54,
+      106.06,
+      106.51
      ]
     }
    ],
    "source": "s1",
-   "note": "Each point is the month's last close, so different levels can be compared.",
+   "note": "Each line starts at a hundred a year ago, so different levels can be compared. The points between are each month's last close.",
    "sources": [
     "s1"
    ]

@@ -257,8 +257,11 @@ async def test_tata_motors_is_two_listed_companies_and_both_are_answered(monkeyp
     # the four things the question names, in its order and in its own words (asked for on 27 Dec 2026, before this file was merged)
     assert groups[:4] == ["Business", "Growth", "Profitability", "Debt"]
     assert "| Sales growth, 5 years | 21.1% | not like for like |" in text
+    # the coordinator's ruling of 27 Dec 2026: the name alone is the company that carries it, and one line names the other (it was both, side by side)
     alone = await S.build(Listed(), "How were Tata Motors results?")
-    assert alone["type"] == "comparison" and "Tata Motors CV" in D.to_text(alone)
+    assert (alone["type"], alone["subject"]["id"]) == ("results", "TMCV") and "a separate listed company, Tata Motors Passenger Vehicles" in D.to_text(alone)
+    both = await S.build(Listed(), "Compare the two Tata Motors companies")
+    assert both["type"] == "comparison" and "Tata Motors CV" in D.to_text(both)
     assert (await S.build(Listed(), "How were Tata Motors Passenger Vehicles results?"))["subject"]["id"] == "TMPV"
 
 

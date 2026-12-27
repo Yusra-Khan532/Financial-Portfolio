@@ -95,6 +95,22 @@
    "basis": null,
    "source": "s7",
    "display": "$10.78"
+  },
+  "ch.first": {
+   "value": "$64.54",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s8",
+   "display": "$64.54"
+  },
+  "ch.last": {
+   "value": "$123.93",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "$123.93"
   }
  },
  "links": {
@@ -106,7 +122,7 @@
   "Hindustan Petroleum Corporation": "/stocks/HINDPETRO",
   "InterGlobe Aviation": "/stocks/INDIGO",
   "Asian Paints": "/stocks/ASIANPAINT",
-  "Berger Paints (I)": "/stocks/BERGEPAINT",
+  "Berger Paints": "/stocks/BERGEPAINT",
   "Kansai Nerolac Paints": "/stocks/KANSAINER",
   "JSW Dulux": "/stocks/JSWDULUX",
   "MRF": "/stocks/MRF",
@@ -210,7 +226,7 @@
        "text": "Paint makers"
       },
       "names": {
-       "text": "Asian Paints, Berger Paints (I), Kansai Nerolac Paints, JSW Dulux"
+       "text": "Asian Paints, Berger Paints, Kansai Nerolac Paints, JSW Dulux"
       },
       "how": {
        "text": "Solvents and resins are made from oil."
@@ -249,7 +265,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "count",
-   "title": "Brent crude, average for each month, in dollars a barrel",
+   "title": "Brent went up from {ch.first} to {ch.last} a barrel, Oct 2025 to Oct 2026",
    "x": [
     "Oct 2025",
     "Nov 2025",
@@ -286,7 +302,7 @@
     }
    ],
    "source": "s8",
-   "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "note": "Each point is the month's average, in dollars. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
    "sources": [
     "s8"
    ]

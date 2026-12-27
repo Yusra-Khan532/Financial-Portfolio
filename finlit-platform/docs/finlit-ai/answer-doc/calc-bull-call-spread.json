@@ -181,7 +181,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "inr0",
-   "title": "Profit or loss for each unit on the last day, by where the index ends",
+   "title": "Below the lower strike the loss stops growing, and above the higher one the gain does",
    "x": [
     "23,600",
     "23,700",

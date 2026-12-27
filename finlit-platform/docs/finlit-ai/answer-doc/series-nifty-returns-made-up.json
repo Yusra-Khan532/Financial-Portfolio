@@ -84,19 +84,35 @@
    "basis": null,
    "source": "s1",
    "display": "8.2%"
+  },
+  "ch.first": {
+   "value": 17706.9,
+   "unit": "pts2",
+   "period": "Dec 2021",
+   "basis": null,
+   "source": "s1",
+   "display": "17,706.90"
+  },
+  "ch.last": {
+   "value": 26150.4,
+   "unit": "pts2",
+   "period": "Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "26,150.40"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "The Nifty 50 has gained {ytds} this year, and has risen {y3s} a year over 3 years and {y5s} a year over 5 years, up to its close on 24 Dec 2026.",
+   "text": "The Nifty 50 has gained {ytds} this year, and risen {y3s} a year over 3 years and {y5s} a year over 5 years; FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so ten years isn't held.",
    "sources": [
     "s1"
    ]
   },
   {
    "kind": "scope",
-   "text": "These are changes in the index's level, without dividends, so a fund that follows it would have earned a little more before its costs. The return over 10 years isn't held: FinLit's closes start on 12 Dec 2017."
+   "text": "These are changes in the index's level to its close on 24 Dec 2026, without dividends, so a fund that follows it would have earned a little more before its costs."
   },
   {
    "kind": "table",
@@ -138,7 +154,7 @@
        "cell": "ytd"
       },
       "c2": {
-       "blank": "A year or less"
+       "blank": "Under a year"
       },
       "c3": {
        "text": "31 Dec 2025"
@@ -188,7 +204,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pts2",
-   "title": "The Nifty 50 at each month's end",
+   "title": "The Nifty 50 went up from {ch.first} to {ch.last}, Dec 2021 to Dec 2026",
    "x": [
     "Dec 2021",
     "Jan 2022",
@@ -321,6 +337,7 @@
     }
    ],
    "source": "s1",
+   "note": "Each point is the month's last close.",
    "sources": [
     "s1"
    ]
@@ -343,10 +360,6 @@
    "sources": [
     "s1"
    ]
-  },
-  {
-   "kind": "nothold",
-   "text": "FinLit's daily closes for the Nifty 50 start on 12 Dec 2017, so the return over 10 years isn't held."
   },
   {
    "kind": "sources",

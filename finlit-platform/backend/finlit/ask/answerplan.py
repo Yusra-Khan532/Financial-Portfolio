@@ -11,7 +11,7 @@ from .advice import advice_intent
 _CLOSE = ("nothold", "sources", "followups")
 BLOCKS: Dict[str, Tuple[str, ...]] = {
     "results": ("keyfigures", "table", "bridge", "twosides", "quote", "chart", "howtoread", "watch"),
-    "overview": ("points", "keyfigures", "table", "twosides", "watch"),
+    "overview": ("points", "keyfigures", "table", "chart", "twosides", "watch"),
     "change": ("table", "chart", "points", "twosides"),
     "comparison": ("table", "chart", "points", "quote", "howtoread", "watch"),
     "valuation": ("table", "chart", "points", "howtoread"),
@@ -22,6 +22,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "ranking": ("table", "points"),
     "measure": ("table", "chart", "quote", "points"),
     "management": ("quote", "table", "points"),
+    "fund": ("keyfigures", "table", "points"),               # one mutual fund, two compared, or who holds a share: its own builder makes it
     "advice": ("twosides", "table", "points", "watch"),
     "howto": ("points",),
     "report": ("points", "watch"),
@@ -99,8 +100,15 @@ _NOT_HELD = re.compile(r"\b(?:implied volatility|put-?call|open interest|options
                        r"earnings (?:surprises?|estimates?)|(?:eps|analysts?'?|earnings|revenue) estimates?|estimate revisions?|target prices?|price targets?|analysts?)\b", re.I)
 
 
-def not_held(question: str) -> bool:
+# what a lender's margin is made of, and what cement or steel makers earn and spend on a tonne: no document sets these out, and a page of other figures is no answer
+_MADE_OF = re.compile(r"\b(?:margins?|nim) bridge\b|\bbridge\b.{0,30}\bmargins?\b|\byields? on (?:advances|loans|assets)\b|\bcost of (?:funds|deposits)\b", re.I)
+_A_TONNE = re.compile(r"\b(?:per|a) (?:metric )?ton(?:ne)?s?\b|\breali[sz]ations?\b", re.I)
+
+
+def not_held(question: str, named: int = 1) -> bool:
     """A question on what FinLit does not hold about a company: it keeps its plain answer, which says so."""
+    if _MADE_OF.search(question or "") or (named > 1 and _A_TONNE.search(question or "")):
+        return True
     return bool(_NOT_HELD.search(question or "")) and not advice_intent(question or "")
 
 
@@ -110,10 +118,16 @@ def elsewhere(question: str) -> bool:
     return bool(_I_HOLD.search(q) or _THAT.search(q) or blueprints.kind_of(q, ["company"], False) in ("greeting", "mine"))
 
 
+# what a market does, with a company's or an exchange's name in the sentence: that company's own margin would answer another question
+_MARKET = re.compile(r"\b(?:futures|options?|contracts?)\b.{0,20}\bon (?:the )?(?:MCX|NSE|BSE|NCDEX)\b|\b(?:feed|feeds|flow|flows|pass|passes) (?:through|on) to\b", re.I)
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
     q = " ".join((question or "").split())
+    if _MARKET.search(q):
+        return None
     kind = blueprints.kind_of(q, kinds, bank)
     if kind == "move" and _LINE.search(q) and not re.search(r"\b(?:share|stock) ?price\b|\bshares?\b|\bstocks?\b", q, re.I):
         kind = "results"

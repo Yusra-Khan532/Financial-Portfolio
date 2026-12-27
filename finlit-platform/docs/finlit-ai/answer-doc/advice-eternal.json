@@ -13,7 +13,7 @@
    "unit": "pct",
    "period": "FY22 to FY26",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "2.9%"
   },
   "r12.0": {
@@ -21,7 +21,7 @@
    "unit": "text",
    "period": "FY22",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "₹4,192 crore"
   },
   "r12.1": {
@@ -29,7 +29,7 @@
    "unit": "text",
    "period": "FY26",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "₹54,364 crore"
   },
   "r12.2": {
@@ -37,7 +37,7 @@
    "unit": "text",
    "period": "FY26",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "89.8%"
   },
   "r14.0": {
@@ -45,7 +45,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "77.6%"
   },
   "r14.1": {
@@ -53,7 +53,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "₹24,138 crore"
   },
   "r14.2": {
@@ -61,7 +61,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s5",
    "display": "79%"
   },
   "lies.0": {
@@ -69,7 +69,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s8",
+   "source": "s2",
    "display": "79%"
   },
   "q.rev.now": {
@@ -386,12 +386,12 @@
    "display": "4.2%"
   },
   "q.debt_to_equity.now": {
-   "value": 0.0,
-   "unit": "x",
+   "value": "no debt",
+   "unit": "text",
    "period": "last 12 months",
    "basis": null,
    "source": "s10",
-   "display": "0.0 times"
+   "display": "no debt"
   }
  },
  "blocks": [
@@ -399,7 +399,7 @@
    "kind": "verdict",
    "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year, on revenue up {q.rev.by}: Blinkit's net order value rose {lies.0}. Its price is {q.pe.now} a year's profit. Against it: without other income it would have made a loss before tax.",
    "sources": [
-    "s8",
+    "s2",
     "s9",
     "s10"
    ]
@@ -426,9 +426,9 @@
     ]
    },
    "sources": [
-    "s2",
     "s3",
     "s4",
+    "s5",
     "s9"
    ],
    "claims": false
@@ -510,7 +510,7 @@
    "items": [
     {
      "claim": "Whether profit holds up without other income of this size.",
-     "meaning": "It brought {q.oi.now} in the Sep 2026 quarter, {q.ois.now} of profit before tax. Gains of that kind need not come again."
+     "meaning": "It brought {q.oi.now} in the Sep 2026 quarter, {q.ois.now} of profit before tax. FinLit's figures don't show what it is made of."
     },
     {
      "claim": "How much growth the price already counts on: it is {q.pe.now} a year's profit.",
@@ -556,26 +556,26 @@
    "items": [
     {
      "id": "s2",
+     "name": "FinLit Learn: Retailing, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-services/retailing?view=full"
+    },
+    {
+     "id": "s3",
      "name": "FinLit company report, ratios by year, Eternal",
      "link": "/stocks/ETERNAL#ratios"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "name": "FinLit Learn: Consumer Services, company snapshots",
      "date": "2026-12-18",
      "link": "/learn/sectors/consumer-services?view=full"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "name": "FinLit Learn: Consumer Discretionary, growth drivers",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/consumer-discretionary?view=full"
-    },
-    {
-     "id": "s8",
-     "name": "FinLit Learn: Retailing, company snapshots",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/consumer-services/retailing?view=full"
     },
     {
      "id": "s9",

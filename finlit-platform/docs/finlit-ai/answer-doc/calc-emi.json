@@ -64,6 +64,14 @@
    "source": "s1",
    "display": "₹54,13,879"
   },
+  "turn": {
+   "value": 13,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "13"
+  },
   "if.0": {
    "value": 49236.977896,
    "unit": "inr0",
@@ -107,7 +115,7 @@
   },
   {
    "kind": "scope",
-   "text": "Worked out from the figures in your question. It is a sum, not a forecast of what any investment will return. The rate stays the same for the whole term, with no fees and no early payments."
+   "text": "Worked out from the figures in your question. The rate stays the same for the whole term, with no fees and no early payments."
   },
   {
    "kind": "table",
@@ -176,9 +184,9 @@
   },
   {
    "kind": "chart",
-   "form": "bar",
+   "form": "line",
    "unit": "inr0",
-   "title": "What each year's payments go to",
+   "title": "From year {turn}, more of each payment repays the loan than pays interest",
    "x": [
     "Year 1",
     "Year 2",
@@ -228,7 +236,7 @@
      ]
     },
     {
-     "name": "Clears the loan",
+     "name": "Repays the loan",
      "values": [
       99511.0,
       108307.0,
@@ -253,7 +261,6 @@
      ]
     }
    ],
-   "stacked": true,
    "source": "s1",
    "sources": [
     "s1"

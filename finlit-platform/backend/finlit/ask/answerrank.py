@@ -162,7 +162,10 @@ def rank(ask: Mapping[str, Any], rows: Sequence[Mapping[str, Any]], end: str, mo
                                     {"kind": "table", "title": f"The {many} largest {label}" if by == "marketCap" else f"{label[0].upper() + label[1:]}, highest first", "columns": [
                                         {"key": "name", "label": "Company", "type": "text", "priority": 1}, *({"key": k, "label": lab, "type": "money" if u == "inr_cr" else "percent", "priority": 1 if k in ("np", "npg") else 2} for _, k, u, lab in fields), *({"key": k, "label": ALSO_NAMES[k], "type": "percent", "priority": 1} for k in also)], "rows": table_rows}]
     if len(drawn) >= 3:
-        blocks.append({"kind": "chart", "form": "bar", "title": title, "unit": unit, "x": [names[r["symbol"]] for r in drawn], "series": [{"name": title.split(",")[0], "values": [float(r[field]) for r in drawn]}], "source": src})
+        best = max(drawn, key=lambda r: float(r[field]))
+        finding = f"{names[best['symbol']]} had the highest net profit, {when}" if chart_of == "np" else \
+            f"{F.whose(names[best['symbol']])} {'net profit' if chart_of == 'npg' else 'sales'} {'grew the most' if float(best[field]) > 0 else 'fell the least'} on a year earlier, {when}"
+        blocks.append({"kind": "chart", "form": "bar", "title": finding, "unit": unit, "x": [names[r["symbol"]] for r in drawn], "series": [{"name": title.split(",")[0], "values": [float(r[field]) for r in drawn]}], "source": src})
     if len(points) >= 2:
         blocks.append({"kind": "points", "title": "What stands out", "items": points[:4]})
     if rest:

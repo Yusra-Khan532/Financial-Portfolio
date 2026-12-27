@@ -223,7 +223,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "pct",
-   "title": "The four largest companies' share prices over the year to 20 Dec 2026, change in percent",
+   "title": "The share prices of all four of the largest companies fell over the year to 20 Dec 2026",
    "x": [
     "HCL Technologies",
     "Tata Consultancy Services",
