@@ -218,30 +218,120 @@ async def peer_rows(gw: Any, sym: str, syms: Sequence[str], key: str, peers: Any
     return rows
 
 
-async def valuation_lines(gw: Any, sym: str) -> List[str]:
-    """M9 Q3: the P/E now and each year held (pe_lines), then the peers' P/E side by side and how many of them the P/E now is above; [] when FinLit
-    holds no P/E for the company. Never a verdict."""
+NUMBER_WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def poss(name: str) -> str:
+    """'Asian Paints'' for a name ending in s, else "Infosys's"-free: 'TCS'' / 'Titan's'. Pure."""
+    return f"{name}'" if name.endswith("s") else f"{name}'s"
+
+
+def short_name(name: str) -> str:
+    """'Asian Paints' from 'Asian Paints Ltd' (the first line names the company as a reader would). Pure."""
+    return re.sub(r"\s+(?:Ltd\.?|Limited)$", "", (name or "").strip()) or name
+
+
+def _median(vals: Sequence[float]) -> float:
+    v = sorted(vals)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def _num_of(env: Dict[str, Any], key: str) -> Optional[float]:
+    x = ((env or {}).get("latest") or {}).get(key) or {}
+    v = x.get("value") if isinstance(x, dict) else None
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+async def valuation_lines(gw: Any, sym: str, name: str = "") -> List[str]:
+    """M9 Q3, as the coordinator set it for row 03 (27 Dec 2026): the answer first ("Asian Paints trades at 48.9 times its yearly profit, above
+    all four peers shown (23.6 to 40.3 times)", with its own five-year middle when FinLit holds its P/E by year), then a table sorted from the
+    highest P/E with five-year sales growth and ROE beside it, the peers' middle, the dates once under the table, where it stands on growth and
+    return on equity beside the same peers, and the limit once, last. Never cheap, expensive or attractive. [] when FinLit holds no P/E."""
     from . import cards
     ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios")
-    lines = pe_lines(ratios, None)
-    if not lines:
+    pe_now = _num_of(ratios, "pe")
+    if pe_now is None or pe_now <= 0:
         return []
+    short = short_name(name or C.display_name(sym) or sym)
     try:
         peers = await gw.json(f"/api/stocks/{sym}/peers", subject="The peers")
     except Exception:          # no peers held: the company's own years stand
         peers = None
     syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
-    rows = [r for r in await peer_rows(gw, sym, syms, "pe", peers) if r is not None] if syms else []
-    if rows and rows[0]["symbol"] == sym and "pe" in rows[0]["figures"] and len(rows) > 1:
-        rows = [dict(r, figures={k: (("P/E",) + tuple(v[1:])) if k == "pe" else v for k, v in r["figures"].items()}) for r in rows]
-        lines += [""] + peers_table(rows, "pe")
-        own = _num(rows[0]["figures"]["pe"][1])
-        theirs = [x for x in (_num(r["figures"]["pe"][1]) for r in rows[1:] if "pe" in r["figures"]) if x is not None]
-        if own is not None and theirs:
-            above = sum(1 for x in theirs if own > x)
-            table = any("peers table" in r["figures"]["pe"][3] for r in rows[1:] if "pe" in r["figures"])
-            lines.append(f"- Against its peers: the P/E now is higher than {above} of the {len(theirs)} peers shown "
-                         f"[FinLit company reports, ratios{' and peers table' if table else ''}]")
+    table = (peers or {}).get("figures") if isinstance((peers or {}).get("figures"), dict) else {}
+    named = {str(i.get("symbol") or "").upper(): str(i.get("name") or "").strip() for i in ((peers or {}).get("items") or []) if isinstance(i, dict)}
+    own = {"symbol": sym, "name": name or short, "pe": pe_now, "growth": _num_of(ratios, "revenue_cagr_5y"), "roe": _num_of(ratios, "roe"), "own": True}
+    rows: List[Dict[str, Any]] = [own]
+    dates: List[str] = []
+    from_table = False
+    for s in syms:
+        r = await cards.company_figures(gw, s, ["pe", "roe", "revenue_cagr_5y"])
+        figs = (r or {}).get("figures") or {}
+        t = table.get(s) if isinstance(table.get(s), dict) else {}
+
+        def val(key: str, tkey: str) -> Optional[float]:
+            nonlocal from_table
+            if key in figs:
+                return _num(figs[key][1])
+            v = t.get(tkey)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                from_table = True
+                return float(v)
+            return None
+        row = {"symbol": s, "name": (r or {}).get("name") if r and r.get("name") != s else (named.get(s) or C.display_name(s) or s),
+               "pe": val("pe", "pe"), "growth": val("revenue_cagr_5y", "sales_cagr"), "roe": val("roe", "roe")}
+        if "pe" not in figs and row["pe"] is not None and t.get("as_of"):
+            dates.append(str(t["as_of"]))
+        rows.append(row)
+    peers_pe = [r["pe"] for r in rows[1:] if r["pe"] is not None and r["pe"] > 0]
+    vh = (ratios or {}).get("valuationHistory") or {}
+    pairs = [(p, v) for p, v in zip(vh.get("periods") or [], (vh.get("rows") or {}).get("pe") or []) if isinstance(v, (int, float)) and v > 0][-5:]
+    parts = []
+    if peers_pe:
+        k, n = sum(1 for p in peers_pe if pe_now > p), len(peers_pe)
+        span = f"{min(peers_pe):.1f} to {max(peers_pe):.1f} times"
+        word = NUMBER_WORD.get(n, str(n))
+        every = "both" if n == 2 else f"all {word}"
+        rel = (f"above {every} peers shown" if k == n else f"below {every} peers shown" if k == 0 else f"above {k} of the {word} peers shown")
+        if n == 1:
+            rel = f"{'above' if k else 'below'} the one peer shown"
+        parts.append(f"{rel} ({span})")
+    if pairs:
+        mid = _median([v for _, v in pairs])
+        d = (pe_now / mid - 1) * 100
+        yrs = "five-year" if len(pairs) == 5 else f"{len(pairs)}-year"
+        parts.append(f"{abs(d):.0f}% {'above' if d >= 0 else 'below'} its own {yrs} middle ({mid:.1f} times, {pairs[0][0]} to {pairs[-1][0]})")
+    lines = [f"{short} trades at {pe_now:.1f} times its yearly profit" + (", " + " and ".join(parts) if parts else "") + "."]
+    shown = sorted([r for r in rows if r["pe"] is not None and r["pe"] > 0], key=lambda r: -r["pe"])
+    if len(shown) > 1:
+        cell = lambda v, unit: f"{v:.1f}{unit}" if v is not None else "not held"          # noqa: E731
+        cols = [(k, h, u) for k, h, u in (("growth", "Sales growth, 5 years", "% a year"), ("roe", "ROE", "%")) if any(r[k] is not None for r in shown)]
+        head = ["Company", "P/E"] + [h for _, h, _ in cols]
+        lines += ["", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+        lines += ["| " + " | ".join([str(r["name"]), f"{r['pe']:.1f}×"] + [cell(r[k], u) for k, _, u in cols]) + " |" for r in shown]
+        gone = [str(r["name"]) for r in rows[1:] if not (r["pe"] is not None and r["pe"] > 0)]
+        if gone:
+            lines.append(f"Not shown: {', '.join(gone)} (no P/E held: a loss, or no figure).")
+        lines.append(f"Peers' middle (median P/E): {_median(peers_pe):.1f} times.")
+        when = ""
+        if dates:
+            days = sorted({cards._day_of(x) for x in dates if cards._day_of(x)})
+            when = (f", {days[0]}" if len(days) == 1 else f", {days[0].rsplit(' ', 2)[0]} to {days[-1]}") if days else ""
+        what = "; ".join(["P/E: the last 12 months"] + [{"growth": "sales growth: a year, over five years", "roe": "ROE: the last 12 months"}[k]
+                                                           for k, _, _ in cols])
+        lines.append(f"{what}. {poss(short)} from its company report"
+                     + (f"; its peers' from FinLit's peers table of {sym}{when}" if from_table else "; its peers' from their company reports")
+                     + f". [{_src(ratios, 'ratios')}" + ("; FinLit company report, peers table]" if from_table else "]"))
+        beside = []
+        for key, what in (("growth", "its sales grew {v:.1f}% a year over five years"), ("roe", "it earned {v:.1f}% on its shareholders' money")):
+            theirs = [r[key] for r in shown if not r.get("own") and r[key] is not None]
+            if own[key] is not None and theirs:
+                beside.append(what.format(v=own[key]) + f" (peers {min(theirs):.1f}% to {max(theirs):.1f}%)")
+        if beside:
+            lines.append(f"- Beside the same peers: {'; '.join(beside)}. [FinLit company reports]")
+    if not pairs:
+        lines.append(f"- No P/E by year is held for {short}, so its own past can't be compared. [{_src(ratios, 'valuation history')}]")
     return lines
 
 
@@ -284,9 +374,9 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     elif kind == "pe_history":
         lines = pe_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"), years_asked(question))
         head, sources = f"{name} ({sym}): its P/E now and in earlier years, from its FinLit company report:", ["get_ratios"]
-    elif kind == "valuation":
-        lines = await valuation_lines(gw, sym)
-        head, sources = f"{name} ({sym}): its P/E against its own past and its peers, from FinLit's company reports:", ["get_ratios", "get_company_section"]
+    elif kind == "valuation":           # the answer first (row 03, the coordinator, 27 Dec 2026): no heading line above it
+        lines = await valuation_lines(gw, sym, name)
+        head, sources = "", ["get_ratios", "get_company_section"]
     else:
         from .pagecards import trend_metric
         key = trend_metric(q) or ""
@@ -304,5 +394,5 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
         pages += [{"to": f"/stocks/{s}", "label": f"{s} company report"} for s in syms[:3]]
     if not lines:
         return None
-    return {"kind": "value", "text": "\n".join([head] + lines), "pages": pages[:4], "sources": sources, "shared": False,
+    return {"kind": "value", "text": "\n".join(([head] if head else []) + lines), "pages": pages[:4], "sources": sources, "shared": False,
             "subject": {"kind": "company", "id": sym}}

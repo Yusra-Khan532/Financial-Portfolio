@@ -61,16 +61,18 @@ def _fresh_names():
 
 @pytest.mark.parametrize("q", WORDINGS)
 async def test_the_card_pe_against_its_own_years_and_its_peers_never_a_verdict(q):
+    # The coordinator (27 Dec 2026, reading row 03 of the owner's 35): the answer first, then the table sorted from the highest P/E, the peers'
+    # middle, the limit once, last. Until then this test pinned a heading line, "P/E now", every year with their average and "higher than 2 of
+    # the 2 peers"; the figures are the same (70.0, peers 55.2 and 38.4, the last five years' middle).
     c = await V.value_card(gw(), q)
     lines = c["text"].splitlines()
-    assert lines[0] == "Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers, from FinLit's company reports:"
-    assert lines[1].startswith("- P/E now: 70.00× (TTM)")
-    assert any(l.startswith("- Average of those 9 years (FY17 to FY26): ") and "the P/E now is" in l for l in lines)
-    assert "| Company | P/E | Period |" in lines
-    assert "| Berger Paints India Ltd (BERGEPAINT) | 55.20× | TTM |" in lines and "| Kansai Nerolac Paints Ltd (KANSAINER) | 38.40× | TTM |" in lines
-    assert any(l.startswith("- Against its peers: the P/E now is higher than 2 of the 2 peers shown") for l in lines)
+    assert lines[0] == ("Asian Paints trades at 70.0 times its yearly profit, above both peers shown (38.4 to 55.2 times) and 6% above its own "
+                        "five-year middle (66.0 times, FY22 to FY26).")
+    assert "| Company | P/E |" in lines
+    assert lines.index("| Asian Paints Ltd | 70.0× |") < lines.index("| Berger Paints India Ltd | 55.2× |") < lines.index("| Kansai Nerolac Paints Ltd | 38.4× |")
+    assert "Peers' middle (median P/E): 46.8 times." in lines
     low = c["text"].lower()
-    assert "expensive" not in low and "cheap" not in low and "undervalued" not in low and "overvalued" not in low
+    assert all(w not in low for w in ("expensive", "cheap", "undervalued", "overvalued", "attractive"))
     assert c["kind"] == "value" and c["subject"] == {"kind": "company", "id": "ASIANPAINT"}
 
 
@@ -79,9 +81,9 @@ async def test_with_no_pe_years_held_as_on_live_data_the_pe_now_and_the_peers_st
     g.answers["/api/stocks/ASIANPAINT/ratios"] = {**RAT, "valuationHistory": {"periods": [], "rows": {}}}    # live Maruti, 26 Dec 2026: none held
     c = await V.value_card(g, Q3)
     lines = c["text"].splitlines()
-    assert lines[1].startswith("- P/E now: 70.00× (TTM)")
-    assert lines[2].startswith("- P/E by financial year: FinLit's company report holds none for this company, so no average is worked out")
-    assert "| Berger Paints India Ltd (BERGEPAINT) | 55.20× | TTM |" in lines
+    assert lines[0] == "Asian Paints trades at 70.0 times its yearly profit, above both peers shown (38.4 to 55.2 times)."
+    assert "| Berger Paints India Ltd | 55.2× |" in lines
+    assert lines[-1].startswith("- No P/E by year is held for Asian Paints, so its own past can't be compared.")     # the limit once, last
 
 
 def test_a_question_that_asks_other_parts_too_is_not_this_card():

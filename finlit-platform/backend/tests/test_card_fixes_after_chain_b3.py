@@ -53,9 +53,9 @@ async def test_the_value_card_survives_a_company_summary_that_cannot_be_read():
         return await real_json(path, params, **kw)
     g.json = no_summary
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    # the coordinator (27 Dec 2026): the name comes from FinLit's company list, the symbol only when the list does not hold it
-    assert c and c["text"].splitlines()[0].startswith("Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers")
-    assert any(l.startswith("- P/E now: 70.00× (TTM)") for l in c["text"].splitlines())
+    # the coordinator (27 Dec 2026): the name comes from FinLit's company list, the symbol only when the list does not hold it (the answer
+    # first since row 03's layout)
+    assert c and c["text"].splitlines()[0].startswith("Asian Paints trades at 70.0 times its yearly profit")
     companies._cache.update(at=0.0, names=[], symbols=set())
 
 
@@ -128,8 +128,8 @@ async def test_the_value_card_keeps_its_peers_with_no_live_quote_for_any_of_them
     g = _without(full_gw(), "/api/stocks/ASIANPAINT", "/api/stocks/BERGEPAINT", "/api/stocks/KANSAINER")
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
     text = c["text"]
-    assert text.splitlines()[0].startswith("Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers")
-    assert "Berger Paints India Ltd" in text and "55.20" in text and "Kansai Nerolac Paints Ltd" in text and "38.40" in text
+    assert text.splitlines()[0].startswith("Asian Paints trades at 70.0 times its yearly profit, above both peers shown (38.4 to 55.2 times)")
+    assert "| Berger Paints India Ltd | 55.2× |" in text and "| Kansai Nerolac Paints Ltd | 38.4× |" in text
 
 
 async def test_the_value_card_stands_with_no_peers(_names):
@@ -137,7 +137,8 @@ async def test_the_value_card_stands_with_no_peers(_names):
     from test_value_valuation_m9q3 import gw as full_gw
     g = _without(full_gw(), "/api/stocks/ASIANPAINT/peers")
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    assert c and any(l.startswith("- P/E now: 70.00× (TTM)") for l in c["text"].splitlines())
+    assert c and c["text"].splitlines()[0] == ("Asian Paints trades at 70.0 times its yearly profit, 6% above its own five-year middle (66.0 "
+                                               "times, FY22 to FY26).")
 
 
 async def test_the_dividend_card_stands_with_no_summary_and_takes_the_name_from_the_list(_names):
@@ -180,12 +181,11 @@ async def test_the_value_card_reads_a_peers_pe_from_the_peers_table_when_its_own
     g = _without(g, "/api/stocks/BERGEPAINT/ratios", "/api/stocks/KANSAINER/ratios", "/api/stocks/SHALPAINTS/ratios")
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
     lines = c["text"].splitlines()
-    assert "| Berger Paints (I) Ltd (BERGEPAINT) | 40.34× | as of 23 Dec 2026 |" in lines
-    assert "| Kansai Nerolac Paints Ltd (KANSAINER) | 23.61× | as of 23 Dec 2026 |" in lines
-    assert "Not shown: SHALPAINTS (FinLit's report has no figure for it)." in lines
-    src = next(l for l in lines if l.startswith("Source: "))
-    assert src.count("peers table") == 1 and src.endswith("FinLit company report, peers table of ASIANPAINT")    # once; the dates are in the rows
-    assert "- Against its peers: the P/E now is higher than 2 of the 2 peers shown [FinLit company reports, ratios and peers table]" in lines
+    assert lines[0].startswith("Asian Paints trades at 70.0 times its yearly profit, above both peers shown (23.6 to 40.3 times)")
+    assert "| Berger Paints (I) Ltd | 40.3× |" in lines and "| Kansai Nerolac Paints Ltd | 23.6× |" in lines     # named as the table names them
+    assert "Not shown: Shalimar Paints Ltd (no P/E held: a loss, or no figure)." in lines
+    src = next(l for l in lines if l.startswith("P/E: the last 12 months"))
+    assert src.count("peers table") == 2 and "its peers' from FinLit's peers table of ASIANPAINT, 23 Dec 2026" in src   # the date once, under the table
 
 
 async def test_a_peers_own_report_wins_over_the_peers_table(_names):
@@ -195,4 +195,4 @@ async def test_a_peers_own_report_wins_over_the_peers_table(_names):
     g.answers["/api/stocks/ASIANPAINT/peers"] = dict(g.answers["/api/stocks/ASIANPAINT/peers"],
                                                      figures={"BERGEPAINT": {"pe": 1.0, "as_of": "2026-12-23"}})
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    assert "55.20" in c["text"] and "| 1.00× |" not in c["text"] and "peers table" not in c["text"]
+    assert "55.2×" in c["text"] and "| 1.0× |" not in c["text"] and "peers table" not in c["text"]

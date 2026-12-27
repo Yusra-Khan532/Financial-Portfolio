@@ -79,15 +79,15 @@ async def test_held_facts_give_the_latest_quarter_then_the_pe_against_its_past()
     assert got is not None
     text = got["text"]
     assert text.startswith("Tata Motors Ltd (TMCV): its latest quarterly results")
-    assert text.index("its latest quarterly results") < text.index("P/E")
-    assert "- P/E now: 24.00× (TTM)" in text
+    assert text.index("its latest quarterly results") < text.index("times its yearly profit")
+    assert "trades at 24.0 times its yearly profit" in text and "its own 3-year middle (20.0 times, FY24 to FY26)" in text   # above or below, never a word on it
     assert {"to": "/stocks/TMCV", "label": "TMCV company report"} in got["pages"] and len(got["pages"]) <= 4
     assert "get_financials" in got["sources"] and "get_ratios" in got["sources"]
 
 
 async def test_held_facts_with_only_one_card_still_stand_and_with_none_are_nothing():
     only_results = await H.held_facts(results_gw(), Store(Conn(None)), "TMCV")         # no ratios: the quarter alone
-    assert only_results and "P/E" not in only_results["text"] and "its latest quarterly results" in only_results["text"]
+    assert only_results and "yearly profit" not in only_results["text"] and "its latest quarterly results" in only_results["text"]
     from test_ask import FakeGateway
     bare = FakeGateway({"/api/stocks/search-index": {"rows": [["TMCV", "Tata Motors Ltd"]]}})
     assert await H.held_facts(bare, Store(Conn(None)), "TMCV") is None
