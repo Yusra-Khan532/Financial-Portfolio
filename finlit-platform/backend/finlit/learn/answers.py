@@ -6,7 +6,10 @@ end a sentence; sentences are added until the answer has MIN_WORDS words; a ques
 a colon), takes at least two sentences, so both are answered; and an answer that opens with a bare "Yes." or "No." takes the page's whole answer (up to WHOLE_WORDS words, else sentences
 up to MIN_YES_WORDS), so the reason comes with it; and a "how" or "what" question is not met by a sentence that only names a law or a
 section ("Under the Income-tax Act, 2025, as amended by Act No. 21 of 2026: each part keeps its nature (section 223)."), so sentences are added
-until the law's names and references are less than LAW_SHARE of the words (the coordinator, 27 Dec 2026). A stored answer that already meets the rules is kept as written (many are summaries written for
+until the law's names and references are less than LAW_SHARE of the words (the coordinator, 27 Dec 2026); and a question that asks for a
+figure or an example ("how much", "how many", "calculate", "example", or "what is the ... rate/CAGR/yield") takes sentences until one holds the
+worked result (a figure after "=" or "about", or a rupee or per cent figure), since a formula alone does not answer it (the coordinator, 27 Dec
+2026). A stored answer that already meets the rules is kept as written (many are summaries written for
 FinLit AI); only one with a fault is rebuilt. Pure: tested (tests/test_learn_answers*.py); scripts/learn_answers.py rebuilds the docs.
 """
 from __future__ import annotations
@@ -37,6 +40,22 @@ _LAW = re.compile(
     r"(?:\s+No\.\s?\d+ of \d{4})?(?:,?\s+\d{4})?"
     r"|\bAct No\.\s?\d+ of \d{4}"
     r"|\b(?:sections?|regulations?|paras?|rules?)\s+\d+[\w()]*(?:\s*(?:,|and|to)\s*\d+[\w()]*)*")
+# a question that asks for a worked figure, and a sentence that holds one
+WORKED = re.compile(r"\bhow (?:much|many)\b|\bcalculat\w*|\bexample\b|^\s*what(?:'s| is) the\b[^,?]*\b(?:rate|CAGR|yield)\b", re.I)
+# a worked figure: a rupee, dollar, euro or pound sum, a per cent, or a figure after "=" or "about" ("n = 240 months" is a given, not a result)
+RESULT = re.compile(r"(?:=|\babout)\s*[−-]?\s?[₹$€£]?\s?\d[\d,.]*(?:\s?%|\s(?:lakh|crore|million|billion)\b)?|[₹$€£]\s?\d[\d,.]*|\d[\d,.]*\s?%")
+COUNT = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|half|one-third|two-thirds|one-fourth|a quarter)\b", re.I)
+
+
+def has_result(text: str, question: str = "") -> bool:
+    """Whether a text holds a worked figure that the question did not already give (a "how many" question is also met by a number in words). Pure."""
+    for m in RESULT.finditer(text or ""):
+        fig = re.sub(r"^(?:=|about)\s*", "", m.group(0)).strip()
+        if m.group(0).startswith("=") and not re.search(r"[₹$€£%]|lakh|crore|million|billion", fig):
+            continue                                     # "n = 240": a given put into the formula, not a result
+        if re.sub(r"\s", "", fig) not in re.sub(r"\s", "", question or ""):
+            return True
+    return bool(re.search(r"\bhow many\b", question or "", re.I) and (COUNT.search(text or "") or re.search(r"\d", text or "")))
 _FAQ = re.compile(r"<summary>(.*?)</summary>\s*<div>(.*?)</div>\s*</details>", re.S)
 
 
@@ -81,11 +100,15 @@ def short_answer(question: str, answer_html: str) -> str:
         if len(" ".join(sents).split()) <= WHOLE_WORDS:
             return " ".join(sents)
         need, least = max(need, 2), MIN_YES_WORDS
-    how_what = bool(HOW_WHAT.search(question or ""))
+    how_what, worked = bool(HOW_WHAT.search(question or "")), bool(WORKED.search(question or ""))
+    if worked and not has_result(" ".join(sents), question):
+        worked = False                                   # the page's answer has no worked figure to reach: the page needs one
     out: List[str] = []
     for s in sents:
         out.append(s)
-        if len(out) >= need and len(" ".join(out).split()) >= least and not (how_what and law_share(" ".join(out)) >= LAW_SHARE):
+        text = " ".join(out)
+        if (len(out) >= need and len(text.split()) >= least and not (how_what and law_share(text) >= LAW_SHARE)
+                and not (worked and not has_result(text, question))):
             break
     return " ".join(out)
 
@@ -105,7 +128,8 @@ def build(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def faults(answer: str, question: str = "") -> List[str]:
     """What is wrong with a stored answer, in the coordinator's words: [] when it ends in a whole sentence, has eight words or more, does not end
-    in an abbreviation and, for a "how" or "what" question, says more than the law's name."""
+    in an abbreviation, for a "how" or "what" question says more than the law's name, and for a question that asks for a figure or an example
+    holds the worked result."""
     t = (answer or "").strip()
     out = []
     if not re.search(r"[.!?][\"')\]]?$", t):
@@ -116,4 +140,6 @@ def faults(answer: str, question: str = "") -> List[str]:
         out.append("ends in an abbreviation")
     if HOW_WHAT.search(question or "") and law_share(t) >= LAW_SHARE:
         out.append("only names a law or a section")
+    if WORKED.search(question or "") and not has_result(t, question):
+        out.append("gives no worked figure")
     return out

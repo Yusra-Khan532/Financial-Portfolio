@@ -44,7 +44,7 @@
  "ai_answers": [
   {
    "q": "What is compounding, explained with a simple example?",
-   "a": "Compounding is earning a return on past returns as well as on the money first put in: value after n years = amount × (1 + r)^n.",
+   "a": "Compounding is earning a return on past returns as well as on the money first put in: value after n years = amount × (1 + r)^n. As an illustration, at an assumed 10% a year ₹1,00,000 becomes ₹1,10,000 after one year, ₹1,21,000 after two and ₹2,59,374 after ten; simple interest on the first ₹1,00,000 alone would give ₹2,00,000 after ten years.",
    "src": "From Money arithmetic › Questions people ask · FinLit"
   },
   {
@@ -69,12 +69,12 @@
   },
   {
    "q": "How much do I need to save each month to have ₹2 crore in 20 years?",
-   "a": "Monthly saving = goal × i ÷ ((1 + i)^n − 1), where i is the monthly return and n = 240 months.",
+   "a": "Monthly saving = goal × i ÷ ((1 + i)^n − 1), where i is the monthly return and n = 240 months. As an illustration on assumed returns: at 12% a year it is about ₹20,217 a month, and at 8% a year about ₹33,955.",
    "src": "From Money arithmetic › Questions people ask · FinLit"
   },
   {
    "q": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?",
-   "a": "The true rate is the yearly rate r that makes what is paid over time equal to what is received today: price − fees = Σ payment ÷ (1 + r)^t. In a no-cost EMI the lender's interest is usually given back as a discount, so the cost is the processing fee and the GST on the interest.",
+   "a": "The true rate is the yearly rate r that makes what is paid over time equal to what is received today: price − fees = Σ payment ÷ (1 + r)^t. In a no-cost EMI the lender's interest is usually given back as a discount, so the cost is the processing fee and the GST on the interest. As an illustration on assumed figures (a ₹60,000 phone in 6 instalments of ₹10,000, the lender's 15% a year returned as a discount, 18% GST, a ₹199 fee plus GST), the extra paid is about ₹692 and the true rate about 4.0% a year.",
    "src": "From Money arithmetic › Questions people ask · FinLit"
   },
   {
