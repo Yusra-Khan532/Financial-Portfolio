@@ -26,6 +26,12 @@ pg = pytest.mark.integration
 ASKED = {
     # questions with nothing held, page 1 (OWN-AI's list and KC-PLAN's check, 27 Dec 2026); ESG-04 is reworded on the page (REWORDED below)
     "B103": {"ESG-02": "What does the company's BRSR report disclose on water, waste and employees?", "ESG-13": "What are the ISSB climate disclosure standards, and who must follow them?", "ESG-11": "What is the EU carbon price now, and what drives it?", "ESG-12": "Which sectors face the most transition risk from climate policy?"},
+    "B104": {"XIM-07": "Which are India's top 10 export products and destinations?",
+             "XIM-08": "How much did India export of HS 8517 (smartphones) to the US last year?",
+             "XIM-26": "How do I get an Importer Exporter Code (IEC) and start exporting?",
+             "XIM-27": "Which export incentives (RoDTEP, duty drawback) apply to my product?"},
+    # XIM-28 ("How do I find the HS code and import duty...") is on B104 as an FAQ but not claimed: the coordinator's rule is the working steps
+    # and a worked example with a held rate, and FinLit holds no duty rate (CBIC's pages are built by script and give no text)
     # beginners' batch 1 (OWN-AI's reachability rows R001-R015; the coordinator read every sentence, 26 Dec 2026)
     "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?", "BEG-R024": "What is a market order, and what is a limit order?"},
     "B99": {"BEG-R005": "What is the difference between saving and investing?", "BEG-R006": "What is risk, and why does a higher return come with more risk?", "BEG-R007": "What is an emergency fund, and how big should it be?", "BEG-R012": "Why should I diversify, and how does it lower risk?", "BEG-R015": "What are the risks of small caps?"},
@@ -140,6 +146,7 @@ NEXT_RELEASE = {
     "B99": date(2027, 1, 10),     # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E, via C06; the coordinator, 27 Dec 2026)
     "B101": date(2027, 1, 10),    # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E and volatility, via C06)
     "B103": date(2027, 1, 4),     # the European Commission's CBAM certificate price for the fourth quarter of 2026
+    "B104": date(2027, 4, 30),    # FinLit re-reads DGCI&S's 2026-27 export figures once the year closes (no release date held)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B102"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -151,6 +158,10 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # B103's own FAQ answer first and its ETS/CBAM answer second; the next places go to the bank and financial-services pages'
                 # climate-risk methods; FinLit holds no ranking of sectors by transition risk, and B103 says so rather than add sections for it
                 "Which sectors face the most transition risk from climate policy?": 2,
+                # B104's own FAQ answer first and its IEC and RoDTEP answer second; the rest go to industry pages' methods; FinLit has no
+                # tariff schedule, so B104 says how a code is read and that it does not have the duty, and adds no sections for it (an FAQ
+                # on the page, not a claimed question)
+                "How do I find the HS code and import duty for a product entering India?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
                 "What happens to global markets if the yen carry trade unwinds?": 3,
