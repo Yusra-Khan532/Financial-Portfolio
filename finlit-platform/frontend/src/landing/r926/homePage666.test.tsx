@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-// Task #666 (the owner, 27 Dec 2026): the server sends a visitor the home page itself, and the app takes the same elements over: never drawn twice, never a
+// Task #666, a trial (NOT IN USE: the owner chose on 27 Dec 2026 to keep the opening logo on the home page, for visitors too).
+// The server sends a visitor the home page itself, and the app takes the same elements over: never drawn twice, never a
 // logo over it, the reader and what they typed where they were.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";

@@ -2507,7 +2507,7 @@ EMAIL_OFF, EMAIL_ON = "<!--email_off-->", "<!--/email_off-->"
 
 
 def home_page(r: Rendered, piece: Dict[str, Any]) -> Rendered:
-    """Task #666: the home page a visitor is sent is the landing page itself (the build's dist/home-page.json), on screen before the app has started, in place
+    """Task #666, a trial (NOT IN USE: the owner chose on 27 Dec 2026 to keep the opening logo on the home page, for visitors too). The home page a visitor is sent is the landing page itself (the build's dist/home-page.json), on screen before the app has started, in place
     of a text about it that nobody saw. The page has its own one H1. The links to the site's parts stay, visible under it until the footer is there: a
     crawler that runs no scripts has them from nowhere else. The app takes the same elements over (frontend landing/r926/homePage.ts)."""
     links = r.body[r.body.index('<nav aria-label="Main pages">'):].removesuffix("</main>")

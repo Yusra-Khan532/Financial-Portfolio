@@ -1,4 +1,5 @@
-// Task #666 (the owner, 27 Dec 2026): the home page is on screen before the app has started. The build writes the landing page's markup and the address of
+// Task #666, a trial (NOT IN USE: the owner chose on 27 Dec 2026 to keep the opening logo on the home page, for visitors too).
+// The home page is on screen before the app has started. The build writes the landing page's markup and the address of
 // its style sheet into dist/home-page.json (vite.config.ts); the server puts them in the page it sends to a visitor (backend finlit/seo.py home_page);
 // this side takes the very same elements over, so the page is never drawn twice.
 import { landingFiles, type BuiltFile } from "./files";

@@ -1,4 +1,4 @@
-"""Task #666 (the owner, 27 Dec 2026): a visitor's "/" is the landing page itself, from the build's dist/home-page.json; someone signed in is sent the text as
+"""Task #666, a trial (NOT IN USE: the owner chose on 27 Dec 2026 to keep the opening logo on the home page, for visitors too): a visitor's "/" is the landing page itself, from the build's dist/home-page.json; someone signed in is sent the text as
 before, so they never see the visitors' page."""
 import html
 import json
