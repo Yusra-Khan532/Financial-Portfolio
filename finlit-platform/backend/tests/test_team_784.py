@@ -25,3 +25,4 @@ def test_the_crawler_text_of_the_about_page_names_each_with_role_and_background(
     line = next(x for x in text.splitlines() if '("The co-founders"' in x)
     for name, role, background in _page():
         assert f"{name}: {role[0].lower()}{role[1:]} ({background})." in line
+    assert [line.index(name) for name, _, _ in _page()] == sorted(line.index(name) for name, _, _ in _page())

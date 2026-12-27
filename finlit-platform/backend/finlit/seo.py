@@ -400,9 +400,9 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
 # Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026); the About page shows the same names and titles
 # (frontend/src/content/site.ts COFOUNDERS; tests/test_team_784.py keeps the two equal). Nobody is added without their own yes.
 COFOUNDERS = (
+    ("Pranshu Mishra", "Co-founder and Chief Technology Officer (CTO)"),
     ("Chinmay Jain", "Co-founder and Chief Operating Officer (COO)"),
     ("Rochak Jain", "Co-founder and Chief Business Officer (CBO)"),
-    ("Pranshu Mishra", "Co-founder and Chief Technology Officer (CTO)"),
     ("Vedant Borse", "Co-founder and Chief Marketing Officer (CMO)"),
     ("Yusra Khan", "Co-founder, Product & Analytics"),
 )
