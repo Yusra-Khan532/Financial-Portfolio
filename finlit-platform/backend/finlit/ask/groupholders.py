@@ -37,6 +37,32 @@ def _pts(d: Optional[float]) -> str:
     return "unchanged" if abs(d) < 0.005 else f"{'up' if d > 0 else 'down'} {abs(d):.2f} pts"
 
 
+JUMP = 5.0          # points in one quarter: a step this large in the year, in foreign, domestic or "retail and others", is holders changing heads
+
+
+def head_change(own: Any) -> Optional[tuple]:
+    """(the quarter, foreign institutions' step, retail and others' step) when, over the year's five quarters, one quarter moved holders between
+    heads (a step of JUMP points or more in foreign, domestic or retail and others: the live ICICI Bank pattern of Mar 2026, foreign -9.38 and
+    retail +16.22, reversed the next quarter); else None. A move in steady steps is a real move (HDFC Bank's). Pure: tested."""
+    per = list((own or {}).get("periods") or [])[-5:]
+    ser = (own or {}).get("series") or {}
+    first = None                         # the first quarter the heads changed in
+    for key in ("fii", "dii", "public"):
+        vals = list(ser.get(key) or [])[-5:]
+        for i in range(1, min(len(vals), len(per))):
+            a, b = vals[i - 1], vals[i]
+            if isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(b - a) >= JUMP and (first is None or i < first):
+                first = i
+    if first is None:
+        return None
+    i = first
+
+    def step(key: str) -> float:
+        vals = list(ser.get(key) or [])[-5:]
+        return round(float(vals[i]) - float(vals[i - 1]), 2) if i < len(vals) and isinstance(vals[i], (int, float)) and isinstance(vals[i - 1], (int, float)) else 0.0
+    return per[i], step("fii"), step("public")
+
+
 def _latest(own: Any, key: str) -> Optional[Dict[str, Any]]:
     for x in (own or {}).get("latest") or []:
         if isinstance(x, dict) and x.get("key") == key and isinstance(x.get("value"), (int, float)):
@@ -82,14 +108,21 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
              f"| Company | Foreign institutions, {as_of} | Change since {since} | Domestic institutions, {as_of} | Change since {since} |",
              "|---|---|---|---|---|"]
     moves: Dict[str, List[float]] = {"fii": [], "dii": []}
+    changed: List[str] = []
     for s in held:
         cells = [str(name_of.get(s) or s)]
+        jump = head_change(owns[s])
         for key in ("fii", "dii"):
             x = _latest(owns[s], key)
             d = x.get("change1yPts") if x and isinstance(x.get("change1yPts"), (int, float)) else None
-            cells += [f"{float(x['value']):.2f}%" if x else "not held", _pts(d)]
-            if d is not None:
+            cells += [f"{float(x['value']):.2f}%" if x else "not held", "not like for like" if jump and d is not None else _pts(d)]
+            if d is not None and not jump:
                 moves[key].append(float(d))
+        if jump:
+            q, f, r = jump
+            changed.append(f"- {name_of.get(s) or s}: in {q} its shareholding pattern moved holders between heads for one quarter (foreign institutions "
+                           f"{'down' if f < 0 else 'up'} {abs(f):.2f} points, retail and others {'up' if r >= 0 else 'down'} {abs(r):.2f}, reversed the "
+                           f"next quarter), so its change in the year is not like for like. [FinLit shareholding pattern]")
         lines.append("| " + " | ".join(cells) + " |")
     gone = [str(name_of.get(s) or s) for s in top if s not in held]
     if gone:
@@ -101,8 +134,11 @@ async def group_holders_card(gw: Any, conn: Any, question: str) -> Optional[Dict
         return up, down
     fu, fd = counts("fii")
     du, dd = counts("dii")
-    lines.append(f"- Over the year to {as_of}, foreign institutions' share fell in {fd} of the {len(held)} shown and rose in {fu}; domestic "
-                 f"institutions' share rose in {du} and fell in {dd}. [FinLit shareholding pattern]")
+    lines += changed
+    counted = len(held) - len(changed)
+    if counted >= 1:
+        lines.append(f"- Over the year to {as_of}, foreign institutions' share fell in {fd} of the {counted} {'like for like' if changed else 'shown'} "
+                     f"and rose in {fu}; domestic institutions' share rose in {du} and fell in {dd}. [FinLit shareholding pattern]")
     if re.search(r"\b(?:mutual funds?|mfs?)\b", q):
         lines.append("- Mutual funds are part of the domestic institutions; the shareholding pattern FinLit holds does not show them on their own. "
                      "[FinLit shareholding pattern]")

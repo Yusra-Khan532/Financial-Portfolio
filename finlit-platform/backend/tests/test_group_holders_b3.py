@@ -17,8 +17,9 @@ CAPS = {"HDFCBANK": 1327849.0, "ICICIBANK": 1170315.0, "SBIN": 700000.0, "KOTAKB
 
 
 def _own(fii, fii_1y, dii, dii_1y, as_of="Sep 2026"):
-    return {"periods": ["Sep 2025", "Jun 2026", "Sep 2026"], "asOf": as_of, "comparedWith": "Sep 2025",
-            "series": {"fii": [fii - fii_1y, fii, fii], "dii": [dii - dii_1y, dii, dii]},
+    steps = lambda end, d: [round(end - d + d * i / 4, 2) for i in range(5)]          # noqa: E731 - five quarters in steady steps, as the live series move
+    return {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "asOf": as_of, "comparedWith": "Sep 2025",
+            "series": {"fii": steps(fii, fii_1y), "dii": steps(dii, dii_1y)},
             "latest": [{"key": "fii", "label": "Foreign institutions (FII)", "value": fii, "change1yPts": fii_1y},
                        {"key": "dii", "label": "Domestic institutions (DII)", "value": dii, "change1yPts": dii_1y}]}
 
@@ -133,3 +134,30 @@ async def test_the_card_chain_answers_q21_with_it(monkeypatch, explain):
     got = await cards.card_for(_Store(), gw, Q21, ["free"])
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
     assert got is not None and got["kind"] == "group_holders", got and got.get("kind")
+
+
+# ICICI Bank's pattern on the live data pack (read 27 Dec 2026): in Mar 2026 foreign institutions fell 9.38 points and "retail and others" rose
+# 16.22, both reversed the next quarter. Holders moved between heads for one quarter: its change in the year is not like for like, so it is
+# said so and left out of the direction count (the coordinator asked to check this before row 21 goes further).
+def _jumpy():
+    return {"periods": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "asOf": "Sep 2026", "comparedWith": "Sep 2025",
+            "series": {"fii": [45.56, 43.87, 34.49, 49.82, 50.44], "dii": [45.06, 46.73, 39.95, 42.31, 41.78], "public": [9.12, 9.13, 25.35, 7.65, 7.56]},
+            "latest": [{"key": "fii", "label": "Foreign institutions (FII)", "value": 50.44, "change1yPts": 4.88},
+                       {"key": "dii", "label": "Domestic institutions (DII)", "value": 41.78, "change1yPts": -3.28}]}
+
+
+def test_a_quarter_where_holders_moved_between_heads_is_not_like_for_like():
+    assert GH.head_change(_jumpy()) == ("Mar 2026", -9.38, 16.22)
+    assert GH.head_change(OWN["HDFCBANK"]) is None
+
+
+async def test_a_company_whose_heads_changed_is_shown_but_its_year_is_not_counted():
+    own = dict(OWN, ICICIBANK=_jumpy())
+    c = await GH.group_holders_card(_gw(own), Conn(), Q21)
+    lines = c["text"].splitlines()
+    icici = next(l for l in lines if l.startswith("| ICICI Bank Ltd"))
+    assert icici == "| ICICI Bank Ltd | 50.44% | not like for like | 41.78% | not like for like |"
+    assert ("- ICICI Bank Ltd: in Mar 2026 its shareholding pattern moved holders between heads for one quarter (foreign institutions down 9.38 "
+            "points, retail and others up 16.22, reversed the next quarter), so its change in the year is not like for like. "
+            "[FinLit shareholding pattern]") in lines
+    assert "fell in 2 of the 4 like for like and rose in 1" in c["text"]          # HDFC, SBI down, Kotak unchanged, Axis up: ICICI not counted
