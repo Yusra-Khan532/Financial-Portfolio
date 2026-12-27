@@ -289,8 +289,29 @@ def read_for_lines(t: Dict[str, Any], for_part: str) -> List[str]:
     return out
 
 
+# "What is beta in stocks?" (the coordinator's check, 27 Dec 2026): a plain context after "in" does not stop the definition. Only "in", and only
+# these: "of" asks a figure ("the P/E of the market"), and a place asks one too ("inflation in India").
+_PLAIN_CONTEXT = re.compile(r" in (?:the |a |an )?(?:stocks?|shares?|(?:stock|share|equity) markets?|markets?|mutual funds?|funds?|portfolios?|"
+                            r"investing|investments?|trading|equities|finance)\??$", re.I)
+_FUND_CONTEXT = re.compile(r"\b(?:mutual funds?|funds?|portfolios?)\??$", re.I)
+# a word that names another thing inside a fund ("turnover in a mutual fund" is portfolio turnover, not traded value): no card until held
+_FUND_SENSE = {"turnover", "turnover ratio", "expense", "expenses", "load", "loads", "return", "returns", "yield", "exit"}
+
+
 def define_term(question: str) -> Optional[Dict[str, Any]]:
     q = _WHO_ASKS.sub("", " ".join((question or "").split()), count=1)
+    t = _define_term(q)
+    m = None if t else _PLAIN_CONTEXT.search(q)
+    if not m:
+        return t
+    t = _define_term(q[:m.start()] + "?")
+    word = re.sub(r"^(?:what|wat|wht)(?:'s| is| are) (?:an? |the )?", "", q[:m.start()], flags=re.I).strip().lower()
+    if t and _FUND_CONTEXT.search(q) and word in _FUND_SENSE and not re.search(r"\b(?:fund|portfolio)\b", str(t.get("term")), re.I):
+        return None
+    return t
+
+
+def _define_term(q: str) -> Optional[Dict[str, Any]]:
     bare = _no_brackets(q)                         # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
     for text in dict.fromkeys((q, bare)):
         for rx in _DEFINE:
