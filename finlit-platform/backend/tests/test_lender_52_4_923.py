@@ -357,3 +357,114 @@ def test_a_figure_ten_times_off_or_a_line_of_one_repeated_figure_proves_no_order
     stmt = STATEMENT.replace("6,366.57 6,080.60 4,947.76 12,447.17 9,713.05", "6,366.57 6,080.60 4,947.76 6,366.57 4,947.76")
     vals, checks = N.read_52_4(["cover", HEAD + LINES, stmt, same], FILED)
     assert not [v for v in vals if v["basis"] == "consolidated"]
+
+
+# ------------------------------------------------------------- a basis proven by the table's own figures (the coordinator, 27 Dec 2026):
+# Cholamandalam's filing of 28 Oct 2026, its pages cut to the lines that matter (p.4, p.8, p.15, p.16)
+CHOLA_ST = (
+    "CHOlAMANOAlAM INVESTMENT ANO FINANCE COMPANY LIMITED\n"
+    "CIN - L65993TN1978PLC007576\n"
+    "Registered Office : Chola Crest, C54, C55,Super B -4 Thiru Vi Ka Industrial Estate, Guindy ,Chennal -600032\n"
+    "Statement of Standalone Audited Financial Results for the period ended September 30, 2026\n"
+    "\"crores\n"
+    "Quarter ended Six months ended Year ended\n"
+    "Particulars 30.09 .2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+    "Audited Un-audited Audited Audited Audited Audited\n"
+    "(Refer note 7) (Refer note 7)\n"
+    "7. Profit for the period/year (5-6) 1,630.07 1,653.59 1,155 .31 3,283.66 2,291.22 5,219.59\n")
+CHOLA_CO = (
+    "CHOLAMANDALAM INVESTMENT AND FINANCE COMPANY LIMITED\n"
+    "CIN \u2022 l65993TN1978PLC007576\n"
+    "Registered Office: Cho la Crest, C54, CSS,Super B -4 Thiru VI Ka Industrial Estate, Guindy ,Chennal -600032\n"
+    "Statement of Consolidated Audited Financial Results for the period ended September 30, 2026\n"
+    "~ crores\n"
+    "Quarter ended Six months ended Year ended\n"
+    "Particulars 30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026 Audited Un-audited Audited Audited Audited Audited\n"
+    "(Refer note 7) (Refer note 7)\n"
+    "\u2022 Owners of the Company 1,630.34 1,656.22 1,159.61 3,286 .56 2,297.44 5,232.61\n")
+CHOLA_SEG = (
+    "CHOLAMANDALAM INVESTMENT AND FINANCE COMPANY l lMITED\n"
+    "CIN \u2022 l65993TN1978PlC007576\n"
+    "Registered Office : Chola Crest, C54, C55,Super B -4 Thlru Vi Ka Industr ial Estate, Gulndy ,Chennal -600032\n"
+    "Segment wise Revenue, Results and Capital Employed for Standalone Audited financial Results\n"
+    "Standalone\n"
+    "Appendix 1\n"
+    "9' crores\n"
+    "Quarter ended Six months ended Year ended\n"
+    "Partltulars 30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025\n"
+    "Audited Un-audited Audited Audit ed Audited\n"
+    "5. Capital Employed (Segment Assets - Segment llabllltles)\n"
+    "Total 34,474.15 32,078.39 25,894 .64 34,474.15 25,894.64\n")
+CHOLA_TABLE = (
+    "CHOLAMANDALAM INVESTMENT AND FINANCE COMPANY LIMITED\n"
+    "CIN - L65993TN1978PLC007576\n"
+    "Registered Office: Chola Crest, C54, CSS,Super B \u00b74 Thlru Vi Ka Industrial Estate, Gulndy ,Chennal \u00b7600032.\n"
+    "Appendix 3\n"
+    "Ratios disclosed pursuant to regulation 52(4) of SEBI (Listing Obligations and Disclosure Requirements) Regulations 2015.\n"
+    "Quarter ended Six Months ended Year ended\n"
+    "30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+    "Partlcu la rs Audited Un-audited Audited Audited Audited Audited\n"
+    "Debt Equity Ratio 6.72 6.87 7.24 6.72 7.24 6.94\n"
+    "Networth (~ in c:ro,e) 34,474.15 32.078.39 25,894.64 34,474.15 25,894.64 30,404.02\n"
+    "Capital Redemption Reserve(~ in Crore) 33.00 33.00 33.00 33.00 33.00 33.00\n"
+    "Net profit after tax (~ in Crore) 1,630.07 1,653.59 1,155.31 3,283.66 2,291.22 5,219.59\n"
+    "Outstanding redeemable preference\n"
+    "Shares (Quantity and Value) Nil Nil NII Nil NII NII\n"
+    "Earnings per Share - (~ 2/\u00b7 per share)\n"
+    "(i)Sasic 19.09 19.40 13.73 38.49 27.24 61.83\n"
+    "(ii)Oiluted 19.05 19.36 13.70 38.42 27.17 61.68\n"
+    "Total Debts to Total Assets 0.86 0.86 0.87 0.86 0.87 0.86\n"
+    "Net profit Margin (%) 17.63% 18.72% 15.47% 18.16% 15.57% 1685%\n"
+    "Sector Specific Ratios\n"
+    "Capital Adequacy rat io (as per RBI 20.62% 19.81% 20.00% 20.62% 20.00% 19.21% guidelines)\n"
+    "Liquidity Coverage Ratio(as per RBI\n"
+    "guidelines) 171.32% 193.61% 245.30% 171.32% 2 45.30% 156.77%\n"
+    "As eer Ind AS\n"
+    "Gross Stage 3 % 3.25% 3.29% 3.35% 3.25% 3.35% 3.05%\n"
+    "Net Stage 3 % 1.80% 1.81% 1.93% 1.80% 1.93% 1.63%\n"
+    "Provision Coverage Ratio 45.32% 45.73% 43.23% 45.32% 43.23% 47.29%\n"
+    "A.s 12.er RBI asset classitl.cotion norms\n"
+    "Gross NPA (%) 4.44% 4.50% 4.57% 4.44% 4.57% 4.36%\n"
+    "Net NPA(%) 2.92% 2.95% 3.07% 2.92% 3.07% 2.87%\n"
+    "Provision Coverage Ratio 35.18% 35.49% 33.88% 35.18% 33.88% 35.36%\n"
+    "Note\n")
+CHOLA_FILED = date(2026, 10, 28)
+
+
+def test_a_table_printing_no_basis_reads_as_standalone_when_net_worth_and_profit_match_the_standalone_statements_alone():
+    vals, checks = N.read(["cover", CHOLA_ST, CHOLA_CO, CHOLA_SEG, CHOLA_TABLE], CHOLA_FILED)
+    got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+    assert got == {("gnpa", "Q2 FY27"): 3.25, ("gnpa", "Q1 FY27"): 3.29, ("gnpa", "Q2 FY26"): 3.35,        # the twelve A13 read by eye
+                   ("nnpa", "Q2 FY27"): 1.80, ("nnpa", "Q1 FY27"): 1.81, ("nnpa", "Q2 FY26"): 1.93,
+                   ("pcr", "Q2 FY27"): 45.32, ("pcr", "Q1 FY27"): 45.73, ("pcr", "Q2 FY26"): 43.23,
+                   ("debt_equity", "Q2 FY27"): 6.72, ("debt_equity", "Q1 FY27"): 6.87, ("debt_equity", "Q2 FY26"): 7.24}
+    assert {v["basis"] for v in vals} == {"standalone"} and {v["page"] for v in vals} == {5}
+    assert checks.get("52(4) table: basis not printed, proven by its own figures") == 1
+    notes = {v["period"]: v.get("note") for v in vals if v["kpi"] == "gnpa"}                           # RBI's norms: told, never read
+    assert notes == {"Q2 FY27": "The company also prints 4.44% on RBI's norms.", "Q1 FY27": "The company also prints 4.50% on RBI's norms.",
+                     "Q2 FY26": "The company also prints 4.57% on RBI's norms."}
+
+
+def test_one_matching_line_or_figures_both_bases_print_prove_no_basis():
+    from finlit.kpireg import lender_ratios as LR
+    pages = ["cover", CHOLA_ST, CHOLA_CO, CHOLA_TABLE]                                  # net worth matches nothing: profit alone is not enough
+    assert LR.proven_basis(CHOLA_TABLE, pages, 4) is None
+    vals, checks = N.read(pages, CHOLA_FILED)
+    assert vals == [] and checks.get("52(4) table: basis not printed, its page not read") == 1
+    both = CHOLA_CO.replace("1,630.34 1,656.22 1,159.61 3,286 .56 2,297.44 5,232.61", "1,630.07 1,653.59 1,155.31 3,283.66 2,291.22 5,219.59")
+    assert LR.proven_basis(CHOLA_TABLE, ["cover", CHOLA_ST, both, CHOLA_SEG, CHOLA_TABLE], 5) is None
+
+
+def test_the_rbi_norms_block_is_taken_out_also_under_a_garbled_heading_and_an_rbi_guideline_label_is_not_it():
+    table = CHOLA_TABLE.replace("A.s 12.er RBI asset classitl.cotion norms", "As-r!.f!T RBI a.s.set classifjcarfr:m")
+    text, at = N.rbi_norms(table)
+    assert "Gross NPA (%)" not in text and "Net NPA(%)" not in text and "Gross Stage 3 %" in text and "Liquidity Coverage Ratio" in text
+    assert at[date(2026, 9, 30)] == "4.44" and at[date(2026, 3, 31)] == "4.36"
+    assert N.rbi_norms(HEAD + LINES) == (HEAD + LINES, {})
+
+
+def test_a_label_calculated_as_per_rbi_guidelines_is_no_rbi_norms_heading():
+    page = BLOCKS
+    lines = ["Disclosure under Regulation 52(4)", "Gross Stage 3 assets ratio 1.20%", "(C) Capital to risk-weighted assets ratio "
+             "(Calculated as per RBI guidelines)", "(D) Liquidity Coverage Ratio (Calculated as per RBI guidelines)", "20.90%"]
+    assert N.rbi_norms("\n".join(lines)) == ("\n".join(lines), {}) and N.rbi_norms(page)[0] == page

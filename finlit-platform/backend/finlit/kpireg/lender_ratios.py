@@ -43,8 +43,9 @@ _YEAR_SPACED = re.compile(r"\b2\s?0\s?(\d)\s?(\d)\b")
 
 
 def unspace_dates(line: str) -> str:
-    """A head line's dates with a scan's spaces taken out of the month and the year ("31 Ma rch 20 2 5" -> "31 March 2025"); no digit
-    changed, nothing else touched. Pure."""
+    """A head line's dates with a scan's spaces taken out of the month and the year ("31 Ma rch 20 2 5" -> "31 March 2025") and its comma
+    for a date's first dot ("31,03.2025"); no digit changed, nothing else touched. Pure."""
+    line = re.sub(r"\b([0-3]\d),([01]\d)\.(20\d\d)\b", r"\1.\2.\3", line)          # a scan's comma for a date's first dot ("31,03.2025")
     line = _MONTH_SPACED.sub(lambda mo: re.sub(r"\s", "", mo.group(0)), line)
     return _YEAR_SPACED.sub(lambda mo: f"20{mo.group(1)}{mo.group(2)}", line)
 _VERB = re.compile(r"\b(?:was|were|is|are|stood\s+at|at)\s*$", re.I)
@@ -450,10 +451,80 @@ _HEAD_BASIS = re.compile(r"^(?:particu\s?lars|[A-Za-z][A-Za-z ]{2,20})\s+(standa
 _TABLE_ROW = re.compile(r"(?im)^[^\n]*\bratio\b[^\n]*?\d[\d,]*\.\d+\s*%?[^\n]*?\d[\d,]*\.\d+")
 
 
+_WORTH = re.compile(r"net\s*wor\w{1,3}", re.I)                                       # "Networth", a scan's "NetworU"
+_PROFIT_OR_DEBT = re.compile(r"(?:net\s*)?profit\s*after\s*tax|outstanding\s+debt", re.I)
+
+
+def _page_basis(page: str) -> Optional[str]:
+    head = page[:500]
+    st = bool(re.search(r"\b" + _spaced("standalone") + r"\b", head, re.I))
+    co = bool(re.search(r"\b" + _spaced("consolidated") + r"\b", head, re.I))
+    return None if st == co else ("standalone" if st else "consolidated")
+
+
+def _columns_matched(cells: Sequence[Tuple[date, str]], page: str) -> set:
+    """The table's columns (by index) that one line of a statement page gives: every column that page prints is a column of the table at
+    the same date with the same figure (_fig), in the same order, and at least three of those figures differ. Empty when no line does."""
+    sdates = _head_dates("\n".join(page.splitlines()[:15]))
+    if len(sdates) < 2:
+        return set()
+    best: set = set()
+    for sl in page.splitlines():
+        # only to compare (never to read a figure), a scan's space before a decimal point is closed: "25,894 .64" is 25,894.64
+        toks = [_fig(t) for t in _NUM.findall(re.sub(r"(?<=\d) +(?=\.\d)", "", sl))][-len(sdates):]
+        if len(toks) != len(sdates):
+            continue
+        got, i = [], 0
+        for d, k in zip(sdates, toks):
+            while i < len(cells) and cells[i] != (d, k):
+                i += 1
+            if i == len(cells):
+                break
+            got.append(i)
+            i += 1
+        if len(got) == len(sdates) and len({cells[j][1] for j in got}) >= 3 and len(got) > len(best):
+            best = set(got)
+    return best
+
+
+def proven_basis(text: str, texts: Sequence[str], n: int) -> Optional[str]:
+    """The basis of a 52(4) table that prints none, proven by its own figures (the coordinator, 27 Dec 2026): its net worth line and its
+    net profit after tax or outstanding debt line each match the filing's statements on ONE basis (pages whose heading names that basis
+    alone): every column a statement page prints is the table's at the same date with the same figure, in order (_columns_matched), and
+    between them the two lines cover every column of the table. Neither line may match a page of the other basis; where both bases print
+    the same figures, nothing is proven. The basis, else None. Pure: tested."""
+    cols = _head_dates("\n".join(text.splitlines()[:15]))
+    if len(cols) < 2:
+        return None
+    lines = {"worth": [], "other": []}
+    for ln in text.splitlines():
+        for kind, pat in (("worth", _WORTH), ("other", _PROFIT_OR_DEBT)):
+            pm = pat.search(ln)
+            if pm:
+                figs = [t for t in _NUM.findall(re.sub(r"\([^)]*\)", " ", ln[pm.end():])) if len(_key(t)) >= 4]
+                if len(figs) == len(cols):
+                    lines[kind].append(list(zip(cols, [_fig(t) for t in figs])))
+    pages = [(b, t) for k, t in enumerate(texts, 1) if k != n and not REG52.search(t[:700]) for b in [_page_basis(t)] if b]
+    for basis in ("standalone", "consolidated"):
+        other = "consolidated" if basis == "standalone" else "standalone"
+        found = {}
+        for kind in ("worth", "other"):
+            for cells in lines[kind]:
+                if any(_columns_matched(cells, t) for b, t in pages if b == other):
+                    return None                                   # the other basis prints it too: nothing is proven
+                cover = set().union(*[_columns_matched(cells, t) for b, t in pages if b == basis] or [set()])
+                if cover:
+                    found[kind] = found.get(kind, set()) | cover
+        if "worth" in found and "other" in found and found["worth"] | found["other"] == set(range(len(cols))):
+            return basis
+    return None
+
+
 def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
     """Each 52(4) table page of a filing (a page naming the regulation near its top, with a ratio row of figures: a letter or an auditor's
     report naming the regulation is no table): its page (from 1), its rows with figures, its head's column dates and the basis printed in
-    its page's heading or title or on its head ("Particulars Standalone", also as a scan leaves it), "none" when neither or both. Pure."""
+    its page's heading or title or on its head ("Particulars Standalone", also as a scan leaves it); where it prints none or both, the
+    basis its own figures prove (proven_basis; "proven" true), else "none". Pure."""
     out = []
     for n, page in enumerate(pages, 1):
         text = str(page or "")
@@ -467,16 +538,24 @@ def table_pages(pages: Sequence[Any]) -> List[Dict[str, Any]]:
             hb = {mo.group(1).lower() for mo in (_HEAD_BASIS.match(re.sub(r"\s+", " ", ln).strip()) for ln in text.splitlines()[:60]) if mo}
             st, co = "standalone" in hb, "consolidated" in hb
         rows = sum(1 for ln in text.splitlines() if len(re.findall(r"\d[\d,]*\.\d+", ln)) >= 2)
-        out.append({"page": n, "rows": rows, "dates": _head_dates("\n".join(text.splitlines()[:15])),
-                    "basis": "none" if st == co else ("standalone" if st else "consolidated")})
+        basis, proven = ("standalone" if st else "consolidated"), False
+        if st == co:
+            basis = proven_basis(text, [str(p or "") for p in pages], n) or "none"
+            proven = basis != "none"
+        out.append({"page": n, "rows": rows, "dates": _head_dates("\n".join(text.splitlines()[:15])), "basis": basis, "proven": proven})
     return out
 
 
 def unnamed_52_4(pages: Sequence[Any]) -> List[int]:
     """The pages (from 1) of a 52(4) table whose basis is printed neither in its page's heading or title nor on its head ("Particulars
-    Standalone"): no figure of theirs is read, by this reader or the shared one, since its basis would be a guess (Cholamandalam's filing
-    of 30 Apr 2026, p.15). Pure."""
+    Standalone") and not proven by its own figures: no figure of theirs is read, by this reader or the shared one, since its basis would be
+    a guess (Cholamandalam's filing of 30 Apr 2026, p.15). Pure."""
     return [t["page"] for t in table_pages(pages) if t["basis"] == "none"]
+
+
+def proven_52_4(pages: Sequence[Any]) -> Dict[int, str]:
+    """The pages (from 1) of a 52(4) table that prints no basis and whose own figures prove one, with that basis. Pure."""
+    return {t["page"]: t["basis"] for t in table_pages(pages) if t["proven"]}
 
 
 _PCT_CELL = re.compile(r"^-?\d[\d,]*\.\d+\s*%$")

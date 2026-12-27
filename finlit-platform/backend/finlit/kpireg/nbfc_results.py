@@ -68,16 +68,55 @@ def figure_in_label(quote: str) -> bool:
     return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
 
 
+_RBI_NORMS = re.compile(r"r\s?b\s?i\s+asset\s+class", re.I)        # "As per RBI asset classification norms", also as a scan leaves it
+_GROSS_NPA = re.compile(r"^\s*gross\s+npa\b", re.I)
+
+
+def rbi_norms(page: Any) -> Tuple[str, Dict[date, str]]:
+    """A 52(4) table page with its lines on RBI's asset classification norms taken out, and that block's gross NPA figure at each column's
+    date (the first column of a date). gnpa is Gross Stage 3 for a finance company; the RBI-norms figures are never read under that name,
+    only told in a sentence beside it (the coordinator, 27 Dec 2026). The block runs from its heading to "Note". Pure: tested."""
+    text = str(page or "")
+    if not LR.REG52.search(text[:700]):
+        return text, {}
+    lines = text.splitlines()
+    # the heading, or as a scan garbles it ("As-r!.f!T RBI a.s.set classifjcarfr:m"): after a Stage 3 line, a line with no figure naming
+    # RBI and its classification or norms, never a label's "(Calculated as per RBI guidelines)"
+    stage = next((i for i, ln in enumerate(lines) if re.search(r"stage\s*3", ln, re.I)), None)
+    start = next((i for i, ln in enumerate(lines) if _RBI_NORMS.search(ln)
+                  or (stage is not None and i > stage and re.search(r"\br\s?b\s?i\b", ln, re.I) and not re.search(r"\d", ln)
+                      and re.search(r"class|norm", ln, re.I) and not re.search(r"guid", ln, re.I))), None)
+    if start is None:
+        return text, {}
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"^\s*notes?\b", lines[i], re.I)), len(lines))
+    cols = LR._head_dates("\n".join(lines[:15]))
+    at: Dict[date, str] = {}
+    for ln in lines[start + 1:end]:
+        if _GROSS_NPA.search(ln):
+            figs = re.findall(r"\d+\.\d+(?=\s*%)", ln)
+            if len(figs) == len(cols):
+                for d, f in zip(cols, figs):
+                    at.setdefault(d, f)
+    return "\n".join(lines[:start] + lines[end:]), at
+
+
 def read(pages: Sequence[Any], filed: Optional[date] = None,
          table_checks: Optional[Dict[str, int]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
     table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. `table_checks`, when given, receives
     the 52(4) table's own checks apart from the shared reader's. Pure: tested."""
+    cut = [rbi_norms(p) for p in pages]
+    pages = [c[0] for c in cut]
+    rbi = {n: c[1] for n, c in enumerate(cut, 1) if c[1]}
     first, checks52 = read_52_4(pages, filed)
-    # a 52(4) table whose basis is not printed is read by neither reader: the shared one would give it a neighbouring page's basis
+    # a 52(4) table whose basis is not printed is read by neither reader (the shared one would give it a neighbouring page's basis), unless
+    # its own figures prove its basis (lender_ratios.proven_basis)
     unnamed = set(LR.unnamed_52_4(pages))
+    proven = LR.proven_52_4(pages)
     if unnamed:
         checks52["52(4) table: basis not printed, its page not read"] = len(unnamed)
+    if proven:
+        checks52["52(4) table: basis not printed, proven by its own figures"] = len(proven)
     vals, checks = read_table(["" if n in unnamed else p for n, p in enumerate(pages, 1)], filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
     kept = []
     for v in vals:                     # a row with figures inside its label: which figure is which column is a guess, so none is read
@@ -88,10 +127,16 @@ def read(pages: Sequence[Any], filed: Optional[date] = None,
     vals = kept
     for v in vals:
         v["unit"] = UNIT.get(v["kpi"], "%")
+        if v.get("page") in proven:          # a table whose basis its own figures proved carries that basis, never a neighbouring page's
+            v["basis"] = proven[v["page"]]
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out
     out = first + [v for v in vals if (v["kpi"], v["period_end"]) not in have]
     if table_checks is not None:
         table_checks.update(checks52)
     for k, c in checks52.items():
         checks[k] = checks.get(k, 0) + c
+    for v in out:                            # the RBI-norms figure the same table prints beside Gross Stage 3: told, never read as gnpa
+        also = rbi.get(v.get("page"), {}).get(v["period_end"]) if v["kpi"] == "gnpa" else None
+        if also:
+            v["note"] = f"The company also prints {also}% on RBI's norms."
     return sorted(out, key=lambda r: (r["kpi"], r["period_end"])), checks
