@@ -33,6 +33,11 @@ _MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct",
 _MONTH = (r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
           r"dec(?:ember)?)\b\.?")
 SPAN = re.compile(r"\b" + _MONTH + r"(?:\s*'?\d{2,4})?\s*(?:-|–|—|\bto\b|\btill\b|\buntil\b)\s*" + _MONTH, re.I)
+# a quarter's name is one token ("Q2 FY27", "2Q FY27", "Q2'FY27", "Q2-FY27", "Q2/FY27", "2QFY27", "Q2'27"): masked before a bare FY is looked for
+QUARTER_NAME = re.compile(r"\b(?:Q[1-4]|[1-4]Q)\s?['’\-/]?\s?(?:FY\s?'?\d{2,4}|'\d{2})\b", re.I)
+# a year named only to compare with ("vs FY26 average", "over FY26", "against FY26", "compared with FY26"): not the figure's own period
+COMPARED = re.compile(r"\b(?:vs\.?|versus|over|against|compared\s+(?:with|to))\s+(?:the\s+)?(?:FY\s?'?\d{2,4}|full[\s-]+year|previous\s+year|"
+                      r"last\s+year)\b", re.I)
 _AS_ON = re.compile(r"\bas\s+(?:on|at|of)\b", re.I)
 # a basis note that names the half year only to say how the columns are written ("not annualised for quarters/half year"): not a period word
 _BASIS_NOTE = re.compile(r"\(?\s*(?:not\s+)?annuali[sz]ed\s+(?:for\s+)?(?:the\s+)?quarters?\s*(?:/|,|and|or)\s*half[\s-]+years?\s*\)?", re.I)
@@ -65,7 +70,7 @@ def other_period(text: str, kpi: str) -> Optional[str]:
         c = CUMULATIVE.search(plain)
         if c and kpi not in POINT_IN_TIME and kpi not in CUMULATIVE_OK:
             return c.group(0)
-        y = FULL_YEAR.search(plain)
+        y = FULL_YEAR.search(COMPARED.sub(" ", QUARTER_NAME.sub(" ", plain)))
         if y and kpi not in POINT_IN_TIME and not _AS_ON.search(plain):
             return y.group(0)
         return None

@@ -29,6 +29,8 @@ HEAD = "Particulars Q2FY26 Q3FY26 Q4FY26 Q1FY27 Q2FY27\n"
     ("5G order inflow YTD 1,300", "order_inflow"), ("TCV of deals won in 1H FY27 2,000", "deal_wins"), ("Deal wins 2H 2,000", "deal_wins"),
     ("April-September order inflow 900", "order_inflow"), ("Apr-Sep 2026 inflow 900", "order_inflow"), ("April to December order inflow 900", "order_inflow"),
     ("Cumulative order inflow 900", "order_inflow"),
+    # still caught beside the quarter tokens: a full year named as the figure's own
+    ("Revenue for the year FY26 1,200", "us_revenue"), ("Q2 FY27 and FY26 order inflow 45,000", "order_inflow"),
 ])
 def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     assert other_period(label_of(line), kpi), (line, label_of(line))
@@ -47,6 +49,10 @@ def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     # the coordinator's five of 05:14Z: a word that only begins with a month's letters is no month
     ("EBITDA margin – decrease 18.2%", "ebitda_margin"), ("Market to decline 1,200", "us_revenue"), ("Marine – Separate segment 300", "revenue"),
     ("Maybe to December 1,200", "order_inflow"), ("Janitorial – Decline 40", "revenue"),
+    # the coordinator's four of 06:50Z: a quarter's name is one token, whatever joins Q2 and FY; a year named only to compare with
+    ("2Q FY27 order inflow 1,200", "order_inflow"), ("Q2'FY27 deal wins 1,200", "deal_wins"), ("Q2-FY27 deal wins 1,200", "deal_wins"),
+    ("Order inflow (vs FY26 average) 1,200", "order_inflow"), ("Q2/FY27 deal wins 900", "deal_wins"), ("2QFY27 order inflow 900", "order_inflow"),
+    ("Q2'27 order inflow 900", "order_inflow"), ("Order inflow, up 12% over FY26 900", "order_inflow"),
 ])
 def test_a_quarters_line_and_the_near_misses_are_not_caught(line, kpi):
     assert not other_period(label_of(line), kpi), (line, label_of(line), other_period(label_of(line), kpi))
