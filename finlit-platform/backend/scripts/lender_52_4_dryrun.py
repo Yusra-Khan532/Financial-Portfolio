@@ -1552,6 +1552,8 @@ async def wait_quiet(probe=long_jobs, pause=60):
             return True
         if i == 0:
             print(f"A long job is running ({', '.join(busy)}): waiting, checking once a minute for up to {WAIT_MIN} minutes.", flush=True)
+        elif i % 10 == 0 and i < WAIT_MIN:                        # a line each ten minutes, so the wait never looks like a hang
+            print(f"Still waiting: a long job is running ({', '.join(busy)}), {i} of {WAIT_MIN} minutes.", flush=True)
         if i < WAIT_MIN:
             await asyncio.sleep(pause)
     print(f"A long job is running ({', '.join(busy)}): nothing was read; try again after it ends (/api/jobs/status shows when).")
@@ -1657,7 +1659,7 @@ async def main(conn=None, gate=True, path=JSONL):
     if stopped:
         scr.say(stopped)
     scr.say(f"Quarters shown {shown}, blank {blanks}; every value with its quote and link in {JSONL} (--show SYMBOL).")
-    scr.say(f"END, {n} filings, {time.monotonic() - t0:.0f} s, memory {peak_mb() - base:.0f} MB over the start ({peak_mb():.0f} MB peak)", last=True)
+    scr.say(f"END, {n} filings, {time.monotonic() - t0:.0f} s, peak memory {peak_mb() - base:.0f} MB over the start ({peak_mb():.0f} MB peak)", last=True)
     return 0
 
 

@@ -104,7 +104,9 @@ async def test_while_a_long_job_runs_it_waits_then_says_nothing_was_read(capsys)
     async def always():
         return ["ingest"]
     assert await g["wait_quiet"](always, pause=0) is False
-    assert capsys.readouterr().out.splitlines()[-1].startswith("A long job is running (ingest): nothing was read; try again after it ends")
+    out = capsys.readouterr().out.splitlines()
+    assert out[-1].startswith("A long job is running (ingest): nothing was read; try again after it ends")
+    assert [ln for ln in out if ln.startswith("Still waiting")] == [f"Still waiting: a long job is running (ingest), {m} of 30 minutes." for m in (10, 20)]
 
     async def unknown():
         return None
