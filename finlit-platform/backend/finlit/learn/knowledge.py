@@ -640,12 +640,40 @@ def _is_label(tok: str) -> bool:
     return bare and (bool(YEAR.match(n)) or (n.isdigit() and int(n) <= 12))
 
 
+_TERMS_LIST = re.compile(r"<h3>\s*Terms\s*</h3>\s*<ul>(.*?)</ul>", re.S)
+
+
+def glossary_faults(doc: Dict[str, Any]) -> List[str]:
+    """KC-2 (27 Dec 2026): a page that prints its terms list in the FAQ section ("<h3>Terms</h3><ul><li><b>Term:</b> text</li>...") holds
+    each term twice, there and in 'glossary'; the two copies drifted apart in K081 (a definition changed in one only) and the audit passed.
+    Each glossary entry must stand in the printed list with the same text (a capital first letter and a closing full stop aside), and each
+    printed term must be in the glossary. A page with no printed list is not checked. Pure: tested."""
+    faq = "".join(s.get("body_html") or "" for s in doc.get("sections") or [] if s.get("key") == "faq")
+    m = _TERMS_LIST.search(faq)
+    if not m:
+        return []
+
+    def norm(t: str) -> str:
+        return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", t))).strip().rstrip(".").casefold()
+    printed: Dict[str, str] = {}
+    for li in re.findall(r"<li>(.*?)</li>", m.group(1), re.S):
+        mm = re.match(r"\s*<b>(.*?)</b>(.*)", li, re.S)
+        if mm:
+            printed[norm(mm.group(1)).rstrip(":").strip()] = norm(mm.group(2)).lstrip(":").strip()
+    gloss = {norm(k).rstrip(":").strip(): (k, norm(str(v))) for k, v in (doc.get("glossary") or {}).items()}
+    out = [f"glossary: '{k}' reads differently in the printed terms list than in 'glossary': the two copies must say the same"
+           for key, (k, v) in gloss.items() if key in printed and printed[key] != v]
+    out += [f"glossary: '{k}' is in 'glossary' but not in the printed terms list" for key, (k, _) in gloss.items() if key not in printed]
+    out += [f"glossary: '{key}' is in the printed terms list but not in 'glossary'" for key in printed if key not in gloss]
+    return out
+
+
 def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: True, bank_ids: Optional[Set[str]] = None,
           library: Optional["Library"] = None, today: Optional[date] = None,
           require_reviewed: bool = True) -> Tuple[List[str], List[str], Dict[str, Any]]:
     """The P5 audit of one K document. Returns (errors, warnings, stats); the document passes with no error. Each error names its rule:
     section, depth, figure, source_date, fact_source, calc, advice, provider, other_site, closed_site, link, must_link, duplicate, as_of, rules, changes,
-    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope, instrument."""
+    questions, aspects, reviewed, refresh, schema, rule_date, rule_scope, instrument, glossary."""
     err: List[str] = []
     warn: List[str] = []
     today = today or date.today()
@@ -856,6 +884,7 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
         if r.get("effective_basis", "start") not in RULE_BASIS:
             err.append(f"rules: {r.get('id')} effective_basis is 'start' (the day it took effect), 'consolidated' (the date of the text carrying"
                        f" it), 'issue' (the circular's date; it prints no separate start) or 'count' (FinLit's count of a period the instrument sets)")
+    err += glossary_faults(doc)
     ierr, iwarn = instrument_faults(doc, instruments())
     err += ierr
     warn += iwarn
