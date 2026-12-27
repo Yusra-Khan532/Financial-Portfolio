@@ -197,6 +197,21 @@
     ]
    }
   },
+  "q.nii.by": {
+   "value": 10.5,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "10.5%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.nii.chg"
+    ]
+   }
+  },
   "q.np.now": {
    "value": 20700.03,
    "unit": "inr_cr",
@@ -284,6 +299,15 @@
     ]
    }
   },
+  "q.tax.then": {
+   "value": 6295.12,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹6,295 crore",
+   "short": "6,295"
+  },
   "q.pbt.then": {
    "value": 25905.79,
    "unit": "inr_cr",
@@ -294,37 +318,61 @@
    "display": "₹25,906 crore",
    "short": "25,906"
   },
-  "q.nii.eff": {
-   "value": 4211.22,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
+  "q.taxs.then": {
+   "value": 24.3,
+   "unit": "pct",
+   "period": "Sep 2025",
    "basis": "consolidated",
    "source": "s3",
-   "signed": true,
-   "display": "+₹4,211 crore",
-   "short": "+4,211",
+   "display": "24.3%",
    "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
     "inputs": [
-     "q.nii.now",
-     "q.nii.then"
+     "q.tax.then",
+     "q.pbt.then"
     ]
    }
   },
-  "q.nii.effby": {
-   "value": 4211.22,
+  "q.np.prev": {
+   "value": 19244.71,
    "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
+   "period": "Jun 2026",
    "basis": "consolidated",
    "source": "s3",
-   "display": "₹4,211 crore",
-   "short": "4,211",
+   "loss": true,
+   "display": "₹19,245 crore",
+   "short": "19,245"
+  },
+  "q.np.qchg": {
+   "value": 7.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "+7.6%",
    "derived": {
-    "formula": "the size of the amount",
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.prev"
+    ]
+   }
+  },
+  "q.np.qby": {
+   "value": 7.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "7.6%",
+   "derived": {
+    "formula": "the size of the change",
     "op": "size",
     "inputs": [
-     "q.nii.eff"
+     "q.np.qchg"
     ]
    }
   },
@@ -366,7 +414,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, and higher net interest income added {q.nii.effby}. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management.",
+   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. It also filed a change of director (15 Dec 2026) and a change in senior management (14 Dec 2026); FinLit holds only their headings.",
    "sources": [
     "s3"
    ]
@@ -499,6 +547,27 @@
    ]
   },
   {
+   "kind": "twosides",
+   "title": "The Sep 2026 quarter",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "The bank's core income grew, faster than its profit. Net interest income rose {q.nii.by}, while net profit rose {q.np.by}.",
+     "Profit rose on the year and on the quarter. It was {q.np.by} higher than a year earlier and {q.np.qby} higher than in the Jun 2026 quarter."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Costs outran income. Total expenses rose {q.exp.by}, while total income rose {q.inc.by}.",
+     "Tax took more. It was {q.taxs.now} of profit before tax, against {q.taxs.then} a year earlier."
+    ]
+   },
+   "sources": [
+    "s3"
+   ]
+  },
+  {
    "kind": "watch",
    "title": "What to watch next",
    "items": [
@@ -517,7 +586,7 @@
   },
   {
    "kind": "nothold",
-   "text": "Also filed, with only a heading to show, newest of each kind: change in director(s) (15 Dec 2026), change in management (14 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+   "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
   },
   {
    "kind": "sources",

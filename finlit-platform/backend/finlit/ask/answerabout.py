@@ -311,7 +311,7 @@ def _table(y: _Years) -> Optional[Dict[str, Any]]:
     keys = {"company": ("rev", "op", "opm", "np", "debt", "fcf"), "bank": ("nii", "oi", "exp", "np"), "nbfc": ("rev", "fin", "nii", "np")}[x.kind]
     means = {"rev": "What it sold in the year; businesses bought are counted." if x.kind == "company" else "Mostly interest on the loans it has given.",
              "op": "What is left after running costs.", "opm": "Operating profit as a share of sales.", "debt": "What it owes to lenders.", "np": "What is left for shareholders.",
-             "fcf": "Cash left after running costs and spending on new plant.", "nii": "What it earns from lending after paying for its money; businesses bought are counted.",
+             "fcf": "Cash left after running costs and spending on new plant.", "nii": "What it earns from lending after paying for its money" + ("; businesses bought are counted." if y.joined else "."),
              "oi": "Fees, insurance and gains on investments.", "exp": "Interest, running costs and money set aside for bad loans.", "fin": "What it pays for the money it lends."}
     rows = []
     for k in keys:
@@ -658,6 +658,22 @@ def _head(cat: str) -> str:
     return " ".join(w if w.isupper() and len(w) > 1 else w.lower() for w in cat.split())
 
 
+# an exchange's category as a person would say it
+_HEADS = (("change in director", "a change of director"), ("change in management", "a change in senior management"), ("change in auditor", "a change of auditor"), ("credit rating", "a credit rating"),
+          ("allotment of securities", "an allotment of securities"), ("amalgamation", "a merger"), ("acquisition", "an acquisition"), ("outcome of board meeting", "the outcome of a board meeting"),
+          ("appointment", "an appointment"), ("resignation", "a resignation"), ("retirement", "a retirement"), ("record date", "a record date"), ("sale or disposal", "a sale or disposal"), ("agreements", "an agreement"),
+          ("press release", "a press release"), ("dividend", "a dividend"))
+
+
+def _heading(cat: str, day: str) -> str:
+    said = next((w for k, w in _HEADS if _head(cat).startswith(k)), f"a notice headed \u201c{cat}\u201d")
+    return f"{said} ({D.day(day)})"
+
+
+def _listed(items: Sequence[str]) -> str:
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
 def filed_words(f: Dict[str, Any]) -> str:
     """What a filing says in one line: its own words when they are plain and hold no figure, else its category."""
     cat, text = " ".join(str(f.get("category") or "").split()), " ".join(str(f.get("description") or "").split())
@@ -694,6 +710,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
             items.append({"date": day, "what": f"The filing says: {told}" if says else f"\u201c{told.rstrip('.')}\u201d", "source": src, "lead": bool(_LEADS.search(what))})
     if b.s.q is None or x.v("np") is None:
         return None
+    headed = ""
     parts = [b.quarter()]
     rows = M._closes(prices)
     if isinstance(prices, dict) and prices.get("provisionalLastBar"):
@@ -725,8 +742,8 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         said = f"\u201c{said}\u201d"                          # the filing's own words, marked as such
         parts.insert(0, f"{b.name} told the exchange on {D.day(top['date'])}: {said}")
     elif titles:
-        heads = ", ".join(dict.fromkeys(_head(c) for c, _ in titles[:3]))
-        parts.append(f"Its filings since {D.day(since)} show only their headings: {heads}")
+        headed = f"It also filed {_listed([_heading(c, d) for c, d in titles[:2]])}; FinLit holds only {'their headings' if len(titles) > 1 else 'its heading'}"
+        parts.append(headed)
     else:
         parts.append(f"No filing of note came in from {D.day(since)} to {D.day(today)}")
     blocks: Dict[str, Any] = {"watch": b.watch(who.get("next"))}
@@ -746,8 +763,13 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         apart = W.apart(b.doc, b.words, b.s.q["ends"][b.s.q["i"]], F.went(x))
         if apart:
             F.plain(blocks.get("table"), apart)
-    also = ", ".join(f"{_head(c)} ({D.day(d)})" for c, d in titles[:5])
-    blocks["nothold"] = {"kind": "nothold", "text": (f"Also filed, with only a heading to show, newest of each kind: {also}. " if also else "") + "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
+    good_bad = {g: [b.s.words(f.text.replace("; " + F.UNKNOWN, "")) for f in b.found if f.good is g and not f.late][:2] for g in (True, False)}          # the same two sides as the quarter's own answer
+    if not good_bad[True] and x.main == "then" and min(x.pct("rev") or 0, x.pct("op") or 0) > 0:          # growth is never passed over, as in the quarter's own answer
+        good_bad[True] = [b.s.words(f"Sales and operating profit both grew. Sales rose {x.by('rev')} and operating profit {x.by('op')} on a year earlier.")]
+    if any(good_bad.values()):
+        blocks["twosides"] = {"kind": "twosides", "title": f"The {x.period('now')} quarter", **{side: {"title": title, "points": good_bad[g], **({} if good_bad[g] else {"emptyWhy": NOTHING})}
+                                                                                                    for side, g, title in (("left", True, "What went well"), ("right", False, "What did not"))}}
+    blocks["nothold"] = {"kind": "nothold", "text": "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
     room |= {f"q.{k}": c for k, c in b.s.own.cells.items()}
     tail = full.removeprefix(bare)
     for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []),
@@ -759,5 +781,8 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         parts.pop()                                          # the results stand in the table right below
     if top and D.words_in(parts[0], room) > F.VERDICT_WORDS:
         parts[0] = f"{b.name} filed \u201c{top['what'].strip(chr(0x201c) + chr(0x201d)).split(',')[0]}\u201d"
+    rest = titles[2:5] if headed and headed in parts else titles[:5]          # what line one names is not told twice
+    if rest:
+        blocks["nothold"]["text"] = f"{'Also' if rest == titles[:5] else 'More was'} filed, with only a heading to show, newest of each kind: {_listed([_heading(c, d) for c, d in rest])}. " + blocks["nothold"]["text"]
     follow = [f"What went well and what did not in {F.whose(b.name)} latest results?", f"Why did {b.name} move this month?", f"Tell me about {b.name}"]
     return b.finish("lately", ". ".join(p for p in parts if p) + ".", f"{b.name}, filings from {D.day(since)} to {D.day(today)}; results for the quarter ended {ended}, {b.s.q['basis']}.", blocks, follow)

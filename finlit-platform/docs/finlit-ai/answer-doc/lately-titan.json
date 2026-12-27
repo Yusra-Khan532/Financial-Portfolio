@@ -51,6 +51,21 @@
     ]
    }
   },
+  "q.rev.by": {
+   "value": 10.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "10.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.rev.chg"
+    ]
+   }
+  },
   "q.op.now": {
    "value": 2984.0,
    "unit": "inr_cr",
@@ -88,6 +103,21 @@
     ]
    }
   },
+  "q.op.by": {
+   "value": 59.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "59.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.op.chg"
+    ]
+   }
+  },
   "q.opm.now": {
    "value": 14.5,
    "unit": "pct",
@@ -104,6 +134,15 @@
     ]
    }
   },
+  "q.tax.now": {
+   "value": 607.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹607 crore",
+   "short": "607"
+  },
   "q.pbt.now": {
    "value": 3001.0,
    "unit": "inr_cr",
@@ -114,6 +153,31 @@
    "display": "₹3,001 crore",
    "short": "3,001"
   },
+  "q.taxs.now": {
+   "value": 20.2,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "20.2%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.now",
+     "q.pbt.now"
+    ]
+   }
+  },
+  "q.tax.then": {
+   "value": 402.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹402 crore",
+   "short": "402"
+  },
   "q.pbt.then": {
    "value": 1521.0,
    "unit": "inr_cr",
@@ -123,6 +187,22 @@
    "loss": true,
    "display": "₹1,521 crore",
    "short": "1,521"
+  },
+  "q.taxs.then": {
+   "value": 26.4,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "26.4%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.then",
+     "q.pbt.then"
+    ]
+   }
   },
   "q.oi.now": {
    "value": 816.0,
@@ -149,6 +229,31 @@
     ]
    }
   },
+  "q.oi.then": {
+   "value": 112.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹112 crore",
+   "short": "112"
+  },
+  "q.ois.then": {
+   "value": 7.4,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "7.4%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.oi.then",
+     "q.pbt.then"
+    ]
+   }
+  },
   "q.fin.now": {
    "value": 536.0,
    "unit": "inr_cr",
@@ -171,6 +276,31 @@
     "inputs": [
      "q.fin.now",
      "q.op.now"
+    ]
+   }
+  },
+  "q.fin.then": {
+   "value": 277.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹277 crore",
+   "short": "277"
+  },
+  "q.fins.then": {
+   "value": 14.8,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "14.8%",
+   "derived": {
+    "formula": "interest as a share of operating profit",
+    "op": "share",
+    "inputs": [
+     "q.fin.then",
+     "q.op.then"
     ]
    }
   },
@@ -394,6 +524,27 @@
    ],
    "sources": [
     "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "title": "The Sep 2026 quarter",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Operating profit grew far faster than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher.",
+     "Tax took less. It was {q.taxs.now} of profit before tax, against {q.taxs.then} a year earlier."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Profit leaned more on other income. That income was {q.ois.now} of profit before tax, against {q.ois.then} a year earlier. It includes a fair-value gain.",
+     "Interest took more of operating profit. It was {q.fins.now}, against {q.fins.then} a year earlier."
+    ]
+   },
+   "sources": [
     "s3"
    ]
   },

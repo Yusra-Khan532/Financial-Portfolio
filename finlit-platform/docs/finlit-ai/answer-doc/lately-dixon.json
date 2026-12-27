@@ -43,6 +43,21 @@
     ]
    }
   },
+  "q.rev.by": {
+   "value": 46.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "46.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.rev.chg"
+    ]
+   }
+  },
   "q.op.now": {
    "value": 596.82,
    "unit": "inr_cr",
@@ -77,6 +92,21 @@
     "inputs": [
      "q.op.now",
      "q.op.then"
+    ]
+   }
+  },
+  "q.op.by": {
+   "value": 6.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "6.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.op.chg"
     ]
    }
   },
@@ -133,6 +163,47 @@
    "source": "s3",
    "display": "₹68.7 crore",
    "short": "68.7"
+  },
+  "q.oi.then": {
+   "value": 495.74,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹496 crore",
+   "short": "496"
+  },
+  "q.oi.chg": {
+   "value": -86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "signed": true,
+   "display": "−86.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.oi.now",
+     "q.oi.then"
+    ]
+   }
+  },
+  "q.oi.by": {
+   "value": 86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "86.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.oi.chg"
+    ]
+   }
   },
   "q.opm.now": {
    "value": 2.7,
@@ -384,6 +455,26 @@
      }
     }
    ],
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "title": "The Sep 2026 quarter",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Sales and operating profit both grew. Sales rose {q.rev.by} and operating profit {q.op.by} on a year earlier."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Less came from other income. It was {q.oi.now}, {q.oi.by} less than a year earlier, which held a fair-value gain.",
+     "Operating profit grew far more slowly than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
+    ]
+   },
    "sources": [
     "s3"
    ]

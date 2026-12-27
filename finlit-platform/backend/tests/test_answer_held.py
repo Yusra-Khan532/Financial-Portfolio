@@ -183,3 +183,18 @@ def test_why_did_its_margin_fall_opens_with_the_margin():
     doc = F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, ask)
     assert D.validate(doc) == [] and first(doc).startswith("Maruti's operating margin ") and "operating profit" in first(doc)
     assert first(F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, "How were its results?")).startswith("Maruti's net profit")
+
+
+def test_a_heading_from_the_exchange_is_told_as_a_person_would():
+    from finlit.ask import answerabout as A
+    assert A._heading("Change in Director(s)", "2026-12-15") == "a change of director (15 Dec 2026)" and A._heading("Change in Management", "2026-12-14") == "a change in senior management (14 Dec 2026)"
+    assert A._heading("News Verification", "2026-12-14") == "a notice headed \u201cNews Verification\u201d (14 Dec 2026)"
+
+
+def test_the_last_month_and_the_results_tell_one_story():
+    import json
+    from pathlib import Path
+    held = Path(__file__).resolve().parents[2] / "docs/finlit-ai/answer-doc"
+    month, quarter = (json.loads((held / f"{k}-hdfcbank.json").read_text(encoding="utf-8")) for k in ("lately", "results"))
+    text = [D.to_text(d.get("doc", d)) for d in (month, quarter)]
+    assert all("Costs outran income." in t for t in text) and text[0].count("a change of director") == 1 and "Also filed" not in text[0]

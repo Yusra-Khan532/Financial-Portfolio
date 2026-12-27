@@ -948,7 +948,11 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
         title = f"{name} was the {'highest' if last == max(held) else 'lowest'} of the {n} quarters shown"
     else:
         low, high = min(held), max(held)
-        title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
+        ends = D.show(held[0], "inr_cr"), D.show(last, "inr_cr")
+        if ends[0] == ends[1]:
+            title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
+        else:                                              # the direction first: where it began and where it stands
+            title = f"{name} went {'up' if last > held[0] else 'down'} from {at_end('first', held[0])} to {at_end('last', last)} over {n} quarters"
     more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}
