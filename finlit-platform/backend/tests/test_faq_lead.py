@@ -238,8 +238,9 @@ def test_what_the_rule_finds_as_measured_on_27_dec_2026():
     # FAQ's question and answer do not carry, so they open with the closest question, the safe form
     assert sorted(p for p, h in got.items() if h == "straight") == ["F08", "F13", "MKT-17"]
     # the subject rule (the coordinator, 27 Dec 2026, point C): MKT-23 (the put-call ratio, answered by factor ETFs' cost), NEW-14 (a market
-    # holiday, answered by a bonus issue) and F14 (another company's dividend yield) share no subject with their FAQ: off, never closest
-    assert sorted(p for p, h in got.items() if h == "off") == ["F07", "F11", "F14", "F20", "MKT-23", "NEW-14"]
+    # holiday, answered by a bonus issue), F14 (another company's dividend yield) and EDU-05 (what inflation is, answered by euro area
+    # inflation now) share no subject with their FAQ: off, never closest
+    assert sorted(p for p, h in got.items() if h == "off") == ["EDU-05", "F07", "F11", "F14", "F20", "MKT-23", "NEW-14"]
 
 
 def test_india_is_never_answered_by_the_world():
@@ -439,6 +440,8 @@ def test_names_lacking_is_the_shared_name_rule():
      "Both give you more shares at a lower price and leave the value of your holding unchanged."),
     ("How is private investment (capex) trending in India?", "How large are India's alternative investment funds?",             # CTY-IN-04
      "₹17.53 lakh Cr of commitments at end-June 2026."),
+    ("How did India's services exports grow this year?", "Which markets are growing fastest for engineering exports?",          # XIM-02
+     "Oman, up 127.6% in Apr–Oct 2026."),
 ])
 def test_a_closest_question_must_share_the_subject_never_only_nifty_market_india_or_fund(asked, held, answer):
     assert G.faq_lead(asked, _one(held, answer))[0] == "off"

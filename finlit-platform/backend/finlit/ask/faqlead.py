@@ -321,6 +321,8 @@ def shares_subject(question: str, held: str, answer: str = "", page: str = "") -
     df = _glossary()[0]
     rare = min(words, key=lambda x: (df.get(x, 0), x))
     shared = sum(map(has, words))
+    if len(words) == 2:
+        return shared == 2                                          # two words are the subject together: "services exports", not exports
     return has(rare) or (shared >= 2 and 2 * shared >= len(words))
 
 
