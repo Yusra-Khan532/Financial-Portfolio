@@ -451,6 +451,42 @@ def _reverse() -> Sum:
                ("What is a DCF?", "What is free cash flow?"), "/dcf-calculator", source="FinLit DCF and reverse valuation calculator")
 
 
+def _dcf() -> Sum:
+    cash, g, r, last, n = 30.0, 12.0, 12.0, 5.0, 10
+    v = lambda gg=g, rr=r, ll=last: round(dcf_value(cash, gg, rr, ll, n))          # noqa: E731
+    after = cash * (1 + g / 100) ** n * (1 + last / 100) / ((r - last) / 100) / (1 + r / 100) ** n
+    return Sum("A DCF adds up the cash a business may still make, each year's cut back to today's worth. In a made-up example, free cash flow of {cash} a share, growing {g} a year for {n} years, comes to about {v}.",
+               [("cash", "Free cash flow a share, last year", cash, "inr0"), ("g", "Growth a year, assumed", g, "pctn"), ("n", "Years of that growth", n, "count"), ("last", "Growth a year after that, assumed", last, "pctn"), ("r", "Return wanted a year", r, "pctn")],
+               [("near", "Worth today of those years' cash", v() - round(after), "inr0"), ("after", "Worth today of all the cash after them", round(after), "inr0"), ("v", "Worth of a share on these assumptions", v(), "inr0"), ("part", "Share of it that lies after those years", after / v() * 100, "pct")],
+               "Each year's cash is divided by the return wanted, once for every year of waiting. The cash after the last year is counted as one sum that grows for ever at the later rate.",
+               [("Growth two points lower", v(gg=g - 2)), ("Return wanted one point higher", v(rr=r + 1)), ("Later growth one point lower", v(ll=last - 1))], ("Worth of a share", "inr0"),
+               [("Much of the answer lies far away.", "Here {part} of it comes after the first {n} years, which nobody can see."), ("The answer is only as good as its assumptions.", "A small change in the growth or in the return wanted moves it a lot."), ("Your own figures give your own answer.", "FinLit's calculator takes them, and also works backwards from a share's price.")],
+               ("What growth is built into the current share price (a reverse DCF)?", "What is free cash flow?"), "/dcf-calculator", source="FinLit DCF and reverse valuation calculator")
+
+
+def _parts() -> Sum:
+    a, b, ma, mb, stake, owed, shares = 500.0, 200.0, 20.0, 10.0, 3000.0, 1000.0, 100.0          # rupees crore, times, crore of shares
+    v = lambda x=ma, y=mb, s=stake: (a * x + b * y + s - owed) / shares          # noqa: E731
+    return Sum("A sum of the parts values each business on its own, adds them up and takes off the debt. In a made-up example, two businesses and a stake in another company come to {total}, or {v} a share.",
+               [("a", "First business: profit a year", a * 1e7, "money"), ("ma", "First business: times its profit, assumed", ma, "x"), ("b", "Second business: profit a year", b * 1e7, "money"), ("mb", "Second business: times its profit, assumed", mb, "x"),
+                ("stake", "Stake in a listed company, at its market price", stake * 1e7, "money"), ("owed", "Debt less cash", owed * 1e7, "money"), ("shares", "Shares, in crore", shares, "count")],
+               [("va", "First business", a * ma * 1e7, "money"), ("vb", "Second business", b * mb * 1e7, "money"), ("total", "All the parts, less the debt", v() * shares * 1e7, "money"), ("v", "Worth of a share on these assumptions", v(), "inr0")],
+               "Each business's profit is multiplied by what companies like it sell for. The stake is added at its market price, the debt comes off, and the rest is divided by the number of shares.",
+               [("First business at five times less", v(x=ma - 5)), ("Second business at five times more", v(y=mb + 5)), ("Stake counted a fifth lower", v(s=stake * 0.8))], ("Worth of a share", "inr0"),
+               [("The multiple for each part is a choice.", "Two people can pick different companies to compare with and reach different answers."), ("Such companies often trade below the sum.", "The market may allow for costs shared by the parts, tax on a sale, or money moved between them."), ("Profit by part comes from the segment note.", "It leaves out some shared costs, so the parts can look better than the whole.")],
+               ("What is enterprise value?", "What does P/E mean?"), "/tools")
+
+
+# a company's value is asked by these two sums: FinLit shows the sum on made-up figures and says that they are not the company's
+_VALUED = re.compile(r"\bdcf\b|\bsum[- ]of[- ](?:the[- ])?parts\b", re.I)
+
+
+def valued(question: str) -> bool:
+    """A DCF or a sum of the parts asked for by name: its example may stand beside a company's name, plainly marked as not its value."""
+    got = worked(question) if _VALUED.search(question or "") else None
+    return bool(got and got[0] in ("dcf", "parts"))
+
+
 # The rates of the F&O Academy's charges calculator (frontend lib/fnoCosts.ts, which gives each one's source and date); a test holds the two together.
 FUTURES = {"stt": 0.0005, "exchange": 183 / 1e7, "sebi": 10 / 1e7, "stamp": 0.00002, "gst": 0.18}
 
@@ -489,6 +525,8 @@ EXAMPLES: Tuple[Tuple[str, "re.Pattern[str]", Callable[[], Sum]], ...] = (
     ("crash", re.compile(r"\bmy portfolio\b.*\b(?:2008|2020|crash)\b", re.I), _crash),
     ("prepay", re.compile(r"\bprepay\b.*\bloan\b.*\binvest\b", re.I), _prepay),
     ("reverse", re.compile(r"\breverse dcf\b", re.I), _reverse),
+    ("dcf", re.compile(r"\b(?:build|make|do|run|show|give|work out|prepare|simple)\b.*\bdcf\b", re.I), _dcf),
+    ("parts", re.compile(r"\bsum[- ]of[- ](?:the[- ])?parts (?:value|valuation) (?:of|for)\b", re.I), _parts),
     ("intraday", re.compile(r"\bbrokerage\b.*\bstt\b.*\b(?:charges|costs?)\b", re.I), _intraday),
     ("implied", re.compile(r"\boptions? market\b.*\bimpl(?:y|ying|ies)\b.*\bmove\b", re.I), _implied),
 )
@@ -518,7 +556,7 @@ def _cell(v: float, unit: str, src: str, period: str, about: bool = False) -> Di
 
 
 @D.finished
-def document(question: str) -> Optional[Dict[str, Any]]:
+def document(question: str, company: str = "") -> Optional[Dict[str, Any]]:
     got = worked(question)
     if got is None:
         return None
@@ -533,7 +571,7 @@ def document(question: str) -> Optional[Dict[str, Any]]:
     cols = lambda a, b: [{"key": "name", "label": a, "type": "text", "priority": 1}, {"key": "v", "label": b, "type": "number", "priority": 1}]          # noqa: E731
     row = lambda name, cid: {"good": "none", "cells": {"name": {"text": name}, "v": {"cell": cid}}}          # noqa: E731
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": s.lead}]
-    blocks.append({"kind": "scope", "text": ("The figures are made up to show the sum; your own will give another result." if made_up else "Worked out from the figures in your question." + (" It is a sum, not a forecast of what any investment will return." if any("assumed" in n for _, n, *_ in s.given) else "")) + (f" {s.note}" if s.note else "")})
+    blocks.append({"kind": "scope", "text": (f"The figures are made up to show the sum. They are not {F.whose(company)}, and the result says nothing about its shares." if made_up and company else "The figures are made up to show the sum; your own will give another result." if made_up else "Worked out from the figures in your question." + (" It is a sum, not a forecast of what any investment will return." if any("assumed" in n for _, n, *_ in s.given) else "")) + (f" {s.note}" if s.note else "")})
     blocks.append({"kind": "table", "title": "What goes in", "columns": cols("Figure", "Value"), "rows": [row(n, c) for c, n, *_ in s.given]})
     blocks.append({"kind": "definition", "term": "How it is worked out", "text": s.formula, "source": src})
     if s.drawn:
@@ -548,6 +586,8 @@ def document(question: str) -> Optional[Dict[str, Any]]:
     if len(rows) >= 2:
         blocks.append({"kind": "table", "title": s.listed or "What changes it most, one change at a time, largest first", "columns": cols("If", s.result[0]), "rows": [{**r, "detail": True} for r in rows] if s.listed_detail else rows})
     blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": c, "meaning": m} for c, m in s.points]})
+    if kind in ("dcf", "parts"):
+        blocks.append({"kind": "nothold", "text": f"FinLit doesn't give a value of its own for {company or 'any company'}. A sum like this rests on growth, returns or multiples that somebody has to choose."})
     blocks += [{"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": t} for t in s.follow]}]
     # the figures are the member's own words, so the document is theirs; an example holds nothing of theirs
     return {"v": D.VERSION, "type": "howto", "subject": {"kind": "concept", "id": "calculation", "name": "Calculation"}, "private": not made_up, "cells": doc.cells, "blocks": blocks}

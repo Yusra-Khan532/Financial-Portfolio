@@ -221,3 +221,29 @@ def test_a_market_question_never_gets_the_named_company_s_margin(q):
     from finlit.ask import answerplan
     assert answerplan.plan(q, ["company"], named=1) is None
     assert answerplan.plan("How has Hindalco's operating margin moved?", ["company"], named=1)["type"] == "measure"
+
+
+class _Listed:
+    async def json(self, path, params=None, **k):
+        if path.endswith("search-index"):
+            return {"rows": [["HINDUNILVR", "Hindustan Unilever Limited", None, True], ["ITC", "ITC Limited", None, True]]}
+        raise RuntimeError(path)                           # nothing of the company's own is read for a made-up sum
+
+
+@pytest.mark.parametrize("q,name,worth", [("Build a simple DCF for Hindustan Unilever with stated assumptions.", "Hindustan Unilever", 750), ("What is the sum-of-the-parts value of a conglomerate like ITC?", "ITC", 140)])
+async def test_a_value_asked_for_a_company_gets_the_sum_on_made_up_figures_and_no_value_for_it(q, name, worth):
+    from finlit.ask import answersend
+    answersend.companies._cache.update(at=0.0, names=[], symbols=set())
+    doc = await answersend.build(_Listed(), q)
+    answersend.companies._cache.update(at=0.0, names=[], symbols=set())
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and doc["type"] == "howto" and doc["cells"]["v"]["value"] == worth and {c["period"] for c in doc["cells"].values()} == {"a made-up example"}
+    assert "made-up example" in text.split("\n")[0] and name not in text.split("\n")[0]
+    assert f"They are not {name}'s" in text and f"FinLit doesn't give a value of its own for {name}." in text
+
+
+def test_the_made_up_dcf_adds_up_year_by_year():
+    from finlit.ask import answercalc
+    years = [30 * 1.12 ** t / 1.12 ** t for t in range(1, 11)]
+    assert round(sum(years) + 30 * 1.12 ** 10 * 1.05 / 0.07 / 1.12 ** 10) == 750 == round(answercalc.dcf_value(30, 12, 12, 5))
+    assert not answercalc.valued("What is a DCF?") and not answercalc.valued("Do a reverse DCF for ITC") and not answercalc.valued("Build a DCF for ITC with 12% growth")

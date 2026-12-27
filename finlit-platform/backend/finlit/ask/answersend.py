@@ -99,6 +99,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = await _worked(gw, question, page_symbol)
         if doc:
             return doc
+    if len(named) == 1 and answercalc.valued(question):    # "build a DCF for X": the sum on made-up figures, never a value for X
+        doc = answercalc.document(question, _name(None, named[0], await _listed(gw, named[0])))
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the worked document is not sent: %s", "; ".join(faults[:3]))
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if len(named) >= 2 and answermix.kind(question):        # the member's own mix (C3.1 to C3.3, B3): a private document, never to the word writer
         doc = await _mix(gw, named, question, levels)
         faults = answerdoc.validate(doc) if doc else []
