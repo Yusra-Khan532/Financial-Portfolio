@@ -182,14 +182,20 @@ def pick(rows: Sequence[Dict[str, Any]], statement: str) -> Dict[str, Dict[str, 
 
 
 def block(pl: Dict[str, Any], rows: Sequence[Dict[str, Any]], actions: Optional[Sequence[Dict[str, Any]]], statement: str,
-          missing: Dict[str, str]) -> Dict[str, Any]:
-    """(the financials section's epsReported, epsBasis). `missing`: the reason for each provider year with no reported EPS. Pure."""
+          missing: Dict[str, Any]) -> Dict[str, Any]:
+    """(the financials section's epsReported, epsBasis). `missing`: the reason for each provider year with no reported EPS (a string, or for a
+    results filing FinLit lists but has not read, {"reason", "link", "filed"}: its gap then carries the link and date too). Pure."""
     periods = [str(p) for p in pl.get("periods") or []]
     prov = dict(zip(periods, (pl.get("rows") or {}).get("eps") or []))
     chosen = pick(rows, statement)
     years = [year_entry(chosen[fy], actions, prov.get(fy)) for fy in sorted(chosen, key=lambda y: _fy_end(y) or date.min)]
     have = {y["fiscalYear"] for y in years}
-    gaps = [{"fiscalYear": p, "reason": missing.get(p) or "no reported EPS is held for this year"} for p in periods if p not in have]
+    gaps = []
+    for p in periods:
+        if p in have:
+            continue
+        m = missing.get(p)
+        gaps.append({"fiscalYear": p, **m} if isinstance(m, dict) else {"fiscalYear": p, "reason": m or "no reported EPS is held for this year"})
     eps_reported = {"basisAsked": statement, "years": years, "missing": gaps, "note": REPORTED_NOTE}
     basis = provider_basis(pl, actions)
     eps_basis = {"provider": basis["text"], "providerKind": basis["kind"], "shareCountsCr": basis["shareCountsCr"],

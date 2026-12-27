@@ -129,17 +129,26 @@ async def rows_for(conn: Any, symbol: str) -> List[Dict[str, Any]]:
         f"SELECT {ROW_COLS} FROM reported_eps WHERE symbol = $1 AND superseded_at IS NULL ORDER BY period_end", symbol)]   # nosec B608 - constant
 
 
-def missing_reasons(years: Sequence[str], docs: Sequence[Dict[str, Any]], reads: Dict[str, Dict[str, Any]], today: date) -> Dict[str, str]:
-    """The reason each year has no reported EPS, from the documents FinLit holds for the company and what reading them gave. Pure."""
-    out: Dict[str, str] = {}
+def missing_reasons(years: Sequence[str], docs: Sequence[Dict[str, Any]], reads: Dict[str, Dict[str, Any]], today: date,
+                    listed: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
+    """The reason each year has no reported EPS, from the documents FinLit holds for the company and what reading them gave. Pure.
+    Task #899 (27 Dec 2026): when no document's text is held for the year but FinLit LISTS a results filing from the months after it
+    (`listed`, filing_listed.listed_results), the reason says that filing has not been read yet, with its date and link
+    ({"reason", "link", "filed"}); "holds no results filing" only when none is listed either."""
+    from ..filing_listed import first_listed, not_read_text
+    out: Dict[str, Any] = {}
     for fy in years:
         end = A._fy_end(fy)
         if end is None:
             continue
         near = [d for d in docs if d.get("filed") and end < d["filed"] <= end + timedelta(days=480)]
         if not near:
+            seen = first_listed(listed, end, end + timedelta(days=480))
             if end + timedelta(days=60) > today:
                 out[fy] = "the year's results are not due yet"
+            elif seen is not None:
+                out[fy] = {"reason": not_read_text(seen) + ", so the company's own figure for this year is not held yet", "link": seen["link"],
+                           "filed": seen["filed"].isoformat()}
             elif end + timedelta(days=KEEP_DAYS + 480) < today:
                 out[fy] = (f"FinLit holds no results filing or annual report from after {fy} (it keeps filings for about {KEEP_DAYS} days), so the "
                            "company's own figure for this year is not held")
@@ -170,7 +179,11 @@ async def blocks(conn: Any, symbol: str, financials: Dict[str, Any], actions: Op
              for r in await conn.fetch("SELECT link, reader, not_read FROM reported_eps_reads WHERE symbol = $1", symbol)}
     years = [str(p) for p in pl.get("periods") or []]
     have = {r["fiscal_year"] for r in rows if r["period_kind"] == "year"}
-    missing = missing_reasons([y for y in years if y not in have], docs, reads, today or date.today())
+    gap_years = [y for y in years if y not in have]
+    ends = [e for e in (A._fy_end(y) for y in gap_years) if e is not None]
+    from ..filing_listed import listed_results
+    listed = await listed_results(conn, symbol, min(ends)) if ends else []   # task #899: a filing FinLit lists but has not read is said so
+    missing = missing_reasons(gap_years, docs, reads, today or date.today(), listed)
     return A.block(pl, rows, actions, statement, missing)
 
 
