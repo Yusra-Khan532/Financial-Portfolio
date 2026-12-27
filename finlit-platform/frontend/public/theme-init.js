@@ -42,9 +42,13 @@
       // script instead of being asked for after it has run.
       ask([/*landing-files*/]);
     }
-    // The same for the kinds of page people open first (src/lib/pageKinds.ts): [address, files] each, written by the build.
-    var pages = [/*page-files*/];
-    for (var k = 0; k < pages.length; k++) if (new RegExp(pages[k][0]).test(location.pathname)) ask(pages[k][1]);
+    // The same for the kinds of page people open first (src/lib/pageKinds.ts): [address, files] each, written into the page by the build. Not from the start, where they
+    // slowed the main script down and the logo stayed for them: from the moment the style sheet is in, so that they follow the main script on the line.
+    var list = document.querySelector('meta[name="page-files"]'), pages = list ? JSON.parse(list.content) : [], mine = null;
+    for (var k = 0; k < pages.length; k++) if (new RegExp(pages[k][0]).test(location.pathname)) mine = pages[k][1];
+    if (mine) document.addEventListener("load", function (e) {
+      if (mine && e.target && e.target.as === "style") { ask(mine); mine = null; }
+    }, true);
   } catch (e) {}
   // The member's palette, saved as ready-made variables by the app, so the first paint is already in their colours.
   try {

@@ -28,14 +28,14 @@ const versionFile = (): Plugin => ({
 // Task #926: the landing page is a file of its own (src/landing/r926/Landing926.tsx, loaded by pages/Home.tsx). Its script and style addresses are
 // written into the hashed copy, which asks for them on "/" only, so the landing page does not wait one more round trip for them.
 const themeInit = (): Plugin => {
-  const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/", PAGES = "/*page-files*/";
+  const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/";
   let building = false, base = "/", source = "", fileName = "";
   type Out = Record<string, BuiltFile>;
   const write = (bundle: Out) => {
     if (fileName) return;
-    if (!plain.includes(MARK) || !plain.includes(PAGES)) throw new Error("public/theme-init.js lost its landing-files mark");
+    if (!plain.includes(MARK)) throw new Error("public/theme-init.js lost its landing-files mark");
     source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "))
-      .replace(PAGES, PAGE_KINDS.map(([address, file]) => JSON.stringify([address, pageFiles(bundle, file).map((f) => base + f)])).join(", "));
+      .replace(/^[ \t]*\/\/.*\n/gm, "").replace(/^[ \t]+/gm, "");   // the logo waits for this file: its comments and margins stay at home
     fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
   };
   return {
@@ -46,7 +46,10 @@ const themeInit = (): Plugin => {
       handler(html, ctx) {
         if (!building) return html;
         write(ctx.bundle as unknown as Out);
-        const page = html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        // each kind of page's own files, for theme-init.js to ask for (src/lib/pageKinds.ts): in the page, as a longer theme-init.js made the logo wait
+        const kinds = PAGE_KINDS.map(([address, file]) => [address, pageFiles(ctx.bundle as unknown as Out, file).map((f) => base + f)]);
+        const list = `<meta name="page-files" content="${JSON.stringify(kinds).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">\n`;
+        const page = html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${list}${a}${at}${fileName}${b}`);
         const sheet = (name: string) => readFileSync(new URL(`./src/styles/${name}.css`, import.meta.url), "utf8");
         return logoFirst(page, sheet("logo-loader"), logoBackground(sheet("luxe"), sheet("site-green")));   // task #666: the logo does not wait for the style sheet
       },

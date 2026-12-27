@@ -3,6 +3,7 @@
 // useFundDetail, learn/learnApi useLearnDoc, lib/ipoHistory useIpoRecord, pages/Superinvestors; pageSpeed666.test.tsx checks each against its page's
 // hook), and the page's first request takes the answer over (lib/earlyStore).
 import { DEMO } from "./demo";
+import { canon } from "./aliases";
 
 /** The open investor list's rows for one page: the filed name with this key and the names a tracked investor with this key files under. */
 export const investorRows = (key: string) => `/api/superinvestors?key=${encodeURIComponent(key)}`;
@@ -12,7 +13,9 @@ const decoded = (s: string) => { try { return decodeURIComponent(s); } catch { r
 /** The address to ask for on this page, or null. */
 export function earlyAnswer(path: string, search = ""): string | null {
   if (DEMO) return null;   // the demo answers from its own saved files
-  let m = /^\/funds\/(\d+)\/?$/.exec(path);
+  let m = /^\/stocks\/([^/]+)\/?$/.exec(path);
+  if (m) return `/api/stocks/${encodeURIComponent(canon(decoded(m[1]).toUpperCase()))}`;   // the report's summary; the group's accounts, as every page opens
+  m = /^\/funds\/(\d+)\/?$/.exec(path);
   if (m) return `/api/mf/${Number(m[1])}`;
   m = /^\/ipo\/([1-9]\d*)\/?$/.exec(path);
   if (m) return `/api/ipos/record/${Number(m[1])}`;
