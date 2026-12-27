@@ -829,6 +829,24 @@ RANKING = re.compile(r"\b(?:which|what)\b[^?]{0,60}?\b(?:highest|lowest|largest|
                      r"outperform\w*|leading|cheapest|costliest)\b|\btop \d{1,3}\b|\brank(?:ed|ing|s)?\b", re.I)
 
 
+_RANKED = re.compile(r"^(?:which|what)\s{1,3}(?:are\s{1,3}the\s{1,3})?([a-z][\w &'-]{1,40}?)\s{1,3}(?:have|has|had|are|is|was|were|saw|gave|posted|did|got|"
+                     r"pay|offer|charge)\b", re.I)
+
+
+def ranking_line(question: str, term: str = "") -> str:
+    """Line one for a ranking FinLit does not hold, naming its subject (the coordinator, 27 Dec 2026): "FinLit doesn't hold a ranking of
+    private banks by CASA ratio." (M6-5); "FinLit doesn't hold a ranking of flexi-cap funds." (MFD-07); with no subject read, "FinLit
+    doesn't hold this ranking."."""
+    q = " ".join(str(question or "").split())
+    m = _RANKED.match(q)
+    what = m.group(1).strip() if m else ""
+    at = q.lower().find(term.lower()) if term else -1
+    by = q[at:at + len(term)] if at >= 0 and term.lower() not in what.lower() else ""          # as the member wrote it: "rolling returns"
+    if not what:
+        return "FinLit doesn't hold this ranking."
+    return f"FinLit doesn't hold a ranking of {what}{' by ' + by if by else ''}."
+
+
 def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No FAQ, table or sentence on the question's subject (the coordinator, 27 Dec 2026, point C): the Glossary's meaning of the term the
     question names comes first, then one line on what is not held; no document is made of something else. None when the question names no
@@ -851,8 +869,7 @@ def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[s
         blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}, {"kind": "nothold", "text": NOT_HELD},
                   {"kind": "sources", "items": made.sources}]
         if RANKING.search(question):          # a ranking asked: line one says it is not held, the meaning below (the coordinator, point 4)
-            from .ladder import HAVE_INTRO
-            blocks = [{"kind": "verdict", "text": f"{HAVE_INTRO}; nothing is guessed."},
+            blocks = [{"kind": "verdict", "text": ranking_line(question, term)},
                       {"kind": "definition", "term": _heading(p.get("source") or "").strip() or term, "text": made.named(line, sid, date), "source": sid},
                       {"kind": "sources", "items": made.sources}]
         doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(term), "name": term}, "private": False, "cells": {},
@@ -931,6 +948,24 @@ def _term_phrase(term: Dict[str, Any], written: str, at: int) -> str:
     return ("the " if name[:1].islower() and len(name.split()) > 1 else "") + name
 
 
+_PROPER = {"India", "Indian", "Nifty", "Sensex", "Reserve", "Brent", "Dow", "Nasdaq", "Bharat", "Sovereign", "Basel", "SEBI", "RBI"}
+
+
+def _short(term: str) -> str:
+    """"Gross domestic product (GDP)" is GDP; "Fiscal deficit" is the fiscal deficit."""
+    m = re.search(r"\(([A-Z][A-Za-z/&-]{1,9})\)$", str(term or ""))
+    if m:
+        return m.group(1)
+    t = re.sub(r"\s*\([^()]*\)", "", str(term or "")).strip()
+    return "the " + t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
+
+
+def _lower_first(text: str) -> str:
+    w = text.split()[0] if text.split() else ""
+    plain = w in ("A", "An", "The") or (w[:1].isupper() and w[1:2].islower() and w not in _PROPER)
+    return text[:1].lower() + text[1:] if plain else text
+
+
 def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
     """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
     (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
@@ -976,6 +1011,17 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
         to, label = str((x or {}).get("to") or ""), str((x or {}).get("label") or "").strip()
         if to.startswith("/") and to.rstrip("/") not in ("/glossary", "/learn", "/stocks") and label:
             made.source({"source": label, "link": to})
+    defs = [b for b in blocks if b["kind"] == "definition"]
+    things = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()] if between and m else []
+    if between and len(defs) >= 2 and len(defs) == len(things):     # every term held: the meanings side by side, then only that no text compares them
+        side = "; ".join(f"{_short(b['term'])} is {_lower_first(_sentences(b['text'])[0].split('; ')[0].rstrip('.'))}" for b in defs) + "."
+        side = side[:1].upper() + side[1:]
+        if D.words_in(side, {}) <= LINE_ONE:
+            blocks = [{"kind": "verdict", "text": side, "sources": [b["source"] for b in defs]},
+                      {"kind": "nothold", "text": "FinLit holds no text comparing them."}]
+        else:
+            blocks = [{"kind": "verdict", "text": f"FinLit holds no text comparing {' and '.join(_short(b['term']) for b in defs)}; what each means follows."},
+                      *defs]
     if made.sources:
         blocks.append({"kind": "sources", "items": made.sources})
     doc = {"v": D.VERSION, "type": kind, "subject": {"kind": "concept", "id": _slug(name or "not-held"), "name": name or q[:80]},

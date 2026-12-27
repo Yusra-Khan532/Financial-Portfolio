@@ -708,8 +708,10 @@ def test_point_4_a_ranking_asked_says_it_is_not_held_first_and_the_meaning_follo
           "source": "FinLit Glossary › CASA ratio", "link": "finlitventures.com/glossary#casa-ratio", "date": "27 Dec 2026"}
     doc = G.not_held("Which private banks have the highest CASA ratio, and how has it changed over the year?", [gl])            # M6-5
     assert doc is not None and D.validate(doc) == [] and _kinds(doc) == ["verdict", "definition", "sources"]
-    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold a ranking of private banks by CASA ratio."      # its subject, never "nothing is guessed"
     assert doc["blocks"][1]["term"] == "CASA ratio"
+    assert G.ranking_line("Which flexi-cap funds have beaten their benchmark over 5 years on rolling returns?", "Rolling returns") == \
+        "FinLit doesn't hold a ranking of flexi-cap funds by rolling returns."                                                       # MFD-07
     doc = G.not_held("What is the CASA ratio telling us?", [gl])
     assert _kinds(doc)[:2] == ["verdict", "nothold"]                                       # no ranking: the meaning leads, as before
 
@@ -789,3 +791,13 @@ def test_finlit_s_own_talk_about_reading_and_a_circular_s_file_number_are_never_
     text = D.to_text(doc)
     assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("SEBI's circular of 1 Oct 2024 set six measures")
     assert "CIR/" not in text and "could not be read" not in text and "FinLit's reader" not in text
+
+
+def test_a_difference_whose_terms_are_all_held_puts_both_meanings_side_by_side():
+    doc = _hon("What is the difference between EBITDA and operating profit?")
+    assert _kinds(doc) == ["verdict", "nothold", "sources"]
+    assert doc["blocks"][0]["text"] == ("EBITDA is earnings before interest, tax, depreciation and amortisation; the operating profit is profit "
+                                        "from the core business: revenue minus operating costs, before interest, depreciation, tax and other income.")
+    assert doc["blocks"][1]["text"] == "FinLit holds no text comparing them."
+    doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")     # one of three not held: not side by side
+    assert doc["blocks"][0]["text"].startswith("FinLit does not hold")
