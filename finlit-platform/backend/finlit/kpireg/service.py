@@ -405,14 +405,41 @@ def _figure_withdrawn(r: Dict[str, Any]) -> bool:
         if other_period(label_of(str(r["quote"])), kid):
             return True
     return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
-               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES))
+               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES, *OTHER_READERS_FIGURES))
+
+
+# the second withdrawal (27 Dec 2026, the audits of the paths that read kpi_rule_values directly): a reader none of whose values may be shown
+# until it is rebuilt and 60 random values read by eye find none wrong; its rows stay stored and its job keeps running
+WITHHELD_READERS: Dict[str, str] = {
+    "ops-generic-1": "not yet checked against its line: the reader's audit of 27 Dec 2026 found 8 of its 10 live values wrong",
+}
+# figures of the BRSR reader (brsr-1, annual reports) found wrong or unproven in the same audit: (symbol, kpi, year end, value) -> why
+OTHER_READERS_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    ("NTPCGREEN", "water_withdrawal_kl", "2026-03-31", 650.139): "the line prints 6,50,139 kilolitres (\"in Kilo-Litre\"): shown 1,000 times too small",
+    ("NTPCGREEN", "water_consumption_kl", "2026-03-31", 650.139): "the line prints 6,50,139 kilolitres (\"in Kilo-Litre\"): shown 1,000 times too small",
+    ("NATIONALUM", "fatalities_employees", "2026-03-31", 0.0): "the quote does not show which measure or quarter it is (\"Employees 0 0\", the "
+                                                            "same line as its LTIFR, with no fatalities label)",
+}
+
+
+def shown(rows: Sequence[Dict[str, Any]], reader: Optional[str] = None) -> List[Dict[str, Any]]:
+    """The one door every read of kpi_rule_values goes through before a member sees it (the registry's tables, the ops table, the ESG block):
+    a row of a withheld reader (WITHHELD_READERS), or a figure withdrawn or withheld (WITHDRAWN, WITHDRAWN_FIGURES, WITHHELD_FIGURES,
+    OTHER_READERS_FIGURES), is left out. `reader`: the rows' reader when the rows do not carry it. Pure: tested."""
+    out = []
+    for r in rows:
+        rid = r.get("reader") or reader
+        if rid in WITHHELD_READERS or (r.get("kpi"), rid) in WITHDRAWN or _figure_withdrawn(r):
+            continue
+        out.append(r)
+    return out
 
 
 def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
     """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
     keep, gone = [], []
     for r in rows:
-        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or _figure_withdrawn(r):
+        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or r.get("reader") in WITHHELD_READERS or _figure_withdrawn(r):
             gone.append((r["kpi"], r["link"]))
         else:
             keep.append(r)

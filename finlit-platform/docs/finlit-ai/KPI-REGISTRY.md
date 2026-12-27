@@ -362,3 +362,8 @@ A withdrawal uncovered an AI-read "LTM DEAL WINS, $ MILLION … 4,270" shown as 
   - "Annualised" and "not annualised" only describe how a quarter's figure is written, for NIM, credit cost, RoA, RoE and RoNW. A half-year or trailing figure of those is still another period.
 - **Near misses that never trigger:** "the first half of the quarter", "H1N1", "FY27 guidance", "rolling stock".
 - **Measured:** no right figure lost over the 362 measurable live values.
+## The second withdrawal: the readers that bypassed the check (27 Dec 2026)
+
+The paths that read `kpi_rule_values` directly were audited by eye, all their live values. **ops-generic-1** (operating figures for companies no registry reader covers) had 8 of its 10 live values wrong, so every value it reads is withheld by reader (`service.WITHHELD_READERS`) until it is rebuilt with the presentation readers' rules and 60 random values read by eye find none wrong. **BRSR** (brsr-1): 45 of 48 right. NTPCGREEN's two water figures are 1,000 times too small ("6,50,139" read under "in Kilo-Litre"), and NATIONALUM's fatalities line holds no fatalities label (`OTHER_READERS_FIGURES`). Annual-report geography holds no live value.
+
+One door for every read: `service.shown(rows, reader)`, used by the registry's tables (through `withdraw`), `ops_results.table` (the ops route, which the report fact builder calls) and `industry_facts.esg` (the ESG route, which the report fact builder calls). A guard test fails when new code selects values from `kpi_rule_values` without passing them through `shown` or `withdraw`. Nothing is deleted, and the jobs keep running. An ops table left empty shows nothing in a report: no table, no heading.

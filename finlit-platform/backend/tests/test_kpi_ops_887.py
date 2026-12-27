@@ -149,7 +149,13 @@ async def test_the_job_reads_only_companies_no_registry_reader_covers_once_and_n
         assert await c.fetchval("SELECT made_at FROM ops_reads WHERE symbol = 'ZZOPSW'") == first                    # read once per reader version
         assert await c.fetchval("SELECT count(*) FROM kpi_rule_reads WHERE symbol = 'ZZOPSW'") == 0                  # the registry's log untouched
     monkeypatch.undo()
+    from finlit.kpireg import service as KS
     async with new_client(app) as out:
+        # 27 Dec 2026: the reader is withheld (8 of its 10 live values wrong): its rows stay stored, the route shows none of them
+        held = (await out.get("/api/kpi-registry/ops/industry/railway-wagons")).json()
+        assert held["nseName"] == "Railway Wagons" and held["status"] == "no values read yet" and not held["companies"]
+        # the shape, once the reader is rebuilt and released (the hold lifted here only)
+        monkeypatch.setattr(KS, "WITHHELD_READERS", {})
         b = (await out.get("/api/kpi-registry/ops/industry/railway-wagons")).json()
         assert b["nseName"] == "Railway Wagons" and b["status"] == "ok" and b["reader"] == O.READER
         row = next(c for c in b["companies"] if c["symbol"] == "ZZOPSW")["values"]
