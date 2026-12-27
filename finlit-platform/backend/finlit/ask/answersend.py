@@ -29,6 +29,7 @@ from . import (
     answerplan,
     answerrank,
     answerreport,
+    answersector,
     answertopic,
     answervalue,
     companies,
@@ -39,7 +40,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders")
+FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -89,6 +90,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
+    if not named and answersector.asked(question):         # "explain the defence sector": FinLit's own deep report on it
+        doc = await asyncio.to_thread(answersector.sector, question, tuple(levels))
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the sector document is not sent: %s", "; ".join(faults[:3]))
+        return doc if doc and not faults else None
     if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
         return await _ranked(gw, pool, question)
     held = answerholders.asked(question) if len(named) < 2 else None

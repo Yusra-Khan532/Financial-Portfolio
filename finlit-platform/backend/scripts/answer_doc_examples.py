@@ -21,6 +21,7 @@ from finlit.ask import (  # noqa: E402
     answermeasure,
     answerrank,
     answerreport,
+    answersector,
     answertopic,
     answervalue,
     answerwords,
@@ -91,6 +92,7 @@ def files() -> dict:
         "peers": {"figures": {k: {"pe": v[1], "sales_cagr": v[2], "roe": v[3], "as_of": "2026-12-26"} for k, v in made.items()}}})
     docs["ranking-made-up"] = answerrank.rank({"level": "basic_industry", "nse": "Private Sector Bank", "label": "private sector banks", "n": 4, "by": "marketCap"}, [
         {"symbol": k, "name": v[0], "marketCap": 1000 * v[1], "netProfit": None if k == "DELTA" else 100 * v[2], "profitYoY": None if k == "DELTA" else v[3], "periodEnd": "2026-09-30"} for k, v in made.items()], "2026-09-30")
+    docs["sector-defence"] = answersector.sector("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.", PAID)
     docs = {k: answerdoc.with_sources(d) for k, d in docs.items()}
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 

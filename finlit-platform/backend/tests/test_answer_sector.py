@@ -1,0 +1,67 @@
+"""A sector explained (ask/answersector.py): from FinLit's own deep report, at the sections the member's plan opens, each figure as the report prints it."""
+import asyncio
+import re
+
+import pytest
+from test_answer_fill import block
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answersector as X
+from finlit.ask import answersend as S
+
+DEFENCE = "Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks."
+ALL = ("free", "paid")
+NAMES = ("defence", "auto components", "automobile", "NBFC", "insurance", "capital markets", "banking", "pharma", "hospital", "healthcare", "cement", "steel", "metals", "paints",
+         "consumer durables", "FMCG", "fertiliser", "chemicals", "textile", "telecom", "power", "real estate", "oil and gas", "railway wagon", "capital goods", "construction", "airline",
+         "hotel", "retail", "IT")
+
+
+@pytest.mark.parametrize("levels", [("free",), ALL])
+@pytest.mark.parametrize("name", NAMES)
+def test_every_sector_is_sound_and_each_figure_stands_in_a_section_open_to_the_member(name, levels):
+    doc = X.sector(f"Explain the {name} sector in India", levels)
+    assert D.validate(doc) == [] and doc["type"] == "sector" and doc["private"] is False
+    d = X.pack.doc(X.asked(f"Explain the {name} sector in India")[0], "full")
+    held = "".join(X._text(s["body_html"]) for s in d["sections"] if s["access"] in levels).replace(" ", "").replace("crore", "Cr")
+    own = {s["id"] for s in block(doc, "sources")["items"] if s["name"].startswith(f"FinLit Learn: {d['title']}, ")}
+    for cid, c in doc["cells"].items():
+        assert c["source"] not in own or c["display"].replace(" crore", " Cr").replace(" ", "") in held, (cid, c["display"])
+    assert (block(doc, "twosides") is not None) is (levels == ALL)
+    assert (block(doc, "nothold") is not None) is (levels != ALL)
+
+
+def test_the_defence_question_gets_its_companies_its_drivers_and_its_risks():
+    doc = X.sector(DEFENCE, ALL)
+    assert D.said(block(doc, "verdict")["text"], doc["cells"]).startswith("The aerospace and defence industry makes what India's armed forces fly, sail, fire and see with.")
+    who = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
+    assert who[:2] == ["Hindustan Aeronautics", "Bharat Electronics"] and all(doc["links"][w].startswith("/stocks/") for w in who)
+    sides = block(doc, "twosides")
+    assert any(p.startswith("Exports: ") for p in sides["left"]["points"]) and any(p.startswith("Order timing and one buyer: ") for p in sides["right"]["points"])
+    assert "Union Budget" in block(doc, "watch")["items"][0]["measure"]
+    assert not re.search(r"\b(?:cheap|expensive|attractive)\b", D.to_text(doc), re.I)
+
+
+def test_a_free_member_is_told_what_the_plan_leaves_out_and_sees_none_of_it():
+    text = D.to_text(X.sector(DEFENCE, ("free",)))
+    assert "your plan doesn't open" in text and "Order timing" not in text and "Union Budget" not in text
+
+
+def test_numbered_headings_lose_their_number_and_keep_their_place():
+    sides = block(X.sector("Explain the banking sector", ALL), "twosides")
+    assert sides["left"]["points"][0].startswith("Broad loan demand: ") and sides["right"]["points"][0].startswith("Deposits falling further behind loans: ")
+
+
+@pytest.mark.parametrize("q", [
+    "Which sectors am I missing?", "Is the defence sector a good buy?", "How is the banking sector performing this week?", "Compare the cement and steel sectors",
+    "What are the key risks for India's steel industry, and which companies are most exposed to each?", "How concentrated is India's cement industry?",
+    "Explain the value chain of the Indian textile industry, from fibre to garment, with the listed companies at each stage.", "Explain cement and steel sectors", "What is it like in the paint industry's results?"])
+def test_another_question_about_a_sector_is_left_alone(q):
+    assert X.asked(q) is None
+
+
+def test_it_is_sent_through_the_one_door(monkeypatch):
+    async def none(*_):
+        return []
+    monkeypatch.setattr(S.companies, "named_in", none)
+    doc = asyncio.run(S.build(None, DEFENCE, levels=ALL))
+    assert doc["type"] == "sector" and D.validate(doc) == [] and all(b.get("sources") for b in doc["blocks"] if b["kind"] in ("verdict", "table", "twosides", "watch"))
