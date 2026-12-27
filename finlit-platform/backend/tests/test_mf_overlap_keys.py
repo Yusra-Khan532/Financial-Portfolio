@@ -44,10 +44,11 @@ def test_one_known_fund_and_one_not_loaded_overlap_is_not_known_never_low_and_no
     ov = out["readings"]["overlap"]
     assert ov == {"word": "Not known", "level": None, "top": None, "notLoaded": 1}
     assert out["overlap"] == [] and out["coverage"]["missing"] == [120152]
-    known = [r["level"] for k, r in out["readings"].items() if k != "overlap"]
+    known = [r["level"] for k, r in out["readings"].items() if r["level"] is not None]
+    assert "overlap" not in [k for k, r in out["readings"].items() if r["level"] is not None]
     avg = sum(known) / len(known)
     want = "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
-    assert out["overall"] == want                                                     # the five known readings only
+    assert out["overall"] == want                                                     # the known readings only
 
 
 def test_with_one_fund_not_loaded_only_known_pairs_count_and_the_fund_is_named():
@@ -56,3 +57,28 @@ def test_with_one_fund_not_loaded_only_known_pairs_count_and_the_fund_is_named()
     assert [(o["a"], o["b"], o["pct"]) for o in out["overlap"]] == [(1, 2, 10.0)]   # never a pair with the fund not loaded, never a 0 for it
     ov = out["readings"]["overlap"]
     assert ov["word"] == "Low" and ov["top"]["pct"] == 10.0 and ov["notLoaded"] == 1 and ov["level"] == 2
+
+
+def test_together_with_no_pair_of_funds_with_navs_is_not_known_never_move_on_their_own():
+    """27 Dec 2026: one fund with a year of NAVs and one without, so no pair to compare. It read "Move on their own" at level 2; now "Not known"."""
+    t = [f"2025-{m:02d}-{d:02d}" for m in range(1, 13) for d in (1, 8, 15, 22)]
+    a = {**_f(1, [_h("INE040A01034", 10.0)]), "series": {"t": t, "v": [100 + i for i in range(len(t))]}}
+    out = spread([a, _f(2, [_h("INE009A01021", 8.0)])], lambda *_: None)
+    tg = out["readings"]["together"]
+    assert tg["word"] == "Not known" and tg["level"] is None and tg["range"] is None
+
+
+def test_underneath_with_no_stock_known_is_not_known_never_concentrated():
+    """No fund's holdings are loaded: no stock is known. It read "Concentrated" at level 0; now "Not known", and the overlap too."""
+    out = spread([_f(120152, None), _f(119775, None)], lambda *_: None)
+    r = out["readings"]
+    assert r["underneath"]["word"] == "Not known" and r["underneath"]["level"] is None and r["underneath"]["stocks"] == 0
+    assert r["overlap"]["word"] == "Not known" and r["overlap"]["notLoaded"] == 2
+
+
+def test_the_overall_word_counts_known_readings_only_and_is_not_known_when_none_is():
+    from finlit.mfportfolio.spread import overall_word
+    assert overall_word([None, None, None, None, None, None]) == "Not known"
+    assert overall_word([2, None, None, 2, 1, None]) == "Widely spread"          # (2 + 2 + 1) / 3
+    assert overall_word([0, 0, 1, None, None, None]) == "Concentrated"            # 1 / 3
+    assert overall_word([2, 2, 2, 2, 1, 1]) == "Widely spread"

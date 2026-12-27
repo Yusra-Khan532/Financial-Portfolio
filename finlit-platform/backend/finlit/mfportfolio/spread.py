@@ -79,6 +79,16 @@ def stock_key(h: Dict[str, Any], fund_code: Any) -> Optional[str]:
     return f"noisin:{fund_code}:{(h.get('name') or '').strip().lower()}"
 
 
+def overall_word(levels: Sequence[Optional[int]]) -> str:
+    """The overall word from the six readings' levels. A reading that is not known (level None) does not count; when none is known the word is
+    "Not known" (27 Dec 2026, the coordinator). Pure: tested."""
+    known = [x for x in levels if x is not None]
+    if not known:
+        return "Not known"
+    avg = mean(known)
+    return "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
+
+
 def master_names(funds: List[Dict[str, Any]], names: Dict[str, str]) -> int:
     """Task #389 (fault 10): every holding line with an ISIN the listed-company master knows (disclosure_isin -> companies) takes the master's name
     ("EQ - BHARTI AIRTEL LTD." and "ITC LTD" arrive as the fund files wrote them, some cut short: "EQ - ADANI PORTS AND SPECIAL ECONO"); the fund file's
@@ -298,9 +308,13 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     low_ov = top_overlap is not None and top_overlap["pct"] < 15
     lean = top_house[1] / len(funds) >= 0.4
     readings = {
-        "together": {"word": "Move as one" if r < 0.35 else "Move partly together" if r < 0.6 else "Move on their own", "level": 0 if r < 0.35 else 1 if r < 0.6 else 2,
+        # 27 Dec 2026 (the coordinator, as for the overlap): with no pair of funds that has NAVs to compare, or no stock known, the reading is
+        # "Not known" without a level, never a default word (it read "Move on their own" and "Concentrated")
+        "together": {"word": "Not known" if not pairs else "Move as one" if r < 0.35 else "Move partly together" if r < 0.6 else "Move on their own",
+                     "level": None if not pairs else 0 if r < 0.35 else 1 if r < 0.6 else 2,
                      "independent": independent, "of": len(moving), "range": [min(pairs), max(pairs)] if pairs else None},
-        "underneath": {"word": "Widely spread" if wide else "Concentrated", "level": 2 if wide else 0, "stocks": len(stock_list), "inTwoOrMore": len(multi),
+        "underneath": {"word": "Not known" if not stock_list else "Widely spread" if wide else "Concentrated", "level": None if not stock_list else 2 if wide else 0,
+                       "stocks": len(stock_list), "inTwoOrMore": len(multi),
                        "inTwoOrMoreShare": sum(s["w"] for s in multi)},
         "overlap": ({"word": "Not known", "level": None, "top": None, "notLoaded": not_loaded} if top_overlap is None else
                     {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0,
@@ -309,8 +323,7 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
         "houses": {"word": "Leans on one" if lean else "Spread", "level": 1 if lean else 2, "top": top_house[0], "count": top_house[1]},
         "assets": {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share},
     }
-    avg = mean([x["level"] for x in readings.values() if x["level"] is not None])   # a reading that is not known does not count
-    overall = "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
+    overall = overall_word([x["level"] for x in readings.values()])
 
     return {
         "basis": "value" if valued else "equal", "basisWhy": None if valued else basis_why,

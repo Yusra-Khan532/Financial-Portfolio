@@ -44,3 +44,21 @@ describe("My mutual funds: a fund whose holdings are not loaded is left out of t
     expect(t.line).toBe("Not known. Holdings of 1 fund not loaded yet: left out.");
   });
 });
+
+describe("My mutual funds: \"together\" and \"underneath\" with no data read \"Not known\", never a default word", () => {
+  const R = (word: string, extra: object) => ({ word, ...extra });
+  const sp = { count: 2, size: { Large: 0, Mid: 0, Small: 0, Micro: 0, Other: 0 }, readings: { together: R("Not known", { independent: 1, of: 1, range: null }), underneath: R("Not known", { stocks: 0, inTwoOrMore: 0, inTwoOrMoreShare: 0 }),
+    overlap: R("Not known", { top: null, notLoaded: 2 }), theme: R("None", { theme: null, funds: [] }), houses: R("Spread", { top: "House 1", count: 1 }), assets: R("Mostly equity", { equityShare: 1 }) } };
+  it("the tiles show \"Not known\" with no figure (one fund alone used to read \"1.0 of 1\")", async () => {
+    const { readingTiles } = await import("../mf/pack/MfMix");
+    const t = Object.fromEntries(readingTiles(sp as never).map((x) => [x.k, x]));
+    expect([t.together.word, t.together.fig]).toEqual(["Not known", "–"]);
+    expect([t.underneath.word, t.underneath.fig, t.underneath.line]).toEqual(["Not known", "–", "Not known: no fund's holdings are loaded yet."]);
+  });
+  it("the key cards and the top tile never say \"Move on their own\" for one fund alone", async () => {
+    const { mixCards } = await import("./mfTop");
+    const cards = mixCards(sp as never);
+    expect(JSON.stringify(cards)).not.toMatch(/Move on their own|1\.0 of 1/);
+    expect(cards.find((c) => c.k === "Stocks underneath")).toMatchObject({ v: "–", text: "Not known: no fund's holdings are loaded yet." });
+  });
+});
