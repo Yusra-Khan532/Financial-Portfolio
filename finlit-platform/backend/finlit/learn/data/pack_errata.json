@@ -898,5 +898,11 @@
   "old": "<b>₹3,307 Cr</b><span><span class=\"kd-up\">+6.0%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>19 of 41</b>",
   "new": "<b>About ₹3,257 Cr</b><span>about <span class=\"kd-up\">+5%</span> YoY</span></div><div class=\"kd-tile\"><small>Profit grew at</small><b>18 of 41</b>",
   "why": "This page sums Venky's Jul-Sep 2026 row, which held its Apr-Jun quarter (corrected in its sub-industry page). With its Jul-Sep figures Venky's leaves the companies in profit in both years (a loss a year earlier): their sum falls by Rs 50 Cr to about Rs 3,257 Cr and its growth from +6.0% to between 4.85% and 5.01%, given as about +5%; profit grew at 18 of 41 and the companies in profit in both years are 29. Bounded from the printed totals and the row's difference; revenue moves under 0.1 point and stays."
+ },
+ {
+  "doc": "A-B-capital-goods--industrial-manufacturing--railway-wagons|quick",
+  "old": "<td>₹772 Cr, −1.7%</td><td>₹46.2 Cr, +1.8%</td>",
+  "new": "<td>₹772 Cr, −1.7%</td><td>₹47.9 Cr, +2.8%</td>",
+  "why": "Jupiter Wagons' Jul-Sep 2026 profit was printed as Rs 46.2 Cr (+1.8%), a figure no source FinLit can read gives: its results filing of 13 Nov 2026 is listed but its text is not readable in FinLit's store. FinLit's stored results give Rs 47.9 Cr against Rs 46.6 Cr a year earlier (+2.8%), the figure the Railway Wagons report uses, so the page gives the same."
  }
 ]

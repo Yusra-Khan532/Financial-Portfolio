@@ -90,3 +90,8 @@ def test_parent_pages_carry_the_corrected_sums_as_about_figures():
 def test_the_road_assets_page_gives_highway_infrastructures_jul_sep():
     t = _text("A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity", "quick")
     assert "<td>₹217 Cr, +129.9%</td><td>₹10 Cr, +1.4%</td>" in t and "₹303 Cr" not in t
+
+
+def test_railway_wagons_page_gives_jupiters_profit_as_finlits_results_do():
+    q = _text("A-B-capital-goods--industrial-manufacturing--railway-wagons", "quick")
+    assert "<td>₹47.9 Cr, +2.8%</td>" in q and "46.2" not in q
