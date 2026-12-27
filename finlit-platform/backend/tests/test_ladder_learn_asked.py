@@ -76,7 +76,7 @@ async def test_a_learn_line_on_what_was_asked_goes_out(switch, q, p):
 
 def test_what_a_question_asks_beside_its_subject():
     assert ladder.asked_words("Which Nifty 50 companies have reduced their debt the most over the last three years?") == {"debt"}
-    assert ladder.asked_words("How are mutual funds and foreign investors positioned in Indian banks this year?") >= {"fund", "fii"}
+    assert ladder.asked_words("How are mutual funds and foreign investors positioned in Indian banks this year?") >= {"fii"}
     assert ladder.asked_words("Which sectors am I missing?") == {"sector"}
 
 
@@ -86,3 +86,20 @@ def test_a_mixed_answer_keeps_its_line_on_the_point_and_drops_the_other():
     kept, gone = ladder.asked_learn_lines(lines, [("search_documents", {"query": "x"})],
                                           "Which Nifty 50 companies have reduced their debt the most over the last three years?")
     assert kept == [lines[0], lines[2]] and gone == [lines[1]]
+
+
+# the coordinator's conditions (27 Dec 2026): order, time and quantity words and an index name are never what is asked; a measure through the
+# one measure vocabulary (ask/pages.SYNONYMS); two measures named, either keeps the piece (one may only be context)
+@pytest.mark.parametrize("q,line,kept", [
+    ("Which Nifty 50 companies have reduced their debt the most over the last three years?",
+     "Borrowings of Nifty 50 companies outside banks fell to 0.4 times equity in FY26.", True),           # debt = borrowings
+    ("Which Nifty 50 companies have reduced their debt the most over the last three years?",
+     "Over the last three years the Nifty 50 fell more than 10% twice.", False),                         # over, last, three, years: never the ask
+    ("Are bad loans rising at private banks?", "Gross NPA of private banks rose to 1.9% in September.", True),   # bad loans = NPA
+    ("Are bad loans rising at private banks?", "Private banks grew deposits by 12% this year.", False),
+    ("Why do banks with low NPA trade at a higher P/B?", "P/B rises with ROE when investors expect steady returns.", True),   # context measure
+    ("Why do banks with low NPA trade at a higher P/B?", "A bank earns the gap between loan and deposit rates.", False),
+    ("Which are the top five sectors by weight in the Sensex?", "Financial services and IT are the largest sectors of the Sensex.", True),
+])
+def test_the_measure_vocabulary_and_the_words_that_are_never_the_ask(q, line, kept):
+    assert ladder.speaks_of_asked(q, f"- {line} (FinLit Learn: x › y · 18 Dec 2026, finlitventures.com/learn/x)") is kept, (q, ladder.asked_words(q))

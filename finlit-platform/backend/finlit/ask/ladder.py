@@ -3542,27 +3542,59 @@ def asked_words(question: str, named: str = "") -> set:
     words -= {w for w in words if w.isdigit()}
     if named:
         words -= O._words(named)
-    fin = words & (O._FINANCE | O._MEASURES)
-    return fin or words
+    # only a MEASURE named decides (the coordinator, 27 Dec 2026): the one measure vocabulary (ask/pages.SYNONYMS), the on-topic test's
+    # measures, and a sector asked for; a question that names none keeps main's reading (empty: every line may go out)
+    return {w for w in words if w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)}
+
+
+_SECTOR_WORDS = frozenset({"sector", "industry"})
+
+
+def _in_vocabulary(word: str) -> bool:
+    from .pages import SYNONYMS
+    return any(word in grp or word + "s" in grp for grp in SYNONYMS)
 
 
 _ASKED_STOP = frozenset("am is are was were be been do does did i me my we our you your they it its the a an of in on for to and or "
                         # how a question frames what it asks (a listing, a period), never what it asks about
                         "listed listing list stock stocks share shares company companies quarter quarterly year yearly month monthly "
-                        "latest recent recently".split())
+                        "latest recent recently most least top bottom highest lowest biggest largest smallest first last over since past "
+                        "one two three four five six seven eight nine ten many much more less".split())
+
+
+def _same_measure(word: str, question_low: str) -> List[str]:
+    """The other names of a measure the question asks, from FinLit's one measure vocabulary (ask/pages.SYNONYMS: debt = borrowings = loans;
+    bad loans = NPA = stage 3), for each group the word, or a phrase of the group said in the question, belongs to."""
+    from .pages import SYNONYMS
+    out: List[str] = []
+    for grp in SYNONYMS:
+        if word in grp or any(" " in g and re.search(r"\b" + re.escape(g) + r"\b", question_low) and word in {x.rstrip("s") for x in g.split()} | set(g.split())
+                              for g in grp):
+            out += list(grp)
+    return out
 
 
 def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
-    """Whether a Learn line holds a word of what the question asks (asked_words, compared as 5-letter stems on the line's own text, its Learn
-    citation left out). True when the question asks nothing beside its subject. Pure: tested."""
+    """Whether a Learn line holds what the question asks (asked_words, as 5-letter stems or as another name of the same measure, on the line's
+    own text, its Learn citation left out). Two measures named: either is enough (one may only be context: "Why do banks with low NPA trade at
+    a higher P/B?"). True when the question asks nothing beside its subject. Pure: tested."""
     from . import ontopic as O
     asked = asked_words(question, named)
     if not asked:
         return True
     text = line.split(_LEARN_LINE, 1)[0]
+    low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", text.lower())) + " "
     said = O._words(text)
     stems = {w[:5] for w in said}
-    return bool(asked & said) or any(w[:5] in stems for w in asked if len(w) >= 5)
+    qlow = (question or "").lower()
+    for w in asked:
+        if w in said or (len(w) >= 5 and w[:5] in stems):
+            return True
+        if len(w) >= 6 and any(len(x) >= 4 and w.startswith(x) for x in said):     # "slow" for "slowdown", "export" for "exports"
+            return True
+        if any(f" {g} " in low for g in _same_measure(w, qlow)):
+            return True
+    return False
 
 
 def asked_learn_lines(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str,
