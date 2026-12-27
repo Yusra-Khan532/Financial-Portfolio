@@ -214,7 +214,8 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
                 return last[0][2], last[0][0]                         # "What is Bajaj Finance's ROE, ...": the phrase ends with it
         elif (stop and 0 < len(phrase.split()) <= 2 and re.fullmatch(r"[A-Za-z][A-Za-z -]*", phrase.strip())
               and (re.match(r"\s(?:in|for)\b", stop.group(0))
-                   or re.match(r"(?:,\s*|\s+)(?:and\s+)?(?:how|what|why|which|is|are|does|do)\b", q[end:] if stop.group(0) != "," else q[end:]))):
+                   or re.match(r"(?:and\s+)?(?:how|what|why|which|is|are|does|do)\b", q[end:].lstrip(", \t")))):   # one quantifier
+                                                                                     # at a time: no backtracking on a run of spaces (CodeQL)
             return None                                               # "What is a debenture, and how does it compare to ...": not held
     best = max(found, key=lambda f: (f[1], -f[0]), default=None)
     return (best[2], best[0]) if best else None
