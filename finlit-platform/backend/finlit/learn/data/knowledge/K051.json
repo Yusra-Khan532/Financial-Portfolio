@@ -1,0 +1,3130 @@
+{
+ "schema": 1,
+ "doc_id": "K051",
+ "path": "/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds",
+ "title": "Corporate Bond and Banking & PSU Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What each label promises and leaves open, who the money is lent to, what the spread over government bonds pays, how roll-down works and when it costs, and what past falls showed.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Corporate bond funds lend mainly to borrowers with top ratings, private or public, and banking and PSU funds lend mainly to banks and public bodies. Together they held ₹2,42,707 crore at the end of November 2026, by AMFI's count.",
+   "body_html": "<p>The two sound alike and often own the same bonds. What sets them apart is the question each label answers. A corporate bond fund is defined by the rating of the bond. A banking and PSU fund is defined by who borrows, and its definition names no rating.</p>\n<p>What the figures in this document show:</p>\n<ul><li>In four fund houses whose full portfolios FinLit sorted, five public lenders made up 29.5% to 41.5% of the corporate bond fund and 24.0% to 39.2% of the banking and PSU fund on 30 November 2026.</li>\n<li>Funds with the same label are not alike. Among five houses, the corporate bond fund's modified duration, its first-guess loss for a one-point rise in yields, ran from 0.29 to 3.61 years.</li>\n<li>Three-year AAA bonds paid 1.21 percentage points more than government bonds in November 2026 (average to the 18th). In late March 2020 the gap was 2.76 points.</li>\n<li>No corporate bond or banking and PSU scheme in FinLit's record got through March 2020 without a fall. The median fall was close to 3% in both groups.</li>\n<li>One banking and PSU fund lost 6.70% in a day in April 2019 on the bond of a road company. That borrower was neither a bank nor a public body.</li>\n<li>Letting bonds age, called roll-down, adds return only if shorter bonds yield less. In November 2026 one-year AAA paper yielded more than five-year paper, so the usual gain turned into a cost.</li></ul>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A corporate bond fund and a banking and PSU fund are both open ended debt funds, one tied by its rules to a rating and the other to a list of borrowers.",
+   "body_html": "<p>Both labels come from SEBI's list of debt fund categories, and the page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> has the whole list. What matters here is the exact wording, because each text says something the other leaves out.</p>\n<p>For a corporate bond fund SEBI's Master Circular of 20 March 2026 asks for a minimum of 80% in corporate bonds and adds the words \"only in AA+ and above rated corporate bonds\". AAA is the top of the rating scale and AA+ is the next step down. The text does not say what kind of company the borrower has to be.</p>\n<p>For a banking and PSU fund the text is \"Minimum investment in Debt instruments of banks, Public Sector Undertakings, Public Financial Institutions and Municipal Bonds - 80% of total assets\". It says who the borrower is and stops there. No rating is named.</p>\n<h3>Two terms SEBI uses without defining them</h3>\n<p>A reader would expect the rule to say which bodies count. FinLit searched the text of the Master Circular and of the SEBI (Mutual Funds) Regulations, 2026. The Master Circular uses \"public sector undertakings\" and \"public financial institutions\" in several places and defines neither. The Regulations do not use either term. The Companies Act, 2013 was not read, because the ministry's site refused the request. This document therefore does not say where the legal line runs.</p>\n<p>In practice five names turn up again and again: the National Bank for Agriculture and Rural Development (NABARD), the Small Industries Development Bank of India (SIDBI), REC, Power Finance Corporation (PFC) and Indian Railway Finance Corporation (IRFC). This document calls them the five public lenders. SIDBI was set up by an Act of 1989 as \"the principal financial institution\" for promoting, financing and developing small-scale industry. The pages tried for the other four did not open, so their work is not described here. In the four houses FinLit sorted, each of the eight funds had between 24.0% and 41.5% of its net assets in them.</p>\n<h3>How the wording changed</h3>\n<p>SEBI's first version, on 6 October 2017, limited corporate bond funds to \"only in highest rated instruments\". On 4 December 2017 it became AA+ and above. The same circular added municipal bonds to the list for banking and PSU funds. In 2026 the second category was renamed \"Banking and PSU Debt Fund\". Existing schemes had until 26 August 2026 to fall in line, and scheme names may no longer carry words that stress return.</p>\n<h3>How much money is in them</h3>\n<p>On 30 November 2026 corporate bond funds held ₹1,67,409 crore in 21 schemes, and banking and PSU funds ₹75,298 crore in 20. That was 9.0% and 4.0% of all open ended debt fund money. Both have shrunk. Banking and PSU funds were at their largest in January 2021 and are 41% below that. Corporate bond funds were at their largest in November 2025 and lost 22% in the year that followed.</p>\n<p>How a debt fund earns, what its NAV reflects and how its gains are taxed are told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. This document takes that as read and stays with what is particular to these two categories.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Both kinds of fund earn the government's rate for the same period plus a spread for lending to someone else, and the result then depends on which borrowers, which maturities and how long each bond is kept.",
+   "body_html": "<h3>The spread is the reason to leave government bonds</h3>\n<p>A government bond pays the base rate for its length. A bond from anyone else has to pay more, and the extra is the spread over the government security, or G-sec. In November 2026 a three-year AAA bond paid 8.29% on average to the 18th, and its spread was 121 basis points. A basis point is one hundredth of a percentage point. Taking one from the other leaves about 7.08% for the government. The page on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a> follows the government's own rate.</p>\n<p>The spread pays for three things at once: the chance that the borrower does not pay, the trouble of selling a bond that trades rarely, and the wish of buyers for the safest paper in bad times. How the three are pulled apart is the subject of <a href=\"/learn/knowledge/market-concepts/credit-spread-and-risk-premium\">Credit Spread and Risk Premium</a>.</p>\n<h3>Public borrowers pay less for the same rating</h3>\n<p>Here the two categories part. RBI's Monetary Policy Report of October 2026 splits the three-year AAA spread by type of borrower. For public sector units, financial institutions and banks it \"remained stable at 109 bps\" over April to September 2026. For companies it moved from 112 to 122 basis points, and for finance companies from 129 to 140.</p>\n<p>So bonds with one and the same rating carried three prices. On ₹1,00,000 the public sector spread was worth ₹1,090 a year and the finance company spread ₹1,400, both before costs. A corporate bond fund may collect the higher one. A banking and PSU fund has to put most of its money where the lower one is paid. What it gets in return is steadiness: the public sector spread did not move in that half-year while the other two widened. Half a year is a short test, and the report gives no longer series for this split.</p>\n<h3>Where the 80% leaves room</h3>\n<p>The 80% is not measured on all of the fund. Both kinds of scheme have to keep 10% of net assets apart in liquid assets: cash, government securities, treasury bills and repo on them. The category share is then counted on what is left. For banking and PSU funds SEBI prints the result in its own table: \"Minimum 72%** allocation to Banking & PSU Assets\". The same paragraph covers corporate bond funds but prints no figure for them. By FinLit's arithmetic, 80% of 90% gives 72% there too.</p>\n<p>More than a quarter of the fund can therefore be something other than its name. The free part may go into other bonds and, within limits, into units of infrastructure investment trusts.</p>\n<h3>Roll-down: what time does to a bond</h3>\n<p>A five-year bond is a three-year bond two years later. If the market pays less for three years than for five, the older bond is still paying its five-year rate while its neighbours pay less, so its price rises. The gain comes from the slope of the yield curve and needs no fall in rates.</p>\n<p>Take the AAA yields of September 2025, from RBI's table: 7.10% for three years and 6.69% for one year. A bond bought at 100 with a yearly coupon of 7.10 has one payment left after two years. If one-year paper still yields 6.69%, its price is 107.10 ÷ 1.0669 = 100.38. With the coupons put back at 7.10%, the holder has 115.09 after two years, or 7.28% a year against the 7.10% first bought.</p>\n<h3>When roll-down costs</h3>\n<p>The sum works the other way when the curve is upside down. In November 2026 AAA paper paid 8.30% for one year, 8.29% for three and 8.05% for five. A five-year bond bought at 8.05% would, after two years on an unchanged curve, be priced against 8.29%. It would be worth 99.38. With the coupons the holder would have 116.13, which is 7.76% a year instead of 8.05%.</p>\n<p>The assumption that the curve stands still is the weak point. In May 2022 five-year AAA paper paid 7.35% and three-year 7.17%, so the slope promised a small gain. On an unchanged curve the bond would have reached 100.47 after two years, or 7.57% a year. Had three-year yields been one point higher by then, at 8.17%, the price would have been 97.89 and the return 6.36% a year. A move of one point swamped the slope.</p>\n<h3>Roll-down for a whole fund</h3>\n<p>A fund can apply this to its entire portfolio. It buys bonds that mature around the same time and then does not replace them with longer ones. Its duration falls every month, and so does the damage a rise in yields can do. New money and coupons still go in at the yields of the day. The fund's own label does not reveal this. It shows in the maturity dates of the holdings. The case of DSP Corporate Bond Fund below is an example read from its holdings.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "SEBI sorts these funds into two categories, but duration, the kind of borrower and the risk class divide them more finely than the two labels do.",
+   "body_html": "<h3>By length</h3>\n<p>Neither category has a duration limit in its definition. SEBI's text gives a range of years for many other debt categories and none for these two. The houses use that freedom. In the four houses whose factsheets print both funds' modified duration, the corporate bond fund was the longer one each time. At DSP it was the other way round, by a wide margin.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, 30 November 2026</th><th>Assets, ₹ crore</th><th>Modified duration, years</th><th>Yield to maturity</th><th>Risk class</th></tr></thead><tbody>\n<tr><td>SBI, corporate bond</td><td>21,512.57</td><td>2.27</td><td>8.16%</td><td>B-III</td></tr>\n<tr><td>SBI, banking and PSU</td><td>7,017.97</td><td>1.08</td><td>8.03%</td><td>B-III</td></tr>\n<tr><td>ICICI Prudential, corporate bond</td><td>28,109.84</td><td>3.61</td><td>8.29%</td><td>B-III</td></tr>\n<tr><td>ICICI Prudential, banking and PSU</td><td>8,374.22</td><td>3.27</td><td>8.27%</td><td>B-III</td></tr>\n<tr><td>Aditya Birla Sun Life, corporate bond</td><td>24,036.66</td><td>2.98</td><td>8.25%</td><td>B-III</td></tr>\n<tr><td>Aditya Birla Sun Life, banking and PSU</td><td>8,182.62</td><td>2.19</td><td>8.10%</td><td>B-III</td></tr>\n<tr><td>Invesco, corporate bond</td><td>3,346.85</td><td>2.90</td><td>8.12%</td><td>A-III</td></tr>\n<tr><td>Invesco, banking and PSU</td><td>78.28</td><td>2.42</td><td>7.76%</td><td>A-III</td></tr>\n<tr><td>DSP, corporate bond</td><td>2,578.12</td><td>0.29</td><td>7.83%</td><td>not read</td></tr>\n<tr><td>DSP, banking and PSU</td><td>2,441.39</td><td>2.40</td><td>7.85%</td><td>not read</td></tr>\n<tr><td>LIC, banking and PSU</td><td>1,606.98</td><td>1.84</td><td>7.76%</td><td>A-III</td></tr></tbody></table></div>\n<p>These are the houses whose own papers for that date opened to an ordinary request. They were not picked for size or for results, and they are not a sample of the industry.</p>\n<h3>By borrower</h3>\n<p>FinLit read every line of four houses' portfolios for the same date and sorted the issuers. The sorting is FinLit's own and not the houses'. LIC Housing Finance and infrastructure trusts, for example, were counted with companies and trusts and not with the public sector.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Share of net assets, 30 November 2026</th><th>Five public lenders</th><th>All public sector bodies and public banks</th><th>Private banks</th><th>Companies, trusts and securitised paper</th><th>Government securities</th></tr></thead><tbody>\n<tr><td>Nippon India, corporate bond</td><td>35.81%</td><td>40.11%</td><td>0.29%</td><td>41.68%</td><td>11.32%</td></tr>\n<tr><td>Nippon India, banking and PSU</td><td>39.19%</td><td>67.30%</td><td>3.71%</td><td>12.27%</td><td>11.56%</td></tr>\n<tr><td>DSP, corporate bond</td><td>41.50%</td><td>53.70%</td><td>none</td><td>32.07%</td><td>12.95%</td></tr>\n<tr><td>DSP, banking and PSU</td><td>26.24%</td><td>62.53%</td><td>8.35%</td><td>11.49%</td><td>15.77%</td></tr>\n<tr><td>Franklin Templeton, corporate bond</td><td>29.93%</td><td>29.93%</td><td>none</td><td>52.30%</td><td>11.36%</td></tr>\n<tr><td>Franklin Templeton, banking and PSU</td><td>28.22%</td><td>60.83%</td><td>13.15%</td><td>8.87%</td><td>12.91%</td></tr>\n<tr><td>UTI, corporate bond</td><td>29.48%</td><td>38.76%</td><td>4.96%</td><td>34.92%</td><td>3.41%</td></tr>\n<tr><td>UTI, banking and PSU</td><td>23.99%</td><td>46.57%</td><td>24.23%</td><td>17.93%</td><td>7.29%</td></tr></tbody></table></div>\n<p>The five public lenders are part of the wider public sector column. The rest of each fund is cash, repo and fund units. In three of the banking and PSU funds the public sector and private bank columns add up to a little less than the 72% that SEBI prints as the minimum: 71.01% at Nippon India, 70.88% at DSP and 70.80% at UTI. The sorting is FinLit's, so this does not show a breach: a house may class some issuers differently. FinLit did not find the cause.</p>\n<p>Two things stand out. The corporate bond label does not keep the public lenders out: in three of the four houses they weigh more there than in the banking and PSU fund. The real gap is in companies, trusts and securitised paper, 32.1% to 52.3% of the corporate bond funds against 8.9% to 17.9% of the banking and PSU funds. A person who owns one fund of each kind may own the same five borrowers twice.</p>\n<h3>By risk class</h3>\n<p>Each debt scheme also carries a cell of the Potential Risk Class matrix. The letter is the most credit risk the scheme may take, A being the least. The number is the most interest rate risk, III being the most. In the table above the SBI, ICICI Prudential and Aditya Birla Sun Life funds are B-III and those of Invesco and LIC A-III. The cell is a ceiling, not a reading of today's risk. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> covers how the two labels work together.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Six measures tell these funds apart: the spread they earn, how far prices move with yields and with spreads, how much sits with a few borrowers, cost, and the gap to the right benchmark.",
+   "body_html": "<h3>Spread over government bonds</h3>\n<p><b>Spread = yield of the bond − yield of a government bond of the same length</b></p>\n<p>RBI prints it for AAA paper at three lengths. The table shows how much it moves.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>AAA company bonds</th><th>1 year: yield, spread</th><th>3 years: yield, spread</th><th>5 years: yield, spread</th></tr></thead><tbody>\n<tr><td>26 March 2020</td><td>7.76%, 246 bps</td><td>8.47%, 276 bps</td><td>7.84%, 141 bps</td></tr>\n<tr><td>26 February 2021</td><td>4.33%, 22 bps</td><td>5.60%, 37 bps</td><td>6.35%, −3 bps</td></tr>\n<tr><td>May 2022, average</td><td>6.20%, 42 bps</td><td>7.17%, 30 bps</td><td>7.35%, 11 bps</td></tr>\n<tr><td>September 2025, average</td><td>6.69%, 100 bps</td><td>7.10%, 105 bps</td><td>7.20%, 86 bps</td></tr>\n<tr><td>March 2026, average</td><td>7.40%, 171 bps</td><td>7.36%, 112 bps</td><td>7.52%, 92 bps</td></tr>\n<tr><td>September 2026, average</td><td>7.53%, 148 bps</td><td>7.85%, 122 bps</td><td>7.81%, 96 bps</td></tr>\n<tr><td>November 2026, average to the 18th</td><td>8.30%, 163 bps</td><td>8.29%, 121 bps</td><td>8.05%, 82 bps</td></tr></tbody></table></div>\n<p>In February 2021 a five-year AAA bond paid slightly less than the government. In May 2022 it paid 11 basis points more. A buyer at such times takes on credit risk for almost nothing. The table joins several RBI publications. All of them name FIMMDA as a source of the yields, and the older two name Bloomberg as well.</p>\n<h3>What a rise in yields does</h3>\n<p><b>First estimate of the loss = modified duration × rise in yields, in points</b></p>\n<p>On ₹1,00,000, a rise of one point in all yields would cost about ₹3,610 in ICICI Prudential's corporate bond fund, ₹2,270 in SBI's and ₹287 in DSP's, on the durations of 30 November 2026. Three funds with one label, and the most exposed loses 12.6 times as much as the least.</p>\n<h3>What a rise in spreads does</h3>\n<p>The same rule works for spreads. If government yields stand still and the spread on a fund's bonds widens by half a point, a fund with a modified duration of 2.27 years loses about 1.1%. No borrower has to miss a payment for that to happen.</p>\n<h3>Concentration</h3>\n<p>Add the largest issuers and compare the sum with the limits. In ICICI Prudential's banking and PSU fund on 30 November 2026 four public lenders were each above 10% of net assets: REC 11.68%, NABARD 11.22%, PFC 11.09% and SIDBI 10.68%. Together that is 44.67%. The limit for one issuer is 10%, or 12% with the approval of trustees and board. The factsheet does not mention the approval.</p>\n<p>The ten largest issuers, government securities apart, made up 50.17% to 65.36% of the four corporate bond funds FinLit sorted and 59.03% to 69.10% of the four banking and PSU funds. <b>Loss from one borrower = its weight × the part of its value written off.</b> For an issuer at 10% of the fund, a bond marked down by half takes 5% off the NAV in a day. Good names make that unlikely. Concentration makes it large if it happens.</p>\n<h3>Slope, for roll-down</h3>\n<p>The slope is the difference between a longer and a shorter yield. On 26 February 2021 five-year AAA paper paid 2.02 points more than one-year paper. In November 2026 it paid 0.25 points less. A roll-down strategy lives on the first kind of curve. <a href=\"/learn/knowledge/macroeconomics/yield-curve-and-term-structure\">Yield Curve and Term Structure</a> covers why it changes shape.</p>\n<h3>Cost against spread</h3>\n<p>The spread is what these funds are paid for not being a government bond fund, so cost is more telling beside the spread than beside the whole yield. On 30 November 2026 the regular plan of SBI's corporate bond fund charged a base expense of 0.65% a year and its direct plan 0.31%. For SBI's banking and PSU fund the figures were 0.55% and 0.34%. Against a public sector spread of 1.09 points, a charge of 0.55 takes half. Brokerage, transaction costs and levies come on top of the base expense.</p>\n<h3>Return against the right index</h3>\n<p>AMFI's list gives each category its own first tier index. For corporate bond funds it is the NIFTY Corporate Bond Index A-II or the CRISIL Corporate Debt A-II Index. For banking and PSU funds it is the Nifty Banking & PSU Debt Index A-II or the CRISIL Banking and PSU Debt A-II Index. The A-II means at most three years of Macaulay duration and the least credit risk.</p>\n<p>That is where a comparison can mislead. The SBI, ICICI Prudential and Aditya Birla Sun Life funds in the table sit in B-III, which allows more of both risks than their index carries. A fund can beat an A-II index by being longer or by lending lower down. A year of falling yields will make the first look like skill. The duration beside the return shows which it was.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Regular plan, growth, to 30 November 2026</th><th>Corporate bond funds: lowest, median, highest</th><th>Banking and PSU funds: lowest, median, highest</th></tr></thead><tbody>\n<tr><td>1 year</td><td>2.76%, 3.65%, 5.54% (21 schemes)</td><td>2.94%, 3.69%, 5.56% (20 schemes)</td></tr>\n<tr><td>3 years, a year</td><td>5.87%, 6.61%, 7.34% (21 schemes)</td><td>6.06%, 6.53%, 7.17% (20 schemes)</td></tr>\n<tr><td>5 years, a year</td><td>5.18%, 5.85%, 6.38% (17 schemes)</td><td>5.18%, 5.75%, 7.57% (17 schemes)</td></tr></tbody></table></div>\n<p>Over one, three and five years the medians of the two categories were within 0.10 points of each other. The highest five-year figure for banking and PSU funds belongs to the fund in the first case below and is a recovery, not a yield. Schemes that were merged or closed are missing from this record.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI's rules fix what each category may own, how much may sit with one borrower or group, how much has to stay liquid and how bonds are priced, and some of them treat public borrowers more gently.",
+   "body_html": "<p>The rules in force sit in SEBI's Master Circular for Mutual Funds of 20 March 2026 and in the SEBI (Mutual Funds) Regulations, 2026. Each rule and its date stand in the table that closes this section. The general limits for debt funds are told at length in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. Here they are read for what they do to these two categories.</p>\n<h3>One borrower</h3>\n<p>The debt of one issuer may be at most 10% of a scheme's net assets, or 12% if the trustees and the fund house's board approve. In actively managed schemes other than credit risk funds, a rating step sits inside that: 10% for AAA, 8% for AA and 6% for A and below, each with 2 more points on approval, never above 12%. The limit does not touch government securities, treasury bills, repo backed by either, or units of debt exchange traded funds.</p>\n<p>A public borrower gets no exemption here. The Master Circular says that bonds of electricity boards, municipal corporations and state transport corporations count towards the limit even when a government guarantees them. So a fund cannot fill up on one public lender. It can hold several of them near the ceiling, which is what the portfolios above show.</p>\n<h3>One group and one sector: where public names are left out</h3>\n<p>The companies of one business group together may take up to 20% of net assets, or 25% with approval. Securities of public sector units, public financial institutions and public sector banks are not counted in this limit. Two companies of one private group share a ceiling. Two borrowers of those three kinds do not, even if they belong together.</p>\n<p>One sector may be at most 20%. Bank certificates of deposit, government securities, treasury bills, repo backed by either, short term deposits of scheduled commercial banks and AAA rated securities of public financial institutions and public sector banks are left out of that count. In the financial services sector 10 points more are allowed for securities rated AA and above of housing finance companies registered with the National Housing Bank. All housing finance companies together are limited to 20% of net assets. Securitised retail housing loans and affordable housing loans may take 5 points more. The two lists differ. Public sector units are left out of the group count, and the sector count does not name them. Which list covers a given public lender depends on its legal status, which this document does not establish.</p>\n<h3>Liquid assets and the 72%</h3>\n<p>These two categories, with floating rate and credit risk funds, count their category share on net assets less the 10% kept in liquid assets. Limits by issuer, group and sector are still counted on the whole of net assets. Units of the Corporate Debt Market Development Fund are taken out of the base as well when the category share is counted. The liquid part has been required since 1 February 2021.</p>\n<h3>Bonds that can be written off</h3>\n<p>Banks also issue bonds that absorb losses, such as Additional Tier 1 (AT1) and Tier 2 bonds. A scheme may put at most 10% of its debt portfolio in such paper and 5% in that of one issuer. Across all its schemes a fund house may own at most 10% of one issuer's such bonds. New perpetual bonds may be bought only by schemes in risk class III. A perpetual bond is priced as if it ran for 100 years, whatever its call date says. <a href=\"/learn/knowledge/financial-instruments/perpetual-bonds-and-at1-instruments\">Perpetual Bonds and AT1 Instruments</a> covers how they work.</p>\n<h3>Price, side pocket and swing</h3>\n<p>Bonds are valued at the average of the prices given by the valuation agencies. If a bond falls below investment grade and no price is given yet, an indicative haircut from the agencies is used. A fund house may then split the bond into a side pocket, if the scheme document provides for it. In a market dislocation declared by SEBI, swing pricing lowers the NAV so that those who leave bear the cost of the sales; those who enter get the same adjusted NAV. It is compulsory for schemes that combine one of the six riskier cells with a high or very high risk-o-meter reading. In normal times a fund house may use a partial form of it. B-III and A-III are among the six cells, but the SBI, ICICI Prudential and Aditya Birla Sun Life funds in the table read \"Moderate\" or \"Low to Moderate\" on 30 November 2026.</p>\n<h3>Benchmark and disclosure</h3>\n<p>A scheme is compared with the first tier index for its category. A second index is optional. Debt schemes publish their full portfolio every fortnight, within five days, with the yield of each instrument. That file is the source of the issuer shares and maturity dates used in this document. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Mutual Fund Portfolio Disclosure</a> shows how to read it.</p>\n<h3>Tax</h3>\n<p>Gains on units bought on or after 1 April 2023 are taxed at the investor's slab rate, however long they are held, if the fund keeps more than 65% of its money in debt and money market instruments. A 72% minimum in bonds puts both kinds of fund over that line. That is section 76 of the Income-tax Act, 2025 (earlier section 50AA). Units bought before that date follow older rules, which are worked through in the guide to debt funds linked above and in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p>\n<h3>Changes on the way</h3>\n<p>Under RBI's draft directions of 4 December 2026 banks could issue general-purpose bonds of more than one year in rupees. The planned start is 1 April 2027 and comments closed on 25 December 2026. FinLit read RBI's release and not the directions. If they are made final, there will be a new kind of bank bond that these funds could buy.</p>\n<p>SEBI's consultation paper of 13 August 2026 proposes a colour-coded Credit Risk-o-Meter with six levels for bonds sold to investors. It is about bonds and not about fund schemes. From 8 April 2027 fund houses come under a common advertisement code for the entities SEBI regulates.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Abroad the same two questions come up, how much a fund may lend to one name and what happens when many investors leave corporate bond funds at once.",
+   "body_html": "<h3>United States: the 5% line and the government exemption</h3>\n<p>The Investment Company Act of 1940 lets a fund call itself \"diversified\" only if at least 75% of its total assets pass a test. Within that part, securities of one issuer may be at most 5% of the fund's total assets and at most 10% of that issuer's voting securities. The other quarter is free of the test. In India the line is 10% for a AAA bond and lower for weaker ratings, on the whole fund.</p>\n<p>Government securities are outside the American test too. The Act counts among them paper issued or guaranteed by a body that is controlled or supervised by the United States and acts as its instrument under powers given by Congress. India draws the line elsewhere. A public sector unit's bond is not a government security for the 10% issuer limit, but it is left out of the group limit.</p>\n<h3>How investors behave when returns turn bad</h3>\n<p>Goldstein, Jiang and Ng studied actively managed corporate bond funds from 1992 to 2014. FinLit read the abstract and introduction of their preliminary version of June 2015; the later journal version was not opened. Under some measures of performance, money left after bad returns more readily than it came in after good ones. The pattern was stronger in funds with less liquid holdings and when the whole market was hard to trade.</p>\n<p>Their reason fits any open ended bond fund. An investor who redeems is paid that day's NAV. The cost of the sales that follow falls to a large extent on those who stay. That gives a reward for leaving first. Swing pricing and side pockets, in the Indian rules above, are answers to the same problem.</p>\n<h3>March 2020 in other countries</h3>\n<p>Staff of the Bank for International Settlements looked at bond funds in March 2020. Most of those that faced redemptions sold more than was needed to pay investors, in order to build cash. Funds that began the month with larger cash buffers did less of this. The views are the authors' own. India's 10% liquid asset rule for debt schemes was issued later that year.</p>\n<p>FinLit did not find a primary source for the size of the American investment-grade fund group, and gives none.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Four episodes from fund houses, RBI and the Supreme Court show the four ways these funds surprise people: the odd borrower, the write-off clause, the market-wide fall and the ageing portfolio.",
+   "body_html": "<h3>A road company in a banking and PSU fund: UTI, 2019 to 2022</h3>\n<p>UTI's Banking and PSU Debt Fund owned a bond of Jorabat Shillong Expressway Limited, a road company of the IL&amp;FS group. The company was neither a bank nor a public body. UTI's factsheet carried a footnote beside it: \"Backed by Annuity from National Highway Authority of India\". In December 2018 RBI put mutual funds' exposure to the IL&amp;FS group at about ₹65 billion, out of the group's total debt of around ₹900 billion.</p>\n<p>By UTI's account the road company had enough cash and was not allowed to pay. The company law appeal tribunal placed it in the \"Amber\" class on 12 February 2019, and its rating was cut to D(SO) in March 2019. FinLit did not open the tribunal's order. The UTI funds that held the bonds marked them down by 25% on 22 January 2019 and by another 25% on 30 April 2019.</p>\n<p>The banking and PSU fund's NAV fell 2.22% on the first date and 6.70% on the second. The second was the largest one-day fall of the 41 schemes in FinLit's record since January 2018. What the bond weighed in the fund on those two days is not in the papers FinLit read. A year later, on 30 April 2020, it was 7.5% of the fund. The fund also fell 1.44% between 24 and 25 September 2019. FinLit did not look for the cause.</p>\n<p>The end was better than the middle. On 6 May 2022 UTI sold the whole holding of its funds for ₹491.71 crore, about 83% of the ₹592.42 crore of principal. Of this ₹48.33 crore went to the banking and PSU fund, whose NAV rose 6.14% that day. No interest had been accrued on the bonds for about 43 months. Investors who had left in between bore the fall and missed the rise. Those who came in after it shared a gain on a loss they had not suffered.</p>\n<p>That one day still sits in the record. The fund's 7.57% a year over the five years to November 2026 is the highest in its category.</p>\n<h3>Yes Bank's AT1 bonds, 2020 to 2026</h3>\n<p>Yes Bank had sold two issues of AT1 bonds, ₹3,000 crore in December 2016 and ₹5,415 crore in October 2017. In March 2020 the bank was placed under a moratorium and a rescue scheme was drawn up. The draft scheme had a clause writing the bonds down. The final scheme of 13 March 2020 did not. On 14 March 2020 the bank's administrator wrote them down all the same.</p>\n<p>Holders went to court. The Bombay High Court set the write-down aside on 20 January 2023. FinLit did not open that judgment and tells it through the next one. On 15 October 2026 the Supreme Court dismissed the appeals. It held that the administrator had no such power, that the power was RBI's, and that a write-down had to come before the final scheme took effect.</p>\n<p>The Court did not say that such bonds can never be written down. The question, in its words, was \"the manner in which it was done\". It wrote that annual interest on them \"must be made in terms of the Information Memoranda\". It also limited its observations to these appeals. And it noted that RBI's Master Circular names mutual funds among the investors to whom AT1 bonds may be offered, while the bank had offered them to individuals in breach of it. In the same paragraph it says that the bonds the bank offered directly to individuals \"were beyond the purview of SEBI Regulations\".</p>\n<p>FinLit read the judgment, all 35 pages, on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist. FinLit has read no official paper on whether anyone has asked the Court to review the judgment, so this page does not treat the matter as closed.</p>\n<p>How the bonds were sold led to a separate order. On 12 April 2021 a SEBI adjudicating officer fined the bank ₹25 crore over AT1 bonds sold to its own customers. The order found that the bank had held up the bonds' high interest against fixed deposits and had not forwarded relevant papers to them. It called this misrepresentation and fraud. It counts 1,346 individuals who put in about ₹679 crore, 1,311 of them customers of the bank. This was a first order, and the Supreme Court's judgment does not mention it. The Securities Appellate Tribunal's site did not open, and a later order may exist.</p>\n<p>For these two categories the point is where such bonds sat. UTI side-pocketed Yes Bank bonds on 6 March 2020 in its credit risk and medium term funds. Nippon India's list of 31 December 2025 shows six schemes with the bonds, in credit risk, medium duration, hybrid and retirement funds. Neither house lists a corporate bond or a banking and PSU fund. Two houses' lists do not speak for the industry.</p>\n<h3>March 2020: good names, falling NAVs</h3>\n<p>No scheme in either category needed a default to lose money that month. From the highest NAV in March 2020 to the lowest after it, corporate bond funds fell between 1.72% and 3.76%, and banking and PSU funds between 1.79% and 4.91%. On 26 March the three-year AAA spread was 276 basis points, and AAA paper for one year paid 7.76%.</p>\n<p>Money left at the same time. Net outflows in the month were ₹3,791 crore from corporate bond funds and ₹6,304 crore from banking and PSU funds. The two label groups fell by similar amounts, medians of 2.92% and 3.06%. Public names were no shelter from a rush for cash. By 26 February 2021 the spread was down to 37 basis points.</p>\n<h3>A portfolio left to age: DSP Corporate Bond Fund, 2022 to 2026</h3>\n<p>DSP Corporate Bond Fund had the deepest fall of its category in the rate rise of January 2022 to June 2023, 3.20% from top to bottom. In the period from July 2025 to November 2026 its fall was the mildest of the category, 0.22%. On 30 November 2026 its modified duration was 0.29 years, and the bonds it owned all fall due between December 2026 and August 2027.</p>\n<p>That is what a portfolio looks like near the end of a roll-down. FinLit infers the approach from the holdings and the two falls. The scheme document was not opened, so it is not claimed as the house's stated plan. What it does next is an open question for holders. If the money goes into longer bonds, the low duration ends with it. The same fund could then carry a different risk under the same name.</p>\n<p>A larger fall on default, at Tata Corporate Bond Fund on 4 June 2019, is told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "These two categories are a channel from savers to India's largest borrowers, so their flows touch what public lenders, finance companies and banks pay, and what investors end up owning.",
+   "body_html": "<h3>Money has come and gone in waves</h3>\n<p>The two categories took in large sums in 2019-20 and 2020-21 and gave much of it back in 2021-22. Banking and PSU funds have lost money to withdrawals in each financial year since 2021-22.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Net flow, ₹ crore</th><th>Corporate bond funds</th><th>Banking and PSU funds</th></tr></thead><tbody>\n<tr><td>2019-20</td><td>18,267.95</td><td>34,511.54</td></tr><tr><td>2020-21</td><td>69,305.16</td><td>39,425.65</td></tr><tr><td>2021-22</td><td>−37,151.18</td><td>−30,482.21</td></tr><tr><td>2022-23</td><td>−3,446.39</td><td>−16,205.38</td></tr><tr><td>2023-24</td><td>5,758.12</td><td>−5,601.85</td></tr><tr><td>2024-25</td><td>14,572.63</td><td>−7,902.67</td></tr><tr><td>2025-26</td><td>−8,120.77</td><td>−8,652.52</td></tr><tr><td>Eight months to November 2026</td><td>−22,041.69</td><td>−8,846.28</td></tr></tbody></table></div>\n<p>A minus sign means more money went out than came in. The sums are FinLit's, from AMFI's monthly reports. Tax may explain a part: units bought since April 2023 no longer get a long-term rate. The figures cannot show how large that part is.</p>\n<h3>For investors</h3>\n<p>The holders are not mainly small savers. RBI's Financial Stability Report of December 2018 said that wealthy individuals, companies, banks and financial institutions held around 90% of debt funds' money in September 2018. That is an old figure for debt funds as a whole. It still points to a risk for a small holder: a few large investors can leave together.</p>\n<p>AMFI counted 5,68,912 investor accounts in corporate bond funds in November 2026 and 2,50,563 in banking and PSU funds.</p>\n<h3>For borrowers and the bond market</h3>\n<p>Listed corporate bonds in India are sold almost wholly by private placement, 99% of the money raised by RBI's count for the first half of 2026-27. A few large buyers therefore matter to the price. Listed issues from April to August 2026 were 17.9% lower than a year before, which RBI linked to higher yields.</p>\n<p>When funds in these categories shrink, public lenders and finance companies have to find other lenders, banks among them. The page on <a href=\"/learn/economy/bank-credit-and-deposits\">bank credit and deposits</a> follows the banks' side of that. When spreads widen for finance companies and stand still for public lenders, as in April to September 2026, private borrowers are the ones who pay more.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Safe borrowers do not make a safe holding period: these funds can fall on rates, on spreads, on one name and on a rush to leave, and their labels hide some of that.",
+   "body_html": "<h3>Rate and spread risk</h3>\n<p>Between January 2022 and June 2023, when yields rose, the falls from top to bottom ran from 0.59% to 3.20% in corporate bond funds and from 0.19% to 2.94% in banking and PSU funds. From July 2025 to November 2026 the median fall was 0.73% in both. The deepest of all these falls, 3.20%, was worth 2.6 years of the three-year AAA spread of November 2026.</p>\n<h3>One bad day</h3>\n<p>Of the 41 schemes in the record, eight have had at least one day with a fall of 1% or more since January 2018. For four of them such a day was 4 May 2022. Two corporate bond funds fell by far more on 4 June 2019: Union's by 5.63% and Axis's by 3.82%. Their NAVs were back above the earlier level by the end of October 2019. The cause was not found in a primary source, so none is given here.</p>\n<h3>Crowding in a few public names</h3>\n<p>The five public lenders are separate issuers, but much of the case for each rests on the same belief, that the state stands behind its lenders. If the market came to doubt it, the bonds of all five could fall together. SEBI's limit on one issuer counts each of them alone. FinLit's record since 2018 holds no such shock. That is a short record.</p>\n<h3>What the label leaves open</h3>\n<ul><li><b>The free part.</b> Up to about 28% of either kind of fund can sit outside the category's definition, liquid assets included.</li>\n<li><b>Rating in a banking and PSU fund.</b> The definition sets no floor. Franklin Templeton's fund held AA rated bonds of the Jubilant group on 30 November 2026, 2.30% and 1.09% of net assets, inside the free part. In November 2019, 13.45% of UTI's fund was rated AA- or below.</li>\n<li><b>Private names.</b> The largest single issuer in DSP's banking and PSU fund, after the government, was Bharti Telecom, a private holding company, at 8.39%.</li>\n<li><b>Loss-absorbing bonds.</b> A bank's Tier 2 or AT1 bond is the debt of a bank and counts as one, though it can be written off while the bank's other bonds are paid.</li></ul>\n<h3>Ratings move late</h3>\n<p>A rating is an opinion on a date. <a href=\"/learn/economy/credit-ratings-and-independent-directors\">Credit ratings and independent directors</a> covers when a bond needs one, and <a href=\"/learn/sectors/financial-services/capital-markets/ratings\">Ratings</a> who the listed agencies are and how they earn. For a corporate bond fund the rating also works as a trigger. If bonds slip below AA+ and the share falls under the minimum, SEBI allows time to put it right: 30 business days, which the investment committee can extend by up to 60. The fund may have to sell what others are selling too.</p>\n<h3>Limits of this document's own figures</h3>\n<p>Schemes merged or closed before December 2026 are not in the NAV record, so the worst cases may be missing. The issuer sorting covers four houses on one day. The spreads by borrower are RBI's, for one length of bond. The roll-down sums assume a yearly coupon and leave out cost and tax.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A handful of figures, most of them in the fund's own monthly papers, show when one of these funds has changed character while keeping its name.",
+   "body_html": "<ul><li><b>Modified duration, month by month.</b> A steady fall points to a roll-down. A jump means the fund has bought longer bonds.</li>\n<li><b>The five largest issuers and their sum.</b> Any issuer above 10% is in the band that needs approval.</li>\n<li><b>The share outside the label.</b> Private companies in a banking and PSU fund, and bonds below AA+ in a corporate bond fund.</li>\n<li><b>Bank bonds marked Tier 2, AT1 or perpetual.</b> They carry a write-off clause.</li>\n<li><b>The AAA spread and the slope.</b> RBI prints both in the State of the Economy article of its monthly Bulletin. In 2026 one-year AAA paper moved from 7.41% on 30 April to 7.88% on 20 May, so one reading ages fast.</li>\n<li><b>Net flow and size.</b> A small fund that loses a large holder has fewer easy sales to make. Invesco's banking and PSU fund had ₹78.28 crore on 30 November 2026.</li></ul>\n<h3>Where to look</h3>\n<p>The portfolio file and the factsheet are on the fund house's site, and AMFI's monthly report gives the category totals. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents: SID, KIM and SAI</a> shows where a scheme states its plan and its side pocket clause.</p>\n<p>FinLit's live pages for this topic are <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a>, <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> and the <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a>, which compares a scheme with others in its own category.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "The questions below come up when the two categories are set side by side, and each answer stands on the figures and rules given above.",
+   "body_html": "<p>Figures carry the date of the paper they come from.</p>\n<details class=\"kd-dd\"><summary>What is the difference between a corporate bond fund and a banking and PSU fund?</summary><div><p>A corporate bond fund is tied to a rating, and a banking and PSU fund to a list of borrowers. The first puts its category share in bonds rated AA+ and above, whoever issues them. The second puts it in debt of banks, public sector undertakings, public financial institutions and municipal bodies, and its definition names no rating.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a corporate bond fund lose money?</summary><div><p>Yes. In FinLit's record 16 corporate bond schemes with NAVs at the time fell between 1.72% and 3.76% during March 2020, and 18 fell between 0.59% and 3.20% in the rate rise of January 2022 to June 2023. A default by one large borrower can do more in a day.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a banking and PSU fund backed by the government?</summary><div><p>No. The fund owns bonds of banks and public bodies, and the units carry no promise from anyone. For SEBI's limit on one issuer, a bond of an electricity board or municipal corporation is not treated like a government security even if a government guarantees it. Part of the fund can also be lent to private companies.</p></div></details>\n<details class=\"kd-dd\"><summary>What does roll-down mean in a debt fund?</summary><div><p>It is the gain a bond makes as it gets shorter, when shorter bonds yield less than longer ones. The fund buys bonds and lets them age. On the AAA yields of September 2025, a three-year bond kept for two years would have earned about 7.28% a year against 7.10% at purchase, if yields had not moved.</p></div></details>\n<details class=\"kd-dd\"><summary>When does roll-down cost money instead of adding it?</summary><div><p>When the yield curve is upside down, with shorter bonds paying more than longer ones. In November 2026, on average to the 18th, one-year paper paid 8.30% and five-year paper 8.05%. A bond that ages on such a curve moves towards higher yields, so its price slips below what it would otherwise be.</p></div></details>\n<details class=\"kd-dd\"><summary>How much of a banking and PSU fund can be in other bonds?</summary><div><p>Up to about 28% of net assets, counting the liquid part. SEBI measures the category's 80% on net assets less 10% in liquid assets, and prints the result as a minimum of 72%. FinLit's portfolio count of 30 November 2026 found companies, trusts and securitised paper at 8.9% to 17.9% in four such funds.</p></div></details>\n<details class=\"kd-dd\"><summary>Which of the two categories has given higher returns?</summary><div><p>Neither by much. To 30 November 2026 the median regular plan of corporate bond funds returned 3.65% over one year, 6.61% a year over three and 5.85% a year over five. For banking and PSU funds the figures were 3.69%, 6.53% and 5.75%. Past returns do not tell the next ones.</p></div></details>\n<details class=\"kd-dd\"><summary>Do these funds hold AT1 bonds of banks?</summary><div><p>They may, within limits: at most 10% of the debt portfolio in bonds that can be written off or turned into shares, and new perpetual bonds only in risk class III. On the lists of Yes Bank bonds that FinLit read from UTI and Nippon India, no corporate bond or banking and PSU fund appears.</p></div></details>\n<details class=\"kd-dd\"><summary>Which benchmark is used for a corporate bond fund?</summary><div><p>AMFI's list names the NIFTY Corporate Bond Index A-II or the CRISIL Corporate Debt A-II Index. The A-II part gives the index's own risk class. A fund in class B-III may take more rate risk and more credit risk than that index, so its return and the index's are not earned on equal terms.</p></div></details>\n<details class=\"kd-dd\"><summary>How are gains from these funds taxed?</summary><div><p>At the investor's slab rate for units bought on or after 1 April 2023, whatever the holding period. This is section 76 of the Income-tax Act, 2025 (earlier section 50AA), and it covers funds that keep more than 65% of their money in debt, which a 72% minimum in bonds implies. Older units follow different rules.</p></div></details>\n<h3>Glossary</h3>\n<p>These are the terms this document leans on most.</p>\n<ul><li><b>AA+:</b> The rating one step below AAA, and the lowest that counts towards a corporate bond fund's category share.</li><li><b>Basis point (bps):</b> One hundredth of a percentage point; 100 basis points make 1 point.</li><li><b>Spread over G-sec:</b> The yield of a bond less the yield of a government security of the same length.</li><li><b>Five public lenders:</b> In this document: NABARD, SIDBI, REC, PFC and IRFC. The name is FinLit's, not SEBI's.</li><li><b>Roll-down:</b> The gain or loss a bond makes as it gets shorter and is priced against another point of the yield curve.</li><li><b>Inverted curve:</b> A yield curve on which shorter bonds pay more than longer ones.</li><li><b>Issuer limit:</b> The most that a scheme may put in the debt of one borrower.</li><li><b>Potential Risk Class:</b> A cell from A-I to C-III that states the most interest rate and credit risk a debt scheme may take.</li><li><b>AT1 bond:</b> A perpetual bank bond that can be written off or turned into shares when the bank is in trouble.</li><li><b>Tier 2 bond:</b> A dated bank bond that ranks below ordinary bonds and can also absorb losses.</li><li><b>Municipal bond:</b> A bond issued by a city corporation or similar local body.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This document rests on papers of SEBI, RBI, AMFI, the Supreme Court and the fund houses, read on 26 and 27 December 2026, and on FinLit's own counts from them.",
+   "body_html": "<h3>How the figures were made</h3>\n<p><b>Issuer shares.</b> FinLit took each line of the 30 November 2026 portfolios of Nippon India, DSP, Franklin Templeton and UTI, joined the lines of each issuer and sorted the issuers by hand into public sector bodies, public banks, private banks, companies and trusts, securitised paper and government securities. The houses do not publish this split. The houses are those with both categories whose papers for that date opened. Several others refused the request.</p>\n<p><b>NAV record.</b> Returns and falls use the regular plan, growth option, of the 21 corporate bond and 20 banking and PSU schemes on AMFI's list of 24 December 2026, with NAVs from 1 January 2018 to 30 November 2026. A fall is the largest drop from a high to a later low inside the stated period. A scheme counts in a period only if it had NAVs from the start of it.</p>\n<p><b>Roll-down sums.</b> They assume a bond bought at 100 with one coupon a year, each coupon put back at the coupon rate, a sale after two years, and no cost or tax.</p>\n<h3>Rules</h3>\n<p>Rules were read in SEBI's Master Circular of 20 March 2026 and in the circulars it gathers. SEBI's circulars of 21 March to 26 October 2026 were not all read. SEBI's ordinary lists were read for circulars of 27 October to 23 December 2026, consultation papers of 11 August to 24 December 2026 and press releases of 5 October to 22 December 2026.</p>\n<h3>Orders and cases</h3>\n<p>Read in full: the Supreme Court's judgment of 15 October 2026 (2026 INSC 1132, 35 pages). It speaks in one place of bonds of more than ₹8,514 crore; the two issues it lists add to ₹8,415 crore. Read in part: SEBI's adjudication order of 12 April 2021, pages 1 and 54 to 61 of 61. Told through another paper and not opened: the Bombay High Court's judgment of 20 January 2023 (through the Supreme Court) and the appeal tribunal's order of 12 February 2019 (through UTI). The judgment of 15 October 2026 was read on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist. No official paper on a review of the judgment was read. The Securities Appellate Tribunal's site did not open, so the later state of SEBI's order was not read. Later steps after the company law appeal tribunal's order were not looked for.</p>\n<h3>What was not found</h3>\n<ul><li>A definition of public sector undertaking or public financial institution in the SEBI texts read. The Companies Act, 2013 was not read.</li>\n<li>AAA spreads for lengths other than one, three and five years, and spreads for public sector bonds at other lengths than three years.</li>\n<li>A primary source for the falls of Union's and Axis's corporate bond funds on 4 June 2019.</li>\n<li>The spreads in RBI's Bulletin of December 2026. RBI's release of 24 December 2026 announces the issue, but its file did not open. The spreads used here come from the November issue and run to 18 November 2026. The release also says the policy rate was raised by 50 basis points, and these spreads may not show that.</li></ul>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "3.8 (pages 31 to 40), 3.11, 3.12, 5.5, 5.7, 5.8, 6.1, 6.18, 7.22, 10.2.3, 10.4, 13.1, 13.13 and chapter 18; page of the file = printed page",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 36 to 38, 42 and 66",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "reg96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated text",
+   "section": "dated by the latest amendment printed in it, 1 November 2025; footnotes print the start of each change; replaced by the 2026 Regulations on 1 April 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "debt table pages 5 to 9; para 3 page 12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "debt table pages 5 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c17d",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/126",
+   "section": "changes to the debt table",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2017/1512388961648.pdf",
+   "published": "2017-12-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "prc",
+   "publisher": "SEBI",
+   "document": "Potential Risk Class Matrix for debt schemes based on Interest Rate Risk and Credit Risk, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573",
+   "section": "para 28",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623068571719.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "swingx",
+   "publisher": "SEBI",
+   "document": "Swing pricing framework for mutual fund schemes, Extension of timeline, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2022/1645783179462.pdf",
+   "published": "2022-02-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "liq20",
+   "publisher": "SEBI",
+   "document": "Holding of liquid assets in open ended debt schemes and stress testing, SEBI/HO/IMD/DF3/CIR/P/2020/229",
+   "section": "paras 1, 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604665207954.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "lrm21",
+   "publisher": "SEBI",
+   "document": "Prudential norms for liquidity risk management for open ended debt schemes, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583",
+   "section": "paras 2 to 4 and Annexure A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1624625715439.pdf",
+   "published": "2021-06-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "val19m",
+   "publisher": "SEBI",
+   "document": "Valuation of money market and debt securities, SEBI/HO/IMD/DF4/CIR/P/2019/41",
+   "section": "paras on securities below investment grade",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553266453349.pdf",
+   "published": "2019-03-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "apr20",
+   "publisher": "SEBI",
+   "document": "Relaxation in compliance with requirements pertaining to Mutual Funds, SEBI/HO/IMD/DF3/CIR/P/2020/76",
+   "section": "tables of extended dates",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2020/1588245165674.pdf",
+   "published": "2020-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "seg18",
+   "publisher": "SEBI",
+   "document": "Creation of segregated portfolio in mutual fund schemes, SEBI/HO/IMD/DF2/CIR/P/2018/160",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2018/1545995832816.pdf",
+   "published": "2018-12-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "perp21",
+   "publisher": "SEBI",
+   "document": "Review of norms regarding investment in debt instruments with special features, SEBI/HO/IMD/DF4/CIR/P/2021/032",
+   "section": "limits and effective date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1615379441578.pdf",
+   "published": "2021-03-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "oct19",
+   "publisher": "SEBI",
+   "document": "Review of investment norms for mutual funds for investment in Debt and Money Market Instruments, SEBI/HO/IMD/DF2/CIR/P/2019/104",
+   "section": "parts A to F",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1569936177376.pdf",
+   "published": "2019-10-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "iss22",
+   "publisher": "SEBI",
+   "document": "Introduction of credit risk based single issuer limit, SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2022/164",
+   "section": "limits and applicability",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2022/1669716151647.pdf",
+   "published": "2022-11-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rfq20",
+   "publisher": "SEBI",
+   "document": "Transaction in Corporate Bonds/Commercial Papers through RFQ platform and enhancing transparency pertaining to debt schemes, SEBI/HO/IMD/DF3/CIR/P/2020/130",
+   "section": "portfolio disclosure and date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2020/1595419277590.pdf",
+   "published": "2020-07-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cdinv",
+   "publisher": "SEBI",
+   "document": "Investment by Mutual Fund Schemes and AMCs in units of Corporate Debt Market Development Fund, SEBI/HO/IMD/PoD2/P/CIR/2023/129",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1690448149986.pdf",
+   "published": "2023-07-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 72, 76, 197, 202 and 393; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mpr",
+   "publisher": "RBI",
+   "document": "Monetary Policy Report, October 2026",
+   "section": "section II.2.3 and Table II.4",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24085",
+   "published": "2026-10-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr18",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, December 2018, chapter I",
+   "section": "para 1.20",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=912",
+   "published": "2018-12",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "open ended debt rows, index fund and ETF rows; data as on 30 November 2026, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, same address pattern: am<mon><yyyy>repo.pdf)",
+   "section": "debt rows in every report, checked against the printed sub-totals; dated by the latest report",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "printed pages 105 and 107 (file pages 108 and 110) and the risk class tables of both funds",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "pages 209, 210, 212 and 213",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dhcrom",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the mandatory adoption of a Credit Risk-o-Meter for debt securities",
+   "section": "paras 1 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786634007688.pdf",
+   "published": "2026-08-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "paras 2 and 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bis39",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Bulletin No 39: Liquidity management and asset sales by bond funds in the face of investor redemptions in March 2020",
+   "section": "key takeaways and page 1; views of the authors",
+   "url": "https://www.bis.org/publications/bulletin-39-liquidity-management-and-asset-sales-bond-funds-face-investor-redemptions-march-2020.pdf",
+   "published": "2021-03-17",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "glide21",
+   "publisher": "SEBI",
+   "document": "Clarification on the valuation of bonds issued under Basel III framework, SEBI/HO/IMD/DF4/CIR/P/2021/034",
+   "section": "paras 1 to 6, pages 1 and 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1616423950057.pdf",
+   "published": "2021-03-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bench21",
+   "publisher": "SEBI",
+   "document": "Guiding Principles for bringing uniformity in Benchmarks of Mutual Fund Schemes, SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652",
+   "section": "paras 1 to 5, pages 1 to 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1635332770473.pdf",
+   "published": "2021-10-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amfib22",
+   "publisher": "AMFI",
+   "document": "Tier-1 benchmarks for open ended debt schemes as per the Potential Risk Class matrix, 35P/MEM-COR/131/2021-22",
+   "section": "whole letter",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/18.%20AMFI%20email%2035P%20131%20dt.%2031-Mar-22.pdf",
+   "published": "2022-03-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amfibl",
+   "publisher": "AMFI",
+   "document": "List of first tier benchmark indices",
+   "section": "rows 11 and 13 of the debt list",
+   "url": "https://www.amfiindia.com/otherdata/listofbenchmarkindices",
+   "published": "2026",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rbmay26",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, May 2026: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24176",
+   "published": "2026-05-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rbnov26",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, November 2026: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24587",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbjun22",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, June 2022: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21065",
+   "published": "2022-06-16",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "rbmar21",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, March 2021: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=20141",
+   "published": "2021-03-19",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "scyes",
+   "publisher": "Supreme Court of India",
+   "document": "Judgment in Civil Appeal 3182 of 2025 and connected appeals, 2026 INSC 1132",
+   "section": "whole judgment, 35 pages",
+   "url": "https://api.sci.gov.in/supremecourt/2023/6245/6245_2023_6_1501_75512_Judgement_15-Oct-2026.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sebiat1",
+   "publisher": "SEBI",
+   "document": "Adjudication order in the matter of AT1 Bonds of YES Bank Limited",
+   "section": "pages 1 and 54 to 61 of 61 (paras 94 to 112); the rest was not read",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2021/1618231803617_1.pdf",
+   "published": "2021-04-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utiyb20",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: creation of segregated portfolio in UTI Credit Risk Fund and UTI Medium Term Fund (after trustee approval)",
+   "section": "table of exposures",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Segregation%20of%20Portfolio-%20Yes%20Bank%20Ltd-%2006032020%20%28%20after%20Trustee%20approval%29%20%282%2920200306-17260420220510-124036.pdf?VersionId=FmudWEX0ZDbe5va1bbXv778W7J1t6xT6",
+   "published": "2020-03-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "nipyb",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Update on Issuers rated \"Below Investment Grade\" (details as on January 2026)",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Update-on-Issuers-rated-Below-Investment-Grade-Jan-2026.pdf",
+   "published": "2026-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "utijsel",
+   "publisher": "UTI Mutual Fund",
+   "document": "Sale of 'D(SO)' rated Securities: Jorabat Shillong Expressway Limited (JSEL)",
+   "section": "pages 1 and 2",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Sale%20of%20Securities%20of%20JSEL%20Communication_2022050620220510-103921_0.pdf?VersionId=HGceoWleZlUUZkuOBg.XU81V_w1RNELr",
+   "published": "2022-05-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utiapr20",
+   "publisher": "UTI Mutual Fund",
+   "document": "UTI Banking & PSU Debt Fund, product note, May 2020 (portfolio of 30 April 2020)",
+   "section": "top 10 holdings and rating table",
+   "url": "https://doc.utimf.com/v1/AUTH_5b9dd00b-8132-4a21-a800-711111810cee/UTIContainer/UTIBanking&PSUDebtFund30042020-44620200611-214531.pdf",
+   "published": "2020-05",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "utifeb21",
+   "publisher": "UTI Mutual Fund",
+   "document": "UTI Banking and PSU Debt Fund, factsheet page, February 2021 (portfolio of 31 January 2021)",
+   "section": "portfolio and performance tables",
+   "url": "https://doc.utimf.com/v1/AUTH_5b9dd00b-8132-4a21-a800-711111810cee/UTIContainer/UTIBANKINGANDPSUDEBTFUND-44620210212-213023.pdf",
+   "published": "2021-02",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "abslfs",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "pages 145 to 150",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 91 to 93",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "licfs",
+   "publisher": "LIC Mutual Fund",
+   "document": "Factsheet, 30 November 2026",
+   "section": "page 68",
+   "url": "https://www.licmf.com/assets/downloads/monthly_fact_sheet/2026-2027/12/lic-mf-factsheet-30th-november-2026-111154910.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsppf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio, 30 November 2026 (workbook)",
+   "section": "sheets CORP BOND and BANKING PSU",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftpf",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Monthly portfolio, 30 November 2026 (workbook)",
+   "section": "sheets FICBF and FBPF",
+   "url": "https://www.franklintempletonindia.com/download/en-in/monthly-portfolio-dsclr/ce1a9143-a09a-46d9-a52e-0bba5c892fa6/MF-Monthly-Portfolio-ISIN-30-Nov-2026.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "gold15",
+   "publisher": "National Bureau of Economic Research, conference copy",
+   "document": "Goldstein, Jiang and Ng: Investor Flows and Fragility in Corporate Bond Funds (preliminary version)",
+   "section": "abstract and introduction, pages 1 to 5, of a preliminary version; the published journal version was not opened",
+   "url": "https://conference.nber.org/conf_papers/f81206/f81206.pdf",
+   "published": "2015-06-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ica40",
+   "publisher": "United States Government Publishing Office",
+   "document": "Investment Company Act of 1940, text as amended through Public Law 119-159",
+   "section": "sections 2(a)(16) and 5(b)(1)",
+   "url": "https://www.govinfo.gov/content/pkg/COMPS-1879/pdf/COMPS-1879.pdf",
+   "published": "2026-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit calculation from primary data",
+   "document": "FinLit counts for this document",
+   "section": "issuer shares from the four houses' portfolio files; returns and falls from AMFI's NAV history; flows from AMFI's monthly reports; method in the Sources section",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "bankbond",
+   "publisher": "RBI",
+   "document": "Press release of 4 December 2026 on draft directions for general-purpose bonds issued by banks",
+   "section": "whole release; the draft directions themselves were not opened",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+   "published": "2026-12-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "flm",
+   "publisher": "FinLit",
+   "document": "Corporate Bond and Banking & PSU Funds",
+   "section": "terms, the mechanics of bonds, assumed amounts and the record of pages searched, in this document",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbdec26",
+   "publisher": "RBI",
+   "document": "Press release: RBI Bulletin, December 2026",
+   "section": "whole release; the Bulletin itself did not open",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64254",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidbiact",
+   "publisher": "Parliament of India, on SIDBI's site",
+   "document": "Small Industries Development Bank of India Act, 1989 (No. 39 of 1989), as passed",
+   "section": "long title, page 1",
+   "url": "https://www.sidbi.in/uploads/coca_reports/1.%20SIDBI_Act_1989.pdf",
+   "published": "1989-10-25",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "Corporate bond funds held ₹1,67,408.97 crore in 21 schemes at the end of November 2026.",
+   "value": 167408.97,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "open ended debt table, Corporate Bond Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f002",
+   "text": "Banking and PSU funds held ₹75,298.02 crore in 20 schemes at the end of November 2026.",
+   "value": 75298.02,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "open ended debt table, Banking and PSU Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f003",
+   "text": "The two are 9.0% (8.98%) and 4.0% (4.04%) of open ended debt fund money (₹18,64,615.58 crore).",
+   "value": [
+    8.978,
+    4.038
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "computed from the same table",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f004",
+   "text": "Investor accounts: 5,68,912 in corporate bond funds, 2,50,563 in banking and PSU funds.",
+   "value": [
+    568912,
+    250563
+   ],
+   "unit": "accounts",
+   "source": "am26",
+   "locator": "number of folios column",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f006",
+   "text": "Corporate bond funds, net flow by financial year (minus is money out).",
+   "value": {
+    "2019-20": 18267.95,
+    "2020-21": 69305.16,
+    "2021-22": -37151.18,
+    "2022-23": -3446.39,
+    "2023-24": 5758.12,
+    "2024-25": 14572.63,
+    "2025-26": -8120.77,
+    "Apr-Nov 2026": -22041.69
+   },
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "sum of the monthly net flows, 92 reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f007",
+   "text": "Banking and PSU funds, net flow by financial year (minus is money out).",
+   "value": {
+    "2019-20": 34511.54,
+    "2020-21": 39425.65,
+    "2021-22": -30482.21,
+    "2022-23": -16205.38,
+    "2023-24": -5601.85,
+    "2024-25": -7902.67,
+    "2025-26": -8652.52,
+    "Apr-Nov 2026": -8846.28
+   },
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "sum of the monthly net flows, 92 reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f008",
+   "text": "Banking and PSU funds have lost money to withdrawals in every financial year since 2021-22, five full years and the eight months to November 2026.",
+   "value": null,
+   "unit": "",
+   "source": "amser",
+   "locator": "computed from the monthly reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f009",
+   "text": "Banking and PSU funds were largest in January 2021 at ₹1,27,518.90 crore; November 2026 is 41% lower.",
+   "value": [
+    127518.9,
+    -40.95
+   ],
+   "unit": "₹ crore, %",
+   "source": "amser",
+   "locator": "January 2021 and November 2026 reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f010",
+   "text": "Corporate bond funds were largest in November 2025 at ₹2,14,156.40 crore; a year later 22% less.",
+   "value": [
+    214156.4,
+    -21.83
+   ],
+   "unit": "₹ crore, %",
+   "source": "amser",
+   "locator": "November 2025 and November 2026 reports",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f012",
+   "text": "In March 2020 investors took a net ₹3,791.01 crore from corporate bond funds and ₹6,304.44 crore from banking and PSU funds.",
+   "value": [
+    -3791.01,
+    -6304.44
+   ],
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "March 2020 report",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f014",
+   "text": "SEBI first wrote the corporate bond test as \"only in highest rated instruments\"; two months later it became AA+ and above.",
+   "value": null,
+   "unit": "",
+   "source": "c17",
+   "locator": "annexure, page 6; changed by circular of 4 December 2017, para 2(iv)",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f015",
+   "text": "Municipal bonds joined the banking and PSU list on 4 December 2017; the first text had banks, public sector undertakings and public financial institutions.",
+   "value": null,
+   "unit": "",
+   "source": "c17d",
+   "locator": "para 2(v), page 3",
+   "as_of": "2017-12-04"
+  },
+  {
+   "id": "f016",
+   "text": "The banking and PSU test names who the borrower is. It names no rating.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.2 row 13, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f017",
+   "text": "SEBI's Master Circular uses \"public sector undertakings\" and \"public financial institutions\" without defining them; a search of the 2026 Regulations found no use of either term.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "text search; uses in para 3.8.2, 4.4.3 and 13.1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f018",
+   "text": "For banking and PSU funds the 80% is measured on net assets without the 10% kept in liquid assets, and SEBI's own table says \"Minimum 72%** allocation to Banking & PSU Assets\".",
+   "value": 72,
+   "unit": "% of net assets",
+   "source": "mc26",
+   "locator": "para 5.7.2(b) and its table, pages 79 and 80",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f019",
+   "text": "The part outside the minimum may go into other bonds and, up to ceilings, units of infrastructure investment trusts.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.2, note (e), page 36; ceilings in para 13.13.5, page 217",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f020",
+   "text": "The category name is now \"Banking and PSU Debt Fund\"; existing schemes had until 26 August 2026 to fall in line.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.2 row 13, page 34; para 3.8.9, page 40",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f021",
+   "text": "Bonds of electricity boards, municipal corporations and state transport bodies count towards the single issuer limit even when a government guarantees them. Government securities do not.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 13.1, Note 1, page 204",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f023",
+   "text": "A fund in risk class I may hold no paper beyond 3 years and class II none beyond 7 years, government securities apart; new perpetual bonds may be bought only in class III.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 103",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f024",
+   "text": "AAA company bond yields in November 2026 (to the 18th): 1 year 8.30%, 3 years 8.29%, 5 years 8.05%. Shorter paid more than longer.",
+   "value": {
+    "1y": 8.3,
+    "3y": 8.29,
+    "5y": 8.05
+   },
+   "unit": "%",
+   "source": "rbnov26",
+   "locator": "Table IV.1",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f025",
+   "text": "AAA spread over the government yield of like maturity, November 2026 (to the 18th): 163, 121 and 82 basis points for 1, 3 and 5 years.",
+   "value": {
+    "1y": 163,
+    "3y": 121,
+    "5y": 82
+   },
+   "unit": "basis points",
+   "source": "rbnov26",
+   "locator": "Table IV.1",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f028",
+   "text": "Three-year AAA spread over government bonds, April to September 2026: for public sector units, financial institutions and banks it \"remained stable at 109 bps\"; for companies it moved from 112 to 122 basis points; for finance companies from 129 to 140.",
+   "value": {
+    "public": 109,
+    "companies": [
+     112,
+     122
+    ],
+    "finance companies": [
+     129,
+     140
+    ]
+   },
+   "unit": "basis points",
+   "source": "mpr",
+   "locator": "section II.2.3",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f030",
+   "text": "AAA yields, September 2025, March 2026, September 2026: 1 year 6.69, 7.40, 7.53; 3 years 7.10, 7.36, 7.85; 5 years 7.20, 7.52, 7.81.",
+   "value": {
+    "1y": [
+     6.69,
+     7.4,
+     7.53
+    ],
+    "3y": [
+     7.1,
+     7.36,
+     7.85
+    ],
+    "5y": [
+     7.2,
+     7.52,
+     7.81
+    ]
+   },
+   "unit": "%",
+   "source": "mpr",
+   "locator": "Table II.4 (monthly averages)",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f031",
+   "text": "AAA spreads on the same dates: 1 year 100, 171, 148; 3 years 105, 112, 122; 5 years 86, 92, 96.",
+   "value": {
+    "1y": [
+     100,
+     171,
+     148
+    ],
+    "3y": [
+     105,
+     112,
+     122
+    ],
+    "5y": [
+     86,
+     92,
+     96
+    ]
+   },
+   "unit": "basis points",
+   "source": "mpr",
+   "locator": "Table II.4",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f032",
+   "text": "On 26 March 2020 the three-year AAA spread was 276 basis points (2.76 points) and the yield 8.47%; on 26 February 2021 37 and 5.60%.",
+   "value": {
+    "2020-03-26": [
+     8.47,
+     276
+    ],
+    "2021-02-26": [
+     5.6,
+     37
+    ]
+   },
+   "unit": "%, basis points",
+   "source": "rbmar21",
+   "locator": "Table 3",
+   "as_of": "2021-02-26"
+  },
+  {
+   "id": "f033",
+   "text": "In May 2022 five-year AAA paper paid only 11 basis points over government and three-year 30.",
+   "value": {
+    "3y": 30,
+    "5y": 11
+   },
+   "unit": "basis points",
+   "source": "rbjun22",
+   "locator": "Table 4",
+   "as_of": "2022-05-31"
+  },
+  {
+   "id": "f034",
+   "text": "30 April 2026 to 20 May 2026: the one-year AAA yield rose from 7.41% to 7.88%.",
+   "value": [
+    7.41,
+    7.88
+   ],
+   "unit": "%",
+   "source": "rbmay26",
+   "locator": "Table IV.1",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "f036",
+   "text": "SBI, corporate bond fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 21512.57,
+    "modified_duration": 2.27,
+    "average_maturity_years": 3.2,
+    "yield_pct": 8.16,
+    "base_expense_regular_direct": [
+     0.65,
+     0.31
+    ],
+    "return_1y_3y_5y_regular": [
+     3.43,
+     6.56,
+     5.8
+    ],
+    "benchmark_1y_3y_5y": [
+     2.78,
+     6.04,
+     5.56
+    ]
+   },
+   "unit": "mixed",
+   "source": "sbifs",
+   "locator": "printed page 107 (file page 110)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f037",
+   "text": "SBI, banking and PSU debt fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 7017.97,
+    "modified_duration": 1.08,
+    "average_maturity_years": 0.76,
+    "yield_pct": 8.03,
+    "base_expense_regular_direct": [
+     0.55,
+     0.34
+    ],
+    "return_1y_3y_5y_regular": [
+     4.0,
+     6.6,
+     5.69
+    ],
+    "benchmark_1y_3y_5y": [
+     3.66,
+     6.37,
+     5.6
+    ]
+   },
+   "unit": "mixed",
+   "source": "sbifs",
+   "locator": "printed page 105 (file page 108)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f038",
+   "text": "ICICI Prudential, corporate bond fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 28109.84,
+    "modified_duration": 3.61,
+    "average_maturity_years": 6.25,
+    "yield_pct": 8.29,
+    "base_expense_regular_direct": [
+     0.51,
+     0.32
+    ],
+    "return_1y_3y_5y_regular": [
+     4.19,
+     6.85,
+     6.37
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "icfs",
+   "locator": "file pages 209 and 210",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f039",
+   "text": "ICICI Prudential, banking and PSU debt fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 8374.22,
+    "modified_duration": 3.27,
+    "average_maturity_years": 5.8,
+    "yield_pct": 8.27,
+    "base_expense_regular_direct": [
+     0.6,
+     0.33
+    ],
+    "return_1y_3y_5y_regular": [
+     3.89,
+     6.57,
+     6.11
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "icfs",
+   "locator": "file pages 212 and 213",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f040",
+   "text": "Aditya Birla Sun Life, corporate bond fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 24036.66,
+    "modified_duration": 2.98,
+    "average_maturity_years": 4.18,
+    "yield_pct": 8.25,
+    "base_expense_regular_direct": [
+     0.44,
+     0.28
+    ],
+    "return_1y_3y_5y_regular": [
+     3.25,
+     6.61,
+     6.09
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "abslfs",
+   "locator": "pages 145 to 147",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f041",
+   "text": "Aditya Birla Sun Life, banking and PSU debt fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 8182.62,
+    "modified_duration": 2.19,
+    "average_maturity_years": 3.15,
+    "yield_pct": 8.1,
+    "base_expense_regular_direct": [
+     0.62,
+     0.33
+    ],
+    "return_1y_3y_5y_regular": [
+     3.21,
+     6.37,
+     5.8
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "abslfs",
+   "locator": "pages 148 to 150",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f042",
+   "text": "Invesco, corporate bond fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 3346.85,
+    "modified_duration": 2.9,
+    "average_maturity_years": 3.93,
+    "yield_pct": 8.12,
+    "base_expense_regular_direct": [
+     0.58,
+     0.24
+    ],
+    "return_1y_3y_5y_regular": [
+     3.06,
+     6.49,
+     5.66
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "invfs",
+   "locator": "pages 91 and 92",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f043",
+   "text": "Invesco, banking and PSU debt fund, 30 November 2026.",
+   "value": {
+    "assets_crore": 78.28,
+    "modified_duration": 2.42,
+    "average_maturity_years": 3.32,
+    "yield_pct": 7.76,
+    "base_expense_regular_direct": [
+     0.54,
+     0.22
+    ],
+    "return_1y_3y_5y_regular": [
+     3.63,
+     6.56,
+     5.18
+    ],
+    "benchmark_1y_3y_5y": null
+   },
+   "unit": "mixed",
+   "source": "invfs",
+   "locator": "page 93",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f044",
+   "text": "DSP, corporate bond fund, 30 November 2026: ₹2,578.12 crore, modified duration 0.29 years, average maturity 0.31 years, yield 7.83%. Every bond matures between December 2026 and August 2027.",
+   "value": {
+    "assets_crore": 2578.12,
+    "modified_duration": 0.2867,
+    "average_maturity_years": 0.3125,
+    "yield_pct": 7.832
+   },
+   "unit": "mixed",
+   "source": "dsppf",
+   "locator": "sheet CORP BOND, holdings and footer",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f045",
+   "text": "DSP, banking and PSU debt fund, 30 November 2026: ₹2,441.39 crore, modified duration 2.40 years, average maturity 6.57 years, yield 7.85%; it also uses interest rate swaps.",
+   "value": {
+    "assets_crore": 2441.39,
+    "modified_duration": 2.3964,
+    "average_maturity_years": 6.574,
+    "yield_pct": 7.853
+   },
+   "unit": "mixed",
+   "source": "dsppf",
+   "locator": "sheet BANKING PSU",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f046",
+   "text": "LIC, banking and PSU debt fund, 30 November 2026 (the house has no corporate bond fund in the AMFI list).",
+   "value": {
+    "assets_crore": 1606.98,
+    "modified_duration": 1.84,
+    "average_maturity_years": 2.69,
+    "yield_pct": 7.76,
+    "base_expense_regular_direct": [
+     0.57,
+     0.23
+    ],
+    "return_1y_3y_5y_regular": [
+     3.83,
+     6.59,
+     5.74
+    ]
+   },
+   "unit": "mixed",
+   "source": "licfs",
+   "locator": "page 68",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f048",
+   "text": "In the four houses with every measure, the corporate bond fund had the longer modified duration each time: 2.27 against 1.08, 3.61 against 3.27, 2.98 against 2.19, 2.90 against 2.42 years. DSP is the exception: 0.29 against 2.40.",
+   "value": null,
+   "unit": "years",
+   "source": "calc",
+   "locator": "sbifs, icfs, abslfs, invfs, dsppf",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f051",
+   "text": "ICICI Prudential's banking and PSU fund held four public issuers above 10% each: REC 11.68%, NABARD 11.22%, PFC 11.09%, SIDBI 10.68%, together 44.67%. The cap is 10%, or 12% with approval.",
+   "value": 44.67,
+   "unit": "% of net assets",
+   "source": "icfs",
+   "locator": "file page 212",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f053",
+   "text": "Nippon India: issuer mix of its two funds, 30 November 2026, from every line of its portfolio. FinLit sorted the issuers.",
+   "value": {
+    "corporate bond": {
+     "five_public_lenders": 35.81,
+     "top_5": 35.81,
+     "top_10": 50.17,
+     "public_sector_and_public_banks": 40.11,
+     "private_banks": 0.29,
+     "private_companies_trusts_securitised": 41.68,
+     "government": 11.32,
+     "largest_issuer": [
+      "SIDBI",
+      8.38
+     ]
+    },
+    "banking and PSU": {
+     "five_public_lenders": 39.19,
+     "top_5": 39.19,
+     "top_10": 59.03,
+     "public_sector_and_public_banks": 67.3,
+     "private_banks": 3.71,
+     "private_companies_trusts_securitised": 12.27,
+     "government": 11.56,
+     "largest_issuer": [
+      "SIDBI",
+      9.29
+     ]
+    }
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "every line of the two funds' portfolio, sorted by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "DSP: issuer mix of its two funds, 30 November 2026, from every line of its portfolio. FinLit sorted the issuers.",
+   "value": {
+    "corporate bond": {
+     "five_public_lenders": 41.5,
+     "top_5": 45.15,
+     "top_10": 65.36,
+     "public_sector_and_public_banks": 53.7,
+     "private_banks": 0,
+     "private_companies_trusts_securitised": 32.07,
+     "government": 12.95,
+     "largest_issuer": [
+      "PFC",
+      9.5
+     ]
+    },
+    "banking and PSU": {
+     "five_public_lenders": 26.24,
+     "top_5": 39.63,
+     "top_10": 61.47,
+     "public_sector_and_public_banks": 62.53,
+     "private_banks": 8.35,
+     "private_companies_trusts_securitised": 11.49,
+     "government": 15.77,
+     "largest_issuer": [
+      "Bharti Telecom",
+      8.39
+     ]
+    }
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "every line of the two funds' portfolio, sorted by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f055",
+   "text": "Franklin Templeton: issuer mix of its two funds, 30 November 2026, from every line of its portfolio. FinLit sorted the issuers.",
+   "value": {
+    "corporate bond": {
+     "five_public_lenders": 29.93,
+     "top_5": 40.21,
+     "top_10": 62.71,
+     "public_sector_and_public_banks": 29.93,
+     "private_banks": 0,
+     "private_companies_trusts_securitised": 52.3,
+     "government": 11.36,
+     "largest_issuer": [
+      "NABARD",
+      9.72
+     ]
+    },
+    "banking and PSU": {
+     "five_public_lenders": 28.22,
+     "top_5": 39.45,
+     "top_10": 62.8,
+     "public_sector_and_public_banks": 60.83,
+     "private_banks": 13.15,
+     "private_companies_trusts_securitised": 8.87,
+     "government": 12.91,
+     "largest_issuer": [
+      "SIDBI",
+      9.48
+     ]
+    }
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "every line of the two funds' portfolio, sorted by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f056",
+   "text": "UTI: issuer mix of its two funds, 30 November 2026, from every line of its portfolio. FinLit sorted the issuers.",
+   "value": {
+    "corporate bond": {
+     "five_public_lenders": 29.48,
+     "top_5": 34.18,
+     "top_10": 53.84,
+     "public_sector_and_public_banks": 38.76,
+     "private_banks": 4.96,
+     "private_companies_trusts_securitised": 34.92,
+     "government": 3.41,
+     "largest_issuer": [
+      "SIDBI",
+      8.16
+     ]
+    },
+    "banking and PSU": {
+     "five_public_lenders": 23.99,
+     "top_5": 42.76,
+     "top_10": 69.1,
+     "public_sector_and_public_banks": 46.57,
+     "private_banks": 24.23,
+     "private_companies_trusts_securitised": 17.93,
+     "government": 7.29,
+     "largest_issuer": [
+      "HDFC Bank",
+      9.74
+     ]
+    }
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "every line of the two funds' portfolio, sorted by FinLit",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f057",
+   "text": "Five public lenders (National Bank for Agriculture and Rural Development, NABARD; Small Industries Development Bank of India, SIDBI; REC; Power Finance Corporation, PFC; Indian Railway Finance Corporation, IRFC) were 29.5% to 41.5% of net assets in the four corporate bond funds and 24.0% to 39.2% in the four banking and PSU funds.",
+   "value": {
+    "corporate bond": [
+     29.48,
+     41.5
+    ],
+    "banking and PSU": [
+     23.99,
+     39.19
+    ]
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "nippf, dsppf, ftpf, utipf",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f058",
+   "text": "Companies, trusts and securitised paper were 32.1% to 52.3% of net assets in the four corporate bond funds and 8.9% to 17.9% in the four banking and PSU funds.",
+   "value": {
+    "corporate bond": [
+     32.07,
+     52.3
+    ],
+    "banking and PSU": [
+     8.87,
+     17.93
+    ]
+   },
+   "unit": "% of net assets",
+   "source": "calc",
+   "locator": "nippf, dsppf, ftpf, utipf",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f059",
+   "text": "The largest single issuer after the government in DSP's banking and PSU fund was a private holding company, Bharti Telecom, at 8.39%.",
+   "value": 8.39,
+   "unit": "% of net assets",
+   "source": "dsppf",
+   "locator": "sheet BANKING PSU",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f060",
+   "text": "Franklin Templeton's banking and PSU fund held AA rated paper of the Jubilant group, 2.30% and 1.09%, inside the part the 80% test leaves free.",
+   "value": [
+    2.3,
+    1.09
+   ],
+   "unit": "% of net assets",
+   "source": "ftpf",
+   "locator": "sheet FBPF",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "First tier benchmarks on AMFI's list: NIFTY Corporate Bond Index A-II or CRISIL Corporate Debt A-II Index for corporate bond funds; Nifty Banking & PSU Debt Index A-II or CRISIL Banking and PSU Debt A-II Index for banking and PSU funds.",
+   "value": null,
+   "unit": "",
+   "source": "amfibl",
+   "locator": "debt rows 11 and 13",
+   "as_of": "2026-12-26"
+  },
+  {
+   "id": "f063",
+   "text": "The SBI, ICICI Prudential and Aditya Birla Sun Life funds of both categories sit in risk class B-III and are measured against an A-II index.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "factsheets of the three houses; AMFI list",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "All 21 corporate bond and 20 banking and PSU schemes, Regular Plan, Growth: median one-year return 3.65% and 3.69%.",
+   "value": [
+    3.65,
+    3.69
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f065",
+   "text": "Three years: median 6.61% and 6.53% a year (21 and 20 schemes).",
+   "value": [
+    6.61,
+    6.53
+   ],
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f066",
+   "text": "Five years: median 5.85% and 5.75% a year (17 and 17 schemes).",
+   "value": [
+    5.85,
+    5.75
+   ],
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f067",
+   "text": "One-year returns ran from 2.76% to 5.54% in corporate bond funds and 2.94% to 5.56% in banking and PSU funds.",
+   "value": {
+    "corporate bond": [
+     2.76,
+     5.54
+    ],
+    "banking and PSU": [
+     2.94,
+     5.56
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "Falls inside March 2020: corporate bond funds 1.72% to 3.76%, median 2.92% (16 schemes); banking and PSU funds 1.79% to 4.91%, median 3.06% (15 schemes).",
+   "value": {
+    "corporate bond": [
+     -3.76,
+     -2.92,
+     -1.72
+    ],
+    "banking and PSU": [
+     -4.91,
+     -3.06,
+     -1.79
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f069",
+   "text": "January 2022 to June 2023, rising rates: falls of 0.59% to 3.20% (18 corporate bond schemes, median 1.01%) and 0.19% to 2.94% (17 banking and PSU schemes, median 1.07%).",
+   "value": {
+    "corporate bond": [
+     -3.2,
+     -1.01,
+     -0.59
+    ],
+    "banking and PSU": [
+     -2.94,
+     -1.07,
+     -0.19
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2023-06-30"
+  },
+  {
+   "id": "f070",
+   "text": "July 2025 to November 2026: falls of 0.22% to 1.54% (21 corporate bond schemes) and 0.26% to 1.26% (20 banking and PSU schemes); median 0.73% in both.",
+   "value": {
+    "corporate bond": [
+     -1.54,
+     -0.73,
+     -0.22
+    ],
+    "banking and PSU": [
+     -1.26,
+     -0.73,
+     -0.26
+    ]
+   },
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "DSP Corporate Bond Fund had the deepest fall of its category from January 2022 to June 2023 (3.20%) and the mildest from July 2025 to November 2026 (0.22%).",
+   "value": [
+    -3.2,
+    -0.22
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history; dsppf",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f072",
+   "text": "Since January 2018 eight of the 41 schemes had at least one day with a fall of 1% or more. Four fell that much on 4 May 2022 (DSP, Edelweiss, Invesco, Baroda BNP Paribas).",
+   "value": 8,
+   "unit": "schemes",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f073",
+   "text": "UTI Banking and PSU Debt Fund fell 2.22% on 22 January 2019 and 6.70% between the NAVs of 26 and 30 April 2019: the largest one-day fall of the 41 schemes since 2018.",
+   "value": [
+    -2.221,
+    -6.696
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, scheme 126939",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f074",
+   "text": "Its NAV rose 6.14% on 6 May 2022, when the marked-down bond was sold for more than its book price.",
+   "value": 6.144,
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, scheme 126939",
+   "as_of": "2022-05-06"
+  },
+  {
+   "id": "f075",
+   "text": "Its five-year return of 7.57% a year to November 2026 is the highest of the category and includes that one-day gain.",
+   "value": 7.57,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "AMFI NAV history",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f076",
+   "text": "Union Corporate Bond Fund fell 5.63% and Axis Corporate Bond Fund 3.82% on 4 June 2019; Axis's NAV was back above the earlier level on 16 October 2019 and Union's on 31 October 2019. The cause was not found in a primary source.",
+   "value": [
+    -5.628,
+    -3.816
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "AMFI NAV history, schemes 143239 and 141593",
+   "as_of": "2019-06-04"
+  },
+  {
+   "id": "f078",
+   "text": "RBI put mutual funds' money in the IL&FS group at about ₹65 billion out of its debt of around ₹900 billion.",
+   "value": [
+    65,
+    900
+   ],
+   "unit": "₹ billion",
+   "source": "fsr18",
+   "locator": "para 1.20",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f079",
+   "text": "UTI Mutual Fund cut the value of its bonds of Jorabat Shillong Expressway, an IL&FS group road company, by 25% on 22 January 2019 and 25% on 30 April 2019.",
+   "value": 50,
+   "unit": "%",
+   "source": "utijsel",
+   "locator": "page 1",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f080",
+   "text": "By UTI's note the road company had enough cash but was not allowed to pay: the company law appeal tribunal had put it in the \"Amber\" class on 12 February 2019. Its bonds were cut to D(SO) in March 2019.",
+   "value": null,
+   "unit": "",
+   "source": "utijsel",
+   "locator": "page 1",
+   "as_of": "2019-03-31"
+  },
+  {
+   "id": "f081",
+   "text": "UTI sold the whole holding on 6 May 2022 for ₹491.71 crore, about 83% of the ₹592.42 crore of principal; ₹48.33 crore went to its Banking and PSU Debt Fund.",
+   "value": [
+    491.71,
+    592.42,
+    83,
+    48.33
+   ],
+   "unit": "₹ crore, %",
+   "source": "utijsel",
+   "locator": "page 1",
+   "as_of": "2022-05-06"
+  },
+  {
+   "id": "f084",
+   "text": "Paper rated AA- or below was 13.45% of the fund in November 2019.",
+   "value": 13.45,
+   "unit": "%",
+   "source": "utiapr20",
+   "locator": "credit rating table",
+   "as_of": "2019-11-30"
+  },
+  {
+   "id": "f087",
+   "text": "Yes Bank wrote down two issues of AT1 bonds, ₹3,000 crore and ₹5,415 crore, on 14 March 2020.",
+   "value": [
+    3000,
+    5415
+   ],
+   "unit": "₹ crore",
+   "source": "scyes",
+   "locator": "paras 5 and 8, pages 3 and 4",
+   "as_of": "2020-03-14"
+  },
+  {
+   "id": "f088",
+   "text": "On 15 October 2026 the Supreme Court dismissed the appeals. It held that the administrator had no power to write the bonds down, that the power was RBI's to use, and that a write-down had to come before the final scheme took effect.",
+   "value": null,
+   "unit": "",
+   "source": "scyes",
+   "locator": "paras 63, 72, 73, 77 and 80",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f089",
+   "text": "The Court wrote that yearly interest on the bonds \"must be made in terms of the Information Memoranda\".",
+   "value": null,
+   "unit": "",
+   "source": "scyes",
+   "locator": "para 81, page 35",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f090",
+   "text": "The Court wrote that the question was \"the manner in which it was done\", not whether such bonds can be written down at all.",
+   "value": null,
+   "unit": "",
+   "source": "scyes",
+   "locator": "para 77, page 33",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f091",
+   "text": "Para 78 of the judgment speaks of bonds worth \"more than 8,514 crore\"; the two issues in para 5 add to ₹8,415 crore.",
+   "value": [
+    8514,
+    8415
+   ],
+   "unit": "₹ crore",
+   "source": "scyes",
+   "locator": "paras 5 and 78, pages 3 and 33",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f092",
+   "text": "UTI moved Yes Bank's perpetual bonds into side pockets on 6 March 2020: ₹45.13 crore, 5.13% of its Credit Risk Fund, and 1.21% and 1.25% of its Medium Term Fund. No corporate bond or banking and PSU scheme is on its list.",
+   "value": [
+    45.13,
+    5.13,
+    1.21,
+    1.25
+   ],
+   "unit": "₹ crore, %",
+   "source": "utiyb20",
+   "locator": "table",
+   "as_of": "2020-03-06"
+  },
+  {
+   "id": "f093",
+   "text": "Nippon India's list of 31 December 2025 has Yes Bank AT1 bonds in six schemes: credit risk, medium duration, conservative hybrid, aggressive hybrid, equity savings and a retirement fund. Neither its corporate bond nor its banking and PSU fund is there.",
+   "value": 6,
+   "unit": "schemes",
+   "source": "nipyb",
+   "locator": "page 1",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f094",
+   "text": "SEBI order of 12 April 2021: the bank fined ₹25 crore for how AT1 bonds were sold to its own customers. It had highlighted their high interest against fixed deposits and had not forwarded relevant papers; the order calls this misrepresentation and fraud; 1,346 individuals had put in about ₹679 crore, 1,311 of them customers of the bank.",
+   "value": [
+    25,
+    1346,
+    679,
+    1311
+   ],
+   "unit": "₹ crore, persons",
+   "source": "sebiat1",
+   "locator": "paras 95, 98, 103, 105 and 108, pages 54 to 59",
+   "as_of": "2021-04-12"
+  },
+  {
+   "id": "f096",
+   "text": "United States: in a \"diversified\" fund at least 75% of total assets has to pass a test in which one issuer is at most 5% of the fund's total assets and at most 10% of that issuer's voting securities. Cash and government securities pass without that limit.",
+   "value": [
+    75,
+    5,
+    10
+   ],
+   "unit": "% of assets",
+   "source": "ica40",
+   "locator": "section 5(b)(1)",
+   "as_of": "2026-12-11"
+  },
+  {
+   "id": "f098",
+   "text": "Actively managed US corporate bond funds, 1992 to 2014: under some measures of performance, money left after bad returns more readily than it came in after good ones, more so with less liquid holdings and when the market as a whole was illiquid. Preliminary version of June 2015.",
+   "value": null,
+   "unit": "",
+   "source": "gold15",
+   "locator": "abstract; introduction, pages 2 to 5",
+   "as_of": "2014-12-31"
+  },
+  {
+   "id": "f099",
+   "text": "Most bond funds that faced redemptions in March 2020 sold more than was needed to meet them and ended the month with more cash. The views are the authors' own.",
+   "value": null,
+   "unit": "",
+   "source": "bis39",
+   "locator": "key takeaways and page 1",
+   "as_of": "2021-03-17"
+  },
+  {
+   "id": "n01",
+   "text": "Corporate bond fund, SEBI's text: \"Minimum investment in corporate bonds- 80% of total assets (only in AA+ and above rated corporate bonds)\". It names no kind of company.",
+   "value": 80,
+   "source": "mc26",
+   "locator": "para 3.8.2, row 11, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n02",
+   "text": "Banking and PSU debt fund, SEBI's text: \"Minimum investment in Debt instruments of banks, Public Sector Undertakings, Public Financial Institutions and Municipal Bonds - 80% of total assets\".",
+   "value": 80,
+   "source": "mc26",
+   "locator": "para 3.8.2, row 13, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n03",
+   "text": "A scheme carries the name of its category, and words that stress return are not allowed in it.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 3.8.7, page 39",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n04",
+   "text": "Banking and PSU, floating rate, credit risk and corporate bond funds count their asset allocation limits on net assets less the 10% in liquid assets; limits by issuer, group and sector are counted on 100% of net assets. The printed table with 72% is for banking and PSU funds. Liquid assets are cash, government securities, treasury bills and repo on government securities.",
+   "value": [
+    10,
+    72
+   ],
+   "source": "mc26",
+   "locator": "para 5.7.1 and 5.7.2, pages 79 and 80",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n05",
+   "text": "AAA yields and spreads, other readings: 26 March 2020: 1 year 7.76%, 246 bps; 3 years 8.47%, 276 bps; 5 years 7.84%, 141 bps. 26 February 2021: 4.33%, 22 bps; 5.60%, 37 bps; 6.35%, minus 3 bps. May 2022 average: 6.20%, 42 bps; 7.17%, 30 bps; 7.35%, 11 bps. The tables are in the State of the Economy articles and name FIMMDA.",
+   "value": [
+    7.76,
+    246,
+    8.47,
+    276,
+    7.84,
+    141,
+    4.33,
+    22,
+    5.6,
+    37,
+    6.35,
+    -3,
+    6.2,
+    42,
+    7.17,
+    30,
+    7.35,
+    11
+   ],
+   "source": "rbjun22",
+   "locator": "May 2022 in the Bulletin of June 2022; 2020 and 2021 in Table 3 of the Bulletin of March 2021",
+   "as_of": "2022-05-31"
+  },
+  {
+   "id": "n06",
+   "text": "SEBI's text for corporate bond funds and for banking and PSU funds gives no range of duration; several other debt categories have one.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 3.8.2, debt table, pages 32 to 35",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n07",
+   "text": "Risk class and risk-o-meter on 30 November 2026: SBI, ICICI Prudential and Aditya Birla Sun Life, both funds of each: \"relatively high interest rate risk and moderate credit risk\", which is B-III. Risk-o-meter \"Moderate\", and \"Low to Moderate\" for SBI's banking and PSU fund.",
+   "value": null,
+   "source": "sbifs",
+   "locator": "fund pages; same lines in the ICICI Prudential (pages 209 to 213) and Aditya Birla Sun Life (pages 145 to 150) factsheets",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n08",
+   "text": "Invesco's two funds and LIC's banking and PSU fund: \"relatively high interest rate risk and relatively low credit risk\", which is A-III.",
+   "value": null,
+   "source": "invfs",
+   "locator": "pages 91 and 93; LIC factsheet page 68",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n09",
+   "text": "Potential Risk Class: letters A, B, C for the most credit risk (value of 12 or more, 10 or more, below 10); numbers I, II, III for the most interest rate risk (Macaulay duration up to 1 year, up to 3 years, any).",
+   "value": [
+    12,
+    10,
+    3
+   ],
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 103",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n10",
+   "text": "The houses in the fund table are those running these categories on AMFI's list of 24 December 2026 whose own papers for 30 November 2026 opened to an ordinary request. Several others refused. Five of the six houses in the table have both kinds; LIC has a banking and PSU fund only.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages tried",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n11",
+   "text": "FinLit sorted the issuers of four houses (Nippon India, DSP, Franklin Templeton, UTI) by hand on 30 November 2026. LIC Housing Finance and infrastructure trusts were counted with companies and trusts. The houses publish no such split. DSP's roll-down is inferred from holdings.",
+   "value": null,
+   "source": "flm",
+   "locator": "method",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n12",
+   "text": "One issuer: up to 10% of net assets, 12% with approval of trustees and board; within it 10% for AAA, 8% for AA and 6% for A and below, each plus 2 points with approval, in actively managed schemes other than credit risk funds. Government securities, treasury bills, triparty repo on them and debt exchange traded funds are outside.",
+   "value": 12,
+   "source": "mc26",
+   "locator": "para 13.1 item 2, pages 197 and 198",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n13",
+   "text": "Ten largest issuers other than the government, share of net assets: corporate bond funds 50.17% (Nippon India) to 65.36% (DSP); banking and PSU funds 59.03% (Nippon India) to 69.10% (UTI).",
+   "value": [
+    50.17,
+    65.36,
+    59.03,
+    69.1
+   ],
+   "source": "calc",
+   "locator": "every line of the four houses' portfolios",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n14",
+   "text": "Brokerage, transaction cost and statutory levies come on top of the base expense ratio.",
+   "value": null,
+   "source": "regs26",
+   "locator": "regulation 66(7), pages 55 to 57",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n15",
+   "text": "NAV record: 21 corporate bond and 20 banking and PSU schemes on AMFI's list of 24 December 2026, regular plan, growth. Three-year returns: 5.87% to 7.34% and 6.06% to 7.17% a year; five-year returns: 5.18% to 6.38% and 5.18% to 7.57% a year (17 schemes each). Schemes merged or closed earlier are missing.",
+   "value": [
+    5.87,
+    7.34,
+    6.06,
+    7.17,
+    5.18,
+    6.38,
+    7.57
+   ],
+   "source": "calc",
+   "locator": "AMFI NAV history, 1 January 2018 to 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n16",
+   "text": "One group: 20% of net assets, 25% with approval; securities of public sector units, public financial institutions and public sector banks are not counted.",
+   "value": [
+    20,
+    25
+   ],
+   "source": "mc26",
+   "locator": "para 13.1 item 7, pages 200 and 201",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n17",
+   "text": "One sector: 20% of net assets, not counting bank certificates of deposit, government securities, treasury bills, triparty repo on them, short term deposits of scheduled commercial banks and AAA rated securities of public financial institutions and public sector banks. Public sector units are not named. In the financial services sector 10 points more for securities rated AA and above of housing finance companies registered with the National Housing Bank, all housing finance companies together within 20%; 5 points more for securitised retail housing loans and affordable housing loans.",
+   "value": [
+    20,
+    10,
+    5
+   ],
+   "source": "mc26",
+   "locator": "para 13.1 item 8, pages 201 and 202",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n18",
+   "text": "Open ended debt schemes except overnight, liquid, gilt and 10-year gilt funds keep at least 10% of net assets in liquid assets from 1 February 2021, by a circular of 6 November 2020.",
+   "value": 10,
+   "source": "liq20",
+   "locator": "para 4",
+   "as_of": "2020-11-06"
+  },
+  {
+   "id": "n19",
+   "text": "Bonds that absorb losses before shares or can be turned into shares: 10% of the debt portfolio, 5% for one issuer, and 10% of one issuer's such bonds across the fund house. AT1 and Tier 2 bonds are the examples given.",
+   "value": [
+    10,
+    5
+   ],
+   "source": "mc26",
+   "locator": "para 13.1 item 9, page 202",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n20",
+   "text": "A perpetual bond is valued as if it matured 100 years from issue.",
+   "value": 100,
+   "source": "mc26",
+   "locator": "para 10.4.2, page 180",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n21",
+   "text": "Debt and money market securities are valued at the average of the prices given by the valuation agencies.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n22",
+   "text": "Until the agencies price a security that has fallen below investment grade, it is valued with the indicative haircuts they provide.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 10.2.3(d), page 176",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n23",
+   "text": "After a downgrade below investment grade a fund house may split the bond into a segregated portfolio, if the scheme document provides for it.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n24",
+   "text": "Swing pricing in a declared dislocation is compulsory for schemes with a high or very high risk-o-meter in cells A-III, B-II, B-III, C-I, C-II and C-III. In normal times a fund house may choose to use a partial swing. Incoming and outgoing investors both get the adjusted NAV.",
+   "value": 6,
+   "source": "mc26",
+   "locator": "para 5.8, pages 80 to 83",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n25",
+   "text": "A scheme has a first tier benchmark for its category; a second tier benchmark is optional.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 7.22, pages 146 and 147",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n26",
+   "text": "Debt schemes publish their portfolio every fortnight within five days, with the yield of each instrument.",
+   "value": 5,
+   "source": "mc26",
+   "locator": "para 6.1, page 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n27",
+   "text": "Gains on a fund with more than 65% of its proceeds in debt and money market instruments, acquired on or after 1 April 2023, are short-term gains whatever the holding period and are taxed at the slab rate.",
+   "value": 65,
+   "source": "ita",
+   "locator": "section 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n30",
+   "text": "Jorabat Shillong Expressway Limited was a road company of the IL&FS group; its bonds were held by UTI's Banking and PSU Debt Fund among others.",
+   "value": null,
+   "source": "utijsel",
+   "locator": "page 1",
+   "as_of": "2022-05-06"
+  },
+  {
+   "id": "n31",
+   "text": "The road company's bond was 7.5% of the fund on 30 April 2020 and 3.40% on 31 January 2021. Footnote in the factsheet: \"Backed by Annuity from National Highway Authority of India\".",
+   "value": [
+    7.5,
+    3.4
+   ],
+   "source": "utifeb21",
+   "locator": "portfolio table; April 2020 figure from the product note of May 2020",
+   "as_of": "2021-01-31"
+  },
+  {
+   "id": "n32",
+   "text": "No interest was accrued on the bonds for about 43 months.",
+   "value": 43,
+   "source": "utijsel",
+   "locator": "page 1",
+   "as_of": "2022-05-06"
+  },
+  {
+   "id": "n33",
+   "text": "Yes Bank AT1 bonds: ₹3,000 crore issued on 23 December 2016 and ₹5,415 crore on 18 October 2017. Moratorium 5 March 2020; draft scheme of 6 March 2020 with a write-down clause; final scheme of 13 March 2020 without it; write-down on 14 March 2020; set aside by the Bombay High Court on 20 January 2023.",
+   "value": [
+    3000,
+    5415
+   ],
+   "source": "scyes",
+   "locator": "paras 5 to 9 and 15 to 22",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "n34",
+   "text": "The administrator could not use a power that was RBI's; the write-down had to come before the scheme took effect; the observations are limited to these appeals.",
+   "value": null,
+   "source": "scyes",
+   "locator": "paras 63, 72, 73 and 83",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "n40",
+   "text": "Under the 1940 Act a government security is one issued or guaranteed by the United States or by a person controlled or supervised by and acting as an instrumentality of its government under authority granted by Congress.",
+   "value": null,
+   "source": "ica40",
+   "locator": "section 2(a)(16)",
+   "as_of": "2026-12-11"
+  },
+  {
+   "id": "n41",
+   "text": "Investors who redeem get the quoted NAV, and the cost of the sales that follow is borne to a large extent by those who remain, which creates an advantage for the first to leave.",
+   "value": null,
+   "source": "gold15",
+   "locator": "introduction, page 4",
+   "as_of": "2015-06-25"
+  },
+  {
+   "id": "n42",
+   "text": "Funds that started the stress period with larger cash buffers were less likely to add to their cash.",
+   "value": null,
+   "source": "bis39",
+   "locator": "key takeaways and page 1",
+   "as_of": "2021-03-17"
+  },
+  {
+   "id": "n43",
+   "text": "Wealthy individuals, companies, banks and financial institutions made up around 90% of the corpus of debt funds in September 2018, liquid and money market funds counted apart.",
+   "value": 90,
+   "source": "fsr18",
+   "locator": "para 1.20",
+   "as_of": "2018-09-30"
+  },
+  {
+   "id": "n44",
+   "text": "Listed corporate bond issues in India fell 17.9% in April to August 2026 against a year earlier, \"reflecting higher yields\"; 99% of the resources raised in the first half of 2026-27 came by private placement.",
+   "value": [
+    17.9,
+    99
+   ],
+   "source": "mpr",
+   "locator": "section II.2.3",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "n45",
+   "text": "A passive breach of the category's minimum is to be corrected within 30 business days, which the investment committee can extend by up to 60 business days.",
+   "value": [
+    30,
+    60
+   ],
+   "source": "mc26",
+   "locator": "para 3.11, pages 41 and 42",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "g01",
+   "text": "When yields rise, prices of bonds already issued fall. As a bond ages it is priced against yields for a shorter period, so it gains if those are lower and loses if they are higher. A fund that does not replace its bonds with longer ones sees its duration fall. A spread can widen without a default. A gain or a loss reaches the units held on that day.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics; the size of the effect is worked in the calculations",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g02",
+   "text": "Terms used here: AAA is the top rating and AA+ the next step; a basis point is one hundredth of a percentage point; a spread pays for default, for illiquidity and for the wish for safe paper; Tier 2 and AT1 bonds rank below a bank's other bonds.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g05",
+   "text": "Not opened or not found: the Companies Act, 2013; the tribunal order of 12 February 2019; the High Court judgment of 20 January 2023; any step after 15 October 2026 in the Yes Bank appeals, where the Supreme Court's site could not be searched and no official paper on a review was opened; the later state of SEBI's order of 12 April 2021 (the Securities Appellate Tribunal's site did not open); any later step after the tribunal order of 12 February 2019; the cause of the UTI fund's fall of 24 to 25 September 2019; the pages tried for NABARD, REC, PFC and IRFC; the legal status of the five public lenders; DSP's scheme document; RBI's Bulletin of December 2026; other lengths and a longer series for the spread by borrower; the size of the US fund group; part of SEBI's circulars of 21 March to 26 October 2026.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "a01",
+   "text": "Assumptions of the worked figures: a bond bought at 100 with one coupon a year, coupons put back at the coupon rate, a sale after two years, no cost or tax; spread wider by half a point; an issuer at 10% of a fund marked down by half; three-year yields one point higher than 7.17%. A yield of 6.69% is written 1.0669 in the sum.",
+   "value": [
+    100,
+    0.5,
+    10,
+    8.17,
+    1.0669
+   ],
+   "source": "flm",
+   "locator": "assumed for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n46",
+   "text": "SIDBI was set up by an Act of 1989 \"as the principal financial institution\" for promoting, financing and developing small-scale industry.",
+   "value": null,
+   "source": "sidbiact",
+   "locator": "long title, page 1",
+   "as_of": "1989-10-25"
+  },
+  {
+   "id": "n47",
+   "text": "The Court noted that RBI's Master Circular names mutual funds and insurance companies among the investors to whom AT1 bonds may be offered, and found that the bank had offered them to individuals in violation of it. The same paragraph says that the bonds the bank offered directly to individuals \"were beyond the purview of SEBI Regulations\". The judgment does not mention SEBI's fine of 12 April 2021 on the bank.",
+   "value": null,
+   "source": "scyes",
+   "locator": "para 79, pages 33 and 34",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "n48",
+   "text": "Units of the Corporate Debt Market Development Fund are excluded from the base of net assets when asset allocation limits are calculated.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 3.12, page 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n49",
+   "text": "UTI Banking and PSU Debt Fund fell 1.44% between the NAVs of 24 and 25 September 2019.",
+   "value": 1.44,
+   "source": "calc",
+   "locator": "AMFI NAV history, scheme 126939",
+   "as_of": "2019-09-25"
+  },
+  {
+   "id": "h05",
+   "text": "RBI's Bulletin of December 2026 came out on 24 December 2026; the release says the policy rate was raised by 50 basis points.",
+   "value": 50,
+   "source": "rbdec26",
+   "locator": "whole release",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "h02",
+   "text": "The common advertisement code of 18 December 2026 starts on 8 April 2027.",
+   "value": null,
+   "source": "adcode",
+   "locator": "paras 2 and 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "h03",
+   "text": "Proposed: a colour-coded Credit Risk-o-Meter with six levels in offer documents and advertisements of bonds. It is about bonds sold to investors, not about fund schemes.",
+   "value": null,
+   "source": "dhcrom",
+   "locator": "paras 1 to 5",
+   "as_of": "2026-08-13"
+  },
+  {
+   "id": "h04",
+   "text": "RBI released draft directions on 4 December 2026 that would let banks issue general-purpose bonds of more than one year in rupees; planned start 1 April 2027; comments closed on 25 December 2026. The release was read, the directions were not.",
+   "value": null,
+   "source": "bankbond",
+   "locator": "whole release",
+   "as_of": "2026-12-04"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "total",
+   "args": {
+    "values": [
+     167408.97,
+     75298.02
+    ]
+   },
+   "result": 242707.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,42,707 crore"
+  },
+  {
+   "id": "c02",
+   "fn": "less",
+   "args": {
+    "amount": 8.29,
+    "minus": 1.21
+   },
+   "result": 7.08,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.08%"
+  },
+  {
+   "id": "c03",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0109
+   },
+   "result": 1090.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,090"
+  },
+  {
+   "id": "c04",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.014
+   },
+   "result": 1400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,400"
+  },
+  {
+   "id": "c05",
+   "fn": "share_of",
+   "args": {
+    "amount": 90,
+    "share": 0.8
+   },
+   "result": 72.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "72%"
+  },
+  {
+   "id": "c05b",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 72
+   },
+   "result": 28,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "28%"
+  },
+  {
+   "id": "c06",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0361
+   },
+   "result": 3610.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,610"
+  },
+  {
+   "id": "c07",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0227
+   },
+   "result": 2270.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,270"
+  },
+  {
+   "id": "c08",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.002867
+   },
+   "result": 287.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹287"
+  },
+  {
+   "id": "c09",
+   "fn": "ratio",
+   "args": {
+    "part": 3.61,
+    "whole": 0.2867
+   },
+   "result": 12.6,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "12.6 times"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 107.1,
+    "whole": 1.0669
+   },
+   "result": 100.38,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "100.38"
+  },
+  {
+   "id": "c11",
+   "fn": "total",
+   "args": {
+    "values": [
+     7.6041,
+     7.1,
+     100.384291
+    ]
+   },
+   "result": 115.09,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "115.09"
+  },
+  {
+   "id": "c12",
+   "fn": "cagr",
+   "args": {
+    "start": 100,
+    "end": 115.088391,
+    "years": 2
+   },
+   "result": 0.0728,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.28%"
+  },
+  {
+   "id": "c13",
+   "fn": "total",
+   "args": {
+    "values": [
+     7.433743,
+     6.864662,
+     85.086314
+    ]
+   },
+   "result": 99.38,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "99.38"
+  },
+  {
+   "id": "c14",
+   "fn": "total",
+   "args": {
+    "values": [
+     8.698025,
+     8.05,
+     99.384719
+    ]
+   },
+   "result": 116.13,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "116.13"
+  },
+  {
+   "id": "c15",
+   "fn": "cagr",
+   "args": {
+    "start": 100,
+    "end": 116.132744,
+    "years": 2
+   },
+   "result": 0.0776,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.76%"
+  },
+  {
+   "id": "c16",
+   "fn": "total",
+   "args": {
+    "values": [
+     6.858263,
+     6.399424,
+     87.213227
+    ]
+   },
+   "result": 100.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "100.47"
+  },
+  {
+   "id": "c17",
+   "fn": "cagr",
+   "args": {
+    "start": 100,
+    "end": 115.711139,
+    "years": 2
+   },
+   "result": 0.0757,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.57%"
+  },
+  {
+   "id": "c18",
+   "fn": "total",
+   "args": {
+    "values": [
+     6.79486,
+     6.281649,
+     84.816737
+    ]
+   },
+   "result": 97.89,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "97.89"
+  },
+  {
+   "id": "c19",
+   "fn": "cagr",
+   "args": {
+    "start": 100,
+    "end": 113.133471,
+    "years": 2
+   },
+   "result": 0.0636,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.36%"
+  },
+  {
+   "id": "c20",
+   "fn": "share_of",
+   "args": {
+    "amount": 2.27,
+    "share": 0.5
+   },
+   "result": 1.1,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "1.1%"
+  },
+  {
+   "id": "c21",
+   "fn": "total",
+   "args": {
+    "values": [
+     11.68,
+     11.22,
+     11.09,
+     10.68
+    ]
+   },
+   "result": 44.67,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "44.67%"
+  },
+  {
+   "id": "c22",
+   "fn": "less",
+   "args": {
+    "amount": 8.3,
+    "minus": 8.05
+   },
+   "result": 0.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.25 points"
+  },
+  {
+   "id": "c23",
+   "fn": "share_of",
+   "args": {
+    "amount": 10,
+    "share": 0.5
+   },
+   "result": 5.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "5%"
+  },
+  {
+   "id": "c24",
+   "fn": "less",
+   "args": {
+    "amount": 6.35,
+    "minus": 4.33
+   },
+   "result": 2.02,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.02 points"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 0.55,
+    "whole": 1.09
+   },
+   "result": 0.5,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "50%"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 3.2,
+    "whole": 1.21
+   },
+   "result": 2.6,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.6 years"
+  },
+  {
+   "id": "c26",
+   "fn": "less",
+   "args": {
+    "amount": 5.8477,
+    "minus": 5.7481
+   },
+   "result": 0.1,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10 points"
+  },
+  {
+   "id": "c28",
+   "fn": "total",
+   "args": {
+    "values": [
+     67.3,
+     3.71
+    ]
+   },
+   "result": 71.01,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "71.01%"
+  },
+  {
+   "id": "c29",
+   "fn": "total",
+   "args": {
+    "values": [
+     62.53,
+     8.35
+    ]
+   },
+   "result": 70.88,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "70.88%"
+  },
+  {
+   "id": "c30",
+   "fn": "total",
+   "args": {
+    "values": [
+     46.57,
+     24.23
+    ]
+   },
+   "result": 70.8,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "70.80%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "Corporate bond funds hold at least 80% in AA+ and above rated corporate bonds.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/126, para 2(iv); now Master Circular of 20 March 2026, para 3.8.2",
+   "effective": "2017-12-04",
+   "source": "c17d",
+   "applies_to": "corporate bond funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "Banking and PSU funds hold at least 80% in debt of banks, public sector undertakings and public financial institutions.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, annexure page 6; now Master Circular of 20 March 2026, para 3.8.2",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "banking and PSU funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "Municipal bonds count towards that 80%.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/126, para 2(v); now Master Circular of 20 March 2026, para 3.8.2",
+   "effective": "2017-12-04",
+   "source": "c17d",
+   "applies_to": "banking and PSU funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r04",
+   "rule": "The category is called Banking and PSU Debt Fund, and a scheme's name is the name of its category, with no words that stress return.",
+   "instrument": "SEBI circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; existing schemes had until 26 August 2026; now Master Circular of 20 March 2026, paras 3.8.2, 3.8.7 and 3.8.9",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "mutual fund schemes; existing schemes had six months",
+   "effective_basis": "issue",
+   "other_dates": "26 August 2026: last date for existing schemes, printed in para 3.8.9"
+  },
+  {
+   "id": "r05",
+   "rule": "The category share of 80% is worked out on net assets without the 10% held as liquid assets, printed as at least 72% for banking and PSU funds. Limits by issuer, group and sector use all net assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583, para 3 and annexure A; now Master Circular of 20 March 2026, para 5.7.2",
+   "effective": "2021-06-25",
+   "source": "lrm21",
+   "applies_to": "banking and PSU, floating rate, credit risk and corporate bond funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r06",
+   "rule": "Open ended debt schemes hold at least 10% of net assets in liquid assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 4; now Master Circular of 20 March 2026, para 5.7",
+   "effective": "2021-02-01",
+   "source": "liq20",
+   "applies_to": "open ended debt schemes except overnight, liquid, gilt and 10-year gilt funds",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r07",
+   "rule": "Each debt scheme sits in one of nine cells of the Potential Risk Class matrix: the most interest rate risk it may take (Macaulay duration up to 1 year, up to 3 years, any) against the most credit risk it may take (credit risk value of 12 or more, 10 or more, below 10). Moving to a riskier cell is a change of a fundamental attribute.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573, para 28; now Master Circular of 20 March 2026, para 6.18 (pages 98 to 103)",
+   "effective": "2021-12-01",
+   "source": "prc",
+   "applies_to": "all the existing debt schemes and all the debt schemes to be launched",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r08",
+   "rule": "A scheme may hold up to 10% of net assets in the debt of one issuer, or 12% with the approval of the trustees and the board.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 1, as amended in 2016 and 2021; now Master Circular of 20 March 2026, para 13.1 item 2 (page 197)",
+   "effective": "2016-02-12",
+   "source": "reg96",
+   "applies_to": "mutual fund schemes, for debt instruments rated not below investment grade; government securities, treasury bills, triparty repo on them and debt exchange traded funds are outside",
+   "effective_basis": "start",
+   "start_read": "consolidated 1996 Regulations, Seventh Schedule clause 1, footnote 370, page 128: \"w.e.f. 12-02- 2016\""
+  },
+  {
+   "id": "r09",
+   "rule": "Within that limit, one issuer may be at most 10% if rated AAA, 8% if AA and 6% if A or below; each may rise by 2 points with approval, inside the 12% cap. Schemes that existed on the date of the circular keep earlier holdings until those mature.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2022/164; now Master Circular of 20 March 2026, para 13.1",
+   "effective": "2022-11-29",
+   "source": "iss22",
+   "applies_to": "actively managed mutual fund schemes other than credit risk funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r10",
+   "rule": "One business group may be at most 20% of net assets, 25% with approval, not counting public sector undertakings, public financial institutions and public sector banks. Groups of the sponsor and the fund house: 10%, 15% with approval.",
+   "instrument": "SEBI Master Circular of 20 March 2026, para 13.1 item 7; the first circulars are not cited for this date",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "debt schemes, investments in instruments issued by group companies",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r11",
+   "rule": "One sector may be at most 20% of net assets. In the financial services sector 10 points more are allowed for securities rated AA and above of housing finance companies registered with the National Housing Bank, with all housing finance companies together at most 20%, and 5 points more for securitised retail housing loans and affordable housing loans. Bank certificates of deposit, government paper, short term deposits and AAA securities of public financial institutions and public sector banks are not counted.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, paras D and G, at once for new schemes and by 1 April 2020 for existing open ended schemes; that date moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 13.1 item 8",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "existing open ended debt schemes",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed date for existing schemes; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r12",
+   "rule": "Unlisted debentures may be at most 10% of the debt portfolio, and only if plain, rated, secured and paying interest monthly. Holdings made before the rule may run to maturity.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, part B, in two steps: 15% as on 31 March 2020 and 10% as on 30 June 2020; now Master Circular of 20 March 2026, para 13.1 item 3 (page 198)",
+   "effective": "2020-06-30",
+   "source": "oct19",
+   "applies_to": "mutual fund schemes, for unlisted non-convertible debentures",
+   "effective_basis": "start",
+   "other_dates": "31 March 2020 was the first step, at 15%",
+   "start_read": "SEBI circular of 1 October 2019, para B(2)(a), page 2: the timeline table prints \"30/06/2020\" for the 10% limit"
+  },
+  {
+   "id": "r13",
+   "rule": "Unrated debt may be at most 5% of net assets, with prior approval of the boards of the fund house and the trustee.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104; now Master Circular of 20 March 2026, para 13.1 item 4 (page 199)",
+   "effective": "2019-10-01",
+   "source": "oct19",
+   "applies_to": "debt and money market instruments that are generally not rated",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r14",
+   "rule": "Debt with structured obligations or credit enhancement, where the rating without the support is below investment grade, may be at most 10% of the debt portfolio and 5% for one group; securitised debt is not counted. Debt backed by shares needs cover of at least four times, counted at the market value of the shares.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, paras C and G; now Master Circular of 20 March 2026, para 13.1 item 10 (page 203)",
+   "effective": "2020-01-01",
+   "source": "oct19",
+   "applies_to": "fresh investments by debt schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r15",
+   "rule": "Perpetual bonds and others that can be written off or turned into shares may be at most 10% of the debt portfolio, 5% for one issuer, and at most 10% of one issuer's such bonds across the house.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2021/032; now Master Circular of 20 March 2026, para 13.1 item 9",
+   "effective": "2021-04-01",
+   "source": "perp21",
+   "applies_to": "debt instruments with special features held by mutual fund schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r16",
+   "rule": "A perpetual bond is valued as if it matured 100 years after it was issued.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2021/032, paras 8 and 10; now Master Circular of 20 March 2026, para 10.4",
+   "effective": "2021-04-01",
+   "source": "perp21",
+   "applies_to": "all perpetual bonds held by mutual funds, for valuation",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r17",
+   "rule": "Bank perpetual (AT1) bonds reached that 100 years in steps: 10 years until 31 March 2022, 20 years from 1 April 2022 to 30 September 2022, 30 years from 1 October 2022 to 31 March 2023, then 100 years from issue. Tier 2 bonds use their contract maturity.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2021/034, para 2; for the last step now Master Circular of 20 March 2026, para 10.4.2",
+   "effective": "2023-04-01",
+   "source": "glide21",
+   "applies_to": "existing as well as new bonds issued under Basel III framework",
+   "effective_basis": "start",
+   "other_dates": "the table prints 31 March 2022, 1 April 2022, 30 September 2022, 1 October 2022 and 31 March 2023 as the ends and starts of the steps"
+  },
+  {
+   "id": "r18",
+   "rule": "Debt and money market securities are valued at the average of the prices given by the valuation agencies; spreading a gain evenly to maturity (amortisation) ended.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102, which printed 1 April 2020; timeline moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 10.2.3 (pages 173 to 178)",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "all money market and debt securities irrespective of residual maturity",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed start; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r19",
+   "rule": "A security below investment grade is valued at the price the valuation agencies give or, until they give one, after the indicative haircuts these agencies provide; a lower traded price of the minimum size is used instead. A fund house may depart from this if it records, reports and publishes its reasons.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/41; now Master Circular of 20 March 2026, para 10.2.3",
+   "effective": "2019-03-22",
+   "source": "val19m",
+   "applies_to": "money market and debt securities rated below investment grade",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r20",
+   "rule": "After a downgrade below investment grade a fund house may split the hit bond into a segregated portfolio (side pocket): holders get equal units in it, cannot redeem them, and are paid as money is recovered.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160; now Master Circular of 20 March 2026, para 5.5 (pages 73 to 78)",
+   "effective": "2018-12-28",
+   "source": "seg18",
+   "applies_to": "AMCs, for debt and money market instruments of a scheme, if the scheme document provides for it",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r21",
+   "rule": "Swing pricing: when SEBI declares a market dislocation, the NAV of high risk debt schemes in cells A-III, B-II, B-III, C-I, C-II and C-III is cut by at least 1% to 2%, so those who leave bear the cost of selling; those who enter get the same adjusted NAV. Redemptions up to ₹2 lakh per investor per scheme are exempt.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, which printed 1 March 2022; start moved to 1 May 2022 by circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24 of 25 February 2022; now Master Circular of 20 March 2026, para 5.8 (pages 80 to 83)",
+   "effective": "2022-05-01",
+   "source": "swingx",
+   "applies_to": "open ended debt schemes except overnight funds, gilt funds and 10-year gilt funds; compulsory for those with high or very high risk in the cells named",
+   "effective_basis": "start",
+   "other_dates": "1 March 2022 was the first printed start; the circular of 25 February 2022 put it off"
+  },
+  {
+   "id": "r22",
+   "rule": "Specified debt schemes put 0.25% of their assets, and their fund houses 0.02% of those assets, in the Corporate Debt Market Development Fund, a backstop that in a market dislocation buys from them listed investment-grade corporate bonds with up to five years left, paying 90% in cash and 10% in its own units. The fund house pays its part once.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; now Master Circular of 20 March 2026, chapter 18 (pages 272 to 276)",
+   "effective": "2023-07-27",
+   "source": "cdinv",
+   "applies_to": "open ended debt oriented schemes and conservative hybrid funds, excluding overnight funds, gilt funds, index funds and ETFs, and their AMCs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r23",
+   "rule": "Debt schemes are compared with a first tier index for their category; a second one is optional. Indices are total return.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 1, 2, 4 and 5; now Master Circular of 20 March 2026, para 7.22",
+   "effective": "2021-12-01",
+   "source": "bench21",
+   "applies_to": "mutual fund schemes, first tier benchmarks published under para 3(a)",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r24",
+   "rule": "For open ended debt schemes the first tier index follows AMFI's list by Potential Risk Class; the index makers named are CRISIL and NSE.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 3(b) and 5, which printed 1 January 2022; start moved to 1 April 2022, as AMFI's letter of 31 March 2022 tells; now Master Circular of 20 March 2026, para 7.22.3(b)",
+   "effective": "2022-04-01",
+   "source": "amfib22",
+   "applies_to": "open ended debt schemes",
+   "effective_basis": "start",
+   "other_dates": "1 January 2022 was the first printed start; AMFI's letter says SEBI extended it. SEBI's own extension was not found"
+  },
+  {
+   "id": "r25",
+   "rule": "Debt schemes publish their full portfolio every fortnight, within five days, with the yield of each instrument.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/130; now Master Circular of 20 March 2026, para 6.1",
+   "effective": "2020-10-01",
+   "source": "rfq20",
+   "applies_to": "debt schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r26",
+   "rule": "The base expense ratio of an open ended scheme that is not equity oriented is capped by size, from 1.85% on the first ₹500 crore down to 0.70% on the last slab; index funds and ETFs 0.90%; close ended debt schemes 0.80%. Brokerage, transaction cost and levies come on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7) (pages 55 to 57)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended schemes other than equity oriented schemes, index funds, ETFs, and close ended debt schemes",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r27",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "r28",
+   "rule": "Debt fund units bought before 1 April 2023 are long-term after 24 months, or after 12 months if listed on an exchange; listed bonds after 12 months. The long-term rate is 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date after which section 76 applies"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  },
+  {
+   "id": "a2",
+   "change": "A colour-coded Credit Risk-o-Meter with six levels in offer documents and advertisements of bonds. It is about bonds sold to investors, not about fund schemes.",
+   "stage": "consultation paper; comments closed 3 September 2026",
+   "announced": "2026-08-13",
+   "expected": "not announced",
+   "source": "dhcrom"
+  },
+  {
+   "id": "a3",
+   "change": "Banks may be allowed to issue general-purpose bonds in India, which would widen what debt funds can buy. RBI released draft directions for comment the same day; the release was read, the directions were not.",
+   "stage": "draft directions; comments closed 25 December 2026",
+   "announced": "2026-12-04",
+   "expected": "2027-04-01",
+   "source": "bankbond"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between a corporate bond fund and a banking and PSU fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a corporate bond fund lose money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a banking and PSU fund backed by the government?",
+   "bank_ids": []
+  },
+  {
+   "q": "What does roll-down mean in a debt fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "When does roll-down cost money instead of adding it?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much of a banking and PSU fund can be in other bonds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which of the two categories has given higher returns?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do these funds hold AT1 bonds of banks?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which benchmark is used for a corporate bond fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How are gains from these funds taxed?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/economy/credit-ratings-and-independent-directors",
+   "/learn/sectors/financial-services/capital-markets/ratings",
+   "/learn/economy/bank-credit-and-deposits",
+   "/learn/tools/mutual-fund-score"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "For a corporate bond fund SEBI's Master Circular of 20 March 2026 asks for a minimum of 80% in corporate bonds and adds the words \"only in AA+ and above rated corporate bonds\"."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "The gain comes from the slope of the yield curve and needs no fall in rates."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Neither category has a duration limit in its definition."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Spread = yield of the bond − yield of a government bond of the same length"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Limits by issuer, group and sector are still counted on the whole of net assets."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The planned start is 1 April 2027 and comments closed on 25 December 2026."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "That is section 76 of the Income-tax Act, 2025 (earlier section 50AA)."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The other quarter is free of the test."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "On 14 March 2020 the bank's administrator wrote them down all the same."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "A few large buyers therefore matter to the price."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "If the market came to doubt it, the bonds of all five could fall together."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A steady fall points to a roll-down."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 48,
+  "calcs_recomputed": 31,
+  "findings": 18,
+  "fixed": 18,
+  "notes": 10
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report, RBI's yield table and the five houses' factsheets each quarter; redo the issuer count and the NAV record twice a year; look again for any later step in the Yes Bank appeals; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any later step after the Supreme Court judgment of 15 October 2026 on Yes Bank AT1 bonds",
+   "RBI directions on general-purpose bonds issued by banks",
+   "RBI Bulletin: AAA yields and spreads, and whether the curve is still inverted",
+   "Any SEBI circular on issuer, group or sector limits, or on the category text",
+   "AMFI list of first tier benchmarks",
+   "Finance Bill, 2027: section 76 of the Income-tax Act, 2025"
+  ]
+ },
+ "glossary": {
+  "AA+": "The rating one step below AAA, and the lowest that counts towards a corporate bond fund's category share.",
+  "Basis point (bps)": "One hundredth of a percentage point; 100 basis points make 1 point.",
+  "Spread over G-sec": "The yield of a bond less the yield of a government security of the same length.",
+  "Five public lenders": "In this document: NABARD, SIDBI, REC, PFC and IRFC. The name is FinLit's, not SEBI's.",
+  "Roll-down": "The gain or loss a bond makes as it gets shorter and is priced against another point of the yield curve.",
+  "Inverted curve": "A yield curve on which shorter bonds pay more than longer ones.",
+  "Issuer limit": "The most that a scheme may put in the debt of one borrower.",
+  "Potential Risk Class": "A cell from A-I to C-III that states the most interest rate and credit risk a debt scheme may take.",
+  "AT1 bond": "A perpetual bank bond that can be written off or turned into shares when the bank is in trouble.",
+  "Tier 2 bond": "A dated bank bond that ranks below ordinary bonds and can also absorb losses.",
+  "Municipal bond": "A bond issued by a city corporation or similar local body."
+ }
+}
