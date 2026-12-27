@@ -439,8 +439,13 @@ def plain_pieces(pieces: Any) -> List[Any]:
 # 75 "fact builder"); until they are cleaned, such a sentence must not become a line of an answer. A trailing attribution to the pack
 # (", FinLit's pack records", "as recorded in FinLit's pack v44") is cut, removing words only; a sentence still holding a working word goes,
 # and so does a line left with no sentence. Literal words, bounded gaps (CodeQL).
-_WORKING = re.compile(r"\b(?:the|FinLit's|team's|our|this|its) pack(?:'s)?\b|\bpack(?:'s)? (?:words|text|names|records|says|v\d{1,4})\b|"
-                      r"\bfact files?\b|\bfact builder\b|\baggregate\.|\bregistry is not built\b|\bstored on FinLit when\b", re.I)
+# FinLit's own working words only: "pack" and "aggregate" are ordinary words in FMCG, tobacco, batteries and pharma ("its pack sizes", "the
+# pack price", "the battery pack", "rose 12% in aggregate."), so the pack counts only as FinLit's, by version, by its words, with a reporting
+# word after it or as the place a thing is said to be (the coordinator's review of #2837, 27 Dec 2026).
+_WORKING = re.compile(r"\b(?:FinLit's|[Tt]eam's) pack\b|\bpack v\d{1,4}\b|\b[Tt]he pack's (?:words|text|names)\b|"
+                      r"\b(?:[Tt]he|[Tt]his) pack (?:names|records|says|notes|shows|holds|gives|lists)\b|"
+                      r"\b(?:[Aa]ccording to|in) the pack(?=[,.;:)]|$)|"
+                      r"\b[Ff]act files?\b|\b[Ff]act builder\b|\baggregate\.[a-z]|\bregistry is not built\b|\bstored on FinLit when\b")
 _PACK_SAYS = re.compile(r",? (?:as recorded in|as stated in|according to|from|in|per) FinLit's pack(?: v\d{1,4})?(?: of \d{1,2} [A-Z][a-z]{2} \d{4})?"
                         r"(?=[.;,]|$)|,? FinLit's pack (?:records|says|notes|shows)(?=[.;,]|$)")
 _CITE_TAIL = re.compile(r"\((?:FinLit Learn|FinLit)[^()]{0,400}\)[ \t]{0,20}\.?[ \t]{0,20}")   # matched whole from the last "(FinLit"

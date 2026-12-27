@@ -17,6 +17,9 @@ CITE = " (FinLit Learn: Vega Textiles › Questions people ask · 24 Dec 2026, f
     ("- Market-share moves: The fact file gives each company's share only for today.", None),
     ("- Deals: none is in the fact builder yet.", None),
     ("- The KPI registry is not built for this sector.", None),
+    ("- Vega Foods leads the category. The pack names twelve makers in all." + CITE, "- Vega Foods leads the category." + CITE),
+    ("- Exports rose 8%. According to the pack, prices fell.", "- Exports rose 8%."),
+    ("- Margins held. Totals are from aggregate.sum of the rows.", "- Margins held."),
 ])
 def test_working_words_are_cut_or_the_sentence_goes(line, want):
     assert ladder.without_working_words(line) == want
@@ -27,6 +30,10 @@ def test_working_words_are_cut_or_the_sentence_goes(line, want):
     "- A pack of cards costs ₹100.", "- Packaging makers grew 4%.",
     "- The Vega tariff of 40% ended on 7 Feb 2026." + CITE,
     "- Ratios as shown. (FinLit Learn: Packs › The pack text · 24 Dec 2026, finlitventures.com/learn/x#p)",   # a cite is never read
+    # the coordinator's six (27 Dec 2026): "pack" and "aggregate" as ordinary words of an industry stay
+    "- Vega Foods raised its pack sizes in Jul–Sep 2026.", "- The pack price of ₹10 held for a year.",
+    "- The pack of twenty cigarettes costs ₹340.", "- Udaan Cells' battery pack lasts 8 years; its pack voltage is 48 V.",
+    "- This pack format sells mostly in villages.", "- Sales of the 14 listed makers rose 12% in aggregate.",
 ])
 def test_a_line_without_working_words_comes_back_as_it_is(line):
     assert ladder.without_working_words(line) == line
