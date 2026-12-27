@@ -9,6 +9,9 @@ own pass condition where the task states one. An answer is scored like the quest
 model), plus the prompt's own checks (`must` patterns that must appear, `must_not` patterns that must not). The verdict:
   * pass: score at least rule.pass, no advice-like wording, and the prompt's own checks met;
   * fail whatever the score when no line of the answer is on the question's subject and topic (graders_local.on_topic; 22 Dec 2026);
+  * fail whatever the score when the answer is led by a FinLit Learn FAQ that answers another question (leadcheck.lead_answers; 27 Dec 2026);
+  * at best "partial" when a content word of the question is in neither the leading FAQ's question nor its answer, or the answer opens with
+    "The closest question FinLit answers is:", unless a person pinned the pair (leadcheck.not_a_pass, leadcheck.PINS; 27 Dec 2026);
   * partial: score at least rule.partial;
   * fail: below that, or no answer;
   * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
@@ -114,6 +117,16 @@ def my_money_off_subject(question: Optional[str], text: Optional[str]) -> bool:
 
 def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
             engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
+    v = _verdict(score, fixed, answered, text, question, engine, named)
+    if v == "pass" and question and text:
+        from .leadcheck import not_a_pass     # the coordinator, 27 Dec 2026: an asked word the leading FAQ leaves out is at best "partial"
+        if not_a_pass(question, text):
+            return "partial"
+    return v
+
+
+def _verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
+             engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
@@ -125,6 +138,9 @@ def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text:
     if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
         from .graders_local import ON_TOPIC, on_topic
         if on_topic(question, text) < ON_TOPIC or my_money_off_subject(question, text):
+            return "fail"
+        from .leadcheck import lead_answers   # the coordinator, 27 Dec 2026: an FAQ lead that answers another question is a fail
+        if not lead_answers(question, text)[0]:
             return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
