@@ -637,6 +637,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             and not evidence.answers(cd, question):
         log.info("ask: the %s card does not answer the question; the written answer runs", cd.get("kind"))
         cd = None
+    if cd is not None and kind == "question" and explainswitch.on() and not owndata.asks(question, body.history, wn):
+        from . import answergeneral
+        if answergeneral.card_gives_way(cd, question):              # WRITER (the coordinator, 27 Dec 2026, 16:01): the designed answer wins
+            log.info("ask: the %s card gives way to the designed answer", cd.get("kind"))
+            cd = None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.

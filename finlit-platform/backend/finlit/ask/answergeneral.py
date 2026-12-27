@@ -1403,6 +1403,27 @@ def reported_line(question: str) -> str:
     return f"FinLit doesn't hold {said}."
 
 
+_CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^.]{0,80}:|\(FinLit Learn, Full report\)\s{0,2}$|"
+                           r"\bside by side from the FinLit Glossary\b", re.I)
+
+
+def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
+    """With the explained answers on, a designed answer wins over a plain card (the coordinator, 27 Dec 2026, 16:01): a Glossary card (one
+    meaning, or meanings side by side) gives way, and so does any card whose line one repeats the question, is a heading ("Key highlights:
+    Banks (FinLit Learn, Full report)") or says "side by side from the FinLit Glossary". A card with a held figure the question asks (the
+    Nifty's 52-week high, MKT-03), a worked sum or a comparison in its own words stays. Pure: tested."""
+    if not card:
+        return False
+    if str(card.get("kind") or "") in ("define", "terms"):
+        return True
+    first = next((x for x in str(card.get("text") or "").splitlines() if x.strip()), "")
+    first = re.sub(r"^[-*#>\s]{0,6}|\*\*", "", first).strip()
+    norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
+    if norm(first) and norm(first) == norm(question):
+        return True                                                 # CUR-10, ECO-10, REG-03, ALT-17: the question said back
+    return bool(_CARD_HEADING.search(first))                        # DEEP-banks, M6-7; EDU-07, FIS-04
+
+
 _PACK_CLAUSE = re.compile(r",?\s(?:as\s)?(?:FinLit's|the team's|the)\spack\srecords(?:\sthem|\sit)?\b", re.I)
 _PACK_NAME = re.compile(r"\b(?:FinLit's|the team's)\spack\b", re.I)
 _PACK = re.compile(r"\bpacks?\b", re.I)
@@ -1736,7 +1757,14 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     between = f"the difference between {m.group(1).strip()}" if m and len(m.group(1).split()) <= 12 else ""
     if several or between:                                          # a difference asked is the subject, never one of its terms (GDP / GVA)
         terms = [t for _, t, _ in named[:3]]
-        if between:                                                 # REG-06: a term that only qualifies a thing compared ("SEBI-registered") is no thing
+        try:                                                        # FIS-04, EDU-02: the side-by-side card's own finder sees every side
+            from . import cards as _cards
+            alt = (_cards.many_terms(q) or _cards.two_terms(q) or []) if between else []
+        except Exception:  # noqa: BLE001
+            alt = []
+        if len(alt) > len(terms):
+            terms = list(alt)
+        if between and not len(alt) == len(terms) > 0:                                                 # REG-06: a term that only qualifies a thing compared ("SEBI-registered") is no thing
             sides = [x.strip().lower() for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()]
             terms = [t for t in terms if any(_bare_name(str(t.get("term") or "")) and x.endswith(_bare_name(str(t.get("term") or ""))) or
                                              x.endswith(str(t.get("term") or "").lower()) for x in sides)]
@@ -1748,7 +1776,7 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         written0 = next((w for a, t, w in named if t is term), "") if term else ""
         if term and written0 and not _is_the_subject(q, written0):
             term, rejected = None, True                                            # CUR-09: "real effective exchange rate" asks REER, not the exchange rate
-        if term and subject == str(term.get("term") or "").strip():
+        if term and re.sub(r"^the\s", "", subject or "", flags=re.I) == str(term.get("term") or "").strip():   # PFT-05: "the 50/30/20 ... rule"
             terms = [term]
             at = next((a for a, t, _ in named if t is term), -1)
             written = next((w for a, t, w in named if t is term), "")
@@ -1776,9 +1804,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
             continue
         meaning = " ".join(str(term["meaning"]).split())
-        if D.words_in(meaning, {}) > 120 or D.typed_figure(meaning):
+        if D.words_in(meaning, {}) > 120:
             continue                                                # a meaning not shown is no source (M5-Q9's two terms)
         sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
+        if sid and D.typed_figure(meaning):
+            meaning = made.named(meaning, sid, "")                  # PFT-05: "about 50% for needs": each figure a cell of the Glossary entry
+            if D.typed_figure(meaning):
+                continue
         if sid:
             blocks.append({"kind": "definition", "term": str(term["term"]), "text": meaning, "source": sid})
     for x in links or []:
@@ -1793,9 +1825,12 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if D.words_in(side, {}) <= LINE_ONE:
             blocks = [{"kind": "verdict", "text": side, "sources": [b["source"] for b in defs]},
                       {"kind": "nothold", "text": "FinLit holds no text comparing them."}]
-        else:
-            blocks = [{"kind": "verdict", "text": f"FinLit holds no text comparing {' and '.join(_short(b['term']) for b in defs)}; what each means follows."},
-                      *defs]
+        else:                                                       # the coordinator (27 Dec 2026, 16:01, FIS-04): the meanings side by side
+            first = defs[0]
+            line = f"{first['term']}: {_sentences(first['text'])[0].rstrip('.')}."
+            blocks = [{"kind": "verdict", "text": line, "sources": [first["source"]]},
+                      *([{**first, "text": " ".join(_sentences(first["text"])[1:])}] if _sentences(first["text"])[1:] else []),
+                      *defs[1:], {"kind": "nothold", "text": "FinLit holds no text comparing them."}]
     if terms and not defs and not between and not several and not page:
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     from .answerseries import asked as _series
@@ -1826,6 +1861,12 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             blocks = [{"kind": "verdict", "text": line, "sources": [b["source"]]},
                       *([{**b, "text": " ".join(more)}] if more else []),
                       {"kind": "nothold", "text": rest}]
+    for b in blocks:                                                # PFT-05: "50/30/20" in a Glossary name is the entry's own figure, named by it
+        sid = b.get("source") or (b.get("sources") or [None])[0]
+        if sid and isinstance(b.get("text"), str) and D.typed_figure(b["text"]):
+            b["text"] = made.named(b["text"], sid, "")
+    if made.cells and not any(b["kind"] == "scope" for b in blocks):
+        blocks.insert(1, {"kind": "scope", "text": "From FinLit's Glossary."})
     if made.sources:
         blocks.append({"kind": "sources", "items": made.sources})
     doc = {"v": D.VERSION, "type": kind, "subject": {"kind": "concept", "id": _slug(name or "not-held"), "name": name or q[:80]},
