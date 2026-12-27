@@ -585,7 +585,9 @@ def test_a_table_on_another_subject_is_never_the_closest_answer():
     assert G.closest(q, [eng, svc]) is not None                                                           # the services table answers
 
 
-def test_with_nothing_on_the_subject_the_glossary_meaning_comes_first_then_what_is_not_held():
+def test_with_nothing_on_the_subject_line_one_says_what_is_not_held_then_the_meaning():
+    # the coordinator, 27 Dec 2026 (10:30): line one says what isn't held by its subject, the definition below; the meaning leads only
+    # when what the term is was asked (EDU-08, below)
     q = "What is the put-call ratio telling us about the Nifty?"                                          # MKT-23
     off = _faqp("Factor ETFs", "Do factor ETFs cost more than a Nifty 50 ETF?", "Yes: expense ratios of 0.3% to 0.5% against about 0.05%.")
     gloss = {"role": "meaning", "kind": "definition", "source": "FinLit Glossary › Put-call ratio (PCR)", "link": "finlitventures.com/glossary#pcr",
@@ -593,9 +595,14 @@ def test_with_nothing_on_the_subject_the_glossary_meaning_comes_first_then_what_
                      "more puts than calls.", "date": "27 Dec 2026"}
     doc = G.general(q, [off, gloss], [])
     assert doc is not None and D.validate(doc) == []
+    assert _kinds(doc)[0] == "verdict" and doc["blocks"][0]["text"].startswith("FinLit does not hold")
+    assert any(b["kind"] == "definition" for b in doc["blocks"]) and "factor" not in D.to_text(doc).lower()   # nothing made of the other FAQ
+    meaning = {**gloss, "source": "FinLit Glossary › Opportunity cost", "text": "The value of the best alternative you give up when you choose."}
+    doc = G.general("What is opportunity cost, with an investing example?", [off, meaning], [])               # EDU-08: what it is, asked
     assert _kinds(doc) == ["verdict", "nothold", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The put-call ratio is the number of put options")
-    assert doc["blocks"][1]["text"] == G.NOT_HELD and "factor" not in D.to_text(doc).lower()           # nothing made of the other FAQ
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The value of the best alternative")
+    assert G._asks_meaning("What is India's unemployment rate in the latest labour force survey?", ["Unemployment rate"]) is False
+    assert G._asks_meaning("What is Bajaj Finance's ROE, and what drives it?", ["Return on equity", "ROE"]) is False
     assert G.general("Is the stock market open on this holiday?",                                         # NEW-14: no term, no document
                      [_faqp("Bonus issues", "What does the bonus issue or stock split mean for my holding?", "You get more shares.")], []) is None
 
@@ -728,8 +735,8 @@ def test_point_4_a_ranking_asked_says_it_is_not_held_first_and_the_meaning_follo
     assert doc["blocks"][1]["term"] == "CASA ratio"
     assert G.ranking_line("Which flexi-cap funds have beaten their benchmark over 5 years on rolling returns?", "Rolling returns") == \
         "FinLit doesn't hold a ranking of flexi-cap funds by rolling returns."                                                       # MFD-07
-    doc = G.not_held("What is the CASA ratio telling us?", [gl])
-    assert _kinds(doc)[:2] == ["verdict", "nothold"]                                       # no ranking: the meaning leads, as before
+    doc = G.not_held("What is the CASA ratio?", [gl])
+    assert _kinds(doc)[:2] == ["verdict", "nothold"]                                       # what the term is asked: the meaning leads, as before
 
 
 @pytest.mark.parametrize("line,page,heading,want", [

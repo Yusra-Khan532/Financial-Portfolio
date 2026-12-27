@@ -982,6 +982,17 @@ def ranking_line(question: str, term: str = "") -> str:
     return f"FinLit doesn't hold a ranking of {what}{' by ' + by if by else ''}."
 
 
+def _asks_meaning(question: str, names: Sequence[str]) -> bool:
+    """ "What is opportunity cost, with an investing example?" asks what the term is; "What is India's unemployment rate in the latest
+    labour force survey?" and "What is Bajaj Finance's ROE?" ask a figure: words beyond the term in the asked thing."""
+    m = re.match(r"^(?:what\s(?:is|are|does)|define|explain)\s(?:an?\s|the\s)?(.+?)(?:\smean)?(?=[,?;]|\sand\s|$)", _FIRST_CLAUSE.match(question.strip()).group(0)
+                 if _FIRST_CLAUSE.match(question.strip()) else question.strip(), re.I)
+    if not m:
+        return False
+    asked = _stems(m.group(1)) - _GENERAL
+    return any(asked <= (_stems(n) | {"a", "an", "the"}) for n in names if n)
+
+
 def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No FAQ, table or sentence on the question's subject (the coordinator, 27 Dec 2026, point C): the Glossary's meaning of the term the
     question names comes first, then one line on what is not held; no document is made of something else. None when the question names no
@@ -995,6 +1006,10 @@ def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[s
         names = [x for x in [term, *inner] if x]
         if not any(f" {' '.join(re.findall(r'[a-z0-9/&-]+', n.lower()))} " in low for n in names):
             continue
+        if not RANKING.search(question) and not _asks_meaning(question, names):
+            doc = honest(question, [])          # a figure or a judgement asked (ECO-13, COM-11): line one says what isn't held, the meaning below
+            if doc is not None:
+                return doc
         made = _Made()
         made.question = question
         sid, date = made.source(p), str(p.get("date") or "")
@@ -1133,6 +1148,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
             at = next((a for a, t, _ in named if t is term), -1)
             written = next((w for a, t, w in named if t is term), "")
             phrase = _term_phrase(term, written, at)
+            owner = re.search(r"\b((?:[A-Z][\w&.-]*\s){0,3}[A-Z][\w&.-]*(?:'s|\u2019s))\s" + re.escape(written), q) if written else None
+            phrase = f"{owner.group(1)} {re.sub(r'^the ', '', phrase)}" if owner else phrase   # "Bajaj Finance's ROE", not "the ROE" (COM-11)
     if phrase and D.typed_figure(phrase):
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": f"{ladder.HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."}]
