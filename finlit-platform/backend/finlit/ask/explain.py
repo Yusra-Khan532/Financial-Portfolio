@@ -343,32 +343,57 @@ _AFTER_TERM = set("was were has had have been be fell rose grew stood stands at 
                   "since until per or but so if as with without mean means meaning tell tells say says".split())
 
 
-# The coordinator (27 Dec 2026, B3's run of the owner's 35): "What GST changes ... affected car and two-wheeler makers?" was given the meaning of
-# "Capital adequacy ratio (CAR)". An acronym that is also an everyday word or a company's word matches only when the question writes it in
-# capitals, or when the question is in the term's own field (a word of its name or of its Glossary topic). Two-letter acronyms are the same.
-PLAIN_ACRONYMS = frozenset("abs apr arc car cape ira mad pat pi re safe sam sip spa swift tam som sha sta cas mip mvp sd sr tb dd dp dr gl gp ic "
-                           "im iv lc lp oi pg pp pv ca cd cp cv ap".split())
-_FIELD_STOP = frozenset("and of the a an in on for to by with or its it as at".split())
+# The coordinator (27 Dec 2026): a Glossary acronym that is also a word is sorted by what the word normally means on a finance site.
+# FINANCE_FIRST ("sip", "pat", "apr" ...): the term, unless an everyday frame stands beside it ("a sip of tea", "a pat on the back", "apr 2026"
+# as the month). EVERYDAY_FIRST ("car", "safe", "arc", "re" ... and the two-letter ones): the term only in capitals, or asked as a term ("what
+# is an arc", "X's car", "car of / for a lender", "car ratio"); "safe" only in capitals or as "safe note / agreement". No field test by
+# shared words (it read "Are equity funds safe?" as SAFE). An acronym with two finance meanings goes to OWN-AI's senses table first.
+FINANCE_FIRST = {"sip": r"\bsips? of\b|\b(?:take|took|takes|have|had) a sip\b|\bsip (?:tea|coffee|water|wine|chai)\b|\bsip money\b",
+                 "pat": r"\bpat (?:on|him|her|them|you|me|down)\b|\bpatted\b|\bpat answer\b",
+                 "apr": r"\bapr[- ](?:\d|to\b|jun|may|end)|\bin apr\b|\bapr \d{4}\b|\b\d{1,2} apr\b",
+                 "mip": r"\bmip\b(?=.{0,20}\b(?:software|map|level)\b)", "sta": r"\bsta(?:y|ff|rt|nd)\b",
+                 "tam": r"\btamil\b", "som": r"\bsome\b", "sha": r"\bsha-?(?:1|256)\b", "cas": r"\bcas (?:number|registry)\b",
+                 "mvp": r"\bmvp of the (?:match|series|season)\b"}
+EVERYDAY_FIRST = frozenset("abs arc car cape ira mad pi re safe sam spa swift sd sr tb dd dp dr gl gp ic im iv lc lp oi pg pp pv ca cd cp cv "
+                           "ap".split())
+PLAIN_ACRONYMS = frozenset(FINANCE_FIRST) | EVERYDAY_FIRST
 
 
-def _in_field(question_low: str, t: Dict[str, Any]) -> bool:
-    """Whether the question shares a word (5-letter stems) with the term's own name, its aliases or its Glossary topic."""
-    words = set()
-    for x in [t.get("term", ""), t.get("topic", ""), *(t.get("aliases") or [])]:
-        words |= {w[:5] for w in re.findall(r"[a-z]+", str(x).lower()) if len(w) >= 4 and w not in _FIELD_STOP}
-    asked = {w[:5] for w in re.findall(r"[a-z]+", question_low) if len(w) >= 4}
-    return bool(words & asked)
+def _asked_as_term(key: str, low: str) -> bool:
+    """The everyday-first word asked as a term: "what is an arc", "what does car mean", "Titan's car", "car of / for a lender", "car ratio"."""
+    k = re.escape(key)
+    if key == "safe":
+        return bool(re.search(r"\bsafe (?:note|notes|agreement|agreements)\b", low))
+    return bool(re.search(r"\b(?:what(?:'s| is| are| does)|define|meaning of|explain)\s(?:an?\s|the\s)?" + k + r"\b|\b\w+'s " + k + r"\b|"
+                          r"\b" + k + r" (?:of|for) \w|\b" + k + r" ratio\b|\b" + k + r" means?\b", low))
 
 
 def acronym_ok(key: str, question: str, t: Dict[str, Any]) -> bool:
-    """An acronym the question names may be read as that Glossary term: always, unless it is also an everyday word (PLAIN_ACRONYMS); then only
-    written in capitals, or in a question of the term's field. Pure: tested."""
+    """Whether an acronym the question names may be read as that Glossary term (the coordinator's two groups above). Pure: tested."""
     if key not in PLAIN_ACRONYMS:
         return True
     if re.search(r"(?<![A-Za-z0-9])" + re.escape(key.upper()) + r"(?![a-z0-9])", question or ""):
         return True
-    low = (question or "").lower()
-    return _in_field(re.sub(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", " ", low), t)
+    low = " ".join((question or "").lower().replace("’", "'").split())
+    if key in FINANCE_FIRST:
+        return not re.search(FINANCE_FIRST[key], low)
+    return _asked_as_term(key, low)
+
+
+def _sense_of(key: str, question: str, t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """OWN-AI's senses table (#2779, ask/senses.py) for an acronym with two finance meanings: the term the words beside it choose, None for
+    none; `t` itself when the acronym is not in the table (or the table is not installed yet)."""
+    try:
+        from . import senses
+    except ImportError:
+        return t
+    got = senses.pick(key.upper(), question or "")
+    if got is None:
+        return t
+    if got[0] != "term":
+        return None
+    from .pages import glossary_terms
+    return senses.term_named(got[1], glossary_terms())
 
 
 def _gloss_phrases() -> List[Tuple[str, Dict[str, Any]]]:
@@ -406,8 +431,12 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
         for k, t, acronym in _gloss_phrases():
             if " " not in k and not acronym:            # one generic word ("peers", "trend", "account") is no measure named
                 continue
-            if acronym and not acronym_ok(k, text, t):  # "car" is not CAR, "sip" of tea is not a SIP: capitals, or the term's own field
+            if acronym and not acronym_ok(k, text, t):  # "car" is not CAR, "sip" of tea is not a SIP (the coordinator's two groups)
                 continue
+            if acronym:                                 # two finance meanings (LTV, PCR, EV ...): the words beside it decide, or none
+                t = _sense_of(k, text, t)
+                if t is None:
+                    continue
             i = low.find(f" {k} ")
             while i >= 0:
                 nxt = low[i + len(k) + 2:].split(" ", 1)[0]
