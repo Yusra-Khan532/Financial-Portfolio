@@ -4917,6 +4917,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             from . import explain             # the owner's ask (24 Dec 2026): explained, not only stated; off by default (ASK_EXPLAIN)
             shaped = explain.compose(question, lines)
             plain = "\n".join(head + lines).strip()
+            if explain.on() and plain.startswith("From FinLit Learn:"):
+                plain = plain[len("From FinLit Learn:"):].strip()         # a bare header is never line one (the coordinator, 27 Dec 2026)
             # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
             text = "\n".join(([gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for

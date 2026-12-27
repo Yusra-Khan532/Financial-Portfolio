@@ -58,12 +58,22 @@ def _facts(lines: Sequence[str]) -> List[str]:
     return [x for x in lines if isinstance(x, str) and x.startswith("- ")]
 
 
+def _faq_holds(body: str) -> bool:
+    """A Learn FAQ written for a question whose answer opens with what FinLit holds: a later "FinLit holds no RBI text on ..." in it says
+    only what the answer leaves out (WRITER, the coordinator's 21 bare "From FinLit Learn:" replies, 27 Dec 2026: ALT-11, CBK-17, ...)."""
+    m = _WRITTEN_FAQ.match(body)
+    if not m:
+        return False
+    first = re.split(r"(?<=[.;])\s", body[m.end():].strip(), maxsplit=1)[0]
+    return bool(first) and not _NOT_HELD.search(first)
+
+
 def answer_line(lines: Sequence[str]) -> Optional[str]:
     """The first fact line that answers (OWN-AI's rule): never a source or scope header ending in ":", never a line saying what was not held,
     and one that carries a figure or is a Learn FAQ written for a question. None: no line answers. Pure: tested."""
     for line in _facts(lines):
         body = line[2:].strip()
-        if body.rstrip().endswith(":") or _NOT_HELD.search(body):
+        if body.rstrip().endswith(":") or (_NOT_HELD.search(body) and not _faq_holds(body)):
             continue
         if figures_in(body) or _WRITTEN_FAQ.match(body):
             return line
@@ -765,7 +775,7 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
         return None
     facts = _facts(lines)
     answer = answer_line(lines)
-    if answer is None or all(_NOT_HELD.search(x) for x in facts):
+    if answer is None or all(_NOT_HELD.search(x) and not _faq_holds(x[2:].strip()) for x in facts):
         return None
     # the lines come in blocks (a header, then its points; a blank line between): the block holding the answer stays whole and in order, as
     # the direct answer (a list's header and every point of it: "Who owns RELIANCE ...:" then each holder); the other blocks are the context
