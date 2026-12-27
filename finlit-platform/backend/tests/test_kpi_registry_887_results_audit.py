@@ -72,7 +72,7 @@ def test_a_sentence_that_is_the_measure_is_still_read(key, line, kpi, value):
 
 
 def test_every_reader_that_held_a_withdrawn_results_figure_reads_again():
-    assert NR.READER == "nbfc-results-3" and IR.READER == "insurance-results-4"
+    assert NR.READER == "nbfc-results-3" and IR.READER == "insurance-results-4" and BR.READER == "bank-results-4"
     for key in ("autos", "coal", "minerals", "shipping", "telecom", "retail", "restaurants", "hotels"):
         assert DM.READER[key] == f"{key}-deck-2", key
     assert DM.READER["transport_infra"] == "transport-infra-deck-2"
@@ -168,3 +168,33 @@ def test_a_real_3_mt_and_a_real_400_stores_are_read():
     assert got.get(("coal_mt", "Q2 FY27")) == 3.0, got
     got, _ = _got(DM.reader_for("restaurants"), "We operated 400 stores at the end of the quarter.")
     assert got.get(("stores", "Q2 FY27")) == 400.0, got
+
+
+# ---------------------------------------------------------------------------------------------------- the table-row audit (27 Dec 2026)
+# every bank, NBFC and insurer table row of the live read (380 values) read by eye; 11 wrong. Their stored rows under a six-column head:
+H6 = "Particulars Quarter ended Half year ended Year ended\n30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+
+
+@pytest.mark.parametrize("fn,line,kpi", [
+    (BR.read, "Gross NPA Ratio 3.1% 5.0% NA 3.1% 5.0% NA", "gnpa"),
+    (BR.read, "Net NPA Ratio 0.9% 1.4% NA 0.9% 1.4% NA", "nnpa"),
+    (BR.read, "Capital Adequacy Ratio (Refer Note 9) 17.0SU/u 17.4411/ 17.21% 17.05% 17.21% 17.30%", "car"),
+    (IR.read, "Conservation Ratio Participating Life- Individual & group 81.4% 85.5% 85.9% 83.0% 85.5% 84.6%", "conservation"),
+    (IR.read, "Conservation Ratio Non Participating Life 88.0% 87.1% 86.0% 87.5% 86.2% 86.9%", "conservation"),
+])
+def test_the_table_rows_found_wrong_now_give_nothing(fn, line, kpi):
+    got, checks = _got(fn, H6 + line + "\n")
+    assert not any(k == kpi for k, _ in got), (line, got, checks)
+
+
+def test_the_table_rows_that_agree_still_read_and_a_negative_ratio_keeps_its_sign():
+    got, _ = _got(BR.read, H6 + "% of Gross NPA 0.61 0.69 1.01 0.61 1.01 0.73\n")
+    assert got == {("gnpa", "Q2 FY27"): 0.61, ("gnpa", "Q1 FY27"): 0.69, ("gnpa", "Q2 FY26"): 1.01}
+    got, _ = _got(BR.read, H6 + "CET 1 Ratio (%) 16.54o/o 15.61o/a 15.48% 16.54% 15.48% 15,61%\n")     # a scan's "o/o" for "%" stays readable
+    assert got[("cet1", "Q2 FY27")] == 16.54
+    got, _ = _got(IR.read, H6 + "Conservation Ratio 81.71% 87.90% 84.17% 84.32% 86.68% 85.40%\n")
+    assert got[("conservation", "Q2 FY27")] == 81.71
+    got, _ = _got(IR.read, H6 + "28 Return on net worth ratio (3.05%) (1.19%) 0.46% (7.46%) 0.26% 6.98%\n")
+    assert got[("ronw", "Q2 FY27")] == -3.05 and got[("ronw", "Q1 FY27")] == -1.19
+    assert BR._columns_disagree([date(2026, 9, 30), date(2025, 9, 30), date(2026, 9, 30)], [(1.0, True), (2.0, True), (1.0, True)]) is False
+    assert BR._columns_disagree([date(2026, 9, 30), date(2026, 9, 30)], [(1.0, True), (None, False)]) is True

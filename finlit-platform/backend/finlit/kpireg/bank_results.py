@@ -22,7 +22,8 @@ import re
 from datetime import date, timedelta
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-READER = "bank-results-3"   # 3 (22 Dec, from the live samples): dates split over two lines, "Common Equity Tier (CET) 1", a scanned "GET 1"
+READER = "bank-results-4"   # 4 (27 Dec): columns of one date must agree; a garbled figure, a sentence or a date never read (the audits)
+#        bank-results-3: 3 (22 Dec, from the live samples): dates split over two lines, "Common Equity Tier (CET) 1", a scanned "GET 1"
                             # 2 (21 Dec): heads on earlier pages, month and quarter heads, wrapped rows, side-by-side blocks, footnote numbers
 
 _MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
@@ -335,6 +336,29 @@ def _label_of(end: date) -> str:
 Label = Tuple[str, "re.Pattern[str]", float, float]
 
 
+# a ratio at the end of a period (NPA, capital, coverage, solvency): two columns of one date must give one figure ("H1 FY27" is "Q2 FY27"'s
+# quarter end); when they disagree the columns are not the head's, and nothing is read (the table-row audit, 27 Dec 2026: "3.1% 5.0% NA 3.1%
+# 5.0% NA", whose second column was the year-earlier quarter's)
+POINT_IN_TIME = {"gnpa", "nnpa", "car", "cet1", "pcr", "lcr", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct"}
+# a figure the scan glued to letters ("17.0SU/u", "17.4411/"): not a figure the filing printed
+_GARBLED = re.compile(r"\d[A-Z]|\d\.\d{4,}|\d/(?!\d)(?!o)(?!a)")
+
+
+def _columns_disagree(cols: Sequence[Optional[date]], vals: Sequence[Tuple[Optional[float], bool]]) -> bool:
+    """Whether two columns of the same date give different figures (a blank against a figure counts). Pure: tested."""
+    seen: Dict[date, Optional[float]] = {}
+    for end, (v, _) in zip(cols, vals):
+        if end is None:
+            continue
+        if end not in seen:
+            seen[end] = v
+            continue
+        a = seen[end]
+        if (a is None) != (v is None) or (a is not None and v is not None and abs(a - v) > 1e-9):
+            return True
+    return False
+
+
 def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], pairs: Sequence[Tuple[str, str]] = (),
                skip: Optional[Callable[[str, str, Any], bool]] = None, convert: Optional[Callable[[str, float, bool], Optional[float]]] = None,
                mode_of: Optional[Callable[[str, Optional[str]], Optional[str]]] = None,
@@ -379,12 +403,18 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 if _sentence(rest):
                     drop(f"{kpi}: a sentence, not a row")
                     break
+                if _GARBLED.search(rest):
+                    drop(f"{kpi}: a garbled figure")
+                    break
                 figs = tokens_pct(rest)
                 if len(figs) == len(cols) + 1 and figs[0] == (None, False) and _LEAD_DASH.match(rest):
                     figs = figs[1:]                     # "Return on Assets (average) - 0.85% ...": the dash after the label is no column
                 vals, why = fit(figs, len(cols), head[:1500] + " " + page[:600])
                 if vals is None:
                     drop(f"{kpi}: {why}")
+                    break
+                if kpi in POINT_IN_TIME and _columns_disagree(cols, vals):
+                    drop(f"{kpi}: columns of one date disagree")
                     break
                 for end, (v, pct) in zip(cols[:3], vals[:3]):
                     if v is None:

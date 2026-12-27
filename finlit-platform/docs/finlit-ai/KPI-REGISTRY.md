@@ -331,3 +331,13 @@ The audit of 26 Dec covered the values read from presentations and calls. The 43
 - Only filled cells with their document, and whose line holds its label.
 - A withdrawn or withheld figure never comes, because the read is `company_table`'s.
 - `%` becomes `pct2`, times becomes `x`; the basis becomes consolidated, standalone or null; the source is the document's link with `#page=`.
+
+## The table-row audit (27 Dec 2026)
+
+All 380 bank, NBFC and insurer table-row values of the live read (182 distinct rows) were read by eye against their quoted rows: column position, label, unit, half-year columns, and agreement with the next filing. 11 were wrong (2.9%); their data lines follow #2739. The readers now catch each kind:
+
+- **Columns of one date must agree** (`bank_results.read_table`, for ratios at the end of a period): the half-year column repeats the quarter-end ratio, so a row like "3.1% 5.0% NA 3.1% 5.0% NA" (BANDHANBNK, whose second column was the year-earlier quarter's) is dropped as "columns of one date disagree".
+- **A garbled figure** glued to letters or with four decimals for a ratio ("17.0SU/u", "17.4411/") drops the row. A scan's "o/o" for "%" stays readable.
+- **A conservation or persistency line of one line of business** ("Participating Life- Individual & group") is never the insurer's ratio.
+- **A negative ratio in brackets keeps its sign.** The current reader already does this; NIVABUPA's 21 Dec rows read positive.
+- **Read again:** `bank-results-4` (and `nbfc-results-3`, `insurance-results-4` above).

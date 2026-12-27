@@ -51,8 +51,18 @@ def _mode(line: str, mode: Optional[str]) -> Optional[str]:
     return mode
 
 
+# a conservation or persistency line of one line of business ("Conservation Ratio Participating Life- Individual & group"): IRDAI's table
+# gives these per segment, and a segment's ratio is never the insurer's (the table-row audit, 27 Dec 2026: HDFC Life)
+_SEGMENT = re.compile(r"\b(?:participating|non[-\s]?par(?:ticipating)?|linked|unit[-\s]linked|pension|annuity|group|individual|health|"
+                      r"variable|savings|protection)\b", re.I)
+
+
 def _skip(kpi: str, line: str, hit: Any) -> bool:
-    _, mode = hit
+    m, mode = hit
+    if kpi in ("conservation", "persistency_13m", "persistency_61m"):
+        first = re.search(r"\d", line[m.end():])
+        if _SEGMENT.search(line[m.end():m.end() + (first.start() if first else 80)]) or _SEGMENT.search(line[:m.start()]):
+            return True
     return kpi.startswith("persistency") and mode == "number"
 
 
