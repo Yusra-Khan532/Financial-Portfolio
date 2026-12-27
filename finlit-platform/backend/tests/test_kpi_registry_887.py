@@ -191,7 +191,7 @@ def test_each_blank_says_why_and_never_zero():
     r = S.reason(GNPA, "ABC Bank", Q2, today, [res], {})
     assert r["reason"] == "not_read" and r["document"]["link"] == "r"
     r = S.reason(GNPA, "ABC Bank", Q2, today, [res], {"r": "rules"})
-    assert r["reason"] == "not_found" and "hasn't found this figure" in r["why"] and "the figure is in the filing" in r["why"]          # a required ratio: the blank is FinLit's
+    assert r["reason"] == "not_found" and "hasn't read this figure" in r["why"] and "requires it, so it's in there" in r["why"]       # a required ratio: the blank is FinLit's
     assert r["required"] is True                                                                     # the answers go by the field, not the words
     deck = _d("p", R.DECK, date(2026, 10, 19))
     r = S.reason(CASA, "ABC Bank", Q2, today, [res, deck], {"r": "rules", "p": "model"})
