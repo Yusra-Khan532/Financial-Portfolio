@@ -33,7 +33,7 @@
    "title": "Types and classifications",
    "access": "paid",
    "lead": "Scheme documents differ in three ways: by document, by kind of scheme, where the band for the main asset runs from 95% to 100% in an index fund and 65% to 80% in an aggressive hybrid fund, and by kind of change.",
-   "body_html": "<h3>What each document holds</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>SID</th><th>KIM</th><th>SAI</th></tr></thead><tbody><tr><td>What may the scheme buy, and how much?</td><td>Full table, with limits by instrument</td><td>The table and the strategy in short</td><td>No</td></tr><tr><td>What does it cost?</td><td>Expense table, an illustration and the load</td><td>Load and recurring expenses</td><td>Past expense ratios of recent schemes and the valuation method, not today's charges</td></tr><tr><td>How has it done?</td><td>Returns beside the benchmark</td><td>Returns beside the benchmark</td><td>Condensed figures for schemes of the last three financial years</td></tr><tr><td>What can go wrong?</td><td>Risks of this scheme</td><td>Risk profile in short</td><td>Standard risks common to all schemes</td></tr><tr><td>Who runs it?</td><td>Fund manager's name, age, tenure and last 10 years' work</td><td>Manager's name and tenure</td><td>Sponsor, trustee, directors, key staff, service providers</td></tr><tr><td>Penalties and disputes?</td><td>Last 5 financial years, above ₹5 lakh, by link</td><td>Sends the reader to the SID and SAI</td><td>No list of penalties; a record of investor complaints</td></tr><tr><td>Tax and rights?</td><td>A short table of tax rates, then a reference to the SAI</td><td>A reference to the SAI</td><td>In full</td></tr></tbody></table></div><p>A SEBI letter of November 2023 moved many general passages out of the SID and into the SAI, among them standard risk factors, derivative strategies, taxation, stamp duty and the working of swing pricing. Others became website links. A short SID is therefore not a sign that a subject has been left out; it has often moved next door.</p><h3>How the asset table looks by kind of scheme</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme document</th><th>Main asset</th><th>Main band</th><th>Other lines in the table</th></tr></thead><tbody><tr><td>HDFC Large Cap Fund</td><td>Large-cap shares</td><td>80% to 100%</td><td>Other shares, money market, and gold and silver up to 20% each; InvITs up to 10%</td></tr><tr><td>Mahindra Manulife Mid Cap Fund</td><td>Mid-cap shares</td><td>65% to 100%</td><td>Other shares and money market up to 35% each; fund units up to 20%; InvITs up to 10%</td></tr><tr><td>Parag Parikh Flexi Cap Fund</td><td>Shares</td><td>65% to 100%</td><td>Money market, gold and silver ETFs and InvITs up to 35%; foreign shares up to 35%</td></tr><tr><td>DSP ELSS Tax Saver Fund</td><td>Shares</td><td>80% to 100%</td><td>The rest up to 20%; units locked in for 3 years</td></tr><tr><td>Franklin India Aggressive Hybrid Fund</td><td>Shares</td><td>65% to 80%</td><td>Fixed income 20% to 35%; InvITs, commodity derivatives and gold or silver ETFs up to 15%</td></tr><tr><td>HDFC Corporate Bond Fund</td><td>Corporate bonds, at least 80% rated AA+ or above</td><td>80% to 100%</td><td>Government securities and money market up to 20%; InvITs up to 10%</td></tr><tr><td>Aditya Birla Sun Life Credit Risk Fund</td><td>Corporate debt</td><td>70% to 100%</td><td>Money market up to 20%; InvITs up to 10%</td></tr><tr><td>ICICI Prudential Nifty 50 Index Fund</td><td>Shares of the index</td><td>95% to 100%</td><td>Debt and money market up to 5%</td></tr><tr><td>UTI Gold ETF Fund of Fund</td><td>Units of one gold ETF</td><td>95% to 100%</td><td>Money market and cash up to 5%</td></tr><tr><td>Kotak Arbitrage Fund</td><td>Shares with derivatives</td><td>65% to 90%, or 0% to 65% in defensive times</td><td>Debt 10% to 35%, or 35% to 100% in defensive times</td></tr></tbody></table></div><h3>Reading the table itself</h3><p>Three details decide how such a table reads. The first is the base. Most documents count in total assets and some in net assets, and one corporate bond fund works out its limits after setting aside the 10% of net assets it keeps in liquid paper. The second is that the maximums can add to far more than 100%. They are separate ceilings and cannot all be reached at once. The third is the smaller table underneath, which gives limits for single instruments. The credit risk fund's main table does not mention derivatives, but the second one allows them up to 75% of net assets.</p><p>The list of what a scheme will not buy matters as much. The large-cap document rules out securitised debt, credit default swaps and bonds with special loss features. The mid-cap one rules out foreign securities. An investor who wants a purely domestic portfolio finds the answer there and not in the scheme's name.</p><p>Two tables in one document deserve a second look. The arbitrage fund above prints one for normal times and one for defensive times, when it finds too few price gaps to use. A life cycle fund prints bands by the years left: 35% to 50% in shares with 3 to 5 years to go, 20% to 35% with 1 to 3 years and 5% to 20% in the last year. The date decides which row applies.</p><p>Passive schemes on permitted indices have a simplified SID of their own since 16 March 2025, and a close-ended scheme launched under the old format keeps it. The order of the columns also needs a look. SEBI's SID format puts the minimum first and its KIM format the maximum, as does an old-format document of 2022 that FinLit read.</p><h3>Three kinds of change</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>Examples</th><th>What the investor receives</th></tr></thead><tbody><tr><td>Fundamental</td><td>Type, objective, asset pattern, terms of issue; a debt scheme moving to a riskier cell of its risk class matrix</td><td>Personal notice, website details and an exit without load, for at least 30 calendar days (15 when InvITs are added)</td></tr><tr><td>Not fundamental</td><td>A new manager, exit load for new money, risk-o-meter level, a change SEBI itself ordered</td><td>An addendum; for the risk-o-meter also an email or SMS</td></tr><tr><td>Base expense ratio</td><td>A rise from 1.04% to 1.05% in one regular plan, August 2026</td><td>Email or SMS and a website notice at least 3 working days before, with two exceptions</td></tr></tbody></table></div><p>The three groups are FinLit's own arrangement. SEBI's Master Circular speaks of fundamental and other changes, and has a separate notice rule for the base expense ratio. It does not name a change of manager; that row follows from its absence in the list of fundamental attributes.</p>"
+   "body_html": "<h3>What each document holds</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>SID</th><th>KIM</th><th>SAI</th></tr></thead><tbody><tr><td>What may the scheme buy, and how much?</td><td>Full table, with limits by instrument</td><td>The table and the strategy in short</td><td>No</td></tr><tr><td>What does it cost?</td><td>Expense table, an illustration and the load</td><td>Load and recurring expenses</td><td>Past expense ratios of recent schemes and the valuation method, not today's charges</td></tr><tr><td>How has it done?</td><td>Returns beside the benchmark</td><td>Returns beside the benchmark</td><td>Condensed figures for schemes of the last three financial years</td></tr><tr><td>What can go wrong?</td><td>Risks of this scheme</td><td>Risk profile in short</td><td>Standard risks common to all schemes</td></tr><tr><td>Who runs it?</td><td>Fund manager's name, age, tenure and last 10 years' work</td><td>Manager's name and tenure</td><td>Sponsor, trustee, directors, key staff, service providers</td></tr><tr><td>Penalties and disputes?</td><td>Last 5 financial years, above ₹5 lakh, by link</td><td>Sends the reader to the SID and SAI</td><td>No list of penalties; a record of investor complaints</td></tr><tr><td>Tax and rights?</td><td>A short table of tax rates, then a reference to the SAI</td><td>A reference to the SAI</td><td>In full</td></tr></tbody></table></div><p>A SEBI letter of November 2023 moved many general passages out of the SID and into the SAI, among them standard risk factors, derivative strategies, taxation, stamp duty and the working of swing pricing. Others became website links. A short SID is therefore not a sign that a subject has been left out; it has often moved next door.</p><h3>How the asset table looks by kind of scheme</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme document</th><th>Main asset</th><th>Main band</th><th>Other lines in the table</th></tr></thead><tbody><tr><td>HDFC Large Cap Fund</td><td>Large-cap shares</td><td>80% to 100%</td><td>Other shares, money market, and gold and silver up to 20% each; InvITs up to 10%</td></tr><tr><td>Mahindra Manulife Mid Cap Fund</td><td>Mid-cap shares</td><td>65% to 100%</td><td>Other shares and money market up to 35% each; fund units up to 20%; InvITs up to 10%</td></tr><tr><td>Parag Parikh Flexi Cap Fund</td><td>Shares</td><td>65% to 100%</td><td>Money market, gold and silver ETFs and InvITs up to 35%; foreign shares up to 35%</td></tr><tr><td>DSP ELSS Tax Saver Fund</td><td>Shares</td><td>80% to 100%</td><td>The rest up to 20%; units locked in for 3 years</td></tr><tr><td>Franklin India Aggressive Hybrid Fund</td><td>Shares</td><td>65% to 80%</td><td>Fixed income 20% to 35%; InvITs, commodity derivatives and gold or silver ETFs up to 15%</td></tr><tr><td>HDFC Corporate Bond Fund</td><td>Corporate bonds, at least 80% rated AA+ or above</td><td>80% to 100%</td><td>Government securities and money market up to 20%; InvITs up to 10%</td></tr><tr><td>Aditya Birla Sun Life Credit Risk Fund</td><td>Corporate debt</td><td>70% to 100%</td><td>Money market up to 20%; InvITs up to 10%</td></tr><tr><td>ICICI Prudential Nifty 50 Index Fund</td><td>Shares of the index</td><td>95% to 100%</td><td>Debt and money market up to 5%</td></tr><tr><td>UTI Gold ETF Fund of Fund</td><td>Units of one gold ETF</td><td>95% to 100%</td><td>Money market and cash up to 5%</td></tr><tr><td>Kotak Arbitrage Fund</td><td>Shares with derivatives</td><td>65% to 90%, or 0% to 65% in defensive times</td><td>Debt 10% to 35%, or 35% to 100% in defensive times</td></tr></tbody></table></div><h3>Reading the table itself</h3><p>Three details decide how such a table reads. The first is the base. Most documents count in total assets and some in net assets, and one corporate bond fund works out its limits after setting aside the 10% of net assets it keeps in liquid paper. The second is that the maximums can add to far more than 100%. They are separate ceilings and cannot all be reached at once. The third is the smaller table underneath, which gives limits for single instruments. The credit risk fund's main table does not mention derivatives, but the second one allows them up to 75% of net assets.</p><p>The list of what a scheme will not buy matters as much. The large-cap document rules out securitised debt, credit default swaps and bonds with special loss features. The mid-cap one rules out foreign securities. An investor who wants a purely domestic portfolio finds the answer there and not in the scheme's name.</p><p>Two tables in one document deserve a second look. The arbitrage fund above prints one for normal times and one for defensive times, when it finds too few price gaps to use. A life cycle fund prints bands by the years left: 35% to 50% in shares with 3 to 5 years to go, 20% to 35% with 1 to 3 years and 5% to 20% in the last year. The date decides which row applies.</p><p>Passive schemes on permitted indices have a simplified SID of their own since 16 March 2025. The Master Circular has the SIDs of MF Lite schemes, a class of passive schemes with lighter rules, updated once a year and not each half-year. A close-ended scheme launched under the old format keeps it. The order of the columns also needs a look. SEBI's SID format puts the minimum first and its KIM format the maximum, as does an old-format document of 2022 that FinLit read.</p><h3>Three kinds of change</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>Examples</th><th>What the investor receives</th></tr></thead><tbody><tr><td>Fundamental</td><td>Type, objective, asset pattern, terms of issue; a debt scheme moving to a riskier cell of its risk class matrix</td><td>Personal notice, website details and an exit without load, for at least 30 calendar days (15 when InvITs are added)</td></tr><tr><td>Not fundamental</td><td>A new manager, exit load for new money, risk-o-meter level, a change SEBI itself ordered</td><td>An addendum; for the risk-o-meter also an email or SMS</td></tr><tr><td>Base expense ratio</td><td>A rise from 1.04% to 1.05% in one regular plan, August 2026</td><td>Email or SMS and a website notice at least 3 working days before, with two exceptions</td></tr></tbody></table></div><p>The three groups are FinLit's own arrangement. SEBI's Master Circular speaks of fundamental and other changes, and has a separate notice rule for the base expense ratio. It does not name a change of manager; that row follows from its absence in the list of fundamental attributes.</p>"
   },
   {
    "key": "metrics",
@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "SEBI's 2026 Regulations, in force since 1 April 2026, and its Master Circular of 20 March 2026 set the content, the timing and the change process of all three documents, and most of these duties are older than either text.",
-   "body_html": "<h3>Where the rules sit</h3><p>Three layers apply. The <b>Regulations</b> say that a launch needs SEBI's final observations, that disclosures are adequate, that no statement in the offer document is false, misleading or incorrect, and that a paper application form comes with a KIM. The <b>Master Circular</b> gathers SEBI's circulars and holds the formats, the update clock and the definition of a fundamental attribute. <b>SEBI's letters</b> to the industry fill gaps, such as which passages belong in the SAI.</p><p>The table of rules in this section gives the date each duty began, or the date of the circular that brought it where no start is printed. One line is different: for the KIM's two-month limit only the consolidated text of 2026 was found, and the date shown is that text's.</p><h3>What counts as a fundamental attribute</h3><p>A SEBI circular of 4 February 1998 set the list that still applies. It has three heads:</p><ul><li><b>Type of scheme:</b> open-ended, close-ended or interval, and equity, debt, hybrid or other.</li><li><b>Investment objective:</b> the main objective and the investment pattern, with its minimum and maximum percentages.</li><li><b>Terms of issue:</b> how units are listed, bought back and redeemed, the total fees and expenses, and any safety net or guarantee.</li></ul><p>SEBI's standard letter for such a change goes into more detail. It marks type, objective, asset allocation, strategy, segregated portfolio, swing pricing, potential risk class and a change in the expense ratio. It leaves the name and the benchmark unmarked. The Regulations are wider still: they protect holders against a change in the fees and expenses payable, or any other change that modifies the scheme and affects them.</p><p>In practice an ordinary move in the base expense ratio inside the disclosed ceiling follows a rule of its own: at least three working days' notice by email or SMS. One fund house used that route on 19 August 2026 for a rise of 0.01 percentage point, which is ₹10 a year on ₹1,00,000, and its notice mentions no exit window. SEBI's texts point both ways. The Regulations and the standard letter treat a change in fees as a case for the long process; the Master Circular and SEBI's investor charter list a change in the expense ratio apart, with three working days' notice. FinLit found no SEBI text that says at what point a rise needs the longer process.</p><h3>What the unit holder can do in the exit window</h3><p>There are three courses: redeem the units, switch them to another scheme of the house, or do nothing and stay on the new terms. Leaving is at the NAV of the day with no exit load. SEBI's standard letter and the notices FinLit read give these steps:</p><ol><li>Read the comparison table in the letter: old terms beside new.</li><li>Note the last day and the cut-off time, 3 p.m. in the notices read.</li><li>To leave, send a redemption or switch request. Units in demat form go through the depository participant, pledged units need the lender's release, and new bank details are registered at least 10 working days before.</li><li>A running SIP is cancelled separately.</li><li>The money comes within 3 working days in the usual case, and any gain is taxed as usual.</li><li>No reply means staying on the new terms, and the SID is rewritten after the window closes.</li></ol><p>Units still inside a lock-in, as in an ELSS, cannot leave through the window. Two other events give at least 15 calendar days: a scheme that adds InvITs to its terms, and a change in control of the asset manager. The second gives 30 if it leads to a merger of schemes. By the notices read, the cost of the exercise is not charged to unit holders.</p><p>Until 22 May 2000 the general rule was different: a change needed the consent of three-fourths of the holders. Open-ended schemes more than a year old had been freed from the vote on 8 December 1999, in return for a personal notice, newspaper advertisements and a free exit. From 22 May 2000 notice and a free exit replaced the vote for all schemes. Until 31 March 2026 the change was also advertised in two newspapers, and the website has taken their place.</p><h3>What does not open a window</h3><ul><li>A change that brings an existing scheme into line with SEBI's 2026 categories. The last day for this was 26 August 2026.</li><li>A change in the risk-o-meter level, which is reviewed each month.</li><li>A merger, for the scheme that survives, if its own attributes stay the same and its holders are not adversely affected. Holders of the scheme that disappears do get the exit.</li></ul><h3>Asset table and breaches</h3><p>The format asks for minimum and maximum percentages of total assets, and for a “no” in the table against listed instruments the scheme will not buy. The totals can still slip when prices move or investors leave. This is a passive breach. An actively managed scheme has 30 business days to come back inside its limits, and up to 60 more with the investment committee's agreement: 90 business days in all. Overnight funds are outside this rule. If the portfolio is still outside, the fund house may launch no new scheme and may charge no exit load on that one. When more than 10% of the assets have deviated, investors are told by SMS and by email or letter once the first 30 business days are over.</p><p>Index funds and equity ETFs have 7 calendar days when the index changes its members at a periodic review. Large-, mid- and small-cap schemes have one month when the industry's list of companies by size is revised. A step taken on purpose, for defence, is separate: the mid cap SID gives itself 30 calendar days to return from one.</p><h3>Benchmark, risk label and debt matrix</h3><p>The SID names a benchmark that includes dividends, called a total return index (TRI), and explains the choice. In certain categories there are two tiers: the first reflects the category, and an optional second the manager's style. Hybrid, sector and index schemes have one. A multi asset draft of September 2026 shows how mixed it can be: 40% Nifty 500, 20% a debt index, 15% gold, 5% a commodity index and 20% MSCI World.</p><p>The cover shows the risk-o-meter of the scheme and of its benchmark, on six levels from Low to Very High. At launch the level rests on the fund house's own assessment or a model portfolio, so it can move once real securities are bought. A debt scheme also prints its cell in the potential risk class matrix: nine cells, by interest rate risk and credit risk. The credit risk fund in the table above sits in C-III, the cell with the most room for both. The cell is a limit and the risk-o-meter is a reading. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">The page on the risk-o-meter</a> explains how both are worked out.</p><h3>Liquidity, side pockets and swing pricing</h3><p>The highlights table says when redemption money arrives: within 3 working days, or 5 for schemes with at least 80% of their assets overseas. SEBI has also asked for one line each on three features, with the detail in the SAI.</p><p>A <b>segregated portfolio</b>, or side pocket, splits off a bond that has defaulted or fallen below investment grade. It is possible only if the SID provides for it. Holders receive equal units in both parts, and the split part cannot be redeemed while it waits for recovery; its units are listed on an exchange. <b>Swing pricing</b> adjusts the NAV of certain debt schemes in heavy outflows, so that those who leave bear the cost of selling. <b>Stock lending</b> lets the scheme lend its shares for a fee. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">The page on exit load and settlement</a> gives the full terms.</p><h3>Two points where SEBI's own text disagrees with itself</h3><p>The Master Circular carries some lines that newer rules have overtaken. One standard observation still asks for a repurchase price of at least 95% of NAV. The SID format asks for 97%, and that matches the Regulations, which cap exit load at 3%. Another observation for the SAI still speaks of 10 working days for redemption money, while the rule in force is 3. The shorter time and the higher price are the ones that apply.</p><h3>Tax when a scheme changes</h3><p>Leaving through the exit window is a redemption, so a gain on the units can be taxable even though no exit load applies. A consolidation is treated differently. Units given up when two schemes are merged are not a transfer if both schemes are equity oriented or if neither is. The Act has its own test for this: more than 65% in shares of domestic companies. The rates and holding periods are on <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">the mutual fund tax page</a>.</p><h3>Announced, not yet in force</h3><p>From 8 April 2027 a common advertisement code takes the place of the one in the Mutual Fund Regulations, under SEBI's circular of 18 December 2026. The present code ties what an advertisement says to the SID, SAI and KIM. SEBI-regulated entities also have until 31 January 2027 to finish the accessibility audit of their websites and apps. In the lists it searched, FinLit found no proposal after December 2024 to change the format of the SID, the KIM or the SAI. The texts read set no duty to supply them in an Indian language other than English.</p>"
+   "body_html": "<h3>Where the rules sit</h3><p>Three layers apply. The <b>Regulations</b> say that a launch needs SEBI's final observations, that disclosures are adequate, that no statement in the offer document is false, misleading or incorrect, and that a paper application form comes with a KIM. The <b>Master Circular</b> gathers SEBI's circulars and holds the formats, the update clock and the definition of a fundamental attribute. <b>SEBI's letters</b> to the industry fill gaps, such as which passages belong in the SAI.</p><p>The table of rules in this section gives the date each duty began, or the date of the circular that brought it where no start is printed. One line is different: for the KIM's two-month limit only the consolidated text of 2026 was found, and the date shown is that text's.</p><h3>What counts as a fundamental attribute</h3><p>A SEBI circular of 4 February 1998 first set the list. Para 1.9.1 of the Master Circular of 2026 carries it today, with small changes. It has three heads:</p><ul><li><b>Type of scheme:</b> open-ended, close-ended or interval, and equity, debt, hybrid or other.</li><li><b>Investment objective:</b> the main objective and the investment pattern, with its minimum and maximum percentages.</li><li><b>Terms of issue:</b> how units are listed, bought back and redeemed, the total fees and expenses, and any safety net.</li></ul><p>SEBI's standard letter for such a change goes into more detail. It marks type, objective, asset allocation, strategy, segregated portfolio, swing pricing, potential risk class and a change in the expense ratio. It leaves the name and the benchmark unmarked. The Regulations are wider still: they protect holders against a change in the fees and expenses payable, or any other change that modifies the scheme and affects them.</p><p>In practice an ordinary move in the base expense ratio inside the disclosed ceiling follows a rule of its own: at least three working days' notice by email or SMS. One fund house used that route on 19 August 2026 for a rise of 0.01 percentage point, which is ₹10 a year on ₹1,00,000, and its notice mentions no exit window. SEBI's texts point both ways. The Regulations and the standard letter treat a change in fees as a case for the long process; the Master Circular and SEBI's investor charter list a change in the expense ratio apart, with three working days' notice. FinLit found no SEBI text that says at what point a rise needs the longer process.</p><h3>What the unit holder can do in the exit window</h3><p>There are three courses: redeem the units, switch them to another scheme of the house, or do nothing and stay on the new terms. Leaving is at the NAV of the day with no exit load. SEBI's standard letter and the notices FinLit read give these steps:</p><ol><li>Read the comparison table in the letter: old terms beside new.</li><li>Note the last day and the cut-off time, 3 p.m. in the notices read.</li><li>To leave, send a redemption or switch request. Units in demat form go through the depository participant, pledged units need the lender's release, and new bank details are registered at least 10 working days before.</li><li>A running SIP is cancelled separately.</li><li>The money comes within 3 working days in the usual case, and any gain is taxed as usual.</li><li>No reply means staying on the new terms, and the SID is rewritten after the window closes.</li></ol><p>Units still inside a lock-in, as in an ELSS, cannot leave through the window. Two other events give at least 15 calendar days: a scheme that adds InvITs to its terms, and a change in control of the asset manager. The second gives 30 if it leads to a merger of schemes. By the notices read, the cost of the exercise is not charged to unit holders.</p><p>Until 22 May 2000 the general rule was different: a change needed the consent of three-fourths of the holders. Open-ended schemes more than a year old had been freed from the vote on 8 December 1999, in return for a personal notice, newspaper advertisements and a free exit. From 22 May 2000 notice and a free exit replaced the vote for all schemes. Until 31 March 2026 the change was also advertised in two newspapers, and the website has taken their place.</p><h3>What does not open a window</h3><ul><li>A change that brings an existing scheme into line with SEBI's 2026 categories. The last day for this was 26 August 2026.</li><li>A change in the risk-o-meter level, which is reviewed each month.</li><li>A merger, for the scheme that survives, if its own attributes stay the same and its holders are not adversely affected. Holders of the scheme that disappears do get the exit.</li></ul><h3>Asset table and breaches</h3><p>The format asks for minimum and maximum percentages of total assets, and for a “no” in the table against listed instruments the scheme will not buy. The totals can still slip when prices move or investors leave. This is a passive breach. An actively managed scheme has 30 business days to come back inside its limits, and up to 60 more with the investment committee's agreement: 90 business days in all. Overnight funds are outside this rule. If the portfolio is still outside, the fund house may launch no new scheme and may charge no exit load on that one. When more than 10% of the assets have deviated, investors are told by SMS and by email or letter once the first 30 business days are over.</p><p>Index funds and equity ETFs have 7 calendar days when the index changes its members at a periodic review. Large-, mid- and small-cap schemes have one month when the industry's list of companies by size is revised. A step taken on purpose, for defence, is separate: the mid cap SID gives itself 30 calendar days to return from one.</p><h3>Benchmark, risk label and debt matrix</h3><p>The SID names a benchmark that includes dividends, called a total return index (TRI), and explains the choice. In certain categories there are two tiers: the first reflects the category, and an optional second the manager's style. Hybrid, sector and index schemes have one. A multi asset draft of September 2026 shows how mixed it can be: 40% Nifty 500, 20% a debt index, 15% gold, 5% a commodity index and 20% MSCI World.</p><p>The cover shows the risk-o-meter of the scheme and of its benchmark, on six levels from Low to Very High. At launch the level rests on the fund house's own assessment or a model portfolio, so it can move once real securities are bought. A debt scheme also prints its cell in the potential risk class matrix: nine cells, by interest rate risk and credit risk. The credit risk fund in the table above sits in C-III, the cell with the most room for both. The cell is a limit and the risk-o-meter is a reading. <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">The page on the risk-o-meter</a> explains how both are worked out.</p><h3>Liquidity, side pockets and swing pricing</h3><p>The highlights table says when redemption money arrives: within 3 working days, or 5 for schemes with at least 80% of their assets overseas. SEBI has also asked for one line each on three features, with the detail in the SAI.</p><p>A <b>segregated portfolio</b>, or side pocket, splits off a bond that has defaulted or fallen below investment grade. It is possible only if the SID provides for it. Holders receive equal units in both parts, and the split part cannot be redeemed while it waits for recovery; its units are listed on an exchange. <b>Swing pricing</b> adjusts the NAV of certain debt schemes in heavy outflows, so that those who leave bear the cost of selling. <b>Stock lending</b> lets the scheme lend its shares for a fee. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">The page on exit load and settlement</a> gives the full terms.</p><h3>Two points where SEBI's own text disagrees with itself</h3><p>The Master Circular carries some lines that newer rules have overtaken. One standard observation still asks for a repurchase price of at least 95% of NAV. The SID format asks for 97%, and that matches the Regulations, which cap exit load at 3%. Another observation for the SAI still speaks of 10 working days for redemption money, while the rule in force is 3. The shorter time and the higher price are the ones that apply.</p><h3>Tax when a scheme changes</h3><p>Leaving through the exit window is a redemption, so a gain on the units can be taxable even though no exit load applies. A consolidation is treated differently. Units given up when two schemes are merged are not a transfer if both schemes are equity oriented or if neither is. The Act has its own test for this: more than 65% in shares of domestic companies. The rates and holding periods are on <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">the mutual fund tax page</a>.</p><h3>Announced, not yet in force</h3><p>From 8 April 2027 a common advertisement code takes the place of the one in the Mutual Fund Regulations, under SEBI's circular of 18 December 2026. The present code ties what an advertisement says to the SID, SAI and KIM. SEBI-regulated entities also have until 31 January 2027 to finish the accessibility audit of their websites and apps. In the lists it searched, FinLit found no proposal after December 2024 to change the format of the SID, the KIM or the SAI. The texts read set no duty to supply them in an Indian language other than English.</p>"
   },
   {
    "key": "global",
@@ -61,7 +61,7 @@
    "title": "Real-world case studies",
    "access": "paid",
    "lead": "Five dated cases show the documents at work, from a 30-day exit window in October 2025 to a Supreme Court judgment of 13 July 2026 on plans that did not pay out in full at maturity.",
-   "body_html": "<h3>1. Parag Parikh Flexi Cap Fund, October 2025: the full process for a small change</h3><p><b>What happened.</b> On 29 September 2025 the fund house published a notice of changes to its flexi cap scheme. The main one added an income distribution (IDCW) option beside the growth option. The table in the notice shows no change in the type, the objective, the asset allocation, the strategy or the benchmark. SEBI had given its no-objection by email on 5 August 2025. The exit window ran from 1 to 30 October 2025, and the changes took effect on 31 October.</p><p><b>Why.</b> The notice is headed as a change in fundamental attributes, yet none of the rows it marks as fundamental changed. It does not say why the longer process was used. One possible reason, in FinLit's reading, is that the Regulations also cover any other change that modifies a scheme and affects unit holders.</p><p><b>What it shows.</b> A letter headed as a fundamental change does not by itself mean that the investments are changing. The comparison table inside it, old text beside new, answers that question. The notice also says that a holder who does not reply is taken to have agreed. FinLit's page on <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">growth and IDCW options</a> explains what the new option does.</p><h3>2. Canara Robeco Consumer Trends Fund, April 2026: what is marked and what is not</h3><p><b>What happened.</b> A letter of 16 March 2026 announced a new name, a new type, a new strategy and a new benchmark, with the BSE 100 TRI giving way to the Nifty India Consumption TRI. The exit window ran from 24 March to 22 April 2026, 30 days with both ends counted, and the changes were set for 23 April.</p><p><b>Why.</b> The letter follows SEBI's standard text. An asterisk marks the type and the strategy as fundamental. The name, the category and the benchmark carry none.</p><p><b>What it shows.</b> A new benchmark changes the yardstick by which past and future returns are judged, yet SEBI's standard letter does not mark it as fundamental. Here it arrived together with changes that are marked. FinLit has not opened the scheme document issued after the change.</p><h3>3. HSBC Mutual Fund, August 2026: 14 schemes rewritten overnight</h3><p><b>What happened.</b> One addendum dated 25 August 2026 changed 14 schemes from the next day. In HSBC Focused Fund the minimum in shares rose from 65% to 80%. The band for debt and money market paper, 0% to 35%, became 0% to 20% in money market and liquid instruments only, and a line for gold and silver ETFs was added.</p><p><b>Why.</b> SEBI's category rules of February 2026 gave existing schemes six months to comply, with 26 August as the last day. The rules say that such alignment is not a change in fundamental attributes. The notice says so too, and there was no exit window.</p><p><b>What it shows.</b> An asset table can change more here than in a “fundamental” case, with one day between the notice and the effect. For anyone who saved the SID before that date, the addendum is the only sign. Portfolios that looked alike in July could be under different limits in September.</p><h3>4. Parag Parikh Flexi Cap Fund, November 2026: the table beside the portfolio</h3><p><b>What happened.</b> The SID of 30 November 2026 allows 65% to 100% in shares and up to 35% in foreign shares. The portfolio of the same date had 77.84% in Indian shares, 1.24% in arbitrage positions and 5.44% in real estate investment trusts (REITs), 84.52% together. Foreign shares were 9.43%. Money market paper of 2.98% and overnight lending against government securities of 2.88% made 5.86%.</p><p><b>Why.</b> The table is a set of limits; the portfolio is one day's position inside them. REITs sit on the equity side because SEBI has counted them as equity since 1 January 2026. A notice of December 2025 had rewritten the asset tables for that, and said that this was not a fundamental change either.</p><p><b>What it shows.</b> The foreign ceiling of 35% said little about the actual 9.43%. The two papers answer different questions, and the gap between them is where the manager's judgment sits.</p><h3>5. Kotak fixed maturity plans, 2019 to 2026: when a plan does not pay in full on its date</h3><p><b>What happened.</b> Six close-ended plans of Kotak Mutual Fund matured in April and May 2019. They had put about ₹266 crore of ₹1,625 crore, or 16.4%, into zero coupon debentures of two companies of the Essel group. The maturity of those debentures was then extended beyond that of the plans. About ₹376 crore of the ₹2,116 crore payable, 17.8%, reached unit holders late. By the record before the Court, all of it had been paid by September 2019.</p><p><b>Why.</b> A SEBI circular of 11 December 2008, as SEBI's order quotes it, lets a close-ended debt scheme buy only securities that mature on or before the scheme itself; the Master Circular of 2026 keeps the rule. SEBI's notices to the fund house said that the scheme documents carried the same limit. The debentures met that test when they were bought; the extension took them past it. The scheme documents had no provision for a segregated portfolio, and a longer life for the plans would have needed the written consent of the unit holders.</p><p><b>What changed after.</b> On 27 August 2021 SEBI ordered the asset manager to refund part of its fees, pay ₹50 lakh and launch no new fixed maturity plan for six months. A separate order of 30 June 2022 put a penalty of ₹40 lakh on the trustee and ₹10 lakh to ₹30 lakh each on six executives. By the Supreme Court's account, the Securities Appellate Tribunal on 6 March 2026 set aside only the fee refund and dismissed the appeal of the trustee and the executives; FinLit has not read the tribunal's own order. The asset manager, the trustee and the executives appealed further. On 13 July 2026 the Court dismissed their appeals, with costs of ₹30 lakh on the asset manager and ₹20 lakh on the trustee.</p><p><b>What it shows.</b> The Court rested its decision on the 1996 Regulations. A close-ended plan has to be paid out in full at maturity unless holders agree in writing to extend it, and the fund house has to check what it buys and keep investors and SEBI informed. Whether investors ended with a gain or a loss was immaterial.</p>"
+   "body_html": "<h3>1. Parag Parikh Flexi Cap Fund, October 2025: the full process for a small change</h3><p><b>What happened.</b> On 29 September 2025 the fund house published a notice of changes to its flexi cap scheme. The main one added an income distribution (IDCW) option beside the growth option. The table in the notice shows no change in the type, the objective, the asset allocation, the strategy or the benchmark. SEBI had given its no-objection by email on 5 August 2025. The exit window ran from 1 to 30 October 2025, and the changes took effect on 31 October.</p><p><b>Why.</b> The notice is headed as a change in fundamental attributes, yet none of the rows it marks as fundamental changed. It does not say why the longer process was used. One possible reason, in FinLit's reading, is that the Regulations also cover any other change that modifies a scheme and affects unit holders.</p><p><b>What it shows.</b> A letter headed as a fundamental change does not by itself mean that the investments are changing. The comparison table inside it, old text beside new, answers that question. The notice also says that a holder who does not reply is taken to have agreed. FinLit's page on <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">growth and IDCW options</a> explains what the new option does.</p><h3>2. Canara Robeco Consumer Trends Fund, April 2026: what is marked and what is not</h3><p><b>What happened.</b> A letter of 16 March 2026 announced a new name, a new type, a new strategy and a new benchmark, with the BSE 100 TRI giving way to the Nifty India Consumption TRI. The exit window ran from 24 March to 22 April 2026, 30 days with both ends counted, and the changes were set for 23 April.</p><p><b>Why.</b> The letter follows SEBI's standard text. An asterisk marks the type and the strategy as fundamental. The name, the category and the benchmark carry none.</p><p><b>What it shows.</b> A new benchmark changes the yardstick by which past and future returns are judged, yet SEBI's standard letter does not mark it as fundamental. Here it arrived together with changes that are marked. FinLit has not opened the scheme document issued after the change.</p><h3>3. HSBC Mutual Fund, August 2026: 14 schemes rewritten overnight</h3><p><b>What happened.</b> One addendum dated 25 August 2026 changed 14 schemes from the next day. In HSBC Focused Fund the minimum in shares rose from 65% to 80%. The band for debt and money market paper, 0% to 35%, became 0% to 20% in money market and liquid instruments only, and a line for gold and silver ETFs was added.</p><p><b>Why.</b> SEBI's category rules of February 2026 gave existing schemes six months to comply, with 26 August as the last day. The rules say that such alignment is not a change in fundamental attributes. The notice says so too, and there was no exit window.</p><p><b>What it shows.</b> An asset table can change more here than in a “fundamental” case, with one day between the notice and the effect. For anyone who saved the SID before that date, the addendum is the only sign. Portfolios that looked alike in July could be under different limits in September.</p><h3>4. Parag Parikh Flexi Cap Fund, November 2026: the table beside the portfolio</h3><p><b>What happened.</b> The SID of 30 November 2026 allows 65% to 100% in shares and up to 35% in foreign shares. The portfolio of the same date had 77.84% in Indian shares, 1.24% in arbitrage positions and 5.44% in real estate investment trusts (REITs), 84.52% together. Foreign shares were 9.43%. Money market paper of 2.98% and overnight lending against government securities of 2.88% made 5.86%.</p><p><b>Why.</b> The table is a set of limits; the portfolio is one day's position inside them. REITs sit on the equity side because SEBI has counted them as equity since 1 January 2026. A notice of December 2025 had rewritten the asset tables for that, and said that this was not a fundamental change either.</p><p><b>What it shows.</b> The foreign ceiling of 35% said little about the actual 9.43%. The two papers answer different questions, and the gap between them is where the manager's judgment sits.</p><h3>5. Kotak fixed maturity plans, 2019 to 2026: when a plan does not pay in full on its date</h3><p><b>What happened.</b> Six close-ended plans of Kotak Mutual Fund matured in April and May 2019. They had put about ₹266 crore of ₹1,625 crore, or 16.4%, into zero coupon debentures of two companies of the Essel group. The maturity of those debentures was then extended beyond that of the plans. About ₹376 crore of the ₹2,116 crore payable, 17.8%, reached unit holders late. By the record before the Court, all of it had been paid by September 2019.</p><p><b>Why.</b> A SEBI circular of 11 December 2008, as SEBI's order of 27 August 2021 quotes it, let a close-ended debt scheme buy only securities that mature on or before the scheme itself. That circular has since been withdrawn, and para 13.5.1 of the Master Circular of 2026 carries the rule. SEBI's notices to the fund house said that the scheme documents carried the same limit. The debentures met that test when they were bought; the extension took them past it. By the Supreme Court's account, SEBI's order held that the scheme documents had no provision for a segregated portfolio. A longer life for the plans would have needed the written consent of the unit holders.</p><p><b>What changed after.</b> By an order of 27 August 2021 SEBI told the asset manager to refund part of its fees, pay a penalty of ₹50 lakh and launch no new fixed maturity plan for six months. Two later orders are told here only as the Supreme Court's judgment records them; FinLit has read neither. By an order of 30 June 2022 SEBI's adjudicating officer put a penalty of ₹40 lakh on the trustee and ₹10 lakh to ₹30 lakh each on six executives. On 6 March 2026 the Securities Appellate Tribunal set aside only the fee refund and dismissed the appeal of the trustee and the executives. The asset manager, the trustee and the executives appealed further. By its judgment of 13 July 2026 the Court dismissed their appeals, with costs of ₹30 lakh on the asset manager and ₹20 lakh on the trustee.</p><p><b>What it shows.</b> The Court rested its decision on the 1996 Regulations, which were in force at the time; regulation 30 of the 2026 Regulations keeps the duty. A close-ended plan has to be paid out in full at maturity unless holders agree in writing to extend it, and the fund house has to check what it buys and keep investors and SEBI informed. Whether investors ended with a gain or a loss was immaterial.</p>"
   },
   {
    "key": "impact",
@@ -75,7 +75,7 @@
    "title": "Risks and limitations",
    "access": "paid",
    "lead": "A scheme document limits what can be done with the money and promises no result: SEBI has not certified it, limits can be passed for 30 business days or more, and a saved copy can be out of date within weeks.",
-   "body_html": "<h3>Limits of the documents</h3><ul><li><b>No approval of merit.</b> SEBI's observations are about disclosure. The cover says that the units have not been approved or recommended. A clear document can describe a scheme that goes on to lose money.</li><li><b>Wide bands.</b> With a free part of 35%, two schemes of one category can hold quite different portfolios and both stay within their documents.</li><li><b>Room to deviate.</b> Defensive moves and passive breaches are allowed for a time. The table is a rule with a grace period, not a wall.</li><li><b>An objective is not a promise.</b> The format makes the scheme state that there is no assurance the objective will be achieved.</li><li><b>Standard words.</b> Many risk factors read alike from one house to the next. The ones that matter are those that belong to the scheme: a small number of holdings, low-rated bonds, foreign currency, one commodity.</li></ul><h3>Risks for the reader</h3><ul><li><b>An old copy.</b> A file saved from a search result can predate a change. The date on the cover and the addenda page settle it.</li><li><b>The KIM read alone.</b> It leaves out most of the risk factors, the investment limits and the clause on fundamental attributes.</li><li><b>A ceiling read as a charge.</b> “Up to 2.10%” is the most the base expenses can reach. The present figure is elsewhere.</li><li><b>The label read as a forecast.</b> A risk-o-meter level describes the portfolio at the last review. It can be changed by an addendum.</li><li><b>Silence.</b> In a fundamental change, no answer counts as consent. A letter that goes to an old address has the same effect as one that was read.</li></ul><h3>Risks in the rules</h3><p>The boundary between a fundamental and an ordinary change is not always sharp. A category change ordered by SEBI can rewrite the asset table with no exit window, while a new payout option can come with one. The label on the notice describes the process, not the size of the change.</p><p>A limit on paper also has to be enforced. In the Kotak case the unit holders were paid by September 2019, SEBI's orders came in August 2021 and June 2022, and the final judgment in July 2026. The Regulations gave the basis for the case; they did not prevent the delay in payment.</p><p>The documents run to dozens of pages. SEBI's present format puts less in the SID itself, but the detail has moved to the SAI and to website links, so a full reading takes several files.</p>"
+   "body_html": "<h3>Limits of the documents</h3><ul><li><b>No approval of merit.</b> SEBI's observations are about disclosure. The cover says that the units have not been approved or recommended. A clear document can describe a scheme that goes on to lose money.</li><li><b>Wide bands.</b> With a free part of 35%, two schemes of one category can hold quite different portfolios and both stay within their documents.</li><li><b>Room to deviate.</b> Defensive moves and passive breaches are allowed for a time. The table is a rule with a grace period, not a wall.</li><li><b>An objective is not a promise.</b> The format makes the scheme state that there is no assurance the objective will be achieved.</li><li><b>Standard words.</b> Many risk factors read alike from one house to the next. The ones that matter are those that belong to the scheme: a small number of holdings, low-rated bonds, foreign currency, one commodity.</li></ul><h3>Risks for the reader</h3><ul><li><b>An old copy.</b> A file saved from a search result can predate a change. The date on the cover and the addenda page settle it.</li><li><b>The KIM read alone.</b> It leaves out most of the risk factors, the investment limits and the clause on fundamental attributes.</li><li><b>A ceiling read as a charge.</b> “Up to 2.10%” is the most the base expenses can reach. The present figure is elsewhere.</li><li><b>The label read as a forecast.</b> A risk-o-meter level describes the portfolio at the last review. It can be changed by an addendum.</li><li><b>Silence.</b> In a fundamental change, no answer counts as consent. A letter that goes to an old address has the same effect as one that was read.</li></ul><h3>Risks in the rules</h3><p>The boundary between a fundamental and an ordinary change is not always sharp. A category change ordered by SEBI can rewrite the asset table with no exit window, while a new payout option can come with one. The label on the notice describes the process, not the size of the change.</p><p>A limit on paper also has to be enforced. In the Kotak case the unit holders were paid by September 2019, SEBI's orders came on 27 August 2021 and 30 June 2022, and the Supreme Court's judgment on 13 July 2026. The Regulations gave the basis for the case; they did not prevent the delay in payment.</p><p>The documents run to dozens of pages. SEBI's present format puts less in the SID itself, but the detail has moved to the SAI and to website links, so a full reading takes several files.</p>"
   },
   {
    "key": "monitor",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The page rests on SEBI, AMFI, fund house, court and foreign official texts read between 24 and 26 December 2026; every worked example was computed in code.",
-   "body_html": "<h3>How the page was built</h3><p>The rules come from SEBI's 2026 Regulations, its Master Circular of 20 March 2026, its compilation of letters and the older circulars behind them. A date in the rules table is the day a duty started where the text prints one. Otherwise it is the date of the circular or, for the KIM's two-month limit alone, of the consolidated text, and the table says which.</p><p>The asset tables, costs and returns come from fifteen scheme documents, one KIM and one SAI on AMFI's or the fund houses' sites, and two drafts on SEBI's. They show how documents are worded; they are not a sample of the market and not a view on any scheme.</p><p>The total of new schemes for April to November 2026 is FinLit's own sum of AMFI's eight monthly reports, without domestic funds of funds, which AMFI lists apart. SEBI's annual report counts new schemes on its own basis, so its figures and AMFI's are not combined here. The exit load, filing fee and expense examples use assumed amounts where the text says so.</p><h3>What could not be confirmed</h3><ul><li>The day the KIM's two-month limit began. SEBI's Master Circular of 27 June 2024 still gave one month; the one of 20 March 2026 gives two. The SEBI email of September 2024 that lengthened the time speaks only of the SID.</li><li>The start of the 15-day exit for a scheme that adds InvITs.</li><li>The full text of three older circulars: 11 December 2008, on what close-ended debt schemes may buy, read as SEBI's order of 2021 quotes it; 15 March 2010, on allotment within five days, read as SEBI's Master Circular of 2011 records it; and 10 December 2021, on benchmarks, read in the SEBI Bulletin.</li><li>The tribunal's own order in the Kotak matter, and SEBI's order of 30 June 2022. Both are taken from the Supreme Court's judgment.</li><li>How many scheme documents SEBI receives in a year, and how long each takes. No source opened publishes this.</li><li>The American form itself; the federal rule on summary prospectuses and the 2009 release were read instead.</li><li>Whether the European regulation on the key information document has been published in the Official Journal.</li></ul><h3>What is left to other pages</h3><p>How a risk level is calculated, how portfolios are disclosed and how a fund is analysed have pages of their own, as do costs, exits and tax. They are linked where the subject comes up.</p>"
+   "body_html": "<h3>How the page was built</h3><p>The rules come from SEBI's 2026 Regulations, its Master Circular of 20 March 2026, its compilation of letters and the older circulars behind them. A date in the rules table is the day a duty started where the text prints one. Otherwise it is the date of the circular or, for the KIM's two-month limit alone, of the consolidated text, and the table says which.</p><p>The asset tables, costs and returns come from fifteen scheme documents, one KIM and one SAI on AMFI's or the fund houses' sites, and two drafts on SEBI's. They show how documents are worded; they are not a sample of the market and not a view on any scheme.</p><p>The total of new schemes for April to November 2026 is FinLit's own sum of AMFI's eight monthly reports, without domestic funds of funds, which AMFI lists apart. SEBI's annual report counts new schemes on its own basis, so its figures and AMFI's are not combined here. The exit load, filing fee and expense examples use assumed amounts where the text says so.</p><h3>What could not be confirmed</h3><ul><li>The day the KIM's two-month limit began. SEBI's Master Circular of 27 June 2024 still gave one month; the one of 20 March 2026 gives two. The SEBI email of September 2024 that lengthened the time speaks only of the SID.</li><li>The start of the 15-day exit for a scheme that adds InvITs.</li><li>The full text of three older circulars: 11 December 2008, on what close-ended debt schemes may buy, read as SEBI's order of 27 August 2021 quotes it; 15 March 2010, on allotment within five days, read as SEBI's Master Circular of 2011 records it; and 10 December 2021, on benchmarks, read in the SEBI Bulletin.</li><li>The Securities Appellate Tribunal's order of 6 March 2026 in the Kotak matter, and the order of SEBI's adjudicating officer of 30 June 2022. Both are told only as the Supreme Court's judgment of 13 July 2026 records them.</li><li>SEBI's circulars of 21 March to 26 October 2026 were not all read. A later change to a paragraph of the Master Circular in those months cannot be ruled out. The Regulations were read as amended to 10 October 2026.</li><li>How many scheme documents SEBI receives in a year, and how long each takes. No source opened publishes this.</li><li>The American form itself; the federal rule on summary prospectuses and the 2009 release were read instead.</li><li>Whether the European regulation on the key information document has been published in the Official Journal.</li></ul><h3>What is left to other pages</h3><p>How a risk level is calculated, how portfolios are disclosed and how a fund is analysed have pages of their own, as do costs, exits and tax. They are linked where the subject comes up.</p>"
   }
  ],
  "sources": [
@@ -131,7 +131,7 @@
    "id": "r1996",
    "publisher": "SEBI",
    "document": "SEBI (Mutual Funds) Regulations, 1996 (last amended on November 1, 2025)",
-   "section": "regs 18(15A), 29, 34, 35; Second Schedule; footnotes",
+   "section": "regs 1(2), 18(15A), 29, 31, 34, 35, 52(6); Second Schedule; footnotes",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
    "published": "2025-11-01",
    "read": "2026-12-24"
@@ -797,7 +797,7 @@
    "id": "ord",
    "publisher": "SEBI",
    "document": "Order WTM/SM/IMD/IMD-I DOF2/13158/2021-22 in the matter of certain fixed maturity plans of Kotak Mahindra Mutual Fund",
-   "section": "directions",
+   "section": "paras 2, 9.7, 81 and 127",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1630062006174_3.pdf",
    "published": "2021-08-27",
    "read": "2026-12-24"
@@ -805,8 +805,8 @@
   {
    "id": "sc",
    "publisher": "Supreme Court of India",
-   "document": "Nilesh Shah and others v. SEBI, 2026 INSC 681",
-   "section": "paras 32-53",
+   "document": "Judgment in Civil Appeal Nos. 6529, 4681 and 6527 of 2026, appeals of Kotak Mahindra Asset Management Company, its trustee company and executives against SEBI, 2026 INSC 681",
+   "section": "paras 2-3, 8-42 and 48-53",
    "url": "https://api.sci.gov.in/supremecourt/2026/24050/24050_2026_7_1506_72002_Judgement_13-Jul-2026.pdf",
    "published": "2026-07-13",
    "read": "2026-12-24"
@@ -1742,7 +1742,7 @@
   },
   {
    "id": "f80",
-   "text": "MF Lite circular: a simplified SID format applies to passive schemes based on permitted indices.",
+   "text": "SEBI's circular of 31 December 2024 on MF Lite brought in a simplified SID format for passive schemes on permitted indices. Para 20.5.1 and Format 5E of the Master Circular of 2026 now carry it.",
    "value": null,
    "unit": null,
    "source": "lite",
@@ -2345,7 +2345,7 @@
   },
   {
    "id": "f147",
-   "text": "Six fixed maturity plans of Kotak Mutual Fund put about ₹266 crore of ₹1,625 crore into zero coupon debentures due on 8 April 2019, on or before the maturity of each plan; the end date was later extended.",
+   "text": "The Supreme Court's judgment of 13 July 2026 records that six fixed maturity plans of Kotak Mutual Fund put about ₹266 crore of ₹1,625 crore into zero coupon debentures due on 8 April 2019, on or before the maturity of each plan; the end date was later extended.",
    "value": "266",
    "unit": "INR crore",
    "source": "sc",
@@ -2354,7 +2354,7 @@
   },
   {
    "id": "f148",
-   "text": "About ₹376 crore was paid to unit holders after the plans had matured.",
+   "text": "The Supreme Court's judgment of 13 July 2026 on six Kotak fixed maturity plans records that about ₹376 crore was paid to unit holders after the plans had matured.",
    "value": "376",
    "unit": "INR crore",
    "source": "sc",
@@ -2363,7 +2363,7 @@
   },
   {
    "id": "f149",
-   "text": "On July 13, 2026 the Supreme Court dismissed the appeals of the asset manager, the trustee and the senior executives against the tribunal's judgment, with costs of ₹30 lakh on the asset manager and ₹20 lakh on the trustee.",
+   "text": "By its judgment of 13 July 2026 in the case of six Kotak fixed maturity plans, the Supreme Court dismissed the appeals of the asset manager, the trustee company and the senior executives against the tribunal's order, with costs of ₹30 lakh on the asset manager and ₹20 lakh on the trustee company.",
    "value": "30 / 20",
    "unit": "INR lakh",
    "source": "sc",
@@ -2471,7 +2471,7 @@
   },
   {
    "id": "f161",
-   "text": "The circular of October 22, 2010 says a merger is not a fundamental change for the surviving scheme on stated conditions.",
+   "text": "The circular of October 22, 2010 said that a merger is not a fundamental change for the surviving scheme on stated conditions. Para 3.2.3 of the Master Circular of 2026 now carries this.",
    "value": null,
    "unit": null,
    "source": "c2010",
@@ -2498,7 +2498,7 @@
   },
   {
    "id": "f164",
-   "text": "The circular of February 5, 2018 asks for notice at least three working days before a change in the base total expense ratio.",
+   "text": "The circular of February 5, 2018 asked for notice at least three working days before a change in the base total expense ratio. Para 11.4.1 of the Master Circular of 2026 now asks it for the base expense ratio.",
    "value": "3",
    "unit": "working days",
    "source": "c2018f",
@@ -2507,7 +2507,7 @@
   },
   {
    "id": "f165",
-   "text": "The circular of December 28, 2018 allows a segregated portfolio only where the SID provides for it.",
+   "text": "The circular of December 28, 2018 allowed a segregated portfolio only where the SID provides for it. Para 5.5.2(e) of the Master Circular of 2026 now carries this.",
    "value": null,
    "unit": null,
    "source": "c2018d",
@@ -2516,7 +2516,7 @@
   },
   {
    "id": "f166",
-   "text": "The circular of October 5, 2020 asks offer documents to disclose that a distribution can come out of capital.",
+   "text": "The circular of October 5, 2020 asked offer documents to disclose that a distribution can come out of capital. Para 12.2 of the Master Circular of 2026 now carries this.",
    "value": null,
    "unit": null,
    "source": "c2020i",
@@ -2534,7 +2534,7 @@
   },
   {
    "id": "f168",
-   "text": "The circular of July 23, 2021 applies to applications received on or after September 1, 2021.",
+   "text": "The circular of July 23, 2021 applied to applications received on or after September 1, 2021.",
    "value": "2021-09-01",
    "unit": "date",
    "source": "c2021j",
@@ -2570,7 +2570,7 @@
   },
   {
    "id": "f172",
-   "text": "The circular of June 26, 2025 applies the rebalancing time limits to all passive breaches in actively managed schemes.",
+   "text": "The circular of June 26, 2025 applied the rebalancing time limits to all passive breaches in actively managed schemes. Para 3.11.1 of the Master Circular of 2026 now carries this.",
    "value": null,
    "unit": null,
    "source": "c2025j",
@@ -2588,11 +2588,11 @@
   },
   {
    "id": "f174",
-   "text": "SEBI's order of August 27, 2021 directed Kotak's asset manager to refund part of its fees on the six plans, pay a penalty of ₹50 lakh and launch no new fixed maturity plan for six months.",
+   "text": "SEBI's order of 27 August 2021 told Kotak's asset manager to refund part of its fees on six fixed maturity plans, pay a penalty of ₹50 lakh and launch no new fixed maturity plan for six months. The Supreme Court's judgment of 13 July 2026 records that the tribunal set the refund aside on 6 March 2026.",
    "value": null,
    "unit": null,
    "source": "ord",
-   "locator": "directions",
+   "locator": "paras 127.1 to 127.3, PDF p. 83; the setting aside is in source sc, para 3(p)",
    "as_of": "2021-08-27"
   },
   {
@@ -2669,7 +2669,7 @@
   },
   {
    "id": "f183",
-   "text": "In the Kotak matter about ₹376 crore of about ₹2,116 crore payable was paid to unit holders after the plans had matured.",
+   "text": "The Supreme Court's judgment of 13 July 2026 on six Kotak fixed maturity plans records that, of about ₹2,116 crore payable, about ₹376 crore was paid to unit holders after the plans had matured.",
    "value": "2116",
    "unit": "₹ crore",
    "source": "sc",
@@ -2777,7 +2777,7 @@
   },
   {
    "id": "f195",
-   "text": "On 6 March 2026 the Securities Appellate Tribunal allowed the asset manager's appeal in part and set aside only the direction to refund fees; it dismissed the appeal of the trustee and the executives. The Supreme Court's judgment records this.",
+   "text": "The Supreme Court's judgment of 13 July 2026 records that on 6 March 2026 the Securities Appellate Tribunal set aside only the direction to Kotak's asset manager to refund fees on six fixed maturity plans, and dismissed the appeal of the trustee company and the executives. FinLit has not read the tribunal's order.",
    "value": "2026-03-06",
    "unit": null,
    "source": "sc",
@@ -2804,7 +2804,7 @@
   },
   {
    "id": "f198",
-   "text": "By an order of 30 June 2022 SEBI's Adjudicating Officer put a penalty of ₹40 lakh on Kotak's trustee company and between ₹10 lakh and ₹30 lakh each on six senior executives.",
+   "text": "The Supreme Court's judgment of 13 July 2026 records that an order of SEBI's adjudicating officer of 30 June 2022 put a penalty of ₹40 lakh on Kotak's trustee company and between ₹10 lakh and ₹30 lakh each on six senior executives, in the case of six fixed maturity plans. FinLit has not read that order.",
    "value": "40",
    "unit": "₹ lakh",
    "source": "sc",
@@ -2813,7 +2813,7 @@
   },
   {
    "id": "f199",
-   "text": "The Supreme Court treated three failures as breaches of the 1996 Regulations: lack of due diligence, the extension of the debentures beyond the plans' maturity, and poor disclosure to unit holders and SEBI. It held gain or loss to investors immaterial to whether a breach occurred.",
+   "text": "In its judgment of 13 July 2026 on six Kotak fixed maturity plans, the Supreme Court treated three failures as breaches of the 1996 Regulations: lack of due diligence, the extension of the debentures beyond the plans' maturity, and poor disclosure to unit holders and SEBI. It held gain or loss to investors immaterial to whether a breach occurred.",
    "value": "3",
    "unit": "failures",
    "source": "sc",
@@ -2822,7 +2822,7 @@
   },
   {
    "id": "f200",
-   "text": "A SEBI circular of 11 December 2008 says that a close-ended debt scheme invests only in securities that mature on or before the scheme. The Master Circular of 2026 has the same rule in para 13.5.1.",
+   "text": "A SEBI circular of 11 December 2008, as SEBI's order of 27 August 2021 quotes it, said that a close-ended debt scheme invests only in securities that mature on or before the scheme. That circular has been withdrawn; para 13.5.1 of the Master Circular of 2026 has the same rule.",
    "value": null,
    "unit": null,
    "source": "ord",
@@ -2957,7 +2957,7 @@
   },
   {
    "id": "f216",
-   "text": "SEBI's notices to Kotak's asset manager, as its order sums them up, said that the SIDs of the six plans allowed only securities maturing on or before the plans.",
+   "text": "SEBI's notices to Kotak's asset manager, as SEBI's order of 27 August 2021 sums them up, said that the SIDs of six fixed maturity plans allowed only securities maturing on or before the plans.",
    "value": null,
    "unit": null,
    "source": "ord",
@@ -3522,7 +3522,7 @@
   {
    "id": "r6",
    "rule": "A draft SID with SEBI's observations stays on SEBI's website for at least 8 working days. This replaced 21 working days from filing, a duty traced to a circular of 31 March 1998.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-1/P/CIR/2024/179 of 20 December 2024, paras 5 to 7; now Master Circular 2026 para 1.1.2(a)",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-1/P/CIR/2024/179 of 20 December 2024, paras 5 to 7; now Master Circular 2026 para 1.1.2(a)(i)",
    "effective": "2024-12-20",
    "source": "c2024d",
    "effective_basis": "issue",
@@ -3533,7 +3533,7 @@
   {
    "id": "r7",
    "rule": "The final SID and KIM reach SEBI by email at least two working days before launch, with no paper copy. The time was seven working days under a circular of 10 August 2016, and two before that.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-2/P/CIR/2023/60 of 25 April 2023, paras 2, 3 and 6; now Master Circular 2026 para 1.1.2(c)",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-RAC-2/P/CIR/2023/60 of 25 April 2023, paras 2, 3 and 6; now Master Circular 2026 para 1.1.2(c)(i)",
    "effective": "2023-05-01",
    "source": "c2023a",
    "effective_basis": "start",
@@ -3563,8 +3563,8 @@
   },
   {
    "id": "r10",
-   "rule": "The SID of an open-ended or interval scheme is updated within two months of each half-year. The time was one month under a circular of 30 April 2021; before that the update was yearly.",
-   "instrument": "SEBI email of 27 September 2024, item 161 of its policy letters; now Master Circular 2026 para 1.2.1",
+   "rule": "The SID of an open-ended or interval scheme is updated within two months of each half-year. The time was one month under a circular of 30 April 2021; before that the update was yearly. MF Lite schemes, which are passive, update within two months of the end of the financial year.",
+   "instrument": "SEBI email of 27 September 2024, item 161 of its policy letters; now Master Circular 2026 para 1.2.1, and para 20.5.4(a) for MF Lite schemes",
    "effective": "2024-09-27",
    "source": "letters",
    "effective_basis": "start",
@@ -3596,7 +3596,7 @@
   {
    "id": "r13",
    "rule": "A change that is not fundamental is made by an addendum on the website, and the latest addendum is part of the SID and KIM.",
-   "instrument": "SEBI circular SEBI/IMD/CIR No. 5/126096/08 of 23 May 2008, para 5(ii)(b); the newspaper notice for such changes ended with SEBI's circular of 4 March 2021, para 11, from 5 March 2021; now Master Circular 2026 para 1.2.2(b)",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 5/126096/08 of 23 May 2008, para 5(ii)(b); the newspaper notice for such changes ended with SEBI's circular of 4 March 2021, para 11, from 5 March 2021; now Master Circular 2026 para 1.2.2(b)(i)",
    "effective": "2008-05-23",
    "source": "c2008",
    "effective_basis": "issue",
@@ -3617,14 +3617,14 @@
   },
   {
    "id": "r15",
-   "rule": "Details of a fundamental change go on the house's website. Until 31 March 2026 an advertisement in two newspapers was needed.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 22(9)(c)(b), replacing the advertisement in reg 18(15A) of the 1996 Regulations",
+   "rule": "Details of a fundamental change go on the house's website. An addendum has had to be shown there since 5 March 2021; until 31 March 2026 an advertisement in two newspapers was needed as well.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 22(9)(c)(b), replacing the advertisement in reg 18(15A) of the 1996 Regulations; Master Circular 2026 para 1.2.2(a)(i) and (iii); the addendum on the website came with SEBI's circular of 4 March 2021, para 11",
    "effective": "2026-04-01",
    "source": "regs",
    "effective_basis": "start",
    "applies_to": "the asset management company of a scheme whose fundamental attributes, fees or other features affecting unit holders are to change",
    "start_read": "reg 1(2): the Regulations come into force on April 1, 2026",
-   "other_dates": "31 March 2026 is the last day of the 1996 Regulations"
+   "other_dates": "31 March 2026 is the last day of the 1996 Regulations; 4 March 2021 is the date of the older circular and 5 March 2021 the day it began"
   },
   {
    "id": "r16",
@@ -3651,7 +3651,7 @@
   {
    "id": "r18",
    "rule": "A complete application for a fundamental change, merger, rollover or conversion may be deemed taken on record if SEBI raises no query within 21 working days. Cases that need a policy view are left out.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/603 of 23 July 2021, paras 1, 3 and 4; now Master Circular 2026 para 1.8",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/603 of 23 July 2021, paras 1, 3 and 4; now Master Circular 2026 paras 1.8.1 and 1.8.3",
    "effective": "2021-09-01",
    "source": "c2021j",
    "effective_basis": "start",
@@ -3725,7 +3725,7 @@
   {
    "id": "r25",
    "rule": "A product label stands on the front page of new offer forms, KIMs and SIDs.",
-   "instrument": "SEBI circular CIR/IMD/DF/5/2013 of 18 March 2013, paras 2 and 3; now Master Circular 2026 para 6.16",
+   "instrument": "SEBI circular CIR/IMD/DF/5/2013 of 18 March 2013, paras 2 and 3; now Master Circular 2026 para 6.16.3(a)",
    "effective": "2013-07-01",
    "source": "c2013",
    "effective_basis": "start",
@@ -3736,7 +3736,7 @@
   {
    "id": "r26",
    "rule": "The product label on the front page of the new offer form, SID and KIM shows the scheme's risk on a risk-o-meter, in place of colour boxes. It had five levels at first and has had six since 1 January 2021.",
-   "instrument": "SEBI circular CIR/IMD/DF/4/2015 of 30 April 2015, paras 2 and 4, with the front page from the circular of 18 March 2013; six levels by the circular of 5 October 2020; now Master Circular 2026 para 6.17.2",
+   "instrument": "SEBI circular CIR/IMD/DF/4/2015 of 30 April 2015, paras 2 and 4, with the front page from the circular of 18 March 2013; six levels by the circular of 5 October 2020; now Master Circular 2026 paras 6.16.1(c) and (d) and 6.17.2(a)",
    "effective": "2015-07-01",
    "source": "c2015",
    "effective_basis": "start",
@@ -3757,19 +3757,19 @@
   },
   {
    "id": "r28",
-   "rule": "A new fund offer stays open for at most 15 days, other than for an ELSS. The Regulation's limit was 45 days before. A SEBI circular had already applied 15 days to offers launched from 1 July 2010, in place of 30 days for open-ended schemes.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 34 (footnote 163); the earlier circular is that of 15 March 2010, as SEBI's Master Circular of 7 January 2011 records; now Master Circular 2026 para 1.7.1",
-   "effective": "2010-07-29",
-   "source": "r1996",
+   "rule": "A new fund offer stays open for at most 15 days, other than for an ELSS. Before this start, open-ended schemes had 30 days and close-ended ones 45. The 1996 Regulations cut their own limit from 45 days to 15 on 29 July 2010.",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 18/198647/2010 of 15 March 2010, as recorded in SEBI's Master Circular of 7 January 2011, para 1.9.1; then also reg 34 of the 1996 Regulations (footnote 163); now reg 31 of the 2026 Regulations and Master Circular 2026 para 1.7.1",
+   "effective": "2010-07-01",
+   "source": "mc2011",
    "effective_basis": "start",
-   "applies_to": "\"No scheme of a mutual fund other than the initial offering period of any equity linked savings schemes\"",
-   "start_read": "PDF p. 46, footnote 163: \"Substituted for '45' ... w.e.f. 29-7-2010\"",
-   "other_dates": "1 July 2010 is the start under SEBI's circular of 15 March 2010, as its Master Circular of 7 January 2011 records in para 1.9.1 and footnote 25"
+   "applies_to": "\"open ended and close ended schemes (except ELSS schemes)\"",
+   "start_read": "Master Circular of January 7, 2011, footnote 25: \"The provisions mentioned shall be applicable for all NFOs launched on or after July 01, 2010\"; the circular of March 2010 itself was not opened",
+   "other_dates": "29 July 2010 is when the 1996 Regulations cut their own limit (footnote 163); 15 March 2010 is the date of the circular; 7 January 2011 is the date of the Master Circular that records it"
   },
   {
    "id": "r29",
    "rule": "Units are allotted or money is refunded within 5 working days of the close of the new fund offer; the first text said five business days. It applies to offers launched from this day.",
-   "instrument": "SEBI circular SEBI/IMD/CIR No. 18/198647/2010 of 15 March 2010, as recorded in SEBI's Master Circular of 7 January 2011, para 1.9.4; now Master Circular 2026 para 1.7.4",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 18/198647/2010 of 15 March 2010, as recorded in SEBI's Master Circular of 7 January 2011, para 1.9.4; now Master Circular 2026 para 1.7.4 and, for refunds, reg 32(3) of the 2026 Regulations",
    "effective": "2010-07-01",
    "source": "mc2011",
    "effective_basis": "start",
@@ -3791,7 +3791,7 @@
   {
    "id": "r31",
    "rule": "An open-ended scheme, other than an ETF, needs at least 20 investors and no investor above 25% of its corpus. The rule applied to new schemes from this day; existing open-ended schemes had until 31 December 2004.",
-   "instrument": "SEBI circular SEBI/IMD/CIR No. 10/22701/03 of 12 December 2003; now Master Circular 2026 para 7.19.1",
+   "instrument": "SEBI circular SEBI/IMD/CIR No. 10/22701/03 of 12 December 2003; now Master Circular 2026 paras 7.19.1(a) and 7.19.4(b)",
    "effective": "2003-12-12",
    "source": "c2003d",
    "effective_basis": "issue",
@@ -3802,7 +3802,7 @@
   {
    "id": "r32",
    "rule": "The SID states an achievable time for investing new fund offer money, which is invested within 30 business days of allotment, or 30 more if the investment committee agrees. After that no fresh money may come in and exit is free of load.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/23 of 27 February 2025, paras 2 and 4; now Master Circular 2026 para 7.24",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/23 of 27 February 2025, paras 2 and 4; now reg 32(4) of the 2026 Regulations and Master Circular 2026 para 7.24.1(a) to (f)",
    "effective": "2025-04-01",
    "source": "c2025f",
    "effective_basis": "start",
@@ -3824,7 +3824,7 @@
   {
    "id": "r34",
    "rule": "After a passive breach of the SID's asset allocation, a scheme other than an index fund, ETF or overnight fund rebalances within 30 business days, or up to 60 more if the investment committee agrees.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39 of 30 March 2022; now Master Circular 2026 para 3.11",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39 of 30 March 2022; now Master Circular 2026 paras 3.11.1 and 3.11.2",
    "effective": "2022-07-01",
    "source": "c2022",
    "effective_basis": "start",
@@ -3845,7 +3845,7 @@
   {
    "id": "r36",
    "rule": "The filing fee is 0.005% of the money raised, with a floor of ₹2 lakh, both from this day. The ceiling of ₹50 lakh is older and dates from 1 April 2008.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Second Schedule (footnotes 339, 340 and 342); now First Schedule of the 2026 Regulations",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Second Schedule (footnotes 339, 340 and 342); now reg 24(3) and (4) and First Schedule, item 5, of the 2026 Regulations",
    "effective": "2014-05-23",
    "source": "r1996",
    "effective_basis": "start",
@@ -3875,13 +3875,13 @@
   },
   {
    "id": "r39",
-   "rule": "An offer document may carry no false, misleading or incorrect statement. The 1996 Regulations had a like ban.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 25(3); before it reg 31 of the 1996 Regulations",
-   "effective": "2026-04-01",
-   "source": "regs",
+   "rule": "An offer document may carry no false, misleading or incorrect statement. The ban has stood since the 1996 Regulations began; the 2026 Regulations keep it in slightly different words.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 31; now SEBI (Mutual Funds) Regulations, 2026, reg 25(3)",
+   "effective": "1996-12-09",
+   "source": "r1996",
    "effective_basis": "start",
    "applies_to": "\"The offer document shall not contain any disclosure or statement or opinion that is false, misleading, or incorrect\"",
-   "start_read": "reg 1(2): \"These regulations shall come into force with effect from April 1, 2026\""
+   "start_read": "reg 1(2): \"They shall come into force on the date of their publication in the Official Gazette\"; the notification is dated 9 December 1996"
   },
   {
    "id": "r40",
@@ -3896,13 +3896,14 @@
   },
   {
    "id": "r41",
-   "rule": "The maximum in a SID's expense section is the base expense ratio limit by slab and scheme type; levies, transaction costs and permitted brokerage come on top.",
-   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(7)",
+   "rule": "The maximum in a SID's expense section is the base expense ratio limit by slab and scheme type; levies, transaction costs and permitted brokerage come on top. Until 31 March 2026 the limit was on the total expense ratio.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(7), (9) and (10), replacing reg 52(6) of the 1996 Regulations",
    "effective": "2026-04-01",
    "source": "regs",
    "effective_basis": "start",
    "applies_to": "mutual fund schemes, with separate limits for index funds and ETFs, funds of funds and other schemes",
-   "start_read": "reg 1(2): the Regulations come into force on April 1, 2026"
+   "start_read": "reg 1(2): the Regulations come into force on April 1, 2026",
+   "other_dates": "31 March 2026 is the last day of the 1996 Regulations"
   },
   {
    "id": "r42",
@@ -3917,7 +3918,7 @@
   {
    "id": "r43",
    "rule": "Bad debt paper can be put in a segregated portfolio only if the SID provides for it.",
-   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160 of 28 December 2018; now Master Circular 2026 para 5.5",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160 of 28 December 2018; now Master Circular 2026 para 5.5.2(e)",
    "effective": "2018-12-28",
    "source": "c2018d",
    "effective_basis": "issue",
@@ -3927,7 +3928,7 @@
   {
    "id": "r44",
    "rule": "Offer documents disclose that a distribution under the IDCW option can come out of capital.",
-   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/194 of 5 October 2020, para 4; now Master Circular 2026 paras 12.1 to 12.3",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/194 of 5 October 2020, para 4; now Master Circular 2026 para 12.2",
    "effective": "2021-04-01",
    "source": "c2020i",
    "effective_basis": "start",
@@ -3938,7 +3939,7 @@
   {
    "id": "r45",
    "rule": "Certain categories have a two-tier benchmark, the second tier optional; hybrid, sectoral and thematic schemes, index funds and ETFs have a single one. The first dates, 1 December 2021 and, for open-ended debt schemes, 1 January 2022, were put off.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026 para 7.22",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652 of 27 October 2021, with the date moved by a circular of 10 December 2021, as the SEBI Bulletin of January 2022 records; now Master Circular 2026 paras 7.22.2, 7.22.4 and 7.22.5",
    "effective": "2022-04-01",
    "source": "bul",
    "effective_basis": "start",
@@ -3949,7 +3950,7 @@
   {
    "id": "r46",
    "rule": "Passive schemes on permitted indices use a simplified SID.",
-   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of 31 December 2024, para 9 and format; now in the Master Circular 2026",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of 31 December 2024, para 9 and format; now Master Circular 2026 para 20.5.1 and Format 5E",
    "effective": "2025-03-16",
    "source": "lite",
    "effective_basis": "start",
@@ -3960,7 +3961,7 @@
   {
    "id": "r47",
    "rule": "Units given up when schemes are consolidated are not treated as a transfer if both schemes are equity oriented or both are not. The Act has its own test for this: more than 65% in shares of domestic companies. Replaces section 47(xviii) of the 1961 Act.",
-   "instrument": "Income-tax Act, 2025, s.70(1)(zj) and s.70(2)",
+   "instrument": "Income-tax Act, 2025, s.70(1)(zj) and s.70(2), Table, Sl. No. 10",
    "effective": "2026-04-01",
    "source": "ita",
    "effective_basis": "start",
@@ -3979,13 +3980,14 @@
   },
   {
    "id": "r49",
-   "rule": "In a tax-saving (ELSS) or solution-oriented scheme, units can leave through the exit window only once their lock-in has ended.",
-   "instrument": "SEBI letter SEBI/HO/OW/IMD/RAC2/P/2022/511371/1 of 4 October 2022, item 93 of its policy letters",
+   "rule": "In a tax-saving (ELSS) scheme, units can leave through the exit window only once their lock-in has ended. The letter says the same of solution-oriented schemes, a category that SEBI closed to new money on 26 February 2026.",
+   "instrument": "SEBI letter SEBI/HO/OW/IMD/RAC2/P/2022/511371/1 of 4 October 2022, item 93, para 8, still in SEBI's compilation of policy letters as on 20 March 2026",
    "effective": "2022-10-04",
    "source": "let93",
    "effective_basis": "issue",
    "applies_to": "schemes with a lock-in in their SID: \"In case of ELSS and Solution Oriented Schemes, the exit option shall be subject to completion of applicable lock in period\"",
-   "start_read": "item 93, PDF pp. 100-101; no start printed, dated by the letter"
+   "start_read": "item 93, PDF pp. 100-101; no start printed, dated by the letter",
+   "other_dates": "26 February 2026 is the date of the circular that ended the solution-oriented category; 20 March 2026 is the date of the compilation"
   },
   {
    "id": "r50",
@@ -4122,7 +4124,7 @@
   "rule_in_force": {
    "status": "covered",
    "section": "india",
-   "evidence": "A SEBI circular of 4 February 1998 set the list that still applies."
+   "evidence": "A SEBI circular of 4 February 1998 first set the list."
   },
   "announced": {
    "status": "covered",
@@ -4181,16 +4183,19 @@
  },
  "reviewed": {
   "by": "checker",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "sources_reread": 102,
   "calcs_recomputed": 33,
-  "findings": 44,
-  "fixed": 44,
-  "notes": 3,
+  "findings": 57,
+  "fixed": 57,
+  "notes": 6,
   "notes_open": [
    "The Securities Appellate Tribunal's order of 6 March 2026 and SEBI's order of 30 June 2022 are unread; the page says so.",
    "The start of the KIM's two-month limit and of the 15-day exit for InvITs is unread; the page says so.",
-   "The circulars of 11 December 2008, 15 March 2010 and 10 December 2021 are known only through other SEBI texts; the page says so."
+   "The circulars of 11 December 2008, 15 March 2010 and 10 December 2021 are known only through other SEBI texts; the page says so.",
+   "Whether a review of the Supreme Court's judgment of 13 July 2026 was sought: not looked up; the page makes no claim on it.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so.",
+   "The circulars of 1998, 2000 and 2001 that the circular of 23 May 2008 withdrew were not opened, so rules r9, r12 and r13 may be older in other words."
   ]
  },
  "refresh": {
