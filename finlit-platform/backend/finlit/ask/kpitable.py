@@ -157,12 +157,47 @@ def asks_table(question: str) -> bool:
                                                        or RANK.search(q))
 
 
-_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not printed in the filing",
-          "not_applicable": "not reported by this kind of company"}
+# The registry's blank reasons. "not_printed" (A13 renames it "not_found"; both are read alike) means FinLit's reader found nothing in the
+# filing: A13 counted 1,768 such blanks on 27 Dec 2026 and none was checked against the page (Bajaj Finance and SBI Cards print these ratios
+# by law). So a member is never told a company "did not print" a figure: it is "not found in the filing by FinLit" (the coordinator, #2771).
+NOT_FOUND = ("not_printed", "not_found")
+_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not found in the filing by FinLit",
+          "not_found": "not found in the filing by FinLit", "not_applicable": "not reported by this kind of company"}
+
+
+def _not_found(cell: Optional[Dict[str, Any]]) -> bool:
+    """FinLit's reader found nothing in a filing it keeps: decided by the reason code alone, never by the registry's words."""
+    return bool(cell) and str(cell.get("reason") or "") in NOT_FOUND
 
 
 def _blank(cell: Dict[str, Any]) -> str:
     return _SHORT.get(str(cell.get("reason") or ""), "not in FinLit's filings")
+
+
+def _unread(cell: Optional[Dict[str, Any]]) -> bool:
+    """A blank that is FinLit's: a filing it keeps, not read yet."""
+    return bool(cell) and str(cell.get("reason") or "") == "not_read"
+
+
+def no_change(new: Optional[Dict[str, Any]], old: Optional[Dict[str, Any]]) -> str:
+    """Why the change on the quarter before is not worked out, from the blank quarter: "not read yet" when FinLit has not read a filing it
+    keeps, "not found in its filing" when its reader found nothing there, "not filed" only when no filing is kept (the coordinator's read of
+    #2771). Pure: tested."""
+    blanks = [c for c in (new, old) if not _filed(c)]
+    if any(_unread(c) for c in blanks):
+        return "not worked out (one quarter not read yet)"
+    if any(_not_found(c) for c in blanks):
+        return "not worked out (one quarter not found in its filing)"
+    return "not worked out (one quarter not filed)"
+
+
+def kept_in(cell: Optional[Dict[str, Any]]) -> Optional[str]:
+    """For a blank cell: the filing FinLit keeps and looked in, for the "filed in" column ("Results filing, filed 17 Oct 2026 (not found by
+    FinLit)" or "(not read yet)"), or None when it keeps none. Pure: tested."""
+    if not cell or _filed(cell) or not (cell.get("document") or {}).get("kind"):
+        return None
+    where = KC.cite({"document": {k: v for k, v in (cell.get("document") or {}).items() if k != "page"}})
+    return where + (" (not read yet)" if _unread(cell) else " (not found by FinLit)" if _not_found(cell) else "")
 
 
 def _newest(row: Dict[str, Any], kpi: str) -> Optional[float]:
@@ -279,9 +314,10 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
                 got = ((r.get("kpis") or {}).get(k) or [])
                 new = got[0] if got else None
                 old = got[1] if len(got) > 1 else None
-                cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else "not worked out (one quarter not filed)"]
-                if _filed(new):
-                    cites.append(KC.cite(new) if len(kpis) == 1 else f"{name(k)}: {KC.cite(new)}")
+                cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else no_change(new, old)]
+                where = KC.cite(new) if _filed(new) else kept_in(new)
+                if where:
+                    cites.append(where if len(kpis) == 1 else f"{name(k)}: {where}")
             m = (measures or {}).get(r["symbol"]) or {}
             for mid in mids:
                 if mid == "net_profit":
@@ -303,8 +339,11 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
             filed = [c for c in got if _filed(c)]
             if len(filed) >= 2:
                 ch = _change(filed[0], filed[-1]) + (f" (since {filed[-1]['quarter']})" if filed[-1]["quarter"] != qs[-1] else "")
-            else:
-                ch = "not worked out (fewer than two quarters filed)"
+            else:                      # whose blank it is: not read yet, not found by FinLit's reader, or no filing kept
+                blanks = [c for c in got if not _filed(c)]
+                ch = ("not worked out (quarters not read yet)" if any(_unread(c) for c in blanks) else
+                      "not worked out (quarters not found in their filings)" if any(_not_found(c) for c in blanks) else
+                      "not worked out (fewer than two quarters filed)")
             cites: List[str] = []
             kind = None
             for c in filed:
@@ -312,6 +351,8 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
                 k0 = (c.get("document") or {}).get("kind")
                 cites.append((d if k0 != kind else d.split(", filed ", 1)[-1]) + f" ({c['quarter']})")
                 kind = k0
+            if not cites:              # nothing filed: the newest filing FinLit keeps and looked in, never "no filing kept" when it keeps one
+                cites = [x for x in (kept_in(c) for c in got) if x][:1]
             out.append(f"| {r.get('name') or r['symbol']} | " + " | ".join(cell(c) for c in got) + f" | {ch} | " + ("; ".join(cites) or "no filing kept")
                        + " |")
     return out
