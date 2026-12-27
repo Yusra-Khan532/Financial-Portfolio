@@ -230,3 +230,18 @@ def test_a_frame_already_in_a_faq_answer_is_never_printed_twice():
     from finlit.ask.faqlead import unframed
     assert unframed('The closest question FinLit answers is: "Is this "viral" tip genuine?" Check it against the regulator\'s list.') == \
         "Check it against the regulator's list."
+
+
+def test_the_honest_reply_names_its_subject_never_the_whole_question(monkeypatch):
+    from finlit.ask import nearest
+    monkeypatch.setattr(nearest, "glossary_term", lambda q: {"term": "Gross domestic product (GDP)"} if "GDP" in q else None)
+    assert ladder.asked_subject("What is the global growth outlook for 2027?") == "the global growth outlook"
+    assert ladder.asked_subject("What was GDP growth last quarter?") == "Gross domestic product (GDP)"
+    assert ladder.asked_subject("What is Vegaland's government debt to GDP?") == ""            # GDP is what the debt is set against
+    assert ladder.asked_subject("What is driving gas prices in Vegaland?") == ""                # no subject reads cleanly
+    assert ladder.asked_subject("Is the stock market open on this holiday?") == ""
+    monkeypatch.setenv(explain.ENV, "on")
+    line = ladder._have_line("Is the stock market open on this holiday?")
+    assert line == ladder.HAVE_INTRO + "; nothing is guessed." and "holiday" not in line       # never the question quoted back
+    text, _ = ladder.have_text("Is the stock market open on this holiday?", [])
+    assert "could not read it just now" not in text

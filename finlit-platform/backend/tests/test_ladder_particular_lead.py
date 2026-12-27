@@ -32,7 +32,7 @@ def switch(monkeypatch):
 async def test_a_lead_that_does_not_name_the_subject_asked_about_gives_the_honest_reply(switch, q, p):
     got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert p["text"] not in got["text"], got["text"]
-    assert got["rung"] == "have" and "/learn" in str(got["pages"])           # the honest reply, with the nearest Learn page
+    assert got["rung"] == "have" and pages_on_subject(got, q)                # the honest reply, its pages on the subject only
 
 
 async def test_a_line_naming_the_subject_leads_and_the_one_that_does_not_goes(switch):
@@ -87,7 +87,7 @@ TAXED = piece("Fund taxation", "How funds are taxed", "Debt fund gains are taxed
 
 async def test_an_asked_tax_that_no_line_speaks_of_gives_the_honest_reply(switch):
     got = await ladder.no_model(GW([FLOWS]), TAXQ, intro=ladder.DATA_INTRO_NO_MODEL)
-    assert FLOWS["text"] not in got["text"] and got["rung"] == "have" and "/learn" in str(got["pages"])
+    assert FLOWS["text"] not in got["text"] and got["rung"] == "have" and pages_on_subject(got, TAXQ)
 
 
 async def test_a_line_on_the_asked_tax_is_answered_as_before(switch):
@@ -153,3 +153,16 @@ def test_a_question_naming_a_company_keeps_a_sector_glossary_block():
     q = "How quickly do repo rate cuts reach Udaan Housing Finance's loan rates?"
     lines = ["From FinLit Learn:", HFC_TERMS]
     assert ladder.sector_terms_lead(lines, [("search_documents", {"query": q})], q, named="UDAAN Udaan Housing") == (lines, [])
+
+
+def pages_on_subject(got, question):
+    """The honest reply's pages (the coordinator, 27 Dec 2026): with the explained answers on, only pages on the question's subject (a
+    company's own page aside), never the bare Learn index; with them off, the nearest Learn page as before."""
+    from finlit.ask import explain as _ex
+    from finlit.ask.asksubject import speaks_of_question, subject
+    pages = got.get("pages") or []
+    if not _ex.on():
+        return "/learn" in str(pages)
+    subj = subject(question)
+    return all(x["to"].startswith("/stocks/") or (subj and speaks_of_question(x["label"], question, subj)) for x in pages) and \
+        not any(x["to"] == "/learn" for x in pages) and "could not read it just now" not in got["text"]

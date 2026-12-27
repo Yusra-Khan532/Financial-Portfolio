@@ -860,6 +860,59 @@ def asked_about(question: str) -> str:
     return f' on "{q[:157] + "…" if len(q) > 160 else q}"'
 
 
+_PHRASE_END = set("of and or to the a an its their with right showing".split())
+_PHRASE_NEXT = set("in on for over before after at between with under from by across this next during ? , now today".split())
+_PHRASE_VAGUE = {"the data", "the outlook", "the market", "the company", "the stock", "the spread", "the risks", "management"}
+
+
+def asked_subject(question: str) -> str:
+    """What an honest reply says it does not hold, by its subject (the coordinator, 27 Dec 2026: never the whole question quoted back): the
+    Glossary term the question names, else the X of a "What is/are/was X ...?" question when it ends cleanly (the next word a preposition,
+    a time word or the end); "" when neither reads cleanly, and the line then names no subject. Pure apart from the Glossary: tested."""
+    try:
+        from .nearest import glossary_term
+        from .asksubject import speaks_of, subject
+        t = glossary_term(question)
+        subj = subject(question)
+        if t and str(t.get("term") or "").strip() and subj and speaks_of(str(t["term"]), subj) and _heads(question, str(t["term"])):
+            return str(t["term"]).strip()             # the term is the thing asked about, not a word beside it (core PCE is not the CPI)
+    except Exception:  # noqa: BLE001
+        pass
+    q = " ".join((question or "").split())
+    if not re.match(r"^(?:what|which)\s+(?:is|are|was|were)\s", q, re.I):
+        return ""
+    from .faqlead import subject_of
+    phrase = re.sub(r"\s+(?:now|today)$", "", subject_of(q), flags=re.I).strip()
+    if not phrase or "," in phrase or phrase.lower() in _PHRASE_VAGUE or phrase.split()[-1].lower() in _PHRASE_END \
+            or phrase.split()[0].lower().endswith("ing"):    # "driving LNG prices" is no subject
+        return ""
+    at = q.find(phrase)
+    after = q[at + len(phrase):].strip() if at >= 0 else ""
+    nxt = re.match(r"[?,]|[A-Za-z]+", after)
+    return phrase if not after or (nxt and nxt.group(0).lower() in _PHRASE_NEXT) else ""
+
+
+def _heads(question: str, term: str) -> bool:
+    """Whether a Glossary term is what the question's first clause asks about: named there (whole, or its acronym), never as the measure
+    something else is set against ("debt to GDP", "GDP per capita")."""
+    from .asksubject import _FIRST_CLAUSE
+    first = _FIRST_CLAUSE.split(question or "", maxsplit=1)[0].lower()
+    keys = [k.strip().lower() for k in re.findall(r"\(([^()]{2,20})\)", term)] + [re.sub(r"\s*\([^()]*\)", "", term).strip().lower()]
+    for k in [x for x in keys if x]:
+        for k2 in [x.strip() for x in k.split("/") if x.strip()]:
+            m = re.search(r"(?<![a-z])" + re.escape(k2) + r"(?![a-z])", first)
+            if m and not re.search(r"\b(?:to|against|with|per|than|relative to)\s{1,3}$", first[:m.start()]) \
+                    and not re.match(r"\s{1,3}per\b", first[m.end():]):
+                return True
+    return False
+
+
+def _have_line(question: str) -> str:
+    """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence."""
+    phrase = asked_subject(question)
+    return f"{HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."
+
+
 HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period."
 HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answers from the figures it holds."
 
@@ -883,14 +936,25 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
+    from . import explain as _explain
+    if _explain.on():   # the coordinator (27 Dec 2026): links only on the question's subject, else none (never amusement parks for a holiday)
+        from .asksubject import speaks_of_question, subject
+        subj = subject(question)
+        links = [x for x in links if x["to"].startswith("/stocks/") or (subj and speaks_of_question(x["label"], question, subj))]
     if opener:          # behind ASK_EXPLAIN (OWN-AI, 24 Dec 2026): the nearest held fact first, then the gap in one short line (ask/nearest)
         from .explain import HEADINGS
         from .nearest import opener_leads
         # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
         # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
-        said = kept or gap or f"{HAVE_INTRO}{asked_about(question)}; nothing is guessed."
+        said = kept or gap or _have_line(question)
         lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
-        lines += ["The nearest figures FinLit has are on these pages:"]
+        if links:
+            lines += ["The nearest figures FinLit has are on these pages:"]
+            lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+        lines.append(HAVE_AGAIN if written else HAVE_NARROW)
+        return "\n".join(lines), links
+    if _explain.on():   # one sentence on what is not held; "could not read it just now" never stands where no read failed
+        lines = [(kept or _have_line(question)) + (" The nearest figures FinLit has are on these pages:" if links else "")]
         lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links

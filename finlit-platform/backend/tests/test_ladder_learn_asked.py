@@ -65,7 +65,7 @@ def switch(request, monkeypatch):
 async def test_a_learn_line_only_on_the_subject_named_does_not_go_out(switch, q, p):
     got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert p["text"] not in got["text"], got["text"]
-    assert got["rung"] == "have" and "/learn" in str(got["pages"])           # the honest reply, with the nearest Learn page
+    assert got["rung"] == "have" and pages_on_subject(got, q)                # the honest reply, its pages on the subject only
 
 
 @pytest.mark.parametrize("q,p", TEN)
@@ -160,3 +160,16 @@ def test_the_particular_subject_movements_leaders_and_imports(q, line, kept):
 def test_a_company_named_is_never_the_particular_subject():
     assert ladder.particular("How much debt does Vega Motors have?", "VEGA Vega Motors Ltd") == set()
     assert ladder.particular("Why did Japanese stocks rally, and what are the TSE reforms?") >= {"tse"}
+
+
+def pages_on_subject(got, question):
+    """The honest reply's pages (the coordinator, 27 Dec 2026): with the explained answers on, only pages on the question's subject (a
+    company's own page aside), never the bare Learn index; with them off, the nearest Learn page as before."""
+    from finlit.ask import explain as _ex
+    from finlit.ask.asksubject import speaks_of_question, subject
+    pages = got.get("pages") or []
+    if not _ex.on():
+        return "/learn" in str(pages)
+    subj = subject(question)
+    return all(x["to"].startswith("/stocks/") or (subj and speaks_of_question(x["label"], question, subj)) for x in pages) and \
+        not any(x["to"] == "/learn" for x in pages) and "could not read it just now" not in got["text"]
