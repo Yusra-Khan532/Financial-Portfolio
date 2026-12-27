@@ -29,8 +29,6 @@ function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
 
 const CH = 7.6;                                                        // a character of 14 px text, for room (labels are measured generously)
 const CHB = 8.6;                                                       // a character of the series' names (14 px, semibold)
-/** "Sep 2025" as "Sep 25" and "28 Aug 2026" as "28 Aug" where room is short (the tooltip keeps the whole date); other labels as written. */
-const shortX = (p: string) => p.replace(/^([A-Z][a-z]{2}) (?:19|20)(\d\d)$/, "$1 $2").replace(/^(\d{1,2} [A-Z][a-z]{2}) (?:19|20)\d\d$/, "$1");   // "Sep 25"; a day, "28 Aug"
 /** A name in at most two lines that fit `room` px (a long name wraps at a space, never cut). */
 function wrap(name: string, room: number): string[] {
   if (name.length * CHB <= room || !name.includes(" ")) return [name];
@@ -90,8 +88,9 @@ export function AnswerBars({ b }: { b: Chart }) {
   // the marked bars: the chart's own marks; for a "how it changed" answer, which sets the first year against the latest, the first and the last
   const marks = new Set(line ? [] : b.marks?.length ? b.marks : cat ? (firstNamed != null ? [firstNamed] : []) : stack ? [0, last]
     : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
-  // the ends of a time axis keep their year ("24 Dec 2021" … "Dec 2026"); the marks between may be short ("Sep 25")
-  const label = (i: number) => (i === 0 || i === n - 1 ? b.x[i] : narrow || n > 6 ? shortX(b.x[i]) : b.x[i]);
+  // one form on an axis: every mark as written, the year in each ("Dec 2024", "Sep 2025", "Sep 2026", never "Sep 25" between them); where they
+  // don't all fit, fewer marks stand, the ends always (the coordinator, 27 Dec 2026)
+  const label = (i: number) => b.x[i];
   const room = Math.max(...b.x.map((_, i) => label(i).length)) * CH + 12;
   // a long line on a wide answer: a mark every year, or every two or three, where they fit (a monthly line: a whole number of years apart)
   const monthly = line && n > 24 && b.x.every((p) => /^[A-Z][a-z]{2} (?:19|20)\d\d$/.test(p));

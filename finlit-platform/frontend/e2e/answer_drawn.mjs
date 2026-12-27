@@ -305,7 +305,9 @@ try {
           if (!svg) return;
           // a time axis keeps its year at both ends ("24 Dec 2021" … "24 Dec 2026", never "24 Dec" … "24 Dec")
           if (ch.years) { const xs = [...svg.querySelectorAll("text.ans-x")].map((t) => t.textContent);
-            if (xs.length && (!/(?:19|20)\d\d/.test(xs[0]) || !/(?:19|20)\d\d/.test(xs[xs.length - 1]))) out.push(`a time axis without its year at an end: "${xs[0]}" … "${xs[xs.length - 1]}"`); }
+            if (xs.length && (!/(?:19|20)\d\d/.test(xs[0]) || !/(?:19|20)\d\d/.test(xs[xs.length - 1]))) out.push(`a time axis without its year at an end: "${xs[0]}" … "${xs[xs.length - 1]}"`);
+            // one form on the axis: every mark with its year, or none ("Sep 25" between "Dec 2024" and "Sep 2026" is two forms)
+            if (xs.some((x) => /(?:19|20)\d\d/.test(x)) && xs.some((x) => !/(?:19|20)\d\d/.test(x))) out.push(`a time axis in two forms: ${xs.map((x) => `"${x}"`).join(", ")}`); }
           const box = svg.getBoundingClientRect();
           if (ch.line) {
             // a phone's line takes the width: no values standing in the plot's left or right margin

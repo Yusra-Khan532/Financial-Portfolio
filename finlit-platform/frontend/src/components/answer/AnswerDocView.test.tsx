@@ -491,6 +491,18 @@ describe("the coordinator's points of 27 Dec 2026, fund round", () => {
   });
 });
 
+describe("one date form on a chart's axis", () => {
+  it("every mark carries its year, as the ends do: never 'Sep 25' between 'Dec 2024' and 'Sep 2026'", () => {
+    for (const d of [HDFC, MARUTI, IDEA]) {
+      const { container } = draw(d);
+      const xs = [...container.querySelectorAll(".ans-chart svg text.ans-x")].map((t) => t.textContent!);
+      expect(xs.length).toBeGreaterThanOrEqual(2);
+      for (const x of xs) expect(x).toMatch(/(?:19|20)\d\d$/);
+      cleanup();
+    }
+  });
+});
+
 describe("in the panel", () => {
   const ask = async (doc: unknown) => {
     ai.runs = [[{ type: "meta", limit: 100, used: 2, left: 98, resets: "2027-01-01", cached: false }, { type: "text", text: "Plain words of the answer." },
