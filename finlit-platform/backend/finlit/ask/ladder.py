@@ -3829,6 +3829,147 @@ def off_topic_search(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], r
     return lines, used
 
 
+# The coordinator (27 Dec 2026, live on 25 Dec, the switch off as on): "Which Nifty 50 companies have reduced their debt the most over the last
+# three years?" got two Learn lines on past falls of the Nifty 50; "How are mutual funds and foreign investors positioned in Indian banks this
+# year?" got how a bank earns money; "Which sectors am I missing?" got "Missing the market's best days". A Learn line of the open search may go
+# out only when it speaks of what was ASKED, not only of the subject named: the question's own finance words (debt; funds, foreign investors;
+# sectors), or, when it has none, its own words. Nothing left on the point: the honest reply with the nearest page.
+_LEARN_LINE = "(FinLit Learn:"
+
+
+def asked_words(question: str, named: str = "") -> set:
+    """What a question asks about, beside the subject it names: its finance words and measures (ask/ontopic), else its own words. Pure: tested."""
+    from . import ontopic as O
+    words = O._words(question) - O.subject_of(question) - O._NOT_SUBJECT - O._GENERIC - O._FRAME - _ASKED_STOP
+    words -= {w for w in words if w.isdigit()}
+    if named:
+        words -= O._words(named)
+    # only a MEASURE named decides (the coordinator, 27 Dec 2026): the one measure vocabulary (ask/pages.SYNONYMS), the on-topic test's
+    # measures, and a sector asked for; a question that names none keeps main's reading (empty: every line may go out)
+    out = {w for w in words if (w in O._MEASURES or w in _SECTOR_WORDS or _in_vocabulary(w)) and w not in _MOVEMENT}
+    out |= {w for w in re.findall(r"[a-z]+", (question or "").lower()) if w in _LEADERS}
+    from .pages import SYNONYMS                         # a measure said in several words ("electric vehicle", "bad loans"): its group's name
+    low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", (question or "").lower())) + " "
+    out |= {grp[0] for grp in SYNONYMS for g in grp if " " in g and f" {g} " in low}
+    if particular(question, named):                     # "sector" does not decide when the question names something more particular
+        out -= _SECTOR_WORDS
+    return out
+
+
+# a movement is not a measure ("a slowdown in China", "rising", "cut"): with nothing measured beside it, it decides nothing
+_MOVEMENT = frozenset("slowdown slowing slow slowed rise rising rose fall falling fell cut cuts cutting growth grow growing grew decline "
+                      "declining increase increasing decrease drop dropping jump surge crash rally recovery impact affect".split())
+# the leaders asked: a line naming the largest, the highest or who leads answers it (the coordinator: DEEP-autos)
+_LEADERS = frozenset({"leader", "leaders", "lead", "leading"})
+_LEADER_WORDS = ("largest", "biggest", "highest", "leads", "leader", "leaders", "leading", "top")
+# a broad subject keeps no line by itself (the owner's three questions); a particular one does (China, PLI, US generics)
+_BROAD = frozenset("bank banks fund funds mutual sector sectors industry industries market markets stock stocks share shares company companies "
+                   "indian india economy world government it fmcg psu psus".split())   # IT, FMCG: whole sectors
+_INDEX_WORDS = frozenset("nifty sensex midcap smallcap largecap bankex 50 100 200 500".split())
+
+
+def particular(question: str, named: str = "") -> set:
+    """The question's particular subject: its proper names and acronyms that are no index, no company it names (`named`), no broad group
+    (banks, mutual funds, sectors) and no measure. Pure: tested."""
+    from . import ontopic as O
+    out = set(O.subject_of(question)) | {w.lower() for w in re.findall(r"\b[A-Z]{2,5}s?\b", question or "")}
+    out = {w.rstrip("s") if len(w) > 3 and w.isupper() is False and w.endswith("s") else w for w in out}
+    out -= _BROAD | _INDEX_WORDS | O._MEASURES | O._NOT_SUBJECT
+    if named:
+        out -= O._words(named) | {w.lower() for w in re.findall(r"[A-Za-z]+", named)}
+    return {w for w in out if len(w) >= 2 and not _in_vocabulary(w)}
+
+
+_SECTOR_WORDS = frozenset({"sector", "industry"})
+
+
+def _in_vocabulary(word: str) -> bool:
+    from .pages import SYNONYMS
+    return any(word in grp or word + "s" in grp for grp in SYNONYMS)
+
+
+_ASKED_STOP = frozenset("am is are was were be been do does did i me my we our you your they it its the a an of in on for to and or "
+                        # how a question frames what it asks (a listing, a period), never what it asks about
+                        "listed listing list stock stocks share shares company companies quarter quarterly year yearly month monthly "
+                        "latest recent recently most least top bottom highest lowest biggest largest smallest first last over since past "
+                        "one two three four five six seven eight nine ten many much more less".split())
+
+
+def _same_measure(word: str, question_low: str) -> List[str]:
+    """The other names of a measure the question asks, from FinLit's one measure vocabulary (ask/pages.SYNONYMS: debt = borrowings = loans;
+    bad loans = NPA = stage 3), for each group the word, or a phrase of the group said in the question, belongs to."""
+    from .pages import SYNONYMS
+    out: List[str] = []
+    for grp in SYNONYMS:
+        if word in grp or any(" " in g and re.search(r"\b" + re.escape(g) + r"\b", question_low) and word in {x.rstrip("s") for x in g.split()} | set(g.split())
+                              for g in grp):
+            out += list(grp)
+    return out
+
+
+def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
+    """Whether a Learn line holds what the question asks (asked_words, as 5-letter stems or as another name of the same measure, on the line's
+    own text, its Learn citation left out). Two measures named: either is enough (one may only be context: "Why do banks with low NPA trade at
+    a higher P/B?"). True when the question asks nothing beside its subject. Pure: tested."""
+    from . import ontopic as O
+    asked = asked_words(question, named)
+    body, _, cite = line.partition(_LEARN_LINE)
+    # the citation's document and section name what the line is about ("GST collections › History"); its date and link do not
+    where = re.split(r"\s·\s|,\s*finlitventures\.com", cite, maxsplit=1)[0]
+    text = f"{body} {where}"
+    low = " " + " ".join(re.findall(r"[a-z0-9&/-]+", text.lower())) + " "
+    said = O._words(text)
+    stems = {w[:5] for w in said}
+    qlow = (question or "").lower()
+    own = particular(question, named)                   # a line naming the question's particular subject stays, whatever measure is asked
+    acr = {w for w in own if re.search(r"\b" + re.escape(w.upper()) + r"s?\b", question or "")}
+    if any(re.search(r"\b" + re.escape(w.upper()) + r"s?\b", text) for w in acr) or \
+            any(w in said or (len(w) >= 5 and w[:5] in stems) for w in own - acr):
+        return True
+    if not asked:
+        return True
+    if asked & _LEADERS and any(f" {w} " in low for w in _LEADER_WORDS):
+        return True
+    if "export" in asked and re.search(r"\bindia\b|\bindian\b", qlow) and (own or re.search(r"\b(?:chinese|china|us|american|japanese)\b", qlow)) \
+            and re.search(r"\bimports?\b", low):
+        return True                                     # another country's exports to India are India's imports
+    for w in asked:
+        if w in said or (len(w) >= 5 and w[:5] in stems):
+            return True
+        if len(w) >= 6 and any(len(x) >= 4 and w.startswith(x) for x in said):     # "slow" for "slowdown", "export" for "exports"
+            return True
+        if any(f" {g} " in low for g in _same_measure(w, qlow)):
+            return True
+    return False
+
+
+def asked_learn_lines(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str,
+                      named: str = "") -> Tuple[List[str], List[str]]:
+    """`lines` without the open search's Learn lines that do not speak of what was asked (a Learn FAQ written for this very question stays, as
+    do the sections of an industry the question names), and the lines taken out (for the honest reply's nearest page). Pure: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return list(lines), []                 # the on-topic guard's switch turns this check off too
+    if not question or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used) or faq_answers(question, lines):
+        return list(lines), []
+    out: List[str] = []
+    gone: List[str] = []
+    for x in lines:
+        if x.startswith("- ") and _LEARN_LINE in x and not speaks_of_asked(question, x, named):
+            gone.append(x)
+            continue
+        out.append(x)
+    if not gone:
+        return list(lines), []
+    tidy: List[str] = []                       # a "From FinLit Learn:" heading with nothing left under it goes too
+    for i, x in enumerate(out):
+        if x == "From FinLit Learn:" and not any(y.startswith("- ") for y in out[i + 1:i + 2] or [""]):
+            continue
+        tidy.append(x)
+    while tidy and not tidy[-1].strip():
+        tidy.pop()
+    return tidy, gone
+
+
 class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
@@ -3922,6 +4063,27 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        named_as = " ".join(who)
+        if who and gw is not None:                 # the named companies' own names: a company is never the question's particular subject
+            try:
+                from .companies import names_of
+                named_as += " " + " ".join(n for _, n in (await names_of(gw, who)).values())
+            except Exception:
+                log.warning("ask ladder: the named companies' names could not be read", exc_info=True)
+        lines, not_asked = asked_learn_lines(lines, used, question, named_as)
+        if not_asked and not any(x.startswith("- ") for x in lines):
+            if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
+                from .valuecards import value_card
+                try:
+                    got = await asyncio.wait_for(value_card(gw, question, str(who[0])), timeout=max(0.5, until - time.monotonic()))
+                except Exception:
+                    log.warning("ask ladder: the company's own figures could not be read", exc_info=True)
+                    got = None
+                if isinstance(got, dict) and str(got.get("text") or "").strip():
+                    return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
+                            "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
+            hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
+            raise _Unnamed()
         sym1 = _bare_card(lines, more if quick else reads, who)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
             from .companyexplain import default_card
