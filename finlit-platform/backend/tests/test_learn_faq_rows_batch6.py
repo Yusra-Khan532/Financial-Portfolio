@@ -37,7 +37,7 @@ FACTS = {
     "CUR-13": ["₹500 (1,000 × 0.50)", "FinLit has no copy of the exchange's contract terms"],
     "DEA-10": ["(2 × 500 = 5 × 200)", "holds no text on the approvals"],
     "ECO-06": ["two quarters in a row", "Eurostat's latest quarterly figures aren't on FinLit"],
-    "BND-24": ["about 5.6% (1.058² ÷ 1.06 − 1)", "FinLit doesn't show today's yield curve"],
+    "BND-24": ["about 5.6% (1.058² ÷ 1.06 − 1)", "This answer doesn't use today's yield curve"],
     "ALT-11": ["FinLit holds no RBI text on how"],
 }
 SOURCES = {}

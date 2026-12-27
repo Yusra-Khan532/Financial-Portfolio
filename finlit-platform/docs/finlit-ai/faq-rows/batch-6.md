@@ -5,17 +5,17 @@ Five rewrites of an existing FAQ's first sentence (facts unchanged), then nine n
 ## PRT-02: What is a 60/40 portfolio, and how has it performed over time?
 Page: B91, /learn/economy/mutual-fund-basics
 
-A 60/40 portfolio keeps 60% of its money in shares and 40% in bonds, usually reset to those weights once a year, so that bonds soften falls in shares. As a worked example on assumed figures, a ₹10 lakh 60/40 portfolio in a year when shares fall 20% and bonds gain 5% ends at ₹9.0 lakh (₹4.8 lakh + ₹4.2 lakh), a 10% fall against 20% for shares alone; resetting then moves about ₹0.6 lakh from bonds back into shares. The cushion depends on bonds and shares not falling together, which they can when inflation pushes rates up. FinLit holds no official record of a 60/40 portfolio's long-run returns, so this page gives none. What to watch: whether shares and bonds move together, and the yearly reset.
+A 60/40 portfolio keeps 60% of its money in shares and 40% in bonds, usually reset to those weights once a year, so that bonds soften falls in shares. As a worked example on assumed figures, a ₹10 lakh 60/40 portfolio in a year when shares fall 20% and bonds gain 5% ends at ₹9.0 lakh (₹4.8 lakh + ₹4.2 lakh), a 10% fall against 20% for shares alone; resetting then moves about ₹0.6 lakh from bonds back into shares. The cushion depends on bonds and shares not falling together, which they can when inflation pushes rates up. FinLit holds no official record of a 60/40 portfolio's long-run returns, so FinLit gives none. What to watch: whether shares and bonds move together, and the yearly reset.
 
 ## PRT-06: How correlated are Indian stocks with US stocks, gold and bonds?
 Page: B91, /learn/economy/mutual-fund-basics
 
-Correlation measures how closely two assets' returns move together, from +1 (always together) through 0 (unrelated) to −1 (always opposite); FinLit hasn't worked out the figures for Indian stocks against US stocks, gold and bonds, so this page doesn't give them. A correlation depends on the years and the return interval chosen, and it tends to rise in a crash, when many assets fall together. Assets with low correlation spread risk more than those that move together, which is the idea behind diversification above. What to watch: the period any quoted correlation covers.
+Correlation measures how closely two assets' returns move together, from +1 (always together) through 0 (unrelated) to −1 (always opposite); FinLit hasn't worked out the figures for Indian stocks against US stocks, gold and bonds, so FinLit can't give them. A correlation depends on the years and the return interval chosen, and it tends to rise in a crash, when many assets fall together. Assets with low correlation spread risk more than those that move together, which is the idea behind diversification. What to watch: the period any quoted correlation covers.
 
 ## PEQ-11: How have PE returns compared with public markets over 10 and 20 years?
 Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest
 
-FinLit holds no official record comparing private equity returns with public markets over 10 or 20 years, so this page doesn't give one. Such comparisons usually use a public market equivalent: the fund's cash calls and payouts are replayed as purchases and sales of an index, and the two results are set side by side. They depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.
+FinLit holds no official record comparing private equity returns with public markets over 10 or 20 years, so FinLit can't give one. Such comparisons usually use a public market equivalent: the fund's cash calls and payouts are replayed as purchases and sales of an index, and the two results are set side by side. They depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.
 
 ## PEQ-13: What is the spread between top-quartile and median PE funds?
 Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest
@@ -40,12 +40,12 @@ Invoice-discounting platforms let investors pay a business now for an invoice it
 ## CUR-13: How do currency futures on NSE work?
 Page: B87, /learn/economy/rupee-against-dollar-euro-yuan
 
-A currency future is an exchange-traded contract to exchange a set amount of a currency, such as dollars, at a price fixed today on a set date, settled in rupees for the difference. As a worked example on assumed figures, a contract for $1,000 traded at ₹90.50 that settles at ₹91.00 gains the holder of the purchase side ₹500 (1,000 × 0.50) and costs the other side the same, with margin collected each day as the price moves. FinLit has no copy of the exchange's contract terms, so this page doesn't give lot sizes or expiry days. What to watch: the margin called as the rate moves.
+A currency future is an exchange-traded contract to exchange a set amount of a currency, such as dollars, at a price fixed today on a set date, settled in rupees for the difference. As a worked example on assumed figures, a contract for $1,000 traded at ₹90.50 that settles at ₹91.00 gains the holder of the purchase side ₹500 (1,000 × 0.50) and costs the other side the same, with margin collected each day as the price moves. FinLit has no copy of the exchange's contract terms, so FinLit can't give lot sizes or expiry days. What to watch: the margin called as the rate moves.
 
 ## DEA-10: What are the terms of this merger (swap ratio, valuation, approvals needed)?
 Page: B78, /learn/economy/dupont-analysis-roe
 
-A merger's terms usually set a swap ratio, how many shares of the combined company each share of the merging company becomes, which comes from the two companies' valuations, and list the approvals the deal needs. As a worked example on assumed figures, if company A is valued at ₹500 a share and company B at ₹200, a ratio of 2 A shares for every 5 B shares matches the values (2 × 500 = 5 × 200). FinLit doesn't say which merger is meant here and holds no text on the approvals; a listed company announces them to the stock exchange. What to watch: the ratio against the two share prices.
+A merger's terms usually set a swap ratio, how many shares of the combined company each share of the merging company becomes, which comes from the two companies' valuations, and list the approvals the deal needs. As a worked example on assumed figures, if company A is valued at ₹500 a share and company B at ₹200, a ratio of 2 A shares for every 5 B shares matches the values (2 × 500 = 5 × 200). FinLit doesn't know which merger is meant and holds no text on the approvals; a listed company announces them to the stock exchange. What to watch: the ratio against the two share prices.
 
 ## ECO-06: Has the euro area entered a technical recession?
 Page: B72, /learn/economy/emerging-vs-developed-markets-outlook
@@ -55,9 +55,9 @@ A technical recession is usually taken to mean two quarters in a row in which re
 ## BND-24: Do bond markets expect rates to fall over the next year?
 Page: B42, /learn/economy/central-bank-meetings-and-neutral-rate
 
-Bond prices carry an expectation of future rates: when a 2-year government bond yields less than the 1-year rate, the market is pricing lower rates in the second year, and when it yields more, higher ones. As a worked example on assumed figures, a 1-year yield of 6.0% and a 2-year yield of 5.8% imply a 1-year rate a year ahead of about 5.6% (1.058² ÷ 1.06 − 1), before any term premium. FinLit doesn't show today's yield curve here, so it doesn't say what markets expect now. What to watch: the gap between short and longer yields.
+Bond prices carry an expectation of future rates: when a 2-year government bond yields less than the 1-year rate, the market is pricing lower rates in the second year, and when it yields more, higher ones. As a worked example on assumed figures, a 1-year yield of 6.0% and a 2-year yield of 5.8% imply a 1-year rate a year ahead of about 5.6% (1.058² ÷ 1.06 − 1), before any term premium. This answer doesn't use today's yield curve, so it can't say what markets expect now. What to watch: the gap between short and longer yields.
 
 ## ALT-11: What is a central bank digital currency, and how does the e-rupee work?
 Page: B87, /learn/economy/rupee-against-dollar-euro-yuan
 
-A central bank digital currency is money in digital form issued by the central bank itself, so it is a claim on the central bank, as a banknote is, not on a commercial bank, as a deposit is. India's is the e-rupee, issued by the RBI; FinLit holds no RBI text on how it is issued, held or used, so this page doesn't describe its workings. What to watch: the RBI's own notices on the e-rupee.
+A central bank digital currency is money in digital form issued by the central bank itself, so it is a claim on the central bank, as a banknote is, not on a commercial bank, as a deposit is. India's is the e-rupee, issued by the RBI; FinLit holds no RBI text on how it is issued, held or used, so FinLit can't describe its workings. What to watch: the RBI's own notices on the e-rupee.
