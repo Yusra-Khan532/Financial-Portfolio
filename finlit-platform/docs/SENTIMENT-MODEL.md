@@ -228,3 +228,22 @@ Built: everything in the deliverables column (tasks #365 re-check and #469). Ope
    bare subjects seen live are about 60). A PDF lead also needs 8 words (`filing_text.MIN_WORDS`).
 10. **Scanned PDFs:** they stay Not scored; no OCR for now (cost and memory in the jobs container). Kept as `no_text` in `filing_reads`, never fetched again.
 11. **Retroactive re-score:** yes, the last 730 days, by raising the version string; the job does it within its own limits, newest first.
+
+## The words shown beside a filing (task #899, 27 Dec 2026)
+
+Members saw only a filing's category ("Credit Rating", "Press Release") though FinLit holds its words. Each filing in the stock page's events section
+(and so in `/api/batch/stocks/{symbol}/sections?names=events`) and in the company brief's `feed_for` now carries two added fields (`finlit/filing_words.py`):
+
+* `words`: `exchange` (the exchange's own description: `feed_items.title`, or the full one in `lead` with `lead_src = 'exchange'`), `pdf` (the opening of
+  the filing's PDF, `lead_src = 'pdf'`, from the filing-text job) or `none` (only the category or the exchange's bare subject line, "... has informed the
+  Exchange about Credit Rating"). The test is this gate's own (`sentiment.subject_text`, `label_only`, in `content_of`'s order): a framed subject line is
+  judged by `MIN_CONTENT_CHARS` (80) as here; any other line needs only 20 characters to be shown (`label_only(..., min_chars=filing_words.SHOW_MIN)`;
+  the gate itself still needs 80 to score), so "Initial Public Offer of Jio Platforms Limited" shows but is not scored;
+* `text`: the opening whole sentences, up to about 240 characters, never cut inside a sentence (an opening under 100 characters takes the next sentence
+  too, up to 400; a single sentence over 240 is kept whole up to 600, longer is not shown); a sentence with an e-mail address, a Tel/Fax/Phone/Mobile
+  number or a +91 number is left out; a lead that `filing_text._cut` ended at a word never shows that last part.
+
+The events section is a stored report: the two fields are added when it is served, from `feed_items` by each filing's link (a filing with no feed row is
+judged from its own description), so older reports have them too and a lead that arrives later shows at once with a new ETag. If that read fails, the
+section is served exactly as stored, without the fields: a missing `words` means not known, never `none`. The text is the company's own words: a page
+shows it as what "the filing says", never as FinLit's finding. Tests: `tests/test_filing_words_899.py`.
