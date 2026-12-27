@@ -482,6 +482,23 @@
    "change": "new"
   },
   {
+   "term": "Alpha (Jensen's alpha)",
+   "topic": "Returns and risk",
+   "meaning": "The part of a fund's return that its market risk does not explain: what it earned above the return its beta against the benchmark would have given, after the risk-free rate.",
+   "why": "It separates what a manager added from what the market's own rise or fall gave the fund.",
+   "how": "A positive alpha means the fund earned more than its beta implied over the period; a negative one, less. The figure depends on the benchmark and the period chosen. FinLit's fund comparison shows the excess return over the category average instead, and says why: the index levels it holds leave out dividends, while a fund's NAV keeps them, so an alpha against them would flatter every fund.",
+   "formula": "Alpha = (Fund return − Risk-free rate) − Beta × (Benchmark return − Risk-free rate)",
+   "id": "alpha-jensen-s-alpha",
+   "letter": "A",
+   "finlit": "",
+   "aliases": [
+    "Alpha",
+    "Jensen's alpha",
+    "Jensen alpha"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Altman Z-score",
    "topic": "Financial health and debt",
    "meaning": "A score combining five ratios to estimate the risk of bankruptcy within two years. It was designed for manufacturing companies.",
@@ -683,6 +700,22 @@
    "finlit": "",
    "aliases": [
     "ACV"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Annual maintenance contract (AMC)",
+   "topic": "Company statements",
+   "meaning": "A contract under which a seller services and repairs the equipment or software it sold, for a yearly fee.",
+   "why": "It brings income that repeats each year and does not depend on new sales.",
+   "how": "Makers of machines, vehicles and software report it with spare parts and service. In a company report, AMC can mean an annual maintenance contract; for mutual funds it means the fund house, the asset management company.",
+   "formula": "",
+   "id": "annual-maintenance-contract-amc",
+   "letter": "A",
+   "finlit": "",
+   "aliases": [
+    "Annual maintenance contract",
+    "Annual maintenance contracts"
    ],
    "change": "new"
   },
@@ -3107,6 +3140,38 @@
    "change": "new"
   },
   {
+   "term": "Chartered accountant (CA)",
+   "topic": "Company statements",
+   "meaning": "An accountant qualified under the Chartered Accountants Act, 1949, whose profession the Institute of Chartered Accountants of India regulates.",
+   "why": "A company's accounts are audited by chartered accountants, so their report is what makes the published figures checked figures.",
+   "how": "Under the Companies Act, 2013, only a chartered accountant who holds a certificate of practice, or a firm whose partners practising in India mostly are, can be appointed a company's auditor.",
+   "formula": "",
+   "id": "chartered-accountant-ca",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Chartered accountant",
+    "Chartered accountants"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Chief financial officer (CFO)",
+   "topic": "Company statements",
+   "meaning": "The senior officer in charge of a company's finances. The Companies Act, 2013 counts the chief financial officer among a company's key managerial personnel, with the chief executive, the company secretary and the whole-time director.",
+   "why": "The CFO signs off the financial statements with the board, so a change of CFO is disclosed and followed.",
+   "how": "In a company's filings, CFO means the chief financial officer; in a cash flow table it means cash flow from operations.",
+   "formula": "",
+   "id": "chief-financial-officer-cfo",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Chief financial officer",
+    "Chief finance officer"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Churn rate",
    "topic": "Startups and venture capital",
    "meaning": "The percentage of customers or subscribers who stop using or paying for a product during a period.",
@@ -3288,6 +3353,23 @@
    "finlit": "",
    "aliases": [
     "CP"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Commercial vehicle (CV)",
+   "topic": "Economy and business",
+   "meaning": "A vehicle used to carry goods or passengers for a living, such as a truck, bus or goods three-wheeler, as opposed to a private car.",
+   "why": "Truck and bus sales move with freight and building work, so they are read as a sign of activity in the economy.",
+   "how": "FADA, the dealers' federation, splits them by weight into light, medium and heavy commercial vehicles (LCV, MCV, HCV). FinLit's Commercial Vehicles page shows their monthly registrations.",
+   "formula": "",
+   "id": "commercial-vehicle-cv",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Commercial vehicle",
+    "Commercial vehicles",
+    "CVs"
    ],
    "change": "new"
   },
@@ -4328,6 +4410,22 @@
    ]
   },
   {
+   "term": "Cup and handle",
+   "topic": "Price and technicals",
+   "meaning": "A chart shape some chart readers name: the price falls and recovers in a rounded U (the cup) back near its earlier high, then drifts a little lower for a short while (the handle).",
+   "why": "It is one of the named shapes in chart-reading courses, so the name turns up in market talk.",
+   "how": "The shape is read from past prices only; it does not forecast what the price does next, and two readers can mark the cup and the handle differently on the same chart. FinLit's technical view does not look for it.",
+   "formula": "",
+   "id": "cup-and-handle",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Cup-and-handle",
+    "Cup and handle pattern"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Currency risk",
    "topic": "Returns and risk",
    "meaning": "The risk that changes in exchange rates reduce the value of a company's foreign revenues, costs, assets or borrowings when converted into its home currency.",
@@ -4730,9 +4828,9 @@
   {
    "term": "Debt fund",
    "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "A mutual fund that invests in bonds, government securities and money-market instruments. SEBI's debt categories are set by duration (overnight, liquid, short, medium and long duration), by credit quality (corporate bond, credit risk, banking and PSU) or by issuer (gilt), plus floater and dynamic bond funds.",
+   "meaning": "A mutual fund that invests in bonds, government securities and money-market instruments. SEBI's 17 debt categories are set by the portfolio's Macaulay duration (overnight, liquid, ultra short, short, medium and long term), by credit quality (corporate bond, credit risk), by who issued the bonds (gilt: the government; banking and PSU: banks, public sector undertakings and public financial institutions, and municipal bonds: at least 80% of assets) or by kind (money market, floating rate, dynamic term, sectoral).",
    "why": "Debt funds are usually steadier than equity funds but can still lose money when interest rates rise or a borrower defaults.",
-   "how": "Match the fund's duration to how long you will stay invested, and check the credit quality of what it holds.",
+   "how": "A fund's duration says how much its NAV moves when interest rates change; the credit quality of what it holds says how exposed it is to a borrower failing to pay. The categories are in SEBI's Master Circular for Mutual Funds of 20 Mar 2026 (para 3.8.2).",
    "formula": "",
    "id": "debt-fund",
    "letter": "D",
@@ -4748,7 +4846,8 @@
     "Short duration fund",
     "Long duration fund",
     "Debt: Credit Risk"
-   ]
+   ],
+   "change": "updated"
   },
   {
    "term": "Debt paydown",
@@ -5736,7 +5835,7 @@
    "topic": "Loans, tax and planning",
    "meaning": "Investing a fixed amount at regular intervals regardless of price, so more units are purchased when prices are low and fewer when high. In India it is called rupee-cost averaging, usually done through a SIP.",
    "why": "It removes the need to time the market and smooths the average purchase cost.",
-   "how": "The average cost per unit ends up below the simple average price. For example, ₹10,000 a month at NAVs of ₹50 and ₹40 gets 200 and 250 units, an average cost of about ₹44.4.",
+   "how": "The average cost per unit ends up at or below the simple average of the prices paid: equal only when the price never changes. For example, ₹10,000 a month at NAVs of ₹50 and ₹40 gets 200 and 250 units, an average cost of about ₹44.4.",
    "formula": "Total amount invested ÷ Total units acquired",
    "id": "dollar-cost-averaging",
    "letter": "D",
@@ -6297,6 +6396,23 @@
     "Core industry",
     "Commodity or core industry trend"
    ]
+  },
+  {
+   "term": "Electric vehicle (EV)",
+   "topic": "Economy and business",
+   "meaning": "A vehicle driven by an electric motor running on a battery, rather than by a petrol, diesel or gas engine.",
+   "why": "Electric vehicles' share of new registrations is followed as a measure of how fast buyers are moving from fuel engines.",
+   "how": "FinLit's automobile and commercial-vehicle pages show electric vehicles' share of registrations, from FADA's monthly figures. In a company report, EV usually means electric vehicle; in a valuation table it means enterprise value.",
+   "formula": "",
+   "id": "electric-vehicle-ev",
+   "letter": "E",
+   "finlit": "",
+   "aliases": [
+    "Electric vehicle",
+    "Electric vehicles",
+    "EVs"
+   ],
+   "change": "new"
   },
   {
    "term": "ELSS (equity-linked savings scheme)",
@@ -8855,7 +8971,8 @@
    "letter": "G",
    "finlit": "",
    "aliases": [
-    "Gross margin (in ₹)"
+    "Gross margin (in ₹)",
+    "GP"
    ],
    "change": "new"
   },
@@ -9587,6 +9704,21 @@
     "InvITs",
     "Infrastructure investment trusts",
     "Infrastructure trust"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Initial margin (IM)",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "The money a broker or clearing corporation collects before a trade, set to cover the loss the position could make in a bad day.",
+   "why": "It means a loss can be met from money already held, even if the trader cannot pay.",
+   "how": "In SEBI's rules for bonds traded on the exchanges, it is the worst loss across a range of price changes, set to cover a 99% value at risk over one day, and is taken upfront from the member's funds.",
+   "formula": "",
+   "id": "initial-margin-im",
+   "letter": "I",
+   "finlit": "",
+   "aliases": [
+    "Initial margin"
    ],
    "change": "new"
   },
@@ -10998,32 +11130,21 @@
   {
    "term": "Loan-to-value (LTV)",
    "topic": "Loans, tax and planning",
-   "meaning": "The loan amount as a percentage of the value of the asset securing it, such as a house or gold.",
-   "why": "Lenders cap LTVs to protect against falling asset prices.",
-   "how": "Lower LTV means a bigger down payment and usually better loan terms.",
-   "formula": "LTV % = Loan amount ÷ Asset value × 100",
+   "meaning": "The size of a loan compared with the value of the asset pledged as security, such as a house or gold, as a percentage.",
+   "why": "A higher LTV leaves the lender with a thinner cushion if the asset's value falls.",
+   "how": "Lower LTV means more borrower equity in the asset. For example, a ₹60 lakh home loan on an ₹80 lakh flat has an LTV of 75%.",
+   "formula": "LTV % = Loan amount ÷ Value of the asset × 100",
    "id": "loan-to-value-ltv",
    "letter": "L",
    "finlit": "",
    "aliases": [
     "LTV",
-    "Loan-to-value"
-   ]
-  },
-  {
-   "term": "Loan-to-value ratio (LTV)",
-   "topic": "Banks and lenders",
-   "meaning": "The size of a loan compared with the value of the asset pledged as security, expressed as a percentage.",
-   "why": "A higher LTV leaves the lender with a thinner cushion if the asset's value falls.",
-   "how": "Lower LTV means more borrower equity in the asset. For example, a ₹60 lakh home loan on an ₹80 lakh flat has an LTV of 75%.",
-   "formula": "Loan amount ÷ Value of collateral × 100",
-   "id": "loan-to-value-ratio-ltv",
-   "letter": "L",
-   "finlit": "",
-   "aliases": [
-    "LTV ratio"
+    "Loan-to-value",
+    "LTV ratio",
+    "Loan-to-value ratio",
+    "Loan-to-value ratio (LTV)"
    ],
-   "change": "new"
+   "change": "updated"
   },
   {
    "term": "Lock-in period",
@@ -12399,7 +12520,8 @@
    "finlit": "",
    "aliases": [
     "NIM",
-    "Net interest income"
+    "Net interest income",
+    "NII"
    ]
   },
   {
@@ -13360,7 +13482,9 @@
    "id": "other-income",
    "letter": "O",
    "finlit": "",
-   "aliases": []
+   "aliases": [
+    "OI"
+   ]
   },
   {
    "term": "Overbought and oversold",
@@ -13449,6 +13573,23 @@
    "aliases": [
     "Participating preferred",
     "Double dip"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Passenger vehicle (PV)",
+   "topic": "Economy and business",
+   "meaning": "A car or utility vehicle bought to carry people, usually for private use, as opposed to a commercial vehicle.",
+   "why": "Car sales follow household spending, so their monthly figures are watched as a sign of demand.",
+   "how": "Two counts are published: registrations at transport offices (FADA), the closest measure of what buyers bought, and dispatches from factories to dealers (SIAM and each maker), which can differ for months at a time. FinLit's Passenger Cars & Utility Vehicles page shows both.",
+   "formula": "",
+   "id": "passenger-vehicle-pv",
+   "letter": "P",
+   "finlit": "",
+   "aliases": [
+    "Passenger vehicle",
+    "Passenger vehicles",
+    "PVs"
    ],
    "change": "new"
   },
@@ -13962,6 +14103,24 @@
    "letter": "P",
    "finlit": "",
    "aliases": [],
+   "change": "new"
+  },
+  {
+   "term": "Portfolio turnover ratio",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "How much of a mutual fund's portfolio was bought and sold over a period: the lower of its purchases or its sales, divided by its average assets over the same period, usually given as a percentage for a year.",
+   "why": "It shows how actively a fund trades its holdings; buying and selling has costs, which the fund bears.",
+   "how": "Fund houses state it in their factsheets and scheme documents. It is not the traded value of a share on the exchange, which is also called turnover. FinLit does not read a fund's portfolio turnover yet.",
+   "formula": "Portfolio turnover ratio = Lower of (Purchases, Sales) ÷ Average assets over the period × 100",
+   "id": "portfolio-turnover-ratio",
+   "letter": "P",
+   "finlit": "",
+   "aliases": [
+    "Portfolio turnover",
+    "Fund turnover",
+    "Mutual fund turnover",
+    "Portfolio turnover rate"
+   ],
    "change": "new"
   },
   {
@@ -18185,6 +18344,24 @@
    "change": "new"
   },
   {
+   "term": "Sovereign Gold Bond (SGB)",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A Government of India security, issued by the Reserve Bank of India on the Government's behalf, priced in grams of gold: it is bought and repaid in rupees at the price of gold, and pays a fixed interest on the amount first invested.",
+   "why": "It gives the price of gold without holding the metal, plus interest.",
+   "how": "These are the terms of the 2022-23 scheme, as the Ministry of Finance set them out (16 Jun 2022); FinLit has not read whether new bonds are being issued now. Under them each bond runs eight years, can be redeemed early after the fifth year on an interest date, pays 2.50% a year twice yearly on the issue value, and is repaid at the average closing price of 999 gold over the three working days before, published by the India Bullion and Jewellers Association. It can be traded on the exchanges and pledged for a loan.",
+   "formula": "",
+   "id": "sovereign-gold-bond-sgb",
+   "letter": "S",
+   "finlit": "",
+   "aliases": [
+    "SGB",
+    "SGBs",
+    "Sovereign gold bonds",
+    "Sovereign gold bond scheme"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Special pre-open session",
    "topic": "IPO and new share issues",
    "meaning": "A price-discovery session on listing day, when orders are collected and a fair opening price is set before normal trading usually begins at 10 am.",
@@ -19327,9 +19504,9 @@
   {
    "term": "Tracking error",
    "topic": "Mutual funds, ETFs, bonds and derivatives",
-   "meaning": "How far an index fund or ETF's returns drift from the returns of the index it follows, usually stated as a yearly percentage.",
-   "why": "A small tracking error means the fund follows its index closely; a large one means it often does not.",
-   "how": "Fees, cash held, and the timing of buying and selling shares all add to it. Compare it between ETFs that follow the same index.",
+   "meaning": "How much the gap between an index fund or ETF's daily returns and its index's daily returns moves about, usually stated as a yearly percentage.",
+   "why": "A small tracking error means the gap stays steady from day to day; a large one means it swings. A steady gap can still be large: that is the tracking difference.",
+   "how": "Cash held and the timing of buying and selling shares add to it; a steady cost such as the expense ratio mostly moves the tracking difference instead. Compare it between ETFs that follow the same index.",
    "formula": "Tracking error = Standard deviation of (fund return − index return)",
    "id": "tracking-error",
    "letter": "T",
@@ -19339,7 +19516,8 @@
     "Tracking error (a year)",
     "Tracking error and difference",
     "Tracking error against the price index"
-   ]
+   ],
+   "change": "updated"
   },
   {
    "term": "Trade finance",

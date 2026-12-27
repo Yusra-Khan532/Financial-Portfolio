@@ -20,32 +20,32 @@ describe("Glossary, as the pack draws it", () => {
     open();
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByText("Glossary")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
-    expect(screen.getByText("1,287 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
+    expect(screen.getByText("1,297 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
     for (const l of ["FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");   // founder, 6 Dec 2026: always listed, with or without posts
-    expect(screen.getByPlaceholderText('Search 1,287 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Search 1,297 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
-    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,287from A to Z", "Topics20pick one on the left", "New this update846including the team's 1,000-term glossary", "Rewritten this update55renamed or rewritten"]);
+    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,297from A to Z", "Topics20pick one on the left", "New this update856including the team's 1,000-term glossary", "Rewritten this update58renamed or rewritten"]);
     expect(screen.getByText("For education only; not investment, tax or legal advice.")).toBeTruthy();
     expect(screen.getByText("Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Questions about this page" })).toBeTruthy();
   });
-  it("opens on letter A: 66 terms (task #381), the first one open, ATR marked Updated, the other letters with their counts", () => {
+  it("opens on letter A: 68 terms (task #381; Alpha and Annual maintenance contract added 27 Dec 2026), the first one open, ATR marked Updated, the other letters with their counts", () => {
     open();
     expect(screen.getByRole("button", { name: /Browse A to Z/, pressed: true })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "A" })).toBeTruthy();
-    expect(screen.getByText("66 terms · Select a term to open it")).toBeTruthy();
+    expect(screen.getByText("68 terms · Select a term to open it")).toBeTruthy();
     const first = screen.getByRole("button", { name: /Absolute and annualised return/ });
     expect(first.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("50% over five years is about 8.4% a year.")).toBeTruthy();
-    // task #660 (35-d4): 50 rows first, then "Show 16 more"
+    // task #660 (35-d4): 50 rows first, then "Show 18 more"
     expect(document.querySelectorAll(".gp-list > li")).toHaveLength(25);   // task #660 (35-d4): a letter shows 25, then "Show 25 more"
-    expect(screen.getByText("Showing 25 of 66")).toBeTruthy();
+    expect(screen.getByText("Showing 25 of 68")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show 25 more" }));
-    expect(screen.getByText("Showing 50 of 66")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Show 16 more" }));
-    expect(document.querySelectorAll(".gp-list > li")).toHaveLength(66);
+    expect(screen.getByText("Showing 50 of 68")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Show 18 more" }));
+    expect(document.querySelectorAll(".gp-list > li")).toHaveLength(68);
     expect(screen.queryByText(/^Showing \d/)).toBeNull();
     const atr = screen.getByRole("button", { name: /Average true range \(ATR\)/ });
     expect(atr.getAttribute("aria-expanded")).toBe("false"); expect(within(atr).getByText("Updated")).toBeTruthy();
@@ -54,15 +54,15 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByText(/How much it counts stays inside the model\./)).toBeTruthy();
     const other = screen.getByText("Other letters").parentElement as HTMLElement;
     expect(within(other).getByRole("button", { name: "B 71" })).toBeTruthy();
-    fireEvent.click(within(other).getByRole("button", { name: "S 122" }));
-    expect(screen.getByText("122 terms · Select a term to open it")).toBeTruthy();
+    fireEvent.click(within(other).getByRole("button", { name: "S 123" }));
+    expect(screen.getByText("123 terms · Select a term to open it")).toBeTruthy();
   });
   it("lists the topics with their counts, and a topic narrows the letters", () => {
     open();
     const side = screen.getByRole("complementary", { name: "Topics" });
-    expect(within(side).getByRole("button", { name: "All topics 1,287", pressed: true })).toBeTruthy();
-    expect(within(side).getByRole("button", { name: "Mutual funds, ETFs, bonds and derivatives 105" })).toBeTruthy();
-    fireEvent.click(within(side).getByRole("button", { name: "Banks and lenders 89" }));
+    expect(within(side).getByRole("button", { name: "All topics 1,297", pressed: true })).toBeTruthy();
+    expect(within(side).getByRole("button", { name: "Mutual funds, ETFs, bonds and derivatives 108" })).toBeTruthy();
+    fireEvent.click(within(side).getByRole("button", { name: "Banks and lenders 88" }));
     expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).every((li) => li.textContent?.includes("Banks and lenders"))).toBe(true);
   });
   it("FinLit words and New and updated show their own lists", () => {
@@ -70,7 +70,7 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
     expect(screen.getByText("35 terms · Select a term to open it")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
-    expect(screen.getByText("901 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new; 2 and 20 (22 Dec 2026); Target price (23 Dec 2026); 11 for beginners' pairs (26 Dec 2026)
+    expect(screen.getByText("914 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new; 2 and 20 (22 Dec 2026); Target price (23 Dec 2026); 11 for beginners' pairs (26 Dec 2026); 11 names and acronyms, the Loan-to-value merge and 3 rewrites (27 Dec 2026)
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
     expect(names).toHaveLength(50);   // task #660 (35-d4): 50 at a time (all 874 drew an 83,448 px page)
     expect(names.every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them, new ones first
@@ -79,9 +79,9 @@ describe("Glossary, as the pack draws it", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
     const count = () => document.querySelectorAll(".gp-list > li").length;
-    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 901")).toBeTruthy();
+    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 914")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show 50 more" }));
-    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 901")).toBeTruthy();
+    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 914")).toBeTruthy();
     // the letter bar: one letter's new and updated terms, again 50 at a time
     const bar = screen.getByRole("group", { name: "Jump to a letter in New and updated" });
     fireEvent.click(within(bar).getByRole("button", { name: "B" }));
@@ -119,7 +119,7 @@ describe("Glossary, as the pack draws it", () => {
     const at = (sel: string) => [...document.querySelectorAll("*")].indexOf(document.querySelector(sel)!);
     expect(at(".gp-main")).toBeLessThan(at(".gp-side"));     // the term comes before the topics and the views
     expect(at(".gp-side")).toBeLessThan(at(".gp-tabs"));
-    expect(screen.getByRole("link", { name: "All 1,287 glossary terms" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "All 1,297 glossary terms" })).toBeTruthy();
   });
 });
 void rows;
