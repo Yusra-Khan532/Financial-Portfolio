@@ -14,6 +14,12 @@ A settled row turns into "checking" by itself, never back into the provider's fi
   - when the price is far from the price it was settled at (PRICE_LOW to PRICE_HIGH times): a split or bonus since then changes the count.
 The provider's own P/B, P/S, P/E and P/FCF of such a company rest on its share count too, so they are not shown; FinLit works them out.
 To end a row, delete it: the provider's figure is used again from the next quote.
+
+PER SHARE (27 Dec 2026, the FinLit AI coordinator's question). After the row, Bosch's market value is right and its accounts still say Rs 940 a share, on
+the 2.95 crore shares of before. For a row with a record date (`ex`), as long as the newest share count in the company's stored accounts is not the row's
+own (`per_share_old`): earnings per share stay as reported, with words beside them (`perShareNote`); the dividend yield, the Graham value, the screener's
+other figures per share and the 52-week high are left out with that reason. Nothing is divided by us: the provider restates the accounts by itself later
+(it did for Tech Mahindra), and then all of this ends by itself.
 """
 from __future__ import annotations
 
@@ -38,6 +44,8 @@ class Settled:
     until: date                     # the last day this row is used
     price: Optional[float] = None   # the share price when it was settled
     partly: int = 0                 # partly paid shares, named and left out
+    ex: Optional[date] = None       # the record date of the bonus or split the count is of; the figures per share of accounts from before it are per old share
+    what: str = ""                  # "bonus", "split", "split and bonus"
 
 
 ROWS: Dict[str, Settled] = {
@@ -45,6 +53,38 @@ ROWS: Dict[str, Settled] = {
     # shares of Rs 5 each and 1,02,87,832 partly paid-up equity shares of Rs 5 each (with Rs 3.75 paid-up)"; Rs 215 a share is still to be called
     "EVONILE": Settled(full=24690797, partly=10287832, day=date(2026, 12, 4), until=date(2027, 3, 31), price=1473.8,
                        link="https://evonilepharma.com/pdfs/investors/ri/Outcome%20of%20the%20Rights%20Issue%20Committee%20Meeting%2004.12.2026.pdf"),
+    # 27 Dec 2026: bonuses and splits whose new shares the provider's count did not have days later. Each count is the one after the action, in the
+    # company's own filing to NSE; the price the page showed that day had already changed, so the market value was too low by the same factor
+    # "Paid-up Equity share capital (Post-bonus issue) 589,922,000", Rs 2 each: split Rs 10 to Rs 2, then 3:1 bonus, record date 23 Dec. Shown: 8,583 Cr on 2.95 crore
+    "BOSCHLTD": Settled(full=589922000, ex=date(2026, 12, 23), what="split and bonus", day=date(2026, 12, 24), until=date(2027, 3, 31), price=2910.0,
+                        link="https://nsearchives.nseindia.com/corporate/BOSCHLTD2024_24122026083757_Letter2SEintimationofallotment.pdf"),
+    # "Post Allotment ... divided into 44,65,67,624 Equity Shares of Rs. 10/- each": 1:1 bonus, record date 18 Dec, allotted 21 Dec. Shown: 8,144 Cr on 22.28 crore
+    "CHOICEIN": Settled(full=446567624, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=365.55,
+                        link="https://nsearchives.nseindia.com/corporate/CHOICE_21122026125232_upload.pdf"),
+    # "Post-Bonus paid-up share capital will be Rs. 34,56,25,200/- divided into 17,28,12,600 equity shares of Rs. 2/- each": 2:1 bonus, record date 24 Dec (the
+    # price is ex-bonus since that day; the allotment itself was not filed yet when this row was written). Shown: 2,259 Cr on 5.76 crore
+    "SBCL": Settled(full=172812600, ex=date(2026, 12, 24), what="bonus", day=date(2026, 11, 4), until=date(2027, 3, 31), price=392.1,
+                    link="https://nsearchives.nseindia.com/corporate/SBCL_04112026143830_Outcome_04112026.pdf"),
+    # "Issued, paid-up and subscribed Share Capital Rs.15,21,60,915 divided into 15,21,60,915 Equity Shares of face value of Rs. 1/-": split Rs 5 to Re 1, record
+    # date 10 Dec, new ISIN active that day (filing of 8 Dec). Shown: 365 Cr on 3.04 crore
+    "KAPSTON": Settled(full=152160915, ex=date(2026, 12, 10), what="split", day=date(2026, 10, 20), until=date(2027, 3, 31), price=120.1,
+                       link="https://nsearchives.nseindia.com/corporate/KAPSTON_20102026181029_KSLOUTCOME.pdf"),
+    # "Paid up capital ... Post Sub-division/Split 12,88,21,695", Rs 2 each: split Rs 5 to Rs 2, record date 27 Nov. Shown: 111 Cr on 5.15 crore
+    "VGL": Settled(full=128821695, ex=date(2026, 11, 27), what="split", day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
+                   link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
+    # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
+    # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
+    "CKKRETAIL": Settled(full=116208000, ex=date(2026, 12, 8), what="bonus", day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
+                         link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
+    # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
+    # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
+    "512014": Settled(full=114389000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
+                      link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
+    # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
+    # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
+    "MITTAL": Settled(full=None, day=date(2026, 7, 28), until=date(2027, 3, 31), link="https://nsearchives.nseindia.com/corporate/MITTAL_28072026170444_R_30_Outcome_Consolidation_signed.pdf"),
+    # JOJO (BSE only): split Rs 5 to Re 1, record date 11 Dec, after a 1:1 bonus in October; no notice with the count after both found. Shown in the lists: 716 Cr
+    "JOJO": Settled(full=None, day=date(2026, 11, 30), until=date(2027, 3, 31), link="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=42f4409b-2024-4837-814f-887abb8e3ef8.pdf"),
 }
 
 
@@ -73,6 +113,42 @@ def value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
     return round(p * r.full / 1e7, 2), "filing", words + (f"; without {_lakh(r.partly)} partly paid rights shares." if r.partly else ".")
 
 
+NEW_COUNT = 0.03         # the accounts' count within 3% of the row's: they are on the new shares
+
+
+def accounts_count(financials: Any) -> Optional[float]:
+    """The newest share count (crore) of a report's accounts, the quarters first when they are as new. Pure."""
+    from .sharecheck import newest_of
+    got = [c for c in (newest_of(((t.get("rows") or {}).get("diluted_shares_cr")), t.get("periodEnds"))
+                       for t in ((((financials or {}).get(k) or {}).get("pl") or {}) for k in ("quarterly", "yearly"))) if c]
+    return max(got, key=lambda c: c[1])[0] if got else None
+
+
+def per_share_old(symbol: Any, count: Optional[float]) -> Optional[str]:
+    """The words for a company whose stored accounts (their newest `count`, crore; None when they state none) are still per share of before a bonus or
+    split, or None: no row, no record date, or the accounts carry the new count. Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    if r is None or r.ex is None or r.full is None or (count and abs(count * 1e7 / r.full - 1) <= NEW_COUNT):
+        return None
+    return f"per share as it was before the {r.what} of {r.ex.day} {r.ex.strftime('%b %Y')}; the new shares are not in it"
+
+
+def _cap(words: str) -> str:
+    return words[0].upper() + words[1:] + "."
+
+
+def left_out(what: str, words: str) -> str:
+    return f"{what} is not shown: the company's stored figures are {words}."
+
+
+def on_financials(fin: Dict[str, Any], symbol: Any) -> None:
+    """The words beside earnings per share, on the accounts of a company they concern."""
+    words = per_share_old(symbol, accounts_count(fin))
+    fin.pop("perShareNote", None)
+    if words:
+        fin["perShareNote"] = _cap("Earnings are " + words)
+
+
 def built(profile: Any, symbol: Any) -> bool:
     """Was this stored report BUILT on the row's count (snapshot.build notes it in the profile)? A report whose price alone was refreshed since was not:
     every multiple in it, the provider's and FinLit's own, still rests on the count that was set aside. Pure."""
@@ -84,7 +160,10 @@ def on_quote(quote: Dict[str, Any], symbol: Any, today: Optional[date] = None) -
     """The quote with its settled market value (None while it is being checked); the same object for every other company. Pure."""
     if not quote or not covers(symbol):
         return quote
-    return {**{k: v for k, v in quote.items() if k != "capHold"}, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
+    out = {**{k: v for k, v in quote.items() if k != "capHold"}, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
+    if ROWS[str(symbol).upper()].ex and out.get("high52"):
+        out["high52"] = None         # the provider's, from before the day: Bosch's 8,998.47 had the split taken off and the bonus not
+    return out
 
 
 def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = None) -> bool:
@@ -101,14 +180,31 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
     for m in summary.get("keyMetrics") or []:
         if isinstance(m, dict) and m.get("key") == "market_cap":
             m["value"] = cap
+    prof = summary.get("profile") if isinstance(summary.get("profile"), dict) else {}
+    words = per_share_old(symbol, prof.get("accountsShares"))
+    prof.pop("perShareNote", None)
+    if ROWS[str(symbol).upper()].ex and q.get("high52"):
+        q["high52"] = None
+    if words:
+        prof["perShareNote"] = left_out("The 52-week high", words)
+        if isinstance(summary.get("range52"), dict):
+            summary["range52"]["high"] = None
+        for m in summary.get("keyMetrics") or []:
+            if isinstance(m, dict) and m.get("key") == "dividend_yield":
+                m["value"] = None
     return True
 
 
-def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[date] = None) -> None:
-    """The ratio view of a company with a row: the words on its market value; while it is being checked every multiple is blank with that reason."""
+def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[date] = None, count: Optional[float] = None) -> None:
+    """The ratio view of a company with a row: the words on its market value; while it is being checked every multiple is blank with that reason. The
+    dividend yield is blank while the accounts (`count`) are per old share: its dividends were paid on those."""
     got = value(symbol, price, today)
     if got is None:
         return
+    words_ = per_share_old(symbol, count)
+    if words_:
+        view.setdefault("latest", {}).pop("dividend_yield", None)
+        view.setdefault("blanks", {})["dividend_yield"] = left_out("The dividend yield", words_)
     cap, _, words = got
     latest, blanks = view.setdefault("latest", {}), view.setdefault("blanks", {})
     if cap is not None:
@@ -128,11 +224,13 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
     """A stored summary or ratios section as served (store.get_section): a report stored before the row, or before the row turned into "checking", follows
     it at once, not only at the next price change or rebuild. The stored row stays as it is; the etag changes only when the body did. Every multiple in a
     report not built on the settled count (built) is blank with REWORK until the rebuild. `summary`: the stored summary, for the price. Pure."""
-    if not covers(symbol) or section not in ("summary", "ratios"):
+    if not covers(symbol) or section not in ("summary", "ratios", "financials"):
         return body, etag
     old = json.loads(bytes(body))
     new = json.loads(bytes(body))
-    if section == "summary":
+    if section == "financials":
+        on_financials(new, symbol)
+    elif section == "summary":
         on_summary(new, symbol, today)
         checking = (new.get("profile") or {}).get("marketCapSource") == "checking"
         for m in new.get("keyMetrics") or []:
@@ -151,6 +249,10 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
                 latest["market_cap"].update(value=cap, rule="filing", note=words)
         elif source == "checking":
             on_ratios(new, symbol, price, today)
+        words_ = per_share_old(symbol, (summ.get("profile") or {}).get("accountsShares"))
+        if words_:
+            latest.pop("dividend_yield", None)
+            new.setdefault("blanks", {})["dividend_yield"] = left_out("The dividend yield", words_)
     if new == old:
         return body, etag
     out = json.dumps(new, ensure_ascii=False, separators=(",", ":")).encode()

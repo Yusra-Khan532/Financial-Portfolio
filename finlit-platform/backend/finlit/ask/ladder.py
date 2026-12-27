@@ -1268,6 +1268,10 @@ def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: 
                        "today's share count.")
         else:
             prov = str(((data.get("epsBasis") or {}).get("provider")) or "").strip()
+            old = str(data.get("perShareBasis") or "")
+            if old.startswith("Earnings are per share as it was"):       # task #935: a bonus or split these accounts do not have yet
+                out.append("- Basis: " + old[0].lower() + old[1:])
+                return out
             out.append("- Basis: FinLit's per-share figures, already on today's share count after every later bonus and split; they are never "
                        "adjusted again." + (f" {prov}" if prov else ""))
         if re.search(r"\bbonus\b|\bsplit\b", question or "", re.I):

@@ -1714,7 +1714,7 @@ class Store:
             hit = own_guard(bytes(hit[0]), hit[1])
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
-        if section in ("ratios", "summary"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
+        if section in ("ratios", "summary", "financials"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
             from . import settled_shares
             if settled_shares.covers(symbol):
                 try:
