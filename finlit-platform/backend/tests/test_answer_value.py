@@ -1,6 +1,7 @@
 """How a company is valued (ask/answervalue.py): beside its peers, beside its own years, and never a judgement. The companies and figures are made up."""
 import re
 
+import pytest
 from test_answer_fill import block
 
 from finlit.ask import answerdoc as D
@@ -47,3 +48,19 @@ def test_nothing_to_set_it_beside_or_a_loss_gives_no_document():
     w["peers"]["figures"]["ALPHAPNT"]["pe"] = -4.0
     assert V.value(w) is None
     assert V.value(who(names={"BETAPNT": "Beta Paints"})) is None                         # peers FinLit's list does not name are not shown by their code
+
+
+@pytest.mark.parametrize("level", ["most", "unproven"])
+def test_a_p_e_that_rests_on_one_off_items_is_not_answered_with(level):
+    w = who()
+    w["ratios"]["oneOff"] = {"pe": {"kind": "gain", "level": level}}
+    assert V.value(w) is None
+
+
+def test_a_smaller_one_off_is_named_beside_the_figure_and_an_unknown_one_is_not_denied():
+    w = who()
+    w["ratios"]["oneOff"] = {"pe": {"kind": "gain", "level": "some", "exceptionalCr": 640.0, "period": "the four quarters to Sep 2026", "pbtWithoutCr": 2100.0}}
+    doc = V.value(w)
+    assert D.validate(doc) == [] and "holds a one-off gain of \u20b9640 crore, so without it the P/E would be higher" in D.to_text(doc)
+    w["ratios"]["oneOff"] = {"pe": {"level": "unknown"}}
+    assert "one-off" not in D.to_text(V.value(w))

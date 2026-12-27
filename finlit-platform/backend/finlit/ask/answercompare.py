@@ -52,6 +52,7 @@ class _Side:
         self.letter, self.doc, self.own = letter, doc, F._Doc(who["symbol"])
         self.ratios = ((who.get("ratios") or {}).get("latest") or {}) if isinstance(who.get("ratios"), dict) else {}
         notes = (who.get("ratios") or {}).get("notes") or [] if isinstance(who.get("ratios"), dict) else []
+        self.once = ((who.get("ratios") or {}).get("oneOff") or {}) if isinstance(who.get("ratios"), dict) else {}          # {"pe" | "roce": what one-off items do to it}
         self.split = any("discontinued operations" in str(n) for n in notes)       # a business sold, closed or separated in the years behind the ratios
         bs = (((who.get("fin") or {}).get("yearly") or {}).get("bs") or {}).get("rows") or {} if isinstance(who.get("fin"), dict) else {}
         held = [v for v in bs.get("total_equity") or [] if isinstance(v, (int, float))]
@@ -144,6 +145,9 @@ class _Side:
             return {"blank": "none, a loss"}
         if key in ("pe", "roe", "roa", "roce") and self.kind == "company" and self.bent():
             return {"blank": "bent by one-off items"}
+        level = (self.once.get(key) or {}).get("level") if isinstance(self.once, dict) else None
+        if level in ("most", "unproven") and isinstance(v, (int, float)):          # half of the profit or more, or a share that can't be proved: never compared
+            return {"blank": "mostly one-off items" if level == "most" else "may rest on one-off items"}
         if key in ("debt_to_equity", "roe", "pb") and self.sunk:
             return {"blank": "no ratio: its equity is below zero"}
         if key.endswith("cagr_5y") and self.split:
@@ -220,6 +224,7 @@ WORDS = ((BUSINESS, re.compile(r"\bbusiness(?:es)?\b", re.I), "Business"), (GROU
          (GROUPS[3], re.compile(r"\bvaluations?\b", re.I), "Valuation"))
 
 
+TELLS = ("none, a loss", "mostly one-off items", "may rest on one-off items")          # a reason that is an answer: the row stays though one figure is not there
 SHORT_ROWS = 6                                  # what "Auto" shows; "Detailed" shows every row
 DECIDES = ("rev.y", "nii.y", "opm.y", "roe", "debt_to_equity", "gnpa", "pe", "np", "np.chg", "np.y", "pbx")          # the rows that settle most comparisons, in turn
 ASKED_ROWS = {BUSINESS: ("business",), GROUPS[0]: ("rev.y", "nii.y", "rev.chg", "nii.chg", "revenue_cagr_5y"), GROUPS[1]: ("opm.y", "roe"), GROUPS[2]: ("debt_to_equity", "gnpa"), GROUPS[3]: ("pe", "pb")}
@@ -367,7 +372,7 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
         rows.insert([r["group"] for r in rows].index(GROUPS[0]) + 1 if any(r["group"] == GROUPS[0] for r in rows) else 0,
                     _row("rev.chg", 0, "Sales, latest quarter", [s.chg("rev") for s in sides], "Growth of the latest quarter's sales on the same quarter a year earlier.", "up"))
     named = {"revenue_cagr_5y": GROUPS[0], "debt_to_equity": GROUPS[2]}                    # a thing the question names is answered, or said not to be held
-    rows = [r for r in rows if r["key"] == "business" or named.get(r["key"]) in topics or sum("cell" in c or "text" in c or c.get("blank") == "none, a loss" for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
+    rows = [r for r in rows if r["key"] == "business" or named.get(r["key"]) in topics or sum("cell" in c or "text" in c or c.get("blank") in TELLS for c in r["cells"]) >= 2 and any("cell" in c for c in r["cells"])]
     if topics:                                                 # the question's own order, then the rest
         order = [*topics, *(g for g in (BUSINESS, *GROUPS) if g not in topics)]
         rows.sort(key=lambda r: order.index(r["group"]))

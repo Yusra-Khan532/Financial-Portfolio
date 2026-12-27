@@ -203,3 +203,12 @@ def test_one_company_has_one_name_and_the_chart_is_named_for_the_largest_change(
     text = D.to_text(doc).split("Sources")[0]
     assert D.validate(doc) == [] and "Maruti Suzuki India" not in text and text.count("Tata Motors Passenger Vehicles") <= 1          # once, in the scope line
     assert "fell the most" in block(doc, "chart")["title"]
+
+
+@pytest.mark.parametrize("level, said", [("most", "mostly one-off items"), ("unproven", "may rest on one-off items"), ("some", None), ("unknown", None)])
+def test_a_p_e_that_rests_on_one_off_items_is_not_compared(level, said):
+    a = who("MARUTI")
+    a["ratios"] = {**a["ratios"], "oneOff": {"pe": {"kind": "gain", "level": level}}}
+    doc = C.compare([a, who("ITC")])
+    cell = next(r["cells"]["a"] for r in block(doc, "table")["rows"] if r["cells"]["name"]["text"].startswith("P/E"))
+    assert D.validate(doc) == [] and cell.get("blank") == said

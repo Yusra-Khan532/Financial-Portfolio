@@ -47,9 +47,10 @@ def unsure_debt(who: Dict[str, Any]) -> bool:
 class _Years:
     """The company's yearly figures: the newest year against the one five years earlier, or the earliest held."""
 
-    def __init__(self, who: Dict[str, Any]) -> None:
+    def __init__(self, who: Dict[str, Any], whole: bool = False) -> None:
+        """`whole`: when a business joined inside the years, start at the first full year after it, so that every change shown is a real one."""
         self.who, self.own, self.x = who, F._Doc(who["symbol"]), None
-        self.joined, self.joined_src = "", ""
+        self.joined, self.joined_src, self.since = "", "", ""
         year = ((who.get("fin") or {}).get("yearly") or {}) if isinstance(who.get("fin"), dict) else {}
         pl = year.get("pl") or {}
         ends, periods = pl.get("periodEnds") or [], pl.get("periods") or []
@@ -66,6 +67,11 @@ class _Years:
         base = [i for i, e in enumerate(ends[:-1]) if 2 <= now - int(str(e)[:4]) <= YEARS and F._at(rows, "revenue", i) is not None]
         if not base:
             return
+        known = JOINED.get(who["symbol"]) if whole else None
+        after = next((i + 1 for i in range(base[0] + 1, n - 2) if known and str(ends[i])[:4] == known[0]), None)
+        if known and after is not None and F._at(rows, "revenue", after) is not None:
+            base = [after]
+            self.since = f"{known[1]}, so the years are compared from {periods[after]}, the first full year after it."
         basis = str(((who["fin"].get("meta") or {}).get("statement")) or "")
         q = {"i": n - 1, "j": base[0], "against": "year", "before": None, "rows": rows, "periods": periods, "ends": ends, "basis": basis}
         src = self.own.source(f"FinLit company report, yearly results, {who['name']}, {periods[base[0]]} to {periods[-1]}", link=f"/stocks/{who['symbol']}#financials")
@@ -155,7 +161,7 @@ class _Years:
         return self.x.kind == "company" and not self.split and None not in (now, was, a, b) and now > was and now >= 0.01 * a and (was <= 0 or b <= 0 or now / was > a / b)
 
     def close(self, doc: F._Doc) -> None:
-        if self.joined and self.who["symbol"] in JOINED_SRC:
+        if (self.joined or self.since) and self.who["symbol"] in JOINED_SRC:
             name, day, link = JOINED_SRC[self.who["symbol"]]
             self.joined_src = doc.source(name, date=day, link=link)
         ids = {s["id"]: doc.source(s["name"], **{k: v for k, v in s.items() if k not in ("id", "name")}) for s in self.own.sources}
@@ -346,9 +352,9 @@ def _owner(who: Dict[str, Any], doc: F._Doc) -> Optional[Dict[str, Any]]:
 class _Base:
     """What the three kinds share: the years, the quarter and its findings, and the plain words for both."""
 
-    def __init__(self, who: Dict[str, Any]) -> None:
+    def __init__(self, who: Dict[str, Any], whole: bool = False) -> None:
         self.who, self.doc, self.name, self.short = who, F._Doc(who["symbol"]), who["name"], who.get("short") or who["name"]
-        self.y = _Years(who)
+        self.y = _Years(who, whole)
         self.s = C._Side(self.doc, "q", who, None)
         self.words = who.get("words") or {}
         self.does = self._does()
@@ -429,7 +435,7 @@ class _Base:
                 used.update(new)
                 todo += new
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
-        told = ({self.y.joined_src} if self.y.joined_src and self.y.joined in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
+        told = ({self.y.joined_src} if self.y.joined_src and (self.y.joined or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
                 "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *body, *([blocks["nothold"]] if blocks.get("nothold") else []),
@@ -528,7 +534,7 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks")) -> Optional[Dict[str, Any]]:
     """The company on one page: what it does, its size, how it has grown, its latest quarter, its two sides. None without its years."""
-    b = _Base(who)
+    b = _Base(who, whole=True)
     y, x = b.y, b.y.x
     if x is None:
         return None
@@ -550,6 +556,8 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
         points.append({"claim": does, "about": "business"})
     story = _story(b).split(". ", 1)
     points.append({"claim": y.words(story[0].rstrip(".") + "."), **({"meaning": y.words(story[1])} if len(story) > 1 else {}), "about": "years"})
+    if y.since:
+        points[-1]["meaning"] = " ".join(t for t in (points[-1].get("meaning"), y.since) if t)
     behind = W.carried(b.doc, b.behind[0], "b.") if b.behind else ""
     if now and (now not in verdict or behind or (most and short not in verdict and tail not in verdict)):
         told = now in verdict and behind                      # the opening line has the figure: here only what lies behind it

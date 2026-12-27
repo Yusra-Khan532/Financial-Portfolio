@@ -58,6 +58,9 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         pe, held = _num(got.get("value")), []
     if pe is None or pe <= 0:
         return None
+    once = ((who.get("ratios") or {}).get("oneOff") or {}).get("pe") or {}
+    if once.get("level") in ("most", "unproven"):          # the profit under the P/E is not the business's own: no answer is built on it
+        return None
     doc = F._Doc(sym)
     names = {**(who.get("names") or {}), sym: short}
     blocks: Dict[str, Any] = {}
@@ -133,8 +136,12 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What the figure goes with", "items": points[:4]}
     blocks["howtoread"] = {"kind": "howtoread", "title": "How to read a P/E", "text": HOW, "source": doc.source("FinLit Glossary: Price to Earnings Ratio (P/E)", link="/glossary/price-to-earnings-ratio-p-e")}
+    note = ""
+    if once.get("level") == "some" and _num(once.get("exceptionalCr")):          # the figure stands, with what is inside it said beside it
+        cid = doc.put("once", D.cell(float(once["exceptionalCr"]), "inr_cr", str(once.get("period") or "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
+        note = f"The profit under this P/E holds a one-off {'gain' if once.get('kind') == 'gain' else 'charge'} of {{{cid}}}, so without it the P/E would be {'higher' if once.get('kind') == 'gain' else 'lower'}. "
     limit = "" if len(past) >= 3 else "Its P/E in earlier years isn't in this answer, so it is set beside its peers and not beside its own past. "
-    blocks["nothold"] = {"kind": "nothold", "text": limit + "A P/E alone doesn't say whether a price is right."}
+    blocks["nothold"] = {"kind": "nothold", "text": note + limit + "A P/E alone doesn't say whether a price is right."}
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
         verdict = first

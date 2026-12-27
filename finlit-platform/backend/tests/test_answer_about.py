@@ -155,3 +155,10 @@ def test_one_form_for_a_rise_everywhere():
             text = D.to_text(make(who(sym)))
             assert not re.search(r"(?:rose|grew) (?:[2-9]\d\d|\d,\d{3})\.\d%[^.]*FY2\d to FY26", text) and "small base" not in text, sym
     assert "went from \u20b94,192 crore to \u20b954,364 crore" in D.to_text(A.change(who("ETERNAL")))
+
+
+def test_a_merger_inside_the_years_starts_the_overview_at_the_first_full_year_after_it():
+    doc = A.overview(who("HDFCBANK"))
+    said = D.to_text(doc)
+    assert D.validate(doc) == [] and "FY26 against FY25" in said and "not like for like" not in said and "FY21" not in said
+    assert said.count("HDFC Ltd merged into the bank in July 2023") == 1 and any("merger" in s["name"] for s in block(doc, "sources")["items"])
