@@ -288,3 +288,13 @@ def test_an_unheld_asked_term_is_not_replaced_by_a_later_one(q):
 def test_a_held_acronym_before_the_term_does_not_stop_its_meaning_leading():
     assert nearest.opener_leads("What is IPO grey market premium?")
     assert not nearest.opener_leads("What is Bajaj Finance's ROE?")          # a figure of a company: the gap leads, as before
+
+
+def test_the_joining_word_check_reads_words_and_is_quick_on_a_long_run_of_tabs():
+    # CodeQL, train 39: the check after the asked phrase is read word by word, never by a pattern of space runs
+    assert nearest._asks_on(", and how does it compare?") and nearest._asks_on("\n\twhat is it?") and nearest._asks_on(" and why?")
+    assert not nearest._asks_on(" in India?") and not nearest._asks_on(", and") and not nearest._asks_on("")
+    import time
+    t = time.monotonic()
+    assert not nearest._asks_on("\t" * 20000 + "x") and not nearest._asks_on(" " + "?" * 20000)
+    assert time.monotonic() - t < 0.5
