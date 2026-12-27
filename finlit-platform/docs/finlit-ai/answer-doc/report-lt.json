@@ -103,11 +103,12 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Larsen & Toubro's order book of {book} is {years} its FY26 sales, so much of the next two years' work is already won. Margin is the weaker side: {margin.now} in Jul–Sep 2026, against {margin.then} a year earlier.",
+   "text": "Larsen & Toubro's order book of {book} is {years} its FY26 sales and new orders rose {new.by}, so much of the next two years' work is won. Margin decides the profit, and it fell: {margin.now} in Jul–Sep 2026, against {margin.then} a year earlier.",
    "sources": [
     "s1",
     "s2",
-    "s3"
+    "s3",
+    "s5"
    ]
   },
   {

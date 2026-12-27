@@ -40,6 +40,14 @@
    "source": "s3",
    "display": "9.5%"
   },
+  "np.own": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
+  },
   "q.rev.now": {
    "value": 20614.0,
    "unit": "inr_cr",
@@ -366,8 +374,9 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "text": "Titan Company earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year, or {np.own} without a one-time gain. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of profit before tax.",
    "sources": [
+    "s2",
     "s4",
     "s5"
    ]

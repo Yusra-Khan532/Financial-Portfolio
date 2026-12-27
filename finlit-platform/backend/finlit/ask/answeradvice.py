@@ -185,13 +185,20 @@ def _opening(b: A._Base, doc: Any, pe: Optional[float], own: str = "") -> List[s
     now, when, p = x.v("np") or 0, x.period("now"), x.pct("np") if x.main == "then" else None
     if now < 0:
         return [w(f"{b.name} made a net loss of {x.size('np')} in the {when} quarter.")]
+    own_growth = ""
     earned = f"{b.name} earned {x.c('np')} in the {when} quarter"
     if p is not None and round(p, 1):
         earned += f", {'up' if p > 0 else 'down'} {x.by('np')} on the year"
+        for s in W.behind(b.words, b.s.q["ends"][b.s.q["i"]], ("profit",), 3):          # a one-time gain inside it is never left out of the first line
+            m = re.search(r"\bsaid (?:its )?(?:net )?profit (?:excluding|without) [^.,]*\bgain (rose|fell) (\d+(?:\.\d+)?%)", s["text"])
+            if m and (m[1] == "rose") == (p > 0):
+                doc.put("np.own", D.cell(m[2], "text", f"{when} against a year earlier", W.sourced(doc, s)))
+                own_growth = ", or {np.own} without a one-time gain"
+                break
     price = "" if pe is None else f"Its price is {{q.pe.now}} a year's profit{', against a middle of {peer.pe} for its peers' if 'peer.pe' in doc.cells else ''}."
     if own and "peer.pe" not in doc.cells:                 # with no peers held, its own past stands beside the price
         price = own
-    return [" ".join(t for t in (w(earned) + ".", p) if t) for p in dict.fromkeys((price, price.partition(",")[0].rstrip(".") + "." if price else ""))]
+    return [" ".join(t for t in (w(earned) + own_growth + ".", p) if t) for p in dict.fromkeys((price, price.partition(",")[0].rstrip(".") + "." if price else ""))]
 
 
 def _asks(pe: float) -> str:
@@ -288,7 +295,10 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     short_price = re.sub(r", which .*$", ".", price)
     tries = [" ".join(t for t in (f, p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""]) for f in (fors or [""])]
     tries += [" ".join(t for t in (p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""])] + fors + against
-    tries = [f"{o} {a}".strip() for o in opening for a in (against or [""])] + tries
+    brief = [re.sub(r" of the \w{3} \d{4} quarter's profit before tax", " of profit before tax", a) for a in against]          # the line has just named the quarter
+    room |= doc.cells
+    joined = [f"{o} {a}".strip() for o in opening for a in dict.fromkeys(against[:1] + brief[:1] + [re.sub(r"^The main point against it is (its [^:]+):", r"Against it: \1,", a) for a in brief[:1]])] if "np.own" in doc.cells else []
+    tries = joined + [f"{o} {a}".strip() for o in opening for a in (against or [""])] + tries
     verdict = next((f"{lead}{t}{last}" for t in tries if t and D.words_in(f"{lead}{t}{last}", room) <= F.VERDICT_WORDS), f"{lead}What stands for {name} and what stands against it are below.{last}")
     sides = {"kind": "twosides", **{side: {"title": title, "points": [t for _, t in got], **({} if got else {"emptyWhy": A.NOTHING})}
                                     for side, title, got in (("left", "What stands for it", left), ("right", "What stands against it", right))}}

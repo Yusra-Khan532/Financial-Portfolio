@@ -78,3 +78,10 @@ def test_every_block_names_all_the_sources_its_figures_rest_on():
     assert D.validate(doc) == [] and len(block(doc, "table")["sources"]) >= 2
     block(doc, "table")["sources"] = block(doc, "table")["sources"][:1]
     assert any("without its own source" in f for f in D.validate(doc))
+
+
+def test_line_one_says_the_orders_rose_and_what_decides_the_profit():
+    from test_answer_report import LT, of
+    doc = of("LT", "Larsen & Toubro", LT)
+    assert D.validate(doc) == [] and first(doc) == ("Larsen & Toubro's order book of \u20b98,53,514 crore is 3.0 times its FY26 sales and new orders rose 28%, so much of the next two years' work is won. "
+                                                    "Margin decides the profit, and it fell: 8.7% in Jul\u2013Sep 2026, against 10.0% a year earlier.")

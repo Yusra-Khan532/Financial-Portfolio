@@ -126,11 +126,8 @@ def orders(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     years = doc.cells["book"]["value"] / doc.cells["sales"]["value"] if sales else 0
     if sales:
         doc.put("years", D.derive("times", f"the order book divided by {year} sales", ["book", "sales"], doc.cells, "x", when))
-    ahead = "much of the next two years' work is already won" if years >= 2 else "about a year of work or more is already won" if years >= 1 else "less than a year of work is in hand"
-    first = f"{F.whose(name)} order book of {value} is {{years}} its {year} sales, so {ahead}." if sales else f"{F.whose(name)} order book stood at {value}, work won and not yet done."
-    if margin:
-        now, then, fell = margin
-        first += f" {'Margin is the weaker side' if fell else 'Its margin rose too'}: {now} in {doc.cells[now[1:-1]]['period']}, against {then} a year earlier."
+    ahead = "much of the next two years' work is won" if years >= 2 else "about a year of work or more is already won" if years >= 1 else "less than a year of work is in hand"
+    first = f"{F.whose(name)} order book stood at {value}, work won and not yet done."
     tiles: List[Dict[str, Any]] = [{"name": "Order book", "cell": "book", "says": f"at {when}" if asof else "as last reported", "good": "none"}]
     new = facts.one(rf"won (?:record orders of )?({AMOUNT})(?: of orders)?", rf"orders? (?:were|of) a record ({AMOUNT})", rf"record orders of ({AMOUNT})", rf"record ({AMOUNT}) of orders")
     grew = facts.one(r"orders\b[^.;]{0,60}?\(\+(\d+(?:\.\d+)?%)\)", r"orders\b[^.;]{0,60}?, up (\d+(?:\.\d+)?%)", r"orders\b[^.;]{0,60}?, (\d+(?:\.\d+)?%) more than a year earlier", r"total orders rose (\d+(?:\.\d+)?%)")
@@ -141,6 +138,11 @@ def orders(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             facts.put("new.by", grew[0][0], "text", f"{quarter} against a year earlier", grew[1])
             facts.put("new.chg", f"+{grew[0][0]}", "text", f"{quarter} against a year earlier", grew[1])          # as printed: "28%" gains no decimal
         tiles.append({"name": f"New orders, {quarter}", "cell": "new", **({"change": "new.chg"} if grew else {}), "good": "up"})
+    if sales:                                              # the rise is of the orders won, which is held; never of the book, which is not
+        first = f"{F.whose(name)} order book of {value} is {{years}} its {year} sales" + (" and new orders rose {new.by}" if "new.by" in doc.cells else "") + f", so {ahead}."
+    if margin:
+        now, then, fell = margin
+        first += f" Margin decides the profit, and it {'fell' if fell else 'rose'}: {now} in {doc.cells[now[1:-1]]['period']}, against {then} a year earlier."
     away = facts.one(rf"order book (?:was|of|stood at|reached|at) {AMOUNT}(?: (?:at|on) \d{{1,2}} \w{{3}} 20\d\d)?, (\d+(?:\.\d+)?%) (?:of it )?international", rf"(\d+(?:\.\d+)?%) of its (?:{AMOUNT} )?order book is international",
                      rf"{AMOUNT} at \d{{1,2}} \w{{3}} 20\d\d, (\d+(?:\.\d+)?%) of it international")
     if away:

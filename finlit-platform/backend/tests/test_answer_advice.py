@@ -53,8 +53,8 @@ def side(doc, s):
 
 def test_line_one_is_what_it_is_best_at_the_price_and_the_main_point_against_it():
     w, doc = told("TITAN")
-    assert first(doc) == ("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year. Its price is 60.4 times a year's profit. "
-                          "The main point against it is its other income: 27.2% of the Sep 2026 quarter's profit before tax.")
+    assert first(doc) == ("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year, or 54% without a one-time gain. Its price is 60.4 times a year's profit. "
+                          "The main point against it is its other income: 27.2% of profit before tax.")
     w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
     assert V._history(w) == (61.0, 80.1, "FY23 to FY26", 64.4) and V._history(who("DIXON")) is None
     doc = V.advice(w, "Should I buy Titan?")
@@ -92,3 +92,8 @@ def test_the_peers_middle_figure_stands_beside_each_ratio_with_its_day():
 def test_a_free_member_s_answer_holds_nothing_of_the_paid_report():
     free = V.advice({**who("DIXON"), "words": W.company_words("DIXON", ("free",))}, "Should I buy it?")
     assert D.validate(free) == [] and "incentive" not in D.to_text(free) and "FinLit Learn" not in D.to_text(free)
+
+
+def test_a_one_time_gain_stands_beside_the_growth_in_line_one():
+    _, doc = told("TITAN")
+    assert D.validate(doc) == [] and first(doc).startswith("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year, or 54% without a one-time gain.") and "27.2% of" in first(doc)
