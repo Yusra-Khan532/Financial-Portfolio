@@ -22,7 +22,27 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 11:50 UTC (17:20 IST): company answers finished, general answers being joined (read first)
+## 27 Dec 2026, 15:15 UTC (20:45 IST): tonight's release and the state of the new answers (read first)
+
+Newer than the sections below where they differ.
+- **Tonight's order (agreed on #796, notes 7657 to 7659):** #2598's own chat merges it at about 21:31 IST. NOBODY merges until the search coordinator's START SIGNAL on #796. Then #2706, #2775
+  (merge commit), 36B between :20 and :40, #2830, #2829, then the search group with #2788 last. If #2598 stays out, start at that note with #2706 (end tree b5d01d62c).
+- **36B has a new head, 49bbceb6f (tree be5eaf5df), on #2224.** The old one (e91b7e886) would have been refused: #2729 touched supervisor.py and JOBS.md. The new head holds main 713d2f5d8, #2598,
+  #2706, #2775 and the same 35 heads; a dry run of the landing check passes. It lands only once its full checks are green. If #2598 stays out, this head no longer fits: rebuild it without #2598.
+- **28 Dec morning, one after another, each announced on #796:** #2791, R1 (5eb9a6a54), R2 (fe7d134de), #2857, #2856, then **#2732 and #2756 (161cf0df4, approved, drawn), brought forward from the
+  evening.** Both merge clean on tonight's end tree. Wake ANSWER-FORMAT when tonight's group has landed (merge main in, full checks overnight), then A14. Train 39 (85cde7203) then
+  conflicts in backend/finlit/snapshot.py: TRAIN3 rebuilds 39, TRAIN4 40, after the answers. `ask_explain` stays off.
+- **The 623 questions, first run:** about 120 open right (19%), about 30 designed answers need fixing, 316 replies said "not held" of which about 50 were wrong, 156 are older plain text. Second run and
+  WRITER's full suite are under way on claude/answer-general (2abc94f16 when this was written). No head of answer-general, general-send or faq-lead lands without B7's member-data fix (5b7ab526c / 20f0561ba):
+  a rule about company lines had dropped a member's own watchlist and portfolio rows. It was never live. Tests skipped for want of a database hid it, so run them with one.
+- **Learn answers, stacked and approved (squash, in this order, after the #2848 chain):** #2863, #2864, #2865, #2866, #2867, #2868 (d2011fc26), #2870 (df4dee2ad), #2871 (ab54710a8). #2869 (923d8c997) after #2839.
+  77 new rows. The errata branch claude/learn-b41-errata (cc67136f1) lands in the pack step and is not read yet. Two standing steps for every new row: check that a thing said to be "not held" really isn't, and
+  that a rule from an older text still stands.
+- **Running:** WRITER (owns answer-general, general-send, faq-lead). A14, AI-CONTENT, TRAIN3 and TRAIN4 are done and idle. Everyone else is paused until the weekly limit resets (2 Jan 2027, 20:30 IST);
+  data-even wakes first (growth against restated quarters).
+- **Withhold in the next batch:** SBI's return on equity for Q2 FY26, Q1 FY27 and Q2 FY27, live but not proven (three figures under five columns).
+
+## 27 Dec 2026, 11:50 UTC (17:20 IST): company answers finished, general answers being joined
 
 Newer than the sections below where they differ.
 - **Company questions: 59 of 70 built.** Approved and frozen: #2732 720cc6c98 (all checks green), #2847 19f353e0b, #2852 cc4726447, #2860 45dcfe8e1, #2862 7f2857d9d (a finance company's
