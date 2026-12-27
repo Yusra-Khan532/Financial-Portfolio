@@ -19,6 +19,15 @@ describe("profitReality", () => {
     expect(r.findings[0]).toMatch(/Profit rose but cash did not/);
     expect(r.findings.length).toBeLessThanOrEqual(4);
   });
+  it("says why a year's exceptional items are blank, in place of 'none reported' (task #941)", () => {
+    const base = t(P, { ...pl.rows, discontinued_profit: [null, null, null, null, null, null], exceptional_items: [null, null, null, null, null, null] }), why = "the bank's published lines do not add up in FinLit's data; not filled in";
+    const rule = (p: Parameters<typeof profitReality>[0]) => profitReality(p, undefined, undefined, true).rules.find((x) => x.key === "oneoff")!.detail;
+    expect(rule(base)).toBe("No exceptional or discontinued items are reported");
+    const bank = { ...base, notFilled: [{ row: "exceptional_items", period: "FY24", reason: why }] };
+    expect(rule(bank)).toBe(`Exceptional items of Mar 2024: ${why}.`);
+    expect(profitReality(bank, undefined, undefined, true).notes.join(" ")).toContain(`Exceptional items of Mar 2024: ${why}.`);
+    expect(profitReality(base, undefined, undefined, true).notes.join(" ")).not.toContain("Exceptional items of");
+  });
   it("flags receivables outgrowing sales by 10+ points", () => {
     const y = profitReality(pl, bs, cf, false).years.at(-1)!;
     expect(y.receivablesGap).toBeGreaterThan(10);

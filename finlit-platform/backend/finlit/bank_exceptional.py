@@ -13,8 +13,9 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 from . import jsonx, taxonomy
 from .normalize.common import crore, parse_date
-from .normalize.statements import bank_exceptional
+from .normalize.statements import EXCEPTIONAL_OPEN, bank_exceptional
 
+MOST_LINES = 56             # with the counts above them, what a person can paste from the server's terminal
 PARTS = (("yearly", "financials:pl:annual"), ("quarterly", "financials:pl:quarterly"))
 
 
@@ -58,3 +59,20 @@ async def run(store: Any, go: bool = False) -> Dict[str, Any]:
                 queued += bool(await store.enqueue_low(rep["symbol"], rep["statement"]))
     figures = [c for c in changed if c["after"]]
     return {"reports": len(reports), "reportsChanged": len({c["report"] for c in changed}), "figures": figures, "zeros": len(changed) - len(figures), "stillBlank": open_, "queued": queued}
+
+
+def text(out: Dict[str, Any]) -> str:
+    """The answer of run() in lines short enough to paste: the counts first, then one line per figure. Pure: tested."""
+    def crores(v):
+        return "blank" if v is None else f"{v:.2f}"
+
+    def line(c, word=""):
+        name = c["report"].replace("|consolidated", "").replace("|standalone", " (standalone)")
+        return f"{name} {c['part'][0].upper()} {c['periodEnd']}: {crores(c['before'])} -> {crores(c['after'])}{word} (sent {crores(c['sent'])})"
+    n, left = len(out["figures"]), len(out["stillBlank"])
+    lines = [line(c, ", fits") for c in out["figures"]]
+    lines += [f"Not filled in ({EXCEPTIONAL_OPEN}):"] + [line(c) for c in out["stillBlank"]] if left else []
+    more = len(lines) - MOST_LINES
+    return "\n".join([f"{out['reports']} bank reports: {n} figure{'s' * (n != 1)} to fill in {out['reportsChanged']} of them (and {out['zeros']} blanks become 0 beside them); "
+                      f"{left} stay{'s' * (left == 1)} blank; {out['queued']} queued",
+                      "Y = year, Q = quarter; crore; a cost is below zero; sent = the provider's figure"] + lines[:MOST_LINES] + ([f"... and {more} more lines"] if more > 0 else []))

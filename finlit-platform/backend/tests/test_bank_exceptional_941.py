@@ -56,6 +56,18 @@ def test_a_figure_that_fits_with_neither_sign_stays_blank(row):
     assert shown(row) == [None]
 
 
+@pytest.mark.parametrize("pbt", [200, 200.4, 199.6])
+def test_a_very_small_figure_that_fits_with_both_signs_stays_blank(pbt):
+    assert shown(bank(1000, 700, 100, pbt, 0.45)) == [None]
+    assert shown(bank(1000, 700, 100, 204.5, 4.5)) == [4.5], "a small one that fits with one sign only is filled"
+
+
+def test_a_line_left_blank_says_why_and_only_then():
+    t = statements.profit_and_loss([bank(1000, 700, 100, 260, 60, "2024-03-31"), bank(1000, 700, 100, 260, 25)], "yearly")
+    assert t["notFilled"] == [{"row": "exceptional_items", "period": "FY25", "periodEnd": "2025-03-31", "reason": statements.EXCEPTIONAL_OPEN}]
+    assert "notFilled" not in statements.profit_and_loss([bank(1000, 700, 100, 260, 60)], "yearly")
+
+
 def test_a_year_without_any_is_zero_beside_a_year_with_some_as_for_any_other_company():
     t = statements.profit_and_loss([bank(1000, 700, 100, 200, 0, "2024-03-31"), bank(1000, 700, 100, 260, 60)], "yearly")
     assert t["rows"]["exceptional_items"] == [0.0, 60.0]
@@ -120,3 +132,16 @@ async def test_the_command_writes_nothing_unless_told_to(monkeypatch):
     assert out["figures"] == [{"report": "ZZBANK|consolidated", "part": "yearly", "periodEnd": "2025-03-31", "before": None, "after": 60.0, "sent": 60.0}]
     assert out["reports"] == out["reportsChanged"] == 1 and out["queued"] == 0 and st.low == [] and asked[0] == ("ZZBANK", "financials:pl:annual", "c")
     assert (await be.run(st, go=True))["queued"] == 1 and st.low == [("ZZBANK", "consolidated")]
+
+
+def test_the_answer_is_short_enough_to_paste():
+    cell = {"report": "ZZBANK|consolidated", "part": "yearly", "periodEnd": "2025-03-31", "before": None, "after": -60.0, "sent": 60.0}
+    out = {"reports": 39, "reportsChanged": 1, "figures": [cell], "zeros": 4, "stillBlank": [{**cell, "report": "ZZBANK|standalone", "part": "quarterly", "after": None}], "queued": 0}
+    assert be.text(out).split("\n") == [
+        "39 bank reports: 1 figure to fill in 1 of them (and 4 blanks become 0 beside them); 1 stays blank; 0 queued",
+        "Y = year, Q = quarter; crore; a cost is below zero; sent = the provider's figure",
+        "ZZBANK Y 2025-03-31: blank -> -60.00, fits (sent 60.00)",
+        f"Not filled in ({statements.EXCEPTIONAL_OPEN}):",
+        "ZZBANK (standalone) Q 2025-03-31: blank -> blank (sent 60.00)"]
+    many = be.text({**out, "figures": [cell] * 200}).split("\n")
+    assert len(many) <= 60 and many[-1] == "... and 146 more lines" and many[0].startswith("39 bank reports: 200 figures")

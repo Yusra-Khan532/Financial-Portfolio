@@ -8,6 +8,7 @@ import { apiGet } from "./api";
 import { capSize, cr, dateIN, MINUS, nf, dateFormat } from "./format";
 import suggestions from "../content/questionSuggestions.json";
 import { STARTERS, SECOND } from "./questionBank";
+import { openExceptional } from "./profitReality";
 import { RETIRED_SCORE_ANSWER, asksRetiredScore } from "./retiredScore";
 import { MARKET_QUESTIONS, writtenAnswer, type Q } from "./askFlow";
 import { EXPLORER_ANSWERS, TOPICS } from "./askExplorer";
@@ -134,9 +135,9 @@ const otherIncome: Fn = (sym, d) => {
   const pl = d.fin?.yearly?.pl, oi = last(pl, "other_income", 1)[0], pbt = last(pl, "profit_before_tax", 1)[0], ex = last(pl, "exceptional_items", 3);
   if (!oi || !pbt) return notHeld("other income and profit before tax", sym, report(sym, "#financials"), "Open the company's financials");
   const share = pbt.v !== 0 ? (oi.v / pbt.v) * 100 : null;
-  const exNon = ex.filter((x) => x.v !== 0);
+  const exNon = ex.filter((x) => x.v !== 0), open = openExceptional(pl, (pl?.periods ?? []).slice(-3));   // task #941: a blank line is never told as "none"
   return out([`In ${pbt.p}, ${sym}'s other income was ${rs(oi.v)}, ${p1(share)} of its profit before tax (${rs(pbt.v)}).`,
-    exNon.length ? `Exceptional items: ${seq(exNon, rs)}.` : `No exceptional items in ${ex.map((x) => x.p).join(", ") || "the years on record"}.`, srcFin(d.fin)]);
+    exNon.length ? `Exceptional items: ${seq(exNon, rs)}.` : (ex.length || !open) && `No exceptional items in ${ex.map((x) => x.p).join(", ") || "the years on record"}.`, open, srcFin(d.fin)]);
 };
 const borrowings: Fn = (sym, d) => {
   const b = last(d.fin?.yearly?.bs, "borrowings", 5), de = last(d.ratios?.history, "debt_to_equity", 5);

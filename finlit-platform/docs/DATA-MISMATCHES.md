@@ -202,8 +202,10 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
 - The sign: banks print the line in two ways. Kotak's results for April to June 2024 print a gain of 3,803.40 crore and "7-8+9" (it is added); State
   Bank's print the pension cost of 7,100 crore of October to December 2023 as a plain figure too. So `statements.bank_exceptional` takes the size
   from the provider and the sign from the bank's own lines: the one that makes total income less expenses and provisions reach the profit before tax,
-  to a crore, with or without the share of associates. When neither does, the line stays blank.
-- Of the 22 years, 19 equal a published exceptional item to the last figure (table below; one of them seen only in a search result). HDFC Bank's three
+  to a crore, with or without the share of associates. When neither does, or both do (a very small figure), the line stays blank, the table names
+  the period and the reason (`notFilled`), and the profit check, the one-off table and FinLit AI's answer say it where they said "No exceptional items".
+- Of the 22 years, 19 equal a published exceptional item to the last figure: 16 read in the bank's own report or filing, 2 in the press (Indian Bank FY26, Kotak FY26), 1
+  probable, seen only in a search result (J&K Bank FY22). HDFC Bank's three
   do not: the gap of FY24 is its minority interest of 1,384.46 crore, which the provider seems to take off the profit before tax. Such a gap stays, and the line
   stays blank.
 - A company that is no bank is unchanged: the second name is read only on a row in the banks' format, and only when the first name is absent.
@@ -214,8 +216,8 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
 
 | Year | Gap in profit before tax | Published | Row after (blank before) | Source |
 |---|---|---|---|---|
-| AUBANK FY24 | -76.80 | 76.80 (cost) | -76.80 | press on the results of 24 Apr 2024 (Zee Business); the bank's own filing says about 77 |
-| AXISBANK FY23 | -12,489.82 | 12,489.82 (cost) | -12,489.82 | the bank's results table for FY23, quoted by a web search; its investor presentation says 12,490 |
+| AUBANK FY24 | -76.80 | 76.80 (cost) | -76.80 | annual report 2023-24, pages 131 and 321 |
+| AXISBANK FY23 | -12,489.82 | 12,489.82 (cost) | -12,489.82 | annual report 2022-23, pages 111, 243 and 345 (total exceptional items) |
 | BANKINDIA FY26 | -518.80 | 518.80 (cost) | -518.80 | NSE filing of 29 Jul 2025, consolidated, quarter to Jun 2025: -5,188,000,000 rupees |
 | CANBK FY22 | -1,354.90 | 1,354.90 (cost) | -1,354.90 | BSE filing of May 2022, consolidated, line 9 (7-8-9) |
 | CENTRALBK FY22 | -544.52 | 544.52 (cost) | -544.52 | BSE filing of May 2022, line E: 54,452 lakh |
@@ -224,7 +226,7 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
 | HDFCBANK FY24 | -1,384.46 | none found | blank | not exceptional: 1,384.46 is the year's minority interest (results filed with the SEC, 20 Apr 2024) |
 | HDFCBANK FY25 | -2,647.92 | none found | blank | no published exceptional item found; probably the minority interest as in FY24, not confirmed |
 | HDFCBANK FY26 | -3,193.49 | none found | blank | no published exceptional item found; probably the minority interest as in FY24, not confirmed |
-| IDFCFIRSTB FY19 | -2,599.35 | 2,599.35 (cost) | -2,599.35 | Business Standard, 5 Feb 2019; the bank's release says 2,599 |
+| IDFCFIRSTB FY19 | -2,599.35 | 2,599.35 (cost) | -2,599.35 | results filing of 10 May 2019, consolidated, page 10: 2,59,934.67 lakh |
 | INDIANB FY26 | -766.59 | 766.59 (cost) | -766.59 | Business Standard, 24 Jul 2025, consolidated |
 | J&KBANK FY22 | -270.00 | 270.00 (cost) | -270.00 | the year's column of the bank's results of Oct 2022, seen in a web search only (probable, not opened) |
 | KOTAKBANK FY25 | 3,803.40 | 3,803.40 (gain) | 3,803.40 | the bank's results table for Jun 2024, consolidated, line 9 (7-8+9) |

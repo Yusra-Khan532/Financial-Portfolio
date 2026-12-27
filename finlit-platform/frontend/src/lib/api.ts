@@ -11,7 +11,9 @@ export type Meta = { symbol: string; statement: "consolidated" | "standalone"; g
 export type Series = (number | null)[];
 /** Task #907: a period shown blank because its figures were exactly an earlier period's (the later one is the copy); its column is null. */
 export type BlankedPeriod = { period: string; periodEnd?: string | null; sameAs?: string | null; sameAsEnd?: string | null; rule?: string; reason: string };
-export type Table = { unit: string; period: string; periods: string[]; periodEnds: string[]; rows: Record<string, Series>; blanked?: BlankedPeriod[] };
+export type Table = { unit: string; period: string; periods: string[]; periodEnds: string[]; rows: Record<string, Series>; blanked?: BlankedPeriod[]; notFilled?: NotFilled[] };
+/** Task #941: one line left blank in one period although the provider sent a figure, with the reason in plain words. */
+export type NotFilled = { row: string; period: string; periodEnd?: string | null; reason: string };
 
 export type Profile = {
   symbol: string; name: string; nse: string | null; bse: string | null; sector: string | null; industry: string | null;

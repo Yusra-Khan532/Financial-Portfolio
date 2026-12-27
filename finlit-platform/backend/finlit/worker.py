@@ -2942,7 +2942,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "bank-exceptional":
             from . import bank_exceptional
-            print(json.dumps(await bank_exceptional.run(store, go=args.go)))
+            print(bank_exceptional.text(await bank_exceptional.run(store, go=args.go)))
             return 0
         if args.cmd in ("refresh-leadership", "backtest-leadership"):
             from datetime import date as _date

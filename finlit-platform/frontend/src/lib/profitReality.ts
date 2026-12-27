@@ -42,6 +42,11 @@ const growth = (cur: number | null, prev: number | null) => (cur == null || prev
 const MINUS = "−";   // U+2212: a negative amount or ratio is always shown with its sign
 const cr = (v: number) => (Math.round(v) < 0 ? MINUS : "") + "₹" + Math.abs(Math.round(v)).toLocaleString("en-IN") + " Cr";
 const pct = (v: number) => (Math.round(Math.abs(v) * 100) > 0 && v < 0 ? MINUS : "") + Math.round(Math.abs(v) * 100) + "%";
+/** Task #941: the sentence for the periods whose exceptional items stay blank; "" when there are none. */
+export function openExceptional(pl: Table | undefined, periods: string[]): string {
+  const open = (pl?.notFilled ?? []).filter((n) => n.row === "exceptional_items" && periods.includes(n.period));
+  return open.length ? `Exceptional items of ${open.map((n) => fyLabel(n.period)).join(", ")}: ${open[0].reason}.` : "";
+}
 export const fyLabel = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
 
 export function profitReality(pl: Table | undefined, bs: Table | undefined, cf: Table | undefined, lender: boolean, maxYears = 8): ProfitReality {
@@ -158,7 +163,7 @@ export function profitReality(pl: Table | undefined, bs: Table | undefined, cf: 
     const st: Status = oneOffs.length <= 1 ? "ok" : oneOffs.length === 2 ? "warn" : "flag";
     rules.push({ key: "oneoff", text: ooTxt, status: st, detail: `${oneOffs.length} of the last ${recent.length} years had exceptional or discontinued items at 15% or more of profit.` });
     if (st !== "ok") findings.push({ sev: st === "flag" ? 3 : 2, t: `Exceptional or discontinued items were 15% or more of profit in ${oneOffs.length} of the last ${recent.length} years (${oneOffs.map((y) => fyLabel(y.period)).join(", ")}). "One-off" items that keep coming back are part of the normal picture.` });
-  } else rules.push(na("oneoff", ooTxt, "No exceptional or discontinued items are reported"));
+  } else rules.push(na("oneoff", ooTxt, openExceptional(pl, recent.map((y) => y.period)) || "No exceptional or discontinued items are reported"));
   if (last.oneOffFlag && !findings.some((f) => /One-off|Stripping|Exceptional/.test(f.t))) {
     const bits = [last.discontinuedPctNet != null && last.discontinuedPctNet >= 15 ? `discontinued operations ${last.discontinuedPctNet}% of net profit` : "", last.exceptionalPctPretax != null && last.exceptionalPctPretax >= 15 ? `exceptional items ${last.exceptionalPctPretax}% of pre-tax profit` : ""].filter(Boolean);
     if (bits.length) findings.push({ sev: 2, t: `${fyLabel(last.period)} includes one-off profit or loss: ${bits.join(" and ")}.` });
@@ -170,6 +175,7 @@ export function profitReality(pl: Table | undefined, bs: Table | undefined, cf: 
   const flags = usable.filter((r) => r.status === "flag").length, warns = usable.filter((r) => r.status === "warn").length;
   const need = lender ? 1 : 3;
   if (usable.length >= need) out.verdict = flags >= 2 || rules.some((r) => r.key === "nocash" && r.status === "flag") ? "Needs a closer look" : flags === 1 || warns >= 2 ? "Mixed" : "Strong";
+  const blank = openExceptional(pl, shown.map((y) => y.period)); if (blank) out.notes.push(blank);
   if (last.taxRateAssumed && (last.exceptional != null || last.otherIncomeAdjustment != null)) out.notes.push(`A tax rate of ${pct(T.taxDefault)} was assumed for ${fyLabel(last.period)} because the company's own effective rate could not be worked out.`);
   return out;
 }
