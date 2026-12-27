@@ -1,0 +1,146 @@
+{
+ "v": 1,
+ "type": "concept",
+ "subject": {
+  "kind": "concept",
+  "id": "earns-cement",
+  "name": "Cement and cement products"
+ },
+ "private": false,
+ "cells": {},
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "A cement company sells tonnes: what it earns on each one is the price it gets less what it costs to make and deliver. Fuel, power and freight are the large costs, so they decide most of it."
+  },
+  {
+   "kind": "definition",
+   "term": "Profit per tonne",
+   "text": "Profit per tonne is the operating profit on each tonne sold, before interest, depreciation and tax. Filings call it EBITDA per tonne, and the price per tonne realisation.",
+   "source": "s1",
+   "formula": "Profit per tonne = price per tonne − cost per tonne",
+   "example": "A maker gets ₹5,000 for a tonne. Fuel and power take ₹1,400, freight ₹1,200, raw materials ₹800, staff and the rest ₹800: ₹4,200 in all. Profit per tonne = ₹5,000 − ₹4,200 = ₹800."
+  },
+  {
+   "kind": "table",
+   "title": "What moves each part",
+   "columns": [
+    {
+     "key": "part",
+     "label": "Part",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "is",
+     "label": "What it is",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "moves",
+     "label": "What moves it",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Price"
+      },
+      "is": {
+       "text": "It is set region by region, as cement is costly to move."
+      },
+      "moves": {
+       "text": "Rises when a region's plants run close to full; softens when new plants open faster than demand."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Fuel and power"
+      },
+      "is": {
+       "text": "The kiln needs a great deal of heat."
+      },
+      "moves": {
+       "text": "Coal, pet coke and power prices, and power made from the kiln's own waste heat."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Freight"
+      },
+      "is": {
+       "text": "Bags go by road or rail to the market."
+      },
+      "moves": {
+       "text": "Distance from plant to buyer, and diesel."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Raw materials"
+      },
+      "is": {
+       "text": "Limestone is mostly the maker's own; fly ash and slag are bought."
+      },
+      "moves": {
+       "text": "How much fly ash or slag is ground in with the clinker."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "part": {
+       "text": "Staff, upkeep and the rest"
+      },
+      "is": {
+       "text": "Much of it is paid whether the plant runs or not."
+      },
+      "moves": {
+       "text": "How full the plants run: the same cost over more tonnes is less on each."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold enough filed figures for each tonne to set companies side by side here."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Cement and cement products",
+     "link": "/learn/sectors/construction-materials/cement-cement-products"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How did UltraTech Cement's latest quarter go?"
+    },
+    {
+     "text": "What moves cement prices in India?"
+    }
+   ]
+  }
+ ]
+}

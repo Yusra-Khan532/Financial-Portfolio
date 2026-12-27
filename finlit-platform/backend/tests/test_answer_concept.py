@@ -106,3 +106,42 @@ async def test_the_send_path_reads_both_bases_only_for_the_question_that_asks(mo
     assert doc["type"] == "concept" and "rest.np" in doc["cells"]
     assert (await S.build(GW(), PE))["type"] == "concept"
     assert await S.build(GW(), "What is a REIT in India, and how have Titan's payouts compared with a bank fixed deposit?") is None
+
+
+CEMENT = "How does a cement company make money, and what decides its profit per tonne?"
+
+
+def filed(profit, price=None, end="2026-09-30", **more):
+    paper = {"kind": "Investor presentation", "filed": "2026-10-19", "page": 5, "link": f"https://example.com/{profit}.pdf"}
+
+    def one(v):
+        return [{"quarter": "Q2 FY27", "periodEnd": end, "value": v, "valueText": f"{v:,}", "status": "filed", "document": paper, **more}]
+    return {"company": {"kpis": {"ebitda_per_tonne": one(profit), **({"realisation": one(price), "cost_per_tonne": one(price - profit)} if price else {})}}}
+
+
+def test_how_a_cement_company_earns_with_what_companies_filed():
+    doc = C.earns("cement", {"ULTRACEMCO": filed(974), "SHREECEM": filed(1100, 4900), "JKCEMENT": None})
+    assert D.validate(doc) == []
+    tables = [b for b in doc["blocks"] if b["kind"] == "table"]
+    assert len(tables) == 2 and [r["cells"]["name"]["text"] for r in tables[1]["rows"]] == ["UltraTech Cement", "Shree Cement"]
+    assert tables[1]["rows"][0]["cells"]["realisation"] == {"blank": "not filed"} and doc["cells"]["a.ebitda_per_tonne"]["display"] == "\u20b9974"
+    assert "don't rank them" in D.to_text(doc) and "best" not in json.dumps(tables[1])
+    assert {s["link"] for s in block(doc, "sources")["items"][1:]} == {"https://example.com/974.pdf", "https://example.com/1100.pdf"}
+
+
+@pytest.mark.parametrize("held", [{}, {"ULTRACEMCO": filed(974)}, {"ULTRACEMCO": filed(974), "SHREECEM": filed(1100, quoteHasLabel=False)}])
+def test_with_fewer_than_two_sound_figures_no_company_is_shown(held):
+    doc = C.earns("cement", held)
+    assert D.validate(doc) == [] and doc["cells"] == {} and "doesn't hold enough" in D.to_text(doc) and len(block(doc, "sources")["items"]) == 1
+
+
+async def test_a_business_this_file_does_not_explain_keeps_its_plain_answer(monkeypatch):
+    class GW:
+        async def json(self, path, params=None, **k):
+            return filed(974) if "ULTRACEMCO" in path else filed(1100) if "SHREECEM" in path else None
+
+    async def named(gw, q, limit=2):
+        return []
+    monkeypatch.setattr(S.companies, "named_in", named)
+    assert (await S.build(GW(), CEMENT))["subject"]["id"] == "earns-cement"
+    assert await S.build(GW(), "How does an airline company make money?") is None

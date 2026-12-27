@@ -68,6 +68,11 @@ _THAT = re.compile(r"\b(?:explain|simplify|say|tell me) (?:that|this|it)\b(?! co
 _I_HOLD = re.compile(r"\bi (?:hold|own)\b|\bam i missing\b|\bmore diversified\b", re.I)
 
 
+def earns(question: str) -> bool:
+    """A question about how a kind of company earns its money."""
+    return bool(_EARNS.search(question or ""))
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""

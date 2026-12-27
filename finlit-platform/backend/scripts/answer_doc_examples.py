@@ -56,6 +56,7 @@ def files() -> dict:
                                             json.loads((demo / "events.json").read_text()), "Why did Reliance fall last month?")
     docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?")
     docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?")
+    docs["concept-cement-earns"] = answerconcept.earns("cement", {})
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

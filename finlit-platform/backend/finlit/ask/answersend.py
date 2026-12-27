@@ -83,7 +83,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         page = next((s for s in known if s.upper() == sent), "")
     syms = [page] * bool(page and page not in named) + named
     if plan["type"] == "concept":
-        doc = await _bases(gw, named[0], question) if len(named) == 1 else answerconcept.about(question) if not named else None
+        doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question) if answerplan.earns(question) else answerconcept.about(question)) if not named else None
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
@@ -143,6 +143,15 @@ async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
         _read(gw, f"/api/stocks/{sym}/financials", "The standalone statements", {"statement": "standalone"}), _read(gw, f"/api/stocks/{sym}/financials", "The financial statements"),
         _read(gw, f"/api/stocks/{sym}", f"The company {sym}"), _read(gw, f"/api/taxonomy/company/{sym}", "The classification"))
     return answerconcept.bases(_name(stock, sym), sym, alone, whole, t, KIND_OF.get(str((sector or {}).get("industry") or ""), False))
+
+
+async def _earns(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    key = answerconcept.business(question)
+    if key is None:
+        return None
+    syms = [s for s, _ in answerconcept.EARNS[key]["companies"]]
+    got = await asyncio.gather(*(_read(gw, f"/api/kpi-registry/company/{s}", "The KPI registry") for s in syms))
+    return answerconcept.earns(key, dict(zip(syms, got, strict=True)))
 
 
 async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:

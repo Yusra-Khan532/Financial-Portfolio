@@ -248,3 +248,73 @@ def bases(name: str, sym: str, alone: Any, whole: Any, t: Dict[str, Any], lender
         {"kind": "howtoread", "text": " ".join(x for x in (_plain(t.get("why")), _plain(t.get("how"))) if x)},
         {"kind": "nothold", "text": f"FinLit doesn't hold each subsidiary's own results, so it can't say which part of the group makes up the gap. The segment note in {F.whose(name)} results filing does."}],
         [f"How did {F.whose(name)} latest quarter go?", "Which results should I read for a company with many subsidiaries?"])
+
+
+# ------------------------------------------------------------------------------------------------ how a business earns its money
+# Cement first: the parts are those of FinLit's own industry page, in this file's words. A made-up tonne, then what the companies filed.
+EARNS: Dict[str, Dict[str, Any]] = {"cement": {
+    "is": re.compile(r"\bcement\b", re.I),
+    "name": "Cement and cement products", "page": "/learn/sectors/construction-materials/cement-cement-products",
+    # large listed makers, in a fixed order whatever they filed; Ambuja's figures hold ACC's, so ACC is not beside it
+    "companies": (("ULTRACEMCO", "UltraTech Cement"), ("AMBUJACEM", "Ambuja Cements"), ("SHREECEM", "Shree Cement"), ("JKCEMENT", "JK Cement"), ("DALBHARAT", "Dalmia Bharat")),
+    "lead": "A cement company sells tonnes: what it earns on each one is the price it gets less what it costs to make and deliver. Fuel, power and freight are the large costs, so they decide most of it.",
+    "text": "Profit per tonne is the operating profit on each tonne sold, before interest, depreciation and tax. Filings call it EBITDA per tonne, and the price per tonne realisation.",
+    "formula": "Profit per tonne = price per tonne \u2212 cost per tonne",
+    "example": "A maker gets \u20b95,000 for a tonne. Fuel and power take \u20b91,400, freight \u20b91,200, raw materials \u20b9800, staff and the rest \u20b9800: \u20b94,200 in all. Profit per tonne = \u20b95,000 \u2212 \u20b94,200 = \u20b9800.",
+    "parts": (("Price", "It is set region by region, as cement is costly to move.", "Rises when a region's plants run close to full; softens when new plants open faster than demand."),
+              ("Fuel and power", "The kiln needs a great deal of heat.", "Coal, pet coke and power prices, and power made from the kiln's own waste heat."),
+              ("Freight", "Bags go by road or rail to the market.", "Distance from plant to buyer, and diesel."),
+              ("Raw materials", "Limestone is mostly the maker's own; fly ash and slag are bought.", "How much fly ash or slag is ground in with the clinker."),
+              ("Staff, upkeep and the rest", "Much of it is paid whether the plant runs or not.", "How full the plants run: the same cost over more tonnes is less on each.")),
+    "measures": (("realisation", "Price per tonne"), ("cost_per_tonne", "Cost per tonne"), ("ebitda_per_tonne", "Profit per tonne")),
+    "note": "Each maker counts its tonnes its own way (with or without clinker, freight in or out), so read each against its own past and don't rank them.",
+    "follow": ("How did UltraTech Cement's latest quarter go?", "What moves cement prices in India?")}}
+
+
+def business(question: str) -> Optional[str]:
+    """The business a "how does a ... company make money" question is about, when this file explains it."""
+    return next((k for k, e in EARNS.items() if e["is"].search(question or "")), None)
+
+
+def earns(key: str, filed: Dict[str, Any]) -> Dict[str, Any]:
+    """How one kind of company earns: the sum, a made-up example, what moves each part, and what the companies filed. `filed` is the KPI registry's
+    answer by symbol; only a figure with its quarter, its document and its link is shown."""
+    e = EARNS[key]
+    doc = F._Doc()
+    src = doc.source(f"FinLit Learn: {e['name']}", link=e["page"])
+    rows = []
+    for n, (sym, name) in enumerate(e["companies"]):
+        reg = filed.get(sym)
+        kpis = ((reg or {}).get("company") or {}).get("kpis") or {} if isinstance(reg, dict) else {}
+        held = {m: [c for c in F.B._filed(kpis.get(m), sym, m) if (c.get("document") or {}).get("link") and c.get("periodEnd") and c.get("quoteHasLabel") is not False] for m, _ in e["measures"]}
+        last = e["measures"][-1][0]
+        end = max((str(c["periodEnd"])[:10] for c in held[last]), default="")
+        if not end:
+            continue
+        cells: Dict[str, Any] = {"name": {"text": name}}
+        for m, _ in e["measures"]:
+            c = next((c for c in held[m] if str(c["periodEnd"])[:10] == end), None)
+            if c is None:
+                cells[m] = {"blank": "not filed"}
+                continue
+            paper = c["document"]
+            s = doc.source(f"{name}: {paper.get('title') or paper.get('kind') or 'company filing'}", date=str(paper.get("filed") or "")[:10], page=paper.get("page"), link=paper["link"])
+            doc.cells[f"{'abcde'[n]}.{m}"] = D.cell(D.RUPEE + D.grouped(float(c["value"]), 0), "text", str(c.get("quarter") or end), s)
+            cells[m] = {"cell": f"{'abcde'[n]}.{m}"}
+        cells["when"] = {"text": D.day(end)}
+        rows.append({"good": "none", "cells": cells})
+    table = {"kind": "table", "title": "What companies filed, for each tonne", "columns": [
+        {"key": "name", "label": "Company", "type": "text", "priority": 1}, *({"key": m, "label": label, "type": "number", "priority": 1 if m == e["measures"][-1][0] else 2} for m, label in e["measures"]),
+        {"key": "when", "label": "Quarter ended", "type": "text", "priority": 2}], "rows": rows[:3]} if len(rows) >= 2 else None
+    if table is None:
+        doc.cells.clear()
+        doc.sources = doc.sources[:1]
+    else:
+        used = {v["cell"] for r in rows[:3] for v in r["cells"].values() if "cell" in v}
+        doc.cells = {k: c for k, c in doc.cells.items() if k in used}
+        doc.sources = [s for s in doc.sources if s["id"] == src or s["id"] in {c["source"] for c in doc.cells.values()}]
+    return _close(doc, f"earns-{key}", e["name"], [
+        {"kind": "verdict", "text": e["lead"]}, {"kind": "scope", "text": "The newest quarter each company has filed; figures as each company prints them."} if table else None,
+        {"kind": "definition", "term": e["measures"][-1][1], "text": e["text"], "source": src, "formula": e["formula"], "example": e["example"]},
+        _table("What moves each part", (("part", "Part"), ("is", "What it is"), ("moves", "What moves it")), e["parts"]), table,
+        {"kind": "howtoread", "text": e["note"]} if table else {"kind": "nothold", "text": "FinLit doesn't hold enough filed figures for each tonne to set companies side by side here."}], e["follow"])
