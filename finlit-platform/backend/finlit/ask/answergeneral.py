@@ -481,11 +481,47 @@ def answers_asked(question: str, line: str, piece: Dict[str, Any]) -> bool:
         return False
     if _KINDS_ASKED.search(first) and not _KINDS_SAID.search(line):
         return False
+    own = _POSSESSED.search(first)
+    if own and not (_stems(own.group(1)) & _stems(lead_sentence)):
+        return False                                              # "TSMC's largest customers": its customers, not its weight (COM-03)
+    if _NOW_ASKED.search(first) and _stale(line, str(piece.get("date") or "")):
+        return False                                              # "the Brent price today": not October's average (CMD-01)
     return True
+
+
+_POSSESSED = re.compile(r"\b[A-Z][\w&.-]*(?:'s|\u2019s)\s(?:(?:largest|biggest|main|top|key|major|latest|own|current|five|ten|three)\s)*"
+                        r"([a-z][a-z-]{3,30})\b")
+_NOW_ASKED = re.compile(r"\b(?:today|right now|now|currently|at present|this week)\b", re.I)
+_MONTH_YEAR = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|"
+                         r"Nov(?:ember)?|Dec(?:ember)?) (20\d\d)\b")
+
+
+def _stale(line: str, date: str) -> bool:
+    """Every month a line names is two months or more before its page's date: no answer to "now" (a month behind is the latest data)."""
+    due = _when(date)
+    months = [(int(y), ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].index(m[:3].lower()) + 1)
+              for m, y in _MONTH_YEAR.findall(line)]
+    if not due or not months or re.search(r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* 20\d\d\b", line):
+        return False                                              # a day named is a dated figure: it stands as dated
+    newest = max(y * 12 + m for y, m in months)
+    return due[0] * 12 + due[1] - newest >= 2
 
 
 _LISTED = re.compile(r"\b(?:for|of|in|on|across) ((?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+(?:, (?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+){1,4},? and "
                      r"(?:[A-Za-z&'-]+ ){0,2}[A-Za-z&'-]+)\s{0,2}\?")
+
+
+_HOW_MANY = re.compile(r"\bhow many ([a-z][\w -]{2,40}?|[A-Z]{2,6} [a-z][\w -]{2,30}?) (?:are|is|were|was|have|has|did|do|does|will)\b", re.I)
+
+
+def missing_count(question: str, said: str) -> str:
+    """The things a question asks the number of when the document never names them (MFD-29: "How many SIP accounts are active ...?" answered
+    with the monthly SIP flow): "SIP accounts", else ""."""
+    m = _HOW_MANY.search(" ".join(str(question or "").split()))
+    if not m:
+        return ""
+    words = _stems(m.group(1)) - _GENERAL
+    return m.group(1).strip() if words and not words <= _stems(said) else ""
 
 
 def missing_parts(question: str, said: str) -> str:
@@ -608,9 +644,11 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         blocks += [b] if b else []
     if not placed:
         blocks.append(table)
-    gone = missing_parts(question, " ".join([line, *rest, said_above]))
-    if gone:                                                     # REG-12: three sectors asked, one held; the two others named, never left silent
-        blocks.append({"kind": "nothold", "text": f"FinLit doesn't hold an answer for {gone}."})
+    shown = " ".join([line, *rest, said_above])
+    gone, count = missing_parts(question, shown), missing_count(question, shown)
+    if gone or count:                                            # REG-12: three sectors asked, one held; the two others named, never left silent
+        blocks.append({"kind": "nothold", "text": f"FinLit doesn't hold an answer for {gone}." if gone else
+                       f"FinLit doesn't hold the number of {count}."})          # MFD-29: how many SIP accounts, not held
     if made.cells:                                               # the figures' dates, said once: every document with figures has its scope
         dates = sorted({str(p.get("date")) for p in pieces if p.get("date")}, key=_day)
         learn = all(str(x["name"]).startswith("FinLit Learn:") for x in made.sources)

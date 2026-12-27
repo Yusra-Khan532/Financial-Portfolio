@@ -801,3 +801,18 @@ def test_a_difference_whose_terms_are_all_held_puts_both_meanings_side_by_side()
     assert doc["blocks"][1]["text"] == "FinLit holds no text comparing them."
     doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")     # one of three not held: not side by side
     assert doc["blocks"][0]["text"].startswith("FinLit does not hold")
+
+
+def test_com_03_cmd_01_mfd_29():
+    taiwan = {"source": "FinLit Learn: Taiwan › At a glance", "date": "27 Dec 2026"}
+    assert not G.answers_asked("Who are TSMC's largest customers?",                                                              # COM-03
+                               "TSMC alone was 42.6% of the Taiwan Stock Exchange's market value at the end of 2025.", taiwan)
+    assert G.answers_asked("Who are TSMC's largest customers?", "Apple and Nvidia are TSMC's largest customers.", taiwan)
+    oil = {"source": "FinLit Learn: Lubricants › Base oil and crude prices", "date": "27 Dec 2026"}
+    assert not G.answers_asked("What is the Brent crude price today, and why did it move?",                                       # CMD-01
+                               "Brent averaged USD 124.77 a barrel in October 2026 and the rupee 95.51 to the dollar.", oil)
+    assert G.answers_asked("What is India's CPI inflation now?", "CPI inflation was 5.4% in November 2026.",                         # a month behind
+                           {"source": "FinLit Learn: Inflation › Now", "date": "27 Dec 2026"})
+    assert G.missing_count("How many SIP accounts are active, and what is the monthly SIP flow?",                                    # MFD-29
+                           "SIP contributions reached ₹32,160 crore a month.") == "SIP accounts"
+    assert G.missing_count("How many SIP accounts are active?", "There were 9.4 crore SIP accounts in November 2026.") == ""
