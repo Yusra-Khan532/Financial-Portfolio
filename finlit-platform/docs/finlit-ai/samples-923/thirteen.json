@@ -229,6 +229,91 @@
        "b.3.was"
       ]
      }
+    },
+    "b.wastotal": {
+     "value": 1047000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹10,47,000 crore",
+     "short": "10,47,000",
+     "derived": {
+      "formula": "the segments' revenue added up, FY25",
+      "op": "sum",
+      "inputs": [
+       "b.0.was",
+       "b.1.was",
+       "b.2.was",
+       "b.3.was"
+      ]
+     }
+    },
+    "b.dtotal": {
+     "value": 15000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹15,000 crore",
+     "short": "15,000",
+     "derived": {
+      "formula": "the change in the segments' revenue on FY25",
+      "op": "difference",
+      "inputs": [
+       "b.total",
+       "b.wastotal"
+      ]
+     }
+    },
+    "b.dsize": {
+     "value": 15000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹15,000 crore",
+     "short": "15,000",
+     "derived": {
+      "formula": "the size of that change",
+      "op": "size",
+      "inputs": [
+       "b.dtotal"
+      ]
+     }
+    },
+    "b.0.d": {
+     "value": -30000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "−₹30,000 crore",
+     "short": "−30,000",
+     "derived": {
+      "formula": "the segment's change on FY25",
+      "op": "difference",
+      "inputs": [
+       "b.0",
+       "b.0.was"
+      ]
+     }
+    },
+    "b.0.dsize": {
+     "value": 30000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹30,000 crore",
+     "short": "30,000",
+     "derived": {
+      "formula": "the size of the segment's change",
+      "op": "size",
+      "inputs": [
+       "b.0.d"
+      ]
+     }
     }
    },
    "blocks": [
@@ -379,7 +464,12 @@
      "title": "What changed on FY25",
      "items": [
       {
-       "claim": "Digital Services grew the most on FY25: {b.2.chg}.",
+       "claim": "Oil to Chemicals fell by {b.0.dsize} on FY25.",
+       "meaning": "The segments' revenue added up rose by {b.dsize}.",
+       "source": "s1"
+      },
+      {
+       "claim": "Digital Services grew the fastest on FY25: {b.2.chg}.",
        "source": "s1"
       },
       {
@@ -2385,6 +2475,91 @@
        "b.2.was"
       ]
      }
+    },
+    "b.wastotal": {
+     "value": 495000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹4,95,000 crore",
+     "short": "4,95,000",
+     "derived": {
+      "formula": "the segments' revenue added up, FY25",
+      "op": "sum",
+      "inputs": [
+       "b.0.was",
+       "b.1.was",
+       "b.3.was",
+       "b.2.was"
+      ]
+     }
+    },
+    "b.dtotal": {
+     "value": 75000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹75,000 crore",
+     "short": "75,000",
+     "derived": {
+      "formula": "the change in the segments' revenue on FY25",
+      "op": "difference",
+      "inputs": [
+       "b.total",
+       "b.wastotal"
+      ]
+     }
+    },
+    "b.dsize": {
+     "value": 75000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹75,000 crore",
+     "short": "75,000",
+     "derived": {
+      "formula": "the size of that change",
+      "op": "size",
+      "inputs": [
+       "b.dtotal"
+      ]
+     }
+    },
+    "b.0.d": {
+     "value": 40000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹40,000 crore",
+     "short": "40,000",
+     "derived": {
+      "formula": "the segment's change on FY25",
+      "op": "difference",
+      "inputs": [
+       "b.0",
+       "b.0.was"
+      ]
+     }
+    },
+    "b.0.dsize": {
+     "value": 40000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹40,000 crore",
+     "short": "40,000",
+     "derived": {
+      "formula": "the size of the segment's change",
+      "op": "size",
+      "inputs": [
+       "b.0.d"
+      ]
+     }
     }
    },
    "blocks": [
@@ -2535,11 +2710,16 @@
      "title": "What changed on FY25",
      "items": [
       {
-       "claim": "Insurance services grew the most on FY25: {b.3.chg}.",
+       "claim": "Retail Banking brought {b.0.dsize} of the {b.dsize} rise.",
+       "meaning": "Of the change in the segments' revenue on FY25, added up.",
        "source": "s1"
       },
       {
-       "claim": "Treasury grew the least on FY25: {b.2.chg}.",
+       "claim": "Insurance services grew the fastest on FY25: {b.3.chg}.",
+       "source": "s1"
+      },
+      {
+       "claim": "Treasury grew the slowest on FY25: {b.2.chg}.",
        "source": "s1"
       }
      ],
@@ -3479,11 +3659,11 @@
    "cells": {
     "div": {
      "value": 22.0,
-     "unit": "inr",
+     "unit": "inr0",
      "period": "ex-date 27 Jun 2026",
      "basis": null,
      "source": "s3",
-     "display": "₹22.00"
+     "display": "₹22"
     }
    },
    "blocks": [
@@ -3679,12 +3859,6 @@
        "label": "What it says it could affect",
        "type": "text",
        "priority": 2
-      },
-      {
-       "key": "fig",
-       "label": "FinLit's figure",
-       "type": "number",
-       "priority": 2
       }
      ],
      "rows": [
@@ -3696,9 +3870,6 @@
         },
         "says": {
          "text": "could increase loan losses and provisions"
-        },
-        "fig": {
-         "cell": "fig.0"
         }
        }
       },
@@ -3710,9 +3881,6 @@
         },
         "says": {
          "text": "may compress the net interest margin"
-        },
-        "fig": {
-         "blank": "FinLit holds no figure for this risk."
         }
        }
       },
@@ -3724,23 +3892,20 @@
         },
         "says": {
          "text": "could disrupt banking services to customers"
-        },
-        "fig": {
-         "blank": "FinLit holds no figure for this risk."
         }
        }
       }
      ],
      "sources": [
-      "s1",
-      "s2"
+      "s1"
      ]
     },
     {
      "kind": "howtoread",
-     "text": "FinLit's figure beside a risk is gross bad loans as a share of loans, for deterioration in the credit quality of borrowers. It shows where the risk would touch the accounts, not how likely it is.",
+     "text": "For deterioration in the credit quality of borrowers: gross bad loans as a share of loans was {fig.0} in Sep 2026, by FinLit's figure. It shows where the risk would touch the accounts, not how likely it is.",
+     "source": "s2",
      "sources": [
-      "s1"
+      "s2"
      ]
     },
     {
@@ -3804,11 +3969,11 @@
     },
     "lo": {
      "value": 760.0,
-     "unit": "inr",
+     "unit": "inr0",
      "period": "52 weeks to 26 Dec 2026",
      "basis": null,
      "source": "s1",
-     "display": "₹760.00"
+     "display": "₹760"
     },
     "px": {
      "value": 980.3,
@@ -3928,7 +4093,8 @@
      ]
     },
     {
-     "kind": "nothold",
+     "kind": "plan",
+     "plan": "gold",
      "text": "FinLit's beta is part of the Gold and Platinum plans."
     },
     {
@@ -4000,7 +4166,8 @@
      ]
     },
     {
-     "kind": "nothold",
+     "kind": "plan",
+     "plan": "gold",
      "text": "FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans."
     },
     {
@@ -4957,27 +5124,27 @@
    "cells": {
     "hi": {
      "value": 2650.0,
-     "unit": "inr",
+     "unit": "inr0",
      "period": "52 weeks to 26 Dec 2026",
      "basis": null,
      "source": "s1",
-     "display": "₹2,650.00"
+     "display": "₹2,650"
     },
     "lo": {
      "value": 1720.0,
-     "unit": "inr",
+     "unit": "inr0",
      "period": "52 weeks to 26 Dec 2026",
      "basis": null,
      "source": "s1",
-     "display": "₹1,720.00"
+     "display": "₹1,720"
     },
     "px": {
      "value": 2210.0,
-     "unit": "inr",
+     "unit": "inr0",
      "period": "26 Dec 2026",
      "basis": null,
      "source": "s1",
-     "display": "₹2,210.00"
+     "display": "₹2,210"
     }
    },
    "blocks": [
@@ -5050,7 +5217,12 @@
     },
     {
      "kind": "nothold",
-     "text": "FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan. FinLit's beta is part of the Gold and Platinum plans."
+     "text": "FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan."
+    },
+    {
+     "kind": "plan",
+     "plan": "gold",
+     "text": "FinLit's beta is part of the Gold and Platinum plans."
     },
     {
      "kind": "sources",
@@ -5102,7 +5274,8 @@
      "text": "From the documents FinLit holds for Stylam."
     },
     {
-     "kind": "nothold",
+     "kind": "plan",
+     "plan": "gold",
      "text": "FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans."
     },
     {

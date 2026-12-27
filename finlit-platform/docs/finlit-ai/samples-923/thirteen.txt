@@ -16,8 +16,9 @@ Retail Banking brings in about half of HDFC Bank's segment revenue, FY26
 - Share of revenue: 45.6% (Retail Banking) to 15.8% (Treasury)
 
 What changed on FY25
-- Insurance services grew the most on FY25: 25.0%.
-- Treasury grew the least on FY25: 5.9%.
+- Retail Banking brought ₹40,000 crore of the ₹75,000 crore rise. Of the change in the segments' revenue on FY25, added up.
+- Insurance services grew the fastest on FY25: 25.0%.
+- Treasury grew the slowest on FY25: 5.9%.
 
 Sources
 1. annual results, FY26, 10 May 2026, p.12
@@ -41,7 +42,8 @@ Oil to Chemicals brings in about half of Reliance's segment revenue, FY26
 - Share of revenue: 52.7% (Oil to Chemicals) to 2.1% (Oil and Gas)
 
 What changed on FY25
-- Digital Services grew the most on FY25: 13.6%.
+- Oil to Chemicals fell by ₹30,000 crore on FY25. The segments' revenue added up rose by ₹15,000 crore.
+- Digital Services grew the fastest on FY25: 13.6%.
 - Oil and Gas fell the most on FY25: −12.0%.
 
 Sources
@@ -402,7 +404,7 @@ Sources
 
 === COM-37 · bank (HDFC Bank, plan silver)
 Q: When are HDFC Bank's next results, and the record date for the dividend?
-HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. Its last results came on 18 Oct 2026. Its last dividend was ₹22.00 a share, ex-date 27 Jun 2026, record date 27 Jun 2026.
+HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. Its last results came on 18 Oct 2026. Its last dividend was ₹22 a share, ex-date 27 Jun 2026, record date 27 Jun 2026.
 
 Dates as HDFC Bank announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed.
 
@@ -457,13 +459,13 @@ HDFC Bank's annual report of 5 Aug 2026 names 3 risks: deterioration in the cred
 From the risks section of HDFC Bank's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page.
 
 The risks HDFC Bank names, in the order it lists them
-| Risk, in its words | What it says it could affect | FinLit's figure |
-|---|---|---|
-| Deterioration in the credit quality of borrowers | could increase loan losses and provisions | 1.42% |
-| Changes in interest rates | may compress the net interest margin | FinLit holds no figure for this risk. |
-| Failure of technology systems | could disrupt banking services to customers | FinLit holds no figure for this risk. |
+| Risk, in its words | What it says it could affect |
+|---|---|
+| Deterioration in the credit quality of borrowers | could increase loan losses and provisions |
+| Changes in interest rates | may compress the net interest margin |
+| Failure of technology systems | could disrupt banking services to customers |
 
-FinLit's figure beside a risk is gross bad loans as a share of loans, for deterioration in the credit quality of borrowers. It shows where the risk would touch the accounts, not how likely it is.
+For deterioration in the credit quality of borrowers: gross bad loans as a share of loans was 1.42% in Sep 2026, by FinLit's figure. It shows where the risk would touch the accounts, not how likely it is.
 
 FinLit doesn't rank these risks or say how likely each is: they are the company's own list.
 
@@ -503,7 +505,7 @@ Sources
 
 === COM-43 · bank (HDFC Bank, plan silver)
 Q: How volatile is HDFC Bank's stock (beta, 52-week range) compared with the market?
-HDFC Bank's yearly volatility is 18.9%. It ranged from ₹760.00 to ₹1,020.50 over the 52 weeks to 26 Dec 2026.
+HDFC Bank's yearly volatility is 18.9%. It ranged from ₹760 to ₹1,020.50 over the 52 weeks to 26 Dec 2026.
 
 From FinLit's quote of 26 Dec 2026 and its price statistics.
 
@@ -511,7 +513,7 @@ How HDFC Bank's share price moves
 | Measure | Figure |
 |---|---|
 | 52-week high | ₹1,020.50 |
-| 52-week low | ₹760.00 |
+| 52-week low | ₹760 |
 | Price | ₹980.30 |
 | Volatility, yearly | 18.9% |
 | Deepest fall from a high | 25.4% |
@@ -545,18 +547,20 @@ Sources
 
 === COM-43 · small (Stylam Industries, plan basic)
 Q: How volatile is Stylam's stock (beta, 52-week range) compared with the market?
-Stylam's share price ranged from ₹1,720.00 to ₹2,650.00 over the 52 weeks to 26 Dec 2026, and stood at ₹2,210.00.
+Stylam's share price ranged from ₹1,720 to ₹2,650 over the 52 weeks to 26 Dec 2026, and stood at ₹2,210.
 
 From FinLit's quote of 26 Dec 2026.
 
 How Stylam's share price moves
 | Measure | Figure |
 |---|---|
-| 52-week high | ₹2,650.00 |
-| 52-week low | ₹1,720.00 |
-| Price | ₹2,210.00 |
+| 52-week high | ₹2,650 |
+| 52-week low | ₹1,720 |
+| Price | ₹2,210 |
 
-FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan. FinLit's beta is part of the Gold and Platinum plans.
+FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan.
+
+FinLit's beta is part of the Gold and Platinum plans.
 
 Sources
 1. FinLit quote, Stylam Industries, 26 Dec 2026
