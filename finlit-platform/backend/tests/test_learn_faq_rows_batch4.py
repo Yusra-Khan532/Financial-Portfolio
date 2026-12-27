@@ -23,9 +23,9 @@ ROWS = [
 ]
 FACTS = {
     "ECO-08": ["reaffirmed effective 27 Jan 2026", "as measured by the annual change in the price index for personal consumption expenditures",
-               "FinLit doesn't show the latest PCE figure here"],
-    "MKT-15": ["the index gains 8% but the equal-weighted average only 2%", "FinLit doesn't show these breadth measures for the Nifty here"],
-    "CUR-04": ["FinLit doesn't have it, so this page doesn't say why it is rising", "H.10 release"],
+               "This answer doesn't give the latest PCE figure"],
+    "MKT-15": ["the index gains 8% but the equal-weighted average only 2%", "This answer doesn't give these breadth measures for the Nifty"],
+    "CUR-04": ["FinLit doesn't have it, so FinLit can't say why it is rising", "H.10 release"],
     "CUR-12": ["about ₹92.16 (90 × 1.065 ÷ 1.04)", "about 2.4% a year", "FinLit doesn't show live forward rates"],
     "CUR-11": ["gets ₹91 lakh whether the dollar then trades at ₹88 or ₹94", "which FinLit doesn't have"],
     "ESG-07": ["15 Oct 2025, chapter IX", "chapter IX-A", "FinLit holds no official text on India's", "FinLit can't say"],
