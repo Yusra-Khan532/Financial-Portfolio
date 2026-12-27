@@ -46,8 +46,26 @@ def test_a_half_yearly_filer_counts_two_half_years_as_twelve_months():
     assert e["value"] == round(500 / 1400 * 100, 2) and "two half-years to Sep 2026" in e["note"]
 
 
-def test_a_missing_quarter_between_held_ones_never_makes_a_year_and_the_latest_full_year_stands_labelled():
-    pl, pl_q, bs = tables(q_ends=["2024-12-31", "2025-03-31", "2026-03-31", "2026-09-30"])     # Dhanuka's shape: 21 months
+def test_a_gap_of_ours_in_the_quarters_is_blank_with_its_reason_never_a_15_or_24_month_year():
+    for pl, pl_q, bs in (tables(q_ends=["2024-12-31", "2025-03-31", "2026-03-31", "2026-09-30"]),          # Dhanuka's shape: a quarter missing
+                         tables(pbt_q=(100.0, None, 120.0, 130.0))):                                       # TIMKEN's shape: a blank quarter
+        v = run(view(), pl, pl_q, bs)
+        assert "roce" not in v["latest"] and v["blanks"]["roce"] == "No ROCE: the quarters FinLit holds are incomplete, so the last twelve months can't be added up."
+    pl, pl_q, bs = tables()
+    del pl_q["rows"]["profit_before_tax"]                                                                   # HEG's shape: revenue and profit only
+    assert run(view(), pl, pl_q, bs)["blanks"]["roce"].startswith("No ROCE: the quarters FinLit holds are incomplete")
+
+
+def test_an_old_gap_does_not_stop_four_complete_newest_quarters():
+    pl, pl_q, bs = tables(pbt_q=(50.0, 60.0, 100.0, 110.0, 120.0, 130.0), fc_q=(5.0, 5.0, 10.0, 10.0, 10.0, 10.0),
+                          q_ends=["2024-06-30", "2024-09-30"] + Q_ENDS)                                     # a year missing before the newest four
+    pl_q["periods"] = ["Jun 2024", "Sep 2024", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+    assert run(view(), pl, pl_q, bs)["latest"]["roce"]["period"] == "TTM"
+
+
+def test_no_quarters_at_all_gives_the_latest_full_year_labelled():
+    pl, pl_q, bs = tables(pbt_q=(), fc_q=(), q_ends=[])
+    pl_q["periods"] = []
     e = run(view(), pl, pl_q, bs)["latest"]["roce"]
     assert e["period"] == "FY26" and e["value"] == round(460 / 1400 * 100, 2) and e["basis"] == "Year to 31 Mar 2026"
     assert "FinLit holds fewer than four quarters, so the latest full year is shown." in e["note"]

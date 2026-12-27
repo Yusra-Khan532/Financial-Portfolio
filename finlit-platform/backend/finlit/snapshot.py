@@ -422,6 +422,7 @@ ROCE_INSURER = "ROCE is not shown for insurers: their liabilities are mostly pol
 ROCE_NO_CAPITAL = "No ROCE: total assets less current liabilities at {at} is zero or negative (₹{cap} crore), so there is no capital to measure against."
 ROCE_STALE = "No ROCE: the newest statements FinLit holds end on {at}, more than 18 months ago."
 ROCE_NO_INPUTS = "No ROCE: FinLit does not hold the profit, finance costs and balance sheet it is worked out from."
+ROCE_INCOMPLETE = "No ROCE: the quarters FinLit holds are incomplete, so the last twelve months can't be added up."
 ROCE_ENTRY = {"label": "ROCE", "unit": "%", "better": "higher", "group": "returns"}
 
 
@@ -444,6 +445,24 @@ def _twelve_months(pl_q: dict) -> int:
     if len(known) >= 2 and len(known) == len(ends) and all(170 <= (known[i] - known[i - 1]).days <= 195 for i in range(1, len(known))):
         return 2
     return 0
+
+
+def _quarters_incomplete(pl_q: dict) -> bool:
+    """A gap of ours in the quarterly table (27 Dec 2026, coordinator): quarters held without a profit-before-tax row, a quarter missing between
+    held ones, or a blank quarter among the newest four. Not a gap: no quarters at all, or fewer than four consecutive ones (a new listing), or
+    half-years only."""
+    ends = [parse_date(e) if e else None for e in (pl_q.get("periodEnds") or [])]
+    if not ends:
+        return False
+    pbt = (pl_q.get("rows") or {}).get("profit_before_tax")
+    if not pbt:
+        return True
+    if _twelve_months(pl_q) == 2:
+        return False
+    newest = [e for e in ends if e][-4:]                       # only the newest quarters matter: an old gap doesn't stop the last twelve months
+    if any((newest[i] - newest[i - 1]).days > 100 for i in range(1, len(newest))):
+        return True
+    return None in pbt[-4:]
 
 
 def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date) -> None:
@@ -510,8 +529,10 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
         note = (f"FinLit's ROCE: profit before tax plus finance costs for the {span} to {to} (₹{ebit:,.2f} crore), over total assets "
                 f"less current liabilities at {cap_at} (₹{capital:,.2f} crore).")
         basis = f"{span.capitalize()} to {to} · capital at {cap_at}"
+    elif _quarters_incomplete(pl_q):
+        return drop(ROCE_INCOMPLETE)
     else:
-        # four quarters not held: the latest full year on the same formula (the history row's last cell), labelled as that year
+        # fewer than four quarters since listing, or none held: the latest full year on the same formula (the history row's last cell), labelled
         yp = next((p for p in reversed(pl.get("periods") or []) if year(p) is not None), None)
         if yp is None:
             return drop(ROCE_NO_INPUTS)
