@@ -31,7 +31,8 @@
  },
  "questions": [
   "What is market capitalisation, and how is it different from enterprise value?",
-  "Why do analysts use enterprise value instead of market cap?"
+  "Why do analysts use enterprise value instead of market cap?",
+  "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "Why do analysts use enterprise value instead of market cap?",
    "a": "EV is set against profit before interest (EV/EBITDA); market cap against profit after interest (P/E).",
    "src": "From Market capitalisation and enterprise value › Which ratio uses which · FinLit"
+  },
+  {
+   "q": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
+   "a": "P/E is the share price divided by earnings per share, P/B the price divided by book value per share, EV/EBITDA enterprise value divided by EBITDA, and PEG the P/E divided by expected yearly earnings growth in per cent.",
+   "src": "From Market capitalisation and enterprise value › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -110,11 +116,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on market cap and enterprise value.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What is market capitalisation, and how is it different from enterprise value?</summary><div><p>Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares. Enterprise value adds the company's borrowings and takes away its cash, so it is the value of the whole business whoever funds it. Larsen & Toubro's market cap was ₹5.88 lakh crore at the 23 Dec 2026 close; adding ₹121,683 crore of borrowings and taking away ₹15,391 crore of cash (31 Mar 2026) gives an enterprise value of ₹6.95 lakh crore, 18.1% more (FinLit).</p></div></details><details class=\"kd-dd\"><summary>Why do analysts use enterprise value instead of market cap?</summary><div><p>Because enterprise value can be set against profit before interest, which belongs to lenders and shareholders together, as in EV/EBITDA. Market cap belongs with profit after interest, as in the P/E ratio. Two companies with the same business but different debt can have very different market caps and similar enterprise values.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is market capitalisation, and how is it different from enterprise value?</summary><div><p>Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares. Enterprise value adds the company's borrowings and takes away its cash, so it is the value of the whole business whoever funds it. Larsen & Toubro's market cap was ₹5.88 lakh crore at the 23 Dec 2026 close; adding ₹121,683 crore of borrowings and taking away ₹15,391 crore of cash (31 Mar 2026) gives an enterprise value of ₹6.95 lakh crore, 18.1% more (FinLit).</p></div></details><details class=\"kd-dd\"><summary>Why do analysts use enterprise value instead of market cap?</summary><div><p>Because enterprise value can be set against profit before interest, which belongs to lenders and shareholders together, as in EV/EBITDA. Market cap belongs with profit after interest, as in the P/E ratio. Two companies with the same business but different debt can have very different market caps and similar enterprise values.</p></div></details><details class=\"kd-dd\"><summary>How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?</summary><div><p>P/E is the share price divided by earnings per share, P/B the price divided by book value per share, EV/EBITDA enterprise value divided by EBITDA, and PEG the P/E divided by expected yearly earnings growth in per cent. As a worked example on assumed figures, a share at ₹500 with earnings of ₹25 and book value of ₹125 a share has a P/E of 20 and a P/B of 4; with a market value of ₹5,000 crore, debt of ₹1,000 crore and cash of ₹500 crore, enterprise value is ₹5,500 crore, and EBITDA of ₹550 crore gives EV/EBITDA of 10; with 16% expected growth, the PEG is 1.25. P/E suits companies with steady profits, P/B banks and others whose assets are mostly financial, EV/EBITDA comparisons between companies with different debt, and PEG setting a P/E against growth, though it rests on a forecast. What to watch: whose earnings figure is used, trailing or forecast.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 158
+   "words": 325
   },
   {
    "no": 6,

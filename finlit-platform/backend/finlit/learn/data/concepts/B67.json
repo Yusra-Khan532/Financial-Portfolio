@@ -31,7 +31,9 @@
  },
  "questions": [
   "How often does the market fall 10% or more in a year?",
-  "Why do correlations rise in a crisis?"
+  "Why do correlations rise in a crisis?",
+  "What is a head-and-shoulders pattern, and how reliable is it?",
+  "What does a golden cross mean, and how often has it worked on the Nifty?"
  ],
  "ai_answers": [
   {
@@ -42,6 +44,16 @@
   {
    "q": "Why do correlations rise in a crisis?",
    "a": "Correlations rise in a crisis because the same few forces move most prices at once: investors cut risk together and raise cash from whatever can be sold quickly.",
+   "src": "From How often the market falls 10% or more › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a head-and-shoulders pattern, and how reliable is it?",
+   "a": "A head-and-shoulders is a price-chart pattern of three peaks, the middle one highest, that chart readers take as a sign a rise may be ending once the price falls below the line joining the two troughs, the neckline.",
+   "src": "From How often the market falls 10% or more › Questions people ask · FinLit"
+  },
+  {
+   "q": "What does a golden cross mean, and how often has it worked on the Nifty?",
+   "a": "A golden cross is when an index's or a share's 50-day average price rises above its 200-day average, which chart readers take as a sign of a rising trend; the opposite is a death cross.",
    "src": "From How often the market falls 10% or more › Questions people ask · FinLit"
   }
  ],
@@ -110,11 +122,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how often the market falls.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details><details class=\"kd-dd\"><summary>Why do correlations rise in a crisis?</summary><div><p>Correlations rise in a crisis because the same few forces move most prices at once: investors cut risk together and raise cash from whatever can be sold quickly. Margin calls and redemptions force some of that selling, and foreign money leaves a market as a whole rather than share by share. So spreading money across many shares of one market does least just when a fall is deepest, and correlations measured over calm years understate how closely assets move together in a fall. Assets driven by different forces can still move apart, but no mix is shown to do so in every crisis. What to watch: how the shares in a portfolio moved in the falls of 10% or more listed above, not only in calm years.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details><details class=\"kd-dd\"><summary>Why do correlations rise in a crisis?</summary><div><p>Correlations rise in a crisis because the same few forces move most prices at once: investors cut risk together and raise cash from whatever can be sold quickly. Margin calls and redemptions force some of that selling, and foreign money leaves a market as a whole rather than share by share. So spreading money across many shares of one market does least just when a fall is deepest, and correlations measured over calm years understate how closely assets move together in a fall. Assets driven by different forces can still move apart, but no mix is shown to do so in every crisis. What to watch: how the shares in a portfolio moved in the falls of 10% or more listed above, not only in calm years.</p></div></details><details class=\"kd-dd\"><summary>What is a head-and-shoulders pattern, and how reliable is it?</summary><div><p>A head-and-shoulders is a price-chart pattern of three peaks, the middle one highest, that chart readers take as a sign a rise may be ending once the price falls below the line joining the two troughs, the neckline. An inverted version, three troughs, is read the other way. How reliable it is FinLit can't say: it holds no official study testing the pattern, and spotting it takes judgement, so two readers can disagree on whether it is there. What to watch: chart patterns describe past prices; they don't show a company's earnings or the market's valuation.</p></div></details><details class=\"kd-dd\"><summary>What does a golden cross mean, and how often has it worked on the Nifty?</summary><div><p>A golden cross is when an index's or a share's 50-day average price rises above its 200-day average, which chart readers take as a sign of a rising trend; the opposite is a death cross. Because both are averages of past prices, the cross comes after a rise has already started. FinLit hasn't worked out how often it was followed by gains on the Nifty, so this page doesn't say; any such count depends on the years chosen and on how long after the cross returns are measured. What to watch: the falls of 10% or more above, which show how quickly a trend can turn.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 224
+   "words": 451
   },
   {
    "no": 6,
