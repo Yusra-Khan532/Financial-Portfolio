@@ -5512,7 +5512,7 @@ main .hh>section[id],.lp-scores {
   z-index: 30;
   left: 0;
   right: 0;
-  top: calc(100% - 34px);
+  top: calc(100% + 6px);   /* under the box: the example names that stood between them are gone (task #926) */
   list-style: none;
   margin: 0;
   padding: 6px;
@@ -5586,6 +5586,14 @@ main .hh>section[id],.lp-scores {
   padding: 12px 10px;
   font: 400 14px/1.4 var(--sans);
   color: var(--muted);
+}
+
+.lp-co-0 a {
+  display: block;
+  width: fit-content;
+  padding: 10px 0 4px;
+  font-weight: 600;
+  color: var(--gain);
 }
 
 .lp-co-try {
@@ -5819,12 +5827,6 @@ main .hh>section[id],.lp-scores {
 @media (max-width:760px) {
   .lp-co-act .btn {
     flex: 1 1 100%;
-  }
-}
-
-@media (max-width:760px) {
-  .lp-co-list {
-    top: calc(100% - 38px);
   }
 }
 

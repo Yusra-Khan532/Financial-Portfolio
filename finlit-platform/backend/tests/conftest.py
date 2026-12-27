@@ -93,6 +93,20 @@ def _no_instant_fill(monkeypatch):
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
 
 
+WHOLE_INDEX = 1000          # the real company list holds over 5,000; a test's own made-up list a handful
+
+
+@pytest.fixture(autouse=True)
+def _no_made_up_company_list_left():
+    """Ask keeps the company list for an hour in the process (finlit/ask/companies.py). A test that gave it a made-up list of two companies left that
+    list to every test after it, so in one CI shard "Reliance Industries" was no company (27 Dec 2026: test_results_card before
+    test_writer_company_block). A made-up list goes with its test; the whole real list is kept, so it is not read again for each test."""
+    yield
+    companies = sys.modules.get("finlit.ask.companies")
+    if companies and 0 < len(companies._cache["symbols"]) < WHOLE_INDEX:
+        companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+
+
 # Kept clean answers carried between CI shards and runs (22 Dec 2026): LEARN_CLEAN_CACHE names a gzip JSON file {"key": ..., "entries": {sha256 of
 # the text: answer}} that the shards restore before the tests and save after (actions/cache in platform-ci.yml). Its "key" is the sha256 of the code
 # that makes the answer (learn/sanitize.py and learn/content.py, the only inputs besides the text: sanitize imports only the standard library and
@@ -221,6 +235,37 @@ def _ai_outside_on_as_the_tests_were_written():
     ai_modes._state.update(outside=True)
     yield
     ai_modes.reset()
+
+
+TEST_BUDGETS = {"claude": 1000.0, "openai": 1000.0, "perplexity": 1000.0}
+TEST_BUDGET = {"on": True}
+
+
+@pytest.fixture(autouse=True)
+def _a_daily_budget_set_as_the_live_server_will_have():
+    """The daily cap fails closed since 24 Dec 2026 (ask/engine.py: an engine with no budget does not answer). The writer-path tests script the
+    engines with fakes and were written before, with no budget in the switch; in each test the ask route now reads a switch with no budget as
+    one with a budget set for every engine, far above anything a test spends, as the owner sets one before switching on (ANSWER-PIPELINE.md
+    section 7, step 2). A switch that sets budgets keeps its own. The cap itself is tested in tests/test_writer_cap.py, which turns this off
+    (TEST_BUDGET["on"] = False) to see "no budget" stop the writer."""
+    from finlit.ask import engine as engines
+    real = engines.setting
+
+    async def with_budget(pool):
+        v = await real(pool)
+        if TEST_BUDGET["on"] and not v.get("budgets"):
+            v["budgets"] = dict(TEST_BUDGETS)
+        return v
+
+    TEST_BUDGET["on"] = True
+    engines.setting = with_budget            # set by hand, not with monkeypatch: some tests call monkeypatch.undo() for their own patches
+    engines._spent.update(value={}, at=0.0, day="")
+    try:
+        yield
+    finally:
+        engines.setting = real
+        TEST_BUDGET["on"] = True
+        engines._spent.update(value={}, at=0.0, day="")
 
 
 class rows_set_aside:
