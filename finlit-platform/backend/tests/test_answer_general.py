@@ -516,10 +516,10 @@ def test_line_one_keeps_the_sentence_that_answers_the_question():
 def test_an_answer_with_no_period_takes_the_faq_questions():
     doc = G.general("How much did foreign investors (FIIs) buy or sell this month?",                # MKT-17
                     [_faqp("FPI and DII flows", "Did foreign investors buy or sell in November 2026?", "They bought a net ₹1,35,912 Cr on the exchanges.")], [])
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "Foreign investors bought a net ₹1,35,912 Cr on the exchanges in November 2026."   # its subject too
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "Foreign investors bought a net ₹1,35,912 crore on the exchanges in November 2026."   # its subject too
     q = "Did domestic institutions buy or sell in October 2026?"                                     # unseen: its own period stands, never twice
-    doc2 = G.general(q, [_faqp("FPI and DII flows", q, "They bought a net ₹52,794 Cr in October 2026.")], [])
-    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "Domestic institutions bought a net ₹52,794 Cr in October 2026."
+    doc2 = G.general(q, [_faqp("FPI and DII flows", q, "They bought a net ₹52,794 crore in October 2026.")], [])
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "Domestic institutions bought a net ₹52,794 crore in October 2026."
 
 
 # ---- point F: "What is X, explained with a simple example": the definition first, then the worked figure; result first only for a calculation

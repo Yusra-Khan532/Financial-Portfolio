@@ -455,6 +455,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             line = _with_subject(line, held)
             line = answer_line(line, held) if held.endswith("?") else line
             line = _with_period(line, held) if line else line
+    line = crore(line)                                            # "crore" in full on line one, as the coordinator wrote MKT-17
     if not sid or not line:
         return None
     made.fresh([line])
@@ -733,7 +734,7 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
         return None
     said = unframed(pair["a"])
     line, rest = _line_one({**lead, "text": said}, question)
-    line = answer_line(_with_subject(line, pair["q"]), pair["q"]) if line else ""
+    line = crore(answer_line(_with_subject(line, pair["q"]), pair["q"])) if line else ""
     line = _with_period(line, pair["q"]) if line else ""
     if not line:
         return None
