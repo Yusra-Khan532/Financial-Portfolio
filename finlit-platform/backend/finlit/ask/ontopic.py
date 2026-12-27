@@ -137,7 +137,7 @@ _MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "cas
 # Words only a finance question uses (never "share", "interest", "bank", "market", "price", "value", "capital", "rate", "return" or "trade": the
 # probe's general questions use those too, "share a meal", "bank of the river", "the price of a mango"). A question with one of them is a finance
 # question, and its generic words count as its topic.
-_FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "sip", "etf", "bond", "yield", "dividend", "profit", "revenue",
+_FINANCE = {"equity", "trade", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "sip", "etf", "bond", "yield", "dividend", "profit", "revenue",
             "earn", "sector", "industry", "ipo", "repo", "inflation", "gdp", "rbi", "sebi", "fii", "dii", "fpi", "portfolio", "investor", "invest",
             "investment", "valuation", "margin", "debt", "loan", "deposit", "credit", "npa", "tax", "gst", "fiscal", "rupee", "currency",
             "forex", "commodity", "crude", "insurer", "insurance", "premium", "promoter", "shareholding", "result", "quarter", "crore", "lakh",
