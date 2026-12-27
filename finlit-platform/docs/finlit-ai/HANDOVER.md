@@ -22,7 +22,48 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 02:25 UTC (07:55 IST): the presentation work measured on the owner's 35 questions, trains 37 and 36B (read first)
+## 27 Dec 2026, 04:45 UTC (10:15 IST): 39 wrong figures hidden live, 36B rebuilt and final, answers at 29 of 35 (read first)
+
+Newer than the sections below where they differ.
+- **Live and main: 90cbc9d1** (#2739, the owner's typed "Yes, this morning"), live since 09:42 IST. A13 is proving the 40 figures page by page.
+- **Tonight, in this order:** #2598 alone (its own chat, about 21:30 IST) → #2706 → #2775 → #2729 → **36B** between :20 and :40 → the search group's 16
+  → #2693 and #2702 → train 39 → train 40 → train 38. #2706 is needed before Monday 09:15 IST: if #2598 slips, ask the owner for #2706 alone.
+- **36B is final: #2224 at 0c770ba4, tree 50a96f35, on 90cbc9d1.** It replaces dc47d3ac; the only difference is two test files of #2719 (57d959c3),
+  whose data #2735's new Glossary entries had overtaken. Merge commits (16): 2686 2692 2694 2691 2697 2698 2707 2711 2713 2712 2716 2719 2717 2699
+  2714 2727; the rest squash. #2723 and #2726 are NOT in it.
+- **The search group's 16** (their coordinator is on another account, reached through #796): #2782, #2667 m, #2670, #2737 m, #2738 m, #2746, #2744,
+  #2747, #2750 m, #2761, #2768, #2765, #2770, #2594, #2776 last. #2738 keeps the daily share count, so ours was dropped. #2767 is out.
+- **Train 39** (#2210, rebuilt by TRAIN3 on 36B): #2755 #2758 #2759 #2743 #2753 #2742 #2741 #2754 m #2777 #2781 #2734 m #2775 m #2769 m #2779 m.
+  #2775 must stay a merge commit: #2782 stands on it.
+- **Train 40** (open until 36B has landed; then write to B7, OWN-AI and A13 so that they merge main and push within minutes): approved #2718 0b1acecb,
+  #2723 ff9fcb86, #2726 c801ab73, #2762, #2763 m, #2764 m, #2771, #2773, #2778, #2784, #2786, #2787, #2798 ddc06c03, #2804, #2728; approved but with a
+  merge to redo: #2752, #2772, #2774, #2785, #2792; sent back: #2789 (one basis), #2790 (kpicards and kpitable must know `not_found`), #2795, #2797,
+  #2800 (its word families call right answers off-topic), #2801 (short answers cut at "Act No."), #2803 (the server refuses the new field).
+- **Answers (#2732 at 8d3d03e2, drawn by A14 in draft #2756 at f7dd648b):** 29 of the owner's 35 test questions have a designed answer (13 good, 14 to
+  improve, 2 waiting for data at the last full reading). 18 points are with ANSWER-FORMAT; the drawing's open points are column labels on phones,
+  badges on the two-sided block and named bars in a ranking. The look is settled by the side-by-side test with Multibagg, which the owner wants.
+- **New rules for answers:** a quarter's move in line 1 carries its reason wherever a held report gives one, and line 1 lists every source it rests on;
+  on a phone every value has a visible column label; a one-off gain is never something that "recovers"; no sector reads "not held" while a holding is
+  unclassified; a fund overlap without data reads "Not known"; peers are every company of the peers answer with a P/E above zero, ten rows at most.
+- **Blanks:** "not found by FinLit yet" (code `not_found`, with `required`), never "not printed". A filing that is listed but whose text isn't kept:
+  "FinLit hasn't read the results filing of <date> yet", with its link (finlit/filing_listed.py, #2797).
+- **FinLit's own ROCE** (data-even, own PR after #2778 and #2786): last four quarters' profit before tax plus finance costs over total assets less
+  current liabilities; the latest full year, labelled, for new listings and half-yearly filers; blank with its reason where quarters are missing.
+  31 companies above ₹1,000 crore have such gaps: C2 finds the cause. The one-off rule then carries over to every ratio on the same profit.
+- **The outside writer's check by id** (WRITER, branch claude/writer-cite): fresh sets gave 1, 1 and 3 of 50 wrong lines passed, 5, 10 and 6 of 50 right
+  ones cut; bars 5% and 8%. The rule is now: a claim's hard content (numbers, names, dates, measures, direction, cause) must stand in what it cites;
+  ordinary words are free. The coordinator's own unseen set runs last. **Both switches stay OFF.**
+- **Knowledge Centre:** 23 of 199 past every check, none published. No private person is named in an enforcement, default or court matter; a company
+  that is itself the party keeps its registered name.
+- **Disk:** 76.3% full, growing 5.4 to 5.9 points a week, 82% about 3 January. The plan is on #899 (update 7512). Keeping one local backup instead of
+  two needs the owner's yes, after the off-server copies' checksums and a restore are proven.
+- **Rebuild order (C2):** a report the code orders rebuilt falls to the back after one failed attempt (SBICARD, HUDCO): fix being written.
+- **Funds:** 10 fund houses have no November holdings: six refuse automated downloads (HDFC, Kotak, Edelweiss, Union, Navi, Baroda BNP) and need a
+  person's upload; two need a reader fix (360 ONE, The Wealth Company); Jio BlackRock's page changed; Zerodha is excluded.
+- **Waiting on the owner:** the output of the bank check command (given 09:50 IST); then C2's disk measurement and RESULTS-READER's lender script, one at
+  a time, each read by the coordinator first. Later: the legal adviser's review; a screenshot of Console → FinLit AI → Engine; repo private (#930).
+
+## 27 Dec 2026, 02:25 UTC (07:55 IST): the presentation work measured on the owner's 35 questions, trains 37 and 36B
 
 Newer than the sections below where they differ.
 - **Live:** website 565abee8, jobs container ec26509. **Main is 576e6754** (#2736, the .gitleaksignore line for the known false alarm); its checks
