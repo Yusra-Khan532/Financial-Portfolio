@@ -41,10 +41,21 @@ def _asked_pair(question: str, piece: Dict[str, Any]) -> Optional[Dict[str, Any]
     """An FAQ piece made of question-and-answer pairs ("qa", B7: words never changed): the piece as only the pair whose question is the one
     asked, its other pairs being answers to other questions; None when no pair is. A piece without pairs stands as it is."""
     pairs = [x for x in piece.get("qa") or [] if isinstance(x, dict) and str(x.get("q") or "").strip() and str(x.get("a") or "").strip()]
+    if not pairs and piece.get("kind") == "faq" and "qa" not in piece:
+        pairs = _pairs(piece)                             # no pairs given: made from the text as faqlead makes them (B7, ECO-04)
     if not pairs:
         return piece
     hit = next((x for x in pairs if _straight(question, str(x["q"]), str(x["a"]))), None)
     return None if hit is None else {**piece, "text": str(hit["a"]).strip(), "qa": None, "asked": str(hit["q"]).strip()}
+
+
+def _part_not_held(question: str, lead: Dict[str, Any]) -> str:
+    """The later clause a straight FAQ pair leaves unanswered (ladder.part_not_held: ECO-04's "how reliable are the figures?"), or ""."""
+    asked = str(lead.get("asked") or "")
+    if lead.get("kind") != "faq" or not asked.endswith("?"):
+        return ""
+    from .ladder import part_not_held
+    return part_not_held(question, {"q": asked, "a": _plain(lead)}) or ""
 
 
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
@@ -202,7 +213,7 @@ def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]
     line, rest = ss[0], ss[1:]
     while rest and len((line + " " + rest[0]).split()) <= LINE_ONE and (lead.get("kind") == "definition" or len(line.split()) < SHORT):
         line, rest = line + " " + rest[0], rest[1:]
-    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE_WHOLE:
+    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE:   # B7: the check's 45
         line, rest = line + " " + rest[0], rest[1:]   # the sentence that answers stays in line one (the coordinator, PRT-17: 50.2% and 11.3%)
     return line, rest
 
@@ -467,6 +478,9 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
     if D.CAUSAL.search(line):         # a cause in line one: only the page's own sentence, quoted from the page (answerdoc's rule, a5a7f74ac)
         blocks[0]["quoted"] = {"source": sid, "text": _plain(lead)}
+    rest_asked = _part_not_held(question, lead)
+    if rest_asked and "does not hold the other part asked" not in _plain(lead):   # the coordinator (27 Dec 2026, 1a and 3): the next line
+        blocks.append({"kind": "nothold", "text": f'FinLit does not hold the other part asked ("{rest_asked[:1].upper() + rest_asked[1:]}").'})
     if worked is not None:
         wsid = made.source(worked[1]) if worked[1] is not None else sid
         blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),
