@@ -127,3 +127,24 @@ def test_the_faq_is_read_from_its_cite_and_bold_question():
     ans = ("From FinLit Learn:\n- **Did foreign investors buy or sell in November 2026?** They bought a net ₹1,35,912 Cr. What about December? Sold. "
            "(FinLit Learn: FII flows › Questions people ask › Did foreign investors buy or sell in November 2026? · 27 Dec 2026, x)")
     assert L.faq_lead(ans) == ("Did foreign investors buy or sell in November 2026?", "They bought a net ₹1,35,912 Cr.")
+
+
+@pytest.mark.parametrize("asked, lead", [
+    # the coordinator, 27 Dec 2026: a one-word swap in a longer question is the point of the question, never "the same question"
+    ("How are equity mutual funds taxed now?", "How are debt mutual funds taxed now?"),
+    ("What is the minimum investment for PMS and AIFs in India?", "What is the maximum investment for PMS and AIFs in India?"),
+    ("How much did FIIs buy in Indian shares this month?", "How much did FIIs sell in Indian shares this month?"),
+    ("Which promoters bought shares in their own companies last quarter?", "Which promoters sold shares in their own companies last quarter?"),
+    ("Which sector had the largest FII selling last quarter?", "Which sector had the largest FII buying last quarter?"),
+    ("What was Reliance's gross profit margin in FY26?", "What was Reliance's net profit margin in FY26?"),
+    ("Which stocks hit a 52-week high today?", "Which stocks hit a 52-week low today?"),
+])
+def test_a_one_word_swap_answers_another_question(asked, lead):
+    ok, why = L.answers_asked(asked, lead, "")
+    assert not ok and why.startswith("a swapped word"), why
+
+
+def test_a_lead_that_keeps_the_word_and_adds_its_opposite_still_answers():
+    assert L.answers_asked("How much did promoters buy in Adani Ports?", "How much did promoters buy in Adani Ports, and did anyone sell?", "")[0]
+    assert L.answers_asked("How much did foreign investors (FIIs) buy or sell this month?", "Did foreign investors buy or sell in November 2026?",
+                           "They bought a net ₹1,35,912 Cr on the exchanges.")[0]

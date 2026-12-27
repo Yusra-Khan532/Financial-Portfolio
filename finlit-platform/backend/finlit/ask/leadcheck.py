@@ -9,6 +9,7 @@ A pure rule, not resting on the model grader. It reads an answer led by a FinLit
   2. no place the question does not name (India is never answered by the euro area or the world);
   3. the same measure: the FAQ's question and its first sentence carry at least 30% of the question's own words, among them one of its three
      rarest (rarity counted over FinLit's question bank, so "put-call" weighs more than "ratio").
+A word of the question answered by its opposite ("equity" by "debt", "bought" by "sold") fails first, whatever else is shared.
 An FAQ whose words all sit inside the question asked (a narrower restatement), or that carries 80% of them, answers it. Tightens only: it can
 turn a pass into a fail, never a fail into a pass. Labelled examples: WRITER's 40 and 20 fresh pairs (tests/test_grader_lead_answers_b3.py)."""
 from __future__ import annotations
@@ -34,7 +35,34 @@ _NOT_A_NAME = set("india indian nifty sensex finlit learn rbi sebi fed bse nse u
                   "amfi".split())
 _CITE = re.compile(r"› Questions people ask › (.{3,300}?) · ")
 _FIRST = re.compile(r"(?<=[.?!]) ")
+# A one-word swap is the point of the question (the coordinator, 27 Dec 2026): "equity" answered by "debt", "minimum" by "maximum", "bought" by
+# "sold". Where a word of the question is missing from the FAQ and its opposite stands there instead, the FAQ answers another question.
+_PAIRS = ("equity debt", "minimum maximum", "min max", "buy sell", "bought sold", "buying selling", "buyer seller", "purchase sale", "rise fall",
+          "rose fell", "rising falling", "gain loss", "gainer loser", "profit loss", "high low", "higher lower", "highest lowest", "top bottom",
+          "large small", "larger smaller", "largest smallest", "largecap smallcap", "long short", "call put", "inflow outflow", "import export",
+          "imports exports", "increase decrease", "up down", "positive negative", "gross net", "nominal real", "standalone consolidated",
+          "before after", "monthly annual", "monthly yearly", "quarterly annual", "open closed", "listed unlisted", "direct regular",
+          "active passive", "upper lower", "best worst", "fastest slowest", "cheapest costliest", "fixed floating", "private public",
+          "rural urban", "retail institutional", "domestic foreign", "fii dii", "fiis diis", "credit debit", "asset liability", "lender borrower",
+          "deposit loan", "deposits loans", "upside downside", "bull bear", "bullish bearish", "first last", "oldest newest", "earliest latest",
+          "revenue cost", "income expense", "surplus deficit", "inflation deflation", "appreciation depreciation", "strengthen weaken")
+_OPPOSITE = {}
+for _p in _PAIRS:
+    _a, _b = _p.split()
+    for _x, _y in ((_a, _b), (_b, _a)):
+        _OPPOSITE.setdefault(_x.rstrip("s") if len(_x) > 4 else _x, set()).add(_y.rstrip("s") if len(_y) > 4 else _y)
 _df: Optional[Counter] = None
+
+
+def swapped(question: str, other: str) -> Optional[Tuple[str, str]]:
+    """(the question's word, the other's opposite) when the other text answers with the opposite of a word the question asks and lacks it
+    itself; None otherwise. Pure: tested."""
+    a, o = _stems(question), _stems(other)
+    for w in sorted(a - o):
+        hit = sorted((_OPPOSITE.get(w) or set()) & (o - a))
+        if hit:
+            return w, hit[0]
+    return None
 
 
 def _stems(text: str) -> Set[str]:
@@ -88,6 +116,9 @@ def faq_lead(answer: str) -> Optional[Tuple[str, str]]:
 def answers_asked(question: str, lead_question: str, lead_sentence: str = "") -> Tuple[bool, str]:
     """(True, "") when the FAQ answers the question asked; (False, why) when it answers another. Pure: tested on labelled pairs."""
     asked = (question or "").lower()
+    sw = swapped(question, lead_question + " " + lead_sentence)
+    if sw:
+        return False, f"a swapped word: {sw[0]} answered by {sw[1]}"
     a = _stems(question) - _GENERIC
     lq = _stems(lead_question) - _GENERIC
     if lq and ((lq <= a and len(lq) >= 2) or (a and len(a & lq) / len(a) >= 0.8)):
