@@ -252,6 +252,120 @@ def _marks(text: str) -> set:
     return {w.rstrip("s").lower() for w in re.findall(r"\b[A-Z][A-Z&]{1,5}s?\b", html.unescape(str(text or ""))) if w.rstrip("s").isupper()}
 
 
+# ---- the subject and the names (the coordinator, 27 Dec 2026, after the 107 general documents): a closest question shares the asked
+# question's subject, never only Nifty, market, India or fund; a capitalised name in one question that the other lacks is never straight,
+# and between two named subjects never closest either (Tata Motors / Tata Motors Passenger Vehicles, Bajaj Finance / Bajaj Finserv).
+_BROAD = {w[:5] for w in "nifty sensex market markets stock stocks share shares fund funds investor investors invest investing investment "
+          "company companies member members money return returns india indian today year years month week".split()}
+_GENERIC = {w[:5] for w in "help helps some use used using one two three four five six seven eight nine ten happen happens happened lose loses "
+            "according expected expect had has tell telling tells show shows say says way ways best top big bigger much many often still really "
+            "kind kinds type types thing things part parts point points well good work works working mean means right product products".split()}
+_RARITY: Dict[str, Any] = {}
+
+
+def _glossary() -> Tuple[Dict[str, int], List[str]]:
+    """How many of FinLit's Glossary terms use each stem (fewer: a more particular word), and the Glossary's names of two words or more,
+    longest first. Read once; empty when the Glossary cannot be read, and then the subject rule falls back to the question's words."""
+    if "df" not in _RARITY:
+        df: Dict[str, int] = {}
+        names: List[str] = []
+        try:
+            from .pages import glossary_terms
+            for t in glossary_terms():
+                for w in _stems(" ".join(str(t.get(k) or "") for k in ("term", "meaning", "why", "how"))):
+                    df[w] = df.get(w, 0) + 1
+                for n in [t.get("term", ""), *(t.get("aliases") or [])]:
+                    k = " ".join(re.findall(r"[a-z0-9/&-]+", re.sub(r"\([^)]*\)", " ", str(n)).lower()))
+                    if " " in k:
+                        names.append(k)
+        except Exception:                                           # noqa: BLE001  a Glossary that cannot be read leaves the rule on words
+            pass
+        _RARITY["df"], _RARITY["names"] = df, sorted(set(names), key=len, reverse=True)
+    return _RARITY["df"], _RARITY["names"]
+
+
+def subject_terms(question: str) -> List[str]:
+    """The Glossary names of two words or more that the question uses ("put-call ratio", "repo rate", "tracking error")."""
+    low = " " + " ".join(re.findall(r"[a-z0-9/&-]+", html.unescape(str(question or "")).lower())) + " "
+    return [k for k in _glossary()[1] if f" {k} " in low]
+
+
+def shares_subject(question: str, held: str, answer: str = "", page: str = "") -> bool:
+    """Whether an FAQ pair speaks of the question's subject (the coordinator, 27 Dec 2026): every word of one of the Glossary names the
+    question uses ("What is the put-call ratio telling us?" is not "Do factor ETFs cost more?" though both say "ratio");
+    else, on its other words (a near miss such as "call option" / "put option" shares "buyer pay"), the question's most particular word
+    (the one fewest Glossary terms use), or half its words, or a pair whose own question asks only words of the question asked. Words any page shares (Nifty, market, India, fund, growth) never count."""
+    said_text = f"{held} {answer} {page}"
+    said, eq = _stems(said_text), _content(said_text)
+    first = [x[0].lower() for x in re.findall(r"[A-Za-z][A-Za-z'-]*", said_text)]
+    spelt = {"".join(first[i:i + n]) for n in range(2, 6) for i in range(len(first) - n + 1)}
+
+    def has(w: str) -> bool:
+        bare = w[2:] if w.startswith("un") else w[3:] if w.startswith("non") else w
+        return (w in said or bool(_content(w) & eq) or (bare != w and any(x.startswith(bare[:4]) for x in said))
+                or (2 <= len(w) <= 5 and w.isalpha() and w in spelt))          # AIF: "alternative investment funds"
+    terms = subject_terms(question)
+    if {n for n in _names(question) if n[:5] not in _BROAD | _GENERAL} & (_names(said_text) | eq):
+        return True                                                 # a name the question gives, in the pair (China, Nazara)
+    if any(all(has(w) for w in _stems(t)) for t in terms):
+        return True                                                 # a Glossary name the question uses, every word of it
+    words = _stems(question) - _GENERAL - _BROAD - _GENERIC - {w for t in terms for w in _stems(t)}
+    if not words:
+        return not terms                                            # the Glossary name was the whole subject, and the pair lacks it
+    own = _content(held) - {w for w in _content(held) if w[:5] in _GENERAL | _BROAD | _GENERIC}
+    if own and own <= _content(question):
+        return True                                                 # the pair asks a part of what was asked ("Who is the larger member?")
+    x, y = _content(question), _content(held)
+    if min(len(x), len(y)) >= 2 and len(x & y) >= min(len(x), len(y)) - 1 and len(x ^ y) <= 2:
+        return True                                                 # a near miss: the same question with one word swapped (ROE / ROA)
+    df = _glossary()[0]
+    rare = min(words, key=lambda x: (df.get(x, 0), x))
+    shared = sum(map(has, words))
+    return has(rare) or (shared >= 2 and 2 * shared >= len(words))
+
+
+_MONTHS_DAYS = {"jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec", "mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+_CLAUSE = re.compile(r"(?:^|[?.:;!]\s+|,\s+|\s[-–—]\s+|\(\s*)$")
+
+
+def _names(text: str) -> set:
+    """The capitalised names and acronyms of a question (OWN-AI's rule, 27 Dec 2026): a word that opens the question or a clause of it is no
+    name, "'s" is taken off, India is left out; each as its equal-word name where it has one (NPA = bad loans)."""
+    text = html.unescape(str(text or ""))
+    out = set()
+    for m in re.finditer(r"[A-Z][A-Za-z0-9&'-]*", text):
+        if _CLAUSE.search(text[:m.start()]):
+            continue
+        w = m.group(0).removesuffix("'s").removesuffix("’s").strip("'-")
+        if re.fullmatch(r"[A-Z][A-Z&]+s", w):
+            w = w[:-1]                                              # NBFCs: the acronym NBFC
+        if not w or w.lower() in ("india", "indian", "i") or (w.lower() in _STOP and not w.isupper()) or w.lower()[:3] in _MONTHS_DAYS:
+            continue
+        low = w.lower()
+        out.add(_NAME_OF.get(low) or _NAME_OF.get(low.rstrip("s")) or low.rstrip("s") if w.isupper() else _NAME_OF.get(low) or low)
+    return out
+
+
+def names_lacking(question: str, heading: str) -> set:
+    """The names of an FAQ's question that the question asked does not carry, case aside and read by the equal words (OWN-AI's
+    ladder._heading_names, made the shared rule): non-empty means the FAQ is about something the member did not name."""
+    asked = _content(question) | {w.lower().strip("'\u2019-") for w in re.findall(r"[A-Za-z0-9&'\u2019-]+", html.unescape(str(question or "")))}
+    asked |= {w.rstrip("s") for w in asked} | {w.removesuffix("'s") for w in asked}
+    return {n for n in _names(heading) if n not in asked and n.rstrip("s") not in asked}
+
+
+def two_named(question: str, heading: str, answer: str = "") -> bool:
+    """The question names a subject and the FAQ's question another: both give a name in capitals and small letters, and one has such a name
+    the other lacks (Bajaj Finserv, HDFC Life, Tata Motors Passenger Vehicles, either way round; a name the member gives may stand in the
+    FAQ's answer instead: "the AWL Agri stake"). Never closest. An acronym alone (SIP or EMI, ROE or ROA) is a near miss, still the
+    closest question."""
+    def proper(names: set, text: str) -> set:
+        return {n for n in names if re.search(r"\b" + re.escape(n) + r"\b", text, re.I) and not re.search(r"\b" + re.escape(n.upper()) + r"s?\b", text)}
+    mine, theirs = proper(_names(question), question), proper(_names(heading), heading)
+    return bool(mine) and bool(theirs) and bool(proper(names_lacking(question, heading), heading)
+                                                | proper(names_lacking(f"{heading} {answer}", question), question))
+
+
 def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optional[Dict[str, str]]]:
     """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
     ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
@@ -262,13 +376,18 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
     pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
     if not pairs:
         return "", None
-    hit = next((x for x in pairs if straight(question, x["q"], x["a"])), None)
+    hit = next((x for x in pairs if straight(question, x["q"], x["a"]) and not names_lacking(question, x["q"])
+                and not names_lacking(x["q"], question)), None)
     if hit is not None:
-        return "straight", hit
+        return "straight", hit                                      # a name on one side only is never straight (COM-07)
     want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie; a pair that names
     marks = _marks(question)                                        # the question's own acronym (SIP, NRI, EMI) before any other (MKT-19)
-    near = max(pairs, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
     said = " ".join(x["q"] + " " + x["a"] for x in pairs) + " " + _page(piece)
-    if not near["q"].endswith("?") or not (want & _stems(said)):
+    if not (want & _stems(said)):
         return "off", None                                          # not one word of the question in it
+    page = _page(piece)
+    able = [x for x in pairs if x["q"].endswith("?") and not two_named(question, x["q"], x["a"]) and shares_subject(question, x["q"], x["a"], page)]
+    if not able:
+        return "off", None                                          # no pair on the question's subject, or each about another named subject
+    near = max(able, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
     return "closest_question", near
