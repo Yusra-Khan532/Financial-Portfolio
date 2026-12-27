@@ -1,0 +1,614 @@
+=== COM-02 · bank (HDFC Bank, plan silver)
+Q: What are HDFC Bank's business segments and how much does each bring in?
+Retail Banking was HDFC Bank's largest segment in FY26, with 45.6% of the revenue its segments added up to (₹2,60,000 crore).
+
+From HDFC Bank's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included.
+
+HDFC Bank's revenue by segment, FY26
+| Segment | Revenue | Share | Change on FY25 |
+|---|---|---|---|
+| Retail Banking | ₹2,60,000 crore | 45.6% | 18.2% |
+| Wholesale Banking | ₹1,20,000 crore | 21.1% | 9.1% |
+| Insurance services | ₹1,00,000 crore | 17.5% | 25.0% |
+| Treasury | ₹90,000 crore | 15.8% | 5.9% |
+
+Retail Banking brings in about half of HDFC Bank's segment revenue, FY26
+- Share of revenue: 45.6% (Retail Banking) to 15.8% (Treasury)
+
+What changed on FY25
+- Insurance services grew the most on FY25: 25.0%.
+- Treasury grew the least on FY25: 5.9%.
+
+Sources
+1. annual results, FY26, 10 May 2026, p.12
+2. annual results, FY25, 10 May 2026, p.12
+
+=== COM-02 · large (Reliance Industries, plan gold)
+Q: What are Reliance's business segments and how much does each bring in?
+Oil to Chemicals was Reliance's largest segment in FY26, with 52.7% of the revenue its segments added up to (₹5,60,000 crore).
+
+From Reliance's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included.
+
+Reliance's revenue by segment, FY26
+| Segment | Revenue | Share | Change on FY25 |
+|---|---|---|---|
+| Oil to Chemicals | ₹5,60,000 crore | 52.7% | −5.1% |
+| Retail | ₹3,30,000 crore | 31.1% | 10.0% |
+| Digital Services | ₹1,50,000 crore | 14.1% | 13.6% |
+| Oil and Gas | ₹22,000 crore | 2.1% | −12.0% |
+
+Oil to Chemicals brings in about half of Reliance's segment revenue, FY26
+- Share of revenue: 52.7% (Oil to Chemicals) to 2.1% (Oil and Gas)
+
+What changed on FY25
+- Digital Services grew the most on FY25: 13.6%.
+- Oil and Gas fell the most on FY25: −12.0%.
+
+Sources
+1. annual results, FY26, 10 May 2026, p.12
+2. annual results, FY25, 10 May 2026, p.12
+
+=== COM-02 · small (Stylam Industries, plan basic)
+Q: What are Stylam's business segments and how much does each bring in?
+FinLit hasn't read Stylam's revenue by segment yet.
+
+From the results filings FinLit keeps for Stylam.
+
+A company prints its revenue by segment in its quarterly results and its annual report.
+
+Sources
+1. Stylam Industries, results filing
+
+=== COM-05 · bank (HDFC Bank, plan silver)
+Q: What is HDFC Bank's market share, and how has it changed?
+FinLit doesn't hold HDFC Bank's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'.
+
+About HDFC Bank.
+
+Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.
+
+Sources
+1. FinLit company report, HDFC Bank
+
+=== COM-05 · large (Reliance Industries, plan gold)
+Q: What is Reliance's market share, and how has it changed?
+FinLit doesn't hold Reliance's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'. Among FinLit's 4 listed oil refiners, Reliance had 36.5% of their revenue in FY26.
+
+A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for FY26, other businesses included, on one basis for all: the whole group's, subsidiaries included.
+
+Share of the revenue of FinLit's 4 listed oil refiners, FY26
+| Company | Revenue | Share of the group |
+|---|---|---|
+| Reliance Industries | ₹10,40,000 crore | 36.5% |
+| Indian Oil | ₹8,60,000 crore | 30.2% |
+| Bharat Petroleum | ₹5,00,000 crore | 17.5% |
+| Hindustan Petroleum | ₹4,50,000 crore | 15.8% |
+
+Unlisted makers and imports are not in it.
+
+How the share moved over the years needs the same group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year.
+
+Sources
+1. FinLit company report, yearly results, Reliance Industries
+2. FinLit company report, yearly results, Indian Oil
+3. FinLit company report, yearly results, Bharat Petroleum
+4. FinLit company report, yearly results, Hindustan Petroleum
+
+=== COM-05 · small (Stylam Industries, plan basic)
+Q: What is Stylam's market share, and how has it changed?
+FinLit doesn't hold Stylam's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'.
+
+About Stylam Industries.
+
+Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.
+
+Sources
+1. FinLit company report, Stylam Industries
+
+=== COM-19 · bank (HDFC Bank, plan silver)
+Q: What are HDFC Bank's contingent liabilities, and are any of them material?
+HDFC Bank's annual report of 5 Aug 2026 lists these contingent liabilities, in its own words.
+
+From HDFC Bank's own documents: its annual report of 5 Aug 2026.
+
+- “Contingent liabilities include guarantees given on behalf of constituents and bills for collection.” (HDFC Bank, annual report, page 2)
+
+FinLit doesn't judge whether any of these is material; the annual report's notes give each amount and its status.
+
+Sources
+1. HDFC Bank, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-19 · large (Reliance Industries, plan gold)
+Q: What are Reliance's contingent liabilities, and are any of them material?
+Reliance's annual report of 5 Aug 2026 lists these contingent liabilities, in its own words.
+
+From Reliance's own documents: its annual report of 5 Aug 2026.
+
+- “Claims against the company not acknowledged as debts relate mainly to income tax and customs matters under appeal.” (Reliance, annual report, page 2)
+
+FinLit doesn't judge whether any of these is material; the annual report's notes give each amount and its status.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-19 · small (Stylam Industries, plan basic)
+Q: What are Stylam's contingent liabilities, and are any of them material?
+FinLit hasn't read what Stylam's newest annual report says on contingent liabilities, litigation and guarantees.
+
+From the documents FinLit holds for Stylam.
+
+A company prints this in the notes to the accounts in its annual report.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-25 · bank (HDFC Bank, plan silver)
+Q: Who runs HDFC Bank, and what is their track record?
+FinLit hasn't read what HDFC Bank's newest annual report says on who runs it. Its exchange filing of 5 Oct 2026 records: appointment of Mr S Iyer as Group Head, Retail Assets.
+
+From the documents FinLit holds for HDFC Bank.
+
+A company prints this in the corporate governance report in its annual report.
+
+Sources
+1. HDFC Bank, filed with the exchange, 5 Oct 2026
+
+=== COM-25 · large (Reliance Industries, plan gold)
+Q: Who runs Reliance, and what is their track record?
+Reliance's annual report of 5 Aug 2026 says this about its board and management.
+
+From Reliance's own documents: its annual report of 5 Aug 2026 and its notices to the exchange since 2 Jan 2025.
+
+- “The Board comprises fourteen directors, of whom seven are independent directors.” (Reliance, annual report, page 5)
+
+Reliance's filings on who runs it
+- 1 Sep 2026: Appointment of Mr A Kumar as Chief Financial Officer
+- 2 Apr 2026: Re-appointment of the Managing Director
+
+FinLit doesn't hold a list of directors and managers, or a record of how they did.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+2. Reliance Industries, filed with the exchange, 1 Sep 2026
+3. Reliance Industries, filed with the exchange, 2 Apr 2026
+
+=== COM-25 · small (Stylam Industries, plan basic)
+Q: Who runs Stylam, and what is their track record?
+FinLit hasn't read what Stylam's newest annual report says on who runs it.
+
+From the documents FinLit holds for Stylam.
+
+A company prints this in the corporate governance report in its annual report.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-26 · bank (HDFC Bank, plan silver)
+Q: How much is HDFC Bank's CEO paid compared with the median employee?
+FinLit doesn't hold the ratio of HDFC Bank's chief executive's pay to the median employee's. It is printed in the directors' report of HDFC Bank's annual report of 5 Aug 2026, linked below.
+
+About HDFC Bank.
+
+Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.
+
+Sources
+1. HDFC Bank, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-26 · large (Reliance Industries, plan gold)
+Q: How much is Reliance's CEO paid compared with the median employee?
+FinLit doesn't hold the ratio of Reliance's chief executive's pay to the median employee's. It is printed in the directors' report of Reliance's annual report of 5 Aug 2026, linked below.
+
+About Reliance Industries.
+
+Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-26 · small (Stylam Industries, plan basic)
+Q: How much is Stylam's CEO paid compared with the median employee?
+FinLit doesn't hold the ratio of Stylam's chief executive's pay to the median employee's. It is printed in the directors' report of the annual report; FinLit hasn't read one of these yet.
+
+About Stylam Industries.
+
+Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-27 · bank (HDFC Bank, plan silver)
+Q: Are there related-party transactions at HDFC Bank worth knowing about?
+FinLit hasn't read what HDFC Bank's newest annual report says on related-party transactions.
+
+From the documents FinLit holds for HDFC Bank.
+
+A company prints this in the related-party note in its annual report.
+
+Sources
+1. HDFC Bank, filings
+
+=== COM-27 · large (Reliance Industries, plan gold)
+Q: Are there related-party transactions at Reliance worth knowing about?
+Reliance's annual report of 5 Aug 2026 describes its related-party transactions in these words.
+
+From Reliance's own documents: its annual report of 5 Aug 2026 and its notices to the exchange since 2 Jan 2025.
+
+- “Transactions with related parties were entered into in the ordinary course of business and on an arm's length basis.” (Reliance, annual report, page 3)
+
+FinLit doesn't judge whether a transaction is worth knowing; the annual report's note lists each related party and amount.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-27 · small (Stylam Industries, plan basic)
+Q: Are there related-party transactions at Stylam worth knowing about?
+FinLit hasn't read what Stylam's newest annual report says on related-party transactions.
+
+From the documents FinLit holds for Stylam.
+
+A company prints this in the related-party note in its annual report.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-28 · bank (HDFC Bank, plan silver)
+Q: Has HDFC Bank's auditor resigned or qualified the accounts recently?
+The auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From HDFC Bank's own documents: its annual report of 5 Aug 2026.
+
+- “In our opinion, the financial statements give a true and fair view; we have issued an unmodified opinion.” (HDFC Bank, annual report, page 3)
+
+FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise.
+
+Sources
+1. HDFC Bank, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-28 · large (Reliance Industries, plan gold)
+Q: Has Reliance's auditor resigned or qualified the accounts recently?
+The auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Reliance's own documents: its annual report of 5 Aug 2026.
+
+- “We have issued an unmodified opinion on the consolidated financial statements.” (Reliance, annual report, page 4)
+
+FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-28 · small (Stylam Industries, plan basic)
+Q: Has Stylam's auditor resigned or qualified the accounts recently?
+FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+
+From the documents FinLit holds for Stylam.
+
+A company prints this in its annual report, before the accounts.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-31 · bank (HDFC Bank, plan silver)
+Q: Have FIIs or mutual funds been buying or selling HDFC Bank?
+HDFC Bank's promoters hold 50.44% of its shares, up from 50.01% a year earlier. None of those shares are pledged for loans.
+
+From its shareholding filing for the quarter to Sep 2026, beside Sep 2025.
+
+Who owns HDFC Bank, Sep 2026
+| Holder | Sep 2026 | Sep 2025 | Change, points |
+|---|---|---|---|
+| Promoters | 50.44% | 50.01% | +0.43 |
+| Indian institutions | 21.72% | 20.33% | +1.39 |
+| Foreign institutions | 16.67% | 18.65% | −1.98 |
+| Retail and others | 11.07% | 10.91% | +0.16 |
+| Government | 0.09% | 0.09% | 0.00 |
+
+What stands out
+- Foreign institutions hold less than a year ago: 16.67% of the shares, against 18.65%. The filing shows the holding at the quarter's end, not why it changed.
+- Indian institutions hold more than a year ago: 21.72% of the shares, against 20.33%.
+
+Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold.
+
+Sources
+1. FinLit company report, ownership, HDFC Bank, Sep 2026
+
+=== COM-31 · large (Reliance Industries, plan gold)
+Q: Have FIIs or mutual funds been buying or selling Reliance?
+Reliance Industries' promoters hold 50.44% of its shares, up from 50.01% a year earlier. None of those shares are pledged for loans.
+
+From its shareholding filing for the quarter to Sep 2026, beside Sep 2025.
+
+Who owns Reliance Industries, Sep 2026
+| Holder | Sep 2026 | Sep 2025 | Change, points |
+|---|---|---|---|
+| Promoters | 50.44% | 50.01% | +0.43 |
+| Indian institutions | 21.72% | 20.33% | +1.39 |
+| Foreign institutions | 16.67% | 18.65% | −1.98 |
+| Retail and others | 11.07% | 10.91% | +0.16 |
+| Government | 0.09% | 0.09% | 0.00 |
+
+What stands out
+- Foreign institutions hold less than a year ago: 16.67% of the shares, against 18.65%. The filing shows the holding at the quarter's end, not why it changed.
+- Indian institutions hold more than a year ago: 21.72% of the shares, against 20.33%.
+
+Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold.
+
+Sources
+1. FinLit company report, ownership, Reliance Industries, Sep 2026
+
+=== COM-31 · small (Stylam Industries, plan basic)
+Q: Have FIIs or mutual funds been buying or selling Stylam?
+Stylam Industries' promoters hold 50.44% of its shares, up from 50.01% a year earlier. None of those shares are pledged for loans.
+
+From its shareholding filing for the quarter to Sep 2026, beside Sep 2025.
+
+Who owns Stylam Industries, Sep 2026
+| Holder | Sep 2026 | Sep 2025 | Change, points |
+|---|---|---|---|
+| Promoters | 50.44% | 50.01% | +0.43 |
+| Indian institutions | 21.72% | 20.33% | +1.39 |
+| Foreign institutions | 16.67% | 18.65% | −1.98 |
+| Retail and others | 11.07% | 10.91% | +0.16 |
+| Government | 0.09% | 0.09% | 0.00 |
+
+What stands out
+- Foreign institutions hold less than a year ago: 16.67% of the shares, against 18.65%. The filing shows the holding at the quarter's end, not why it changed.
+- Indian institutions hold more than a year ago: 21.72% of the shares, against 20.33%.
+
+Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold.
+
+Sources
+1. FinLit company report, ownership, Stylam Industries, Sep 2026
+
+=== COM-32 · bank (HDFC Bank, plan silver)
+Q: Have HDFC Bank's insiders bought or sold shares recently?
+The latest trade FinLit has read: Rahul Sharma (designated person) sold 12,000 shares of HDFC Bank on 19 Dec 2026. The table lists the latest two, newest first.
+
+Trades by promoters, directors, key managers and large holders, as they filed them with the exchange, read since 28 Nov 2026.
+
+Insider trades in HDFC Bank, as filed
+| Traded | Who | Bought or sold | Shares | Holding after |
+|---|---|---|---|---|
+| 19 Dec 2026 | Rahul Sharma (designated person) | Sold | 12,000 | 0.01% |
+| 2 Dec 2026 | Asha Rao (director) | Bought | 2,000 | not given in the form |
+
+Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.
+
+Sources
+1. Insider trade (Form C), HDFC Bank, 22 Dec 2026
+2. Insider trade (Form C), HDFC Bank, 4 Dec 2026
+
+=== COM-32 · large (Reliance Industries, plan gold)
+Q: Have Reliance's insiders bought or sold shares recently?
+FinLit has read no insider or takeover-code trade in Reliance's filings since 28 Nov 2026. That is what FinLit has read, not proof that no insider traded.
+
+About Reliance Industries.
+
+Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.
+
+Sources
+1. Reliance Industries, insider trading disclosures filed with the exchange
+
+=== COM-32 · small (Stylam Industries, plan basic)
+Q: Have Stylam's insiders bought or sold shares recently?
+FinLit has read no insider or takeover-code trade in Stylam's filings since 28 Nov 2026. That is what FinLit has read, not proof that no insider traded.
+
+About Stylam Industries.
+
+Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.
+
+Sources
+1. Stylam Industries, insider trading disclosures filed with the exchange
+
+=== COM-37 · bank (HDFC Bank, plan silver)
+Q: When are HDFC Bank's next results, and the record date for the dividend?
+HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. Its last results came on 18 Oct 2026. Its last dividend was ₹22.00 a share, ex-date 27 Jun 2026, record date 27 Jun 2026.
+
+Dates as HDFC Bank announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed.
+
+HDFC Bank's dates
+| Event | Date | Where it is from |
+|---|---|---|
+| Board meeting for results | 16 Jan 2027 | Its notice of 22 Dec 2026 |
+| Last results meeting | 18 Oct 2026 | Results calendar |
+| Last dividend, ex-date and record date | 27 Jun 2026 | Corporate actions and its record-date filing |
+
+- The board meeting's outcome
+
+Sources
+1. HDFC Bank, notice of a board meeting, filed with the exchange, 22 Dec 2026
+2. HDFC Bank, record date for the dividend, filed with the exchange, 20 Jun 2026
+3. FinLit company page, corporate actions, HDFC Bank, 27 Jun 2026
+
+=== COM-37 · large (Reliance Industries, plan gold)
+Q: When are Reliance's next results, and the record date for the dividend?
+Reliance's board meets for its results on 19 Jan 2027, by the results calendar. Its last results came on 17 Oct 2026. No record date for the dividend is announced in its filings. Its last dividend was ₹5.50 a share, ex-date 14 Aug 2026.
+
+Dates as Reliance announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed.
+
+Reliance's dates
+| Event | Date | Where it is from |
+|---|---|---|
+| Board meeting for results | 19 Jan 2027 | Results calendar |
+| Last results meeting | 17 Oct 2026 | Results calendar |
+| Last dividend, ex-date | 14 Aug 2026 | Corporate actions |
+
+- The board meeting's outcome
+
+Sources
+1. Results calendar, Reliance Industries, board meeting for results
+2. FinLit company page, corporate actions, Reliance Industries, 14 Aug 2026
+
+=== COM-37 · small (Stylam Industries, plan basic)
+Q: When are Stylam's next results, and the record date for the dividend?
+FinLit has no date for the next results yet: it found none in Stylam's notices to the exchange up to 27 Dec 2026. Its last results came on 10 Nov 2026. No record date for the dividend is announced in its filings.
+
+Dates as Stylam announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed.
+
+FinLit read Stylam's notices to the exchange up to 27 Dec 2026 and found no date of these.
+
+Sources
+1. Stylam Industries, exchange filings
+
+=== COM-41 · bank (HDFC Bank, plan silver)
+Q: What are the main risks to HDFC Bank's business?
+HDFC Bank's annual report of 5 Aug 2026 names 3 risks: deterioration in the credit quality of borrowers, changes in interest rates and failure of technology systems.
+
+From the risks section of HDFC Bank's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page.
+
+The risks HDFC Bank names, in the order it lists them
+| Risk, in its words | What it says it could affect | FinLit's figure |
+|---|---|---|
+| Deterioration in the credit quality of borrowers | could increase loan losses and provisions | 1.42% |
+| Changes in interest rates | may compress the net interest margin | FinLit holds no figure for this risk. |
+| Failure of technology systems | could disrupt banking services to customers | FinLit holds no figure for this risk. |
+
+FinLit's figure beside a risk is gross bad loans as a share of loans, for deterioration in the credit quality of borrowers. It shows where the risk would touch the accounts, not how likely it is.
+
+FinLit doesn't rank these risks or say how likely each is: they are the company's own list.
+
+Sources
+1. HDFC Bank, annual report, filed 5 Aug 2026, 5 Aug 2026, p.4
+2. HDFC Bank, results filing, asset quality, 18 Oct 2026
+
+=== COM-41 · large (Reliance Industries, plan gold)
+Q: What are the main risks to Reliance's business?
+Reliance's annual report of 5 Aug 2026 names 4 risks; the first three it lists are volatility in crude oil prices, changes in government policy on fuel pricing and competition in the telecom market.
+
+From the risks section of Reliance's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page.
+
+The risks Reliance names, in the order it lists them
+| Risk, in its words | What it says it could affect |
+|---|---|
+| Volatility in crude oil prices | could affect the margins of the oil to chemicals business |
+| Changes in government policy on fuel pricing | may affect realisations in the domestic market |
+| Competition in the telecom market | could put pressure on average revenue per user |
+| Cyber attacks on the digital platforms | could disrupt services and harm customer trust |
+
+FinLit doesn't rank these risks or say how likely each is: they are the company's own list.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026, p.6
+
+=== COM-41 · small (Stylam Industries, plan basic)
+Q: What are the main risks to Stylam's business?
+FinLit hasn't read what Stylam's newest annual report says on the risks it names.
+
+From the documents FinLit holds for Stylam.
+
+A company prints this in the directors' report in its annual report.
+
+Sources
+1. Stylam Industries, filings
+
+=== COM-43 · bank (HDFC Bank, plan silver)
+Q: How volatile is HDFC Bank's stock (beta, 52-week range) compared with the market?
+HDFC Bank's yearly volatility is 18.9%. It ranged from ₹760.00 to ₹1,020.50 over the 52 weeks to 26 Dec 2026.
+
+From FinLit's quote of 26 Dec 2026 and its price statistics.
+
+How HDFC Bank's share price moves
+| Measure | Figure |
+|---|---|
+| 52-week high | ₹1,020.50 |
+| 52-week low | ₹760.00 |
+| Price | ₹980.30 |
+| Volatility, yearly | 18.9% |
+| Deepest fall from a high | 25.4% |
+
+FinLit's beta is part of the Gold and Platinum plans.
+
+Sources
+1. FinLit quote, HDFC Bank, 26 Dec 2026
+2. FinLit price statistics, HDFC Bank, 26 Dec 2026
+
+=== COM-43 · large (Reliance Industries, plan gold)
+Q: How volatile is Reliance's stock (beta, 52-week range) compared with the market?
+Reliance's yearly volatility is 22.4%. It ranged from ₹1,114.85 to ₹1,608.80 over the 52 weeks to 26 Dec 2026. Its beta against the Nifty 50 is 0.94: it moved less than the index; one means moving with it.
+
+From FinLit's quote of 26 Dec 2026 and its price statistics, and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size.
+
+How Reliance's share price moves
+| Measure | Figure |
+|---|---|
+| 52-week high | ₹1,608.80 |
+| 52-week low | ₹1,114.85 |
+| Price | ₹1,405.20 |
+| Volatility, yearly | 22.4% |
+| Deepest fall from a high | 31.0% |
+| Beta against the Nifty 50 | 0.94 |
+
+Sources
+1. FinLit quote, Reliance Industries, 26 Dec 2026
+2. FinLit price statistics, Reliance Industries, 26 Dec 2026
+3. FinLit Prism report, Reliance Industries, technical, 24 Dec 2026
+
+=== COM-43 · small (Stylam Industries, plan basic)
+Q: How volatile is Stylam's stock (beta, 52-week range) compared with the market?
+Stylam's share price ranged from ₹1,720.00 to ₹2,650.00 over the 52 weeks to 26 Dec 2026, and stood at ₹2,210.00.
+
+From FinLit's quote of 26 Dec 2026.
+
+How Stylam's share price moves
+| Measure | Figure |
+|---|---|
+| 52-week high | ₹2,650.00 |
+| 52-week low | ₹1,720.00 |
+| Price | ₹2,210.00 |
+
+FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan. FinLit's beta is part of the Gold and Platinum plans.
+
+Sources
+1. FinLit quote, Stylam Industries, 26 Dec 2026
+
+=== COM-44 · bank (HDFC Bank, plan silver)
+Q: Are there any accounting red flags in HDFC Bank's latest annual report?
+The auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From HDFC Bank's newest annual report FinLit has read and its exchange filings.
+
+- “In our opinion, the financial statements give a true and fair view; we have issued an unmodified opinion.” (HDFC Bank, annual report, page 3)
+
+FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans.
+
+FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores.
+
+Sources
+1. HDFC Bank, annual report, filed 5 Aug 2026, 5 Aug 2026
+
+=== COM-44 · large (Reliance Industries, plan gold)
+Q: Are there any accounting red flags in Reliance's latest annual report?
+The auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Reliance's newest annual report FinLit has read and its exchange filings, and FinLit's scores on its reported statements.
+
+- “We have issued an unmodified opinion on the consolidated financial statements.” (Reliance, annual report, page 4)
+
+FinLit's accounting scores for Reliance, FY26
+| Score | Reliance | What it measures |
+|---|---|---|
+| Piotroski F-score | 6 | Nine tests of profit, debt and efficiency, scored as how many it passes out of nine |
+| Beneish M-score | −2.6 | A formula of eight ratios built to spot profit that may have been inflated |
+| Altman Z-score | 2.9 | A formula of five ratios built to gauge the risk of financial distress |
+
+These scores are worked out by formula from the reported statements. They point to figures worth reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check.
+
+FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores.
+
+Sources
+1. Reliance Industries, annual report, filed 5 Aug 2026, 5 Aug 2026
+2. FinLit accounting checks, Reliance Industries, FY26
+
+=== COM-44 · small (Stylam Industries, plan basic)
+Q: Are there any accounting red flags in Stylam's latest annual report?
+FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+
+From the documents FinLit holds for Stylam.
+
+FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans.
+
+FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores.
+
+Sources
+1. Stylam Industries, filings
+

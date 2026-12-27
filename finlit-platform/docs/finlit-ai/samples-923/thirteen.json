@@ -1,0 +1,5142 @@
+{
+ "COM-02 · large (Reliance Industries, plan gold)": {
+  "question": "What are Reliance's business segments and how much does each bring in?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {
+    "b.0": {
+     "value": 560000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹5,60,000 crore",
+     "short": "5,60,000"
+    },
+    "b.1": {
+     "value": 330000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹3,30,000 crore",
+     "short": "3,30,000"
+    },
+    "b.2": {
+     "value": 150000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹1,50,000 crore",
+     "short": "1,50,000"
+    },
+    "b.3": {
+     "value": 22000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹22,000 crore",
+     "short": "22,000"
+    },
+    "b.total": {
+     "value": 1062000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹10,62,000 crore",
+     "short": "10,62,000",
+     "derived": {
+      "formula": "the segments' revenue added up",
+      "op": "sum",
+      "inputs": [
+       "b.0",
+       "b.1",
+       "b.2",
+       "b.3"
+      ]
+     }
+    },
+    "b.0.share": {
+     "value": 52.7,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "52.7%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.0",
+       "b.total"
+      ]
+     }
+    },
+    "b.0.was": {
+     "value": 590000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹5,90,000 crore",
+     "short": "5,90,000"
+    },
+    "b.0.chg": {
+     "value": -5.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "−5.1%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.0",
+       "b.0.was"
+      ]
+     }
+    },
+    "b.1.share": {
+     "value": 31.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "31.1%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.1",
+       "b.total"
+      ]
+     }
+    },
+    "b.1.was": {
+     "value": 300000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹3,00,000 crore",
+     "short": "3,00,000"
+    },
+    "b.1.chg": {
+     "value": 10.0,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "10.0%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.1",
+       "b.1.was"
+      ]
+     }
+    },
+    "b.2.share": {
+     "value": 14.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "14.1%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.2",
+       "b.total"
+      ]
+     }
+    },
+    "b.2.was": {
+     "value": 132000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹1,32,000 crore",
+     "short": "1,32,000"
+    },
+    "b.2.chg": {
+     "value": 13.6,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "13.6%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.2",
+       "b.2.was"
+      ]
+     }
+    },
+    "b.3.share": {
+     "value": 2.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "2.1%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.3",
+       "b.total"
+      ]
+     }
+    },
+    "b.3.was": {
+     "value": 25000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹25,000 crore",
+     "short": "25,000"
+    },
+    "b.3.chg": {
+     "value": -12.0,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "−12.0%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.3",
+       "b.3.was"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Oil to Chemicals was Reliance's largest segment in FY26, with {b.0.share} of the revenue its segments added up to ({b.0}).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included."
+    },
+    {
+     "kind": "table",
+     "title": "Reliance's revenue by segment, FY26",
+     "columns": [
+      {
+       "key": "seg",
+       "label": "Segment",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "rev",
+       "label": "Revenue",
+       "type": "money",
+       "priority": 1
+      },
+      {
+       "key": "share",
+       "label": "Share",
+       "type": "percent",
+       "priority": 1
+      },
+      {
+       "key": "chg",
+       "label": "Change on FY25",
+       "type": "percent",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Oil to Chemicals"
+        },
+        "rev": {
+         "cell": "b.0"
+        },
+        "share": {
+         "cell": "b.0.share"
+        },
+        "chg": {
+         "cell": "b.0.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Retail"
+        },
+        "rev": {
+         "cell": "b.1"
+        },
+        "share": {
+         "cell": "b.1.share"
+        },
+        "chg": {
+         "cell": "b.1.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Digital Services"
+        },
+        "rev": {
+         "cell": "b.2"
+        },
+        "share": {
+         "cell": "b.2.share"
+        },
+        "chg": {
+         "cell": "b.2.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Oil and Gas"
+        },
+        "rev": {
+         "cell": "b.3"
+        },
+        "share": {
+         "cell": "b.3.share"
+        },
+        "chg": {
+         "cell": "b.3.chg"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "chart",
+     "form": "bar",
+     "title": "Oil to Chemicals brings in about half of Reliance's segment revenue, FY26",
+     "unit": "pct",
+     "x": [
+      "Oil to Chemicals",
+      "Retail",
+      "Digital Services",
+      "Oil and Gas"
+     ],
+     "series": [
+      {
+       "name": "Share of revenue",
+       "values": [
+        52.7,
+        31.1,
+        14.1,
+        2.1
+       ]
+      }
+     ],
+     "source": "s1",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "points",
+     "title": "What changed on FY25",
+     "items": [
+      {
+       "claim": "Digital Services grew the most on FY25: {b.2.chg}.",
+       "source": "s1"
+      },
+      {
+       "claim": "Oil and Gas fell the most on FY25: {b.3.chg}.",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "annual results, FY26",
+       "date": "2026-05-10",
+       "page": 12,
+       "link": "https://example.invalid/f.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "annual results, FY25",
+       "date": "2026-05-10",
+       "page": 12,
+       "link": "https://example.invalid/f.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-05 · large (Reliance Industries, plan gold)": {
+  "question": "What is Reliance's market share, and how has it changed?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {
+    "r.0": {
+     "value": 1040000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹10,40,000 crore",
+     "short": "10,40,000"
+    },
+    "r.1": {
+     "value": 860000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹8,60,000 crore",
+     "short": "8,60,000"
+    },
+    "r.2": {
+     "value": 500000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s3",
+     "display": "₹5,00,000 crore",
+     "short": "5,00,000"
+    },
+    "r.3": {
+     "value": 450000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s4",
+     "display": "₹4,50,000 crore",
+     "short": "4,50,000"
+    },
+    "r.n": {
+     "value": 4,
+     "unit": "count",
+     "period": "FY26",
+     "basis": null,
+     "source": "s1",
+     "display": "4"
+    },
+    "r.total": {
+     "value": 2850000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹28,50,000 crore",
+     "short": "28,50,000",
+     "derived": {
+      "formula": "the revenue of FinLit's 4 listed oil refiners added up",
+      "op": "sum",
+      "inputs": [
+       "r.0",
+       "r.1",
+       "r.2",
+       "r.3"
+      ]
+     }
+    },
+    "r.0.share": {
+     "value": 36.5,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "36.5%",
+     "derived": {
+      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
+      "op": "share",
+      "inputs": [
+       "r.0",
+       "r.total"
+      ]
+     }
+    },
+    "r.1.share": {
+     "value": 30.2,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "30.2%",
+     "derived": {
+      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
+      "op": "share",
+      "inputs": [
+       "r.1",
+       "r.total"
+      ]
+     }
+    },
+    "r.2.share": {
+     "value": 17.5,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s3",
+     "display": "17.5%",
+     "derived": {
+      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
+      "op": "share",
+      "inputs": [
+       "r.2",
+       "r.total"
+      ]
+     }
+    },
+    "r.3.share": {
+     "value": 15.8,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s4",
+     "display": "15.8%",
+     "derived": {
+      "formula": "the company's revenue as a part of the listed oil refiners' revenue added up",
+      "op": "share",
+      "inputs": [
+       "r.3",
+       "r.total"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold Reliance's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'. Among FinLit's {r.n} listed oil refiners, Reliance had {r.0.share} of their revenue in FY26.",
+     "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "A share of the listed companies' revenue, not of the whole market. Each company's whole revenue from operations for FY26, other businesses included, on one basis for all: the whole group's, subsidiaries included."
+    },
+    {
+     "kind": "table",
+     "title": "Share of the revenue of FinLit's {r.n} listed oil refiners, FY26",
+     "columns": [
+      {
+       "key": "co",
+       "label": "Company",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "rev",
+       "label": "Revenue",
+       "type": "money",
+       "priority": 1
+      },
+      {
+       "key": "share",
+       "label": "Share of the group",
+       "type": "percent",
+       "priority": 1
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "co": {
+         "text": "Reliance Industries"
+        },
+        "rev": {
+         "cell": "r.0"
+        },
+        "share": {
+         "cell": "r.0.share"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "co": {
+         "text": "Indian Oil"
+        },
+        "rev": {
+         "cell": "r.1"
+        },
+        "share": {
+         "cell": "r.1.share"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "co": {
+         "text": "Bharat Petroleum"
+        },
+        "rev": {
+         "cell": "r.2"
+        },
+        "share": {
+         "cell": "r.2.share"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "co": {
+         "text": "Hindustan Petroleum"
+        },
+        "rev": {
+         "cell": "r.3"
+        },
+        "share": {
+         "cell": "r.3.share"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "howtoread",
+     "text": "Unlisted makers and imports are not in it.",
+     "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "How the share moved over the years needs the same group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, yearly results, Reliance Industries",
+       "link": "/stocks/RELIANCE#financials"
+      },
+      {
+       "id": "s2",
+       "name": "FinLit company report, yearly results, Indian Oil",
+       "link": "/stocks/IOC#financials"
+      },
+      {
+       "id": "s3",
+       "name": "FinLit company report, yearly results, Bharat Petroleum",
+       "link": "/stocks/BPCL#financials"
+      },
+      {
+       "id": "s4",
+       "name": "FinLit company report, yearly results, Hindustan Petroleum",
+       "link": "/stocks/HINDPETRO#financials"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-19 · large (Reliance Industries, plan gold)": {
+  "question": "What are Reliance's contingent liabilities, and are any of them material?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's annual report of 5 Aug 2026 lists these contingent liabilities, in its own words."
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's own documents: its annual report of 5 Aug 2026."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "Claims against the company not acknowledged as debts relate mainly to income tax and customs matters under appeal.",
+       "speaker": "Reliance, annual report, page 2",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't judge whether any of these is material; the annual report's notes give each amount and its status."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-25 · large (Reliance Industries, plan gold)": {
+  "question": "Who runs Reliance, and what is their track record?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's annual report of 5 Aug 2026 says this about its board and management."
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's own documents: its annual report of 5 Aug 2026 and its notices to the exchange since 2 Jan 2025."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "The Board comprises fourteen directors, of whom seven are independent directors.",
+       "speaker": "Reliance, annual report, page 5",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "timeline",
+     "title": "Reliance's filings on who runs it",
+     "items": [
+      {
+       "date": "1 Sep 2026",
+       "what": "Appointment of Mr A Kumar as Chief Financial Officer",
+       "source": "s2"
+      },
+      {
+       "date": "2 Apr 2026",
+       "what": "Re-appointment of the Managing Director",
+       "source": "s3"
+      }
+     ],
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't hold a list of directors and managers, or a record of how they did."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "Reliance Industries, filed with the exchange",
+       "date": "2026-09-01",
+       "link": "https://example.invalid/x.pdf"
+      },
+      {
+       "id": "s3",
+       "name": "Reliance Industries, filed with the exchange",
+       "date": "2026-04-02",
+       "link": "https://example.invalid/x.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-26 · large (Reliance Industries, plan gold)": {
+  "question": "How much is Reliance's CEO paid compared with the median employee?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold the ratio of Reliance's chief executive's pay to the median employee's. It is printed in the directors' report of Reliance's annual report of 5 Aug 2026, linked below."
+    },
+    {
+     "kind": "scope",
+     "text": "About Reliance Industries."
+    },
+    {
+     "kind": "nothold",
+     "text": "Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who runs Reliance?"
+      },
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-27 · large (Reliance Industries, plan gold)": {
+  "question": "Are there related-party transactions at Reliance worth knowing about?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's annual report of 5 Aug 2026 describes its related-party transactions in these words."
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's own documents: its annual report of 5 Aug 2026 and its notices to the exchange since 2 Jan 2025."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "Transactions with related parties were entered into in the ordinary course of business and on an arm's length basis.",
+       "speaker": "Reliance, annual report, page 3",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't judge whether a transaction is worth knowing; the annual report's note lists each related party and amount."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-28 · large (Reliance Industries, plan gold)": {
+  "question": "Has Reliance's auditor resigned or qualified the accounts recently?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "The auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's own documents: its annual report of 5 Aug 2026."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "We have issued an unmodified opinion on the consolidated financial statements.",
+       "speaker": "Reliance, annual report, page 4",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-31 · large (Reliance Industries, plan gold)": {
+  "question": "Have FIIs or mutual funds been buying or selling Reliance?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {
+    "promoters.now": {
+     "value": 50.44,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "50.44%"
+    },
+    "promoters.then": {
+     "value": 50.01,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "50.01%"
+    },
+    "promoters.chg": {
+     "value": 0.43,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.43",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "promoters.now",
+       "promoters.then"
+      ]
+     }
+    },
+    "dii.now": {
+     "value": 21.72,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "21.72%"
+    },
+    "dii.then": {
+     "value": 20.33,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "20.33%"
+    },
+    "dii.chg": {
+     "value": 1.39,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+1.39",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "dii.now",
+       "dii.then"
+      ]
+     }
+    },
+    "fii.now": {
+     "value": 16.67,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "16.67%"
+    },
+    "fii.then": {
+     "value": 18.65,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "18.65%"
+    },
+    "fii.chg": {
+     "value": -1.98,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−1.98",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "fii.now",
+       "fii.then"
+      ]
+     }
+    },
+    "public.now": {
+     "value": 11.07,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "11.07%"
+    },
+    "public.then": {
+     "value": 10.91,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "10.91%"
+    },
+    "public.chg": {
+     "value": 0.16,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.16",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "public.now",
+       "public.then"
+      ]
+     }
+    },
+    "government.now": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.then": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.chg": {
+     "value": 0.0,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "0.00",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "government.now",
+       "government.then"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance Industries' promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From its shareholding filing for the quarter to Sep 2026, beside Sep 2025."
+    },
+    {
+     "kind": "table",
+     "title": "Who owns Reliance Industries, Sep 2026",
+     "columns": [
+      {
+       "key": "who",
+       "label": "Holder",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "now",
+       "label": "Sep 2026",
+       "type": "percent",
+       "priority": 1
+      },
+      {
+       "key": "then",
+       "label": "Sep 2025",
+       "type": "percent",
+       "priority": 2
+      },
+      {
+       "key": "change",
+       "label": "Change, points",
+       "type": "percent",
+       "priority": 1,
+       "changeOf": "now"
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Promoters"
+        },
+        "now": {
+         "cell": "promoters.now"
+        },
+        "then": {
+         "cell": "promoters.then"
+        },
+        "change": {
+         "cell": "promoters.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Indian institutions"
+        },
+        "now": {
+         "cell": "dii.now"
+        },
+        "then": {
+         "cell": "dii.then"
+        },
+        "change": {
+         "cell": "dii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Foreign institutions"
+        },
+        "now": {
+         "cell": "fii.now"
+        },
+        "then": {
+         "cell": "fii.then"
+        },
+        "change": {
+         "cell": "fii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Retail and others"
+        },
+        "now": {
+         "cell": "public.now"
+        },
+        "then": {
+         "cell": "public.then"
+        },
+        "change": {
+         "cell": "public.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Government"
+        },
+        "now": {
+         "cell": "government.now"
+        },
+        "then": {
+         "cell": "government.then"
+        },
+        "change": {
+         "cell": "government.chg"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "points",
+     "title": "What stands out",
+     "items": [
+      {
+       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+       "meaning": "The filing shows the holding at the quarter's end, not why it changed."
+      },
+      {
+       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, ownership, Reliance Industries, Sep 2026",
+       "link": "/stocks/RELIANCE#ownership"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "What dividends has Reliance Industries paid?"
+      },
+      {
+       "text": "How were Reliance Industries' latest results?"
+      },
+      {
+       "text": "What are Reliance Industries' strengths and risks?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-32 · large (Reliance Industries, plan gold)": {
+  "question": "Have Reliance's insiders bought or sold shares recently?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit has read no insider or takeover-code trade in Reliance's filings since 28 Nov 2026. That is what FinLit has read, not proof that no insider traded."
+    },
+    {
+     "kind": "scope",
+     "text": "About Reliance Industries."
+    },
+    {
+     "kind": "nothold",
+     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, insider trading disclosures filed with the exchange",
+       "link": "/stocks/RELIANCE#ownership"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "What dividends has Reliance paid?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-37 · large (Reliance Industries, plan gold)": {
+  "question": "When are Reliance's next results, and the record date for the dividend?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {
+    "div": {
+     "value": 5.5,
+     "unit": "inr",
+     "period": "ex-date 14 Aug 2026",
+     "basis": null,
+     "source": "s2",
+     "display": "₹5.50"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's board meets for its results on 19 Jan 2027, by the results calendar. Its last results came on 17 Oct 2026. No record date for the dividend is announced in its filings. Its last dividend was {div} a share, ex-date 14 Aug 2026.",
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "Dates as Reliance announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+    },
+    {
+     "kind": "table",
+     "title": "Reliance's dates",
+     "columns": [
+      {
+       "key": "what",
+       "label": "Event",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "on",
+       "label": "Date",
+       "type": "date",
+       "priority": 1
+      },
+      {
+       "key": "from",
+       "label": "Where it is from",
+       "type": "text",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Board meeting for results"
+        },
+        "on": {
+         "text": "19 Jan 2027"
+        },
+        "from": {
+         "text": "Results calendar"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Last results meeting"
+        },
+        "on": {
+         "text": "17 Oct 2026"
+        },
+        "from": {
+         "text": "Results calendar"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Last dividend, ex-date"
+        },
+        "on": {
+         "text": "14 Aug 2026"
+        },
+        "from": {
+         "text": "Corporate actions"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "watch",
+     "items": [
+      {
+       "measure": "The board meeting's outcome",
+       "text": "What the board decides, a dividend included, is filed with the exchange that day."
+      }
+     ],
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Results calendar, Reliance Industries, board meeting for results",
+       "link": "/results?symbol=RELIANCE"
+      },
+      {
+       "id": "s2",
+       "name": "FinLit company page, corporate actions, Reliance Industries",
+       "date": "2026-08-14",
+       "link": "/stocks/RELIANCE#events"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "What dividends has Reliance paid?"
+      },
+      {
+       "text": "What is a record date?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-41 · large (Reliance Industries, plan gold)": {
+  "question": "What are the main risks to Reliance's business?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": false,
+   "cells": {
+    "n": {
+     "value": 4,
+     "unit": "count",
+     "period": "annual report of 5 Aug 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "4"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's annual report of 5 Aug 2026 names {n} risks; the first three it lists are volatility in crude oil prices, changes in government policy on fuel pricing and competition in the telecom market.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From the risks section of Reliance's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page."
+    },
+    {
+     "kind": "table",
+     "title": "The risks Reliance names, in the order it lists them",
+     "columns": [
+      {
+       "key": "risk",
+       "label": "Risk, in its words",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "says",
+       "label": "What it says it could affect",
+       "type": "text",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Volatility in crude oil prices"
+        },
+        "says": {
+         "text": "could affect the margins of the oil to chemicals business"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Changes in government policy on fuel pricing"
+        },
+        "says": {
+         "text": "may affect realisations in the domestic market"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Competition in the telecom market"
+        },
+        "says": {
+         "text": "could put pressure on average revenue per user"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Cyber attacks on the digital platforms"
+        },
+        "says": {
+         "text": "could disrupt services and harm customer trust"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "page": 6,
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "How has Reliance changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-43 · large (Reliance Industries, plan gold)": {
+  "question": "How volatile is Reliance's stock (beta, 52-week range) compared with the market?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": true,
+   "cells": {
+    "hi": {
+     "value": 1608.8,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹1,608.80"
+    },
+    "lo": {
+     "value": 1114.85,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹1,114.85"
+    },
+    "px": {
+     "value": 1405.2,
+     "unit": "inr",
+     "period": "26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹1,405.20"
+    },
+    "vol": {
+     "value": 22.4,
+     "unit": "pct",
+     "period": "to 26 Dec 2026",
+     "basis": null,
+     "source": "s2",
+     "display": "22.4%"
+    },
+    "dd": {
+     "value": 31.0,
+     "unit": "pct",
+     "period": "since 27 Dec 2021",
+     "basis": null,
+     "source": "s2",
+     "display": "31.0%"
+    },
+    "beta": {
+     "value": 0.94,
+     "unit": "num",
+     "period": "about six months to 24 Dec 2026",
+     "basis": null,
+     "source": "s3",
+     "display": "0.94"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Reliance's yearly volatility is {vol}. It ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026. Its beta against the Nifty 50 is {beta}: it moved less than the index; one means moving with it.",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From FinLit's quote of 26 Dec 2026 and its price statistics, and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size."
+    },
+    {
+     "kind": "table",
+     "title": "How Reliance's share price moves",
+     "columns": [
+      {
+       "key": "m",
+       "label": "Measure",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "v",
+       "label": "Figure",
+       "type": "number",
+       "priority": 1
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week high"
+        },
+        "v": {
+         "cell": "hi"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week low"
+        },
+        "v": {
+         "cell": "lo"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Price"
+        },
+        "v": {
+         "cell": "px"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Volatility, yearly"
+        },
+        "v": {
+         "cell": "vol"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Deepest fall from a high"
+        },
+        "v": {
+         "cell": "dd"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Beta against the Nifty 50"
+        },
+        "v": {
+         "cell": "beta"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit quote, Reliance Industries",
+       "date": "2026-12-26",
+       "link": "/stocks/RELIANCE"
+      },
+      {
+       "id": "s2",
+       "name": "FinLit price statistics, Reliance Industries",
+       "date": "2026-12-26",
+       "link": "/stocks/RELIANCE#stats"
+      },
+      {
+       "id": "s3",
+       "name": "FinLit Prism report, Reliance Industries, technical",
+       "date": "2026-12-24",
+       "link": "/prism/RELIANCE"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Reliance's latest results?"
+      },
+      {
+       "text": "Who owns Reliance?"
+      },
+      {
+       "text": "What is beta?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-44 · large (Reliance Industries, plan gold)": {
+  "question": "Are there any accounting red flags in Reliance's latest annual report?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "RELIANCE",
+    "name": "Reliance Industries"
+   },
+   "private": true,
+   "cells": {
+    "sc.f": {
+     "value": 6,
+     "unit": "count",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "6"
+    },
+    "sc.m": {
+     "value": -2.6,
+     "unit": "num",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "−2.6"
+    },
+    "sc.z": {
+     "value": 2.9,
+     "unit": "num",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "2.9"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "The auditor's report in Reliance's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+    },
+    {
+     "kind": "scope",
+     "text": "From Reliance's newest annual report FinLit has read and its exchange filings, and FinLit's scores on its reported statements."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "We have issued an unmodified opinion on the consolidated financial statements.",
+       "speaker": "Reliance, annual report, page 4",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "table",
+     "title": "FinLit's accounting scores for Reliance, FY26",
+     "columns": [
+      {
+       "key": "s",
+       "label": "Score",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "v",
+       "label": "Reliance",
+       "type": "number",
+       "priority": 1
+      },
+      {
+       "key": "m",
+       "label": "What it measures",
+       "type": "text",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "s": {
+         "text": "Piotroski F-score"
+        },
+        "v": {
+         "cell": "sc.f"
+        },
+        "m": {
+         "text": "Nine tests of profit, debt and efficiency, scored as how many it passes out of nine"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "s": {
+         "text": "Beneish M-score"
+        },
+        "v": {
+         "cell": "sc.m"
+        },
+        "m": {
+         "text": "A formula of eight ratios built to spot profit that may have been inflated"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "s": {
+         "text": "Altman Z-score"
+        },
+        "v": {
+         "cell": "sc.z"
+        },
+        "m": {
+         "text": "A formula of five ratios built to gauge the risk of financial distress"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s2"
+     ]
+    },
+    {
+     "kind": "howtoread",
+     "text": "These scores are worked out by formula from the reported statements. They point to figures worth reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Reliance Industries, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "FinLit accounting checks, Reliance Industries, FY26",
+       "link": "/stocks/RELIANCE#earnings-quality"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Has Reliance's auditor qualified its accounts?"
+      },
+      {
+       "text": "What are Reliance's contingent liabilities?"
+      },
+      {
+       "text": "How were Reliance's latest results?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-02 · bank (HDFC Bank, plan silver)": {
+  "question": "What are HDFC Bank's business segments and how much does each bring in?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {
+    "b.0": {
+     "value": 260000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹2,60,000 crore",
+     "short": "2,60,000"
+    },
+    "b.1": {
+     "value": 120000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹1,20,000 crore",
+     "short": "1,20,000"
+    },
+    "b.2": {
+     "value": 90000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹90,000 crore",
+     "short": "90,000"
+    },
+    "b.3": {
+     "value": 100000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹1,00,000 crore",
+     "short": "1,00,000"
+    },
+    "b.total": {
+     "value": 570000.0,
+     "unit": "inr_cr",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "₹5,70,000 crore",
+     "short": "5,70,000",
+     "derived": {
+      "formula": "the segments' revenue added up",
+      "op": "sum",
+      "inputs": [
+       "b.0",
+       "b.1",
+       "b.2",
+       "b.3"
+      ]
+     }
+    },
+    "b.0.share": {
+     "value": 45.6,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "45.6%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.0",
+       "b.total"
+      ]
+     }
+    },
+    "b.0.was": {
+     "value": 220000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹2,20,000 crore",
+     "short": "2,20,000"
+    },
+    "b.0.chg": {
+     "value": 18.2,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "18.2%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.0",
+       "b.0.was"
+      ]
+     }
+    },
+    "b.1.share": {
+     "value": 21.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "21.1%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.1",
+       "b.total"
+      ]
+     }
+    },
+    "b.1.was": {
+     "value": 110000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹1,10,000 crore",
+     "short": "1,10,000"
+    },
+    "b.1.chg": {
+     "value": 9.1,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "9.1%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.1",
+       "b.1.was"
+      ]
+     }
+    },
+    "b.3.share": {
+     "value": 17.5,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "17.5%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.3",
+       "b.total"
+      ]
+     }
+    },
+    "b.3.was": {
+     "value": 80000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹80,000 crore",
+     "short": "80,000"
+    },
+    "b.3.chg": {
+     "value": 25.0,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "25.0%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.3",
+       "b.3.was"
+      ]
+     }
+    },
+    "b.2.share": {
+     "value": 15.8,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "15.8%",
+     "derived": {
+      "formula": "the segment's revenue as a part of the segments' total",
+      "op": "share",
+      "inputs": [
+       "b.2",
+       "b.total"
+      ]
+     }
+    },
+    "b.2.was": {
+     "value": 85000.0,
+     "unit": "inr_cr",
+     "period": "FY25",
+     "basis": "consolidated",
+     "source": "s2",
+     "display": "₹85,000 crore",
+     "short": "85,000"
+    },
+    "b.2.chg": {
+     "value": 5.9,
+     "unit": "pct",
+     "period": "FY26",
+     "basis": "consolidated",
+     "source": "s1",
+     "display": "5.9%",
+     "derived": {
+      "formula": "the change on FY25",
+      "op": "growth",
+      "inputs": [
+       "b.2",
+       "b.2.was"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Retail Banking was HDFC Bank's largest segment in FY26, with {b.0.share} of the revenue its segments added up to ({b.0}).",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From HDFC Bank's own segment tables, as printed in its filings, for FY26. Each share is of the segments' revenue added up, before sales between segments are taken out. Consolidated: the whole group, its subsidiaries included."
+    },
+    {
+     "kind": "table",
+     "title": "HDFC Bank's revenue by segment, FY26",
+     "columns": [
+      {
+       "key": "seg",
+       "label": "Segment",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "rev",
+       "label": "Revenue",
+       "type": "money",
+       "priority": 1
+      },
+      {
+       "key": "share",
+       "label": "Share",
+       "type": "percent",
+       "priority": 1
+      },
+      {
+       "key": "chg",
+       "label": "Change on FY25",
+       "type": "percent",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Retail Banking"
+        },
+        "rev": {
+         "cell": "b.0"
+        },
+        "share": {
+         "cell": "b.0.share"
+        },
+        "chg": {
+         "cell": "b.0.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Wholesale Banking"
+        },
+        "rev": {
+         "cell": "b.1"
+        },
+        "share": {
+         "cell": "b.1.share"
+        },
+        "chg": {
+         "cell": "b.1.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Insurance services"
+        },
+        "rev": {
+         "cell": "b.3"
+        },
+        "share": {
+         "cell": "b.3.share"
+        },
+        "chg": {
+         "cell": "b.3.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "seg": {
+         "text": "Treasury"
+        },
+        "rev": {
+         "cell": "b.2"
+        },
+        "share": {
+         "cell": "b.2.share"
+        },
+        "chg": {
+         "cell": "b.2.chg"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "chart",
+     "form": "bar",
+     "title": "Retail Banking brings in about half of HDFC Bank's segment revenue, FY26",
+     "unit": "pct",
+     "x": [
+      "Retail Banking",
+      "Wholesale Banking",
+      "Insurance services",
+      "Treasury"
+     ],
+     "series": [
+      {
+       "name": "Share of revenue",
+       "values": [
+        45.6,
+        21.1,
+        17.5,
+        15.8
+       ]
+      }
+     ],
+     "source": "s1",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "points",
+     "title": "What changed on FY25",
+     "items": [
+      {
+       "claim": "Insurance services grew the most on FY25: {b.3.chg}.",
+       "source": "s1"
+      },
+      {
+       "claim": "Treasury grew the least on FY25: {b.2.chg}.",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "annual results, FY26",
+       "date": "2026-05-10",
+       "page": 12,
+       "link": "https://example.invalid/f.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "annual results, FY25",
+       "date": "2026-05-10",
+       "page": 12,
+       "link": "https://example.invalid/f.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-05 · bank (HDFC Bank, plan silver)": {
+  "question": "What is HDFC Bank's market share, and how has it changed?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold HDFC Bank's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'."
+    },
+    {
+     "kind": "scope",
+     "text": "About HDFC Bank."
+    },
+    {
+     "kind": "nothold",
+     "text": "Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, HDFC Bank",
+       "link": "/stocks/HDFCBANK"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who are HDFC Bank's peers?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-19 · bank (HDFC Bank, plan silver)": {
+  "question": "What are HDFC Bank's contingent liabilities, and are any of them material?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "HDFC Bank's annual report of 5 Aug 2026 lists these contingent liabilities, in its own words."
+    },
+    {
+     "kind": "scope",
+     "text": "From HDFC Bank's own documents: its annual report of 5 Aug 2026."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "Contingent liabilities include guarantees given on behalf of constituents and bills for collection.",
+       "speaker": "HDFC Bank, annual report, page 2",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't judge whether any of these is material; the annual report's notes give each amount and its status."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-25 · bank (HDFC Bank, plan silver)": {
+  "question": "Who runs HDFC Bank, and what is their track record?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what HDFC Bank's newest annual report says on who runs it. Its exchange filing of 5 Oct 2026 records: appointment of Mr S Iyer as Group Head, Retail Assets."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for HDFC Bank."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the corporate governance report in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, filed with the exchange",
+       "date": "2026-10-05",
+       "link": "https://example.invalid/x.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-26 · bank (HDFC Bank, plan silver)": {
+  "question": "How much is HDFC Bank's CEO paid compared with the median employee?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold the ratio of HDFC Bank's chief executive's pay to the median employee's. It is printed in the directors' report of HDFC Bank's annual report of 5 Aug 2026, linked below."
+    },
+    {
+     "kind": "scope",
+     "text": "About HDFC Bank."
+    },
+    {
+     "kind": "nothold",
+     "text": "Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who runs HDFC Bank?"
+      },
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-27 · bank (HDFC Bank, plan silver)": {
+  "question": "Are there related-party transactions at HDFC Bank worth knowing about?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what HDFC Bank's newest annual report says on related-party transactions."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for HDFC Bank."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the related-party note in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, filings",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-28 · bank (HDFC Bank, plan silver)": {
+  "question": "Has HDFC Bank's auditor resigned or qualified the accounts recently?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "The auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+    },
+    {
+     "kind": "scope",
+     "text": "From HDFC Bank's own documents: its annual report of 5 Aug 2026."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "In our opinion, the financial statements give a true and fair view; we have issued an unmodified opinion.",
+       "speaker": "HDFC Bank, annual report, page 3",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-31 · bank (HDFC Bank, plan silver)": {
+  "question": "Have FIIs or mutual funds been buying or selling HDFC Bank?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {
+    "promoters.now": {
+     "value": 50.44,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "50.44%"
+    },
+    "promoters.then": {
+     "value": 50.01,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "50.01%"
+    },
+    "promoters.chg": {
+     "value": 0.43,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.43",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "promoters.now",
+       "promoters.then"
+      ]
+     }
+    },
+    "dii.now": {
+     "value": 21.72,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "21.72%"
+    },
+    "dii.then": {
+     "value": 20.33,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "20.33%"
+    },
+    "dii.chg": {
+     "value": 1.39,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+1.39",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "dii.now",
+       "dii.then"
+      ]
+     }
+    },
+    "fii.now": {
+     "value": 16.67,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "16.67%"
+    },
+    "fii.then": {
+     "value": 18.65,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "18.65%"
+    },
+    "fii.chg": {
+     "value": -1.98,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−1.98",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "fii.now",
+       "fii.then"
+      ]
+     }
+    },
+    "public.now": {
+     "value": 11.07,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "11.07%"
+    },
+    "public.then": {
+     "value": 10.91,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "10.91%"
+    },
+    "public.chg": {
+     "value": 0.16,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.16",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "public.now",
+       "public.then"
+      ]
+     }
+    },
+    "government.now": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.then": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.chg": {
+     "value": 0.0,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "0.00",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "government.now",
+       "government.then"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "HDFC Bank's promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From its shareholding filing for the quarter to Sep 2026, beside Sep 2025."
+    },
+    {
+     "kind": "table",
+     "title": "Who owns HDFC Bank, Sep 2026",
+     "columns": [
+      {
+       "key": "who",
+       "label": "Holder",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "now",
+       "label": "Sep 2026",
+       "type": "percent",
+       "priority": 1
+      },
+      {
+       "key": "then",
+       "label": "Sep 2025",
+       "type": "percent",
+       "priority": 2
+      },
+      {
+       "key": "change",
+       "label": "Change, points",
+       "type": "percent",
+       "priority": 1,
+       "changeOf": "now"
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Promoters"
+        },
+        "now": {
+         "cell": "promoters.now"
+        },
+        "then": {
+         "cell": "promoters.then"
+        },
+        "change": {
+         "cell": "promoters.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Indian institutions"
+        },
+        "now": {
+         "cell": "dii.now"
+        },
+        "then": {
+         "cell": "dii.then"
+        },
+        "change": {
+         "cell": "dii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Foreign institutions"
+        },
+        "now": {
+         "cell": "fii.now"
+        },
+        "then": {
+         "cell": "fii.then"
+        },
+        "change": {
+         "cell": "fii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Retail and others"
+        },
+        "now": {
+         "cell": "public.now"
+        },
+        "then": {
+         "cell": "public.then"
+        },
+        "change": {
+         "cell": "public.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Government"
+        },
+        "now": {
+         "cell": "government.now"
+        },
+        "then": {
+         "cell": "government.then"
+        },
+        "change": {
+         "cell": "government.chg"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "points",
+     "title": "What stands out",
+     "items": [
+      {
+       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+       "meaning": "The filing shows the holding at the quarter's end, not why it changed."
+      },
+      {
+       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, ownership, HDFC Bank, Sep 2026",
+       "link": "/stocks/HDFCBANK#ownership"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "What dividends has HDFC Bank paid?"
+      },
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "What are HDFC Bank's strengths and risks?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-32 · bank (HDFC Bank, plan silver)": {
+  "question": "Have HDFC Bank's insiders bought or sold shares recently?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {
+    "t.0.n": {
+     "value": 12000,
+     "unit": "count",
+     "period": "19 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "12,000"
+    },
+    "t.0.after": {
+     "value": 0.01,
+     "unit": "pct2",
+     "period": "19 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "0.01%"
+    },
+    "t.1.n": {
+     "value": 2000,
+     "unit": "count",
+     "period": "2 Dec 2026",
+     "basis": null,
+     "source": "s2",
+     "display": "2,000"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "The latest trade FinLit has read: Rahul Sharma (designated person) sold {t.0.n} shares of HDFC Bank on 19 Dec 2026. The table lists the latest two, newest first.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "Trades by promoters, directors, key managers and large holders, as they filed them with the exchange, read since 28 Nov 2026."
+    },
+    {
+     "kind": "table",
+     "title": "Insider trades in HDFC Bank, as filed",
+     "columns": [
+      {
+       "key": "on",
+       "label": "Traded",
+       "type": "date",
+       "priority": 1
+      },
+      {
+       "key": "who",
+       "label": "Who",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "did",
+       "label": "Bought or sold",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "n",
+       "label": "Shares",
+       "type": "number",
+       "priority": 2
+      },
+      {
+       "key": "after",
+       "label": "Holding after",
+       "type": "percent",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "on": {
+         "text": "19 Dec 2026"
+        },
+        "who": {
+         "text": "Rahul Sharma (designated person)"
+        },
+        "did": {
+         "text": "Sold"
+        },
+        "n": {
+         "cell": "t.0.n"
+        },
+        "after": {
+         "cell": "t.0.after"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "on": {
+         "text": "2 Dec 2026"
+        },
+        "who": {
+         "text": "Asha Rao (director)"
+        },
+        "did": {
+         "text": "Bought"
+        },
+        "n": {
+         "cell": "t.1.n"
+        },
+        "after": {
+         "blank": "not given in the form"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Insider trade (Form C), HDFC Bank",
+       "date": "2026-12-22",
+       "link": "https://example.invalid/c1.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "Insider trade (Form C), HDFC Bank",
+       "date": "2026-12-04",
+       "link": "https://example.invalid/c2.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "What dividends has HDFC Bank paid?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-37 · bank (HDFC Bank, plan silver)": {
+  "question": "When are HDFC Bank's next results, and the record date for the dividend?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {
+    "div": {
+     "value": 22.0,
+     "unit": "inr",
+     "period": "ex-date 27 Jun 2026",
+     "basis": null,
+     "source": "s3",
+     "display": "₹22.00"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "HDFC Bank's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. Its last results came on 18 Oct 2026. Its last dividend was {div} a share, ex-date 27 Jun 2026, record date 27 Jun 2026.",
+     "sources": [
+      "s3"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "Dates as HDFC Bank announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+    },
+    {
+     "kind": "table",
+     "title": "HDFC Bank's dates",
+     "columns": [
+      {
+       "key": "what",
+       "label": "Event",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "on",
+       "label": "Date",
+       "type": "date",
+       "priority": 1
+      },
+      {
+       "key": "from",
+       "label": "Where it is from",
+       "type": "text",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Board meeting for results"
+        },
+        "on": {
+         "text": "16 Jan 2027"
+        },
+        "from": {
+         "text": "Its notice of 22 Dec 2026"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Last results meeting"
+        },
+        "on": {
+         "text": "18 Oct 2026"
+        },
+        "from": {
+         "text": "Results calendar"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "what": {
+         "text": "Last dividend, ex-date and record date"
+        },
+        "on": {
+         "text": "27 Jun 2026"
+        },
+        "from": {
+         "text": "Corporate actions and its record-date filing"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "kind": "watch",
+     "items": [
+      {
+       "measure": "The board meeting's outcome",
+       "text": "What the board decides, a dividend included, is filed with the exchange that day."
+      }
+     ],
+     "sources": [
+      "s3"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, notice of a board meeting, filed with the exchange",
+       "date": "2026-12-22",
+       "link": "https://example.invalid/n.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "HDFC Bank, record date for the dividend, filed with the exchange",
+       "date": "2026-06-20",
+       "link": "https://example.invalid/rd.pdf"
+      },
+      {
+       "id": "s3",
+       "name": "FinLit company page, corporate actions, HDFC Bank",
+       "date": "2026-06-27",
+       "link": "/stocks/HDFCBANK#events"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "What dividends has HDFC Bank paid?"
+      },
+      {
+       "text": "What is a record date?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-41 · bank (HDFC Bank, plan silver)": {
+  "question": "What are the main risks to HDFC Bank's business?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": false,
+   "cells": {
+    "n": {
+     "value": 3,
+     "unit": "count",
+     "period": "annual report of 5 Aug 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "3"
+    },
+    "fig.0": {
+     "value": 1.42,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s2",
+     "display": "1.42%"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "HDFC Bank's annual report of 5 Aug 2026 names {n} risks: deterioration in the credit quality of borrowers, changes in interest rates and failure of technology systems.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From the risks section of HDFC Bank's annual report of 5 Aug 2026, as FinLit read it, each risk checked on its page."
+    },
+    {
+     "kind": "table",
+     "title": "The risks HDFC Bank names, in the order it lists them",
+     "columns": [
+      {
+       "key": "risk",
+       "label": "Risk, in its words",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "says",
+       "label": "What it says it could affect",
+       "type": "text",
+       "priority": 2
+      },
+      {
+       "key": "fig",
+       "label": "FinLit's figure",
+       "type": "number",
+       "priority": 2
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Deterioration in the credit quality of borrowers"
+        },
+        "says": {
+         "text": "could increase loan losses and provisions"
+        },
+        "fig": {
+         "cell": "fig.0"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Changes in interest rates"
+        },
+        "says": {
+         "text": "may compress the net interest margin"
+        },
+        "fig": {
+         "blank": "FinLit holds no figure for this risk."
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "risk": {
+         "text": "Failure of technology systems"
+        },
+        "says": {
+         "text": "could disrupt banking services to customers"
+        },
+        "fig": {
+         "blank": "FinLit holds no figure for this risk."
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "howtoread",
+     "text": "FinLit's figure beside a risk is gross bad loans as a share of loans, for deterioration in the credit quality of borrowers. It shows where the risk would touch the accounts, not how likely it is.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't rank these risks or say how likely each is: they are the company's own list."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "page": 4,
+       "link": "https://example.invalid/ar.pdf"
+      },
+      {
+       "id": "s2",
+       "name": "HDFC Bank, results filing, asset quality",
+       "date": "2026-10-18",
+       "link": "https://example.invalid/r.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "How has HDFC Bank changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-43 · bank (HDFC Bank, plan silver)": {
+  "question": "How volatile is HDFC Bank's stock (beta, 52-week range) compared with the market?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": true,
+   "cells": {
+    "hi": {
+     "value": 1020.5,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹1,020.50"
+    },
+    "lo": {
+     "value": 760.0,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹760.00"
+    },
+    "px": {
+     "value": 980.3,
+     "unit": "inr",
+     "period": "26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹980.30"
+    },
+    "vol": {
+     "value": 18.9,
+     "unit": "pct",
+     "period": "to 26 Dec 2026",
+     "basis": null,
+     "source": "s2",
+     "display": "18.9%"
+    },
+    "dd": {
+     "value": 25.4,
+     "unit": "pct",
+     "period": "since 27 Dec 2021",
+     "basis": null,
+     "source": "s2",
+     "display": "25.4%"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "HDFC Bank's yearly volatility is {vol}. It ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026.",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From FinLit's quote of 26 Dec 2026 and its price statistics."
+    },
+    {
+     "kind": "table",
+     "title": "How HDFC Bank's share price moves",
+     "columns": [
+      {
+       "key": "m",
+       "label": "Measure",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "v",
+       "label": "Figure",
+       "type": "number",
+       "priority": 1
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week high"
+        },
+        "v": {
+         "cell": "hi"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week low"
+        },
+        "v": {
+         "cell": "lo"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Price"
+        },
+        "v": {
+         "cell": "px"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Volatility, yearly"
+        },
+        "v": {
+         "cell": "vol"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Deepest fall from a high"
+        },
+        "v": {
+         "cell": "dd"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit's beta is part of the Gold and Platinum plans."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit quote, HDFC Bank",
+       "date": "2026-12-26",
+       "link": "/stocks/HDFCBANK"
+      },
+      {
+       "id": "s2",
+       "name": "FinLit price statistics, HDFC Bank",
+       "date": "2026-12-26",
+       "link": "/stocks/HDFCBANK#stats"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were HDFC Bank's latest results?"
+      },
+      {
+       "text": "Who owns HDFC Bank?"
+      },
+      {
+       "text": "What is beta?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-44 · bank (HDFC Bank, plan silver)": {
+  "question": "Are there any accounting red flags in HDFC Bank's latest annual report?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "HDFCBANK",
+    "name": "HDFC Bank"
+   },
+   "private": true,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "The auditor's report in HDFC Bank's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025."
+    },
+    {
+     "kind": "scope",
+     "text": "From HDFC Bank's newest annual report FinLit has read and its exchange filings."
+    },
+    {
+     "kind": "quote",
+     "items": [
+      {
+       "text": "In our opinion, the financial statements give a true and fair view; we have issued an unmodified opinion.",
+       "speaker": "HDFC Bank, annual report, page 3",
+       "source": "s1"
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans."
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "HDFC Bank, annual report, filed 5 Aug 2026",
+       "date": "2026-08-05",
+       "link": "https://example.invalid/ar.pdf"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Has HDFC Bank's auditor qualified its accounts?"
+      },
+      {
+       "text": "What are HDFC Bank's contingent liabilities?"
+      },
+      {
+       "text": "How were HDFC Bank's latest results?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-02 · small (Stylam Industries, plan basic)": {
+  "question": "What are Stylam's business segments and how much does each bring in?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read Stylam's revenue by segment yet."
+    },
+    {
+     "kind": "scope",
+     "text": "From the results filings FinLit keeps for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints its revenue by segment in its quarterly results and its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, results filing",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-05 · small (Stylam Industries, plan basic)": {
+  "question": "What is Stylam's market share, and how has it changed?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold Stylam's market share: that needs the whole market's figures, unlisted companies' included, and FinLit holds only the listed companies'."
+    },
+    {
+     "kind": "scope",
+     "text": "About Stylam Industries."
+    },
+    {
+     "kind": "nothold",
+     "text": "Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, Stylam Industries",
+       "link": "/stocks/STYLAMIND"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who are Stylam's peers?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-19 · small (Stylam Industries, plan basic)": {
+  "question": "What are Stylam's contingent liabilities, and are any of them material?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what Stylam's newest annual report says on contingent liabilities, litigation and guarantees."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the notes to the accounts in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-25 · small (Stylam Industries, plan basic)": {
+  "question": "Who runs Stylam, and what is their track record?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what Stylam's newest annual report says on who runs it."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the corporate governance report in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-26 · small (Stylam Industries, plan basic)": {
+  "question": "How much is Stylam's CEO paid compared with the median employee?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit doesn't hold the ratio of Stylam's chief executive's pay to the median employee's. It is printed in the directors' report of the annual report; FinLit hasn't read one of these yet."
+    },
+    {
+     "kind": "scope",
+     "text": "About Stylam Industries."
+    },
+    {
+     "kind": "nothold",
+     "text": "Every listed company must print each director's pay as a multiple of the median employee's, and the rise in each, in that part of the annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who runs Stylam?"
+      },
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-27 · small (Stylam Industries, plan basic)": {
+  "question": "Are there related-party transactions at Stylam worth knowing about?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what Stylam's newest annual report says on related-party transactions."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the related-party note in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-28 · small (Stylam Industries, plan basic)": {
+  "question": "Has Stylam's auditor resigned or qualified the accounts recently?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in its annual report, before the accounts.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-31 · small (Stylam Industries, plan basic)": {
+  "question": "Have FIIs or mutual funds been buying or selling Stylam?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {
+    "promoters.now": {
+     "value": 50.44,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "50.44%"
+    },
+    "promoters.then": {
+     "value": 50.01,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "50.01%"
+    },
+    "promoters.chg": {
+     "value": 0.43,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.43",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "promoters.now",
+       "promoters.then"
+      ]
+     }
+    },
+    "dii.now": {
+     "value": 21.72,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "21.72%"
+    },
+    "dii.then": {
+     "value": 20.33,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "20.33%"
+    },
+    "dii.chg": {
+     "value": 1.39,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+1.39",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "dii.now",
+       "dii.then"
+      ]
+     }
+    },
+    "fii.now": {
+     "value": 16.67,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "16.67%"
+    },
+    "fii.then": {
+     "value": 18.65,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "18.65%"
+    },
+    "fii.chg": {
+     "value": -1.98,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "−1.98",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "fii.now",
+       "fii.then"
+      ]
+     }
+    },
+    "public.now": {
+     "value": 11.07,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "11.07%"
+    },
+    "public.then": {
+     "value": 10.91,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "10.91%"
+    },
+    "public.chg": {
+     "value": 0.16,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "+0.16",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "public.now",
+       "public.then"
+      ]
+     }
+    },
+    "government.now": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.then": {
+     "value": 0.09,
+     "unit": "pct2",
+     "period": "Sep 2025",
+     "basis": null,
+     "source": "s1",
+     "display": "0.09%"
+    },
+    "government.chg": {
+     "value": 0.0,
+     "unit": "pts2",
+     "period": "Sep 2026",
+     "basis": null,
+     "source": "s1",
+     "signed": true,
+     "display": "0.00",
+     "derived": {
+      "formula": "the holding now less the holding a year earlier",
+      "op": "difference",
+      "inputs": [
+       "government.now",
+       "government.then"
+      ]
+     }
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Stylam Industries' promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From its shareholding filing for the quarter to Sep 2026, beside Sep 2025."
+    },
+    {
+     "kind": "table",
+     "title": "Who owns Stylam Industries, Sep 2026",
+     "columns": [
+      {
+       "key": "who",
+       "label": "Holder",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "now",
+       "label": "Sep 2026",
+       "type": "percent",
+       "priority": 1
+      },
+      {
+       "key": "then",
+       "label": "Sep 2025",
+       "type": "percent",
+       "priority": 2
+      },
+      {
+       "key": "change",
+       "label": "Change, points",
+       "type": "percent",
+       "priority": 1,
+       "changeOf": "now"
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Promoters"
+        },
+        "now": {
+         "cell": "promoters.now"
+        },
+        "then": {
+         "cell": "promoters.then"
+        },
+        "change": {
+         "cell": "promoters.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Indian institutions"
+        },
+        "now": {
+         "cell": "dii.now"
+        },
+        "then": {
+         "cell": "dii.then"
+        },
+        "change": {
+         "cell": "dii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Foreign institutions"
+        },
+        "now": {
+         "cell": "fii.now"
+        },
+        "then": {
+         "cell": "fii.then"
+        },
+        "change": {
+         "cell": "fii.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Retail and others"
+        },
+        "now": {
+         "cell": "public.now"
+        },
+        "then": {
+         "cell": "public.then"
+        },
+        "change": {
+         "cell": "public.chg"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "who": {
+         "text": "Government"
+        },
+        "now": {
+         "cell": "government.now"
+        },
+        "then": {
+         "cell": "government.then"
+        },
+        "change": {
+         "cell": "government.chg"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "points",
+     "title": "What stands out",
+     "items": [
+      {
+       "claim": "Foreign institutions hold less than a year ago: {fii.now} of the shares, against {fii.then}.",
+       "meaning": "The filing shows the holding at the quarter's end, not why it changed."
+      },
+      {
+       "claim": "Indian institutions hold more than a year ago: {dii.now} of the shares, against {dii.then}."
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold their part apart, or which funds bought or sold."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit company report, ownership, Stylam Industries, Sep 2026",
+       "link": "/stocks/STYLAMIND#ownership"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "What dividends has Stylam Industries paid?"
+      },
+      {
+       "text": "How were Stylam Industries' latest results?"
+      },
+      {
+       "text": "What are Stylam Industries' strengths and risks?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-32 · small (Stylam Industries, plan basic)": {
+  "question": "Have Stylam's insiders bought or sold shares recently?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit has read no insider or takeover-code trade in Stylam's filings since 28 Nov 2026. That is what FinLit has read, not proof that no insider traded."
+    },
+    {
+     "kind": "scope",
+     "text": "About Stylam Industries."
+    },
+    {
+     "kind": "nothold",
+     "text": "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, insider trading disclosures filed with the exchange",
+       "link": "/stocks/STYLAMIND#ownership"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "What dividends has Stylam paid?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-37 · small (Stylam Industries, plan basic)": {
+  "question": "When are Stylam's next results, and the record date for the dividend?",
+  "doc": {
+   "v": 1,
+   "type": "figure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit has no date for the next results yet: it found none in Stylam's notices to the exchange up to 27 Dec 2026. Its last results came on 10 Nov 2026. No record date for the dividend is announced in its filings."
+    },
+    {
+     "kind": "scope",
+     "text": "Dates as Stylam announced them to the exchange, read on 27 Dec 2026. A date not yet announced is never guessed."
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit read Stylam's notices to the exchange up to 27 Dec 2026 and found no date of these.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, exchange filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "What dividends has Stylam paid?"
+      },
+      {
+       "text": "What is a record date?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-41 · small (Stylam Industries, plan basic)": {
+  "question": "What are the main risks to Stylam's business?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": false,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read what Stylam's newest annual report says on the risks it names."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "A company prints this in the directors' report in its annual report.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "How has Stylam changed over the last five years?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-43 · small (Stylam Industries, plan basic)": {
+  "question": "How volatile is Stylam's stock (beta, 52-week range) compared with the market?",
+  "doc": {
+   "v": 1,
+   "type": "measure",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": true,
+   "cells": {
+    "hi": {
+     "value": 2650.0,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹2,650.00"
+    },
+    "lo": {
+     "value": 1720.0,
+     "unit": "inr",
+     "period": "52 weeks to 26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹1,720.00"
+    },
+    "px": {
+     "value": 2210.0,
+     "unit": "inr",
+     "period": "26 Dec 2026",
+     "basis": null,
+     "source": "s1",
+     "display": "₹2,210.00"
+    }
+   },
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "Stylam's share price ranged from {lo} to {hi} over the 52 weeks to 26 Dec 2026, and stood at {px}.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "scope",
+     "text": "From FinLit's quote of 26 Dec 2026."
+    },
+    {
+     "kind": "table",
+     "title": "How Stylam's share price moves",
+     "columns": [
+      {
+       "key": "m",
+       "label": "Measure",
+       "type": "text",
+       "priority": 1
+      },
+      {
+       "key": "v",
+       "label": "Figure",
+       "type": "number",
+       "priority": 1
+      }
+     ],
+     "rows": [
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week high"
+        },
+        "v": {
+         "cell": "hi"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "52-week low"
+        },
+        "v": {
+         "cell": "lo"
+        }
+       }
+      },
+      {
+       "good": "none",
+       "cells": {
+        "m": {
+         "text": "Price"
+        },
+        "v": {
+         "cell": "px"
+        }
+       }
+      }
+     ],
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan. FinLit's beta is part of the Gold and Platinum plans."
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "FinLit quote, Stylam Industries",
+       "date": "2026-12-26",
+       "link": "/stocks/STYLAMIND"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "How were Stylam's latest results?"
+      },
+      {
+       "text": "Who owns Stylam?"
+      },
+      {
+       "text": "What is beta?"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "COM-44 · small (Stylam Industries, plan basic)": {
+  "question": "Are there any accounting red flags in Stylam's latest annual report?",
+  "doc": {
+   "v": 1,
+   "type": "report",
+   "subject": {
+    "kind": "company",
+    "id": "STYLAMIND",
+    "name": "Stylam Industries"
+   },
+   "private": true,
+   "cells": {},
+   "blocks": [
+    {
+     "kind": "verdict",
+     "text": "FinLit hasn't read the auditor's report in Stylam's newest annual report. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed."
+    },
+    {
+     "kind": "scope",
+     "text": "From the documents FinLit holds for Stylam."
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans."
+    },
+    {
+     "kind": "nothold",
+     "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores.",
+     "sources": [
+      "s1"
+     ]
+    },
+    {
+     "kind": "sources",
+     "items": [
+      {
+       "id": "s1",
+       "name": "Stylam Industries, filings",
+       "link": "/stocks/STYLAMIND#filings"
+      }
+     ]
+    },
+    {
+     "kind": "followups",
+     "items": [
+      {
+       "text": "Has Stylam's auditor qualified its accounts?"
+      },
+      {
+       "text": "What are Stylam's contingent liabilities?"
+      },
+      {
+       "text": "How were Stylam's latest results?"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
