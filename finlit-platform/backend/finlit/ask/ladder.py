@@ -4816,7 +4816,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         said = " ".join(x[2:].strip() for x in e.args[0])
         from .nearest import opener_leads
         if op and opener_leads(question):        # the meaning is the answer: it first, then what the reads could not give, then the rest
-            first, rest = text.split("\n", 1)
+            cut = text.split("\n", op.count("\n") + 1)       # the opener is one line per term asked (a list of terms: several)
+            first, rest = "\n".join(cut[:-1]), cut[-1]
             return {"rung": "have", "text": first + "\n" + said + "\n" + rest, "calls": [], "tools": [], "pages": links}
         return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
