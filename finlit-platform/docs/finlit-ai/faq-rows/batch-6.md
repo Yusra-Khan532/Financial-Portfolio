@@ -15,7 +15,7 @@ Correlation measures how closely two assets' returns move together, from +1 (alw
 ## PEQ-11: How have PE returns compared with public markets over 10 and 20 years?
 Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest
 
-FinLit holds no official record comparing private equity returns with public markets over 10 or 20 years, so FinLit can't give one. Such comparisons usually use a public market equivalent: the fund's cash calls and payouts are replayed as purchases and sales of an index, and the two results are set side by side. They depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.
+A private fund's return is compared with public markets through a public market equivalent, which replays its cash calls and payouts as index purchases and sales; FinLit holds no official record of that comparison over 10 or 20 years. The two results are set side by side, and such comparisons depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.
 
 ## PEQ-13: What is the spread between top-quartile and median PE funds?
 Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest

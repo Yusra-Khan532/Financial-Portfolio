@@ -91,3 +91,15 @@ The real effective exchange rate (REER) is a currency's value against its tradin
 Page: B84, /learn/economy/stock-tips-and-guaranteed-returns
 
 A SEBI-registered investment adviser gives advice for the client's own benefit, including financial planning, for a fee, while a research analyst publishes research reports and recommendations on securities or public offers, under two separate sets of SEBI rules. Under the Investment Advisers Regulations, 2013 (as amended up to 25 Nov 2025), investment advice is advice on investing in or dealing in securities and on a portfolio, given for the client's benefit; trading calls are not investment advice, and nor is advice in widely available newspapers or broadcasts. Under the Research Analysts Regulations, 2014 (as amended up to 10 Oct 2026), a research analyst is paid to provide research services, such as preparing or issuing research reports or analysis; general market commentary, discussion of broad indices and statistical summaries are not research reports. A research entity that also does broking or investment banking must segregate its research from its other activities. As on 23 Dec 2026 SEBI listed 1,119 investment advisers and 2,510 research analysts, as the answer on who may give stock tips explains. What to watch: which of the two a person is registered as, and the registration number, on SEBI's intermediaries page.
+
+Rewrites: two older rows now open on what the page holds and name what FinLit has no record of in the same sentence.
+
+## CTY-CN-03: What stimulus has Beijing announced this year, and how big is it?
+Page: B56
+
+The European Commission's Autumn 2026 forecast describes China's growth as reliant on policy support and external demand, with weak household consumption and a property sector still weighing on activity; FinLit holds no official list of Beijing's stimulus measures or their sizes. The same forecast, of November 2026, projects China's growth at 4.5% in 2026 and 4.4% in 2027. What to watch: the Commission's next forecast.
+
+## PEQ-11: How have PE returns compared with public markets over 10 and 20 years?
+Page: B60
+
+A private fund's return is compared with public markets through a public market equivalent, which replays its cash calls and payouts as index purchases and sales; FinLit holds no official record of that comparison over 10 or 20 years. The two results are set side by side, and such comparisons depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.

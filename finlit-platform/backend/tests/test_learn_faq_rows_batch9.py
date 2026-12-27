@@ -12,7 +12,10 @@ from finlit.learn import pack
 TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-9.md"
 ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b", re.I)
 
-REWRITES = []
+REWRITES = [   # older rows that opened on "not held": they now open on what the page holds (the coordinator, 27 Dec 2026)
+    ("CTY-CN-03", "B56", "What stimulus has Beijing announced this year, and how big is it?", "The European Commission's Autumn 2026 forecast describes China's growth"),
+    ("PEQ-11", "B60", "How have PE returns compared with public markets over 10 and 20 years?", "through a public market equivalent"),
+]
 ROWS = [
     ("BND-05", "B92", "What is the term premium, and why does it matter now?", "The term premium is the extra yield"),
     ("BNK-11", "B77", "How should you value a bank (P/B against ROE) compared with other companies?", "A bank is usually valued on price to book value (P/B)"),
@@ -42,6 +45,8 @@ FACTS = {
     "PFT-18": ["FinLit's F&O Academy describes F&O gains and losses as generally treated as non-speculative business income",
                "carried forward for up to eight years against business income", "about ₹15,600", "0.05% on futures"],
     "PFT-20": ["FinLit holds no record of India's rules on setting off capital losses", "if the rules allow the set-off", "12.5% above ₹1.25 lakh"],
+    "CTY-CN-03": ["FinLit holds no official list of Beijing's stimulus measures or their sizes", "of November 2026", "4.5% in 2026 and 4.4% in 2027"],
+    "PEQ-11": ["FinLit holds no official record of that comparison over 10 or 20 years", "such comparisons depend on the index chosen"],
     "CUR-09": ["FinLit shows no REER index for the rupee", "36.1%", "(Federal Reserve H.10)"],
     "REG-06": ["as amended up to 25 Nov 2025", "trading calls are not investment advice", "as amended up to 10 Oct 2026", "1,119", "2,510"],
     "BND-05": ["FinLit has no estimate of it", "about 0.8 points", "but no term premium"],
@@ -123,6 +128,13 @@ def test_two_part_rows_name_what_finlit_has_no_figure_for_in_line_one():
         assert not re.search(r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b", q + " " + row, re.I), rid
 
 
+def test_rewrites_open_on_what_the_page_holds():
+    for rid, doc_id, q, _ in REWRITES:
+        a = next(x for x in _doc(doc_id)["ai_answers"] if x["q"] == q)["a"]
+        assert not re.match(r"(FinLit holds no|China's stimulus measures are not covered)", a), rid
+        assert "FinLit holds no official" in a, rid
+
+
 def test_no_advice_words_in_the_rows():
     for rid, doc_id, q, _ in ALL:
         row = _faq_rows(_doc(doc_id))[q]
@@ -146,6 +158,6 @@ def test_the_rows_carry_their_facts_and_sources():
 
 def test_the_texts_file_lists_every_row():
     t = TEXTS.read_text(encoding="utf-8")
-    for rid, _, q, _ in ROWS:
+    for rid, _, q, _ in ALL:
         assert f"## {rid}: {q}" in t, rid
-    assert t.count("\n## ") == len(ROWS)
+    assert t.count("\n## ") == len(ALL)

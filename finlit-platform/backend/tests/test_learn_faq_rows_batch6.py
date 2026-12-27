@@ -15,7 +15,7 @@ REWRITES = []
 ROWS = [
     ("PRT-02", "B91", "What is a 60/40 portfolio, and how has it performed over time?", "A 60/40 portfolio keeps 60% of its money in shares"),
     ("PRT-06", "B91", "How correlated are Indian stocks with US stocks, gold and bonds?", "Correlation measures how closely"),
-    ("PEQ-11", "B60", "How have PE returns compared with public markets over 10 and 20 years?", "comparing private equity returns with public markets"),
+    ("PEQ-11", "B60", "How have PE returns compared with public markets over 10 and 20 years?", "through a public market equivalent"),   # batch 9 rewrite
     ("PEQ-13", "B60", "What is the spread between top-quartile and median PE funds?", "The spread is the gap"),
     ("VCS-11", "B70", "What metrics do investors expect at Series A for a SaaS company?", "No rule sets the metrics"),
     ("VCS-19", "B70", "What returns do VC funds earn, and how skewed are they?", "Venture capital returns are highly skewed"),
