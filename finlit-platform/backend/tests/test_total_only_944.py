@@ -237,3 +237,32 @@ async def test_the_queue_command_never_queues_from_half_a_list(monkeypatch):
     st.low.clear()
     got = await Q.run(st, go=True)
     assert got["stoppedEarly"] == "stopped early, 200 of 250 read, nothing queued" and not st.low
+
+
+def _seam(rows, bs, ends=("2024-03-31", "2025-03-31", "2026-03-31")):
+    t = lambda r: {"unit": "Cr", "period": "yearly", "periods": ["FY24", "FY25", "FY26"], "periodEnds": list(ends), "rows": r}  # noqa: E731
+    return {"yearly": {"pl": t(rows), "bs": t(bs)}, "quarterly": {}}
+
+
+def test_a_year_in_the_wrong_unit_is_still_withheld_when_only_its_total_income_is_known():
+    """The size checks read Revenue; with it blank the 1,681.87 below would have been shown, as total income. The figures of East Coast Steel, FY24 to FY26."""
+    bs = {"equity_capital": [5.4, 5.4, 539.65], "total_equity": [19.38, 19.23, 1975.15], "total_assets": [28.83, 22.23, 2504.98]}
+    out = sanity.guard_financials(_seam({"revenue": [19.76, 15.52, 1681.87], "net_profit": [-0.03, -0.15, 57.67]}, bs), date(2026, 12, 27))[0]
+    pl = out["yearly"]["pl"]
+    assert [(e["period"], e["rule"]) for e in pl["withheld"]] == [("FY26", "unit_slip")]
+    assert pl["rows"]["total_income"] == [19.76, 15.52, None] and pl["rows"]["net_profit"][2] is None
+    assert [e["period"] for e in pl["flagged"]] == ["FY24", "FY25"], "no note states the total income of a withheld year"
+    assert sanity.guard_financials(out, date(2026, 12, 27))[1] is False, "a second reading changes nothing"
+
+
+def test_the_size_line_is_the_total_income_only_where_the_note_says_so():
+    t = {"periods": ["FY24", "FY25"], "rows": {"revenue": [None, None], "total_income": [5.0, 6.0]}, "flagged": [{"period": "FY24", "rule": "total_only"}]}
+    assert sanity.size_line(t) == [5.0, None]
+
+
+def test_the_profit_and_loss_flags_never_call_a_lenders_total_income_revenue():
+    from finlit import plflags
+    t = {"periods": ["FY25", "FY26"], "periodEnds": ["2025-03-31", "2026-03-31"], "rows": {"revenue": [None, None], "total_income": [100.0, 150.0], "net_profit": [10.0, 5.0]}}
+    assert plflags.prepare(t, True)["rows"]["revenue"] == [100.0, 150.0]
+    known = {**t, "flagged": [{"period": p, "rule": "total_only"} for p in t["periods"]]}
+    assert plflags.prepare(known, True)["rows"]["revenue"] == [None, None]

@@ -96,12 +96,13 @@ function annualFallback(t: Table | null | undefined, i: number, back: "year" | "
 }
 
 /** For a lender (bank or NBFC) revenue is the same Revenue line the statements and the results table show (so every screen agrees); total income is
- *  used only when a company has no Revenue line at all. Operating profit is not a meaningful line for a lender, so it is dropped. */
+ *  used only when a company has no Revenue line at all, and never when only total income is known (task #944). Operating profit is not a meaningful line for a lender, so it is dropped. */
 export function prepare(t: Table | null | undefined, lender: boolean): Table | null | undefined {
   if (!t || !lender) return t;
   const rows = { ...t.rows };
   const has = (xs: unknown) => Array.isArray(xs) && xs.some((v) => num(v) != null);
-  if (!has(rows.revenue) && has(rows.total_income)) rows.revenue = rows.total_income;
+  const only = ((t as { flagged?: { rule?: string }[] }).flagged || []).some((e) => e.rule === "total_only");
+  if (!only && !has(rows.revenue) && has(rows.total_income)) rows.revenue = rows.total_income;
   delete rows.operating_profit;
   return { ...t, rows };
 }

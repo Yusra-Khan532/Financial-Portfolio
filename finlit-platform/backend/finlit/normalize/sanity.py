@@ -130,6 +130,25 @@ def total_only_of(table: Any) -> Dict[str, Dict[str, Any]]:
     return {str(e.get("period")): e for e in (table or {}).get("flagged") or [] if isinstance(e, dict) and e.get("rule") == TOTAL_ONLY}
 
 
+def size_line(table: Any) -> List[Optional[float]]:
+    """The line rules 1, 4, 4b and 5 judge a period's size by: its revenue, or its total income where rule 2c knows no more than that (a year in the
+    wrong unit is about 100 times off on either line). Never shown."""
+    rows, periods = (table or {}).get("rows") or {}, (table or {}).get("periods") or []
+    only, total = total_only_of(table), _col(rows, "total_income", len(periods))
+    return [total[i] if v is None and str(periods[i]) in only else v for i, v in enumerate(_col(rows, "revenue", len(periods)))]
+
+
+def _drop_notes(table: Dict[str, Any], withheld: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The table without the notes of rules 2b and 2c on a period withheld whole: such a note states the very total income that is in doubt."""
+    gone = [(e.get("period"), e.get("periodEnd")) for e in withheld]
+    kept = [e for e in table.get("flagged") or []
+            if not (isinstance(e, dict) and e.get("rule") in (NO_SALES, TOTAL_ONLY) and (e.get("period"), e.get("periodEnd")) in gone)]
+    if len(kept) == len(table.get("flagged") or []):
+        return table
+    out = {k: v for k, v in table.items() if k != "flagged"}
+    return {**out, "flagged": kept} if kept else out
+
+
 def unsold_of(table: Any) -> Dict[str, Dict[str, Any]]:
     """{period: note}: every period with no revenue to build a ratio on (rules 2b and 2c)."""
     return {**no_sales_of(table), **total_only_of(table)}
@@ -209,7 +228,7 @@ def slip_directions(table: Dict[str, Any]) -> List[Tuple[int, bool]]:
     n = len((table or {}).get("periods") or [])
     if n < 3:
         return []
-    cols = {k: _col(rows, k, n) for k in MONEY}
+    cols = {**{k: _col(rows, k, n) for k in MONEY}, "revenue": size_line(table)}
     eps, shares = _col(rows, "eps", n), _col(rows, "diluted_shares_cr", n)
     scale = "revenue" if any(cols["revenue"]) else "total_income"
     out: List[Tuple[int, bool]] = []
@@ -382,9 +401,11 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
               "note": NEGATIVE_NOTE, "ratios": NOT_MEANINGFUL} for i in negs]
     out = {**table, "rows": rows}
     if slips:
-        out["withheld"] = list(table.get("withheld") or []) + added
+        out = _drop_notes({**out, "withheld": list(table.get("withheld") or []) + added}, added)
+        gone = [(e["period"], e["periodEnd"]) for e in added]
+        none = [e for e in none if (e.get("period"), e.get("periodEnd")) not in gone]
     if flags:
-        out["flagged"] = list(table.get("flagged") or []) + flags
+        out["flagged"] = list(out.get("flagged") or []) + flags
     log.warning("%s profit and loss: %s", table.get("period"), "; ".join(describe(added + flags)))
     return out, none + added + flags
 
@@ -416,7 +437,7 @@ def bs_slip_columns(bs: Dict[str, Any], pl: Optional[Dict[str, Any]] = None) -> 
     if len(anchor) < 2:
         return []
     base = sorted(ta[i] for i in anchor)[len(anchor) // 2]
-    revenue = dict(zip((pl or {}).get("periods") or [], _col((pl or {}).get("rows") or {}, "revenue", len((pl or {}).get("periods") or []))))
+    revenue = dict(zip((pl or {}).get("periods") or [], size_line(pl)))
     rev = [revenue.get(p) for p in periods]
     turns = sorted(rev[i] / ta[i] for i in anchor if rev[i] and rev[i] > 0)
     out: List[Tuple[int, int]] = []
@@ -573,7 +594,8 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     far_ends = {m.get("periodEnd") for m in marks}
     rows_in = table["rows"]
     is_pl = "expenses" in rows_in or "revenue" in rows_in or "total_income" in rows_in
-    scale = "revenue" if any(_col(rows_in, "revenue", n)) else "total_income"
+    size = size_line(table)
+    scale = "revenue" if any(size) else "total_income"
     keep = [j for j in range(n) if (ends[j] if j < len(ends) else None) not in far_ends]
     rows, added = None, []
     for m in marks:
@@ -584,7 +606,7 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         if is_pl:
             ok = True
             for key in (scale, "expenses"):
-                col = _col(rows_in, key, n)
+                col = size if key == "revenue" else _col(rows_in, key, n)
                 if _power(_rel(abs(col[i]) if col[i] else None, [abs(v) for v in _nearest(col, keep, i)] or [])) != m["far"]:
                     ok = False
             if not ok:
@@ -597,7 +619,7 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not added:
         return table, []
     log.warning("yearly %s: %s", "profit and loss" if is_pl else "cash flow", "; ".join(describe(added)))
-    return {**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}, added
+    return _drop_notes({**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}, added), added
 
 
 def guard_bs(bs: Any, pl: Any = None) -> Tuple[Any, List[Dict[str, Any]]]:
@@ -646,7 +668,7 @@ def guard_latest_pl(pl: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         return pl, []
     ends = list(pl.get("periodEnds") or [])
     n = len(pl.get("periods") or [])
-    rev = _col(pl["rows"], "revenue", n)
+    rev = size_line(pl)
     rows, added = None, []
     for m in marks:
         if m.get("periodEnd") not in ends:
@@ -666,7 +688,7 @@ def guard_latest_pl(pl: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not added:
         return pl, []
     log.warning("yearly profit and loss: %s", "; ".join(describe(added)))
-    return {**pl, "rows": rows, "withheld": list(pl.get("withheld") or []) + added}, added
+    return _drop_notes({**pl, "rows": rows, "withheld": list(pl.get("withheld") or []) + added}, added), added
 
 
 def describe(entries: Sequence[Dict[str, Any]]) -> List[str]:
