@@ -418,6 +418,14 @@ def render_terms(terms: Sequence[Dict[str, str]]) -> str:
     return "\n".join(["<finlit_glossary>"] + [f"Meaning of {t['term']}: {t['meaning']} [{t['source']}]" for t in terms] + ["</finlit_glossary>"])
 
 
+def late(sym: str) -> str:
+    """The line for a company whose block was not read inside the pre-read's time (the coordinator, 27 Dec 2026): the writer reads its figures
+    with the tools and writes none from memory. Never says FinLit holds nothing for it. Pure."""
+    s = " ".join(str(sym or "").split()).upper()
+    return (f"<finlit_figures company=\"{s}\">\nFinLit's own figures for {s} were not read in time for this answer. Read them with the tools "
+            f"(the company report and its results) before you write any figure for {s}; write no figure for {s} from memory.\n</finlit_figures>")
+
+
 def not_held(name: str) -> str:
     """The line for a company the question names that FinLit does not hold, so the writer says so instead of comparing one side."""
     n = " ".join(str(name or "").split())

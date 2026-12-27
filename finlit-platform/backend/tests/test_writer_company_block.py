@@ -419,3 +419,49 @@ def test_kitna_and_price_to_are_not_price_asks():
     assert not E.price_ask("TCS ka profit kitna hai") and not E.price_ask("What is the price to earnings of TCS?")
     assert not E.price_ask("TCS price-to-book?")
     assert E.price_ask("TCS kitna hai") and E.price_ask("TCS share price?") and E.price_ask("What price is TCS trading at?")
+
+
+# ------------------------------------------------------------------------------------------------ a block not read in time
+# The coordinator (27 Dec 2026): a block that runs out of the pre-read's time is never left out in silence: the writer is told by name that
+# FinLit's figures for the company were not read in time and must be read with the tools, with no figure from memory; and it is counted.
+def test_the_late_line_names_the_company_and_sends_the_writer_to_the_tools():
+    t = B.late("reliance")
+    assert t.startswith('<finlit_figures company="RELIANCE">') and t.endswith("</finlit_figures>")
+    assert "were not read in time" in t and "Read them with the tools" in t and "no figure for RELIANCE from memory" in t
+    assert "has no listed company" not in t      # never "FinLit holds nothing"
+
+
+@pytest.mark.integration
+async def test_a_block_read_that_runs_out_of_time_is_said_to_the_writer_and_counted(app, ingested, monkeypatch):  # noqa: F811
+    from datetime import datetime
+
+    from finlit.ask import api, service
+    from test_ask import FakeClient, FakeStream, ask, enable
+
+    class Recorder(FakeClient):
+        def __init__(self):
+            super().__init__([])
+
+        def stream(self, **params):
+            self.calls.append({**params, "messages": list(params["messages"])})
+            return FakeStream({"text": ["Reliance's last dividend was Rs 6 a share."]})
+
+    async def slow_read(gw, sym, question="", terms=True, until=None):
+        await asyncio.sleep(30)                  # far past the pre-read's time
+        return None
+
+    monkeypatch.setattr(api, "PREREAD_SECONDS", 1.5)
+    monkeypatch.setattr(B, "read", slow_read)
+    rec = Recorder()
+    enable(app, rec)
+    day = datetime.now(service.IST).date().isoformat()
+    before = int((await app.state.store.redis.hget(f"ask:served:{day}", "block_late")) or 0)
+    m = await signed_in(app, "late-block-member@example.com", plan="gold")
+    t0 = time.monotonic()
+    r, ev = await ask(m, "When did Reliance Industries last pay a dividend, and how did its latest quarter go?")
+    assert r.status_code == 200 and rec.calls, ev[-1:]
+    assert time.monotonic() - t0 < 25            # the answer never waits for the slow read
+    first = json.dumps(rec.calls[0]["messages"][0], ensure_ascii=False)
+    assert "FinLit's own figures for RELIANCE were not read in time" in first and "no figure for RELIANCE from memory" in first
+    assert "Last dividend: Final dividend" not in first
+    assert int(await app.state.store.redis.hget(f"ask:served:{day}", "block_late")) == before + 1
