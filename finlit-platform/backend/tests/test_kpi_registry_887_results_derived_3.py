@@ -49,9 +49,9 @@ def test_the_same_rule_printed_zero_is_a_value_absent_is_a_gap():
     v, _ = _vals("power", financeCosts=0)
     assert v["ebitda_margin"]["value"] == round(100 * (8000 - 6400 + 500) / 8000, 2) and "finance costs: printed as zero" in v["ebitda_margin"]["basis"]
     v, gaps = _vals("telecom", depreciationAndAmortisation=None)
-    assert v == {} and gaps == {"ebitda_margin: depreciation and amortisation not printed": 1}
+    assert v == {} and gaps == {"ebitda_margin: depreciation and amortisation not in the row read": 1}
     v, gaps = _vals("pharma", purchasesOfStockInTrade=None)
-    assert set(v) == {"ebitda_margin"} and gaps == {"gross_margin: purchases of stock-in-trade not printed": 1}
+    assert set(v) == {"ebitda_margin"} and gaps == {"gross_margin: purchases of stock-in-trade not in the row read": 1}
 
 
 def test_the_kpis_are_in_the_registry_with_their_formula_and_one_vocabulary():

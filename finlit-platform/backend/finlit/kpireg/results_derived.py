@@ -142,10 +142,12 @@ def derive(industry: str, rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str
             row = json.loads(row)
         for f in formulas:
             # every line the formula uses must be in the column: a line printed as zero is there (0); a line not there gives a gap, never a
-            # nil (the coordinator, 24 Dec 2026). RESULTS-READER keeps a line printed "-" or "NIL" out of the row, so it is a gap too.
+            # nil (the coordinator, 24 Dec 2026). The row holds only what the reader kept: a line it left out (not printed, printed "-" or
+            # "NIL" outside the lines kept as nil, or not borne out by a tie) is absent alike, so the gap says only that it is not in the
+            # row read, never that the filing did not print it (the coordinator, 27 Dec 2026).
             missing = [label for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus if row.get(field) is None]
             if missing:
-                gap(f"{f.kpi}: {missing[0]} not printed")
+                gap(f"{f.kpi}: {missing[0]} not in the row read")
                 continue
             parts = {label: _cr(row[field]) for field, label in (REVENUE,) + f.needed + f.nil_ok + f.plus}
             nil = [label for field, label in f.nil_ok + f.plus if float(row[field]) == 0.0]

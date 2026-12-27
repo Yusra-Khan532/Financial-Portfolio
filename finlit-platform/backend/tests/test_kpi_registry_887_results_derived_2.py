@@ -41,15 +41,15 @@ def test_the_ebitda_margin_is_revenue_less_expenses_with_finance_costs_and_depre
 def test_a_line_printed_as_zero_gives_a_value_and_a_line_not_printed_gives_a_gap_never_a_nil():
     # the coordinator, 24 Dec 2026: counting an absent line as nil would understate EBITDA for exactly the capital-heavy industries here
     v, gaps = _one("cement", expenses=None)
-    assert v is None and gaps == {"ebitda_margin: total expenses not printed": 1}
+    assert v is None and gaps == {"ebitda_margin: total expenses not in the row read": 1}
     v, _ = _one("cement", financeCosts=0)                                                       # printed as zero (a debt-free company)
     assert v["value"] == round(100 * (10_000 - 8_900 + 350) / 10_000, 2) and "finance costs: printed as zero" in v["basis"]
     v, gaps = _one("cement", financeCosts=None)                                                 # not in the column: a gap with its reason
-    assert v is None and gaps == {"ebitda_margin: finance costs not printed": 1}
+    assert v is None and gaps == {"ebitda_margin: finance costs not in the row read": 1}
     v, _ = _one("steel", depreciationAndAmortisation=0)
     assert v["value"] == round(100 * (10_000 - 8_900 + 150) / 10_000, 2) and "depreciation and amortisation: printed as zero" in v["basis"]
     v, gaps = _one("steel", depreciationAndAmortisation=None)
-    assert v is None and gaps == {"ebitda_margin: depreciation and amortisation not printed": 1}
+    assert v is None and gaps == {"ebitda_margin: depreciation and amortisation not in the row read": 1}
 
 
 def test_a_loss_making_quarter_keeps_its_negative_margin_within_range_and_an_absurd_one_is_dropped():
