@@ -3546,7 +3546,10 @@ def asked_words(question: str, named: str = "") -> set:
     return fin or words
 
 
-_ASKED_STOP = frozenset("am is are was were be been do does did i me my we our you your they it its the a an of in on for to and or".split())
+_ASKED_STOP = frozenset("am is are was were be been do does did i me my we our you your they it its the a an of in on for to and or "
+                        # how a question frames what it asks (a listing, a period), never what it asks about
+                        "listed listing list stock stocks share shares company companies quarter quarterly year yearly month monthly "
+                        "latest recent recently".split())
 
 
 def speaks_of_asked(question: str, line: str, named: str = "") -> bool:
@@ -3566,6 +3569,8 @@ def asked_learn_lines(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], 
                       named: str = "") -> Tuple[List[str], List[str]]:
     """`lines` without the open search's Learn lines that do not speak of what was asked (a Learn FAQ written for this very question stays, as
     do the sections of an industry the question names), and the lines taken out (for the honest reply's nearest page). Pure: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return list(lines), []                 # the on-topic guard's switch turns this check off too
     if not question or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used) or faq_answers(question, lines):
         return list(lines), []
     out: List[str] = []
@@ -3639,7 +3644,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
         lines, not_asked = asked_learn_lines(lines, used, question, " ".join(who))
         if not_asked and not any(x.startswith("- ") for x in lines):
-            hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": None}      # nothing on what was asked: the honest reply, nearest page
+            hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
             raise _Unnamed()
         sym1 = _only_company_card(used)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
