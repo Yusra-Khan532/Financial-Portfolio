@@ -1,0 +1,155 @@
+page,source_id,host,document,number,date,uses,read_at_utc,where_else,where_else_url,note
+K041,s64,www.rbi.org.in,RBI Bulletin: Recent Developments in India’s Mutual Fund Industry,,2018-10-11,f133,2026-12-27T00:03:22Z,e,,Published only by the RBI as far as I know
+K041,s65,www.rbi.org.in,"Annual Report 2020-21, Economic Review",,2021-05-27,f138 f139 f154,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K042,s50,www.rbi.org.in,"Financial Stability Report, June 2024",,2024-06-27,f63 f119 f179,2026-12-27T01:02:00Z,e,,Published only by the RBI as far as I know
+K042,s51,www.rbi.org.in,"Financial Stability Report, December 2024",,2024-12-30,f64 f117 f118 f165 f180,2026-12-26T20:55:21Z,e,,Published only by the RBI as far as I know
+K042,s52,www.rbi.org.in,"Financial Stability Report, June 2025",,2025-06-30,f65,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K042,s53,www.rbi.org.in,"Financial Stability Report, December 2025",,2025-12-31,f120,2026-12-26T20:55:42Z,e,,Published only by the RBI as far as I know
+K042,s54,www.rbi.org.in,"Financial Stability Report, December 2025",,2025-12-31,f66,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K042,s55,www.rbi.org.in,"Financial Stability Report, June 2026",,2026-06-30,f67 f68,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K043,s34,www.rbi.org.in,"Financial Stability Report, June 2024",,2024-06-27,f78 f79,2026-12-27T01:02:00Z,e,,Published only by the RBI as far as I know
+K043,s35,www.rbi.org.in,"Financial Stability Report, December 2024",,2024-12-30,f80 f84 f318,2026-12-26T20:55:21Z,e,,Published only by the RBI as far as I know
+K043,s36,www.rbi.org.in,"Financial Stability Report, June 2025",,2025-06-30,f81,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K043,s37,www.rbi.org.in,"Financial Stability Report, December 2025",,2025-12-31,f85,2026-12-26T20:55:42Z,e,,Published only by the RBI as far as I know
+K043,s38,www.rbi.org.in,"Financial Stability Report, December 2025",,2025-12-31,f82,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K043,s39,www.rbi.org.in,"Financial Stability Report, June 2026",,2026-06-30,f86,2026-12-26T20:55:24Z,e,,Published only by the RBI as far as I know
+K043,s40,www.rbi.org.in,"Financial Stability Report, June 2026",,2026-06-30,f83,2026-12-24 (no time in the log),e,,Published only by the RBI as far as I know
+K043,s75,www.rbi.org.in,"Financial Stability Report, June 2025",,2025-06-30,f317,2026-12-26T20:55:22Z,e,,Published only by the RBI as far as I know
+K045,s36,www.rbi.org.in,"Monetary Policy Report, October 2026",,2026-10-07,f99 f100 f101 f102 f103,2026-12-24T21:55:04Z,c,,Small savings rates: the finance ministry sets and notifies them each quarter; not opened or checked yet
+K045,s73,www.indiabudget.gov.in,Receipt Budget 2026-27,,2026-02,f33,2026-12-27T06:50:45Z,c,,"Budget paper laid in Parliament: finance ministry or sansad.in copy, or drop the split and state the gap; not opened or checked yet"
+K046,fsr1224,www.rbi.org.in,"Financial Stability Report, December 2024",,2024-12-30,n8,2026-12-26T20:55:21Z,d,,Flow figures: AMFI monthly data; the RBI's comments go; not opened or checked yet
+K046,fsr0625,www.rbi.org.in,"Financial Stability Report, June 2025",,2025-06-30,n9,2026-12-26T20:55:22Z,d,,Flow figures: AMFI monthly data; the RBI's comments go; not opened or checked yet
+K046,fsr1225,www.rbi.org.in,"Financial Stability Report, December 2025",,2025-12-31,n11,2026-12-26T20:55:42Z,d,,Flow figures: AMFI monthly data; the RBI's comments go; not opened or checked yet
+K046,fsr0626,www.rbi.org.in,"Financial Stability Report, June 2026",,2026-06-30,n10,2026-12-26T20:55:24Z,d,,Flow figures: AMFI monthly data; the RBI's comments go; not opened or checked yet
+K046,rbi20,www.rbi.org.in,"RBI Bulletin, July 2020, article on capital markets and COVID-19",,2020-07-13,y2,2026-12-26T21:03:06Z,e,,Published only by the RBI as far as I know
+K046,rbi26,www.rbi.org.in,"RBI Bulletin, March 2026, State of the Economy",,2026-03-23,y4,2026-12-26T21:08:05Z,e,,Published only by the RBI as far as I know
+K048,rb26,www.rbi.org.in,"Commercial Banks, Prudential Norms on Declaration of Dividend and Remittance of Profit Directions, 2026",,2026-03-10,f098 f099 w11 w12 r17,2026-12-26T22:20:19Z,e,,Published only by the RBI as far as I know
+K048,rb20a,www.rbi.org.in,"Declaration of dividends by banks, circular of 2020-04-17",,2020-04-17,f107 w13,2026-12-26T22:20:56Z,e,,Published only by the RBI as far as I know
+K048,rb20d,www.rbi.org.in,"Declaration of dividends by banks, circular of 2020-12-04",,2020-12-04,f108,2026-12-26T22:20:55Z,e,,Published only by the RBI as far as I know
+K048,rb21,www.rbi.org.in,"Declaration of dividends by banks, circular of 2021-04-22",,2021-04-22,f109,2026-12-26T22:20:58Z,e,,Published only by the RBI as far as I know
+K049,dicgc,www.rbi.org.in,Press release: DICGC increases the insurance coverage for depositors in all insured banks to ₹5 lakh,,2020-02-04,f078 k24 r51,2026-12-26T23:18:52Z,a,,"Insurance limit: a Gazette notification, or DICGC itself; not opened or checked yet"
+K049,rbihome,www.rbi.org.in,"Home page, current rates",,2026-12-24,f068,2026-12-26T23:05:50Z,e,,Published only by the RBI as far as I know
+K049,gov10,www.rbi.org.in,"Governor's Statement, October 7, 2026",,2026-10-07,f061,2026-12-26T23:18:18Z,e,,Published only by the RBI as far as I know
+K049,mpr,www.rbi.org.in,"Monetary Policy Report, October 2026",,2026-10-07,f070,2026-12-24T21:55:04Z,e,,Published only by the RBI as far as I know
+K049,rates,www.rbi.org.in,"Monthly statistical table of policy rates (Table 40), 31 July 2026",,2026-07-31,f063 f064 f065 f066 f067 n32,2026-12-26T23:06:24Z,e,,Published only by the RBI as far as I know
+K049,rbi08,www.rbi.org.in,Press release of 24 October 2008 on liquidity measures,,2008-10-24,f110,2026-12-26T23:06:31Z,e,,Published only by the RBI as far as I know
+K049,ar14,www.rbi.org.in,"Annual Report 2013-14, chronology of policy measures",,2014-08-21,f111,2026-12-26T23:20:01Z,e,,Published only by the RBI as far as I know
+K049,slf,www.rbi.org.in,Press release: RBI announces special liquidity facility for mutual funds,,2020-04-27,f112 n05,2026-12-26T23:06:29Z,e,,Published only by the RBI as far as I know
+K049,fsr18,www.rbi.org.in,"Financial Stability Report, December 2018, chapter I",,2018-12,f107 n24,2026-12-26T23:17:04Z,e,,Published only by the RBI as far as I know
+K049,fsr19,www.rbi.org.in,"Financial Stability Report, December 2019, chapter III",,2019-12,f109,2026-12-26T23:16:13Z,e,,Published only by the RBI as far as I know
+K049,fsr20,www.rbi.org.in,"Financial Stability Report, July 2020, chapter I",,2020-07,f023,2026-12-26T23:16:14Z,e,,Published only by the RBI as far as I know
+K049,bul20,www.rbi.org.in,"RBI Bulletin, June 2020: Issues in Non-bank Financial Intermediation",,2020-06-10,f108,2026-12-26T23:16:15Z,e,,Published only by the RBI as far as I know
+K049,fsr26,www.rbi.org.in,"Financial Stability Report, June 2026, chapter II",,2026-06-30,f105,2026-12-26 (no time in the log),e,,Published only by the RBI as far as I know
+K049,dhflrbi,www.rbi.org.in,"Press release: Supersession of the Board of Directors, Dewan Housing Finance Corporation Limited",,2019-11-20,n03,2026-12-26T23:17:51Z,e,,Published only by the RBI as far as I know
+K049,bankbond,www.rbi.org.in,Press release of 4 December 2026 on draft directions for general-purpose bonds issued by banks,,2026-12-04,h04,2026-12-26 (no time in the log),e,,Published only by the RBI as far as I know
+K050,dicgc,www.rbi.org.in,Press release: DICGC increases the insurance coverage for depositors in all insured banks to ₹5 lakh,,2020-02-04,k24 r25,2026-12-26T23:18:52Z,a,,"Insurance limit: a Gazette notification, or DICGC itself; not opened or checked yet"
+K050,rbihome,www.rbi.org.in,"Home page, current rates",,2026-12-26,f107,2026-12-26T23:05:50Z,e,,Published only by the RBI as far as I know
+K050,ar14,www.rbi.org.in,"Annual Report 2013-14, chronology of policy measures",,2014-08-21,f102 f103,2026-12-26T23:20:01Z,e,,Published only by the RBI as far as I know
+K050,slf,www.rbi.org.in,Press release: RBI announces special liquidity facility for mutual funds,,2020-04-27,f105,2026-12-26T23:06:29Z,e,,Published only by the RBI as far as I know
+K050,fsr18,www.rbi.org.in,"Financial Stability Report, December 2018, chapter I",,2018-12,f050 f101 n19,2026-12-26T23:17:04Z,e,,Published only by the RBI as far as I know
+K050,fsr26,www.rbi.org.in,"Financial Stability Report, June 2026, chapter II",,2026-06-30,f042,2026-12-26 (no time in the log),e,,Published only by the RBI as far as I know
+K050,rbi13,www.rbi.org.in,"Notification: Maintenance of SLR, MSF, RBI/2013-14/144",RBI/2013-14/144,2013-07-17,f104,2026-12-27T00:00:46Z,e,,Published only by the RBI as far as I know
+K050,bul21,www.rbi.org.in,"RBI Bulletin, July 2020: article on liquidity measures",,2020-07-13,f106,2026-12-26T21:03:06Z,e,,Published only by the RBI as far as I know
+K050,bul22,www.rbi.org.in,"RBI Bulletin, October 2022: article on flows into debt mutual funds",,2022-10-17,f067,2026-12-27T00:03:19Z,e,,Published only by the RBI as far as I know
+K050,bul18,www.rbi.org.in,"RBI Bulletin, October 2018: article on mutual funds",,2018-10-11,f068,2026-12-27T00:03:22Z,e,,Published only by the RBI as far as I know
+K050,fsr26a,www.rbi.org.in,"Financial Stability Report, June 2026, chapter I",,2026-06-30,f066,2026-12-26T20:55:24Z,e,,Published only by the RBI as far as I know
+K051,mpr,www.rbi.org.in,"Monetary Policy Report, October 2026",,2026-10-07,f028 f030 f031 n44,2026-12-24T21:55:04Z,e,,Published only by the RBI as far as I know
+K051,fsr18,www.rbi.org.in,"Financial Stability Report, December 2018, chapter I",,2018-12,f078 n43,2026-12-26T23:17:04Z,e,,Published only by the RBI as far as I know
+K051,rbmay26,www.rbi.org.in,"RBI Bulletin, May 2026: State of the Economy",,2026-05-22,f034,2026-12-26T21:03:25Z,e,,Published only by the RBI as far as I know
+K051,rbnov26,www.rbi.org.in,"RBI Bulletin, November 2026: State of the Economy",,2026-11-25,f024 f025,2026-12-26T21:03:05Z,e,,Published only by the RBI as far as I know
+K051,rbjun22,www.rbi.org.in,"RBI Bulletin, June 2022: State of the Economy",,2022-06-16,f033 n05,2026-12-26T21:03:26Z,e,,Published only by the RBI as far as I know
+K051,rbmar21,www.rbi.org.in,"RBI Bulletin, March 2021: State of the Economy",,2021-03-19,f032,2026-12-26T23:16:19Z,e,,Published only by the RBI as far as I know
+K051,bankbond,www.rbi.org.in,Press release of 4 December 2026 on draft directions for general-purpose bonds issued by banks,,2026-12-04,h04,2026-12-26 (no time in the log),e,,Published only by the RBI as far as I know
+K051,rbdec26,www.rbi.org.in,"Press release: RBI Bulletin, December 2026",,2026-12-24,h05,2026-12-27 (no time in the log),e,,Published only by the RBI as far as I know
+K052,ar14,www.rbi.org.in,"Annual Report 2013-14, chronology of policy measures",,2014-08-21,n29,2026-12-26T23:20:01Z,e,,Published only by the RBI as far as I know
+K052,rboct26,www.rbi.org.in,"RBI Bulletin, October 2026: State of the Economy",,2026-10-23,f045,2026-12-27T00:15:32Z,e,,Published only by the RBI as far as I know
+K052,rbnov26,www.rbi.org.in,"RBI Bulletin, November 2026: State of the Economy",,2026-11-25,f046,2026-12-26T21:03:05Z,e,,Published only by the RBI as far as I know
+K052,primer,www.rbi.org.in,Government Securities Market in India: A Primer,,2020-04-01,f010 f011 f012 f013 f014,2026-12-27T00:58:16Z,e,,Published only by the RBI as far as I know
+K052,faq,www.rbi.org.in,"Retail Direct Scheme, Frequently Asked Questions",,2021-11-12,f091 f092 f093 r17,2026-12-27T00:58:08Z,b,,Retail Direct portal: scheme text and FAQ; not opened or checked yet
+K052,rdpr,www.rbi.org.in,"Press release: Retail Direct Scheme, allowing retail investors to open gilt accounts with RBI",,2021-07-12,f090 f094,2026-12-27T00:58:10Z,b,,Retail Direct portal: scheme text and FAQ; not opened or checked yet
+K052,rdmm,www.rbi.org.in,"Retail Direct Scheme, Market Making, RBI/2021-22/147",RBI/2021-22/147,2022-01-04,r16 r18,2026-12-27T00:58:18Z,b,,Retail Direct portal: scheme text and FAQ; not opened or checked yet
+K052,pdspeech,www.rbi.org.in,"Government Securities Market: Deepening Liquidity, Broadening Participation and Strengthening Resilience, address of 23 November 2026",,2026-11-24,f097 f098 f099,2026-12-27T00:58:21Z,e,,Published only by the RBI as far as I know
+K052,ar26d,www.rbi.org.in,"Annual Report 2025-26, chapter VII, Public Debt Management",,2026-05-29,f040 f095 n25 n26 n32,2026-12-27T00:59:07Z,e,,Published only by the RBI as far as I know
+K052,ar26f,www.rbi.org.in,"Annual Report 2025-26, economic review: financial markets",,2026-05-29,f041,2026-12-27T00:59:12Z,e,,Published only by the RBI as far as I know
+K052,ar09,www.rbi.org.in,"Annual Report 2008-09, chapter VII, Public Debt Management",,2009-08-27,f026,2026-12-27T00:58:34Z,e,,Published only by the RBI as far as I know
+K052,ar21d,www.rbi.org.in,"Annual Report 2020-21, chapter VII, Public Debt Management",,2021-05-27,n38,2026-12-27T01:00:49Z,e,,Published only by the RBI as far as I know
+K052,pr09,www.rbi.org.in,Press release of 2 January 2009 on the policy rate cut,,2009-01-02,f025,2026-12-27T00:58:24Z,e,,Published only by the RBI as far as I know
+K052,bul13,www.rbi.org.in,"RBI Bulletin, August 2013: financial markets chapter",,2013-08-12,f027,2026-12-27T01:02:34Z,e,,Published only by the RBI as far as I know
+K052,wp15,www.rbi.org.in,Working Paper Series (DEPR) 02/2015: Public Debt Management in India and Related Issues,02/2015,2015-08-10,f028,2026-12-27T00:59:36Z,e,,Published only by the RBI as far as I know
+K052,dem17,www.rbi.org.in,Macroeconomic Impact of Demonetisation: A Preliminary Assessment,,2017-03-10,f030 f031 n30,2026-12-27T01:00:37Z,e,,Published only by the RBI as far as I know
+K052,msm16,www.rbi.org.in,Mint Street Memo No. 16: Monetary Policy and Yields on Government Securities,,2018-12-18,f033 n11,2026-12-27T00:59:47Z,e,,Published only by the RBI as far as I know
+K052,bul23,www.rbi.org.in,"RBI Bulletin, January 2023: study of what drives the 10-year yield",,2023-01-19,f034 n10,2026-12-27T01:00:57Z,e,,Published only by the RBI as far as I know
+K052,bul25,www.rbi.org.in,"RBI Bulletin, April 2025: State of the Economy",,2025-04-22,f038,2026-12-27T01:00:05Z,e,,Published only by the RBI as far as I know
+K052,fsr24,www.rbi.org.in,"Financial Stability Report, June 2024, chapter I",,2024-06-27,f113,2026-12-27T01:02:00Z,e,,Published only by the RBI as far as I know
+K053,mpr,www.rbi.org.in,"Monetary Policy Report, October 2026",,2026-10-07,f014 f015 f019,2026-12-24T21:55:04Z,e,,Published only by the RBI as far as I know
+K053,rbnov26,www.rbi.org.in,"RBI Bulletin, November 2026: State of the Economy",,2026-11-25,f017,2026-12-26T21:03:05Z,e,,Published only by the RBI as far as I know
+K053,rbmar21,www.rbi.org.in,"RBI Bulletin, March 2021: State of the Economy",,2021-03-19,f018,2026-12-26T23:16:19Z,e,,Published only by the RBI as far as I know
+K053,fsr19,www.rbi.org.in,"Financial Stability Report, December 2019, chapter III",,2019-12,f036,2026-12-26T23:16:13Z,e,,Published only by the RBI as far as I know
+K053,bul20,www.rbi.org.in,"RBI Bulletin, June 2020: Issues in Non-bank Financial Intermediation",,2020-06-10,f116 f121,2026-12-26T23:16:15Z,e,,Published only by the RBI as far as I know
+K053,bul19,www.rbi.org.in,"RBI Bulletin, January 2019: Corporate bond market in India, article",,2019-01,f117 f118,2026-12-27T01:15:19Z,e,,Published only by the RBI as far as I know
+K053,fsr26a,www.rbi.org.in,"Financial Stability Report, June 2026, chapter I",,2026-06-30,f035,2026-12-26T20:55:24Z,e,,Published only by the RBI as far as I know
+K053,bankbond,www.rbi.org.in,Press release of 4 December 2026 on draft directions for general-purpose bonds issued by banks,,2026-12-04,h04,2026-12-26 (no time in the log),e,,Published only by the RBI as far as I know
+K056,rbi132,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 132",,2026-07-31,,2026-12-27T03:33:47Z,e,,Published only by the RBI as far as I know
+K056,rbi205,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 205",,2026-07-31,f053,2026-12-27T03:33:41Z,e,,Published only by the RBI as far as I know
+K056,rbb,www.rbi.org.in,"RBI Bulletin, May 2026, State of the Economy",,2026-05-22,f055,2026-12-26T21:03:25Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K056,mpr26,rbi.org.in,"Monetary Policy Report, April 2026",,2026-04,f057,2026-12-27T03:37:25Z,e,,Published only by the RBI as far as I know
+K056,bs24,www.indiabudget.gov.in,Budget Speech 2024-2025,,2024-07-23,f054,2026-12-27T03:39:40Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K058,fsr26,www.rbi.org.in,"Financial Stability Report, June 2026, chapter I",,2026-06-30,f089,2026-12-26T20:55:24Z,d,,Gold ETF flows: AMFI monthly data; not opened or checked yet
+K060,rbi07,www.rbi.org.in,"A.P. (DIR Series) Circular No. 12, Overseas Investments by Mutual Funds",A.P. (DIR Series) Circular No. 12,2007-09-26,f001 f002,2026-12-27T06:12:54Z,d,,SEBI's own circulars on overseas investment by mutual funds carry the ceilings; not opened or checked yet
+K060,rbi08,www.rbi.org.in,"A.P. (DIR Series) Circular No. 34, Overseas Investments by Mutual Funds",A.P. (DIR Series) Circular No. 34,2008-04-03,f003 r01,2026-12-27T06:12:55Z,d,,SEBI's own circulars on overseas investment by mutual funds carry the ceilings; not opened or checked yet
+K060,rb200,www.rbi.org.in,"Handbook of Statistics, Table 200: exchange rate of the rupee, monthly average and end-month",,2020,f106 f121,2026-12-27T06:16:13Z,e,,"Exchange rates: FBIL publishes the reference rate itself, may or may not open"
+K060,rb197,www.rbi.org.in,"Handbook of Statistics, Table 197: exchange rate of the rupee, monthly average and end-month",,2022,f107,2026-12-27T06:16:39Z,e,,"Exchange rates: FBIL publishes the reference rate itself, may or may not open"
+K060,rb205,www.rbi.org.in,"Handbook of Statistics, Table 205: exchange rate of the rupee, monthly average and end-month",,2026,f108 f109,2026-12-27T03:33:41Z,e,,"Exchange rates: FBIL publishes the reference rate itself, may or may not open"
+K060,wss,www.rbi.org.in,"Weekly Statistical Supplement, 4 December 2026, table 4",,2026-12-04,f110,2026-12-27T06:17:08Z,e,,"Exchange rates: FBIL publishes the reference rate itself, may or may not open"
+K060,rbi22,www.rbi.org.in,"Foreign Exchange Management (Overseas Investment) Directions, 2022, A.P. (DIR Series) Circular No. 12",A.P. (DIR Series) Circular No. 12,2022-08-22,n01,2026-12-27T06:12:58Z,a,,The Overseas Investment Rules and Regulations are in the Gazette; the Directions are the RBI's own; not opened or checked yet
+K060,rbi24,www.rbi.org.in,"A.P. (DIR Series) Circular No. 09, investments in overseas funds",A.P. (DIR Series) Circular No. 09,2024-06-07,cx06,2026-12-27 (no time in the log),a,,The Overseas Investment Rules and Regulations are in the Gazette; the Directions are the RBI's own; not opened or checked yet
+K061,rb35,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 35",,2026-07-31,f071 f072 f075 f076 f077,2026-12-27T06:48:45Z,e,,Published only by the RBI as far as I know
+K061,rb85,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 85",,2026-07-31,f095,2026-12-27T06:49:07Z,e,,Published only by the RBI as far as I know
+K061,rb133,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 133",,2026-07-31,f073,2026-12-27T06:49:10Z,e,,Published only by the RBI as far as I know
+K061,rb182,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 182",,2026-07-31,f094,2026-12-27T06:48:51Z,e,,Published only by the RBI as far as I know
+K061,rbiar09,www.rbi.org.in,"Annual Report 2008-09, table on domestic stock indices",,2009-08-27,f093,2026-12-27T06:52:40Z,e,,Published only by the RBI as far as I know
+K061,rbimay,www.rbi.org.in,"RBI Bulletin, May 2026, State of the Economy",,2026-05-22,f085 f086 r11,2026-12-26T21:03:25Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K061,rbijun,rbi.org.in,"RBI Bulletin, June 2026, State of the Economy",,2026-06-22,f087 x02,2026-12-27T06:51:38Z,e,,Published only by the RBI as far as I know
+K061,fsr26,www.rbi.org.in,"Financial Stability Report, June 2026, chapter I",,2026-06-30,f141,2026-12-26T20:55:24Z,e,,Published only by the RBI as far as I know
+K061,bud21,www.indiabudget.gov.in,"Budget 2021-22, explanatory letter on customs",,2021-02-01,f081,2026-12-27T06:51:13Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K061,bud24,www.indiabudget.gov.in,"Budget 2024-25 (July), explanatory letter on customs",,2024-07-23,f084,2026-12-27T06:51:10Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K061,sgbfaq,www.rbi.org.in,"Frequently asked questions, Sovereign Gold Bond Scheme",,2019-02-04,f116 f117 x03,2026-12-27T06:51:14Z,e,,Published only by the RBI as far as I know
+K061,sgb84,www.rbi.org.in,"Premature redemption under the Sovereign Gold Bond Scheme, due 1 December 2026",,2026-11-30,f119,2026-12-27T06:49:53Z,e,,Published only by the RBI as far as I know
+K061,sgblist,rbi.org.in,"Sovereign Gold Bonds, list of notifications",,2026-12,f120,2026-12-27T06:54:48Z,e,,Published only by the RBI as far as I know
+K061,recbud,www.indiabudget.gov.in,Receipt Budget 2026-27,,2026-02,f121 f122,2026-12-27T06:50:45Z,c,,"Budget paper laid in Parliament: finance ministry or sansad.in copy, or state the gap; not opened or checked yet"
+K061,memo26,www.indiabudget.gov.in,"Memorandum explaining the Finance Bill, 2026",,2026-02,f124,2026-12-24T21:41:04Z,a,,"The rule itself is in the Finance Act, 2026, section 43, already held on K188; only the explanation goes; not opened or checked yet"
+K061,rb164,www.rbi.org.in,"Handbook of Statistics on Indian Economy 2025-26, Table 164",,2026-07-31,x08,2026-12-27T06:48:48Z,e,,Published only by the RBI as far as I know
+K061,bul14,www.rbi.org.in,"RBI Bulletin, January 2014, India's Foreign Trade: H1 of 2013-14",,2014-01-10,f078,2026-12-27T08:06:31Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K061,es13,www.indiabudget.gov.in,"Economic Survey 2012-13, chapter 7, International Trade",,2013-02,f079 x05,2026-12-27T08:06:40Z,c,,Economic Survey laid in Parliament; the duty steps are customs notifications in the Gazette; not opened or checked yet
+K061,rbi14,rbi.org.in,"Paper by Executive Director Deepak Mohanty at the SAARCFINANCE Governors' Symposium, 24 July 2014",,2014-07-24,f080,2026-12-27T08:06:24Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K061,bul22,www.rbi.org.in,"RBI Bulletin, July 2022, State of the Economy",,2022-07-16,f082,2026-12-26T21:03:28Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K188,proc,www.rbi.org.in,"Consolidated Procedural Guidelines, Sovereign Gold Bond Scheme, IDMD.CDD.1100/14.04.050/2021-22 of 22 October 2021, updated as on 4 October 2022",IDMD.CDD.1100/14.04.050/2021-22,2022-10-04,f012 f013 f015 f016 f017 f018 f019 f020 f021 f022 f025 f027 x01 x02 y01 y03 y04 r01 r02 r03 r04 r05,2026-12-27T07:12:28Z,a,,The Sovereign Gold Bond Scheme is notified by the finance ministry in the Gazette; the procedural guidelines are the RBI's own; not opened or checked yet
+K188,terms,www.rbi.org.in,"Sovereign Gold Bond Scheme 2023-24, press release with the terms table",,2023-12-08,f001 f002 f003 f004 f005 f006 f007 f008 f009 f010 f011 f026 f070 r06 r07,2026-12-27T07:13:58Z,a,,The Sovereign Gold Bond Scheme is notified by the finance ministry in the Gazette; the procedural guidelines are the RBI's own; not opened or checked yet
+K188,notif,www.rbi.org.in,"Sovereign Gold Bond Scheme 2023-24, Series III and IV, RBI/2023-2024/87",RBI/2023-2024/87,2023-12-11,f029,2026-12-27T07:12:24Z,a,,The Sovereign Gold Bond Scheme is notified by the finance ministry in the Gazette; the procedural guidelines are the RBI's own; not opened or checked yet
+K188,iss4,www.rbi.org.in,"Sovereign Gold Bond Scheme 2023-24 Series IV, Issue Price",,2024-02-09,f030,2026-12-27T07:13:49Z,e,,Published only by the RBI as far as I know
+K188,i14,www.rbi.org.in,"Sovereign Gold Bond 2017-18 Series XIV, Issue Price",,2017-12-22,f053,2026-12-27T07:16:18Z,e,,Published only by the RBI as far as I know
+K188,i181,www.rbi.org.in,"Sovereign Gold Bond 2018-19 Series I, Issue Price",,2018-04-13,f054,2026-12-27T07:16:50Z,e,,Published only by the RBI as far as I know
+K188,i183,www.rbi.org.in,"Sovereign Gold Bond 2018-19 Series III, Issue Price",,2018-11-02,f055,2026-12-27T07:17:12Z,e,,Published only by the RBI as far as I know
+K188,f15,www.rbi.org.in,"Final redemption of the 2015-I gold bond, due 30 November 2023",,2023-11-24,f039,2026-12-27T07:14:02Z,e,,Published only by the RBI as far as I know
+K188,f171,www.rbi.org.in,"Final redemption of SGB 2017-18 Series I, due 9 May 2025",,2025-05-02,f040,2026-12-27T07:26:15Z,e,,Published only by the RBI as far as I know
+K188,f14,www.rbi.org.in,"Final redemption of SGB 2017-18 Series XIV, due 1 January 2026",,2025-12-31,f041,2026-12-27T07:13:03Z,e,,Published only by the RBI as far as I know
+K188,f181,www.rbi.org.in,"Final redemption of SGB 2018-19 Series I, due 4 May 2026",,2026-04-30,f042,2026-12-27T07:12:56Z,e,,Published only by the RBI as far as I know
+K188,f182,www.rbi.org.in,"Final redemption of SGB 2018-19 Series II, due 23 October 2026",,2026-10-22,f043,2026-12-27T07:12:53Z,e,,Published only by the RBI as far as I know
+K188,f183,www.rbi.org.in,"Final redemption of SGB 2018-19 Series III, due 13 November 2026",,2026-11-12,f044 x26,2026-12-27T07:12:48Z,e,,Published only by the RBI as far as I know
+K188,p7,www.rbi.org.in,"Premature redemption of SGB 2021-22 Series VIII, due 7 December 2026",,2026-12-04,f047,2026-12-27T07:12:46Z,e,,Published only by the RBI as far as I know
+K188,p8,www.rbi.org.in,"Premature redemption of SGB 2021-22 Series III, due 8 December 2026",,2026-12-07,f048,2026-12-27T07:13:10Z,e,,Published only by the RBI as far as I know
+K188,p10,www.rbi.org.in,"Premature redemption of SGB 2019-20 Series VII, due 10 December 2026",,2026-12-09,f049,2026-12-27T07:13:14Z,e,,Published only by the RBI as far as I know
+K188,p11,www.rbi.org.in,"Premature redemption of SGB 2019-20 Series I, due 11 December 2026",,2026-12-10,f050,2026-12-27T07:13:06Z,e,,Published only by the RBI as far as I know
+K188,p16,www.rbi.org.in,"Premature redemption of SGB 2020-21 Series III, due 16 December 2026",,2026-12-15,f051,2026-12-27T07:12:42Z,e,,Published only by the RBI as far as I know
+K188,cal,www.rbi.org.in,"Premature redemption calendar for gold bonds, October 2026 to March 2027",,2026-08-21,f014 f038 w1 w2 w3 w4 w5 w6 w7,2026-12-27T07:12:59Z,e,,Published only by the RBI as far as I know
+K188,ar24,www.rbi.org.in,"Annual Report 2023-24, chapter VII",,2024-05-30,f032 f033,2026-12-27T07:18:16Z,c,,Bonds issued and money raised: finance ministry answers on sansad.in; not opened or checked yet
+K188,goldloan,www.rbi.org.in,"Lending Against Gold and Silver Collateral Directions, 2025, of 6 June 2025, updated as on 29 September 2025",,2025-09-29,f128,2026-12-27T07:27:39Z,e,,Published only by the RBI as far as I know
+K188,sgbdec,www.rbi.org.in,"Premature redemption of SGB 2021-22 Series VII, due 2 November 2026",,2026-10-30,f045,2026-12-27T06:49:50Z,e,,Published only by the RBI as far as I know
+K188,sgbfaq,www.rbi.org.in,"Frequently asked questions, Sovereign Gold Bond Scheme",,2019-02-04,f024 f062 x04 x05 y05,2026-12-27T06:51:14Z,e,,Published only by the RBI as far as I know
+K188,sgb84,www.rbi.org.in,"Premature redemption under the Sovereign Gold Bond Scheme, due 1 December 2026",,2026-11-30,f046,2026-12-27T06:49:53Z,e,,Published only by the RBI as far as I know
+K188,sgblist,rbi.org.in,"Sovereign Gold Bonds, list of notifications",,2026-12,f031 y02,2026-12-27T06:54:48Z,e,,Published only by the RBI as far as I know
+K188,recbud,www.indiabudget.gov.in,Receipt Budget 2026-27,,2026-02,f034 f035 x06 x07,2026-12-27T06:50:45Z,c,,"Budget paper laid in Parliament: finance ministry or sansad.in copy, or state the gap; not opened or checked yet"
+K188,memo26,www.indiabudget.gov.in,"Memorandum explaining the Finance Bill, 2026",,2026-02,f065,2026-12-24T21:41:04Z,a,,"The rule itself is in the Finance Act, 2026, section 43, already held on K188; only the explanation goes; not opened or checked yet"
+K188,rbimay,www.rbi.org.in,"RBI Bulletin, May 2026, State of the Economy",,2026-05-22,f125 x20 r19,2026-12-26T21:03:25Z,a,,Duty step: the customs notification in the Gazette; not opened or checked yet
+K188,gmscir,www.rbi.org.in,"Gold Monetization Scheme (GMS), 2015 - Amendment (RBI/2024-25/132)",RBI/2024-25/132,2025-03-25,f127 r21,2026-12-27T08:07:08Z,c,,Gold Monetisation Scheme: finance ministry's own document on the stop of 26 March 2025; not opened or checked yet
+K188,gmsmd,rbi.org.in,"Master Direction, Gold Monetization Scheme, 2015 (updated as on 25 March 2025)",,2025-03-25,f126,2026-12-27T08:07:10Z,c,,Gold Monetisation Scheme: finance ministry's own document on the stop of 26 March 2025; not opened or checked yet
