@@ -166,5 +166,16 @@ def note(hold: Dict[str, Any]) -> str:
     return "Not available, being checked" + (f" since {since.day} {since.strftime('%b %Y')}." if since else ".")
 
 
+OLD_COUNT_DAYS = 14       # a daily file gives a new count every day; older than this, the page says of which day the count is
+
+
+def count_note(quote: Dict[str, Any]) -> Optional[str]:
+    """Step C2: the words beside a market value whose share count is old (a company no daily file covers), or None. Pure."""
+    d, at = _iso(quote.get("sharesDay")), _day(quote.get("asOf"))
+    if not quote.get("marketCapCr") or not d or not at or (at - d).days <= OLD_COUNT_DAYS:
+        return None
+    return f"On the share count of {d.day} {d.strftime('%b %Y')}; shares issued since are not in it."
+
+
 def on_profile(profile: Dict[str, Any], hold: Dict[str, Any]) -> None:
     profile.update(marketCapCr=None, marketCapSource="checking", marketCapNote=note(hold))
