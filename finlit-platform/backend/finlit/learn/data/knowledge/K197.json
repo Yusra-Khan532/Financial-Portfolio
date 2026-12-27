@@ -1,0 +1,2980 @@
+{
+ "schema": 1,
+ "doc_id": "K197",
+ "path": "/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments",
+ "title": "Nomination, Transmission and Unclaimed Investments",
+ "category": "Financial Glossary & Market Concepts",
+ "sub": "What a nominee is and is not, how shares, funds, deposits and insurance pass on after a death, and where unclaimed money goes and is claimed",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Nomination names the person an institution deals with after a death, transmission passes the asset on, and unclaimed money moves to a place it can still be claimed from. SEBI's 2026 circular allows up to 3 nominees for a demat account or fund folio.",
+   "body_html": "<p>When someone dies, two questions come up, and they have different answers. Who will the company, fund house or bank deal with? And who owns the asset in the end? Nomination settles the first. The will and the law of succession settle the second.</p><p>In shares, fund units and bank deposits a nominee receives the asset as trustee for the legal heirs. The Supreme Court said in December 2023 that nomination in company shares does not override the succession laws. Life insurance differs: parents, a spouse or children named in a policy on the holder's own life are, as a rule, entitled to the money themselves.</p><p>SEBI's transmission rules changed on 22 August 2026, a date FinLit counted from the circular. A claim without a nominee now follows one of three routes by value. Any claim under the rules is processed within 21 calendar days of the last document.</p><ul><li><b>Company dividends</b> move to the Investor Education and Protection Fund after seven years without a claim. <b>Shares</b> follow after seven years in a row with no dividend on them paid or claimed.</li><li><b>Bank deposits</b> move to the Reserve Bank's Depositor Education and Awareness Fund after ten years.</li><li><b>Insurance money</b> moves to the Senior Citizens' Welfare Fund after more than ten years.</li><li><b>Fund redemption money</b> goes to a separate scheme of the fund house within 105 calendar days.</li></ul><p>In each case the owner or heir can still claim. Who inherits depends on the will and on personal law, and sometimes on the state. This page does not go into that. It explains the rules and is not advice on any estate.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A nominee, a surviving joint holder and a legal heir are three different roles in law, even when one member of the family fills more than one, and transmission can end with any of them.",
+   "body_html": "<h3>Three words that are often mixed up</h3><p><b>Nomination</b> is a choice made in life. The holder names a person whom the institution may deal with after the holder's death. It can be changed or cancelled any number of times in a demat account or fund folio.</p><p><b>Transmission</b> is what happens after the death. SEBI's investor FAQ describes it as the passing of a dead holder's securities to a surviving joint holder, a nominee or the legal heirs. It is not a sale and nobody pays a price for the asset.</p><p><b>Unclaimed</b> is what an asset becomes when nobody asks for it over a set time. The time and the place it goes to differ by kind of asset. An account nobody has used is often called inactive, dormant or inoperative instead, and those words have their own tests.</p><h3>Nominee and owner</h3><p>In shares, fund units and bank deposits a nominee collects and an heir owns. Life insurance has a rule of its own, told in the section on India. In many families the nominee is also the only heir, and then the difference never shows. It shows when the nominee is one of several heirs, or is not an heir at all.</p><p>SEBI's circular on transmission says the nominee receives the assets as trustee for the legal heirs. Once that is done, the company or fund house has met its duty. What the heirs settle among themselves is outside its process.</p><p>The Companies Act uses stronger words. Section 72 lets a holder name a person to whom the securities \"shall vest in the event of his death\", and says that the nominee becomes entitled \"to the exclusion of all other persons\". Read alone, that looks like ownership. The Supreme Court read it in 2023 as serving the company, not as changing who inherits. The case is told further down.</p><h3>Where this page fits</h3><p>This page covers demat accounts, company shares, mutual funds, bank deposits, life insurance and provident fund accounts side by side. The steps for a fund folio alone are in <a href=\"/learn/knowledge/mutual-funds/kyc-nomination-and-account-operations\">Mutual Fund KYC, Nomination and Account Operations</a>. What a depository or a registrar does in all this is in the page on <a href=\"/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries\">depositories, clearing houses and other intermediaries</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Transmission starts with how the asset was held, then turns on whether there is a nominee, and only without a surviving holder or nominee does the value of the holding decide the papers.",
+   "body_html": "<h3>1. The death is reported</h3><p>An investor's death can be reported to one intermediary, by a joint holder, a nominee, a legal representative or a family member. SEBI's 2023 circular then has the KYC registration agency pass the news on. Once the death is confirmed, the agency marks the record \"Blocked Permanently\", and the linked intermediaries block debits in the dead investor's accounts. An account that either holder could operate goes on.</p><p>The block protects the holding while the papers are gathered. It is not a claim on the asset.</p><h3>2. A joint holder survives</h3><p>When one joint holder of shares or fund units dies, the survivor takes the holding. For listed securities only a copy of the death certificate may be asked for, unless the company's Articles say otherwise. A nominee has no part at this stage: the nominee's right arises after all the holders have died.</p><p>A joint bank deposit is alike in one way and different in another. There too the nominee comes in only after all the depositors have died. But the Reserve Bank's rules say that a survivor paid under a survivorship clause, like a nominee, receives the money as trustee of the legal heirs.</p><h3>3. There is a nominee</h3><p>For listed securities and fund units the nominee gives a request form, a recent client master list of the nominee's own demat account, a death certificate that can be verified, and the original certificate or account statement. If the nominee is a minor, the minor's proof of birth and the guardian's KYC are added.</p><p>For a bank deposit the nominee gives a claim form, the death certificate and proof of identity and address. The bank may not ask for a succession certificate, a probate or an indemnity, whatever the amount.</p><h3>4. There is no nominee</h3><p>For listed securities and fund units the value of the holding picks the route. A small holding goes by the quick route, which is open only to parents, a spouse, children and parents-in-law. They give an undertaking on plain paper and proof of the relationship.</p><p>The simplified route asks for more. It needs a notarised indemnity bond, together with either a notarised affidavit and no-objection from all the legal heirs or a family settlement deed. A paper issued by a court, such as a succession certificate or a probate, takes the place of both.</p><p>Above the limit there are two ways. With a court-issued paper, such as a succession certificate, a letter of administration or a decree, the affidavit is not needed. Without one, the affidavit and no-objection from all heirs come together with a will or a legal heirship certificate, and with a notarised bond. The heirship certificate comes from a revenue authority not below a Tehsildar or equivalent. The entity may ask for further papers here if it gives its reasons in writing.</p><h3>5. The entity checks and answers</h3><p>The company or fund house says at once if something is missing. After the last document it has 21 calendar days. A delay or a refusal is explained in writing. Listed securities are then credited in demat form, even if the dead holder had paper certificates.</p><p>If heirs disagree or two people claim, this process stops. SEBI's framework leaves out disputes and competing claims, which go to a court or another legal process.</p><h3>6. Nobody claims</h3><p>When no one comes forward, the asset does not vanish. After a set time the company, bank or insurer moves it to a public fund, and a fund house moves uncashed payments to a separate scheme. The names, times and places to claim are in the next section.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Nomination, transmission and unclaimed money follow separate rules for each kind of asset, so a rule read for shares says nothing certain about a bank deposit or an insurance policy.",
+   "body_html": "<h3>What a nominee is, by kind of asset</h3><p>The number of nominees and the nominee's position both depend on the asset. The table names the text each line comes from.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Asset</th><th>Nominees allowed</th><th>What the nominee gets</th><th>Text</th></tr></thead><tbody><tr><td>Demat account</td><td>Up to 3</td><td>The assets, as trustee for the legal heirs</td><td>SEBI circulars of 29 May and 23 July 2026</td></tr><tr><td>Mutual fund folio</td><td>Up to 3</td><td>The units, as trustee for the legal heir</td><td>The same circulars; Mutual Funds Regulations, 2026</td></tr><tr><td>Company shares on paper</td><td>More than one, in form SH-13, company by company; not where a nominee is a minor</td><td>The assets, as trustee for the legal heirs, if listed</td><td>SEBI's investor FAQ; circular of 23 July 2026</td></tr><tr><td>Bank deposit</td><td>Up to 4, together or one after another</td><td>The money, as trustee of the legal heirs</td><td>Banking Laws (Amendment) Act, 2025; Reserve Bank Directions</td></tr><tr><td>Bank locker and safe custody</td><td>Up to 4, one after another only</td><td>Access to the contents, as trustee of the legal heirs</td><td>The same Act and Directions</td></tr><tr><td>Life insurance on one's own life</td><td>No number in the section</td><td>Parents, spouse, children: the money itself, unless the contrary is proved</td><td>Section 39 of the Insurance Act, as replaced in 2015</td></tr><tr><td>Stock trading account</td><td>Nomination is voluntary</td><td>The account is separate from the demat account</td><td>SEBI Master Circular for Stock Brokers</td></tr></tbody></table></div><h3>Together, or one after another</h3><p>Demat and fund nominees share the holding. If the form gives percentages, they are followed. If it gives none, the holding is divided equally.</p><p>A bank deposit offers two forms. Nominees named together each have a stated percentage, and the percentages cover the whole deposit. Nominees named one after another wait in line, and the next one counts only if the one before has died. Lockers and articles in safe custody have the second form alone.</p><p>The difference matters if a nominee dies early. In a line, the next person steps up. Among nominees named together for a deposit, the dead person's part is left without a nomination. In demat accounts and folios that part goes to the others.</p><h3>Three routes for securities without a nominee</h3><p>The route goes by the value on one day. Paper securities and demat holdings have limits of their own.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Route</th><th>Paper, for each listed entity</th><th>Demat, for each beneficial owner</th><th>Main papers when there is no nominee</th></tr></thead><tbody><tr><td>Quick</td><td>Up to ₹10,000</td><td>Up to ₹30,000</td><td>Undertaking and proof of relationship; close family only</td></tr><tr><td>Simplified</td><td>Up to ₹10 lakh</td><td>Up to ₹30 lakh</td><td>Notarised bond, with heirs' affidavit or family settlement deed; or a court-issued paper</td></tr><tr><td>Above the limit</td><td>Over ₹10 lakh</td><td>Over ₹30 lakh</td><td>Court-issued paper; or will or heirship certificate, with affidavit and bond</td></tr></tbody></table></div><p>Fund units held in statement form fall under the paper limits, counted for each fund house. A listed entity may raise its own limit for paper securities.</p><h3>When money becomes unclaimed, and where it goes</h3><p>The clocks run for different lengths and start from different days. Money goes to different places too, so the first thing to know is the kind of asset.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Asset</th><th>What starts the clock</th><th>Time</th><th>Where it goes</th><th>Who takes the claim</th></tr></thead><tbody><tr><td>Company dividend</td><td>Transfer to the company's Unpaid Dividend Account</td><td>7 years</td><td>Investor Education and Protection Fund (IEPF)</td><td>IEPF Authority, form IEPF-5</td></tr><tr><td>Company shares</td><td>Dividends on them not paid or claimed</td><td>7 years in a row</td><td>IEPF</td><td>IEPF Authority, form IEPF-5</td></tr><tr><td>Interest or redemption money on a company's listed bonds</td><td>Payment falls due</td><td>30 days, then an escrow account; 7 years in all under the Companies Act</td><td>IEPF</td><td>The company before the move, the IEPF Authority after it</td></tr><tr><td>Bank deposit</td><td>Not operated or claimed</td><td>10 years</td><td>Depositor Education and Awareness Fund (DEA Fund) of the Reserve Bank</td><td>The bank</td></tr><tr><td>Insurance policy money</td><td>Unclaimed with the insurer</td><td>More than 10 years</td><td>Senior Citizens' Welfare Fund</td><td>The insurer</td></tr><tr><td>Fund redemption or payout</td><td>Date of issue of the payment</td><td>90 to 105 calendar days</td><td>A separate unclaimed scheme of the fund house</td><td>The fund house</td></tr><tr><td>Fund folio with units</td><td>Last transaction started by the investor</td><td>10 years</td><td>Nowhere: the units stay and the folio is called inactive</td><td>The fund house</td></tr></tbody></table></div><p>Two rows need care. The money clock and the share clock for dividends are not the same: money moves one dividend at a time, while shares move only after an unbroken run of years. And an inactive folio is not unclaimed money, since the units are still in the investor's name. MITRA, the search platform for fund folios, covers both.</p><p>An Employees' Provident Fund account that has gone quiet is called inoperative. The Finance Ministry told Parliament in July 2026 that there are no unclaimed ones, so the word \"unclaimed\" is not used for it here.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Nomination and unclaimed money come down to a few sums: how a holding is split among nominees, which value decides the route, when each clock ends, and what cost an heir takes over.",
+   "body_html": "<p>The examples here are invented, to show the arithmetic. Dates count calendar days and no holidays.</p><h3>Splitting a holding among nominees</h3><p>Shares for a nominee = holding × that nominee's percentage. Shares do not split into parts, so whole shares are given out first. Under SEBI's circular of 29 May 2026 the odd lot left after an equal division goes to the first nominee named in the form.</p><p>Take 100 shares and three nominees with no percentages. Each gets 33 shares, which makes 99. The 1 share left over goes to the first, who ends with 34.</p><p>Now take 101 shares at 50%, 30% and 20%. The exact parts are 50.5, 30.3 and 20.2. Whole shares give 50, 30 and 20, and the odd one goes to the first nominee, who has 51. The circular prints the odd-lot sentence next to equal division. Using it for percentages too is FinLit's reading.</p><h3>When one nominee has died first</h3><p>Suppose 400 shares were left to three nominees at 50%, 30% and 20%, and the third died before the investor. SEBI's transmission circular gives that part to the surviving nominees in proportion. The first gets 50 ÷ 80 of the shares, or 250, and the second gets 30 ÷ 80, or 150.</p><p>A bank deposit works differently. Take ₹10 lakh with the same three percentages, the nominees named together. If the third dies before being paid, the first gets ₹5,00,000 and the second ₹3,00,000. The last ₹2,00,000 is treated as if no nomination had been made for it, and the claim for it follows the rules for a deposit without one.</p><h3>The value that decides the route</h3><p>Value = number of securities × the previous closing price on a recognised stock exchange. For fund units it is the last net asset value. The same holding can fall under another route than it would have before 22 August 2026, because the limits rose.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Invented claim without a nominee</th><th>Old limit for simplified papers</th><th>Route under the 2026 limits</th></tr></thead><tbody><tr><td>Paper, ₹8,000</td><td>₹5 lakh: simplified</td><td>Quick, for close family</td></tr><tr><td>Paper, ₹8 lakh</td><td>₹5 lakh: above it</td><td>Simplified</td></tr><tr><td>Demat, ₹25,000</td><td>₹15 lakh: simplified</td><td>Quick, for close family</td></tr><tr><td>Demat, ₹20 lakh</td><td>₹15 lakh: above it</td><td>Simplified</td></tr><tr><td>Demat, ₹35 lakh</td><td>₹15 lakh: above it</td><td>Above the limit</td></tr></tbody></table></div><h3>When a dividend clock ends</h3><p>Suppose a dividend is declared on 10 August 2026. The 30 days for payment end on 9 September 2026. The company then has seven days to move unpaid money to its Unpaid Dividend Account, so until 16 September 2026. If it moves the money on that last day, the seven years end on 16 September 2033. The count starts from the transfer, not from the declaration.</p><h3>When a deposit clock ends</h3><p>Suppose a savings account was last used by its owner on 10 March 2017. After 10 March 2019 it is over two years old without a transaction and becomes inoperative. The ten years end on 10 March 2027. The bank moves each month's amounts in the last five working days of the next month. Counting Monday to Friday, that is 26 to 30 April 2027.</p><h3>The heir's cost and holding period</h3><p>Gain on sale = sale price − what the previous owner paid − improvements. Suppose a mother bought a listed share for ₹100 in June 2019, her son inherited it on 1 September 2026, and he sold it for ₹900 on 1 December 2026. His gain is ₹800, not the change since the day he inherited. Her years count with his, so it is a long-term gain although he had it for three months.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Indian rules on nomination, transmission and unclaimed assets come from several laws and regulators, and many of them were changed in 2025 and 2026, so the date beside each rule matters.",
+   "body_html": "<h3>Nomination in demat accounts and fund folios</h3><p>SEBI's circular of 29 May 2026 has applied since 1 September 2026, to new and existing accounts and folios. Someone who alone opens a demat account or fund folio names a nominee or signs a declaration opting out. For joint holders nomination is optional, and each of them must consent to it.</p><p>The nominee's name and relationship are required, and a date of birth only for a minor. Contact details, percentages, an identity number and a minor's guardian are optional. On paper, a signature needs no witness and a thumb impression needs two. Online, a digital signature, an e-sign or a two-factor login confirms it.</p><p>Holders without a nominee, including those who opted out, get an email and an SMS twice a year and a pop-up at the first log-in of the day. The circular replaced 18 earlier ones. Its text has no word on freezing an account for want of a nomination, and none on a nominee acting while the investor is alive but incapacitated. The Mutual Funds Regulations, 2026 do speak of naming a person to transact for an incapacitated unit holder, in a manner that may be specified.</p><h3>Transmission of securities</h3><p>SEBI's framework of 23 July 2026 covers listed securities and fund units. Its three routes are in the section on types. It also asks companies to take a similar approach when securities already moved to the IEPF pass to an heir. The entity's 21 calendar days run from the receipt of all documents.</p><p>Three other texts work with it. SEBI's Listing Regulations allow transmission only in demat form, and its investor FAQ dates that from 24 January 2022. Since 2 April 2026 a company credits paper holdings straight to the claimant's demat account, and the old letter of confirmation is gone. And since 1 January 2024 a death reported to one intermediary is passed on through the KYC registration agencies.</p><h3>What a nominee is in law</h3><p>Three texts speak, each in its own way. <b>The Supreme Court</b>, in its judgment of 14 December 2023 (2023 INSC 1076), held that a nominee does not get an absolute title. Securities vest in the nominee for a limited purpose, so that the company can deal with them right after the death. In the Court's words, \"Nomination process therefore does not override the succession laws.\" The case turned on section 109A of the Companies Act, 1956, and the Court treated section 72 of the 2013 Act as the same provision.</p><p><b>SEBI's transmission circular</b> says that the nominee receives the assets as trustee for the legal heirs. <b>The Mutual Funds Regulations, 2026</b> say that units vest in the nominee \"as trustee on behalf of the legal heir\".</p><p>FinLit read the judgment on 27 December 2026. FinLit could not search the Supreme Court's site, and a later order may exist.</p><h3>Life insurance is the exception</h3><p>Section 39 of the Insurance Act, 1938, as replaced in 2015, covers a policy on the holder's own life. If the holder names parents, a spouse or children, they are \"beneficially entitled\" to the money, unless it is proved that the holder could not have given them that right. If such a nominee dies after the insured person but before being paid, that share goes to the nominee's own heirs.</p><p>A nominee who is none of these, such as a brother or a friend, is not in that sentence. The section applies to policies maturing after it began, and leaves out policies under section 6 of the Married Women's Property Act. The insurance amendment Act of December 2025 makes no change to section 39.</p><h3>Wills and probate since December 2025</h3><p>The Indian Succession Act, 1925 defines probate as a copy of a will certified under the seal of a court, with a grant of administration to the estate. The Repealing and Amending Act, 2025 omitted section 213 of that Act. The words it takes out of section 370 show that section 213 required certain rights to be established by probate or letters of administration. SEBI's investor FAQ, which still describes the old rule, says that with section 57 it made probate mandatory for certain wills of Hindus, Buddhists, Sikhs, Jains and Parsis.</p><p>The entry does not abolish wills or probate. It also trims sections 3 and 370 of the 1925 Act. Things already done and rights already acquired are saved. India Code's text of the 1925 Act dates the omission 20 December 2025. The Gazette copy gives no reason. A Government paper of 1 January 2026 says the removal ends community-based differences in what the law asks for probate.</p><p>SEBI's transmission circular of July 2026 dropped the mandatory probate of a will, \"in line with recent amendments to succession laws\". A probate is still among the court papers it accepts. The Reserve Bank's rules still name probate or letters of administration for a claim under a will. They also let a bank act on a will without probate if it fits the law, nobody disputes it and the bank is satisfied that it is genuine.</p><h3>Bank deposits</h3><p>Since 1 November 2025 a depositor can name up to four nominees. Banks offer nomination, and may not refuse or delay an account because a customer declines it.</p><p>For claims, a second set of rules has applied since 1 April 2026. With no nominee, a simplified process covers claims up to ₹15 lakh, or a higher limit set by the bank. It is open if there is no will, no contest and no court order against payment. A bank settles within 15 calendar days of receiving all documents. If the bank causes a delay, it pays interest of at least the Bank Rate plus 4% a year.</p><p>These rules leave out Government savings schemes such as the Public Provident Fund, which follow their own. For a missing person the family needs a court order. For sums under ₹1 lakh, or a higher limit set by the bank, a police report and a non-traceable report are enough.</p><h3>Company dividends and shares</h3><p>Under section 124 of the Companies Act, 2013 a dividend not claimed within 30 days of declaration goes to an Unpaid Dividend Account within the next seven days. The owner can claim it from the company while it is there. After seven years it goes to the IEPF.</p><p>Shares follow if no dividend on them has been paid or claimed for seven consecutive years or more. One dividend paid or claimed in that time keeps the shares out of the Fund. The company writes to the shareholder three months before, and publishes a newspaper notice. That is rule 6(3)(a) of the IEPF Rules, as a reply in Parliament quoted it on 27 July 2026.</p><p>The owner can claim the shares back. The same reply says that a claimant files form IEPF-5 and that the Authority decides on the company's verification report. FinLit has not opened the IEPF Rules of 2016. This page therefore gives no time limits for the company's report or the Authority's decision. The Government's backgrounder of December 2025 says there is no fee and no time limit for claiming.</p><p>Since 1 August 2025 State Bank of India and the nationalised banks also move their own unclaimed dividends, shares and bond money to the IEPF after seven years. Their depositors' money is a separate matter and goes to the DEA Fund.</p><p>The ministry said in November 2021 that it had relaxed the need for a succession certificate or will for claims up to ₹5 lakh. In its review of 2024 it said a legal heirship certificate would do for shares in the Fund, whatever their value.</p><h3>Deposits, insurance and funds left unclaimed</h3><p>A bank account is inoperative after more than two years with no transaction by the customer. Savings interest goes on, and the bank may not charge for reactivating it. After ten years the money goes to the DEA Fund. There is no time limit for a depositor or heir. The bank pays and then recovers the money. Interest-bearing deposits have earned 3% a year in the Fund since 11 May 2021.</p><p>Insurers move policy money unclaimed for more than ten years by 1 March each year, IRDAI's circular of November 2020 says. The Finance Ministry told Parliament in July 2026 that the ten-year rule stands in IRDAI's master circular of 19 June 2024, which FinLit has not opened. The Government's backgrounder says heirs can still claim it for up to 25 years after the move.</p><p>Uncashed fund payments go to a separate scheme after 90 and within 105 calendar days. Someone who claims within three years gets the money and all it earned. After that, only the first three years' earnings are added. The money stays out of the IEPF.</p><p>What a redemption payment is, and when it is due, is in <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">Exit Load, Redemption and Settlement</a>.</p><h3>Tax when an asset passes on</h3><p>Under the Income-tax Act, 2025 passing on a capital asset under a will is not a transfer, so no capital gain arises then. For an asset that comes by will, succession or inheritance, the heir's cost is what the previous owner paid, plus improvements. For listed shares and equity fund units acquired before 1 February 2018 the Act has a further rule that can raise the cost, which this page does not work out. The previous owner's holding period counts. Listed shares are short-term if held for not more than twelve months.</p><p>What comes by will or inheritance is outside the rule that taxes gifts above ₹50,000. The legal representative is liable for the tax the dead person owed, limited to what the estate can meet. A representative who parts with estate assets while that tax is unpaid is personally liable, up to their value. When a nominee passes securities to the legal heir, the entity reports it with the code TLH, so that it is not taken for a sale. Rates are in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a>.</p><h3>Announced, not yet in force</h3><p>Five changes had been announced by 27 December 2026. None is a rule yet.</p><ul><li><b>Small IEPF claims.</b> Draft rules of 29 January 2026 would settle low-value claims in 30 days on the company's report: paper shares up to ₹5 lakh, demat up to ₹15 lakh, dividends up to ₹10,000. FinLit found no final notification in searches of official sites on 27 December 2026. The ministry's own site did not open, so a later step may exist.</li><li><b>A Bill on the IEPF sections.</b> The Corporate Laws (Amendment) Bill, 2026 came before the Lok Sabha on 23 March 2026. Later unpaid dividends on shares already moved to the IEPF would go there too, and rules would set the procedure and papers for claiming money. A joint committee reported on 3 August 2026. The Bill was listed for the session of 21 to 30 December 2026. FinLit found no word by 27 December 2026 that it had passed.</li><li><b>A new IEPF portal.</b> In August 2026 the ministry said Portal 2.0, with a search and a pre-filled claim form, was planned for November 2026. FinLit found no word by 27 December 2026 that it had opened, and could not open the Authority's site.</li><li><b>Dormant demat accounts.</b> SEBI's consultation paper of 14 December 2026 proposes to call a demat account dormant after 24 months without activity instead of 12. Debits would be frozen after five years without activity, and empty accounts with no trading account linked to them closed after seven.</li><li><b>One search portal.</b> The Finance Ministry said on 24 March 2026 that the Reserve Bank had set up a working group on a single portal for unclaimed money. It gave no date.</li></ul>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other countries handle nomination and unclaimed assets differently: a US brokerage beneficiary becomes the owner, while the UK moves unclaimed money to a reclaim fund and keeps the owner's claim alive.",
+   "body_html": "<h3>United States: the named person owns</h3><p>A US brokerage account can carry a transfer-on-death beneficiary, called TOD for short. FINRA, the self-regulator for US brokers, explains on its investor page that ownership passes to that person at the death. The holder keeps control in life and can change the name.</p><p>This is the reverse of the Indian nominee in shares and funds. FINRA says that a TOD \"supersedes a will or trust\". If a will divides the assets between two children and the TOD names one, that child receives them and need not share. In India the nominee of the same securities would be a trustee for the heirs.</p><p>FINRA adds that a TOD generally lets the account avoid probate, and that some states have changed the uniform act on which such plans rest. FinLit has not read US rules on unclaimed property, so this page says nothing about them.</p><h3>United Kingdom: one scheme for many assets</h3><p>The UK has one dormant assets scheme across banks, insurance, pensions, investments and securities. Under the Dormant Assets Act 2022 an owner's right against the firm ends when the money moves, and is replaced by a right against the reclaim fund. The Government says owners can reclaim at any time what they would have been owed.</p><p>Two things differ from India. Joining is voluntary for UK firms, while Indian companies and banks have to move unclaimed money. And a UK bank account counts as dormant only after 15 years with no transaction by the customer, against ten in India.</p><p>The fund's report for 2025/26 says that more than £2.4 billion had been moved in since the start and £208 million had been reclaimed by account holders. The Government says that where owners cannot be found, the money goes to social and environmental initiatives.</p><h3>What the comparison shows</h3><p>India splits by asset what the UK joins in one scheme. That is why the place to search depends on the kind of asset. The working group on a single portal, named in the section on India, is about searching and claiming, and nothing in the release says that the funds themselves would be joined.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "These cases on nomination, transmission and unclaimed money come from official papers and one company's own page, and each shows a rule at work or a rule in change.",
+   "body_html": "<h3>2022 to 2026: a nomination deadline that kept moving</h3><p>In June 2022 SEBI asked new mutual fund investors to nominate or opt out from 1 August 2022. Existing holders had until 31 March 2023, after which their folios would be frozen for debits. Then the dates moved. The start for new investors became 1 October 2022. The freeze went to 30 September 2023 and then to 1 January 2024. A circular of December 2023 gave until 30 June 2024, for demat accounts and fund folios alike. On 10 June 2024, before that day came, SEBI dropped the demand on existing holders. A fund house's filing quotes the circular as saying that a missing choice \"shall not result in freezing\".</p><p>A wider framework followed on 10 January 2025. It allowed 10 nominees, and it let a nominee run the account of an investor who was physically incapacitated but still able to contract. It came in phases. The last was put off to 15 December 2025, and on 11 December 2025 to a date to be notified later. SEBI cited operational difficulties and requests from the industry.</p><p>In March 2026 a consultation paper reported that many investors were opting out. In SEBI's sample of demat accounts opened in 2025, 70.7% of those opened in January had opted out, and 82.1% of those opened in December up to the 26th. The paper proposed 4 nominees, as at banks. The circular of 29 May 2026 settled on 3, asked for fewer details and replaced the earlier ones. Its text has no freeze.</p><h3>2023: the Supreme Court on what a nominee owns</h3><p>A nominee's claim to a dead holder's securities was set against that of the heirs. The nominees pointed to the words \"vest\" and \"to the exclusion of all other persons\" in company law. On 14 December 2023 the Court dismissed the appeal (2023 INSC 1076).</p><p>Its reasoning was practical. A company needs someone to deal with in the immediate aftermath of a death, and nomination gives it one. Handing the securities to the nominee frees the company from its duty. It does not shut out the heirs' claim against the nominee. The Court also recalled its earlier ruling on bank deposits, where the nominee may collect the money but does not own it, and found no third mode of succession in company or depository law.</p><p>SEBI's 2026 circular and the 2026 fund Regulations both use the word \"trustee\" in their own text.</p><h3>2025: the end of section 213</h3><p>In December 2025 Parliament omitted section 213 of the Indian Succession Act, 1925, in an Act that mainly repeals old laws and mends others. The Gazette copy gives no reason for this entry. A Government paper of January 2026 speaks of ending differences between communities in the need for probate.</p><p>What followed can be read in two regulators' texts. SEBI's transmission circular of July 2026 dropped the mandatory probate and said why, in a line on recent amendments to succession laws. The Reserve Bank's Directions, in the text updated on 1 October 2026, still name probate for a claim under a will and still let the bank do without it in the clear cases described above. So two institutions can ask for different papers for the same will.</p><h3>2025: a drive to hand money back</h3><p>The Government ran a campaign called \"Your Money, Your Right\" from October to December 2025, with camps in 748 districts. By 28 February 2026, ₹5,777 crore had been returned on 22.95 lakh claims, the Finance Ministry said in March 2026.</p><p>The same release gives amounts still unclaimed, on different days. Public sector banks had moved ₹60,518 crore to the DEA Fund by 31 January 2026. Insurers held ₹8,973.89 crore on 28 February 2026, and mutual funds ₹3,749.34 crore. These are not added up here. The days and the meanings differ, and the bank figure leaves out private banks.</p><h3>2026: a second chance for old paper shares</h3><p>A listed company now registers a sale of shares only in demat form, with an exception for deeds signed before 1 April 2019. Some buyers had paid by then and still had certificates in the seller's name. SEBI opened a special window from 5 February 2026 to 4 February 2027 for paper securities sold or bought before 1 April 2019.</p><p>The original certificate and a transfer deed signed before that date are needed. The shares come only in demat form and are locked in for one year. Securities already moved to the IEPF are outside the window, and so are disputes between buyer and seller. A family that finds such a certificate among a dead person's papers therefore faces two matters: the transfer that was never registered, and the transmission.</p><h3>2026: one company's seven years run out</h3><p>Bharat Petroleum's investor page, read on 27 December 2026, tells of its final dividend for 2018-19. The money, and the shares on which dividends had stayed unclaimed for seven years running, were due to move to the IEPF in October 2026. The company sent each such shareholder a separate notice to claim by 3 October 2026.</p><p>The page says what was due. It does not say how much moved. It shows how the clock looks from the outside: one old dividend, a letter, a last day, and then a claim to the Authority instead of the company.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Nomination changes how quickly an asset can be released after a death and which papers are asked for; it does not by itself change who inherits shares, fund units or bank deposits.",
+   "body_html": "<h3>For a family</h3><p>With a nominee, a claim for listed securities or fund units needs no bond, no affidavit from the heirs and no court paper. Without one, the papers grow with the value. The limits of August 2026 moved many holdings to a lighter route: a demat holding of ₹20 lakh, for example, no longer falls in the top band.</p><p>The same nomination can also leave a question open. In shares, fund units and bank deposits a nominee who is not the only heir holds what belongs to others too. The company is out of the matter at that point.</p><p>An investor's assets can be spread over a depository, several fund houses, two or three banks and an insurer. Each has its own nomination, and a name changed in one place is not changed in another. FinLit's <a href=\"/learn/tools/all-my-investments\">All my investments</a> page lets a user list their holdings in one place.</p><h3>For companies, fund houses and banks</h3><p>The rules protect the institution that pays. Once it has followed the process and paid the nominee, it is discharged. In return it works to a clock: 21 calendar days for securities, 15 for a bank deposit, with interest from the bank if it is the cause of a delay.</p><p>Companies also carry a duty to look for people. They write to shareholders before shares move, and they hold unclaimed new shares in a suspense account after three reminders. Votes on those shares are frozen until the owner claims them.</p><h3>For the market</h3><p>Unclaimed assets are large in rupees, and they are counted by different bodies on different days. In two years the IEPF Authority received 1,32,545 applications and approved 75,417, a reply in Parliament said in July 2026. It returned 4.36 crore shares and ₹77.82 crore of dividend.</p><p>Approvals were 56.9% of the applications received in that time. That is not a rate of success, since some of those approved may have been filed earlier and some of those received may still have been open.</p><p>Two other figures show how labels differ. Life Insurance Corporation of India owed policyholders ₹5,564.55 crore on 31 March 2026, plus ₹1,753.95 crore earned on it. Inoperative Employees' Provident Fund accounts held ₹9,330.56 crore on the same day, and the ministry does not call them unclaimed.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Most trouble with nomination, transmission and unclaimed assets comes from carrying a rule from one kind of asset to another, or from relying on a rule that has since changed.",
+   "body_html": "<h3>Common misreadings</h3><ul><li><b>The nominee is the owner.</b> Not in shares, fund units or bank deposits. There the nominee receives the asset as trustee for the heirs.</li><li><b>The nominee is never the owner.</b> Not right either. In a life policy on the holder's own life, parents, a spouse and children named as nominees are beneficially entitled unless the contrary is proved.</li><li><b>Every account can have the same number of nominees.</b> Demat accounts and fund folios allow 3 and bank deposits 4.</li><li><b>The nominee of a joint account takes the dead holder's part.</b> In shares, fund units and bank deposits the nominee comes in after all the holders have died. A locker hired jointly under joint signatures is different: when one hirer dies, the bank opens it to the nominee and the surviving hirers together.</li><li><b>A nominee who dies first is replaced by that nominee's heirs.</b> In shares and fund units the part goes to the other nominees. In a bank deposit it is treated as having no nomination.</li><li><b>An account without a nominee is frozen.</b> Earlier circulars announced such a freeze and its date kept moving, until SEBI dropped it for existing holders in June 2024. The circular of 29 May 2026 has none.</li><li><b>Money that has moved to a Government or Reserve Bank fund is lost.</b> The owner or heir can still claim it. For insurance money the Government's backgrounder gives up to 25 years.</li><li><b>An heir's holding period starts at the death.</b> For capital gains the earlier owner's years count too.</li></ul><h3>What the rules do not settle</h3><p>SEBI's process does not decide who the heirs are. That comes from the will and from personal law, which differs by religion and sometimes by state. A family settlement or a court fills the gap where heirs disagree.</p><p>The 2026 transmission circular has no route of its own for the death of a karta of a Hindu undivided family, and none for a missing investor. For bank deposits a rule on missing persons exists.</p><p>The Master Circular for Stock Brokers of June 2025 was searched for a rule on client money or shares left with a broker whose client cannot be traced. None was found there. It does ask a broker to publish a policy on inactive accounts, with the return of client assets. SEBI's later circulars to brokers were not all read.</p><h3>Old information</h3><p>Three rules are often quoted in a form that has passed: the old limits of ₹5 lakh and ₹15 lakh for simplified papers, one nominee for a bank deposit, and compulsory probate for certain wills. The older transmission limits ended with the framework of July 2026, the single nominee on 1 November 2025, and section 213 in December 2025. SEBI's investor FAQ, read on 27 December 2026, still tells of compulsory probate as the rule.</p><p>Old papers can also cost time. A death certificate that cannot be verified, or a demat account the claimant has yet to open, holds up the count of days, which starts only when all documents are in.</p><p>The Government's backgrounder says that claiming from the IEPF has no fee, and that there is none for claiming insurance money.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Nomination and unclaimed records change with each new account, death or rule, and a few public searches and dates show where a holding stands.",
+   "body_html": "<h3>On the holdings themselves</h3><ul><li>The nominee's name on each demat account, folio, deposit and policy, and whether that person is living. Demat and fund statements print the names, or only that a nomination exists, as the holder chose.</li><li>The last dividend that reached the bank account from each company. One dividend paid or claimed breaks the run of consecutive years.</li><li>The last transaction by the owner in each savings account, fund folio and demat account.</li></ul><h3>Where to search</h3><p>Each search covers one kind of asset. An empty result in one says nothing about the others, and a match is a lead to follow up with the bank, insurer, fund house or Authority named.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Asset</th><th>Search</th><th>What it does</th></tr></thead><tbody><tr><td>Bank deposits</td><td>UDGAM, by the Reserve Bank</td><td>Searches only; the claim goes to the bank. The Bank's FAQ, which prints no date, says 30 banks with about 90% of the DEA Fund by value were on it on 4 March 2024</td></tr><tr><td>Insurance</td><td>Bima Bharosa</td><td>Links to the insurers' own search pages</td></tr><tr><td>Mutual fund folios</td><td>MITRA</td><td>Searches for inactive and unclaimed folios</td></tr><tr><td>Dividends and shares</td><td>IEPF Authority's site</td><td>The Government's backgrounder says it searches by PAN, by name, or by company with the folio or demat number</td></tr></tbody></table></div><h3>In the rules</h3><ul><li>A final notification of the draft IEPF rules on low-value claims.</li><li>The Corporate Laws (Amendment) Bill, 2026, which would change the Companies Act sections on the IEPF.</li><li>The opening of the IEPF Portal 2.0.</li><li>SEBI's decision on dormant demat accounts, after the paper of 14 December 2026.</li><li>The close of the window for old paper shares on 4 February 2027.</li><li>The next yearly figures on unclaimed money, each read with its own date.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Nomination, transmission and unclaimed assets raise the same few questions in most families, and the answers below use the rules read up to 27 December 2026.",
+   "body_html": "<p>The answers follow the sections above, with the same dates and limits.</p><details class=\"kd-dd\"><summary>Is a nominee the owner of the shares?</summary><div><p>No. A nominee of listed shares receives them as trustee for the legal heirs, under SEBI's transmission circular of 23 July 2026. The Supreme Court held in 2023 INSC 1076 that nomination does not give an absolute title and does not override the succession laws. If the nominee is also the only heir, the result is the same person. If there are other heirs, their claim is against the nominee and not against the company.</p></div></details><details class=\"kd-dd\"><summary>How many nominees are allowed?</summary><div><p>The number of nominees depends on the asset. A demat account or mutual fund folio can have up to 3. A bank deposit can have up to 4, named together with percentages or one after another. A bank locker can have up to 4, one after another. For paper shares SEBI's investor FAQ says more than one can be named in form SH-13, separately for each company, but not where a nominee is a minor.</p></div></details><details class=\"kd-dd\"><summary>What is transmission of securities?</summary><div><p>Transmission is the passing of a dead holder's securities to a surviving joint holder, a nominee or the legal heirs. It is different from a transfer, which is a sale or a gift in life. SEBI's framework of 2026 covers listed securities and mutual fund units when the sole holder or all joint holders have died. A claim is processed within 21 calendar days of the entity receiving all documents.</p></div></details><details class=\"kd-dd\"><summary>What happens if there is no nominee?</summary><div><p>Without a nominee, transmission is still possible, and the legal heirs give more papers. For demat holdings close family can use the quick route up to ₹30,000. The simplified route runs up to ₹30 lakh, with a notarised bond and either the heirs' affidavit or a family settlement deed. Above that a court paper, a will or an heirship certificate is needed. For paper securities the limits are ₹10,000 and ₹10 lakh for each listed entity, and for units in statement form the same for each fund house.</p></div></details><details class=\"kd-dd\"><summary>What happens when one of two joint holders dies?</summary><div><p>No nominee is involved when a joint holder of shares or fund units survives: the survivor takes the holding. For listed securities only a copy of the death certificate may be asked for, unless the company's Articles say otherwise. In a bank account with a survivorship clause the survivor is paid, and the bank says in writing that the money is received as trustee of the legal heirs.</p></div></details><details class=\"kd-dd\"><summary>Is probate of a will still required?</summary><div><p>Transmission of listed securities and fund units no longer has a mandatory probate, SEBI's circular of July 2026 says. Section 213 of the Indian Succession Act, 1925 was omitted in December 2025. Probate itself still exists, and a probate is among the papers that are accepted. A bank's rules name probate for a claim under a will, and let the bank act without it if there is no dispute and it is satisfied that the will is genuine.</p></div></details><details class=\"kd-dd\"><summary>Is the life insurance nominee treated differently?</summary><div><p>Yes, a nominee in life insurance can be entitled to the money. Under section 39 of the Insurance Act, parents, a spouse or children named in a policy on the holder's own life are \"beneficially entitled\", unless it is proved that the holder could not have given them that right. The Supreme Court's judgment of 2023 was about securities. The insurance ruling it recalls is on section 39 as it stood before the change of 2015.</p></div></details><details class=\"kd-dd\"><summary>When do shares and dividends go to the IEPF?</summary><div><p>Unclaimed dividends go to the IEPF seven years after the company moved them to its Unpaid Dividend Account. Shares go if no dividend on them has been paid or claimed for seven consecutive years or more. One dividend paid or claimed in those years keeps the shares out. The company writes to the shareholder three months before the shares are due to move, under a rule that a reply in Parliament quoted in July 2026.</p></div></details><details class=\"kd-dd\"><summary>Can shares or dividends be claimed back from the IEPF?</summary><div><p>Yes, unclaimed shares and dividends can be claimed back by the owner or the heir. A reply in Parliament says that the claimant files form IEPF-5 and the Authority decides on the company's verification report. The Government says there is no fee and no time limit for claiming. SEBI says in its FAQ that it has no say once the money or shares are with the Fund. FinLit has not opened the IEPF Rules, so this page gives no processing times.</p></div></details><details class=\"kd-dd\"><summary>Can a deposit be claimed through UDGAM?</summary><div><p>No, the UDGAM portal only searches for unclaimed deposits, and the claim goes to the bank. After ten years without use a deposit moves to the Reserve Bank's DEA Fund, and the bank pays the depositor or heir and recovers the money from the Fund. There is no time limit. A sum of small savings or a Public Provident Fund account is under other rules.</p></div></details><details class=\"kd-dd\"><summary>Is money lost once it is moved as unclaimed?</summary><div><p>No, unclaimed money that has moved to a public fund can still be claimed. The Companies Act gives the owner a claim on the IEPF, and the Reserve Bank's Directions set no time limit for deposits in the DEA Fund. For insurance the Government's backgrounder of December 2025 speaks of up to 25 years after the move to the Senior Citizens' Welfare Fund. Mutual fund money stays in a scheme of the fund house.</p></div></details><details class=\"kd-dd\"><summary>Does an heir pay tax on inherited shares?</summary><div><p>Transmission under a will is not treated as a transfer, so it causes no capital gain, and what comes by will or inheritance is outside the tax on gifts. Tax can arise when the heir later sells. The cost is what the previous owner paid, and that owner's holding period counts too. Dividends received after the death are the heir's own matter and are not covered here.</p></div></details><h3>Terms</h3><p>The terms below are used on this page in these senses.</p><ul><li><b>Nominee:</b> The person a holder names for the institution to deal with after the holder's death.</li><li><b>Transmission:</b> The passing of a dead holder's securities to a surviving joint holder, a nominee or the legal heirs.</li><li><b>Survivorship:</b> The rule that a jointly held asset passes to the surviving holder; a bank deposit is then received as trustee of the legal heirs.</li><li><b>Probate:</b> A copy of a will certified under the seal of a court, with a grant of administration to the estate.</li><li><b>Succession certificate:</b> A District Judge's certificate for a dead person's debts and securities, which protects those who in good faith pay or deal with the person it names.</li><li><b>Legal heirship certificate:</b> A paper from a revenue authority that names a dead person's heirs.</li><li><b>Odd lot:</b> The whole shares or units left over after a holding is divided among nominees.</li><li><b>IEPF:</b> The Investor Education and Protection Fund, where companies move dividends and shares unclaimed for seven years.</li><li><b>DEA Fund:</b> The Reserve Bank's Depositor Education and Awareness Fund, where banks move deposits unclaimed for ten years or more.</li><li><b>Inoperative account:</b> A bank savings or current account with no transaction by the customer for more than two years.</li><li><b>Inactive folio:</b> A mutual fund folio with units but no transaction started by the investor in the last ten years.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "This page on nomination, transmission and unclaimed investments rests on Acts, regulators' circulars, one Supreme Court judgment, replies in Parliament and Government releases, read up to 27 December 2026.",
+   "body_html": "<h3>How the page was built</h3><p>Rules come from the text of the Act, regulation or circular itself wherever it could be opened. What rests on a reply in Parliament, a Government backgrounder, a ministry's release or a company's page is told as theirs. Texts that print no date, such as SEBI's investor FAQ, the Reserve Bank's FAQ on UDGAM and FINRA's page, carry the day they were read.</p><p>The Income-tax Act, 2025 was read in the form passed by both Houses, together with the Finance Act, 2026. That later Act changes section 70 only in its clause on Sovereign Gold Bonds, and has no change to sections 73 or 302.</p><p>The amounts of unclaimed money keep their own dates and are never added together. The examples with shares, deposits and dates are invented.</p><h3>FinLit's own readings</h3><ul><li>The transmission framework came into force 30 days from its issue on 23 July 2026. FinLit counts that as 22 August 2026.</li><li>SEBI's odd-lot sentence stands beside equal division. Using it where percentages leave a part of a share is FinLit's reading.</li><li>The end dates of the dividend and deposit clocks are counted by FinLit from the words of the Act and the Directions, without holidays.</li></ul><h3>What was not read or not found</h3><ul><li>The IEPF Authority (Accounting, Audit, Transfer and Refund) Rules, 2016 and their amendments. The sites that carry them did not open for FinLit. Only rule 6(3)(a), as quoted in Parliament, is used.</li><li>SEBI's circulars of 21 March to 26 December 2026 were not all read. SEBI's circular of 10 June 2024 on nomination was not opened; it is told from a SEBI board paper and a fund house's filing.</li><li>FinLit could not search the Supreme Court's site, and a later order on 2023 INSC 1076 may exist.</li><li>The notification that started the bank nomination sections, S.O. 4789(E) of October 2025, the depositories' bye-laws on nomination, and SEBI's first circular on demat nomination, of 23 July 2021.</li><li>A full current text of the Insurance Act. Section 39 was read in the amending Act of 2015, and the amending Act of December 2025 was searched for it. IRDAI's later master circular of June 2024 was not opened.</li><li>The Employees' Provident Fund scheme and the Government savings rules. The page uses only the reply in Parliament and the rules of the Senior Citizens' Welfare Fund, which name those accounts too.</li><li>A dated official total for everything now with the IEPF or the DEA Fund. None was found on 27 December 2026.</li></ul><h3>What is left to other pages</h3><p>Opening and running a fund folio, tax rates, fixed deposits, insurance products and complaints belong to pages of their own. Who inherits under a given personal law is a legal question that FinLit does not answer.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "nom",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676, Modified Norms for Nomination in Demat Accounts and Mutual Fund Folios",
+   "section": "paras 1 to 15, Annexures A and B",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780397706130.pdf",
+   "published": "2026-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "trans",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/13/11(14)2026-MIRSD-POD/I/17111/2026, Simplification and standardisation of the framework for transmission of securities",
+   "section": "paras 2 to 6; Annexure paras 1 to 7; Annexure-1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1784869499027.pdf",
+   "published": "2026-07-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cpnom",
+   "publisher": "SEBI",
+   "document": "Consultation paper on nomination norms for demat accounts and mutual fund folios",
+   "section": "Proposal 1; Table 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1773726375550.pdf",
+   "published": "2026-03-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ndec25",
+   "publisher": "SEBI",
+   "document": "Circular HO/42/36/12(4)2025-OIAE-IAD3, deferment of Phase III of the nomination circular",
+   "section": "paras 2 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765451323097.pdf",
+   "published": "2025-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "njan25",
+   "publisher": "SEBI",
+   "document": "Circular dated January 10, 2025, Revise and Revamp Nomination Facilities in the Indian Securities Market",
+   "section": "paras 3.2, 3.5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1737459697644.pdf",
+   "published": "2025-01-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "njun22",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/82, Nomination for Mutual Fund Unit Holders",
+   "section": "paras 1, 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2022/1655291815532.pdf",
+   "published": "2022-06-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "njul22",
+   "publisher": "SEBI",
+   "document": "Circular dated July 29, 2022, Nomination for Mutual Fund Unit Holders: extension of timelines",
+   "section": "para a",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2022/1659094793301.pdf",
+   "published": "2022-07-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nmar23",
+   "publisher": "SEBI",
+   "document": "Circular dated March 28, 2023, Nomination for Mutual Fund Unit Holders: extension of timelines",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2023/1680005875769.pdf",
+   "published": "2023-03-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nsep23",
+   "publisher": "SEBI",
+   "document": "Circular dated September 27, 2023, Nomination for Mutual Fund Unit Holders: extension of timelines",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695827627274.pdf",
+   "published": "2023-09-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ndec23",
+   "publisher": "SEBI",
+   "document": "Circular dated December 27, 2023, extension of timelines for choice of nomination",
+   "section": "para 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2023/1703677607010.pdf",
+   "published": "2023-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rtamc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Registrars to an Issue and Share Transfer Agents, HO/38/13/(4)2026-MIRSD-POD/I/4298/2026",
+   "section": "paras 17, 20.9, 20.14, 21, 22",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770374720586.pdf",
+   "published": "2026-02-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "loc",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/13/(3)2026-MIRSD-POD/I/3763/2026, Doing away with requirement of issuance of Letter of Confirmation",
+   "section": "paras 2 to 6; Annexure-A",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1769773760624.pdf",
+   "published": "2026-01-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lodr",
+   "publisher": "SEBI",
+   "document": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 [Amended up to October 15, 2026]",
+   "section": "regs 39, 40, 61A; Schedule VI",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792664915776.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rtafaq",
+   "publisher": "SEBI",
+   "document": "Frequently Asked Questions with respect to Investor Service Requests processed by RTAs",
+   "section": "questions 23, 24, 30, 31, 32, 67, 69, 70, 73, 94, 95; no date printed, the date here is the day it was read",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/jan-2026/1767611333081.pdf",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mfr",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026, consolidated text",
+   "section": "reg 27",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mfmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026",
+   "section": "paras 15.5, 15.6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mitra",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/IMD-SEC-3/P/CIR/2025/15, MITRA platform",
+   "section": "para 1; subject",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1739356741378.pdf",
+   "published": "2025-02-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "demise",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/OIAE/OIAE_IAD-1/P/CIR/2023/0000000163, Centralized mechanism for reporting the demise of an investor through KRAs",
+   "section": "paras 3 to 8, 14",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2023/1696327038844.pdf",
+   "published": "2023-10-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbmc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Stock Brokers",
+   "section": "paras 22, 23.8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750158789381.pdf",
+   "published": "2025-06-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cpdor",
+   "publisher": "SEBI",
+   "document": "Consultation Paper on Enhanced Safeguards for Dormant Demat Accounts and Harmonisation of Dormancy Criteria for Demat and Trading Accounts",
+   "section": "paras 2, 5.1, 5.2, 5.3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797415402502.pdf",
+   "published": "2026-12-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ca13",
+   "publisher": "Parliament of India (text hosted by India Code)",
+   "document": "The Companies Act, 2013 [as on 1 September 2026]",
+   "section": "s. 1(3) notes; ss. 72, 124, 125; Schedule I, Table F, art. 23",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/95902c38-5947-4457-a431-5062e234cab0/content",
+   "published": "2026-09-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sc",
+   "publisher": "Supreme Court of India",
+   "document": "Judgment of December 14, 2023, 2023 INSC 1076, Civil Appeal No. 7107 of 2017",
+   "section": "paras 35, 38, 40, 43, 45 to 47",
+   "url": "https://api.sci.gov.in/supremecourt/2017/3101/3101_2017_7_1501_49073_Judgement_14-Dec-2023.pdf",
+   "published": "2023-12-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bla25",
+   "publisher": "Parliament of India (Gazette of India)",
+   "document": "The Banking Laws (Amendment) Act, 2025, No. 16 of 2025",
+   "section": "ss. 1(2), 10 to 13, 15, 18, 20",
+   "url": "https://egazette.gov.in/WriteReadData/2025/262453.pdf",
+   "published": "2025-04-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "raa25",
+   "publisher": "Parliament of India (Gazette of India)",
+   "document": "The Repealing and Amending Act, 2025, No. 37 of 2025",
+   "section": "s. 4; Second Schedule, entry on the Indian Succession Act, 1925",
+   "url": "https://egazette.gov.in/WriteReadData/2025/268699.pdf",
+   "published": "2025-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbc",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025, as updated on October 1, 2026",
+   "section": "paras 4(16), 4(27), 208 to 211, 264 to 298, 299 to 307, 319 to 322",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13140&Mode=0",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rmisc",
+   "publisher": "Reserve Bank of India",
+   "document": "Reserve Bank of India (Commercial Banks – Miscellaneous) Directions, 2025, as updated on October 19, 2026",
+   "section": "paras 2, 10 to 23, 34",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13136&Mode=0",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "udfaq",
+   "publisher": "Reserve Bank of India",
+   "document": "Frequently Asked Questions: UDGAM portal",
+   "section": "questions 2, 3, 5, 6; no date printed, the date here is the day it was read",
+   "url": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=166",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ins15",
+   "publisher": "Parliament of India (Gazette of India; copy hosted by PRS Legislative Research)",
+   "document": "The Insurance Laws (Amendment) Act, 2015, No. 5 of 2015",
+   "section": "s. 1(2); new s. 39 of the Insurance Act, 1938",
+   "url": "https://prsindia.org/files/bills_acts/acts_parliament/2015/the-insurance-laws-(amendment)-act,-2015.pdf",
+   "published": "2015-03-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ins25",
+   "publisher": "Parliament of India (Gazette of India)",
+   "document": "The Sabka Bima Sabki Raksha (Amendment of Insurance Laws) Act, 2025, No. 40 of 2025",
+   "section": "s. 1(2); whole text searched for section 39",
+   "url": "https://egazette.gov.in/WriteReadData/2025/268698.pdf",
+   "published": "2025-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "so3494",
+   "publisher": "Ministry of Finance (Gazette of India)",
+   "document": "Notification S.O. 3494(E), start of parts of the Banking Laws (Amendment) Act, 2025",
+   "section": "whole notification",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265059.pdf",
+   "published": "2025-07-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "irmc",
+   "publisher": "IRDAI",
+   "document": "Master Circular: Unclaimed Amounts of Policyholders, IRDA/F&A/CIR/Misc/282/11/2020",
+   "section": "web page of the circular",
+   "url": "https://irdai.gov.in/document-detail?documentId=395896",
+   "published": "2020-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "scwf",
+   "publisher": "Ministry of Finance (attached to an IRDAI circular of July 25, 2017)",
+   "document": "Senior Citizens' Welfare Fund Rules, 2016, notification dated March 18, 2016",
+   "section": "rules 1, 3; amendment rules notified on 11 April 2017",
+   "url": "https://irdai.gov.in/documents/37343/365525/Master+Circular++Unclaimed+Amounts+of+Policyholders.pdf/c1066b1c-0ded-60cc-1c0c-28e2ba368d86?version=1.2&t=1638756883409&download=true",
+   "published": "2017-07-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ls1287",
+   "publisher": "Ministry of Corporate Affairs (Lok Sabha)",
+   "document": "Unstarred Question No. 1287, answered July 27, 2026",
+   "section": "parts (a) to (e)",
+   "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1287_3xQ1qY.pdf",
+   "published": "2026-07-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ls220",
+   "publisher": "Ministry of Finance (Lok Sabha)",
+   "document": "Unstarred Question No. 220, answered July 20, 2026",
+   "section": "parts (a), (c), (d); Annexure II",
+   "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU220_WEQLgg.pdf",
+   "published": "2026-07-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pibun",
+   "publisher": "Ministry of Finance (PIB)",
+   "document": "RBI, IRDAI and SEBI Intensify Measures to Help Citizens Reclaim Unclaimed Deposits",
+   "section": "body",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244475&reg=3&lang=2",
+   "published": "2026-03-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pibymyr",
+   "publisher": "Government of India (PIB backgrounder)",
+   "document": "Reclaiming Forgotten Financial Assets and Strengthening Citizen Ownership",
+   "section": "body",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2208730&reg=3&lang=1",
+   "published": "2025-12-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pibdraft",
+   "publisher": "Ministry of Corporate Affairs (PIB)",
+   "document": "Public Comments invited on Proposed Amendments in IEPFA (Accounting, Audit, Transfer and Refund) Rules, 2016",
+   "section": "body",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2220010&reg=3&lang=1",
+   "published": "2026-01-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib21",
+   "publisher": "Ministry of Corporate Affairs (PIB)",
+   "document": "Ministry of Corporate Affairs and IEPFA further simplify IEPFA Claim Settlement Process",
+   "section": "body",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1771138",
+   "published": "2021-11-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib24",
+   "publisher": "Ministry of Corporate Affairs (PIB)",
+   "document": "Year End Review 2024: Ministry of Corporate Affairs",
+   "section": "part on IEPFA",
+   "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2088711&reg=3&lang=2",
+   "published": "2024-12-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pibp2",
+   "publisher": "Ministry of Corporate Affairs (PIB)",
+   "document": "IEPFA Organises Stakeholder Engagement with Nodal Officers of Companies on Integrated IEPFA Portal 2.0",
+   "section": "body",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2296238&reg=22&lang=1",
+   "published": "2026-08-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bpcl",
+   "publisher": "Bharat Petroleum Corporation Limited",
+   "document": "Transfer of equity shares to the Investor Education and Protection Fund (investor page)",
+   "section": "point 1; the page prints an update of March 4, 2025 and the site one of December 24, 2026, so the date here is the day it was read",
+   "url": "https://www.bharatpetroleum.in/bharat-petroleum-for/investors/disclosure-under-regulation-46-and-62-of-sebi-lodr-regulations/procedure-related-to-investor-service-requests/iepf",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Lok Sabha; bill text hosted on sansad.in)",
+   "document": "The Income-tax Bill, 2025 as passed by the Houses of Parliament (Act No. 30 of 2025)",
+   "section": "ss. 1(3), 2(101), 70, 73, 90, 92, 302",
+   "url": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/Income828202553007PM.pdf?source=legislation",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Parliament of India (text hosted by India Code)",
+   "document": "The Finance Act, 2026",
+   "section": "amendments to ss. 2 and 70 of the Income-tax Act, 2025",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/a4f65070-0d51-4c64-87c9-7279ecd39cf0/content",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ukact",
+   "publisher": "UK Parliament (legislation.gov.uk)",
+   "document": "Dormant Assets Act 2022 (c. 5), Part 1, as enacted",
+   "section": "s. 1",
+   "url": "https://www.legislation.gov.uk/ukpga/2022/5/part/1/enacted",
+   "published": "2022",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ukgov",
+   "publisher": "UK Government: DCMS and HM Treasury",
+   "document": "The Dormant Assets Scheme",
+   "section": "web page, last updated June 3, 2025",
+   "url": "https://www.gov.uk/government/publications/the-dormant-accounts-scheme",
+   "published": "2025-06-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ukar",
+   "publisher": "Reclaim Fund Ltd (UK)",
+   "document": "Annual Report and Accounts 2025/26",
+   "section": "pp. 4, 5 and strategic report",
+   "url": "https://assets.publishing.service.gov.uk/media/6a50f2c92467584757371d30/RFL_Annual_Report_2026.pdf",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finra",
+   "publisher": "FINRA (US self-regulator for brokers)",
+   "document": "Plan Now to Smooth the Transfer of Your Brokerage Account Assets on Death",
+   "section": "investor page; no date printed, the date here is the day it was read",
+   "url": "https://www.finra.org/investors/insights/plan-ahead-transfer-your-brokerage-account-assets-death",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "s6",
+   "publisher": "SEBI",
+   "document": "Policy related letters/emails issued by SEBI as on March 20, 2026",
+   "section": "items 30, 90, 136, 145, 151, 155, 172, 174, 180, 200",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "k_r96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996 (consolidated, with footnotes)",
+   "section": "regs 29A, 36, 53 and footnotes 140, 170, 172-174, 287",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "clab",
+   "publisher": "Parliament of India (Lok Sabha; text hosted by PRS Legislative Research)",
+   "document": "The Corporate Laws (Amendment) Bill, 2026, Bill No. 85 of 2026, as introduced",
+   "section": "clauses 1, 36, 37 and the notes on them",
+   "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Corporate_Laws_(A)_Bill_2026_Text.pdf",
+   "published": "2026-03-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "clabprs",
+   "publisher": "PRS Legislative Research",
+   "document": "Session Alert: Winter Session 2026",
+   "section": "Bills listed for consideration and passing; no date printed, the date here is the day it was read",
+   "url": "https://prsindia.org/sessiontrack/winter-session-2026/session-alert",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "kbrd",
+   "publisher": "SEBI",
+   "document": "Board paper: amendments to Regulations to revise and revamp nomination facilities in the Indian securities market (uploaded October 2024)",
+   "section": "text on existing accounts and folios, footnote 37",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/oct-2024/1728551862562_1.pdf",
+   "published": "2024-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ppfas",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Statement of Additional Information dated June 27, 2025 (filing on SEBI's site)",
+   "section": "nomination: quotes SEBI circular SEBI/HO/MIRSD/POD-1/P/CIR/2024/81 of 10 June 2024",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/jul-2025/1753850485431.pdf",
+   "published": "2025-06-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "isa26",
+   "publisher": "Parliament of India (text hosted by India Code)",
+   "document": "The Indian Succession Act, 1925 [as on the 19th June, 2026]",
+   "section": "ss. 2(f), 213, 370, 371, 381 and footnotes",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/41509b2e-8cd2-4c49-ade6-828777492d8c/content",
+   "published": "2026-06-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "raaexp",
+   "publisher": "Government of India (PIB)",
+   "document": "The Repealing and Amending Act, 2025: Streamlining India's Legal Framework Through Periodic Statutory Clean-Up",
+   "section": "part on targeted amendments",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc202611749601.pdf",
+   "published": "2026-01-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Nomination, Transmission and Unclaimed Investments: invented examples and dates counted on this page",
+   "section": "invented examples; dates and shares worked out by FinLit",
+   "url": "https://finlitventures.com/learn/knowledge/market-concepts/nomination-transmission-and-unclaimed-investments",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "Someone who alone opens a demat account or fund folio from the start date must name a nominee, or submit a declaration opting out.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 4.1",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f2",
+   "text": "In a jointly held account or folio, nomination is optional.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 4.2",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f3",
+   "text": "Every joint holder must consent to naming or changing a nominee, whatever the mode of operation.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 4.3",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f4",
+   "text": "An investor can name up to 3 nominees.",
+   "value": 3,
+   "unit": "nominees",
+   "source": "nom",
+   "locator": "para 5.1",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f5",
+   "text": "After the investor's death, several nominees may continue in the same account or folio, or open separate ones for their own holding.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 5.2",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f6",
+   "text": "Online, a nomination is confirmed by a digital signature, an Aadhaar-based or other recognised e-sign, or two-factor login with a one-time password sent to the registered mobile and email.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 6.2",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f7",
+   "text": "On paper, the holder's signature needs no witness. A thumb impression needs two.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 6.2",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f8",
+   "text": "The nominee's name and relationship are mandatory. A date of birth is mandatory only for a minor.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 7(a)",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f9",
+   "text": "Contact details, each nominee's percentage share, an identity number and a minor's guardian are optional.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 7(b)",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f10",
+   "text": "If no percentages are given, the assets are divided equally. Any odd lot left after the division goes to the first nominee named in the form.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 7(b)",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f11",
+   "text": "A nomination can be made, changed or cancelled any number of times, and each change must be acknowledged.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "paras 9.1, 9.3",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f12",
+   "text": "Holders without a nomination, including those who opted out, get an email and SMS twice a year, and a pop-up at the first log-in of the day.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 10.2",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f13",
+   "text": "The 2026 rules cover existing accounts and folios too.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "para 11",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f14",
+   "text": "The circular took effect on 1 September 2026.",
+   "value": "2026-09-01",
+   "unit": "date",
+   "source": "nom",
+   "locator": "para 13",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f15",
+   "text": "The circular replaced 18 listed circulars from its own date, 29 May 2026, about three months before its own rules began.",
+   "value": 18,
+   "unit": "circulars",
+   "source": "nom",
+   "locator": "para 15, items a to r",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f16",
+   "text": "The circular text has no word on freezing an account for want of a nomination, and none on a nominee acting while the investor is alive but incapacitated.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "whole text, word search",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f17",
+   "text": "The January 2025 circular had allowed 10 nominees and a nominee empowered to operate the account of an investor who is physically incapacitated but still able to contract.",
+   "value": 10,
+   "unit": "nominees",
+   "source": "njan25",
+   "locator": "paras 3.2, 3.5.1",
+   "as_of": "2025-01-10"
+  },
+  {
+   "id": "f18",
+   "text": "Phase II was moved to 8 August 2025 and Phase III to 15 December 2025.",
+   "value": null,
+   "unit": null,
+   "source": "ndec25",
+   "locator": "para 3",
+   "as_of": "2025-12-11"
+  },
+  {
+   "id": "f19",
+   "text": "On 11 December 2025 SEBI put off Phase III to a date to be notified later.",
+   "value": null,
+   "unit": null,
+   "source": "ndec25",
+   "locator": "para 5",
+   "as_of": "2025-12-11"
+  },
+  {
+   "id": "f20",
+   "text": "In March 2026 SEBI's consultation proposed 4 nominees, to match banks.",
+   "value": 4,
+   "unit": "nominees proposed",
+   "source": "cpnom",
+   "locator": "proposal on number of nominees",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f22",
+   "text": "In SEBI's sample of demat accounts opened in 2025, 70.7% of January's accounts opted out of nomination.",
+   "value": 70.7,
+   "unit": "%",
+   "source": "cpnom",
+   "locator": "Table 1",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f23",
+   "text": "For accounts opened in December 2025, up to 26 December, 82.1% opted out.",
+   "value": 82.1,
+   "unit": "%",
+   "source": "cpnom",
+   "locator": "Table 1 and note",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f24",
+   "text": "In June 2022 SEBI asked new mutual fund investors to nominate or opt out from 1 August 2022, and existing holders by 31 March 2023, failing which folios would be frozen for debits.",
+   "value": null,
+   "unit": null,
+   "source": "njun22",
+   "locator": "paras 1, 4",
+   "as_of": "2022-06-15"
+  },
+  {
+   "id": "f25",
+   "text": "The start for new investors was moved to 1 October 2022.",
+   "value": "2022-10-01",
+   "unit": "date",
+   "source": "njul22",
+   "locator": "para a",
+   "as_of": "2022-07-29"
+  },
+  {
+   "id": "f26",
+   "text": "The freezing of folios was moved from 31 March 2023 to 30 September 2023.",
+   "value": "2023-09-30",
+   "unit": "date",
+   "source": "nmar23",
+   "locator": "para 2",
+   "as_of": "2023-03-28"
+  },
+  {
+   "id": "f27",
+   "text": "It was moved again, to 1 January 2024.",
+   "value": "2024-01-01",
+   "unit": "date",
+   "source": "nsep23",
+   "locator": "para 2",
+   "as_of": "2023-09-27"
+  },
+  {
+   "id": "f28",
+   "text": "The last date for a choice of nomination was then moved to 30 June 2024, for demat accounts and fund folios alike.",
+   "value": "2024-06-30",
+   "unit": "date",
+   "source": "ndec23",
+   "locator": "para 2",
+   "as_of": "2023-12-27"
+  },
+  {
+   "id": "f29",
+   "text": "For shares held on paper, nomination is not compulsory. SEBI's FAQ says so.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "question 23",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f30",
+   "text": "A holder of paper shares nominates in form SH-13, separately for each company.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "question 24",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f32",
+   "text": "For a stock trading account, as distinct from the demat account, nomination is voluntary.",
+   "value": null,
+   "unit": null,
+   "source": "sbmc",
+   "locator": "para 22.1",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f33",
+   "text": "The Companies Act lets a holder of securities name a person to whom they \"shall vest in the event of his death\".",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 72(1)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f34",
+   "text": "Joint holders may together name a nominee, who takes the rights only after all of them have died.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 72(2)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f35",
+   "text": "Section 72(3) says the nominee becomes entitled \"to the exclusion of all other persons\", despite any other law or a will. Read alone, it looks like ownership.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 72(3)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f37",
+   "text": "In December 2023 the Supreme Court held that a nominee does not get an absolute title to what was nominated.",
+   "value": null,
+   "unit": null,
+   "source": "sc",
+   "locator": "para 43",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f38",
+   "text": "The Court said shares vest in a nominee for a limited purpose: to let the company deal with them right after the death.",
+   "value": null,
+   "unit": null,
+   "source": "sc",
+   "locator": "para 35",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f39",
+   "text": "\"Nomination process therefore does not override the succession laws.\" The Court found no third mode of succession in company or depository law.",
+   "value": null,
+   "unit": null,
+   "source": "sc",
+   "locator": "para 46",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f40",
+   "text": "The case was about section 109A of the 1956 Act. The Court treated section 72 of the 2013 Act as the same provision.",
+   "value": null,
+   "unit": null,
+   "source": "sc",
+   "locator": "paras 35, 45",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f41",
+   "text": "The Court recalled an earlier ruling on bank deposits: the nominee may collect the money but does not own it.",
+   "value": null,
+   "unit": null,
+   "source": "sc",
+   "locator": "para 40",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f42",
+   "text": "For mutual fund units, the 2026 Regulations say the nominee holds \"as trustee on behalf of the legal heir\".",
+   "value": null,
+   "unit": null,
+   "source": "mfr",
+   "locator": "reg 27(1)(b)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f43",
+   "text": "The same regulation speaks of naming a person to transact for a unitholder who is incapacitated, in a manner SEBI may specify.",
+   "value": null,
+   "unit": null,
+   "source": "mfr",
+   "locator": "reg 27(1)(a)",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f44",
+   "text": "Life insurance differs. If the policyholder names parents, spouse or children, they are \"beneficially entitled\" to the money unless it is proved that the policyholder could not have given them that right.",
+   "value": null,
+   "unit": null,
+   "source": "ins15",
+   "locator": "new s. 39(7), Insurance Act, 1938",
+   "as_of": "2015-03-23"
+  },
+  {
+   "id": "f45",
+   "text": "The insurance amendment Act of December 2025 makes no change to section 39.",
+   "value": null,
+   "unit": null,
+   "source": "ins25",
+   "locator": "whole text, word search",
+   "as_of": "2025-12-21"
+  },
+  {
+   "id": "f46",
+   "text": "A bank depositor can name up to four people, either together with percentages or one after another.",
+   "value": 4,
+   "unit": "nominees",
+   "source": "bla25",
+   "locator": "ss. 10, 13; new ss. 45ZA(1) to (1B), 45ZG",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f47",
+   "text": "For lockers and items in safe custody, up to four nominees are allowed, but only one after another.",
+   "value": null,
+   "unit": null,
+   "source": "bla25",
+   "locator": "ss. 11, 12",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f48",
+   "text": "If one of several deposit nominees dies before being paid, that part of the deposit is treated as having no nomination.",
+   "value": null,
+   "unit": null,
+   "source": "bla25",
+   "locator": "new s. 45ZA(1B)(d)",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f49",
+   "text": "Banks must offer nomination but may not refuse or delay an account because the customer declines it.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "paras 267 to 269",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f50",
+   "text": "Banks must tell a nominee or survivor in writing that they receive the money as trustee of the legal heirs.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 284(3)",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f51",
+   "text": "Transmission is the passing of a dead holder's securities to a surviving joint holder, a nominee or the legal heirs.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "question 67",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f52",
+   "text": "The 2026 framework covers listed securities and fund units when the sole holder or all joint holders have died.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 1.1",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f53",
+   "text": "It does not cover disputes or competing claims. Those go to a court or another legal process.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 1.3",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f54",
+   "text": "It came into force 30 days after issue on 23 July 2026.",
+   "value": 30,
+   "unit": "days",
+   "source": "trans",
+   "locator": "para 4",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f55",
+   "text": "Quick route: up to ₹10,000 for paper securities and ₹30,000 for demat.",
+   "value": [
+    10000,
+    30000
+   ],
+   "unit": "₹",
+   "source": "trans",
+   "locator": "paras 3.2; Annexure 3.1",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f56",
+   "text": "Simplified route: up to ₹10 lakh for paper securities, per listed entity, and ₹30 lakh for demat, per beneficial owner. Fund units in statement form fall under the paper limits, per fund house. A listed entity may raise the paper limit.",
+   "value": [
+    1000000,
+    3000000
+   ],
+   "unit": "₹",
+   "source": "trans",
+   "locator": "para 3.2 and notes 2 to 4",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f57",
+   "text": "Value is taken at the previous closing price on a recognised exchange, or the last net asset value for fund units.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 3.2",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f58",
+   "text": "A nominee gives a request form, a recent client master list of their demat account, a verifiable death certificate and the original certificate or account statement.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 4.1.2",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f59",
+   "text": "The nominee receives the assets as trustee for the legal heirs, and the company or fund house is then discharged.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, paras 4.1.1, 4.1.4",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f60",
+   "text": "If one nominee died before the investor and nothing was changed, that share goes to the other nominees in proportion.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 4.1.3",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f61",
+   "text": "With no nominee, the quick route is open only to parents, spouse, children and parents-in-law, on a plain-paper undertaking and proof of relationship.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 4.2.2.1",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f62",
+   "text": "With no nominee, the simplified route needs a notarised indemnity bond, and either a notarised affidavit and no-objection from all heirs or an attested family settlement deed. A court-issued paper removes both needs.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 4.2.2.2",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f63",
+   "text": "Above the limit, the claimant gives a succession certificate, letter of administration or court decree; or an affidavit and no-objection from all heirs with a Will or legal heirship certificate and a notarised indemnity bond. Further documents may be asked for with reasons in writing.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 4.2.2.3",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f64",
+   "text": "The heirship certificate must come from a revenue authority not below a Tehsildar or equivalent.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 2.1(c)",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f65",
+   "text": "The framework dropped the mandatory probate of a Will, \"in line with recent amendments to succession laws\".",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "para 3.3",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f66",
+   "text": "A claim must be processed within 21 calendar days of receiving all documents. Reasons for delay or rejection must be given in writing.",
+   "value": 21,
+   "unit": "calendar days",
+   "source": "trans",
+   "locator": "Annexure, paras 6.1.11.1, 6.1.11.2",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f67",
+   "text": "When one joint holder dies, the survivor takes the holding. Only a copy of the death certificate may be asked for, unless the company's Articles say otherwise.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 7",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f68",
+   "text": "If the claimant or nominee is a minor, the minor's birth proof and the guardian's KYC are needed.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure-1, items 5, 6",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f69",
+   "text": "Companies are to take a similar approach for the transmission of securities already moved to the Investor Education and Protection Fund.",
+   "value": null,
+   "unit": null,
+   "source": "trans",
+   "locator": "Annexure, para 6.1.9",
+   "as_of": "2026-07-23"
+  },
+  {
+   "id": "f70",
+   "text": "Before this, simplified papers were allowed up to ₹5 lakh for paper and ₹15 lakh for demat holdings.",
+   "value": [
+    500000,
+    1500000
+   ],
+   "unit": "₹",
+   "source": "rtamc",
+   "locator": "para 21.4.6; SEBI circular of May 18, 2022",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f71",
+   "text": "Transmitted securities are issued only in demat form, even if they were held on paper.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "reg 40(1)(b)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f72",
+   "text": "A listed company must follow the procedure SEBI specifies from time to time for transfer and transmission. This wording replaced the older one on 14 July 2026.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "reg 40(7) and footnote",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f73",
+   "text": "From 2 April 2026 the letter of confirmation is gone. Paper holdings go straight to the claimant's demat account, within 30 days under that circular.",
+   "value": 30,
+   "unit": "days",
+   "source": "loc",
+   "locator": "para 6; Annexure-A, items 2, 5",
+   "as_of": "2026-01-30"
+  },
+  {
+   "id": "f74",
+   "text": "When a nominee passes securities to the legal heir, the entity reports it to the tax department with the code TLH, so that it is not taken for a sale.",
+   "value": null,
+   "unit": null,
+   "source": "rtamc",
+   "locator": "paras 22.2 to 22.4",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f75",
+   "text": "Once a death is confirmed, the KYC registration agency marks the record \"Blocked Permanently\", and every linked intermediary blocks debits in the dead investor's accounts.",
+   "value": null,
+   "unit": null,
+   "source": "demise",
+   "locator": "paras 7, 8",
+   "as_of": "2023-10-03"
+  },
+  {
+   "id": "f76",
+   "text": "Section 213 of the Indian Succession Act, 1925 was omitted. The words taken out of section 370 show that it required certain rights to be established by letters of administration or probate.",
+   "value": null,
+   "unit": null,
+   "source": "raa25",
+   "locator": "Second Schedule",
+   "as_of": "2025-12-21"
+  },
+  {
+   "id": "f77",
+   "text": "The Act received assent on 20 December 2025 and was published in the Gazette on 21 December 2025. It has no separate start date for this change.",
+   "value": "2025-12-20",
+   "unit": "date",
+   "source": "raa25",
+   "locator": "ss. 1 to 4; enacting note",
+   "as_of": "2025-12-21"
+  },
+  {
+   "id": "f79",
+   "text": "A special window for old paper shares runs from 5 February 2026 to 4 February 2027. It covers securities sold or bought before 1 April 2019.",
+   "value": null,
+   "unit": null,
+   "source": "rtamc",
+   "locator": "paras 17.2, 17.3",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f80",
+   "text": "In that window the original certificate is needed, the shares come only in demat form, and they are locked in for one year.",
+   "value": 1,
+   "unit": "year",
+   "source": "rtamc",
+   "locator": "paras 17.5, 17.7",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f81",
+   "text": "Securities already moved to the Investor Education and Protection Fund are outside the window, and so are disputes between buyer and seller.",
+   "value": null,
+   "unit": null,
+   "source": "rtamc",
+   "locator": "paras 17.8, 17.9",
+   "as_of": "2026-02-06"
+  },
+  {
+   "id": "f82",
+   "text": "Bank rules on a dead customer's deposit apply from 1 April 2026. Government savings schemes such as PPF follow their own rules.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 282",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f83",
+   "text": "If there is a nominee or survivor, the bank may not ask for a succession certificate, probate or indemnity, whatever the amount.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 286",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f84",
+   "text": "In a joint deposit account the nominee's right arises only after all the depositors have died.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 285",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f85",
+   "text": "With no nominee, a simplified process applies to claims up to ₹15 lakh, or a higher limit set by the bank, if there is no will, no contesting claim and no court order against payment.",
+   "value": 1500000,
+   "unit": "₹",
+   "source": "rbc",
+   "locator": "paras 283(3), 287, 288",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f86",
+   "text": "A deposit claim must be settled within 15 calendar days of receiving all documents.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "rbc",
+   "locator": "para 319",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f87",
+   "text": "If the bank causes the delay, it pays interest of at least the Bank Rate plus 4% a year on the amount.",
+   "value": 4,
+   "unit": "% over Bank Rate",
+   "source": "rbc",
+   "locator": "para 321",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f88",
+   "text": "For a missing person, the family needs a court order under sections 110 or 111 of the Bharatiya Sakshya Adhiniyam, 2023. Under ₹1 lakh, or a higher limit set by the bank, a police report and a non-traceable report are enough.",
+   "value": 100000,
+   "unit": "₹",
+   "source": "rbc",
+   "locator": "para 298",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f89",
+   "text": "A dividend not claimed within 30 days of declaration must go, within the next seven days, to the company's Unpaid Dividend Account.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 124(1)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f90",
+   "text": "The holder can claim it from the company while it is in that account.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 124(4)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f91",
+   "text": "Money left there for seven years from that transfer goes to the Investor Education and Protection Fund (IEPF).",
+   "value": 7,
+   "unit": "years",
+   "source": "ca13",
+   "locator": "s. 124(5)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f92",
+   "text": "Shares go too, if no dividend on them has been paid or claimed for seven consecutive years or more.",
+   "value": 7,
+   "unit": "years",
+   "source": "ca13",
+   "locator": "s. 124(6)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f93",
+   "text": "One dividend paid or claimed in those seven years keeps the shares out of the Fund.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 124(6), Explanation",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f94",
+   "text": "The owner can claim the shares back from the Fund.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 124(6), proviso; s. 125(4)",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f95",
+   "text": "The Fund also receives share application money due for refund, matured company deposits and matured debentures, once unclaimed for seven years.",
+   "value": null,
+   "unit": null,
+   "source": "ca13",
+   "locator": "s. 125(2) and proviso",
+   "as_of": "2026-09-01"
+  },
+  {
+   "id": "f96",
+   "text": "A company must write to the shareholder three months before the shares are due to move, and publish a newspaper notice.",
+   "value": 3,
+   "unit": "months",
+   "source": "ls1287",
+   "locator": "part (d), quoting rule 6(3)(a) of the 2016 Rules",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f97",
+   "text": "A claimant files form IEPF-5. A re-notified form and an electronic verification report by the company came in from 6 October 2025.",
+   "value": null,
+   "unit": null,
+   "source": "ls1287",
+   "locator": "part (b)",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f98",
+   "text": "The Authority decides on the basis of the company's verification report, and keeps no figure for the average time taken.",
+   "value": null,
+   "unit": null,
+   "source": "ls1287",
+   "locator": "part (a)",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f99",
+   "text": "The Government says there is no fee and no time limit for claiming from the Fund.",
+   "value": null,
+   "unit": null,
+   "source": "pibymyr",
+   "locator": "part on IEPFA",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f100",
+   "text": "Since November 2021 the need for a succession certificate or will has been relaxed for claims up to ₹5 lakh.",
+   "value": 500000,
+   "unit": "₹",
+   "source": "pib21",
+   "locator": "body",
+   "as_of": "2021-11-12"
+  },
+  {
+   "id": "f101",
+   "text": "In 2024 the ministry said a legal heirship certificate would do for shares in the Fund, whatever their value.",
+   "value": null,
+   "unit": null,
+   "source": "pib24",
+   "locator": "part (1) on IEPFA",
+   "as_of": "2024-12-29"
+  },
+  {
+   "id": "f102",
+   "text": "SEBI has no say over a claim once money or shares are with the Fund. The FAQ sends investors to the Authority.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "question 94",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f103",
+   "text": "Shares from a public or other issue that stay unclaimed after three reminders go to a suspense account. Their votes stay frozen until the owner claims them.",
+   "value": 3,
+   "unit": "reminders",
+   "source": "lodr",
+   "locator": "Schedule VI, B, C, E",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f104",
+   "text": "Unclaimed interest or redemption money on listed bonds goes to an escrow account after 30 days, within a further seven days.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "reg 61A(2)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f105",
+   "text": "From there it moves to the IEPF for companies. For issuers that are not companies, it moves to SEBI's investor fund seven years after maturity.",
+   "value": null,
+   "unit": null,
+   "source": "lodr",
+   "locator": "reg 61A(3)",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f106",
+   "text": "Unclaimed fund redemption and payout money goes to a separate unclaimed scheme after 90, and not beyond 105, calendar days from the date of issue.",
+   "value": [
+    90,
+    105
+   ],
+   "unit": "calendar days",
+   "source": "mfmc",
+   "locator": "para 15.5.4(a)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f107",
+   "text": "Someone who claims it within three years gets the money and all it earned. After that, only the first three years' earnings are added.",
+   "value": 3,
+   "unit": "years",
+   "source": "mfmc",
+   "locator": "para 15.5.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f108",
+   "text": "Those are mutual fund rules. The money does not go to the IEPF; later earnings go to investor education.",
+   "value": null,
+   "unit": null,
+   "source": "mfmc",
+   "locator": "para 15.5.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f109",
+   "text": "An inactive folio is one with units but no transaction started by the investor in the last 10 years.",
+   "value": 10,
+   "unit": "years",
+   "source": "mfmc",
+   "locator": "para 15.6.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f110",
+   "text": "MITRA is the search platform for inactive and unclaimed fund folios, set up under a circular of 12 February 2025.",
+   "value": null,
+   "unit": null,
+   "source": "mitra",
+   "locator": "subject and para 1",
+   "as_of": "2025-02-12"
+  },
+  {
+   "id": "f111",
+   "text": "A bank account is inoperative after more than two years with no transaction by the customer.",
+   "value": 2,
+   "unit": "years",
+   "source": "rbc",
+   "locator": "para 4(16)",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f112",
+   "text": "Interest on an inoperative savings account continues. The bank may not charge for reactivating it.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "paras 208, 210",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f113",
+   "text": "Deposits not operated or claimed for ten years or more go to RBI's Depositor Education and Awareness (DEA) Fund.",
+   "value": 10,
+   "unit": "years",
+   "source": "rmisc",
+   "locator": "para 11",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f114",
+   "text": "Banks transfer each month's amounts in the last five working days of the next month.",
+   "value": 5,
+   "unit": "working days",
+   "source": "rmisc",
+   "locator": "para on transfer; para 23(1)",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f115",
+   "text": "There is no time limit for a depositor or heir to claim. The bank pays and then recovers the money from the Fund.",
+   "value": null,
+   "unit": null,
+   "source": "rmisc",
+   "locator": "para 15 and Explanation",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f116",
+   "text": "Interest on interest-bearing deposits in the Fund has been 3% a year since 11 May 2021. It was 3.5% from 1 July 2018 and 4% before that.",
+   "value": 3,
+   "unit": "% a year",
+   "source": "rmisc",
+   "locator": "para 18",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f117",
+   "text": "RBI's UDGAM portal only searches. The claim is made to the bank.",
+   "value": null,
+   "unit": null,
+   "source": "udfaq",
+   "locator": "question 5",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f118",
+   "text": "RBI's FAQ says 30 banks, holding about 90% of the Fund by value, were on UDGAM on 4 March 2024.",
+   "value": 90,
+   "unit": "%",
+   "source": "udfaq",
+   "locator": "question 2",
+   "as_of": "2024-03-04"
+  },
+  {
+   "id": "f119",
+   "text": "Insurers move policy money unclaimed for more than 10 years to the Senior Citizens' Welfare Fund by 1 March each year.",
+   "value": 10,
+   "unit": "years",
+   "source": "irmc",
+   "locator": "body",
+   "as_of": "2020-11-18"
+  },
+  {
+   "id": "f120",
+   "text": "The Fund's rules also cover small savings, Public Provident Fund and Employees' Provident Fund accounts.",
+   "value": null,
+   "unit": null,
+   "source": "scwf",
+   "locator": "rule 3(3)",
+   "as_of": "2017-07-25"
+  },
+  {
+   "id": "f121",
+   "text": "The Government says heirs can still claim insurance money for up to 25 years after it moves to that Fund.",
+   "value": 25,
+   "unit": "years",
+   "source": "pibymyr",
+   "locator": "part on insurance",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f122",
+   "text": "Employees' Provident Fund accounts are called inoperative, not unclaimed. The ministry says there are no unclaimed ones.",
+   "value": null,
+   "unit": null,
+   "source": "ls220",
+   "locator": "part (a)",
+   "as_of": "2026-07-20"
+  },
+  {
+   "id": "f123",
+   "text": "A broker must frame and publish a policy on inactive accounts. It covers the period, the return of client assets and reactivation.",
+   "value": null,
+   "unit": null,
+   "source": "sbmc",
+   "locator": "para 23.8",
+   "as_of": "2025-06-17"
+  },
+  {
+   "id": "f124",
+   "text": "State Bank of India and the nationalised banks must also move their own unclaimed dividends, shares and bond money to the IEPF after seven years.",
+   "value": null,
+   "unit": null,
+   "source": "bla25",
+   "locator": "ss. 15, 18, 20",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f125",
+   "text": "Public sector banks had moved ₹60,518 crore of unclaimed deposits to the DEA Fund by 31 January 2026.",
+   "value": 60518,
+   "unit": "₹ crore",
+   "source": "pibun",
+   "locator": "body",
+   "as_of": "2026-01-31"
+  },
+  {
+   "id": "f126",
+   "text": "Insurers held ₹8,973.89 crore of unclaimed insurance money on 28 February 2026.",
+   "value": 8973.89,
+   "unit": "₹ crore",
+   "source": "pibun",
+   "locator": "body",
+   "as_of": "2026-02-28"
+  },
+  {
+   "id": "f127",
+   "text": "Unclaimed money in mutual funds was ₹3,749.34 crore on 28 February 2026.",
+   "value": 3749.34,
+   "unit": "₹ crore",
+   "source": "pibun",
+   "locator": "body",
+   "as_of": "2026-02-28"
+  },
+  {
+   "id": "f130",
+   "text": "Life Insurance Corporation of India owed policyholders ₹5,564.55 crore of unclaimed money on 31 March 2026, plus ₹1,753.95 crore of income earned on it.",
+   "value": 7318.5,
+   "unit": "₹ crore",
+   "source": "ls220",
+   "locator": "part (a)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f131",
+   "text": "Inoperative Employees' Provident Fund accounts held ₹9,330.56 crore on 31 March 2026.",
+   "value": 9330.56,
+   "unit": "₹ crore",
+   "source": "ls220",
+   "locator": "part (a)",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f132",
+   "text": "In two years the IEPF Authority received 1,32,545 applications and approved 75,417.",
+   "value": [
+    132545,
+    75417
+   ],
+   "unit": "applications",
+   "source": "ls1287",
+   "locator": "part (a), table",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f133",
+   "text": "Over those two years it returned 4.36 crore shares and ₹77.82 crore of dividend.",
+   "value": [
+    4.36,
+    77.82
+   ],
+   "unit": "crore shares; ₹ crore",
+   "source": "ls1287",
+   "locator": "part (a), table",
+   "as_of": "2026-07-27"
+  },
+  {
+   "id": "f134",
+   "text": "The \"Your Money, Your Right\" campaign ran from October to December 2025, with camps in 748 districts.",
+   "value": 748,
+   "unit": "districts",
+   "source": "pibun",
+   "locator": "body",
+   "as_of": "2026-02-28"
+  },
+  {
+   "id": "f135",
+   "text": "By 28 February 2026, ₹5,777 crore had been returned on 22.95 lakh claims.",
+   "value": 5777,
+   "unit": "₹ crore",
+   "source": "pibun",
+   "locator": "body",
+   "as_of": "2026-02-28"
+  },
+  {
+   "id": "f136",
+   "text": "Passing on a capital asset under a will is not treated as a transfer, so no capital gain arises at that point.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 70(1)(b)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f137",
+   "text": "For an asset that comes by will, succession or inheritance, the heir's cost is what the previous owner paid, plus improvements.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 73(1), Table, Sl. No. 1",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f138",
+   "text": "The previous owner's holding period is counted in the heir's.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 2(101)(c)(B)(I)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f139",
+   "text": "Listed shares and equity fund units are short-term if held for not more than twelve months. Other assets are short-term up to twenty-four months.",
+   "value": [
+    12,
+    24
+   ],
+   "unit": "months",
+   "source": "ita",
+   "locator": "s. 2(101)(a), (b)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f140",
+   "text": "Money or property received under a will or by inheritance is outside the rule that taxes gifts above ₹50,000.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 92(3)(c)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f141",
+   "text": "A dead person's legal representative is liable for the tax the person would have owed. The liability is limited to what the estate can meet.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 302(1), (4)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f142",
+   "text": "A representative who disposes of estate assets while that tax is unpaid becomes personally liable, up to the value disposed of.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 302(5), (6)",
+   "as_of": "2025-08-21"
+  },
+  {
+   "id": "f144",
+   "text": "The Finance Act, 2026 changed section 70 only in its clause on Sovereign Gold Bonds, and has no change to sections 73 or 302.",
+   "value": null,
+   "unit": null,
+   "source": "fa26",
+   "locator": "s. 43; word search",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f145",
+   "text": "UK: under the Dormant Assets Act 2022 the owner's right against the firm ends on transfer and is replaced by a right against the reclaim fund.",
+   "value": null,
+   "unit": null,
+   "source": "ukact",
+   "locator": "s. 1(3)(b), (c)",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f146",
+   "text": "UK: joining is voluntary, and owners can reclaim at any time what they would have been owed.",
+   "value": null,
+   "unit": null,
+   "source": "ukgov",
+   "locator": "web page",
+   "as_of": "2025-06-03"
+  },
+  {
+   "id": "f147",
+   "text": "UK: a bank account counts as dormant after 15 years with no transaction by the customer.",
+   "value": 15,
+   "unit": "years",
+   "source": "ukar",
+   "locator": "strategic report",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f148",
+   "text": "UK: more than £2.4 billion had been moved in since the start, and £208 million had been reclaimed.",
+   "value": [
+    2.4,
+    0.208
+   ],
+   "unit": "£ billion",
+   "source": "ukar",
+   "locator": "pp. 4, 5, year 2025/26",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f149",
+   "text": "US: a brokerage account can carry a transfer-on-death (TOD) beneficiary. Ownership passes to that person at death.",
+   "value": null,
+   "unit": null,
+   "source": "finra",
+   "locator": "investor page",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f150",
+   "text": "US: this is the reverse of India's nominee. FINRA says a TOD \"supersedes a will or trust\", and the person named need not share.",
+   "value": null,
+   "unit": null,
+   "source": "finra",
+   "locator": "investor page, Caution",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f151",
+   "text": "Bharat Petroleum's page says its final dividend for 2018-19 was due to move to the IEPF in October 2026, with shares unclaimed for seven years running.",
+   "value": null,
+   "unit": null,
+   "source": "bpcl",
+   "locator": "point 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f152",
+   "text": "The company sent each such shareholder a separate notice to claim by 3 October 2026.",
+   "value": "2026-10-03",
+   "unit": "date",
+   "source": "bpcl",
+   "locator": "point 1",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f201",
+   "text": "Under the Banking Laws (Amendment) Act, 2025 nominees of a deposit named together each have a stated percentage, and the nomination covers the whole deposit.",
+   "value": null,
+   "unit": null,
+   "source": "bla25",
+   "locator": "s. 10, new s. 45ZA(1B)",
+   "as_of": "2025-04-15"
+  },
+  {
+   "id": "f202",
+   "text": "A survivor paid under a survivorship clause, like a nominee, receives the money as trustee of the legal heirs of the depositor.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 284(3)",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f203",
+   "text": "If a nominee who is a parent, spouse or child dies after the insured person but before being paid, the share goes to that nominee's heirs. Section 39 leaves out policies under section 6 of the Married Women's Property Act.",
+   "value": null,
+   "unit": null,
+   "source": "ins15",
+   "locator": "new s. 39(8), (12)",
+   "as_of": "2015-03-23"
+  },
+  {
+   "id": "f204",
+   "text": "A bank may act on a will without probate if it is not inconsistent with law, there is no dispute and the bank is satisfied that the will is genuine; otherwise probate or letters of administration are named.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "paras 291, 292",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f205",
+   "text": "Invented examples: 100 and 101 shares among three nominees, parts of 50%, 30% and 20%; 400 shares left at 50, 30 and 20, with the third nominee dead (50 of 80 and 30 of 80); a deposit of ₹10 lakh split the same way.",
+   "value": "100; 101; 50; 30; 20; 51; 80; 400; 10 lakh",
+   "unit": "shares, %, ₹",
+   "source": "finlit",
+   "locator": "invented for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f206",
+   "text": "Invented examples of claims: paper ₹8,000 and ₹8 lakh; demat ₹25,000, ₹20 lakh and ₹35 lakh.",
+   "value": "8000; 8 lakh; 25000; 20 lakh; 35 lakh",
+   "unit": "₹",
+   "source": "finlit",
+   "locator": "invented for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f207",
+   "text": "Invented example of dates: dividend declared 10 August 2026, 30 days end 9 September 2026, transfer by 16 September 2026, seven years end 16 September 2033.",
+   "value": "2026-08-10; 2026-09-09; 2026-09-16; 2033-09-16",
+   "unit": null,
+   "source": "finlit",
+   "locator": "counted by FinLit from s. 124",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f208",
+   "text": "Invented example of dates: account last used 10 March 2017, two years 10 March 2019, ten years 10 March 2027, last five working days of April 2027 are 26 to 30 April.",
+   "value": "2017-03-10; 2019-03-10; 2027-03-10; 2027-04-26 to 2027-04-30",
+   "unit": null,
+   "source": "finlit",
+   "locator": "counted by FinLit from the RBI Directions",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f209",
+   "text": "Invented example: share bought for ₹100 in June 2019, inherited 1 September 2026, sold for ₹900 on 1 December 2026.",
+   "value": "100; 900",
+   "unit": "₹",
+   "source": "finlit",
+   "locator": "invented for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f210",
+   "text": "A US TOD beneficiary named alone receives the account and is not obligated to share it; a TOD generally avoids probate.",
+   "value": null,
+   "unit": null,
+   "source": "finra",
+   "locator": "section on TOD plans",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f211",
+   "text": "The Bima Bharosa portal links to the enquiry pages of insurers, and the IEPF Authority's portal searches by PAN, name, or company with folio or demat number.",
+   "value": null,
+   "unit": null,
+   "source": "pibymyr",
+   "locator": "body",
+   "as_of": "2025-12-26"
+  },
+  {
+   "id": "f212",
+   "text": "For paper shares several nominees can be named in form SH-13, but not where a nominee is a minor.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "questions 30, 31",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f213",
+   "text": "Statements print the nominees' names, or only whether a nomination exists, as the holder chose.",
+   "value": null,
+   "unit": null,
+   "source": "nom",
+   "locator": "text on the account statement",
+   "as_of": "2026-05-29"
+  },
+  {
+   "id": "f214",
+   "text": "The neutral citation of the Supreme Court's judgment of 14 December 2023 is 2023 INSC 1076.",
+   "value": "2023 INSC 1076; 1076",
+   "unit": null,
+   "source": "sc",
+   "locator": "first page",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f301",
+   "text": "If a locker was hired jointly to be operated under joint signatures and one hirer dies, the bank gives access to the nominee and the survivors jointly.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "para 300",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f302",
+   "text": "The Corporate Laws (Amendment) Bill, 2026 would send to the IEPF any later unpaid dividend on shares already moved there, add unclaimed buyback money after seven years, and let rules set the procedure and documents for a claim of money.",
+   "value": null,
+   "unit": null,
+   "source": "clab",
+   "locator": "clauses 36, 37",
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "f303",
+   "text": "The Bill was introduced in the Lok Sabha on 23 March 2026, a joint committee reported on 3 August 2026, and it was listed for consideration and passing in the session of 21 to 30 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "clabprs",
+   "locator": "table of Bills listed",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f304",
+   "text": "The Finance Ministry told Parliament that IRDAI's Master Circular on Operations and Allied Matters of Insurers of 19 June 2024 requires money unclaimed for more than ten years to go to the Senior Citizens' Welfare Fund.",
+   "value": 10,
+   "unit": "years",
+   "source": "ls220",
+   "locator": "reply to parts (c), (d)",
+   "as_of": "2026-07-20"
+  },
+  {
+   "id": "f305",
+   "text": "Life and non-life insurance policies were added to the Senior Citizens' Welfare Fund Rules by an amendment notified on 11 April 2017.",
+   "value": null,
+   "unit": null,
+   "source": "scwf",
+   "locator": "rule 3(3)(f), Senior Citizens' Welfare Fund (Amendment) Rules, 2017",
+   "as_of": "2017-04-11"
+  },
+  {
+   "id": "f306",
+   "text": "SEBI's circular of 10 June 2024 removed the obligation on investors with existing accounts and folios to nominate or opt out.",
+   "value": null,
+   "unit": null,
+   "source": "kbrd",
+   "locator": "text with footnote 37",
+   "as_of": "2024-10-10"
+  },
+  {
+   "id": "f307",
+   "text": "As a fund house's filing quotes it, SEBI's circular of 10 June 2024 said that for existing investors a missing choice of nomination \"shall not result in freezing\" of demat accounts or fund folios.",
+   "value": null,
+   "unit": null,
+   "source": "ppfas",
+   "locator": "nomination section",
+   "as_of": "2025-06-27"
+  },
+  {
+   "id": "f308",
+   "text": "The Indian Succession Act, 1925 defines probate as the copy of a will certified under the seal of a court of competent jurisdiction with a grant of administration to the estate of the testator.",
+   "value": null,
+   "unit": null,
+   "source": "isa26",
+   "locator": "s. 2(f)",
+   "as_of": "2026-06-19"
+  },
+  {
+   "id": "f309",
+   "text": "A succession certificate is granted by a District Judge for debts and securities, and gives full indemnity to those who pay or deal in good faith with the person to whom it was granted.",
+   "value": null,
+   "unit": null,
+   "source": "isa26",
+   "locator": "ss. 370, 371, 381",
+   "as_of": "2026-06-19"
+  },
+  {
+   "id": "f310",
+   "text": "India Code's text of the Indian Succession Act, 1925 dates the omission of section 213 to 20 December 2025, and shows changes in sections 3 and 370 as well.",
+   "value": "2025-12-20",
+   "unit": "date",
+   "source": "isa26",
+   "locator": "note to s. 213; footnotes on ss. 3, 370",
+   "as_of": "2026-06-19"
+  },
+  {
+   "id": "f311",
+   "text": "The Government's paper of 1 January 2026 says the removal of section 213 makes succession matters fairer and more uniform by ending community-based disparities in probate requirements.",
+   "value": null,
+   "unit": null,
+   "source": "raaexp",
+   "locator": "targeted amendments",
+   "as_of": "2026-01-01"
+  },
+  {
+   "id": "f312",
+   "text": "SEBI's investor FAQ still says that section 57 read with section 213 makes probate mandatory for certain classes of wills of Hindus, Buddhists, Sikhs and Jains and for certain wills of Parsis.",
+   "value": null,
+   "unit": null,
+   "source": "rtafaq",
+   "locator": "question 73",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f313",
+   "text": "A bank tells a locker nominee or survivor that access to the contents is given only as a trustee of the legal heirs. The same procedure applies to articles in safe custody.",
+   "value": null,
+   "unit": null,
+   "source": "rbc",
+   "locator": "paras 304(3), 307",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f314",
+   "text": "SEBI's investor FAQ says transmission of securities has been in demat form only from 24 January 2022.",
+   "value": "2022-01-24",
+   "unit": "date",
+   "source": "rtafaq",
+   "locator": "question 69",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f315",
+   "text": "Regulation 61A on unclaimed money of listed bonds was inserted from 7 September 2021, and its sub-regulation (3) was substituted from 22 January 2026.",
+   "value": "2021-09-07",
+   "unit": "date",
+   "source": "lodr",
+   "locator": "footnotes 554, 555",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f316",
+   "text": "The Depositor Education and Awareness Fund was set up under a Scheme notified on 24 May 2014.",
+   "value": "2014-05-24",
+   "unit": "date",
+   "source": "rmisc",
+   "locator": "para 10(2)",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f317",
+   "text": "For a locker or articles in safe custody the bank processes the claim and fixes a date for the inventory within 15 calendar days of receiving all documents.",
+   "value": 15,
+   "unit": "calendar days",
+   "source": "rbc",
+   "locator": "para 320",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f318",
+   "text": "For a long-term equity share, equity-oriented fund unit or business trust unit acquired before 1 February 2018, the cost is the higher of the actual cost and the lower of the value on 31 January 2018 and the sale price.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "s. 90(7), (8)",
+   "as_of": "2025-08-21"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "k1each",
+   "fn": "lots_for",
+   "args": {
+    "amount": 100,
+    "price": 3,
+    "lot": 1
+   },
+   "key": null,
+   "result": 33,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "33"
+  },
+  {
+   "id": "k1sum",
+   "fn": "amount_for",
+   "args": {
+    "units": 3,
+    "per_unit": 33
+   },
+   "key": null,
+   "result": 99,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "99"
+  },
+  {
+   "id": "k1odd",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 99
+   },
+   "key": null,
+   "result": 1,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "1"
+  },
+  {
+   "id": "k1first",
+   "fn": "total",
+   "args": {
+    "values": [
+     33,
+     1
+    ]
+   },
+   "key": null,
+   "result": 34.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "34"
+  },
+  {
+   "id": "k2a",
+   "fn": "share_of",
+   "args": {
+    "amount": 101,
+    "share": 0.5
+   },
+   "key": null,
+   "result": 50.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "50.5"
+  },
+  {
+   "id": "k2b",
+   "fn": "share_of",
+   "args": {
+    "amount": 101,
+    "share": 0.3
+   },
+   "key": null,
+   "result": 30.299999999999997,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "30.3"
+  },
+  {
+   "id": "k2c",
+   "fn": "share_of",
+   "args": {
+    "amount": 101,
+    "share": 0.2
+   },
+   "key": null,
+   "result": 20.200000000000003,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "20.2"
+  },
+  {
+   "id": "k3a",
+   "fn": "share_of",
+   "args": {
+    "amount": 400,
+    "share": 0.625
+   },
+   "key": null,
+   "result": 250.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "250"
+  },
+  {
+   "id": "k3b",
+   "fn": "share_of",
+   "args": {
+    "amount": 400,
+    "share": 0.375
+   },
+   "key": null,
+   "result": 150.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "150"
+  },
+  {
+   "id": "k4a",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.5
+   },
+   "key": null,
+   "result": 500000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "5,00,000"
+  },
+  {
+   "id": "k4b",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.3
+   },
+   "key": null,
+   "result": 300000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,00,000"
+  },
+  {
+   "id": "k4c",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.2
+   },
+   "key": null,
+   "result": 200000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "2,00,000"
+  },
+  {
+   "id": "k8",
+   "fn": "less",
+   "args": {
+    "amount": 900,
+    "minus": 100
+   },
+   "key": null,
+   "result": 800,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "800"
+  },
+  {
+   "id": "k10",
+   "fn": "ratio",
+   "args": {
+    "part": 75417,
+    "whole": 132545
+   },
+   "key": null,
+   "result": 0.5689916632087215,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "56.9"
+  }
+ ],
+ "rules": [
+  {
+   "id": "k69_r_uncl",
+   "rule": "Unclaimed redemption and income money moves to a separate plan after 90 and within 105 calendar days.",
+   "instrument": "SEBI letter to AMFI of January 22, 2025 (compilation item 172); now Master Circular 2026 para 15.5.4(a)",
+   "effective": "2025-04-01",
+   "effective_basis": "start",
+   "source": "s6",
+   "applies_to": "asset management companies that hold unclaimed redemption or IDCW amounts"
+  },
+  {
+   "id": "k69_r_uncl2",
+   "rule": "An investor who claims unclaimed money is paid the amount with the income earned on it, up to the end of the third year.",
+   "instrument": "Master Circular 2026 para 15.5.5 (the same text stood in the Master Circular of June 27, 2024, para 14.3.4)",
+   "effective": "2026-03-20",
+   "effective_basis": "consolidated",
+   "source": "mfmc",
+   "applies_to": "investors who claim unclaimed redemption or IDCW amounts, and the asset management companies that hold them"
+  },
+  {
+   "id": "k69_r25",
+   "rule": "The MITRA platform lets an investor or heir trace inactive and unclaimed folios.",
+   "instrument": "Circular SEBI/HO/IMD/IMD-SEC-3/P/CIR/2025/15, since rescinded; now Master Circular 2026 para 15.6",
+   "effective": "2025-02-12",
+   "effective_basis": "issue",
+   "source": "mitra",
+   "applies_to": "the two qualified registrars that host it, as agents of the fund houses; folios with a unit balance and no investor-initiated transaction in 10 years"
+  },
+  {
+   "id": "k69_r26",
+   "rule": "A single holder nominates or opts out when opening a folio; up to 3 nominees; no witness for a signed form. Three was the limit before too, and new investors first had to nominate or opt out from 1 October 2022.",
+   "instrument": "Circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676 of 29 May 2026, which replaces the earlier nomination circulars; for the older duty: circulars of 15 June 2022 and 29 July 2022",
+   "effective": "2026-09-01",
+   "effective_basis": "start",
+   "source": "nom",
+   "applies_to": "individuals who hold singly; for joint holders nomination is optional",
+   "other_dates": "1 October 2022 is when the older duty to nominate or opt out began for new investors; 15 June 2022, 29 July 2022 and 29 May 2026 are dates of circulars"
+  },
+  {
+   "id": "k69_r27",
+   "rule": "Fund houses offer unit holders an option to nominate a person in whom the units vest on death. The 2026 Regulations add that the nominee takes them as trustee for the legal heir.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, reg 29A, inserted with effect from 11 June 2002 (footnote 140); now reg 27 of the 2026 Regulations, in force from 1 April 2026",
+   "effective": "2002-06-11",
+   "effective_basis": "start",
+   "source": "k_r96",
+   "applies_to": "asset management companies and their unit holders, single and joint",
+   "other_dates": "1 April 2026 is when the 2026 Regulations, which carry the duty now, came into force"
+  },
+  {
+   "id": "k69_r28",
+   "rule": "Transmission of mutual fund units: quick, simplified and above-limit routes, with 21 calendar days to process a claim. Before it, SEBI had set standard papers for transmission of securities in a circular of 18 May 2022, and AMFI those for fund units in guidelines updated on 31 January 2024.",
+   "instrument": "Circular HO/38/13/11(14)2026-MIRSD-POD/I/17111/2026, in force 30 days from its issue on 23 July 2026",
+   "effective": "2026-08-22",
+   "effective_basis": "count",
+   "source": "trans",
+   "applies_to": "claimants of listed securities and mutual fund units after the death of the sole holder or of all joint holders; disputed claims are left out",
+   "other_dates": "23 July 2026 is the issue date from which FinLit counts the 30 days; 18 May 2022 is the date of the older circular; 31 January 2024 is the date of AMFI's updated guidelines"
+  },
+  {
+   "id": "k69_r29",
+   "rule": "A death reported to one intermediary is verified and passed on through the KRAs.",
+   "instrument": "Circular SEBI/HO/OIAE/OIAE_IAD-1/P/CIR/2023/0000000163",
+   "effective": "2024-01-01",
+   "effective_basis": "start",
+   "source": "demise",
+   "applies_to": "intermediaries that deal with investors who are individuals, and the KRAs"
+  },
+  {
+   "id": "r2",
+   "effective": "2026-05-29",
+   "effective_basis": "issue",
+   "source": "nom",
+   "rule": "Eighteen earlier nomination circulars for demat accounts and fund folios are replaced from 29 May 2026. The new duties begin on 1 September 2026.",
+   "instrument": "SEBI circular SEBI/HO/OIAE/OIAE_IAD-3/P/CIR/2026/12676, para 15",
+   "applies_to": "earlier SEBI circulars on nomination for demat accounts and mutual fund folios",
+   "other_dates": "1 September 2026 is the start of the new duties",
+   "start_read": "para 15: \"from the date of this circular\""
+  },
+  {
+   "id": "r4",
+   "effective": "2014-04-01",
+   "effective_basis": "start",
+   "source": "ca13",
+   "rule": "A holder of a company's securities may nominate a person to whom they vest on the holder's death.",
+   "instrument": "Companies Act, 2013, s. 72; before it s. 109A of the Companies Act, 1956",
+   "applies_to": "holders of securities of a company, single and joint",
+   "start_read": "note to s. 1(3): S.O. 902(E) of 26 March 2014 lists \"ss. 72 and 73\" at 1 April 2014"
+  },
+  {
+   "id": "r5",
+   "effective": "2014-04-01",
+   "effective_basis": "start",
+   "source": "ca13",
+   "rule": "On a joint holder's death the company recognises the survivor; for a sole holder, the nominee or legal representative.",
+   "instrument": "Companies Act, 2013, Schedule I, Table F, art. 23",
+   "applies_to": "companies whose Articles adopt Table F or say nothing contrary",
+   "start_read": "note to s. 1(3): Schedule I at 1 April 2014"
+  },
+  {
+   "id": "r7",
+   "effective": "2026-07-14",
+   "effective_basis": "start",
+   "source": "lodr",
+   "rule": "A listed company follows the procedure SEBI specifies for transfer and transmission. The older wording pointed to Schedule VII of the Regulations for that procedure.",
+   "instrument": "SEBI (LODR) Regulations, 2015, reg 40(7), as substituted by the Second Amendment Regulations, 2026",
+   "applies_to": "listed entities",
+   "start_read": "footnote to reg 40(7): \"w.e.f. 14-07-2026\""
+  },
+  {
+   "id": "r8",
+   "effective": "2026-01-22",
+   "effective_basis": "start",
+   "source": "lodr",
+   "rule": "Transmission is effected only in dematerialised form. SEBI's investor FAQ dates this from 24 January 2022; the regulation was worded again in January 2026.",
+   "instrument": "SEBI (LODR) Regulations, 2015, reg 40(1)(b), as substituted in January 2026",
+   "applies_to": "securities of listed entities, held in physical or dematerialised form",
+   "start_read": "footnote 410: \"w.e.f. 22.1.2026\"",
+   "other_dates": "24 January 2022 is the date SEBI's investor FAQ gives for the older demand"
+  },
+  {
+   "id": "r9",
+   "effective": "2026-04-02",
+   "effective_basis": "start",
+   "source": "loc",
+   "rule": "Paper securities are credited straight to the claimant's demat account within 30 days, without a letter of confirmation. For a transmission claim the framework of July 2026 sets 21 calendar days.",
+   "instrument": "SEBI circular HO/38/13/(3)2026-MIRSD-POD/I/3763/2026",
+   "applies_to": "investor service requests to listed companies and their registrars",
+   "start_read": "para 6"
+  },
+  {
+   "id": "r10",
+   "effective": "2026-02-05",
+   "effective_basis": "start",
+   "source": "rtamc",
+   "rule": "A one-year window, ending on 4 February 2027, to register and dematerialise paper securities bought or sold before 1 April 2019.",
+   "instrument": "SEBI Master Circular for RTAs, para 17",
+   "applies_to": "physical securities sold or purchased before 1 April 2019, except those already with the IEPF and those in dispute",
+   "other_dates": "4 February 2027 is the last day; 1 April 2019 is the cut-off for the old deals",
+   "start_read": "para 17.3 of the Master Circular; the circular itself was not opened"
+  },
+  {
+   "id": "r11",
+   "effective": "2026-02-06",
+   "effective_basis": "consolidated",
+   "source": "rtamc",
+   "rule": "A nominee's transfer of securities to the legal heir is reported with the code TLH.",
+   "instrument": "SEBI Master Circular for RTAs, para 22",
+   "applies_to": "reporting entities that report such a transmission to the tax department",
+   "start_read": "date of the Master Circular; it prints no start for this rule and the 2025 circular was not opened"
+  },
+  {
+   "id": "r13",
+   "effective": "2025-12-20",
+   "effective_basis": "start",
+   "source": "isa26",
+   "rule": "Section 213 of the Indian Succession Act, 1925 is omitted. It had required certain rights to be established by probate or letters of administration.",
+   "instrument": "Repealing and Amending Act, 2025, s. 3 and Second Schedule; assent on 20 December 2025, published on 21 December 2025",
+   "applies_to": "rights to which section 213 applied; section 4 of the Act saves what was already done or acquired",
+   "other_dates": "21 December 2025 is the date of the Gazette; the amending Act prints no start of its own",
+   "start_read": "footnote to section 213 in India Code's text: \"w.e.f. 20-12-2025\""
+  },
+  {
+   "id": "r14",
+   "effective": "2025-11-01",
+   "effective_basis": "start",
+   "source": "rbc",
+   "rule": "A bank deposit may have up to four nominees, together or one after another; a locker or safe custody, one after another.",
+   "instrument": "Banking Regulation Act, 1949, ss. 45ZA, 45ZC, 45ZE and 45ZG, as changed by the Banking Laws (Amendment) Act, 2025",
+   "applies_to": "depositors and locker hirers of banks",
+   "start_read": "para 264 of the RBI Directions: \"came into force from November 1, 2025\""
+  },
+  {
+   "id": "r15",
+   "effective": "2025-11-01",
+   "effective_basis": "start",
+   "source": "rbc",
+   "rule": "Banks offer nomination and may not refuse or delay an account because the customer declines it.",
+   "instrument": "RBI (Commercial Banks – Responsible Business Conduct) Directions, 2025, paras 264 to 280",
+   "applies_to": "commercial banks and their individual customers",
+   "start_read": "para 264"
+  },
+  {
+   "id": "r16",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "rbc",
+   "rule": "A claim on a dead customer's deposit is settled within 15 calendar days, with a simplified process up to ₹15 lakh and interest if the bank causes a delay. For a locker the bank has 15 calendar days to process the claim and fix a date for the inventory.",
+   "instrument": "RBI (Commercial Banks – Responsible Business Conduct) Directions, 2025, paras 282 to 322",
+   "applies_to": "deposit accounts, lockers and safe custody of deceased customers; Government savings schemes are left out",
+   "start_read": "para 282"
+  },
+  {
+   "id": "r17",
+   "effective": "2025-11-28",
+   "effective_basis": "consolidated",
+   "source": "rbc",
+   "rule": "An account with no customer transaction for over two years is inoperative, and the bank may not charge to reactivate it.",
+   "instrument": "RBI (Commercial Banks – Responsible Business Conduct) Directions, 2025, paras 4(16) and 208 to 211",
+   "applies_to": "savings and current accounts at commercial banks",
+   "start_read": "date of the Directions"
+  },
+  {
+   "id": "r18",
+   "effective": "2025-11-28",
+   "effective_basis": "consolidated",
+   "source": "rmisc",
+   "rule": "Deposits unclaimed for ten years move to the DEA Fund, and the owner can still claim.",
+   "instrument": "RBI (Commercial Banks – Miscellaneous) Directions, 2025, paras 10 to 34; the Fund was set up under a Scheme notified on 24 May 2014",
+   "applies_to": "commercial banks; other kinds of bank have directions of their own",
+   "start_read": "para 2: \"with immediate effect\"",
+   "other_dates": "24 May 2014 is the date of the notification of the Scheme"
+  },
+  {
+   "id": "r19",
+   "effective": "2016-09-07",
+   "effective_basis": "start",
+   "source": "ca13",
+   "rule": "Unpaid dividends move to the IEPF after seven years, and shares after seven consecutive years without a dividend paid or claimed.",
+   "instrument": "Companies Act, 2013, s. 124",
+   "applies_to": "companies that have declared a dividend, and the shareholders entitled to it",
+   "start_read": "note to s. 1(3): S.O. 2866(E) of 5 September 2016 brings s. 124 into force on 7 September 2016"
+  },
+  {
+   "id": "r20",
+   "effective": "2016-09-07",
+   "effective_basis": "start",
+   "source": "ca13",
+   "rule": "A person entitled to money or shares in the IEPF may claim them from it.",
+   "instrument": "Companies Act, 2013, s. 125(4) with s. 124(6)",
+   "applies_to": "persons who claim to be entitled to an amount or shares moved to the Fund",
+   "start_read": "same note"
+  },
+  {
+   "id": "r21",
+   "effective": "2026-07-27",
+   "effective_basis": "issue",
+   "source": "ls1287",
+   "rule": "A company writes to the shareholder three months before shares move to the IEPF, and publishes a newspaper notice.",
+   "instrument": "IEPF Authority (Accounting, Audit, Transfer and Refund) Rules, 2016, rule 6(3)(a), as quoted in the reply to Lok Sabha question 1287",
+   "applies_to": "companies that are due to move shares to the Fund",
+   "start_read": "date of the reply in Parliament that quotes the rule word for word; the rules themselves could not be opened"
+  },
+  {
+   "id": "r22",
+   "effective": "2025-08-01",
+   "effective_basis": "start",
+   "source": "so3494",
+   "rule": "State Bank of India and the nationalised banks move their unclaimed dividends, shares and bond money to the IEPF.",
+   "instrument": "Banking Laws (Amendment) Act, 2025, ss. 15, 18 and 20",
+   "applies_to": "State Bank of India and the banks nationalised in 1970 and 1980",
+   "start_read": "S.O. 3494(E) of 29 July 2025 brings sections 3 to 5 and 15 to 20 into force on 1 August 2025"
+  },
+  {
+   "id": "r23",
+   "effective": "2026-01-22",
+   "effective_basis": "start",
+   "source": "lodr",
+   "rule": "Unclaimed interest and redemption money on listed bonds goes to an escrow account, then to the IEPF, or to SEBI's investor fund if the issuer is not a company.",
+   "instrument": "SEBI (LODR) Regulations, 2015, reg 61A, in the Regulations since 7 September 2021; its part on the later move was worded again on 22 January 2026",
+   "applies_to": "listed entities with non-convertible securities",
+   "start_read": "footnote 555: \"w.e.f. 22.1.2026\"",
+   "other_dates": "7 September 2021 is when regulation 61A was inserted"
+  },
+  {
+   "id": "r24",
+   "effective": "2026-10-15",
+   "effective_basis": "consolidated",
+   "source": "lodr",
+   "rule": "Shares still unclaimed after a public or other issue go to a suspense account after three reminders, with votes frozen.",
+   "instrument": "SEBI (LODR) Regulations, 2015, reg 39(4) and Schedule VI",
+   "applies_to": "listed entities whose issued securities remain unclaimed",
+   "start_read": "date to which the text is amended"
+  },
+  {
+   "id": "r27",
+   "effective": "2014-12-26",
+   "effective_basis": "start",
+   "source": "ins15",
+   "rule": "Parents, spouse and children named in a life policy are beneficially entitled to the money, unless it is proved that the holder could not have given them that right.",
+   "instrument": "Insurance Act, 1938, s. 39(7), as substituted by the Insurance Laws (Amendment) Act, 2015",
+   "applies_to": "policies on the holder's own life; policies under section 6 of the Married Women's Property Act are left out",
+   "start_read": "s. 1(2): \"deemed to have come into force on the 26th day of December, 2014\""
+  },
+  {
+   "id": "r28",
+   "effective": "2020-11-18",
+   "effective_basis": "issue",
+   "source": "irmc",
+   "rule": "Policy money unclaimed for more than ten years goes to the Senior Citizens' Welfare Fund by 1 March each year. The Fund's Rules took in insurance policies by an amendment of 11 April 2017.",
+   "instrument": "IRDAI Master Circular IRDA/F&A/CIR/Misc/282/11/2020; Senior Citizens' Welfare Fund Rules, 2016. A reply in Parliament of 20 July 2026 names IRDAI's Master Circular on Operations and Allied Matters of Insurers of 19 June 2024 for the ten-year rule",
+   "applies_to": "insurers with amounts unclaimed for more than ten years on 30 September",
+   "start_read": "date of the circular",
+   "other_dates": "11 April 2017 is the date of the amendment to the Fund's Rules; 20 July 2026 is the date of the reply; 19 June 2024 is the date of the later circular, which was not opened"
+  },
+  {
+   "id": "r29",
+   "effective": "2025-06-17",
+   "effective_basis": "issue",
+   "source": "sbmc",
+   "rule": "A trading account needs no nomination, and a broker publishes its policy on inactive accounts.",
+   "instrument": "SEBI Master Circular for Stock Brokers, paras 22 and 23.8",
+   "applies_to": "stock brokers and their clients",
+   "start_read": "date of the Master Circular"
+  },
+  {
+   "id": "r30",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "ita",
+   "rule": "Passing on a capital asset under a will is not treated as a transfer.",
+   "instrument": "Income-tax Act, 2025, s. 70(1)(b); before it s. 47(iii) of the Income-tax Act, 1961",
+   "applies_to": "capital assets of an individual or a Hindu undivided family",
+   "start_read": "s. 1(3)"
+  },
+  {
+   "id": "r31",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "ita",
+   "rule": "The heir takes over the previous owner's cost and holding period.",
+   "instrument": "Income-tax Act, 2025, ss. 73(1) and 2(101); the date is that of this Act, which took over from the Income-tax Act, 1961",
+   "applies_to": "capital assets that come by will, gift, succession or inheritance",
+   "start_read": "s. 1(3)"
+  },
+  {
+   "id": "r32",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "ita",
+   "rule": "What comes by will or inheritance is outside the tax on gifts.",
+   "instrument": "Income-tax Act, 2025, s. 92(3)(c); the date is that of this Act, which took over from the Income-tax Act, 1961",
+   "applies_to": "money and property received under a will or by inheritance",
+   "start_read": "s. 1(3)"
+  },
+  {
+   "id": "r33",
+   "effective": "2026-04-01",
+   "effective_basis": "start",
+   "source": "ita",
+   "rule": "A dead person's tax is payable by the legal representative, up to what the estate can meet.",
+   "instrument": "Income-tax Act, 2025, s. 302; the date is that of this Act, which took over from the Income-tax Act, 1961",
+   "applies_to": "legal representatives; one who parts with estate assets while the tax is unpaid is personally liable up to their value",
+   "start_read": "s. 1(3)"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Low-value claims on the IEPF would be settled in 30 days on the company's report alone: paper shares up to ₹5 lakh, demat up to ₹15 lakh, dividends up to ₹10,000. Rejected claimants would get an appeal.",
+   "stage": "draft rules, put out for comment",
+   "announced": "2026-01-29",
+   "expected": null,
+   "source": "pibdraft"
+  },
+  {
+   "id": "a2",
+   "change": "A new IEPF portal with a search for what is due, a pre-filled claim form and a shorter company report.",
+   "stage": "planned; the ministry named November 2026 for the launch; no word of the opening found by 27 December 2026",
+   "announced": "2026-08-07",
+   "expected": null,
+   "source": "pibp2"
+  },
+  {
+   "id": "a3",
+   "change": "A demat account would count as dormant after 24 months without activity, not 12. Debits would be frozen after five years without activity, and empty accounts closed after more than seven.",
+   "stage": "consultation paper",
+   "announced": "2026-12-14",
+   "expected": null,
+   "source": "cpdor"
+  },
+  {
+   "id": "a4",
+   "change": "One portal to search and claim unclaimed money across banks, insurers, funds and shares.",
+   "stage": "inter-regulatory working group set up by RBI",
+   "announced": "2026-03-24",
+   "expected": null,
+   "source": "pibun"
+  },
+  {
+   "id": "a5",
+   "change": "Later unpaid dividends on shares already moved to the IEPF would go there too, and rules would set the procedure and papers for claiming money.",
+   "stage": "Bill in Parliament; joint committee report of 3 August 2026; no word of its passing found by 27 December 2026",
+   "announced": "2026-03-23",
+   "expected": null,
+   "source": "clab"
+  }
+ ],
+ "questions": [
+  {
+   "q": "Is a nominee the owner of the shares?",
+   "bank_ids": []
+  },
+  {
+   "q": "How many nominees are allowed?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is transmission of securities?",
+   "bank_ids": []
+  },
+  {
+   "q": "What happens if there is no nominee?",
+   "bank_ids": []
+  },
+  {
+   "q": "What happens when one of two joint holders dies?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is probate of a will still required?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the life insurance nominee treated differently?",
+   "bank_ids": []
+  },
+  {
+   "q": "When do shares and dividends go to the IEPF?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can shares or dividends be claimed back from the IEPF?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a deposit be claimed through UDGAM?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is money lost once it is moved as unclaimed?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does an heir pay tax on inherited shares?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/sectors/financial-services/capital-markets/depositories-clearing-houses-and-other-intermediaries"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "In shares, fund units and bank deposits a nominee collects and an heir owns."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "When one joint holder of shares or fund units dies, the survivor takes the holding."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The number of nominees and the nominee's position both depend on the asset."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Shares for a nominee = holding × that nominee's percentage."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI's circular of 29 May 2026 has applied since 1 September 2026, to new and existing accounts and folios."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Five changes had been announced by 27 December 2026."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Under the Income-tax Act, 2025 passing on a capital asset under a will is not a transfer, so no capital gain arises then."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "This is the reverse of the Indian nominee in shares and funds."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "On 14 December 2023 the Court dismissed the appeal (2023 INSC 1076)."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The company is out of the matter at that point."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "SEBI's process does not decide who the heirs are."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "One dividend paid or claimed breaks the run of consecutive years."
+  },
+  "live": {
+   "status": "not_applicable",
+   "reason": "The page explains rules and dated official totals; no market price or live FinLit figure belongs in it."
+  }
+ },
+ "glossary": {
+  "Nominee": "The person a holder names for the institution to deal with after the holder's death.",
+  "Transmission": "The passing of a dead holder's securities to a surviving joint holder, a nominee or the legal heirs.",
+  "Survivorship": "The rule that a jointly held asset passes to the surviving holder; a bank deposit is then received as trustee of the legal heirs.",
+  "Probate": "A copy of a will certified under the seal of a court, with a grant of administration to the estate.",
+  "Succession certificate": "A District Judge's certificate for a dead person's debts and securities, which protects those who in good faith pay or deal with the person it names.",
+  "Legal heirship certificate": "A paper from a revenue authority that names a dead person's heirs.",
+  "Odd lot": "The whole shares or units left over after a holding is divided among nominees.",
+  "IEPF": "The Investor Education and Protection Fund, where companies move dividends and shares unclaimed for seven years.",
+  "DEA Fund": "The Reserve Bank's Depositor Education and Awareness Fund, where banks move deposits unclaimed for ten years or more.",
+  "Inoperative account": "A bank savings or current account with no transaction by the customer for more than two years.",
+  "Inactive folio": "A mutual fund folio with units but no transaction started by the investor in the last ten years."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 49,
+  "calcs_recomputed": 14,
+  "findings": 19,
+  "fixed": 19,
+  "notes": 6,
+  "notes_open": [
+   "The IEPF Rules, 2016 were not opened, so no time limits are given for a claimant, the company or the Authority; the page says so.",
+   "IRDAI's Master Circular of 19 June 2024 was not found; the page names it as a reply in Parliament does and says it was not opened.",
+   "SEBI's circular of 10 June 2024 on nomination was not opened; it is told from a SEBI board paper and a fund house's filing.",
+   "FinLit could not search the Supreme Court's site; a later order may exist after 2023 INSC 1076.",
+   "SEBI's circulars of 21 March to 26 December 2026 were not all read; the page says so."
+  ]
+ },
+ "refresh": {
+  "rule": "Read SEBI's nomination and transmission circulars, the RBI Directions and the Companies Act sections again for changes. Replace each amount of unclaimed money by the next official figure with its own date. Check the five announced changes.",
+  "every": "half-year",
+  "next_review": "2027-03-31",
+  "watch": [
+   "A final notification of the draft IEPF rules on low-value claims",
+   "The opening of the IEPF Portal 2.0",
+   "SEBI's decision on dormant demat accounts after the paper of 14 December 2026",
+   "The end of the window for old paper shares on 4 February 2027",
+   "A later order of the Supreme Court on 2023 INSC 1076",
+   "SEBI's next Master Circulars for mutual funds and for registrars",
+   "The Corporate Laws (Amendment) Bill, 2026: whether it passes, and when its clauses on the IEPF start"
+  ]
+ }
+}
