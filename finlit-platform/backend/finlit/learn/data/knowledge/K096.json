@@ -1,0 +1,2426 @@
+{
+ "schema": 1,
+ "doc_id": "K096",
+ "path": "/learn/knowledge/ipo-and-capital-raising/drhp-analysis",
+ "title": "DRHP Analysis",
+ "category": "IPO, Primary Markets & Capital Raising",
+ "sub": "How to read a draft red herring prospectus part by part: what has to be there, what can be checked, what is blank and why, how to comment on it, and how an SME draft differs.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A draft red herring prospectus (DRHP) is the first public version of an IPO document, open for comment before the price is known. It names the business, risks, people, court cases and planned use of the money, and leaves some numbers blank.",
+   "body_html": "<p>The document is long. One draft filed in November 2026 runs to 636 pages. SEBI itself has called offer documents “often voluminous and complex”. Yet the parts come in a set list, each has a job, and a reader who knows the job can go straight to the page that matters.</p>\n<p>This page walks through a draft in the order a person could actually read it: cover, short version, risk factors, business, industry report, shareholders and promoters, management, use of the money, accounts, litigation and the signed declaration. For each it says what has to be there, what can be checked, and what the part cannot tell.</p>\n<p>Three points run through all of it. A draft is the company's own account of itself, and SEBI does not approve it. A blank is allowed at this stage. And a missing item may be missing because the rules do not ask for it, not because there is nothing to say.</p>\n<p>Five drafts filed in 2026 are used to show where things are printed. <b>They are examples, not a sample.</b> Nothing here is a view on any of those companies or on any issue.</p>\n"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A draft offer document is the version of an IPO document filed for review, so that changes can be specified before the later version goes to the Registrar of Companies.",
+   "body_html": "<h3>What the draft is, and what it is not</h3>\n<p>In an issue priced through bids, the draft is called the <b>draft red herring prospectus</b>, or DRHP. A main board draft is filed with SEBI. A draft for a small or medium enterprise (SME) issue is filed with the SME exchange.</p>\n<p>The regulations keep the words <b>offer document</b> for the later papers: the red herring prospectus, the prospectus and the shelf prospectus. The draft is a separate, earlier paper. The contents list is the same, though. Its opening words apply every item to the draft as well as to the final document.</p>\n<p>The red herring prospectus follows with the same parts; when it comes, and SEBI's review in between, are in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process from start to finish</a>.</p>\n<h3>Who stands behind the words</h3>\n<p>Three groups put their names to a draft. The <b>company</b> prints on the cover that it accepts responsibility for the contents. The <b>lead managers</b>, the merchant bankers running the issue, have to satisfy themselves about the “veracity and adequacy” of what it says; how such firms earn their fees is in FinLit's <a href=\"/learn/sectors/financial-services/capital-markets/other-capital-market-related-services\">report on other capital market services</a>. And all the <b>directors</b>, with the managing director or manager and the finance head, sign that the disclosures are true and correct.</p>\n<p>SEBI is not in that list. Every draft carries a notice in capital letters that filing it with SEBI does not mean SEBI has cleared or approved it. SEBI's own guide says that its comments on a document, called observations, are not a guarantee.</p>\n<h3>Why some spaces are empty</h3>\n<p>A draft is written before the price is set, so it cannot give the price or anything worked out from it. Most of the drafts read here leave out the number of new shares too. The SME draft gives a number, up to 76,00,000, and leaves the amount blank. The contents list allows blanks in a draft and wants them filled before the later document goes to the Registrar of Companies. In print a blank looks like this: [●].</p>\n<h3>The five examples</h3>\n<p>All five are read here as drafts, on the dates they carry. Amounts stay in the unit each document uses.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Draft</th><th>Date</th><th>Kind</th></tr></thead><tbody><tr><td>IL JIN Electronics (India)</td><td>6 November 2026</td><td>Main board, ordinary route</td></tr><tr><td>NLC India Renewables</td><td>18 November 2026</td><td>Main board, ordinary route</td></tr><tr><td>Acko Technology & Services</td><td>21 December 2026</td><td>Main board, ordinary route</td></tr><tr><td>Chandan Steel</td><td>15 December 2026</td><td>Main board, pre-filed route</td></tr><tr><td>Vaibhav Vyapaar</td><td>1 July 2026</td><td>SME issue</td></tr></tbody></table></div>\n"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Reading a draft works best in an order that starts with the short parts, moves to risks and business, and ends with the cases and signatures.",
+   "body_html": "<p><b>Finding a page.</b> Search the file for the chapter names given below. The contents list, the cover and the short version also give page numbers. Those are the numbers printed on the page, and the file's own count can differ: in Acko's draft, printed page 42 is page 48 of the file.</p>\n<h3>Step 1: the cover</h3>\n<ul>\n<li><b>What is there.</b> The size of the issue, split into new shares and shares sold by present holders. The names of the promoters. The rule under which the company qualifies. A warning that a buyer can lose the whole investment.</li>\n<li><b>Where.</b> The first pages. A code to scan leads to the document.</li>\n<li><b>What can be checked.</b> Who receives the money. IL JIN's cover seeks up to ₹2,50,000 lakh, all in new shares. Acko's shows up to ₹12,500 million in new shares beside a sale of up to 19,000,000 existing ones. What that split means is in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</li>\n<li><b>What it cannot tell.</b> The price. NLC India Renewables' cover gives new shares of up to ₹33,000 million and a blank for their number.</li></ul>\n<h3>Step 2: the short version</h3>\n<ul>\n<li><b>What is there.</b> The <b>draft abridged prospectus</b>: the business in at most 500 words, the industry in at most 250, a restated table, the ten main internal risks and a litigation table.</li>\n<li><b>Where.</b> A separate file, hosted beside the draft since 21 March 2026. IL JIN's has 14 pages.</li>\n<li><b>What can be checked.</b> Each item points to a section of the full draft, so it works as an index.</li>\n<li><b>What it cannot tell.</b> The rest of the risks. It lists ten, all of them internal to the company.</li></ul>\n<h3>Step 3: the risk factors</h3>\n<ul>\n<li><b>What is there.</b> Risks inside the company, kept apart from those outside its control, in falling order of importance, with the effect in money where it can be measured. If it cannot be, the document says so.</li>\n<li><b>Where.</b> Close to the front. Some subjects have to appear if they apply: losses in the last three years, reliance on a few customers, promoters who may compete with the company, machinery not yet ordered.</li>\n<li><b>What can be checked.</b> The order, the figures, and whether a risk is about this company or about any share. IL JIN's last risk, number 90, is on shareholders' rights under Indian law.</li>\n<li><b>What it cannot tell.</b> How likely a risk is. No probability is asked for.</li></ul>\n<h3>Step 4: the business</h3>\n<ul>\n<li><b>What is there.</b> Products, end users and how they are sold. Installed capacity and how much of it was used in the previous three years. Whether the brands legally belong to the company.</li>\n<li><b>Where.</b> The chapter usually called “Our Business”.</li>\n<li><b>What can be checked.</b> Claims against sources. The rules let a company use words such as “market leader” only with a proper source. The strategy part may not forecast financial performance.</li>\n<li><b>What it cannot tell.</b> Customer names, in many cases. IL JIN says it cannot name its top customers because of confidentiality or missing consent.</li></ul>\n<h3>Step 5: the industry report</h3>\n<ul>\n<li><b>What is there.</b> A picture of the market, usually taken from a bought report.</li>\n<li><b>Where.</b> The industry chapter. If a draft quotes a report, the complete report has to be among the documents open for inspection.</li>\n<li><b>What can be checked.</b> Who ordered it. IL JIN says its report was commissioned and paid for by the company. Acko says the same of its own.</li>\n<li><b>What it cannot tell.</b> Whether another firm would have drawn the market the same way. A company chooses which report to buy.</li></ul>\n<h3>Step 6: shareholders and promoters</h3>\n<ul>\n<li><b>What is there.</b> Every holder of 1% or more, covering at least 80% of the capital, now and also one year and two years earlier. Each promoter's purchases from the start, with price and any pledge. The promoters' background, and firms they left in the last three years, with reasons.</li>\n<li><b>Where.</b> “Capital Structure” and “Our Promoters”.</li>\n<li><b>What can be checked.</b> Who came in shortly before the issue, and at what price. Shares issued in the last year below the issue price are listed with names and reasons. If the promoters have no experience in the line of business, the draft has to say so.</li>\n<li><b>What it cannot tell.</b> Whether those early prices were fair. How they are set against the issue price is in <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation</a>.</li></ul>\n<h3>Step 7: management and group companies</h3>\n<ul>\n<li><b>What is there.</b> Each director's age, qualifications, experience and other directorships. Listed companies whose shares were suspended from trading while that person was a director there, over the last five years. The names of all group companies.</li>\n<li><b>Where.</b> “Our Management” and “Group Companies”.</li>\n<li><b>What can be checked.</b> The directors' other posts, against public records. How many directors a listed company needs who are independent is on the page about <a href=\"/learn/economy/credit-ratings-and-independent-directors\">credit ratings and independent directors</a>.</li>\n<li><b>What it cannot tell.</b> The group companies' accounts. Three years of figures for the top five are on their own websites, not in the draft.</li></ul>\n<h3>Step 8: the use of the money</h3>\n<ul>\n<li><b>What is there.</b> Each purpose with an amount and a year-by-year plan. For a loan, the lender, terms and balance. For machinery, the share not yet ordered and the date of the price quote. Money waiting to be used may be kept only in scheduled commercial banks.</li>\n<li><b>Where.</b> “Objects of the Issue” or “Objects of the Offer”.</li>\n<li><b>What can be checked.</b> Which rows are filled. IL JIN gives ₹1,63,600 lakh for loans and ₹18,900 lakh for machinery, and leaves general corporate purposes blank. Limits on that last row and what happens to the money later are in <a href=\"/learn/knowledge/ipo-and-capital-raising/fresh-issue-vs-offer-for-sale\">fresh issue versus offer for sale</a>.</li>\n<li><b>What it cannot tell.</b> Whether the estimate is sound. NLC India Renewables says no bank or agency has appraised its plan, and that the figures are the management's estimates.</li></ul>\n<h3>Step 9: the accounts</h3>\n<p>Earlier in the document comes a section called “Basis for Issue Price” or “Basis for Offer Price”, sometimes with “the” before “Issue” or “Offer”. It sets the company beside listed peers, and its price ratios are blank in a draft. The <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-valuation\">IPO valuation page</a> explains it.</p>\n<p>Three years of restated accounts, and a part-year if needed, fill one of the longest chapters. How to read them is a page of its own: <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-financial-statement-analysis\">IPO financial statement analysis</a>.</p>\n<h3>Step 10: litigation</h3>\n<ul>\n<li><b>What is there.</b> All criminal cases and all regulators' actions involving the company, its directors, promoters and subsidiaries, whatever the amount. Any disciplinary action by SEBI or an exchange against a promoter in the last five financial years. Tax claims, which may be given as a count and a total. Other cases above a threshold. If nothing is pending, the document says so in words.</li>\n<li><b>Where.</b> A chapter of its own, plus a summary table inside the risk factors.</li>\n<li><b>What can be checked.</b> The threshold, which is printed. The metrics section below shows how it is worked out.</li>\n<li><b>What it cannot tell.</b> The likely result, or the size of a case with no amount. Totals carry the words “to the extent quantifiable”.</li></ul>\n<h3>Step 11: the declaration</h3>\n<ul>\n<li><b>What is there.</b> A statement that the rules have been followed and that all statements are true and correct.</li>\n<li><b>Where.</b> The last pages.</li>\n<li><b>What can be checked.</b> That every director, the managing director or manager, and the finance head have signed.</li>\n<li><b>What it cannot tell.</b> That the statements are right. A signature fixes who answers for them; it is not proof.</li></ul>\n"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Drafts come in three kinds, the ordinary draft, the public version on the pre-filed route and the SME draft, and each now has a short version beside it.",
+   "body_html": "<h3>The ordinary draft</h3>\n<p>This is the usual main board DRHP. It is filed with SEBI and the stock exchanges, and made public for comments for at least 21 days, on the websites of the company, SEBI, the exchanges where listing is planned and the lead managers. The draft abridged prospectus sits beside it.</p>\n<h3>The pre-filed draft and its public version</h3>\n<p>A main board company may instead file a draft that the public does not see. The first notice gives only the fact of filing, with no other details of the issue. The public gets a later paper, called the <b>updated draft red herring prospectus-I</b> (UDRHP-I), and that is the one open for comments for at least 21 days. It comes with a draft abridged prospectus too.</p>\n<p>Chandan Steel shows the gap. Its first draft, which the public could not read, is dated 29 March 2026. The version anyone can open is dated 15 December 2026. A reader of the second cannot see from it alone what the first one said. The steps of this route are in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process page</a>.</p>\n<h3>The SME draft</h3>\n<p>An SME draft follows the same contents list, with some additions, but it goes to the SME exchange. The list of websites for it names the company, the SME exchange and the lead managers. SEBI's is not on it. <b>SEBI issues no observations on SME documents.</b> What an SME issue is, and how its other rules differ, is in <a href=\"/learn/knowledge/ipo-and-capital-raising/sme-ipos\">SME IPOs</a>.</p>\n<h3>The draft abridged prospectus</h3>\n<p>The short version is filed with each of the three drafts above. It is a guide to the long document, not a replacement for it, and has to carry a code and a link to the full text.</p>\n<p>A main board draft also gets a recording of about 10 minutes, in English and Hindi, which covers its main sections. When it is published is in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process page</a>.</p>\n<h3>The three drafts and the short version side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Ordinary draft</th><th>Pre-filed route</th><th>SME draft</th><th>Short version</th></tr></thead><tbody><tr><td>Filed with</td><td>SEBI and the exchanges</td><td>SEBI</td><td>SME exchange</td><td>With the draft</td></tr><tr><td>First seen by the public</td><td>After filing</td><td>As UDRHP-I, a later paper</td><td>After filing</td><td>Beside the draft</td></tr><tr><td>Open for comments</td><td>At least 21 days</td><td>At least 21 days, on UDRHP-I</td><td>At least 21 days</td><td>Not separately</td></tr><tr><td>SEBI observations</td><td>After filing, on the public draft</td><td>Before the public version</td><td>None</td><td>Not separately</td></tr></tbody></table></div>\n<h3>Three kinds of statement inside any draft</h3>\n<p>Whatever the kind, the sentences in a draft are not all alike, and it helps to sort them.</p>\n<ul>\n<li><b>Facts with a paper behind them:</b> share allotments, loan balances, court case numbers. These can be checked, at least in part.</li>\n<li><b>Management's estimates:</b> the cost of a plan, the working capital needed, the reasons for growth. They may be honest and still be wrong.</li>\n<li><b>Standard wording:</b> warnings that would fit any company. They are true, and say little about this one.</li></ul>\n"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Draft documents hold a few figures a reader can rebuild, above all the threshold that decides which court cases are described.",
+   "body_html": "<h3>The threshold for ordinary court cases</h3>\n<p>Criminal cases and regulators' actions are listed whatever the amount. So is any disciplinary action by SEBI or an exchange against a promoter in the last five financial years. For most other cases a line is drawn, and only those above it are described one by one. The line is the <b>lower</b> of two things: the policy set by the company's own board, and a fixed test in the regulations. The fixed test is itself the lowest of three figures.</p>\n<ul>\n<li>2% of turnover, for the latest full year</li>\n<li>2% of net worth, at the end of the latest full year, left out if net worth is negative</li>\n<li>5% of the average profit or loss after tax over the last three full years</li></ul>\n<p>The third has a twist. The regulation asks for the average of the <b>absolute value</b> of profit or loss. That means the minus sign is dropped, so a loss counts as if it were a positive number.</p>\n<h3>A made-up company</h3>\n<p>Example Valves Limited is <b>made up</b>. FinLit chose round numbers. Its turnover in the latest year is ₹500 crore and its net worth is ₹200 crore. Over three years it made a profit of ₹30 crore, a loss of ₹60 crore and a profit of ₹30 crore.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Part of the test</th><th>Working</th><th>Result</th></tr></thead><tbody><tr><td>Turnover</td><td>2% of ₹500 crore</td><td>₹10 crore</td></tr><tr><td>Net worth</td><td>2% of ₹200 crore</td><td>₹4 crore</td></tr><tr><td>Profit or loss</td><td>Average of 30, 60 and 30 is ₹40 crore; 5% of that</td><td>₹2 crore</td></tr></tbody></table></div>\n<p>The lowest is ₹2 crore, so a civil case above that amount is described in the draft. If the loss had kept its minus sign, the three years would add up to ₹0 and the test would give nothing. Dropping the sign keeps it working for a company with a bad year. If the board's own policy set a lower line, that lower line would apply.</p>\n<p>The accounts used are the restated consolidated ones, for the company and its subsidiaries together. A case passes the line if either its value or its expected effect in money is above it.</p>\n<h3>The same sum in a real draft</h3>\n<p>NLC India Renewables' draft of 18 November 2026 prints all three figures: ₹34.53 million on turnover for the year to March 2026, ₹632.61 million on net worth at March 2026, and ₹7.13 million on profit over three years. The lowest, ₹7.13 million, is its line. For cases of its parent, the draft uses a different test: the parent's own policy as a listed company.</p>\n<p>Chandan Steel's draft says in words what the regulation means: the average is taken by disregarding the positive or negative sign.</p>\n<h3>Reliance on a few customers</h3>\n<p>Customer concentration = revenue from the top customers ÷ total revenue. IL JIN's draft abridged prospectus gives the top five as 78.28% in the year to March 2024, 59.36% in the year to March 2025 and 49.37% in the year to March 2026. It also gives 35.39% for the three months to June 2026, which covers a quarter and is not comparable with a full year.</p>\n<p>The customers may change. Chandan Steel's ten largest gave 55.75% of revenue in the year to March 2026, and its note warns that they are not the same firms in each period. So a steady percentage need not mean steady customers.</p>\n<h3>How much of the money has a name</h3>\n<p>In IL JIN's draft, the two filled rows come to ₹1,82,500 lakh of an issue of up to ₹2,50,000 lakh. What is left, ₹67,500 lakh, has to cover both blanks: the costs of the issue and general corporate purposes. The draft does not say how it splits.</p>\n<h3>Contingent liabilities against net worth</h3>\n<p>A <b>contingent liability</b> is a sum that may fall due if an event goes the wrong way. It is not counted as a debt yet. NLC India Renewables puts its own at ₹8,888.80 million at 30 September 2026, against net worth of ₹33,149.29 million, which is 26.81%. All of it is guarantees given by the company or its banks; claims against the company are shown as nil. The make-up tells more than the total, because a guarantee and a disputed tax demand fall due for different reasons.</p>\n<h3>Counts that do not mean much</h3>\n<p>The number of risk factors is not a score. IL JIN numbers 90, NLC India Renewables 80 and the SME draft 45. The contents list sets an order for the risks but no number, so a longer list does not by itself mean more risk.</p>\n"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules for a draft are in SEBI's ICDR Regulations of 2018, which set the contents list, the comment window and the people who sign.",
+   "body_html": "<h3>The contents list</h3>\n<p>The main text is Schedule VI Part A of SEBI's Issue of Capital and Disclosure Requirements Regulations, 2018, known as the ICDR Regulations. A general duty stands above it: the draft and the later document contain all material disclosures, true and adequate, so that a person can take an informed decision. The information may not be more than six months old when the issue opens. A draft that waits too long therefore needs newer figures.</p>\n<p>The list also sets the manner. Simple English is to be used and technical terms explained. The source and basis of claims are to be given. Risk factors run from the most to the least material.</p>\n<h3>Which duties are recent</h3>\n<ul>\n<li><b>Industry reports.</b> Since 23 May 2023 a quoted report has to be available in full for inspection.</li>\n<li><b>Group companies.</b> Since 13 August 2021 the document names them and leaves the top five's figures to their own websites. Government companies and some bodies they set up are treated differently.</li>\n<li><b>Civil cases.</b> Since 8 March 2025 the fixed test applies beside the board's policy. Before that the board's own policy alone decided which of these cases were listed.</li>\n<li><b>Managers' cases.</b> Also from 8 March 2025, criminal cases and regulators' actions against key managers and senior management are disclosed.</li>\n<li><b>Shareholder and other agreements</b> of the kind a listed company has to report are described, from the same date.</li>\n<li><b>The short version.</b> Since 21 March 2026 a draft abridged prospectus goes with the draft.</li></ul>\n<h3>The summary that is gone</h3>\n<p>Until 21 March 2026 the long document carried its own offer document summary. That clause has been removed. The road there is worth a line. In November 2025 SEBI asked the public about the opposite plan: keep the summary and drop the abridged prospectus. After the comments, a board memorandum proposed removing the summary, since the two were alike. The board agreed in December 2025.</p>\n<p>One point stays open. Two formats of the abridged prospectus stand side by side, one in the regulations as amended to 21 March 2026 and one in SEBI's master circular of 9 February 2026. The texts read do not settle which governs today. The limits given on this page are those of the regulations.</p>\n<h3>How to comment on a draft</h3>\n<p>Anyone may. Within two working days of filing, the company announces the draft in an English, a Hindi and a regional newspaper, and invites comments. They go to SEBI, the company or the lead managers. For an SME draft they go to the SME exchange, the company or the lead managers.</p>\n<p>The window is at least 21 days. The 21 days are older; what changed on 8 March 2025 is the counting day, which is now the day of the announcement and not the day of filing. An SME draft has had its own 21 days since the same date, still counted from filing.</p>\n<p>The rule asks for comments on the <b>disclosures</b>. A remark such as “the draft says the plant is owned, but the land record shows a lease” fits. A remark that the issue looks costly does not, and the price is not there yet in any case. When the window closes, the lead managers send SEBI the comments received and any changes that follow from them. The regulation does not mention a reply to the person who wrote.</p>\n<p>In November 2025 SEBI said that public comments on drafts remain negligible.</p>\n<h3>When SEBI sends a draft back</h3>\n<p>A draft can be returned if it is unclear or its numbers do not agree. SEBI's published grounds include risk factors that soften the risk: they are to bring it out “without undermining the same”. What happens next is in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process page</a>.</p>\n<h3>How an SME draft differs</h3>\n<ul>\n<li><b>No SEBI observations.</b> The regulation says that SEBI shall not issue any on an SME offer document.</li>\n<li><b>A site visit.</b> Since 8 March 2025 the lead managers' report on visiting the company goes to the SME exchange with the draft, together with their due diligence certificate.</li>\n<li><b>Employees.</b> The document gives provident fund and state insurance details: how many are registered and how much is paid.</li>\n<li><b>The general duty.</b> For an SME issue the words “true and adequate” are attached to the offer document; they do not mention the draft. The lead managers' own checks do cover the draft.</li></ul>\n<h3>What is said outside the document</h3>\n<p>Advertisements and other public messages about an issue may contain only what is in the draft or offer document. Issue advertisements may not show celebrities or promise fast growth in revenue or profit.</p>\n<h3>What is changing</h3>\n<p>On 22 December 2026 SEBI's board decided to align specified SME rules with the main board, among them those on offer document disclosures and filings; the main terms of that meeting are on FinLit's page about <a href=\"/learn/economy/sebi-board-meeting-decisions\">SEBI's board meeting decisions</a>. In October 2026 SEBI had <b>proposed</b> that the “true and adequate” duty cover an SME draft in express words. It also proposed that the SME exchange, not SEBI, give observations on a draft. The press release on the December decision does not say whether these two points are part of it. A SEBI sub-group formed in November 2026 is reviewing what offer documents disclose. The table “Changes announced, not yet in force” gives the stage of each.</p>\n"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Early versions of an offer document are treated differently abroad: some systems ask for them in public, one has just stopped, and one approves first.",
+   "body_html": "<h3>United States</h3>\n<p>A company's registration statement is open to the public by law. A smaller “emerging growth” company may first send a draft in confidence, but has to file it publicly at least 15 days before its road show to investors. That is close to India's pre-filed route.</p>\n<p>The early prospectus may leave out the price and the amounts that depend on it, much like the blanks in an Indian draft. Two rules on risk factors differ from India's. Risks that fit any company are discouraged, and if used they go last under a heading of their own, “General Risk Factors”. And if the risk section is longer than 15 pages, a summary of at most two pages is needed. On court cases, a claim for damages may be left out if it is within 10% of the company's current assets.</p>\n<h3>Hong Kong</h3>\n<p>Hong Kong has moved the other way on early drafts. Since July 2026 a new applicant need not publish its first draft, called the Application Proof. Its exchange said that this draft is often revised and may not be a reliable basis for judging a company. A later and nearly final version still has to be published.</p>\n<h3>United Kingdom</h3>\n<p>A United Kingdom prospectus can come in parts. The part about the company, the registration document, is made public once the regulator approves it. Within each group of risks the most material come first, and the company may grade each as low, medium or high.</p>\n<h3>Side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>India</th><th>United States</th><th>Hong Kong</th><th>United Kingdom</th></tr></thead><tbody><tr><td>First public version</td><td>Draft, or UDRHP-I on the pre-filed route</td><td>Registration statement</td><td>Near-final version; first draft no longer required</td><td>Registration document, once approved, if the prospectus comes in parts</td></tr><tr><td>Price in it</td><td>Blank</td><td>May be left out</td><td>Not studied here</td><td>Not studied here</td></tr><tr><td>Order of risks</td><td>Most to least material</td><td>Under headings; general ones last</td><td>Not studied here</td><td>Most material first in each group</td></tr><tr><td>Public comments invited</td><td>Yes, at least 21 days</td><td>Not studied here</td><td>Not studied here</td><td>Not studied here</td></tr></tbody></table></div>\n"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Drafts and orders show the same thing from two sides: what a document says depends on what the rules ask, what the company knows, and when.",
+   "body_html": "<h3>Vishvaraj Environment, 2026: the charge was not established, but disclosure was ordered</h3>\n<p><b>The outcome first.</b> SEBI's order of 20 March 2026 closed a notice against the company and its three lead managers with no adverse direction against any of them. The violations SEBI had alleged were held <b>not established</b>.</p>\n<p><b>What happened.</b> The company filed a draft on 29 September 2025 for an issue of up to ₹2,250 crore. The promoter, a finance company supervised by the Reserve Bank of India, held almost all the shares. SEBI asked the Reserve Bank for comments. The Reserve Bank replied that the promoter company had broken its guidelines repeatedly. SEBI found no mention of it in the draft. In December 2025 SEBI issued a notice alleging that the information had been concealed.</p>\n<p><b>The answers.</b> The company said that the lapses were procedural and that the Reserve Bank had issued no show cause notice. The lead managers said the company had not given them the information. On 20 February 2026 the Reserve Bank wrote that all the violations had been put right.</p>\n<p><b>What was decided.</b> SEBI's notice had rested on the Reserve Bank's first letter. As the violations had since been put right, SEBI held that the charge against the company did not stand. It found nothing to show that the Reserve Bank's messages were in the public domain, and did not fault the lead managers. SEBI still ordered that the notice and the order be disclosed in the offer documents. SEBI's list for the year shows its observations on the draft issued on 27 March 2026.</p>\n<p><b>What it shows.</b> A regulator can know something about a promoter that a draft does not say. A later version may carry a disclosure that the first one lacked.</p>\n<p><b>What was read.</b> FinLit read the whole order on 27 December 2026. SEBI's lists of members' orders from 25 August to 23 December 2026, and of adjudicating officers' orders from 30 September to 22 December 2026, were read on 24 December 2026 and show nothing later on it. Orders of 21 March to 24 August 2026 were not searched. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>DLF, 2007 to 2015: is a police complaint “litigation”?</h3>\n<p><b>The position today.</b> SEBI's order of 10 October 2014 against DLF was set aside on 13 March 2015 by a majority of the Securities Appellate Tribunal. SEBI has appealed. DLF's results for the quarter to September 2026, dated 16 October 2026, say that the Supreme Court admitted the appeal on 24 April 2015 without an interim stay, and that the matters are pending.</p>\n<p><b>The question.</b> DLF's issue closed on 14 June 2007. A police complaint, called a first information report or FIR, named a company that DLF had said was no longer its subsidiary. SEBI held in 2014 that the offer document had to disclose it. SEBI also held that share transfers in three companies were a sham and that DLF's links with them were hidden. For all of this it barred DLF and six persons from the market for three years. The tribunal's majority did not agree. It said that an FIR alone is not litigation, and that a case begins when a court takes it up. It also found no proof that DLF knew of the FIR before the issue closed.</p>\n<p><b>The third member</b> disagreed in part. He too found no proof of such knowledge, and left open whether an FIR is litigation. But he held the transfers of shares in three companies to be a sham, and would have cut the bar to six months.</p>\n<p><b>Why it still matters.</b> The clause is now worded differently and asks for “all criminal proceedings”. Whether that covers an FIR before a court takes it up is not settled in any text FinLit read. A draft can answer it for itself: Chandan Steel's says that it includes matters at the FIR stage.</p>\n<p><b>What was read.</b> FinLit read parts of the 2014 order and of the tribunal's decision on 27 December 2026. A SEBI order of 26 February 2015 on money penalties in the same matter was not opened. DLF's results say that the tribunal held on 25 April 2018 that it cannot be sustained, and that those appeals revive once the Supreme Court decides. A later step was looked for in SEBI's lists for the periods given in the case above, and none was found. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<h3>IL JIN, November 2026: one draft from cover to cases</h3>\n<p>This is a reading example and nothing more. IL JIN's draft of 6 November 2026 fills some boxes and leaves others.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Part</th><th>Filled in</th><th>Left blank</th></tr></thead><tbody><tr><td>Cover</td><td>Up to ₹2,50,000 lakh of new shares</td><td>Number of shares</td></tr><tr><td>Promoter</td><td>Amber Enterprises India holds 60.34%, fully diluted</td><td>Holding after the issue</td></tr><tr><td>Use of the money</td><td>Loans ₹1,63,600 lakh, machinery ₹18,900 lakh</td><td>General purposes, issue costs, net total</td></tr><tr><td>What holders paid</td><td>Promoter's average ₹23.14 a share; ₹9.63 for shares received in the last year, nearly all of them free bonus shares</td><td>How the top price compares with the average cost of the shares that changed hands or were issued in the last one to three years</td></tr></tbody></table></div>\n<p>“Fully diluted” means as if every option and convertible had already become shares.</p>\n<p>The litigation table is risk factor 11. It shows 2 criminal cases, 15 tax cases and 6 regulatory actions against the company, together ₹1,123.44 lakh as far as they can be measured. Its largest total is on another line: 22 tax cases and one disciplinary action against the promoter, ₹18,227.07 lakh. Reading only the company's own line would miss it.</p>\n<p>The same pages show the limits of a search. IL JIN says that it does not hold the papers of one case, and used public databases to describe it. On 24 December 2026 SEBI's weekly list still showed the draft as under process.</p>\n<h3>Acko, December 2026: a draft with no promoter</h3>\n<p>Acko's draft of 21 December 2026 says on its cover that the company has <b>no identifiable promoter</b>. So the usual promoter section is missing, and that is not an error. The rules ask instead for the holders of 15% or more of the votes and for anyone who can appoint a director.</p>\n<p>The draft has a section called “Our Principal Shareholders” in that place. It names one holder above the line, a General Atlantic fund company with 26.52%, fully diluted, and lists who may nominate directors.</p>\n<p>The litigation table, risk factor 12, teaches the same lesson as the one before. The amounts are ₹4,198.56 million against the subsidiaries and ₹9.29 million against the company, as far as they can be measured. SEBI's list shows that the draft reached it on 24 December 2026.</p>\n<h3>Vaibhav Vyapaar, July 2026: an SME draft</h3>\n<p>The SME draft of 1 July 2026 is a lender's. It runs to 324 pages and follows the same chapters. Three things stand out for a first reading.</p>\n<ul>\n<li><b>The industry chapter</b> uses no bought report. It draws on websites and public papers, and says that nobody connected with the issue checked that information independently.</li>\n<li><b>The accounts.</b> Its eighth risk factor says that a peer-reviewed accountant who is not the statutory auditor restated them. The rules place that fact among the ten main risks.</li>\n<li><b>The use of the money.</b> One amount is filled in, ₹3,200 lakh to add to the capital base. General purposes and the net total are blank.</li></ul>\n<p>Its line for describing a civil case is ₹6.51 lakh, and the table shows one tax matter against the company, for ₹2.3 lakh. Its present stage was not checked. SEBI issues no observations on it.</p>\n"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Draft documents matter to readers because they are the earliest full account of a company, and the only one on which the public is asked to comment.",
+   "body_html": "<h3>For a person reading before an issue</h3>\n<p>A main board draft usually comes months before any application form. The wait for SEBI's observations alone often runs to months; FinLit's count of it is on the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process page</a>. There is time to read it, which there may not be in the three to ten working days when an issue is open. It also shows how a company describes itself before the price draws all the attention.</p>\n<p>The cost is that the reader has half a picture. Without a price there is no way to judge value. Where the share count is blank too, there is no way to work out how much of the company is on offer.</p>\n<h3>For the company and its managers</h3>\n<p>A public draft puts customers' shares of revenue, court cases and plans in front of competitors. On the pre-filed route this happens later, with the UDRHP-I. A draft also shows who answers for its statements: the company, the directors and the lead managers.</p>\n<h3>For the quality of the final document</h3>\n<p>The comment window is the way in that the regulations give the public. A person who worked at a plant, lives near a project or supplies the company may know a fact that no one at a regulator does. Few use the chance, by SEBI's own account.</p>\n<h3>What readers do with such documents</h3>\n<p>One study found that most readers do not get far. In research for Australia's regulator, 52 investors were interviewed or joined group discussions between December 2016 and February 2017. Most said that they read only the opening key information and some sections. Some saw the risk section as standard wording. Many assumed that the regulator had checked the financial figures.</p>\n<p>The researchers add their own caution: the sample may not represent all IPO investors. FinLit found no Indian study open in full.</p>\n"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Draft documents have limits of their own: they are early, written by the seller, selective by rule, and long enough to hide what matters.",
+   "body_html": "<h3>What the document cannot show</h3>\n<ul>\n<li><b>It is not final.</b> A draft may change before the later version, and the information in it ages. A reader who stops at the draft has read an old paper.</li>\n<li><b>Silence has many meanings.</b> A civil case below the threshold is not described. A group company's case is there only if it has a material effect on the company selling shares. A private legal notice may be left out until a court case begins; NLC India Renewables' draft says so. Names of large creditors who are owed overdue sums are on the company's website.</li>\n<li><b>Totals leave gaps.</b> A case with no stated amount adds nothing to the sum.</li>\n<li><b>The industry chapter may be bought.</b> The industry paragraph of the regulations does not ask who paid for the report. FinLit found no rule in the two SEBI texts it searched. The search was by words, so another text may say more. IL JIN's and Acko's drafts say it anyway.</li></ul>\n<h3>What the length does</h3>\n<p>Important lines may sit far from the front. The litigation table is risk factor 11 in IL JIN's draft and 30 in NLC India Renewables'. In November 2025 SEBI said that key items such as major risks and the use of the money are spread across several sections.</p>\n<p>The problem is old. A committee reporting to SEBI in 2004 said that long lists of minor risks take attention away from the important ones.</p>\n<h3>Mistakes in reading</h3>\n<ul>\n<li><b>Treating SEBI's review as approval.</b> The draft itself says that it is not.</li>\n<li><b>Comparing a quarter with a year.</b> Tables often put three months beside three full years.</li>\n<li><b>Mixing units.</b> Some drafts use lakh, some million. One million is ten lakh.</li>\n<li><b>Reading only the company's line</b> in the litigation table, and not the promoters' and subsidiaries' lines.</li>\n<li><b>Counting risk factors</b> to compare two companies.</li></ul>\n<h3>Limits of this page</h3>\n<p>The five drafts were picked because they differ from one another, and no average can be drawn from them. What each says is repeated as it stands in the draft; FinLit has not tested any of it. How the final documents differ from the drafts is outside this page.</p>\n"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Draft documents are followed through a few public pages, which show when one is filed, where it stands and what replaces it.",
+   "body_html": "<ul>\n<li><b>SEBI's weekly processing list</b> shows the main board drafts still waiting for SEBI's observations, the date each arrived and the date of the last message. Older ones are in a yearly archive. The copy of 24 December 2026 was used here.</li>\n<li><b>The comment window.</b> The newspaper notice gives the start. It lasts at least 21 days.</li>\n<li><b>The date on the cover,</b> and the date of the last accounts. If the issue has not opened, both grow old.</li>\n<li><b>The next version.</b> The blanks at the cover, the share table and the use of the money are the first places to look. Current and coming issues are on FinLit's <a href=\"/learn/tools/ipo\">IPO tool</a>.</li>\n<li><b>Later filings.</b> After listing, company announcements are collected in <a href=\"/learn/tools/news-filings\">news and filings</a>, and yearly reports in <a href=\"/learn/tools/annual-reports-presentations\">annual reports and presentations</a>. A listed parent or group company already has both, which gives a second source on the same people.</li>\n<li><b>New orders.</b> An order about a promoter or a lead manager can come after the draft. SEBI publishes its orders on its website.</li>\n<li><b>The rules.</b> Two things are open: the notified text of the SME changes decided on 22 December 2026, and any paper from the sub-group on disclosures. SEBI may also settle which format of the abridged prospectus governs.</li></ul>\n<p>None of these pages says whether an issue is good or bad, and neither does this one.</p>\n"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "DRHP questions mostly come down to three things: where to look, what a blank means, and what SEBI's part is.",
+   "body_html": "<details class=\"kd-dd\"><summary>What does the red herring prospectus say about the use of proceeds and risks?</summary><div>\n<p>The red herring prospectus gives the use of proceeds in a chapter on the objects of the issue, and the risks in a chapter called risk factors. The draft has the same two chapters, earlier and with blanks; what comes between the two is in the <a href=\"/learn/knowledge/ipo-and-capital-raising/ipo-process-end-to-end\">IPO process page</a>.</p><p>For the money, each purpose has an amount, a yearly plan and, for loans, the lender. For the risks, the list runs from the most to the least material, with the effect in money where it can be measured. In a draft, general corporate purposes and the net total are often blank because the price is not set.</p></div></details>\n<details class=\"kd-dd\"><summary>What is a DRHP?</summary><div>\n<p>A DRHP is a draft red herring prospectus, the first public version of the document a company files when it wants to sell shares in a book-built IPO. It carries almost everything except the price and the numbers that depend on it. On the usual main board route it is filed with SEBI and open for public comments for at least 21 days.</p></div></details>\n<details class=\"kd-dd\"><summary>What are the main risks to the company's business, and where does a draft list them?</summary><div>\n<p>The main risks to the company's business are at the start of the risk factors, because the rules ask for falling order of importance. The draft abridged prospectus repeats ten of them. Useful lines are those with a figure in them, such as the share of revenue from a few customers, and those about this company and not about shares in general.</p></div></details>\n<details class=\"kd-dd\"><summary>Who runs the company, and what is their track record?</summary><div>\n<p>The people who run the company are described in the management chapter, with each director's age, qualifications, experience and other posts. The draft also names listed companies whose shares were suspended while that person was a director, over five years. The promoter chapter gives the promoters' background and the firms they left in the last three years. Cases against directors, key managers and senior management are in the litigation chapter.</p></div></details>\n<details class=\"kd-dd\"><summary>What are the contingent liabilities, and are any of them material?</summary><div>\n<p>Contingent liabilities are sums that may fall due if an event goes the wrong way, and a draft lists them in the notes to the accounts. One way to see their weight is to divide them by net worth. NLC India Renewables' draft gives 26.81% at 30 September 2026, all of it guarantees. No single percentage makes them material; what they are for, and what would set them off, matters as much.</p></div></details>\n<details class=\"kd-dd\"><summary>Why are the price and the number of shares blank in a draft?</summary><div>\n<p>The price is blank because the draft is filed before it is set. The number of shares is often blank for the same reason, when the company fixes the amount it wants and not the count. The regulations allow blanks at this stage and want them filled before the later document goes to the Registrar of Companies. Ratios that use the price are blank for the same reason.</p></div></details>\n<details class=\"kd-dd\"><summary>How can an ordinary person comment on a DRHP?</summary><div>\n<p>An ordinary person can comment by writing to SEBI, the company or the lead managers within the window, which is at least 21 days from the newspaper announcement. Contact details of the company and the lead managers are on the cover pages. Comments are about what the draft discloses. For an SME draft they go to the SME exchange, the company or the lead managers.</p></div></details>\n<details class=\"kd-dd\"><summary>Does SEBI approve a DRHP?</summary><div>\n<p>SEBI does not approve a DRHP. It may issue observations on a main board draft, which are comments on disclosure. Every draft prints a notice that filing with SEBI does not mean clearance. For an SME issue SEBI issues no observations at all.</p></div></details>\n<details class=\"kd-dd\"><summary>Which court cases can be left out of a draft?</summary><div>\n<p>Court cases that are neither criminal nor brought by a regulator can go undescribed if they fall below the threshold. The threshold is the lower of the board's policy and a fixed test on turnover, net worth and profit. Tax claims may appear only as a count and a total. A group company's case appears only if it has a material effect on the issuer. Disciplinary action by SEBI or an exchange against a promoter in the last five financial years cannot be left out.</p></div></details>\n<details class=\"kd-dd\"><summary>Is the short version enough to read?</summary><div>\n<p>The short version is a guide and not a full account. It gives the business in at most 500 words, the ten main internal risks, a restated table and a litigation table. It leaves out the other risks, most notes to the accounts and the details of each case. Its cross-references show where those are.</p></div></details>\n<details class=\"kd-dd\"><summary>What is a UDRHP-I?</summary><div>\n<p>A UDRHP-I is the updated draft red herring prospectus-I, the first version the public sees when a company has filed its draft without publishing it. It is open for comments for at least 21 days and comes with a draft abridged prospectus. SEBI has already given its observations by then.</p></div></details>\n<h3>Glossary</h3>\n<ul>\n<li><b>Draft offer document</b>: The version of an IPO document filed for review before the price is set.</li>\n<li><b>Draft abridged prospectus</b>: The short version filed and hosted beside the draft.</li>\n<li><b>Materiality policy</b>: A line set by a company's board above which a court case or a debt to a supplier is described.</li>\n<li><b>Absolute value</b>: A number with its minus sign dropped, so that a loss of 60 counts as 60.</li>\n<li><b>Contingent liability</b>: A sum that may fall due if an event goes the wrong way.</li>\n<li><b>Group company</b>: A company, other than a promoter or subsidiary, that dealt with the issuer in the years shown or that its board thinks material.</li>\n<li><b>Principal shareholder</b>: In a draft with no promoter, a holder of 15% or more of the votes.</li>\n<li><b>First information report (FIR)</b>: The police record that opens a criminal inquiry.</li>\n<li><b>Commissioned report</b>: An industry report ordered and paid for by the company it describes.</li></ul>\n"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Draft offer documents are described here from SEBI's regulations, papers and orders, a tribunal decision, five filed drafts and official texts from abroad, all read by 27 December 2026.",
+   "body_html": "<p><b>The examples.</b> The five drafts were picked for variety. Four come from SEBI's site and the SME draft from the company's own site. Only what each states is repeated, in its own unit, with its date. No view on any company or issue is given.</p>\n<p><b>The numbers.</b> Every sum that FinLit worked out was done in code. Example Valves Limited is made up. Page counts are of the files as downloaded.</p>\n<p><b>Dates of rules.</b> Where the regulations print a start, it is shown. Where they do not, the table gives the date of the text read and claims no start. Duties that began in a circular are dated from the master circular that carries them now.</p>\n<p><b>Undated papers.</b> The 2004 committee report prints no date; it invited comments up to 6 August 2004. The board memorandum on the abridged prospectus is undated, and is tied to the meeting of 17 December 2025 by its subject. Hong Kong's paper prints July 2026 and no day.</p>\n<p><b>Orders.</b> The parts read are named in the source list. The Vishvaraj order was read in full; the DLF order and the tribunal's decision in part. The state of the DLF appeal is told by the company's results.</p>\n<p><b>FinLit's own inferences.</b> The reading order; the sorting of statements into three kinds; that a steady share of revenue need not mean steady customers; that a guarantee and a tax demand carry different weight; and that the count of risk factors is not a score.</p>\n<p><b>What was not read.</b> SEBI's circulars of 21 March to 26 October 2026 were not all read. SEBI's letters of observations on single drafts were not found on an open page. Whether a draft has to say who paid for an industry report was searched by words in two SEBI texts only. The appellate tribunal's own site did not open when tried on 24 December 2026.</p>\n"
+  }
+ ],
+ "sources": [
+  {
+   "id": "icdr",
+   "publisher": "SEBI",
+   "document": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended to 21 March 2026",
+   "section": "Regs 2, 24-26, 42, 59C, 245-247; Schedule VI Parts A and E; Schedule IX",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf",
+   "published": "2026-03-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icdr09",
+   "publisher": "SEBI",
+   "document": "SEBI (ICDR) Regulations, 2009, as amended to 15 February 2017",
+   "section": "Schedule VIII Part A item (X)(A)(1)(iv), footnote 256",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2017/1492582355373.pdf",
+   "published": "2017-02-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for the ICDR Regulations, HO/49/14/14(2)2026-CFD-POD2/I/4518/2026",
+   "section": "Chapters 3 and 4; Annexure IIIA; Appendix",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1770636136785.pdf",
+   "published": "2026-02-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "faq25",
+   "publisher": "SEBI",
+   "document": "Frequently Asked Questions on the ICDR Regulations, 2018 (updated as on 15 May 2025)",
+   "section": "Sections 2, 9 and 10",
+   "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf",
+   "published": "2025-05-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cp25",
+   "publisher": "SEBI",
+   "document": "Consultation paper on amendments to the ICDR Regulations: lock-in and the abridged prospectus",
+   "section": "Part B, paras 8-12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1763048588868.pdf",
+   "published": "2025-11-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "memo",
+   "publisher": "SEBI",
+   "document": "Amendments to the ICDR Regulations (lock-in; abridged prospectus): undated memorandum, for the board meeting of 17 December 2025",
+   "section": "Para 4.4. Tied to that meeting by its subject",
+   "url": "https://www.sebi.gov.in/sebi_data/meetingfiles/jan-2026/1767350257493_1.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr84",
+   "publisher": "SEBI",
+   "document": "Press release 84/2025: SEBI Board Meeting (212th)",
+   "section": "Section 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2025/1765977060104.pdf",
+   "published": "2025-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr85",
+   "publisher": "SEBI",
+   "document": "Press release 85/2026: key decisions of the board meeting of 22 December 2026",
+   "section": "Para 1.2.7.7",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pr73",
+   "publisher": "SEBI",
+   "document": "Press release 73/2026: sub-group to review specified ICDR provisions",
+   "section": "Terms of reference, item 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794829566875.pdf",
+   "published": "2026-11-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sme26",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the review of the ICDR provisions on IPOs by small and medium enterprises",
+   "section": "Table of recommendations, items 3 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791972839578.pdf",
+   "published": "2026-10-14",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mal",
+   "publisher": "SEBI",
+   "document": "Report of the Malegam Committee on Disclosure Requirements in Offer Documents",
+   "section": "Para 3.1. Report undated; comments invited up to 6 August 2004",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1293074851480.pdf",
+   "published": "2004",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "vish",
+   "publisher": "SEBI",
+   "document": "Order in the matter of initial public offer of Vishvaraj Environment Limited, WTM/KCV/CFD/26/2025-26",
+   "section": "Paras 1-20",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/vishvaraj_environment_ltd.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "arch",
+   "publisher": "SEBI",
+   "document": "Archives of processing status: April 2025 to March 2026",
+   "section": "Row 238",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/jul-2026/April%202025-%20March%202026_p.pdf",
+   "published": "2026-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "proc",
+   "publisher": "SEBI",
+   "document": "Processing status: issues, as on 24 December 2026",
+   "section": "Rows for IL JIN, Acko and NLC India Renewables",
+   "url": "https://www.sebi.gov.in/filings/processing-status/dec-2026/processing-status-issues_96940.html",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dlf14",
+   "publisher": "SEBI",
+   "document": "Order in the matter of DLF Limited, WTM/RKA/IVD-7/117-124/2014",
+   "section": "Read in part: pdf pp. 1-4, 7, 19 and 40-43",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1413191997529.pdf",
+   "published": "2014-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dlfsat",
+   "publisher": "Securities Appellate Tribunal (copy on SEBI's site)",
+   "document": "DLF Limited v SEBI, Appeal No. 331 of 2014 and connected appeals",
+   "section": "Read in part: pdf pp. 1-3, 10, 53-57, 203-204 and 217-220",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1426241669079.pdf",
+   "published": "2015-03-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dlfq1",
+   "publisher": "DLF Limited",
+   "document": "Standalone results for the quarter and half year ended 30 September 2026",
+   "section": "Note 4(c)",
+   "url": "https://www.dlf.in/qu-result/Standalone_Q2_2027.pdf",
+   "published": "2026-10-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nlc",
+   "publisher": "Filed draft, on SEBI's site",
+   "document": "NLC India Renewables Limited, Draft Red Herring Prospectus",
+   "section": "Cover; risk factors 3, 29, 30, 38, 57, 59; objects; litigation",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795590337595.pdf",
+   "published": "2026-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "iljin",
+   "publisher": "Filed draft, on SEBI's site",
+   "document": "IL JIN Electronics (India) Limited, Draft Red Herring Prospectus",
+   "section": "Cover; risk factors; objects; litigation",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794907751564.pdf",
+   "published": "2026-11-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "iljdap",
+   "publisher": "Filed draft, on SEBI's site",
+   "document": "IL JIN Electronics (India) Limited, Draft Abridged Prospectus",
+   "section": "Business; objects; top 10 risk factors; litigation",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+   "published": "2026-11-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "acko",
+   "publisher": "Filed draft, on SEBI's site",
+   "document": "Acko Technology & Services Limited, Draft Red Herring Prospectus",
+   "section": "Cover; risk factors 12 and 34; principal shareholders; tax claims",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798103759738.pdf",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "chan",
+   "publisher": "Filed draft, on SEBI's site",
+   "document": "Chandan Steel Limited, Updated Draft Red Herring Prospectus-I (pre-filed route)",
+   "section": "Cover; risk factors 5, 31, 42; capital structure; objects; litigation",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797831455581.pdf",
+   "published": "2026-12-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sme",
+   "publisher": "The company's own site",
+   "document": "Vaibhav Vyapaar Limited, Draft Red Herring Prospectus (SME issue)",
+   "section": "Cover; risk factors 8 and 26; objects; industry; litigation",
+   "url": "https://www.vaibhav-vyapaar.com/assets/PDF/ipo/draft_red_herring_prospectus.pdf",
+   "published": "2026-07-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us105",
+   "publisher": "US Government Publishing Office (SEC rules)",
+   "document": "17 CFR 229.105 (Item 105), Risk factors",
+   "section": "Paras (a), (b)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-105.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us103",
+   "publisher": "US Government Publishing Office (SEC rules)",
+   "document": "17 CFR 229.103 (Item 103), Legal proceedings",
+   "section": "Paras (a), (b)(2)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec229-103.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us430",
+   "publisher": "US Government Publishing Office (SEC rules)",
+   "document": "17 CFR 230.430, Prospectus for use prior to effective date",
+   "section": "Para (a)",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec230-430.xml",
+   "published": "2025-04-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us77f",
+   "publisher": "US Government Publishing Office",
+   "document": "United States Code, 2023 edition, Title 15, section 77f",
+   "section": "Subsections (d), (e)(1)",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2A-subchapI-sec77f.htm",
+   "published": "2023",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hk26",
+   "publisher": "Hong Kong Exchanges and Clearing",
+   "document": "Consultation Conclusions: Listing Framework Competitiveness Review",
+   "section": "Paras 7, 283-291. In effect on publication; no day printed",
+   "url": "https://www.hkex.com.hk/-/media/HKEX-Market/News/Market-Consultations/2016-Present/March-2026-Competitiveness-Review/Conclusions-Jul-2026/cp202603cc.pdf",
+   "published": "2026-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "uk",
+   "publisher": "Financial Conduct Authority",
+   "document": "PS25/9, New rules for the public offers and admissions to trading regime (instrument FCA 2025/30)",
+   "section": "PRM 2.2, 4.5",
+   "url": "https://www.fca.org.uk/publication/policy/ps25-9.pdf",
+   "published": "2025-07-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "asic",
+   "publisher": "Australian Securities and Investments Commission",
+   "document": "Attachment to Report 540: Factors that influence retail investors in IPOs (qualitative research)",
+   "section": "Sections 3.1.3 and 4.8; executive summary",
+   "url": "https://download.asic.gov.au/media/4431769/rep540-attachment-published-31-august-2017.pdf",
+   "published": "2017-08",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI describes a draft offer document as one filed with SEBI, or with the exchange for an SME issue, so that changes can be specified before it goes to the Registrar of Companies.",
+   "value": null,
+   "unit": null,
+   "source": "faq25",
+   "locator": "FAQ 2.2, pdf p. 5",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "f2",
+   "text": "In the regulations \"offer document\" means the red herring prospectus, the prospectus or the shelf prospectus. The draft is a separate, earlier paper, but the contents list applies to both.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 2(1)(kk), pdf p. 7",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f3",
+   "text": "The contents list says every item has to be in the draft as well as in the final document.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, opening words, pdf p. 256",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f4",
+   "text": "Blank spaces are allowed in a draft. They have to be filled before the offer document is filed with the Registrar of Companies.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Instruction (b), pdf p. 257",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f5",
+   "text": "SEBI's own words for an offer document are \"often voluminous and complex\".",
+   "value": null,
+   "unit": null,
+   "source": "cp25",
+   "locator": "Para 10.1, pdf p. 5",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f6",
+   "text": "Public comments on drafts have been negligible, SEBI said in November 2025, despite the 21-day window.",
+   "value": null,
+   "unit": null,
+   "source": "cp25",
+   "locator": "Para 11.3, pdf p. 7",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f7",
+   "text": "SEBI says major risk factors, objects and financial highlights are spread across several sections, so they are hard to find in a long document.",
+   "value": null,
+   "unit": null,
+   "source": "cp25",
+   "locator": "Para 11.1, pdf p. 6",
+   "as_of": "2025-11-13"
+  },
+  {
+   "id": "f8",
+   "text": "SEBI's guide tells investors to go through all the risk factors before deciding.",
+   "value": null,
+   "unit": null,
+   "source": "faq25",
+   "locator": "Section 9(b), pdf p. 20",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "f9",
+   "text": "SEBI says its observations on a document are not a guarantee and it does not associate itself with any issue.",
+   "value": null,
+   "unit": null,
+   "source": "faq25",
+   "locator": "Section 10(iii), pdf p. 25",
+   "as_of": "2025-05-15"
+  },
+  {
+   "id": "f10",
+   "text": "Every draft must print that filing with SEBI does not mean SEBI cleared or approved it.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (14)(G)(1), pdf p. 323",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f11",
+   "text": "The cover must carry the issuer's statement that it accepts responsibility for the contents.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (1), cover clause k, pdf p. 259",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f12",
+   "text": "All directors, the managing director or manager and the finance head sign, and certify that all disclosures are true and correct.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (18), pdf p. 338",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f13",
+   "text": "The lead managers must satisfy themselves about the \"veracity and adequacy\" of what the draft says.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 24(3), pdf p. 34",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f14",
+   "text": "The draft no longer has its own offer document summary. The clause was removed on 21 March 2026.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (4), footnote 655, pdf p. 261",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f15",
+   "text": "The short version now is the draft abridged prospectus, hosted beside the draft.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 26(1), pdf p. 37",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f16",
+   "text": "The short version gives the business in at most 500 words, including the share of revenue from the top five customers.",
+   "value": 500,
+   "unit": "words, maximum",
+   "source": "icdr",
+   "locator": "Schedule VI Part E, Annexure I item 1, pdf p. 363",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f17",
+   "text": "It gives the industry in at most 250 words.",
+   "value": 250,
+   "unit": "words, maximum",
+   "source": "icdr",
+   "locator": "Schedule VI Part E, Annexure I item 2, pdf p. 363",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f18",
+   "text": "It must carry a QR code and a link to the full document.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part E, General Instruction (VI), pdf p. 363",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f19",
+   "text": "IL JIN's draft has 636 pages and its short version 14.",
+   "value": 14,
+   "unit": "pages",
+   "source": "iljdap",
+   "locator": "Whole file, pdf p. 10",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f20",
+   "text": "The business section must describe products, end users and how they are marketed.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(B)(1)(d), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f21",
+   "text": "It must show installed capacity and how much was used in the previous three years.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(B)(3), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f22",
+   "text": "The strategy part may not forecast financial performance.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(B)(2), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f23",
+   "text": "It must say whether trademarks and brands are legally held by the company.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(B)(4)(a), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f24",
+   "text": "Words such as \"market leader\" may be used only with a proper source.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A, Instruction (a), pdf p. 257",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f25",
+   "text": "IL JIN's top five customers gave 78.28% of revenue in the year to March 2024, 59.36% in the year to March 2025, 49.37% in the year to March 2026, and 35.39% in the three months to June 2026.",
+   "value": 49.37,
+   "unit": "% of revenue, year to March 2026",
+   "source": "iljdap",
+   "locator": "Item 1, customer table, pdf p. 4",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f26",
+   "text": "IL JIN says it cannot name those customers, because of confidentiality or lack of consent.",
+   "value": null,
+   "unit": null,
+   "source": "iljdap",
+   "locator": "Item 1, note, pdf p. 4",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f27",
+   "text": "NLC India Renewables' largest buyer of power gave 92.48% of revenue in the year to March 2026, on the combined pro forma figures the draft uses, not on its restated accounts.",
+   "value": 92.48,
+   "unit": "% of revenue, year to March 2026",
+   "source": "nlc",
+   "locator": "Risk factor 3, pdf p. 29",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f28",
+   "text": "Chandan Steel's ten largest customers gave 55.75% of revenue in the year to March 2026.",
+   "value": 55.75,
+   "unit": "% of revenue, year to March 2026",
+   "source": "chan",
+   "locator": "Risk factor 5, pdf p. 29",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f29",
+   "text": "Chandan Steel notes that its top customers are not the same firms in each period.",
+   "value": null,
+   "unit": null,
+   "source": "chan",
+   "locator": "Risk factor 5, note 2, pdf p. 29",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f30",
+   "text": "If a draft quotes an industry report, the whole report must be among the documents open for inspection.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(A), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f31",
+   "text": "IL JIN says its industry report was commissioned and paid for by the company, and prepared by Frost & Sullivan (India).",
+   "value": null,
+   "unit": null,
+   "source": "iljin",
+   "locator": "Industry and market data, pdf p. 27",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f32",
+   "text": "Acko says its industry report by 1Lattice was commissioned and paid for by the company.",
+   "value": null,
+   "unit": null,
+   "source": "acko",
+   "locator": "Definitions, 1Lattice Report, pdf p. 8",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f33",
+   "text": "The SME draft uses no bought report. Its industry section is drawn from websites and public papers.",
+   "value": null,
+   "unit": null,
+   "source": "sme",
+   "locator": "Industry overview, opening note, pdf p. 95",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f34",
+   "text": "The same SME draft says nobody connected with the issue checked that information independently.",
+   "value": null,
+   "unit": null,
+   "source": "sme",
+   "locator": "Industry overview, opening note, pdf p. 95",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f35",
+   "text": "Risk factors are split into those inside the company or project and those outside its control.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(B), pdf p. 262",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f36",
+   "text": "They must be in descending order of materiality, so the first pages carry what the company thinks matters most.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(F), pdf p. 262",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f37",
+   "text": "The effect in money must be given where it can be measured. If it cannot, the document must say so.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(F), pdf p. 262",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f38",
+   "text": "Some subjects must appear if they apply, including dependence on a single customer or a few customers.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(G)(8), pdf p. 263",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f39",
+   "text": "Losses in any of the last three years are on that compulsory list.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(G)(7), pdf p. 263",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f40",
+   "text": "So is a business run by promoters who may compete with the company.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(G)(15), pdf p. 264",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f41",
+   "text": "A summary table of all outstanding litigation, with amounts where they can be measured, must sit inside the risk factors.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(G)(24), pdf p. 265",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f42",
+   "text": "A draft can be returned if its risk factors are softened. SEBI wants the risk brought out \"without undermining the same\".",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "Annexure IIIA para 1.1(iv), pdf p. 61",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f43",
+   "text": "A committee reporting to SEBI in 2004 said long lists of minor risks take attention from the important ones.",
+   "value": null,
+   "unit": null,
+   "source": "mal",
+   "locator": "Para 3.1, pdf p. 9",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f44",
+   "text": "NLC India Renewables numbers 80 risk factors.",
+   "value": 80,
+   "unit": "numbered risk factors",
+   "source": "nlc",
+   "locator": "Risk factors, last item, pdf p. 71",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f45",
+   "text": "IL JIN numbers 90.",
+   "value": 90,
+   "unit": "numbered risk factors",
+   "source": "iljin",
+   "locator": "Risk factors, last item, pdf p. 87",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f46",
+   "text": "The SME draft numbers 45.",
+   "value": 45,
+   "unit": "numbered risk factors",
+   "source": "sme",
+   "locator": "Risk factors, last item, pdf p. 48",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f47",
+   "text": "The final items are often about any share, not this company. IL JIN's last is on shareholders' rights under Indian law.",
+   "value": null,
+   "unit": null,
+   "source": "iljin",
+   "locator": "Risk factor 90, pdf p. 87",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f48",
+   "text": "The SME draft lists, as its eighth risk, that a peer-reviewed accountant other than its statutory auditor restated the accounts.",
+   "value": null,
+   "unit": null,
+   "source": "sme",
+   "locator": "Risk factor 8, pdf p. 35",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f48b",
+   "text": "A restatement by a peer-reviewed accountant who is not the statutory auditor has to be put among the top 10 risk factors.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (5)(G)(32), pdf p. 265",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f49",
+   "text": "The promoter section gives each individual promoter's education, experience, past posts and other ventures.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(a)(i), pdf p. 295",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f50",
+   "text": "If the promoters have no experience in the line of business, the draft must say so.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(f), pdf p. 297",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f51",
+   "text": "Payments or benefits to promoters in the last two years, or planned, must be shown.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(i), pdf p. 297",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f52",
+   "text": "Firms the promoters left in the last three years must be listed with reasons.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(l), pdf p. 298",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f53",
+   "text": "With no identifiable promoter, holders of 15% or more of the votes are described instead.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(e), pdf p. 297",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f54",
+   "text": "Acko's draft says it has no identifiable promoter.",
+   "value": null,
+   "unit": null,
+   "source": "acko",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f55",
+   "text": "Acko names one shareholder above 15%: a General Atlantic fund company with 26.52%, fully diluted.",
+   "value": 26.52,
+   "unit": "% of share capital, fully diluted",
+   "source": "acko",
+   "locator": "Our principal shareholders, pdf p. 368",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f56",
+   "text": "IL JIN's one promoter, the listed company Amber Enterprises India, holds 60.34%, fully diluted.",
+   "value": 60.34,
+   "unit": "% of share capital, fully diluted",
+   "source": "iljin",
+   "locator": "Risk factors, pdf p. 72",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f57",
+   "text": "The draft names every group company but not their accounts. Three years of figures for the top five sit on those companies' own websites.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (13)(A), pdf p. 321",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f58",
+   "text": "A group company's court case is in the document only if it has a material impact on the issuer.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (13)(D), pdf p. 322",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f59",
+   "text": "Each director's age, qualifications, experience and other directorships are listed.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(F)(a)(i), pdf p. 290",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f60",
+   "text": "The draft must name listed companies whose shares were suspended from trading while the director served there.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(F)(a)(ii), pdf p. 291",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f61",
+   "text": "That record goes back five years.",
+   "value": 5,
+   "unit": "years",
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(F)(a)(ii), pdf p. 291",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f62",
+   "text": "Litigation is in its own chapter, listed in the table of contents.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(6), pdf p. 320",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f63",
+   "text": "All criminal proceedings and all actions by regulators involving the company, its directors, promoters and subsidiaries are listed, whatever the amount.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(i)-(ii), pdf p. 318",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f64",
+   "text": "Tax claims may be shown only as a number of cases and a total.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(iv), pdf p. 318",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f65",
+   "text": "Other cases, mostly civil, are listed only above a threshold. It is the lower of the board's own policy and a fixed test.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(v), pdf p. 318",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f66",
+   "text": "NLC India Renewables worked out all three tests: ₹34.53 million, ₹632.61 million and ₹7.13 million. The lowest, ₹7.13 million, is its threshold.",
+   "value": 7.13,
+   "unit": "₹ million",
+   "source": "nlc",
+   "locator": "Outstanding litigation, materiality policy, pdf p. 434",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f67",
+   "text": "The same draft uses a different test for cases of its parent: the parent's own policy as a listed company.",
+   "value": null,
+   "unit": null,
+   "source": "nlc",
+   "locator": "Outstanding litigation, materiality policy, pdf p. 434",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f68",
+   "text": "The SME draft's threshold is 6.51 lakh.",
+   "value": 6.51,
+   "unit": "₹ lakh",
+   "source": "sme",
+   "locator": "Outstanding litigation, materiality policy, pdf p. 230",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f69",
+   "text": "Legal notices that have not yet become cases can be left out. NLC India Renewables says notices from private parties are not counted until a case names the company.",
+   "value": null,
+   "unit": null,
+   "source": "nlc",
+   "locator": "Outstanding litigation, materiality policy, pdf p. 434",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f70",
+   "text": "IL JIN's table shows 2 criminal cases, 15 tax cases and 6 regulatory actions against the company, together ₹1,123.44 lakh.",
+   "value": 1123.44,
+   "unit": "₹ lakh, to the extent quantifiable",
+   "source": "iljin",
+   "locator": "Risk factor 11, table, pdf p. 42",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f71",
+   "text": "IL JIN's largest total is against its promoter, not itself: 22 tax cases and one disciplinary action, ₹18,227.07 lakh.",
+   "value": 18227.07,
+   "unit": "₹ lakh, to the extent quantifiable",
+   "source": "iljin",
+   "locator": "Risk factor 11, table, pdf p. 43",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f72",
+   "text": "Acko's draft shows ₹4,198.56 million against its subsidiaries and ₹9.29 million against the company, to the extent ascertainable.",
+   "value": 4198.56,
+   "unit": "₹ million, to the extent ascertainable and quantifiable",
+   "source": "acko",
+   "locator": "Risk factor 12, table, pdf pp. 47-48",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f73",
+   "text": "The SME draft shows one tax matter against the company, ₹2.3 lakh.",
+   "value": 2.3,
+   "unit": "₹ lakh",
+   "source": "sme",
+   "locator": "Risk factor 26, table, pdf p. 42",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f74",
+   "text": "A total covers only cases with a figure. The tables say amounts are \"to the extent quantifiable\", so a case with no amount adds nothing to the sum.",
+   "value": null,
+   "unit": null,
+   "source": "iljin",
+   "locator": "Risk factor 11, footnote, pdf p. 43",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f75",
+   "text": "IL JIN says it does not hold the papers of one case and used public databases instead.",
+   "value": null,
+   "unit": null,
+   "source": "iljin",
+   "locator": "Risk factor 11, pdf p. 43",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f76",
+   "text": "If nothing is pending, the document must say so in words.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(3), pdf p. 319",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f77",
+   "text": "Overdue sums to large creditors are named on the company's website, not in the draft.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(2)(iii), pdf p. 319",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f78",
+   "text": "Contingent liabilities are sums that may fall due if an event goes the wrong way. NLC India Renewables put them at ₹8,888.80 million, 26.81% of net worth, at 30 September 2026.",
+   "value": 26.81,
+   "unit": "% of net worth",
+   "source": "nlc",
+   "locator": "Risk factor 29, pdf p. 47",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f79",
+   "text": "For loan repayment, the draft names the lender, terms and amount outstanding.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (9)(A)(2)(a), pdf p. 274",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f80",
+   "text": "For machinery, it states the share of machines for which no order has been placed, and the date of the price quotation.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (9)(A)(9)(iii), pdf p. 278",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f81",
+   "text": "It gives a year-by-year plan for spending.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (9)(H), pdf p. 280",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f82",
+   "text": "Money waiting to be used may be kept only in scheduled commercial banks.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (9)(I), pdf p. 280",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f83",
+   "text": "IL JIN fills in two amounts, ₹1,63,600 lakh for loans and ₹18,900 lakh for machinery, and leaves general corporate purposes blank.",
+   "value": 163600,
+   "unit": "₹ lakh, loan repayment",
+   "source": "iljin",
+   "locator": "Objects of the issue, table, pdf p. 149",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f84",
+   "text": "The SME lender's main object is to add to its capital base: ₹3,200 lakh. The rest is blank.",
+   "value": 3200,
+   "unit": "₹ lakh",
+   "source": "sme",
+   "locator": "Objects of the issue, table, pdf p. 76",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f85",
+   "text": "NLC India Renewables says no bank or agency has appraised its use of the money. The figures are the management's estimates.",
+   "value": null,
+   "unit": null,
+   "source": "nlc",
+   "locator": "Risk factor 38, pdf p. 53",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f86",
+   "text": "The table names every holder of 1% or more, and covers at least 80% of the capital.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (8)(B)(f)(i), pdf p. 269",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f87",
+   "text": "The table of holders of 1% or more is repeated as it stood one year and two years before filing.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (8)(B)(f)(iii), pdf p. 269",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f88",
+   "text": "Shares issued in the last year below the issue price are listed with names, reasons and price.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (8)(B)(e), pdf p. 269",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f89",
+   "text": "Each promoter's purchases are listed from the start, with price and any pledge.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (8)(B)(h), pdf p. 270",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f90",
+   "text": "IL JIN's promoter paid ₹23.14 a share on average. For shares acquired in the last year the average is ₹9.63, because 30,49,12,000 of the 30,74,04,860 were bonus shares issued free.",
+   "value": 23.14,
+   "unit": "₹ per share",
+   "source": "iljdap",
+   "locator": "Item 9, pdf p. 11; the bonus and rights issues are in the full draft, pdf pp. 140-141",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f91",
+   "text": "IL JIN gives the average cost of all shares transacted in the last one year, 18 months and three years, and leaves blank how many times that the cap price is. The note says it comes at the prospectus stage.",
+   "value": null,
+   "unit": null,
+   "source": "iljdap",
+   "locator": "Item 10, pdf p. 11",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f91b",
+   "text": "Vaibhav Vyapaar's SME draft gives the number of new shares, up to 76,00,000, and leaves the amount blank.",
+   "value": 7600000,
+   "unit": "shares",
+   "source": "sme",
+   "locator": "Cover, pdf p. 1; objects, pdf p. 76",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f92",
+   "text": "NLC India Renewables' draft gives a new-share amount, up to ₹33,000 million, but blanks for the number of shares.",
+   "value": 33000,
+   "unit": "₹ million, maximum",
+   "source": "nlc",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f93",
+   "text": "IL JIN seeks up to ₹2,50,000 lakh, all in new shares.",
+   "value": 250000,
+   "unit": "₹ lakh, maximum",
+   "source": "iljin",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f94",
+   "text": "Acko seeks up to ₹12,500 million in new shares, beside a sale of up to 19,000,000 existing shares.",
+   "value": 12500,
+   "unit": "₹ million, maximum",
+   "source": "acko",
+   "locator": "Cover, pdf p. 1",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f95",
+   "text": "A draft may go stale. The information may not be more than six months old when the issue opens.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 24(5), pdf p. 34",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f96",
+   "text": "On 24 December 2026 SEBI's weekly list still showed IL JIN's draft as under process.",
+   "value": null,
+   "unit": null,
+   "source": "proc",
+   "locator": "List as on 24 December 2026, pdf p. 3",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f97",
+   "text": "Chandan Steel first filed a draft that the public could not see, dated 29 March 2026. The public version is dated 15 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "chan",
+   "locator": "Definitions, pdf p. 13",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f98",
+   "text": "In an Australian study, most investors interviewed said they read only the opening key information and some sections.",
+   "value": null,
+   "unit": null,
+   "source": "asic",
+   "locator": "Section 4.8.2, pdf p. 43",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f99",
+   "text": "Some saw the risk factors as a “fairly standard section”, and a number said it did not assess the risks of the individual IPO well.",
+   "value": null,
+   "unit": null,
+   "source": "asic",
+   "locator": "Section 4.8.2, table, pdf p. 45",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f100",
+   "text": "Many assumed that the regulator had checked the financial figures.",
+   "value": null,
+   "unit": null,
+   "source": "asic",
+   "locator": "Executive summary, pdf p. 11",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f101",
+   "text": "The researchers say the sample cannot be taken to represent all IPO investors.",
+   "value": null,
+   "unit": null,
+   "source": "asic",
+   "locator": "Section 3.1.3, pdf p. 14",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f102",
+   "text": "United States: a registration statement is open to the public under the law.",
+   "value": null,
+   "unit": null,
+   "source": "us77f",
+   "locator": "Section 77f(d)",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f103",
+   "text": "United States: an “emerging growth” company may send a draft in confidence first, but has to file it publicly at least 15 days before its road show.",
+   "value": 15,
+   "unit": "days",
+   "source": "us77f",
+   "locator": "Section 77f(e)(1)",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f104",
+   "text": "United States: the early prospectus may leave out the price and the amount of proceeds, much like the blanks in an Indian draft.",
+   "value": null,
+   "unit": null,
+   "source": "us430",
+   "locator": "Para (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f105",
+   "text": "United States: risks that fit any company are discouraged and go last, under \"General Risk Factors\".",
+   "value": null,
+   "unit": null,
+   "source": "us105",
+   "locator": "Para (a)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f106",
+   "text": "United States: a risk section above 15 pages needs a summary of at most two pages.",
+   "value": 15,
+   "unit": "pages",
+   "source": "us105",
+   "locator": "Para (b)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f107",
+   "text": "United States: a damages claim may be left out if it is within 10% of current assets.",
+   "value": 10,
+   "unit": "% of current assets",
+   "source": "us103",
+   "locator": "Para (b)(2)",
+   "as_of": "2025-04-01"
+  },
+  {
+   "id": "f108",
+   "text": "Hong Kong: since July 2026 no applicant has to publish its Application Proof, the first draft.",
+   "value": null,
+   "unit": null,
+   "source": "hk26",
+   "locator": "Para 283, pdf p. 66",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f109",
+   "text": "Hong Kong: a later version, the PHIP (a near-final draft), must still be published.",
+   "value": null,
+   "unit": null,
+   "source": "hk26",
+   "locator": "Para 285, pdf p. 66",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f110",
+   "text": "Hong Kong's exchange said the first draft is often revised and may not be a reliable basis for judging the company.",
+   "value": null,
+   "unit": null,
+   "source": "hk26",
+   "locator": "Para 289, pdf p. 67",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f111",
+   "text": "United Kingdom: a prospectus can come in parts. The company part, the registration document, is made public once the regulator approves it.",
+   "value": null,
+   "unit": null,
+   "source": "uk",
+   "locator": "PRM 2.2.9, pdf p. 166",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f112",
+   "text": "United Kingdom: within each category the most material risks come first, and a low, medium or high scale may be used.",
+   "value": null,
+   "unit": null,
+   "source": "uk",
+   "locator": "PRM 4.5.4, pdf p. 187",
+   "as_of": "2025-07-15"
+  },
+  {
+   "id": "f113",
+   "text": "Vishvaraj Environment: SEBI found no mention of the Reserve Bank's objections in the draft.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 4, pdf p. 3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f114",
+   "text": "The company said the lapses were procedural, with no show cause notice issued by the Reserve Bank, so nothing had to be disclosed.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 9, pdf p. 7",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f115",
+   "text": "The Reserve Bank wrote on 20 February 2026 that all the violations had been put right.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 11, pdf p. 8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f116",
+   "text": "Vishvaraj Environment: SEBI still ordered that the notice and the order be disclosed in the offer documents.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 18, pdf p. 10",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f117",
+   "text": "SEBI's year-end list shows observations issued on 27 March 2026, a week after the order.",
+   "value": null,
+   "unit": null,
+   "source": "arch",
+   "locator": "Row 238, pdf p. 5",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f118",
+   "text": "SEBI's November 2025 paper proposed keeping the summary and dropping the abridged prospectus. After comments, the board memorandum proposed removing the summary from the offer document.",
+   "value": null,
+   "unit": null,
+   "source": "memo",
+   "locator": "Paras 4.4.4-4.4.5, pdf p. 7",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f119",
+   "text": "SEBI's board agreed on 17 December 2025 to a draft abridged prospectus at the draft stage.",
+   "value": null,
+   "unit": null,
+   "source": "pr84",
+   "locator": "Section 3, pdf p. 10",
+   "as_of": "2025-12-17"
+  },
+  {
+   "id": "f120",
+   "text": "The industry paragraph does not ask who paid for a quoted report. FinLit searched by words in the regulations and in the master circular of 9 February 2026 and found no rule that does.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(A), pdf p. 288",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f121",
+   "text": "The fixed test for civil cases is the lowest of 2% of turnover for the latest year, 2% of net worth (left out if negative), and 5% of the average absolute value of profit or loss after tax over three years, on restated consolidated accounts.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(v)(ii), pdf p. 319",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f122",
+   "text": "Before 8 March 2025 the board's own policy alone decided which civil cases were listed.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(v), footnote 711, pdf p. 318",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f122b",
+   "text": "Disciplinary action by SEBI or an exchange against a promoter in the last five financial years is listed, whatever the amount.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (12)(A)(1)(iii), pdf p. 318",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f123",
+   "text": "Example Valves Limited is made up: turnover ₹500 crore, net worth ₹200 crore, and a profit of ₹30 crore, a loss of ₹60 crore and a profit of ₹30 crore in three years. FinLit chose the figures to show the test.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "FinLit illustration of Schedule VI Part A para (12)(A)(1)(v)(ii), pdf p. 319",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f124",
+   "text": "Chandan Steel's draft says the average is worked out by disregarding the positive or negative sign.",
+   "value": null,
+   "unit": null,
+   "source": "chan",
+   "locator": "Outstanding litigation, materiality policy, pdf p. 449",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f125",
+   "text": "Chandan Steel's draft includes criminal matters at the first information report stage, whether or not a court has taken them up.",
+   "value": null,
+   "unit": null,
+   "source": "chan",
+   "locator": "Outstanding litigation, opening paragraph, pdf p. 449",
+   "as_of": "2026-12-15"
+  },
+  {
+   "id": "f126",
+   "text": "NLC India Renewables' contingent liabilities at 30 September 2026 are all guarantees, set against net worth of ₹33,149.29 million; claims against the company are nil.",
+   "value": 33149.29,
+   "unit": "₹ million, net worth",
+   "source": "nlc",
+   "locator": "Risk factor 29, table, pdf p. 47",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f127",
+   "text": "The litigation table is risk factor 11 in IL JIN's draft.",
+   "value": null,
+   "unit": null,
+   "source": "iljin",
+   "locator": "Risk factor 11, pdf p. 42",
+   "as_of": "2026-11-06"
+  },
+  {
+   "id": "f128",
+   "text": "The litigation table is risk factor 30 in NLC India Renewables' draft.",
+   "value": null,
+   "unit": null,
+   "source": "nlc",
+   "locator": "Risk factor 30, pdf p. 47",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f129",
+   "text": "Acko's litigation table is in risk factor 12.",
+   "value": null,
+   "unit": null,
+   "source": "acko",
+   "locator": "Risk factor 12, pdf p. 48",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f129b",
+   "text": "In Acko's draft the page printed as 42 is page 48 of the file.",
+   "value": 48,
+   "unit": "file page",
+   "source": "acko",
+   "locator": "Printed p. 42, pdf p. 48",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f129c",
+   "text": "In Acko's draft, file page 48 carries the printed number 42.",
+   "value": 42,
+   "unit": "printed page",
+   "source": "acko",
+   "locator": "Printed p. 42, pdf p. 48",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "f130",
+   "text": "SEBI's list shows Acko's draft received on 24 December 2026.",
+   "value": null,
+   "unit": null,
+   "source": "proc",
+   "locator": "List as on 24 December 2026, pdf p. 3",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f131",
+   "text": "The SME draft has 324 pages.",
+   "value": 324,
+   "unit": "pages",
+   "source": "sme",
+   "locator": "Whole file",
+   "as_of": "2026-07-01"
+  },
+  {
+   "id": "f132",
+   "text": "The public may send comments to SEBI, the issuer or the lead managers, on the disclosures in the draft.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 26(2), pdf p. 37",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f133",
+   "text": "After the window the lead managers file with SEBI the comments received and the changes that follow.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 26(3), pdf p. 37",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f134",
+   "text": "Comments on an SME draft go to the SME exchange, the issuer or the lead managers.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 247, pdf p. 188",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f135",
+   "text": "For an SME issue, the regulation attaches the words “true and adequate” to the offer document only; the lead managers' due diligence covers the draft too.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 245(1) and (3), pdf pp. 186-187",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f136",
+   "text": "The short version also gives the ten main internal risk factors, a restated table and a litigation table, with cross-references to the full draft.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part E, Annexure I, pdf pp. 363-366",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f137",
+   "text": "A recording of about 10 minutes in each of English and Hindi covers the main sections of a main board draft.",
+   "value": 10,
+   "unit": "minutes, about",
+   "source": "mc26",
+   "locator": "Chapter 4, paras 3.1-3.2.4, pdf p. 13",
+   "as_of": "2026-02-09"
+  },
+  {
+   "id": "f138",
+   "text": "With no identifiable promoter, persons who can appoint a director are also described.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Schedule VI Part A para (10)(G)(e), pdf p. 297",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f139",
+   "text": "An issue stays open for three to ten working days.",
+   "value": null,
+   "unit": null,
+   "source": "icdr",
+   "locator": "Reg 46(1)",
+   "as_of": "2026-03-21"
+  },
+  {
+   "id": "f140",
+   "text": "The Australian research covered 52 people in interviews and group discussions, December 2016 to February 2017.",
+   "value": 52,
+   "unit": "people",
+   "source": "asic",
+   "locator": "Section 3.1, pdf p. 14",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f141",
+   "text": "Vishvaraj Environment: SEBI held on 20 March 2026 that the violations it had alleged were not established, and closed the notice with no adverse direction against the company or its three lead managers.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Paras 15-16, pdf pp. 9-10",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f142",
+   "text": "Vishvaraj Environment filed its draft on 29 September 2025 for an issue of up to ₹2,250 crore.",
+   "value": 2250,
+   "unit": "₹ crore, maximum",
+   "source": "vish",
+   "locator": "Para 1, pdf p. 1",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f143",
+   "text": "Vishvaraj Environment: the Reserve Bank first told SEBI that the promoter company had broken its guidelines repeatedly.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 3(e), pdf p. 3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f144",
+   "text": "Vishvaraj Environment: SEBI's notice was issued on 12 December 2025.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 5, pdf p. 3",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f145",
+   "text": "Vishvaraj Environment: as the violations had been put right, SEBI held that the charge against the company did not stand. It found nothing to show that the Reserve Bank's messages were in the public domain, and did not fault the lead managers.",
+   "value": null,
+   "unit": null,
+   "source": "vish",
+   "locator": "Para 14, pdf p. 9",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f146",
+   "text": "DLF: SEBI held in October 2014 that a police complaint (FIR) naming a company DLF had called a former subsidiary had to be disclosed. The tribunal's majority set the order aside in March 2015.",
+   "value": null,
+   "unit": null,
+   "source": "dlf14",
+   "locator": "Para 41, pdf p. 40",
+   "as_of": "2014-10-10"
+  },
+  {
+   "id": "f147",
+   "text": "DLF: SEBI held that the police complaint should have been disclosed, that share transfers in three companies were a sham and that DLF's links with them were hidden. It barred the company and six persons for three years. The tribunal's majority set the order aside in March 2015.",
+   "value": 3,
+   "unit": "years; set aside in March 2015",
+   "source": "dlf14",
+   "locator": "Paras 47 and 50, pdf pp. 41, 43",
+   "as_of": "2014-10-10"
+  },
+  {
+   "id": "f148",
+   "text": "DLF: the issue closed on 14 June 2007.",
+   "value": null,
+   "unit": null,
+   "source": "dlfsat",
+   "locator": "Background",
+   "as_of": "2015-03-13"
+  },
+  {
+   "id": "f149",
+   "text": "DLF: the tribunal's majority set SEBI's order aside on 13 March 2015.",
+   "value": null,
+   "unit": null,
+   "source": "dlfsat",
+   "locator": "Closing order, pdf p. 219",
+   "as_of": "2015-03-13"
+  },
+  {
+   "id": "f150",
+   "text": "DLF: the majority said that an FIR alone is not litigation; a case begins when a court takes it up.",
+   "value": null,
+   "unit": null,
+   "source": "dlfsat",
+   "locator": "Para 75, pdf p. 54",
+   "as_of": "2015-03-13"
+  },
+  {
+   "id": "f151",
+   "text": "DLF: the majority found no proof that the company knew of the FIR before the issue closed.",
+   "value": null,
+   "unit": null,
+   "source": "dlfsat",
+   "locator": "Para 72, pdf p. 53",
+   "as_of": "2015-03-13"
+  },
+  {
+   "id": "f152",
+   "text": "DLF: the third member also found no proof of that knowledge and left open whether an FIR is litigation. He held the share transfers a sham and would have cut the bar to six months.",
+   "value": null,
+   "unit": null,
+   "source": "dlfsat",
+   "locator": "Para 202, pdf pp. 203-204; closing pages, pdf pp. 217-220",
+   "as_of": "2015-03-13"
+  },
+  {
+   "id": "f153",
+   "text": "DLF's results say the Supreme Court admitted SEBI's appeal on 24 April 2015 with no interim stay, and that the matters are pending.",
+   "value": null,
+   "unit": null,
+   "source": "dlfq1",
+   "locator": "Note 4(c)",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "f154",
+   "text": "DLF's results say SEBI's penalty order of 26 February 2015 was held on 25 April 2018 by the tribunal to be unsustainable, and that those appeals revive once the Supreme Court decides.",
+   "value": null,
+   "unit": null,
+   "source": "dlfq1",
+   "locator": "Note 4(c)",
+   "as_of": "2026-10-16"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "share_of",
+   "args": {
+    "amount": 500,
+    "share": 0.02
+   },
+   "key": "",
+   "result": 10.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10 crore"
+  },
+  {
+   "id": "c2",
+   "fn": "share_of",
+   "args": {
+    "amount": 200,
+    "share": 0.02
+   },
+   "key": "",
+   "result": 4.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4 crore"
+  },
+  {
+   "id": "c3",
+   "fn": "mean",
+   "args": {
+    "values": [
+     30,
+     60,
+     30
+    ]
+   },
+   "key": "",
+   "result": 40.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹40 crore"
+  },
+  {
+   "id": "c4",
+   "fn": "share_of",
+   "args": {
+    "amount": 40,
+    "share": 0.05
+   },
+   "key": "",
+   "result": 2.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2 crore"
+  },
+  {
+   "id": "c5",
+   "fn": "total",
+   "args": {
+    "values": [
+     30,
+     -60,
+     30
+    ]
+   },
+   "key": "",
+   "result": 0.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "₹0"
+  },
+  {
+   "id": "c6",
+   "fn": "less",
+   "args": {
+    "amount": 250000,
+    "minus": 182500
+   },
+   "key": "",
+   "result": 67500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹67,500 lakh"
+  },
+  {
+   "id": "c7",
+   "fn": "total",
+   "args": {
+    "values": [
+     163600,
+     18900
+    ]
+   },
+   "key": "",
+   "result": 182500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,82,500 lakh"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 8888.8,
+    "whole": 33149.29
+   },
+   "key": "",
+   "result": 0.268145,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "26.81%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A draft and an offer document contain all material disclosures, true and adequate for an informed decision.",
+   "instrument": "ICDR Regulations 2018, reg 24(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer document and offer document, main board IPO"
+  },
+  {
+   "id": "r2",
+   "rule": "The lead managers exercise due diligence and satisfy themselves about the veracity and adequacy of the draft.",
+   "instrument": "ICDR Regulations 2018, reg 24(3)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Lead managers of a main board IPO"
+  },
+  {
+   "id": "r3",
+   "rule": "Information may not be more than six months old when the issue opens.",
+   "instrument": "ICDR Regulations 2018, reg 24(5)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer document and offer document, main board IPO"
+  },
+  {
+   "id": "r4",
+   "rule": "A draft abridged prospectus is filed with the draft.",
+   "instrument": "ICDR Regulations 2018, reg 25(2)(d)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board IPO, draft offer document"
+  },
+  {
+   "id": "r5",
+   "rule": "The 21 days for public comments are counted from the announcement of the draft. Only the counting day changed on this date; the 21-day window is older.",
+   "instrument": "ICDR Regulations 2018, reg 26(1)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer document filed with the Board, main board IPO"
+  },
+  {
+   "id": "r6",
+   "rule": "The draft is hosted on the company's own website as well as those of SEBI, the exchanges and the lead managers.",
+   "instrument": "ICDR Regulations 2018, reg 26(1)",
+   "effective": "2023-05-23",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer document filed with the Board, main board IPO"
+  },
+  {
+   "id": "r7",
+   "rule": "The draft abridged prospectus is hosted with the draft.",
+   "instrument": "ICDR Regulations 2018, reg 26(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer document filed with the Board, main board IPO"
+  },
+  {
+   "id": "r8",
+   "rule": "The filing is announced within two working days in an English, a Hindi and a regional newspaper. Only the word “working” was added on this date.",
+   "instrument": "ICDR Regulations 2018, reg 26(2)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board IPO issuers"
+  },
+  {
+   "id": "r9",
+   "rule": "On the pre-filed route the first announcement gives only the fact of filing.",
+   "instrument": "ICDR Regulations 2018, reg 59C(5)",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board issuers that choose to pre-file (Chapter IIA)"
+  },
+  {
+   "id": "r10",
+   "rule": "The first public version on that route, the updated draft red herring prospectus-I, is open for comments for at least 21 days.",
+   "instrument": "ICDR Regulations 2018, reg 59C(9)",
+   "effective": "2022-11-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board issuers that choose to pre-file (Chapter IIA)"
+  },
+  {
+   "id": "r11",
+   "rule": "That version comes with a draft abridged prospectus.",
+   "instrument": "ICDR Regulations 2018, reg 59C(9A)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Main board issuers that choose to pre-file (Chapter IIA)"
+  },
+  {
+   "id": "r12",
+   "rule": "SEBI does not issue observations on an SME offer document.",
+   "instrument": "ICDR Regulations 2018, reg 246(2)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "SME IPO (Chapter IX)"
+  },
+  {
+   "id": "r13",
+   "rule": "An SME draft goes to the SME exchange with the lead managers' due diligence certificate and site visit report.",
+   "instrument": "ICDR Regulations 2018, reg 246(3)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "SME IPO (Chapter IX)"
+  },
+  {
+   "id": "r14",
+   "rule": "An SME draft is public for comments for at least 21 days from filing, on the websites of the company, the SME exchange and the lead managers.",
+   "instrument": "ICDR Regulations 2018, reg 247(1)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "SME IPO (Chapter IX)"
+  },
+  {
+   "id": "r15",
+   "rule": "An SME document must give provident fund and state insurance details of employees.",
+   "instrument": "ICDR Regulations 2018, reg 245(2)(c)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "SME IPO (Chapter IX)"
+  },
+  {
+   "id": "r16",
+   "rule": "An SME offer document contains all material disclosures, true and adequate; the clause names the offer document, not the draft.",
+   "instrument": "ICDR Regulations 2018, reg 245(1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "SME IPO (Chapter IX)"
+  },
+  {
+   "id": "r17",
+   "rule": "Claims need a source; \"market leader\" and similar words need proof.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, Instruction (a)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r18",
+   "rule": "Simple English is to be used and technical terms explained.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, Instruction (c)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r19",
+   "rule": "Blank spaces are allowed in a draft and are filled before the offer document is filed with the Registrar of Companies.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, Instruction (b)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r20",
+   "rule": "Past rule: the long document carried its own offer document summary, until the clause was omitted in 2026.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A, former para (4)",
+   "effective": "2018-11-10",
+   "source": "icdr",
+   "effective_basis": "count",
+   "applies_to": "Offer documents until the clause was omitted",
+   "history": true
+  },
+  {
+   "id": "r21",
+   "rule": "Risk factors follow materiality and are listed from most to least material.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (5)(C), (F)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r22",
+   "rule": "If a quoted industry report is used, the complete report is a material document for inspection.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (10)(A)",
+   "effective": "2023-05-23",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r23",
+   "rule": "A civil case is described if it is above the lower of the board's materiality policy and a fixed test on turnover, net worth and profit or loss.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1)(v)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r24",
+   "rule": "Past rule: only the board's own materiality policy decided which civil cases were described, until 7 March 2025.",
+   "instrument": "ICDR Regulations 2009, Schedule VIII Part A item (X)(A)(1)(iv); then ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1)(v), before the amendment of 2025",
+   "effective": "2015-08-14",
+   "source": "icdr09",
+   "effective_basis": "start",
+   "applies_to": "Offer documents until 7 March 2025",
+   "history": true,
+   "other_dates": [
+    "2025-03-07"
+   ]
+  },
+  {
+   "id": "r25",
+   "rule": "Criminal cases and regulators' actions against key managers and senior management are disclosed.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (12)(A)(1A)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r26",
+   "rule": "Group companies are named in the document; the top five's figures are on their own websites.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (13)(A)",
+   "effective": "2021-08-13",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Issuers other than a government company, statutory authority or corporation, or a special purpose vehicle set up by any of them"
+  },
+  {
+   "id": "r27",
+   "rule": "Agreements of the kind listed companies must report are described in the document.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (10)(E)(da)",
+   "effective": "2025-03-08",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r28",
+   "rule": "The declaration is signed by all directors, the managing director or manager and the finance head, who certify the disclosures.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part A para (18)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents and offer documents for a public issue (Schedule VI Part A)"
+  },
+  {
+   "id": "r29",
+   "rule": "The short version carries the top 10 internal risk factors and a litigation table.",
+   "instrument": "ICDR Regulations 2018, Schedule VI Part E, Annexure I",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "start",
+   "applies_to": "Draft abridged prospectus and abridged prospectus"
+  },
+  {
+   "id": "r30",
+   "rule": "Advertisements may contain only what is in the draft or offer document.",
+   "instrument": "ICDR Regulations 2018, reg 42 and Schedule IX para (1)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Public communications by the issuer, its associates, lead managers and other intermediaries of the issue"
+  },
+  {
+   "id": "r31",
+   "rule": "Issue advertisements may not show celebrities or promise fast growth in revenue or profits.",
+   "instrument": "ICDR Regulations 2018, reg 42 and Schedule IX para (1)(h), (i)",
+   "effective": "2026-03-21",
+   "source": "icdr",
+   "effective_basis": "consolidated",
+   "applies_to": "Issue advertisements"
+  },
+  {
+   "id": "r32",
+   "rule": "A draft that is unclear, does not agree with itself or softens its risk factors may be returned.",
+   "instrument": "ICDR Master Circular of 2026, Chapter 4, para 2 and Annexure IIIA (carries on a circular of 2024)",
+   "effective": "2026-02-09",
+   "source": "mc26",
+   "effective_basis": "consolidated",
+   "applies_to": "Draft offer documents filed with the Board for a public issue"
+  },
+  {
+   "id": "r33",
+   "rule": "A code to scan goes on the front page of the document and leads to it.",
+   "instrument": "ICDR Master Circular of 2026, Chapter 3, para 1.3.5 (carries on a circular of 2022)",
+   "effective": "2026-02-09",
+   "source": "mc26",
+   "effective_basis": "consolidated",
+   "applies_to": "Issuer companies and merchant bankers"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Specified SME rules, among them those on offer document disclosures and filings, to be aligned with the main board.",
+   "stage": "decided by the SEBI board; no notified amendment found up to 24 December 2026",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "pr85"
+  },
+  {
+   "id": "a2",
+   "change": "The “true and adequate” duty to cover an SME draft in express words, and the SME exchange to give observations on a draft.",
+   "stage": "proposed in a consultation paper of October 2026; the press release of 22 December 2026 does not say whether it was approved",
+   "announced": "2026-10-14",
+   "expected": "not announced",
+   "source": "sme26"
+  },
+  {
+   "id": "a3",
+   "change": "A review of what offer documents disclose and how lead managers certify their checks.",
+   "stage": "sub-group at work; no proposal found up to 24 December 2026",
+   "announced": "2026-11-16",
+   "expected": "not announced",
+   "source": "pr73"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What does the red herring prospectus say about the use of proceeds and risks?",
+   "bank_ids": [
+    "DEA-03"
+   ]
+  },
+  {
+   "q": "What is a DRHP?",
+   "bank_ids": []
+  },
+  {
+   "q": "What are the main risks to the company's business, and where does a draft list them?",
+   "bank_ids": [
+    "COM-41"
+   ]
+  },
+  {
+   "q": "Who runs the company, and what is their track record?",
+   "bank_ids": [
+    "COM-25"
+   ]
+  },
+  {
+   "q": "What are the contingent liabilities, and are any of them material?",
+   "bank_ids": [
+    "COM-19"
+   ]
+  },
+  {
+   "q": "Why are the price and the number of shares blank in a draft?",
+   "bank_ids": []
+  },
+  {
+   "q": "How can an ordinary person comment on a DRHP?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does SEBI approve a DRHP?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which court cases can be left out of a draft?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the short version enough to read?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is a UDRHP-I?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/annual-reports-presentations",
+   "/learn/tools/news-filings",
+   "/learn/tools/ipo",
+   "/learn/economy/sebi-board-meeting-decisions",
+   "/learn/sectors/financial-services/capital-markets/other-capital-market-related-services",
+   "/learn/economy/credit-ratings-and-independent-directors"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "What the draft is, and what it is not"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Step 3: the risk factors"
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The three drafts and the short version side by side"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "revenue from the top customers ÷ total revenue"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The contents list"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "What is changing"
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "Reading or commenting on a draft offer document has no tax effect for the reader; how sellers in an IPO are taxed is covered in the document on fresh issues and offers for sale."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "a draft with no promoter"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For the quality of the final document"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "What the document cannot show"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The comment window"
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Current and coming issues are on"
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Side by side"
+  }
+ },
+ "refresh": {
+  "rule": "Check SEBI's ICDR text, circulars and consultation papers each quarter for changes to the contents list, the comment window, the abridged prospectus and the SME chapter; look for a later step in the Vishvaraj and DLF matters; keep the five drafts as dated examples and never add a view on a company or an issue.",
+  "every": "quarter",
+  "next_review": "2027-03-31",
+  "watch": [
+   "SEBI ICDR Regulations, regs 24-26, 59C and 245-247, Schedule VI Parts A and E",
+   "Which format of the abridged prospectus governs",
+   "Notification of the SEBI Board decisions of 22 December 2026 on SME documents",
+   "SEBI sub-group on the ICDR Regulations: any paper",
+   "Supreme Court decision in SEBI's appeal on DLF"
+  ]
+ },
+ "glossary": {
+  "Draft offer document": "The version of an IPO document filed for review before the price is set.",
+  "Draft abridged prospectus": "The short version filed and hosted beside the draft.",
+  "Materiality policy": "A line set by a company's board above which a court case or a debt to a supplier is described.",
+  "Absolute value": "A number with its minus sign dropped, so that a loss of 60 counts as 60.",
+  "Contingent liability": "A sum that may fall due if an event goes the wrong way.",
+  "Group company": "A company, other than a promoter or subsidiary, that dealt with the issuer in the years shown or that its board thinks material.",
+  "Principal shareholder": "In a draft with no promoter, a holder of 15% or more of the votes.",
+  "First information report (FIR)": "The police record that opens a criminal inquiry.",
+  "Commissioned report": "An industry report ordered and paid for by the company it describes."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 30,
+  "calcs_recomputed": 8,
+  "findings": 20,
+  "fixed": 20,
+  "notes": 14,
+  "notes_open": [
+   "the short summary that offer documents carried before 2018 is not told (optional)",
+   "the page links to SME IPOs, a planned page with no data file yet, as its sister pages do",
+   "the DLF tribunal's stay for four weeks in 2015, and the Reserve Bank's first view on the Vishvaraj issue, are left off the page (optional)"
+  ]
+ }
+}
