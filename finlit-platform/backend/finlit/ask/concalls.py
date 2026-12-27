@@ -129,6 +129,8 @@ def call_row(card: Dict[str, Any]) -> Dict[str, Any]:
                 "upcoming": bool(card.get("upcoming")), "filings": filings})
     if card.get("resultsDay"):
         row["resultsDay"] = card["resultsDay"]
+    if card.get("resultsNote"):
+        row["resultsNote"] = card["resultsNote"]
     if missing:
         row["notFiled"] = missing
     return row
@@ -184,7 +186,8 @@ async def get_earnings_calls(gw: Gateway, a: Dict[str, Any]) -> Out:
         notes.append("resultsCall: true marks the quarter's results call, held on the day of the company's results filing (resultsDay) or up to "
                      "10 days after it. Only that call is \"the <quarter> call\" or \"the results call\"; every other call is an investor call, "
                      "even when it is about the same quarter. When no call has resultsCall true, say that no results call is identified for "
-                     "the quarter.")
+                     "the quarter; where a call carries resultsNote, FinLit holds no results filing for that quarter: say that it can't tell which call is "
+                     "the results call.")
     if want and pick is None:
         notes.append(f"No stored summary that this member's plan opens is held for a call on {want}; each call's summary field says why.")
     if pick is not None:

@@ -373,36 +373,88 @@ def _pairs(cards: Sequence[Dict[str, Any]], pick) -> Dict[str, int]:
     return {"companyQuarters": len(by), "withTwoOrMore": sum(1 for n in by.values() if n >= 2), "withNone": sum(1 for n in by.values() if n == 0)}
 
 
-def results_calls(cards: List[Dict[str, Any]], results: Dict[str, Sequence[date]]) -> Dict[str, Any]:
+LATER_DAY_CATEGORIES = ("Results date", "Integrated Filing- Financial")   # a later results day: the calendar or a second results filing only
+BOARD_OUTCOME = "Outcome of Board Meeting"
+NAMED_CALL_DAYS = 30         # the coordinator's rule 1: one call named in its own letter within 30 days, when the 10-day window is empty
+NO_RESULTS_NOTE = "FinLit holds no results filing for that quarter, so it can't say which call is the results call."
+
+
+def _results_days(items: Sequence[Any]) -> Dict[date, List[date]]:
+    """A company's results days by the quarter they report on, in order. An item is a date (read as the results calendar) or (date, category).
+    The quarter's first day may be any results category, a board meeting's outcome only within SEBI's limit (45 days after the quarter's end,
+    60 for March); a later day only the calendar or a second results filing, never another board meeting (a dividend, a fund raise)."""
+    by: Dict[date, List[Tuple[date, str]]] = {}
+    for it in items or ():
+        d, cat = (it, "Results date") if isinstance(it, date) else (it[0], it[1])
+        by.setdefault(quarter_reported(d), []).append((d, cat))
+    out: Dict[date, List[date]] = {}
+    for qend, lst in by.items():
+        days: List[date] = []
+        for d, cat in sorted(set(lst)):
+            if cat == BOARD_OUTCOME:
+                limit = 60 if qend.month == 3 else 45
+                if days or (d - qend).days > limit:
+                    continue
+            elif days and cat not in LATER_DAY_CATEGORIES:
+                continue
+            if d not in days:
+                days.append(d)
+        if days:
+            out[qend] = days
+    return out
+
+
+def results_calls(cards: List[Dict[str, Any]], results: Dict[str, Sequence[Any]]) -> Dict[str, Any]:
     """Task #938: the one function the Concall Monitor and FinLit AI's call tool both read for "the Q2 FY27 call". For each company and each
-    quarter a stored results filing reports on (the earliest filing day of that quarter), the call on that day or up to RESULTS_CALL_DAYS after
-    it (the earliest such; the quarter's results days tried in order) is the quarter's results call: `resultsCall` true, `resultsDay`, kind "Earnings call", and the filing's quarter.
-    Every other call is an investor call (`resultsCall` false; its quarter label, where one fits, is kept: a broker meeting can be about the
-    quarter, but it is never "the Q2 FY27 call"). No call in the window: no call is called so. Cards are changed in place. Returns the counts
-    of company-quarters with two or more results calls and with none, before (by the letters' own kind) and after. Pure: tested."""
+    quarter it holds a results day for (`_results_days`):
+      * the earliest call on the first results day or up to RESULTS_CALL_DAYS after it is the results call; failing that, the same for a
+        later results day (the calendar or a second results filing);
+      * failing that (the coordinator's rule 1), exactly one call within NAMED_CALL_DAYS after the first day whose own letter names it as the
+        quarter's earnings call (kind "Earnings call" with that quarter); two or more such: none.
+    The results call gets `resultsCall` true, `resultsDay`, `resultsHow`, kind "Earnings call" and the filing's quarter. Every other call of a
+    quarter with a results day held is an investor call; where no results day is held for its quarter (a gap in FinLit's feed), the letter's
+    own kind stays and `resultsNote` says so. Cards are changed in place. Returns the counts of company-quarters with two or more results
+    calls and with none, before (by the letters' own kind) and after. Pure: tested."""
     before = _pairs(cards, lambda c: c.get("kind") == "Earnings call")
-    chosen: Dict[int, Tuple[date, date]] = {}
+    chosen: Dict[int, Tuple[date, date, str]] = {}
+    held: Dict[str, set] = {}
     by: Dict[str, List[Dict[str, Any]]] = {}
     for c in cards:
         if c.get("date"):
             by.setdefault(c["symbol"], []).append(c)
-    for sym, cs in by.items():
-        days_of: Dict[date, List[date]] = {}
-        for r in sorted(set(results.get(sym) or ())):
-            days_of.setdefault(quarter_reported(r), []).append(r)
+    for sym in set(by) | set(results):
+        cs = by.get(sym, [])
+        days_of = _results_days(results.get(sym) or ())
+        held[sym] = set(days_of)
         for qend, rs in days_of.items():
-            for r in rs:                     # the earliest results day with a call in its window: a board meeting on other business has none
+            hit = None
+            for k, r in enumerate(rs):
                 win = [c for c in cs if id(c) not in chosen and r <= date.fromisoformat(c["date"]) <= r + timedelta(days=RESULTS_CALL_DAYS)]
                 if win:
-                    chosen[id(min(win, key=lambda c: c["date"]))] = (qend, r)
+                    hit = (min(win, key=lambda c: c["date"]), r, "within 10 days of the results" if k == 0 else "a later results filing")
                     break
+            if hit is None:
+                r0, name = rs[0], quarter_name(qend)
+                named = [c for c in cs if id(c) not in chosen and c.get("kind") == "Earnings call" and c.get("quarter") == name
+                         and r0 <= date.fromisoformat(c["date"]) <= r0 + timedelta(days=NAMED_CALL_DAYS)]
+                if len(named) == 1:
+                    hit = (named[0], r0, "named in its letter, within 30 days")
+            if hit:
+                chosen[id(hit[0])] = (qend, hit[1], hit[2])
     for c in cards:
         hit = chosen.get(id(c))
         if hit:
-            c.update({"resultsCall": True, "resultsDay": hit[1].isoformat(), "kind": "Earnings call", "quarter": quarter_name(hit[0])})
+            c.update({"resultsCall": True, "resultsDay": hit[1].isoformat(), "resultsHow": hit[2], "resultsNote": None, "kind": "Earnings call",
+                      "quarter": quarter_name(hit[0])})
+            continue
+        end = P._label_end(c.get("quarter")) or (quarter_reported(date.fromisoformat(c["date"])) if c.get("date") else None)
+        c.update({"resultsCall": False, "resultsDay": None, "resultsHow": None})
+        if end is not None and end in held.get(c["symbol"], ()):
+            c.update({"kind": "Investor call", "resultsNote": None})
         else:
-            c.update({"resultsCall": False, "resultsDay": None, "kind": "Investor call"})
-    return {"windowDays": RESULTS_CALL_DAYS, "before": before, "after": _pairs(cards, lambda c: c.get("resultsCall"))}
+            c["resultsNote"] = NO_RESULTS_NOTE
+    return {"windowDays": RESULTS_CALL_DAYS, "namedWithinDays": NAMED_CALL_DAYS, "before": before,
+            "after": _pairs(cards, lambda c: c.get("resultsCall"))}
 
 
 async def calls(conn, today: Optional[date] = None, days: int = LOOKBACK_DAYS, stats: Optional[Dict[str, Any]] = None
@@ -420,11 +472,11 @@ async def calls(conn, today: Optional[date] = None, days: int = LOOKBACK_DAYS, s
     syms = sorted({r["symbol"] for r in rows})
     names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies WHERE symbol = ANY($1::text[])", syms)} if syms else {}
     cards = [card(c, names, today) for c in group(rows)]
-    res: Dict[str, List[date]] = {}
+    res: Dict[str, List[Tuple[date, str]]] = {}
     if syms:
-        for r in await conn.fetch("SELECT DISTINCT symbol, item_date FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
+        for r in await conn.fetch("SELECT DISTINCT symbol, item_date, category FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
                                   "AND category = ANY($3::text[]) AND item_date >= current_date - $2::int", syms, days + 130, list(RESULT_CATEGORIES)):
-            res.setdefault(r["symbol"], []).append(r["item_date"])
+            res.setdefault(r["symbol"], []).append((r["item_date"], r["category"]))
     counts = results_calls(cards, res)
     if stats is not None:
         stats.update(counts)

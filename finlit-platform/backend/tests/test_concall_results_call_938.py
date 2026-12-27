@@ -36,11 +36,58 @@ def test_of_two_calls_in_the_window_the_earliest_is_the_results_call_and_the_sam
     assert [c["date"] for c in cards if c["resultsCall"]] == ["2026-11-12"]
 
 
-def test_no_call_in_the_window_or_no_stored_result_means_no_results_call():
-    cards = [_card("BETA", "2026-11-25"), _card("GAMMA", "2026-11-13")]
-    stats = S.results_calls(cards, {"BETA": [date(2026, 11, 5)]})               # BETA's call is 20 days after; GAMMA has no stored result
-    assert not any(c["resultsCall"] for c in cards) and {c["kind"] for c in cards} == {"Investor call"}
-    assert stats["after"]["withNone"] == 2
+def test_no_call_in_the_window_and_none_named_in_its_letter_means_no_results_call():
+    cards = [_card("BETA", "2026-11-25", kind="Investor call")]                # 20 days after, and its letter does not call it the earnings call
+    stats = S.results_calls(cards, {"BETA": [date(2026, 11, 5)]})
+    assert not cards[0]["resultsCall"] and cards[0]["kind"] == "Investor call" and stats["after"]["withNone"] == 1
+
+
+def test_with_no_results_day_held_the_letters_own_kind_stays_and_the_note_says_why():
+    """The coordinator (27 Dec 2026): where FinLit holds no results filing for the quarter (a gap in its feed), "investor call" would say more
+    than is known: the letter's own kind stays, resultsCall is false, and the note says FinLit can't tell which call is the results call."""
+    cards = [_card("GAMMA", "2026-11-13")]
+    S.results_calls(cards, {})
+    assert cards[0]["resultsCall"] is False and cards[0]["kind"] == "Earnings call"
+    assert cards[0]["resultsNote"] == "FinLit holds no results filing for that quarter, so it can't say which call is the results call."
+
+
+def test_one_call_named_in_its_own_letter_within_30_days_is_the_results_call_when_the_window_is_empty():
+    """The coordinator's rule 1: no call within 10 days; exactly one call within 30 days after the results whose own letter names it as the
+    quarter's earnings call: that one. Two such: none (evidence, not nearness)."""
+    one = [_card("ACME", "2026-11-25"), _card("ACME", "2026-11-28", kind="Investor call")]
+    S.results_calls(one, {"ACME": [date(2026, 11, 5)]})
+    assert [(c["date"], c["resultsHow"]) for c in one if c["resultsCall"]] == [("2026-11-25", "named in its letter, within 30 days")]
+    two = [_card("ACME", "2026-11-25"), _card("ACME", "2026-11-30")]
+    S.results_calls(two, {"ACME": [date(2026, 11, 5)]})
+    assert not any(c["resultsCall"] for c in two) and {c["kind"] for c in two} == {"Investor call"}
+    late = [_card("ACME", "2026-12-08")]                                          # 33 days after: outside
+    S.results_calls(late, {"ACME": [date(2026, 11, 5)]})
+    assert not late[0]["resultsCall"]
+    other_q = [_card("ACME", "2026-11-25", quarter="Q1 FY27")]                    # its letter names another quarter
+    S.results_calls(other_q, {"ACME": [date(2026, 11, 5)]})
+    assert not other_q[0]["resultsCall"]
+
+
+def test_a_later_board_meeting_is_never_a_results_day_only_a_revised_results_filing_or_the_calendar_is():
+    """The coordinator's near miss: a board meeting of 25 Nov (a dividend) with an investor call two days on must never make that call "the
+    Q2 FY27 call". A later day counts only when it is the results calendar or a second results filing."""
+    cards = [_card("ACME", "2026-11-27", kind="Investor call")]
+    S.results_calls(cards, {"ACME": [(date(2026, 11, 5), "Outcome of Board Meeting"), (date(2026, 11, 25), "Outcome of Board Meeting")]})
+    assert not cards[0]["resultsCall"]
+    revised = [_card("ACME", "2026-11-27", kind="Investor call")]
+    S.results_calls(revised, {"ACME": [(date(2026, 11, 5), "Outcome of Board Meeting"), (date(2026, 11, 25), "Integrated Filing- Financial")]})
+    assert revised[0]["resultsCall"] and revised[0]["resultsHow"] == "a later results filing"
+
+
+def test_a_board_meeting_counts_as_the_results_day_only_within_sebis_limit_after_the_quarter():
+    """45 days after the quarter's end (60 for March): a board meeting of 20 Nov (51 days after 30 Sep) is not the Q2 results day."""
+    cards = [_card("ACME", "2026-11-21")]
+    S.results_calls(cards, {"ACME": [(date(2026, 11, 20), "Outcome of Board Meeting")]})
+    assert not cards[0]["resultsCall"] and cards[0]["kind"] == "Earnings call" and cards[0]["resultsNote"]   # no results day held
+    march = [_card("ACME", "2026-05-29", quarter="Q4 FY26")]
+    S.results_calls(march, {"ACME": [(date(2026, 5, 28), "Outcome of Board Meeting")]})                  # 58 days after 31 Mar: inside 60
+    assert march[0]["resultsCall"]
+    assert S.results_calls([_card("ACME", "2026-11-14")], {"ACME": [(date(2026, 11, 13), "Results date")]})["after"]["withTwoOrMore"] == 0
 
 
 def test_the_results_filing_gives_the_quarter_and_each_quarter_has_its_own_call():
@@ -62,13 +109,16 @@ def test_the_answer_tool_gives_the_flag_and_says_only_that_call_is_the_quarters(
     S.results_calls([c], {"ACME": [date(2026, 11, 12)]})
     row = AC.call_row({**c, "listen": {}, "transcript": {}, "ppt": {}})
     assert row["resultsCall"] is True and row["resultsDay"] == "2026-11-12" and row["kind"] == "Earnings call"
+    g = _card("GAMMA", "2026-11-13")
+    S.results_calls([g], {})
+    assert AC.call_row({**g, "listen": {}, "transcript": {}, "ppt": {}})["resultsNote"].startswith("FinLit holds no results filing")
 
 
 def test_an_earlier_board_meeting_with_no_call_does_not_block_the_quarters_results_call():
     """An outcome filing of 2 Oct (a fund raise) reports on the same quarter by date; with no call in its window, the next results day counts."""
     cards = [_card("ACME", "2026-11-13")]
-    S.results_calls(cards, {"ACME": [date(2026, 10, 2), date(2026, 11, 12)]})
-    assert cards[0]["resultsCall"] and cards[0]["resultsDay"] == "2026-11-12"
+    S.results_calls(cards, {"ACME": [(date(2026, 10, 2), "Outcome of Board Meeting"), (date(2026, 11, 12), "Results date")]})
+    assert cards[0]["resultsCall"] and cards[0]["resultsDay"] == "2026-11-12" and cards[0]["resultsHow"] == "a later results filing"
 
 
 def test_only_the_results_calendar_and_the_results_filings_give_a_results_day():
@@ -123,7 +173,7 @@ async def test_the_page_and_its_counts_mark_one_results_call_per_company_and_qua
             await conn.execute("INSERT INTO concall_docs (link, symbol, kind, title, filed, call_date, earnings, status, tries, read_at) "
                                "VALUES ($1, 'ACME', 'schedule', 'call', $2, $2, true, 'read', 1, now())", link, d)
         await conn.execute("INSERT INTO feed_items (kind, title, symbol, company, source, link, item_date, category, auto, dedupe) "
-                           "VALUES ('result', 'Acme results', 'ACME', 'Acme', 'NSE', 'https://example.com/acme-r', $1, 'Outcome of Board Meeting', true, "
+                           "VALUES ('result', 'Acme results', 'ACME', 'Acme', 'FinEdge results calendar', 'https://example.com/acme-r', $1, 'Results date', true, "
                            "'acme-r-938') ON CONFLICT (dedupe) DO NOTHING", r_day)
         await conn.execute("INSERT INTO feed_items (kind, title, symbol, company, source, link, item_date, category, auto, dedupe) "   # not a results day
                            "VALUES ('result', 'Clarification', 'ACME', 'Acme', 'NSE', 'https://example.com/acme-c', $1, "
