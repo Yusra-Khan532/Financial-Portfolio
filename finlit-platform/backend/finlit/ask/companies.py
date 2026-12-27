@@ -105,7 +105,7 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            "sun pharma": "SUNPHARMA", "dr reddy": "DRREDDY", "dr reddys": "DRREDDY", "adani ports": "ADANIPORTS", "adani green": "ADANIGREEN",
            # task #279 (20 Nov 2026, "why is icici low on last quarter" asked on HCLTECH's page): the one word the market uses for the bank of a
            # group of listed companies; a longer name in the question ("icici prudential", "hdfc life") still wins
-           "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "dixon": "DIXON", "idfc first": "IDFCFIRSTB",
+           "icici prudential life": "ICICIPRULI", "icici pru life": "ICICIPRULI", "icici prudential amc": "ICICIAMC", "hdfc amc": "HDFCAMC", "icici": "ICICIBANK", "hdfc": "HDFCBANK", "pnb": "PNB", "lic": "LICI", "dixon": "DIXON", "idfc first": "IDFCFIRSTB",
            # B8 (task #799, the Iris head-to-head Q7 "Compare Jaguar Land Rover's guidance with its actual results ..." was answered with no
            # company read): Jaguar Land Rover is not listed itself; since the Tata Motors demerger it is a subsidiary of Tata Motors Passenger
            # Vehicles (NSE: TMPV), whose results and calls report it
@@ -260,6 +260,12 @@ def meant(question: str, key: str, short: bool, loose: bool = False) -> bool:
     return False
 
 
+# 27 Dec 2026: "compare HDFC Life, SBI Life and ICICI Prudential Life" was read as ICICI Bank. A group's one word is its bank only where no other
+# business of the group, and no fund scheme, follows it.
+_GROUP_ELSE = re.compile(r"\b(?:icici|hdfc|sbi|kotak|axis)\s+(?:prudential|lombard|securities|life|ergo|amc|asset management|mutual|funds?|flexi|mid|small|large|multi|balanced|"
+                         r"blue\s?chip|top \d+|nifty|sensex|index|liquid|overnight|arbitrage|elss|tax saver|gold|silver|equity|hybrid|value|focused|focussed|technology|credila)\b", re.I)
+
+
 def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit: int = 2) -> List[str]:
     q = norm(question)
     words = q.split()
@@ -281,6 +287,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
         if hit and not meant(question, key, loose or one, loose):
             hit = False                                  # M9 Q5 "an Indian bank", M10 Q23 "Embassy Office Parks REIT": not the company
+        if hit and key == "prudential" and " icici prudential " in exact and exact.count(" prudential ") == exact.count(" icici prudential "):
+            hit = False                                  # ICICI Prudential is no Prudential Mouli
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)
@@ -290,6 +298,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
         english = " " not in alias and (f" {alias} on " in exact or f" {alias} upon " in exact)   # "reliance on imports" is the English word, not
         #                                                       the company; a two-word name ("HCL Tech on growth") is never the English word
         if english or not (f" {alias} " in exact or f" {alias} " in plural) or any(alias in t for t in taken):
+            continue
+        if alias in ("icici", "hdfc") and exact.count(f" {alias} ") == sum(m.group(0).lower().startswith(alias) for m in _GROUP_ELSE.finditer(q)):
             continue
         for sym in alias_symbols(val):                         # task #867: a demerged name gives each of its companies
             if len(found) < limit and sym in symbols and sym not in found:

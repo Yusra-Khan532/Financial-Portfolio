@@ -55,3 +55,12 @@ def test_every_listed_phrase_is_a_short_name_and_no_company_s_whole_name():
 def test_every_company_is_still_found_by_its_full_name():
     lost = [(sym, key) for key, sym, loose in NAMES if not loose and key not in C.ORDINARY | C.CONCEPT_WORDS and any(key.startswith(p) for p in C.PHRASES) and sym not in C.find(key, NAMES, SYMBOLS, 3)]
     assert lost == []
+
+
+@pytest.mark.parametrize("q, syms", [
+    ("Compare HDFC Life, SBI Life and ICICI Prudential Life on their latest quarter's results", {"HDFCLIFE", "SBILIFE", "ICICIPRULI"}), ("icici prudential life results", {"ICICIPRULI"}),
+    ("ICICI Prudential AMC results", {"ICICIAMC"}), ("HDFC AMC margins", {"HDFCAMC"}), ("ICICI Lombard results", {"ICICIGI"}),
+    ("How is the HDFC Flexi Cap fund doing?", set()), ("ICICI Prudential Bluechip fund returns", set()), ("HDFC Mid Cap or HDFC Small Cap?", set()),
+    ("why is icici low on last quarter", {"ICICIBANK"}), ("hdfc results", {"HDFCBANK"}), ("Compare ICICI and HDFC", {"ICICIBANK", "HDFCBANK"}), ("HDFC Bank or HDFC Life?", {"HDFCBANK", "HDFCLIFE"})])
+def test_a_group_s_other_business_is_not_its_bank(q, syms):
+    assert set(C.find(q, NAMES, SYMBOLS, 4)) == syms
