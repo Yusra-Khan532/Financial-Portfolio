@@ -553,6 +553,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .crawlers import CrawlerCount
     app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
+    from .webmem import MemJump
+    app.add_middleware(MemJump)      # 27 Dec 2026: names a request that raised the website's memory by 20 MB or more (webmem.py); reads only the route
     from .looplag import RequestTag
     app.add_middleware(RequestTag)   # outermost: names the route a held event loop was answering (looplag.py); reads nothing else
 

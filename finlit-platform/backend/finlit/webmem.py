@@ -267,6 +267,7 @@ def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str,
     out["heavy"] = heavy_loaded()          # 21 Dec 2026: which heavy libraries a feature has loaded since the start (names only)
     out["modules"] = len(sys.modules)
     out["heavyBy"] = heavy_by()            # 22 Dec 2026: the route (template only) and FinLit module that first loaded each one
+    out["jumps"] = jumps()                 # 27 Dec 2026: requests that raised the resident memory by JUMP_MB or more (MemJump below)
     try:                                   # where the memory lives (21 Dec 2026): smaps by kind and Python's pools, a few ms
         sm = breakdown()
         if sm is not None:                 # numbers only: /api/jobs/status shows these snapshots publicly, so the mapped files' names stay
@@ -609,3 +610,81 @@ def watch_heavy() -> None:
 
 def heavy_by() -> Dict[str, Dict[str, Any]]:
     return {n: dict(v) for n, v in sorted(HEAVY_BY.items())}
+
+
+# ------------------------------------------------------------------------------------------------- requests that raise the website's memory
+# 27 Dec 2026 (task #912, MEM with the coordinator): Python's small-object pools keep their peak. In the website's first hour they grew by 148 MB
+# while the objects alive in them grew by 17 MB (hourly snapshots, `pymalloc`), so some request builds a burst of small objects that are freed but
+# leave their arenas behind. Nothing named it. MemJump reads the process's resident pages (/proc/self/statm, one short read) before and after each
+# request and keeps the routes whose request raised them by JUMP_MB or more: the route template (never the query, the member or the answer), how
+# much, when, the uptime, how many other requests were running at that moment (a jump during two requests names neither for sure), and Python's
+# pools right after it (sys._debugmallocstats, a few ms, read only after a jump). The last JUMPS_KEEP go into the hourly snapshot (snapshot()["jumps"]).
+JUMP_MB = 20.0
+JUMPS_KEEP = 20
+JUMPS: deque = deque(maxlen=JUMPS_KEEP)
+_INFLIGHT = [0]          # requests being answered now
+_STARTS = [0]            # requests started since the process began (others overlapping one request: running at its start + started during it)
+try:
+    import os as _os
+    _PAGE_MB = _os.sysconf("SC_PAGE_SIZE") / MB
+except (ValueError, OSError, AttributeError):   # pragma: no cover - not Linux
+    _PAGE_MB = 4096 / MB
+
+
+def resident_mb(path: str = PROC_SELF + "/statm") -> Optional[float]:
+    """The process's resident memory in MB from /proc/self/statm (its second field, in pages); None where the file is missing."""
+    try:
+        with open(path, "rb") as f:
+            return int(f.read().split()[1]) * _PAGE_MB
+    except (OSError, IndexError, ValueError):
+        return None
+
+
+def note_jump(route: Optional[str], before: Optional[float], after: Optional[float], others: int, now: Optional[float] = None,
+              pools: Any = None) -> Optional[Dict[str, Any]]:
+    """Keep one request's rise when it reaches JUMP_MB; returns the entry kept, else None. Pure apart from JUMPS: tested."""
+    if before is None or after is None or after - before < JUMP_MB:
+        return None
+    now = time.time() if now is None else now
+    entry: Dict[str, Any] = {"route": route or "?", "mb": round(after - before, 1), "rssMb": round(after), "others": others,
+                             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "upMin": round((now - STARTED) / 60)}
+    try:
+        p = pools() if pools is not None else pymalloc()
+        if p:
+            entry["arenasMb"], entry["usedMb"] = p.get("arenasMb"), p.get("usedMb")
+    except Exception:   # noqa: BLE001  # nosec B110 - the pools are a detail; the jump is kept without them
+        pass
+    JUMPS.append(entry)
+    return entry
+
+
+def jumps() -> List[Dict[str, Any]]:
+    """The kept rises, newest first."""
+    return [dict(j) for j in reversed(JUMPS)]
+
+
+class MemJump:
+    """Pure ASGI middleware: notes a request that raised the website's resident memory by JUMP_MB or more (nothing read from the request or the
+    answer but the route template). Two short file reads per request."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: dict, receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            return await self.app(scope, receive, send)
+        before = resident_mb()
+        running, started = _INFLIGHT[0], _STARTS[0]
+        _INFLIGHT[0] += 1
+        _STARTS[0] += 1
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            _INFLIGHT[0] -= 1
+            after = resident_mb()
+            if before is not None and after is not None and after - before >= JUMP_MB:
+                try:
+                    from .looplag import route_of
+                    note_jump(route_of(scope), before, after, running + (_STARTS[0] - started - 1))   # every other request it overlapped
+                except Exception:   # noqa: BLE001  # nosec B110 - never stand in the way of an answer
+                    pass
