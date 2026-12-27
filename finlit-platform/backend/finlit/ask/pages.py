@@ -325,7 +325,7 @@ _STOP = {"what", "does", "with", "from", "about", "this", "that", "latest", "inv
 # words are searched for together; a phrase counts as one word.
 SYNONYMS: List[Tuple[str, ...]] = [
     ("ev", "evs", "electric vehicle", "electric vehicles", "electric mobility", "e-mobility", "two-wheeler electric", "electric models"),
-    ("capex", "capital expenditure", "capital investment", "investment", "investments", "capacity expansion"),
+    ("capex", "capital expenditure", "capital investment", "investment", "investments", "capacity expansion", "capital spending"),
     ("order book", "orderbook", "order inflow", "order inflows", "orders", "order", "order pipeline"),
     ("guidance", "outlook", "target", "targets", "expect", "expected", "aspiration"),
     ("margin", "margins", "ebitda", "operating margin", "ebitda margin"),
