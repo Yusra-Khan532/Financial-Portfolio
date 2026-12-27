@@ -663,6 +663,9 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
             re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or "")
         if any(norm(g) == q for g in got):
             return True
+        led = re.match(r"^- \*\*([^*\n]{3,300}?\?)\*\* (.{1,1500}?)(?: \(FinLit|$)", line or "")
+        if led and part_not_held(question, {"q": led.group(1), "a": led.group(2)}) is not None and not names_lacking_q(question, led.group(1)):
+            return True                 # B7 (27 Dec 2026, ECO-13): the FAQ that leads asks a part of the question in other words: written for it
     return False
 
 
@@ -4868,7 +4871,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
             # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
             judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
-            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only else None
+            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written else None
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest
