@@ -1783,7 +1783,7 @@ def explanation_line(question: str, line: str) -> str:
     x = m.group(1)
     w = re.match(r"^(?i:what)\s(?:is|are)\s(.{2,80}?)\s{0,2}(?:\?$|,\s{0,2}(?:and|but)\b)", q)
     if not w or w.group(1).strip().lower() != x.strip().lower() or _TIME_WORDS.search(x) or "'s " in x or "\u2019s " in x \
-            or re.search(r"\b(?:top|biggest|largest|smallest|main|key|leading|best|worst|highest|lowest|most|least)\b", x, re.I):
+            or re.search(r"\b(?:top|biggest|largest|smallest|main|key|leading|best|worst|highest|lowest|most|least|outlook|forecasts?|prospects?|next \d{1,2}|next (?:year|month|quarter))\b", x, re.I):
         return line
     return f"FinLit doesn't hold an explanation of {x}."
 
@@ -1821,8 +1821,8 @@ _PAGE_HOLDS = (
      "Which industries lead the market, which lag, and which are changing places are", "Sector Rotation",
      "/sectors/rotation", "Gold and Platinum plans"),
     ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
-     "Which industries lead the market, which lag, and which are changing places are", "Sector Rotation",   # MKT-16 (the page's own words)
-     "/sectors/rotation", "Gold and Platinum plans"),
+     "Which industries lead and lag the average industry group are", "Sector Rotation",   # MKT-16: the page's yardstick, never the Nifty
+     "/sectors/rotation", "Gold and Platinum plans", "FinLit doesn't hold each sector's strength against the Nifty; "),
 )
 
 
@@ -1832,8 +1832,8 @@ def page_holding(question: str) -> Optional[Dict[str, str]]:
     for key, rx, what, *own in _PAGE_HOLDS:
         page = site_pages.BY_KEY.get(key)
         if page is not None and re.search(rx, question or "", re.I):
-            label, to, plan = (own + ["", "", ""])[:3]
-            return {"to": to or site_pages.link_of(page, {}), "label": label or page.title, "what": what, "plan": plan}
+            label, to, plan, before = (own + ["", "", "", ""])[:4]
+            return {"to": to or site_pages.link_of(page, {}), "label": label or page.title, "what": what, "plan": plan, "before": before}
     return None
 
 
@@ -1917,7 +1917,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
         sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
         plan = f" (on the {page['plan']})" if page.get("plan") else ""
-        blocks = [{"kind": "verdict", "text": f"{page['what']} on FinLit's {page['label']} page{plan}, kept up to date: "
+        what = page["what"] if not page.get("before") else page["what"][:1].lower() + page["what"][1:]
+        blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} on FinLit's {page['label']} page{plan}, kept up to date: "
                                               f"finlitventures.com{page['to']}.", "sources": [sid]}]
         terms = []
     for term in terms:
@@ -1954,7 +1955,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             line = f"{first['term']}: {_sentences(first['text'])[0].rstrip('.')}."
             blocks = [{"kind": "verdict", "text": line, "sources": [first["source"]]},
                       *([{**first, "text": " ".join(_sentences(first["text"])[1:])}] if _sentences(first["text"])[1:] else []),
-                      *defs[1:], {"kind": "nothold", "text": "FinLit holds no text comparing them."}]
+                      *[{**b, "text": f"{b['term']}: {b['text']}"} for b in defs[1:]],   # run 6, EDU-02: each meaning says whose it is
+                      {"kind": "nothold", "text": "FinLit holds no text comparing them."}]
     if terms and not defs and not between and not several and not page:
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     from .answerseries import asked as _series

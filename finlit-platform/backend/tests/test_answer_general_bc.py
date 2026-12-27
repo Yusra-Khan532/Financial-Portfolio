@@ -294,7 +294,7 @@ def test_the_sector_questions_name_the_page_that_holds_them(q):
     # the coordinator (27 Dec 2026, 17:48, point 1): MKT-14 and MKT-16 are held on Sector Pulse's Sector Rotation view, never "not held"
     line = D.to_text(G.honest(q, [])).split("\n")[0]
     assert "Sector Rotation page (on the Gold and Platinum plans)" in line and "finlitventures.com/sectors/rotation" in line
-    assert "doesn't hold" not in line
+    assert ("doesn't hold" not in line) if "led" in q else line.startswith("FinLit doesn't hold each sector's strength against the Nifty; ")
 
 
 @pytest.mark.parametrize("raw,said", [
@@ -368,3 +368,17 @@ def test_a_sources_list_never_answers_and_a_faq_answer_does(monkeypatch):
     assert explain.answer_line(["From FinLit Learn:", src, nism]) == nism
     got = explain.compose("Explain the NISM Series VIII equity derivatives syllabus in simple terms.", ["From FinLit Learn:", nism, src])
     assert got is not None and got["lines"][0] == nism and not any("Sources and dates" in x for x in got["lines"])
+
+
+def test_each_meaning_side_by_side_says_whose_it_is():
+    # run 6 (EDU-02): the meanings after the first name their term, as the first does
+    text = D.to_text(G.honest("What is the difference between revenue, EBITDA, operating profit and net profit?", []))
+    for term in ("Revenue (sales): ", "EBITDA: ", "Operating profit: ", "Net income (net profit, PAT): "):
+        assert term in text
+
+
+@pytest.mark.parametrize("q", ["What is the outlook for lithium and other battery metals?",
+                               "What is the outlook for global equities over the next 12 months?"])
+def test_an_outlook_is_never_an_explanation(q):
+    # run 6 (CMD-15, MAC-09): "an explanation of the outlook" is no English; the outlook is what isn't held
+    assert "an explanation of" not in D.to_text(G.honest(q, [])).split("\n")[0]
