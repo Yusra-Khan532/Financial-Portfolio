@@ -63,7 +63,10 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     scheme the page is about, for a question that says "the company" or "this fund" (the serve path knows it; the head-to-head asks without a
     page). Pure: tested."""
     question, answer, named = _plain(question), _plain(answer), _plain(named)
+    if comparison_unanswered(question, answer):
+        return 0.0            # a reply about one side of a comparison does not answer it (the comparisons follow-up)
     best = 0.0
+    both = both_stand(question, answer)
     for line in _body(answer):
         tail = ""
         src = _SOURCE_LINE.search(line)
@@ -73,7 +76,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
         if lead and not _NOT_LEAD.search(lead) and len(_TABLE_RUN.findall(lead)) < 2:
             cite = _CITE.search(line + " " + tail)
             ctx = ((cite.group(1) if cite else "") + " " + tail).strip()
-            got = _score(question, lead, named, ctx)
+            got = _score(question, lead, named, ctx, both)
             rest = line[len(lead):].lstrip(" ;") if line.startswith(lead) else ""
             if got < ON_TOPIC and rest:
                 # the subject in one clause or sentence, what is asked in the next ("Indian IT companies bill in dollars. The rupee fell from
@@ -84,7 +87,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
                 # never a flattened table, a ticker, a source or a question (a pronoun is fine here: "they yield more" points back at the lead)
                 clean = not _TABLE_RUN.search(nxt) and "·" not in nxt and not re.search(r"\bsources?\s*:|[?:]\s*$", nxt, re.I)
                 if clean and _names_subject(question, pair, named, whole=True):
-                    got = _score(question, pair, named, ctx)
+                    got = _score(question, pair, named, ctx, both)
             best = max(best, got)
     return best
 
@@ -165,6 +168,77 @@ _GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest"
 # asking for its own words. Only pairs no general question uses, and only those that say how a question asks, never what it is about ("term
 # life cover", "capital gains", "balance of payments" are the subject: PFT-10's glossary line on premiums stays hidden).
 _FINANCE_PHRASE = re.compile(r"\b(?:interest rates?|central banks?|policy rates?|rate (?:cuts?|hikes?))\b", re.I)
+
+# MKT-27 (the coordinator, 26 Dec 2026): "the difference between price return and total return indices" kept no word of its own, as "price",
+# "return" and "total" are generic, and every reply scored 0. A generic word that is part of one of the two things compared is the question's
+# own. Bounded spans and literal words only (CodeQL).
+_COMPARED = re.compile(r"\bdifference between (?P<a>[^?.,;]{1,60}?) and (?P<b>[^?.,;]{1,60})|\bcompare (?P<c>[^?.,;]{1,60}?) (?:and|with|to) "
+                       r"(?P<d>[^?.,;]{1,60})|(?P<e>[^?.,;]{1,40}) (?:vs\.?|versus) (?P<f>[^?.,;]{1,40})", re.I)
+
+
+def compared(question: str) -> list:
+    """The content words of each of the two things a question compares ([{price, return}, {total, return, indice}]); empty when it compares
+    nothing. Pure: tested."""
+    q = " ".join((question or "").split())
+    m = _COMPARED.search(q) if len(q) <= 300 else None
+    if not m:
+        return []
+    out = []
+    for span in (g for g in m.groups() if g):
+        words = set()
+        for w in _words(span):
+            words |= set(w.split("-")) if "-" in w else {w}
+        if words:
+            out.append(words)
+    return out
+
+
+def _tokens(text: str) -> list:
+    """The text's words in order, each read the way _words reads it (singular, past forms mapped), compounds split."""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", (text or "").lower().replace("'s", "")):
+        w = _PAST.get(w, w)
+        out.append(w[:-3] + "y" if len(w) > 4 and w.endswith("ies") else w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def compared_seqs(question: str) -> list:
+    """Each compared thing's content words in the question's order (["market", "order"], ["limit", "order"]). Pure."""
+    q = " ".join((question or "").split())
+    m = _COMPARED.search(q) if len(q) <= 300 else None
+    if not m:
+        return []
+    out = []
+    for span in (g for g in m.groups() if g):
+        keep = set().union(*(set(w.split("-")) for w in _words(span))) if _words(span) else set()
+        seq = [t for t in _tokens(span) if t in keep and t not in ("indice", "index")]
+        if seq:
+            out.append(seq)
+    return out
+
+
+def stands_together(seq: list, text: str) -> bool:
+    """The words of one compared thing side by side in the text, in the question's order, at most one word between each two. Pure: tested."""
+    toks = _tokens(text)
+    for i, t in enumerate(toks):
+        if t != seq[0]:
+            continue
+        at, ok = i, True
+        for w in seq[1:]:
+            nxt = next((j for j in range(at + 1, min(at + 3, len(toks))) if toks[j] == w), None)
+            if nxt is None:
+                ok = False
+                break
+            at = nxt
+        if ok:
+            return True
+    return False
+
+
+def compared_generic(question: str) -> set:
+    """The generic words (_GENERIC) inside the two things a question compares ("price return and total return": price, return, total). Pure."""
+    return set().union(*compared(question)) & _GENERIC if compared(question) else set()
+
 
 _NOT_SUBJECT = {"india", "indian", "i", "nse", "bse"}       # the exchange is where, never what: "NSE sectors" (T1)
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
@@ -285,10 +359,54 @@ def direct_of(question: str, first: str) -> float:
     lead = _SENTENCE.split(first.strip(), maxsplit=1)[0]          # the lead is the first sentence: a paragraph matches words by chance
     if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()) or len(_TABLE_RUN.findall(lead)) >= 2 or _assumes_a_name(question, lead):
         return 0.0
-    return _score(question, lead)
+    if comparison_unanswered(question, first):
+        return 0.0
+    return _score(question, lead, both_compared=both_stand(question, first))
 
 
-def _score(question: str, text: str, named: str = "", context: str = "") -> float:
+def both_stand(question: str, reply: str) -> bool:
+    """Whether the reply names both things the question compares, each standing together (stands_together) somewhere in it. Pure: tested."""
+    seqs = compared_seqs(question)
+    return len(seqs) >= 2 and all(stands_together(seq, reply) for seq in seqs[:2])
+
+
+# The comparisons follow-up (the coordinator, 27 Dec 2026): a comparison is answered only by a reply where BOTH things stand, on every
+# comparison, not only on generic words ("bond and debenture" against a line on bond yields; "promoter holding and public holding" against one
+# company's promoter holding). A side that is a period ("this year and last year") or the peer group ("with its peers") is no second thing a
+# reply names; neither is checked.
+_PERIOD_SIDE = {"last", "previous", "prior", "earlier", "year", "quarter", "month", "week", "ago", "before", "today", "now", "then", "fy", "q1",
+                "q2", "q3", "q4", "h1", "h2"}
+_PEER_SIDE = {"peer", "rival", "competitor", "industry", "sector", "market", "index", "nifty", "sensex", "other", "average", "benchmark"}
+
+
+def _side_core(seq: list, left: bool) -> list:
+    """The words of one compared thing that a reply must name together: its last two for the first thing ("choose a fixed rate" → fixed rate),
+    its first two for the second ("floating rate loan" → floating rate; "Tata Motors on growth" → tata motor)."""
+    return seq[-2:] if left else seq[:2]
+
+
+def _side_stands(question: str, seq: list, reply: str, left: bool) -> bool:
+    core = _side_core(seq, left)
+    if stands_together(core, reply):
+        return True
+    names = {w.lower() for w in _NAME.findall(question or "")} - _NOT_NAME
+    named = [w for w in core if w in names and w not in _GENERIC_SUBJECT]
+    return bool(named) and any(w in _tokens(reply) for w in named)     # a company named by one of its words ("Maruti" for Maruti Suzuki)
+
+
+def comparison_unanswered(question: str, reply: str) -> bool:
+    """True when the question compares two things and the reply does not name both, each standing together (a company by a word of its
+    name); False when it compares nothing, or one side is a period or the peer group. Pure: tested."""
+    seqs = compared_seqs(question)
+    if len(seqs) < 2:
+        return False
+    a, b = seqs[0], seqs[1]
+    if any(set(x) <= _PERIOD_SIDE | {w for w in x if w.isdigit()} or set(x) <= _PEER_SIDE for x in (a, b)):
+        return False
+    return not (_side_stands(question, a, reply, True) and _side_stands(question, b, reply, False))
+
+
+def _score(question: str, text: str, named: str = "", context: str = "", both_compared: bool = False) -> float:
     """The core of the test: the text names the question's subject (any distinctive capitalised word of it; a word the text starts the same way
     counts, "Fed" for "Federal") and enough of what it asks (a quarter of the other content words, one at least); a figure lifts it to 0.8."""
     said = _words(text)
@@ -324,7 +442,10 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         # a pair that is finance together ("central bank", "interest rate") is how the question asks, not what it is about: its words leave
         # the question's own, so the rest ("neutral") decides
         how = {w for m in _FINANCE_PHRASE.finditer(question) for w in _words(m.group(0))}
-        own = {w for w in topic - _GENERIC - _FRAME if not w.isdigit()}
+        # MKT-27 (the coordinator, 27 Dec 2026): a generic word inside a compared thing counts only when the reply names BOTH things
+        # compared, each standing together (both_compared); a reply about one side reads as main reads it
+        kept = compared_generic(question) if both_compared else set()
+        own = {w for w in topic - (_GENERIC - kept) - _FRAME if not w.isdigit()}
         own = (own - how) or own        # never all of them: "What is the policy rate?" still asks its own words
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0
