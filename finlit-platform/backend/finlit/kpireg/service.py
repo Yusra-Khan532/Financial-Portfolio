@@ -95,17 +95,12 @@ def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
 
 def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
     """A document is read for a KPI once a reader of that KPI read it: a KPI kept from the segment table (Kpi.segment) counts a results filing as
-    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); a KPI the regulator's format requires counts a
-    results filing as read only once the rule reader read it; every other KPI by its own readers. A document whose row for the KPI is
-    withdrawn (WITHDRAWN) is not read yet for it, until it is read again."""
+    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); every other KPI by its own readers. A document
+    whose row for the KPI is withdrawn (WITHDRAWN) is not read yet for it, until it is read again."""
     if f"withdrawn:{kpi.id}:{d['link']}" in read:
         return False
     if kpi.segment and d["kind"] == R.RESULTS:
         return ("seg:" + d["link"]) in read
-    if kpi.required and d["kind"] == R.RESULTS:
-        # a ratio the regulator's format requires is read by the rule reader: a filing only the older model reader read is not read yet,
-        # never "could not read by rules" (the owner's member run, 25 Dec 2026, M9 Q2: HDFC Bank)
-        return read.get(d["link"]) == "rules"
     return d["link"] in read
 
 
@@ -574,13 +569,7 @@ async def _symbols(conn: Any, industry: str) -> List[str]:
     return [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM company_classification WHERE {col} = $1", name)]   # nosec B608 - col is one of three constants
 
 
-# a filing of the latest season (filed in the last SEASON_DAYS) before an older one; within the season the largest company first (market value,
-# listing_quotes), so the banks members ask about are read in the first run, not after every smaller bank's later filing (#887, 26 Dec 2026)
-SEASON_DAYS = 120
-ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
-         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, (d.kind = '{R.RESULTS}') DESC, "
-         "d.filed DESC NULLS LAST, d.link")
-PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
+PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
            "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
@@ -593,36 +582,18 @@ async def has_work(store: Any) -> bool:
     return False
 
 
-def _key(t: Any, since: date) -> Tuple[bool, bool, float, int]:
-    filed = t["filed"]
-    season = bool(filed and filed >= since)
-    cap = _get(t, "market_cap") if season else None
-    return (not season, -(float(cap) if cap is not None else -1.0), t["kind"] != R.RESULTS, -(filed or date.min).toordinal())
-
-
-def _get(t: Any, k: str) -> Any:
-    try:
-        return t[k]
-    except (KeyError, IndexError):
-        return None
-
-
-def order(todo: Sequence[Tuple[Any, str, Any]], today: Optional[date] = None) -> List[Tuple[Any, str, Any]]:
-    """The run's reading order. Each reader's own documents: the latest season (filed in the last SEASON_DAYS) first, largest company first
-    (market value; a company without one after those with one); a company's results filing before its presentation and call (the ratios a
-    regulator's format requires), then newest; an older filing after the season's, results first, newest first; no filing date last. So the
-    largest company's presentation is read before a small company's results filing (26 Dec: UltraTech's presentation waited behind every
-    cement results filing). The readers then take turns, one document each, in
+def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order. Each reader's own documents: results filings first (the ratios a regulator's format requires), then the
+    presentations and calls, each newest first, a document without a filing date last. The readers then take turns, one document each, in
     READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
     fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
     Pure: tested."""
-    since = (today or date.today()) - timedelta(days=SEASON_DAYS)
     rank = {rid: i for i, (_, rid, _, _) in enumerate(READERS)}
     groups: Dict[str, List[Tuple[Any, str, Any]]] = {}
     for t in todo:
         groups.setdefault(t[1], []).append(t)
     for g in groups.values():
-        g.sort(key=lambda x: _key(x[0], since))
+        g.sort(key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
     turns = sorted(groups, key=lambda rid: (rank.get(rid, len(rank)), rid))
     out: List[Tuple[Any, str, Any]] = []
     for i in range(max((len(g) for g in groups.values()), default=0)):
@@ -643,7 +614,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
             if not syms:
                 res["byIndustry"][industry] = "no companies classified"
                 continue
-            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind, q.market_cap {PENDING} {ORDER} LIMIT $4",   # nosec B608
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)

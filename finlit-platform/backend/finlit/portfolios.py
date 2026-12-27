@@ -343,13 +343,11 @@ def build_portfolio_json(cur: dict, prev: Optional[dict], symbols: Dict[str, str
             industries[lv["industry"]] += h.pct_nav
             macros[lv["macroSector"]] += h.pct_nav
             nse_sectors[lv["sector"]] += h.pct_nav
-    # 27 Dec 2026 (the coordinator's ruling): "holdings" are securities, without cash, everywhere: summary.count leaves the cash lines (TREPS, net
-    # receivables) out, as top10Pct and the screener do, and summary.cashLines counts them beside it; the asset split still holds every line
     top = sorted((h.pct_nav for h in hs if h.asset_class != "cash"), reverse=True)[:10]
     notes = cur["notes"] if isinstance(cur["notes"], list) else json.loads(cur["notes"] or "[]")
     res = {"asOf": cur["as_of"].isoformat(), "previousAsOf": prev["as_of"].isoformat() if prev else None, "source": cur["source"], "sourceUrl": cur["source_url"],
            "holdings": out_h, "exited": exited,
-           "summary": {"count": sum(1 for h in hs if h.asset_class != "cash"), "cashLines": sum(1 for h in hs if h.asset_class == "cash"), "top10Pct": _r6(sum(top)), "assetSplit": {c: _r6(v) for c, v in split.items()},
+           "summary": {"count": len(hs), "top10Pct": _r6(sum(top)), "assetSplit": {c: _r6(v) for c, v in split.items()},
                        "industries": [{"industry": k, "pct": _r6(v)} for k, v in sorted(industries.items(), key=lambda kv: -kv[1])],
                        "sectors": [{"sector": k, "pct": _r6(v)} for k, v in sorted(nse_sectors.items(), key=lambda kv: -kv[1])],   # NSE's 22
                        "macroSectors": [{"macroSector": k, "pct": _r6(v)} for k, v in sorted(macros.items(), key=lambda kv: -kv[1])]}}

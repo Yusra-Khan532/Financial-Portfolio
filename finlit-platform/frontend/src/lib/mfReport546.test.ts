@@ -45,12 +45,12 @@ describe("names as shown", () => {
 describe("section 06: every count and total from the disclosure", () => {
   const m = holdingsModel(PF);
   it("orders by share, counts the 10 largest and the holdings below 1%", () => {
-    expect(m.count).toBe(13);   // 27 Dec 2026, a rule the coordinator changed: a cash line is not a holding (was 14, with the 1 cash line)
+    expect(m.count).toBe(14);
     expect(m.top.map((r) => r.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(m.top[0].name).toBe("HDFC Bank");
     expect(m.top10).toBeCloseTo(7.49 + 5.63 + 5.49 + 4.95 + 4.54 + 3.45 + 3.42 + 3.36 + 3.06 + 3.02, 2);
-    expect(m.small).toBe(2);   // 27 Dec 2026, a rule the coordinator changed: the cash line TRP_021126 (0.9%) is not a holding (was 3)
-    expect(m.smallPct).toBeCloseTo(0.29 + 0.07, 2);   // 27 Dec 2026, a rule the coordinator changed: the cash line TRP_021126 (0.9%) is not a holding (was 0.29 + 0.07 + 0.9)
+    expect(m.small).toBe(3);
+    expect(m.smallPct).toBeCloseTo(0.29 + 0.07 + 0.9, 2);
     expect(m.big + m.small).toBe(m.count);
   });
   it("sorts every line into one kind: shares in India, abroad (ISIN outside India), REITs, debt and cash", () => {

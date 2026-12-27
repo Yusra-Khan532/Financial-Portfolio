@@ -131,12 +131,6 @@ def _plain(fragment: str) -> str:
     return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", t)).split())
 
 
-def lead_text(answer_line: Optional[str], first_text: str) -> str:
-    """A Learn section's lead as the page shows it: its lead line read as text (A14's audit F4, 26 Dec 2026: a live figure's <span> or a link
-    was shown raw), else the section's first sentence. Pure: tested."""
-    return _plain(answer_line or "") or sentences(first_text, 1)
-
-
 def sentences(text: str, n: int) -> str:
     """The first n sentences of a text (never cut inside 12.4% or ₹1.2 L Cr). Pure: tested."""
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹(“\"])", (text or "").strip())
@@ -152,61 +146,25 @@ def _gkey(s: str) -> str:
 
 
 def glossary_index() -> Dict[str, Dict[str, Any]]:
-    """Every name an entry may be asked by -> the entry. An entry's own name (and its name without brackets) is taken first, then the short forms
-    in aliases, then the short forms in its name's brackets, so an exact name never loses to another entry's alias ("Other income", "Stock (share)"; the
-    coordinator's live fault of 26 Dec 2026: "What is a stock?" gave Inventory)."""
     if not _GLOSS:
         from .pages import glossary_terms
         idx: Dict[str, Dict[str, Any]] = {}
-        terms = glossary_terms()
-
-        def put(name: str, t: Dict[str, Any]) -> None:
-            k = _gkey(name)
-            if len(k) >= 2:
-                idx.setdefault(k, t)
-                bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
-                if len(bare) >= 2:
-                    idx.setdefault(bare, t)
-        for t in terms:
-            put(t.get("term", ""), t)
-        for t in terms:
-            for name in t.get("aliases") or []:
-                put(name, t)
-        for t in terms:                          # the short forms in a name's brackets only fill gaps ("Nifty 500, Midcap 150, Smallcap 250")
-            for short in re.findall(r"\(([^()]*)\)", t.get("term", "")):
-                put(short, t)
+        for t in glossary_terms():
+            for name in [t.get("term", ""), *(t.get("aliases") or [])]:
+                k = _gkey(name)
+                if len(k) >= 2:
+                    idx.setdefault(k, t)
+                    bare = _gkey(re.sub(r"\s*\([^)]*\)\s*", " ", name))   # "Accounts receivable (debtors)" is also "accounts receivable"
+                    if len(bare) >= 2:
+                        idx.setdefault(bare, t)
         _GLOSS["idx"] = idx
     return _GLOSS["idx"]
-
-
-# Everyday words with a commoner investor meaning than the entry an alias would give (the coordinator, 26 Dec 2026): the entry a beginner means,
-# or None for no card. "Inventory" only when the question says inventory, stock-in-trade or stock on the balance sheet. A rule that a one-word
-# question never reaches a multi-word entry through part of its name was measured on every Glossary form and lost 100+ right answers ("Sharpe",
-# "Cash", "Breakout"), so the words are listed here instead.
-EVERYDAY = {"stock": "Stock (share)", "stocks": "Stock (share)", "security": "Securities", "securities": "Securities", "interest": None,
-            "gross margin": "Gross profit margin", "term deposit": "Fixed deposit", "industry breadth": "Stocks rising (industry breadth)",
-            "leverage ratio": "Leverage multiple",
-            # OWN-AI's list (26 Dec 2026, every one-word alias that resolved to another entry): the investor meaning, or no card for a plain
-            # word or a site label that an alias would have turned into a neighbouring entry
-            # "profit" and "investing" left the list when each got its own Glossary entry (AI-CONTENT and the coordinator, 26 Dec 2026): the
-            # entry under the word's own name is the answer, so no neighbouring entry needs keeping out
-            "turnover": "Revenue (sales)", "call": "Option (call and put)", "put": "Option (call and put)",
-            **{w: None for w in ("financing", "offer", "carry", "promote", "sponsor", "retention", "gap", "average", "strong", "healthy",
-                                 "terms", "pipeline", "sovereign", "investments", "reserves", "acquirer", "issuer", "mom", "employees", "seasonal",
-                                 "queries", "ranked", "confirmed", "fading", "gaining", "weakening", "washout", "thrust", "stretched", "delisting",
-                                 "price", "tax", "credit")}}
-INVENTORY = re.compile(r"\bstock[- ]in[- ]trade\b|\bstocks? (?:on|in) (?:the|a|its) balance sheet\b", re.I)
 
 
 def term_of(text: str) -> Optional[Dict[str, Any]]:
     """The Glossary entry whose name or alias is exactly this text (an article or 'ratio' around it is allowed). Pure over the data file: tested."""
     t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
     idx = glossary_index()
-    if INVENTORY.search(t):
-        return idx.get(_gkey("inventory"))
-    if t in EVERYDAY:
-        name = EVERYDAY[t]
-        return idx.get(_gkey(name)) if name else None
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
@@ -215,7 +173,7 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
 
 
 _DEFINE = [re.compile(p, re.I) for p in (
-    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+(?!deposits?\b|loans?\b|insurance\b|plans?\b|sheets?\b|structure\b|life\b|premium\b)|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
+    r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
     r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
@@ -600,7 +558,7 @@ async def section_card(conn: Any, key: str, doc: Doc, levels: Sequence[str]) -> 
     if not pieces:
         return None
     c = cite(doc, s["title"], "", s["as_of"])
-    lead = lead_text(s["answer_line"], pieces[0]["text"])
+    lead = (s["answer_line"] or "").strip() or sentences(pieces[0]["text"], 1)
     if not lead:
         return None
     lines = [f"{s['title']}: {doc.name} (FinLit Learn, {'Full report' if s['view'] == 'full' else 'Quick view'})", f"{lead} [{c}]"]
@@ -1581,12 +1539,6 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     p = faq_match(question, lib, levels)
     if p is not None:
         return passes_guard(faq_card(p, lib))
-    from .sectorcard import sector_ask, sector_card      # train-36 item 4 (M9 O2, Q7): two or more parts of one sector's doc
-    sa = sector_ask(question, lib)
-    if sa is not None:
-        got = passes_guard(await sector_card(conn, sa[0], sa[1], levels))
-        if got is not None:
-            return got
     s = section_ask(question, lib)
     if s is not None:
         return passes_guard(await section_card(conn, s[0], s[1], levels))

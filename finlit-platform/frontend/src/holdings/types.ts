@@ -13,7 +13,7 @@ export type Holding = {
   stockSymbol: string | null; prevPct: number | null; change: number | null;
 };
 export type AssetSplit = { equity: number | null; debt: number | null; cash: number | null; other: number | null };
-export type PortfolioSummary = { count: number; cashLines?: number; top10Pct: number | null; assetSplit: AssetSplit; industries: { industry: string; pct: number }[]; sectors?: { sector: string; pct: number }[]; macroSectors?: { macroSector: string; pct: number }[] };
+export type PortfolioSummary = { count: number; top10Pct: number | null; assetSplit: AssetSplit; industries: { industry: string; pct: number }[]; sectors?: { sector: string; pct: number }[]; macroSectors?: { macroSector: string; pct: number }[] };
 export type Portfolio = {
   asOf: string | null; previousAsOf: string | null; source: string; sourceUrl: string | null;
   holdings: Holding[]; exited: Partial<Holding>[]; summary: PortfolioSummary;

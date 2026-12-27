@@ -454,10 +454,7 @@ def lead_for(kind: str, data: Any, d: Dict[str, Any]) -> str:
     try:
         if kind == "t1_glance":
             st = data.get("state")
-            n = data.get("companies")
-            bits = []
-            if isinstance(n, int) and not isinstance(n, bool) and n > 0:      # a missing or zero count says nothing true about a known industry: no sentence
-                bits.append(f"{name} has {n} listed compan{'y' if n == 1 else 'ies'} in FinLit's records")
+            bits = [f"{name} has {data.get('companies', 0)} listed companies in FinLit's records"]
             if st:
                 bits.append(f"Sector Pulse reads “{st['word']}” as of {_day(st.get('date'))}")
             rot = data.get("rotation") or {}
@@ -467,10 +464,7 @@ def lead_for(kind: str, data: Any, d: Dict[str, Any]) -> str:
             if inds:
                 bits.append(f"on Sector Rotation its {len(inds)} industr{'y is' if len(inds) == 1 else 'ies are'} led by {inds[0]['name']} "
                             f"(“{inds[0]['corner']}”, rank {inds[0].get('rank')} of {inds[0].get('ranked')})")
-            if not bits:
-                return ""
-            line = "; ".join(bits)
-            return line[0].upper() + line[1:] + "."
+            return "; ".join(bits) + "."
         if kind == "changes":
             rows = data.get("rows") or []
             if not rows:

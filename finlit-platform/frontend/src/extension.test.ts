@@ -32,13 +32,6 @@ describe("glossary inside the extension", () => {
     expect(g.exact("dividends")).not.toBeNull();
     expect(g.exact("zzzqqq nothing")).toBeNull();
   });
-  it("the statement-row words open what they opened on 26 Dec 2026, and 'profit', 'investing' and 'debenture' open their own entries (the coordinator, 26 Dec 2026)", () => {
-    const opens = (w: string) => g.exact(w)?.term;
-    expect([opens("Net profit"), opens("Cash from investing"), opens("Cash from financing"), opens("P&L"), opens("Investments"), opens("Company bond")])
-      .toEqual(["Net income (net profit, PAT)", "Cash flow statement", "Cash flow statement", "Profit and loss statement (P&L)", "Asset", "Corporate bond"]);
-    expect([opens("profit"), opens("investing"), opens("Debenture"), opens("savings"), opens("PPF")]).toEqual(["Profit", "Investing", "Debenture", "Saving", "PPF"]);
-    expect(opens("Investing activities")).toBeUndefined();   // none before either
-  });
   it("offers related terms only for a real word and caps them", () => {
     expect(g.related("zz")).toEqual([]);
     expect(g.related("dividend").length).toBeLessThanOrEqual(4);

@@ -230,72 +230,9 @@ def test_the_not_advice_line_names_the_company_and_carries_no_advice_wording():
     assert not re.search(r"\b(?:buy|sell|hold|target|best stock|accumulate|exit)\b", line, re.I)
 
 
-def test_the_not_advice_line_goes_first_then_the_facts():
-    # the coordinator's ruling (26 Dec 2026): line 1 is the rule; it used to follow the first figure
+def test_the_not_advice_line_goes_after_the_first_figure_or_first_without_one():
     line = nearest.not_advice_line("TCS")
     got = nearest.with_not_advice("Here is what FinLit has:\n\n**TCS**\n- Price: ₹4,124\n- P/E 29.4x", "TCS").split("\n")
-    assert got[0] == line and got.count(line) == 1 and "- Price: ₹4,124" in got[1:]
+    assert got[got.index(line) - 1] == "- Price: ₹4,124" and got.count(line) == 1
     assert nearest.with_not_advice("No figure here.", "TCS").startswith(line)
     assert len(line.split()) <= 8
-
-
-def test_the_term_the_question_asks_about_wins_over_a_longer_one_later():
-    # the coordinator, 27 Dec 2026 (B7's trace of the owner's 35): "What is X" defines X; the others only if there is room
-    q = "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?"
-    assert "REIT" in nearest.glossary_term(q)["term"]
-    assert nearest.glossary_term("What is a fixed deposit, and how does it compare with a REIT?")["term"] == "Fixed deposit"
-    assert nearest.glossary_term("How have REIT payouts compared with a bank fixed deposit?")["term"] == "Fixed deposit"   # nothing asked: longest
-    assert "ROE" in nearest.glossary_term("What is Bajaj Finance's ROE?")["term"]
-
-
-def test_an_acronym_is_matched_only_as_written():
-    # B7's question: _index compiles an acronym without re.I, so a plain word in lower case never names it
-    assert nearest.glossary_term("How are car and two-wheeler makers doing?") is None or "adequacy" not in nearest.glossary_term(
-        "How are car and two-wheeler makers doing?")["term"].lower()
-    assert nearest.glossary_term("Should I start a sip this month?") is None or "systematic" not in nearest.glossary_term(
-        "Should I start a sip this month?")["term"].lower()
-
-
-@pytest.mark.parametrize("q, want", [
-    # the coordinator's review of #2769 (27 Dec 2026): the asked term ENDS its phrase
-    ("What is IPO grey market premium?", "Grey market premium"),
-    ("What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?", "Large cap"),
-    ("What is Bajaj Finance's ROE, and what drives it?", "ROE"),
-    ("What is India's current account deficit as a share of GDP?", "Current account"),
-    # a short or common name, an acronym alias, a hyphenated name, a lower-case acronym: when it IS the whole asked phrase
-    ("What is beta?", "Beta"),
-    ("What is book value per share?", "Book value per share"),
-    ("What is net interest margin for a bank?", "Net interest margin"),
-    ("What is an index fund?", "Index fund"),
-    ("What is a fund of funds?", "Fund of funds"),
-    ("What is GNPA and how does it differ from provision coverage ratio?", "Gross NPA"),
-    ("What is debt to equity ratio?", "Debt-to-equity"),
-    ("what is roce", "ROCE"),
-])
-def test_the_asked_term_ends_its_phrase(q, want):
-    assert want in nearest.glossary_term(q)["term"]
-
-
-@pytest.mark.parametrize("q", [
-    # what is asked about is not held: a later term is never defined in its place
-    "What is alpha in a mutual fund's expense ratio?",
-    "What is a zorvane, and how does it differ from a fixed deposit?",     # a made-up term, so no Glossary entry can ever hold it
-    "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
-])
-def test_an_unheld_asked_term_is_not_replaced_by_a_later_one(q):
-    assert nearest.glossary_term(q) is None
-
-
-def test_a_held_acronym_before_the_term_does_not_stop_its_meaning_leading():
-    assert nearest.opener_leads("What is IPO grey market premium?")
-    assert not nearest.opener_leads("What is Bajaj Finance's ROE?")          # a figure of a company: the gap leads, as before
-
-
-def test_the_joining_word_check_reads_words_and_is_quick_on_a_long_run_of_tabs():
-    # CodeQL, train 39: the check after the asked phrase is read word by word, never by a pattern of space runs
-    assert nearest._asks_on(", and how does it compare?") and nearest._asks_on("\n\twhat is it?") and nearest._asks_on(" and why?")
-    assert not nearest._asks_on(" in India?") and not nearest._asks_on(", and") and not nearest._asks_on("")
-    import time
-    t = time.monotonic()
-    assert not nearest._asks_on("\t" * 20000 + "x") and not nearest._asks_on(" " + "?" * 20000)
-    assert time.monotonic() - t < 0.5

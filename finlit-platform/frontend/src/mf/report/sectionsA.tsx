@@ -46,7 +46,7 @@ export function peekReturns(r: Report) {
 }
 export function peekRisk(r: Report) {
   const dc = figures(r).dc;
-  if (dc != null) return `Fell ${nf(dc, 0)}% as much as similar funds in their falling months`;
+  if (dc != null) return `Fell ${nf(dc, 0)}% as much as similar funds`;
   const v = r.d.risk.vol3y.value ?? r.d.risk.vol1y.value;
   return v != null ? `Volatility ${pctU(v)} a year` : figures(r).rom ? `Risk-o-meter: ${figures(r).rom}` : "Not enough NAV history";
 }
@@ -264,12 +264,6 @@ export const RiskMeter = ({ level }: { level: number }) => (
     {ROM_LEVELS.map((n, i) => <span key={n} className={`r${i}${i === level - 1 ? " on" : ""}`} tabIndex={0} {...tip(n, `Level ${i + 1} of 6`, i === level - 1 ? "This fund is here" : null)}><i /><em>{n}</em></span>)}
   </div>
 );
-/** The Risk section's lead from the fall in similar funds' falling months, as a share of theirs (%). The figure uses the months in which SIMILAR
- *  FUNDS fell, not the market's falls, and one that rounds to 100 (as the bar shows it) is "about as much" (KC-2's check, 27 Dec 2026). */
-export function fallLead(dc: number): string {
-  if (Math.round(dc) === 100) return "It fell about as much as similar funds in the months they fell.";
-  return dc < 100 ? "It fell less than similar funds in the months they fell." : "It fell more than similar funds in the months they fell.";
-}
 export function RiskSec({ r }: { r: Report }) {
   const { d, me, peers } = r;
   const f = figures(r);
@@ -277,7 +271,7 @@ export function RiskSec({ r }: { r: Report }) {
   const mDown = metric(r, "DOWN_CAPTURE"), mDd = metric(r, "DD_RATIO");
   const fall = mDd?.own != null ? -Math.abs(mDd.own) : me?.fall3y ?? null, fallMed = mDd?.peer != null ? -Math.abs(mDd.peer) : peers?.fall ?? null;
   const { vol1y, vol3y, maxDrawdown: m } = (f.idcw && r.g ? r.g : d).risk;
-  const lead = dc != null ? fallLead(dc)
+  const lead = dc != null ? (dc < 100 ? "It fell less than similar funds when markets fell." : "It fell more than similar funds when markets fell.")
     : fall != null && fallMed != null ? (fall > fallMed ? "Its biggest month-end fall was smaller than similar funds'." : "Its biggest month-end fall was deeper than similar funds'.") : "How bumpy the ride has been, from the NAV history.";
   return (<>
     <Lead t={lead} sub={f.rom ? `It is rated ${f.rom} on the SEBI risk-o-meter.` : undefined} />
@@ -304,7 +298,7 @@ export function RiskSec({ r }: { r: Report }) {
     {f.idcw && !r.g
       ? <div className="msr-note msr-mt16"><span>Volatility and the largest fall are shown on the Growth option only.</span>{d.growthReturns?.code && <Link className="msr-btn msr-sm" to={`/funds/${d.growthReturns.code}`}>See the Growth option</Link>}</div>
       : <div className="msr-figs msr-three msr-mt16">
-          <Fig label={`Volatility, 1 year${f.idcw ? " (Growth option)" : ""}`} value={vol1y.value == null ? null : pctU(vol1y.value)} why={vol1y.why} sub="how much the NAV moves from day to day, as a yearly figure" />
+          <Fig label={`Volatility, 1 year${f.idcw ? " (Growth option)" : ""}`} value={vol1y.value == null ? null : pctU(vol1y.value)} why={vol1y.why} sub="how much the NAV swings in a year" />
           <Fig label="Volatility, 3 years" value={vol3y.value == null ? null : pctU(vol3y.value)} why={vol3y.why} sub="the steadier measure" />
           <Fig label={`Largest fall since ${m.since ? dateIN(m.since, { year: "numeric" }) : "the first NAV"}`} value={m.value == null ? null : pctU(m.value)} why={m.why} cls="msr-down"
             sub={m.peak && m.trough ? `${dateIN(m.peak, { day: "numeric", month: "short" })} to ${dateIN(m.trough)}, daily NAV` : "daily NAV"} />

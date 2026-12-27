@@ -18,7 +18,7 @@ describe("task #635: the other holdings as the PDF", () => {
   it("title, the line under it, the search and the buttons; no By size row and no mixed list", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-10T06:00:00Z"));
     const { container } = draw();
-    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("The other 90 holdings and 2 cash lines");   // 27 Dec 2026, a rule the coordinator changed: a cash line is not a holding (was "The other 92 holdings")
+    expect(screen.getByRole("heading", { level: 3 }).textContent).toBe("The other 92 holdings");
     expect(container.textContent).toContain("Together 46.75% of the fund · grouped by type, largest first inside each group");
     expect(screen.getByPlaceholderText("Search a name, e.g. Kotak")).toBeTruthy();
     const chips = within(screen.getByRole("group", { name: "Show one type" })).getAllByRole("button").map((b) => b.textContent);

@@ -13,7 +13,7 @@ const o = otherHoldings(m.rest, "2026-12-10");
 
 describe("the other holdings, grouped by type (the PDF's panel)", () => {
   it("are the 92 after the 10 largest, together 46.75% of the fund", () => {
-    expect(m.count).toBe(100);   // 27 Dec 2026, a rule the coordinator changed: a cash line is not a holding (was 102, with the 2 cash lines)
+    expect(m.count).toBe(102);
     expect(o.n).toBe(92);
     expect(o.pct).toBe(46.75);
   });

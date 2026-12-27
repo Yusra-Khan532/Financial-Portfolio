@@ -39,7 +39,7 @@ export const INFO: Record<string, [string, string]> = {
   growth: ["Growth of ₹100", "Each scheme starts at ₹100 on the same start date and follows its NAV, day by day. The end value is the total change over the period, before tax and exit load. Zoom in and the figures start again at ₹100 on the first day shown."],
   leads: ["Leads on", "How many measures each scheme leads among those compared, counting only the measures where every compared scheme has a figure. It counts past figures only; it is not a ranking or a recommendation."],
   ret: ["Returns", "1 month, 6 months and 1 year are the total NAV change. 3 and 5 years are yearly rates (CAGR). Growth options only, before tax and exit load."],
-  vol: ["Volatility", "How much the NAV moves from day to day, as a yearly figure, from daily NAVs. Lower means a steadier ride."],
+  vol: ["Volatility", "How widely the NAV swings in a year, from daily NAVs. Lower means a steadier ride."],
   rpr: ["Return per 1% of swing", "3-year yearly return divided by 3-year volatility. A higher figure means more return for each unit of ups and downs. A simple reading, not a formal risk ratio."],
   dd: ["Largest fall", "The deepest drop from a high to the following low, from daily NAVs on file. The dates differ by scheme."],
   score: ["Mutual Fund Score", "A 0 to 100 summary of a scheme’s past on Performance, Risk, Cost and Quality, against funds of the same category and plan. Labels: Strong 80–100, Healthy 65–80, Average 50–65, Weak 35–50, Poor 0–35. A higher score does not mean higher future returns."],

@@ -10,15 +10,13 @@ const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
 /** Sum of percentages, ignoring missing ones, free of float noise (0.1 + 0.2 = 0.3). */
 export const sumPct = (xs: (number | null | undefined)[]) => r6(xs.reduce<number>((a, b) => a + (typeof b === "number" && Number.isFinite(b) ? b : 0), 0));
 
-export type Grouped = { major: Holding[]; small: Holding[]; otherPct: number; otherCount: number; totalPct: number; cash: Holding[]; cashPct: number };
+export type Grouped = { major: Holding[]; small: Holding[]; otherPct: number; otherCount: number; totalPct: number };
 /** Split into holdings at or above the threshold (largest first) and the small ones. A holding with no published percent is "small" (listed, never drawn). */
 export function groupHoldings(holdings: Holding[], threshold = SMALL_BELOW_PCT): Grouped {
   const byPct = (a: Holding, b: Holding) => (b.pct ?? -1) - (a.pct ?? -1) || a.name.localeCompare(b.name);
-  // 27 Dec 2026 (the coordinator's ruling): a cash line (TREPS, net receivables) is not a holding: it is kept apart, never in the 1% counts
-  const sec = holdings.filter((h) => !isCashLine(h)), cash = holdings.filter(isCashLine).sort(byPct);
-  const major = sec.filter((h) => h.pct != null && h.pct >= threshold).sort(byPct);
-  const small = sec.filter((h) => h.pct == null || h.pct < threshold).sort(byPct);
-  return { major, small, otherPct: sumPct(small.map((h) => h.pct)), otherCount: small.length, totalPct: sumPct(holdings.map((h) => h.pct)), cash, cashPct: sumPct(cash.map((h) => h.pct)) };
+  const major = holdings.filter((h) => h.pct != null && h.pct >= threshold).sort(byPct);
+  const small = holdings.filter((h) => h.pct == null || h.pct < threshold).sort(byPct);
+  return { major, small, otherPct: sumPct(small.map((h) => h.pct)), otherCount: small.length, totalPct: sumPct(holdings.map((h) => h.pct)) };
 }
 
 export type Slice = { key: string; label: string; pct: number; industry: string | null; other: boolean; holding?: Holding };
@@ -26,22 +24,12 @@ export type Slice = { key: string; label: string; pct: number; industry: string 
 export function sliceList(g: Grouped): Slice[] {
   const s: Slice[] = g.major.map((h, i) => ({ key: `h${i}`, label: h.name, pct: h.pct as number, industry: h.industry, other: false, holding: h }));
   if (g.otherPct > 0) s.push({ key: "other", label: `Other holdings (${g.otherCount} below ${SMALL_BELOW_PCT}%)`, pct: g.otherPct, industry: null, other: true });
-  if (g.cashPct > 0) s.push({ key: "cash", label: `Cash and similar (${g.cash.length} ${g.cash.length === 1 ? "line" : "lines"})`, pct: g.cashPct, industry: null, other: true });
   return s;
 }
 
 /** Sum of the n largest holdings' percentages. */
-/** Cash and similar lines (TREPS, net receivables): never counted among the largest holdings (27 Dec 2026: the backend's summary.top10Pct and the
- *  similar-fund median leave them out; one basis everywhere). */
-export const isCashLine = (h: { assetClass?: string | null }) => (h.assetClass || "").toLowerCase() === "cash";
-
-/** The n largest holdings that are not cash, largest first. */
-export function largestTen(holdings: Holding[], n = 10): Holding[] {
-  return holdings.filter((h) => typeof h.pct === "number" && !isCashLine(h)).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, n);
-}
-
 export function topNPct(holdings: Holding[], n = 10): number | null {
-  const p = holdings.filter((h) => !isCashLine(h)).map((h) => h.pct).filter((x): x is number => typeof x === "number").sort((a, b) => b - a);
+  const p = holdings.map((h) => h.pct).filter((x): x is number => typeof x === "number").sort((a, b) => b - a);
   return p.length ? sumPct(p.slice(0, n)) : null;
 }
 

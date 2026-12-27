@@ -49,17 +49,6 @@ def _why(r: httpx.Response) -> str:
         code, msg = j.get("errorCode") or j.get("error_code"), j.get("errorMessage") or j.get("error_message") or j.get("message")
         return f" ({code}: {str(msg)[:160]})" if code or msg else ""
     except Exception:   # nosec B110 - a diagnostic only
-        return _who(r)
-
-
-def _who(r: httpx.Response) -> str:
-    """For an answer that is not Dhan's JSON (a gateway's 502 page): its content type and the answering server's name, so a failure says
-    whether Dhan's own service or a gateway in front of it answered. Only these two headers, never the body or a credential."""
-    try:
-        kind = (r.headers.get("content-type") or "no content type").split(";")[0].strip()[:40]
-        server = (r.headers.get("server") or "").strip()[:40]
-        return f" (not Dhan's JSON: {kind}" + (f", server {server}" if server else "") + ")"
-    except Exception:   # nosec B110 - a diagnostic only
         return ""
 
 
@@ -74,15 +63,6 @@ def _bad_token(r: httpx.Response) -> bool:
 
 class DhanError(RuntimeError):
     """Any failure talking to Dhan. The text never holds a URL, PIN, code or token."""
-
-
-class CheckFailed(DhanError):
-    """dhan-check stopped at `step`; `partial` is what it had proved before (token, the account's data plan and validity), so a failed run
-    still says whether the Data API subscription is active."""
-
-    def __init__(self, msg: str, step: str, partial: Dict[str, Any]):
-        super().__init__(msg)
-        self.step, self.partial = step, partial
 
 
 # ------------------------------------------------------------------------------------------------------------------ one-time codes
@@ -631,24 +611,16 @@ async def check(settings: Optional[Settings] = None, redis: Any = None) -> dict:
             out["why"] = "set DHAN_CLIENT_ID with either DHAN_PIN and DHAN_TOTP_SECRET (recommended) or DHAN_ACCESS_TOKEN"
             return out
         out["configured"], out["mode"] = True, "auto-renewing token" if settings.dhan_pin and settings.dhan_totp_secret else "pasted token"
-        step = "token"
-        try:
-            await c.token()
-            out["token"] = "ok"
-            step = "profile"
-            out["account"] = await c.profile()
-            out["commodity_segment"] = "commodity" in str((out["account"] or {}).get("activeSegment") or "").lower()   # the commodity page needs MCX activated (error DH-903 otherwise)
-            step = "instruments"
-            rows = await fetch_instruments()
-            out["instruments"] = len(rows)
-            ril = next((r for r in rows if r["exch"] == "NSE" and r["symbol"] == "RELIANCE"), None)
-            out["reliance"] = ril
-            if ril:
-                step = "ltp"
-                out["ltp"] = (await c.ltp({"NSE_EQ": [int(ril["security_id"])]})).get("NSE_EQ", {}).get(ril["security_id"])
-                step = "candles"
-                today = datetime.now(IST).date()
-                out["candles"] = [{**k, "day": k["day"].isoformat()} for k in (await c.daily(ril["security_id"], "NSE_EQ", today - timedelta(days=400), today + timedelta(days=1)))[-3:]]   # a long window like the real loads (Prism asks for six years): a 10-day window was refused with DH-905 while the real loads worked
-        except DhanError as e:
-            raise CheckFailed(str(e), step, out) from None
+        await c.token()
+        out["token"] = "ok"
+        out["account"] = await c.profile()
+        out["commodity_segment"] = "commodity" in str((out["account"] or {}).get("activeSegment") or "").lower()   # the commodity page needs MCX activated (error DH-903 otherwise)
+        rows = await fetch_instruments()
+        out["instruments"] = len(rows)
+        ril = next((r for r in rows if r["exch"] == "NSE" and r["symbol"] == "RELIANCE"), None)
+        out["reliance"] = ril
+        if ril:
+            out["ltp"] = (await c.ltp({"NSE_EQ": [int(ril["security_id"])]})).get("NSE_EQ", {}).get(ril["security_id"])
+            today = datetime.now(IST).date()
+            out["candles"] = [{**k, "day": k["day"].isoformat()} for k in (await c.daily(ril["security_id"], "NSE_EQ", today - timedelta(days=400), today + timedelta(days=1)))[-3:]]   # a long window like the real loads (Prism asks for six years): a 10-day window was refused with DH-905 while the real loads worked
     return out

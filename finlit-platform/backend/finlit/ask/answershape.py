@@ -192,18 +192,6 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
     return out
 
 
-def define_only_term(lead: str) -> Optional[str]:
-    """The DEFINE_ONLY term (service.DEFINE_ONLY: target price, price target) whose own Glossary definition card this lead opens, else None.
-    The card's lead is "<Term>: <meaning> [FinLit Glossary: <Term>]", the same term twice; read without a pattern (no backtracking on a long
-    line). Only that card is judged with the term's own name taken out (service.reads_like_advice); a price figure or a listed company beside
-    the name is still advice. #2606, the coordinator, 26 Dec 2026: the card's source label "[FinLit Glossary: Target price]" alone tripped it."""
-    from .service import DEFINE_ONLY
-    line = " ".join((lead or "").split())[:400]
-    term, sep, rest = line.partition(": ")
-    ok = bool(sep) and 2 <= len(term) <= 80 and not set(term) & set(":[]") and rest.endswith(f"[FinLit Glossary: {term}]")
-    return term if ok and term.lower() in DEFINE_ONLY else None
-
-
 def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None,
              undated: bool = False) -> List[str]:
     """What keeps an answer from explaining, in words (empty: it explains). The grader's "explains" check (P2) adds these to its notes; it never
@@ -212,7 +200,6 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
     out: List[str] = []
     if not p.lead:
         return ["no lead line"]
-    glossary_term = glossary_term or define_only_term(p.lead)
     if not _SOURCE.search(p.lead):
         out.append("the lead line names no source")
     if _FIG.search(p.lead) and not DATE.search(p.lead) and not undated:     # undated: a calculation on the member's own figures

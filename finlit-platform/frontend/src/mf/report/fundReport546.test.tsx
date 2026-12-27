@@ -125,7 +125,7 @@ describe("task #546: the mutual fund report", () => {
     expect(sec.textContent).toContain("59 out of 100 is Average. It sits above the category median of 55.");
     expect(sec.textContent).toContain("14th of 36");
     expect(sec.querySelectorAll(".msr-q")).toHaveLength(4);
-    expect(container.querySelector("#s-risk .msr-peek")!.textContent).toBe("Fell 46% as much as similar funds in their falling months");
+    expect(container.querySelector("#s-risk .msr-peek")!.textContent).toBe("Fell 46% as much as similar funds");
     expect(container.querySelector("#s-trend")!.textContent).toContain("Solid line is the total score. Dotted lines are the four parts.");
   });
 

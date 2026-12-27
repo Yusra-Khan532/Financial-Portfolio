@@ -237,11 +237,10 @@ def subject_text(title: Optional[str], category: Optional[str] = None) -> str:
     return _QUOTES.sub("", t)
 
 
-def label_only(text: Optional[str], category: Optional[str] = None, min_chars: int = MIN_CONTENT_CHARS) -> bool:
-    """True when the words are only a subject line or a category label: shorter than the minimum, or the category itself. `min_chars` (task #899):
-    the minimum to show a filing's words (finlit/filing_words.py) is lower than the minimum to score their tone; the gate keeps MIN_CONTENT_CHARS."""
+def label_only(text: Optional[str], category: Optional[str] = None) -> bool:
+    """True when the words are only a subject line or a category label: shorter than the minimum, or the category itself."""
     t = _QUOTES.sub("", _SPACE.sub(" ", text or "").strip())
-    if len(t) < min_chars:
+    if len(t) < MIN_CONTENT_CHARS:
         return True
     n, c = _norm_label(t), _norm_label(category)
     return bool(c) and (n == c or n in c)
