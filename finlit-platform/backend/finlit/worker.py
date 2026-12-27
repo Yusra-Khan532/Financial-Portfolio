@@ -581,10 +581,14 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
     cap shows three values: 17.83 L Cr (page header), 17.90 L Cr (screener), 18,08,624 crore (page meta description)") the key metric marked "Today"
     does too. It is what the company page's description and questions (seo.py), the PDF and FinLit AI's company card read, and it had kept the
     figure of the day the report was built while the header moved with the price. A key metric with any other period is left as it is."""
+    from . import settled_shares
+    if settled_shares.on_summary(summary, (summary.get("profile") or {}).get("symbol")):      # task #935: a share count settled from the company's filing
+        return
     cap = (summary.get("quote") or {}).get("marketCapCr")
     if not cap:
         return
     if isinstance(summary.get("profile"), dict):
+        summary["profile"].pop("marketCapNote", None)        # a row that ended: its words go with it
         summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
     for m in summary.get("keyMetrics") or []:
         if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
@@ -703,6 +707,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                 # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
                 log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
                 return
+            live = market.newest_count(live, live, old)      # task #935: a fallback without a market value moves the held one, never leaves it beside a new price
         if not live.get("price"):
             return
         nonlocal priced_n
@@ -3666,7 +3671,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await refresh_deals(store, backfill_months=args.backfill_months, max_minutes=args.max_minutes))
             elif args.cmd == "refresh-ipo-gmp":
                 from .ipogmp import refresh as refresh_ipo_gmp
-                print(await refresh_ipo_gmp(store, limit=args.limit, max_minutes=args.max_minutes, nse_limit=args.nse_limit, pause_s=max(0.5, args.pause)))
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                res = await refresh_ipo_gmp(store, limit=args.limit, max_minutes=args.max_minutes, nse_limit=args.nse_limit, pause_s=max(0.5, args.pause))
+                await record_run(store, args.cmd, res)
+                print(res)
+                if res["status"] != "ok":                  # pages that give nothing are a fault to look at, never a quiet "ok" (task #931)
+                    return PARTIAL_EXIT if res["status"] == "partial" else 1
             elif args.cmd == "refresh-calendars":
                 from .calendars import refresh_calendars
                 rep: dict = {}
