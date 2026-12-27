@@ -102,7 +102,8 @@ def move(cur: Optional[float], prev: Optional[float]) -> Optional[Move]:
 
 
 def _rev_move(cur: Optional[float], prev: Optional[float]) -> Optional[Move]:
-    return move(cur, prev) if prev is not None and prev > 0 else None
+    """None on a zero or negative revenue, now or before (tasks #789 and #940): no growth is worked out from it."""
+    return move(cur, prev) if prev is not None and prev > 0 and cur is not None and cur > 0 else None
 
 
 def _pct_pos(m: Optional[Move]) -> Optional[float]:

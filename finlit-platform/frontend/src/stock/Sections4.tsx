@@ -11,7 +11,7 @@ import { useBasis, type Basis } from "../lib/basis";
 import { SectionHead, blankedNotes, yearGaps } from "./Sections";
 import { yearEndNote } from "../lib/yearEnd";   // #899: how a non-March company's years are named
 import { PlfSlot } from "./PlFlagsLayer";
-import { NOT_MEANINGFUL, flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
+import { flaggedNotes, ratiosWhy, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
 import { TabGroup } from "../components/TabGroup";
 import { badgeOf, insightLine, lastIndex, shortPeriod, yoyChange, type Tone } from "../lib/trendInsight";
 import { IndustryCard, industryKeyLine, useIndustryRead } from "./IndustryCard";
@@ -112,11 +112,11 @@ export function QuarterSection({ f }: { f?: Financials }) {
         <HScroll className="" label="table"><table className="qtt qtt-sub"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
             ? <th key={i} className="latest">{q.periods[i]} (latest)<small className="qtt-subh">change vs last quarter · vs year ago</small></th>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
-          <tbody>{lines.map(([k, v0, b]) => { const v = k === "Revenue" ? revenueForRatios(v0) : v0, neg = (i: number) => k === "Revenue" && i >= 0 && (v0[i] ?? 0) < 0, nmQ = neg(last) || neg(prev), nmY = neg(last) || neg(yoy), qoq = prev >= 0 ? chg(v[last], v[prev]) : null, yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
+          <tbody>{lines.map(([k, v0, b]) => { const v = k === "Revenue" ? revenueForRatios(v0) : v0, nmQ = k === "Revenue" ? ratiosWhy(v0[last], v0[prev]) : "", nmY = k === "Revenue" ? ratiosWhy(v0[last], v0[yoy]) : "", qoq = prev >= 0 ? chg(v[last], v[prev]) : null, yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
             const part = (c: number | null, label: string, why: string) => c == null ? <span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label} aria-label={`${label} ${c >= 0 ? "+" : MINUS}${nf(Math.abs(c), 1)}%`}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>;
             return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v0[i];
               return j === 0 ? <td key={i} className="latest">{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}
-                <span className="qtt-chgs">{part(qoq, "vs last quarter", nmQ ? NOT_MEANINGFUL : "a quarter's figure is missing or negative")}<i aria-hidden="true">·</i>{part(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : nmY ? NOT_MEANINGFUL : "a quarter's figure is missing or negative")}</span></td>
+                <span className="qtt-chgs">{part(qoq, "vs last quarter", nmQ || "a quarter's figure is missing or negative")}<i aria-hidden="true">·</i>{part(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : nmY || "a quarter's figure is missing or negative")}</span></td>
                 : <td key={i}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>; })}</tr>; })}</tbody></table></HScroll>
         <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>The small figures under each latest value show how much it changed against the previous quarter and against the same quarter a year earlier. Figures are as reported on the exchange filing.</p>
       </div>

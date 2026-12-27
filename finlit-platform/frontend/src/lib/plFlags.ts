@@ -117,7 +117,7 @@ export function move(cur: number | null, prev: number | null): Move | null {
   return { cur, prev, pct, dir: Math.abs(pct) < T.deadBand ? 0 : cur > prev ? 1 : -1 };
 }
 /** Revenue growth only exists against a positive earlier revenue. */
-const revMove = (cur: number | null, prev: number | null) => (prev != null && prev > 0 ? move(cur, prev) : null);
+const revMove = (cur: number | null, prev: number | null) => (prev != null && prev > 0 && cur != null && cur > 0 ? move(cur, prev) : null);   // tasks #789, #940: none on a zero or negative revenue
 /** Per-cent growth that is meaningful only on a positive earlier figure. */
 const pctPos = (m: Move | null) => (m && m.prev > 0 ? m.pct : null);
 

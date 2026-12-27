@@ -17,6 +17,7 @@ import re
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence
 
+from ..normalize.sanity import no_sales_of, no_sales_text
 from ..report_format import day_text, fmt_unit
 from . import companies as C
 
@@ -118,11 +119,14 @@ def figure_lines(fin: Dict[str, Any], lender: bool) -> List[str]:
     for key, label in MEASURES:
         vals = rows.get(key) or []
         now = _num(vals[latest]) if latest < len(vals) else None
+        none = no_sales_of(q).get(str(per[latest])) if key == "revenue" else None   # task #940: said plainly, never the other income as revenue
         if now is None:
+            if none:
+                out.append(f"- {label}: {no_sales_text(none)} [{src}]")
             continue
         if key == "operating_profit" and lender:
             label = LENDER_OP
-        parts = [f"{_shown(key, now)}"]
+        parts = [f"{_shown(key, now)}" + (f" ({no_sales_text(none)})" if key == "revenue" and none else "")]
         for idx, what in ((year_ago, "a year earlier"), (before, "the quarter before")):
             then = _num(vals[idx]) if idx is not None and idx < len(vals) else None
             if then is not None:

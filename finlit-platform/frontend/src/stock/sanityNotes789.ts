@@ -2,22 +2,36 @@
  *  `withheld`: a likely unit slip, every figure of the period shown blank with its reason. `flagged`: a negative revenue, shown as reported with
  *  the note "negative revenue as reported by the company"; every margin and revenue growth rate built on it is blank, "not meaningful with negative
  *  revenue" (revenueForRatios). `stale`: the newest stored quarter is three or more quarters behind the results due, with its date. */
+import { nf } from "../lib/format";
+
 export type Withheld = { period: string; periodEnd?: string | null; rule: string; rows: string[] | "all"; reason: string };
 export type StaleQuarter = { newestQuarter: string; newestQuarterEnd: string; resultsDueTo: string; monthsBehind: number; reason: string };
-export type Flagged = { period: string; periodEnd?: string | null; rule: string; note: string; ratios?: string };
+export type Flagged = { period: string; periodEnd?: string | null; rule: string; note: string; ratios?: string; totalIncome?: number | null };
 type Guarded = { withheld?: Withheld[]; flagged?: Flagged[]; stale?: StaleQuarter };
 
 export const NEGATIVE_NOTE = "negative revenue as reported by the company";
 export const NOT_MEANINGFUL = "not meaningful with negative revenue";
 
-/** A revenue row as a margin or growth rate may use it: a negative revenue becomes null; every other value as it is (positive revenues unchanged). */
+/** Task #940: a period whose results hold no revenue from operations: its Revenue is 0 (or blank), never the other income, and nothing is worked out from it. */
+export const NO_SALES_RATIOS = "not meaningful without revenue from operations";
+/** Why a growth rate between these two revenues is blank, or "" when it is worked out. */
+export const ratiosWhy = (...v: (number | null | undefined)[]) => (v.some((x) => x != null && x < 0) ? NOT_MEANINGFUL : v.some((x) => x === 0) ? NO_SALES_RATIOS : "");
+
+/** A revenue row as a margin or growth rate may use it: a negative or zero revenue becomes null; every other value as it is (positive revenues unchanged). */
 export function revenueForRatios(v: (number | null | undefined)[]): (number | null)[] {
-  return v.map((x) => (x != null && x < 0 ? null : x ?? null));
+  return v.map((x) => (x != null && x <= 0 ? null : x ?? null));
 }
 
 /** One line per period with a negative revenue: "Sep 2025: negative revenue as reported by the company; its margins and growth rates are not meaningful with negative revenue." */
 export function flaggedNotes(t?: unknown): string[] {
-  return (((t || {}) as Guarded).flagged || []).map((e) => `${e.period}: ${e.note || NEGATIVE_NOTE}; its margins and growth rates are ${e.ratios || NOT_MEANINGFUL}.`);
+  const all = ((t || {}) as Guarded).flagged || [], none = all.filter((e) => e.rule === "no_sales");
+  const out = all.filter((e) => e.rule !== "no_sales").map((e) => `${e.period}: ${e.note || NEGATIVE_NOTE}; its margins and growth rates are ${e.ratios || NOT_MEANINGFUL}.`);
+  // task #940: every such period in one line per wording, with the total income of up to three of them, else of the newest (a company can have twelve)
+  for (const note of new Set(none.map((e) => e.note))) {
+    const es = none.filter((e) => e.note === note), all3 = es.filter((e) => (e.totalIncome ?? 0) > 0), inc = es.length > 3 ? all3.slice(-1) : all3;
+    out.push(`${es.map((e) => e.period).join(", ")}: ${note}.${inc.length ? ` Total income was ${inc.map((e) => `₹${nf(e.totalIncome as number)} crore${es.length > 1 ? ` in ${e.period}` : ""}`).join(", ")}.` : ""} Margins and growth rates there are ${NO_SALES_RATIOS}.`);
+  }
+  return out;
 }
 
 const ROW_NAMES: Record<string, string> = { revenue: "revenue", total_income: "total income", operating_profit: "operating profit" };

@@ -457,7 +457,7 @@ class Company:
         eps = self.eps(i)
         v["revenue"], v["np"], v["ebitda"], v["cfo"], v["fcf"], v["capex"], v["cur_liab"] = rev, np_, op, cfo, fcf, capex, cl
         # task #789: revenue (and a lender's total income) is shown as reported, but no margin or growth is worked out from a negative one
-        neg = lambda x: (None, "neg_revenue") if x[0] is not None and x[0] < 0 else x   # noqa: E731
+        neg = lambda x: (None, "neg_revenue" if x[0] < 0 else "no_sales") if x[0] is not None and x[0] <= 0 else x   # noqa: E731
         base, rev_m = neg(self.base(i)), neg(rev)
         v["opm"] = _div(op, base, 100)
         v["npm"] = _div(np_, base, 100)
@@ -499,8 +499,8 @@ class Company:
         v["bvps"] = _div(eq, shares)
         # growth
         v["g_rev"] = self.pl_growth("revenue", i)
-        if v["g_rev"][1] is None and rev_m[1] == "neg_revenue":   # this year's revenue is negative (a negative base already says base_le0)
-            v["g_rev"] = (None, "neg_revenue")
+        if v["g_rev"][1] is None and rev_m[1] in ("neg_revenue", "no_sales"):   # this year's (a negative or zero base already says base_le0)
+            v["g_rev"] = (None, rev_m[1])
         v["g_np"] = self.pl_growth(self.np_key, i)
         prev_ok = self.prev_reason(i)
         guard = self.share_guard(i) if prev_ok is None else None

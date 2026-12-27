@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Dict, List, Optional
-from ..normalize.sanity import negative, ratio_revenue   # task #789
+from ..normalize.sanity import no_ratio, ratio_revenue   # task #789
 
 from ..normalize.common import crore, months_apart, to_number
 
@@ -15,6 +15,8 @@ def _pairs(table: dict, a: str, b: str):
 
 def _latest_ratio(table: dict, numerator: str, denominator: str, scale: float = 100) -> Optional[float]:
     for num, den in reversed(_pairs(table, numerator, denominator)):
+        if num is not None and den == 0 and denominator == "revenue":
+            return None   # task #940: no revenue from operations in the latest year: no margin, and never an earlier year's in its place
         if num is not None and den:
             if den < 0 and denominator in ("revenue", "total_income"):
                 return None   # task #789: no margin on a negative revenue ("not meaningful with negative revenue"; the ratio view says so)
@@ -73,8 +75,8 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
     if out["profit_growth_latest"] is None and len(qprofit) >= 5 and qprofit[-1] is not None and qprofit[-5] is not None and qprofit[-5] > 0:
         out["profit_growth_latest"] = round((qprofit[-1] / qprofit[-5] - 1) * 100, 2)
         out["growth_basis"] = "quarter"
-    if _growth(ratio_revenue(revenue)) is None and out["sales_growth_latest"] is not None and qrev and negative(qrev[-1]):   # from the quarters
-        out["sales_growth_latest"] = None   # task #789: the latest quarter's revenue is negative: no growth from it (its base already had to be > 0)
+    if _growth(ratio_revenue(revenue)) is None and out["sales_growth_latest"] is not None and qrev and no_ratio(qrev[-1]):   # from the quarters
+        out["sales_growth_latest"] = None   # task #789, #940: the latest quarter's revenue is negative or zero: no growth from it (its base already had to be > 0)
     out = {k: v for k, v in out.items() if k != "growth_basis" or v}
 
     # Cash conversion: align the latest year that has both CFO and PAT.

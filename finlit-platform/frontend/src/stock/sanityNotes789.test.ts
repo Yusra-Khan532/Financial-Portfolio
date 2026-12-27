@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NOT_MEANINGFUL, flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
+import { NOT_MEANINGFUL, NO_SALES_RATIOS, flaggedNotes, ratiosWhy, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
 import { finTiles } from "./derive";
 import type { Financials } from "../lib/api";
 
@@ -22,7 +22,7 @@ describe("sanity notes (#789)", () => {
   it("notes a negative revenue as reported and keeps its margins and growth out; positive revenues unchanged", () => {
     const t = { flagged: [{ period: "Sep 2025", periodEnd: "2025-09-30", rule: "negative_revenue", note: "negative revenue as reported by the company", ratios: NOT_MEANINGFUL }] };
     expect(flaggedNotes(t)).toEqual(["Sep 2025: negative revenue as reported by the company; its margins and growth rates are not meaningful with negative revenue."]);
-    expect(revenueForRatios([5.66, -6.82, 0, null, 14.82])).toEqual([5.66, null, 0, null, 14.82]);
+    expect(revenueForRatios([5.66, -6.82, 0, null, 14.82])).toEqual([5.66, null, null, null, 14.82]);   // task #940: a zero revenue gives no ratio either
     const fin = (rev: (number | null)[]) => ({ yearly: { pl: { unit: "Cr", period: "yearly", periods: ["FY24", "FY25", "FY26"], periodEnds: [], rows: { revenue: rev, net_profit: [-0.02, 8.46, -7.76] } },
       cf: { unit: "Cr", period: "yearly", periods: [], periodEnds: [], rows: {} } } } as unknown as Financials);
     const [rv, , , nm] = finTiles(fin([0.38, 31.59, -6.82]));
@@ -32,5 +32,17 @@ describe("sanity notes (#789)", () => {
     const [rv2, , , nm2] = finTiles(fin([0.38, 31.59, 40]));
     expect(rv2.delta).toBeCloseTo((40 / 31.59 - 1) * 100, 5);
     expect(nm2.value).toBeCloseTo((-7.76 / 40) * 100, 5);
+  });
+  it("says plainly when a period has no revenue from operations, with its total income, in one line (#940)", () => {
+    const note = "no revenue from operations in the company's results";
+    const e = (period: string, totalIncome: number | null) => ({ period, rule: "no_sales", note, ratios: NO_SALES_RATIOS, totalIncome });
+    expect(flaggedNotes({ flagged: [e("FY26", 96.22)] })).toEqual([
+      `FY26: ${note}. Total income was ₹96.22 crore. Margins and growth rates there are not meaningful without revenue from operations.`]);
+    expect(flaggedNotes({ flagged: [e("FY24", null), e("FY25", 125.08), e("FY26", 1234.5)] })).toEqual([
+      `FY24, FY25, FY26: ${note}. Total income was ₹125.08 crore in FY25, ₹1,234.50 crore in FY26. Margins and growth rates there are not meaningful without revenue from operations.`]);
+    expect(flaggedNotes({ flagged: [e("FY23", 1), e("FY24", 2), e("FY25", 3), e("FY26", 4)] })[0]).toContain("FY23, FY24, FY25, FY26: " + note + ". Total income was ₹4.00 crore in FY26. Margins");
+    expect(ratiosWhy(0, 5)).toBe(NO_SALES_RATIOS);
+    expect(ratiosWhy(-1, 0)).toBe(NOT_MEANINGFUL);
+    expect(ratiosWhy(5, null)).toBe("");
   });
 });
