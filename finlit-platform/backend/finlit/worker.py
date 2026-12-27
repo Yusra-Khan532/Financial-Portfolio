@@ -1796,6 +1796,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ns = sub.add_parser("queue-no-sales", help="once, by hand (task #940; finlit/nosales_queue.py): put the stored reports that showed other income as Revenue on the low queue; counts only without --go")
     p_ns.add_argument("--go", action="store_true", help="queue them (without it: counts only)")
     p_ns.add_argument("--max", type=int, default=250, help="reports queued in this run")
+    p_be = sub.add_parser("bank-exceptional", help="by hand (task #941; finlit/bank_exceptional.py): every changed cell of the banks' exceptional items, from the stored provider rows; writes nothing without --go")
+    p_be.add_argument("--go", action="store_true", help="put the banks with a changed cell on the low queue, to be built again")
     p_sl = sub.add_parser("refresh-scores-live", help="within minutes of a company's results being stored: recalculate its FinLit Prism rating (queued by refresh-results), one at a time, bounded (docs/REALTIME-SCORES.md)")
     p_sl.add_argument("--limit", type=int, default=0, help="companies per run (default RT_PRISM_PER_RUN, 20)")
     p_sl.add_argument("--max-minutes", type=float, default=12.0)
@@ -2937,6 +2939,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "queue-no-sales":
             from . import nosales_queue
             print(json.dumps(await nosales_queue.run(store, go=args.go, most=args.max)))
+            return 0
+        if args.cmd == "bank-exceptional":
+            from . import bank_exceptional
+            print(json.dumps(await bank_exceptional.run(store, go=args.go)))
             return 0
         if args.cmd in ("refresh-leadership", "backtest-leadership"):
             from datetime import date as _date

@@ -1,0 +1,41 @@
+symbol,table,period,period_end,row_before,gap_in_profit_before_tax_cr,published_cr,published_as,row_after_expected,state,source
+AUBANK,yearly,FY24,2024-03-31,blank,-76.80,76.80,cost,-76.80,confirmed,press on the results of 24 Apr 2024 (Zee Business); the bank's own filing says about 77
+AUBANK,quarterly,Mar 2024,2024-03-31,blank,-76.80,,,,not looked up,
+AXISBANK,yearly,FY23,2023-03-31,blank,-12489.82,12489.82,cost,-12489.82,confirmed,"the bank's results table for FY23, quoted by a web search; its investor presentation says 12,490"
+BANKBARODA,quarterly,Jun 2026,2026-06-30,blank,-5680.23,,,,not looked up,
+BANKINDIA,yearly,FY26,2026-03-31,blank,-518.80,518.80,cost,-518.80,confirmed,"NSE filing of 29 Jul 2025, consolidated, quarter to Jun 2025: -5,188,000,000 rupees"
+BANKINDIA,quarterly,Jun 2025,2025-06-30,blank,-518.80,,,,not looked up,
+CANBK,yearly,FY22,2022-03-31,blank,-1354.90,1354.90,cost,-1354.90,confirmed,"BSE filing of May 2022, consolidated, line 9 (7-8-9)"
+CENTRALBK,yearly,FY22,2022-03-31,blank,-544.52,544.52,cost,-544.52,confirmed,"BSE filing of May 2022, line E: 54,452 lakh"
+CENTRALBK,yearly,FY26,2026-03-31,blank,84.85,84.85,gain,84.85,confirmed,"NSE filing of 30 Apr 2026, consolidated: 8,485 lakh"
+CENTRALBK,quarterly,Jun 2025,2025-06-30,blank,84.85,,,,not looked up,
+FINOPB,yearly,FY26,2026-03-31,blank,-4.39,4.39,cost,-4.39,confirmed,NSE filing of 29 Apr 2026: 439 lakh (7-8-9)
+FINOPB,quarterly,Dec 2025,2025-12-31,blank,-3.10,,,,not looked up,
+FINOPB,quarterly,Mar 2026,2026-03-31,blank,-1.29,,,,not looked up,
+HDFCBANK,yearly,FY24,2024-03-31,blank,-1384.46,,,blank,stays blank,"not exceptional: 1,384.46 is the year's minority interest (results filed with the SEC, 20 Apr 2024)"
+HDFCBANK,yearly,FY25,2025-03-31,blank,-2647.92,,,blank,stays blank,"no published exceptional item found; probably the minority interest as in FY24, not confirmed"
+HDFCBANK,yearly,FY26,2026-03-31,blank,-3193.49,,,blank,stays blank,"no published exceptional item found; probably the minority interest as in FY24, not confirmed"
+HDFCBANK,quarterly,Mar 2024,2024-03-31,blank,-390.49,,,,not looked up,
+HDFCBANK,quarterly,Sep 2024,2024-09-30,blank,-801.53,,,,not looked up,
+HDFCBANK,quarterly,Mar 2025,2025-03-31,blank,-449.69,,,,not looked up,
+HDFCBANK,quarterly,Sep 2025,2025-09-30,blank,-753.10,,,,not looked up,
+HDFCBANK,quarterly,Mar 2026,2026-03-31,blank,-723.46,,,,not looked up,
+HDFCBANK,quarterly,Sep 2026,2026-09-30,blank,-837.06,,,,not looked up,
+IDFCFIRSTB,yearly,FY19,2019-03-31,blank,-2599.35,2599.35,cost,-2599.35,confirmed,"Business Standard, 5 Feb 2019; the bank's release says 2,599"
+INDIANB,yearly,FY26,2026-03-31,blank,-766.59,766.59,cost,-766.59,confirmed,"Business Standard, 24 Jul 2025, consolidated"
+INDIANB,quarterly,Jun 2025,2025-06-30,blank,-766.59,,,,not looked up,
+J&KBANK,yearly,FY22,2022-03-31,blank,-270.00,270.00,cost,-270.00,probable,"the year's column of the bank's results of Oct 2022, seen in a web search only"
+KOTAKBANK,yearly,FY25,2025-03-31,blank,3803.40,3803.40,gain,3803.40,confirmed,"the bank's results table for Jun 2024, consolidated, line 9 (7-8+9)"
+KOTAKBANK,yearly,FY26,2026-03-31,blank,367.79,367.79,gain,367.79,confirmed,press on the FY26 results (Whalesbook)
+KOTAKBANK,quarterly,Jun 2024,2024-06-30,blank,3803.40,,,,not looked up,
+KOTAKBANK,quarterly,Mar 2026,2026-03-31,blank,367.79,,,,not looked up,
+SBIN,yearly,FY19,2019-03-31,blank,466.48,466.48,gain,466.48,confirmed,"annual report, consolidated accounts 2019-20, previous year"
+SBIN,yearly,FY20,2020-03-31,blank,5781.56,5781.56,gain,5781.56,confirmed,"annual report, consolidated accounts 2019-20"
+SBIN,yearly,FY21,2021-03-31,blank,1367.27,1367.27,gain,1367.27,confirmed,"annual report, consolidated accounts 2020-21"
+SBIN,yearly,FY22,2022-03-31,blank,-7418.39,7418.39,cost,-7418.39,confirmed,"annual report, consolidated accounts 2021-22"
+SBIN,yearly,FY24,2024-03-31,blank,-7100.00,7100.00,cost,-7100.00,confirmed,"annual report, consolidated accounts 2023-24"
+SBIN,yearly,FY26,2026-03-31,blank,3026.57,3026.57,gain,3026.57,confirmed,"NSE filing of 8 May 2026, consolidated: 3,02,657 lakh"
+SBIN,quarterly,Dec 2023,2023-12-31,blank,-7100.00,,,,not looked up,
+SBIN,quarterly,Sep 2025,2025-09-30,blank,3026.57,,,,not looked up,
+SBIN,quarterly,Sep 2026,2026-09-30,blank,6879.26,,,,not looked up,
+UNIONBANK,yearly,FY20,2020-03-31,blank,-2509.98,2509.98,cost,-2509.98,confirmed,"the bank's notes to accounts, Mar 2020"
