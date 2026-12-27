@@ -129,6 +129,7 @@ async def test_the_job_loads_every_fact_and_the_pages_read_them(funds):
     assert mi["value"] and mi["source"] == d.SRC_MASTER_MIN and mi["note"] == d.MIN_NOTE and "out of date" in mi["note"]
     for k in ("exitLoad", "benchmark", "riskometer", "managers"):
         assert f[k]["unavailable"], k                                                          # no verified source: a reason, never a guess
+    assert f["managers"]["unavailable"] == "The fund house names them in the scheme's monthly factsheet."    # where a member finds them, in plain words
 
 
 @needs_db
