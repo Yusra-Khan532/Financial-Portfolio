@@ -327,7 +327,11 @@ def doc_text(doc: Dict[str, object], followups: Optional[Sequence[str]] = None) 
     document's sources. Every text check (the bank's code checks, the code grader, the "explains" check) reads the same points from it as from a
     text answer; the member still sees the document as drawn."""
     p = parts_of_doc(doc, followups)
-    lines = [p.lead] + [f"- {x}" for x in p.lead_points]
+    lines = [p.lead]
+    scope = next((str(b.get("text") or "") for b in doc.get("blocks") or [] if isinstance(b, dict) and b.get("kind") == "scope"), "")
+    if "FinLit answers this as:" in scope:      # the question FinLit answers in place of the one asked: the graders read it (leadcheck)
+        lines.append(" ".join(scope.split()))
+    lines += [f"- {x}" for x in p.lead_points]
     n = 0
     for key, head in HEADS:
         items = getattr(p, key) or ([p.missing[key]] if p.missing.get(key) else [])

@@ -3461,7 +3461,7 @@
    "id": "MKT-12",
    "bucket": "MKT",
    "subtopic": "Breadth and sectors",
-   "question": "How many Nifty 500 stocks are above their 200- day average?",
+   "question": "How many Nifty 500 stocks are above their 200-day average?",
    "asked_by": [
     "TR",
     "FM"
@@ -3892,7 +3892,7 @@
    "id": "COM-20",
    "bucket": "COM",
    "subtopic": "Valuation",
-   "question": "What are Zomato's P/E, EV/EBITDA and price-to- sales ratios now?",
+   "question": "What are Zomato's P/E, EV/EBITDA and price-to-sales ratios now?",
    "asked_by": [
     "RI",
     "AN"
@@ -4493,7 +4493,7 @@
    "id": "TRD-06",
    "bucket": "TRD",
    "subtopic": "Technical analysis",
-   "question": "Which stocks hit a 52-week high with above- average volume?",
+   "question": "Which stocks hit a 52-week high with above-average volume?",
    "asked_by": [
     "TR"
    ],
@@ -5270,7 +5270,7 @@
    "id": "BND-03",
    "bucket": "BND",
    "subtopic": "Yields and curves",
-   "question": "Is the US yield curve inverted now? What is the 2- year vs 10-year spread?",
+   "question": "Is the US yield curve inverted now? What is the 2-year vs 10-year spread?",
    "asked_by": [
     "FM",
     "EC"
@@ -6042,7 +6042,7 @@
    "id": "ECO-23",
    "bucket": "ECO",
    "subtopic": "Comparisons and long series",
-   "question": "What was the data before the latest revision (first- release vintage)?",
+   "question": "What was the data before the latest revision (first-release vintage)?",
    "asked_by": [
     "EC"
    ],
@@ -6190,7 +6190,7 @@
    "id": "FIS-12",
    "bucket": "FIS",
    "subtopic": "Taxes and revenue",
-   "question": "What changed in income tax slabs and capital- gains tax in the latest budget?",
+   "question": "What changed in income tax slabs and capital-gains tax in the latest budget?",
    "asked_by": [
     "RI",
     "RB",
@@ -7319,7 +7319,7 @@
    "id": "CTY-KR-03",
    "bucket": "CTY",
    "subtopic": "South Korea (KR)",
-   "question": "What do Korea's monthly exports say about E global trade?",
+   "question": "What do Korea's monthly exports say about global trade?",
    "asked_by": [
     "EC",
     "FM"
@@ -7331,7 +7331,7 @@
    "id": "CTY-KR-04",
    "bucket": "CTY",
    "subtopic": "South Korea (KR)",
-   "question": "Why is the Korean won weak, and what is the F Bank of Korea doing?",
+   "question": "Why is the Korean won weak, and what is the Bank of Korea doing?",
    "asked_by": [
     "FM",
     "EC"
@@ -7343,7 +7343,7 @@
    "id": "CTY-KR-05",
    "bucket": "CTY",
    "subtopic": "South Korea (KR)",
-   "question": "How do chaebol structures affect governance A and valuations?",
+   "question": "How do chaebol structures affect governance and valuations?",
    "asked_by": [
     "AN",
     "ST"
@@ -7355,7 +7355,7 @@
    "id": "CTY-JP-01",
    "bucket": "CTY",
    "subtopic": "Japan (JP)",
-   "question": "Why did Japanese stocks rally, and what are the F Tokyo Stock Exchange reforms?",
+   "question": "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
    "asked_by": [
     "FM",
     "HN"
@@ -7379,7 +7379,7 @@
    "id": "CTY-JP-03",
    "bucket": "CTY",
    "subtopic": "Japan (JP)",
-   "question": "What happens to global markets if the yen carry F trade unwinds?",
+   "question": "What happens to global markets if the yen carry trade unwinds?",
    "asked_by": [
     "FM"
    ],

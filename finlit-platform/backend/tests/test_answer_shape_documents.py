@@ -509,3 +509,53 @@ def test_an_institution_on_the_offered_questions_page_is_the_same_subject():
     doc = _general('The closest question FinLit answers is: "What is the repo rate now?"', "RBI monetary policy", faq="What is the repo rate now?",
                    blocks=[{"kind": "howtoread", "title": "What it means", "text": "6.00%, from 4 Dec 2026, after a 0.5-point rise.", "source": "s1"}])
     assert _verdict(question, doc) == "partial"          # the closest question, at most partial; never a fail for "another subject"
+
+
+# ---- the new frame (the coordinator, 27 Dec 2026): line one is the answer with its subject; the scope line says "FinLit answers this as: '…'"
+def _answered_as(verdict, as_q, meaning, faq=None):
+    doc = _general(verdict, "A page", faq=faq or as_q, blocks=[{"kind": "howtoread", "title": "What it means", "text": meaning, "source": "s1"}])
+    doc["blocks"][1]["text"] = f"From FinLit's Learn pages, as of 27 Dec 2026. FinLit answers this as: '{as_q}'"
+    return doc
+
+
+def test_the_same_question_in_other_words_may_pass():
+    question = "What is India's 10-year government bond yield today?"
+    doc = _answered_as("India's 10-year government bond yield was 6.52% on 24 Dec 2026.", "What is the 10-year bond yield in India?",
+                       "A higher yield means the government pays more to borrow for ten years.")
+    from finlit.ask import leadcheck as L
+    assert L.answered_as(A.doc_text(doc)) == "What is the 10-year bond yield in India?"
+    assert _verdict(question, doc) == "pass"
+
+
+def test_a_really_different_question_is_at_most_partial_and_another_measure_a_fail():
+    question = "How fast did China's economy grow, and how reliable are the figures?"
+    doc = _answered_as("China's economy grew 4.5% a year in Jul–Sep 2026.", "How fast is China growing?",
+                       "Growth slowed from 4.8% in the quarter before.")
+    assert _verdict(question, doc) == "partial"                       # "reliable" asked, never answered
+    said = _answered_as("China's economy grew 4.5% a year in Jul–Sep 2026; the figures are official estimates FinLit cannot check.",
+                        "How fast is China growing?", "Growth slowed from 4.8% in the quarter before, by the official figures, whose reliability is debated.")
+    assert _verdict(question, said) == "pass"                          # the missing part is said
+    other = _answered_as("Factor ETFs charge 0.3% to 0.5% a year, as of Dec 2026.", "Do factor ETFs cost more than a Nifty 50 ETF?", "They cost more.")
+    assert _verdict("Which Nifty 50 ETF has the lowest tracking error and expense ratio?", other) == "fail"
+
+
+def test_a_line_one_with_no_subject_and_no_period_on_a_question_about_now_is_a_fail():
+    q = "How much did foreign investors (FIIs) buy or sell this month?"
+    doc = _general("They bought a net ₹1,35,912 Cr on the exchanges.", "Flows", faq="Did foreign investors buy or sell in November 2026?",
+                   blocks=[{"kind": "howtoread", "title": "What it means", "text": "More money came in than went out.", "source": "s1"}])
+    assert _verdict(q, doc) == "fail"
+    dated = _general("Foreign investors bought a net ₹1,35,912 Cr on the exchanges in November 2026.", "Flows",
+                     faq="Did foreign investors buy or sell in November 2026?",
+                     blocks=[{"kind": "howtoread", "title": "What it means", "text": "More money came in than went out.", "source": "s1"}])
+    assert _verdict(q, dated) != "fail"
+
+
+def test_the_banks_questions_carry_no_stray_letter_from_the_pdf():
+    import json
+    import pathlib
+    import re
+    qs = json.loads((pathlib.Path(A.__file__).parent / "qbank.json").read_text(encoding="utf-8"))["questions"]
+    ok = re.compile(r"\b(?:Series|to|from|Tier|Class|Grade) A\b")                 # a funding round or a rating is a real "A"
+    stray = [q["id"] for q in qs if re.search(r"(?<=[a-z,]) (?!I\b)(?-i:[A-Z]) (?=[a-z])", ok.sub("", q["question"]))
+             or re.search(r"(?<=[a-z,]) (?-i:[B-HJ-Z]) (?=[A-Z])", q["question"]) or re.search(r"[a-z0-9]- [a-z]", q["question"])]
+    assert stray == []

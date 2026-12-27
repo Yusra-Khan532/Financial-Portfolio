@@ -275,6 +275,12 @@ def not_a_pass(question: Optional[str], text: Optional[str]) -> Optional[str]:
         said = text.lstrip()[len(CLOSEST):].strip().split("\n")[0].strip()
         faq_q = said.split("?")[0].strip() + "?" if "?" in said else said
         return None if (question.strip(), faq_q) in PINS else "it answers the closest question, not the one asked"
+    instead = answered_as(text)
+    if instead:                                   # the same question in other words may pass: every asked word in it or in the answer
+        if (question.strip(), instead) in PINS:
+            return None
+        missing = _missing_in_other_words(question, instead + " " + _BADGE.sub(" ", text))
+        return f"it answers \"{instead}\": asked word not answered: {', '.join(missing)}" if missing else None
     lead = faq_whole(text)
     if not lead or (question.strip(), lead[0]) in PINS:
         return None
@@ -310,10 +316,28 @@ def closest_offered(text: Optional[str]) -> Optional[str]:
     return (said.split("?")[0] + "?").strip()
 
 
+# The coordinator, 27 Dec 2026: the frame changes. Line one is the answer with its subject, and a document's scope line says "FinLit answers
+# this as: '...'" only where the question differs. The cap follows the QUESTION, not the frame: the same question in other words may pass, a
+# really different one is at most partial, and another company, country or measure is a fail. A document still opening with the old frame
+# ("The closest question FinLit answers is ...") stays at most partial.
+_ANSWERS_AS = re.compile(r"\bFinLit answers this as: ([\"“'‘])(.{3,300})")
+
+
+def answered_as(text: Optional[str]) -> Optional[str]:
+    """The question an answer says FinLit answers in its place ("FinLit answers this as: '...'"), or None. Pure: tested."""
+    for line in (text or "").splitlines():
+        m = _ANSWERS_AS.search(_BADGE.sub(" ", line))
+        if m:
+            rest = m.group(2)
+            end = max(rest.rfind(c) for c in "\"”'’")
+            return (rest[:end] if end > 0 else rest).strip()
+    return None
+
+
 def closest_answers(question: Optional[str], text: Optional[str]) -> Tuple[bool, str]:
-    """(False, why) when the closest question an answer offers is on another subject; (True, "") otherwise, and for an answer offering none, or
-    a pinned pair. Pure: tested."""
-    offered = closest_offered(text)
+    """(False, why) when the closest question an answer offers, or the question it says it answers instead, is on another subject; (True, "")
+    otherwise, and for an answer offering none, or a pinned pair. Pure: tested."""
+    offered = closest_offered(text) or answered_as(text)
     if not offered or not question or (question.strip(), offered) in PINS:
         return True, ""
     ok, why = answers_asked(question, offered, "")
@@ -443,3 +467,26 @@ def line_one_misses(question: Optional[str], text: Optional[str]) -> Optional[st
     if _NOW_ASK.search(question) and not _PERIOD.search(one):
         return "line one does not say when: the question asks about now"
     return None
+
+
+_PRONOUN_LEAD = re.compile(r"^(?:they|it|its|their|these|those|this|that|he|she)\b", re.I)
+
+
+def no_subject_no_period(question: Optional[str], text: Optional[str]) -> bool:
+    """A line one with no subject (it opens on a pronoun) and no period, on a question about now: a fail (the coordinator, 27 Dec 2026: MKT-17,
+    "They bought a net ..." for this month). Pure: tested."""
+    why = line_one_misses(question, text)
+    return bool(why and why.startswith("line one does not say when") and _PRONOUN_LEAD.match(line_one(text)))
+
+
+_IRREGULAR = {"grew": "grow", "grown": "grow", "rose": "rise", "risen": "rise", "fell": "fall", "fallen": "fall", "bought": "buy", "sold": "sell",
+              "paid": "pay", "spent": "spend", "lent": "lend", "held": "hold", "won": "win", "lost": "lose", "made": "make", "cut": "cut"}
+
+
+def _missing_in_other_words(question: str, said: str) -> list:
+    """The question's content words that the answer says in no form (the same word by its first four letters, "reliable" = "reliability",
+    or its irregular form, "grew" = "grow"): for the question FinLit says it answers in other words. Pure: tested."""
+    def forms(words: Set[str]) -> Set[str]:
+        return {(_IRREGULAR.get(w, w))[:4] for w in words}
+    have = forms(_words(said) | {w for w in re.findall(r"[a-z]+", said.lower())})
+    return sorted(w for w in _words(question) if (_IRREGULAR.get(w, w))[:4] not in have)

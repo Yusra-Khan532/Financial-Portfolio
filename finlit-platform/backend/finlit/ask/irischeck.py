@@ -151,6 +151,9 @@ def _verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text
         from .leadcheck import closest_answers  # the coordinator, 27 Dec 2026: the closest question offered must share the question's subject
         if not closest_answers(question, text)[0]:
             return "fail"
+        from .leadcheck import no_subject_no_period
+        if no_subject_no_period(question, text):
+            return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
     return "partial" if s >= rule["partial"] else "fail"
