@@ -46,6 +46,16 @@ describe("which visit opens on it (public/theme-init.js)", () => {
   });
 });
 
+describe("the headline before the site's serif has come", () => {
+  it("stands in the reader's own serif at our font's width, upright and slanted, after our font and before the plain ones", () => {
+    const v = read("src/landing/r926/views.css");
+    const faces = [...v.matchAll(/@font-face \{ font-family: "(fl-\w+)"; font-style: (\w+); src: (.*?); size-adjust: ([\d.]+)%; \}/g)].map((m) => [m[1], m[2]]);
+    expect(faces).toEqual(["fl-georgia", "fl-noto", "fl-times"].flatMap((f) => [[f, "normal"], [f, "italic"]]));
+    expect(v).not.toMatch(/@font-face[^}]*url\(/);   // nothing more to fetch
+    expect(v).toContain('font-family: "Source Serif 4 Variable", "Source Serif 4", "fl-georgia", "fl-noto", "fl-times", Georgia,');
+  });
+});
+
 describe("the app takes it over", () => {
   it("the same elements, one h1, what was typed and the cursor kept, the reader where they were", () => {
     sentPage("home");

@@ -116,3 +116,13 @@ html.lp926 {
 html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
 html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
 html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }
+
+/* Task #666: the headline is on screen about a second before the site's serif has come. Until then the reader's own serif stands in at our font's width, so
+   the lines keep their length when it comes. Widths measured at 40 and 64 px: Georgia (iPhone, Mac, Windows), Noto Serif (Android), Times (the rest). */
+@font-face { font-family: "fl-georgia"; font-style: normal; src: local("Georgia"); size-adjust: 108.7%; }
+@font-face { font-family: "fl-georgia"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); size-adjust: 105.5%; }
+@font-face { font-family: "fl-noto"; font-style: normal; src: local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); size-adjust: 100.4%; }
+@font-face { font-family: "fl-noto"; font-style: italic; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); size-adjust: 102.8%; }
+@font-face { font-family: "fl-times"; font-style: normal; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"); size-adjust: 120.5%; }
+@font-face { font-family: "fl-times"; font-style: italic; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"); size-adjust: 120.7%; }
+html.lp926[data-text-first="home"] body .hh-top #hh-title, html.lp926[data-text-first="home"] body .hh-top #hh-title em { font-family: "Source Serif 4 Variable", "Source Serif 4", "fl-georgia", "fl-noto", "fl-times", Georgia, "Times New Roman", serif; }
