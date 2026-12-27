@@ -743,6 +743,18 @@ ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ..
         # read the GST figure (B7's dry run, 23 Dec 2026)
         (re.compile(r"\bcollections?\b|\bmop[- ]up\b", re.I), ("read",)),
     )),
+    # OWN-AI (the coordinator's C2, 27 Dec 2026, B7's reach list): "How are equity and debt mutual funds taxed now?" (MFD-23) read fund flows
+    # and fund categories, while the income-tax doc's "What it covers" says it ("gains on listed shares and equity mutual funds are taxed at
+    # flat rates set by how long they were held; gains on debt funds bought on or after 1 April 2023 ... at slab rates") and its "Tax on
+    # investment gains" gives the rates. Only tax on what that doc covers: mutual funds, shares and their gains, the slabs and the regimes;
+    # never GST, a REIT's or a bond's distributions, a company's tax, shares held abroad (taxed otherwise; reported in Schedule FA), the
+    # grandfathering of old gains, or a comparison with PMS or AIFs: the doc's rates would answer those wrongly or in part (the 623, 27 Dec 2026).
+    (re.compile(r"\b(?:tax(?:ed|es|ation)?|ltcg|stcg)\b", re.I), "/learn/economy/income-tax-and-capital-gains", (
+        (re.compile(r"^(?!.*\b(?:gst|reits?|invits?|bonds?|nri|dividend distribution|corporate tax|us|u\.s(?=\.)|american|foreign|overseas|abroad|international|global|schedule fa|lrs|grandfather\w*|pms|aifs?|compare\w*|versus|vs)\b).*\b(?:(?:equity|debt|hybrid|mutual|index)"
+                    r" funds?|mutual funds?|shares?|stocks?|capital gains?|ltcg|stcg)\b", re.I | re.S), ("what", "cg")),
+        (re.compile(r"^(?!.*\b(?:gst|reits?|invits?|bonds?|nri|corporate tax|us|u\.s(?=\.)|foreign|overseas|abroad|schedule fa)\b).*\b(?:income[- ]tax|tax slabs?|slab rates?|tax regimes?|"
+                    r"(?:old|new) regime|rebate)\b", re.I | re.S), ("glance", "slabs")),
+    )),
 )
 
 
