@@ -408,15 +408,21 @@ def _apply_applicability(ratio_view: dict, lender: bool, equity: Optional[float]
 
 
 # ------------------------------------------------------------------------------------------------ FinLit's own ROCE (27 Dec 2026, coordinator)
-# The provider's ROCE could be rebuilt from the statements FinLit shows for only about one company in three (its numerator is trailing twelve
-# months, its capital most likely the half-year balance sheet FinLit doesn't hold; VEDL 51.73 against 10 to 14 on every basis), and its file
-# will not be refreshed once the provider stops. So every page shows FinLit's own, with its working:
-#   latest  - the last four quarters' profit before tax + finance costs, over total assets less current liabilities at the newest balance sheet
-#             FinLit holds, both dates in the note; where four quarters aren't held, the latest full year on the same formula, labelled as that year
-#   history - whole years only: each year's profit before tax + finance costs over that year's end capital (the latest figure is never drawn as
-#             one more year)
-#   blank, with the reason - banks and other lenders, insurers, capital zero or negative, statements older than 18 months; a loss stands negative.
-# FINLIT_ROCE_BASIS=provider (one setting) brings back the provider's figure, which stays in its stored raw file, on the next rebuild.
+# The provider's ROCE is RIGHT on its own basis: the last four quarters' profit before tax + finance costs over total assets less current
+# liabilities at the newest half-year balance sheet (30 Sep 2026). Read from four companies' own Q2 FY27 filings stored by FinLit, it reproduces
+# to the hundredth: IKS 12.17, CPPLUS 21.42, VEDL 51.73, GABRIEL 9.94 (tests/test_finlit_roce.py FOUR). Each had bought, raised or split off
+# capital since March, which is why no basis on FinLit's 31 Mar balance sheet gives it. Its file will not be refreshed once the provider stops
+# (22 Jan 2027 in the code, provisional), so FinLit works out its own on the same basis wherever it holds the half-year sheet:
+#   latest  - rule C: the last four quarters' PBT + finance costs over the capital of the newest sheet held (RESULTS-READER's filed half-year
+#             sheet, resultsread/statements.newest_sheet), only when that sheet is dated on or after the quarters' last half-year end; rule B
+#             otherwise: the latest full year, profit and capital of one date, labelled "FY26 · year to Mar 2026" (also where capital moved by
+#             more than a third between the year end and the half-year sheet, or where four quarters aren't held); never four quarters over an
+#             older capital
+#   history - whole years only: each year's PBT + finance costs over that year's end capital (the latest figure is never drawn as one more year)
+#   blank, with the reason - banks and other lenders, insurers, capital zero or negative, statements over 18 months old, the quarters FinLit
+#             holds incomplete; a loss stands negative.
+# Nothing a member sees changes until the switch (feature_flags "roce_finlit", finlit/roce_switch.py): until then the provider's figure is served
+# everywhere and FinLit's is stored beside it, unserved ("roceFinlit"). FINLIT_ROCE_BASIS=provider stops working out FinLit's at all.
 ROCE_BASIS = os.getenv("FINLIT_ROCE_BASIS", "finlit")
 ROCE_STALE_DAYS = 548                 # 18 months
 ROCE_LENDER = "ROCE is not shown for banks and other lenders: their borrowings are their raw material, so capital employed has no meaning."

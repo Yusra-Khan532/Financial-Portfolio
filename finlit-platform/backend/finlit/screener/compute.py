@@ -288,6 +288,9 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["roce_finlit_value"] = _n(((mine or {}).get("latest") or {}).get("value"))
     out["roce_3y_finlit"] = _mean([_n(x) for x in ((mine or {}).get("history") or [])][-3:]) if mine else None
     out["roce_c"] = 1.0 if ((mine or {}).get("latest") or {}).get("roceBasis") == "C" else 0.0
+    # blank for a stated reason that means ROCE doesn't apply (a lender, an insurer, capital zero or negative): out of the switch's base
+    why = str((mine or {}).get("blank") or "")
+    out["roce_out"] = 1.0 if why.startswith(("ROCE is not shown for", "No ROCE: total assets less current liabilities")) else 0.0
     # the provider's figure: the served one until the switch, then the one kept beside it
     out["roce_provider"] = _n(prov.get("value")) if (served_finlit and prov) else out.get("roce")
     out["roce_3y_provider"] = _mean([_n(x) for x in (prov.get("history") or [])][-3:]) if (served_finlit and prov) else out.get("roce_3y")

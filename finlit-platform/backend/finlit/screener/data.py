@@ -176,7 +176,7 @@ ROCE_SERVE: Dict[str, bool] = {"on": False}   # the switch, read from feature_fl
 
 class Table:
     def _roce_one_basis(self, fin: List[bool], prov: List[float], prov3: List[float], c: Optional[List[bool]] = None,
-                        mine: Optional[List[float]] = None, mine3: Optional[List[float]] = None) -> str:
+                        mine: Optional[List[float]] = None, mine3: Optional[List[float]] = None, out: Optional[List[bool]] = None) -> str:
         """One basis in the ROCE column, never a mix. Until the switch (feature_flags "roce_finlit", ROCE_SERVE) every row shows the
         provider's figure, as before; with it on, every row shows FinLit's own (snapshot.finlit_roce, stored beside at each build), and a row
         without it shows none. The whole column moves at once. roce_share / roce_c_share say how far the rows are: the switch may be turned on
@@ -186,9 +186,13 @@ class Table:
         c = c or [False] * n
         mine = mine or [NAN] * n
         mine3 = mine3 or [NAN] * n
-        big = [i for i, cap in enumerate(caps) if cap == cap and cap > ROCE_SWITCH_CAP]
+        out = out or [False] * n
+        # the base: rows above the cap, less those where ROCE doesn't apply for a stated reason (lender, insurer, capital zero or negative);
+        # "carrying FinLit's figure" means a figure, not a blank (coordinator, 27 Dec 2026)
+        big = [i for i, cap in enumerate(caps) if cap == cap and cap > ROCE_SWITCH_CAP and not out[i]]
         with_fig = [i for i in big if fin[i] and mine[i] == mine[i]]
-        self.roce_share = round(len([i for i in big if fin[i]]) / len(big), 4) if big else 0.0
+        self.roce_share = round(len(with_fig) / len(big), 4) if big else 0.0
+        self.roce_out = sum(1 for i, cap in enumerate(caps) if cap == cap and cap > ROCE_SWITCH_CAP and out[i])
         self.roce_c_share = round(sum(c[i] for i in with_fig) / len(with_fig), 4) if with_fig else 0.0
         on_finlit = bool(ROCE_SERVE["on"])
         for i in range(n):
@@ -224,13 +228,14 @@ class Table:
         self.q_end: List[float] = []   # the quarter-end (yyyymmdd) the company's q_* figures are for; NaN when not stored
         self.p2_fy: List[float] = []   # Phase 2 pack 04: the year FY means for the company (2026 for FY26); NaN when not stored
         roce_fin: List[bool] = []; roce_prov: List[float] = []; roce3_prov: List[float] = []; roce_c: List[bool] = []
-        roce_mine: List[float] = []; roce3_mine: List[float] = []
+        roce_mine: List[float] = []; roce3_mine: List[float] = []; roce_out: List[bool] = []
         for r in rows:
             raw = r.get("metrics")
             m: Dict[str, Any] = json.loads(raw) if isinstance(raw, str) else (raw or {})
             roce_fin.append(_num(m.get("roce_finlit")) == 1.0)
             roce_c.append(_num(m.get("roce_c")) == 1.0)
             roce_mine.append(_num(m.get("roce_finlit_value")))
+            roce_out.append(_num(m.get("roce_out")) == 1.0)
             roce3_mine.append(_num(m.get("roce_3y_finlit")))
             roce_prov.append(_num(m.get("roce_provider")))
             roce3_prov.append(_num(m.get("roce_3y_provider")))
@@ -260,7 +265,7 @@ class Table:
             self.ax_sig_fy.append(m.get("ax_sig_fy") if isinstance(m.get("ax_sig_fy"), str) else None)
             self.ax_miss.append(m.get("ax_miss") if isinstance(m.get("ax_miss"), dict) else {})
             self.ax_ready.append(isinstance(m.get("ax_miss"), dict) and _num(m.get("m_ver")) >= METRICS_VERSION)
-        self.roce_basis = self._roce_one_basis(roce_fin, roce_prov, roce3_prov, roce_c, roce_mine, roce3_mine)
+        self.roce_basis = self._roce_one_basis(roce_fin, roce_prov, roce3_prov, roce_c, roce_mine, roce3_mine, roce_out)
         self.sector, self.sector_alias = _tidy_sectors(self.sector)   # variant spellings of one sector share a label in the filter, the cap and the tables; the stored label is untouched
         self.industry, self.industry_alias = _tidy_sectors(self.industry)   # the same for industries ("Oil, Gas & Consumable Fuels" and "Oil Gas & Consumable Fuels" are one)
         self.sector_label, _ = _tidy_sectors(self.sector_label)   # same merge of spellings; the prebuilt screens group, cap and tag on this field

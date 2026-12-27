@@ -157,6 +157,12 @@ def test_the_screener_column_holds_one_basis_and_moves_whole_at_the_switch(monke
     t = data.Table(rows, {}, {})                                           # the switch off (as merged): the provider's figure in every row
     assert t.roce_basis == "provider" and [t.cols["roce"][t.symbols.index(s)] for s in ("A", "B", "OLD")] == [51.73, 20.0, 9.0]
     assert t.roce_share == 1.0 and t.roce_c_share == 0.5                    # what the switch guard reads
+    # a blank leaves nothing to count: a row with no figure (a gap of ours) counts against the share, one blank for a stated reason (a
+    # lender) leaves the base
+    gap = {"symbol": "GAP", "name": "GAP", "metrics": json.dumps({"market_cap": 5000, "roce": 10.0, "roce_finlit": 1.0, "roce_out": 0.0})}
+    lender = {"symbol": "BANK", "name": "BANK", "metrics": json.dumps({"market_cap": 5000, "roce": 12.0, "roce_finlit": 1.0, "roce_out": 1.0})}
+    t = data.Table(rows + [gap, lender], {}, {})
+    assert t.roce_share == round(2 / 3, 4) and t.roce_out == 1
     monkeypatch.setitem(data.ROCE_SERVE, "on", True)
     t = data.Table(rows, {}, {})                                           # on: FinLit's own in every row at once; a row without it shows none
     assert t.roce_basis == "finlit" and t.cols["roce"][t.symbols.index("A")] == 14.79 and math.isnan(t.cols["roce"][t.symbols.index("OLD")])
@@ -215,3 +221,28 @@ def test_a_rebuild_before_the_switch_serves_every_roce_exactly_as_before(relianc
         served = redact_section("ratios", json.loads(json.dumps(r)), plan)
         assert "roceFinlit" not in served and "roceProvider" not in served
         assert served["latest"].get("roce", {}).get("value") in (7.29, None)               # None: a plan that can't see ROCE
+
+
+# Four companies read from their own Q2 FY27 filings stored by FinLit (27 Dec 2026): the provider's ROCE is the last four quarters' PBT +
+# finance costs over total assets less current liabilities at 30 Sep 2026, to the hundredth. Each bought, raised or split off capital since
+# March, so FinLit shows the labelled year for them until the capital line no longer applies (rule C needs capital within a third of the year end).
+FOUR = {   # symbol: (four quarters' PBT, finance costs, capital at 31 Mar 2026 in Rs Cr, filed 30 Sep 2026 sheet in rupees, provider's ROCE)
+    "IKS": ([231.77, 258.36, 256.25, 273.21], [23.34, 12.68, 10.11, 101.92], 3297.83, (109938.94e6, 14005.51e6), 12.17),
+    "CPPLUS": ([127.24, 227.92, 190.63, 251.86], [5.08, 7.69, 4.31, 5.96], 2013.06, (67244.81e6, 28934.98e6), 21.42),
+    "VEDL": ([4746.0, 5908.0, 7189.0, 8390.0], [989.0, 737.0, 662.0, 696.0], 198214.0, (88445e7, 31771e7), 51.73),
+    "GABRIEL": ([71.92, 91.79, 90.52, 99.87], [3.2, 5.29, 5.98, 14.73], 2182.83, (50398.09e6, 11843.74e6), 9.94),
+}
+
+
+def test_four_filed_september_sheets_reproduce_the_providers_roce_and_the_capital_line_sends_them_to_the_year():
+    for sym, (pbt, fc, mar_cap, (ta, cl), provider) in FOUR.items():
+        sheet = {"period_end": "2026-09-30", "assets": ta, "currentLiabilities": cl}
+        sep_cap = (ta - cl) / 1e7
+        # the same capital at the year end: rule C, and the provider's figure exactly
+        pl, pl_q, bs = tables(pbt_q=tuple(pbt), fc_q=tuple(fc), ta=(sep_cap * 2, sep_cap + 1000.0), cl=(sep_cap, 1000.0))
+        e = run(view(), pl, pl_q, bs, symbol=sym, sheet=sheet)["latest"]["roce"]
+        assert e["roceBasis"] == "C" and e["value"] == provider, sym
+        # the real March capital: moved by more than a third, so the labelled year, with both capitals in the note
+        pl, pl_q, bs = tables(pbt_q=tuple(pbt), fc_q=tuple(fc), ta=(mar_cap * 2, mar_cap + 1000.0), cl=(mar_cap, 1000.0))
+        e = run(view(), pl, pl_q, bs, symbol=sym, sheet=sheet)["latest"]["roce"]
+        assert e["roceBasis"] == "B" and "Capital changed by more than a third" in e["note"], sym
