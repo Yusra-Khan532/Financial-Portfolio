@@ -685,3 +685,60 @@ def test_a_glossary_name_is_written_as_the_member_wrote_it_and_anti_dilution_is_
     terms = [b["term"] for b in _hon("What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?")["blocks"]
              if b["kind"] == "definition"]
     assert "Dilution" not in terms and terms[:2] == ["Liquidation preference", "Pro-rata rights"]
+
+
+# The coordinator's read of the third run (27 Dec 2026, 10:30), by rule.
+@pytest.mark.parametrize("question,unnamed", [
+    ("Why did the stock fall 8% today?", True),                                            # COM-42
+    ("How much capital does the bank hold above the minimum (CRAR, CET1)?", True),         # BNK-09
+    ("What is the promoter holding, and how much of it is pledged?", True),                # COM-30
+    ("What happens to my shares if the company delists?", False),                          # any company
+    ("Why did the bank stocks fall?", False),
+    ("What are the rules on promoter pledges in India?", False),
+    ("How did Reliance Industries do last quarter?", False),
+])
+def test_point_3_a_question_about_one_company_that_names_none_gets_no_document(question, unnamed):
+    assert G.one_company_unnamed(question) is unnamed
+    if unnamed:
+        assert G.general(question, [_p("lead", "fact", "Promoters held 66.51% on 30 Sep 2026.", "Who owns it", "own")], []) is None
+
+
+def test_point_4_a_ranking_asked_says_it_is_not_held_first_and_the_meaning_follows():
+    gl = {"role": "lead", "kind": "definition", "text": "Current-account and savings-account deposits as a share of a bank's total deposits.",
+          "source": "FinLit Glossary › CASA ratio", "link": "finlitventures.com/glossary#casa-ratio", "date": "27 Dec 2026"}
+    doc = G.not_held("Which private banks have the highest CASA ratio, and how has it changed over the year?", [gl])            # M6-5
+    assert doc is not None and D.validate(doc) == [] and _kinds(doc) == ["verdict", "definition", "sources"]
+    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+    assert doc["blocks"][1]["term"] == "CASA ratio"
+    doc = G.not_held("What is the CASA ratio telling us?", [gl])
+    assert _kinds(doc)[:2] == ["verdict", "nothold"]                                       # no ranking: the meaning leads, as before
+
+
+@pytest.mark.parametrize("line,page,heading,want", [
+    ("Finance, policy and regulation: The RBI raised the repo rate to 6.00% on 4 Dec 2026.", "Finance", "Policy and regulation",
+     "The RBI raised the repo rate to 6.00% on 4 Dec 2026."),
+    ("Banks, Risks and who is most exposed: 5. Rising bond yields. Banks are required to keep part of their funds in government bonds.",
+     "Banks", "5. Rising bond yields", "Banks are required to keep part of their funds in government bonds."),
+    ("Private Sector Bank, Growth drivers: How banking is changing. The private banks' cash-machine network is shrinking.",
+     "Private Sector Bank", "How banking is changing", "The private banks' cash-machine network is shrinking."),
+    ("Cement & Cement Products, profitability and margins: Margins fell to 13%.", "Cement & Cement Products", "Profitability and margins",
+     "In Cement & Cement Products, margins fell to 13%."),
+    ("Growth drivers :: Exports rose 12%.", "Textiles", "Growth drivers", "In Textiles, exports rose 12%."),     # its subject named
+    ("China, India and Japan: growth held up.", "Global growth", "Asia", "China, India and Japan: growth held up."),   # no heading
+])
+def test_point_5_a_page_heading_is_never_line_one(line, page, heading, want):
+    assert G.no_heading(line, {"source": f"FinLit Learn: {page} › {heading}"}) == want
+
+
+def test_point_6_a_line_to_the_member_names_what_is_theirs_in_the_question_s_words():
+    assert G.yours("You still own them, but they no longer trade on that exchange.", "What happens to my shares if the company delists?") == \
+        "You still own your shares, but they no longer trade on that exchange."                                                     # DEA-15
+    assert G.yours("Neither is known in advance: it depends on how prices move after the money goes in.",
+                   "SIP or lump sum: which works better when markets are high?") == \
+        "Which works better, SIP or lump sum, isn't known in advance: it depends on how prices move after the money goes in."      # MFD-22
+    assert G.yours("You pay tax on it.", "How are gold ETFs taxed?") == "You pay tax on it."                    # nothing of theirs named
+
+
+def test_point_7_units_are_written_in_full():
+    assert G.crore("India's current account deficit is $19.2 bn, 0.23 pts more; ₹5 Cr.") == \
+        "India's current account deficit is $19.2 billion, 0.23 points more; ₹5 crore."

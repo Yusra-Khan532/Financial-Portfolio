@@ -24,6 +24,7 @@ from . import answerdoc as D
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
                       faq_lead, strict_match)
 from .asksubject import _FIRST_CLAUSE
+from .faqlead import _names as _qnames
 from .faqlead import ANSWERED_AS, answer_line, shares_subject, unframed
 from .faqlead import straight as _straight
 
@@ -132,7 +133,8 @@ class _Made:
         return "{" + cid + "}"
 
     def named(self, text: str, sid: str, date: str) -> str:
-        """The words with each figure named by a text cell of its page, so that no figure stands typed."""
+        """The words with each figure named by a text cell of its page, so that no figure stands typed; units in full (crore, billion)."""
+        text = crore(text)
         def cell(m: "re.Match[str]") -> str:
             shown = m.group(0).strip()
             if not re.search(r"\d", shown) or D._PERIOD.fullmatch(shown):
@@ -418,9 +420,28 @@ def _new_figures(sentences: Sequence[str], said: str) -> List[str]:
     return out
 
 
+_ONE_COMPANY = re.compile(r"^(?:(?!\b(?:if|when|once|after|before|whether)\b).){0,40}?\b(?:the|this|that) (?:stock|share|company|bank|firm|business|"
+                          r"insurer|lender|scrip)(?:'s)?\b(?! (?:market|sector|industry|index|exchange|stock|share|compan|bank|fund)\w*\b)", re.I)
+_OWN_MEASURE = re.compile(r"\b(?:promoter (?:holding|stake)|pledged?|CRAR|CET1|capital adequacy|record date|order book|management guidance|"
+                          r"contingent liabilit\w+|related[- ]party)\b", re.I)
+_MANY = re.compile(r"\b(?:companies|banks|stocks|shares|firms|sectors?|industr\w+|indices|index|funds|market|in India|rules?|SEBI|RBI)\b", re.I)
+
+
+def one_company_unnamed(question: str) -> bool:
+    """A question about one company that names none (the coordinator, 27 Dec 2026, point 3): "Why did the stock fall 8% today?", "How much
+    capital does the bank hold above the minimum?", "What is the promoter holding, and how much of it is pledged?". FinLit asks which
+    company; no industry or page's company leads. "What happens to my shares if the company delists?" is about any company: not this."""
+    q = " ".join(str(question or "").split())
+    if {n for n in _qnames(q) if n[:5] not in _GENERAL} - {"crar", "cet1"}:
+        return False                                              # a name is given
+    return bool(_ONE_COMPANY.search(q)) or (bool(_OWN_MEASURE.search(q)) and not _MANY.search(q))
+
+
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
+    if one_company_unnamed(question):
+        return None                                               # which company? FinLit asks; no document leads with another one
     pieces = [_dated({**p, "text": unframed(str(p.get("text") or ""))}) for p in pieces or [] if isinstance(p, dict) and str(p.get("text") or "").strip()]
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
@@ -446,6 +467,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             formula, line = line, worked[0]
             rest = [x for x in rest if x != line]
     if line:
+        line = no_heading(line, lead)                             # "Finance, policy and regulation: ..." is no line one (the coordinator)
         held = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
         line = _with_subject(line, held)
         line = answer_line(line, held) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
@@ -456,7 +478,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
             line = _with_subject(line, held)
             line = answer_line(line, held) if held.endswith("?") else line
             line = _with_period(line, held) if line else line
-    line = crore(line)                                            # "crore" in full on line one, as the coordinator wrote MKT-17
+    line = yours(crore(line), question, str(lead.get("asked") or "")) if line else line   # "You still own them" -> "your shares"
     if not sid or not line:
         return None
     made.fresh([line])
@@ -595,9 +617,59 @@ def _year_before(label: str) -> str:
     return _YEAR.sub(lambda m: str(int(m.group(1)) - 1) + (f"-{int(m.group(2)) - 1:02d}" if m.group(2) else ""), label)
 
 
+_BARE_NOUN = set("revenue revenues margin margins profit profits sales demand volumes prices output exports imports earnings growth costs".split())
+
+
+def no_heading(line: str, piece: Dict[str, Any]) -> str:
+    """Line one without the page's heading in front of it (the coordinator, 27 Dec 2026, point 5): "Finance, policy and regulation: The RBI
+    raised ..." is "The RBI raised ..."; "Banks, Risks and who is most exposed: 5. Rising bond yields. Banks are ..." is "Banks are ...";
+    "Growth drivers :: ..." too. The sentence left names its own subject; a line that is nothing but its heading is no line."""
+    text = str(line or "")
+    page = _page(piece)
+    section = r"(?:[a-z][a-z ,&'-]{2,60}?|Risks and who is most exposed|Growth drivers|Policy and regulation|Demand and market size)"
+    m = re.match(r"^" + re.escape(page) + r", " + section + r":\s{1,3}", text) if page else None   # the page's own name, then a section
+    m = m or re.match(r"^[A-Z][A-Za-z &'-]{2,60}?\s::\s{1,3}", text)
+    if not m:
+        return text
+    rest = text[m.end():]
+    heading = _heading(piece.get("source") or "")
+    t = re.match(r"^(?:\d{1,2}\.\s{1,3})?([^.]{2,80}?)\.\s{1,3}(?=[A-Z₹0-9])", rest)
+    if t and (not re.search(r"\d", t.group(1)) and len(t.group(1).split()) <= 8
+              and (t.group(1).strip().lower() in heading.lower() or re.match(r"^\d{1,2}\.", rest))):
+        rest = rest[t.end():]                                     # "5. Rising bond yields." / "How banking is changing.": the section's title
+    rest = rest.strip()
+    first = rest.split()[0].lower() if rest.split() else ""
+    if page and first in _BARE_NOUN and page.lower() not in rest.lower():
+        return f"In {page}, {rest[:1].lower()}{rest[1:]}"            # "Margins fell to 13%." names no subject: "In Cement, margins fell ..."
+    return rest[:1].upper() + rest[1:] if rest else ""
+
+
+def yours(line: str, question: str, held: str = "") -> str:
+    """A line that speaks to the member names what is theirs in the question's words (the coordinator, 27 Dec 2026, point 6): "You still own
+    them" to "What happens to my shares ...?" is "You still own your shares"; "Neither is known in advance" to "SIP or lump sum: which works
+    better ...?" is "Which works better, SIP or lump sum, isn't known in advance". Else the line as it is."""
+    asked = " ".join(str(question or "").split())
+    m = re.match(r"^(You\b[^.;:]{0,60}?\b)(them|it)\b", line)
+    mine = re.search(r"\bmy ((?:[a-z-]+ ){0,2}?[a-z-]+?)(?= if\b| when\b| after\b| in\b| on\b| for\b|[?,]|$)", asked, re.I)
+    if m and mine:
+        return f"{m.group(1)}your {mine.group(1)}{line[m.end():]}"
+    n = re.match(r"^Neither is (known|certain|clear)( in advance)?\b", line)
+    alt = re.search(r"\b([A-Za-z][\w -]{1,30}?) or ([A-Za-z][\w -]{1,30}?)(?=[:?,])", asked)
+    which = re.search(r"\bwhich (\w+(?: \w+)?)(?= when\b| if\b| for\b| in\b|\?)", asked, re.I)
+    if n and alt and which:
+        return f"Which {which.group(1)}, {alt.group(1)} or {alt.group(2)}, isn't {n.group(1)}{n.group(2) or ''}{line[n.end():]}"
+    return line
+
+
 def crore(line: str) -> str:
-    """"Cr" in full in the lines made from cells (the coordinator, 27 Dec 2026): "₹2.17 lakh crore", "₹10,768 crore"."""
-    return re.sub(r"(?<=[\d\s])Cr\b\.?(?=[\s,;:.)]|$)", "crore", line)
+    """Units in full in what the document says (the coordinator, 27 Dec 2026): "Cr" is "crore" ("₹2.17 lakh crore"), "bn" is "billion",
+    "pts" is "points"."""
+    end = r"(?=\.(?:\s{1,3}[A-Z" + D.RUPEE + r"0-9(]|\s{0,3}$))"          # a sentence's own full stop stays ("₹10,000 crore.")
+    line = str(line or "")
+    for short, full in (("Cr", "crore"), ("pts", "points"), ("bn", "billion")):
+        line = re.sub(r"(?<=[\d\s])" + short + end, full, line)
+        line = re.sub(r"(?<=[\d\s])" + short + r"\b\.?(?=[\s,;:)]|$)", full, line)   # "Cr." inside a sentence is the short form
+    return line
 
 
 def table_line(question: str, piece: Dict[str, Any]) -> str:
@@ -683,6 +755,10 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
 NOT_HELD = "FinLit doesn't hold an answer to the rest of this question."
 
 
+RANKING = re.compile(r"\b(?:which|what)\b[^?]{0,60}?\b(?:highest|lowest|largest|biggest|smallest|most|least|best|worst|top|beaten|beat|"
+                     r"outperform\w*|leading|cheapest|costliest)\b|\btop \d{1,3}\b|\brank(?:ed|ing|s)?\b", re.I)
+
+
 def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No FAQ, table or sentence on the question's subject (the coordinator, 27 Dec 2026, point C): the Glossary's meaning of the term the
     question names comes first, then one line on what is not held; no document is made of something else. None when the question names no
@@ -702,9 +778,15 @@ def not_held(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[s
         line, _ = _line_one(p)
         if not sid or not line:
             continue
+        blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}, {"kind": "nothold", "text": NOT_HELD},
+                  {"kind": "sources", "items": made.sources}]
+        if RANKING.search(question):          # a ranking asked: line one says it is not held, the meaning below (the coordinator, point 4)
+            from .ladder import HAVE_INTRO
+            blocks = [{"kind": "verdict", "text": f"{HAVE_INTRO}; nothing is guessed."},
+                      {"kind": "definition", "term": _heading(p.get("source") or "").strip() or term, "text": made.named(line, sid, date), "source": sid},
+                      {"kind": "sources", "items": made.sources}]
         doc = {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": _slug(term), "name": term}, "private": False, "cells": {},
-               "blocks": [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}, {"kind": "nothold", "text": NOT_HELD},
-                          {"kind": "sources", "items": made.sources}]}
+               "blocks": blocks}
         doc["cells"] = made.cells
         if made.cells:
             doc["blocks"].insert(1, {"kind": "scope", "text": "From FinLit's Glossary" + (f", as of {date}." if date else ".")})
@@ -808,6 +890,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
             at = next((a for a, t, _ in named if t is term), -1)
             written = next((w for a, t, w in named if t is term), "")
             phrase = _term_phrase(term, written, at)
+    if phrase and D.typed_figure(phrase):
+        phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": f"{ladder.HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."}]
     kind, name = "concept", subject
     for term in terms:
