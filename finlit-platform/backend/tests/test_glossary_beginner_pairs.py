@@ -28,10 +28,10 @@ NEW = ["Saving", "Investing", "Profit", "Cash flow", "Return", "Equity fund", "N
     # the statement rows' words: unchanged
     ("Net profit", "Net income (net profit, PAT)"), ("net profit", "Net income (net profit, PAT)"),
     ("Cash from investing", "Cash flow statement"), ("Cash from financing", "Cash flow statement"),
-    ("financing", "Cash flow statement"), ("Net cash flow", "Cash flow statement"),
+    ("Net cash flow", "Cash flow statement"),
     ("P&L", "Profit and loss statement (P&L)"), ("Profit and loss statement", "Profit and loss statement (P&L)"),
     ("income statement", "Income statement"), ("NCD", "Non-convertible debenture (NCD)"),
-    ("Investments", "Asset"), ("Company bond", "Corporate bond"), ("Corporate bond", "Corporate bond"),
+    ("Company bond", "Corporate bond"), ("Corporate bond", "Corporate bond"),
     # the words that move to their own entries
     ("profit", "Profit"), ("Profit", "Profit"), ("investing", "Investing"), ("Debenture", "Debenture"), ("debentures", "Debenture"),
     ("saving", "Saving"), ("savings", "Saving"), ("return", "Return"), ("cash flow", "Cash flow"), ("equity fund", "Equity fund"),
@@ -40,6 +40,18 @@ NEW = ["Saving", "Investing", "Profit", "Cash flow", "Return", "Equity fund", "N
 def test_each_word_opens_its_entry(word, opens):
     t = cards.term_of(word)
     assert t is not None and t["term"] == opens, (word, t and t["term"])
+
+
+@pytest.mark.parametrize("word", ["financing", "Investments", "investments"])
+def test_the_bare_words_that_cards_everyday_keeps_out_open_no_card(word):
+    # #2716 (cards.EVERYDAY, 26 Dec 2026) gives these plain words no card: alone they would open a neighbouring entry (Cash flow statement,
+    # Asset). The statement rows that hold them keep their entry ("Cash from financing" above; the stock page by fixed id, below).
+    assert cards.term_of(word) is None, word
+
+
+@pytest.mark.parametrize("q", ["What are TCS's investments?", "investments on the balance sheet", "What are investments on the balance sheet?"])
+def test_a_companys_investments_never_open_the_investing_entry(q):
+    assert (cards.define_term(q) or {}).get("term") != "Investing", q
 
 
 def test_investing_activities_still_opens_no_card_as_before():
