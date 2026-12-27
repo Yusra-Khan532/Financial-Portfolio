@@ -170,7 +170,9 @@ def test_the_example_files_the_page_is_drawn_against_are_current():
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / "scripts"))
     import answer_doc_examples as X
-    for name, body in X.files().items():
+    made = X.files()
+    assert {f.stem for f in X.OUT.glob("*.json")} == set(made), "every committed example is built by the one script, and none is left over"
+    for name, body in made.items():
         assert json.loads((X.OUT / f"{name}.json").read_text(encoding="utf-8")) == json.loads(json.dumps(body)), f"{name}: run scripts/answer_doc_examples.py"
 
 
@@ -241,7 +243,9 @@ def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
         doc = results(sym)
         jump = [p for p in points(doc, "right") if p.startswith("Sales rose but operating profit fell")]
         assert len(jump) == 1 and "don't show why" in jump[0] and not any("kept" in p or "outran" in p for p in points(doc, "right"))
-        assert any("Whether the operating margin recovers" in i["measure"] for i in block(doc, "watch")["items"])
+        # ITC's margin fell mostly on paper, as its sales count a duty from 1 Feb 2026: its watch line is on net revenue (the coordinator, 27 Dec 2026)
+        look = "Net revenue, after the duty" if sym == "ITC" else "Whether the operating margin recovers"
+        assert any(look in i["measure"] for i in block(doc, "watch")["items"])
 
 
 def test_a_fall_in_other_income_is_never_told_as_good():
@@ -254,7 +258,8 @@ def test_a_one_off_is_taken_out_before_tax_and_the_result_said_both_ways():
     c = doc["cells"]["pbx.now"]
     assert c["value"] == round(doc["cells"]["pbt.now"]["value"] - doc["cells"]["exc.now"]["value"], 2) and c["display"] == "\u20b9374 crore"
     assert any("a profit of \u20b9374 crore" in p and "with them it was a loss of \u20b96,364 crore" in p for p in points(doc, "left"))
-    assert "\u20b982,616 crore from discontinued operations" in verdict(doc)                    # the year-earlier profit was not like for like
+    # with no report beside it, line one has room for one word less; the year-earlier profit was not like for like: the gain is named for what it was (the coordinator, 27 Dec 2026)
+    assert "one-off gain of \u20b982,616 crore from separating its trucks" in verdict(doc)
     both = next(p for p in points(doc, "right") if "Jun 2026 quarter" in p)
     assert "Without discontinued operations" in both and "loss of \u20b96,446 crore a year earlier" in both
 
@@ -324,7 +329,10 @@ def test_the_parts_add_up_to_the_change(sym):
     else:
         assert not unsplit
     assert abs(sum(c[i["cell"]]["value"] for i in b["items"]) - c[b["total"]["cell"]]["value"]) <= D.BRIDGE_GAP
-    assert c[b["total"]["cell"]]["value"] == pytest.approx(c["pbt.now"]["value"] - c["pbt.then"]["value"], abs=0.01)
+    # Reliance's net profit is the shareholders' share, a tenth or more under its profit less tax: its parts go on to the net profit, through the tax
+    # and that share (the coordinator, 27 Dec 2026; tests/test_answer_share.py). Every other company's stop at the profit before tax, as before.
+    line = "np" if sym == "RELIANCE" else "pbt"
+    assert c[b["total"]["cell"]]["value"] == pytest.approx(c[f"{line}.now"]["value"] - c[f"{line}.then"]["value"], abs=0.01)
     sizes = [abs(c[i["cell"]]["value"]) for i in b["items"]]
     assert sizes == sorted(sizes, reverse=True)
 

@@ -513,7 +513,7 @@
   },
   {
    "kind": "scope",
-   "text": "Reliance Industries: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated."
+   "text": "Reliance Industries: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "points",
@@ -660,7 +660,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit"
+       "text": "Net profit (shareholders' share)"
       },
       "now": {
        "cell": "y.np.now"

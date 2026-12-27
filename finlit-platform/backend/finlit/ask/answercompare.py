@@ -62,7 +62,7 @@ class _Side:
         self.registry, self.industry = who.get("registry"), who.get("industry")
         self.told = who.get("words") or {}
         self.does = self.told.get("does")                          # what it does, from FinLit's own report (companywords)
-        self.q = F.quarter_of(who.get("fin"), asked)
+        self.q = F.quarter_of(who.get("fin"), asked, who["symbol"])
         self.why, self.why_src = "", ""                             # what a report says this quarter came after, and the report
         self.x: F._Lines = None                                                  # type: ignore[assignment]
 
@@ -71,6 +71,7 @@ class _Side:
         src = self.own.source(f"{F.RESULTS_SRC}, {self.name}, quarter ended {D.day(q['ends'][q['i']])}", link=f"/stocks/{self.sym}#financials")
         self.x = F._Lines(self.own, q, self.kind, src)                                                               # type: ignore[arg-type]
         self.x.know(self.doc, self.told)
+        self.x.share()
         if self.x.v("np") is None or self.x.main != "then":
             return
         end = q["ends"][q["i"]]
@@ -205,6 +206,15 @@ def _row(key: str, group: int, label: str, cells: List[Dict[str, Any]], means: s
 
 def _value(s: _Side, c: Dict[str, Any]) -> Optional[float]:
     return s.own.cells[c["cell"][2:]]["value"] if "cell" in c else 0.0 if c.get("text") == NO_DEBT else None
+
+
+def _duty(sides: Sequence[_Side]) -> List[_Side]:
+    """The companies whose reported sales have a duty in them: a margin worked out on such sales is not set against another's, or its own past."""
+    return [s for s in sides if s.kind == "company" and s.x is not None and s.x.duty[0] and s.x.duty[0] <= str(s.x.q["ends"][s.x.q["i"]])[:10]]
+
+
+def _on_paper(held: Sequence[_Side]) -> str:
+    return " ".join(f"{F.whose(s.short)} sales count a duty from {s.x.duty[1]}, so its margin is lower on paper and not like for like." for s in held)
 
 
 def _more(sides: Sequence[_Side], cells: Sequence[Dict[str, Any]], say: str, plain: str, low: bool = False) -> str:
@@ -347,6 +357,8 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
         got = [s.part("opm.y", "share", "operating profit as a share of revenue over four quarters", ("op", "rev"), "pct") for s in sides]
         rows.append(_row("opm.y", 1, "Operating margin, last 12 months", got, _more(sides, got, f"{{who}} keeps {est} of each rupee of sales, before interest, depreciation and tax.",
                                                                                  "What is left of each rupee of sales after running costs; it ranks only businesses of one kind."), "up"))
+        if _duty(sides):
+            rows[-1].update(means=_on_paper(_duty(sides)), good="none")
         ratio("roce", 1, "Return on capital", "{who} earns " + est + " on the money put into the business.", "ROCE: the yearly profit made on the money put into the business.", "up")
     else:
         ratio("roe", 1, "Return on equity", "{who} earns " + est + " on its shareholders' money.", "ROE: the yearly profit made on the shareholders' money.", "up")
@@ -368,12 +380,12 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
     # ---- the latest quarter
     if kind == "company":
         got = [s.cell("opm", none="none, a loss") for s in sides]
-        rows.append(_row("opm", 4, "Operating margin", got, "The same measure for this quarter alone.", "up"))
+        rows.append(_row("opm", 4, "Operating margin", got, "The same measure for this quarter alone.", "none" if _duty(sides) else "up"))
         if any(s.x.at["then"] is not None for s in sides):
             moves = [f"{F.whose(s.short)} {'recovered from a loss' if b is None else 'rose' if a > b else 'fell' if a < b else 'held steady'}" for s in sides
                      for a, b in [(s.x.v("opm"), s.x.v("opm", "then"))] if a is not None and (b is not None or (s.x.v("op", "then") or 0) < 0)]
             rows.append(_row("opm.then", 4, "Margin, year earlier", [s.cell("opm", "then", "none, a loss" if (s.x.v("op", "then") or 0) < 0 else "not held") for s in sides],
-                             "; ".join(moves) + "." if moves else "The same measure a year before.", "up"))
+                             _on_paper(_duty(sides)) if _duty(sides) else "; ".join(moves) + "." if moves else "The same measure a year before.", "none" if _duty(sides) else "up"))
     if lender:
         rows.append(_row("nii.chg", 4, LENT + ", change", [s.chg("nii") for s in sides], "How fast the income from lending grows.", "up"))
     if any(abs(s.x.v("exc") or 0) >= F.MATERIAL * abs(s.x.v("pbt") or 1) for s in sides):
@@ -548,7 +560,8 @@ def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], 
     if _alike(sides):
         more, er = ("more", "er") if two else ("the most", "est")
         add("rev.y" if kind == "company" else "nii.y", f"{'is larger' if two else 'is the largest'} by {'sales' if kind == 'company' else 'income from lending'}")
-        add("opm.y", f"keeps {more} of each rupee of sales", True)
+        if not _duty(sides):
+            add("opm.y", f"keeps {more} of each rupee of sales", True)
         add("roe", f"earns {more} on its shareholders' money", True)
         add("profit_cagr_5y", f"grew its profit fast{er} over five years")
         add("pe", f"costs {more} against a year's profit", True)
@@ -623,6 +636,10 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
                 return None
             vals = [round(v / np[0] * 100, 1) if v is not None else None for v in np]                                 # type: ignore[operator]
         lines.append(vals)
+    cut = [s for s, v in zip(sides, lines) if len(v) < max(map(len, lines))]
+    if cut and kind == "company" and all((s.q or {}).get("own") for s in cut):          # one's quarters begin at its split: all are drawn from there
+        n = min(map(len, lines))
+        lines, back = [v[-n:] for v in lines], back[-n:]
     if len({len(v) for v in lines}) != 1 or any(v[-1] is None or v[0] is None or sum(x is not None for x in v) < 3 for v in lines):
         return None
     x = [F._back(q0["ends"][q0["i"]], b) for b in back]
@@ -635,6 +652,11 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
         f"{what[0].upper()}{what[1:]} since {x[0]}: " + ", ".join(f"{F.whose(s.short)} {w}" for s, w in zip(sides[:-1], ways)) + f" and {F.whose(sides[-1].short)} {ways[-1]}"
     note = "Percent of sales left after running costs, each quarter; below zero is an operating loss." if kind == "company" and any((v or 0) < 0 for vs in lines for v in vs) else \
         "Percent of sales left after running costs, each quarter." if kind == "company" else f"Each company's net profit in {x[0]} is set at a hundred, so the lines show growth, not size."
+    if cut and len(lines[0]) == len(x):
+        note += f" The lines begin at {x[0]}, {' and '.join(F.whose(s.short) for s in cut)} first quarter without the business that was separated from it."
+    paper = _duty(sides) if kind == "company" else []
+    if paper:                                          # a line that a duty bends can't be the one that moved the most, nor set the title
+        title, note = f"Operating margin each quarter, {x[0]} to {x[-1]}", f"{note} {_on_paper(paper)}"
     if kind != "company":                              # a gain or charge inside a drawn quarter is named, or its spike would read as growth
         for s in sides:
             q = s.q or {}
@@ -653,7 +675,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
 def _next(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]], kind: str) -> List[str]:
     """Follow-ups that go deeper on what was found."""
     out = []
-    drops = sorted(((s.x.v("opm") or 0) - (s.x.v("opm", "then") or 0), s.short) for s in sides if s.x.v("opm") is not None and s.x.v("opm", "then") is not None) if kind == "company" else []
+    drops = sorted(((s.x.v("opm") or 0) - (s.x.v("opm", "then") or 0), s.short) for s in sides if s.x.v("opm") is not None and s.x.v("opm", "then") is not None and s not in _duty(sides)) if kind == "company" else []
     if drops and drops[0][0] <= -1:
         out.append(f"Why did {F.whose(drops[0][1])} operating margin fall over the year?")
     out += [f"What was {F.whose(s.short)} one-off charge in the latest quarter?" for s in sides if (s.x.v("exc") or 0) < 0 and s.x.held("now")][:1]

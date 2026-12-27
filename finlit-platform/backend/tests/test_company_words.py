@@ -120,6 +120,7 @@ async def test_no_paid_sentence_reaches_a_free_answer_even_after_a_paid_one(monk
     paid = {w["text"] for w in [*words["said"], *words["beside"], words["does"]]} - free
     paid |= {re.sub(r"\bCr\b", "crore", t) for t in paid}          # a report's sentence told in an answer writes its amounts out
     paid |= {m[0] for t in paid for m in re.finditer(r"\bafter an? (?:[^.;,]|[.,](?=\d)){20,}", t)}          # the reason alone, as line one carries it, is paid too
+    paid |= {m[0] for t in paid for m in re.finditer(r"\ba few [^.;,]{10,}", t)}          # and so is what such work leaves, as the margin's line one carries it
     for q in ("Tell me about Dixon", "How were Dixon's latest results?", "How has Dixon changed over five years?", "Why has Dixon's margin been so low?", "Should I buy Dixon?"):
         full = D.to_text(await S.build(About(), q, levels=ALL))
         for levels in ({}, {"levels": ("free",)}):

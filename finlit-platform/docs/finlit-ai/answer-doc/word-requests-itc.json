@@ -245,17 +245,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -265,6 +254,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -1028,7 +1028,7 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "What the company sold in the quarter, before any cost.",
+  "now": "It counts a duty the company collects and pays on, from 1 Feb 2026: not like for like.",
   "cells": [
    {
     "id": "rev.now",
@@ -1214,7 +1214,7 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "How much of each rupee of sales is left after running costs.",
+  "now": "Not like for like: sales count a duty from 1 Feb 2026, which lowers the margin on paper.",
   "cells": [
    {
     "id": "opm.now",
@@ -1896,17 +1896,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -1916,6 +1905,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -2769,17 +2769,6 @@
     "against": "op.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -2789,6 +2778,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "op.prev",
@@ -2881,7 +2881,7 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Sales rose but operating profit fell on a year earlier. Sales were {rev.by} higher and operating profit {op.by} lower.",
+  "now": "Sales rose but operating profit fell on a year earlier. It fell {op.by}; sales, up {rev.by}, count a duty from 1 Feb 2026.",
   "cells": [
    {
     "id": "rev.now",
@@ -2946,17 +2946,6 @@
     "against": "op.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -2966,6 +2955,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "op.prev",
@@ -3381,17 +3381,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -3401,6 +3390,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -4179,17 +4179,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -4199,6 +4188,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -4977,17 +4977,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -4997,6 +4986,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
