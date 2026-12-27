@@ -79,6 +79,8 @@ NO_SALES = "no_sales"                                                       # ru
 NO_SALES_NOTE = "no revenue from operations in the company's results"       # stated as zero: shown as 0
 NO_SALES_ABSENT = "the filing states no revenue from operations"            # not stated at all: shown blank
 NO_SALES_RATIOS = "not meaningful without revenue from operations"
+TINY_NOTE = "revenue below ₹0.01 crore"                                    # a real revenue under about 50,000 rupees is stored as 0.00: never "none"
+TINY_RATIOS = "not meaningful on a revenue below ₹0.01 crore"
 # Ratio-view keys built on revenue (or on total income, which a negative revenue drags with it): blanked for a negative-revenue year
 MARGIN_KEYS = ("opm", "npm", "operating_margin", "net_margin", "pretax_margin", "ebit_margin", "ebitda_margin", "gross_margin", "asset_turnover")
 GROWTH_KEYS = {"sales_growth_latest": 1, "revenue_cagr_3y": 3, "revenue_cagr_5y": 5}   # key -> years back to its base
@@ -101,9 +103,12 @@ def ratio_revenue(series: Any) -> List[Optional[float]]:
     return [None if no_ratio(v) else v for v in (series or [])]
 
 
-def ratios_why(v: Any) -> str:
-    """The reason a ratio over this revenue is blank."""
-    return NOT_MEANINGFUL if negative(v) else NO_SALES_RATIOS
+def ratios_why(v: Any, none: Any = False) -> Tuple[str, str]:
+    """(the note, the reason its ratios are blank) of a revenue no ratio can be built on. `none`: the period carries rule 2b's flag; a zero without
+    it is a real revenue too small for two decimals, and is never called "no revenue"."""
+    if negative(v):
+        return NEGATIVE_NOTE, NOT_MEANINGFUL
+    return (NO_SALES_NOTE, NO_SALES_RATIOS) if none else (TINY_NOTE, TINY_RATIOS)
 
 
 def no_sales_of(table: Any) -> Dict[str, Dict[str, Any]]:

@@ -41,8 +41,12 @@ describe("sanity notes (#789)", () => {
     expect(flaggedNotes({ flagged: [e("FY24", null), e("FY25", 125.08), e("FY26", 1234.5)] })).toEqual([
       `FY24, FY25, FY26: ${note}. Total income was ₹125.08 crore in FY25, ₹1,234.50 crore in FY26. Margins and growth rates there are not meaningful without revenue from operations.`]);
     expect(flaggedNotes({ flagged: [e("FY23", 1), e("FY24", 2), e("FY25", 3), e("FY26", 4)] })[0]).toContain("FY23, FY24, FY25, FY26: " + note + ". Total income was ₹4.00 crore in FY26. Margins");
-    expect(ratiosWhy(0, 5)).toBe(NO_SALES_RATIOS);
-    expect(ratiosWhy(-1, 0)).toBe(NOT_MEANINGFUL);
-    expect(ratiosWhy(5, null)).toBe("");
+    // a zero is called "no revenue" only for a period that carries the flag; a rounded real revenue has its own words
+    const t = { periods: ["FY22", "FY23", "FY24", "FY25", "FY26"], rows: { revenue: [5, 0, 0, null, -1] }, flagged: [e("FY24", 9), e("FY25", 9)] };
+    expect(ratiosWhy(t, 0, 2)).toBe(NO_SALES_RATIOS);
+    expect(ratiosWhy(t, 0, 3)).toBe(NO_SALES_RATIOS);
+    expect(ratiosWhy(t, 0, 1)).toBe("not meaningful on a revenue below ₹0.01 crore");
+    expect(ratiosWhy(t, 4, 2)).toBe(NOT_MEANINGFUL);
+    expect(ratiosWhy(t, 0, -1)).toBe("");
   });
 });

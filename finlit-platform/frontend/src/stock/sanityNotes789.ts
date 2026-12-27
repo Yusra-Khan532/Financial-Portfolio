@@ -14,8 +14,13 @@ export const NOT_MEANINGFUL = "not meaningful with negative revenue";
 
 /** Task #940: a period whose results hold no revenue from operations: its Revenue is 0 (or blank), never the other income, and nothing is worked out from it. */
 export const NO_SALES_RATIOS = "not meaningful without revenue from operations";
-/** Why a growth rate between these two revenues is blank, or "" when it is worked out. */
-export const ratiosWhy = (...v: (number | null | undefined)[]) => (v.some((x) => x != null && x < 0) ? NOT_MEANINGFUL : v.some((x) => x === 0) ? NO_SALES_RATIOS : "");
+/** A zero without that flag is a real revenue under about ₹50,000, stored as 0.00 crore: never called "no revenue". */
+export const TINY_RATIOS = "not meaningful on a revenue below ₹0.01 crore";
+/** Why a growth rate between the revenues of these columns of a profit and loss table is blank, or "" when it is worked out. */
+export function ratiosWhy(t: { periods: string[]; rows: Record<string, (number | null)[] | undefined> }, ...cols: number[]): string {
+  const rev = t.rows.revenue || [], at = cols.filter((i) => i >= 0), none = new Set(((t as Guarded).flagged || []).filter((e) => e.rule === "no_sales").map((e) => e.period));
+  return at.some((i) => (rev[i] ?? 0) < 0) ? NOT_MEANINGFUL : at.some((i) => none.has(t.periods[i])) ? NO_SALES_RATIOS : at.some((i) => rev[i] === 0) ? TINY_RATIOS : "";
+}
 
 /** A revenue row as a margin or growth rate may use it: a negative or zero revenue becomes null; every other value as it is (positive revenues unchanged). */
 export function revenueForRatios(v: (number | null | undefined)[]): (number | null)[] {
