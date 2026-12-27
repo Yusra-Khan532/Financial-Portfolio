@@ -176,7 +176,7 @@ def features(text: str) -> Dict[str, float]:
 
 def train(texts: List[str], labels: List[int], epochs: int = 40, rate: float = 0.5, l2: float = 1e-4, seed: int = 1) -> Dict[str, object]:
     """Logistic regression by plain stochastic gradient descent, each class weighted by how rare it is; deterministic for a seed. Offline
-    only (tools/train_decision_reader.py); returns {"bias", "weights"} pruned below 0.005."""
+    only (`python -m finlit.ask.decisionread --train`); returns {"bias", "weights"} pruned below 0.005."""
     import random
     xs = [features(t) for t in texts]
     pos = sum(labels) or 1
