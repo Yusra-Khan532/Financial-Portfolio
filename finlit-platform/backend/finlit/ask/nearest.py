@@ -234,8 +234,8 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
             if last:
                 return _settle(q, last[0][2], last[0][0], q[last[0][0]:last[0][3]])   # "What is Bajaj Finance's ROE, ...": the phrase ends with it
         elif re.search(r"[A-Za-z]{2}", phrase):
-            head = re.split(r"\s+of\s+", phrase, maxsplit=1)[0]
-            named = _whole_name(head) if head != phrase and 0 < len(head.split()) <= 4 else None
+            head = _x_of(phrase)
+            named = _whole_name(head) if head is not None and len(head.split()) <= 4 else None
             if named is not None:
                 return _settle(q, named, w.end(), head)               # "What is the beta of a portfolio of ...": X of Y asks about X
             later = max(found, key=lambda f: (f[1], -f[0]), default=None)
@@ -246,6 +246,14 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
                                                                       # half stays ("What is the minimum public shareholding rule, ...")
     best = max(found, key=lambda f: (f[1], -f[0]), default=None)
     return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
+
+
+def _x_of(phrase: str) -> Optional[str]:
+    """X of "X of Y" (words before the first "of" with words on both sides), else None. Read word by word, with no pattern over the
+    member's text (CodeQL, train 40). Pure: tested."""
+    ws = phrase.split()
+    cut = next((k for k, x in enumerate(ws) if x == "of" and 0 < k < len(ws) - 1), None)
+    return " ".join(ws[:cut]) if cut else None
 
 
 _ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})

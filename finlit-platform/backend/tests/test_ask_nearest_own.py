@@ -315,3 +315,13 @@ def test_the_joining_word_check_reads_words_and_is_quick_on_a_long_run_of_tabs()
     t = time.monotonic()
     assert not nearest._asks_on("\t" * 20000 + "x") and not nearest._asks_on(" " + "?" * 20000)
     assert time.monotonic() - t < 0.5
+
+
+def test_x_of_y_is_read_by_words_and_is_quick_on_a_long_run_of_tabs():
+    # CodeQL, train 40: "X of Y" is cut word by word, never by a pattern of space runs
+    assert nearest._x_of("the beta of a portfolio") == "the beta" and nearest._x_of("beta") is None and nearest._x_of("of a portfolio") is None
+    assert nearest._x_of("the beta of") is None
+    import time
+    t = time.monotonic()
+    assert nearest._x_of("beta" + "\t" * 20000 + "x") is None and nearest._x_of("beta" + "\t" * 20000 + "of\tY") == "beta"
+    assert time.monotonic() - t < 0.5
