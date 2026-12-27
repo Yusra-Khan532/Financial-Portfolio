@@ -66,6 +66,9 @@
      "claim": "Then it is about who can pass it on.",
      "meaning": "A company that raises its prices keeps its profit. One that can't earns less."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -73,7 +76,10 @@
    "term": "Passing a cost on",
    "text": "Raising your own price when what you buy gets dearer, so that your profit stays the same.",
    "source": "s1",
-   "example": "An airline sells a ticket for ₹100. Fuel costs it ₹40 and everything else ₹55, so it keeps ₹5. If fuel goes to ₹48 and the ticket stays at ₹100, it loses ₹3. If it can charge ₹108, it still keeps ₹5."
+   "example": "An airline sells a ticket for ₹100. Fuel costs it ₹40 and everything else ₹55, so it keeps ₹5. If fuel goes to ₹48 and the ticket stays at ₹100, it loses ₹3. If it can charge ₹108, it still keeps ₹5.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "sources",

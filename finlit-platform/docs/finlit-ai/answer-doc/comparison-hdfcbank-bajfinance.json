@@ -1409,7 +1409,13 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank is larger by income from lending; Bajaj Finance earns more on its shareholders' money ({b.roe.now}, against {a.roe.now}) and grew its profit faster over five years. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by} and Bajaj Finance's net profit rose {b.np.by}."
+   "text": "HDFC Bank is larger by income from lending; Bajaj Finance earns more on its shareholders' money ({b.roe.now}, against {a.roe.now}) and grew its profit faster over five years. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by} and Bajaj Finance's net profit rose {b.np.by}.",
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -1507,6 +1513,7 @@
      "group": "What it keeps, last 12 months",
      "best": "b",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Return on assets"
@@ -1543,6 +1550,7 @@
     {
      "group": "Price",
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "P/B, as of 24 Dec 2026"
@@ -1562,6 +1570,7 @@
      "group": "The latest quarter",
      "best": "b",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Lending income, change"
@@ -1614,11 +1623,17 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
    ]
   },
   {
    "kind": "chart",
-   "title": "Both companies' net profit rose from Dec 2024 to Sep 2026",
+   "title": "Bajaj Finance's net profit rose the most from Dec 2024 to Sep 2026",
    "form": "line",
    "unit": "count",
    "x": [
@@ -1664,16 +1679,15 @@
     0,
     7
    ],
-   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size."
+   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
    "title": "What stands out",
    "items": [
-    {
-     "claim": "Where each has the higher or stronger figure: HDFC Bank on income from lending; Bajaj Finance on profit growth and return on equity.",
-     "about": "pair"
-    },
     {
      "claim": "HDFC Bank: higher net interest income added {a.nii.effby}, but higher other costs took away {a.oth.effby}.",
      "about": "bridge"
@@ -1685,14 +1699,26 @@
     {
      "claim": "HDFC Bank: the bank's core income grew, faster than its profit.",
      "meaning": "Income after interest paid rose {a.nii.by}, while net profit rose {a.np.by}."
+    },
+    {
+     "claim": "Where each has the higher or stronger figure: HDFC Bank on income from lending; Bajaj Finance on profit growth and return on equity.",
+     "about": "pair",
+     "detail": true
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to compare two lenders",
    "text": "Compare what each keeps after paying interest, then bad loans, and only then the profit. Fast lending can look good for a year or two before bad loans show.",
-   "source": "s6"
+   "source": "s6",
+   "sources": [
+    "s6"
+   ]
   },
   {
    "kind": "watch",

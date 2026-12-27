@@ -809,7 +809,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax."
+   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -837,6 +840,9 @@
      "good": "none",
      "change": "rev.chg"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1017,6 +1023,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1039,7 +1048,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -1056,7 +1068,10 @@
      "Interest outran revenue. Interest paid rose {fin.by}, while revenue rose {rev.by}.",
      "Costs outran income on the quarter before. Total expenses rose {exp.qby}, while total income rose {inc.qby}."
     ]
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "chart",
@@ -1093,13 +1108,19 @@
    "marks": [
     3,
     7
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a lender's results",
    "text": "A finance company borrows money and lends it on, so first see what is left after the interest it pays. Then look at bad loans. Fast growth in lending shows its bad loans only later.",
-   "source": "s2"
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "watch",
@@ -1116,6 +1137,9 @@
     {
      "measure": "Bad loans (gross NPA) in the results filing."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

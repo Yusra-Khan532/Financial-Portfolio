@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import answerparts
 from . import companywords as W
 
 # (what is asked, how a question names it, how a report's sentence names it, the heading, what it means)
@@ -159,6 +160,11 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     if t is None:
         return None
     key, _, rx, heading, means = t
+    whole = answerparts.orders(who) if key == "orders" else answerparts.us(who, question) if key == "us" else None
+    if whole is not None:
+        return whole
+    if key == "orders":                                   # with no order book held in rupees, sentences around it do not answer
+        return None
     name, short = who["name"], who.get("short") or who["name"]
     names = sorted({name, short, " ".join(name.split()[:2]), str((words.get("does") or {}).get("name") or name)}, key=len, reverse=True)
     called = str((words.get("does") or {}).get("name") or name)

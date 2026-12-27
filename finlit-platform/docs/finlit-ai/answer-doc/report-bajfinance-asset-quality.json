@@ -157,7 +157,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit doesn't hold Bajaj Finance's bad-loan figures for the last five quarters, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {np.n4} in Sep 2026, against {np.n0} a year earlier."
+   "text": "FinLit doesn't hold Bajaj Finance's bad-loan figures for the last five quarters, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {np.n4} in Sep 2026, against {np.n0} a year earlier.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -273,6 +276,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

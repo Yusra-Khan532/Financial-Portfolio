@@ -159,6 +159,9 @@ def _names(d: Dict[str, Any], symbol: str, name: str) -> List[str]:
     mine = {name, *texts.get(symbol, set())} - {""}
     heads = {n for _, n, _ in _snapshots(next((str(s.get("body_html") or "") for s in d.get("sections") or [] if s.get("key") == "cos"), ""))}
     others = {t.split()[0].lower() for k, v in texts.items() if k != symbol for t in v} | {n.split()[0].lower() for n in heads if n != name}
+    pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", name)          # "Larsen & Toubro" is written "L&T" too
+    if pair:
+        mine.add(f"{pair[1]}&{pair[2]}")
     first = name.split()[0] if name else ""
     if len(first) >= 4 and first.lower() not in others and first.lower() not in _COMMON:
         mine.add(first)
@@ -210,6 +213,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     does: Optional[Dict[str, Any]] = None
     said: List[Dict[str, Any]] = []
     beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
+    facts: List[Dict[str, Any]] = []                  # what the report's opening says of it by name: read for its figures, never told as a sentence
     seen: set = set()
     for doc_id in reports_of(symbol):
         d = pack.doc(doc_id, "full")
@@ -221,6 +225,11 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
         base = {"report": str(d.get("title") or ""), "date": str(d.get("as_of") or "")[:10], "link": f"{d['path']}?view=full"}
         names = _names(d, symbol, mine[0][0] if mine else "")
         others = _others(d, symbol, names)
+        whole = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)") if names else None
+        for s in [s for s in d.get("sections") or [] if s.get("key") in ("key", "overview", "faq") and not s.get("held") and s.get("access") in levels] if whole else ():
+            for x in _split(_flat(str(s.get("body_html") or ""))):
+                if whole.search(x) and "\u27e6" not in x and not (others and others.search(x)):
+                    facts.append({"text": x, "section": s["key"], "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
         for s in parts:
             key = s["key"]
             if key == "cos":
@@ -240,13 +249,16 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                     continue
                 seen.add(x)
                 said.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": told, **base})
-            whole = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b") if names else None
             for x in _split(_flat(str(s.get("body_html") or ""))) if key != "cos" and whole else ():
                 if whole.search(x) and x not in seen and "\u27e6" not in x and not _OPEN.match(x) and 8 <= len(x.split()) <= 45 and x.endswith(".") and "FinLit's sources do" not in x and \
                         not re.search(r"\bthe team's\b|\bhere\b|\b(?:this|the) group\b|\bthis report\b|\b(?:above|below)[.,]|\bFinLit's report of\b", x):
                     seen.add(x)
                     beside.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
-    return {"does": does, "said": said, "beside": beside}
+    pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", does["name"]) if does else None
+    if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
+        for s in said + beside + facts:
+            s["text"] = re.sub(rf"\b{pair[1]}&{pair[2]}\b(?! [A-Z])", does["name"], s["text"])
+    return {"does": does, "said": said, "beside": beside, "facts": facts}
 
 
 # ------------------------------------------------------------------------------------------------ into an answer document

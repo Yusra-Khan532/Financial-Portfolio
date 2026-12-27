@@ -26,8 +26,10 @@ def test_every_sentence_is_whole_dated_and_linked_and_holds_no_live_mark(sym):
 
 
 def test_paid_sections_stay_closed_to_a_free_member_and_to_no_plan():
-    assert W.company_words("HDFCBANK") == {"does": None, "said": [], "beside": []} == W.company_words("HDFCBANK", ("free",))
-    assert W.company_words("NOSUCHCO", ALL) == {"does": None, "said": [], "beside": []}
+    free = W.company_words("HDFCBANK")
+    assert free == W.company_words("HDFCBANK", ("free",)) and (free["does"], free["said"], free["beside"]) == (None, [], [])
+    assert {w["section"] for w in free["facts"]} <= {"key", "overview", "faq"} and W.company_words("HDFCBANK", ()) == {"does": None, "said": [], "beside": [], "facts": []}
+    assert W.company_words("NOSUCHCO", ALL) == {"does": None, "said": [], "beside": [], "facts": []}
 
 
 def test_what_a_company_does_is_said_in_words_with_no_figure_in_it():
@@ -55,7 +57,7 @@ def test_the_results_carry_the_reason_the_report_holds():
     doc = F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC", ALL))
     told = next(b for b in doc["blocks"] if b.get("title") == "What lies behind the quarter")          # told in the answer's words, not quoted (27 Dec 2026)
     assert D.validate(doc) == [] and "excise" in str(told) and block(doc, "quote") is None and "\u201c" not in D.to_text(doc)
-    assert "what lies behind it is below" in D.to_text(doc)
+    assert "is below" not in D.to_text(doc) and F.UNKNOWN not in D.to_text(doc)
     assert block(F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC")), "quote") is None
     assert "excise" not in D.to_text(F.results("ITC", "ITC", FIVE["ITC"], words=W.company_words("ITC")))
 

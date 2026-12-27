@@ -607,7 +607,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -635,6 +638,9 @@
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -795,6 +801,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -821,7 +830,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -837,7 +849,10 @@
     "title": "What did not",
     "points": [],
     "emptyWhy": "Nothing stood out as worse than the quarter before."
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "chart",
@@ -863,13 +878,19 @@
    "source": "s1",
    "marks": [
     2
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s2"
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "watch",
@@ -887,6 +908,9 @@
      "measure": "Interest as a share of operating profit.",
      "why": "Interest took {fins.now} of operating profit this quarter."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

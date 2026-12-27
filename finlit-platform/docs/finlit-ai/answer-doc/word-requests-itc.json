@@ -2001,7 +2001,7 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; what lies behind it is below.",
+  "now": "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower.",
   "cells": [
    {
     "id": "rev.now",

@@ -43,8 +43,8 @@ def test_line_one_gives_the_price_against_a_year_ago_and_who_it_helps_and_hurts(
 
 def test_the_companies_are_a_list_and_never_a_ranking_of_exposure():
     doc = T.topic(WHO)
-    assert "not a ranking" in first(doc)
     text = D.to_text(doc)
+    assert "This is a list by business, not a ranking" in text
     assert "Oil & Natural Gas Corporation, Oil India" in text and "InterGlobe Aviation" in text and "loss of \u20b91,879 crore" in text
 
 
@@ -61,8 +61,8 @@ def test_why_shares_moved_is_never_answered_with_a_cause_that_is_not_held():
 
 
 def test_what_is_not_held_is_said():
-    assert "FinLit holds no payout figures for the Embassy Office Parks REIT" in first(T.topic(REIT))
-    assert "holds no payout" not in first(T.topic("What is a REIT?"))
+    assert "FinLit doesn't hold payout figures for the Embassy Office Parks REIT" in D.to_text(T.topic(REIT))
+    assert "hold payout" not in D.to_text(T.topic("What is a REIT?"))
     assert "not measured here" in D.to_text(T.topic(SMALL))
 
 
@@ -146,3 +146,45 @@ def test_rural_demand_is_the_calls_own_words_only_when_they_stand_on_their_page(
     old = T.rural({"HINDUNILVR": call(good, filed="2025-01-30"), "ITC": call({})}, ("free",))
     assert "Hindustan Unilever" not in D.to_text(old).split("Calls read")[1].split("\n")[0]
     assert T.rural({}, ("free",)) is None and T.topic(RURAL) is None
+
+
+# ------------------------------------------------------------------------------------------------ the series a market answer draws
+def daily(months, base=60.0):
+    return [[f"{y}-{m:02d}-{d:02d}", base + 5 * i] for i, (y, m) in enumerate(months) for d in range(1, 29)]
+
+
+def test_the_crude_chart_is_brent_by_full_month_and_one_month_has_one_figure():
+    months = [(2026, m) for m in range(5, 11)]
+    doc = T.topic(CRUDE, PAID, {"brent": [*daily(months), ["2026-11-02", 500.0]]})
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert D.validate(doc) == [] and chart["title"].startswith("Brent") and chart["x"] == ["Jun 2026", "Jul 2026", "Aug 2026", "Sep 2026", "Oct 2026"]          # the first may be cut off, the last is not over
+    assert doc["cells"]["brent.month"]["value"] == "$85.00" and "124.77" not in D.to_text(doc)
+    assert not any(b["kind"] == "chart" for b in T.topic(CRUDE, PAID)["blocks"])
+
+
+def test_refiners_rose_all_the_same_and_the_reason_is_only_told_where_it_is_open():
+    paid, free = (D.to_text(T.topic(CRUDE, lv)) for lv in (PAID, ("free",)))
+    assert "$32.53 a barrel, against $10.78" in paid and "$32.53" not in free and "doesn't show how much of that came from the price of crude" in free
+
+
+def test_the_crude_list_names_companies_first_links_them_and_says_its_limit_last():
+    doc = T.topic(WHO, PAID)
+    assert "Oil & Natural Gas Corporation and Oil India" in first(doc) and "ranking" not in first(doc)
+    assert doc["links"]["Oil India"] == "/stocks/OIL" and [b["kind"] for b in doc["blocks"]][-3] == "nothold"
+
+
+def test_the_deepest_falls_are_measured_from_a_high_to_the_low_after_it():
+    def row(d, c):
+        return {"d": d, "c": c}
+    rows = [row("2022-01-10", 100), row("2022-06-20", 73.1), row("2023-01-02", 120), row("2024-09-24", 200), row("2025-03-03", 148), row("2026-01-01", 190)]
+    got = T.falls(rows)
+    assert [(round(a, 1), b, c) for a, b, c in got] == [(26.9, "Jan 2022", "Jun 2022"), (26.0, "Sep 2024", "Mar 2025")] and T.falls([]) == []
+    doc = T.topic(SMALL, PAID, {"small": rows, "nifty": [row("2022-01-10", 100), row("2022-06-20", 85), row("2026-01-01", 180)]})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "lost 26.9% between Jan 2022 and Jun 2022 and 26.0% between Sep 2024 and Mar 2025" in text and "Foreign investors" not in text
+
+
+def test_a_reit_answer_opens_with_the_difference_and_says_what_is_not_held_once():
+    doc = T.topic(REIT, PAID)
+    text = D.to_text(doc)
+    assert first(doc).startswith("A bank deposit fixes your interest and returns your money.") and text.count("doesn't hold payout figures") == 1 and "\u20b95 lakh" in text

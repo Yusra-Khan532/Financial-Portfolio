@@ -81,11 +81,11 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if answertopic.asked(question) == "rural":
             doc = answertopic.rural(await _calls(pool, [s for s, _ in answertopic.RURAL]), tuple(levels))
         else:
-            doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels))
+            doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels), await _series(gw, answertopic.asked(question)))
         faults = answerdoc.validate(doc) if doc else []
         if faults:
             log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
-        return doc if doc and not faults else None
+        return answerdoc.with_sources(doc) if doc and not faults else None
     plan = answerplan.plan(question, ["company"] if named or page_symbol else [], named=len(named))
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
@@ -101,7 +101,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif plan["type"] == "report":
-        doc = answerreport.company(await _company(gw, syms[0], pool, levels=levels), question) if len(syms) == 1 else None
+        doc = None
+        if len(syms) == 1:
+            c = await _company(gw, syms[0], pool, levels=levels)
+            if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
+                c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
+            doc = answerreport.company(c, question)
     elif plan["type"] == "measure" and syms:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
         # a lender's margin is another measure: two companies then get the whole comparison, one keeps its plain answer
@@ -124,7 +129,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     faults = answerdoc.validate(doc) if doc else []
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
-    return doc if doc and not faults else None
+    return answerdoc.with_sources(doc) if doc and not faults else None
 
 
 def _today() -> Any:
@@ -160,6 +165,17 @@ async def _listed(gw: Any, sym: str) -> str:
         return (await companies.names_of(gw, [sym])).get(sym, ("", ""))[1]
     except Exception:                                      # noqa: BLE001
         return ""
+
+
+async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
+    """The daily series a market answer draws or measures; without one the answer stands, with that part left out."""
+    if key == "crude":
+        got = await _read(gw, "/api/macro", "The India economy page")
+        return {"brent": (((got or {}).get("series") or {}).get("brent_d") or {}).get("points")}
+    if key == "small":
+        small, nifty = await asyncio.gather(*(_read(gw, f"/api/indices/{code}/history", "FinLit's index history", {"years": 5}) for code in ("NIFSMA250", "NIF50")))
+        return {"small": (small or {}).get("rows"), "nifty": (nifty or {}).get("rows")}
+    return {}
 
 
 async def _calls(pool: Any, syms: Sequence[str]) -> Dict[str, Any]:

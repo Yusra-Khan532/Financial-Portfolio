@@ -357,7 +357,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax."
+   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "sources": [
+    "s5",
+    "s6"
+   ]
   },
   {
    "kind": "scope",
@@ -378,7 +382,11 @@
     "points": [
      "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income and not from what it sells."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ]
   },
   {
    "kind": "table",
@@ -446,6 +454,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -464,6 +475,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s5",
+    "s6"
    ]
   },
   {
@@ -481,6 +496,9 @@
     {
      "measure": "The number of shares, and profit for each one."
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {

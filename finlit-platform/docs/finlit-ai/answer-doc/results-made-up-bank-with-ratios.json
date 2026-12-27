@@ -212,7 +212,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin fell by {nim.by} to {nim.now}: it kept less of each rupee it lent."
+   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin fell by {nim.by} to {nim.now}: it kept less of each rupee it lent.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -336,6 +340,10 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
    ]
   },
   {
@@ -351,7 +359,11 @@
      "Net interest margin fell: it kept less of each rupee it lent. It fell by {nim.by} to {nim.now}, while interest earned fell {rev.by}.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
-   }
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ]
   },
   {
    "kind": "chart",
@@ -382,13 +394,19 @@
    "marks": [
     0,
     4
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a bank's results",
    "text": "A bank pays for money and lends it out at a higher rate, so read net interest income first. Then look at bad loans, and only then at profit. Profit can look good for a while even when loans are going bad.",
-   "source": "s3"
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "watch",
@@ -401,6 +419,9 @@
     {
      "measure": "Bad loans (gross NPA) in the results filing."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

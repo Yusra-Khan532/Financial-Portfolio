@@ -108,7 +108,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose."
+   "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -207,6 +210,11 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
    ]
   },
   {

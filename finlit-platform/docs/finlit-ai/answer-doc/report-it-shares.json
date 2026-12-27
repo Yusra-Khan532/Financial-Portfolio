@@ -76,7 +76,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit's reports don't give a reason for the move. Most Indian IT shares fell over the year to 20 Dec 2026: {fell} of {of}, and the middle one lost {mid}. The results behind them show slow growth at the largest companies and slightly thinner margins."
+   "text": "FinLit's reports don't give a reason for the move. Most Indian IT shares fell over the year to 20 Dec 2026: {fell} of {of}, and the middle one lost {mid}. The results behind them show slow growth at the largest companies and slightly thinner margins.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -102,6 +105,9 @@
      "claim": "AI cuts both ways.",
      "meaning": "It brings new projects, and it lets clients ask for routine work at a lower price."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

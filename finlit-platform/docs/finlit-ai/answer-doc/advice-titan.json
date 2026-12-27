@@ -366,7 +366,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax."
+   "text": "Titan Company earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "sources": [
+    "s4",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -389,7 +393,13 @@
      "Titan's operating margin went from {r01.0} in FY22 to {r01.1} in FY26 as revenue tripled.",
      "Borrowings grew faster than sales: from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s6"
+   ]
   },
   {
    "kind": "table",
@@ -457,6 +467,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -475,6 +488,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s4",
+    "s5"
    ]
   },
   {
@@ -493,6 +510,9 @@
      "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {

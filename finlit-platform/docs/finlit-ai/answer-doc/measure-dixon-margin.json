@@ -596,7 +596,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. Its operating margin was {aq.opm.now} in the Sep 2026 quarter, against {aq.opm.then} a year earlier."
+   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. Contract makers earn a few paise in the rupee. Its operating margin was {aq.opm.now} in the Sep 2026 quarter, against {aq.opm.then} a year earlier.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -769,6 +772,10 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3"
    ]
   },
   {
@@ -802,7 +809,10 @@
     }
    ],
    "source": "s1",
-   "note": "Percent of sales left after running costs, each quarter."
+   "note": "Percent of sales left after running costs, each quarter.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -823,6 +833,11 @@
      "about": "report",
      "source": "s6"
     }
+   ],
+   "sources": [
+    "s4",
+    "s5",
+    "s6"
    ]
   },
   {
@@ -839,6 +854,9 @@
      "meaning": "Interest, depreciation and tax come out after it; the net profit margin is what is left at the very end.",
      "about": "meaning"
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

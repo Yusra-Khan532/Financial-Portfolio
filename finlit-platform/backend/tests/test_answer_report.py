@@ -20,8 +20,8 @@ def first(doc):
 
 
 @pytest.mark.parametrize("sym, name, q, start", [
-    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharmaceutical Industries' US formulations fell 8.2% to $455 million in Jul\u2013Sep 2026."),
-    ("LT", "Larsen & Toubro", LT, "Larsen & Toubro won record orders of \u20b91.48 lakh crore"),
+    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharma's US sales fell 8.2% in dollars, to $455 million, in Jul\u2013Sep 2026."),
+    ("LT", "Larsen & Toubro", LT, "Larsen & Toubro's order book of \u20b98,53,514 crore is 3.0 times its FY26 sales"),
     ("INFY", "Infosys", "What is Infosys' guidance?", "On 23 Oct 2026 Infosys cut its FY27 growth guidance to 1\u20132% from 1.5\u20133%."),
     ("MARUTI", "Maruti Suzuki India", "What is Maruti's market share?", "Maruti Suzuki India is India's largest carmaker, with 40.2%")])
 def test_line_one_answers_in_the_report_s_own_words_and_every_figure_keeps_its_source(sym, name, q, start):
@@ -39,9 +39,9 @@ def test_the_order_book_is_set_beside_a_year_s_sales_when_both_are_held():
     assert D.validate(doc) == [] and doc["cells"]["book"]["value"] == 853514.0 and years["value"] == round(853514.0 / doc["cells"][years["derived"]["inputs"][1]]["value"], 1)
 
 
-def test_one_count_of_the_orders_from_abroad_is_told():
+def test_two_counts_of_the_orders_from_abroad_and_neither_is_told():
     said = D.to_text(of("LT", "Larsen & Toubro", LT))
-    assert "60% international" in said and "63%" not in said
+    assert "60%" not in said and "63%" not in said and "54%" in said
 
 
 def test_nothing_held_or_not_opened_by_the_plan_gives_no_document():

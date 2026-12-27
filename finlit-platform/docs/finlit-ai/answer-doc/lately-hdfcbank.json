@@ -332,7 +332,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management."
+   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -456,6 +459,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -473,6 +479,9 @@
     {
      "measure": "Whether net interest income keeps growing faster than expenses."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

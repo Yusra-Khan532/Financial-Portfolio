@@ -561,7 +561,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}."
+   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -580,6 +584,10 @@
      "meaning": "That income was {q.ois.now} of profit before tax, against {q.ois.then} a year earlier.",
      "about": "finding"
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {
@@ -602,6 +610,9 @@
      "good": "none",
      "says": "almost no debt"
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -742,6 +753,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -759,7 +773,11 @@
      "More cash went out than came in, in {y.n.below} of {y.n.years} years. That is after running costs and spending on new plant.",
      "In the Sep 2026 quarter: tax took more. It was {q.taxs.now} of profit before tax, against {q.taxs.then} a year earlier."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "watch",
@@ -776,6 +794,9 @@
     {
      "measure": "The number of shares, and profit for each one."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

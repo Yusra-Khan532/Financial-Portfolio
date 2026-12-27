@@ -116,7 +116,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "The last change FinLit holds is the cut of 22 Sep 2025: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {gst.small}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."
+   "text": "The last change FinLit holds is the cut of 22 Sep 2025: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {gst.small}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -146,6 +149,10 @@
      "claim": "How much of this is the tax cut is not held.",
      "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
    ]
   },
   {

@@ -378,7 +378,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: total expenses rose {q.exp.by}, while total income rose {q.inc.by}."
+   "text": "HDFC Bank earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: total expenses rose {q.exp.by}, while total income rose {q.inc.by}.",
+   "sources": [
+    "s3",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -399,7 +403,11 @@
      "Costs outran income. Total expenses rose {q.exp.by}, while total income rose {q.inc.by}.",
      "Tax took more. It was {q.taxs.now} of profit before tax, against {q.taxs.then} a year earlier."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ]
   },
   {
    "kind": "table",
@@ -467,6 +475,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -481,6 +492,9 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -498,6 +512,9 @@
     {
      "measure": "Whether net interest income keeps growing faster than expenses."
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {

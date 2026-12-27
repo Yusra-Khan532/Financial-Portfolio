@@ -425,3 +425,27 @@ async def test_a_known_company_with_heavy_interest_keeps_its_own_frame():
     from test_answer_fill import FIVE
     who = await S._company(Bare(FIVE["IDEA"]), "IDEA", None, quote="")
     assert who["industry"] and who["fin"] == FIVE["IDEA"]
+
+
+# ------------------------------------------------------------------------------------------------ the whole way, over the route
+@pytest.mark.integration
+async def test_a_follow_up_keeps_the_topic_asked_before_the_whole_way(app, monkeypatch):  # noqa: F811
+    """POST /api/ask as a signed-in member: "explain that to me like I am a beginner" after crude oil gets the crude document, its words and its done;
+    alone it does not, and with the switch off no document leaves."""
+    from test_ask import ask
+    from test_auth import signed_in
+    m = await signed_in(app, "doc@example.com", plan="gold")
+    then = "Explain that to me like I am a beginner."
+    talk = [{"role": "user", "content": "What is happening with crude oil prices, and which Indian sectors does it affect?"}, {"role": "assistant", "content": "Crude oil is dearer than a year ago."}]
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    r, ev = await ask(m, then, history=talk)
+    docs = [d for e, d in ev if e == "doc"]
+    assert r.status_code == 200 and len(docs) == 1 and docs[0]["subject"]["id"] == "crude-oil-simply" and ev[-1][0] == "done"
+    assert "".join(d["text"] for e, d in ev if e == "text").strip() == D.to_text(docs[0]).strip()
+    r, ev = await ask(m, "Which companies are most exposed?", history=talk)
+    assert [d["subject"]["id"] for e, d in ev if e == "doc"] == ["crude-oil-companies"]
+    _, ev = await ask(m, then)
+    assert not any(e == "doc" for e, _ in ev)
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    _, ev = await ask(m, then, history=talk)
+    assert not any(e == "doc" for e, _ in ev) and ev[-1][0] == "done"

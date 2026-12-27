@@ -220,6 +220,30 @@ WORDS = ((BUSINESS, re.compile(r"\bbusiness(?:es)?\b", re.I), "Business"), (GROU
          (GROUPS[3], re.compile(r"\bvaluations?\b", re.I), "Valuation"))
 
 
+SHORT_ROWS = 6                                  # what "Auto" shows; "Detailed" shows every row
+DECIDES = ("rev.y", "nii.y", "opm.y", "roe", "debt_to_equity", "gnpa", "pe", "np", "np.chg", "np.y", "pbx")          # the rows that settle most comparisons, in turn
+ASKED_ROWS = {BUSINESS: ("business",), GROUPS[0]: ("rev.y", "nii.y", "rev.chg", "nii.chg", "revenue_cagr_5y"), GROUPS[1]: ("opm.y", "roe"), GROUPS[2]: ("debt_to_equity", "gnpa"), GROUPS[3]: ("pe", "pb")}
+
+
+def _short(rows: Sequence[Dict[str, Any]], topics: Sequence[str]) -> set:
+    """The keys of the rows a short answer keeps: one for each thing the question names, then those that settle a comparison. A row whose cells all
+    say the same thing settles nothing."""
+    held = [r["key"] for r in rows if len({str(c.get("text") or c.get("blank") or c.get("cell")) for c in r["cells"]}) > 1]
+    keep = [k for t in topics for k in [next((k for k in ASKED_ROWS.get(t, ()) if k in held), None)] if k]
+    keep += [k for k in (*DECIDES, *held) if k in held and k not in keep]
+    return set(list(dict.fromkeys(keep))[:SHORT_ROWS])
+
+
+def _one_name(b: Optional[Dict[str, Any]], sides: Sequence[_Side]) -> None:
+    """One name for one company in one answer: the report's longer name is told as the short one the table uses."""
+    for i in (b or {}).get("items") or ([b] if b else []):
+        for f in ("claim", "text"):
+            for s in sides if isinstance(i.get(f), str) else ():
+                for long in sorted({s.name, str((s.told.get("does") or {}).get("name") or s.name), f"{s.short} India"}, key=len, reverse=True):
+                    if long != s.short:
+                        i[f] = i[f].replace(f"{s.short}: {long}", s.short).replace(long, s.short)
+
+
 def _headed(rows: List[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """The groups under the words the question used for them."""
     for g in (BUSINESS, *GROUPS):
@@ -419,9 +443,10 @@ def _points(sides: Sequence[_Side], rows: Sequence[Dict[str, Any]]) -> List[Dict
                 mine.append({"claim": f"{s.short}: {s.words(_low(head))}.", "meaning": s.words(body), **({"about": f.about} if f.about else {}), **({"row": f.row} if f.row else {})})
         each.append(mine)
     pair = _pair(sides, rows)
-    out = ([pair] if pair else []) + [m[0] for m in each if m]
-    out += [m[1] for m in each if len(m) > 1]
-    return out[:max(4 if len(sides) == 2 else 5, 2)]
+    out = [m[0] for m in each if m] + [m[1] for m in each if len(m) > 1]
+    if pair:                                           # it repeats the table: told last, and only in the detailed answer
+        pair["detail"] = True
+    return out[:(4 if len(sides) == 2 else 5) - bool(pair and len(out) >= 2)] + ([pair] if pair else [])
 
 
 # the findings that say what the largest part of a change says already
@@ -556,7 +581,9 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
     ends = [(s, v[0], v[-1]) for s, v in zip(sides, lines)]
     ways = ["rose" if b > a else "fell" if b < a else "held steady" for _, a, b in ends]                             # type: ignore[operator]
     what = "operating margin" if kind == "company" else "net profit"
-    title = f"{'Both' if len(sides) == 2 else 'All three'} companies' {what} {ways[0]} from {x[0]} to {x[-1]}" if len(set(ways)) == 1 else \
+    size = sorted(((abs((b or 0) - (a or 0)), s) for s, a, b in ends), key=lambda t: -t[0])
+    far = size[0][1] if len(set(ways)) == 1 and ways[0] != "held steady" and size[0][0] >= 1.5 * size[1][0] else None          # the largest change is the title
+    title = f"{F.whose(far.short)} {what} {ways[0]} the most from {x[0]} to {x[-1]}" if far else f"{'Both' if len(sides) == 2 else 'All three'} companies' {what} {ways[0]} from {x[0]} to {x[-1]}" if len(set(ways)) == 1 else \
         f"{what[0].upper()}{what[1:]} since {x[0]}: " + ", ".join(f"{F.whose(s.short)} {w}" for s, w in zip(sides[:-1], ways)) + f" and {F.whose(sides[-1].short)} {ways[-1]}"
     note = "Percent of sales left after running costs, each quarter; below zero is an operating loss." if kind == "company" and any((v or 0) < 0 for vs in lines for v in vs) else \
         "Percent of sales left after running costs, each quarter." if kind == "company" else f"Each company's net profit in {x[0]} is set at a hundred, so the lines show growth, not size."
@@ -623,7 +650,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     points = _points(sides, rows)
     extra = _aside(aside, asked, doc) if aside else None
     if extra:
-        points = points[:4] + [extra]
+        points = points[:3] + [extra] + [p for p in points[3:] if p.get("detail")][:1]
     watch: List[Dict[str, Any]] = []
     for s in sides:
         found = sorted(F.findings(s.x, s.x.main), key=lambda f: (f.good, -f.effect)) if s.x.main else []
@@ -646,13 +673,13 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if len(sides) > 2:
         title = title.replace("two ", "")
     how = {"kind": "howtoread", "title": title, "text": text, "source": doc.source(f"FinLit Glossary: {term_name}", link=f"/glossary/{term}")}
-    unit = {"unit": "\u20b9 crore"}
+    unit, short = {"unit": "\u20b9 crore"}, _short(rows, topics)
     columns = [{"key": "name", "label": "Measure", "type": "text", "priority": 1}] + \
         [{"key": s.letter, "label": s.short, "type": "number", "priority": 1 if i < 2 else 2, **unit} for i, s in enumerate(sides)] + \
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]
     blocks: Dict[str, Any] = {
         "table": {"kind": "table", "title": f"{' and '.join(s.short for s in sides) if len(sides) == 2 else 'The three'} side by side", "columns": columns,
-                  "rows": [{"group": r["group"], **({"best": r["best"]} if r["best"] else {}), "good": r["good"], "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
+                  "rows": [{"group": r["group"], **({"best": r["best"]} if r["best"] else {}), "good": r["good"], **({} if r["key"] in short else {"detail": True}), "cells": {"name": {"text": r["label"]}, **{s.letter: c for s, c in zip(sides, r["cells"])}, "means": {"text": r["means"]}}} for r in rows]},
         "howtoread": how}
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What stands out", "items": points}
@@ -661,9 +688,10 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     behind = [(s, w) for s in sides for w in W.behind(s.told, (s.q or {})["ends"][(s.q or {})["i"]], ("profit",), 1)][:3]
     if behind:                                            # what FinLit's own reports say lies behind each one's quarter
         blocks["told"] = W.told(doc, "What lies behind the quarter", [(s.short, w) for s, w in behind])          # our own report: told, not quoted
+        _one_name(blocks["told"], sides)
         for i in points:
             if any(i["claim"].startswith(s.short + ":") for s, _ in behind) and F.UNKNOWN in i.get("meaning", ""):
-                i["meaning"] = i["meaning"].replace(F.UNKNOWN, "what lies behind it is below")
+                i["meaning"] = i["meaning"].replace("; " + F.UNKNOWN, "")
     if watch:
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": watch[:3]}
     names = " and ".join(s.name for s in sides[:2])

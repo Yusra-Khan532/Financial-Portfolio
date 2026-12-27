@@ -1328,7 +1328,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "These are two different businesses, so only their profits can be set side by side. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by} and ITC's net profit fell {b.np.by}."
+   "text": "These are two different businesses, so only their profits can be set side by side. In the Sep 2026 quarter, HDFC Bank's net profit rose {a.np.by} and ITC's net profit fell {b.np.by}.",
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -1456,6 +1460,12 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
    ]
   },
   {
@@ -1506,7 +1516,10 @@
     0,
     7
    ],
-   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size. ITC's Mar 2025 holds a large one-off gain or charge. It is left out, as a gap."
+   "note": "Each company's net profit in Dec 2024 is set at a hundred, so the lines show growth, not size. ITC's Mar 2025 holds a large one-off gain or charge. It is left out, as a gap.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -1529,19 +1542,29 @@
      "meaning": "Profit before tax fell {b.pbx.by} without them and fell {b.pbt.by} with them.",
      "about": "one-off"
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {
    "kind": "howtoread",
    "title": "What lies behind the quarter",
    "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-   "source": "s7"
+   "source": "s7",
+   "sources": [
+    "s7"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to compare a lender with another company",
    "text": "A lender's interest is its raw material, so its sales, margin and debt do not mean what they mean elsewhere. Only the profit, how it moved and what is paid for it can be set side by side.",
-   "source": "s6"
+   "source": "s6",
+   "sources": [
+    "s6"
+   ]
   },
   {
    "kind": "watch",

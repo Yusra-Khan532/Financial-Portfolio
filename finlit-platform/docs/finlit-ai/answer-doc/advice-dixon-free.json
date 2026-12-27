@@ -252,7 +252,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies earned {q.np.now} in the Sep 2026 quarter, down {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its operating margin: {q.opm.now} in the Sep 2026 quarter, down from {q.opm.then} a year earlier."
+   "text": "Dixon Technologies earned {q.np.now} in the Sep 2026 quarter, down {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its operating margin: {q.opm.now} in the Sep 2026 quarter, down from {q.opm.then} a year earlier.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -272,7 +276,11 @@
      "Its operating margin fell to {q.opm.now} in the Sep 2026 quarter, from {q.opm.then} a year earlier.",
      "Net profit fell {q.np.by} in the Sep 2026 quarter on a year earlier."
     ]
-   }
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ]
   },
   {
    "kind": "table",
@@ -340,6 +348,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -358,6 +369,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
    ]
   },
   {
@@ -376,6 +391,9 @@
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

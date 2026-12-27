@@ -240,7 +240,12 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: its ROCE was {r00.0}, below the median of {r00.1}."
+   "text": "Reliance Industries earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: its ROCE was {r00.0}, below the median of {r00.1}.",
+   "sources": [
+    "s4",
+    "s5",
+    "s6"
+   ]
   },
   {
    "kind": "scope",
@@ -261,7 +266,13 @@
     "points": [
      "Reliance Industries' ROCE was {r00.0}, below the median of {r00.1}."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s7"
+   ]
   },
   {
    "kind": "table",
@@ -329,6 +340,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -343,6 +357,9 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -353,6 +370,9 @@
      "measure": "Whether operating profit catches up with sales.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {

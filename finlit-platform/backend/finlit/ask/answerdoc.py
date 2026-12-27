@@ -373,6 +373,37 @@ def _strings(x: Any) -> List[str]:
     return [w for v in inner for w in _strings(v)]
 
 
+def _block_sources(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
+    """Every source a block rests on: its cells', those of the figures a cell was worked out from, and those its items name."""
+    out: List[str] = []
+    todo, seen = _cell_ids(b), set()
+    while todo:
+        cid = todo.pop(0)
+        c = cells.get(cid) or {}
+        if cid in seen:
+            continue
+        seen.add(cid)
+        if c.get("source"):
+            out.append(c["source"])
+        todo += (c.get("derived") or {}).get("inputs") or []
+    out += [x["source"] for x in [b, *(b.get("items") or [])] if isinstance(x, dict) and isinstance(x.get("source"), str)]
+    return list(dict.fromkeys(out))
+
+
+def with_sources(doc: Any) -> Any:
+    """The document with each block's whole source list on it (`sources`, in the order of the list at the end), so that whoever draws a block shows
+    all of them. A block whose words are FinLit's own explanation and rest on no source has none."""
+    if not isinstance(doc, dict):
+        return doc
+    order = [x["id"] for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or []]
+    for b in doc.get("blocks") or []:
+        if b.get("kind") not in ("sources", "followups"):
+            held = {*_block_sources(b, doc.get("cells") or {}), *(b.get("sources") or [])}
+            if held:
+                b["sources"] = [i for i in order if i in held]
+    return doc
+
+
 def validate(doc: Any) -> List[str]:
     """What is wrong with a document, in words; [] when it may be sent."""
     if not isinstance(doc, dict):
@@ -432,6 +463,14 @@ def validate(doc: Any) -> List[str]:
     if shown and "scope" not in kinds and doc.get("type") != "figure":
         p.append("figures and no scope")
     p += _repeats(blocks, cells)
+    for b in blocks:
+        if "sources" in b:
+            if set(b["sources"]) - src:
+                p.append(f"{b['kind']}: a source that is not listed")
+            if set(_block_sources(b, cells)) - set(b["sources"]):
+                p.append(f"{b['kind']}: a figure without its own source among the block's")
+    if any(not re.match(r"/stocks/[A-Z0-9&_-]+$", str(v)) for v in (doc.get("links") or {}).values()):
+        p.append("a name's link that is no company page")
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
@@ -522,7 +561,8 @@ def schema() -> Dict[str, Any]:
         return {"type": "array", "minItems": lo, "maxItems": hi, "items": items}
 
     def block(kind: str, req: Sequence[str], **props: Any) -> Dict[str, Any]:
-        return obj(["kind", *req], kind={"const": kind}, **props)
+        own = {} if kind in ("sources", "followups") else {"sources": {"type": "array", "minItems": 1, "items": text}}
+        return obj(["kind", *req], kind={"const": kind}, **own, **props)
     ref = {"type": "string", "pattern": CELL_ID.pattern}
     side = obj(["title", "points"], title=text, points=arr(text, 0, 4), emptyWhy=text)
     value = {"oneOf": [obj(["cell"], cell=ref), obj(["text"], text=text), obj(["blank"], blank=text)]}
@@ -535,10 +575,10 @@ def schema() -> Dict[str, Any]:
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
-              rows=arr(obj(["cells"], group=text, best=text, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
+              rows=arr(obj(["cells"], group=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
         block("twosides", ["left", "right"], title=text, left=side, right=side),
         block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
@@ -552,5 +592,6 @@ def schema() -> Dict[str, Any]:
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
                   subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),
+                  links={"type": "object", "additionalProperties": {"type": "string", "pattern": "^/stocks/"}},
                   cells={"type": "object", "propertyNames": {"pattern": CELL_ID.pattern}, "additionalProperties": one},
                   blocks={"type": "array", "minItems": 1, "items": {"oneOf": blocks}})}

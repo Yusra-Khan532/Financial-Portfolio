@@ -927,7 +927,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         if not f.late and any(w["scope"] == "company" and w.get("topic") in TOPIC_OF.get(f.about, ()) for w in quotes):
             f.text = f.text.replace(UNKNOWN, "the company's own words are below")
         elif not f.late and UNKNOWN in f.text and any("profit" in companywords.topics_of(w) for w in behind):
-            f.text = f.text.replace(UNKNOWN, "what lies behind it is below")
+            f.text = f.text.replace("; " + UNKNOWN, "")
         elif volume and UNKNOWN in f.text:
             vid = f"{volume['key']}.by"
             c = x.d.cells[f"{volume['key']}.chg"]

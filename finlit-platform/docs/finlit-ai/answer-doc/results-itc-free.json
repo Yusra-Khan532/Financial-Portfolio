@@ -1002,7 +1002,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax."
+   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -1031,6 +1034,9 @@
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1231,6 +1237,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1261,7 +1270,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -1278,7 +1290,10 @@
      "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "chart",
@@ -1316,13 +1331,19 @@
     3,
     7
    ],
-   "note": "Not like for like: a large discontinued-operations gain is inside Mar 2025."
+   "note": "Not like for like: a large discontinued-operations gain is inside Mar 2025.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s2"
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "watch",
@@ -1332,6 +1353,9 @@
      "measure": "Whether the operating margin recovers.",
      "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

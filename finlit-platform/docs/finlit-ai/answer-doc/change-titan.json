@@ -671,7 +671,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin rose to {y.opm.now}, from {y.opm.then}."
+   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin rose to {y.opm.now}, from {y.opm.then}.",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "scope",
@@ -836,6 +839,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -865,7 +871,10 @@
      "loss": false
     }
    ],
-   "source": "s3"
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "points",
@@ -881,6 +890,10 @@
      "meaning": "Higher operating profit added the most: {q.op.effby} of the {q.pbt.effby} rise in profit before tax.",
      "about": "quarter"
     }
+   ],
+   "sources": [
+    "s3",
+    "s4"
    ]
   },
   {
@@ -898,7 +911,10 @@
      "Borrowings grew faster than sales. They went from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure.",
      "Its operating margin is well under its best year. It was {y.opm.now} in FY26, against {y.opm.peak} in FY23."
     ]
-   }
+   },
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "sources",

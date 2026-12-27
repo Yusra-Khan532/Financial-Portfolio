@@ -489,7 +489,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank is India's largest private bank, lending across homes, cars, cards, small businesses and companies. It had net interest income of {y.nii.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier."
+   "text": "HDFC Bank is India's largest private bank, lending across homes, cars, cards, small businesses and companies. It had net interest income of {y.nii.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
+   "sources": [
+    "s2",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -509,6 +513,10 @@
      "meaning": "Higher net interest income added {q.nii.effby}.",
      "about": "quarter"
     }
+   ],
+   "sources": [
+    "s2",
+    "s5"
    ]
   },
   {
@@ -529,6 +537,9 @@
      "cell": "q.pb.now",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -649,6 +660,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -664,7 +678,10 @@
     "points": [
      "In the Sep 2026 quarter: costs outran income. Total expenses rose {q.exp.by}, while total income rose {q.inc.by}."
     ]
-   }
+   },
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "watch",
@@ -681,6 +698,9 @@
     {
      "measure": "Whether net interest income keeps growing faster than expenses."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

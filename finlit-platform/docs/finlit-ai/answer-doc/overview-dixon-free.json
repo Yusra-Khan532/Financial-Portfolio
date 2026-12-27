@@ -582,7 +582,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier."
+   "text": "Dixon Technologies had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier.",
+   "sources": [
+    "s1",
+    "s3"
+   ]
   },
   {
    "kind": "scope",
@@ -602,6 +606,10 @@
      "meaning": "Lower other income took away the most: {q.oi.effby}, more than the whole {q.pbt.effby} fall in profit before tax.",
      "about": "quarter"
     }
+   ],
+   "sources": [
+    "s1",
+    "s3"
    ]
   },
   {
@@ -622,6 +630,9 @@
      "cell": "q.debt_to_equity.now",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -762,6 +773,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -777,7 +791,11 @@
     "points": [
      "In the Sep 2026 quarter: sales moved far more than operating profit. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
-   }
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ]
   },
   {
    "kind": "watch",
@@ -795,6 +813,9 @@
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

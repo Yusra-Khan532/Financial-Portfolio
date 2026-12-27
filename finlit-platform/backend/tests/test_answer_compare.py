@@ -83,9 +83,10 @@ def test_the_best_value_is_named_only_where_a_row_can_be_ranked():
     assert any("not ranked" in p for p in D.validate(doc))
 
 
-def test_what_stands_out_is_the_pair_first_then_each_and_nothing_twice():
-    said = [p["claim"] for p in block(compare("MARUTI", "TMPV"), "points")["items"]]
-    assert said[0].startswith("Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.")
+def test_what_stands_out_is_each_one_first_and_the_pair_only_in_the_detailed_answer():
+    items = block(compare("MARUTI", "TMPV"), "points")["items"]
+    said = [p["claim"] for p in items]
+    assert [bool(p.get("detail")) for p in items] == [False] * (len(items) - 1) + [True] and said[-1].startswith("Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.")
     assert sum("other income" in s for s in said) == 1
 
 
@@ -185,3 +186,20 @@ def test_a_one_off_quarter_is_a_gap_in_the_line_and_not_a_spike():
     chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
     itc = next(s for s in chart["series"] if s["name"] == "ITC")["values"]
     assert itc[1] is None and max(v for v in itc if v is not None) < 120 and "Mar 2025" in chart["note"] and "gap" in chart["note"]
+
+
+@pytest.mark.parametrize("syms", [("MARUTI", "TMPV"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")])
+def test_a_short_answer_keeps_at_most_six_rows_that_decide_and_the_rest_are_marked(syms):
+    rows = block(compare(*syms), "table")["rows"]
+    kept = [r["cells"]["name"]["text"] for r in rows if not r.get("detail")]
+    assert 2 <= len(kept) <= 6 and "Net profit" in kept and "Industry" not in kept
+
+
+def test_one_company_has_one_name_and_the_chart_is_named_for_the_largest_change():
+    from finlit.ask import companywords
+    sides = [who(s, words=companywords.company_words(s, ("free", "paid"))) for s in ("MARUTI", "TMPV")]
+    sides[0]["short"] = "Maruti Suzuki"
+    doc = C.compare(sides)
+    text = D.to_text(doc).split("Sources")[0]
+    assert D.validate(doc) == [] and "Maruti Suzuki India" not in text and text.count("Tata Motors Passenger Vehicles") <= 1          # once, in the scope line
+    assert "fell the most" in block(doc, "chart")["title"]
