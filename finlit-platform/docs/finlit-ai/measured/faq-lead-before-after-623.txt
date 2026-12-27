@@ -1,10 +1,10 @@
 The FAQ lead on the data rung (claude/faq-lead): the company rule (company_faq_lead), then the one FAQ-lead rule (faqlead.faq_lead,
-PR #2836 at a807922db) on every FAQ line, replayed on the 623-question bank's stored replies of main run 8605, after #2785's asked check
+PR #2836 at 7211f4481) on every FAQ line, replayed on the 623-question bank's stored replies of main run 8605, after #2785's asked check
 and the three lead rules. 'straight' keeps only the pair asked; the closest-question sentence is said once, by the FAQ that leads (no fact
 line above it); a later FAQ keeps only its nearest pair under its own question; 'off' takes the line out.
-Data-rung answers: 225; changed: 68: own pair only 34; closest question leads 21; closest question leads, own pair only 10; which company 3.
+Data-rung answers: 225; changed: 69: own pair only 31; closest question leads 24; closest question leads, own pair only 11; which company 3.
 All changed replies were graded pass or partial; each keeps its answer. The three 'which company' replies fall in grade because the reply
-became a question back (the coordinator's ruling: right). Against #2836's earlier head, BND-04 moved from straight to closest question.
+became a question back (the coordinator's ruling: right).
 
 MAC-03 (graded pass) — own pair only
   Q: Which major economies are growing fastest this year?
@@ -59,6 +59,11 @@ MKT-19 (graded pass) — closest question leads
   Q: How much money came into equity mutual funds through SIPs last month?
   before: - A net ₹6,929 Cr, down 79% from October. Did SIPs fall? No: ₹31,965 Cr, up 8.6% from a year earlier. How large is the fund industry? ₹88.89 lakh Cr of assets at end-November 2026. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds i
   after:  - The closest question FinLit answers is: "Did SIPs fall?" No: ₹31,965 Cr, up 8.6% from a year earlier. (FinLit Learn: Mutual fund and SIP flows › Questions people ask › How much came into equity funds in November 2026? · 24 Dec 2026, finlitventures.com/learn/economy/mutual-fund-
+
+MKT-20 (graded pass) — closest question leads
+  Q: Which sectors are foreign investors adding to or cutting?
+  before: - **Which sectors are foreign investors adding?** Weighted by value, foreign institutions raised their holding in Metals & Mining by 0.76 points over the year to 30 Sep 2026 and cut it in Construction Materials by 1.36 points. Across the macro sector they own 12.4% and domestic i
+  after:  - The closest question FinLit answers is: "Which sectors are foreign investors adding?" Weighted by value, foreign institutions raised their holding in Metals & Mining by 0.76 points over the year to 30 Sep 2026 and cut it in Construction Materials by 1.36 points. Across the macr
 
 MKT-23 (graded pass) — closest question leads
   Q: What is the put-call ratio telling us about the Nifty?
@@ -152,11 +157,11 @@ BND-04 (graded pass) — closest question leads
   before: - Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives a little more than the estimate and a rise a little less. As an illustration, a 10-year bond with a 7% yearly coup
   after:  - The closest question FinLit answers is: "If yields fall 1%, how much does a bond with a duration of 7 years gain?" Price change ≈ − modified duration × change in yield = − 7 × (− 1%) = about + 7%. The estimate is a straight line; a bond's price curves, so a fall in yields gives
 
-CBK-01 (graded pass) — own pair only
+CBK-01 (graded pass) — closest question leads, own pair only
   Q: What is the RBI repo rate now, and when did it last change?
   before: - 6.00%, from 4 Dec 2026, after a 0.5-point rise. Why did the RBI raise rates? CPI inflation reached 6.09% in October 2026, above the 2–6% band; the MPC said it had to act to anchor expectations. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate no
   before: - The repo rate is 6.00% from 4 Dec 2026, above the roughly 5.4–5.9% that the RBI Bulletin article's real estimate and the 4% target add up to. The article says its estimates sit in wide bands of uncertainty, so the gap is a reading, not a measurement. (FinLit Learn: Central bank
-  after:  - **What is the repo rate now?** 6.00%, from 4 Dec 2026, after a 0.5-point rise. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate now? · 24 Dec 2026, finlitventures.com/learn/economy/rbi-monetary-policy#faq)
+  after:  - The closest question FinLit answers is: "Why did the RBI raise rates?" CPI inflation reached 6.09% in October 2026, above the 2–6% band; the MPC said it had to act to anchor expectations. (FinLit Learn: RBI monetary policy › Questions people ask › What is the repo rate now? · 2
   after:  - **Is the repo rate above or below the neutral rate?** The repo rate is 6.00% from 4 Dec 2026, above the roughly 5.4–5.9% that the RBI Bulletin article's real estimate and the 4% target add up to. The article says its estimates sit in wide bands of uncertainty, so the gap is a r
 
 CBK-10 (graded pass) — own pair only
@@ -169,10 +174,10 @@ CBK-17 (graded pass) — closest question leads
   before: - 4.00–4.25% after a 0.25-point rise on 9 Dec 2026. Why does the Fed matter for Indian shares? Higher US rates can pull foreign money out of India and weaken the rupee. When does the Fed meet next? 26–27 Jan 2027. (FinLit Learn: US Fed and global markets › Questions people ask › 
   after:  - The closest question FinLit answers is: "Why does the Fed matter for Indian shares?" Higher US rates can pull foreign money out of India and weaken the rupee. (FinLit Learn: US Fed and global markets › Questions people ask › What is the US Fed rate now? · 24 Dec 2026, finlitven
 
-CBK-20 (graded pass) — own pair only
+CBK-20 (graded pass) — closest question leads
   Q: What is inflation targeting, and what is the RBI's target band?
   before: - **What is the RBI's inflation target?** 4%, with 2% to 6% treated as acceptable. What is the difference between CPI and WPI? CPI measures prices households pay; WPI measures wholesale prices of goods. WPI is being replaced by producer price indices over five years. (FinLit Lear
-  after:  - **What is the RBI's inflation target?** 4%, with 2% to 6% treated as acceptable. (FinLit Learn: CPI inflation (retail) › Questions people ask › What is the RBI's inflation target? · 24 Dec 2026, finlitventures.com/learn/economy/cpi-inflation#faq)
+  after:  - The closest question FinLit answers is: "What is the RBI's inflation target?" 4%, with 2% to 6% treated as acceptable. (FinLit Learn: CPI inflation (retail) › Questions people ask › What is the RBI's inflation target? · 24 Dec 2026, finlitventures.com/learn/economy/cpi-inflatio
 
 DEA-04 (graded pass) — closest question leads, own pair only
   Q: How much of the IPO is fresh issue and how much is an offer for sale?
@@ -261,10 +266,10 @@ XIM-02 (graded pass) — closest question leads, own pair only
   after:  - The closest question FinLit answers is: "Are India's IT exports still growing?" Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn
   after:  - **Which markets are growing fastest for Indian engineering goods?** Among the 36 markets that took at least US$500 million of India's engineering exports in April–October 2026, the fastest growing on a year earlier were Oman (+127.6%), Malaysia (+99.0%), Sri Lanka (+94.9%), Chi
 
-XIM-03 (graded pass) — own pair only
+XIM-03 (graded pass) — closest question leads
   Q: What is India's current account deficit as a share of GDP?
   before: - **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. How was it financed? By FDI, ECBs and other capital inflows, which together exceeded the deficit; reserves rose $74.9 bn. Why did income payments rise? Larger interest and dividend payments abr
-  after:  - **What is India's current account deficit?** $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. (FinLit Learn: Current account and balance of payments › Questions people ask › What is India's current account deficit? · 24 Dec 2026, finlitventures.com/learn/economy/current-account#faq)
+  after:  - The closest question FinLit answers is: "What is India's current account deficit?" $19.2 bn, 2.0% of GDP, in Jul–Sep 2026. (FinLit Learn: Current account and balance of payments › Questions people ask › What is India's current account deficit? · 24 Dec 2026, finlitventures.com/
 
 XIM-16 (graded pass) — closest question leads
   Q: What are anti-dumping duties, and which products does India apply them to?

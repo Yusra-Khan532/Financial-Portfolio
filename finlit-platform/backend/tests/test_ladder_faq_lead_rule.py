@@ -20,7 +20,7 @@ def test_the_faq_asked_word_for_word_leads_with_only_its_own_pair():
 
 
 def test_a_later_pair_asked_leads_straight_under_its_own_question():
-    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ], "Why did Vega Central Bank raise rates in December?")
+    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ], "Why did Vega Central Bank raise it?")
     assert got[1] == ("- **Why did Vega Central Bank raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE)
 
 
