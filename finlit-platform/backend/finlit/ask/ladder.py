@@ -3856,10 +3856,17 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty.
     A general question the rungs did not answer (the honest reply, or Learn lines from other pages) is explained from its one Learn page and
     the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
-    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     from . import explain, general
-    until = time.monotonic() + general.SECONDS
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if explain.on() and len(set(who)) == 1 and hasattr(gw, "json"):
+        # one company's held items (its rating, people, legal matters, meetings, dates, corporate actions, insider trades, news): from what
+        # FinLit holds, before the rungs (ask/held.py, OWN-AI, 27 Dec 2026); None leaves the rungs to answer as before
+        from . import held
+        got = await held.answer(gw, question, str(who[0]).upper())
+        if got:
+            return got
+    res = await _rungs(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    until = time.monotonic() + general.SECONDS
     if who or not explain.on():
         return res
     return await general.instead(gw, question, res, until)
