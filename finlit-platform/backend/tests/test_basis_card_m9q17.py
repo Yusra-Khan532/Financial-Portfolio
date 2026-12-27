@@ -95,9 +95,12 @@ async def test_the_other_wordings_get_the_same_table(q):
     assert c is not None and "| Revenue | ₹32,800 Cr | ₹54,000 Cr | ₹21,200 Cr more consolidated |" in c["text"]
 
 
-async def test_one_basis_not_held_gives_no_card():
+async def test_one_basis_not_held_gives_the_glossarys_card_never_half_a_table():
+    # the coordinator, 27 Dec 2026 (row 17 of the owner's 35): no card let the chain fall through to an unrelated answer; the Glossary's own
+    # entry for the two bases answers instead, and never half a table
     C._cache.update(at=0.0, names=[], symbols=set())
-    assert await B.basis_card(_gw(std=False), Q17) is None                # never half a table: the written answer
+    card = await B.basis_card(_gw(std=False), Q17)
+    assert card["kind"] == "define" and "|" not in card["text"] and "Tata Steel" not in card["text"]
     C._cache.update(at=0.0, names=[], symbols=set())
 
 

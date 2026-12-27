@@ -119,11 +119,11 @@ async def basis_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     try:
         con = await gw.json(f"/api/stocks/{sym}/financials", {"statement": "consolidated"}, subject="The consolidated financial statements")
         std = await gw.json(f"/api/stocks/{sym}/financials", {"statement": "standalone"}, subject="The standalone financial statements")
-    except ToolError:          # a basis FinLit does not hold for this company: no card, never half a table
-        return None
+    except ToolError:          # a basis FinLit does not hold for this company: never half a table; the Glossary's own card for the two bases
+        return define_card(term) if term else None
     try:
         stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     except ToolError:          # the name only: the symbol stands in
         stock = None
     name = ((stock or {}).get("profile") or {}).get("name") or sym
-    return card_of(name, sym, std, con, term)
+    return card_of(name, sym, std, con, term) or (define_card(term) if term else None)    # two newest quarters that differ: the same

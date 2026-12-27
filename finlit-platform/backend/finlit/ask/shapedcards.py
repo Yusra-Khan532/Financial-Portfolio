@@ -143,12 +143,12 @@ def define_parts(t: Dict[str, Any], idx: Dict[str, Dict[str, Any]], source: str,
         context.append(f"How it is read: {' '.join(str(t['how']).split())} {src}")
     if t.get("formula"):
         context.append(f"Formula: {' '.join(str(t['formula']).split())} {src}")
-    if t.get("finlit"):
-        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {src}")
     ex = t.get("example")
-    if ex and len(context) < 3:
+    if ex:      # the worked example always goes in (row 05 of the owner's 35: the most useful line for a beginner); "On FinLit" gives way first
         steps = [" ".join(str(x).split()) for x in ex] if isinstance(ex, list) else [" ".join(str(ex).split())]
         context.append("Example: " + " ".join(steps) + f" {src}")
+    if t.get("finlit"):
+        context.append(f"On FinLit: {' '.join(str(t['finlit']).split())} {src}")
     why = " ".join(str(t.get("why") or "").split())
     named = [e for e in _mentioned(t, idx, most=2, fill=False)]
     fu = [f"What is {_named(str(e.get('term') or ''))}?" for e in named]
