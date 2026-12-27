@@ -1,0 +1,94 @@
+"""FinLit's own ROCE (27 Dec 2026, coordinator): one basis for every company, with its working; blank with its reason where it has no meaning."""
+from datetime import date
+
+from finlit import snapshot
+
+TODAY = date(2026, 12, 27)
+Q_ENDS = ["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"]
+
+
+def tables(pbt_q=(100.0, 110.0, 120.0, 130.0), fc_q=(10.0, 10.0, 10.0, 10.0), q_ends=Q_ENDS, ta=(1500.0, 2000.0), cl=(500.0, 600.0)):
+    pl = {"periods": ["FY25", "FY26"], "periodEnds": ["2025-03-31", "2026-03-31"], "rows": {"profit_before_tax": [300.0, 420.0], "finance_costs": [30.0, 40.0]}}
+    pl_q = {"periods": ["Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"][-len(q_ends):] if len(q_ends) <= 4 else None, "periodEnds": list(q_ends),
+            "rows": {"profit_before_tax": list(pbt_q), "finance_costs": list(fc_q)}}
+    bs = {"periods": ["FY25", "FY26"], "periodEnds": ["2025-03-31", "2026-03-31"], "rows": {"total_assets": list(ta), "current_liabilities": list(cl)}}
+    return pl, pl_q, bs
+
+
+def view(provider=7.29):
+    return {"latest": {"roce": {"value": provider, "period": "TTM", "label": "ROCE", "unit": "%", "better": "higher", "group": "returns", "rule": "finedge"}},
+            "history": {"periods": ["FY25", "FY26"], "rows": {"roce": [9.0, 7.29]}}, "groups": [{"id": "returns", "keys": ["roe", "roce"]}], "blanks": {}}
+
+
+def run(v, pl, pl_q, bs, lender=False, symbol="TESTCO", today=TODAY):
+    snapshot.finlit_roce(v, pl, pl_q, bs, lender, symbol, today)
+    return v
+
+
+def test_latest_is_the_last_four_quarters_over_the_newest_capital_with_both_dates():
+    v = run(view(), *tables())
+    e = v["latest"]["roce"]
+    assert e["value"] == round((460 + 40) / 1400 * 100, 2) and e["period"] == "TTM" and e["rule"] == "finlit"     # 35.71
+    assert e["note"] == ("FinLit's ROCE: profit before tax plus finance costs for the four quarters to Sep 2026 (₹500.00 crore), over total assets "
+                         "less current liabilities at 31 Mar 2026 (₹1,400.00 crore).")
+    assert e["basis"] == "Four quarters to Sep 2026 · capital at 31 Mar 2026"
+
+
+def test_history_is_whole_years_each_over_its_own_year_end_capital():
+    v = run(view(), *tables())
+    assert v["history"]["rows"]["roce"] == [round(330 / 1000 * 100, 2), round(460 / 1400 * 100, 2)]    # 33.0, 32.86: never the TTM figure
+
+
+def test_a_half_yearly_filer_counts_two_half_years_as_twelve_months():
+    pl, pl_q, bs = tables(pbt_q=(200.0, 260.0), fc_q=(20.0, 20.0), q_ends=["2026-03-31", "2026-09-30"])
+    pl_q["periods"] = ["Mar 2026", "Sep 2026"]
+    e = run(view(), pl, pl_q, bs)["latest"]["roce"]
+    assert e["value"] == round(500 / 1400 * 100, 2) and "two half-years to Sep 2026" in e["note"]
+
+
+def test_a_missing_quarter_between_held_ones_never_makes_a_year_and_the_latest_full_year_stands_labelled():
+    pl, pl_q, bs = tables(q_ends=["2024-12-31", "2025-03-31", "2026-03-31", "2026-09-30"])     # Dhanuka's shape: 21 months
+    e = run(view(), pl, pl_q, bs)["latest"]["roce"]
+    assert e["period"] == "FY26" and e["value"] == round(460 / 1400 * 100, 2) and e["basis"] == "Year to 31 Mar 2026"
+    assert "FinLit holds fewer than four quarters, so the latest full year is shown." in e["note"]
+
+
+def test_fewer_than_four_quarters_gives_the_latest_full_year():
+    pl, pl_q, bs = tables(pbt_q=(120.0, 130.0), fc_q=(10.0, 10.0), q_ends=["2026-06-30", "2026-09-30"])
+    pl_q["periods"] = ["Jun 2026", "Sep 2026"]
+    assert run(view(), pl, pl_q, bs)["latest"]["roce"]["period"] == "FY26"
+
+
+def test_lenders_and_insurers_are_blank_with_their_reason_and_leave_the_groups():
+    v = run(view(), *tables(), lender=True)
+    assert "roce" not in v["latest"] and "roce" not in v["history"]["rows"] and v["blanks"]["roce"] == snapshot.ROCE_LENDER
+    assert v["groups"][0]["keys"] == ["roe"]
+    v = run(view(), *tables(), symbol="ICICIGI")
+    assert v["blanks"]["roce"] == snapshot.ROCE_INSURER
+
+
+def test_capital_zero_or_negative_and_old_statements_are_blank_with_their_reason():
+    v = run(view(), *tables(ta=(1500.0, 500.0), cl=(500.0, 600.0)))
+    assert "roce" not in v["latest"] and v["blanks"]["roce"] == "No ROCE: total assets less current liabilities at 31 Mar 2026 is zero or negative (₹-100.00 crore), so there is no capital to measure against."
+    v = run(view(), *tables(), today=date(2028, 6, 1))   # 20 months after the Sep 2026 quarter
+    assert v["blanks"]["roce"].startswith("No ROCE: the newest statements FinLit holds end on") and "roce" not in v["latest"]
+
+
+def test_a_loss_stands_negative():
+    e = run(view(), *tables(pbt_q=(-100.0, -110.0, -120.0, -130.0)))["latest"]["roce"]
+    assert e["value"] == round((-460 + 40) / 1400 * 100, 2) < 0
+
+
+def test_one_setting_brings_back_the_providers_figure(monkeypatch):
+    monkeypatch.setattr(snapshot, "ROCE_BASIS", "provider")
+    v = run(view(), *tables())
+    assert v["latest"]["roce"]["value"] == 7.29 and v["latest"]["roce"]["rule"] == "finedge" and v["history"]["rows"]["roce"] == [9.0, 7.29]
+
+
+def test_the_one_off_check_reads_the_same_four_quarters():
+    from finlit import oneoff
+    pl, pl_q, bs = tables(pbt_q=(100.0, 300.0, 120.0, 130.0))
+    pl_q["rows"]["exceptional_items"] = [0.0, 200.0, 0.0, 0.0]
+    v = run(view(), pl, pl_q, bs)
+    e = oneoff.one_off(pl, pl_q, bs, v["latest"], None)["roce"]
+    assert e["level"] == "some" and e["basis"] == "four_quarters_over_latest_capital" and e["exceptionalCr"] == 200.0 and e["period"] == "the four quarters to Sep 2026"

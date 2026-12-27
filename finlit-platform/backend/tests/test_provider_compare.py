@@ -35,7 +35,8 @@ def test_reliance_report_has_no_unexplained_mismatch(payloads, reliance_sections
     assert r["mcap_profile"]["verdict"] == "explained" and "one market cap" in r["mcap_profile"]["why"]
     assert r["ev_ebitda"]["verdict"] == "explained" and "fallback" in r["ev_ebitda"]["rule"]
     assert r["dividend_yield"]["finedge"]["endpoint"] == "(none)"
-    assert r["roce"]["finedge"]["field"].startswith("ratios[Mar 2026]")   # looked up in the row for the period we show (FY26), not the TTM row
+    # looked up in the row for the period we show: FinLit's own ROCE is the last four quarters' (27 Dec 2026), so the provider's TTM row
+    assert r["roce"]["finedge"]["field"].startswith("ratios[TTM]") and r["roce"]["verdict"] != "MISMATCH"
     for key in ("sales_year", "profit_year", "sales_ttm", "profit_ttm", "eps", "book_value_ps", "shares", "debt_to_equity", "roe", "price"):
         assert r[key]["verdict"] == "match", (key, r[key])
 

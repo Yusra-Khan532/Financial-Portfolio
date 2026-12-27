@@ -60,8 +60,13 @@ def test_corrections_from_page_audit(reliance_sections):
     # basis of the industry reports and screener (FinEdge's own 41.36x of 28 Sep was shown until 20 Dec 2026), and the tile names that basis
     assert metrics["pe"]["value"] == 40.85 == round(1602252.58 / 39219, 2) and metrics["pe"]["period"] == "TTM"
     assert metrics["pe"]["basis"] == "Standalone, last 4 quarters, attributable profit"
-    # 2. FinEdge's TTM ROCE duplicated TTM ROE; we show FY26 ROCE and say so
-    assert metrics["roe"]["value"] != metrics["roce"]["value"] and metrics["roce"]["period"] == "FY26"
+    # 2. FinEdge's TTM ROCE duplicated TTM ROE, so the page showed FY26 ROCE. Since 27 Dec 2026 the ROCE is FinLit's own, from the statements
+    #    shown: the four quarters to Jun 2026 (PBT + finance costs Rs 57,918 Cr) over total assets less current liabilities at 31 Mar 2026
+    #    (Rs 8,36,029 Cr) = 6.93%, which happens to equal the TTM ROE of 6.93% at two decimals (6.928 against the ROE's own figure)
+    assert metrics["roce"]["value"] == round(57918 / 836029 * 100, 2) == 6.93 and metrics["roce"]["period"] == "TTM"
+    assert metrics["roce"]["basis"] == "Four quarters to Jun 2026 · capital at 31 Mar 2026"           # both dates beside the figure at the head
+    roce = s["ratios"]["latest"]["roce"]
+    assert roce["rule"] == "finlit" and "four quarters to Jun 2026" in roce["note"] and "at 31 Mar 2026" in roce["note"]
     assert s["summary"]["dataQuality"]["notes"]
     # 3. One price series: the header price, returns and technicals read the daily series with the live quote as its provisional last bar; the
     # stored chart is that same series without the part-day bar (task #394 F2, developer file 37): it ends on the last official close

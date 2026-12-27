@@ -397,8 +397,8 @@ async def test_ratios_and_shareholding_equal_their_routes(app):  # noqa: F811
     async with new_client(app) as c:
         r = await site(c, "/api/stocks/RELIANCE/ratios")
         got = (await ok(c, "get_ratios", {"symbol": "RELIANCE"}))["data"]
-        assert {k: v["value"] for k, v in got["latest"].items()} == {k: v["value"] for k, v in r["latest"].items()} and got["latest"]["roce"]["value"] == 7.29
-        assert got["latest"]["roce"]["period"] == "FY26"
+        assert {k: v["value"] for k, v in got["latest"].items()} == {k: v["value"] for k, v in r["latest"].items()} and got["latest"]["roce"]["value"] == 6.93   # FinLit's own ROCE (27 Dec 2026)
+        assert got["latest"]["roce"]["period"] == "TTM"   # the last four quarters over the newest capital (27 Dec 2026)
         for k, v in r["history"]["rows"].items():
             assert got["history"]["rows"][k] == v[-8:]
         o = await site(c, "/api/stocks/RELIANCE/ownership")

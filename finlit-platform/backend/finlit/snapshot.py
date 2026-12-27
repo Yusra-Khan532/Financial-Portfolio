@@ -15,6 +15,7 @@ Bundle keys (raw FinEdge payloads, any may be missing):
 from __future__ import annotations
 
 import logging
+import os
 
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
@@ -199,6 +200,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
+    finlit_roce(ratio_view, pl, pl_q, bs, lender, symbol, (now or datetime.now(timezone.utc)).date())   # 27 Dec 2026: FinLit's own ROCE, one basis
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
     if settled and not market_cap:
         computed.update({k: None for k in settled_shares.MULTIPLES})
@@ -401,6 +403,135 @@ def _apply_applicability(ratio_view: dict, lender: bool, equity: Optional[float]
         ratio_view["history"]["rows"].pop(k, None)
     for g in ratio_view.get("groups", []):
         g["keys"] = [k for k in g["keys"] if k not in drop]
+
+
+# ------------------------------------------------------------------------------------------------ FinLit's own ROCE (27 Dec 2026, coordinator)
+# The provider's ROCE could be rebuilt from the statements FinLit shows for only about one company in three (its numerator is trailing twelve
+# months, its capital most likely the half-year balance sheet FinLit doesn't hold; VEDL 51.73 against 10 to 14 on every basis), and its file
+# will not be refreshed once the provider stops. So every page shows FinLit's own, with its working:
+#   latest  - the last four quarters' profit before tax + finance costs, over total assets less current liabilities at the newest balance sheet
+#             FinLit holds, both dates in the note; where four quarters aren't held, the latest full year on the same formula, labelled as that year
+#   history - whole years only: each year's profit before tax + finance costs over that year's end capital (the latest figure is never drawn as
+#             one more year)
+#   blank, with the reason - banks and other lenders, insurers, capital zero or negative, statements older than 18 months; a loss stands negative.
+# FINLIT_ROCE_BASIS=provider (one setting) brings back the provider's figure, which stays in its stored raw file, on the next rebuild.
+ROCE_BASIS = os.getenv("FINLIT_ROCE_BASIS", "finlit")
+ROCE_STALE_DAYS = 548                 # 18 months
+ROCE_LENDER = "ROCE is not shown for banks and other lenders: their borrowings are their raw material, so capital employed has no meaning."
+ROCE_INSURER = "ROCE is not shown for insurers: their liabilities are mostly policyholders' money, not capital employed."
+ROCE_NO_CAPITAL = "No ROCE: total assets less current liabilities at {at} is zero or negative (₹{cap} crore), so there is no capital to measure against."
+ROCE_STALE = "No ROCE: the newest statements FinLit holds end on {at}, more than 18 months ago."
+ROCE_NO_INPUTS = "No ROCE: FinLit does not hold the profit, finance costs and balance sheet it is worked out from."
+ROCE_ENTRY = {"label": "ROCE", "unit": "%", "better": "higher", "group": "returns"}
+
+
+def _end_date(table: dict, i: int = -1) -> Optional[date]:
+    ends = table.get("periodEnds") or []
+    try:
+        return parse_date(ends[i]) if ends else None
+    except IndexError:
+        return None
+
+
+def _twelve_months(pl_q: dict) -> int:
+    """How many of the newest periods make up the last twelve months: 4 when the last four quarter ends are consecutive (about three months
+    apart), 2 when the table holds half-years only (every end about six months apart, a half-yearly filer), else 0 (a missing quarter between
+    held ones never makes a year of 15 or 24 months)."""
+    ends = [parse_date(e) if e else None for e in (pl_q.get("periodEnds") or [])]
+    if len(ends) >= 4 and None not in ends[-4:] and all(80 <= (ends[i] - ends[i - 1]).days <= 100 for i in range(len(ends) - 3, len(ends))):
+        return 4
+    known = [e for e in ends if e]
+    if len(known) >= 2 and len(known) == len(ends) and all(170 <= (known[i] - known[i - 1]).days <= 195 for i in range(1, len(known))):
+        return 2
+    return 0
+
+
+def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date) -> None:
+    """Replaces the provider's ROCE (latest and history row) with FinLit's own, or blanks it with its reason. Pure on its inputs."""
+    if ROCE_BASIS == "provider":
+        return
+    latest, hist = ratio_view.setdefault("latest", {}), ratio_view.setdefault("history", {})
+    hrows, periods = hist.setdefault("rows", {}), hist.get("periods") or []
+    blanks = ratio_view.setdefault("blanks", {})
+    old = latest.get("roce") or {}
+
+    def drop(reason: str) -> None:
+        latest.pop("roce", None)
+        hrows.pop("roce", None)
+        blanks["roce"] = reason
+        for g in ratio_view.get("groups") or []:   # a group never lists a ratio the page has no figure for
+            g["keys"] = [k for k in g.get("keys") or [] if k != "roce"]
+    try:
+        from . import taxonomy
+        insurer = taxonomy.classify(symbol).get("industry") == "Insurance" and symbol.upper() not in NOT_UNDERWRITERS
+    except Exception:
+        insurer = False
+    if lender or insurer:
+        return drop(ROCE_LENDER if lender else ROCE_INSURER)
+
+    def col(table: dict, key: str) -> Dict[str, Optional[float]]:
+        return dict(zip(table.get("periods") or [], (table.get("rows") or {}).get(key) or []))
+    pbt, fin = col(pl, "profit_before_tax"), col(pl, "finance_costs")
+    ta, cl = col(bs, "total_assets"), col(bs, "current_liabilities")
+
+    def year(p: str) -> Optional[float]:
+        if pbt.get(p) is None or ta.get(p) is None or cl.get(p) is None or ta[p] - cl[p] <= 0:
+            return None
+        return round((pbt[p] + (fin.get(p) or 0)) / (ta[p] - cl[p]) * 100, 2)
+    # history: whole years, each over its own year-end capital
+    row = [year(p) for p in periods]
+    if any(v is not None for v in row):
+        hrows["roce"] = row
+    else:
+        hrows.pop("roce", None)
+
+    bs_periods = bs.get("periods") or []
+    cap_p = next((p for p in reversed(bs_periods) if ta.get(p) is not None and cl.get(p) is not None), None)
+    if cap_p is None:
+        return drop(ROCE_NO_INPUTS)
+    cap_end = _end_date(bs, bs_periods.index(cap_p))
+    cap_at = day_text(cap_end) if cap_end else cap_p
+    capital = ta[cap_p] - cl[cap_p]
+    qrows = pl_q.get("rows") or {}
+    q_end = _end_date(pl_q)
+    n_twelve = _twelve_months(pl_q)        # 4 consecutive quarters, or 2 consecutive half-years (a half-yearly filer), else 0
+    qp = (qrows.get("profit_before_tax") or [])[-n_twelve:] if n_twelve else []
+    qe = (qrows.get("finance_costs") or [])[-n_twelve:] if n_twelve else []
+    newest = max([d for d in (cap_end, q_end) if d] or [None]) if (cap_end or q_end) else None
+    if newest and (today - newest).days > ROCE_STALE_DAYS:
+        return drop(ROCE_STALE.format(at=day_text(newest)))
+    if capital <= 0:
+        return drop(ROCE_NO_CAPITAL.format(at=cap_at, cap=f"{capital:,.2f}"))
+    if n_twelve and len(qp) == n_twelve and None not in qp and q_end and (today - q_end).days <= ROCE_STALE_DAYS:
+        ebit = sum(qp) + sum(x or 0 for x in qe)
+        to = (pl_q.get("periods") or [""])[-1]
+        span = "four quarters" if n_twelve == 4 else "two half-years"
+        value, period = round(ebit / capital * 100, 2), "TTM"
+        note = (f"FinLit's ROCE: profit before tax plus finance costs for the {span} to {to} (₹{ebit:,.2f} crore), over total assets "
+                f"less current liabilities at {cap_at} (₹{capital:,.2f} crore).")
+        basis = f"{span.capitalize()} to {to} · capital at {cap_at}"
+    else:
+        # four quarters not held: the latest full year on the same formula (the history row's last cell), labelled as that year
+        yp = next((p for p in reversed(pl.get("periods") or []) if year(p) is not None), None)
+        if yp is None:
+            return drop(ROCE_NO_INPUTS)
+        y_end = _end_date(pl, (pl.get("periods") or []).index(yp))
+        if y_end and (today - y_end).days > ROCE_STALE_DAYS:
+            return drop(ROCE_STALE.format(at=day_text(y_end)))
+        value, period = year(yp), yp
+        y_at = day_text(y_end) if y_end else yp
+        note = (f"FinLit's ROCE: profit before tax plus finance costs for the year to {y_at} (₹{pbt[yp] + (fin.get(yp) or 0):,.2f} crore), over "
+                f"total assets less current liabilities at {y_at} (₹{ta[yp] - cl[yp]:,.2f} crore). FinLit holds fewer than four quarters, so the "
+                "latest full year is shown.")
+        basis = f"Year to {y_at}"
+    latest["roce"] = {**ROCE_ENTRY, **{k: old[k] for k in ("label", "unit", "better", "group") if old.get(k)}, "value": value, "period": period,
+                      "rule": "finlit", "note": note, "basis": basis}
+    blanks.pop("roce", None)
+    groups = ratio_view.setdefault("groups", [])
+    if not any("roce" in (g.get("keys") or []) for g in groups):
+        g = next((g for g in groups if g.get("id") == "returns"), None)
+        if g is not None:
+            g.setdefault("keys", []).append("roce")
 
 
 PROFIT_FILL_CELLS = ("roe",)   # same definition as the provider's (profit over closing equity), so single missing years can be filled safely
