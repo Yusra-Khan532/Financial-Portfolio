@@ -149,6 +149,38 @@
     ]
    }
   },
+  "pbt.sizenow": {
+   "value": 6364.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹6,364 crore",
+   "short": "6,364",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.now"
+    ]
+   }
+  },
+  "pbt.sizethen": {
+   "value": 8108.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹8,108 crore",
+   "short": "8,108",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.then"
+    ]
+   }
+  },
   "pbx.now": {
    "value": 374.0,
    "unit": "inr_cr",
@@ -309,6 +341,38 @@
     ]
    }
   },
+  "npc.sizenow": {
+   "value": 5531.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,531 crore",
+   "short": "5,531",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "npc.now"
+    ]
+   }
+  },
+  "npc.sizethen": {
+   "value": 6446.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹6,446 crore",
+   "short": "6,446",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "npc.then"
+    ]
+   }
+  },
   "exp.now": {
    "value": 97827.0,
    "unit": "inr_cr",
@@ -427,6 +491,55 @@
    "display": "₹4,972 crore",
    "short": "4,972"
   },
+  "below.now": {
+   "value": 5773.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,773 crore",
+   "short": "5,773",
+   "derived": {
+    "formula": "interest plus depreciation",
+    "op": "sum",
+    "inputs": [
+     "fin.now",
+     "dep.now"
+    ]
+   }
+  },
+  "cov.now": {
+   "value": 84.3,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "84.3%",
+   "derived": {
+    "formula": "operating profit as a share of interest plus depreciation",
+    "op": "share",
+    "inputs": [
+     "op.now",
+     "below.now"
+    ]
+   }
+  },
+  "exc.sizenow": {
+   "value": 6738.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹6,738 crore",
+   "short": "6,738",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "exc.now"
+    ]
+   }
+  },
   "exc.sizethen": {
    "value": 2608.0,
    "unit": "inr_cr",
@@ -436,7 +549,7 @@
    "display": "₹2,608 crore",
    "short": "2,608",
    "derived": {
-    "formula": "the size of the one-off items",
+    "formula": "the size of the amount",
     "op": "size",
     "inputs": [
      "exc.then"
@@ -536,6 +649,22 @@
     ]
    }
   },
+  "opm.prev": {
+   "value": 6.4,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "6.4%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.prev",
+     "rev.prev"
+    ]
+   }
+  },
   "pbt.prev": {
    "value": 1558.0,
    "unit": "inr_cr",
@@ -570,6 +699,22 @@
     "inputs": [
      "pbt.prev",
      "exc.prev"
+    ]
+   }
+  },
+  "np.sizenow": {
+   "value": 5531.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,531 crore",
+   "short": "5,531",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "np.now"
     ]
    }
   },
@@ -827,8 +972,8 @@
    "kind": "keyfigures",
    "items": [
     {
-     "name": "Net profit, Sep 2026",
-     "cell": "np.now",
+     "name": "Net loss, Sep 2026",
+     "cell": "np.sizenow",
      "good": "up",
      "change": "np.chg",
      "says": "the lowest in eight quarters"
@@ -970,13 +1115,13 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Profit before tax"
+       "text": "Loss before tax"
       },
       "now": {
-       "cell": "pbt.now"
+       "cell": "pbt.sizenow"
       },
       "then": {
-       "cell": "pbt.then"
+       "cell": "pbt.sizethen"
       },
       "chg": {
        "cell": "pbt.chg"
@@ -1070,13 +1215,13 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit without discontinued operations"
+       "text": "Net loss without discontinued operations"
       },
       "now": {
-       "cell": "npc.now"
+       "cell": "npc.sizenow"
       },
       "then": {
-       "cell": "npc.then"
+       "cell": "npc.sizethen"
       },
       "chg": {
        "cell": "npc.chg"
@@ -1093,7 +1238,7 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Operating profit",
+     "name": "Higher operating profit",
      "cell": "op.eff"
     },
     {
@@ -1101,15 +1246,15 @@
      "cell": "exc.eff"
     },
     {
-     "name": "Other income",
+     "name": "Lower other income",
      "cell": "oi.eff"
     },
     {
-     "name": "Interest paid",
+     "name": "Higher interest cost",
      "cell": "fin.eff"
     },
     {
-     "name": "Depreciation",
+     "name": "Higher depreciation",
      "cell": "dep.eff"
     }
    ],
@@ -1130,7 +1275,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Operating profit did not cover what comes after it. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
+     "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
      "Better than a year earlier, weaker than the Jun 2026 quarter. Without discontinued operations, it was a {npc.now}, against a {npc.then} a year earlier, which held a one-off charge of {exc.sizethen}, and a profit of {npc.prev} in the Jun 2026 quarter."
     ]
    }
@@ -1184,13 +1329,15 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether operating profit gets closer to covering interest and depreciation."
+     "measure": "Whether operating profit gets closer to covering interest and depreciation.",
+     "why": "It covered {cov.now} of them this quarter."
     },
     {
      "measure": "Whether profit grows on the quarter as well as on the year."
     },
     {
-     "measure": "Whether the next results bring another one-off item."
+     "measure": "Whether the next results bring another one-off item.",
+     "why": "This quarter's came to {exc.sizenow}, before tax."
     }
    ]
   },

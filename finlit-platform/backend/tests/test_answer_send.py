@@ -188,3 +188,20 @@ async def test_the_lender_type_and_the_next_results_date_reach_the_document(monk
     assert (first(bank), first(nbfc), first(other)) == ("Net interest income", "Revenue", "Revenue")
     assert next(b for b in bank["blocks"] if b["kind"] == "watch")["items"][0]["date"] == "2027-01-16"
     assert "Interest paid" in D.to_text(nbfc) and "Operating margin" in D.to_text(other)
+
+
+async def test_the_company_s_reason_is_read_for_the_quarter_answered_and_reaches_the_document(monkeypatch):
+    asked = []
+
+    async def held(pool, sym, end, topics):
+        asked.append((sym, str(end)[:10], tuple(topics)))
+        return [{"text": "Margins were lower due to higher leaf costs in the cigarettes business", "topic": "operating profit", "kind": "Call transcript",
+                 "filed": "2026-10-30", "page": 3, "link": "https://example.com/c.pdf"}]
+    monkeypatch.setattr(S.reasons, "reasons", held)
+
+    async def named(gw, q, limit=2):
+        return ["ITC"]
+    monkeypatch.setattr(S.companies, "named_in", named)
+    doc = await S.build(GW(), "What went well and what did not in ITC's latest results?")
+    assert asked == [("ITC", "2026-09-30", S.answerfill.REASON_TOPICS)]
+    assert next(b for b in doc["blocks"] if b["kind"] == "quote")["items"][0]["text"].startswith("Margins were lower")

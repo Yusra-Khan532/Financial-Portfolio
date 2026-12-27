@@ -369,6 +369,22 @@
     ]
    }
   },
+  "exc.sizenow": {
+   "value": 25.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹25.7 crore",
+   "short": "25.7",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "exc.now"
+    ]
+   }
+  },
   "np.by": {
    "value": 18.7,
    "unit": "pct",
@@ -506,6 +522,22 @@
     "op": "size",
     "inputs": [
      "rev.qchg"
+    ]
+   }
+  },
+  "opm.prev": {
+   "value": 17.5,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "17.5%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.prev",
+     "rev.prev"
     ]
    }
   },
@@ -698,6 +730,22 @@
     "op": "size",
     "inputs": [
      "pbt.qchg"
+    ]
+   }
+  },
+  "ois.now": {
+   "value": 9.1,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "9.1%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "oi.now",
+     "pbt.now"
     ]
    }
   },
@@ -1190,7 +1238,7 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Operating profit",
+     "name": "Lower operating profit",
      "cell": "op.eff"
     },
     {
@@ -1198,15 +1246,15 @@
      "cell": "exc.eff"
     },
     {
-     "name": "Other income",
+     "name": "Lower other income",
      "cell": "oi.eff"
     },
     {
-     "name": "Depreciation",
+     "name": "Higher depreciation",
      "cell": "dep.eff"
     },
     {
-     "name": "Interest paid",
+     "name": "Higher interest cost",
      "cell": "fin.eff"
     }
    ],
@@ -1227,8 +1275,8 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales moved far ahead of profit. Sales rose {rev.by} but operating profit fell {op.by}; FinLit's figures don't show why.",
-     "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
+     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; FinLit's figures don't show why.",
+     "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
   },
@@ -1281,7 +1329,8 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "The results filing's own notes on revenue and expenses, for what changed in how they are made up."
+     "measure": "The results filing's own notes on revenue and expenses, for what changed in how they are made up.",
+     "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     }
    ]
   },

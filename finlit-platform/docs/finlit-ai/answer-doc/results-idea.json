@@ -183,6 +183,38 @@
     ]
    }
   },
+  "pbt.sizenow": {
+   "value": 5961.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,961 crore",
+   "short": "5,961",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.now"
+    ]
+   }
+  },
+  "pbt.sizethen": {
+   "value": 5527.3,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,527 crore",
+   "short": "5,527",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.then"
+    ]
+   }
+  },
   "pbx.now": {
    "value": -5499.0,
    "unit": "inr_cr",
@@ -231,6 +263,38 @@
     "op": "change",
     "inputs": [
      "pbx.now",
+     "pbx.then"
+    ]
+   }
+  },
+  "pbx.sizenow": {
+   "value": 5499.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,499 crore",
+   "short": "5,499",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbx.now"
+    ]
+   }
+  },
+  "pbx.sizethen": {
+   "value": 5564.9,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,565 crore",
+   "short": "5,565",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
      "pbx.then"
     ]
    }
@@ -289,6 +353,38 @@
     ]
    }
   },
+  "np.sizenow": {
+   "value": 5975.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,975 crore",
+   "short": "5,975",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "np.now"
+    ]
+   }
+  },
+  "np.sizethen": {
+   "value": 5524.2,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,524 crore",
+   "short": "5,524",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "np.then"
+    ]
+   }
+  },
   "rev.by": {
    "value": 6.2,
    "unit": "pct",
@@ -337,6 +433,55 @@
    "display": "₹5,505 crore",
    "short": "5,505"
   },
+  "below.now": {
+   "value": 10856.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹10,856 crore",
+   "short": "10,856",
+   "derived": {
+    "formula": "interest plus depreciation",
+    "op": "sum",
+    "inputs": [
+     "fin.now",
+     "dep.now"
+    ]
+   }
+  },
+  "cov.now": {
+   "value": 45.9,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "45.9%",
+   "derived": {
+    "formula": "operating profit as a share of interest plus depreciation",
+    "op": "share",
+    "inputs": [
+     "op.now",
+     "below.now"
+    ]
+   }
+  },
+  "exc.sizenow": {
+   "value": 462.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹462 crore",
+   "short": "462",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "exc.now"
+    ]
+   }
+  },
   "np.prev": {
    "value": -3754.0,
    "unit": "inr_cr",
@@ -365,7 +510,7 @@
    "display": "₹1,611 crore",
    "short": "1,611",
    "derived": {
-    "formula": "the size of the one-off items",
+    "formula": "the size of the amount",
     "op": "size",
     "inputs": [
      "exc.prev"
@@ -452,6 +597,22 @@
     "op": "size",
     "inputs": [
      "rev.qchg"
+    ]
+   }
+  },
+  "opm.prev": {
+   "value": 43.1,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "43.1%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.prev",
+     "rev.prev"
     ]
    }
   },
@@ -747,7 +908,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Higher interest paid took away the most: {fin.effby}, more than the whole {pbt.effby} rise in the loss before tax."
+   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}, more than the whole {pbt.effby} rise in the loss before tax."
   },
   {
    "kind": "scope",
@@ -757,8 +918,8 @@
    "kind": "keyfigures",
    "items": [
     {
-     "name": "Net profit, Sep 2026",
-     "cell": "np.now",
+     "name": "Net loss, Sep 2026",
+     "cell": "np.sizenow",
      "good": "up",
      "change": "np.chg"
     },
@@ -899,13 +1060,13 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Profit before tax"
+       "text": "Loss before tax"
       },
       "now": {
-       "cell": "pbt.now"
+       "cell": "pbt.sizenow"
       },
       "then": {
-       "cell": "pbt.then"
+       "cell": "pbt.sizethen"
       },
       "chg": {
        "cell": "pbt.chg"
@@ -919,13 +1080,13 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Profit before tax, without one-off items"
+       "text": "Loss before tax, without one-off items"
       },
       "now": {
-       "cell": "pbx.now"
+       "cell": "pbx.sizenow"
       },
       "then": {
-       "cell": "pbx.then"
+       "cell": "pbx.sizethen"
       },
       "chg": {
        "cell": "pbx.chg"
@@ -959,13 +1120,13 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit"
+       "text": "Net loss"
       },
       "now": {
-       "cell": "np.now"
+       "cell": "np.sizenow"
       },
       "then": {
-       "cell": "np.then"
+       "cell": "np.sizethen"
       },
       "chg": {
        "cell": "np.chg"
@@ -982,7 +1143,7 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Interest paid",
+     "name": "Higher interest cost",
      "cell": "fin.eff"
     },
     {
@@ -990,15 +1151,15 @@
      "cell": "exc.eff"
     },
     {
-     "name": "Operating profit",
+     "name": "Higher operating profit",
      "cell": "op.eff"
     },
     {
-     "name": "Other income",
+     "name": "Higher other income",
      "cell": "oi.eff"
     },
     {
-     "name": "Depreciation",
+     "name": "Lower depreciation",
      "cell": "dep.eff"
     }
    ],
@@ -1019,8 +1180,8 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Operating profit did not cover what comes after it. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
-     "The loss widened on both counts. It was a {np.now}, against a {np.then} a year earlier and a {np.prev} in the Jun 2026 quarter, which held a one-off gain of {exc.sizeprev}."
+     "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
+     "The loss widened on the year and on the quarter. It was a {np.now}, against a {np.then} a year earlier and a {np.prev} in the Jun 2026 quarter, which held a one-off gain of {exc.sizeprev}."
     ]
    }
   },
@@ -1073,13 +1234,16 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether operating profit gets closer to covering interest and depreciation."
+     "measure": "Whether operating profit gets closer to covering interest and depreciation.",
+     "why": "It covered {cov.now} of them this quarter."
     },
     {
-     "measure": "Whether the next results bring another one-off item."
+     "measure": "Whether the next results bring another one-off item.",
+     "why": "This quarter's came to {exc.sizenow}, before tax."
     },
     {
-     "measure": "Whether operating profit keeps pace with sales."
+     "measure": "Whether operating profit keeps pace with sales.",
+     "why": "The operating margin was {opm.now}, the same as a year earlier."
     }
    ]
   },

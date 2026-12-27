@@ -212,7 +212,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin weakened."
+   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin fell by {nim.by} to {nim.now}: it kept less of each rupee it lent."
   },
   {
    "kind": "scope",
@@ -348,8 +348,8 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Net interest margin weakened. It moved down by {nim.by}, while interest earned fell {rev.by}.",
-     "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
+     "Net interest margin fell: it kept less of each rupee it lent. It fell by {nim.by} to {nim.now}, while interest earned fell {rev.by}.",
+     "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
   },
@@ -395,7 +395,8 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Net interest margin in the next results."
+     "measure": "Net interest margin in the next results.",
+     "why": "It stood at {nim.now} this quarter."
     },
     {
      "measure": "Bad loans (gross NPA) in the results filing."

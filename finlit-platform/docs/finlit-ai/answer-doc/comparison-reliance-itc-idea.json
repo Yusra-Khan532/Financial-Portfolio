@@ -763,6 +763,22 @@
     ]
    }
   },
+  "b.exc.sizenow": {
+   "value": 25.66,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹25.7 crore",
+   "short": "25.7",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "b.exc.now"
+    ]
+   }
+  },
   "b.op.eff": {
    "value": -1049.86,
    "unit": "inr_cr",
@@ -1298,6 +1314,55 @@
     ]
    }
   },
+  "c.below.now": {
+   "value": 10856.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹10,856 crore",
+   "short": "10,856",
+   "derived": {
+    "formula": "interest plus depreciation",
+    "op": "sum",
+    "inputs": [
+     "c.fin.now",
+     "c.dep.now"
+    ]
+   }
+  },
+  "c.cov.now": {
+   "value": 45.9,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "45.9%",
+   "derived": {
+    "formula": "operating profit as a share of interest plus depreciation",
+    "op": "share",
+    "inputs": [
+     "c.op.now",
+     "c.below.now"
+    ]
+   }
+  },
+  "c.exc.sizenow": {
+   "value": 462.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹462 crore",
+   "short": "462",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "c.exc.now"
+    ]
+   }
+  },
   "c.fin.then": {
    "value": 4784.4,
    "unit": "inr_cr",
@@ -1720,10 +1785,10 @@
      "claim": "ITC: lower operating profit took away the most: {b.op.effby} of the {b.pbt.effby} fall in profit before tax."
     },
     {
-     "claim": "Vodafone Idea: higher interest paid took away the most: {c.fin.effby}, more than the whole {c.pbt.effby} rise in the loss before tax."
+     "claim": "Vodafone Idea: higher interest cost took away the most: {c.fin.effby}, more than the whole {c.pbt.effby} rise in the loss before tax."
     },
     {
-     "claim": "Vodafone Idea: operating profit did not cover what comes after it.",
+     "claim": "Vodafone Idea: operating profit did not cover interest and depreciation.",
      "meaning": "It was {c.op.now}, against {c.fin.now} of interest and {c.dep.now} of depreciation."
     }
    ]

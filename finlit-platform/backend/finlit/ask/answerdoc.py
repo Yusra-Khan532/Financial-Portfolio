@@ -75,7 +75,7 @@ def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str
 
 # how a derived cell is worked out from its inputs' values, in order
 OPS: Dict[str, Callable[..., Any]] = {
-    "difference": lambda a, b: a - b, "sum": lambda *v: sum(v), "share": lambda a, b: a / b * 100, "growth": lambda a, b: (a / b - 1) * 100, "times": lambda a, b: a / b,
+    "difference": lambda a, b: a - b, "sum": lambda *v: sum(v), "share": lambda a, b: a / b * 100, "growth": lambda a, b: (a / b - 1) * 100, "times": lambda a, b: a / b, "rest": lambda total, *parts: total - sum(parts),
     "size": abs, "change": lambda a, b: change(a, b, "-", "-")["value"]}       # type: ignore[index]
 CAUSAL = re.compile(r"\b(?:because|due to|owing to|thanks to|led by|driven by|as a result|caused by|on account of|resulted in)\b", re.I)
 
@@ -506,7 +506,7 @@ def schema() -> Dict[str, Any]:
         block("followups", ["items"], items=arr(obj(["text"], text=text), 2, 3)),
     ]
     one = obj(["value", "unit", "period", "basis", "source", "display"], value={"type": ["number", "string"]}, unit={"enum": list(UNITS)}, period=text,
-              basis={"enum": [None, *BASES]}, source=text, display=text, short=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 6)), signed={"type": "boolean"}, loss={"type": "boolean"})
+              basis={"enum": [None, *BASES]}, source=text, display=text, short=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 8)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
                   subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),

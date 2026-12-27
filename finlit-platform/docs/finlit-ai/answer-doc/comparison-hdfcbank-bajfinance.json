@@ -401,6 +401,196 @@
     ]
    }
   },
+  "a.oth.now": {
+   "value": 50028.72,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹50,029 crore",
+   "short": "50,029",
+   "derived": {
+    "formula": "total expenses less interest paid",
+    "op": "difference",
+    "inputs": [
+     "a.exp.now",
+     "a.fin.now"
+    ]
+   }
+  },
+  "a.oth.then": {
+   "value": 45160.88,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹45,161 crore",
+   "short": "45,161",
+   "derived": {
+    "formula": "total expenses less interest paid",
+    "op": "difference",
+    "inputs": [
+     "a.exp.then",
+     "a.fin.then"
+    ]
+   }
+  },
+  "a.oth.eff": {
+   "value": -4867.84,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹4,868 crore",
+   "short": "−4,868",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "a.oth.then",
+     "a.oth.now"
+    ]
+   }
+  },
+  "a.oth.effby": {
+   "value": 4867.84,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹4,868 crore",
+   "short": "4,868",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "a.oth.eff"
+    ]
+   }
+  },
+  "a.nii.eff": {
+   "value": 4211.22,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹4,211 crore",
+   "short": "+4,211",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "a.nii.now",
+     "a.nii.then"
+    ]
+   }
+  },
+  "a.nii.effby": {
+   "value": 4211.22,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹4,211 crore",
+   "short": "4,211",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "a.nii.eff"
+    ]
+   }
+  },
+  "a.oi.eff": {
+   "value": 2660.27,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹2,660 crore",
+   "short": "+2,660",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "a.oi.now",
+     "a.oi.then"
+    ]
+   }
+  },
+  "a.oi.effby": {
+   "value": 2660.27,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹2,660 crore",
+   "short": "2,660",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "a.oi.eff"
+    ]
+   }
+  },
+  "a.pbt.eff": {
+   "value": 1919.69,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹1,920 crore",
+   "short": "+1,920",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "a.pbt.now",
+     "a.pbt.then"
+    ]
+   }
+  },
+  "a.pbt.effby": {
+   "value": 1919.69,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1,920 crore",
+   "short": "1,920",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "a.pbt.eff"
+    ]
+   }
+  },
+  "a.rest.eff": {
+   "value": -83.96,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹84.0 crore",
+   "short": "−84.0",
+   "derived": {
+    "formula": "the change in profit before tax less the parts above",
+    "op": "rest",
+    "inputs": [
+     "a.pbt.eff",
+     "a.oth.eff",
+     "a.nii.eff",
+     "a.oi.eff"
+    ]
+   }
+  },
   "a.np.by": {
    "value": 5.6,
    "unit": "pct",
@@ -1046,19 +1236,18 @@
    "title": "What stands out",
    "items": [
     {
+     "claim": "HDFC Bank: higher net interest income added the most: {a.nii.effby}, more than the whole {a.pbt.effby} rise in profit before tax."
+    },
+    {
+     "claim": "Bajaj Finance: higher income after interest added the most: {b.nii.effby}, more than the whole {b.pbt.effby} rise in profit before tax."
+    },
+    {
      "claim": "HDFC Bank: the core business grew.",
      "meaning": "Income after interest paid rose {a.nii.by}, while other income rose {a.oi.by}."
     },
     {
-     "claim": "Bajaj Finance: higher income from lending, after interest paid, added the most: {b.nii.effby}, more than the whole {b.pbt.effby} rise in profit before tax."
-    },
-    {
      "claim": "Bajaj Finance: income outran costs.",
      "meaning": "Total expenses rose {b.exp.by}, while total income rose {b.inc.by}."
-    },
-    {
-     "claim": "HDFC Bank: costs outran income.",
-     "meaning": "Total expenses rose {a.exp.by}, while total income rose {a.inc.by}."
     }
    ]
   },

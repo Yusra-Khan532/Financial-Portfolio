@@ -42,8 +42,7 @@ def test_every_real_company_fills_a_sound_document_in_the_type_s_order(sym):
     doc = results(sym)
     assert D.validate(doc) == []
     kinds = [b["kind"] for b in doc["blocks"]]
-    bridge = [] if sym == "HDFCBANK" else ["bridge"]
-    assert kinds == ["verdict", "scope", "keyfigures", "table", *bridge, "twosides", "chart", "howtoread", "watch", "sources", "followups"]
+    assert kinds == ["verdict", "scope", "keyfigures", "table", "bridge", "twosides", "chart", "howtoread", "watch", "sources", "followups"]
     jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
@@ -211,7 +210,9 @@ def test_a_bank_s_result_names_its_core_income_first_and_what_went_against_it():
     weak = " ".join(points(doc, "right"))
     assert "Total expenses rose 9.6%, while total income rose 9.1%" in weak and "25.6% of profit before tax, against 24.3% a year earlier" in weak
     assert "5.6% higher than a year earlier and 7.6% higher than in the Jun 2026 quarter" in " ".join(points(doc, "left"))
-    assert verdict(doc).endswith("The core lending income grew, but costs grew faster than income.")
+    assert verdict(doc).endswith("Higher net interest income added the most: \u20b94,211 crore, more than the whole \u20b91,920 crore rise in profit before tax. "
+                                 "But costs grew faster than income.")
+    assert [t["name"].split(",")[0] for t in block(doc, "keyfigures")["items"]] == ["Net profit", "Net interest income", "Profit before tax"]
 
 
 def test_a_finance_company_s_revenue_is_not_called_interest_earned():
@@ -234,7 +235,7 @@ def test_the_verdict_never_says_two_opposite_things_and_no_comparison_is_told_tw
 def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
     for sym in ("ITC", "MARUTI"):
         doc = results(sym)
-        jump = [p for p in points(doc, "right") if p.startswith("Sales moved far ahead of profit")]
+        jump = [p for p in points(doc, "right") if p.startswith("Sales rose but operating profit fell")]
         assert len(jump) == 1 and "don't show why" in jump[0] and not any("kept" in p or "outran" in p for p in points(doc, "right"))
         assert any("results filing" in i["measure"] for i in block(doc, "watch")["items"])
 
@@ -309,13 +310,15 @@ def test_the_verdict_s_request_carries_the_question():
 
 # ------------------------------------------------------------------------------------------------ what moved the profit
 @pytest.mark.parametrize("sym", NAMES)
-def test_the_parts_add_up_to_the_change_or_there_is_no_bridge(sym):
+def test_the_parts_add_up_to_the_change(sym):
     doc = results(sym)
     b = block(doc, "bridge")
-    if sym == "HDFCBANK":                       # the filed lines miss its profit before tax by Rs 84 crore over the two quarters
-        assert b is None and "the most" not in verdict(doc)
-        return
     c = doc["cells"]
+    unsplit = [i for i in b["items"] if i["cell"] == "rest.eff"]
+    if sym == "HDFCBANK":                       # the filed lines miss its profit before tax by Rs 84 crore over the two quarters: shown as its own part
+        assert c["rest.eff"]["display"] == "\u221284.0 crore".replace("\u2212", "\u2212\u20b9") and b["items"][-1] == unsplit[0]
+    else:
+        assert not unsplit
     assert abs(sum(c[i["cell"]]["value"] for i in b["items"]) - c[b["total"]["cell"]]["value"]) <= D.BRIDGE_GAP
     assert c[b["total"]["cell"]]["value"] == pytest.approx(c["pbt.now"]["value"] - c["pbt.then"]["value"], abs=0.01)
     sizes = [abs(c[i["cell"]]["value"]) for i in b["items"]]
@@ -366,26 +369,53 @@ def test_a_chart_s_title_gives_the_range_when_the_latest_is_no_extreme():
 WORDS = "Our margins were lower this quarter due to higher steel prices and launch costs"
 
 
-def a_call(quote=WORDS, page=2, filed="2026-10-30", section="margins", on_page=None, link="https://example.com/call.pdf"):
-    return {"link": link, "filed": filed, "pages": ["Opening remarks.", f"Thank you. {on_page or quote}. Next."],
-            "article": {"sections": {section: [{"point": "p", "page": page, "quote": quote}]}}}
+def reason(text=WORDS, topic="operating profit", link="https://example.com/call.pdf", filed="2026-10-30", **more):
+    return {"text": text, "topic": topic, "kind": "Call transcript", "filed": filed, "page": 2, "link": link, **more}
 
 
 def test_the_company_s_own_reason_is_quoted_with_its_page_and_replaces_the_line_that_none_is_shown():
-    doc = results("MARUTI", call=a_call())
-    q = block(doc, "quote")["items"][0]
-    src = next(s for s in block(doc, "sources")["items"] if s["id"] == q["source"])
-    assert D.validate(doc) == [] and q["text"] == WORDS and (src["date"], src["page"], src["link"]) == ("2026-10-30", 2, "https://example.com/call.pdf")
+    doc = results("MARUTI", reasons=[reason(topic="other income", text="Other income was lower due to a fall in the value of the investments we hold"), reason(speaker="Chief Financial Officer")])
+    items = block(doc, "quote")["items"]
+    src = next(s for s in block(doc, "sources")["items"] if s["id"] == items[1]["source"])
+    assert D.validate(doc) == [] and items[1]["text"] == WORDS and items[1]["speaker"] == "Chief Financial Officer" and len(items) == 2
+    assert items[0]["text"].startswith("Other income was lower")                          # the largest part of the change is explained first
+    assert (src["date"], src["page"], src["link"]) == ("2026-10-30", 2, "https://example.com/call.pdf")
     assert "own words are below" in D.to_text(doc) and "don't show why" not in D.to_text(doc)
 
 
-@pytest.mark.parametrize("call", [
-    None, {}, a_call(filed="2026-07-30"), a_call(filed="2027-02-01"), a_call(page=1), a_call(on_page="Something else was said here"), a_call(section="questions"),
-    a_call(quote="Our margins were lower this quarter than in the last one"), a_call(quote="Was the margin lower due to steel prices this quarter?"),
-    a_call(quote="This is a strong buy because margins are going to rise from here"), a_call(link="/x")])
-def test_words_that_are_not_this_quarter_s_checked_reason_are_never_quoted(call):
-    doc = results("MARUTI", call=call)
+def test_a_reason_about_something_else_does_not_claim_to_explain_the_margin():
+    doc = results("MARUTI", reasons=[reason(topic="other income")])
+    assert block(doc, "quote") and "own words are below" not in D.to_text(doc) and "don't show why" in D.to_text(doc)
+
+
+@pytest.mark.parametrize("held", [None, [], [reason(text="")], [reason(link="/x")], [reason(filed="soon")], ["words"]])
+def test_words_without_a_dated_linked_document_are_never_quoted(held):
+    doc = results("MARUTI", reasons=held)
     assert block(doc, "quote") is None and "don't show why" in D.to_text(doc)
+
+
+def test_with_no_stated_reason_the_volume_filed_for_the_quarter_is_told():
+    paper = {"kind": "Investor presentation", "filed": "2026-10-30", "page": 4, "link": "https://example.com/p.pdf"}
+    reg = {"symbol": "MARUTI", "kpis": [{"id": "vol_total", "name": "Vehicles sold", "unit": "units", "definition": "Total vehicles sold in the quarter."}],
+           "company": {"kpis": {"vol_total": [{"quarter": q, "periodEnd": e, "value": v, "valueText": t, "status": "filed", "document": paper}
+                                              for q, e, v, t in (("Q2 FY27", "2026-09-30", 600000, "6,00,000"), ("Q2 FY26", "2025-09-30", 500000, "5,00,000"))]}}}
+    doc = results("MARUTI", registry=reg)
+    assert D.validate(doc) == []
+    assert any("vehicles sold rose 20.0%, and FinLit's figures don't show the rest" in p for p in points(doc, "right"))
+
+
+def test_a_loss_is_named_as_one_and_what_to_watch_says_why_it_matters():
+    doc = results("IDEA", next_results="2027-02-10")
+    names = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
+    assert "Net loss" in names and "Net profit" not in names and doc["cells"]["np.sizenow"]["display"] == "\u20b95,975 crore"
+    assert block(doc, "keyfigures")["items"][0]["name"].startswith("Net loss")
+    assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off (exceptional) items", "Higher operating profit", "Higher other income", "Lower depreciation"]
+    first = block(doc, "watch")["items"][0]
+    assert D.said(first["why"], doc["cells"]) == "It covered 45.9% of them this quarter." and all(i["date"] == "2027-02-10" for i in block(doc, "watch")["items"])
+
+
+def test_a_weaker_margin_in_the_verdict_names_both_margins():
+    assert verdict(results("RELIANCE")).endswith("But less of each rupee of sales was kept: 17.0%, against 17.7%.")
 
 
 def test_a_lender_s_bad_loans_come_first_among_its_ratios_and_are_a_point():
@@ -398,7 +428,7 @@ def test_a_lender_s_bad_loans_come_first_among_its_ratios_and_are_a_point():
     doc = results("HDFCBANK", registry=reg)
     rows = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
     assert D.validate(doc) == [] and rows[-4:] == ["GNPA", "NNPA", "NIM", "CASA"] and len(rows) <= 10
-    assert points(doc, "right")[0].startswith("GNPA weakened") and next(r for r in block(doc, "table")["rows"] if r["cells"]["name"]["text"] == "GNPA")["good"] == "down"
+    assert points(doc, "right")[0].startswith("GNPA rose: a larger share of its loans has stopped being repaid. It rose by 0.10 percentage points to 1.40%") and next(r for r in block(doc, "table")["rows"] if r["cells"]["name"]["text"] == "GNPA")["good"] == "down"
 
 
 def test_a_ratio_of_the_bank_alone_says_so_and_is_never_set_against_the_group_s():

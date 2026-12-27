@@ -607,7 +607,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. More of each rupee of sales was kept."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax."
   },
   {
    "kind": "scope",
@@ -802,19 +802,19 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Operating profit",
+     "name": "Higher operating profit",
      "cell": "op.eff"
     },
     {
-     "name": "Other income",
+     "name": "Lower other income",
      "cell": "oi.eff"
     },
     {
-     "name": "Depreciation",
+     "name": "Higher depreciation",
      "cell": "dep.eff"
     },
     {
-     "name": "Interest paid",
+     "name": "Higher interest cost",
      "cell": "fin.eff"
     }
    ],
@@ -876,13 +876,16 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether operating profit keeps growing faster than sales."
+     "measure": "Whether operating profit keeps growing faster than sales.",
+     "why": "The operating margin was {opm.now}, against {opm.prev} in the quarter before."
     },
     {
-     "measure": "How much of the profit comes from other income."
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {
-     "measure": "Interest as a share of operating profit."
+     "measure": "Interest as a share of operating profit.",
+     "why": "Interest took {fins.now} of operating profit this quarter."
     }
    ]
   },

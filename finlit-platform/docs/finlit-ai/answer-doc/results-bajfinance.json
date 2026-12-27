@@ -591,22 +591,6 @@
     ]
    }
   },
-  "taxs.now": {
-   "value": 25.4,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "25.4%",
-   "derived": {
-    "formula": "tax as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "tax.now",
-     "pbt.now"
-    ]
-   }
-  },
   "op.now": {
    "value": 8825.09,
    "unit": "inr_cr",
@@ -825,7 +809,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income from lending, after interest paid, added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax. But the interest paid grew faster than revenue."
+   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax. But the interest paid grew faster than revenue."
   },
   {
    "kind": "scope",
@@ -1040,15 +1024,15 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Revenue less interest paid",
+     "name": "Higher income after interest",
      "cell": "nii.eff"
     },
     {
-     "name": "All other costs",
+     "name": "Higher other costs",
      "cell": "oth.eff"
     },
     {
-     "name": "Other income",
+     "name": "Higher other income",
      "cell": "oi.eff"
     }
    ],
@@ -1063,7 +1047,7 @@
     "title": "What went well",
     "points": [
      "Income outran costs. Total expenses rose {exp.by}, while total income rose {inc.by}.",
-     "Profit rose on both counts. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
+     "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
     ]
    },
    "right": {
@@ -1122,10 +1106,12 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether interest paid keeps growing faster than revenue."
+     "measure": "Whether interest paid keeps growing faster than revenue.",
+     "why": "It rose {fin.by} and revenue rose {rev.by}."
     },
     {
-     "measure": "Whether income keeps growing faster than expenses."
+     "measure": "Whether income keeps growing faster than expenses.",
+     "why": "Expenses rose {exp.by} and income rose {inc.by}."
     },
     {
      "measure": "Bad loans (gross NPA) in the results filing."

@@ -9,12 +9,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from types import SimpleNamespace
 from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answercompare, answerdoc, answerfill, answerplan, companies, explainswitch, routing
+from . import answercompare, answerdoc, answerfill, answerplan, companies, explainswitch, reasons, routing
 
 log = logging.getLogger("finlit.ask")
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -41,18 +40,6 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
         return None
 
 
-async def last_call(pool: Any, sym: str) -> Any:
-    """The newest call transcript FinLit has a checked article of, with its pages' text (ask/pagecards.last_call), or None."""
-    from .pagecards import last_call as read
-    if pool is None:
-        return None
-    try:
-        return await read(SimpleNamespace(pool=pool), sym)
-    except Exception as e:                                 # noqa: BLE001 (a quote is an extra: the document stands without it)
-        log.info("ask: no call transcript for %s (%s)", sym, type(e).__name__)
-        return None
-
-
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed."""
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
@@ -70,8 +57,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
         doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]})
     elif len(syms) == 1 and plan["type"] == "results":
-        c = await _company(gw, syms[0], pool, call=True)
-        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["call"])
+        c = await _company(gw, syms[0], pool, quote=question)
+        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"])
     else:
         return None
     faults = answerdoc.validate(doc) if doc else []
@@ -80,7 +67,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     return doc if doc and not faults else None
 
 
-async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, call: bool = False) -> Dict[str, Any]:
+async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None) -> Dict[str, Any]:
     """What a filler needs about one company, read together; a part that cannot be read is None."""
     async def read(path: str, subject: str) -> Any:
         try:
@@ -90,16 +77,18 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, call: boo
 
     async def nothing() -> None:
         return None
-    fin, registry, stock, sector, nxt, rat, said = await asyncio.gather(
+    fin, registry, stock, sector, nxt, rat = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
-        read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(), last_call(pool, sym) if call else nothing())
+        read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing())
+    q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
+    said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q else []          # never raises: [] when none is held
     industry = str((sector or {}).get("industry") or "")
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
     for end in (" Limited", " Ltd.", " Ltd"):
         name = name.removesuffix(end)
     return {"symbol": sym, "name": name, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "call": said}
+            "ratios": rat, "said": said}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

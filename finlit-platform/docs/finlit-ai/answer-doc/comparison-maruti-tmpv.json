@@ -392,6 +392,22 @@
     ]
    }
   },
+  "a.ois.now": {
+   "value": 13.1,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "13.1%",
+   "derived": {
+    "formula": "other income as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "a.oi.now",
+     "a.pbt.now"
+    ]
+   }
+  },
   "a.oi.eff": {
    "value": -532.6,
    "unit": "inr_cr",
@@ -893,6 +909,55 @@
     ]
    }
   },
+  "b.below.now": {
+   "value": 5773.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹5,773 crore",
+   "short": "5,773",
+   "derived": {
+    "formula": "interest plus depreciation",
+    "op": "sum",
+    "inputs": [
+     "b.fin.now",
+     "b.dep.now"
+    ]
+   }
+  },
+  "b.cov.now": {
+   "value": 84.3,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "84.3%",
+   "derived": {
+    "formula": "operating profit as a share of interest plus depreciation",
+    "op": "share",
+    "inputs": [
+     "b.op.now",
+     "b.below.now"
+    ]
+   }
+  },
+  "b.exc.sizenow": {
+   "value": 6738.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹6,738 crore",
+   "short": "6,738",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "b.exc.now"
+    ]
+   }
+  },
   "b.op.then": {
    "value": -1404.0,
    "unit": "inr_cr",
@@ -1140,22 +1205,6 @@
     "op": "size",
     "inputs": [
      "b.pbt.eff"
-    ]
-   }
-  },
-  "b.exc.sizenow": {
-   "value": 6738.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹6,738 crore",
-   "short": "6,738",
-   "derived": {
-    "formula": "the size of the one-off items",
-    "op": "size",
-    "inputs": [
-     "b.exc.now"
     ]
    }
   }

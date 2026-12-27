@@ -408,6 +408,22 @@
     ]
    }
   },
+  "opm.prev": {
+   "value": 15.2,
+   "unit": "pct",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "15.2%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.prev",
+     "rev.prev"
+    ]
+   }
+  },
   "taxs.now": {
    "value": 24.2,
    "unit": "pct",
@@ -789,7 +805,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. But less of each rupee of sales was kept."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. But less of each rupee of sales was kept: {opm.now}, against {opm.then}."
   },
   {
    "kind": "scope",
@@ -984,19 +1000,19 @@
    "title": "What moved the profit before tax",
    "items": [
     {
-     "name": "Operating profit",
+     "name": "Higher operating profit",
      "cell": "op.eff"
     },
     {
-     "name": "Interest paid",
+     "name": "Higher interest cost",
      "cell": "fin.eff"
     },
     {
-     "name": "Other income",
+     "name": "Higher other income",
      "cell": "oi.eff"
     },
     {
-     "name": "Depreciation",
+     "name": "Higher depreciation",
      "cell": "dep.eff"
     }
    ],
@@ -1010,7 +1026,7 @@
    "left": {
     "title": "What went well",
     "points": [
-     "Profit rose on both counts. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter.",
+     "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter.",
      "More of each rupee of sales was kept than in the quarter before. Operating profit rose {op.qby}, while revenue rose {rev.qby}.",
      "Profit leaned less on other income than in the quarter before. That income was {ois.now} of profit before tax, against {ois.prev} in the quarter before."
     ]
@@ -1071,13 +1087,16 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether operating profit catches up with sales."
+     "measure": "Whether operating profit catches up with sales.",
+     "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     },
     {
-     "measure": "How much of the profit comes from other income."
+     "measure": "How much of the profit comes from other income.",
+     "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {
-     "measure": "Interest as a share of operating profit."
+     "measure": "Interest as a share of operating profit.",
+     "why": "Interest took {fins.now} of operating profit this quarter."
     }
    ]
   },
