@@ -185,3 +185,15 @@ def test_the_subject_reads_word_forms_and_the_clause_asked_first(monkeypatch):
     assert "Vega" in asksubject.words("Vega's rate") and "RBI" in asksubject.words("RBI's band")       # a possessive is the word
     assert not asksubject.a_part_for_the_whole("What are the rules on unregistered investment advice?",
                                                "Who may give stock tips or investment advice in Vegaland?")   # "or" is no modifier
+
+
+def test_a_later_clause_is_asked_too_and_a_generic_verb_is_no_subject(monkeypatch):
+    monkeypatch.setattr(asksubject, "_glossary_term", lambda q: ("cpi",) if "CPI" in q else ())
+    monkeypatch.setattr(asksubject, "_frequency", lambda: {"cpi": 2, "food": 5, "infla": 30, "rupee": 3, "cut": 8})
+    q = "What was Vegaland's CPI inflation last month, and what drove food inflation?"
+    s = asksubject.subject(q)
+    line = "Food and restaurants drove October's rise; housing stayed below 3%."
+    assert not asksubject.speaks_of(line, s) and asksubject.speaks_of_question(line, q, s)          # the second part is answered
+    assert not asksubject.speaks_of_question("Housing stayed below 3%.", q, s)
+    f = asksubject.subject("How does a rate cut affect the rupee and stocks?")
+    assert "affec" not in f.words and asksubject.speaks_of("Higher rates abroad can weaken the rupee.", f)
