@@ -3545,11 +3545,19 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
-def _only_company_card(used: Sequence[Tuple[str, Dict[str, Any]]]) -> Optional[str]:
-    """The symbol when the reply would be one company's card and nothing else (the bare price card), else None. Pure: tested."""
-    if len(used) != 1 or used[0][0] != "get_company_card":
+def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], Any]], who: Sequence[str]) -> Optional[str]:
+    """The symbol when the reply would show one named company's card and nothing else (the bare price card), else None. OWN-AI's review: judged
+    on what is shown, not on what was read (a document search whose every line the gates dropped stays in `used`), and only when exactly one
+    company is named. Pure: tested."""
+    syms = list(dict.fromkeys(str(x) for x in who if x))
+    if len(syms) != 1:
         return None
-    return str((used[0][1] or {}).get("symbol") or "") or None
+    env = next((_env(t) for n, a, t in reads if n == "get_company_card" and str((a or {}).get("symbol") or "") == syms[0]), None)
+    if not env or not isinstance(env.get("data"), dict):
+        return None
+    shown = set(card_lines(env["data"], env.get("asOf")))
+    facts = [x for x in lines if x.strip()]
+    return syms[0] if facts and all(x in shown for x in facts) else None
 
 
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
@@ -3582,7 +3590,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
-        sym1 = _only_company_card(used)
+        sym1 = _bare_card(lines, more if quick else reads, who)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
             from .companyexplain import default_card
             try:
