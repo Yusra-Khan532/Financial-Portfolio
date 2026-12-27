@@ -75,7 +75,17 @@ def _index() -> Dict[Tuple[str, str], bytes]:
         out[(doc_id, view)] = body
     for doc_id, path in concept_files().items():
         out.setdefault((doc_id, "quick"), path.read_bytes())
+    for doc_id, path in knowledge_files().items():         # family K: the source file turned into the pack's shape (learn/knowledge.to_pack)
+        from . import knowledge
+        out.setdefault((doc_id, "quick"), json.dumps(knowledge.to_pack(json.loads(path.read_text(encoding="utf-8"))),
+                                                     ensure_ascii=False).encode("utf-8"))
     return out
+
+
+def knowledge_files() -> Dict[str, Path]:
+    """The written Knowledge Centre documents (family K), by doc id (learn/knowledge.files)."""
+    from . import knowledge
+    return knowledge.files()
 
 
 def concept_files() -> Dict[str, Path]:

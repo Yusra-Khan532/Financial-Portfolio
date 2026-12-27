@@ -355,6 +355,13 @@ def related(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         for x in tree.phase1():
             if x["family"] == "D" and x.get("group") == d.get("group"):
                 add(x, f"Tool guides · {d.get('group')}" if d.get("group") else "Tool guides")
+    elif d["family"] == "K":                      # the overlap map's pages (the document's must_link), then its category's other documents
+        from . import knowledge
+        for p in ((knowledge.load(d["doc_id"]) or {}).get("links") or {}).get("must_link") or []:
+            add(tree.by_slug().get(p), "Linked in this document")
+        for x in tree.phase1():
+            if x["family"] == "K" and x.get("group") == d.get("group"):
+                add(x, f"Knowledge Centre · {d.get('group')}")
     else:
         for e in ["B01"] + [x["doc_id"] for x in tree.phase1() if x["family"] == "B" and content.GROUP_OF.get(x["doc_id"]) == content.GROUP_OF.get(d["doc_id"])]:
             add(tree.by_id().get(e), "Economy")
@@ -369,6 +376,10 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
         out.append({"name": "Tool guides", "to": "/learn#indices"})
         if d.get("group"):
             out.append({"name": d["group"], "to": "/learn#indices"})
+    elif d["family"] == "K":
+        out.append({"name": "Knowledge Centre", "to": "/learn#knowledge"})
+        if d.get("group"):
+            out.append({"name": d["group"], "to": "/learn#knowledge"})
     elif d["family"] == "B":
         if d["doc_id"] != "B01":
             out.append({"name": "Indian economy", "to": tree.by_id()["B01"]["slug"]})
@@ -537,7 +548,10 @@ async def _hub_public(store) -> Dict[str, Any]:
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
             # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)],
+            # the Knowledge Centre (family K): written documents only, by category in the list's order (KNOWLEDGE-CENTRE.md section 8a)
+            "knowledge": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs
+                          if x["family"] == "K" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
@@ -603,6 +617,7 @@ async def hub(request: Request):
         "pulse_date": (b or {}).get("date"),
         "indices": pub["indices"],
         "tools": pub["tools"],
+        "knowledge": pub.get("knowledge") or [],
         # task #751 D1: F&O Academy is no longer listed under Learn (its pages stay at /learn/fno-academy)
         "also": [{"name": "Glossary", "to": "/glossary"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
@@ -622,7 +637,10 @@ def _syn() -> Dict[str, List[str]]:
     return out
 
 
-GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
+# the Knowledge Centre ranks after the companies and before the index, macro and tool pages for a plain word ("bank" keeps Banks, Bank credit
+# and deposits, then the company Bank X, once "Bank for International Settlements" is written); an exact name or synonym, or a title that
+# opens with exactly the query, still comes first through `exact` (the coordinator, 26 Dec 2026, from KC-PLAN's 199-document check)
+GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "knowledge": 2.5, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
 def _syn_hit(ql: str, w: str) -> bool:
@@ -658,6 +676,11 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # task #723: among title matches, a doc whose name or one of its search words is exactly the query comes first ("gst council" opens GST rates
         # and the GST Council, not GST collections, whose word "gst" is only part of the query)
         exact = 0 if (ql == name or ql in lw) else 1
+        # a Knowledge Centre page whose title opens with exactly the query, up to its first ':' or ',' ("NAV, AUM and Expense Ratio" for "nav",
+        # "Mutual Funds: Complete Introduction" for "mutual fund"), counts as exact, so the companies sharing the word do not bury it; "Bank for
+        # International Settlements" does not open with just "bank" and stays after the companies (the coordinator, 26 Dec 2026)
+        if d["level"] == "knowledge" and exact and any(h in (ql, ql + "s") for h in (x.strip() for x in re.split(r"[:,]", name))):
+            exact = 0
         hits.append((tm, exact, GROUP_RANK[d["level"]], d["name"], {"kind": "doc", "level": d["level"], "title": d["name"], "to": _hub_to(d),
                                                                    "sub": content.eyebrow(d, "quick"), "coming": _coming(d)}))
     for c in companies:
@@ -791,6 +814,10 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
                 found["pieces"] = await _pieces(conn, q, access.doc_plan(ctx), None, 6)
             if found["pieces"]:
                 found["rule"] = PIECE_RULE
+            # the Knowledge Centre, apart: its pages that answer the question on their own lines, under the answer (title, question, date, link)
+            deeper = piece_search.go_deeper(q, {x["doc_id"] for x in found["pieces"]})
+            if deeper:
+                found["go_deeper"] = deeper
         return _json(found)
     if d.get("canonical"):
         d = tree.by_slug()[d["canonical"]]
@@ -910,7 +937,8 @@ async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "",
             import logging
             logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
             got = []
-    return _json({"pieces": got, "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
+    deeper = piece_search.go_deeper(q, {x["doc_id"] for x in got}) if not docs and q.strip() else []
+    return _json({"pieces": got, **({"go_deeper": deeper} if deeper else {}), "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
                   "rule": "Cite each piece by its cite line (doc › section › heading · as-of date); give the figures as the piece shows them; "
                           "describe, never advise."})
 

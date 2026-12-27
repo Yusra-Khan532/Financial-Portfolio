@@ -1,0 +1,22 @@
+import { dateIN } from "./format";
+
+/** One line of the "Go deeper" list as the server gives it (the "done" event of /api/ask, and /api/learn/pieces; learn/search.go_deeper). */
+export type DeeperLine = { doc_id: string; title: string; question: string | null; as_of: string | null; link: string };
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const LABEL_MAX = 180;
+
+/** The lines the panel shows: only a page under /learn/knowledge/, its title, its matching FAQ question when one matched, and its date. Pure: tested. */
+export function deeperLinks(raw: unknown): { to: string; label: string }[] {
+  const list = raw && typeof raw === "object" && Array.isArray((raw as { go_deeper?: unknown }).go_deeper) ? (raw as { go_deeper: unknown[] }).go_deeper : [];
+  const out: { to: string; label: string }[] = [];
+  for (const x of list.slice(0, 3)) {
+    const l = x as Partial<DeeperLine>;
+    if (typeof l.link !== "string" || !l.link.startsWith("/learn/knowledge/") || typeof l.title !== "string" || !l.title) continue;
+    const q = typeof l.question === "string" && l.question ? ` › ${l.question}` : "";
+    const d = typeof l.as_of === "string" && DATE.test(l.as_of) ? ` · ${dateIN(l.as_of)}` : "";
+    // never cut inside a sentence: a title and question too long together show the title alone (the coordinator, 27 Dec 2026)
+    out.push({ to: l.link, label: (l.title.length + q.length <= LABEL_MAX ? l.title + q : l.title) + d });
+  }
+  return out;
+}

@@ -337,7 +337,13 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 
 
 @router.post("")
-async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
+async def ask_route(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
+    """The answer, with the Knowledge Centre pages that answer the question in its "done" event (ask/deeper_stream.py; 27 Dec 2026)."""
+    from . import deeper_stream
+    return deeper_stream.wrap(await ask(request, body, ctx), body.question, body.kind)
+
+
+async def ask(request: Request, body: AskIn, ctx: Ctx):
     st = request.app.state.settings
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store

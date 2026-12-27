@@ -30,6 +30,7 @@ import {
 } from "../lib/askFlow";
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
+import { deeperLinks } from "../lib/goDeeper";
 import { writtenAnswersInPlan } from "../lib/askPlan";
 import { aiQuestionsText } from "../lib/planLimits";   // task #875: the enforced figures, one source
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
@@ -74,7 +75,9 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; /** the qualitative answer shape (24 Dec 2026): the follow-up questions drawn as chips under the latest answer */ followups?: string[]; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+/** The "Go deeper" list (the coordinator, 27 Dec 2026): Knowledge Centre pages that answer the question on their own lines, never answer text. */
+type Deeper = { to: string; label: string };
+type Msg = { role: "user" | "assistant"; content: string; deeper?: Deeper[]; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; /** the qualitative answer shape (24 Dec 2026): the follow-up questions drawn as chips under the latest answer */ followups?: string[]; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -375,6 +378,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
           return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...(followups.length ? { followups } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
+        if (e.type === "done") { const d = deeperLinks(e); if (d.length) patch((m) => (m.role === "assistant" ? { ...m, deeper: d } : m)); }   // the Knowledge Centre pages that answer it, apart, under the answer, carried in "done" itself so the question never goes in an address (27 Dec 2026)
         else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
         else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
         else if (e.type === "clarify") { const c = safeClarify(e); if (c) patch((m) => ({ ...m, clarify: c })); }
@@ -801,6 +805,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {!!m.ai?.followups?.length && i === lastAnswer && <AskFollowups qs={m.ai.followups} busy={busy} onPick={(q) => void ask(q, view === "chat" ? back : view)} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
+                {!!m.deeper?.length && <p className="aif-acts aif-kc-deeper"><span className="aif-acts-l">In the Knowledge Centre</span>{m.deeper.map((d) => <Link key={d.to} to={d.to} onClick={() => { if (!big) setOpen(false); }}>{d.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}
               {/* task #628 (issue 1): scrolled up while an answer arrives, the reader keeps their place; this takes them to the end */}
