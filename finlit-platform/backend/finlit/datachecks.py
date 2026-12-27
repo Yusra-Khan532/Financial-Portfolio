@@ -46,6 +46,8 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import settled_shares
+
 log = logging.getLogger("finlit.datachecks")
 
 META_LAST = "datachecks:last"
@@ -123,6 +125,15 @@ def latest_shares_cr(financials: Dict[str, Any]) -> Optional[float]:
     return None
 
 
+def shares_of(sym: str, close: Optional[float], financials: Dict[str, Any]) -> Dict[str, Any]:
+    """The count check 1 multiplies the exchange close by, and where it is from. Task #935: a count settled from the company's filing (none while it is
+    being checked) goes before the annual accounts, which keep the count from before the bonus or split. Pure."""
+    settled = settled_shares.count(sym, close)
+    if settled:
+        return {"shares_cr": settled[0], "shares_from": "the company's filing"}
+    return {"shares_cr": latest_shares_cr(financials), "shares_from": "the annual accounts"}
+
+
 # ---------------------------------------------------------------- check 1: second source
 
 def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
@@ -146,8 +157,8 @@ def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]])
         implied = ex["close"] * shares
         d = diff(mcap, implied)
         if d is not None and d > MCAP_TOL:
-            out.append(finding("sources", sym, "marketCap", "amber", f"{sym} market cap: FinLit ₹{mcap:,.0f} Cr, the exchange close times the annual accounts' "
-                               f"{shares:,.2f} crore shares ₹{implied:,.0f} Cr, {d * 100:.1f}% apart (tolerance {MCAP_TOL * 100:.0f}%)", mcap, round(implied, 2), d))
+            out.append(finding("sources", sym, "marketCap", "amber", f"{sym} market cap: FinLit ₹{mcap:,.0f} Cr, the exchange close times the {shares:,.2f} crore shares of "
+                               f"{v.get('shares_from') or 'the annual accounts'} ₹{implied:,.0f} Cr, {d * 100:.1f}% apart (tolerance {MCAP_TOL * 100:.0f}%)", mcap, round(implied, 2), d))
     elif ex:
         skipped.append(f"{sym} market cap: " + ("FinLit shows no market cap" if not mcap else "no share count in the annual accounts"))
     q = v.get("quarter")
@@ -326,7 +337,7 @@ async def company_view(conn, sym: str) -> Dict[str, Any]:
     fy = (((fin or {}).get("yearly") or {}).get("pl") or {}).get("periods") or []
     return {"summary": summ or {}, "summary_at": summ_at, "exchange": {"day": ex["day"], "close": float(ex["close"]), "exch": ex["exch"]} if ex else None,
             "stored_close_on": _f(stored_on), "newest_close_day": newest, "close_day_at_build": at_build,
-            "market_cap": _f(lq["market_cap"]) if lq else None, "shares_cr": latest_shares_cr(fin or {}), "quarter": latest_quarter(fin or {}),
+            "market_cap": _f(lq["market_cap"]) if lq else None, **shares_of(sym, float(ex["close"]) if ex else None, fin or {}), "quarter": latest_quarter(fin or {}),
             "financials_fy": fy[-1] if fy else None, "lastmod": lastmod}
 
 

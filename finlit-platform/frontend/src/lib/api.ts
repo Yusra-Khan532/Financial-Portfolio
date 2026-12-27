@@ -19,6 +19,8 @@ export type Profile = {
   employees: number | null; marketCapCr: number | null; hasConsolidated: boolean;
   /** task #935: the words beside a market value whose share count was settled from the company's filing, or why there is none */
   marketCapNote?: string;
+  /** "filing": that settled count; "checking": none could be settled, so nothing is worked out on a share count */
+  marketCapSource?: string | null;
 };
 export type Quote = {
   price: number | null; changePct: number | null; change: number | null; previousClose: number | null; open: number | null;

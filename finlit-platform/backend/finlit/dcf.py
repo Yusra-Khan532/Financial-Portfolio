@@ -16,7 +16,7 @@ import json
 import math
 from typing import Any, Dict, List, Literal, Optional
 
-from . import jsonx
+from . import jsonx, settled_shares
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
@@ -72,7 +72,18 @@ def company_inputs(summary: dict, financials: dict) -> Dict[str, Any]:
     diluted = [v for v in _series(pl, "diluted_shares_cr") if _num(v) and v > 0]
     plp = list(pl.get("periods") or [])
 
+    symbol = (summary.get("meta") or {}).get("symbol") or profile.get("symbol")
+    shares = {"diluted": diluted[-1] if diluted else None, "period": plp[-1] if diluted and plp else None,
+              "implied": (mcap / price) if mcap and price else None}
     notes: List[str] = []
+    # task #935: a share count settled from the company's filing. Price, market value and shares come from that one count; the accounts' diluted count is
+    # the one before the bonus or split (Bosch 2.95 against 58.99 crore: a value per share 20 times too high). Being checked: none, with the reason
+    settled = settled_shares.count(symbol, price)
+    if settled:
+        cr, words = settled
+        mcap = settled_shares.value(symbol, price)[0]      # type: ignore[index]
+        shares = {"diluted": None, "period": None, "implied": cr, "note": words}
+        notes.append(f"Shares: {words}" if cr else f"No value per share can be worked out. {words}")
     lender = bool(quality.get("isBank"))
     if lender:
         notes.append("This is a bank or lender: its cash flow statement mixes customer deposits and loans with the business's own cash, so a "
@@ -84,12 +95,11 @@ def company_inputs(summary: dict, financials: dict) -> Dict[str, Any]:
     if len(last3) == 3 and min(last3) > 0 and max(last3) > 2 * min(last3):
         notes.append("Free cash flow moved a lot over the last three years; an average is a steadier starting point than one year.")
     return {
-        "symbol": (summary.get("meta") or {}).get("symbol") or profile.get("symbol"),
+        "symbol": symbol,
         "name": profile.get("name"), "sector": profile.get("sector") or profile.get("macroSector"),
         "statement": (summary.get("meta") or {}).get("statement"), "isBank": lender,
         "price": price, "priceAsOf": quote.get("asOf"), "marketCap": mcap,
-        "shares": {"diluted": diluted[-1] if diluted else None, "period": plp[-1] if diluted and plp else None,
-                   "implied": (mcap / price) if mcap and price else None},
+        "shares": shares,
         "fcf": {"history": history, "latest": latest, "avg3": avg(3), "avg5": avg(5),
                 "cagr3": cagr(vals[-4], vals[-1], 3) if len(vals) >= 4 else None,
                 "cagr5": cagr(vals[-6], vals[-1], 5) if len(vals) >= 6 else None},

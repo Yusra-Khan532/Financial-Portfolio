@@ -26,6 +26,8 @@ import time
 from datetime import date
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from . import settled_shares
+
 KEY = "shares"
 LABEL = "Market value against the share count held, every company"
 TOL = 0.10            # as datachecks.MCAP_TOL: small issues and stock options move a count a little between two filings
@@ -199,6 +201,10 @@ async def run(conn: Any, today: date, previous: Optional[Dict[str, Any]] = None,
         for r in part:
             sym, c = r["symbol"], counts.get(r["symbol"])
             held = held_count(filings.get(sym), newest_of(c["q"], c["qe"]) if c else None, newest_of(c["y"], c["ye"]) if c else None)
+            settled = settled_shares.count(sym, r["price"])
+            if settled and settled[0]:      # task #935: read by a person in the company's filing, after the accounts' count
+                s_ = settled_shares.ROWS[sym.upper()]
+                held = {"cr": settled[0], "day": s_.day, "source": "filing", "link": s_.link}
             if held is None:
                 no_count += 1
                 continue
