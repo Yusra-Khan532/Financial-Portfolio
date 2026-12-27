@@ -287,3 +287,120 @@ def test_the_member_s_figure_is_never_put_beside_a_finlit_source():
                      "As you said, the gross NPA is 0.10%, according to FinLit."):
         r = W.check(f"{BANK_LEAD}\n- {sentence}", BANK, member=QUESTION)
         assert [c["sentence"] for c in r["cut"]] == [sentence], r["cut"]
+
+
+
+# ------------------------------------------------------------------------------------------------ measures taken from the evidence itself
+# The coordinator (27 Dec 2026), after an unseen set of an insurer, a drug maker and a cement maker: the measures come from the evidence (each
+# figure's own label: "gross premium 5,320 against 4,870", "US sales", "Debt to equity: 0.62"), not from a list of five industries. These are
+# the failure kinds they named, rebuilt in other words: a share in words, a from-to whose direction is wrong, a cause the evidence does not
+# state, a call's own line kept, a worked-out margin, measures no list holds, and an industry word that is not a company's name.
+INS = [("get_company_block", {"symbol": "SURAKSHA"},
+        "Results, Sep 2026 quarter against Sep 2025, standalone, Rs crore: gross premium 5,320 against 4,870 (+9.2%); net profit 288 against 402 "
+        "(-28.4%). Solvency ratio: 2.1 times (Q2 FY27) against 2.3 times (Q2 FY26). Combined ratio: 104.2% (Q2 FY27) against 101.5% (Q2 FY26)."),
+       ("read_company_document", {"symbol": "SURAKSHA", "document": "call_transcript"},
+        "In its call of 30 Oct 2026, the company said motor claims rose after the floods in Kerala. CEO Meera Iyer said the health book grew 14% over "
+        "the year.")]
+INS_LEAD = "Suraksha General Insurance's net profit fell 28.4% to Rs 288 crore in the September 2026 quarter."
+INS_LINES = [
+    ("Gross premium rose 9.2% to Rs 5,320 crore in the September 2026 quarter.", True),
+    ("The solvency ratio was 2.1 times in Q2 FY27, down from 2.3 times a year earlier.", True),
+    ("The combined ratio rose to 104.2% from 101.5%.", True),
+    ("The company said motor claims rose after the floods in Kerala.", True),
+    ("CEO Meera Iyer said the health book grew 14% over the year.", True),
+    ("Net profit rose from Rs 402 crore to Rs 288 crore.", False),
+    ("Gross premium rose 12% in the quarter.", False),
+    ("The solvency ratio improved to 2.3 times.", False),
+    ("Motor claims rose because of a price war.", False),
+    ("CFO Rahul Mehta said the health book grew 14%.", False),
+]
+
+DRUG = [("get_financials", {"symbol": "AROGYA", "period": "quarterly"},
+         {"tool": "get_financials", "data": {"symbol": "AROGYA", "quarterly": {"periods": ["Sep 2025", "Jun 2026", "Sep 2026"],
+                                                                               "rows": {"revenue": [4410, 4700, 4860], "us_sales": [1720, 1610, 1540],
+                                                                                        "rnd_spend": [390, 410, 437], "operating_profit": [880, 930, 972],
+                                                                                        "net_profit": [610, 640, 655]}}}}),
+        ("get_company_card", {"symbol": "AROGYA"},
+         {"tool": "get_company_card", "data": {"profile": {"name": "Arogya Pharma Ltd", "industry": "Pharmaceuticals"},
+                                               "keyMetrics": [{"key": "debt_to_equity", "label": "Debt to equity", "value": 0.62, "unit": "x"},
+                                                              {"key": "promoter_holding", "label": "Promoter holding", "value": 51.3, "unit": "%"}]}}),
+        ("read_company_document", {"symbol": "AROGYA", "document": "call_transcript"},
+         "Chairman Suresh Pillai said US sales were lower as two products faced more competition. The company received a US FDA inspection with four "
+         "observations in August 2026.")]
+DRUG_LEAD = "Arogya Pharma's revenue was Rs 4,860 crore in the September 2026 quarter, against Rs 4,410 crore a year earlier."
+DRUG_LINES = [
+    ("US sales fell to Rs 1,540 crore from Rs 1,720 crore a year earlier.", True),
+    ("R&D spend was Rs 437 crore in the September 2026 quarter.", True),
+    ("Debt was 0.62 times equity.", True),
+    ("Promoter holding stands at 51.3%.", True),
+    ("Chairman Suresh Pillai said US sales were lower as two products faced more competition.", True),
+    ("The company received a US FDA inspection with four observations in August 2026.", True),
+    ("The operating margin was 20.0% in the September 2026 quarter.", True),
+    ("US sales were about a third of revenue in the September 2026 quarter.", True),
+    ("US sales make up nearly half of revenue.", False),
+    ("Net profit rose from Rs 655 crore in the previous quarter to Rs 640 crore.", False),
+    ("The monsoon hurt sales in the quarter.", False),
+    ("R&D spend was Rs 410 crore in the September 2026 quarter.", False),
+    ("Promoter holding rose to 51.3%.", False),
+    ("The operating margin was 22.0% in the September 2026 quarter.", False),
+    ("The company received a US FDA warning letter in August 2026.", False),
+]
+
+CEM = [("get_company_block", {"symbol": "SHILACEM"},
+        "Results, Sep 2026 quarter against Sep 2025, consolidated, Rs crore: revenue 3,980 against 3,610 (+10.2%); net profit 412 against 365 (+12.9%). "
+        "Cement sales volume: 7.4 million tonnes (Q2 FY27) against 6.8 million tonnes (Q2 FY26). Interest cost: 96 (Q2 FY27) against 118 (Q2 FY26)."),
+       ("read_company_document", {"symbol": "SHILACEM", "document": "call_transcript"},
+        "The company said petcoke prices fell 12% over the year. Capacity utilisation was 78% in the quarter.")]
+CEM_LEAD = "Shila Cements' revenue rose 10.2% to Rs 3,980 crore in the September 2026 quarter."
+CEM_LINES = [
+    ("Cement sales volume rose to 7.4 million tonnes from 6.8 million tonnes.", True),
+    ("Interest cost fell to Rs 96 crore from Rs 118 crore.", True),
+    ("The company said petcoke prices fell 12% over the year.", True),
+    ("Capacity utilisation was 78% in the quarter.", True),
+    ("Net profit rose 12.9% to Rs 412 crore.", True),
+    ("Cement sales volume fell to 6.8 million tonnes.", False),
+    ("Interest cost rose to Rs 118 crore.", False),
+    ("Petcoke prices fell 21% over the year.", False),
+    ("Capacity utilisation was 87% in the quarter.", False),
+    ("Lower petcoke prices lifted net profit 12.9%.", False),
+]
+NAMES3 = {"SURAKSHA": ["Suraksha General Insurance Ltd"], "AROGYA": ["Arogya Pharma Ltd"], "SHILACEM": ["Shila Cements Ltd"]}
+EVIDENCE_SETS = {"insurer": (INS, INS_LEAD, INS_LINES), "drug": (DRUG, DRUG_LEAD, DRUG_LINES), "cement": (CEM, CEM_LEAD, CEM_LINES)}
+EVIDENCE_LINES = [(k, s, ok) for k, (_, _, lines) in EVIDENCE_SETS.items() for s, ok in lines]
+
+
+@pytest.mark.parametrize("kind", sorted(EVIDENCE_SETS))
+def test_an_opening_line_on_measures_no_list_holds_stands(kind):
+    reads, lead, _ = EVIDENCE_SETS[kind]
+    assert W.check(lead, reads, NAMES3)["cut"] == []
+
+
+@pytest.mark.parametrize("kind,sentence,right", EVIDENCE_LINES, ids=[f"{k}-{'right' if ok else 'wrong'}{i}" for i, (k, _, ok) in enumerate(EVIDENCE_LINES)])
+def test_a_line_is_judged_by_the_evidence_s_own_labels(kind, sentence, right):
+    reads, lead, _ = EVIDENCE_SETS[kind]
+    r = W.check(f"{lead}\n- {sentence}", reads, NAMES3)
+    assert [c["sentence"] for c in r["cut"]] == ([] if right else [sentence]), r["cut"]
+
+
+def test_one_cut_line_never_takes_the_others_with_it():
+    reads, lead, lines = EVIDENCE_SETS["insurer"]
+    text = "\n".join([lead] + [f"- {s}" for s, _ in lines])
+    r = W.check(text, reads, NAMES3)
+    assert sorted(c["sentence"] for c in r["cut"]) == sorted(s for s, ok in lines if not ok), r["cut"]
+
+
+def _spans(line, figures):
+    out, at = [], 0
+    for f in figures:
+        at = line.index(f, at)
+        out.append((at, at + len(f)))
+        at += len(f)
+    return out
+
+
+def test_each_figure_carries_the_words_that_name_it_in_its_own_line():
+    line = "Results, Sep 2026, Rs crore: gross premium 5,320 against 4,870 (+9.2%); net profit 288 against 402"
+    assert W.figure_names(line, _spans(line, ["5,320", "4,870", "+9.2%", "288", "402"])) == ["gross premium"] * 3 + ["net profit"] * 2
+    line = "Installed capacity: 6,840 MW (Sep 2026) against 6,120 MW (Sep 2025)"
+    assert W.figure_names(line, _spans(line, ["6,840", "6,120"])) == ["Installed capacity"] * 2
+    assert W.name_keys("Thermal plant load factor (PLF)") == ["factor load plant thermal", "plf"]
