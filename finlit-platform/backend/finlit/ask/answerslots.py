@@ -556,35 +556,25 @@ def _largest_part(doc: Dict[str, Any], first: "Offer") -> str:
 
 
 def _without_one_offs(cells: Dict[str, Any], first: "Offer") -> str:
-    """What the line led by looks like without the one-off items, when the document holds it (pbx: profit before tax less the exceptional
-    items) and it tells a different story: the other direction, a loss that narrowed where it widened, or a move larger or smaller by more
-    than MATERIAL. Said in the document's own cells, for the same company, quarters and basis as line one. "" otherwise."""
-    if first.kind != "short" or first.measure not in ("np", "pbt") or not first.slot.endswith(".short"):
+    """answerfill.turned() read off a finished document's cells (the slot answer replaces the document's line one, so the sentence is said here
+    and once): when leaving the one-off items out turns the way profit before tax went, "Without one-off items, the loss before tax narrowed to
+    {pbx.sizenow}, from {pbx.sizethen}." The same rule and words as turned(); "" otherwise, or when line one is not a profit line."""
+    if first.kind != "short" or first.measure not in ("np", "pbt") or first.slot.startswith(("f:a.", "f:b.", "f:c.")):
         return ""
-    pre = first.slot[2:-len(".short")].rsplit(".", 1)[0] if first.slot.count(".") > 2 else ""
-    pre = (pre + ".") if pre and not pre.endswith(".") else pre
-    led = f"{pre}{first.measure}"
-    now, then, exc = cells.get(f"{pre}pbx.now"), cells.get(f"{pre}pbx.then"), cells.get(f"{pre}exc.now")
-    a, b = cells.get(f"{led}.now"), cells.get(f"{led}.then")
-    if not (now and then and exc and a and b) or not all(isinstance(c.get("value"), (int, float)) for c in (now, then, exc, a, b)) or not exc["value"]:
+    v = lambda k: (cells.get(k) or {}).get("value")              # noqa: E731
+    num = lambda x: isinstance(x, (int, float))                  # noqa: E731
+    if not (num(v("exc.now")) and v("exc.now")) and not (num(v("exc.then")) and v("exc.then")):
         return ""
-    if now.get("period") != a.get("period") or then.get("period") != b.get("period") or now.get("basis") != a.get("basis"):
+    a, b, p, q = v("pbx.now"), v("pbx.then"), v("pbt.now"), v("pbt.then")
+    if not all(num(x) for x in (a, b, p, q)) or a == b or p == q or (a > b) == (p > q) or abs(a - b) < 0.001 * abs(b):
         return ""
-    x0, x1, y0, y1 = b["value"], a["value"], then["value"], now["value"]
-    better_led, better_core = x1 > x0, y1 > y0
-    if y0 > 0 and y1 > 0 and x0 > 0 and x1 > 0:
-        g_led, g_core = (x1 - x0) / x0, (y1 - y0) / y0
-        if better_led == better_core and abs(g_led - g_core) <= MATERIAL:
-            return ""
-        verb = "rose" if better_core else "fell"
-        by = f"{pre}pbx.by" if f"{pre}pbx.by" in cells else None
-        return (f"Without one-off items, profit before tax {verb} {{{by}}} to {{{pre}pbx.now}}." if by else
-                f"Without one-off items, profit before tax was {{{pre}pbx.now}}, against {{{pre}pbx.then}}.")
-    if y0 < 0 and y1 < 0 and better_led != better_core:
-        verb = "narrowed" if better_core else "widened"
-        if f"{pre}pbx.sizenow" in cells and f"{pre}pbx.sizethen" in cells:
-            return f"Without one-off items, the loss before tax {verb} to {{{pre}pbx.sizenow}} from {{{pre}pbx.sizethen}}."
-    return ""
+    if a < 0 and b < 0 and "pbx.sizenow" in cells and "pbx.sizethen" in cells:
+        return f"Without one-off items, the loss before tax {'narrowed' if a > b else 'widened'} to {{pbx.sizenow}}, from {{pbx.sizethen}}."
+    if a >= 0 and b > 0 and "pbx.by" in cells:
+        return f"Without one-off items, profit before tax {'rose' if a > b else 'fell'} {{pbx.by}}."
+    return "Without one-off items, the result before tax was {pbx.now}, against {pbx.then}."
+
+
 _WHY = re.compile(r"^(?:What lies behind|What is behind)", re.I)
 
 

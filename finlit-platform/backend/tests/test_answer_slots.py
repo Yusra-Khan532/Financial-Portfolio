@@ -344,7 +344,7 @@ def test_a_one_off_that_turns_the_story_is_said_in_line_one_from_the_document_s_
     got, info = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
     assert got is not None, info
     assert _verdict(got) == ("Net loss widened on the year to ₹5,975 crore in Q2 FY27. Without one-off items, the loss before tax narrowed to "
-                             "₹5,499 crore from ₹5,565 crore. Higher interest cost took away the most: ₹567 crore.")
+                             "₹5,499 crore, from ₹5,565 crore. Higher interest cost took away the most: ₹567 crore.")
     assert {"pbx.sizenow", "pbx.sizethen"} <= set(D.refs(got["blocks"][0]["text"]))
     got, _ = S.compose(_titan(), "{f:np.short}\n{b:table}")          # no one-off cells held: nothing added
     assert "one-off" not in _verdict(got)
@@ -385,3 +385,12 @@ def test_a_comparison_with_a_loss_gives_each_company_s_profit_or_loss_without_a_
     assert got is not None, info
     assert _verdict(got) == ("Reliance Industries made a net profit of ₹25,548 crore; ITC made a net profit of ₹4,168 crore; Vodafone Idea made "
                              "a net loss of ₹5,975 crore in Q2 FY27.")
+
+
+def test_the_company_s_own_figure_without_a_one_time_gain_stands_beside_line_one():
+    d = _titan(reason=False)
+    d["cells"]["apart.0"] = {**d["cells"]["less.0"]}
+    d["reason"] = {"kind": "without", "text": "or {apart.0} without a one-time gain", "measure": "np", "source": "s2"}
+    got, info = S.compose(d, "{f:np.short}\n{b:table}", question="How did Titan do?")
+    assert got is not None, info
+    assert _verdict(got) == "Net profit rose 113.7% on the year to ₹2,393 crore in Q2 FY27, or 54% without a one-time gain." and "reason" not in got
