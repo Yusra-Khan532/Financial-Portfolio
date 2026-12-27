@@ -250,3 +250,51 @@ def test_the_companys_filed_volume_growth_sits_beside_the_quote_when_held():
     pts = blocks(doc, "points")[0]["items"]
     assert any(p["claim"] == "Volume growth in Q2 FY27: {volume_growth.now}, as the company filed it." for p in pts)
     assert doc["cells"]["volume_growth.now"]["value"] == 4.0
+
+
+def test_line_one_drops_a_spoken_opener_ends_in_a_stop_and_keeps_a_names_capital():
+    assert S._first_sentence("So, we are adding a second line at the plant", 20) == "We are adding a second line at the plant."
+    text = "Orders for Zentrix rose. We expect Zentrix to grow. The domestic market was steady and domestic orders held."
+    assert S._lower_first("Zentrix sales doubled.", text) == "Zentrix sales doubled."              # a name, written so mid-sentence
+    assert S._lower_first("Domestic demand was steady.", text) == "domestic demand was steady."
+    assert S._lower_first("ARPU rose.", text) == "ARPU rose."
+
+
+def test_a_turns_label_is_not_part_of_the_quote_and_line_ones_point_is_not_told_again():
+    pages = PAGES[:3] + ["Vikram Sen: The new plant will be funded entirely from internal accruals and should start in Q4 FY27."]
+    art = {"sections": {"capex": [{"point": "The new plant is to be funded from internal accruals", "page": 4,
+                                   "quote": "The new plant will be funded entirely from internal accruals and should start in Q4 FY27."}]}}
+    w = who()
+    w["call"] = {**w["call"], "article": art, "pages": pages}
+    doc = S.company(w, "What is Kappa's capex plan and how is it funded?")
+    assert D.validate(doc) == []
+    assert blocks(doc, "quote")[0]["items"][0]["text"].startswith("The new plant will be funded")
+    assert blocks(doc, "verdict")[0]["text"].endswith("said that the new plant is to be funded from internal accruals.")
+    told = [p["claim"] for b in blocks(doc, "points") for p in b["items"]]
+    assert "The new plant is to be funded from internal accruals." not in told
+
+
+def test_a_pages_contact_footer_and_a_sentence_cut_at_a_comma_are_never_quoted():
+    pages = PAGES[:2] + ["Asha Rao: For further updates on demand, please visit www.kappafoods.example or write to ir@kappafoods.example. "
+                         "Rural demand in the north stayed firm through the festive months, Our urban demand was steady through the quarter,"]
+    w = who()
+    w["call"] = {**w["call"], "article": {}, "pages": pages}
+    doc = S.company(w, "What did management say about demand on the last earnings call?")
+    texts = [q["text"] for b in blocks(doc, "quote") for q in b["items"]]
+    assert not any("www." in t or t.endswith(",") for t in texts)
+
+
+def test_a_reason_or_a_figure_stands_in_line_one_only_in_their_own_words_as_the_first_quote():
+    pages = PAGES[:3] + ["Vikram Sen: Margins fell this quarter because milk prices rose sharply across our sourcing regions."]
+    art = {"sections": {"margins": [{"point": "Margins fell because milk prices rose", "page": 4,
+                                     "quote": "Margins fell this quarter because milk prices rose sharply across our sourcing regions."}]}}
+    w = who()
+    w["call"] = {**w["call"], "article": art, "pages": pages}
+    doc = S.company(w, "What did management say about margins on the last call?")
+    assert D.validate(doc) == []
+    v, q = blocks(doc, "verdict")[0], blocks(doc, "quote")[0]["items"][0]
+    assert v["text"] == ("On the call of 28 Oct 2026 (Q2 FY27), Kappa's chief financial officer said "
+                         "\u201cMargins fell this quarter because milk prices rose sharply across our sourcing regions.\u201d")
+    assert v["quoted"] == {"source": q["source"], "text": q["text"]}
+    plain = S.company(who(), "What did management say about demand on the last earnings call?")       # a point with no cause or figure: FinLit's words
+    assert "quoted" not in blocks(plain, "verdict")[0] and "\u201c" not in blocks(plain, "verdict")[0]["text"]

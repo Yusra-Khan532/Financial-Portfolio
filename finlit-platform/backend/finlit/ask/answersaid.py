@@ -71,6 +71,7 @@ _OPEN_ENDS = re.compile(r"\b(?:first question|question[- ]and[- ]answer session|
 _ASKER = re.compile(r"(?:question|questions) (?:is |comes )?from (?:the line of )?(?:M[rs]s?\.?\s+|Dr\.?\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2})")
 # a sentence that leans on the one before it ("Corresponding market share for the previous period was 8.3%.") does not stand as a quote alone
 _LEANS = re.compile(r"^(?:(?:And|But|So),?\s+(?:similarly|likewise|correspondingly|this|that|these|those|it)\b|Also|Similarly|Likewise|Corresponding|Correspondingly|This|That|These|Those|It|They|Here|There|Which|As a result|Hence|Thus)\b", re.I)
+_LABEL = re.compile(r"^(?:Management|(?:M[rs]s?\.?\s+|Dr\.?\s+)?[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}):\s+")
 _SENT = re.compile(r"(?<=[.?!])\s+(?=[A-Z\"“(])")
 
 
@@ -116,7 +117,7 @@ def _strong(key: str) -> Optional["re.Pattern[str]"]:
 
 _HEADER = re.compile(r"[^.?!]{0,140}?\bPage \d+ of \d+\b\s*", re.I)     # a running page header glued into the text ("... Limited Page 3 of 25")
 _BOILER = re.compile(r"\bsafe harbo(?:u)?r\b|\bforward[- ]looking\b|\bladies and gentlemen\b|\bwelcome to\b|\bthank you\b|\bnext question\b|"
-                     r"\bplease go ahead\b|\bline (?:is|has been) (?:open|unmuted)\b|\bjoin(?:ing)? us\b", re.I)
+                     r"\bplease go ahead\b|\bline (?:is|has been) (?:open|unmuted)\b|\bjoin(?:ing)? us\b|\bplease visit\b|\bfor further (?:updates|queries)\b|\bwww\.|@\w+\.\w", re.I)
 
 
 def _flat(t: Any) -> str:
@@ -284,6 +285,7 @@ class _Call:
                     continue
                 page = int(x["page"]) if str(x.get("page") or "").isdigit() else 0
                 full = whole(self.pages, str(x.get("quote") or ""), page)
+                full = _LABEL.sub("", full) if full else full    # the turn's own label ("Management:", "Asha Rao:") is not their words
                 if full:
                     out.append({"point": _flat(x.get("point")), "quote": full, "page": page, "section": sec})
         return out
@@ -296,7 +298,7 @@ class _Call:
         sp = self.speakers
         for n, page in enumerate(self.pages, 1):
             for _, s in _sentences(page):
-                if words.search(s) and 6 <= len(s.split()) <= 80 and not s.rstrip().endswith("?") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
+                if words.search(s) and 6 <= len(s.split()) <= 80 and s.rstrip()[-1:] not in ("?", ",", ";", ":", "-") and not _BOILER.search(s) and not _LEANS.search(s.strip()):
                     who = sp.at(n, s)
                     pos = sp.where(n, s)
                     if who in sp.askers:
@@ -411,9 +413,27 @@ def _claims_table(d: F._Doc, claims: Sequence[Dict[str, Any]], link: str, words:
             "rows": [{"cells": r["cells"]} for r in rows[:6]]}
 
 
+_FILLER = re.compile(r"^(?:(?:So|And|Well|Now|Also|Actually|Basically)\b,?\s+)+", re.I)
+
+
+def _lower_first(s: str, text: str = "") -> str:
+    """'Domestic demand ...' -> 'domestic demand ...' after "said that"; a name keeps its capital: a word the transcript writes in mid-sentence
+    with a capital at least as often as without ("Voltbek", "Airtel"), or one in capitals ("ARPU")."""
+    w = re.sub(r"\W+$", "", s.split(" ", 1)[0])
+    if not w or w.isupper():
+        return s
+    capital = len(re.findall(r"[a-z,;] " + re.escape(w) + r"\b", text))
+    if capital and capital >= len(re.findall(r"\b" + re.escape(w.lower()) + r"\b", text)):
+        return s
+    return s[0].lower() + s[1:]
+
+
 def _first_sentence(text: str, most: int) -> str:
-    s = _SENT.split(_flat(text))[0].strip()
-    return s if len(s.split()) <= most else ""
+    """The first sentence, without a spoken opener ("So, ..."), ending in its stop; '' when it is longer than `most` words."""
+    s = _FILLER.sub("", _SENT.split(_flat(text))[0].strip())
+    if s and s[-1] not in ".?!":
+        s += "."
+    return s[0].upper() + s[1:] if len(s.split()) <= most and s else ""
 
 
 # what a question of each subject asks for, and how line one says the call did not give it (the coordinator: that is said first)
@@ -439,7 +459,7 @@ def _lead(subject: str, heading: str, call: _Call, said_by: str, top: Optional[D
         if top:
             tail = _first_sentence(top["point"] or top["quote"], 45 - D.words_in(lead, {}) - 3)
             tail = "" if tail and (D.typed_figure(tail) or D.CAUSAL.search(tail)) else tail
-            lead = (lead[:-len("; what it did say is below.")] + f". It said that {tail[0].lower() + tail[1:]}") if tail and top["point"] else lead
+            lead = (lead[:-len("; what it did say is below.")] + f". It said that {_lower_first(tail, call.speakers.text)}") if tail and top["point"] else lead
         return lead if D.words_in(lead, {}) <= 45 else f"On {when}, {said_by} {what}; what it did say is below."
     if top and top["point"]:
         room = 45 - D.words_in(f"On {when}, {said_by} said that", {})
@@ -448,8 +468,24 @@ def _lead(subject: str, heading: str, call: _Call, said_by: str, top: Optional[D
             point = ""
         if point:
             body = re.sub(r"^(?:The )?(?:management|company|it)\s+(?:said|says|noted|stated)\s+(?:that\s+)?", "", point, flags=re.I)
-            return f"On {when}, {said_by} said that {body[0].lower() + body[1:]}" if body else f"On {when}, {said_by} spoke of {heading}."
+            return f"On {when}, {said_by} said that {_lower_first(body, call.speakers.text)}" if body else f"On {when}, {said_by} spoke of {heading}."
     return f"On {when}, {said_by} spoke of {heading}; the words are below, with the page."
+
+
+def _said_line(call: "_Call", said_by: str, top: Dict[str, Any], missing: str, first: Dict[str, Any]) -> str:
+    """Line one with the speaker's own words between quotation marks after "said" (answerdoc: a management's reason or figure may stand in line
+    one only so, as the same passage as the first quote): used where the plain line would drop what was said because it holds a cause or a figure
+    (a checked point that gives one, or a sentence of the transcript that gives a reason). '' when the plain line stands, or the words run past 45."""
+    if first["text"] != top["quote"]:
+        return ""
+    point = _first_sentence(top.get("point") or "", 45)
+    if point and not (D.typed_figure(point) or D.CAUSAL.search(point)):
+        return ""                                          # the plain line says it in FinLit's words
+    if not point and not D.CAUSAL.search(top["quote"]):
+        return ""
+    head = f"On {call.when()}, {said_by} {missing}. It said" if missing else f"On {call.when()}, {said_by} said"
+    line = f"{head} \u201c{first['text']}\u201d"
+    return line if D.words_in(line, {}) <= 45 else ""
 
 
 @D.finished
@@ -496,14 +532,18 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
             rest.append(p)
     if quotes:
         blocks.append({"kind": "quote", "items": quotes})
+        said = _said_line(call, lead_by, found[0], missing, quotes[0])
+        if said:                                           # the reason or the figure in their own words, the same passage as the first quote
+            blocks[0] = {"kind": "verdict", "text": said, "quoted": {"source": quotes[0]["source"], "text": quotes[0]["text"]}}
     table = _claims_table(d, who.get("claims") or [], call.link, words)
     if table:
         blocks.append(table)
     items: List[Dict[str, Any]] = []
+    told = _first_sentence(found[0].get("point") or "", 45)           # line one's own point: not told again as a point below
     if subject == "demand":                                # the company's own split: each market it names in the subject's sections, once
         pool = call.points(sections)
         for label, rx in SPLITS:
-            hit = next((p for p in pool if rx.search(p["quote"]) and p["point"] and _first_sentence(p["point"], 14) not in {i["claim"] for i in items}), None)
+            hit = next((p for p in pool if rx.search(p["quote"]) and p["point"] and _first_sentence(p["point"], 14) not in {i["claim"] for i in items} | {told}), None)
             if hit and len(items) < 3 and not D.typed_figure(_first_sentence(hit["point"], 14)):
                 items.append({"claim": _first_sentence(hit["point"], 14) or f"On {label} markets the management spoke too.", "meaning": "Said on the call; its page is in the source.",
                               "about": label, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=hit["page"], link=call.link)})
@@ -511,7 +551,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         if len(items) >= 4:
             break
         claim = _first_sentence(p["point"], 14) if p["point"] else ""
-        if claim and not D.typed_figure(claim) and claim not in {i["claim"] for i in items}:      # a figure of theirs stays inside a quote
+        if claim and not D.typed_figure(claim) and claim not in {i["claim"] for i in items} | {told}:      # a figure of theirs stays inside a quote
             plain = D.words_in(p["quote"], {}) <= 80 and not D.typed_figure(p["quote"])
             _, by = _who(p["name"], role, short, bool(p.get("opening")))
             items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d ({by})" if plain else f"Their words, with figures, are on the page given in the source ({by}).",
