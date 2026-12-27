@@ -193,18 +193,43 @@ def _raw_checked(table: Optional[dict], raw_rows: Optional[list], n: int) -> Tup
     return table, False
 
 
+def roce_ttm_entry(pl_q: Optional[dict], bs: Optional[dict], roce: Optional[float], newer_capital: Optional[float] = None) -> Optional[Dict[str, Any]]:
+    """The one-off items inside FinLit's own ROCE (snapshot.finlit_roce, 27 Dec 2026): the last four quarters' exceptional items against their
+    profit before tax + finance costs, the capital at the newest balance sheet. Same levels as roce_entry. Pure."""
+    if roce is None:
+        return None
+    exc, pbt, fc = _rows(pl_q, "exceptional_items")[-4:], _rows(pl_q, "profit_before_tax")[-4:], _rows(pl_q, "finance_costs")[-4:]
+    if len(exc) < 4 or len(pbt) < 4 or None in exc + pbt:
+        return {"level": "unknown"}
+    ebit, e = sum(pbt) + sum(x or 0 for x in fc), sum(exc)
+    assets, cl = _rows(bs, "total_assets"), _rows(bs, "current_liabilities")
+    found = _kind(e, ebit)
+    if not found:
+        return None
+    caps = [c for c in (newer_capital, (assets[-1] - cl[-1]) if assets and cl and assets[-1] is not None and cl[-1] is not None else None) if c]
+    if not any(c > 0 and _close(ebit / c * 100, roce) for c in caps):
+        return {"kind": found[0], "level": "unproven"}
+    periods = list((pl_q or {}).get("periods") or [])[-4:]
+    return {"kind": found[0], "level": found[1], "basis": "four_quarters_over_latest_capital", "exceptionalCr": round(abs(e), 2),
+            "period": f"the four quarters to {periods[-1]}" if periods else "the last four quarters", "pbtWithoutCr": round(sum(pbt) - e, 2)}
+
+
 def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest: Dict[str, Any], market_cap: Optional[float],
-            pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None) -> Dict[str, Any]:
+            pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None, newer_capital: Optional[float] = None) -> Dict[str, Any]:
     """{"pe": entry or None, "roce": entry or None} for the ratios shown in `latest` (the page's ratio entries); pl_rows and pl_q_rows are
     the provider's raw rows, read only to tell exceptional items reported as nil from items not reported. Pure."""
     out = {}
-    for key, table, raw, n in (("pe", pl_q, pl_q_rows, 4), ("roce", pl, pl_rows, 1)):
+    served = (latest or {}).get("roce")   # FinLit's own ROCE (rule C: four quarters over the newest capital) is checked on its quarters; the
+    ttm_roce = isinstance(served, dict) and served.get("rule") == "finlit" and served.get("period") == "TTM"   # provider's on the year, as before
+    for key, table, raw, n in (("pe", pl_q, pl_q_rows, 4), ("roce", pl_q if ttm_roce else pl, pl_q_rows if ttm_roce else pl_rows, 4 if ttm_roce else 1)):
         table, unknown = _raw_checked(table, raw, n)
         shown = _value(latest, key)
         if unknown and shown is not None and (key != "pe" or shown > 0):
             out[key] = {"level": "unknown"}
+        elif key == "pe":
+            out[key] = pe_entry(table, shown, market_cap)
         else:
-            out[key] = pe_entry(table, shown, market_cap) if key == "pe" else roce_entry(table, bs, shown)
+            out[key] = roce_ttm_entry(table, bs, shown, newer_capital) if ttm_roce else roce_entry(table, bs, shown)
     out["peLeftOut"] = left_out(pl_q, _value(latest, "pe"), market_cap)
     return out
 

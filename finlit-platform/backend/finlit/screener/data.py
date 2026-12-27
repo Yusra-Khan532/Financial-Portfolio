@@ -168,7 +168,44 @@ def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dic
     return [r for r in rows if id(r) not in drop] if drop else rows
 
 
+ROCE_SWITCH_SHARE = 0.95      # 27 Dec 2026 (coordinator): the ROCE column moves to FinLit's own basis once 95% of rows above Rs 1,000 Cr carry it ...
+ROCE_SWITCH_C_SHARE = 0.80    # ... and at least 80% of those stand on rule C (four quarters over the newest half-year capital), the rest on the year
+ROCE_SWITCH_CAP = 1000.0
+ROCE_SERVE: Dict[str, bool] = {"on": False}   # the switch, read from feature_flags "roce_finlit" by get_table (finlit/roce_switch.py)
+
+
 class Table:
+    def _roce_one_basis(self, fin: List[bool], prov: List[float], prov3: List[float], c: Optional[List[bool]] = None,
+                        mine: Optional[List[float]] = None, mine3: Optional[List[float]] = None, out: Optional[List[bool]] = None) -> str:
+        """One basis in the ROCE column, never a mix. Until the switch (feature_flags "roce_finlit", ROCE_SERVE) every row shows the
+        provider's figure, as before; with it on, every row shows FinLit's own (snapshot.finlit_roce, stored beside at each build), and a row
+        without it shows none. The whole column moves at once. roce_share / roce_c_share say how far the rows are: the switch may be turned on
+        only when ROCE_SWITCH_SHARE of the rows above ROCE_SWITCH_CAP carry FinLit's figure and ROCE_SWITCH_C_SHARE of those stand on rule C."""
+        caps = self.cols["market_cap"]
+        n = len(fin)
+        c = c or [False] * n
+        mine = mine or [NAN] * n
+        mine3 = mine3 or [NAN] * n
+        out = out or [False] * n
+        # the base: rows above the cap, less those where ROCE doesn't apply for a stated reason (lender, insurer, capital zero or negative);
+        # "carrying FinLit's figure" means a figure, not a blank (coordinator, 27 Dec 2026)
+        big = [i for i, cap in enumerate(caps) if cap == cap and cap > ROCE_SWITCH_CAP and not out[i]]
+        with_fig = [i for i in big if fin[i] and mine[i] == mine[i]]
+        self.roce_share = round(len(with_fig) / len(big), 4) if big else 0.0
+        self.roce_out = sum(1 for i, cap in enumerate(caps) if cap == cap and cap > ROCE_SWITCH_CAP and out[i])
+        self.roce_c_share = round(sum(c[i] for i in with_fig) / len(with_fig), 4) if with_fig else 0.0
+        on_finlit = bool(ROCE_SERVE["on"])
+        for i in range(n):
+            if on_finlit:
+                self.cols["roce"][i] = mine[i] if fin[i] else NAN
+                self.cols["roce_3y"][i] = mine3[i] if fin[i] else NAN
+            else:
+                if prov[i] == prov[i]:
+                    self.cols["roce"][i] = prov[i]
+                if prov3[i] == prov3[i]:
+                    self.cols["roce_3y"][i] = prov3[i]
+        return "finlit" if on_finlit else "provider"
+
     def __init__(self, rows: List[dict], members: Dict[str, List[str]], score_move: Dict[str, float], fno: Optional[Dict[str, bool]] = None,
                  prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None):
         self.loaded = time.time()
@@ -190,9 +227,18 @@ class Table:
         self.ax_ready: List[bool] = []
         self.q_end: List[float] = []   # the quarter-end (yyyymmdd) the company's q_* figures are for; NaN when not stored
         self.p2_fy: List[float] = []   # Phase 2 pack 04: the year FY means for the company (2026 for FY26); NaN when not stored
+        roce_fin: List[bool] = []; roce_prov: List[float] = []; roce3_prov: List[float] = []; roce_c: List[bool] = []
+        roce_mine: List[float] = []; roce3_mine: List[float] = []; roce_out: List[bool] = []
         for r in rows:
             raw = r.get("metrics")
             m: Dict[str, Any] = json.loads(raw) if isinstance(raw, str) else (raw or {})
+            roce_fin.append(_num(m.get("roce_finlit")) == 1.0)
+            roce_c.append(_num(m.get("roce_c")) == 1.0)
+            roce_mine.append(_num(m.get("roce_finlit_value")))
+            roce_out.append(_num(m.get("roce_out")) == 1.0)
+            roce3_mine.append(_num(m.get("roce_3y_finlit")))
+            roce_prov.append(_num(m.get("roce_provider")))
+            roce3_prov.append(_num(m.get("roce_3y_provider")))
             self.symbols.append(r["symbol"])
             self.name.append(r.get("name") or r["symbol"])
             self.sector.append(r.get("macro_sector") or r.get("sector"))
@@ -219,6 +265,7 @@ class Table:
             self.ax_sig_fy.append(m.get("ax_sig_fy") if isinstance(m.get("ax_sig_fy"), str) else None)
             self.ax_miss.append(m.get("ax_miss") if isinstance(m.get("ax_miss"), dict) else {})
             self.ax_ready.append(isinstance(m.get("ax_miss"), dict) and _num(m.get("m_ver")) >= METRICS_VERSION)
+        self.roce_basis = self._roce_one_basis(roce_fin, roce_prov, roce3_prov, roce_c, roce_mine, roce3_mine, roce_out)
         self.sector, self.sector_alias = _tidy_sectors(self.sector)   # variant spellings of one sector share a label in the filter, the cap and the tables; the stored label is untouched
         self.industry, self.industry_alias = _tidy_sectors(self.industry)   # the same for industries ("Oil, Gas & Consumable Fuels" and "Oil Gas & Consumable Fuels" are one)
         self.sector_label, _ = _tidy_sectors(self.sector_label)   # same merge of spellings; the prebuilt screens group, cap and tag on this field
@@ -686,7 +733,14 @@ def nse_pairs(t: "Table") -> Dict[str, Tuple[str, str]]:
 async def get_table(store, force: bool = False) -> Table:
     """The in-memory table. Only the very first request after a start waits for it; after that an old table is served at once
     while a check runs in the background (stale-while-revalidate), so no visitor waits on the database."""
+    try:   # 27 Dec 2026: the ROCE column's basis follows its switch (finlit/roce_switch.py); a table of the other basis is built again at once
+        from .. import roce_switch
+        ROCE_SERVE["on"] = await roce_switch.is_on(store.pool)
+    except Exception:
+        ROCE_SERVE["on"] = False
     global _refreshing
+    if _table is not None and getattr(_table, "roce_basis", "provider") != ("finlit" if ROCE_SERVE["on"] else "provider"):
+        force = True
     if _table and not force:
         gap = MARKET_GAP if in_market_hours() else OFF_GAP
         if time.time() - _table.loaded >= gap and (_refreshing is None or _refreshing.done()):

@@ -278,6 +278,24 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
             out[k] = None
     opm_series = [_div(o, r, 100) for o, r in zip(op, rev_r)]
     out["roe_3y"], out["roce_3y"] = _mean(hrow("roe")[-3:]), _mean(hrow("roce")[-3:])
+    # 27 Dec 2026: FinLit's own ROCE rides with the row beside the served one (snapshot.finlit_roce "roceFinlit"), so the screener can count how
+    # many rows carry it and switch the whole column at once (screener/data.py); roce / roce_3y above are what the page serves
+    mine = ratios.get("roceFinlit") if isinstance(ratios.get("roceFinlit"), dict) else None
+    served = ((ratios.get("latest") or {}).get("roce") or {})
+    served_finlit = served.get("rule") == "finlit"
+    prov = ratios.get("roceProvider") if isinstance(ratios.get("roceProvider"), dict) else None
+    out["roce_finlit"] = 1.0 if mine is not None else 0.0
+    out["roce_finlit_value"] = _n(((mine or {}).get("latest") or {}).get("value"))
+    out["roce_3y_finlit"] = _mean([_n(x) for x in ((mine or {}).get("history") or [])][-3:]) if mine else None
+    out["roce_c"] = 1.0 if ((mine or {}).get("latest") or {}).get("roceBasis") == "C" else 0.0
+    # blank for a stated reason that means ROCE doesn't apply (a lender, an insurer, capital zero or negative): out of the switch's base
+    why = str((mine or {}).get("blank") or "")
+    out["roce_out"] = 1.0 if why.startswith(("ROCE is not shown for", "No ROCE: total assets less current liabilities")) else 0.0
+    # the provider's figure: the served one until the switch, then the one kept beside it
+    out["roce_provider"] = _n(prov.get("value")) if (served_finlit and prov) else out.get("roce")
+    out["roce_3y_provider"] = _mean([_n(x) for x in (prov.get("history") or [])][-3:]) if (served_finlit and prov) else out.get("roce_3y")
+    # the basis word the alerts read beside scores.roce (#796 note 7533): "finlit-C" / "finlit-B" once FinLit's figure is served, none before
+    out["roce_basis"] = f"finlit-{served.get('roceBasis')}" if served_finlit and served.get("roceBasis") else None
     out["opm_3y"] = _mean(opm_series[-3:])
     out["opm_change"] = _sub(_last(opm_series), _last(opm_series, 1))
 

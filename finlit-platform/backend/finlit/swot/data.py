@@ -452,6 +452,7 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
     facts = {f["symbol"]: f for f in await store.diversification_facts(symbols)}
     classes = await store.classifications(symbols)
     quotes = await _quotes(store, symbols)
+    on_finlit = await _roce_on_finlit(store)   # one ROCE basis for the company and its sector median: the screener's (screener/data.py)
     async with store.pool.acquire() as conn:
         rows = {r["symbol"]: r for r in await conn.fetch(
             """SELECT DISTINCT ON (symbol) symbol, name, metrics, updated_at FROM scores WHERE model = 'v1' AND symbol = ANY($1::text[])
@@ -460,11 +461,13 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
         meds = {r["sector"]: r for r in await conn.fetch(
             """SELECT cc.macro_sector AS sector,
                       percentile_cont(0.5) WITHIN GROUP (ORDER BY (s.metrics->>'roe_3y')::float8) AS roe,
-                      percentile_cont(0.5) WITHIN GROUP (ORDER BY (s.metrics->>'roce_3y')::float8) AS roce,
+                      percentile_cont(0.5) WITHIN GROUP (ORDER BY (CASE WHEN $2::boolean
+                          THEN (CASE WHEN (s.metrics->>'roce_finlit')::float8 = 1 THEN (s.metrics->>'roce_3y_finlit')::float8 END)
+                          ELSE COALESCE((s.metrics->>'roce_3y_provider')::float8, (s.metrics->>'roce_3y')::float8) END)) AS roce,
                       percentile_cont(0.5) WITHIN GROUP (ORDER BY (s.metrics->>'ret_1y_total')::float8) AS ret1y,
                       count(*) AS n
                FROM scores s JOIN company_classification cc ON cc.symbol = s.symbol
-               WHERE s.model = 'v1' AND s.statement = 'consolidated' AND cc.macro_sector = ANY($1::text[]) GROUP BY cc.macro_sector""", secs)} if secs else {}
+               WHERE s.model = 'v1' AND s.statement = 'consolidated' AND cc.macro_sector = ANY($1::text[]) GROUP BY cc.macro_sector""", secs, on_finlit)} if secs else {}
         own = {r["symbol"]: r for r in await conn.fetch(
             "SELECT DISTINCT ON (symbol) symbol, as_of, body FROM ownership_insights WHERE symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC",
             symbols)}
@@ -514,7 +517,7 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
             "symbol": sym, "name": f.get("name") or (mrow["name"] if mrow else None) or sym, "sector": sector, "size": size_of(mcap) if mcap else None,
             "qty": qty, "price": price, "priceAsOf": str(q.get("asOf"))[:10] if q.get("asOf") else None,
             "value": qty * price if price is not None else None, "invested": None, "lots": lots[sym],
-            "roe3": _f(m.get("roe_3y")), "roce3": _f(m.get("roce_3y")), "sectorRoe": _f(md["roe"]) if md and md["n"] >= 5 else None,
+            "roe3": _f(m.get("roe_3y")), "roce3": _roce3(m, on_finlit), "sectorRoe": _f(md["roe"]) if md and md["n"] >= 5 else None,
             "sectorRoce": _f(md["roce"]) if md and md["n"] >= 5 else None, "de": _f(m.get("debt_to_equity")), "ic": _f(m.get("interest_coverage")),
             "isBank": bool(_f(m.get("is_bank"))), "cfoPat": _f(m.get("cfo_to_pat")), "qUp": _f(m.get("q_profit_up")), "qPeriod": qp,
             "qProfitYoy": _f(m.get("q_profit_yoy")), "ttmProfit": _f(m.get("ttm_net_profit")), "pe": _f(m.get("pe")), "peMedian": _f(m.get("pe_median_5y")),
@@ -527,3 +530,18 @@ async def eq_inputs(app, user_id: str, goal: Dict[str, Any]) -> Dict[str, Any]:
                 asOf={"price": max(price_dates) if price_dates else None, "results": max(res_dates) if res_dates else None,
                       "ownership": max(own_dates) if own_dates else None})
     return base
+
+
+def _roce3(m: Dict[str, Any], on_finlit: bool) -> Optional[float]:
+    """The company's 3-year ROCE on the screener's one basis (27 Dec 2026): FinLit's own once the column has switched, the provider's before."""
+    if on_finlit:
+        return _f(m.get("roce_3y_finlit")) if _f(m.get("roce_finlit")) == 1.0 else None
+    return _f(m.get("roce_3y_provider")) if m.get("roce_3y_provider") is not None else _f(m.get("roce_3y"))
+
+
+async def _roce_on_finlit(store) -> bool:
+    try:
+        from ..screener import data as screener_data
+        return (await screener_data.get_table(store)).roce_basis == "finlit"
+    except Exception:   # the table could not be read: the provider's basis, as before the change-over
+        return False

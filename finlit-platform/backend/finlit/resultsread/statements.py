@@ -153,6 +153,20 @@ async def rows_for(conn: Any, symbol: str, basis: str, statement: str) -> List[D
              "row": json.loads(r["row"]) if isinstance(r["row"], str) else dict(r["row"])} for r in got]
 
 
+def newest_sheet(filing_rows: Sequence[Dict[str, Any]], yearly_rows: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The newest balance sheet a results filing printed (the half-year statement of assets and liabilities: 30 Sep, or any date) when it is
+    newer than every yearly balance sheet held and carries both total assets and current liabilities, else None. Rupees, as stored. Pure."""
+    held = [_pe(r.get("period_end")) for r in yearly_rows if r.get("period_end") is not None]
+    newest_year = max(held) if held else ""
+    rows = [fr for fr in filing_rows if fr.get("statement") == "bs" and fr["row"].get("currentLiabilities") is not None
+            and (fr["row"].get("assets") or fr["row"].get("equityAndLiabilities")) is not None and fr["period_end"].strftime("%Y%m%d") > newest_year]
+    if not rows:
+        return None
+    fr = max(rows, key=lambda x: x["period_end"])
+    return {"period_end": fr["period_end"].isoformat(), "assets": fr["row"].get("assets") or fr["row"].get("equityAndLiabilities"),
+            "currentLiabilities": fr["row"]["currentLiabilities"], "role": fr.get("role")}
+
+
 async def supplement(store: Any, symbol: str, bundle: Dict[str, Any], today: Optional[date] = None) -> None:
     """At a report build: the company's filed years merged into the bundle's yearly balance sheet and cash flow, and the years still from
     the provider marked once its feed has ended (never raises)."""
@@ -166,6 +180,10 @@ async def supplement(store: Any, symbol: str, bundle: Dict[str, Any], today: Opt
             async with store.pool.acquire() as conn:
                 frows = await rows_for(conn, symbol, basis, statement)
             merged, done = merge(statement, provider, frows, blanked(statement, provider)) if frows else (provider, {"filled": [], "replaced": []})
+            if statement == "bs":
+                newest = newest_sheet(frows, merged)
+                if newest:
+                    bundle["bs_newest_filed"] = newest   # 27 Dec 2026: the capital of FinLit's own ROCE (snapshot.finlit_roce) moves to it
             if done["filled"] or done["replaced"]:
                 bundle[part_key] = dict(part or {}, financials=merged) if isinstance(part, dict) else {"financials": merged}
                 if (bundle.get("errors") or {}).get(part_key):
