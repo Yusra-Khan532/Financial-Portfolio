@@ -128,6 +128,23 @@ def _unclassified(held: Sequence[Dict[str, Any]]) -> str:
     return f"{_and(names)} {'is' if len(names) == 1 else 'are'}n't in FinLit's classification yet"
 
 
+def _classified_by(held: Sequence[Dict[str, Any]]) -> str:
+    """Who a sector is not held by, when some holdings have no sector (the coordinator, 27 Dec 2026: never "not held" then): "HDFC Bank or
+    Infosys", "the 4 classified ones" past three. Pure."""
+    names = [h["name"] for h in held if h.get("sector")]
+    return " or ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names) if len(names) <= 3 else f"the {len(names)} classified ones"
+
+
+def _neither(held: Sequence[Dict[str, Any]]) -> str:
+    """'neither HDFC Bank nor Infosys is' / 'HDFC Bank is not' / 'none of the 4 classified ones is'. Pure."""
+    names = [h["name"] for h in held if h.get("sector")]
+    if len(names) == 1:
+        return f"{names[0]} is not"
+    if len(names) == 2:
+        return f"neither {names[0]} nor {names[1]} is"
+    return f"none of {_and(names) if len(names) <= 3 else f'the {len(names)} classified ones'} is"
+
+
 def _table(title: str, columns: Sequence[Tuple[str, str, str]], rows: Sequence[Sequence[str]], note: str = "") -> Dict[str, Any]:
     def one(v: str) -> Dict[str, str]:
         m = re.fullmatch(r"\{([a-z0-9_.]+)\}", v or "")
@@ -258,8 +275,11 @@ def _diversify(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optiona
         top = rest[:3]
         for i, (s, w) in enumerate(top):
             doc.cells[f"ns{i}"] = D.cell(w, "pct", f"weight in the Nifty 500, {D.day(m[3])}", src)
-        pts[0]["meaning"] += " The largest sectors of the Nifty 500 that none of these companies is in: " + \
-            _and([f"{s} ({{ns{i}}})" for i, (s, _) in enumerate(top)]) + "."
+        unc = _unclassified(held)
+        who = f"{_neither(held)} in" if unc else "none of these companies is in"
+        pts[0]["meaning"] += f" The largest sectors of the Nifty 500 that {who}: " + \
+            _and([f"{s} ({{ns{i}}})" for i, (s, _) in enumerate(top)]) + "." + \
+            (f" {unc[0].upper() + unc[1:]}, so {'it' if unc.count(' and ') == 0 else 'they'} may be in one of them." if unc else "")
     blocks.append({"kind": "points", "title": "What a mix is spread across", "items": pts})
     if not m:
         blocks.append({"kind": "nothold", "text": "The Nifty 500's sector weights are in a part of FinLit Learn your plan doesn't open."})
@@ -291,16 +311,21 @@ def _missing(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[
     doc.cells["mine"] = D.cell(round(mine_w, 2), "pct", when, src)
     for i, (s, w) in enumerate(rest[:3]):
         doc.cells[f"top{i}"] = D.cell(w, "pct", when, src)
-    verdict = {"kind": "verdict", "text": f"These companies are in {_and(sectors)}, which together weigh {{mine}} of the Nifty 500. The largest "
-                                          f"sectors they're not in are " + _and([f"{s} ({{top{i}}})" for i, (s, _) in enumerate(rest[:3])]) + "."
-                                          + (f" {unc[0].upper() + unc[1:]}." if unc else "")}
+    if unc:      # a holding with no sector: no sector may read as missing (the coordinator, 27 Dec 2026)
+        who = _and([h["name"] for h in held if h.get("sector")])
+        verdict = {"kind": "verdict", "text": f"{who} {'is' if len([h for h in held if h.get('sector')]) == 1 else 'are'} in {_and(sectors)}, which "
+                                              f"together weigh {{mine}} of the Nifty 500. {unc[0].upper() + unc[1:]}, so FinLit can't say which "
+                                              f"sectors this mix is missing."}
+    else:
+        verdict = {"kind": "verdict", "text": f"These companies are in {_and(sectors)}, which together weigh {{mine}} of the Nifty 500. The largest "
+                                              f"sectors they're not in are " + _and([f"{s} ({{top{i}}})" for i, (s, _) in enumerate(rest[:3])]) + "."}
     rows = []
     shown = [x for x in m[0] if x[0] in sectors] + rest[:max(0, 10 - len([x for x in m[0] if x[0] in sectors]))]
     shown = [x for x in m[0] if x in shown]                                   # in the page's own order, the heaviest first
     for i, (s, w) in enumerate(shown):
         cid = f"w{i}"
         doc.cells[cid] = D.cell(w, "pct", when, src)
-        rows.append([s, "{" + cid + "}", "held" if s in sectors else "not held"])
+        rows.append([s, "{" + cid + "}", "held" if s in sectors else (f"not by {_classified_by(held)}" if unc else "not held")])
     left = [x for x in m[0] if x not in shown]
     note = ""
     if left:
