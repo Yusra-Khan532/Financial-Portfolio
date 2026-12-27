@@ -236,7 +236,7 @@ def unframed(text: str) -> str:
 
 _PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b\s*", re.I)
 _AUX = r"(?:did|do|does|has|have|had|is|are|was|were|will|can|could|should|would)"
-_VERB = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
+_VERBS = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
             "gain gains run runs change changes charge charges apply applies get gets hold holds own owns trade trades move moves cut cuts "
             "raise raises hike hikes mean means work works show shows say says expect expects beat beats miss misses go goes "
             "come comes add adds take takes give gives help helps hurt hurts affect affects allow allows need needs keep keeps stay stays "
@@ -261,7 +261,7 @@ def subject_of(held: str) -> str:
     words = m.group(1).split()
     out: List[str] = []
     for w in words:
-        if (out and (w.lower() in _DOING or w.lower() in _COMPARE)) or w.lower().strip(",") in _VERB or w.lower() in ("in", "on", "for", "to", "at", "by", "from", "since", "after", "before", "now", "today",
+        if (out and (w.lower() in _DOING or w.lower() in _COMPARE)) or w.lower().strip(",") in _VERBS or w.lower() in ("in", "on", "for", "to", "at", "by", "from", "since", "after", "before", "now", "today",
                                                           "so", "than", "more", "less", "still", "finally", "really"):
             break
         out.append(w)
