@@ -183,13 +183,15 @@ def followups_for(question: str, shown: Sequence[str] = (), glossary_term: Optio
                 add(x)
     for line in shown:
         for m in _FAQ_ASKED.finditer(line or ""):
-            add(m.group(1))
+            if not _names_more(m.group(1), question):
+                add(m.group(1))
     for line in shown:                       # the page's other FAQ questions, as written there (FinLit answers each word for word)
         if len(out) >= 3:
             break
         if _FAQ_ASKED.search(line or ""):
             for x in faq_questions(_LINK.search(line).group(1) if _LINK.search(line) else ""):
-                add(x)
+                if not _names_more(x, question):  # never a company, country or dated event the member did not name (the coordinator)
+                    add(x)
     if glossary_term:
         add(f"What is {re.sub(r'\s*\([^)]*\)', '', glossary_term).strip()}?")
     return out[:3]
@@ -502,6 +504,18 @@ def _plain_html(text: str) -> str:
 
 
 _LEANING = re.compile(r"\S{1,20}(?: [a-z][\w'-]{0,20}){0,6}? (?:it|its|they|their|them|this|these|that|those|he|she)\b")
+
+
+_DATED_ASK = re.compile(r"\b(?:19|20)\d{2}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6}\.? (?:\d{1,2}, )?(?:19|20)\d{2}\b")
+
+
+def _names_more(asked: str, question: str) -> bool:
+    """Whether a page's other FAQ question names a company, country or other proper name the member's question does not, or a dated event
+    (a year, a month): offered alone it would answer something the member never asked about. Pure: tested."""
+    from .ontopic import subject_of
+    if _DATED_ASK.search(asked or "") and not _DATED_ASK.search(question or ""):
+        return True
+    return bool(subject_of(asked) - subject_of(question))
 
 
 def faq_questions(link: str) -> List[str]:

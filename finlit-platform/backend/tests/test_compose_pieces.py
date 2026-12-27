@@ -186,12 +186,24 @@ def test_a_learn_page_s_faq_questions_are_read_in_the_page_s_order(pack):
 
 def test_follow_ups_take_the_page_s_other_faq_questions_never_the_one_asked(pack):
     line = "- " + CUT + " (FinLit Learn: Vega rates › Questions people ask › What is the Vega rate? · 24 Dec 2026, " + FAQ_LINK + ")"
-    got = explain.followups_for("Who sits on the Vega board?", [line])
-    assert got == ["What is the Vega rate?", "When does Vega Central Bank meet next?"]           # the cite's own question, then the page's next one
-    assert explain.followups_for("What is the Vega rate?", [line]) == ["When does Vega Central Bank meet next?"]   # never the one asked
+    got = explain.followups_for("Who sits on the board of Vega Central Bank?", [line])
+    assert "What is the Vega rate?" in got and len(got) <= 3                               # the cite's own question, after the pinned ones
+    got = explain.followups_for("What is Vega Central Bank's rate?", [line])
+    assert "When does Vega Central Bank meet next?" in got and "What is the Vega rate?" not in got   # the page's next one, never the one asked
 
 
 @pytest.mark.parametrize("q", ["How is it different from the Vega 50?", "Is it cheaper than the Vega 50?", "What does this mean for my holding?"])
 def test_a_follow_up_leaning_on_a_pronoun_is_never_offered(q):
     assert explain.followups_for("Where did the Vega 50 close?", [f"- Closed at 100. (FinLit Learn: Vega › Questions people ask › {q} · 24 Dec "
                                                                   "2026, finlitventures.com/learn/x#faq)"]) == []
+
+
+@pytest.mark.parametrize("asked, question, more", [
+    ("Who owns Udaan Glass, and are promoter shares pledged?", "What is the promoter holding, and how much of it is pledged?", True),
+    ("How is Vegaland's fiscal policy changing?", "Which major economies are growing fastest this year?", True),
+    ("Did foreign investors buy or sell in November 2026?", "How much did foreign investors buy or sell this month?", True),
+    ("What is the neutral interest rate?", "When is the next RBI meeting?", False),
+    ("Where is the RBI's repo rate now?", "When does the RBI meet next?", False),
+])
+def test_a_follow_up_never_names_a_company_country_or_dated_event_the_member_did_not(asked, question, more):
+    assert explain._names_more(asked, question) is more
