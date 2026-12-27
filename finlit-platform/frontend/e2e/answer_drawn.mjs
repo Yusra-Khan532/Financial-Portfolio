@@ -66,6 +66,8 @@ try {
     if (!checked.doc) { failures.push({ view: name, why: ["the document fails the contract: " + checked.dropped.join("; ")] }); continue; }
     // a block left out is a failure of every view of the document: the member doesn't see what was asked
     const lost = checked.dropped.map((d) => "block left out: " + d);
+    // "Auto" draws at most six rows of a table: a table with more than six rows not marked `detail` fails by name
+    for (const t of (doc.blocks || []).filter((b) => b.kind === "table")) { const n = (t.rows || []).filter((r) => !r.detail).length; if (n > 6) lost.push(`a table with ${n} rows not marked detail: "${t.title || ""}"`); }
     current = { doc, checked: checked.doc };
     const question = asked || `Drawn check: ${name}`;
     for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
@@ -84,7 +86,11 @@ try {
       await box.press("Enter");
       await p.locator(".ans-doc").last().waitFor({ timeout: 15000 }).catch(() => {});
       await p.waitForTimeout(250);
-      const why = await p.evaluate(() => {
+      // every figure of the document's tables (rows Auto shows) must be visible somewhere in the drawn answer
+      const figs = [];
+      for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of t.rows.filter((r) => !r.detail))
+        for (const c of t.columns.slice(1)) { const x = r.cells[c.key]; if (x && x.cell) { const cl = current.checked.cells[x.cell]; figs.push(cl.short || cl.display, cl.display); } }
+      const why = await p.evaluate((figs) => {
         const out = [];
         const doc = [...document.querySelectorAll(".ans-doc")].pop();
         if (!doc) return ["no document drawn (missing verdict)"];
@@ -147,11 +153,18 @@ try {
         const panel = doc.closest('section[aria-label="FinLit AI assistant"]'), bub = doc.closest(".bub");
         if (panel && bub && !panel.classList.contains("full") && panel.getBoundingClientRect().width < 600 && bub.getBoundingClientRect().width < panel.getBoundingClientRect().width - 30)
           out.push(`the answer uses ${Math.round(bub.getBoundingClientRect().width)} of ${Math.round(panel.getBoundingClientRect().width)} px`);
+        // on Auto no table shows more than six rows
+        for (const w of doc.querySelectorAll(".ans-tblw")) for (const t of w.querySelectorAll(":scope > table")) {
+          if (getComputedStyle(t).display === "none") continue;
+          const trs = [...t.querySelectorAll("tbody > tr")];
+          const n = trs.some((r) => r.matches(".ans-nrow")) ? trs.filter((r) => r.matches(".ans-nrow")).length : trs.filter((r) => !r.matches(".ans-grp, .ans-mrow, .ans-mrow2")).length;
+          if (n > 6) out.push(`a table shows ${n} rows on Auto: "${w.querySelector("figcaption")?.textContent || ""}"`);
+        }
         // one table block, one table: the phone's label-above drawing replaces the table, never stands beside it
         for (const w of doc.querySelectorAll(".ans-tblw")) { const shown = [...w.querySelectorAll(":scope > table")].filter((t) => getComputedStyle(t).display !== "none"); if (shown.length !== 1) out.push(`a table block shows ${shown.length} tables: "${w.querySelector("figcaption")?.textContent || ""}"`); }
         // two cells' words never run together ("last 12 monthsThe share price…"): words columns under a row each on a line of their own
         for (const td of doc.querySelectorAll(".ans-mrow td, .ans-mrow2 td")) {
-          const parts = [...td.querySelectorAll(":scope > .ans-under")];
+          const parts = [...td.querySelectorAll(":scope > .ans-under")].filter((x) => getComputedStyle(x).display !== "none" && x.getBoundingClientRect().height);
           for (let k = 1; k < parts.length; k++) if (parts[k].getBoundingClientRect().top < parts[k - 1].getBoundingClientRect().bottom - 1) out.push(`two cells' words run together: "${td.textContent.trim().slice(0, 50)}"`);
         }
         // a table of figures stays a table at every width: its figures beside the row's name, never stacked under it
@@ -159,8 +172,12 @@ try {
           const name = tr.querySelector("th")?.getBoundingClientRect();
           for (const td of tr.querySelectorAll("td.n")) { const r = td.getBoundingClientRect(); if (r.width && name && r.top >= name.bottom - 1) out.push(`a table figure dropped under its row name: "${td.textContent.trim()}"`); }
         }
-        return out;
-      });
+        // a figure of the document's tables that no visible element shows
+        const seen = [...doc.querySelectorAll(".ans-fig")].filter((f) => { const r = f.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map((f) => f.textContent.replace(/\s+/g, " ").trim());
+        const norm = (t) => t.replace(/\s+/g, " ").trim();
+        for (let k = 0; k < figs.length; k += 2) if (!seen.some((v) => v === norm(figs[k]) || v === norm(figs[k + 1]))) out.push(`a table figure not drawn: "${figs[k + 1]}"`);
+        return [...new Set(out)];
+      }, figs);
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));
       why.push(...lost);
       // every follow-up of the document is drawn as a chip (a request, "Explain … as a beginner.", as much as a question)

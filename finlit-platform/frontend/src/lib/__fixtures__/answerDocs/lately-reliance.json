@@ -221,7 +221,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier."
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company. Reliance Industries' latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier.",
+   "sources": [
+    "s2",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -246,6 +250,11 @@
      "what": "Gas Migration Dispute Settlement Agreement with RIL restores Govt. with principal and interest at current exchange rate",
      "source": "s4"
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
    ]
   },
   {
@@ -366,6 +375,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -376,6 +388,9 @@
      "measure": "Whether operating profit catches up with sales.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {

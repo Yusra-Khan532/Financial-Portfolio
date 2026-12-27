@@ -589,7 +589,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. It had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}."
+   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. It had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
+   "sources": [
+    "s3",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -608,6 +612,10 @@
      "claim": "Titan said profit excluding a non-operating fair-value gain rose {b.0} to {b.1}.",
      "about": "quarter"
     }
+   ],
+   "sources": [
+    "s2",
+    "s5"
    ]
   },
   {
@@ -628,6 +636,9 @@
      "cell": "q.debt_to_equity.now",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -768,6 +779,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -786,7 +800,11 @@
      "Its operating margin is well under its best year. It was {y.opm.now} in FY26, against {y.opm.peak} in FY23.",
      "In the Sep 2026 quarter: interest took more of operating profit. It was {q.fins.now}, against {q.fins.then} a year earlier."
     ]
-   }
+   },
+   "sources": [
+    "s3",
+    "s5"
+   ]
   },
   {
    "kind": "watch",
@@ -804,6 +822,9 @@
      "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {

@@ -1,36 +1,63 @@
-// A table of the answer (section 3, `table`; the coordinator's phone rule of 27 Dec 2026). Wide: every column. Narrow (a phone, or the side panel):
-// it STAYS a table: the row's name and its figure columns kept by priority (three where the cells carry their short form under the column's unit,
-// "44,464" under "₹ crore"; two with full displays), and "What it means" in its own full-width row under the row. A comparison of three or more
-// companies turns each measure into a small heading with the companies' values side by side under it. A table of words only stacks. Rows of a
-// group sit under its heading. A change is coloured only where its row says which way is good, and only with its sign; in a comparison the best
-// value is marked by weight and a word, only where the table says the companies may be ranked. Never a sideways scroll, never a cut word.
-import { Fragment, useLayoutEffect, useRef } from "react";
+// A table of the answer (section 3, `table`; the coordinator's phone rules of 27 Dec 2026). Wide: every column. Narrow (a phone, or the side panel):
+//   - it STAYS a table: the row's name on its figures' line, figure columns kept by priority (three with short forms under the column's unit,
+//     "44,464" under "₹ crore"; two with full displays); a dropped column's value is written in the row's line below ("Sep 2025: 42,344"), and
+//     "What it means" stands there too, full width; only when a row still doesn't fit, or a name runs to four lines, the measure stands on its own
+//     line with its values under it (as for three companies that don't fit);
+//   - a table whose cells are all short (a figure, or words of 14 characters or fewer) stays side by side, heads once at the top; a figure with its
+//     own change column ("29.0%", "−0.77") stands with it on one line under the row's name ("Foreign investors  29.0%  −0.77");
+//   - a table of words: the heads once at the top, then plain lines, the second words column set apart by colour, never a repeated label.
+// Rows marked `detail` wait for "Detailed": on Auto a quiet line says how many more there are and switches to it. Rows of a group sit under its
+// heading. A change is coloured only where its row says which way is good, and only with its sign; the best value of a comparison is the
+// server's `best`. Never a sideways scroll, never a cut word.
+import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
 import { bestOf, phoneColumns, toneOf, wordsOnly, type Cell, type Column, type Row, type TCell, type Table } from "../../lib/answerDoc";
-import { Cites, Fig, Words, useDoc } from "./Words";
+import { Cites, Fig, Words, srcOf, useDepth, useDoc } from "./Words";
+
+const SHORT = 14;
 
 export function AnswerTable({ b }: { b: Table }) {
   const doc = useDoc();
-  const figCols = b.columns.filter((c, j) => j > 0 && c.type !== "text");
-  // a column draws its cells' short form when it carries a unit and every ₹ crore cell in it has one (a percent's display is already short)
-  const usesShort = (c: Column) => !!c.unit && b.rows.every((r) => { const x = r.cells[c.key]; if (!x || !("cell" in x)) return true; const cl = doc.cells[x.cell]; return cl.unit !== "inr_cr" || !!cl.short; });
-  const allShort = figCols.length > 0 && figCols.every((c) => !c.unit || usesShort(c));
-  const { keep, under } = phoneColumns(b, allShort ? 3 : 2);
-  // the third figure column on a phone ("the earlier period too when it fits", the coordinator): shown only while the row fits; measured here
-  const optional = allShort ? keep.slice(1).filter((c) => c.type !== "text").sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
-  const tbl = useRef<HTMLTableElement | null>(null);
-  // a narrow answer whose row names wrap to three lines or more takes the label-above drawing (the measure on its own line, its values under it)
-  const alt = !wordsOnly(b) && figCols.length >= 1;
+  const depth = useDepth();
+  const rowsAll = b.rows;
+  const rows = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail);
+  const hidden = rowsAll.length - rows.length;
+  const textOfCell = (x: TCell | undefined, c?: Column): string => (!x ? "" : "cell" in x ? (c?.unit && doc.cells[x.cell].short) || doc.cells[x.cell].display
+    : "text" in x ? x.text.map((r) => ("t" in r ? r.t : doc.cells[r.cell]?.display ?? "")).join("") : x.blank);
+  // short cells everywhere but the names: the table is one of figures, whatever its columns' declared type
+  const compact = b.columns.slice(1).every((c) => rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
+  const words = wordsOnly(b) && !compact;
+  const figCols = b.columns.filter((c, j) => j > 0 && (compact || c.type !== "text"));
+  const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label) || !!c.changeOf;
+  // a figure column and the change column that follows it (the contract's `changeOf`, or a head that says "change")
+  const pairOf = new Map<string, string>();
+  figCols.forEach((c, k) => { const nx = figCols[k + 1]; if (nx && (nx.changeOf === c.key || (!nx.changeOf && /\bchange\b/i.test(nx.label) && !isChange(c)))) pairOf.set(c.key, nx.key); });
+  const pairs = compact && pairOf.size > 0 && figCols.length > 3;
+  const usesShort = (c: Column) => !!c.unit && rows.every((r) => { const x = r.cells[c.key]; if (!x || !("cell" in x)) return true; const cl = doc.cells[x.cell]; return cl.unit !== "inr_cr" || !!cl.short; });
+  const allShort = figCols.length > 0 && (compact || figCols.every((c) => !c.unit || usesShort(c)));
+  const tbl: Table = compact ? { ...b, columns: b.columns.map((c, j) => (j > 0 && c.type === "text" ? { ...c, type: "number" as const } : c)) } : b;
+  const ph = phoneColumns(tbl, allShort ? 3 : 2);
+  // by key: `tbl` may hold copies of the columns (a short text column read as a figure)
+  const keep = b.columns.filter((c) => ph.keep.some((k) => k.key === c.key)), under = b.columns.filter((c) => ph.under.some((k) => k.key === c.key));
+  const money = figCols.filter((c) => c.unit);
+  const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
+  // the column a phone may move to the row's line below (a results table's earlier period); a comparison's companies are never moved
+  const optional = allShort && !pairs && doc.type !== "comparison" ? keep.slice(1).filter((c) => figCols.includes(c)).sort((a, c) => c.priority - a.priority)[0]?.key : undefined;
+  const optCol = b.columns.find((c) => c.key === optional);
+  // the figure columns a phone has no room for: each written in the row's line below ("Borrowings: ₹458 crore"), so no figure goes missing
+  const dropCols = doc.type === "comparison" || pairs ? [] : figCols.filter((c) => !keep.includes(c));
+  const alt = !words && figCols.length >= 1 && !pairs;
+  const box = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
-    const t = tbl.current, wrap = t?.parentElement;
+    const wrap = box.current, t = wrap?.querySelector<HTMLTableElement>(":scope > table.ans-main");
     if (!t || !wrap || (!optional && !alt)) return;
     const fit = () => {
       wrap.classList.remove("use-measures"); t.classList.remove("tight");
       if (optional && t.scrollWidth > wrap.clientWidth + 1) t.classList.add("tight");
-      // only then, with the earlier period dropped if it had to go: a name on three lines or more, or a row that still doesn't fit
+      // only then, with the earlier period moved to the line below: a name running to four lines, or a row that still doesn't fit
       if (alt && wrap.clientWidth <= 620 && getComputedStyle(t).display !== "none") {
         const lines = (th: Element) => { const cs = getComputedStyle(th), lh = parseFloat(cs.lineHeight) || 20;
           return Math.round((th.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh); };
-        if ([...t.querySelectorAll("tbody th[scope=row]")].some((th) => lines(th) >= 3) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
+        if ([...t.querySelectorAll("tbody th[scope=row]")].some((th) => lines(th) >= 4) || t.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("use-measures");
       }
     };
     fit();
@@ -40,72 +67,79 @@ export function AnswerTable({ b }: { b: Table }) {
     const ro = new ResizeObserver(fit);
     ro.observe(wrap);
     return () => { live = false; ro.disconnect(); };
-  }, [optional, alt]);
-  const money = figCols.filter((c) => c.unit);
-  const shared = allShort && money.length && new Set(money.map((c) => c.unit)).size === 1 ? money[0].unit : undefined;
-  const words = wordsOnly(b);
-  // in a table of words, a column holding only short figures ("+56.0%") goes on the row's first line at the right on a phone; its other words
-  // columns stand as plain lines, without their labels, where the words explain themselves (the coordinator, 27 Dec 2026)
-  const figInWords = (c: Column) => words && b.rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x; }) && b.rows.some((r) => r.cells[c.key] && "cell" in r.cells[c.key]);
-  const measures = doc.type === "comparison" && figCols.length >= 2;          // a comparison: on a phone, each measure a full-width heading, its values under it
-  const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label);
-  const srcs = b.rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : [])));
-  const cls = (c: Column) => [c.type !== "text" || figInWords(c) ? "n" : "", figInWords(c) ? "txt-fig" : "", !words && under.includes(c) ? "m" : "", !measures && !keep.includes(c) && !under.includes(c) ? "wide-only" : "",
+  }, [optional, alt, rows.length]);
+  const srcs = srcOf(b, rows.flatMap((r) => Object.values(r.cells).flatMap((x) => ("cell" in x ? [doc.cells[x.cell].source] : []))));
+  const cls = (c: Column) => [compact || c.type !== "text" ? "n" : "", !words && under.includes(c) ? "m" : "",
+    !keep.includes(c) && !under.includes(c) && !(doc.type === "comparison" && figCols.includes(c)) ? "wide-only" : "",
     c.key === optional ? "fit-optional" : ""].filter(Boolean).join(" ") || undefined;
-  const cellOf = (r: Row, c: Column, best?: string) => {
+  const clsIn = (c: Column) => (cls(c) ?? "").replace("wide-only", "").trim() || undefined;   // the phone's own drawings show every figure column
+  const cellOf = (r: Row, c: Column, best?: string): { body: ReactNode; tone: string } => {
     const x: TCell | undefined = r.cells[c.key];
-    if (!x) return { body: "" as React.ReactNode, tone: "" };
-    const mark = best === c.key ? <span className="ans-best" title={r.good === "down" ? "lower" : "higher"}><span aria-hidden="true">{r.good === "down" ? "↓" : "↑"}</span><span className="ans-sr">{r.good === "down" ? "lower" : "higher"}, </span> </span> : null;
-    if ("text" in x) return { body: <>{mark}<Words l={x.text} /></>, tone: "" };
+    if (!x) return { body: "", tone: "" };
     if ("blank" in x) return { body: <span className="ans-blank">{x.blank}</span>, tone: "" };
+    const mark = best === c.key ? <span className="ans-best" title={r.good === "down" ? "lower" : "higher"}><span aria-hidden="true">{r.good === "down" ? "↓" : "↑"}</span><span className="ans-sr">{r.good === "down" ? "lower" : "higher"}, </span> </span> : null;
+    if ("text" in x) return { body: <>{mark}<Words l={x.text} links /></>, tone: "" };
     const cl: Cell = doc.cells[x.cell];
     const tone = isChange(c) ? toneOf(cl, r.good) : "";
-    // the best value: bold, with an arrow and its word for a screen reader before it, on the figure's line ("↑ 17.6%")
     return { body: <>{mark}<Fig k={x.cell} short={usesShort(c)} /></>, tone };
   };
-  const td = (r: Row, c: Column, best?: string, extra = "") => {
+  const td = (r: Row, c: Column, best?: string, inPhone = false) => {
     const { body, tone } = cellOf(r, c, best);
-    const k = [cls(c), tone, best === c.key ? "is-best" : "", extra].filter(Boolean).join(" ") || undefined;
+    const k = [inPhone ? clsIn(c) : cls(c), tone, best === c.key ? "is-best" : ""].filter(Boolean).join(" ") || undefined;
     return <td key={c.key} className={k} data-l={c.label}>{body}</td>;
   };
-  let lastGroup: string | undefined;
-  const groupRow = (r: Row, span: number) => {
-    if (!r.group || r.group === lastGroup) return null;
-    lastGroup = r.group;
-    return <tr className="ans-grp"><th colSpan={span} scope="colgroup">{r.group}</th></tr>;
-  };
-  const main = <table ref={tbl} className={"ans-tbl" + (words ? " txt" : "") + (measures ? " has-measures" : "")}>
+  // group heads, once per run of rows (a group whose rows all wait for "Detailed" has no head)
+  const groupHeads = (span: number) => { let last: string | undefined; return (r: Row) => { if (!r.group || r.group === last) return null; last = r.group;
+    return <tr className="ans-grp"><th colSpan={span} scope="colgroup">{r.group}</th></tr>; }; };
+  const g1 = groupHeads(b.columns.length);
+  const main = <table className={"ans-tbl ans-main" + (words ? " txt" : "")}>
     <thead><tr>{b.columns.map((c, j) => <th key={c.key} scope="col" className={cls(c)}>{j === 0 && shared ? shared : c.label}</th>)}</tr></thead>
-    <tbody>{b.rows.map((r, i) => {
+    <tbody>{rows.map((r, i) => {
       const means = !words ? under.map((c) => r.cells[c.key]).filter(Boolean) : [];
+      const opt = <>{optCol && r.cells[optCol.key] && <div className="ans-under ans-opt">{optCol.label}: {cellOf(r, optCol).body}</div>}
+        {dropCols.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under ans-drop">{c.label}: {cellOf(r, c).body}</div> : null))}</>;
+      const hasOpt = (!!optCol && !!r.cells[optCol.key]) || dropCols.some((c) => r.cells[c.key]);
       const best = bestOf(r);
       return <Fragment key={i}>
-        {groupRow(r, b.columns.length)}
-        <tr className={means.length ? "has-m" : undefined}>{b.columns.map((c, j) => j === 0
+        {g1(r)}
+        <tr className={means.length ? "has-m" : hasOpt ? "has-o" : undefined}>{b.columns.map((c, j) => j === 0
           ? <th key={c.key} scope="row">{cellOf(r, c).body}</th> : td(r, c, best))}</tr>
-        {means.length > 0 && <tr className="ans-mrow"><td colSpan={keep.length}>{under.map((c) => r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null)}</td></tr>}
+        {(means.length > 0 || hasOpt) && <tr className={"ans-mrow" + (means.length ? "" : dropCols.some((c) => r.cells[c.key]) ? " drop-only" : " opt-only")}><td colSpan={keep.length}>{opt}
+          {under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table>;
-  lastGroup = undefined;
-  // the phone drawing of a comparison of three or more: the companies once at the top, each measure a small heading, its values under it
-  const cols = figCols;
-  const narrow = measures || alt ? <table className="ans-tbl ans-measures">
-    <thead><tr>{cols.map((c) => <th key={c.key} scope="col" className="n">{c.label}</th>)}</tr></thead>
-    <tbody>{b.rows.map((r, i) => {
+  // the phone's label-above drawing: the measure on its own line, its values under it, the meaning under them
+  const g2 = groupHeads(figCols.length);
+  const measures = alt ? <table className="ans-tbl ans-measures">
+    <thead><tr>{figCols.map((c) => <th key={c.key} scope="col" className="n">{c.label}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => {
       const best = bestOf(r);
       const means = under.map((c) => r.cells[c.key]).filter(Boolean);
       return <Fragment key={i}>
-        {groupRow(r, cols.length)}
-        <tr className="ans-nrow"><th colSpan={cols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
-        <tr className={means.length ? "has-m" : undefined}>{cols.map((c) => td(r, c, best))}</tr>
-        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={cols.length}>{under.map((c) => r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null)}</td></tr>}
+        {g2(r)}
+        <tr className="ans-nrow"><th colSpan={figCols.length} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
+        <tr className={means.length ? "has-m" : undefined}>{figCols.map((c) => td(r, c, best, true))}</tr>
+        {means.length > 0 && <tr className="ans-mrow2"><td colSpan={figCols.length}>{under.map((c) => (r.cells[c.key] ? <div key={c.key} className="ans-under">{cellOf(r, c).body}</div> : null))}</td></tr>}
       </Fragment>;
     })}</tbody>
   </table> : null;
-  return <figure className="ans-tblw">
+  // the phone's drawing of a table of short figures in pairs: the row's name, then one line per figure with its change beside it
+  const g3 = groupHeads(3);
+  const firsts = figCols.filter((c) => ![...pairOf.values()].includes(c.key));
+  const paired = pairs ? <table className="ans-tbl ans-pairs">
+    <thead className="ans-sr"><tr><th scope="col">{b.columns[0].label}</th><th scope="col">Figure</th><th scope="col">Change</th></tr></thead>
+    <tbody>{rows.map((r, i) => <Fragment key={i}>
+      {g3(r)}
+      <tr className="ans-nrow"><th colSpan={3} scope="colgroup">{cellOf(r, b.columns[0]).body}</th></tr>
+      {firsts.map((c) => { const ch = b.columns.find((x) => x.key === pairOf.get(c.key));
+        return <tr key={c.key} className="ans-pair"><th scope="row">{c.label}</th>{td(r, c, bestOf(r), true)}{ch ? td(r, ch, undefined, true) : <td />}</tr>; })}
+    </Fragment>)}</tbody>
+  </table> : null;
+  return <figure ref={box} className={"ans-tblw" + (pairs ? " has-pairs" : "")}>
     {b.title && <figcaption className="ans-h">{b.title}<Cites ids={srcs} /></figcaption>}
-    {main}{narrow}
+    {main}{measures}{paired}
+    {hidden > 0 && depth.onDetailed && <p className="ans-more-rows"><button type="button" onClick={depth.onDetailed}>{hidden} more {hidden === 1 ? "row" : "rows"} in Detailed</button></p>}
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}
   </figure>;
 }

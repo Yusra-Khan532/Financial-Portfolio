@@ -119,28 +119,15 @@
    "basis": null,
    "source": "s1",
    "display": "1.84%"
-  },
-  "fii": {
-   "value": "₹1,593 crore",
-   "unit": "text",
-   "period": "7 to 11 Dec 2026",
-   "basis": null,
-   "source": "s3",
-   "display": "₹1,593 crore"
-  },
-  "dii": {
-   "value": "₹22,786 crore",
-   "unit": "text",
-   "period": "7 to 11 Dec 2026",
-   "basis": null,
-   "source": "s3",
-   "display": "₹22,786 crore"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Two risks stand out in the figures: small companies cost more than large ones, at {pe.small} earnings against {pe.nifty} for the Nifty 50, and their prices swing more, so a fall can be deeper and take longer to undo."
+   "text": "Two risks stand out in the figures: small companies cost more than large ones, at {pe.small} earnings against {pe.nifty} for the Nifty 50, and their prices swing more, so a fall can be deeper and take longer to undo.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -223,6 +210,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -244,11 +234,11 @@
     {
      "claim": "They lean on other kinds of business.",
      "meaning": "Capital Goods is {mix0.small} of the index, against {mix0.wide} of the Nifty 500; Chemicals {mix1.small} of the index, against {mix1.wide} of the Nifty 500."
-    },
-    {
-     "claim": "Foreign investors were selling, across the whole market.",
-     "meaning": "They sold a net {fii} of shares in the week to 11 Dec 2026, while Indian institutions bought a net {dii}."
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
    ]
   },
   {
@@ -269,12 +259,6 @@
      "name": "FinLit Learn: Recovering from a loss: the gain needed to get back to where you started",
      "date": "2026-12-23",
      "link": "/learn/economy/recovering-from-a-loss"
-    },
-    {
-     "id": "s3",
-     "name": "FinLit Learn: Market state",
-     "date": "2026-12-13",
-     "link": "/learn/economy/market-state"
     }
    ]
   },

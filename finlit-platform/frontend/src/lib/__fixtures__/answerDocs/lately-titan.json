@@ -255,7 +255,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026."
+   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -379,6 +382,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -397,6 +403,9 @@
      "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

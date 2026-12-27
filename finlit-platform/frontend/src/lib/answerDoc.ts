@@ -16,31 +16,33 @@ export type Run = { t: string } | { cell: string };
 export type Line = Run[];
 
 export type TCell = { cell: string } | { text: Line } | { blank: string };
-export type Column = { key: string; label: string; type: "text" | "money" | "percent" | "multiple" | "number" | "date"; unit?: string; priority: number };
+export type Column = { key: string; label: string; type: "text" | "money" | "percent" | "multiple" | "number" | "date"; unit?: string; priority: number; /** the figure column this one is the change of */ changeOf?: string };
 
-export type Verdict = { kind: "verdict"; text: Line };
-export type Scope = { kind: "scope"; text: Line };
-export type NotHold = { kind: "nothold"; text: Line };
-export type HowToRead = { kind: "howtoread"; title?: string; text: Line; source?: string };
+export type Verdict = { kind: "verdict"; sources?: string[]; text: Line };
+export type Scope = { kind: "scope"; sources?: string[]; text: Line };
+export type NotHold = { kind: "nothold"; sources?: string[]; text: Line };
+export type HowToRead = { kind: "howtoread"; sources?: string[]; title?: string; text: Line; source?: string };
 export type Good = "up" | "down" | "none";
-export type KeyFigures = { kind: "keyfigures"; items: { name: string; cell: string; change?: string; says?: Line; good?: Good }[] };
-export type Bridge = { kind: "bridge"; title: string; items: { name: string; cell: string }[]; total: { name: string; cell: string }; note?: Line };
+export type KeyFigures = { kind: "keyfigures"; sources?: string[]; items: { name: string; cell: string; change?: string; says?: Line; good?: Good }[] };
+export type Bridge = { kind: "bridge"; sources?: string[]; title: string; items: { name: string; cell: string }[]; total: { name: string; cell: string }; note?: Line };
 /** `best`: the column of a comparison row to mark, named by the server only where the row can be ranked (one industry, up or down good, values differ). */
-export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; best?: string };
-export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: Row[] };
-export type Chart = { kind: "chart"; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
+export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; best?: string; /** shown only on "Detailed" */ detail?: boolean };
+export type Table = { kind: "table"; sources?: string[]; title?: string; note?: Line; columns: Column[]; rows: Row[] };
+export type Chart = { kind: "chart"; sources?: string[]; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
   source: string; note?: Line; marks?: number[] };
-export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line; source?: string }[] };
+export type Points = { kind: "points"; sources?: string[]; title: string; items: { claim: Line; meaning?: Line; source?: string; detail?: boolean }[] };
 export type Side = { title: string; points: Line[]; emptyWhy?: Line };
-export type TwoSides = { kind: "twosides"; title?: string; left: Side; right: Side };
-export type Definition = { kind: "definition"; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
-export type Timeline = { kind: "timeline"; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
-export type Quote = { kind: "quote"; items: { text: string; speaker: string; source: string }[] };
-export type Watch = { kind: "watch"; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
+export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side };
+export type Definition = { kind: "definition"; sources?: string[]; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
+export type Timeline = { kind: "timeline"; sources?: string[]; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
+export type Quote = { kind: "quote"; sources?: string[]; items: { text: string; speaker: string; source: string }[] };
+export type Watch = { kind: "watch"; sources?: string[]; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
 export type Sources = { kind: "sources"; items: Source[] };
 export type Followups = { kind: "followups"; items: string[] };
-export type Block = Verdict | Scope | NotHold | HowToRead | KeyFigures | Bridge | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups;
-export type AnswerDoc = { v: number; type: string; subject: { kind: string; id?: string; name?: string }; cells: Record<string, Cell>; sources: Map<string, Source>; blocks: Block[] };
+/** `sources`: the ids of all the sources a block rests on, in the list's order (none: FinLit's own explanation). */
+export type Block = (Verdict | Scope | NotHold | HowToRead | KeyFigures | Bridge | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups) & { sources?: string[] };
+export type AnswerDoc = { v: number; type: string; subject: { kind: string; id?: string; name?: string }; cells: Record<string, Cell>; sources: Map<string, Source>; blocks: Block[];
+  /** names that lead to a FinLit page where they appear in a table cell or a sentence ("Oil India" → /stocks/OIL) */ links: Map<string, string> };
 export type Checked = { doc: AnswerDoc | null; dropped: string[] };
 
 // ---- words ----------------------------------------------------------------------------------------------------------------------------------
@@ -172,7 +174,8 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         const columns = arr(b.columns).map((c): Column | null => {
           const r = rec(c), type = str(r.type, 10) as Column["type"];
           return str(r.key, 40) && str(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
-            ? { key: str(r.key, 40), label: TT(r.label, 80) || str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number } : null;
+            ? { key: str(r.key, 40), label: TT(r.label, 80) || str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number,
+            ...(str(r.changeOf, 40) ? { changeOf: str(r.changeOf, 40) } : {}) } : null;
         }).filter((c): c is Column => !!c);
         if (columns.length !== arr(b.columns).length || columns.length < 2 || columns.length > 5) return no("2 to 5 columns, each with a key, label, type and priority");
         const rows: Row[] = [];
@@ -189,7 +192,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           const rr = rec(r);
           const best = str(rr.best, 40);
           rows.push({ cells: out, ...(str(rr.group, 80).trim() ? { group: TT(rr.group, 120) } : {}), ...(goodOf(rr.good) ? { good: goodOf(rr.good) } : {}),
-            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && !("blank" in out[best]) ? { best } : {}) });
+            ...(best && columns.some((c, j) => j > 0 && c.key === best) && out[best] && !("blank" in out[best]) ? { best } : {}), ...(rr.detail === true ? { detail: true } : {}) });
         }
         if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
         if (badName) return no("a title or name names a figure the document doesn't hold");
@@ -214,7 +217,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
       }
       case "points": {
-        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source) } : null; })
+        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source), ...(r.detail === true ? { detail: true } : {}) } : null; })
         .filter((i): i is NonNullable<typeof i> => !!i);
       if (items.length < arr(b.items).length) why(`points: ${arr(b.items).length - items.length} point(s) left out`);
         const title = TT(b.title, 160);
@@ -267,7 +270,10 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
     }
   })();
-  return res && badName ? no("a title or name names a figure the document doesn't hold") : res;
+  if (res && badName) return no("a title or name names a figure the document doesn't hold");
+  // the block's own list of sources, kept in the list's order (the contract: draw its small numbers from this)
+  if (res && Array.isArray(b.sources)) { const ids = arr(b.sources).map((x) => str(x, 40)).filter((x) => sources.has(x)); return { ...res, sources: [...new Set(ids)] }; }
+  return res;
 }
 
 /** The document as the page may draw it, or null (then the answer's text is drawn as before), with the reasons for each part left out. */
@@ -299,8 +305,10 @@ export function checkDoc(raw: unknown): Checked {
   }
   if (blocks[0]?.kind !== "verdict") return { doc: null, dropped: [...dropped, "the verdict is not first"] };
   const subject = rec(d.subject);
+  const links = new Map<string, string>();
+  for (const [name, to] of Object.entries(rec(d.links))) { const l = safeLink(to); if (l?.startsWith("/") && name.trim().length >= 3) links.set(name.trim(), l); }
   return { doc: { v: DOC_VERSION, type: str(d.type, 20) || "answer", subject: { kind: str(subject.kind, 20), id: str(subject.id, 40) || undefined, name: str(subject.name, 80) || undefined },
-    cells, sources, blocks }, dropped };
+    cells, sources, blocks, links }, dropped };
 }
 
 /** Which columns a narrow answer keeps: the name, then figure columns by priority (lowest number first) up to `figures`, and the text columns

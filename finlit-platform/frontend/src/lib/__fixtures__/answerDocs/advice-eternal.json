@@ -212,6 +212,58 @@
    "display": "₹625 crore",
    "short": "625"
   },
+  "q.np.now": {
+   "value": 125.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹125 crore",
+   "short": "125"
+  },
+  "q.np.then": {
+   "value": 65.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹65 crore",
+   "short": "65"
+  },
+  "q.np.chg": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+92.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 92.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "92.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
   "q.opm.now": {
    "value": 3.1,
    "unit": "pct",
@@ -305,7 +357,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal's operating profit rose {q.op.by} in the latest quarter. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "Eternal earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "sources": [
+    "s5",
+    "s6"
+   ]
   },
   {
    "kind": "scope",
@@ -326,7 +382,11 @@
     "points": [
      "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income and not from what it sells."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ]
   },
   {
    "kind": "table",
@@ -394,6 +454,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -412,6 +475,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s5",
+    "s6"
    ]
   },
   {
@@ -429,6 +496,9 @@
     {
      "measure": "The number of shares, and profit for each one."
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {

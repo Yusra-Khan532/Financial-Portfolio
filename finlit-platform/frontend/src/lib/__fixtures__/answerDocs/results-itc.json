@@ -833,8 +833,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹77.0 crore",
-   "short": "−77.0",
+   "display": "−₹77 crore",
+   "short": "−77",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -850,8 +850,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹77.0 crore",
-   "short": "77.0",
+   "display": "₹77 crore",
+   "short": "77",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -885,8 +885,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹56.0 crore",
-   "short": "−56.0",
+   "display": "−₹56 crore",
+   "short": "−56",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -902,8 +902,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹56.0 crore",
-   "short": "56.0",
+   "display": "₹56 crore",
+   "short": "56",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -1042,7 +1042,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax."
+   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -1071,6 +1074,9 @@
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1271,6 +1277,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1301,7 +1310,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -1315,10 +1327,13 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower; what lies behind it is below.",
+     "Sales rose but operating profit fell. Sales were {rev.by} higher and operating profit {op.by} lower.",
      "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -1334,6 +1349,10 @@
      "about": "report",
      "source": "s3"
     }
+   ],
+   "sources": [
+    "s2",
+    "s3"
    ]
   },
   {
@@ -1372,13 +1391,19 @@
     3,
     7
    ],
-   "note": "Not like for like: a large discontinued-operations gain is inside Mar 2025."
+   "note": "Not like for like: a large discontinued-operations gain is inside Mar 2025.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s4"
+   "source": "s4",
+   "sources": [
+    "s4"
+   ]
   },
   {
    "kind": "watch",
@@ -1388,6 +1413,9 @@
      "measure": "Whether the operating margin recovers.",
      "why": "The operating margin was {opm.now}, against {opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

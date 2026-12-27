@@ -1,0 +1,154 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "it-shares",
+  "name": "IT shares"
+ },
+ "private": false,
+ "cells": {
+  "fell": {
+   "value": "41",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "41"
+  },
+  "of": {
+   "value": "62",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "62"
+  },
+  "mid": {
+   "value": "24.3%",
+   "unit": "text",
+   "period": "the year to 20 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "24.3%"
+  },
+  "slow.lo": {
+   "value": "0.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.6%"
+  },
+  "slow.hi": {
+   "value": "2.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.8%"
+  },
+  "opm.now": {
+   "value": "21.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "21.8%"
+  },
+  "opm.then": {
+   "value": "22.3%",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "22.3%"
+  },
+  "sales": {
+   "value": "12.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.8%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "FinLit's reports don't give a reason for the move. Most Indian IT shares fell over the year to 20 Dec 2026: {fell} of {of}, and the middle one lost {mid}. The results behind them show slow growth at the largest companies and slightly thinner margins.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Listed software and consulting companies large enough to compare; prices to 20 Dec 2026."
+  },
+  {
+   "kind": "points",
+   "title": "What their results show",
+   "items": [
+    {
+     "claim": "The largest companies are growing slowly.",
+     "meaning": "Without the change in the rupee, the four largest grew between {slow.lo} and {slow.hi} in Jul–Sep 2026."
+    },
+    {
+     "claim": "The weaker rupee makes sales look better.",
+     "meaning": "They are paid mostly in dollars. In rupees the group's sales rose {sales} in the same quarter."
+    },
+    {
+     "claim": "They kept less of each rupee of sales.",
+     "meaning": "The operating margin was {opm.now} in Jul–Sep 2026, against {opm.then} a year earlier."
+    },
+    {
+     "claim": "AI cuts both ways.",
+     "meaning": "It brings new projects, and it lets clients ask for routine work at a lower price."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Growth without the rupee's effect, at the largest companies.",
+     "why": "It shows whether clients are buying more work."
+    },
+    {
+     "measure": "What each company says it expects for the year.",
+     "why": "A change there is the company's own view of demand."
+    }
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit's report holds no move for the last three months, and no study of what moved the shares. The points above are facts from the same period, not causes."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Computers - Software & Consulting",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/information-technology/it-software/computers-software-consulting"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is operating margin?"
+    },
+    {
+     "text": "What is constant currency growth?"
+    }
+   ]
+  }
+ ]
+}

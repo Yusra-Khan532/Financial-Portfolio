@@ -530,7 +530,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries runs the Jamnagar refining complex, petrochemical plants, a retail chain and Jio's telecom business. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}."
+   "text": "Reliance Industries runs the Jamnagar refining complex, petrochemical plants, a retail chain and Jio's telecom business. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -550,6 +554,10 @@
      "meaning": "Operating profit rose {q.op.by}, while revenue rose {q.rev.by}.",
      "about": "finding"
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {
@@ -570,6 +578,9 @@
      "cell": "q.debt_to_equity.now",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -710,6 +721,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -727,7 +741,11 @@
      "It owes more. Borrowings were {y.debt.now} in FY26 and {y.debt.then} in FY21, against an operating profit of {y.op.now} in FY26.",
      "In the Sep 2026 quarter: less of each rupee of sales was kept. Operating profit rose {q.op.by}, while revenue rose {q.rev.by}."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "watch",
@@ -737,6 +755,9 @@
      "measure": "Whether operating profit catches up with sales.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

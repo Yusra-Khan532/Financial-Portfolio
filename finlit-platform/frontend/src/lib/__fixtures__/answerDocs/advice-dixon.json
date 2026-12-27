@@ -284,7 +284,12 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure. Its price is {q.pe.now} a year's profit. Against it: net profit fell {q.np.by} in the Sep 2026 quarter. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "Dixon Technologies earned {q.np.now} in the Sep 2026 quarter, down {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: Dixon's phone incentive has ended, and its operating margin was {r00.0} in Jul–Sep 2026.",
+   "sources": [
+    "s4",
+    "s7",
+    "s8"
+   ]
   },
   {
    "kind": "scope",
@@ -307,7 +312,14 @@
      "Net profit fell {q.np.by} in the Sep 2026 quarter on a year earlier.",
      "Dixon's Jul–Sep 2025 profit of {r06.0} included a fair-value gain on its stake in Aditya Infotech, a deal-linked gain that did not repeat at that size."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s9"
+   ]
   },
   {
    "kind": "table",
@@ -375,6 +387,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s8"
    ]
   },
   {
@@ -393,6 +408,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s7",
+    "s8"
    ]
   },
   {
@@ -411,6 +430,9 @@
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     }
+   ],
+   "sources": [
+    "s7"
    ]
   },
   {

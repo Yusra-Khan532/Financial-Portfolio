@@ -194,8 +194,8 @@
    "period": "Mar 2026",
    "basis": "consolidated",
    "source": "s2",
-   "display": "₹73.0 crore",
-   "short": "73.0"
+   "display": "₹73 crore",
+   "short": "73"
   },
   "a.fin.y3": {
    "value": 63.5,
@@ -1662,7 +1662,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Tata Motors PV is larger by sales; Maruti Suzuki keeps more of each rupee of sales ({a.opm.y}, against {b.opm.y}). In the Sep 2026 quarter, Maruti Suzuki's net profit fell {a.np.by} and Tata Motors PV made a loss after a one-off charge."
+   "text": "Tata Motors PV is larger by sales; Maruti Suzuki keeps more of each rupee of sales ({a.opm.y}, against {b.opm.y}). In the Sep 2026 quarter, Maruti Suzuki's net profit fell {a.np.by} and Tata Motors PV made a loss after a one-off charge.",
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -1760,6 +1764,7 @@
      "group": "Strength, last 12 months",
      "best": "a",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Interest cover"
@@ -1797,6 +1802,7 @@
      "group": "The latest quarter",
      "best": "a",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -1815,6 +1821,7 @@
     {
      "group": "The latest quarter",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Margin, year earlier"
@@ -1833,6 +1840,7 @@
     {
      "group": "The latest quarter",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before one-offs"
@@ -1884,11 +1892,17 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
    ]
   },
   {
    "kind": "chart",
-   "title": "Both companies' operating margin fell from Dec 2024 to Sep 2026",
+   "title": "Tata Motors PV's operating margin fell the most from Dec 2024 to Sep 2026",
    "form": "line",
    "unit": "pct",
    "x": [
@@ -1934,16 +1948,15 @@
     0,
     7
    ],
-   "note": "Percent of sales left after running costs, each quarter; below zero is an operating loss."
+   "note": "Percent of sales left after running costs, each quarter; below zero is an operating loss.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
    "title": "What stands out",
    "items": [
-    {
-     "claim": "Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.",
-     "about": "pair"
-    },
     {
      "claim": "Maruti Suzuki: lower other income took away the most: {a.oi.effby} of the {a.pbt.effby} fall in profit before tax.",
      "about": "bridge"
@@ -1955,9 +1968,18 @@
     },
     {
      "claim": "Maruti Suzuki: sales rose but operating profit fell.",
-     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; what lies behind it is below.",
+     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower.",
      "about": "margin"
+    },
+    {
+     "claim": "Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.",
+     "about": "pair",
+     "detail": true
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {
@@ -1965,22 +1987,28 @@
    "title": "What lies behind the quarter",
    "items": [
     {
-     "claim": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+     "claim": "Maruti Suzuki sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
      "about": "report",
      "source": "s7"
     },
     {
-     "claim": "Tata Motors Passenger Vehicles made a loss after {say1.0} of exceptional charges at JLR; a year earlier its {say1.1} profit held a one-off demerger gain.",
+     "claim": "Tata Motors PV made a loss after {say1.0} of exceptional charges at JLR; a year earlier its {say1.1} profit held a one-off demerger gain.",
      "about": "report",
      "source": "s7"
     }
+   ],
+   "sources": [
+    "s7"
    ]
   },
   {
    "kind": "howtoread",
    "title": "How to compare two companies",
    "text": "Sales show size, not strength. Compare the operating margin first, then check whether a one-off item has bent the profit, in either direction. Margins compare well only between businesses of the same kind.",
-   "source": "s6"
+   "source": "s6",
+   "sources": [
+    "s6"
+   ]
   },
   {
    "kind": "watch",

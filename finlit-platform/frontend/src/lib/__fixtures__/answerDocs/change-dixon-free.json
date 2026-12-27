@@ -650,7 +650,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}."
+   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure, and its net profit {y.np.times}. Its operating margin fell to {y.opm.now}, from {y.opm.then}.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -815,6 +818,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -844,7 +850,10 @@
      "loss": false
     }
    ],
-   "source": "s2"
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "points",
@@ -865,6 +874,11 @@
      "meaning": "Retail and other holders hold {own.public.by} more than in Sep 2025.",
      "about": "owners"
     }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
    ]
   },
   {
@@ -881,7 +895,10 @@
     "points": [
      "Its operating margin is lower. It was {y.opm.now} in FY26, against {y.opm.then} in FY21."
     ]
-   }
+   },
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "sources",

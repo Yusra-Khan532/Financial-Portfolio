@@ -255,7 +255,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies' latest results are for the Sep 2026 quarter: its net profit fell {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026."
+   "text": "Dixon Technologies' latest results are for the Sep 2026 quarter: its net profit fell {q.np.by} on a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -379,6 +382,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -397,6 +403,9 @@
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

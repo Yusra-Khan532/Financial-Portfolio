@@ -594,7 +594,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier: lower other income took away {q.oi.effby}."
+   "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands. It had sales of {y.rev.now} in FY26. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier: lower other income took away {q.oi.effby}.",
+   "sources": [
+    "s3",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -613,6 +617,10 @@
      "claim": "In Jul–Sep 2026 its revenue rose {b.0} to {b.1} and its operating profit to {b.2}, a margin of {b.3}, while net profit attributable to shareholders fell {b.4} to {b.5} after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
      "about": "quarter"
     }
+   ],
+   "sources": [
+    "s1",
+    "s5"
    ]
   },
   {
@@ -633,6 +641,9 @@
      "cell": "q.debt_to_equity.now",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -773,6 +784,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -789,7 +803,12 @@
      "Dixon's operating margin was {r0.0} in Jul–Sep 2026, down from {r0.1} a year earlier, and its mobile business kept about {r0.2}.",
      "In the Sep 2026 quarter: sales moved far more than operating profit. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s5"
+   ]
   },
   {
    "kind": "watch",
@@ -807,6 +826,9 @@
      "measure": "Tax as a share of profit before tax.",
      "why": "Tax took {q.taxs.now} of the profit this quarter."
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {

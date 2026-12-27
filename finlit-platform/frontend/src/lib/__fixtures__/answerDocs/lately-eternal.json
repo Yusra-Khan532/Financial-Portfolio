@@ -160,8 +160,8 @@
    "basis": "consolidated",
    "source": "s4",
    "loss": true,
-   "display": "₹65.0 crore",
-   "short": "65.0"
+   "display": "₹65 crore",
+   "short": "65"
   },
   "q.np.chg": {
    "value": 92.3,
@@ -249,7 +249,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier."
+   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. Eternal's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier.",
+   "sources": [
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -269,6 +272,10 @@
      "what": "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited",
      "source": "s3"
     }
+   ],
+   "sources": [
+    "s2",
+    "s3"
    ]
   },
   {
@@ -389,6 +396,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {
@@ -406,6 +416,9 @@
     {
      "measure": "The number of shares, and profit for each one."
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {

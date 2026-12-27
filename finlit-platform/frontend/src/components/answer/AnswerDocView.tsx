@@ -17,7 +17,7 @@ import { Timeline } from "./Timeline";
 import { TwoSides } from "./TwoSides";
 import { Verdict } from "./Verdict";
 import { Watch } from "./Watch";
-import { DocCtx } from "./Words";
+import { DepthCtx, DocCtx } from "./Words";
 import "../../styles/answer.css";
 
 function One({ b }: { b: Block }) {
@@ -41,10 +41,10 @@ function One({ b }: { b: Block }) {
   }
 }
 
-export function AnswerDocView({ doc }: { doc: AnswerDoc }) {
-  return <DocCtx.Provider value={doc}>
+export function AnswerDocView({ doc, detailed = true, onDetailed }: { doc: AnswerDoc; detailed?: boolean; onDetailed?: () => void }) {
+  return <DocCtx.Provider value={doc}><DepthCtx.Provider value={{ detailed, onDetailed }}>
     <div className="ans-doc" data-type={doc.type}>{doc.blocks.filter((b) => b.kind !== "followups").map((b, i) => <div key={i} className={"ans-b ans-b-" + b.kind}><One b={b} /></div>)}</div>
-  </DocCtx.Provider>;
+  </DepthCtx.Provider></DocCtx.Provider>;
 }
 
 export const docFollowups = (doc: AnswerDoc): string[] => doc.blocks.flatMap((b) => (b.kind === "followups" ? b.items : []));

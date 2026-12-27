@@ -97,7 +97,7 @@ export function AnswerBars({ b }: { b: Chart }) {
     const m = vs.reduce((a, c) => (c[0] < a[0] ? c : a), vs[0]); return m && m[0] < 0 && m[1] !== lastOf(s.values) && m[1] !== firstOf(s.values) ? [{ si, i: m[1], v: m[0] }] : []; }) : [];
   const endY = (si: number) => { const i = lastOf(b.series[si].values); return i >= 0 ? y(b.series[si].values[i] as number) : TOP; };
   return <figure className="ans-chart">
-    <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · <span className="nobr">{UNIT_CAPTION[b.unit]}</span></span>}<Cites ids={[b.source]} always /></figcaption>
+    <figcaption className="ans-h">{nb(b.title)}{UNIT_CAPTION[b.unit] && <span className="ans-unit"> · <span className="nobr">{UNIT_CAPTION[b.unit]}</span></span>}<Cites ids={b.sources?.length ? b.sources : [b.source]} always /></figcaption>
     <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
         {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}
@@ -109,7 +109,10 @@ export function AnswerBars({ b }: { b: Chart }) {
             onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((p) => (p === i ? null : i))}>
             <title>{tip(i)}</title>
             <rect x={x} y={top} width={bw} height={h} rx={3} />
-            {on && <text className="ans-v" x={valueAt(t, cx(i))} y={neg ? y(0) - 7 : top - 7} textAnchor="middle">{t}</text>}{/* a loss's value above the base line, clear of the periods */}
+            {on && (() => { const wide = t.length * CH > band - 4;     // wider than its slot: anchored to its bar's outer edge, never over the neighbour
+              const anchor = wide && i === 0 ? "start" : wide && i === n - 1 ? "end" : "middle";
+              const tx = anchor === "start" ? Math.max(LG, x) : anchor === "end" ? Math.min(PW, x + bw) : valueAt(t, cx(i));
+              return <text className="ans-v" x={tx} y={neg ? y(0) - 7 : top - 7} textAnchor={anchor}>{t}</text>; })()}{/* a loss's value above the base line, clear of the periods */}
           </g>;
         }) : b.series.map((s, si) => {
           const pts = s.values.map((v, i) => (v == null ? null : [cx(i), y(v)] as const));
@@ -132,7 +135,7 @@ export function AnswerBars({ b }: { b: Chart }) {
       </svg>
     </div></ChartZoom>
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
-    {line && !named2 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
+    {line && !named2 && b.series.length > 1 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
     <ul className="ans-sr">{b.x.map((_, i) => <li key={i}>{tip(i)}</li>)}</ul>
     
     {b.note && <p className="ans-cap"><Words l={b.note} /></p>}

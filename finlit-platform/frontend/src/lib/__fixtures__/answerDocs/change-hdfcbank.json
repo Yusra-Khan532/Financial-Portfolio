@@ -570,7 +570,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net interest income was {y.nii.now} in FY26 and {y.nii.then} in FY21. HDFC Ltd merged into the bank in July 2023, so the years before and after FY24 are not like for like and not all of the rise is growth."
+   "text": "HDFC Bank's net interest income was {y.nii.now} in FY26 and {y.nii.then} in FY21. HDFC Ltd merged into the bank in July 2023, so the years before and after FY24 are not like for like and not all of the rise is growth.",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "scope",
@@ -736,6 +739,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -765,7 +771,10 @@
      "loss": true
     }
    ],
-   "source": "s3"
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "points",
@@ -785,6 +794,10 @@
      "meaning": "Foreign institutions hold {own.fii.by} less than in Sep 2025.",
      "about": "owners"
     }
+   ],
+   "sources": [
+    "s2",
+    "s4"
    ]
   },
   {

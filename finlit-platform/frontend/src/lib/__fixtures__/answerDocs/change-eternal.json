@@ -81,8 +81,8 @@
    "basis": "consolidated",
    "source": "s4",
    "loss": true,
-   "display": "₹65.0 crore",
-   "short": "65.0"
+   "display": "₹65 crore",
+   "short": "65"
   },
   "q.np.chg": {
    "value": 92.3,
@@ -391,8 +391,8 @@
    "basis": "consolidated",
    "source": "s3",
    "loss": true,
-   "display": "₹42.0 crore",
-   "short": "42.0"
+   "display": "₹42 crore",
+   "short": "42"
   },
   "y.opm.y2": {
    "value": 0.3,
@@ -546,7 +546,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. Its sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item."
+   "text": "Eternal runs Zomato, the food delivery app, and Blinkit, the largest listed quick commerce app. Its sales went from {y.rev.then} to {y.rev.now}, FY22 to FY26; it made a net profit of {y.np.sizenow}, but FY22 held a large one-off item.",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "scope",
@@ -691,6 +694,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s3"
    ]
   },
   {
@@ -718,7 +724,10 @@
      "loss": false
     }
    ],
-   "source": "s3"
+   "source": "s3",
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "points",
@@ -739,6 +748,11 @@
      "meaning": "Domestic institutions hold {own.dii.by} more than in Sep 2025.",
      "about": "owners"
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
    ]
   },
   {
@@ -754,7 +768,10 @@
     "points": [
      "More cash went out than came in, in {y.n.below} of {y.n.years} years. That is after running costs and spending on new plant."
     ]
-   }
+   },
+   "sources": [
+    "s3"
+   ]
   },
   {
    "kind": "sources",

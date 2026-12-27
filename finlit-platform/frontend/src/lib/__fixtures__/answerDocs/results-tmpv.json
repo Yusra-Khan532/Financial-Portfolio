@@ -681,8 +681,8 @@
    "period": "Jun 2026",
    "basis": "consolidated",
    "source": "s1",
-   "display": "−₹32.0 crore",
-   "short": "−32.0"
+   "display": "−₹32 crore",
+   "short": "−32"
   },
   "pbx.prev": {
    "value": 1590.0,
@@ -1010,7 +1010,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Tata Motors Passenger Vehicles made a {np.now} in the Sep 2026 quarter, against a profit of {np.then} a year earlier, which held {disc.then} from discontinued operations. Before one-off items there was a profit before tax."
+   "text": "Tata Motors Passenger Vehicles made a {np.now} in the Sep 2026 quarter, against a profit of {np.then} a year earlier, which held {disc.then} from discontinued operations. Before one-off items there was a profit before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -1039,6 +1042,9 @@
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1279,6 +1285,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1309,7 +1318,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -1326,7 +1338,10 @@
      "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
      "Better than a year earlier, weaker than the Jun 2026 quarter. Without discontinued operations, it was a {npc.now}, against a {npc.then} a year earlier, which held a one-off charge of {exc.sizethen}, and a profit of {npc.prev} in the Jun 2026 quarter."
     ]
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -1342,6 +1357,10 @@
      "about": "report",
      "source": "s3"
     }
+   ],
+   "sources": [
+    "s2",
+    "s3"
    ]
   },
   {
@@ -1380,13 +1399,19 @@
     3,
     7
    ],
-   "note": "Net profit is not drawn: Sep 2025 was more than five times any other quarter, with a one-off gain or loss inside it."
+   "note": "Net profit is not drawn: Sep 2025 was more than five times any other quarter, with a one-off gain or loss inside it.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a loss-making quarter",
    "text": "Start with operating profit: it shows whether the business itself earns money. Then see how much interest and depreciation take out of it. A one-off item can make a single quarter look much better or worse than that.",
-   "source": "s4"
+   "source": "s4",
+   "sources": [
+    "s4"
+   ]
   },
   {
    "kind": "watch",
@@ -1403,6 +1428,9 @@
      "measure": "Whether the next results bring another one-off item.",
      "why": "This quarter's came to {exc.sizenow}, before tax."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

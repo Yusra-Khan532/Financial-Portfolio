@@ -23,12 +23,20 @@
    "basis": null,
    "source": "s2",
    "display": "6.60%"
+  },
+  "cover": {
+   "value": "₹5 lakh",
+   "unit": "text",
+   "period": "rule as on 23 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹5 lakh"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "A REIT owns buildings that earn rent, passes most of that cash to its unit holders, and trades on the exchanges like a share. FinLit holds no payout figures for the Embassy Office Parks REIT, so it can't set them against a deposit here."
+   "text": "A bank deposit fixes your interest and returns your money. A REIT owns rented buildings and pays you a share of the rent: that share can change, and so does the price of its units."
   },
   {
    "kind": "scope",
@@ -93,7 +101,7 @@
        "text": "The market price on the day you sell."
       },
       "fd": {
-       "text": "The money you put in."
+       "text": "The money you put in. If the bank fails, up to {cover} for each person at each bank is insured, interest included."
       }
      }
     },
@@ -123,6 +131,10 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1",
+    "s3"
    ]
   },
   {
@@ -135,7 +147,7 @@
     },
     {
      "claim": "Then work out the REIT's payout.",
-     "meaning": "Add up what it paid for each unit over a year and divide by the unit's price. Its filings on the exchange give both."
+     "meaning": "Add up what it paid for each unit over a year, from its filings on the exchange, and divide by the unit's price on the day."
     },
     {
      "claim": "Add what happened to the unit's price.",
@@ -145,7 +157,15 @@
      "claim": "Compare them after tax.",
      "meaning": "A REIT's payout has parts that are taxed in different ways, while interest is added to your income."
     }
+   ],
+   "sources": [
+    "s1",
+    "s2"
    ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold payout figures for the Embassy Office Parks REIT, so the two are compared by how they work and not by what they paid."
   },
   {
    "kind": "sources",
@@ -161,6 +181,12 @@
      "name": "FinLit Learn: Interest rates and bond yields",
      "date": "2026-12-13",
      "link": "/learn/economy/interest-rates-and-bond-yields"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Why banks fail: Silicon Valley Bank and India's safeguards",
+     "date": "2026-12-23",
+     "link": "/learn/economy/bank-failures-and-safeguards"
     }
    ]
   },

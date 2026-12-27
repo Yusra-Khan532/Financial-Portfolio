@@ -79,7 +79,8 @@ describe("the drawn answer", () => {
     const np = rows.find((r) => r.querySelector("th")?.textContent === "Net loss")!;
     expect([...np.querySelectorAll("td.n")].map((c) => c.textContent.replace(/\u00a0/g, " "))).toEqual(["5,975", "5,524", "loss wider by ₹451 crore"]);
     expect(np.nextElementSibling?.classList.contains("ans-mrow")).toBe(true);
-    expect(np.nextElementSibling?.textContent).toBe(np.querySelector("td.m")?.textContent);
+    expect(np.nextElementSibling?.querySelector(".ans-under:not(.ans-opt)")?.textContent).toBe(np.querySelector("td.m")?.textContent);
+    expect(np.nextElementSibling?.querySelector(".ans-opt")?.textContent).toMatch(/^Sep 2025: /);   // the earlier period, shown there only while its column is dropped
   });
   it("with short forms a phone keeps three figures, the earlier period only while the row fits", () => {
     const { container } = draw(HDFC);
@@ -123,7 +124,7 @@ describe("the newer blocks", () => {
   });
   it("a comparison: group headings in order; three companies also drawn as measure headings for a phone", () => {
     const { container } = draw(CMP3);
-    expect([...container.querySelectorAll(".ans-tbl.has-measures tr.ans-grp th")].map((t) => t.textContent!.split(",")[0]))
+    expect([...container.querySelectorAll(".ans-tbl.ans-main tr.ans-grp th")].map((t) => t.textContent!.split(",")[0]))
       .toEqual(["Size and growth", "What it keeps", "Strength", "Price", "The latest quarter"]);
     const m = container.querySelector("table.ans-measures")!;
     expect([...m.querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Reliance Industries", "ITC", "Vodafone Idea"]);
@@ -134,8 +135,8 @@ describe("the newer blocks", () => {
     const { container } = draw(CMP2);
     expect(container.querySelector("table.ans-measures")).not.toBeNull();
     const rows = (CMP2.blocks.find((b) => b.kind === "table") as { rows: { best?: string }[] }).rows;
-    expect(container.querySelectorAll(".ans-tbl.has-measures td.is-best").length).toBe(rows.filter((r) => r.best).length);
-    expect([...container.querySelectorAll(".ans-tbl.has-measures .ans-best")].every((w) => /^[↑↓](higher|lower),\s*$/.test(w.textContent!))).toBe(true);
+    expect(container.querySelectorAll(".ans-tbl.ans-main td.is-best").length).toBe(rows.filter((r) => r.best).length);
+    expect([...container.querySelectorAll(".ans-tbl.ans-main .ans-best")].every((w) => /^[↑↓](higher|lower),\s*$/.test(w.textContent!))).toBe(true);
   });
   it("a line chart: each line's first and last values at its ends; on a narrow answer the names in a legend with each line's stroke", () => {
     const { container } = draw(CMP2);
@@ -181,7 +182,7 @@ describe("this round's points", () => {
       rows: (b as { rows: { cells: object }[] }).rows.map((r) => ({ ...r, cells: { ...r.cells, note: { text: "last 12 months" } } })) } : b)) };
     const { container } = draw(d);
     const under = container.querySelector(".ans-mrow td, .ans-mrow2 td")!;
-    expect(under.querySelectorAll(":scope > .ans-under").length).toBe(2);
+    expect(under.querySelectorAll(":scope > .ans-under:not(.ans-opt)").length).toBe(2);
   });
 });
 
@@ -197,9 +198,44 @@ describe("a block's sources", () => {
   });
   it("the best value: bold, an arrow before it and its word for a screen reader, on one line", () => {
     const { container } = draw(CMP2);
-    const best = container.querySelector(".ans-tbl.has-measures td.is-best")!;
+    const best = container.querySelector(".ans-tbl.ans-main td.is-best")!;
     expect(best.querySelector(".ans-best [aria-hidden]")?.textContent).toMatch(/^[↑↓]$/);
     expect(best.querySelector(".ans-best .ans-sr")?.textContent).toMatch(/^(higher|lower), $/);
+  });
+});
+
+describe("Auto and Detailed", () => {
+  const withDetail = { ...CMP3, blocks: CMP3.blocks.map((b) => (b.kind === "table" ? { ...b, rows: (b as { rows: object[] }).rows.map((r, i) => ({ ...r, ...(i >= 6 ? { detail: true } : {}) })) } : b)) };
+  it("on Auto rows marked detail wait, with one quiet line that switches to Detailed", () => {
+    let asked = false;
+    const { container } = render(<MemoryRouter><AnswerDocView doc={checkDoc(withDetail).doc!} detailed={false} onDetailed={() => { asked = true; }} /></MemoryRouter>);
+    const main = container.querySelector("table.ans-main")!;
+    const want = (withDetail.blocks.find((b) => b.kind === "table") as { rows: { detail?: boolean }[] }).rows.filter((r) => !r.detail).length;
+    expect(main.querySelectorAll("tbody > tr:not(.ans-grp):not(.ans-mrow)").length).toBe(want);
+    expect(want).toBeLessThanOrEqual(6);
+    const more = within(container.querySelector(".ans-tblw") as HTMLElement).getByRole("button", { name: /^\d+ more rows? in Detailed$/ });
+    fireEvent.click(more);
+    expect(asked).toBe(true);
+  });
+  it("on Detailed every row", () => {
+    const { container } = render(<MemoryRouter><AnswerDocView doc={checkDoc(withDetail).doc!} detailed /></MemoryRouter>);
+    const n = (CMP3.blocks.find((b) => b.kind === "table") as { rows: unknown[] }).rows.length;
+    expect(container.querySelector("table.ans-main")!.querySelectorAll("tbody > tr:not(.ans-grp):not(.ans-mrow)").length).toBe(n);
+    expect(container.querySelector(".ans-more-rows")).toBeNull();
+  });
+  it("a block's own sources list gives its numbers; a block without one is FinLit's own", async () => {
+    const BANKS = (await import("../../lib/__fixtures__/answerDocs/report-bank-owners.json")).default;
+    const { container } = draw(BANKS);
+    const t = BANKS.blocks.find((b) => b.kind === "table") as { sources?: string[] };
+    const cap = container.querySelector(".ans-tblw figcaption")!;
+    expect(cap.querySelectorAll(".ans-cn:not(.ans-cn-more)").length).toBe(Math.min(4, t.sources!.length));
+  });
+  it("a table of short figures in pairs: on a phone each figure stands with its change", async () => {
+    const BANKS = (await import("../../lib/__fixtures__/answerDocs/report-bank-owners.json")).default;
+    const { container } = draw(BANKS);
+    const pairs = container.querySelector("table.ans-pairs")!;
+    const first = pairs.querySelector("tr.ans-pair")!;
+    expect([...first.children].map((c) => c.textContent)).toEqual(["Foreign investors", "29.0%", "−0.77"]);
   });
 });
 

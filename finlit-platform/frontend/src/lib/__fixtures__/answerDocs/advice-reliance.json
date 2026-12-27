@@ -126,6 +126,58 @@
     ]
    }
   },
+  "q.np.now": {
+   "value": 25548.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹25,548 crore",
+   "short": "25,548"
+  },
+  "q.np.then": {
+   "value": 18165.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹18,165 crore",
+   "short": "18,165"
+  },
+  "q.np.chg": {
+   "value": 40.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+40.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 40.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "40.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
   "q.pe.now": {
    "value": 20.2,
    "unit": "x",
@@ -188,7 +240,12 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' sales in FY26 were {y.rev.times} the FY21 figure. Its price is {q.pe.now} a year's profit, which counts on steady growth. Against it: its ROCE was {r00.0}, below the median of {r00.1}. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "Reliance Industries earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: its ROCE was {r00.0}, below the median of {r00.1}.",
+   "sources": [
+    "s4",
+    "s5",
+    "s6"
+   ]
   },
   {
    "kind": "scope",
@@ -209,7 +266,13 @@
     "points": [
      "Reliance Industries' ROCE was {r00.0}, below the median of {r00.1}."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s7"
+   ]
   },
   {
    "kind": "table",
@@ -277,6 +340,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -291,6 +357,9 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s6"
    ]
   },
   {
@@ -301,6 +370,9 @@
      "measure": "Whether operating profit catches up with sales.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {

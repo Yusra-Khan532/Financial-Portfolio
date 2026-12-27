@@ -5,6 +5,12 @@ import { Link } from "react-router";
 import type { AnswerDoc, Cell, Line, Source } from "../../lib/answerDoc";
 
 export const DocCtx = createContext<AnswerDoc | null>(null);
+/** The panel's answer length: on "Detailed" rows and points marked `detail` are drawn; otherwise a quiet line offers them (switching to Detailed). */
+export const DepthCtx = createContext<{ detailed: boolean; onDetailed?: () => void }>({ detailed: true });
+export const useDepth = () => useContext(DepthCtx);
+/** The sources a block's small numbers come from: its own list when the contract gives one (none at all: FinLit's own explanation), else
+ *  those of the figures and items it draws on. */
+export const srcOf = (b: { sources?: string[] }, fallback: (string | undefined)[]): (string | undefined)[] => b.sources ?? fallback;
 
 /** Text with its hyphenated words ("one-off", "2026-12-22") kept whole at a line end by CSS, with the font's own hyphen (its non-breaking
  *  hyphen draws too wide in the house font, the coordinator, 27 Dec 2026). */
@@ -62,10 +68,10 @@ export function Fig({ k, short = false }: { k: string; short?: boolean }) {
 }
 
 /** Words with their figures in place (their sources are named once on the block's heading, or at the end when `cite`). */
-export function Words({ l, cite = false }: { l?: Line; cite?: boolean }) {
+export function Words({ l, cite = false, links = false }: { l?: Line; cite?: boolean; links?: boolean }) {
   const doc = useDoc();
   if (!l) return null;
-  return <>{l.map((r, i) => ("t" in r ? <span key={i}>{nb(r.t)}</span> : <Fig key={i} k={r.cell} />))}
+  return <>{l.map((r, i) => ("t" in r ? <span key={i}>{links ? linked(r.t, doc.links) : nb(r.t)}</span> : <Fig key={i} k={r.cell} />))}
     {cite && <Cites ids={l.flatMap((r) => ("cell" in r ? [doc.cells[r.cell]?.source] : []))} />}</>;
 }
 
@@ -82,3 +88,23 @@ export function Claimed({ l }: { l: Line }) {
 /** Every source a block's lines draw on, as often as they do (the most frequent becomes its one small number). */
 export const sourcesOf = (doc: AnswerDoc, lines: (Line | undefined)[], extra: (string | undefined)[] = []): string[] =>
   [...lines.flatMap((l) => (l ?? []).flatMap((r) => ("cell" in r && doc.cells[r.cell] ? [doc.cells[r.cell].source] : []))), ...extra.filter((x): x is string => !!x)];
+
+/** Words with the document's linked names ("Oil India" → its company page) leading to their pages, each name once. */
+export function linked(text: string, links: Map<string, string>): ReactNode {
+  if (!links.size) return nb(text);
+  const names = [...links.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`\\b(${names.join("|")})\\b`, "g");
+  const out: ReactNode[] = [];
+  let at = 0, k = 0;
+  const seen = new Set<string>();
+  for (const m of text.matchAll(re)) {
+    if (seen.has(m[1])) continue;
+    seen.add(m[1]);
+    if (m.index! > at) out.push(<Fragment key={k++}>{nb(text.slice(at, m.index))}</Fragment>);
+    out.push(<Link key={k++} className="ans-a" to={links.get(m[1])!}>{nb(m[1])}</Link>);
+    at = m.index! + m[1].length;
+  }
+  if (!out.length) return nb(text);
+  if (at < text.length) out.push(<Fragment key={k++}>{nb(text.slice(at))}</Fragment>);
+  return out;
+}

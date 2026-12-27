@@ -234,6 +234,58 @@
     ]
    }
   },
+  "q.np.now": {
+   "value": 2393.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s4",
+   "loss": true,
+   "display": "₹2,393 crore",
+   "short": "2,393"
+  },
+  "q.np.then": {
+   "value": 1120.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s4",
+   "loss": true,
+   "display": "₹1,120 crore",
+   "short": "1,120"
+  },
+  "q.np.chg": {
+   "value": 113.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s4",
+   "signed": true,
+   "display": "+113.7%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 113.7,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "113.7%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
   "q.pe.now": {
    "value": 60.4,
    "unit": "x",
@@ -314,7 +366,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's operating profit rose {q.op.by} in the latest quarter. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "Titan Company earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its other income: {q.ois.now} of the Sep 2026 quarter's profit before tax.",
+   "sources": [
+    "s4",
+    "s5"
+   ]
   },
   {
    "kind": "scope",
@@ -337,7 +393,13 @@
      "Titan's operating margin went from {r01.0} in FY22 to {r01.1} in FY26 as revenue tripled.",
      "Borrowings grew faster than sales: from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure."
     ]
-   }
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s6"
+   ]
   },
   {
    "kind": "table",
@@ -405,6 +467,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s5"
    ]
   },
   {
@@ -423,6 +488,10 @@
      "claim": "How long the money can stay invested, and how much of the whole is in one company.",
      "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
+   ],
+   "sources": [
+    "s4",
+    "s5"
    ]
   },
   {
@@ -441,6 +510,9 @@
      "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
+   ],
+   "sources": [
+    "s4"
    ]
   },
   {

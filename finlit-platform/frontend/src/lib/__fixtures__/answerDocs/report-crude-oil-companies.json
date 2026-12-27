@@ -71,16 +71,60 @@
    "basis": null,
    "source": "s6",
    "display": "−12.8%"
+  },
+  "refiners.up": {
+   "value": "59.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s3",
+   "display": "59.4%"
+  },
+  "grm.now": {
+   "value": "$32.53",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "$32.53"
+  },
+  "grm.then": {
+   "value": "$10.78",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "$10.78"
   }
+ },
+ "links": {
+  "Oil & Natural Gas Corporation": "/stocks/ONGC",
+  "Oil India": "/stocks/OIL",
+  "Reliance Industries": "/stocks/RELIANCE",
+  "Indian Oil Corporation": "/stocks/IOC",
+  "Bharat Petroleum Corporation": "/stocks/BPCL",
+  "Hindustan Petroleum Corporation": "/stocks/HINDPETRO",
+  "InterGlobe Aviation": "/stocks/INDIGO",
+  "Asian Paints": "/stocks/ASIANPAINT",
+  "Berger Paints (I)": "/stocks/BERGEPAINT",
+  "Kansai Nerolac Paints": "/stocks/KANSAINER",
+  "JSW Dulux": "/stocks/JSWDULUX",
+  "MRF": "/stocks/MRF",
+  "Apollo Tyres": "/stocks/APOLLOTYRE",
+  "CEAT": "/stocks/CEATLTD",
+  "Balkrishna Industries": "/stocks/BALKRISIND"
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "The most direct links are the oil producers, which sell crude, and the refiners and airlines, which buy it or its fuel. FinLit does not hold how much of each company's cost is crude, so this is a list by business, not a ranking."
+   "text": "The most direct links are Oil & Natural Gas Corporation and Oil India, which sell crude; Indian Oil Corporation, Bharat Petroleum Corporation and Hindustan Petroleum Corporation, which buy it and sell fuel; and InterGlobe Aviation, the airline IndiGo, which burns it as jet fuel."
   },
   {
    "kind": "scope",
-   "text": "The crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Profit is each industry's, Jul–Sep 2026 against a year earlier."
+   "text": "The crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Profit is each industry's, Jul–Sep 2026 against a year earlier.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "table",
@@ -192,6 +236,59 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "count",
+   "title": "Brent crude, average for each month, in dollars a barrel",
+   "x": [
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Brent",
+     "values": [
+      64.54,
+      63.8,
+      62.54,
+      66.6,
+      70.89,
+      103.13,
+      117.29,
+      107.14,
+      85.4,
+      83.76,
+      91.08,
+      114.16,
+      123.93
+     ]
+    }
+   ],
+   "source": "s8",
+   "note": "Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "sources": [
+    "s8"
    ]
   },
   {
@@ -203,6 +300,10 @@
      "meaning": "A producer is paid more for each barrel, while a buyer pays more for it."
     },
     {
+     "claim": "Refiners' profit rose {refiners.up} all the same in Jul–Sep 2026.",
+     "meaning": "They earned more on each barrel they turned into fuel. Bharat Petroleum's margin was {grm.now} a barrel, against {grm.then} a year earlier."
+    },
+    {
      "claim": "A buyer that can raise its own prices feels it less.",
      "meaning": "Look at whether its margin held after its costs rose."
     },
@@ -210,7 +311,19 @@
      "claim": "One quarter's profit has other causes too.",
      "meaning": "The last column shows what happened in the industry, not how much of it came from crude."
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
    ]
+  },
+  {
+   "kind": "nothold",
+   "text": "This is a list by business, not a ranking: FinLit doesn't hold how much of each company's cost is crude."
   },
   {
    "kind": "sources",
@@ -250,6 +363,17 @@
      "name": "FinLit Learn: Tyres & Rubber Products",
      "date": "2026-12-11",
      "link": "/learn/sectors/automobile-and-auto-components/auto-components/tyres-rubber-products"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Refineries & Marketing",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing"
+    },
+    {
+     "id": "s8",
+     "name": "FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month",
+     "link": "/macro"
     }
    ]
   },

@@ -1316,8 +1316,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹77.0 crore",
-   "short": "−77.0",
+   "display": "−₹77 crore",
+   "short": "−77",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
@@ -1333,8 +1333,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹77.0 crore",
-   "short": "77.0",
+   "display": "₹77 crore",
+   "short": "77",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -1368,8 +1368,8 @@
    "basis": "consolidated",
    "source": "s4",
    "signed": true,
-   "display": "−₹56.0 crore",
-   "short": "−56.0",
+   "display": "−₹56 crore",
+   "short": "−56",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -1385,8 +1385,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s4",
-   "display": "₹56.0 crore",
-   "short": "56.0",
+   "display": "₹56 crore",
+   "short": "56",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2196,8 +2196,8 @@
    "basis": "consolidated",
    "source": "s6",
    "signed": true,
-   "display": "+₹63.0 crore",
-   "short": "+63.0",
+   "display": "+₹63 crore",
+   "short": "+63",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -2213,8 +2213,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s6",
-   "display": "₹63.0 crore",
-   "short": "63.0",
+   "display": "₹63 crore",
+   "short": "63",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -2285,7 +2285,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}; ITC's net profit fell {b.np.by}; Vodafone Idea made a loss."
+   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}; ITC's net profit fell {b.np.by}; Vodafone Idea made a loss.",
+   "sources": [
+    "s2",
+    "s4"
+   ]
   },
   {
    "kind": "scope",
@@ -2354,6 +2358,7 @@
     {
      "group": "Size and growth",
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Sales growth, 5 years"
@@ -2396,6 +2401,7 @@
     {
      "group": "What it keeps, last 12 months",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Return on capital"
@@ -2438,6 +2444,7 @@
     {
      "group": "Strength, last 12 months",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Interest cover"
@@ -2480,6 +2487,7 @@
     {
      "group": "The latest quarter",
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -2540,11 +2548,19 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
    ]
   },
   {
    "kind": "chart",
-   "title": "All three companies' operating margin fell from Dec 2024 to Sep 2026",
+   "title": "ITC's operating margin fell the most from Dec 2024 to Sep 2026",
    "form": "line",
    "unit": "pct",
    "x": [
@@ -2603,7 +2619,10 @@
     0,
     7
    ],
-   "note": "Percent of sales left after running costs, each quarter."
+   "note": "Percent of sales left after running costs, each quarter.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "points",
@@ -2631,19 +2650,30 @@
      "meaning": "Profit before tax fell {b.pbx.by} without them and fell {b.pbt.by} with them.",
      "about": "one-off"
     }
+   ],
+   "sources": [
+    "s2",
+    "s4",
+    "s6"
    ]
   },
   {
    "kind": "howtoread",
    "title": "What lies behind the quarter",
    "text": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-   "source": "s9"
+   "source": "s9",
+   "sources": [
+    "s9"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to compare companies",
    "text": "Sales show size, not strength. Compare the operating margin first, then check whether a one-off item has bent the profit, in either direction. Margins compare well only between businesses of the same kind.",
-   "source": "s8"
+   "source": "s8",
+   "sources": [
+    "s8"
+   ]
   },
   {
    "kind": "watch",

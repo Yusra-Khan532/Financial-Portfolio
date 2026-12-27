@@ -197,51 +197,6 @@
     ]
    }
   },
-  "q.tax.now": {
-   "value": 7125.45,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹7,125 crore",
-   "short": "7,125"
-  },
-  "q.pbt.now": {
-   "value": 27825.48,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "loss": true,
-   "display": "₹27,825 crore",
-   "short": "27,825"
-  },
-  "q.taxs.now": {
-   "value": 25.6,
-   "unit": "pct",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "25.6%",
-   "derived": {
-    "formula": "tax as a share of profit before tax",
-    "op": "share",
-    "inputs": [
-     "q.tax.now",
-     "q.pbt.now"
-    ]
-   }
-  },
-  "q.pbt.then": {
-   "value": 25905.79,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "loss": true,
-   "display": "₹25,906 crore",
-   "short": "25,906"
-  },
   "q.np.now": {
    "value": 20700.03,
    "unit": "inr_cr",
@@ -294,6 +249,51 @@
     ]
    }
   },
+  "q.tax.now": {
+   "value": 7125.45,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹7,125 crore",
+   "short": "7,125"
+  },
+  "q.pbt.now": {
+   "value": 27825.48,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹27,825 crore",
+   "short": "27,825"
+  },
+  "q.taxs.now": {
+   "value": 25.6,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "25.6%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.now",
+     "q.pbt.now"
+    ]
+   }
+  },
+  "q.pbt.then": {
+   "value": 25905.79,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s2",
+   "loss": true,
+   "display": "₹25,906 crore",
+   "short": "25,906"
+  },
   "q.rev.chg": {
    "value": 9.4,
    "unit": "pct",
@@ -332,7 +332,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management."
+   "text": "HDFC Bank's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier. Its filings since 27 Nov 2026 show only their headings: change in director(s), change in management.",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "scope",
@@ -456,6 +459,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {
@@ -473,6 +479,9 @@
     {
      "measure": "Whether net interest income keeps growing faster than expenses."
     }
+   ],
+   "sources": [
+    "s2"
    ]
   },
   {

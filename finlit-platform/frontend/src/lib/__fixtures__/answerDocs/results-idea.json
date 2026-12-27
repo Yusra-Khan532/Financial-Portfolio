@@ -305,8 +305,8 @@
    "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹14.0 crore",
-   "short": "14.0"
+   "display": "₹14 crore",
+   "short": "14"
   },
   "tax.then": {
    "value": -3.1,
@@ -823,8 +823,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "+₹63.0 crore",
-   "short": "+63.0",
+   "display": "+₹63 crore",
+   "short": "+63",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -840,8 +840,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹63.0 crore",
-   "short": "63.0",
+   "display": "₹63 crore",
+   "short": "63",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
@@ -908,7 +908,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}, more than the whole {pbt.effby} rise in the loss before tax."
+   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}, more than the whole {pbt.effby} rise in the loss before tax.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -936,6 +939,9 @@
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1136,6 +1142,9 @@
       }
      }
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -1166,7 +1175,10 @@
    "total": {
     "name": "Change in profit before tax",
     "cell": "pbt.eff"
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "twosides",
@@ -1183,7 +1195,10 @@
      "Operating profit did not cover interest and depreciation. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
      "The loss widened on the year and on the quarter. It was a {np.now}, against a {np.then} a year earlier and a {np.prev} in the Jun 2026 quarter, which held a one-off gain of {exc.sizeprev}."
     ]
-   }
+   },
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "chart",
@@ -1221,13 +1236,19 @@
     3,
     7
    ],
-   "note": "Net profit is not drawn: Mar 2026 was more than five times any other quarter, with a one-off gain or loss inside it."
+   "note": "Net profit is not drawn: Mar 2026 was more than five times any other quarter, with a one-off gain or loss inside it.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "howtoread",
    "title": "How to read a loss-making quarter",
    "text": "Start with operating profit: it shows whether the business itself earns money. Then see how much interest and depreciation take out of it. A one-off item can make a single quarter look much better or worse than that.",
-   "source": "s2"
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
   },
   {
    "kind": "watch",
@@ -1245,6 +1266,9 @@
      "measure": "Whether operating profit keeps pace with sales.",
      "why": "The operating margin was {opm.now}, the same as a year earlier."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {

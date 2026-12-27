@@ -220,7 +220,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' share price fell {px.by} in the month to 28 Sep 2026. No filing says why people bought or sold; what FinLit holds from that time is below."
+   "text": "Reliance Industries' share price fell {px.by} in the month to 28 Sep 2026. No filing says why people bought or sold; what FinLit holds from that time is below.",
+   "sources": [
+    "s1"
+   ]
   },
   {
    "kind": "scope",
@@ -241,6 +244,9 @@
      "says": "on 2 Jan 2026",
      "good": "none"
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -299,6 +305,9 @@
       1198.5
      ]
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
@@ -319,6 +328,9 @@
      "claim": "One filing that can bear on a price came in that time: credit rating, on 25 Sep 2026.",
      "meaning": "The share fell {f1.by} on 28 Sep 2026, the first session after it was filed."
     }
+   ],
+   "sources": [
+    "s1"
    ]
   },
   {
