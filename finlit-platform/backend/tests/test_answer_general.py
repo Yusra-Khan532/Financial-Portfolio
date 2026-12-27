@@ -1034,3 +1034,27 @@ def test_a_held_term_leads_with_its_meaning_then_names_the_part_not_held():
         "FinLit doesn't hold an answer on how you estimate the cost of equity with CAPM."
     assert G.part_line("why does a little of it help the economy?", "What is inflation, and why does a little of it help the economy?") == \
         "FinLit doesn't hold an answer to the other part asked."                        # never "why does a little of inflation help" quoted back
+
+
+def test_a_live_page_that_shows_what_is_asked_is_given_and_said():
+    # the coordinator's A4 (27 Dec 2026, 12:33): MKT-04, MKT-22, MFD-28, NEW-13 are on live FinLit pages
+    for q, to in [("Which indices did best this month: large, mid or small caps?", "/premium/markets"),
+                  ("Is market sentiment fearful or greedy right now?", "/lab"),
+                  ("Which categories saw the largest inflows and outflows last month?", "/funds/insights"),
+                  ("Which Nifty companies report results this week?", "/results")]:
+        doc = G.honest(q, [])
+        assert D.said(doc["blocks"][0]["text"], doc["cells"]).endswith(f"finlitventures.com{to}."), q
+        assert "doesn't hold" not in D.to_text(doc)
+    for q in ("What was India's merchandise trade deficit last month?", "Which stocks crossed above their 200-day moving average today?",
+              "What is the put-call ratio telling us about the Nifty?"):
+        assert G.page_holding(q) is None, q                                    # not held on a page; a cue word near it is no page
+
+
+def test_a_held_term_whose_meaning_cannot_be_shown_is_never_said_not_held(monkeypatch):
+    import finlit.ask.nearest as N
+    from finlit.ask import ladder
+    term = {"term": "Moving average (50-day, 200-day)", "id": "moving-average", "meaning": "The average closing price over the last 50 or 200 days."}
+    monkeypatch.setattr(N, "glossary_term", lambda q: term)
+    monkeypatch.setattr(ladder, "asked_subject", lambda q: term["term"])
+    doc = G.honest("Which stocks crossed above their 200-day moving average today?", [])                     # TRD-03
+    assert doc["blocks"][0]["text"] == "FinLit doesn't hold an answer to this question."

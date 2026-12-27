@@ -1394,6 +1394,26 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
     return f"FinLit doesn't hold a text on {phrase}." if between else f"FinLit doesn't hold {phrase}."
 
 
+# The coordinator's A4 (27 Dec 2026, 12:33): where a live FinLit page holds what is asked, the honest document gives that page and says so.
+# Narrower than the pages' cue words (site_pages), which only point near: these name the very thing the page shows.
+_PAGE_HOLDS = (
+    ("indices", r"\bwhich (?:indices|indexes)\b[^?]{0,30}\b(?:did|have done|performed|returned)\b[^?]{0,12}\b(?:best|worst)\b"),      # MKT-04
+    ("lab", r"\bmarket (?:sentiment|mood)\b|\bfearful or greedy\b|\bgreedy or fearful\b"),                                              # MKT-22
+    ("fund_insights", r"\bcategor(?:y|ies)\b[^?]{0,40}\b(?:inflows?|outflows?)\b|\b(?:inflows?|outflows?)\b[^?]{0,40}\bcategor(?:y|ies)\b"),  # MFD-28
+    ("results", r"\b(?:report|declare|announce)s?\s(?:their\s)?results\b[^?]{0,20}\b(?:this|next) week\b|\bresults? (?:calendar|dates?)\b"),  # NEW-13
+)
+
+
+def page_holding(question: str) -> Optional[Dict[str, str]]:
+    """{"to", "label"} of the live FinLit page that shows what the question asks, else None. Pure apart from site_pages' list: tested."""
+    from . import site_pages
+    for key, rx in _PAGE_HOLDS:
+        page = site_pages.BY_KEY.get(key)
+        if page is not None and re.search(rx, question or "", re.I):
+            return {"to": site_pages.link_of(page, {}), "label": page.title}
+    return None
+
+
 def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
     """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
     (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
@@ -1430,6 +1450,12 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": held_line(q, phrase, bool(between))}]
     kind, name = "concept", subject
+    page = page_holding(q)
+    if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
+        sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
+        blocks = [{"kind": "verdict", "text": f"FinLit's {page['label']} page shows this, kept up to date: finlitventures.com{page['to']}.",
+                   "sources": [sid]}]
+        terms = []
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
             continue
@@ -1452,6 +1478,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict
         else:
             blocks = [{"kind": "verdict", "text": f"FinLit holds no text comparing {' and '.join(_short(b['term']) for b in defs)}; what each means follows."},
                       *defs]
+    if terms and not defs and not between and not several and not page:
+        blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     if not between and not several and len(defs) == 1:          # the coordinator's A2 (27 Dec 2026): a held term is never "not held"
         b = defs[0]
         first = _sentences(b["text"])[0].rstrip(".")
