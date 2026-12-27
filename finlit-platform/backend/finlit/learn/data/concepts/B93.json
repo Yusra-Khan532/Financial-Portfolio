@@ -96,6 +96,20 @@
   },
   {
    "no": 3,
+   "key": "ipo",
+   "title": "Applying for an IPO through UPI",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An individual can apply through UPI for up to ₹5 lakh; the money stays blocked in the bank account until allotment, and shares list three working days after the issue closes (SEBI's ICDR master circular, chapters 10 and 11).",
+   "body_html": "<p><b>Who can use UPI.</b> A retail individual investor, one who applies for up to ₹2 lakh (ICDR regulation 2(1)(vv)), can apply through a broker, a depository participant, a registrar or a syndicate member and give a UPI ID to block the money. An individual applying for more, a non-institutional investor, can use UPI too, up to the limit SEBI permits for blocking through UPI, at present ₹5 lakh. Institutions apply through their bank instead (master circular, chapter 10, para 3).</p><p><b>The steps.</b></p><ol><li>Place the bid with the intermediary, giving the UPI ID and the PAN; the PAN on the application has to match the PAN of the demat account and of the bank account, or the application is treated as invalid (chapter 11, paras 5 and 6).</li><li>Accept the mandate request that arrives in the UPI app; the amount is blocked in the account, not paid. A bid can be changed until 5 pm on the closing day (T).</li><li>The registrar and the exchange settle the basis of allotment by the evening of T+1.</li><li>On T+2 the money for the shares allotted is taken, the rest is unblocked by 4 pm, and the shares reach the demat account by 6 pm; the allotment is published on the websites of the company, the lead manager and the registrar by 9 pm.</li><li>Trading starts on T+3.</li></ol><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Day</th><th>What happens (Annexure XXIII of the master circular)</th></tr></thead><tbody><tr><td>T (issue closes)</td><td>Bids and UPI mandates accepted until 5 pm (retail)</td></tr><tr><td>T+1</td><td>Rejections settled and the basis of allotment approved by the exchange, by 9 pm</td></tr><tr><td>T+2</td><td>Money debited for the shares allotted; the rest unblocked by 4 pm; shares credited by 6 pm; allotment published by 9 pm</td></tr><tr><td>T+3</td><td>Shares listed and trading begins</td></tr></tbody></table></div><p><b>How retail allotment is decided when lots run short.</b> Each retail applicant is to get at least one minimum lot if shares allow (ICDR regulation 49 and Schedule XIV). In SEBI's own Example B, 35,00,000 shares are kept for retail, the lot is 20 shares and 2,00,000 retail investors apply: at most 1,75,000 of them can get a lot, so 25,000 get none. The winners are picked by lottery within each group of applicants by number of lots applied for, the same 87.5% in every group, so in the example an application for more lots did not raise the chance of getting the first one.</p><p><b>If no shares arrive.</b> The allotment status is on the registrar's website from the evening of T+2. With no allotment, the full amount is to be unblocked on T+2. If it is not, the investor can complain to the bank (the SCSB) or the lead manager; for each day of delay counted from T+3 the bank pays ₹100 or 15% a year on the amount, whichever is higher, and the lead manager the same for each day a complaint goes unresolved (chapter 10, para 13, and chapter 11, para 8). SEBI's complaint system, SCORES, is the next step.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 492
+  },
+  {
+   "no": 4,
    "key": "faq",
    "title": "Questions people ask",
    "short": null,
@@ -109,18 +123,18 @@
    "words": 690
   },
   {
-   "no": 4,
+   "no": 5,
    "key": "src",
    "title": "Sources and dates",
    "short": null,
    "access": "free",
    "layer": "live",
    "lead": "SEBI's own texts on sebi.gov.in, read 24 Dec 2026; the illustrations are SEBI's own example or FinLit's arithmetic on stated assumptions.",
-   "body_html": "<ol class=\"kd-src\"><li>SEBI: SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, amended up to 5 Dec 2025, regulations 3, 4 and 7; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 Mar 2026, regulations 47, 49, 172, 176 and 294 and Schedule XIV (Example B); sebi.gov.in, read 24 Dec 2026</li><li>SEBI: master circular on the ICDR Regulations, issued 21 Jun 2023 and updated 9 Feb 2026, chapters 10 (UPI) and 11 (listing on T+3); sebi.gov.in, read 24 Dec 2026</li><li>SEBI: FAQs on the SEBI (Delisting of Equity Shares) Regulations, 2021, the version on sebi.gov.in dated Apr 2025, questions 3 and 4; read 24 Dec 2026</li><li>FinLit: the illustrations' arithmetic on stated assumptions, 24 Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li>SEBI: SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, amended up to 5 Dec 2025, regulations 3, 4 and 7; sebi.gov.in, read 24 Dec 2026</li><li>SEBI: SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, amended up to 21 Mar 2026, regulations 2(1)(vv), 47, 49, 172, 176 and 294 and Schedule XIV (Example B); sebi.gov.in, read 24 Dec 2026 and again 26 Dec 2026</li><li>SEBI: master circular on the ICDR Regulations, issued 21 Jun 2023 and updated 9 Feb 2026, chapters 10 (UPI, paras 3 and 13) and 11 (listing on T+3, paras 5, 6 and 8) and Annexure XXIII (the T+3 timetable); sebi.gov.in, read 24 Dec 2026 and again 26 Dec 2026</li><li>SEBI: FAQs on the SEBI (Delisting of Equity Shares) Regulations, 2021, the version on sebi.gov.in dated Apr 2025, questions 3 and 4; read 24 Dec 2026</li><li>FinLit: the illustrations' arithmetic on stated assumptions, 24 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 124
+   "words": 150
   }
  ]
 }
