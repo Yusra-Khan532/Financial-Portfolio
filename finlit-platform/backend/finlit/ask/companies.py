@@ -192,9 +192,10 @@ async def ensure(pool, seconds: float = 2.0) -> bool:
             async with pool.acquire() as conn:
                 return await conn.fetch("SELECT symbol, name FROM companies")
         rows = await asyncio.wait_for(read(), timeout=seconds)
-        names, symbols = index_from([[r["symbol"], r["name"]] for r in rows])
+        pairs = [[r["symbol"], r["name"]] for r in rows]
+        names, symbols = index_from(pairs)
         if names:
-            _cache.update(names=names, symbols=symbols)
+            _cache.update(names=names, symbols=symbols, codes=_cache.get("codes") or codes_from(pairs))
         return bool(names)
     except Exception:
         logging.getLogger("finlit.ask.companies").warning("ask companies: the company list was not read for grading", exc_info=True)
@@ -212,6 +213,14 @@ def codes_from(rows: List[list]) -> Dict[str, Tuple[str, str]]:
         if r and str(r[1] if len(r) > 1 else "").strip():
             out[str(r[0]).upper()] = (str(r[0]).upper(), str(r[1]).strip())
     return out
+
+
+def display_name(symbol: str) -> Optional[str]:
+    """The company's name as FinLit's company list holds it, for a card whose own read of the name failed (the coordinator, 27 Dec 2026: a missing
+    extra never sinks a card; the name comes from the list, else the symbol). None when the list is not loaded or does not hold the symbol."""
+    known: Dict[str, Tuple[str, str]] = _cache.get("codes") or {}       # type: ignore[assignment]
+    hit = known.get(str(symbol or "").strip().upper())
+    return hit[1] if hit and hit[0] == str(symbol).strip().upper() else None
 
 
 async def names_of(gw: Gateway, codes: Sequence[str]) -> Dict[str, Tuple[str, str]]:

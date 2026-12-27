@@ -53,6 +53,113 @@ async def test_the_value_card_survives_a_company_summary_that_cannot_be_read():
         return await real_json(path, params, **kw)
     g.json = no_summary
     c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
-    assert c and c["text"].splitlines()[0].startswith("ASIANPAINT (ASIANPAINT): its P/E against its own past and its peers")
+    # the coordinator (27 Dec 2026): the name comes from FinLit's company list, the symbol only when the list does not hold it
+    assert c and c["text"].splitlines()[0].startswith("Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers")
     assert any(l.startswith("- P/E now: 70.00× (TTM)") for l in c["text"].splitlines())
     companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# The coordinator (27 Dec 2026, after the local run of the 35): one rule for every card. A missing extra (the display name, the live quote, the
+# summary, the peers) never sinks the card. The name comes from FinLit's company list, else the symbol; with no quote the card leaves out the
+# price, P/E-from-quote and market value rows and says nothing about them; the rest stands. One test per card, each extra taken away.
+
+def _without(g, *paths):
+    """The gateway g with the given routes failing as a route FinLit does not hold."""
+    from finlit.ask.tools import ToolError
+    real = g.json
+
+    async def json(path, params=None, **kw):
+        if path in paths:
+            raise ToolError("not stored")
+        return await real(path, params, **kw)
+    g.json = json
+    return g
+
+
+@pytest.fixture
+def _names():
+    from finlit.ask import companies
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    yield
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+
+
+async def test_the_compare_card_answers_from_the_financials_with_no_live_quote(_names):
+    # row 04: the live quote is not held (the pack has none); the comparison stands on the reports, each name from the company list
+    import test_figures_compare_m9 as F
+    from finlit.ask import companies
+    g = F._gw()
+    g.answers["/api/stocks/search-index"] = {"rows": F.ROWS}
+    await companies.load(g)
+    _, with_quote = await F._card(F.Q4, g)
+    g = _without(g, *[f"/api/stocks/{s}" for s, _ in F.ROWS])
+    _, c = await F._card(F.Q4, g)
+    assert c is not None and c["text"] == with_quote["text"]               # the same card, line for line
+    lines = c["text"].splitlines()
+    assert lines[0] == "Maruti Suzuki India Ltd and Tata Motors Passenger Vehicles Ltd, side by side from their FinLit company reports:"
+    assert "| 5Y sales CAGR | 11.00% | 11.00% | FY26 |" in lines and "| Debt / equity | 0.10× | 0.10× | FY26 |" in lines
+    assert "quote" not in c["text"].lower() and "price" not in c["text"].lower()
+
+
+async def test_with_no_quote_the_price_rows_are_left_out_and_nothing_is_said_of_them(_names):
+    from finlit.ask import companies
+    import test_figures_compare_m9 as F
+    g = F._gw()
+    g.answers["/api/stocks/search-index"] = {"rows": F.ROWS}
+    await companies.load(g)
+    g = _without(g, "/api/stocks/TCS")
+    row = await cards.company_figures(g, "TCS", ["price", "market_cap", "roe"])
+    assert row is not None and row["name"] == "Tata Consultancy Services Ltd"
+    assert set(row["figures"]) == {"roe"} and row["missing"] == []        # left out, never named as missing
+    assert await cards.company_figures(g, "TCS", ["price"]) is None        # nothing else asked: nothing to show, the ladder goes on
+
+
+async def test_a_company_the_list_does_not_hold_keeps_its_symbol(_names):
+    import test_figures_compare_m9 as F
+    g = _without(F._gw(), "/api/stocks/TCS")
+    row = await cards.company_figures(g, "TCS", ["roe"])
+    assert row is not None and row["name"] == "TCS" and "roe" in row["figures"]
+
+
+async def test_the_value_card_keeps_its_peers_with_no_live_quote_for_any_of_them(_names):
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = _without(full_gw(), "/api/stocks/ASIANPAINT", "/api/stocks/BERGEPAINT", "/api/stocks/KANSAINER")
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    text = c["text"]
+    assert text.splitlines()[0].startswith("Asian Paints Ltd (ASIANPAINT): its P/E against its own past and its peers")
+    assert "Berger Paints India Ltd" in text and "55.20" in text and "Kansai Nerolac Paints Ltd" in text and "38.40" in text
+
+
+async def test_the_value_card_stands_with_no_peers(_names):
+    from finlit.ask import valuecards as V
+    from test_value_valuation_m9q3 import gw as full_gw
+    g = _without(full_gw(), "/api/stocks/ASIANPAINT/peers")
+    c = await V.value_card(g, "Is Asian Paints expensive right now compared with its own history and its peers?")
+    assert c and any(l.startswith("- P/E now: 70.00× (TTM)") for l in c["text"].splitlines())
+
+
+async def test_the_dividend_card_stands_with_no_summary_and_takes_the_name_from_the_list(_names):
+    from finlit.ask import dividendcard as D
+    from test_dividend_card_m9q11 import _gw as div_gw
+    c = await D.dividend_card(_without(div_gw(), "/api/stocks/ITC"), "How has ITC's dividend changed over the last five years?")
+    assert c and c["text"].startswith("ITC Ltd (ITC) declared ₹14.35 a share for FY26")
+
+
+async def test_the_basis_card_stands_with_no_summary_and_takes_the_name_from_the_list(_names):
+    from test_basis_card_m9q17 import _gw as basis_gw
+    c = await B.basis_card(_without(basis_gw(), "/api/stocks/TATASTEEL"),
+                           "Explain the difference between standalone and consolidated results, using Tata Steel as the example.")
+    assert c and c["kind"] != "define" and "Tata Steel Ltd (TATASTEEL)" in c["text"]
+
+
+async def test_the_holders_card_stands_with_no_summary_and_takes_the_name_from_the_list(_names):
+    from finlit.ask import pagecards as PG
+    from test_ask import FakeGateway
+    own = {"periods": ["Jun 2026", "Sep 2026"], "series": {"fii": [20.0, 21.5], "dii": [15.0, 16.0]},
+           "latest": [{"key": "fii", "label": "Foreign institutions", "value": 21.5}, {"key": "dii", "label": "Domestic institutions", "value": 16.0}]}
+    g = _without(FakeGateway({"/api/stocks/search-index": {"rows": [["ITC", "ITC Ltd"]]}, "/api/stocks/ITC/ownership": own}), "/api/stocks/ITC")
+    assert PG.holder_lines(own, "How much of ITC do institutions hold?")
+    c = await cards.holders_card(g, "How much of ITC do institutions hold?")
+    assert c and c["text"].startswith("ITC Ltd (ITC): what institutions hold")

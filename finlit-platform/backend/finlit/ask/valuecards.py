@@ -237,9 +237,9 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
     from .tools import ToolError
     try:
         stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
-    except ToolError:          # read only for the display name: a summary that cannot be read never sinks the card; the symbol stands in
+    except ToolError:          # read only for the display name: a summary that cannot be read never sinks the card; the company list's name, else the symbol
         stock = None
-    name = ((stock or {}).get("profile") or {}).get("name") or sym
+    name = ((stock or {}).get("profile") or {}).get("name") or C.display_name(sym) or sym     # else FinLit's company list, else the symbol
     pages = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]
     q = norm(question)
     if kind == "debt":

@@ -123,7 +123,7 @@ async def basis_card(gw: Any, question: str, page_symbol: Optional[str] = None) 
         return define_card(term) if term else None
     try:
         stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
-    except ToolError:          # the name only: the symbol stands in
+    except ToolError:          # the name only: the company list's name, else the symbol
         stock = None
-    name = ((stock or {}).get("profile") or {}).get("name") or sym
+    name = ((stock or {}).get("profile") or {}).get("name") or C.display_name(sym) or sym     # else FinLit's company list, else the symbol
     return card_of(name, sym, std, con, term) or (define_card(term) if term else None)    # two newest quarters that differ: the same

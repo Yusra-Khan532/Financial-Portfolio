@@ -848,7 +848,7 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
     """The measures asked, as the member's plan shows them on the company report: figures {key: (label, shown, period, source line)}, the
     company's name, and the measures FinLit does not show for it (missing). None when its routes could not be read."""
     from . import tools
-    need_q = True        # the quote also gives the company's name
+    need_q = True        # the quote also gives the company's name; optional (the coordinator, 27 Dec 2026: a missing extra never sinks a card)
     need_r = any(WHERE[k] == "ratios" for k in wanted)
     need_b = any(WHERE[k] == "balance" for k in wanted)
     taxonomy: Optional[Dict[str, Any]] = None
@@ -864,14 +864,17 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
     qenv = _parse(got[0]["text"]) if need_q and not got[0]["error"] else None
     renv = _parse(got[1]["text"]) if need_r and not got[1]["error"] else None
     benv = _parse(got[-1]["text"]) if need_b and not got[-1]["error"] else None
-    if (need_q and not qenv) or (need_r and not renv) or (need_b and not benv):
+    if (need_r and not renv) or (need_b and not benv):
         return None
+    if not qenv and all(WHERE[k] == "quote" for k in wanted):
+        return None          # only the quote's measures were asked and the quote is not held: nothing to show, the ladder goes on
     out: Dict[str, Any] = {}
     missing: List[str] = []
-    name = sym
+    # no quote: the name from FinLit's company list, else the symbol; the price, market value and 52-week rows are left out, never named
+    name = C.display_name(sym) or sym
     if qenv:
         qd = qenv.get("data") or {}
-        name = qd.get("name") or sym
+        name = qd.get("name") or name
         quote = qd.get("quote") or {}
         when = quote.get("asOf") or qenv.get("asOf")
         try:
@@ -1709,9 +1712,9 @@ async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         if not lines:
             return None
         try:
-            name = ((await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}") or {}).get("profile") or {}).get("name") or sym
-        except Exception:            # the name only: the lines stand without it
-            name = sym
+            name = ((await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}") or {}).get("profile") or {}).get("name") or C.display_name(sym) or sym
+        except Exception:            # the name only: the lines stand without it, the name from FinLit's company list
+            name = C.display_name(sym) or sym
     except Exception as e:           # the pattern not read: the ladder goes on
         log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
         return None

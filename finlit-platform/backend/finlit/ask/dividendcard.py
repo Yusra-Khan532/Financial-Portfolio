@@ -232,7 +232,7 @@ async def dividend_card(gw: Any, question: str, page_symbol: Optional[str] = Non
         stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     except ToolError:
         stock = None
-    name = ((stock or {}).get("profile") or {}).get("name") or sym
+    name = ((stock or {}).get("profile") or {}).get("name") or C.display_name(sym) or sym     # else FinLit's company list, else the symbol
     since = next((r.get("from") for r in ((stock or {}).get("returns") or []) if isinstance(r, dict) and r.get("period") == "Since listing"), None)
     try:
         listed = date.fromisoformat(str(since)[:10]) if since else None
