@@ -96,6 +96,28 @@ def no_isin_weight(holdings: Optional[List[Dict[str, Any]]], fund_code: Any) -> 
     return without / total if total > 0 else 0.0
 
 
+def shares_of(holdings: Optional[List[Dict[str, Any]]], fund_code: Any) -> Dict[str, float]:
+    """A fund's share lines by stock (stock_key), their weights added: one stock filed on two lines is one holding. A short leg or a negative line
+    is not a holding. Pure: tested."""
+    m: Dict[str, float] = {}
+    for h in holdings or []:
+        k = stock_key(h, fund_code)
+        if k is not None and isinstance(h.get("pct"), (int, float)) and h["pct"] > 0:
+            m[k] = m.get(k, 0.0) + h["pct"]
+    return m
+
+
+def pair_overlap(a: Dict[str, float], b: Dict[str, float]) -> Tuple[float, int]:
+    """The overlap of two funds (shares_of each): the sum, over the stocks both hold, of the smaller of the two weights, and how many stocks they
+    share. The one rule for the portfolio page, the compare page and the fund answer (ask/answerfund.py). Pure: tested."""
+    pct, n = 0.0, 0
+    for k, v in a.items():
+        if k in b:
+            pct += min(v, b[k])
+            n += 1
+    return pct, n
+
+
 def overall_word(levels: Sequence[Optional[int]]) -> str:
     """The overall word from the six readings' levels. A reading that is not known (level None) does not count; when none is known the word is
     "Not known" (27 Dec 2026, the coordinator). Pure: tested."""
@@ -268,14 +290,6 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
         mix["debt"] += f["w"] * ((a.get("debt") or 0) + (a.get("cash") or 0)) / t
         mix["other"] += f["w"] * (a.get("other") or 0) / t
 
-    def eq_map(f):
-        m: Dict[str, float] = {}
-        for h in f["holdings"]:
-            k = stock_key(h, f["code"])
-            if k is not None and isinstance(h.get("pct"), (int, float)) and h["pct"] > 0:   # a short leg or a negative line is not a holding
-                m[k] = m.get(k, 0.0) + h["pct"]
-        return m
-
     overlap: List[Dict[str, Any]] = []
     with_shares = [f for f in disclosed if any(h.get("assetClass") == "equity" for h in f["holdings"])]
     # 27 Dec 2026 (the coordinator): a fund whose share lines carry no ISIN (HDFC's factsheet gives none) cannot be matched by the shared rule; it is
@@ -288,12 +302,7 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     with_shares = [f for f in with_shares if f["code"] not in no_isin]
     for i in range(len(with_shares)):
         for j in range(i + 1, len(with_shares)):
-            a, b = eq_map(with_shares[i]), eq_map(with_shares[j])
-            pct, n = 0.0, 0
-            for k, v in a.items():
-                if k in b:
-                    pct += min(v, b[k])
-                    n += 1
+            pct, n = pair_overlap(shares_of(with_shares[i]["holdings"], with_shares[i]["code"]), shares_of(with_shares[j]["holdings"], with_shares[j]["code"]))
             overlap.append({"a": with_shares[i]["code"], "b": with_shares[j]["code"], "pct": pct, "n": n})
 
     # co-movement of the equity-holding funds (a liquid fund's weekly NAV change is noise; leave it out)

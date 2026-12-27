@@ -1,0 +1,382 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund"
+ },
+ "private": false,
+ "cells": {
+  "ov": {
+   "value": 41.1,
+   "unit": "pct",
+   "period": "portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "41.1%"
+  },
+  "shared": {
+   "value": 28,
+   "unit": "count",
+   "period": "portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "28"
+  },
+  "na": {
+   "value": 56,
+   "unit": "count",
+   "period": "stocks held, 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "56"
+  },
+  "nb": {
+   "value": 50,
+   "unit": "count",
+   "period": "stocks held, 30 Nov 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "50"
+  },
+  "sa0": {
+   "value": 8.59,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "8.59%"
+  },
+  "sb0": {
+   "value": 11.09,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "11.09%"
+  },
+  "sa1": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "sb1": {
+   "value": 10.0,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "10.00%"
+  },
+  "sa2": {
+   "value": 3.19,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "3.19%"
+  },
+  "sb2": {
+   "value": 5.4,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "5.40%"
+  },
+  "sa3": {
+   "value": 3.13,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "3.13%"
+  },
+  "sb3": {
+   "value": 3.46,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "3.46%"
+  },
+  "sa4": {
+   "value": 4.9,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "4.90%"
+  },
+  "sb4": {
+   "value": 3.12,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "3.12%"
+  },
+  "sa5": {
+   "value": 2.9,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "2.90%"
+  },
+  "sb5": {
+   "value": 3.31,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "3.31%"
+  },
+  "sa6": {
+   "value": 4.36,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "4.36%"
+  },
+  "sb6": {
+   "value": 2.59,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "2.59%"
+  },
+  "sa7": {
+   "value": 5.83,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "5.83%"
+  },
+  "sb7": {
+   "value": 2.48,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "2.48%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Parag Parikh Flexi Cap Fund and UTI Nifty 50 Index Fund share {shared} stocks. Counting each at the smaller of its two weights, they overlap by {ov} (30 Nov 2026 portfolios).",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Each fund's latest monthly portfolio; stocks matched by ISIN, by issuer, never by name."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Overlap",
+     "cell": "ov"
+    },
+    {
+     "name": "Stocks in both",
+     "cell": "shared"
+    },
+    {
+     "name": "Stocks in Parag Parikh Flexi Cap Fund",
+     "cell": "na"
+    },
+    {
+     "name": "Stocks in UTI Nifty 50 Index Fund",
+     "cell": "nb"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The largest stocks both hold",
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "HDFC Bank Limited"
+      },
+      "a": {
+       "cell": "sa0"
+      },
+      "b": {
+       "cell": "sb0"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ICICI Bank Limited"
+      },
+      "a": {
+       "cell": "sa1"
+      },
+      "b": {
+       "cell": "sb1"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Bharti Airtel Limited"
+      },
+      "a": {
+       "cell": "sa2"
+      },
+      "b": {
+       "cell": "sb2"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Infosys Limited"
+      },
+      "a": {
+       "cell": "sa3"
+      },
+      "b": {
+       "cell": "sb3"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Kotak Mahindra Bank Limited"
+      },
+      "a": {
+       "cell": "sa4"
+      },
+      "b": {
+       "cell": "sb4"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Axis Bank Limited"
+      },
+      "a": {
+       "cell": "sa5"
+      },
+      "b": {
+       "cell": "sb5"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Mahindra & Mahindra Limited"
+      },
+      "a": {
+       "cell": "sa6"
+      },
+      "b": {
+       "cell": "sb6"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ITC Limited"
+      },
+      "a": {
+       "cell": "sa7"
+      },
+      "b": {
+       "cell": "sb7"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "key": "name",
+     "label": "Stock",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "a",
+     "label": "Parag Parikh Flexi Cap Fund",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "b",
+     "label": "UTI Nifty 50 Index Fund",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings. A stock is matched by its ISIN, so two share classes of one company are one stock.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "PPFAS Mutual Fund, monthly portfolio disclosure",
+     "link": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls",
+     "date": "2026-11-30"
+    },
+    {
+     "id": "s2",
+     "name": "UTI Mutual Fund, monthly portfolio disclosure",
+     "link": "https://d3ce1o48hc5oli.cloudfront.net/utimf-job/portfolio/monthly-schemewise/NI_November_2026.xlsx",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What does Parag Parikh Flexi Cap Fund hold?"
+    },
+    {
+     "text": "What does UTI Nifty 50 Index Fund hold?"
+    },
+    {
+     "text": "How has Parag Parikh Flexi Cap Fund done against UTI Nifty 50 Index Fund?"
+    }
+   ]
+  }
+ ]
+}

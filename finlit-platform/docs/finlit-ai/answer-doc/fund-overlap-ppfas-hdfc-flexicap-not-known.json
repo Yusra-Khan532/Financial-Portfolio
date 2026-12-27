@@ -1,0 +1,35 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {},
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Not known: FinLit can't say how much Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund overlap. HDFC Flexi Cap Fund's holdings aren't in FinLit."
+  },
+  {
+   "kind": "nothold",
+   "text": "HDFC Flexi Cap Fund's holdings: the fund house's monthly portfolio disclosure is not loaded yet."
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What does Parag Parikh Flexi Cap Fund hold?"
+    },
+    {
+     "text": "What does HDFC Flexi Cap Fund hold?"
+    },
+    {
+     "text": "How has Parag Parikh Flexi Cap Fund done against HDFC Flexi Cap Fund?"
+    }
+   ]
+  }
+ ]
+}

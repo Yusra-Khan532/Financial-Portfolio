@@ -32,6 +32,7 @@ from . import (
     answerconcept,
     answerdebt,
     answerdoc,
+    answerfund,
     answerfill,
     answerheld,
     answerholders,
@@ -95,6 +96,15 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
         named += [s for s in both if s in listed and s not in named]
         split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
+    # a fund, two funds' overlap, the funds that hold the page's stock, an ETF's price: before the company routes, which read "HDFC Flexi Cap"
+    # as HDFC Bank. No document from it: none at all, never a company's
+    ask = answerfund.asked(question, page_symbol)
+    if ask:
+        doc = await answerfund.build(gw, pool, ask, question, page_symbol, levels)
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the fund document is not sent: %s", "; ".join(faults[:3]))
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if not named:                                          # a sum, or a figure read again and again: no company is in it
         doc = await _worked(gw, question, page_symbol)
         if doc:

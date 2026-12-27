@@ -1,0 +1,280 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "HDFCBANK",
+  "name": "HDFCBANK"
+ },
+ "private": false,
+ "cells": {
+  "fam": {
+   "value": 10,
+   "unit": "count",
+   "period": "fund families, latest portfolios",
+   "basis": null,
+   "source": "s1",
+   "display": "10"
+  },
+  "w1": {
+   "value": 11.09,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.09%"
+  },
+  "w2": {
+   "value": 10.36,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "10.36%"
+  },
+  "w3": {
+   "value": 10.33,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "10.33%"
+  },
+  "w4": {
+   "value": 10.21,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "10.21%"
+  },
+  "w5": {
+   "value": 9.96,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.96%"
+  },
+  "w6": {
+   "value": 9.72,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.72%"
+  },
+  "w7": {
+   "value": 9.08,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.08%"
+  },
+  "w8": {
+   "value": 8.59,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "8.59%"
+  },
+  "w9": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "w10": {
+   "value": 1.19,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "1.19%"
+  },
+  "excl": {
+   "value": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha",
+   "unit": "text",
+   "period": "fund houses not loaded",
+   "basis": null,
+   "source": "s1",
+   "display": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "{fam} fund families hold HDFCBANK in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds."
+  },
+  {
+   "kind": "table",
+   "title": "The funds with the largest share in HDFCBANK",
+   "rows": [
+    {
+     "cells": {
+      "fund": {
+       "text": "UTI Nifty 50 Index Fund"
+      },
+      "pct": {
+       "cell": "w1"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Mirae Asset Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w2"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "DSP Focused Fund"
+      },
+      "pct": {
+       "cell": "w3"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "DSP Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w4"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "ICICI Prudential Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w5"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "UTI - Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w6"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "SBI Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w7"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Parag Parikh Flexi Cap Fund"
+      },
+      "pct": {
+       "cell": "w8"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Franklin India Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w9"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "SBI Arbitrage Fund"
+      },
+      "pct": {
+       "cell": "w10"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "key": "fund",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "pct",
+     "label": "Share of the fund",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "An arbitrage fund buys a stock and sells its future at the same time, so the shares it holds don't make it gain or lose with the stock's price.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Funds of the houses whose portfolios FinLit doesn't load are not counted: {excl}. The rupee value each fund holds isn't shown.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit's store of fund portfolios (the latest monthly disclosures)",
+     "link": "/stocks/HDFCBANK",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How much of HDFCBANK do mutual funds own in all?"
+    },
+    {
+     "text": "What does UTI Nifty 50 Index Fund hold?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "118825",
+  "name": "Mirae Asset Large Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "ter": {
+   "value": 0.75,
+   "unit": "pct2",
+   "period": "a year, as of 6 Nov 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "0.75%"
+  },
+  "mter": {
+   "value": 1.05,
+   "unit": "pct2",
+   "period": "a year, median of large cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "1.05%"
+  },
+  "lump": {
+   "value": 100000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,00,000"
+  },
+  "gross": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "made-up return a year, before costs",
+   "basis": null,
+   "source": "s2",
+   "display": "10%"
+  },
+  "v0": {
+   "value": 672750,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,72,750"
+  },
+  "vown": {
+   "value": 586717,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,86,717"
+  },
+  "lown": {
+   "value": 86033,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹86,033"
+  },
+  "vmed": {
+   "value": 555322,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,55,322"
+  },
+  "lmed": {
+   "value": 117428,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,17,428"
+  },
+  "exitpct": {
+   "value": 1.0,
+   "unit": "pctn",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "1%"
+  },
+  "exitdays": {
+   "value": 365,
+   "unit": "days",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "365 days"
+  },
+  "aum": {
+   "value": 38047.36,
+   "unit": "inr_cr",
+   "period": "quarterly average to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹38,047 crore",
+   "short": "38,047"
+  },
+  "aumrank": {
+   "value": "5th of 32",
+   "unit": "text",
+   "period": "by size, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "5th of 32"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Mirae Asset Large Cap Fund's Direct plan costs {ter} a year; the median large cap fund's Direct plan costs {mter}.",
+   "sources": [
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option."
+  },
+  {
+   "kind": "table",
+   "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "columns": [
+    {
+     "key": "what",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "rate",
+     "label": "Cost a year",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "value",
+     "label": "Value after 20 years",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "lost",
+     "label": "Lost to costs",
+     "type": "money",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "what": {
+       "text": "No cost, for comparison"
+      },
+      "rate": {
+       "text": "none"
+      },
+      "value": {
+       "cell": "v0"
+      },
+      "lost": {
+       "blank": "nothing"
+      }
+     }
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "This fund, Direct plan"
+      },
+      "rate": {
+       "cell": "ter"
+      },
+      "value": {
+       "cell": "vown"
+      },
+      "lost": {
+       "cell": "lown"
+      }
+     }
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "Median large cap fund"
+      },
+      "rate": {
+       "cell": "mter"
+      },
+      "value": {
+       "cell": "vmed"
+      },
+      "lost": {
+       "cell": "lmed"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "Other costs and its size",
+   "items": [
+    {
+     "claim": "An exit load of up to {exitpct} if sold within {exitdays}.",
+     "meaning": "The fund house's terms set the steps; after that none is charged."
+    },
+    {
+     "claim": "It manages {aum}, {aumrank} by size among large cap funds.",
+     "meaning": "A quarterly average to 30 Sep 2026, all plans together."
+    }
+   ],
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
+     "link": "/funds/118825",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "AMFI expense ratio (TER) file",
+     "link": "/funds/118825",
+     "date": "2026-11-06"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Mirae Asset Large Cap Fund done?"
+    },
+    {
+     "text": "Is there an exit load on Mirae Asset Large Cap Fund, and when does it end?"
+    },
+    {
+     "text": "What does Mirae Asset Large Cap Fund hold?"
+    }
+   ]
+  }
+ ]
+}

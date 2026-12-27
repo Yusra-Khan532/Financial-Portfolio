@@ -1,0 +1,262 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "RELIANCE",
+  "name": "RELIANCE"
+ },
+ "private": false,
+ "cells": {
+  "fam": {
+   "value": 9,
+   "unit": "count",
+   "period": "fund families, latest portfolios",
+   "basis": null,
+   "source": "s1",
+   "display": "9"
+  },
+  "w1": {
+   "value": 7.66,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "7.66%"
+  },
+  "w2": {
+   "value": 5.94,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.94%"
+  },
+  "w3": {
+   "value": 5.5,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.50%"
+  },
+  "w4": {
+   "value": 5.33,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.33%"
+  },
+  "w5": {
+   "value": 5.28,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.28%"
+  },
+  "w6": {
+   "value": 5.14,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.14%"
+  },
+  "w7": {
+   "value": 3.68,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "3.68%"
+  },
+  "w8": {
+   "value": 1.93,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "1.93%"
+  },
+  "w9": {
+   "value": 0.3,
+   "unit": "pct2",
+   "period": "share of the fund, portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.30%"
+  },
+  "excl": {
+   "value": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha",
+   "unit": "text",
+   "period": "fund houses not loaded",
+   "basis": null,
+   "source": "s1",
+   "display": "ASK, Abakkus, ITI, Lakshya, NJ, PGIM India, Samco, Taurus, Trust, Unifi, Zerodha"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "{fam} fund families hold RELIANCE in their latest portfolios. UTI Nifty 50 Index Fund holds the most of its own fund, {w1}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Share of each fund's net assets, one row per fund (all its plans hold the same), from the latest monthly portfolios FinLit holds."
+  },
+  {
+   "kind": "table",
+   "title": "The funds with the largest share in RELIANCE",
+   "rows": [
+    {
+     "cells": {
+      "fund": {
+       "text": "UTI Nifty 50 Index Fund"
+      },
+      "pct": {
+       "cell": "w1"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Mirae Asset Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w2"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "SBI Arbitrage Fund"
+      },
+      "pct": {
+       "cell": "w3"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "UTI - Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w4"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "DSP Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w5"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "ICICI Prudential Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w6"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "SBI Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w7"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Franklin India Large Cap Fund"
+      },
+      "pct": {
+       "cell": "w8"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Parag Parikh Flexi Cap Fund"
+      },
+      "pct": {
+       "cell": "w9"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "key": "fund",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "pct",
+     "label": "Share of the fund",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "An arbitrage fund buys a stock and sells its future at the same time, so the shares it holds don't make it gain or lose with the stock's price.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Funds of the houses whose portfolios FinLit doesn't load are not counted: {excl}. The rupee value each fund holds isn't shown.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit's store of fund portfolios (the latest monthly disclosures)",
+     "link": "/stocks/RELIANCE",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How much of RELIANCE do mutual funds own in all?"
+    },
+    {
+     "text": "What does UTI Nifty 50 Index Fund hold?"
+    }
+   ]
+  }
+ ]
+}

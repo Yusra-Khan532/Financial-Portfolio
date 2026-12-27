@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "NIFTYBEES",
+  "name": "Nippon India ETF Nifty 50 BeES"
+ },
+ "private": false,
+ "cells": {
+  "price": {
+   "value": 288.53,
+   "unit": "inr",
+   "period": "close, 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹288.53"
+  },
+  "enav": {
+   "value": 288.53,
+   "unit": "inr",
+   "period": "NAV, 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹288.53"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Nippon India ETF Nifty 50 BeES closed at {price}, about at its NAV of {enav}, both of 24 Dec 2026.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The NSE closing price and the NAV AMFI publishes, of the same day."
+  },
+  {
+   "kind": "howtoread",
+   "title": "Why an ETF's price and its NAV differ",
+   "text": "An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when trading is thin, when the NAV is of another day than the close, or when the ETF holds shares traded abroad.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "NSE closing prices, on FinLit's ETF page",
+     "link": "/etfs/NIFTYBEES",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s2",
+     "name": "AMFI NAV file, on FinLit's ETF page",
+     "link": "/etfs/NIFTYBEES",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How liquid is Nippon India ETF Nifty 50 BeES?"
+    },
+    {
+     "text": "What is in Nippon India ETF Nifty 50 BeES?"
+    },
+    {
+     "text": "What is the difference between an ETF and an index fund?"
+    }
+   ]
+  }
+ ]
+}

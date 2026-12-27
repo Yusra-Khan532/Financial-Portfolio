@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "dcap": {
+   "value": 44,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "44%"
+  },
+  "fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  },
+  "mfall": {
+   "value": -16.62,
+   "unit": "pct",
+   "period": "largest fall, median of flexi cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−16.6%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "When flexi cap funds fell, over three years, Parag Parikh Flexi Cap Fund fell about {dcap} as much as their median. Its largest fall was {fall3y}, against {mfall} for the median.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. Month-end NAVs over the last three years, against the median of its category."
+  },
+  {
+   "kind": "howtoread",
+   "text": "Down capture: in the months the median flexi cap fund fell, this fund's average fall as a share of the median's. Below a hundred, it fell less; above, more. The largest fall is from a month-end high to a later month-end low.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "AMFI NAV file, on FinLit's fund page",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Parag Parikh Flexi Cap Fund done against similar funds?"
+    },
+    {
+     "text": "What does Parag Parikh Flexi Cap Fund hold?"
+    },
+    {
+     "text": "What does Parag Parikh Flexi Cap Fund cost?"
+    }
+   ]
+  }
+ ]
+}

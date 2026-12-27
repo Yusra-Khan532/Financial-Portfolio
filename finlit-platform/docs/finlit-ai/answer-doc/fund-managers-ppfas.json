@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "general",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {},
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "FinLit doesn't hold who manages Parag Parikh Flexi Cap Fund, so it can't say whether that changed."
+  },
+  {
+   "kind": "nothold",
+   "text": "Its managers: fund managers are named in each scheme's factsheet (PDF); no free machine-readable official source was found, so none is shown."
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Parag Parikh Flexi Cap Fund done over five years?"
+    },
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    }
+   ]
+  }
+ ]
+}
