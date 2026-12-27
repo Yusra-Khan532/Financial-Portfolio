@@ -33,7 +33,9 @@
  "questions": [
   "How much international exposure should an Indian investor have, and why?",
   "Which ETFs give exposure to the Nasdaq 100 from India?",
-  "What limits apply to Indian mutual funds investing abroad?"
+  "What limits apply to Indian mutual funds investing abroad?",
+  "What is the FPI framework, and what are the investment limits per investor?",
+  "What can a company do at GIFT City that it cannot do onshore?"
  ],
  "ai_answers": [
   {
@@ -50,6 +52,16 @@
    "q": "What limits apply to Indian mutual funds investing abroad?",
    "a": "US$7 bn for the industry overseas (US$1 bn per fund house); US$1 bn in overseas ETFs (US$300 mn per fund house).",
    "src": "From Investing outside India › Mutual fund limits · SEBI"
+  },
+  {
+   "q": "What is the FPI framework, and what are the investment limits per investor?",
+   "a": "The FPI framework is SEBI's route for foreign investors to put money into Indian listed shares, government and corporate bonds and derivatives, each registered as a foreign portfolio investor; 12,199 were registered at 31 Mar 2026 (SEBI annual report 2025-26).",
+   "src": "From Investing outside India › Questions people ask · FinLit"
+  },
+  {
+   "q": "What can a company do at GIFT City that it cannot do onshore?",
+   "a": "A company in GIFT City's International Financial Services Centre (IFSC) is treated as a non-resident under India's foreign exchange law, deals in foreign currencies rather than rupees, and gets tax concessions an onshore company doesn't, under one regulator, the International Financial Services Centres Authority (IFSCA).",
+   "src": "From Investing outside India › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -131,11 +143,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about investing outside India and the ETFs that track foreign indices.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much international exposure should an Indian investor have, and why?</summary><div><p>No Indian rule or regulator sets a share of savings to hold abroad. What holding abroad changes is what returns depend on: the rupee's exchange rate, and companies and industries that India's market holds little of. The rules limit the routes: a resident individual can send up to US$250,000 a financial year abroad under the RBI's Liberalised Remittance Scheme (RBI LRS FAQ), and Indian mutual funds together can invest up to US$7 billion overseas, at most US$1 billion each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19). The share is each investor's own decision.</p></div></details><details class=\"kd-dd\"><summary>Which ETFs give exposure to the Nasdaq 100 from India?</summary><div><p>Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01AP3). The Motilal Oswal Nasdaq Q50 ETF (MONQ50) tracks a different index, the fifty Nasdaq companies next in size after the Nasdaq-100. Indian mutual funds can put at most US$1 billion together into overseas ETFs, at most US$300 million each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19), so a fund can stop taking new money when its limit is used.</p></div></details><details class=\"kd-dd\"><summary>What limits apply to Indian mutual funds investing abroad?</summary><div><p>Indian mutual funds can invest up to US$7 billion overseas as an industry, at most US$1 billion per fund house, and up to US$1 billion in overseas ETFs, at most US$300 million per fund house (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme document filed with SEBI in Dec 2025). A fund house may not be able to use its own limit when the industry's is used up.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much international exposure should an Indian investor have, and why?</summary><div><p>No Indian rule or regulator sets a share of savings to hold abroad. What holding abroad changes is what returns depend on: the rupee's exchange rate, and companies and industries that India's market holds little of. The rules limit the routes: a resident individual can send up to US$250,000 a financial year abroad under the RBI's Liberalised Remittance Scheme (RBI LRS FAQ), and Indian mutual funds together can invest up to US$7 billion overseas, at most US$1 billion each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19). The share is each investor's own decision.</p></div></details><details class=\"kd-dd\"><summary>Which ETFs give exposure to the Nasdaq 100 from India?</summary><div><p>Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01AP3). The Motilal Oswal Nasdaq Q50 ETF (MONQ50) tracks a different index, the fifty Nasdaq companies next in size after the Nasdaq-100. Indian mutual funds can put at most US$1 billion together into overseas ETFs, at most US$300 million each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19), so a fund can stop taking new money when its limit is used.</p></div></details><details class=\"kd-dd\"><summary>What limits apply to Indian mutual funds investing abroad?</summary><div><p>Indian mutual funds can invest up to US$7 billion overseas as an industry, at most US$1 billion per fund house, and up to US$1 billion in overseas ETFs, at most US$300 million per fund house (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme document filed with SEBI in Dec 2025). A fund house may not be able to use its own limit when the industry's is used up.</p></div></details><details class=\"kd-dd\"><summary>What is the FPI framework, and what are the investment limits per investor?</summary><div><p>The FPI framework is SEBI's route for foreign investors to put money into Indian listed shares, government and corporate bonds and derivatives, each registered as a foreign portfolio investor; 12,199 were registered at 31 Mar 2026 (SEBI annual report 2025-26). Their assets in India were ₹69.57 lakh crore, and the US had 3,602 of them, with 40.7% of those assets. A lighter regime, SWAGAT-FI, covers low-risk investors such as central banks, sovereign wealth funds, regulated pension and mutual funds and insurers, and a separate category covers investors only in government securities. For corporate bonds, the overall FPI limit was ₹8,80,835 crore in 2025-26, and 15.0% of it was used at 31 Mar 2026. FinLit holds no SEBI text on the limit for each investor in a company, so it gives none. What to watch: SEBI's circulars amending the FPI master circular.</p></div></details><details class=\"kd-dd\"><summary>What can a company do at GIFT City that it cannot do onshore?</summary><div><p>A company in GIFT City's International Financial Services Centre (IFSC) is treated as a non-resident under India's foreign exchange law, deals in foreign currencies rather than rupees, and gets tax concessions an onshore company doesn't, under one regulator, the International Financial Services Centres Authority (IFSCA). As IFSCA set them out in March 2024, units deal in 11 foreign currencies with the rupee not permitted; business income is tax-free for 10 of 15 years, minimum alternate tax is 9%, there is no securities or commodity transaction tax, GST or stamp duty on their deals, and withholding tax on interest on debt is 9%. IFSCA, set up under the IFSCA Act, 2019, regulates banking, funds, insurance and other financial services there. FinLit holds no later IFSCA text on these terms. What to watch: IFSCA's regulations and the Budget's tax changes for the IFSC.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 291
+   "words": 599
   },
   {
    "no": 7,
@@ -145,11 +157,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The limits are SEBI's and the RBI's, and the ETF list is FinLit's own, each dated.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1772431735367.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme information document dated 12 Dec 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>: Liberalised Remittance Scheme, Frequently Asked Questions, updated 6 Apr 2023, read 23 Dec 2026</li><li>FinLit: ETF list, 369 ETFs, prices of 22 Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1772431735367.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme information document dated 12 Dec 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>: Liberalised Remittance Scheme, Frequently Asked Questions, updated 6 Apr 2023, read 23 Dec 2026</li><li>FinLit: ETF list, 369 ETFs, prices of 22 Dec 2026</li><li>SEBI: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2006.pdf\" target=\"_blank\" rel=\"noopener\">Annual Report 2025-26, Chapter 6, Foreign Portfolio Investors and Foreign Venture Capital Investors</a>, Aug 2026, read 27 Dec 2026</li><li>IFSCA: <a class=\"kd-lk2\" href=\"https://ifsca.gov.in/Document/Markets/IFSCA_Presentation_Foreign_University_Mar_2024.pdf\" target=\"_blank\" rel=\"noopener\">International Financial Services Centres Authority presentation</a>, Mar 2024, read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 54
+   "words": 89
   }
  ]
 }

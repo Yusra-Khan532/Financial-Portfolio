@@ -32,7 +32,8 @@
  },
  "questions": [
   "When must a company get a credit rating or appoint independent directors?",
-  "How many independent directors must a listed company have?"
+  "How many independent directors must a listed company have?",
+  "What is my credit score made of, and how can it be checked for free?"
  ],
  "ai_answers": [
   {
@@ -44,6 +45,11 @@
    "q": "How many independent directors must a listed company have?",
    "a": "One-third with a non-executive chair; half with no regular non-executive chair, a promoter chair or superior-voting shares.",
    "src": "From Credit ratings and independent directors › Independent directors · SEBI"
+  },
+  {
+   "q": "What is my credit score made of, and how can it be checked for free?",
+   "a": "A credit score is a number from 300 to 900 that a bureau works out from the loan and card accounts lenders report to it, and Equifax, one of India's credit bureaus, gives a full report free once a calendar year, as RBI rules require.",
+   "src": "From Credit ratings and independent directors › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -139,11 +145,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about credit ratings and independent directors.",
-   "body_html": "<details class=\"kd-dd\" open><summary>When must a company get a credit rating or appoint independent directors?</summary><div><p>A company must get a credit rating from at least one SEBI-registered agency before it issues debt securities to the public or lists privately placed non-convertible securities (SEBI's NCS Regulations, 2021). A listed company must have independent directors on its board: at least one-third of the board if the chair is a non-executive director, and at least half if there is no regular non-executive chair, if the chair is a promoter or related to one, or if it has superior-voting shares (SEBI's LODR Regulations).</p></div></details><details class=\"kd-dd\"><summary>How many independent directors must a listed company have?</summary><div><p>At least one-third of the board when the chair is a non-executive director; at least half when there is no regular non-executive chair, when the chair is a promoter or related to a promoter or to senior management, or when superior-voting shares are outstanding.</p></div></details><details class=\"kd-dd\"><summary>Must every debt issue have a credit rating?</summary><div><p>Every public issue of debt securities or non-convertible redeemable preference shares, and every listing of privately placed non-convertible securities, needs a rating from at least one credit rating agency, shown in the offer document. If more than one agency rated it, all ratings, including those not accepted, are disclosed.</p></div></details><details class=\"kd-dd\"><summary>What other board rules apply to listed companies?</summary><div><p>At least half the board non-executive and at least one woman director; an independent woman director in the top 1,000 listed companies; at least six directors in the top 2,000; and a special resolution to keep a non-executive director aged 75 or more.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>When must a company get a credit rating or appoint independent directors?</summary><div><p>A company must get a credit rating from at least one SEBI-registered agency before it issues debt securities to the public or lists privately placed non-convertible securities (SEBI's NCS Regulations, 2021). A listed company must have independent directors on its board: at least one-third of the board if the chair is a non-executive director, and at least half if there is no regular non-executive chair, if the chair is a promoter or related to one, or if it has superior-voting shares (SEBI's LODR Regulations).</p></div></details><details class=\"kd-dd\"><summary>How many independent directors must a listed company have?</summary><div><p>At least one-third of the board when the chair is a non-executive director; at least half when there is no regular non-executive chair, when the chair is a promoter or related to a promoter or to senior management, or when superior-voting shares are outstanding.</p></div></details><details class=\"kd-dd\"><summary>Must every debt issue have a credit rating?</summary><div><p>Every public issue of debt securities or non-convertible redeemable preference shares, and every listing of privately placed non-convertible securities, needs a rating from at least one credit rating agency, shown in the offer document. If more than one agency rated it, all ratings, including those not accepted, are disclosed.</p></div></details><details class=\"kd-dd\"><summary>What other board rules apply to listed companies?</summary><div><p>At least half the board non-executive and at least one woman director; an independent woman director in the top 1,000 listed companies; at least six directors in the top 2,000; and a special resolution to keep a non-executive director aged 75 or more.</p></div></details><details class=\"kd-dd\"><summary>What is my credit score made of, and how can it be checked for free?</summary><div><p>A credit score is a number from 300 to 900 that a bureau works out from the loan and card accounts lenders report to it, and Equifax, one of India's credit bureaus, gives a full report free once a calendar year, as RBI rules require. Each bureau uses its own scoring model, so the same person can have different scores at different bureaus. Closed loans repaid cleanly count in a person's favour, and a missed payment on a pay-later purchase counts against, since those are reported as loans. The free report is had by registering online with an email address and mobile number; a wrong entry can be disputed, and the bureau corrects it only once the lender confirms (Equifax India, FAQs). FinLit holds no bureau's scoring weights. What to watch: the accounts and enquiries listed on the report.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 257
+   "words": 411
   },
   {
    "no": 8,
@@ -153,11 +159,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The rating rule is SEBI's NCS Regulations, 2021; the board rules are SEBI's consolidated LODR Regulations, amended up to 22 Jan 2026.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1628592197017.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Issue and Listing of Non-Convertible Securities) Regulations, 2021, regulation 10, as notified 9 Aug 2021</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780915347745.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, consolidated up to 22 Jan 2026, regulation 17</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2021/1628592197017.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Issue and Listing of Non-Convertible Securities) Regulations, 2021, regulation 10, as notified 9 Aug 2021</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/jun-2026/1780915347745.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, consolidated up to 22 Jan 2026, regulation 17</li><li>Equifax India: <a class=\"kd-lk2\" href=\"https://www.equifax.co.in/support/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a> and <a class=\"kd-lk2\" href=\"https://www.equifax.co.in/support/free-credit-report/\" target=\"_blank\" rel=\"noopener\">Free Credit Report</a>, read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 36
+   "words": 48
   }
  ]
 }

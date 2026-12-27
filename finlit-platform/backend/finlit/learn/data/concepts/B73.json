@@ -30,13 +30,19 @@
   "Market concentration": "How much of a market's value sits in a few companies or one sector."
  },
  "questions": [
-  "Why are European stocks cheaper than US stocks?"
+  "Why are European stocks cheaper than US stocks?",
+  "What is MiFID II, and how does it affect research and costs in Europe?"
  ],
  "ai_answers": [
   {
    "q": "Why are European stocks cheaper than US stocks?",
    "a": "European stocks look cheaper mainly because euro area markets have less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, the ECB's November 2026 Financial Stability Review says.",
    "src": "From European and US share valuations › What the ECB says · ECB"
+  },
+  {
+   "q": "What is MiFID II, and how does it affect research and costs in Europe?",
+   "a": "MiFID II, the EU's second Markets in Financial Instruments Directive, sets rules for investment firms; since 3 January 2018 it has made asset managers pay for research separately from trading, either themselves or by passing the charge to their clients.",
+   "src": "From European and US share valuations › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on European and US share valuations.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Why are European stocks cheaper than US stocks?</summary><div><p>European stocks look cheaper mainly because euro area markets have less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, the ECB's November 2026 Financial Stability Review says. It adds that US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit works out no index P/E of its own for either market and gives no view on either.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why are European stocks cheaper than US stocks?</summary><div><p>European stocks look cheaper mainly because euro area markets have less of their value in technology and AI-related firms, so they miss out on those firms' valuation gains, the ECB's November 2026 Financial Stability Review says. It adds that US tech valuations rest on ambitious earnings expectations, though below their record. It found euro area valuations, by one-year forward P/E, close to their average since 2005, but said other measures suggest euro area shares may remain relatively highly valued (ECB, Financial Stability Review, November 2026 (published 18 Nov 2026)). The S&P 500's forward P/E was 19.0 on 28 Oct 2026, against a median of 16.0 since 1990 (Federal Reserve). A market's P/E also reflects its mix of sectors. FinLit works out no index P/E of its own for either market and gives no view on either.</p></div></details><details class=\"kd-dd\"><summary>What is MiFID II, and how does it affect research and costs in Europe?</summary><div><p>MiFID II, the EU's second Markets in Financial Instruments Directive, sets rules for investment firms; since 3 January 2018 it has made asset managers pay for research separately from trading, either themselves or by passing the charge to their clients. The aim was to stop research being bundled into dealing commissions, which could make managers pay more for trades than needed, and to curb research produced only to win trading business. ESMA's study of 17 Feb 2021 found no material evidence that research on smaller companies fell or worsened relative to larger ones after the change, though their bid-ask spreads widened relatively (ESMA Working Paper No. 3, 2021). FinLit holds no later EU text on these research rules. What to watch: EU changes to how research may be paid for.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 144
+   "words": 288
   },
   {
    "no": 6,
@@ -118,11 +124,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The euro area assessment is the ECB's (Nov 2026), the S&P 500 forward P/E is the Federal Reserve's (Nov 2026), and the sector-mix example is FinLit's.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapter 2 and Chart 2.9, published 18 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Financial Stability Report, November 2026, figure 1.4 and its data table, published 13 Nov 2026 (data to 28 Oct 2026)</li><li>FinLit: the sector-mix example, and the median of the Fed's series, Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapter 2 and Chart 2.9, published 18 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Financial Stability Report, November 2026, figure 1.4 and its data table, published 13 Nov 2026 (data to 28 Oct 2026)</li><li>FinLit: the sector-mix example, and the median of the Fed's series, Dec 2026</li><li>ESMA: <a class=\"kd-lk2\" href=\"https://www.esma.europa.eu/sites/default/files/library/esma_50-165-1269_research_unbundling.pdf\" target=\"_blank\" rel=\"noopener\">Working Paper No. 3, 2021, MiFID II research unbundling: impact on EU equity markets</a>, 17 Feb 2021, read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 52
+   "words": 75
   }
  ]
 }
