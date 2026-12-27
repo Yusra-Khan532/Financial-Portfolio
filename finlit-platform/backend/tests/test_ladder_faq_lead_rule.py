@@ -11,6 +11,14 @@ from test_ladder_learn_asked import GW, piece
 CITE = " (FinLit Learn: Vega rates › Questions people ask › What is the Vega rate now? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq)"
 FAQ = ("- **What is the Vega rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did Vega Central Bank raise it? Prices rose 5.2% "
        "in November 2026, above its 2–4% band." + CITE)
+@pytest.fixture(autouse=True)
+def prices_subject(monkeypatch):
+    """The questions on Vega's prices have prices as their subject (the cited pair speaks of the rate, not of prices)."""
+    from finlit.ask import asksubject as A
+    real = A.subject
+    monkeypatch.setattr(A, "subject", lambda q: A.Subject(("price",)) if "Vega prices" in (q or "") else real(q))
+
+
 OTHER = "- Vega Central Bank meets next on 12 Feb 2027. (FinLit Learn: Vega rates › Meetings · 18 Dec 2026, finlitventures.com/learn/economy/vega#meet)"
 
 
@@ -71,7 +79,7 @@ async def test_the_data_rung_answers_the_faq_asked_word_for_word_straight(switch
     assert "The closest question" not in got["text"] and "4.10%" in got["text"]
 
 
-FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who sets the Vega rate? Its six-member board. (FinLit Learn: Vega rates › "
+FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who sets the Vega rate? Its six-member board, which watches prices. (FinLit Learn: Vega rates › "
         "Questions people ask › When does Vega Central Bank meet next? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq2)")
 FACT = "- The Vega rate was 4.10% on 3 Dec 2026. (FinLit Learn: Vega rates › At a glance · 18 Dec 2026, finlitventures.com/learn/economy/vega#glance)"
 
@@ -92,3 +100,63 @@ def test_a_header_line_above_does_not_count_as_a_fact():
     header = "- From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:"
     got, _ = ladder.faq_lead_lines([header, FAQ], "What were Vega prices in November 2026?")
     assert got[1].startswith("- The closest question")
+
+
+# ------------------------------------------------------------------------------------------------ the coordinator's read of the 107 (A, C)
+from finlit.ask import asksubject  # noqa: E402
+
+TWO = ("- **What is the Vega policy rate now?** 4.10%, from 3 Dec 2026, after a 0.25-point rise. Why did the VCB raise rates? Prices rose 5.2% "
+       "in November 2026. (FinLit Learn: Vega rates › Questions people ask › What is the Vega policy rate now? · 18 Dec 2026, "
+       "finlitventures.com/learn/economy/vega#faq)")
+
+
+def test_the_closest_question_is_the_pair_the_line_cites_when_it_speaks_of_the_subject(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("polic",)))
+    piece = {"kind": "faq", "text": TWO[2:TWO.rfind(" (FinLit")], "source": "FinLit Learn: Vega rates › Questions people ask › What is the Vega policy rate now?"}
+    how, pair = ladder.closest_on_subject("What is the VCB policy rate, and when did it last change?", piece,
+                                          {"q": "Why did the VCB raise rates?", "a": "Prices rose 5.2% in November 2026."})
+    assert how == "closest_question" and pair["q"] == "What is the Vega policy rate now?"
+
+
+def test_a_closest_question_off_the_subject_is_never_offered(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("put-c", "ratio")))
+    piece = {"kind": "faq", "text": "**Do factor funds cost more?** Usually, yes: a median expense ratio of 0.70%.",
+             "source": "FinLit Learn: Vega funds › Questions people ask › Do factor funds cost more?"}
+    assert ladder.closest_on_subject("What is the put-call ratio telling us?", piece, {"q": "Do factor funds cost more?", "a": "Usually."}) == ("off", None)
+
+
+def test_no_subject_means_nothing_is_close(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(()))
+    piece = {"kind": "faq", "text": "**What happens if you miss the best days?** The return halves.", "source": "FinLit Learn: X › Questions people ask › What happens if you miss the best days?"}
+    assert ladder.closest_on_subject("What happened this week, in five points?", piece, None) == ("off", None)
+
+
+@pytest.mark.parametrize("q, defining", [
+    ("What is inflation, and why does a little of it help the economy?", True),
+    ("What are anti-dumping duties, and which products apply them?", True),
+    ("What is the Vega policy rate now, and when did it last change?", False),       # a figure asked
+    ("What is the fiscal deficit target for this year?", False),
+    ("What are the rules on finfluencers and unregistered advice?", False),           # rules, not a term
+    ("What is the difference between an adviser and an analyst?", False),
+])
+def test_a_question_asking_what_a_thing_is(q, defining):
+    assert ladder.asks_what_it_is(q) is defining
+
+
+def test_a_definition_question_takes_only_a_pair_that_says_what_the_thing_is(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("infla",)))
+    piece = {"kind": "faq", "text": "**What is Vegaland's inflation now?** 3.7% in November 2026.", "source": "FinLit Learn: Vegaland › Questions people ask › What is Vegaland's inflation now?"}
+    assert ladder.closest_on_subject("What is inflation, and why does it matter?", piece, {"q": "What is Vegaland's inflation now?", "a": "3.7% in November 2026."}) == ("off", None)
+
+
+def test_after_an_off_subject_faq_only_lines_on_the_subject_stand(monkeypatch):
+    monkeypatch.setattr(asksubject, "subject", lambda q: asksubject.Subject(("exit", "load")))
+    on = "- An exit load of 1% applies within a year at Vega funds. (FinLit Learn: Vega funds › Fees · 18 Dec 2026, finlitventures.com/learn/x#fees)"
+    off = "- Vega REITs face tenant exits. (FinLit Learn: Vega REITs › Risks · 18 Dec 2026, finlitventures.com/learn/y#risk)"
+    assert ladder.on_subject_lines(["From FinLit Learn:", on, off], "Is there an exit load, and when does it end?") == (["From FinLit Learn:", on], [off])
+
+
+def test_the_subject_is_the_glossary_term_or_the_rarest_word():
+    assert asksubject.subject("Is there an exit load, and when does it end?").words == ("exit", "load")
+    assert asksubject.speaks_of("Foreign investors bought a net ₹1,000 Cr.", asksubject.Subject(("fii",), False, asksubject.SAME_AS["fii"]))
+    assert not asksubject.speaks_of("The median expense ratio was 0.70%.", asksubject.Subject(("put-c", "ratio")))

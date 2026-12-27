@@ -4119,6 +4119,88 @@ def _cite_at(line: str) -> int:
     return at if at >= 0 and line.rstrip().rstrip(".").endswith(")") else len(line)
 
 
+def closest_on_subject(question: str, piece: Dict[str, Any], pair: Optional[Dict[str, str]]) -> Tuple[str, Optional[Dict[str, str]]]:
+    """For a closest question (faqlead): the pair the line cites (its heading's own) when it speaks of the question's subject, else faqlead's
+    own pick when that does, else any pair that does; ("off", None) when none speaks of it (MKT-23: the put-call ratio is never answered with
+    what factor ETFs cost). The subject: asksubject.subject (the Glossary term, a name, or the rarest word). Pure: tested."""
+    from .asksubject import speaks_of, subject
+    from .faqlead import _pairs
+    subj = subject(question)
+    if not subj:                                         # no subject to share (NEW-04 "this week, in five points"): nothing is close
+        return "off", None
+    pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
+    heading = str(piece.get("source") or "").rsplit(" › ", 1)[-1].strip()
+    cited = next((x for x in pairs if x["q"] == heading), pairs[0] if pairs else None)
+    defining = asks_what_it_is(question)                 # "What is inflation?": only a pair saying what it is, never a figure of it
+    for cand in [cited, pair, *pairs]:
+        if cand and speaks_of(cand["q"] + " " + cand["a"], subj) and (not defining or _defines(cand["q"], subj)):
+            return "closest_question", cand
+    return "off", None
+
+
+_FIGURE_ASK = re.compile(r"\b(?:now|today|current|latest|this (?:year|month|week|quarter)|so far|target|last|share of|per cent|%|how much|"
+                         r"how many|when|level|price|rate of)\b", re.I)
+
+
+_NOT_A_TERM = re.compile(r"\b(?:rules?|difference|differences|impact|effect|effects|benefits?|risks?|steps|ways|options|types|kinds|reasons?|"
+                         r"largest|biggest|top|best|main|key|latest|new)\b", re.I)
+
+
+def asks_what_it_is(question: str) -> bool:
+    """A question asking what a thing is ("What is inflation, and why does a little help?"), never one asking a figure of it ("What is the
+    repo rate now?", "What is India's fiscal deficit target for this year?"). Pure: tested."""
+    m = _DEFINE_ASK.match(question or "")
+    if not m or _FIGURE_ASK.search(question or "") or _NOT_A_TERM.search(m.group(0)):
+        return False
+    from .asksubject import words
+    return len([w for w in words(m.group(0)) if w.lower() not in ("what", "who", "is", "are", "a", "an", "the")]) <= 4
+
+
+def _says_what(text: str, subj: Any) -> bool:
+    """Whether a line says what the subject is: one of its words, then within three words "is", "are", "means" or "refers"."""
+    from .asksubject import stem
+    toks = re.findall(r"[A-Za-z][A-Za-z'-]*", text or "")
+    for k, w in enumerate(toks):
+        if stem(w) in subj.words or stem(w.rstrip("s")) in subj.words:
+            if any(t.lower() in ("is", "are", "means", "refers") for t in toks[k + 1:k + 4]):
+                return True
+    return False
+
+
+def _defines(asked: str, subj: Any) -> bool:
+    """Whether a pair's question asks what the subject itself is ("What is inflation?"), never a figure of something more ("What is euro area
+    inflation now?")."""
+    from .asksubject import GENERAL, stem, words
+    m = _DEFINE_ASK.match(asked or "")
+    if not m:
+        return False
+    rest = [w for w in words(m.group(0)) if w.lower() not in ("what", "who", "is", "are", "a", "an", "the") and w.lower() not in GENERAL]
+    return bool(rest) and all(stem(w) in subj.words or stem(w.rstrip("s")) in subj.words for w in rest)
+
+
+_DEFINE_ASK = re.compile(r"\s{0,3}(?:what|who) (?:is|are) (?:an? |the )?[^,?]{2,60}?(?:\?|,| and (?:why|how|what|which|when))", re.I)
+
+
+def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """After a FAQ went off the subject, the Learn lines that do not speak of the question's subject go too (the coordinator, 27 Dec 2026:
+    no answer made of something else; MFD-17's exit load is never led by REITs' tenant exits). Returns (lines, taken out). Pure: tested."""
+    from .asksubject import speaks_of, subject
+    subj = subject(question)
+    if not subj:
+        return list(lines), []
+    defining = asks_what_it_is(question)                   # "What is inflation?": only a line saying what it is ("Inflation is ...")
+    out: List[str] = []
+    gone: List[str] = []
+    for x in lines:
+        learn = x.startswith("- ") and "(FinLit Learn:" in x and not x.rstrip().endswith(":") and faq_question_of(x) is None   # a FAQ was judged
+        said = x[:_cite_at(x)]
+        if learn and (not speaks_of(said, subj) or (defining and not _says_what(said, subj))):
+            gone.append(x)
+        else:
+            out.append(x)
+    return out, gone
+
+
 def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """The one FAQ-lead rule (faqlead.faq_lead, WRITER's, the coordinator's ruling of 27 Dec 2026) on every Learn FAQ line, since the composer may
     lead with any of them: "straight" keeps only the pair asked, under its question (no other question's pair: the coordinator's rule 4);
@@ -4138,7 +4220,10 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
         cut = _cite_at(line)
         cite = line[cut:]
         source = cite.strip().lstrip("(").rstrip(".").rstrip(")").split(" · ")[0].split(", finlitventures")[0].strip()
-        how, pair = faq_lead(question, {"kind": "faq", "text": line[2:cut].strip(), "source": source})
+        piece = {"kind": "faq", "text": line[2:cut].strip(), "source": source}
+        how, pair = faq_lead(question, piece)
+        if how == "closest_question":                     # the coordinator (27 Dec 2026): the pair the line cites, when it speaks of the subject;
+            how, pair = closest_on_subject(question, piece, pair)   # never a closest question off the question's subject
         first = not seen and not facts_before             # the line that leads: no fact line above it
         seen = True
         if how == "off":
@@ -4276,7 +4361,12 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         not_asked = not_asked + off_lead + no_attr + terms
         if not who and await company_faq_lead(gw, lines, question, until):   # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
+        before_faq = list(lines)
         lines, faq_off = faq_lead_lines(lines, question)                     # the one FAQ-lead rule: straight, the closest question, or off
+        first_faq = next((x for x in before_faq if faq_question_of(x)), None)
+        if first_faq is not None and first_faq in faq_off:                   # the leading FAQ was off the subject: no answer of something else
+            lines, off_subject = on_subject_lines(lines, question)
+            faq_off = faq_off + off_subject
         not_asked = not_asked + faq_off
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
