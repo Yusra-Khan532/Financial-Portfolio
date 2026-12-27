@@ -107,6 +107,12 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
               f"{period}: EPS × shares differs from net profit by {gap:.1f}%.", value=round(gap, 2), period=period)
 
     shares = _latest(pl, "diluted_shares_cr")
+    # task #935: a company whose count was settled from its filing after a bonus or split is held against THAT count: its accounts keep the old one until
+    # the provider restates them (Bosch 2.95 against 58.99 crore: 95% apart), and every rebuild of its report would be refused until then
+    from . import settled_shares
+    profile = summary.get("profile") or {}
+    if settled_shares.built(profile, (summary.get("meta") or {}).get("symbol") or profile.get("symbol")):
+        shares = profile["marketCapShares"] / 1e7
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)

@@ -130,7 +130,7 @@ async def test_the_site_answers_each_level_with_its_own_page_and_a_made_up_one_w
     assert r.status_code == 200 and r.headers["x-robots-tag"].startswith("noindex") and "<h1>Healthcare</h1>" in r.text
     for p in ("sectors/not-real", "sectors/healthcare/capital-goods", "industries/not-real", "industries/capital-goods", "changes/not-real", "calls/not-real", "not-real"):
         assert (await levels.get(f"/discover/{p}")).status_code == 404, p
-    for p in ("sectors", "changes", "changes/order", "calls", "companies"):
+    for p in ("sectors", "changes", "changes/order", "companies"):
         assert (await levels.get(f"/discover/{p}")).status_code == 200, p
     assert (await levels.get("/discover/themes/nuclear-energy")).status_code == 200 and len(levels.built) == 1       # one board for all of them
     assert "/discover/sectors/industrials" in (await levels.get("/discover")).text

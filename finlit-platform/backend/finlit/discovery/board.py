@@ -37,6 +37,10 @@ SHORT = {"Industrial Manufacturing & Capex": "Manufacturing", "Corporate Catalys
          "Specialty Chemicals & Industrial Inputs": "Specialty chemicals", "Telecom & Network Infrastructure": "Telecom"}
 # The events of "What changed" (signals.py sorts every filing into one): the business ones first, as the pack lists them.
 EVENTS = ("order", "capacity", "partnership", "mna", "fundraise", "rating", "management", "legal")
+# Each group's heading, as the page writes it (frontend discovery/model.ts EVENTS)
+GROUPS = {"order": "Order wins", "capacity": "Capacity and commissioning", "partnership": "Partnerships and MoUs", "mna": "Acquisitions and mergers",
+          "fundraise": "Fund raising", "rating": "Credit ratings", "management": "Management changes", "legal": "Legal and regulatory"}
+GROUPS_NOT_FOR_SEARCH = ("management", "legal")     # a list of names under these words helps no reader who comes from a search (seo.group_indexed)
 NEWS_DAYS = 90
 FILINGS_PER_EVENT = 12      # task #260: the page shows four, then "Show N more"
 FILINGS_PER_THEME = 12
@@ -294,6 +298,19 @@ def sector_pages(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
             out[above]["down"].append(path)
     for p in out.values():
         p["down"].sort(key=lambda x: out[x]["name"].lower())
+    return out
+
+
+def group_pages(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """The same for the filing groups of What changed (/discover/changes/<key>, seo.render_group): the companies with such a filing in the board's days,
+    A to Z, how many filings they made, their NSE macro sectors, and the newest filings with the exchange's own document."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for k, label in GROUPS.items():
+        rows = [r for r in b.get("rows") or [] if (r.get("ev") or {}).get(k)]
+        latest = [(x["d"], x["n"], x["s"], x["l"] if safe_link(x.get("l")) else None) for x in (b.get("efil") or {}).get(k) or []]
+        out[k] = {"label": label, "search": k not in GROUPS_NOT_FOR_SEARCH, "days": b.get("days"), "n": len(rows), "filings": sum(r["ev"][k] for r in rows), "latest": latest[:FILINGS_PER_EVENT],
+                  "sectors": sorted(Counter(r["mac"] for r in rows if r.get("mac")).items(), key=lambda x: (-x[1], x[0])),
+                  "companies": sorted(((r["n"], r["s"]) for r in rows), key=lambda x: (x[0].lower(), x[1]))}
     return out
 
 
