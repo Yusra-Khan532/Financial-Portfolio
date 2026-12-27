@@ -168,9 +168,9 @@ export const TIPS = {
   belowRf: tip("belowrf", "Periods below the rate", "How many periods returned less than the risk-free rate for one period."),
   all: tip("all", "All periods", "Divides the sum of squared shortfalls by every period (n). Periods at or above the MAR count as zero but stay in the count. The standard method."),
   belowOnly: tip("belowonly", "Dividing by the periods below the MAR",   // task #660 T (19-if2): the method, not the count of periods (belowMar)
-    "Divides the sum of squared shortfalls only by the number of periods that fell below the MAR. This gives a larger downside deviation and a lower ratio."),
+    "Divides the sum of squared shortfalls only by the number of periods that fell below the MAR. This gives a larger downside deviation, which pulls the ratio towards zero: lower when the ratio is above zero, higher (less negative) when it is below."),
   sample: tip("sample", "Sample (n − 1)", "Divides the sum of squared distances by n − 1: the standard for a set of past returns."),
-  population: tip("population", "Population (n)", "Divides by n, every period: a slightly smaller standard deviation and a slightly higher ratio."),
+  population: tip("population", "Population (n)", "Divides by n, every period: a slightly smaller standard deviation, which moves the ratio slightly away from zero: higher when the ratio is above zero, lower when it is below."),
 } satisfies Record<string, Glossary>;
 
 /** A label with its (i) beside it. */
@@ -484,7 +484,7 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
           <p className="rrc-formula">DD = √( Σ min(0, x<sub>t</sub>)² ÷ N )</p>
           <ul>
             <li><b>All periods:</b> N = n, every period. Periods at or above the MAR add zero but stay in the count. This is the standard.</li>
-            <li><b>Periods below the MAR:</b> N = the number of periods below it. Counting only those gives a larger downside deviation and a lower ratio.</li>
+            <li><b>Periods below the MAR:</b> N = the number of periods below it. Counting only those gives a larger downside deviation, which pulls the ratio towards zero: lower when the ratio is above zero, higher (less negative) when it is below.</li>
           </ul>
           <p>If no period falls below the MAR, the downside deviation is zero and the ratio is undefined, not infinite; the calculator then says so instead of showing a number.</p>
         </>}
@@ -493,14 +493,14 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
         <p className="rrc-formula">{sharpe ? <>r<sub>f</sub> = (1 + R<sub>f</sub>)</> : "mar = (1 + MAR)"}<sup>1/m</sup> − 1</p>
         <ul>
           <li>Periods in a year: m = 12 (monthly), 52 (weekly) or 252 (daily, trading days).</li>
-          <li>Annualising by √m assumes returns are independent from one period to the next. It is the convention, but it overstates the ratio when returns trend.</li>
+          <li>Annualising by √m is the convention. {sharpe ? "It holds when returns are independent from one period to the next, and overstates the ratio when returns trend." : "Even for returns independent from one period to the next it is only an approximation, because a year's downside deviation is not √m times one period's; it also overstates the ratio when returns trend."}</li>
           <li>Return type: simple returns, p<sub>t</sub> ÷ p<sub>t−1</sub> − 1, the usual convention for these ratios. Prices or NAVs are turned into simple returns, so n prices give n − 1 returns.</li>
           {sharpe ? <li>Risk-free rate: a short-term government bill yield in your market, matched to the return period. A higher rate lowers the ratio.</li>
             : <li>MAR: 0, the risk-free rate, or a return you require. A higher MAR raises the downside deviation and lowers the ratio. A Sortino ratio means little unless its MAR is stated.</li>}
         </ul>
       </MCard>
       <MCard onToggle={onToggle} id="rrc-m-example" icon="table" title="A worked example" lead="The method note's twelve monthly returns, with their two ratios.">
-        <p>Twelve monthly returns of 1%, −2%, 3%, 1.5%, −0.5%, 2%, −1%, 0.5%, 1.2%, −1.5%, 2.5% and 0.8%, with a 5% annual risk-free rate and MAR, give a Sharpe ratio of 0.4755 and a Sortino ratio of 0.7464. Sortino is higher because part of this series' swing is upward, which Sortino does not count as risk.</p>
+        <p>Twelve monthly returns of 1%, −2%, 3%, 1.5%, −0.5%, 2%, −1%, 0.5%, 1.2%, −1.5%, 2.5% and 0.8%, with a 5% annual risk-free rate and MAR, give a Sharpe ratio of 0.4755 and a Sortino ratio of 0.7464. Sortino is higher, as it always is when the average return is above the rate and every period counts: its downside deviation leaves out the returns above the MAR, so it is never larger than the standard deviation.</p>
         <Button size="sm" className="rrc-ex" onClick={onExample}>Try this example</Button>
       </MCard>
       <MCard onToggle={onToggle} id="rrc-m-know" icon="alert" title="Things to know" lead="Frequency, sample size and what the ratio cannot tell.">
@@ -508,7 +508,7 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
           <li>Frequency: daily, weekly and monthly returns of the same holding give different annualised ratios, so compare ratios worked out at the same frequency and over the same period.</li>
           <li>Under about 30 returns the ratio is very noisy: 12 monthly returns give a wide error band.</li>
           {sharpe ? <li>Sharpe does not handle skewed or fat-tailed returns well: a strategy that sells options can show a high Sharpe until a rare large loss. The <Link to="/sortino-ratio-calculator">Sortino ratio</Link> partly addresses that.</li>
-            : <li>Sortino ignores upward swings; the <Link to="/sharpe-ratio-calculator">Sharpe ratio</Link> counts every swing. Seeing both shows how much of the swing is upward.</li>}
+            : <li>Sortino counts only the shortfalls below the MAR; the <Link to="/sharpe-ratio-calculator">Sharpe ratio</Link> counts every swing around the average. When the average is above the rate and every period counts, Sortino is never the lower of the two, so the gap between them does not by itself show how much of the swing is upward.</li>}
           <li>If every return is the same{sharpe ? "" : ", or none is below the MAR"}, the risk measure is zero and the ratio is undefined, not infinite; the calculator then says so instead of showing a number.</li>
           <li>The ratio describes the returns entered. It is not a forecast. {sharpe ? <Link to="/glossary/sharpe-ratio">Sharpe ratio in the glossary</Link> : <Link to="/glossary/downside-deviation">Downside deviation in the glossary</Link>}</li>
         </ul>
@@ -694,7 +694,7 @@ function RatioPage({ kind }: { kind: Kind }) {
                         <span className="rrc-opt"><Tab kind="toggle" selected={s.denom === "below"} onClick={() => set("denom", "below")}>Periods below the MAR</Tab><Info g={TIPS.belowOnly} /></span>
                       </>}
                     </Tabs>
-                    <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) gives a slightly higher ratio." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."}</p>
+                    <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) moves the ratio slightly away from zero (higher above zero, lower below)." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation, which pulls the ratio towards zero (lower above zero, higher below)."}</p>
                   </div>
                   <div className="rrc-f">
                     <span className="rrc-lbl">Quick {c.rateShort} values</span>
