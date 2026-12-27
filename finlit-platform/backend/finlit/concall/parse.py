@@ -130,6 +130,23 @@ class Letter:
     audio: List[str] = field(default_factory=list)
     links: List[str] = field(default_factory=list)
     quarter: Optional[str] = None
+    letter_earnings: bool = False   # task #938: the letter's own words say the call is about the quarter's results or earnings (`letter_earnings`)
+
+
+# Task #938 (the coordinator, 27 Dec 2026): what makes a letter's own words name the call as the results / earnings call. Naming the quarter
+# ("Q2 FY27 investor meet") or "analyst / investor meet" alone is not enough; the words must say earnings or results.
+_SAYS_EARNINGS = re.compile(
+    r"\bearnings?\s+(?:conference\s+|con\.?\s*)?call|\bearnings?\s+con(?:ference)?\s*call|\bresults?\s+(?:conference\s+)?call|"
+    r"\bpost[- ]results?\s+(?:conference\s+|investor\s+|analyst\s+)?(?:call|meet)|"
+    r"\bdiscuss\w*\s+(?:the\s+)?(?:company'?s\s+)?(?:un)?(?:audited\s+)?(?:standalone\s+(?:and|&)\s+consolidated\s+)?financial\s+results|"
+    r"\bdiscuss\w*\s+(?:the\s+)?(?:operational\s+(?:and|&)\s+)?financial\s+performance\s+(?:of|for)\s+(?:the\s+)?(?:Q[1-4]|quarter|half)|"
+    r"\b(?:on|for)\s+(?:the\s+)?Q[1-4]\s*(?:&\s*H[12]\s*)?(?:FY\s*'?\s*\d{2,4}(?:\s*[-–]\s*\d{2})?\s+)?(?:results|earnings)\b", re.I)
+
+
+def letter_earnings(text: str) -> bool:
+    """Task #938: whether a letter's (or a transcript's first page's) own words say the call is about the company's results or earnings for a
+    quarter ("earnings call", "to discuss the financial results for the quarter ended ..."). Pure."""
+    return bool(_SAYS_EARNINGS.search(" ".join((text or "").split())))
 
 
 _EARNINGS = re.compile(r"earnings|financial results|unaudited|audited|results? (?:for|of) the (?:quarter|half|year|period)|quarterly results|"
@@ -198,6 +215,25 @@ def _labels(text: str) -> List[str]:
     return out
 
 
+_LINK_DATE = re.compile(r"(?<!\d)(?:(\d{2})[-._]?(\d{2})[-._]?(20\d{2})|(20\d{2})[-._]?(\d{2})[-._]?(\d{2}))(?!\d)")
+
+
+def link_dates(url: str) -> List[date]:
+    """Task #938: the dates a recording's or transcript's own link names ("Concall-ACME-13112026.mp3", "Transcript_2026-11-13.pdf"); the
+    exchange's own filing stamp (14 digits, "_13112026101500_") is never one, since a date must stand alone. Pure."""
+    out: List[date] = []
+    name = (url or "").rsplit("/", 1)[-1]
+    for m in _LINK_DATE.finditer(name):
+        d, mo, y = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(6), m.group(5), m.group(4))
+        try:
+            got = date(int(y), int(mo), int(d))
+        except ValueError:
+            continue
+        if got not in out:
+            out.append(got)
+    return out
+
+
 def quarter_of(text: str, call: Optional[date] = None, filed: Optional[date] = None) -> Optional[str]:
     """'Q2 FY27' when the letter names the quarter, read from 'Q2 FY27', 'Q2FY2026-27', 'Q2 FY 26-27', 'Q2 & H1 FY27' or 'quarter ended
     September 30, 2026'. Given the call's date (or the filing's), the first quarter named that fits it (`fits`), else None (task #938)."""
@@ -244,6 +280,7 @@ def read_letter(text: str, kind: str, filed: Optional[date] = None) -> Letter:
     if out.call_date and filed and kind == "schedule" and ((filed - out.call_date).days > 3 or (out.call_date - filed).days > 120):
         out.call_date, out.call_time = None, None
     out.quarter = quarter_of(body, out.call_date, filed)
+    out.letter_earnings = letter_earnings(body)
     return out
 
 

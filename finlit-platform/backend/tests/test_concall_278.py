@@ -158,7 +158,7 @@ async def test_the_job_reads_each_letter_once_and_the_page_lists_latest_and_upco
     again = await S.run(app.state.store, pages_of=pages_of)
     assert again["added"] == 0 and len(reads) == n                                  # each letter is read once
     assert await docstore.get_pages(app.state.store, "https://nsearchives.nseindia.com/corporate/RELIANCE_tr.pdf")   # the transcript's text is kept
-    await app.state.store.redis.delete("concall:cards:v1")
+    await app.state.store.redis.delete("concall:cards:v2")
     from test_auth import new_client
     c = new_client(app)
     r = (await c.get("/api/concalls")).json()
@@ -188,7 +188,7 @@ async def test_portfolio_and_watchlist_tabs_show_only_the_members_companies(app)
         return [p.replace("{up}", (date.today() + timedelta(days=3)).strftime("%B %d, %Y")) for p in LETTERS.get(link, ["No call."])]
 
     await S.run(app.state.store, pages_of=pages_of)
-    await app.state.store.redis.delete("concall:cards:v1")
+    await app.state.store.redis.delete("concall:cards:v2")
     m = await signed_in(app, "cc278@example.com", plan="silver")
     async with app.state.store.pool.acquire() as conn:
         uid = await conn.fetchval("SELECT id FROM users WHERE lower(email) = 'cc278@example.com'")

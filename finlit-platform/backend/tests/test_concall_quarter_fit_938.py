@@ -95,12 +95,19 @@ async def test_the_job_reads_a_stored_letter_with_a_label_that_does_not_fit_agai
     assert res["quarterMisfits"] == 3                                           # the job's own count, printed in its result and log
     assert any("BETA" in r.getMessage() and "quarter Q2 FY26 -> None" in r.getMessage() for r in caplog.records)   # the old label, to undo
     assert good not in reads and {fixable, wrong, gone} <= set(reads)          # only the labels that do not fit are read again
-    assert res["relabelled"] == 3
+    assert res["relabelled"] == 2
     async with app.state.store.pool.acquire() as conn:
         got = {r["link"]: (r["quarter"], r["status"], r["call_date"]) for r in await conn.fetch("SELECT link, quarter, status, call_date FROM concall_docs")}
     assert got[good][0] == "Q2 FY27" and got[fixable][0] == "Q2 FY27"
-    assert got[wrong][0] is None and got[gone][0] is None                       # no fitting label, or the file not given: no label, never the wrong one
+    assert got[wrong][0] is None                                                # no fitting label: no label, never the wrong one
+    assert got[gone][0] == "Q2 FY26"                  # the file not given: kept for the next run (the page hides it), the coordinator's note
     assert all(v[1] == "read" and v[2] == date(2026, 11, 6) for v in got.values())   # nothing else on the row changes
     n = len(reads)
     again = await S.run(app.state.store, pages_of=pages_of)
-    assert again["relabelled"] == 0 and again["quarterMisfits"] == 0 and len(reads) == n                          # each is read again once
+    assert again["quarterMisfits"] == 1 and again["relabelled"] == 0 and reads[n:] == [gone]          # only the one not given is tried again
+    third = await S.run(app.state.store, pages_of=pages_of)
+    assert third["relabelled"] == 1 and reads[n + 1:] == [gone]                 # the third time (MAX_TRIES): the label is emptied
+    async with app.state.store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT quarter FROM concall_docs WHERE link = $1", gone) is None
+    last = await S.run(app.state.store, pages_of=pages_of)
+    assert last["quarterMisfits"] == 0 and len(reads) == n + 2                  # nothing left to read again

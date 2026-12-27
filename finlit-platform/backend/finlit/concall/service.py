@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import logging
 import time
 from dataclasses import dataclass, field
@@ -98,7 +99,7 @@ async def read_one(store, row: Dict[str, Any], pages_of=_pages) -> Dict[str, Any
         await docstore.put_pages(store, row["link"], row["symbol"], "Call transcript", row.get("title"), row["filed"], pages)
     earnings = P.is_earnings_schedule(L, row.get("title") or "") if row["kind"] == "schedule" else (L.earnings or bool(L.quarter))
     return {"status": "read", "why": None, "pages": len(pages), "call_date": L.call_date, "call_time": L.call_time, "earnings": earnings,
-            "quarter": L.quarter, "audio": L.audio, "links": L.links}
+            "quarter": L.quarter, "letter_earnings": L.letter_earnings, "audio": L.audio, "links": L.links}
 
 
 async def keep_presentation(store, row: Dict[str, Any], pages_of=_pages) -> Dict[str, Any]:
@@ -123,14 +124,67 @@ async def keep_presentation(store, row: Dict[str, Any], pages_of=_pages) -> Dict
     return {"pages": len(pages), "why": None}
 
 
-RELABEL_SQL = ("SELECT link, symbol, kind, title, filed, call_date, quarter FROM concall_docs "   # nosec B608 - fixed fragments; values bound
+JUDGE_PER_RUN = 300          # task #938: stored filings whose own words are judged for letter_earnings per run (database reads only, no fetch)
+NO_STORED_TEXT = "letter words: FinLit keeps no text of this filing"
+GENERIC_SUBJECT = "letter words: FinLit holds only the exchange's subject line, which does not say"
+# the coordinator (27 Dec 2026): (a) a schedule or recording letter, whose text FinLit does not keep, is judged from the exchange's subject line it
+# stores (feed_items), (b) left NULL where that line is generic; no file is fetched again
+JUDGED_KINDS = ("transcript", "schedule", "recording")
+JUDGE_SQL = ("SELECT c.link, c.kind, c.why, f.title, f.summary FROM concall_docs c LEFT JOIN LATERAL (SELECT title, summary FROM feed_items "  # nosec B608
+             "WHERE link = c.link ORDER BY id LIMIT 1) f ON true WHERE c.status = 'read' AND c.letter_earnings IS NULL "
+             "AND c.kind = ANY($3::text[]) AND coalesce(c.why, '') NOT IN ($2, $4) {only}ORDER BY c.filed DESC LIMIT $1")
+_EXCHANGE_LABEL = re.compile(r"analysts?\s*/\s*institutional investors?\s*meet\s*/\s*con\.?\s*call updates?\s*:?", re.I)
+_EXCHANGE_LEAD = re.compile(r"^.{0,120}?has informed the exchange about\s*", re.I)
+
+
+def subject_words(title: Optional[str], summary: Optional[str]) -> str:
+    """The company's own words in the exchange's subject line for a filing: the exchange's category label and its "X has informed the Exchange
+    about" lead taken out ("Schedule of meet" is then all that is left of a generic one). Pure."""
+    return " ".join(_EXCHANGE_LEAD.sub("", _EXCHANGE_LABEL.sub(" ", x or "").strip()).strip() for x in (title, summary)).strip()
+
+
+async def _judge_stored(store, t0: float, max_minutes: float, symbols: Optional[Sequence[str]]) -> Tuple[int, int]:
+    """Task #938 (the coordinator): fills concall_docs.letter_earnings for filings read before the column, from what FinLit keeps: a
+    transcript's pages (document_pages); for a schedule or recording letter, whose text is not kept, the exchange's subject line (true only
+    when its own words say so). JUDGE_PER_RUN a run, newest first; no file is fetched. Where nothing kept says either way, `why` is marked and
+    the column stays NULL (never judged on nothing). Returns (judged this run, still to judge)."""
+    from ..ask import docstore
+    only = "AND c.symbol = ANY($5::text[]) " if symbols else ""
+    async with store.pool.acquire() as conn:
+        rows = [dict(r) for r in await conn.fetch(JUDGE_SQL.format(only=only), JUDGE_PER_RUN, NO_STORED_TEXT, list(JUDGED_KINDS), GENERIC_SUBJECT,
+                                                  *([list(symbols)] if symbols else []))]
+    n = 0
+    for row in rows:
+        if time.monotonic() - t0 > max_minutes * 60:
+            break
+        pages = await docstore.get_pages(store, row["link"]) if row["kind"] == "transcript" else None
+        subject = subject_words(row.get("title"), row.get("summary"))
+        async with store.pool.acquire() as conn:
+            if pages:
+                await conn.execute("UPDATE concall_docs SET letter_earnings = $2 WHERE link = $1", row["link"],
+                                   P.letter_earnings(" ".join(p for p in pages[:LETTER_PAGES] if p)))
+                n += 1
+            elif P.letter_earnings(subject):          # (a) the subject line carries the company's own words: they say so
+                await conn.execute("UPDATE concall_docs SET letter_earnings = true WHERE link = $1", row["link"])
+                n += 1
+            elif not (row.get("why") or "").startswith("relabel:"):   # (b) nothing kept says either way: left NULL, never judged on nothing
+                await conn.execute("UPDATE concall_docs SET why = $2 WHERE link = $1", row["link"],
+                                   GENERIC_SUBJECT if row["kind"] != "transcript" else NO_STORED_TEXT)
+    async with store.pool.acquire() as conn:
+        left = await conn.fetchval("SELECT count(*) FROM concall_docs c WHERE c.status = 'read' AND c.letter_earnings IS NULL "  # nosec B608 - fixed
+                                   "AND c.kind = ANY($2::text[]) AND coalesce(c.why, '') NOT IN ($1, $3) " + only.replace("$5", "$4"),
+                                   NO_STORED_TEXT, list(JUDGED_KINDS), GENERIC_SUBJECT, *([list(symbols)] if symbols else []))
+    return n, int(left or 0)
+
+
+RELABEL_SQL = ("SELECT link, symbol, kind, title, filed, call_date, quarter, why FROM concall_docs "   # nosec B608 - fixed fragments; values bound
                "WHERE status = 'read' AND quarter IS NOT NULL AND kind <> 'presentation' {only}ORDER BY filed DESC")
 
 
 async def _relabel(store, t0: float, max_minutes: float, symbols: Optional[Sequence[str]], pages_of) -> Tuple[int, int]:
     """Task #938: the letters read before the quarter-fit rule whose stored label does not fit their date (`parse.fits`) are read again, a few
     each run, newest first, and only their quarter is written: the one the rule now reads, or none. A letter the exchange does not give again
-    loses its label (a wrong quarter is never kept). Nothing else on the row changes; each change is logged with the old label, so it can be
+    is tried on the next runs, up to MAX_TRIES, before its label is emptied (the page hides it meanwhile; the coordinator, 27 Dec 2026). Nothing else on the row changes; each change is logged with the old label, so it can be
     undone. Returns (labels that do not fit, found before this run's reads; how many were written)."""
     async with store.pool.acquire() as conn:
         rows = [dict(r) for r in await conn.fetch(RELABEL_SQL.format(only="AND symbol = ANY($1::text[]) " if symbols else ""),
@@ -144,11 +198,21 @@ async def _relabel(store, t0: float, max_minutes: float, symbols: Optional[Seque
         if time.monotonic() - t0 > max_minutes * 60:
             break
         v = await read_one(store, row, pages_of)
+        if v["status"] == "failed":          # the letter not given this time: the page already hides the label; try again next run
+            m = re.match(r"relabel: .*\((\d+) of", row.get("why") or "")
+            tries = (int(m.group(1)) if m else 0) + 1
+            if tries < MAX_TRIES:
+                async with store.pool.acquire() as conn:
+                    await conn.execute("UPDATE concall_docs SET why = $2 WHERE link = $1", row["link"],
+                                       f"relabel: the letter was not given again ({tries} of {MAX_TRIES})")
+                log.info("concall: relabel %s %s: letter not given (%d of %d); label kept for the next run", row["symbol"], row["link"], tries, MAX_TRIES)
+                continue
         q = v.get("quarter") if v["status"] == "read" else None
         if not P.fits(q, row["call_date"] or row["filed"], row["call_date"] is not None):
             q = None
         async with store.pool.acquire() as conn:
-            await conn.execute("UPDATE concall_docs SET quarter = $2 WHERE link = $1", row["link"], q)
+            await conn.execute("UPDATE concall_docs SET quarter = $2, why = NULL, letter_earnings = COALESCE($3, letter_earnings) WHERE link = $1",
+                               row["link"], q, v.get("letter_earnings") if v["status"] == "read" else None)
         log.info("concall: relabel %s %s call %s filed %s: quarter %s -> %s (%s)", row["symbol"], row["link"], row["call_date"], row["filed"],
                  row["quarter"], q, v["status"])
         n += 1
@@ -171,12 +235,13 @@ async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbo
         async with store.pool.acquire() as conn:
             await conn.execute(
                 "UPDATE concall_docs SET status=$2, why=$3, pages=COALESCE($4, pages), call_date=$5, call_time=$6, earnings=COALESCE($7, earnings), "
-                "quarter=$8, audio=$9::jsonb, links=$10::jsonb, tries=tries+1, read_at=now() WHERE link=$1",
+                "quarter=$8, audio=$9::jsonb, links=$10::jsonb, letter_earnings=$11, tries=tries+1, read_at=now() WHERE link=$1",
                 row["link"], v["status"], v.get("why"), v.get("pages"), v.get("call_date"), v.get("call_time"), v.get("earnings"), v.get("quarter"),
-                json.dumps(v.get("audio") or []), json.dumps(v.get("links") or []))
+                json.dumps(v.get("audio") or []), json.dumps(v.get("links") or []), v.get("letter_earnings"))
         done += v["status"] == "read"
         failed += v["status"] != "read"
     misfits, relabelled = await _relabel(store, t0, max_minutes, symbols, pages_of)
+    judged, to_judge = await _judge_stored(store, t0, max_minutes, symbols)
     kept = not_kept = 0
     if time.monotonic() - t0 <= max_minutes * 60:
         async with store.pool.acquire() as conn:
@@ -193,7 +258,8 @@ async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbo
             not_kept += v["pages"] is None
     async with store.pool.acquire() as conn:
         left = await conn.fetchval("SELECT count(*) FROM concall_docs WHERE status IN ('pending', 'failed') AND tries < $1", MAX_TRIES)
-    return {"status": "ok", "added": added, "read": done, "quarterMisfits": misfits, "relabelled": relabelled, "notRead": failed, "left": int(left or 0), "presentationsKept": kept,
+    return {"status": "ok", "added": added, "read": done, "quarterMisfits": misfits, "relabelled": relabelled, "letterWordsJudged": judged,
+            "letterWordsToJudge": to_judge, "notRead": failed, "left": int(left or 0), "presentationsKept": kept,
             "presentationsNotKept": not_kept, "minutes": round((time.monotonic() - t0) / 60, 1)}
 
 
@@ -206,6 +272,7 @@ class Call:
     time: Optional[str] = None
     quarter: Optional[str] = None
     earnings: bool = False
+    letter_earnings: Optional[bool] = None   # task #938: true when any of the call's filings says in its own words it is the results call
     docs: Dict[str, Dict[str, Any]] = field(default_factory=dict)
 
     def add(self, d: Dict[str, Any]) -> None:
@@ -218,6 +285,29 @@ class Call:
         if not self.quarter and P.fits(d.get("quarter"), ref or d["filed"], ref is not None):   # task #938: a label that does not fit is never shown
             self.quarter = d.get("quarter")
         self.earnings = self.earnings or bool(d.get("earnings"))
+        said = d.get("letter_earnings")
+        if said is True or (said is False and self.letter_earnings is None):
+            self.letter_earnings = said
+
+
+def _join_split(calls: List[Call]) -> List[Call]:
+    """Task #938 (the coordinator): one call split into two cards by a recording or transcript letter whose date was read a few days off is
+    joined, only when the two cards share the company (one list per company here), the quarter, and the recording's or transcript's own link
+    names the other card's date (parse.link_dates: the audio file or the filing's file name). Never on nearness alone."""
+    out = list(calls)
+    for c in list(out):
+        if c.day is None or not c.quarter:
+            continue
+        own = [u for k in ("recording", "transcript") if (d := c.docs.get(k)) for u in [d.get("link") or "", *(d.get("audio") or [])]]
+        named = {x for u in own for x in P.link_dates(u)}
+        if not named or c.day in named:
+            continue
+        to = next((o for o in out if o is not c and o.day in named and o.quarter == c.quarter), None)
+        if to is not None:
+            for d in c.docs.values():
+                to.add(d)
+            out.remove(c)
+    return out
 
 
 def group(rows: Iterable[Dict[str, Any]]) -> List[Call]:
@@ -246,6 +336,7 @@ def group(rows: Iterable[Dict[str, Any]]) -> List[Call]:
                     c = Call(sym, None, d["filed"])
                     calls.append(c)
             c.add(d)
+        calls = _join_split(calls)
         for d in sorted([d for d in docs if d["kind"] == "presentation"], key=lambda d: d["filed"]):
             near = [c for c in calls if c.anchor - timedelta(days=10) <= d["filed"] <= c.anchor + timedelta(days=3)]
             if near:
@@ -311,16 +402,146 @@ def card(c: Call, names: Dict[str, str], today: date) -> Dict[str, Any]:
             "date": c.day.isoformat() if c.day else None, "time": c.time, "timeLabel": P.time_label(c.time),
             "dateNote": None if c.day else f"The filings do not state the call's date; first filed {c.anchor.strftime('%d %b %Y').lstrip('0')}.",
             "timeNote": None if c.time else "Time not stated in the filings",
-            "kind": "Earnings call" if c.earnings else "Investor call", "quarter": c.quarter, "upcoming": upcoming,
+            "kind": "Earnings call" if c.earnings else "Investor call", "quarter": c.quarter, "letterEarnings": c.letter_earnings, "upcoming": upcoming,
             "schedule": _doc(sched), "listen": listen, "transcript": transcript, "ppt": deck, "summary": summary,
             "sortKey": f"{c.anchor.isoformat()} {c.time or '00:00'}"}
 
 
-async def calls(conn, today: Optional[date] = None, days: int = LOOKBACK_DAYS) -> Tuple[List[Dict[str, Any]], Optional[str]]:
-    """Every call card of the last `days` days and every upcoming one, newest first, and when the filings were last read."""
+# ------------------------------------------------------------------------------------------------ which call is the quarter's results call
+RESULTS_CALL_DAYS = 10       # task #938 (the coordinator, 27 Dec 2026): a call on the results filing's day or up to 10 days after it
+# the feed's kind 'result' also holds exchange clarifications, reasons for a delay, insolvency and general updates: only these give a results day
+RESULT_CATEGORIES = ("Results date", "Outcome of Board Meeting", "Integrated Filing- Financial")
+
+
+def quarter_reported(day: date) -> date:
+    """The quarter a results filing of `day` reports on: the newest quarter end strictly before it."""
+    ends = [date(y, m, d) for y in (day.year, day.year - 1) for m, d in ((12, 31), (9, 30), (6, 30), (3, 31))]
+    return max(e for e in ends if e < day)
+
+
+def quarter_name(end: date) -> str:
+    q = {6: 1, 9: 2, 12: 3, 3: 4}[end.month]
+    return f"Q{q} FY{(end.year + 1 if end.month >= 4 else end.year) % 100:02d}"
+
+
+def _pairs(cards: Sequence[Dict[str, Any]], pick) -> Dict[str, int]:
+    by: Dict[Tuple[str, str], int] = {}
+    for c in cards:
+        if c.get("quarter"):
+            by.setdefault((c["symbol"], c["quarter"]), 0)
+            by[(c["symbol"], c["quarter"])] += bool(pick(c))
+    return {"companyQuarters": len(by), "withTwoOrMore": sum(1 for n in by.values() if n >= 2), "withNone": sum(1 for n in by.values() if n == 0)}
+
+
+LATER_DAY_CATEGORIES = ("Results date", "Integrated Filing- Financial")   # a later results day: the calendar or a second results filing only
+BOARD_OUTCOME = "Outcome of Board Meeting"
+NAMED_CALL_DAYS = 30         # the coordinator's rule 1: one call named in its own letter within 30 days, when the 10-day window is empty
+NO_RESULTS_NOTE = "FinLit holds no results filing for that quarter, so it can't say which call is the results call."
+
+
+def _day(d: date) -> str:
+    return f"{d.day} {d.strftime('%b')} {d.year}"
+
+
+def _results_days(items: Sequence[Any]) -> Dict[date, List[date]]:
+    """A company's results days by the quarter they report on, in order. An item is a date (read as the results calendar) or (date, category).
+    The quarter's first day may be any results category, a board meeting's outcome only within SEBI's limit (45 days after the quarter's end,
+    60 for March); a later day only the calendar or a second results filing, never another board meeting (a dividend, a fund raise)."""
+    by: Dict[date, List[Tuple[date, str]]] = {}
+    for it in items or ():
+        d, cat = (it, "Results date") if isinstance(it, date) else (it[0], it[1])
+        by.setdefault(quarter_reported(d), []).append((d, cat))
+    out: Dict[date, List[date]] = {}
+    for qend, lst in by.items():
+        days: List[date] = []
+        for d, cat in sorted(set(lst)):
+            if cat == BOARD_OUTCOME:
+                limit = 60 if qend.month == 3 else 45
+                if days or (d - qend).days > limit:
+                    continue
+            elif days and cat not in LATER_DAY_CATEGORIES:
+                continue
+            if d not in days:
+                days.append(d)
+        if days:
+            out[qend] = days
+    return out
+
+
+def results_calls(cards: List[Dict[str, Any]], results: Dict[str, Sequence[Any]]) -> Dict[str, Any]:
+    """Task #938: the one function the Concall Monitor and FinLit AI's call tool both read for "the Q2 FY27 call". For each company and each
+    quarter it holds a results day for (`_results_days`):
+      * the earliest call on the first results day or up to RESULTS_CALL_DAYS after it is the results call; failing that, the same for a
+        later results day (the calendar or a second results filing);
+      * failing that (the coordinator's rule 1), exactly one call of that quarter within NAMED_CALL_DAYS after the first day whose own
+        filing's words say it is the results call (`letterEarnings` true; not judged yet or false never picks); two or more such: none, and
+        the quarter's calls carry a `resultsNote` saying why none was picked.
+    The results call gets `resultsCall` true, `resultsDay`, `resultsHow`, kind "Earnings call" and the filing's quarter. Every other call of a
+    quarter with a results day held is an investor call; where no results day is held for its quarter (a gap in FinLit's feed), the letter's
+    own kind stays and `resultsNote` says so. Cards are changed in place. Returns the counts of company-quarters with two or more results
+    calls and with none, before (by the letters' own kind) and after. Pure: tested."""
+    before = _pairs(cards, lambda c: c.get("kind") == "Earnings call")
+    chosen: Dict[int, Tuple[date, date, str]] = {}
+    unpicked: Dict[Tuple[str, date], str] = {}
+    held: Dict[str, set] = {}
+    by: Dict[str, List[Dict[str, Any]]] = {}
+    for c in cards:
+        if c.get("date"):
+            by.setdefault(c["symbol"], []).append(c)
+    for sym in set(by) | set(results):
+        cs = by.get(sym, [])
+        days_of = _results_days(results.get(sym) or ())
+        held[sym] = set(days_of)
+        for qend, rs in days_of.items():
+            hit = None
+            for k, r in enumerate(rs):
+                win = [c for c in cs if id(c) not in chosen and r <= date.fromisoformat(c["date"]) <= r + timedelta(days=RESULTS_CALL_DAYS)]
+                if win:
+                    hit = (min(win, key=lambda c: c["date"]), r, "within 10 days of the results" if k == 0 else "a later results filing")
+                    break
+            if hit is None:
+                r0, name = rs[0], quarter_name(qend)
+                near = [c for c in cs if id(c) not in chosen and c.get("quarter") == name
+                        and r0 <= date.fromisoformat(c["date"]) <= r0 + timedelta(days=NAMED_CALL_DAYS)]
+                named = [c for c in near if c.get("letterEarnings") is True]
+                if len(named) == 1:
+                    hit = (named[0], r0, "named in its letter, within 30 days")
+                else:
+                    unread = sum(1 for c in near if c.get("letterEarnings") is None)
+                    if named:
+                        why = "two or more later calls' letters say they are about the results, so FinLit doesn't pick one as the results call."
+                    elif unread:
+                        why = "FinLit can't tell from the letter it holds which call was about the results."
+                    elif near:
+                        why = "no later call's letter says it is about the results, so FinLit doesn't pick one as the results call."
+                    else:
+                        why = "FinLit holds no call in the 30 days after it either."
+                    unpicked[(sym, qend)] = f"No call within 10 days of the results filing of {_day(r0)}; {why}"
+            if hit:
+                chosen[id(hit[0])] = (qend, hit[1], hit[2])
+    for c in cards:
+        hit = chosen.get(id(c))
+        if hit:
+            c.update({"resultsCall": True, "resultsDay": hit[1].isoformat(), "resultsHow": hit[2], "resultsNote": None, "kind": "Earnings call",
+                      "quarter": quarter_name(hit[0])})
+            continue
+        end = P._label_end(c.get("quarter")) or (quarter_reported(date.fromisoformat(c["date"])) if c.get("date") else None)
+        c.update({"resultsCall": False, "resultsDay": None, "resultsHow": None})
+        if end is not None and end in held.get(c["symbol"], ()):
+            c.update({"kind": "Investor call", "resultsNote": unpicked.get((c["symbol"], end))})
+        else:
+            c["resultsNote"] = NO_RESULTS_NOTE
+    return {"windowDays": RESULTS_CALL_DAYS, "namedWithinDays": NAMED_CALL_DAYS, "before": before,
+            "after": _pairs(cards, lambda c: c.get("resultsCall"))}
+
+
+async def calls(conn, today: Optional[date] = None, days: int = LOOKBACK_DAYS, stats: Optional[Dict[str, Any]] = None
+                ) -> Tuple[List[Dict[str, Any]], Optional[str]]:
+    """Every call card of the last `days` days and every upcoming one, newest first, and when the filings were last read. Each card says whether
+    it is its quarter's results call (`results_calls`); `stats`, when given, receives that function's counts."""
     today = today or today_ist()
     rows = [dict(r) for r in await conn.fetch(
-        "SELECT link, symbol, kind, title, filed, call_date, call_time, earnings, quarter, audio, links, pages FROM concall_docs "
+        "SELECT link, symbol, kind, title, filed, call_date, call_time, earnings, letter_earnings, quarter, audio, links, pages FROM concall_docs "
         "WHERE status = 'read' AND (filed >= current_date - $1::int OR call_date >= current_date)", days)]
     for r in rows:
         for k in ("audio", "links"):
@@ -329,6 +550,14 @@ async def calls(conn, today: Optional[date] = None, days: int = LOOKBACK_DAYS) -
     syms = sorted({r["symbol"] for r in rows})
     names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies WHERE symbol = ANY($1::text[])", syms)} if syms else {}
     cards = [card(c, names, today) for c in group(rows)]
+    res: Dict[str, List[Tuple[date, str]]] = {}
+    if syms:
+        for r in await conn.fetch("SELECT DISTINCT symbol, item_date, category FROM feed_items WHERE kind = 'result' AND symbol = ANY($1::text[]) "
+                                  "AND category = ANY($3::text[]) AND item_date >= current_date - $2::int", syms, days + 130, list(RESULT_CATEGORIES)):
+            res.setdefault(r["symbol"], []).append((r["item_date"], r["category"]))
+    counts = results_calls(cards, res)
+    if stats is not None:
+        stats.update(counts)
     cards.sort(key=lambda x: x["sortKey"], reverse=True)
     last = await conn.fetchval("SELECT max(read_at) FROM concall_docs")
     return cards, (last.isoformat() if last else None)
