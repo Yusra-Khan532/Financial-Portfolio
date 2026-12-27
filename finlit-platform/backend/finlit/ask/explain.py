@@ -421,6 +421,7 @@ _DATED = re.compile(r"\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a
 
 
 _FRAMED = re.compile(r'The closest question FinLit answers is: "([^"]{3,300}\?)"\s{1,3}')
+_ANSWERED_AS = re.compile(r'\s{1,3}FinLit answers this as: "([^\n]{3,300}?\?)"\s{0,3}$')       # the composer's closest line: answer, then this
 
 
 def piece_of(line: str, role: str) -> Dict[str, Any]:
@@ -472,8 +473,12 @@ def piece_of(line: str, role: str) -> Dict[str, Any]:
             pass
     if kind == "faq":
         m = _FRAMED.match(text)
+        n = None if m else _ANSWERED_AS.search(text)
         if m:                                    # the data rung's closest-question line (faqlead): its pair, so the document frames it once
             out["text"] = text = f"**{m.group(1)}** {text[m.end():].strip()}"
+            out["framed"] = "closest_question"
+        elif n:                                  # the same, in the form with the answer first (the coordinator, 27 Dec 2026)
+            out["text"] = text = f"**{n.group(1)}** {text[:n.start()].strip()}"
             out["framed"] = "closest_question"
         out["qa"] = faq_pairs(text, source)
     return out
