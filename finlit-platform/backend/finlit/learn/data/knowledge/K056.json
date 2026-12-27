@@ -1,0 +1,3158 @@
+{
+ "schema": 1,
+ "doc_id": "K056",
+ "path": "/learn/knowledge/mutual-funds/multi-asset-allocation-funds",
+ "title": "Multi-Asset Allocation Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How one scheme mixes shares, debt and gold or silver, what gold did when shares fell, how the mix is reset and how such a fund is taxed.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A multi asset allocation fund keeps shares, debt and a third asset, gold or silver in the funds read here, in one scheme with a floor under each part. SEBI sets that floor at 10% in each of three asset classes.",
+   "body_html": "<p>The idea is simple: assets that do not move together may soften each other's falls. How far that has worked in India, and where it failed, is what this document measures. Five findings stand out:</p>\n<ul><li><b>The floor is not a balance.</b> Nine of the 15 scheme documents read here allow 65% to 80% in shares. Such a fund still lives mostly from the share market.</li>\n<li><b>Gold ended higher in nine of eleven equity falls, but not all the way through.</b> The eleven are the falls of 10% or more in one Nifty 50 index fund since April 2007. Gold lost too in 2007 and 2016. Inside the fall of early 2026, from 29 January to 23 March, shares, gold and silver all fell together, and the middle multi asset fund lost 10.92%.</li>\n<li><b>Correlation moves.</b> Over 235 months the link between monthly equity and gold returns was −0.13, close to none. Over single stretches of 36 months it ran from −0.50 to +0.11.</li>\n<li><b>Resetting the mix is a rule, not a gain.</b> Over 176 five-year runs it came out ahead of leaving the mix alone in 104 and behind in 72, and all 72 began in or after November 2011.</li>\n<li><b>The name does not settle the tax.</b> Three tax groups are possible, and the fund's average share of listed Indian shares over the year decides between them.</li></ul>\n<p>AMFI counted 37 such schemes on 30 November 2026, with ₹2,11,224.68 crore. Most are young: only six of today's funds have NAVs from before 2018. The sections below describe the rules, the arithmetic and the record. They do not rank funds or suggest one.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A multi asset allocation fund is an open ended hybrid scheme that keeps money in at least three asset classes, with at least a tenth of the fund in each of the three.",
+   "body_html": "<p>An asset class is a group of holdings that earn their return in a similar way. Shares earn from company profits and from what buyers will pay for them. Debt earns interest. Gold and silver pay nothing while they are held; the return is the change in price alone. A multi asset fund puts these under one NAV, so the holder sees one number each day and not three.</p>\n<h3>The exact words</h3>\n<p>SEBI's table of categories describes the fund in one line: \"Invests in at least three asset classes with a minimum allocation of at least 10% each in all three asset classes\". The scheme's own type line then has to name the three. SEBI prints no closed list of what may count as a class. By FinLit's reading, the three are the ones each scheme names for itself.</p>\n<p>Two things follow from those words. First, 10% is a floor. A fund with 80% in shares, 10% in debt and 10% in gold meets it, and so does a fund with a third in each. Second, shares of foreign companies are not a third class. SEBI's note says: \"Foreign securities will not be treated as a separate asset class.\" A fund with Indian shares, American shares and bonds has two classes by that note.</p>\n<h3>Where it sits</h3>\n<p>The category is one of seven in SEBI's hybrid group. The limits of all of them are on FinLit's page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a>, and the group as a whole is explained in <a href=\"/learn/knowledge/mutual-funds/hybrid-mutual-funds\">hybrid mutual funds</a>. The nearest neighbour is the <a href=\"/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds\">balanced advantage fund</a>, which moves between shares and debt and has no set minimum for either. A multi asset fund has a third part that cannot be dropped to nothing.</p>\n<p>It is also not the only way to have three kinds of asset. An investor can own a share fund, a debt fund and a <a href=\"/learn/knowledge/mutual-funds/gold-and-silver-funds\">gold or silver fund</a> separately. The difference lies in who resets the mix and in when tax falls due, and both are worked out below. The theory behind spreading money across assets has its own document: <a href=\"/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation\">diversification and asset allocation</a>.</p>\n<h3>How the category grew</h3>\n<p>SEBI's circular of 6 October 2017 set the category in these same words, and older schemes were fitted into it afterwards. AMFI's report for April 2019 counted 8 schemes with ₹12,610.24 crore. By November 2026 there were 37, and the money in them was 16.75 times as large. One scheme, ICICI Prudential's, had 41.29% of it. What is said of \"the category\" by size is therefore said in large part of one fund.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A multi asset fund sets a mix inside its scheme document's ranges, lets prices push the mix about, and trades back when its manager or model decides to.",
+   "body_html": "<h3>From the ranges to a mix</h3>\n<p>The scheme document gives a lowest and a highest share for each part. Inside those limits the house chooses. The documents read here describe the choice in different ways:</p>\n<ul><li><b>Judgement:</b> ICICI Prudential weighs market conditions, interest rates, inflation and company results. HDFC says it raises shares when valuations are attractive and lowers them when markets are expensive or volatile.</li>\n<li><b>A model:</b> UTI writes that the allocation \"will be based on our proprietary models\".</li>\n<li><b>Both:</b> Invesco starts with signals from a framework and lays the managers' own view over them. WhiteOak Capital may use an in-house model as broad guidance.</li>\n<li><b>A stated yardstick:</b> Quantum compares price to earnings with its history, and the earnings yield of shares with the yield on bonds.</li></ul>\n<p>None of the strategy pages read prints a fixed calendar for resetting the mix. A holder learns of a change afterwards, from the monthly portfolio.</p>\n<h3>What a reset does</h3>\n<p>Take ₹10,00,000 split 65, 25 and 10: ₹6,50,000 in shares, ₹2,50,000 in debt and ₹1,00,000 in gold. Suppose the parts become ₹9,10,000, ₹3,00,000 and ₹2,50,000. The whole is ₹14,60,000, and gold is now 17.12% of it. To put gold back at 10%, or ₹1,46,000, metal worth ₹1,04,000 is sold and the money goes to shares and debt.</p>\n<p>That restores the mix on that day only. The next day's prices begin to move it again. A reset does not keep risk level either: shares can swing twice as much in one year as in another while their weight stays the same.</p>\n<h3>Where it helped and where it hurt</h3>\n<p>FinLit ran the same 65, 25 and 10 on real NAVs: a Nifty 50 index fund, a short term debt fund and a gold ETF. One path was reset at the end of each December and the other never touched. Tax and trading costs are left out of both, and each starts with ₹10,00,000.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>From</th><th>To</th><th>Reset each December</th><th>Left alone</th><th>Which ended higher</th></tr></thead><tbody><tr><td>December 2007</td><td>November 2026</td><td>₹59,46,217</td><td>₹51,59,513</td><td>Reset</td></tr><tr><td>December 2007</td><td>December 2009</td><td>₹11,29,789</td><td>₹10,28,204</td><td>Reset</td></tr><tr><td>December 2008</td><td>November 2026</td><td>₹80,42,509</td><td>₹79,85,722</td><td>Reset</td></tr><tr><td>December 2012</td><td>December 2017</td><td>₹16,55,475</td><td>₹16,65,038</td><td>Left alone</td></tr><tr><td>December 2018</td><td>December 2023</td><td>₹18,75,958</td><td>₹18,83,785</td><td>Left alone</td></tr><tr><td>December 2022</td><td>December 2025</td><td>₹14,98,443</td><td>₹15,03,988</td><td>Left alone</td></tr></tbody></table></div>\n<p>The first row looks like a strong case for resetting, a final value 15.25% larger. Most of that gap comes from its starting point. In December 2008 the reset moved money into shares after a year in which they had halved, just before they rose. Start one year later, at the end of 2008, and the gap shrinks to 0.71%. By FinLit's reading, the long result rests mainly on that one reset.</p>\n<p>A fairer test is every five-year stretch that began between April 2007 and November 2021. There were 176. Resetting ended ahead in 104 and behind in 72. The middle difference was 0.21% of the final value, and the range ran from 2.25% behind to 12.28% ahead.</p>\n<p>The large wins come early. All 55 stretches that began before November 2011 ended ahead. Of the 121 that began from then on, resetting was ahead in 49 and behind in 72, and the middle one was 0.16% behind. The pattern has a plain reason: a reset takes money from what has risen. When one asset keeps winning, as gold did up to 2025, each reset leaves less of it to gain.</p>\n<p>The cases for and against different schedules belong to the document on <a href=\"/learn/knowledge/corporate-finance/portfolio-rebalancing\">portfolio rebalancing</a>.</p>\n<h3>When prices break the range</h3>\n<p>Prices or withdrawals can carry a part outside the scheme document's own range with no trade by the manager. SEBI calls this a passive breach. The fund then has 30 business days to come back, and its investment committee may add up to 60 more. A figure outside the range on one date is therefore not proof that a rule was broken.</p>\n<h3>How the third part is held</h3>\n<p>The simplest route is units of a gold or silver ETF. The other is a futures contract on a commodity exchange, which gives the price move without the metal. A fund can also earn the gap between metal and its future. Tata's sheet for 30 November 2026 shows silver metal at 3.41% of the fund and futures on the same quantity sold against it. That pair is arbitrage: by FinLit's reading it earns the gap between the two prices and little from a rise in silver.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Multi asset funds differ in how far shares may go, in what the third part is, and in who decides the mix, and each house's scheme document shows all three.",
+   "body_html": "<h3>By the range allowed to shares</h3>\n<p>FinLit read the asset table in the scheme documents of 15 funds, dated November 2026. The figures are percentages of the fund. They are what the document allows, not what the fund has on a given day.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Shares</th><th>Debt</th><th>Gold, silver, commodities</th><th>Foreign</th></tr></thead><tbody><tr><td>ICICI Prudential</td><td>65-80</td><td>10-35</td><td>10-30</td><td>Up to 50% overseas</td></tr><tr><td>SBI</td><td>35-80</td><td>10-55</td><td>10-55</td><td>Up to 35% overseas</td></tr><tr><td>UTI</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 10% overseas</td></tr><tr><td>Nippon India</td><td>50-80, with foreign shares</td><td>10-35</td><td>10-30</td><td>Up to 35% overseas</td></tr><tr><td>Tata</td><td>65-80</td><td>10-25</td><td>10-25</td><td>will not invest</td></tr><tr><td>DSP</td><td>35-80</td><td>10-50</td><td>Gold 10-50; other commodities 0-20</td><td>Up to 50% overseas</td></tr><tr><td>Aditya Birla Sun Life</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 20% overseas</td></tr><tr><td>Invesco</td><td>10-80</td><td>10-80</td><td>Gold and silver ETFs 10-50; derivatives 0-30</td><td>Up to 35% overseas</td></tr><tr><td>Axis</td><td>65-80</td><td>10-30</td><td>10-30</td><td>Up to 35% overseas</td></tr><tr><td>quant</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 20% overseas</td></tr><tr><td>HDFC</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 35% overseas</td></tr><tr><td>WhiteOak Capital</td><td>10-80</td><td>10-80</td><td>10-50</td><td>Up to 35% overseas</td></tr><tr><td>Quantum</td><td>35-65</td><td>25-55</td><td>Gold 10-20</td><td>none</td></tr><tr><td>Mirae Asset</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 15% overseas</td></tr><tr><td>Kotak</td><td>65-80</td><td>10-25</td><td>10-25</td><td>Up to 15% overseas</td></tr></tbody></table></div>\n<p>Nine of the 15 allow 65% to 80% in shares: ICICI Prudential, UTI, Tata, Aditya Birla Sun Life, Axis, quant, HDFC, Mirae Asset and Kotak. In these the share part leads. The other six go lower. Invesco and WhiteOak Capital may take shares anywhere from 10% to 80%, which leaves room for a fund that is mostly debt or mostly metal. Quantum stops at 65%.</p>\n<p>Some houses count REIT units inside the share part and others give them their own line, so the columns do not match exactly from one house to the next.</p>\n<h3>By what the third part is</h3>\n<p>In most of these documents the third part is gold and silver together, with commodity futures allowed beside them. Quantum names gold alone. DSP sets gold at 10% to 50% and gives other commodities a separate range that starts at zero. Units of REITs and InvITs may be added, but they are not the third class in the funds read. What those instruments are is told in <a href=\"/learn/knowledge/alternative-investments/reits\">REITs</a> and <a href=\"/learn/knowledge/alternative-investments/invits-and-infrastructure-yield-vehicles\">InvITs</a>.</p>\n<h3>By the yardstick each fund is measured against</h3>\n<p>Each scheme names a mixed benchmark. Its weights say what the house treats as normal. The table gives 16 funds, in per cent.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Indian shares</th><th>Debt</th><th>Metals and commodities</th><th>Foreign shares</th></tr></thead><tbody><tr><td>ICICI Prudential</td><td>65</td><td>25</td><td>Gold 6, silver 1, commodity index 3</td><td>none</td></tr><tr><td>SBI</td><td>45</td><td>40</td><td>Gold 10, silver 5</td><td>none</td></tr><tr><td>UTI</td><td>65</td><td>25</td><td>Gold 7, silver 2, commodity index 1</td><td>none</td></tr><tr><td>Nippon India</td><td>50</td><td>15</td><td>Gold 10, silver 5</td><td>20</td></tr><tr><td>Tata</td><td>65</td><td>15</td><td>Commodity index 20</td><td>none</td></tr><tr><td>DSP</td><td>40</td><td>20</td><td>Gold 15, commodity index 5</td><td>20</td></tr><tr><td>Aditya Birla Sun Life</td><td>65</td><td>25</td><td>Gold 5, silver 5</td><td>none</td></tr><tr><td>Invesco</td><td>60</td><td>30</td><td>Gold 5, silver 5</td><td>none</td></tr><tr><td>Axis</td><td>65</td><td>20</td><td>Gold 7.5, silver 7.5</td><td>none</td></tr><tr><td>quant</td><td>65</td><td>15</td><td>Commodity index 20</td><td>none</td></tr><tr><td>HDFC</td><td>65</td><td>22.5</td><td>Gold 10, silver 2.5</td><td>none</td></tr><tr><td>WhiteOak Capital</td><td>30</td><td>50</td><td>Gold 16, silver 1, commodity index 3</td><td>none</td></tr><tr><td>Quantum</td><td>40</td><td>45</td><td>Gold 15</td><td>none</td></tr><tr><td>Mirae Asset</td><td>65</td><td>25</td><td>Gold 7.5, silver 2.5</td><td>none</td></tr><tr><td>Kotak</td><td>65</td><td>25</td><td>Gold 5, silver 5</td><td>none</td></tr><tr><td>Sundaram (launch document, January 2024)</td><td>65</td><td>10</td><td>Gold 25</td><td>none</td></tr></tbody></table></div>\n<p>The share weight runs from 30% to 65%, and metals with commodities from 10% to 25%, or to 20% without Sundaram's older document. Two funds that beat \"their benchmark\" by the same margin may have beaten very different things. The indices themselves are set out by asset class, and SEBI told AMFI in June 2023 that neither the index nor its weight may be changed at will.</p>\n<h3>Close relatives</h3>\n<ul><li><b>Multi asset fund of funds:</b> it buys other schemes, with at least 10% each in equity, debt and commodity based ones. For now the commodity side can only be passive gold and silver schemes. See <a href=\"/learn/knowledge/mutual-funds/fund-of-funds\">fund of funds</a>.</li>\n<li><b>Life cycle fund:</b> it changes its mix as a set date comes nearer and follows the same benchmark framework.</li>\n<li><b>Aggressive and conservative hybrids:</b> these are built from shares and debt. Gold may sit only in what is left after those two.</li></ul>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "A handful of sums show what a multi asset fund holds, how its parts move against each other, what each part added in a fall and what the fund costs.",
+   "body_html": "<h3>Share of each part</h3>\n<p>Weight of a part = its market value ÷ the fund's net assets. The first check is whether shares are given before or after hedging. UTI's fund had 68.61% in shares on 30 November 2026 and had sold stock futures worth 5.02%, which leaves 63.59% open to the market.</p>\n<h3>Correlation</h3>\n<p>Correlation runs from −1 to +1. At +1 two assets move in step, at −1 they mirror each other, and near zero one tells little about the other. It says nothing about size and nothing about cause.</p>\n<p>FinLit worked it out on monthly returns of five Indian schemes, all after costs. ICICI Prudential's Nifty 50 index, gilt, short term and silver ETF schemes stand for equity, long government debt, short debt and silver. UTI's gold ETF stands for gold. Only the gilt and short term NAVs could be matched to a house factsheet; the other three rest on AMFI's file alone.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Pair</th><th>Months</th><th>From</th><th>Whole record</th><th>Lowest and highest 36 months</th><th>Latest 36 months</th></tr></thead><tbody><tr><td>Equity and gold</td><td>235</td><td>May 2007</td><td>−0.13</td><td>−0.50 to +0.11</td><td>−0.12</td></tr><tr><td>Equity and gilt</td><td>247</td><td>May 2006</td><td>+0.05</td><td>−0.25 to +0.57</td><td>+0.52</td></tr><tr><td>Equity and short-term debt</td><td>247</td><td>May 2006</td><td>+0.19</td><td>−0.18 to +0.70</td><td>+0.43</td></tr><tr><td>Gold and gilt</td><td>235</td><td>May 2007</td><td>−0.11</td><td>−0.55 to +0.35</td><td>+0.06</td></tr><tr><td>Gold and short-term debt</td><td>235</td><td>May 2007</td><td>−0.04</td><td>−0.58 to +0.36</td><td>−0.09</td></tr><tr><td>Equity and silver</td><td>58</td><td>February 2022</td><td>−0.11</td><td>−0.24 to −0.03</td><td>−0.16</td></tr><tr><td>Gold and silver</td><td>58</td><td>February 2022</td><td>+0.79</td><td>+0.54 to +0.79</td><td>+0.79</td></tr><tr><td>Gilt and silver</td><td>58</td><td>February 2022</td><td>+0.05</td><td>−0.11 to +0.23</td><td>+0.02</td></tr></tbody></table></div>\n<p>Three things stand out. Equity and gold were below zero in 189 of 200 stretches of 36 months, but only 47 of those were below −0.30. Equity and gilts, +0.05 over the whole record, stood at +0.52 in the latest three years, so long bonds lately moved more with shares than against them. And gold with silver was +0.79: two metals are not two separate cushions on this record. Every silver figure rests on 58 months, too few for a firm reading.</p>\n<p>FinLit's <a href=\"/learn/tools/correlation-charts\">correlation charts</a> plot one measure of listed companies against another. They compare companies, not asset classes.</p>\n<h3>Why a weak link lowers the swing</h3>\n<p>For two parts with weights w and swings s, swing of the mix = √(w₁²s₁² + w₂²s₂² + 2·w₁·w₂·r·s₁·s₂), where r is the correlation. The swing here is the standard deviation of monthly returns. Over the 235 months it was 5.91% for equity and 5.03% for gold. A mix of half and half, reset each month, had 3.62%, well below either one alone.</p>\n<p>The gain is smaller where gold takes the place of debt. A mix of 65% equity, 25% short debt and 10% gold had a monthly swing of 3.85%, against 3.90% for 65% equity and 35% short debt. At that size gold changed little in the swing, because shares caused most of it in both. How the measure works is told in <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">standard deviation and maximum drawdown</a>.</p>\n<h3>What each part added in a fall</h3>\n<p>Effect of a part = its weight × its return. In the fall from 14 January to 23 March 2020 the equity index fund lost 38.22%, short debt lost 0.39% and gold gained 3.12%. In a 65, 25 and 10 mix the shares cost 24.84 points, the debt 0.10, and gold gave back 0.31. The mix would have lost 24.63%. Gold rose and still offset only a sliver, since a tenth of the fund cannot carry two thirds of it.</p>\n<h3>Gold in rupees</h3>\n<p>Gold in rupees = gold in dollars × rupees per dollar. The two changes multiply: (1 + change in gold) × (1 + change in the dollar) − 1. On yearly averages, an ounce went from ₹28,806 in 2007 to ₹2,99,982 in 2025, a rise of 941.4%. The impact section splits that into its two sources.</p>\n<h3>Cost</h3>\n<p>The <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">expense ratio</a> is taken from the NAV daily. AMFI's page printed 22 of the 37 funds for 30 November 2026, so the figures are for those 22. The middle base expense ratio was 1.60% for regular plans, from 1.06% to 2.06%, and 0.445% for direct plans, from 0.30% to 0.73%. Brokerage, transaction costs and levies come on top. On ₹1,00,000, 1.60% is ₹1,600 a year.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules set the three-asset floor, cap commodity futures and InvITs, keep metal inside ETFs, and tax the holder by how much of the fund is in listed Indian shares.",
+   "body_html": "<h3>What the fund may own</h3>\n<ul><li><b>Three classes, 10% each.</b> The rule dates from SEBI's circular of 6 October 2017 and now stands in the Master Circular of 20 March 2026. Funds in each hybrid category had until 26 August 2026 to meet that year's revised provisions.</li>\n<li><b>Commodity futures.</b> A multi asset scheme may have up to 30% of its NAV in exchange traded commodity derivatives, and any other hybrid 10%. One commodity is limited to 10%. That single limit does not cover what is held through gold and silver ETFs. No scheme may be net short in a commodity.</li>\n<li><b>No metal directly.</b> A fund may not invest in physical goods, except gold and silver through their ETFs. If a contract settles in gold or silver, the metal has to leave the books within 180 calendar days.</li>\n<li><b>REITs and InvITs.</b> REIT units have counted as equity related since 1 January 2026; InvITs stay hybrid instruments. InvITs are limited to 10% of a scheme's NAV, 5% in one issuer, and 10% of one issuer's units across the house.</li>\n<li><b>Foreign holdings.</b> These draw on ceilings shared by the industry: US$7 billion in all and US$1 billion for one house, with US$1 billion and US$300 million for overseas ETFs. The effect of those ceilings is told in <a href=\"/learn/knowledge/mutual-funds/international-mutual-funds\">international mutual funds</a>.</li></ul>\n<p>The metal inside ETFs is valued at the polled spot prices published by recognised Indian exchanges. By FinLit's reading such prices already carry Indian duty and local demand, so a gold ETF's NAV can move when the world price does not.</p>\n<h3>How results are shown</h3>\n<p>Beside its mixed benchmark, a multi asset fund shows the Sensex or the Nifty as an extra yardstick. SEBI's email to AMFI of June 2023 says that the weights of the mixed one should suit the pattern of the scheme. A debt weight of 50% for a fund that generally has 10% in debt was SEBI's example of what should not happen.</p>\n<h3>Three tax groups</h3>\n<p>The Income-tax Act, 2025 has applied since 1 April 2026. It does not know \"multi asset funds\". It asks what a fund's money was in, on average, over the year.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group</th><th>Test</th><th>Gain on units</th></tr></thead><tbody><tr><td>Equity oriented</td><td>At least 65% of proceeds in listed shares of domestic companies</td><td>Up to 12 months: 20%. After more than 12 months: 12.5% on what is above ₹1,25,000 a tax year</td></tr><tr><td>In between</td><td>Neither of the other two</td><td>Up to 24 months: the slab rate. After more than 24 months: 12.5%, no indexation and no ₹1,25,000 limit</td></tr><tr><td>Specified mutual fund</td><td>More than 65% in debt and money market instruments, or 65% or more in units of such a fund</td><td>The slab rate, however long held, for units bought on or after 1 April 2023</td></tr></tbody></table></div>\n<p>A health and education cess of 4% is added to the tax, and a surcharge for high incomes. The equity test uses the yearly average of monthly averages, so one day's portfolio cannot settle it. By FinLit's reading of the words, gold, silver, foreign shares, REITs and InvITs do not count towards the 65%, even where a house shows REITs inside its share part. Details of each group are in <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation in India</a>.</p>\n<h3>What the houses print about their own funds</h3>\n<ul><li><b>ICICI Prudential</b> (shares 65% to 80%): the fund is \"classified as 'Equity oriented fund'\".</li>\n<li><b>DSP</b> (from 35%): it \"will potentially be classified as 'Non Equity oriented Fund (other than Specified Mutual Fund)'\".</li>\n<li><b>Tata</b> (65% to 80%): its document prints two tables, one for \"Equity Oriented\" schemes and one for funds \"Other than Equity Oriented\", and does not say which one its own fund falls under.</li>\n<li><b>SBI</b> (from 35%): its document prints 12 months and the ₹1,25,000 limit. Its shares were 49.55% on 30 November 2026.</li>\n<li><b>Invesco</b> (10% to 80%): hybrids with more than 35% and less than 65% in Indian shares are placed in the in-between group.</li></ul>\n<p>Two funds with the same range, ICICI Prudential's and Tata's, do not tell the holder the same: one names its group, the other prints the tables of two. A range is not an average, and a document may describe more than one case. The scheme's own paper for the year, or the house, is where a holder can find which group applied.</p>\n<h3>Trades inside the fund</h3>\n<p>A registered mutual fund's income is exempt under the Act (Schedule VII, serial 20). When the fund moves money from gold to shares it pays no tax on the gain, and the holder has no taxable gain that day either. Tax comes when the holder sells units. Income paid out on units is taxed at the slab rate, and a resident has 10% deducted once it passes ₹10,000 a year.</p>\n<h3>What is announced</h3>\n<p>From 7 January 2027 the vaults that store the bullion of exchange traded funds come under SEBI's framework for vault managers. On 22 December 2026 SEBI's board also approved a change under which custodians must keep the metal of gold and silver ETFs with a registered vault manager; the press release gives no start date. Two other notified changes, on advertisements and on a tax declaration, are in the table of changes on this page.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other countries define mixed funds more loosely than India does, and official studies outside India find gold useful in some conditions and unreliable as a guard against share falls.",
+   "body_html": "<h3>How others define the mix</h3>\n<p>In the United Kingdom the trade body for fund managers, the Investment Association, sorts mixed funds by how much equity they may have, in bands such as 0% to 35% or 40% to 85%. The European Central Bank's list calls a fund mixed when neither shares nor bonds have the upper hand in its policy. Neither text asks for three asset classes or a floor in each. India's rule is stricter on the count and says less about how much equity there may be.</p>\n<h3>Can managers time asset classes?</h3>\n<p>A study from City, University of London looked at 617 multi-asset funds in the United States, the United Kingdom and Canada from 2000 to 2012. It asked whether they raised shares before shares did well. Skill at this was rare: the authors found it \"only among tiny minority of funds\". Indian funds were not in the data, and FinLit found no such study for India.</p>\n<h3>What official bodies say about gold</h3>\n<p>An International Monetary Fund note of July 2026 puts it bluntly: \"Gold is not a consistent hedge against downturns in equity markets.\" It measured a link of nearly zero with the S&amp;P 500, an index of American shares, over 1998 to 2026, one that had \"turned positive since the COVID-19 pandemic\". The same note finds gold a good hedge against interest rate risk. It was written for central banks and is, in its own words, not an \"assessment of gold as a private investment asset\".</p>\n<p>A working paper of the Bank for International Settlements, using monthly data from 1990 to 2026, found that geopolitical risk lifts gold more when financial conditions are loose. By FinLit's reading, bad news alone may not be enough to raise it.</p>\n<h3>An interested voice</h3>\n<p>The World Gold Council speaks for the gold industry. Its March 2026 paper says that 7.5% to 15% in gold would have improved an Indian portfolio of 70% shares and 30% bonds over 19 years. Its note calls these results hypothetical. The period ends in December 2025, one month before gold's high of January 2026 and the fall after it.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Real cases show gold rising in some share falls and dropping beside shares for weeks inside another, and show that a fund's mandate, benchmark or very existence can change under its holders.",
+   "body_html": "<h3>2020: gold rose, and the funds still fell</h3>\n<p>Between 14 January and 23 March 2020 ICICI Prudential's Nifty 50 index fund lost 38.22% and UTI's gold ETF gained 3.12%. The six multi asset funds of today that existed then did not escape. Between the same two dates the middle one lost 25.87%. Measured from each fund's own high in 2020 to its later low, the middle loss was 27.33%, the deepest 32.58% (quant) and the mildest 17.63% (SBI).</p>\n<p>The middle fund needed 127 days from its low to regain that high. The lesson in the numbers is about size: a gain of a few per cent on a small part does not cancel a loss of more than a third on the largest one.</p>\n<h3>29 January to 23 March 2026: shares, gold and silver all fell</h3>\n<p>Gold and silver reached their highest NAVs on 29 January 2026. By the NAV of 2 February gold had lost 15.49% and silver 33.92%, while the equity index fund slipped 1.30%. The middle of 33 multi asset funds lost 4.91% over those days. Kotak's lost most, 8.77%, and one fund, Edelweiss's, gained.</p>\n<p>Then shares gave way too. By 23 March the index fund was down 11.43% from 29 January, gold 21.22%, silver 44.56% and the middle multi asset fund 10.92%. Over those seven and a half weeks short debt gained 0.50%.</p>\n<p>The Bank for International Settlements wrote that the rally in metals \"ended abruptly in late January, in part due to leveraged position unwinds\". It added that in early March they were \"trading more like risk assets than safe havens\". The Reserve Bank of India had tested the rise before it: gold's climb from about US$2,060 at the end of 2023 to US$5,000 by February 2026 was \"consistent with bubble-like behaviour\", by a test that \"is not a conclusive test\".</p>\n<p>The recovery was uneven. On 25 November the index fund stood 2.19% above its level of 29 January, gold 30.24% below and silver 62.01% below.</p>\n<h3>SBI, 2018 and 2023: one fund, two changes</h3>\n<p>AMFI has NAVs of SBI's fund from April 2006, but the scheme document starts its record on 16 May 2018. On that date it was recategorised under SEBI's 2017 circular, with changes to its asset allocation, benchmark and objective. On 31 October 2023 the benchmark changed again: from 45% gilts, 40% Nifty and 15% gold to 45% BSE 500, 40% composite bonds, 10% gold and 5% silver.</p>\n<p>A chart of the NAV since 2006 shows none of this. A reader who compares its falls in 2008 and 2020 is comparing two different mandates under one line.</p>\n<h3>Motilal Oswal, 2025: a multi asset fund that ended</h3>\n<p>Motilal Oswal merged its Multi Asset Fund into its Balanced Advantage Fund at the close of 18 July 2025. Holders who did not agree could leave between 18 June and 17 July. The house's notice, dated 10 June 2025, said the two funds may overlap in shares and bonds, and that the merger would leave one hybrid offering \"except exposure to gold\". The old benchmark had 13% in gold and 2% in silver.</p>\n<p>So people who chose a fund with gold in it became holders of one without that part, unless they left. The merged fund's own record no longer appears among today's schemes, which is one reason why the averages in this document may flatter the group.</p>\n<h3>November 2019: metal in the vault</h3>\n<p>SEBI wrote to fund houses on 28 November 2019 that schemes other than gold ETFs were not allowed to invest in physical gold. Multi asset funds that had some were given 3 months from receiving the letter to rebalance, and could make no fresh purchase. Under the present rules metal may stay in such a fund only after a futures contract settles in it, for up to 180 days.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For the holder, the third part has changed how some falls felt and how the rupee worked for the portfolio; it has also moved the tax on resets from the investor to a later sale.",
+   "body_html": "<h3>Five share falls, asset by asset</h3>\n<p>From April 2007 to November 2026 the equity index fund fell 10% or more from a record high eleven times. The table shows five of them, picked by FinLit, with the other schemes measured between the same two dates. Figures are in per cent.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period</th><th>Equity</th><th>Gold</th><th>Gilts</th><th>Short debt</th><th>Silver</th></tr></thead><tbody><tr><td>8 January to 27 October 2008</td><td>−58.83</td><td>+4.41</td><td>+12.68</td><td>+5.25</td><td>no fund yet</td></tr><tr><td>14 January to 23 March 2020</td><td>−38.22</td><td>+3.12</td><td>+2.62</td><td>−0.39</td><td>no fund yet</td></tr><tr><td>18 October 2021 to 17 June 2022</td><td>−16.69</td><td>+7.60</td><td>−0.70</td><td>+0.70</td><td>no fund yet</td></tr><tr><td>26 September 2024 to 4 March 2025</td><td>−15.58</td><td>+13.70</td><td>+2.34</td><td>+2.87</td><td>+3.18</td></tr><tr><td>2 January to 31 March 2026</td><td>−15.14</td><td>+8.30</td><td>−1.39</td><td>+0.53</td><td>+0.62</td></tr></tbody></table></div>\n<p>Gold ended higher in these five and in nine of the eleven. It lost 2.07% in the fall of July and August 2007, and 14.19% in that of September to December 2016. The two largest falls not in the table are those of 2010-11, when equity lost 26.72% and gold gained 33.33%, and of 2015-16, when they moved −22.03% and +12.50%.</p>\n<p>The path inside was rougher: from 10 to 24 October 2008 gold itself lost 22.51%. Gilts lost a little in two of the five. By month the record is mixed as well. Equity fell in 100 of the 235 months; gold rose in 67 of those and fell in 33, and in 14 months equity, gold and gilts all fell. Eleven falls prove no rule. Inside the last one gold first rose 29.04% to 29 January, then fell beside shares for weeks, as the case above shows.</p>\n<h3>What the rupee did for gold</h3>\n<p>For an Indian holder, gold is also a holding in dollars. The table uses yearly averages of the World Bank's dollar price and the RBI's exchange rate. Duty, GST and local premium are left out.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Yearly averages</th><th>Gold in dollars</th><th>Dollar in rupees</th><th>Gold in rupees</th></tr></thead><tbody><tr><td>2007 to 2025</td><td>+394.0</td><td>+110.8</td><td>+941.4</td></tr><tr><td>2007 to 2012</td><td>+139.7</td><td>+29.2</td><td>+209.7</td></tr><tr><td>2012 to 2018</td><td>−24.0</td><td>+28.0</td><td>−2.7</td></tr><tr><td>2018 to 2025</td><td>+171.1</td><td>+27.5</td><td>+245.6</td></tr></tbody></table></div>\n<p>Over 2007 to 2025 the dollar's rise against the rupee made up 31.8% of gold's rise in rupees, and the metal's own price the rest. The split is made on log changes, so that the two parts add up to the whole. From 2012 to 2018 the rupee's fall hid most of a 24.0% drop in dollars. In 2008, from the January average to the October average, gold fell 9.3% in dollars and still rose 12.3% in rupees. In that share fall it was the exchange rate that helped, not the metal.</p>\n<p>It does not always rescue the holder. From January to November 2026 gold fell 19.6% in dollars and 17.2% in rupees, because the dollar rose only 3.0%. Price history by month is on FinLit's page on <a href=\"/learn/economy/gold-and-metals\">gold and metals</a>.</p>\n<h3>Import duty reaches the NAV</h3>\n<p>Customs duty on gold and silver bars fell from 15% to 6% on 24 July 2024 and went back to 15% on 13 May 2026. UTI's gold ETF lost 9.65% between 18 and 25 July 2024 and rose 5.98% from 12 to 13 May 2026. The dates match. FinLit does not know how much of either move was the duty.</p>\n<h3>Tax on a reset: inside a fund or by hand</h3>\n<p>Go back to the example in which gold grew from ₹1,00,000 to ₹2,50,000. An investor who owns the three parts as separate funds and sells gold worth ₹1,04,000 has a gain of ₹62,400 in it. After the long-term holding period that is taxed at 12.5% with cess: ₹8,112. A multi asset fund makes the same shift with no tax on the gain that day.</p>\n<p>The tax is put off, not removed. If the whole ₹14,60,000 is later sold, the gain is ₹4,60,000. In an equity oriented fund held over 12 months the tax is ₹43,550, if nothing else has used the ₹1,25,000 limit. In an in-between fund held over 24 months it is ₹59,800. Surcharge is ignored in all three sums.</p>\n<p>Nor does a reset by hand always bring a tax bill. Suppose shares had doubled instead, with debt at ₹3,00,000 as before and gold still at ₹1,00,000. Units of an equity oriented fund worth ₹1,95,000 would be sold, with a gain of ₹97,500, inside the yearly limit. The debt fund and the gold fund have tax rules of their own, so the comparison changes from one investor to the next.</p>\n<h3>How many people it touches</h3>\n<p>AMFI counted 62,86,719 folios in the category on 30 November 2026, against 6,14,524 in April 2019. One person can have several folios, so this is not a count of investors. New money less withdrawals came to ₹179.09 crore in November 2026, a small sum beside assets of more than two lakh crore. Where shares, gold and debt in one fund change weight, the orders go to three different markets, and the fund's own size decides how much each of them notices.</p>\n<h3>The record of the funds</h3>\n<p>The table shows the largest fall of each fund from a high inside the period, in per cent. It is FinLit's sum from AMFI's NAVs of regular plans, growth.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Period</th><th>Funds</th><th>Middle fund</th><th>Deepest</th><th>Mildest</th><th>Back at that high by 30 November 2026</th></tr></thead><tbody><tr><td>2008-09</td><td>4</td><td>−8.03</td><td>−54.43</td><td>−5.71</td><td>4 of 4</td></tr><tr><td>2020</td><td>6</td><td>−27.33</td><td>−32.58</td><td>−17.63</td><td>6 of 6</td></tr><tr><td>October 2021 to 2022</td><td>8</td><td>−9.74</td><td>−17.90</td><td>−7.69</td><td>8 of 8</td></tr><tr><td>2024-25</td><td>15</td><td>−9.33</td><td>−16.32</td><td>−0.52</td><td>15 of 15</td></tr><tr><td>January to November 2026</td><td>33</td><td>−10.92</td><td>−13.93</td><td>−1.55</td><td>14 of 33</td></tr></tbody></table></div>\n<p>In 2008-09 there were four funds. Three lost between 5.71% and 8.53%, and ICICI Prudential's lost 54.43%. By FinLit's reading that spread shows different mandates, not one category, and no figure for that period describes the group.</p>\n<p>Set against shares alone, the middle fund lost less in each of the four falls since January 2020. Between the high and the low of the index fund, the middle fund lost 25.87% in 2020 against 38.22% (six funds), and 7.54% in 2021-22 against 16.69% (eight funds). In 2024-25 it lost 7.74% against 15.58% (24 funds), and in early 2026 it was 6.58% against 15.14% (33 funds). By FinLit's reading a smaller share part explains most of that. The same smaller part means less of a gain when shares rise.</p>\n<p>Over any one year ending at a month-end, 31 funds gave 1,880 readings. The middle return was 9.72%, the worst −45.66%, and 8.5% of readings were below zero. Over three years, 15 funds gave 1,301 readings: the middle was 11.20% a year, the worst −2.94%, and six were below zero. Most of these readings come from years in which shares and gold both rose. They are a record, not a promise.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risks are a large share part, a third part that can itself collapse, links between assets that change without notice, and a label that hides how different the funds are.",
+   "body_html": "<ul><li><b>Shares still decide most of the result.</b> In the 36 months to November 2026 the monthly returns of 15 multi asset funds had a middle correlation of +0.86 with the equity index fund and +0.22 with gold. One fund, Edelweiss's, stood apart at +0.21 with equity.</li>\n<li><b>Gold can fall for years.</b> UTI's gold ETF lost 29.80% from August 2013 to July 2015 and was back at its old high only in August 2019. On 30 November 2026 it was 28.22% below its high of 29 January, and the silver ETF 59.72% below.</li>\n<li><b>Correlation is a rear-view mirror.</b> It is worked out from the past, it moved widely in the table above, and in early 2026 gold fell beside shares in weeks when a cushion was wanted.</li>\n<li><b>Silver adds swing, not a new kind of cushion.</b> It moved largely with gold in the short record there is, and fell about twice as far in 2026.</li>\n<li><b>A strong year may be a metal year.</b> In 2025 the middle of 26 funds gained 18.15%. Gold gained 71.51% that year, silver 161.71% and the index fund 11.41%. A return from such a year says little about the next.</li>\n<li><b>The mix rests on a judgement.</b> A manager or a model may raise the wrong part at the wrong time. The scheme documents promise a range, not good timing.</li>\n<li><b>Debt has its own risks.</b> Rates and defaults can hurt the bond part; both are explained in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">debt mutual funds</a>.</li>\n<li><b>The tax group can differ from what the name suggests,</b> and it depends on a yearly average the holder does not see during the year.</li></ul>\n<h3>Limits of the figures here</h3>\n<p>The past of the category is thin. Six of today's funds were there in 2020 and 15 at the start of 2024. Merged and closed funds are missing. The five schemes used for asset returns are single funds, not indices, and their costs are inside the figures. A different index fund or gold ETF would give slightly different numbers.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A multi asset fund can be followed with a few papers its house already publishes: the scheme document, the factsheet, the monthly portfolio and the benchmark note.",
+   "body_html": "<ul><li><b>The actual mix, by month.</b> The table below shows how far funds of one category differ. The <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">portfolio disclosure</a> gives it for every scheme.</li>\n<li><b>Shares after hedging.</b> Sold futures lower the real exposure. Some factsheets print a net figure and some do not.</li>\n<li><b>The benchmark, and its date.</b> A changed benchmark often means a changed mix.</li>\n<li><b>The tax group for the year.</b> The house can say which test its fund met.</li>\n<li><b>The <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">risk-o-meter</a>.</b> It is worked out from everything the fund holds, metals included.</li></ul>\n<h3>Eight funds on one day</h3>\n<p>Percentages of net assets on 30 November 2026, in the words of each house's own paper. The lines are not all built the same way, so they do not add up to a ranking.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund house</th><th>Shares and REITs</th><th>Debt</th><th>Gold, silver, commodities</th><th>Others</th></tr></thead><tbody><tr><td>ICICI Prudential</td><td>Shares 67.09, net 67.19; REITs 0.91</td><td>13.38</td><td>Gold ETF 8.95; commodity 4.12, of which gold futures 2.64</td><td>InvIT 0.38, cash 4.06</td></tr><tr><td>SBI</td><td>Shares 49.55; REITs 5.07</td><td>31.60</td><td>Gold ETF 6.75, silver ETF 3.59</td><td>Cash and others 3.44</td></tr><tr><td>UTI</td><td>Shares 68.61, net 63.59; REITs 3.94</td><td>11.50: bonds 6.95, government 3.67, debt fund units 0.88</td><td>Gold ETF 11.16, silver ETF 2.21</td><td>InvIT 1.12</td></tr><tr><td>Nippon India</td><td>Domestic shares and REITs 61.23, foreign 3.94, no futures</td><td>14.66, and treasury bills and repo 3.86</td><td>Gold ETF 10.31, silver ETF 3.54</td><td>InvIT 2.09</td></tr><tr><td>Tata</td><td>68.24, no share futures</td><td>Government 4.92, debentures 2.88, money market 1.91, securitised 0.77, overnight lending and repo 3.05</td><td>Gold ETF 6.93, silver ETF 1.52; futures bought: gold 3.82, silver 0.45, copper 1.51; metal set against futures sold: silver 3.41, gold 1.24</td><td>InvIT 0.98</td></tr><tr><td>DSP</td><td>Indian shares and REITs 43.38, foreign shares and funds 8.85, index futures bought 9.20, index ETF 5.59</td><td>Bonds and government 6.26, short paper 4.69, overnight 18.00</td><td>Gold ETF 9.85</td><td>InvIT 1.65</td></tr><tr><td>Aditya Birla Sun Life</td><td>Net 68.76, arbitrage 0.47; REITs 3.74</td><td>14.30 with cash</td><td>Gold ETF 9.01, silver ETF 1.57</td><td>InvIT 2.14</td></tr><tr><td>Invesco</td><td>Indian shares 42.83, overseas fund 10.97, share ETFs 9.54, share index funds 0.72</td><td>Government 5.75, corporate 5.11, floating rate 1.99, debt fund units 3.03</td><td>Gold ETF 10.81, silver ETF 2.41</td><td>InvIT 5.60</td></tr></tbody></table></div>\n<p>Invesco held 42.83% in Indian shares directly, and 10.26% more through share ETFs and index funds; UTI held 68.61%, on the same day in the same category. DSP's sheet shows a gold ETF at 9.85% and no other gold line, while its scheme document sets gold at 10% to 50%. That is one day. Prices or withdrawals can cause such a gap, the 30 business days apply, and FinLit claims no breach.</p>\n<p>How far a fund stands from its own peak is another plain figure. On 30 November 2026, 3 of the 37 funds were at their highest NAV; the middle one was 3.04% below its own high and the furthest 9.10%.</p>\n<h3>FinLit's live pages</h3>\n<ul><li><a href=\"/learn/indices/nifty-50\">Nifty 50</a>: the index's level, valuation and returns, for the share part.</li>\n<li><a href=\"/learn/economy/interest-rates-and-bond-yields\">Interest rates and bond yields</a>: the 10-year government yield, for the debt part.</li>\n<li><a href=\"/learn/economy/gold-and-metals\">Gold and metals</a>: monthly prices, for the third part.</li>\n<li><a href=\"/learn/tools/mf-portfolio\">Mutual fund portfolio</a>: shows how many of the same shares appear in up to 30 funds, which helps when a multi asset fund sits beside share funds.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "These are short answers to common questions about multi asset funds, with the terms of this page explained at the end.",
+   "body_html": "<p>Each answer rests on the figures and rules of the sections above.</p><details class=\"kd-dd\"><summary>What is a multi asset allocation fund?</summary><div><p>It is one mutual fund scheme that invests in at least three asset classes, with at least 10% in each of the three. In the funds read for this document those are shares, debt and gold or silver. The holder gets one NAV for the whole mix.</p></div></details>\n<details class=\"kd-dd\"><summary>How much gold does a multi asset fund hold?</summary><div><p>The rule asks for a floor in three classes and does not name gold. In eight funds read for 30 November 2026, gold ETFs alone made up between 6.75% and 11.16% of the fund. Silver and futures came on top in some of them.</p></div></details>\n<details class=\"kd-dd\"><summary>Does gold rise when the share market falls?</summary><div><p>Often, but not always. In eleven falls of 10% or more in the index fund since April 2007 the gold ETF ended higher in nine. By month, gold rose in 67 of the 100 months in which equity fell. Inside the last of the eleven, from 29 January to 23 March 2026, both fell together.</p></div></details>\n<details class=\"kd-dd\"><summary>Are multi asset funds taxed like equity funds?</summary><div><p>Some are and some are not. The test is whether at least 65% of the fund was in listed shares of Indian companies, on a yearly average. Gold and foreign shares do not count towards it by FinLit's reading. The scheme's own paper shows what the house says about its fund.</p></div></details>\n<details class=\"kd-dd\"><summary>Does the investor pay tax when the fund moves money from shares to gold?</summary><div><p>No. A mutual fund's own income is exempt, and the holder has no gain until units are sold or income is paid out. The tax is then worked out on the holder's own purchase and sale of units.</p></div></details>\n<details class=\"kd-dd\"><summary>Do foreign shares count as a separate asset class?</summary><div><p>No. SEBI's note says that foreign securities are not treated as a separate asset class for this category. A fund may own them, but it still needs three other classes with 10% each.</p></div></details>\n<details class=\"kd-dd\"><summary>How often does the fund reset its mix?</summary><div><p>There is no fixed calendar in the strategy pages FinLit read. The manager or a model decides, inside the ranges in the scheme document. If prices push a part outside its range, the fund has 30 business days to bring it back, with up to 60 more if its committee agrees.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a multi asset fund lose money?</summary><div><p>Yes. The middle fund fell 27.33% from its high in 2020 and 10.92% in the first eleven months of 2026. The worst one-year return found was −45.66%, for one fund in the year to November 2008. There were few funds then, with other mandates.</p></div></details>\n<details class=\"kd-dd\"><summary>Is a multi asset fund the same as a balanced advantage fund?</summary><div><p>No. A balanced advantage fund moves between shares and debt and has no fixed minimum in either. A multi asset fund has a floor in three classes. Its share of equity may be steadier, as nine of the 15 documents read keep it between 65% and 80%.</p></div></details>\n<details class=\"kd-dd\"><summary>Does the fund own real gold bars?</summary><div><p>Not by purchase. SEBI allows investment in physical gold and silver only through their ETFs, and that metal belongs to the ETF. A multi asset fund mostly holds units of the ETF or futures. Metal can still reach it when a contract settles, and has to be disposed of within 180 days.</p></div></details>\n<h3>Glossary</h3><p>These are the terms this page uses, in short.</p><ul><li><b>Asset class:</b> A group of holdings that earn their return in a similar way, such as shares, debt or gold.</li>\n<li><b>Multi asset allocation fund:</b> A hybrid scheme with at least 10% in each of at least three asset classes.</li>\n<li><b>Correlation:</b> A number from −1 to +1 that shows how closely two returns moved together in the past.</li>\n<li><b>Rebalancing (reset):</b> Trading the parts of a mix back to their chosen weights.</li>\n<li><b>Passive breach:</b> A part leaving the scheme's stated range because of prices or withdrawals, without a trade by the manager.</li>\n<li><b>Exchange traded commodity derivative:</b> A futures or similar contract on a commodity, such as gold or copper, traded on an exchange.</li>\n<li><b>Composite benchmark:</b> A yardstick built from several indices, each with a fixed weight.</li>\n<li><b>Gilt:</b> A bond issued by the government.</li>\n<li><b>Equity oriented fund:</b> A tax group: over the year, 65% or more of the money was, on average, in domestic companies' listed shares.</li>\n<li><b>Specified mutual fund:</b> A tax group for funds mostly in debt: above 65% in bonds and money market paper, or 65% or more in units of such a fund.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The rules come from SEBI's circulars and the Acts, the mixes from fund houses' own papers, and the correlations, resets and falls are FinLit's sums on AMFI's NAV files.",
+   "body_html": "<h3>Which funds stand behind which figure</h3>\n<p>The record covers all 37 regular plans, growth, printed under the multi asset heading in AMFI's file of 24 December 2026. That was decided before the NAVs were opened. Seven rows were checked against a page of the house's factsheet and agreed: ICICI Prudential, SBI, Aditya Birla Sun Life, Invesco and LIC MF for 30 November 2026, Nippon India and Franklin for 30 October 2026. The remaining 30 stand on AMFI's label. SBI's document names its change of mandate in 2018; for the other older funds no paper from before 2018 was read. Motilal Oswal's merger notice has the word \"draft\" in its file name; it is dated 10 June 2025, and the house's later presentation confirms the merger.</p>\n<h3>Correlations, falls and resets</h3>\n<p>A monthly return compares the last NAV of a month with the last NAV of the month before. Correlation and standard deviation use those returns. A share fall here is a drop of 10% or more of the equity index fund, from a record high to its lowest NAV before that high is regained, counted from April 2007, when the gold ETF's NAVs begin. There were eleven, and the impact section shows five. The dates come from that fund alone, and the other schemes are measured on them. In the table of fund falls each fund has its own high and low inside the period. \"Middle\" is the median. The reset study uses the last NAV of each month and counts neither tax nor cost.</p>\n<h3>Gold in two currencies</h3>\n<p>Dollar prices are the World Bank's monthly averages. Rupee rates are the RBI's yearly averages. For single months of 2008 and 2026 the Federal Reserve's monthly rate was used; it differed from the RBI's by at most 0.19% in the 54 months where both were read.</p>\n<h3>Papers from the houses</h3>\n<p>Ranges and benchmarks come from the scheme documents that opened on AMFI's portal. The eight portfolios are those whose own paper for 30 November 2026 was in hand. UTI marks its sheet provisional and unaudited, and its debt figure is FinLit's total of its bond, government and debt fund lines. Sundaram's is its launch document, with an offer period of 5 to 19 January 2024, so its benchmark may have changed since.</p>\n<h3>Gaps</h3>\n<ul><li>AMFI's expense page showed 22 of 37 funds, so 15 have no cost figure here.</li>\n<li>No study of timing or of gold's use in Indian multi asset funds was found.</li>\n<li>The first dates of the limits on commodity futures, InvITs and overseas money were not traced; those rules carry the date of the Master Circular.</li>\n<li>No order about a multi asset fund came up in one web search of sebi.gov.in or in the SEBI lists named next. That does not show that none exists.</li>\n<li>New rules were searched by title alone, on SEBI's public list pages. The pages seen reach back to 27 October 2026 for circulars, 5 October for press releases and 11 August for consultation papers, and end just before Christmas. SEBI's circulars of 21 March to 26 October 2026 were not all read.</li></ul>\n<h3>Round figures</h3>\n<p>The split of ₹10,00,000 and the values it grows to in the tax sums were made up to show the arithmetic. They forecast nothing.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8.3, 3.8.9, 3.11, 10.9.1, 13.11.2, 13.13.5, 13.16.2 to 13.16.9 and 14.2.4; pages 338 to 342",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulation 39, page 35",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "annexure, hybrid table and note, pages 7 and 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "hybrid table and notes, pages 9 and 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reit25",
+   "publisher": "SEBI",
+   "document": "REITs as equity related instruments, HO/24/13/12(1)2025-IMD-POD-2/I/157/2025",
+   "section": "para 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1764328394148.pdf",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reb22",
+   "publisher": "SEBI",
+   "document": "Timelines for rebalancing of portfolios, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39",
+   "section": "paras 1(a), 1(b) and 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "items 48 and 114, pages 50 and 133",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 76, 196, 197, 198, 393; Schedule VII serial 20",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "section 2 and First Schedule",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi",
+   "publisher": "AMFI",
+   "document": "Monthly reports, April 2019 to November 2026 (92 files)",
+   "section": "hybrid schemes block; address given is November 2026",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "navall",
+   "publisher": "AMFI",
+   "document": "Latest NAV of all schemes",
+   "section": "multi asset allocation heading, regular growth rows",
+   "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "regular growth rows named in the fact, to 30 November 2026",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "multi asset fund, PDF pages 137 and 138; gilt fund page 227; short term fund page 203",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "multi asset fund, PDF pages 72 and 73",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslfs",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "pages 105, 118 and 119",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pages 70 and 72",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pn",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Monthly portfolio of all schemes as on 30 November 2026",
+   "section": "sheet MF, Nippon India Multi Asset Allocation Fund; no release date printed",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pt",
+   "publisher": "Tata Mutual Fund",
+   "document": "Monthly portfolio as on 30 November 2026",
+   "section": "sheet TMAOF, Tata Multi Asset Allocation Fund; no release date printed",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/Monthly%20Portfolio%20as%20on%2030th%20November%202026.xlsx",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pd",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio as on 30 November 2026",
+   "section": "sheet MULTIASSET, DSP Multi Asset Allocation Fund; no release date printed",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pu",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios as on 30 November 2026",
+   "section": "exposure file, UTI Multi Asset Allocation Fund; no release date printed",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ia",
+   "publisher": "The Investment Association (United Kingdom)",
+   "document": "Fund sector definitions",
+   "section": "Mixed Investment sectors",
+   "url": "https://www.theia.org/industry-data/fund-sectors/definitions",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecb",
+   "publisher": "European Central Bank",
+   "document": "Definitions of attributes on the investment funds list, October 2018",
+   "section": "investment policy, mixed",
+   "url": "https://www.ecb.europa.eu/stats/pdf/money/definitionsofattributesontheIFslisten201810.pdf",
+   "published": "2018-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidic",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Scheme Information Document, ICICI Prudential Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/712.pdf",
+   "published": "2026-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidsb",
+   "publisher": "SBI Mutual Fund",
+   "document": "Scheme Information Document, SBI Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/11606.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidut",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme Information Document, UTI Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/4279.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidni",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Scheme Information Document, Nippon India Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/12137.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidta",
+   "publisher": "Tata Mutual Fund",
+   "document": "Scheme Information Document, Tata Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/12084.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidds",
+   "publisher": "DSP Mutual Fund",
+   "document": "Scheme Information Document, DSP Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13765.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidab",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Scheme Information Document, Aditya Birla Sun Life Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13528.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidin",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Scheme Information Document, Invesco India Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/14052.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidax",
+   "publisher": "Axis Mutual Fund",
+   "document": "Scheme Information Document, Axis Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/4721.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidqu",
+   "publisher": "quant Mutual Fund",
+   "document": "Scheme Information Document, quant Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/461.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidhd",
+   "publisher": "HDFC Mutual Fund",
+   "document": "Scheme Information Document, HDFC Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/1450.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidwo",
+   "publisher": "WhiteOak Capital Mutual Fund",
+   "document": "Scheme Information Document, WhiteOak Capital Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13647.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidqm",
+   "publisher": "Quantum Mutual Fund",
+   "document": "Scheme Information Document, Quantum Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13880.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidmi",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Scheme Information Document, Mirae Asset Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13843.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidsu",
+   "publisher": "Sundaram Mutual Fund",
+   "document": "Scheme Information Document for the launch of January 2024, Sundaram Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13834.pdf",
+   "published": "2023-12-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sidko",
+   "publisher": "Kotak Mutual Fund",
+   "document": "Scheme Information Document, Kotak Multi Asset Allocation Fund",
+   "section": "asset allocation, strategy, benchmark and tax pages named in each fact",
+   "url": "https://portal.amfiindia.com/spages/13768.pdf",
+   "published": "2026-11-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Total expense ratio of mutual fund schemes, November 2026",
+   "section": "multi asset allocation category, rows dated 30 November 2026",
+   "url": "https://www.amfiindia.com/ter-of-mf-schemes",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi132",
+   "publisher": "Reserve Bank of India",
+   "document": "Handbook of Statistics on Indian Economy 2025-26, Table 132",
+   "section": "rupees per US dollar, calendar-year average",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23957",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi205",
+   "publisher": "Reserve Bank of India",
+   "document": "Handbook of Statistics on Indian Economy 2025-26, Table 205",
+   "section": "rupees per US dollar, monthly average, January 2022 to June 2026",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24030",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fed",
+   "publisher": "Federal Reserve Board, H.10 (series EXINUS on the St. Louis Fed site)",
+   "document": "Indian rupees to one US dollar, monthly average",
+   "section": "2007 to November 2026",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXINUS",
+   "published": "2026-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pink",
+   "publisher": "World Bank",
+   "document": "Commodity Price Data (The Pink Sheet), monthly prices",
+   "section": "gold and silver columns; updated on December 02, 2026",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "published": "2026-12-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbb",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI Bulletin, May 2026, State of the Economy",
+   "section": "footnote 7",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24176",
+   "published": "2026-05-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mpr26",
+   "publisher": "Reserve Bank of India",
+   "document": "Monetary Policy Report, April 2026",
+   "section": "Box I.1, Bubble Dynamics in Gold Prices?",
+   "url": "https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24106",
+   "published": "2026-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bs24",
+   "publisher": "Ministry of Finance, Government of India",
+   "document": "Budget Speech 2024-2025",
+   "section": "para 128 and the customs duty table",
+   "url": "https://www.indiabudget.gov.in/doc/bspeech/bs2024_25.pdf",
+   "published": "2024-07-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "imf",
+   "publisher": "International Monetary Fund",
+   "document": "Gold in Central Bank Reserves, IMF Note 2026/007",
+   "section": "pages 4 and 9 and what follows",
+   "url": "https://www.imf.org/-/media/files/publications/imf-notes/2026/english/insea2026007.pdf",
+   "published": "2026-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bisqr",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Quarterly Review, March 2026",
+   "section": "Markets recalibrate amid shifting currents",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2603a.pdf",
+   "published": "2026-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bis1380",
+   "publisher": "Bank for International Settlements",
+   "document": "Working Paper 1380, Chasing El Dorado",
+   "section": "abstract, page 1 of the paper",
+   "url": "https://www.bis.org/publications/working-paper-1380-chasing-el-dorado-gold-under-shifting-geopolitical-and-financial-condition.pdf",
+   "published": "2026-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "wgc",
+   "publisher": "World Gold Council (the gold industry's own body, an interested party)",
+   "document": "Why gold in 2026? An anchor for Indian portfolios",
+   "section": "charts 4 and 6 and their notes; data as of 17 March 2026",
+   "url": "https://www.gold.org/goldhub/research/why-gold-2026-anchor-indian-portfolios",
+   "published": "2026",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "city",
+   "publisher": "City, University of London (author copy)",
+   "document": "Clare, Sherman and Thomas, Multi-asset class mutual funds: Can they time the market? Evidence from the US, UK and Canada, Research in International Business and Finance 36",
+   "section": "full paper; abstract page 1 and conclusions page 14 of the paper",
+   "url": "https://openaccess.city.ac.uk/id/eprint/17844/1/MULTI%20ASSET%20CLASS%20FUNDS.pdf",
+   "published": "2016",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "momerge",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Notice cum addendum on the merger of Motilal Oswal Multi Asset Fund",
+   "section": "points 1 to 9, page 1",
+   "url": "https://www.motilaloswalmf.com/CMS/assets/uploads/Documents/b0d3c-motilal-oswal-merger-notice-draft-2-.pdf",
+   "published": "2025-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mopres",
+   "publisher": "Motilal Oswal Mutual Fund",
+   "document": "Presentation, Motilal Oswal Balanced Advantage Fund, June 2026",
+   "section": "note on page 20",
+   "url": "https://www.motilaloswalmf.com/content/dam/motilal-mf/downloads/mf/presentations/2026/jul/presentation-motilal-oswal-balanced-advantage-fund-june-2026.pdf",
+   "published": "2026-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "egr",
+   "publisher": "SEBI",
+   "document": "Framework for Electronic Gold Receipts and vaulting services, HO/47/16/13(18)2026-MRD-POD1/I/27778/2026",
+   "section": "paras 1 to 4, page 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797421603889.pdf",
+   "published": "2026-12-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "start date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bd22",
+   "publisher": "SEBI",
+   "document": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026, press release",
+   "section": "item G, pages 15 and 16",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798102768606.pdf",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "SEBI's row for the category: \"Invests in at least three asset classes with a minimum allocation of at least 10% each in all three asset classes\".",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 5, page 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "The 2017 circular used the same words for the category.",
+   "value": 10,
+   "unit": "%",
+   "source": "c17",
+   "locator": "annexure, hybrid table, pages 7 and 8",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f003",
+   "text": "The type line of a scheme names its three classes: \"An open ended scheme investing in _ , _ ,___ (mention the three different asset classes)\".",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3 row 5, page 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "\"Foreign securities will not be treated as a separate asset class.\" The 2017 circular carried the same note.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3 note (b), page 38",
+   "as_of": "2026-03-20",
+   "also": [
+    "c17"
+   ]
+  },
+  {
+   "id": "f005",
+   "text": "New in February 2026: the residual part of a hybrid scheme may go to InvITs (not in arbitrage funds), exchange traded commodity derivatives, gold ETFs and silver ETFs, within the ceilings.",
+   "value": null,
+   "unit": null,
+   "source": "c26",
+   "locator": "hybrid table notes, pages 9 and 10; now para 3.8.3 note (a), page 38",
+   "as_of": "2026-02-26",
+   "also": [
+    "mc26"
+   ]
+  },
+  {
+   "id": "f006",
+   "text": "SEBI does not print a closed list of asset classes for this category. By FinLit's reading the three classes are those the scheme names in its type line.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3, pages 37 and 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "Commodity derivatives: a multi asset scheme may hold up to 30% of NAV in them, another hybrid scheme 10%, and up to 10% in any one commodity. The 10% for one commodity does not bind investments through gold or silver ETFs. No net short position in a commodity is allowed.",
+   "value": 30,
+   "unit": "% of NAV",
+   "source": "mc26",
+   "locator": "paras 13.16.3 and 13.16.9, pages 221 and 222",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "A fund may not buy metal itself except through gold and silver ETFs. Gold or silver received when a contract settles must be sold within 180 calendar days.",
+   "value": 180,
+   "unit": "calendar days",
+   "source": "mc26",
+   "locator": "para 13.16.2, page 221",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "REITs count as equity related instruments from 1 January 2026. InvITs stay hybrid instruments.",
+   "value": null,
+   "unit": null,
+   "source": "reit25",
+   "locator": "para 1; now para 13.13, pages 216 and 217",
+   "as_of": "2026-01-01",
+   "also": [
+    "mc26"
+   ]
+  },
+  {
+   "id": "f010",
+   "text": "InvIT limits: 10% of the units of one issuer across the house, 10% of a scheme's NAV in all, 5% in one issuer.",
+   "value": 10,
+   "unit": "% of NAV",
+   "source": "mc26",
+   "locator": "para 13.13.5, page 217",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "Foreign holdings share industry ceilings: US$1 billion for a fund house and US$7 billion for all; for overseas ETFs US$300 million and US$1 billion.",
+   "value": 7,
+   "unit": "US$ billion",
+   "source": "mc26",
+   "locator": "para 13.11.2, page 211",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f012",
+   "text": "Funds value physical gold and silver at the polled spot prices of Indian exchanges. The paragraph's footnote names SEBI's circular of 26 February 2026.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 10.9.1 and footnote 285, pages 182 and 183",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f013",
+   "text": "A passive breach of the scheme document's ranges must be set right within 30 business days, and the investment committee may add up to 60 more.",
+   "value": 30,
+   "unit": "business days",
+   "source": "reb22",
+   "locator": "paras 1 and 2; now para 3.11 of the Master Circular",
+   "as_of": "2022-07-01",
+   "also": [
+    "mc26"
+   ]
+  },
+  {
+   "id": "f014",
+   "text": "A Multi Asset Allocation fund of funds is a separate kind: at least 10% each in equity, debt and commodity based schemes, with only gold and silver passive schemes on the commodity side.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "page 342",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f015",
+   "text": "Life Cycle Funds follow the multi asset benchmark framework, and their mix changes as the maturity comes nearer.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "pages 338 to 340",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f016",
+   "text": "SEBI told AMFI on 13 June 2023 that the index chosen for each asset class, and its weight, may not be changed ad hoc, only after due process with SEBI's prior intimation or approval. The weights are to suit the scheme's pattern: a debt weight of 50% for a scheme that generally has 10% in debt should not happen.",
+   "value": null,
+   "unit": null,
+   "source": "let",
+   "locator": "item 114, page 133",
+   "as_of": "2023-06-13"
+  },
+  {
+   "id": "f017",
+   "text": "Multi asset funds also show the Sensex or Nifty as an additional benchmark.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 14.2.4, page 233",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f018",
+   "text": "The 2026 Regulations let a scheme invest in gold and silver and in gold or silver related instruments, beside securities.",
+   "value": null,
+   "unit": null,
+   "source": "regs26",
+   "locator": "regulation 39, page 35",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f019",
+   "text": "Ranges the scheme documents allow, 15 funds read. Nine hold equity at 65% to 80%. Invesco and WhiteOak Capital may go from 10% to 80%. In figures: ICICI Prudential, 65-80, 10-35, 10-30, Up to 50% overseas, page 11; SBI, 35-80, 10-55, 10-55, Up to 35% overseas, page 9; UTI, 65-80, 10-25, 10-25, Up to 10% overseas, page 12; Nippon India, 50-80, with foreign shares, 10-35, 10-30, Up to 35% overseas, page 7; Tata, 65-80, 10-25, 10-25, will not invest overseas, page 10; DSP, 35-80, 10-50, Gold 10-50; other commodities 0-20, Up to 50% overseas, page 15; Aditya Birla Sun Life, 65-80, 10-25, 10-25, Up to 20% overseas, page 12; Invesco, 10-80, 10-80, Gold and silver ETFs 10-50; derivatives 0-30, Up to 35% overseas, page 9; Axis, 65-80, 10-30, 10-30, Up to 35% overseas, page 11; quant, 65-80, 10-25, 10-25, Up to 20% overseas, page 11; HDFC, 65-80, 10-25, 10-25, Up to 35% overseas, page 12; WhiteOak Capital, 10-80, 10-80, 10-50, Up to 35% overseas, page 9; Quantum, 35-65, 25-55, Gold 10-20, none overseas, page 11; Mirae Asset, 65-80, 10-25, 10-25, Up to 15% overseas, page 10; Kotak, 65-80, 10-25, 10-25, Up to 15% overseas, page 9.",
+   "value": 65,
+   "unit": "%",
+   "source": "sidic",
+   "locator": "each document's asset allocation table; page in the last column; the foreign limit is on that page or the next",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "ICICI Prudential",
+     "65-80",
+     "10-35",
+     "10-30",
+     "Up to 50% overseas",
+     "page 11"
+    ],
+    [
+     "SBI",
+     "35-80",
+     "10-55",
+     "10-55",
+     "Up to 35% overseas",
+     "page 9"
+    ],
+    [
+     "UTI",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 10% overseas",
+     "page 12"
+    ],
+    [
+     "Nippon India",
+     "50-80, with foreign shares",
+     "10-35",
+     "10-30",
+     "Up to 35% overseas",
+     "page 7"
+    ],
+    [
+     "Tata",
+     "65-80",
+     "10-25",
+     "10-25",
+     "will not invest",
+     "page 10"
+    ],
+    [
+     "DSP",
+     "35-80",
+     "10-50",
+     "Gold 10-50; other commodities 0-20",
+     "Up to 50% overseas",
+     "page 15"
+    ],
+    [
+     "Aditya Birla Sun Life",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 20% overseas",
+     "page 12"
+    ],
+    [
+     "Invesco",
+     "10-80",
+     "10-80",
+     "Gold and silver ETFs 10-50; derivatives 0-30",
+     "Up to 35% overseas",
+     "page 9"
+    ],
+    [
+     "Axis",
+     "65-80",
+     "10-30",
+     "10-30",
+     "Up to 35% overseas",
+     "page 11"
+    ],
+    [
+     "quant",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 20% overseas",
+     "page 11"
+    ],
+    [
+     "HDFC",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 35% overseas",
+     "page 12"
+    ],
+    [
+     "WhiteOak Capital",
+     "10-80",
+     "10-80",
+     "10-50",
+     "Up to 35% overseas",
+     "page 9"
+    ],
+    [
+     "Quantum",
+     "35-65",
+     "25-55",
+     "Gold 10-20",
+     "none",
+     "page 11"
+    ],
+    [
+     "Mirae Asset",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 15% overseas",
+     "page 10"
+    ],
+    [
+     "Kotak",
+     "65-80",
+     "10-25",
+     "10-25",
+     "Up to 15% overseas",
+     "page 9"
+    ]
+   ],
+   "rows_columns": [
+    "Fund house",
+    "Equity %",
+    "Debt %",
+    "Gold, silver, commodities %",
+    "Foreign",
+    "PDF page"
+   ],
+   "also": [
+    "sidsb",
+    "sidut",
+    "sidni",
+    "sidta",
+    "sidds",
+    "sidab",
+    "sidin",
+    "sidax",
+    "sidqu",
+    "sidhd",
+    "sidwo",
+    "sidqm",
+    "sidmi",
+    "sidko"
+   ]
+  },
+  {
+   "id": "f020",
+   "text": "ICICI Prudential: the split is decided after weighing market conditions, interest rates, inflation and company results. In-house models may be used.",
+   "value": null,
+   "unit": null,
+   "source": "sidic",
+   "locator": "investment strategies, pages 16 and 17",
+   "as_of": "2026-11-28"
+  },
+  {
+   "id": "f021",
+   "text": "UTI: \"Allocation to the above-mentioned asset classes will be based on our proprietary models.\"",
+   "value": null,
+   "unit": null,
+   "source": "sidut",
+   "locator": "investment strategies, page 15",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f022",
+   "text": "Invesco: a framework gives signals and the fund managers' own view is laid over them.",
+   "value": null,
+   "unit": null,
+   "source": "sidin",
+   "locator": "investment strategy, page 11",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f023",
+   "text": "HDFC: the manager raises equity when valuations are attractive and cuts it when markets get expensive or volatile.",
+   "value": null,
+   "unit": null,
+   "source": "sidhd",
+   "locator": "investment strategies, page 14",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f024",
+   "text": "Quantum: the split depends on relative valuation, using price to earnings against history and earnings yield against bond yield.",
+   "value": null,
+   "unit": null,
+   "source": "sidqm",
+   "locator": "investment strategies, pages 13 and 14",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f025",
+   "text": "quant: decisions follow its own framework of valuation, liquidity, risk appetite and time.",
+   "value": null,
+   "unit": null,
+   "source": "sidqu",
+   "locator": "investment strategies, page 13",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f026",
+   "text": "WhiteOak Capital may use an in-house model as broad guidance on the mix.",
+   "value": null,
+   "unit": null,
+   "source": "sidwo",
+   "locator": "investment strategies, page 13",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f027",
+   "text": "None of the strategy pages read prints a fixed calendar for resetting the mix.",
+   "value": null,
+   "unit": null,
+   "source": "sidic",
+   "locator": "strategy pages of the documents of ICICI Prudential, UTI, Invesco, HDFC, Quantum, quant, WhiteOak Capital, Kotak and DSP",
+   "as_of": "2026-11-30",
+   "also": [
+    "sidut",
+    "sidin",
+    "sidhd",
+    "sidqm",
+    "sidqu",
+    "sidwo",
+    "sidko",
+    "sidds"
+   ]
+  },
+  {
+   "id": "f028",
+   "text": "Axis tells investors its asset classes \"have historically had low correlation with each other\".",
+   "value": null,
+   "unit": null,
+   "source": "sidax",
+   "locator": "investment strategies, page 15",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f029",
+   "text": "Main benchmarks, 16 funds, Sundaram's from its launch document of January 2024: equity weight runs from 30% to 65%, and gold, silver and commodity weights together from 10% to 25%. In figures: ICICI Prudential, 65, 25, Gold 6, silver 1, commodity index 3; SBI, 45, 40, Gold 10, silver 5; UTI, 65, 25, Gold 7, silver 2, commodity index 1; Nippon India, 50, 15, Gold 10, silver 5, World shares 20; Tata, 65, 15, Commodity index 20; DSP, 40, 20, Gold 15, commodity index 5, World shares 20; Aditya Birla Sun Life, 65, 25, Gold 5, silver 5; Invesco, 60, 30, Gold 5, silver 5; Axis, 65, 20, Gold 7.5, silver 7.5; quant, 65, 15, Commodity index 20; HDFC, 65, 22.5, Gold 10, silver 2.5; WhiteOak Capital, 30, 50, Gold 16, silver 1, commodity index 3; Quantum, 40, 45, Gold 15; Mirae Asset, 65, 25, Gold 7.5, silver 2.5; Kotak, 65, 25, Gold 5, silver 5; Sundaram, 65, 10, Gold 25.",
+   "value": 30,
+   "unit": "%",
+   "source": "sidic",
+   "locator": "first page of each document; Sundaram page 4, Mirae Asset page 4",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "ICICI Prudential",
+     "65",
+     "25",
+     "Gold 6, silver 1, commodity index 3",
+     ""
+    ],
+    [
+     "SBI",
+     "45",
+     "40",
+     "Gold 10, silver 5",
+     ""
+    ],
+    [
+     "UTI",
+     "65",
+     "25",
+     "Gold 7, silver 2, commodity index 1",
+     ""
+    ],
+    [
+     "Nippon India",
+     "50",
+     "15",
+     "Gold 10, silver 5",
+     "World shares 20"
+    ],
+    [
+     "Tata",
+     "65",
+     "15",
+     "Commodity index 20",
+     ""
+    ],
+    [
+     "DSP",
+     "40",
+     "20",
+     "Gold 15, commodity index 5",
+     "World shares 20"
+    ],
+    [
+     "Aditya Birla Sun Life",
+     "65",
+     "25",
+     "Gold 5, silver 5",
+     ""
+    ],
+    [
+     "Invesco",
+     "60",
+     "30",
+     "Gold 5, silver 5",
+     ""
+    ],
+    [
+     "Axis",
+     "65",
+     "20",
+     "Gold 7.5, silver 7.5",
+     ""
+    ],
+    [
+     "quant",
+     "65",
+     "15",
+     "Commodity index 20",
+     ""
+    ],
+    [
+     "HDFC",
+     "65",
+     "22.5",
+     "Gold 10, silver 2.5",
+     ""
+    ],
+    [
+     "WhiteOak Capital",
+     "30",
+     "50",
+     "Gold 16, silver 1, commodity index 3",
+     ""
+    ],
+    [
+     "Quantum",
+     "40",
+     "45",
+     "Gold 15",
+     ""
+    ],
+    [
+     "Mirae Asset",
+     "65",
+     "25",
+     "Gold 7.5, silver 2.5",
+     ""
+    ],
+    [
+     "Kotak",
+     "65",
+     "25",
+     "Gold 5, silver 5",
+     ""
+    ],
+    [
+     "Sundaram",
+     "65",
+     "10",
+     "Gold 25",
+     ""
+    ]
+   ],
+   "rows_columns": [
+    "Fund house",
+    "Indian equity %",
+    "Debt %",
+    "Metals and commodities %",
+    "Foreign %"
+   ],
+   "also": [
+    "sidsb",
+    "sidut",
+    "sidni",
+    "sidta",
+    "sidds",
+    "sidab",
+    "sidin",
+    "sidax",
+    "sidqu",
+    "sidhd",
+    "sidwo",
+    "sidqm",
+    "sidmi",
+    "sidko",
+    "sidsu"
+   ]
+  },
+  {
+   "id": "f030",
+   "text": "What eight funds held on 30 November 2026, as a share of net assets, in the words of each house's own paper. In figures: ICICI Prudential, Shares 67.09, net 67.19; REITs 0.91, 13.38, Gold ETF 8.95; commodity 4.12, of which gold futures 2.64, InvIT 0.38, cash 4.06; SBI, Shares 49.55; REITs 5.07, 31.60, Gold ETF 6.75, silver ETF 3.59, Cash and others 3.44; UTI, Shares 68.61, net 63.59; REITs 3.94, 11.50: bonds 6.95, government 3.67, debt fund units 0.88, Gold ETF 11.16, silver ETF 2.21, InvIT 1.12; Nippon India, Domestic shares and REITs 61.23, foreign 3.94, no futures, 14.66, and treasury bills and repo 3.86, Gold ETF 10.31, silver ETF 3.54, InvIT 2.09; Tata, 68.24, no share futures, Government 4.92, debentures 2.88, money market 1.91, securitised 0.77, overnight lending and repo 3.05, Gold ETF 6.93, silver ETF 1.52; futures bought: gold 3.82, silver 0.45, copper 1.51; metal set against futures sold: silver 3.41, gold 1.24, InvIT 0.98; DSP, Indian shares and REITs 43.38, foreign shares and funds 8.85, index futures bought 9.20, index ETF 5.59, Bonds and government 6.26, short paper 4.69, overnight 18.00, Gold ETF 9.85, InvIT 1.65; Aditya Birla Sun Life, Net 68.76, arbitrage 0.47; REITs 3.74, 14.30 with cash, Gold ETF 9.01, silver ETF 1.57, InvIT 2.14; Invesco, Indian shares 42.83, overseas fund 10.97, share ETFs 9.54, share index funds 0.72, Government 5.75, corporate 5.11, floating rate 1.99, debt fund units 3.03, Gold ETF 10.81, silver ETF 2.41, InvIT 5.60.",
+   "value": null,
+   "unit": "% of net assets",
+   "source": "icfs",
+   "locator": "ICICI Prudential pages 137 and 138; SBI pages 72 and 73; Aditya Birla Sun Life pages 105, 118 and 119; Invesco pages 70 and 72; the others from their portfolio files",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "ICICI Prudential",
+     "Shares 67.09, net 67.19; REITs 0.91",
+     "13.38",
+     "Gold ETF 8.95; commodity 4.12, of which gold futures 2.64",
+     "InvIT 0.38, cash 4.06"
+    ],
+    [
+     "SBI",
+     "Shares 49.55; REITs 5.07",
+     "31.60",
+     "Gold ETF 6.75, silver ETF 3.59",
+     "Cash and others 3.44"
+    ],
+    [
+     "UTI",
+     "Shares 68.61, net 63.59; REITs 3.94",
+     "11.50: bonds 6.95, government 3.67, debt fund units 0.88",
+     "Gold ETF 11.16, silver ETF 2.21",
+     "InvIT 1.12"
+    ],
+    [
+     "Nippon India",
+     "Domestic shares and REITs 61.23, foreign 3.94, no futures",
+     "14.66, and treasury bills and repo 3.86",
+     "Gold ETF 10.31, silver ETF 3.54",
+     "InvIT 2.09"
+    ],
+    [
+     "Tata",
+     "68.24, no share futures",
+     "Government 4.92, debentures 2.88, money market 1.91, securitised 0.77, overnight lending and repo 3.05",
+     "Gold ETF 6.93, silver ETF 1.52; futures bought: gold 3.82, silver 0.45, copper 1.51; metal set against futures sold: silver 3.41, gold 1.24",
+     "InvIT 0.98"
+    ],
+    [
+     "DSP",
+     "Indian shares and REITs 43.38, foreign shares and funds 8.85, index futures bought 9.20, index ETF 5.59",
+     "Bonds and government 6.26, short paper 4.69, overnight 18.00",
+     "Gold ETF 9.85",
+     "InvIT 1.65"
+    ],
+    [
+     "Aditya Birla Sun Life",
+     "Net 68.76, arbitrage 0.47; REITs 3.74",
+     "14.30 with cash",
+     "Gold ETF 9.01, silver ETF 1.57",
+     "InvIT 2.14"
+    ],
+    [
+     "Invesco",
+     "Indian shares 42.83, overseas fund 10.97, share ETFs 9.54, share index funds 0.72",
+     "Government 5.75, corporate 5.11, floating rate 1.99, debt fund units 3.03",
+     "Gold ETF 10.81, silver ETF 2.41",
+     "InvIT 5.60"
+    ]
+   ],
+   "rows_columns": [
+    "Fund house",
+    "Equity",
+    "Debt",
+    "Gold and silver",
+    "Others"
+   ],
+   "also": [
+    "sbifs",
+    "pu",
+    "pn",
+    "pt",
+    "pd",
+    "abslfs",
+    "invfs"
+   ]
+  },
+  {
+   "id": "f031",
+   "text": "Two funds of the same category on the same day: Invesco held 42.83% in Indian shares directly, UTI 68.61%. Invesco also held 10.26% in Indian shares through share ETFs (9.54%) and share index funds (0.72%).",
+   "value": 42.83,
+   "unit": "% of net assets",
+   "source": "invfs",
+   "locator": "page 72; UTI exposure file",
+   "as_of": "2026-11-30",
+   "also": [
+    "pu"
+   ]
+  },
+  {
+   "id": "f032",
+   "text": "UTI had sold stock futures worth 5.02% of the fund, so its equity was 68.61% gross and 63.59% net. Its debt lines were listed debt 6.95%, government securities 3.67% and debt fund units 0.88%, together 11.50%. REITs were 3.94%, InvITs 1.12%, the gold ETF 11.16% and the silver ETF 2.21%. The sheet is marked provisional and unaudited.",
+   "value": 5.02,
+   "unit": "% of net assets",
+   "source": "pu",
+   "locator": "exposure file, scheme rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f033",
+   "text": "ICICI Prudential's fund had ₹87,207.66 crore, 41.29% of the whole category.",
+   "value": 87207.66,
+   "unit": "₹ crore",
+   "source": "icfs",
+   "locator": "page 137; share worked by FinLit",
+   "as_of": "2026-11-30",
+   "also": [
+    "amfi"
+   ]
+  },
+  {
+   "id": "f034",
+   "text": "Tata's sheet shows silver of 3.41% and gold of 1.24% held as metal, with futures of the same quantity sold against them: an arbitrage position by FinLit's reading. It also had futures bought: gold 3.82%, silver 0.45%, copper 1.51%.",
+   "value": 3.41,
+   "unit": "% of net assets",
+   "source": "pt",
+   "locator": "sheet TMAOF, commodity rows",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f035",
+   "text": "DSP's sheet shows a gold ETF at 9.85% of net assets and no other gold line. Its scheme document gives gold a range of 10% to 50%.",
+   "value": 9.85,
+   "unit": "% of net assets",
+   "source": "pd",
+   "locator": "sheet MULTIASSET; scheme document page 15",
+   "as_of": "2026-11-30",
+   "also": [
+    "sidds"
+   ]
+  },
+  {
+   "id": "f036",
+   "text": "Series used: ICICI Prudential Nifty 50 Index Fund for equity, ICICI Prudential Gilt Fund and Short Term Fund for debt, UTI Gold ETF for gold, ICICI Prudential Silver ETF for silver. All are after the fund's own costs.",
+   "value": null,
+   "unit": null,
+   "source": "nav",
+   "locator": "codes 101349, 100369, 101758, 105463, 149464",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f037",
+   "text": "Correlation of monthly returns, whole record to November 2026, with the lowest, highest and latest of every 36-month run. FinLit calculation. In figures: Equity and gold, 235, May 2007, -0.13, -0.5, 0.11, -0.12; Equity and gilt, 247, May 2006, 0.05, -0.25, 0.57, 0.52; Equity and short-term debt, 247, May 2006, 0.19, -0.18, 0.7, 0.43; Gold and gilt, 235, May 2007, -0.11, -0.55, 0.35, 0.06; Gold and short-term debt, 235, May 2007, -0.04, -0.58, 0.36, -0.09; Equity and silver, 58, February 2022, -0.11, -0.24, -0.03, -0.16; Gold and silver, 58, February 2022, 0.79, 0.54, 0.79, 0.79; Gilt and silver, 58, February 2022, 0.05, -0.11, 0.23, 0.02.",
+   "value": -0.13,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Equity and gold",
+     235,
+     "May 2007",
+     -0.13,
+     -0.5,
+     0.11,
+     -0.12
+    ],
+    [
+     "Equity and gilt",
+     247,
+     "May 2006",
+     0.05,
+     -0.25,
+     0.57,
+     0.52
+    ],
+    [
+     "Equity and short-term debt",
+     247,
+     "May 2006",
+     0.19,
+     -0.18,
+     0.7,
+     0.43
+    ],
+    [
+     "Gold and gilt",
+     235,
+     "May 2007",
+     -0.11,
+     -0.55,
+     0.35,
+     0.06
+    ],
+    [
+     "Gold and short-term debt",
+     235,
+     "May 2007",
+     -0.04,
+     -0.58,
+     0.36,
+     -0.09
+    ],
+    [
+     "Equity and silver",
+     58,
+     "February 2022",
+     -0.11,
+     -0.24,
+     -0.03,
+     -0.16
+    ],
+    [
+     "Gold and silver",
+     58,
+     "February 2022",
+     0.79,
+     0.54,
+     0.79,
+     0.79
+    ],
+    [
+     "Gilt and silver",
+     58,
+     "February 2022",
+     0.05,
+     -0.11,
+     0.23,
+     0.02
+    ]
+   ],
+   "rows_columns": [
+    "Pair",
+    "Months",
+    "From",
+    "Whole record",
+    "Lowest 36 months",
+    "Highest 36 months",
+    "Latest 36 months"
+   ]
+  },
+  {
+   "id": "f038",
+   "text": "Equity and gold: −0.13 over 235 months. Of 200 runs of 36 months, 189 were below zero; the range was −0.50 to +0.11.",
+   "value": -0.13,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f039",
+   "text": "Equity and gilts: +0.05 over 247 months, but +0.52 in the latest 36 months. The 36-month figure has run from −0.25 to +0.57.",
+   "value": 0.05,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f040",
+   "text": "Gold and silver: +0.79 over 58 months from February 2022. Two metals are not two independent holdings on this record.",
+   "value": 0.79,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f041",
+   "text": "Equity and silver: −0.11 over only 58 months, too few for a firm reading.",
+   "value": -0.11,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f042",
+   "text": "Equity fell in 100 of 235 months. Gold rose in 67 of those and fell in 33; gold, gilts and equity all fell together in 14.",
+   "value": 67,
+   "unit": "months",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f043",
+   "text": "In the 23 months when equity lost 5% or more, the averages were equity −9.62%, gold +2.64%, gilt +1.02%, short-term debt +0.51%. Gold rose in 16 of the 23.",
+   "value": 23,
+   "unit": "months",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f044",
+   "text": "Monthly swings (standard deviation) over the same 235 months: equity 5.91%, gold 5.03%, gilt 1.86%, short-term debt 0.68%. Gold moved almost as much as shares.",
+   "value": 5.03,
+   "unit": "% a month",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f045",
+   "text": "Eleven equity falls of 10% or more since April 2007, each from a record high to the lowest NAV before that high is regained: gold ended higher in nine and lower in 2007 (−2.07%) and 2016 (−14.19%). Five of them, picked by FinLit: 2008 +4.41%, 2020 +3.12%, 2022 +7.60%, 2024-25 +13.70%, 2026 +8.30%. Gilts lost a little in 2022 and 2026. FinLit calculation; eleven falls prove no rule. In figures: 2008, 2008-01-08, 2008-10-27, -58.83, 4.41, 12.68, 5.25; 2020, 2020-01-14, 2020-03-23, -38.22, 3.12, 2.62, -0.39; 2022, 2021-10-18, 2022-06-17, -16.69, 7.6, -0.7, 0.7; 2024-25, 2024-09-26, 2025-03-04, -15.58, 13.7, 2.34, 2.87, 3.18; 2026, 2026-01-02, 2026-03-31, -15.14, 8.3, -1.39, 0.53, 0.62. Two larger falls not among the five: 9 November 2010 to 20 December 2011, equity −26.72%, gold +33.33%; 3 March 2015 to 25 February 2016, equity −22.03%, gold +12.50%. Inside the last fall gold first rose 29.04% to 29 January 2026.",
+   "value": 4.41,
+   "unit": "%",
+   "source": "nav",
+   "locator": "corr.py, same two dates for every fund",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "2008",
+     "2008-01-08",
+     "2008-10-27",
+     -58.83,
+     4.41,
+     12.68,
+     5.25,
+     null
+    ],
+    [
+     "2020",
+     "2020-01-14",
+     "2020-03-23",
+     -38.22,
+     3.12,
+     2.62,
+     -0.39,
+     null
+    ],
+    [
+     "2022",
+     "2021-10-18",
+     "2022-06-17",
+     -16.69,
+     7.6,
+     -0.7,
+     0.7,
+     null
+    ],
+    [
+     "2024-25",
+     "2024-09-26",
+     "2025-03-04",
+     -15.58,
+     13.7,
+     2.34,
+     2.87,
+     3.18
+    ],
+    [
+     "2026",
+     "2026-01-02",
+     "2026-03-31",
+     -15.14,
+     8.3,
+     -1.39,
+     0.53,
+     0.62
+    ]
+   ],
+   "rows_columns": [
+    "Fall",
+    "Equity high",
+    "Equity low",
+    "Equity %",
+    "Gold %",
+    "Gilt %",
+    "Short-term debt %",
+    "Silver %"
+   ]
+  },
+  {
+   "id": "f046",
+   "text": "Gold itself fell 30.24% and silver 62.01% from 29 January to 25 November 2026, while the equity index fund rose 2.19%.",
+   "value": -30.24,
+   "unit": "%",
+   "source": "nav",
+   "locator": "corr.py and extra.py",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f047",
+   "text": "From the NAV of 29 January to that of 2 February 2026, gold lost 15.49% and silver 33.92%. Equity lost 1.30%.",
+   "value": -15.49,
+   "unit": "%",
+   "source": "nav",
+   "locator": "extra.py",
+   "as_of": "2026-02-02"
+  },
+  {
+   "id": "f048",
+   "text": "On 30 November 2026 gold was 28.22% and silver 59.72% below their highest NAV, both of 29 January 2026.",
+   "value": -28.22,
+   "unit": "%",
+   "source": "nav",
+   "locator": "corr.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f049",
+   "text": "Yearly averages, 2007 to 2025: gold rose 394.0% in dollars and the dollar rose 110.8% in rupees, so gold in rupees rose 941.4%. The rupee's fall was 31.8% of the rise in log terms. Duty and tax are left out. In figures: 2007 to 2025, 394.0, 110.8, 941.4; 2007 to 2012, 139.7, 29.2, 209.7; 2012 to 2018, -24.0, 28.0, -2.7; 2018 to 2025, 171.1, 27.5, 245.6.",
+   "value": 31.8,
+   "unit": "% of log change",
+   "source": "pink",
+   "locator": "gold column, yearly average of months; RBI Table 132; goldrupee.py",
+   "as_of": "2025-12-31",
+   "also": [
+    "rbi132"
+   ],
+   "rows": [
+    [
+     "2007 to 2025",
+     394.0,
+     110.8,
+     941.4
+    ],
+    [
+     "2007 to 2012",
+     139.7,
+     29.2,
+     209.7
+    ],
+    [
+     "2012 to 2018",
+     -24.0,
+     28.0,
+     -2.7
+    ],
+    [
+     "2018 to 2025",
+     171.1,
+     27.5,
+     245.6
+    ]
+   ],
+   "rows_columns": [
+    "Period",
+    "Gold in dollars %",
+    "Dollar in rupees %",
+    "Gold in rupees %"
+   ]
+  },
+  {
+   "id": "f050",
+   "text": "2012 to 2018: gold fell 24.0% in dollars but only 2.7% in rupees, because the dollar rose 28.0% against the rupee.",
+   "value": -2.7,
+   "unit": "%",
+   "source": "pink",
+   "locator": "yearly averages; goldrupee.py",
+   "as_of": "2018-12-31",
+   "also": [
+    "rbi132"
+   ]
+  },
+  {
+   "id": "f051",
+   "text": "January to October 2008: gold fell 9.3% in dollars and rose 12.3% in rupees, since the dollar rose 23.8%. In that fall the rupee did the work.",
+   "value": 12.3,
+   "unit": "%",
+   "source": "pink",
+   "locator": "monthly averages; goldrupee.py",
+   "as_of": "2008-10-31",
+   "also": [
+    "fed"
+   ]
+  },
+  {
+   "id": "f052",
+   "text": "January to November 2026: gold fell 19.6% in dollars and 17.2% in rupees; the dollar's rise of 3.0% softened it.",
+   "value": -17.2,
+   "unit": "%",
+   "source": "pink",
+   "locator": "monthly averages; goldrupee.py",
+   "as_of": "2026-11-30",
+   "also": [
+    "fed"
+   ]
+  },
+  {
+   "id": "f053",
+   "text": "RBI's monthly rates and the Federal Reserve's differ by at most 0.19% in the 54 months where both were read.",
+   "value": 0.19,
+   "unit": "%",
+   "source": "rbi205",
+   "locator": "January 2022 to June 2026; goldrupee.py",
+   "as_of": "2026-06-30",
+   "also": [
+    "fed"
+   ]
+  },
+  {
+   "id": "f054",
+   "text": "Customs duty on gold and silver bars was cut from 15% to 6% with effect from 24 July 2024.",
+   "value": 6,
+   "unit": "%",
+   "source": "bs24",
+   "locator": "para 128 and the customs table, serial V",
+   "as_of": "2024-07-24"
+  },
+  {
+   "id": "f055",
+   "text": "The duty went back up from 6% to 15% with effect from 13 May 2026; the rise was announced on 12 May 2026.",
+   "value": 15,
+   "unit": "%",
+   "source": "rbb",
+   "locator": "footnote 7",
+   "as_of": "2026-05-13"
+  },
+  {
+   "id": "f056",
+   "text": "UTI Gold ETF's NAV fell 9.65% from 18 to 25 July 2024 and rose 5.98% from 12 to 13 May 2026. The dates match the duty changes of 24 July 2024 (15% to 6%) and 13 May 2026 (6% to 15%). FinLit does not measure how much was duty.",
+   "value": -9.65,
+   "unit": "%",
+   "source": "nav",
+   "locator": "corr.py and writer.py; code 105463",
+   "as_of": "2026-05-13"
+  },
+  {
+   "id": "f057",
+   "text": "RBI, April 2026: gold went from about US$2,060 at the end of 2023 to US$5,000 by February 2026, \"consistent with bubble-like behaviour\". Its box says the test \"is not a conclusive test\".",
+   "value": 5000,
+   "unit": "US$ an ounce",
+   "source": "mpr26",
+   "locator": "Box I.1",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f058",
+   "text": "IMF staff, July 2026: \"Gold is not a consistent hedge against downturns in equity markets.\" Its link with the S&P 500 was nearly zero over 1998 to 2026 and has \"turned positive since the COVID-19 pandemic\".",
+   "value": null,
+   "unit": null,
+   "source": "imf",
+   "locator": "page 9",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f059",
+   "text": "The same IMF note finds gold a good hedge against interest rate risk. It is written for central banks and says it is not an assessment of gold as a private investment.",
+   "value": null,
+   "unit": null,
+   "source": "imf",
+   "locator": "pages 4 and 9",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f060",
+   "text": "BIS, March 2026: the rally \"ended abruptly in late January, in part due to leveraged position unwinds\", and in early March metals were \"trading more like risk assets than safe havens\".",
+   "value": null,
+   "unit": null,
+   "source": "bisqr",
+   "locator": "Markets recalibrate amid shifting currents",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f061",
+   "text": "A BIS working paper on monthly data from 1990 to 2026 finds that geopolitical risk lifts gold more when financial conditions are loose.",
+   "value": null,
+   "unit": null,
+   "source": "bis1380",
+   "locator": "abstract",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f062",
+   "text": "The World Gold Council, which speaks for the gold industry, says 7.5% to 15% in gold improved a made-up Indian portfolio over 19 years. Its own note calls the results hypothetical.",
+   "value": 7.5,
+   "unit": "%",
+   "source": "wgc",
+   "locator": "chart 6 and note",
+   "as_of": "2026-03-17"
+  },
+  {
+   "id": "f063",
+   "text": "A fund's own income is exempt, so gains it makes when it shifts between shares, bonds and metals are not taxed at the fund.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "Schedule VII, serial 20, page 535",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f064",
+   "text": "Worked example. ₹10,00,000 split 65, 25 and 10 between equity, debt and gold becomes ₹9,10,000, ₹3,00,000 and ₹2,50,000. To return to 65, 25 and 10, gold of ₹1,04,000 must be sold; the gain in it is ₹62,400 and the tax ₹8,112. Inside a fund the same sale costs no tax that day.",
+   "value": 8112,
+   "unit": "₹",
+   "source": "ita",
+   "locator": "sections 2(101) and 197, pages 20 and 221; FinLit example, extra.py",
+   "as_of": "2026-04-01",
+   "also": [
+    "fa26"
+   ]
+  },
+  {
+   "id": "f065",
+   "text": "The fund's investor is taxed later. Selling the whole fund at ₹14,60,000 after more than 12 months gives tax of ₹43,550 if it is equity oriented and nothing else used the ₹1,25,000 limit. After more than 24 months in an in-between fund it is ₹59,800.",
+   "value": 43550,
+   "unit": "₹",
+   "source": "ita",
+   "locator": "sections 197 and 198, pages 221 to 223; FinLit example, extra.py",
+   "as_of": "2026-04-01",
+   "also": [
+    "fa26"
+   ]
+  },
+  {
+   "id": "f066",
+   "text": "Tax does not always arise alone: if shares had doubled instead, with debt at ₹3,00,000 and gold at ₹1,00,000, and equity fund units of ₹1,95,000 were sold, the gain of ₹97,500 would sit inside the ₹1,25,000 limit.",
+   "value": 0,
+   "unit": "₹",
+   "source": "ita",
+   "locator": "section 198, page 222; FinLit example, extra.py",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f067",
+   "text": "On real NAVs, ₹10,00,000 split 65, 25 and 10 at the end of 2007 and reset every December became ₹59,46,217 by November 2026; left alone it became ₹51,59,513. No tax or cost is counted.",
+   "value": 5946217,
+   "unit": "₹",
+   "source": "nav",
+   "locator": "extra.py: Nifty 50 index fund, short term fund, gold ETF",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "December 2007 to November 2026",
+     5946217,
+     5159513
+    ],
+    [
+     "December 2007 to December 2009",
+     1129789,
+     1028204
+    ],
+    [
+     "December 2012 to December 2017",
+     1655475,
+     1665038
+    ],
+    [
+     "December 2018 to December 2023",
+     1875958,
+     1883785
+    ],
+    [
+     "December 2022 to December 2025",
+     1498443,
+     1503988
+    ]
+   ],
+   "rows_columns": [
+    "Period",
+    "Reset every December, ₹",
+    "Left alone, ₹"
+   ]
+  },
+  {
+   "id": "f068",
+   "text": "Over 176 runs of five years, resetting was ahead in 104 and behind in 72. The middle difference was +0.21% in the final value; the range was −2.25% to +12.28%. The 55 runs that began before November 2011 all ended ahead; of the 121 that began from then on, 49 were ahead and 72 behind, with a middle difference of −0.16%.",
+   "value": 104,
+   "unit": "runs of 176",
+   "source": "nav",
+   "locator": "extra.py, start months April 2007 to November 2021",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f069",
+   "text": "Resetting hurt when one asset kept winning: from December 2022 to December 2025 it ended ₹5,545 behind on ₹10,00,000.",
+   "value": -5545,
+   "unit": "₹",
+   "source": "nav",
+   "locator": "extra.py",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f070",
+   "text": "Equity oriented for tax: at least 65% of the fund's total proceeds in shares of domestic companies listed in India, on the yearly average of monthly averages.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198, page 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f071",
+   "text": "The words name listed shares of domestic companies. By FinLit's reading gold, silver, foreign shares, REITs and InvITs do not count towards that 65%.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "section 198, page 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f072",
+   "text": "Equity oriented units: 20% on gains up to 12 months; 12.5% above ₹1,25,000 a tax year after more than 12 months.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101), 196 and 198, pages 20 and 220 to 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f073",
+   "text": "A fund with more than 65% in debt and money market instruments is a specified mutual fund. Units bought on or after 1 April 2023 always give short-term gains, taxed at the slab rate.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 76, pages 123 and 124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f074",
+   "text": "A fund in between: slab rate up to 24 months, then 12.5% without indexation and without the ₹1,25,000 limit.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "sections 2(101) and 197, pages 20 and 221",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f075",
+   "text": "A gold ETF held directly is a listed security, so its gain is long-term after more than 12 months and taxed at 12.5%.",
+   "value": 12,
+   "unit": "months",
+   "source": "ita",
+   "locator": "sections 2(101) and 197, pages 20 and 221; FinLit reading",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f076",
+   "text": "Health and education cess of 4% is added to the tax.",
+   "value": 4,
+   "unit": "%",
+   "source": "fa26",
+   "locator": "section 2 and First Schedule",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f077",
+   "text": "ICICI Prudential's document says its fund is \"classified as 'Equity oriented fund'\". It holds equity at 65% to 80%.",
+   "value": null,
+   "unit": null,
+   "source": "sidic",
+   "locator": "taxation, page 90; allocation, page 11",
+   "as_of": "2026-11-28"
+  },
+  {
+   "id": "f078",
+   "text": "DSP's document says its fund \"will potentially be classified as 'Non Equity oriented Fund (other than Specified Mutual Fund)'\". Its equity range starts at 35%.",
+   "value": null,
+   "unit": null,
+   "source": "sidds",
+   "locator": "taxation, page 128; allocation, page 15",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "WhiteOak Capital says its fund is considered \"non-equity-oriented\" for expense limits. Its equity range starts at 10%.",
+   "value": null,
+   "unit": null,
+   "source": "sidwo",
+   "locator": "expense page 24; allocation page 9",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f080",
+   "text": "Tata allows equity of 65% to 80% and prints two tax tables, for \"Equity Oriented\" schemes and for funds \"Other than Equity Oriented\", without saying which applies to its fund. A 65% floor in the scheme document does not by itself settle the tax group.",
+   "value": 24,
+   "unit": "months",
+   "source": "sidta",
+   "locator": "taxation, pages 75 to 77; allocation, page 10",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "SBI's document prints 12 months and the ₹1,25,000 limit, as for an equity oriented fund, while its equity range starts at 35% and its shares were 49.55% on 30 November 2026. One day does not decide a yearly average, so the reader should ask the house.",
+   "value": 49.55,
+   "unit": "% of net assets",
+   "source": "sidsb",
+   "locator": "taxation, page 80; allocation, page 9; factsheet pages 72 and 73",
+   "as_of": "2026-11-30",
+   "also": [
+    "sbifs"
+   ]
+  },
+  {
+   "id": "f082",
+   "text": "Invesco's document lists hybrid funds with more than 35% and less than 65% in Indian shares in the group that is neither equity oriented nor a specified mutual fund.",
+   "value": null,
+   "unit": null,
+   "source": "sidin",
+   "locator": "taxation, page 53",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f083",
+   "text": "Income paid out on units is taxed at the slab rate. A resident has 10% deducted when it passes ₹10,000 a year.",
+   "value": 10000,
+   "unit": "₹ a year",
+   "source": "ita",
+   "locator": "section 393, pages 400 and 411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f084",
+   "text": "AMFI lists 37 multi asset funds with a regular growth plan. Only six have NAVs from before 2018.",
+   "value": 37,
+   "unit": "funds",
+   "source": "navall",
+   "locator": "multi asset allocation heading",
+   "as_of": "2026-12-24",
+   "rows": [
+    [
+     "2008",
+     4
+    ],
+    [
+     "2009",
+     5
+    ],
+    [
+     "2011",
+     6
+    ],
+    [
+     "2020",
+     6
+    ],
+    [
+     "2022",
+     8
+    ],
+    [
+     "2024",
+     15
+    ],
+    [
+     "2025",
+     26
+    ],
+    [
+     "2026",
+     33
+    ]
+   ],
+   "rows_columns": [
+    "On 1 January",
+    "Of today's funds, how many had a NAV"
+   ],
+   "also": [
+    "nav"
+   ]
+  },
+  {
+   "id": "f085",
+   "text": "Largest fall of each fund from a high inside the period: the middle fund lost 8.03% in 2008-09, 27.33% in 2020, 9.33% in 2024-25 and 10.92% in 2026. FinLit calculation. In figures: 2008-09, 4, -8.03, -54.43, -5.71, 4 of 4; 2020, 6, -27.33, -32.58, -17.63, 6 of 6; October 2021 to 2022, 8, -9.74, -17.9, -7.69, 8 of 8; 2024-25, 15, -9.33, -16.32, -0.52, 15 of 15; January to November 2026, 33, -10.92, -13.93, -1.55, 14 of 33.",
+   "value": -27.33,
+   "unit": "%",
+   "source": "nav",
+   "locator": "funds.py, K054's periods with 2022 added",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "2008-09",
+     4,
+     -8.03,
+     -54.43,
+     -5.71,
+     "4 of 4"
+    ],
+    [
+     "2020",
+     6,
+     -27.33,
+     -32.58,
+     -17.63,
+     "6 of 6"
+    ],
+    [
+     "October 2021 to 2022",
+     8,
+     -9.74,
+     -17.9,
+     -7.69,
+     "8 of 8"
+    ],
+    [
+     "2024-25",
+     15,
+     -9.33,
+     -16.32,
+     -0.52,
+     "15 of 15"
+    ],
+    [
+     "January to November 2026",
+     33,
+     -10.92,
+     -13.93,
+     -1.55,
+     "14 of 33"
+    ]
+   ],
+   "rows_columns": [
+    "Period",
+    "Funds",
+    "Middle fund %",
+    "Deepest %",
+    "Mildest %",
+    "Regained that high by 30 November 2026"
+   ]
+  },
+  {
+   "id": "f086",
+   "text": "Four funds in 2008-09 is too few for a category figure. The one deep fall, 54.43%, was ICICI Prudential's; the other three lost 5.71% to 8.53%. FinLit's reading: the spread shows different mandates.",
+   "value": -54.43,
+   "unit": "%",
+   "source": "nav",
+   "locator": "funds.py; codes 101144, 103131, 101072, 103408",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "f087",
+   "text": "Days from the low back to the old high, middle fund: 2020, 127 days; 2022, 58.5; 2024-25, 76. In 2026 only 14 of 33 have got back.",
+   "value": 127,
+   "unit": "days",
+   "source": "nav",
+   "locator": "funds.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f088",
+   "text": "Between the high and the low of each equity fall the middle multi asset fund lost less than the Nifty 50 index fund: 25.87% against 38.22% in 2020 (6 funds), 7.54% against 16.69% in 2021-22 (8 funds), 7.74% against 15.58% in 2024-25 (24 funds), 6.58% against 15.14% in 2026 (33 funds). The 2008 row had 4 funds: 6.05% against 58.83%.",
+   "value": -25.87,
+   "unit": "%",
+   "source": "nav",
+   "locator": "extra.py, same two dates",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "2020",
+     6,
+     -25.87,
+     -38.22
+    ],
+    [
+     "October 2021 to June 2022",
+     8,
+     -7.54,
+     -16.69
+    ],
+    [
+     "2024-25",
+     24,
+     -7.74,
+     -15.58
+    ],
+    [
+     "2026",
+     33,
+     -6.58,
+     -15.14
+    ]
+   ],
+   "rows_columns": [
+    "Fall",
+    "Funds",
+    "Middle multi asset fund %",
+    "Nifty 50 index fund %"
+   ]
+  },
+  {
+   "id": "f089",
+   "text": "Any one-year period ending at a month end, all 31 funds with a year of record: middle return 9.72%, worst −45.66%, below zero in 8.5% of 1,880.",
+   "value": 9.72,
+   "unit": "% a year",
+   "source": "nav",
+   "locator": "funds.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f090",
+   "text": "Any three-year period: 15 funds, middle 11.20% a year, worst −2.94%, below zero in 6 of 1,301. Any five-year period: 8 funds, middle 10.16%, worst 0.62%, none below zero.",
+   "value": 11.2,
+   "unit": "% a year",
+   "source": "nav",
+   "locator": "funds.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f091",
+   "text": "Starting from June 2018, no three-year period was below zero, but those 515 periods come from a time when shares and gold both rose. They are not a promise.",
+   "value": 515,
+   "unit": "periods",
+   "source": "nav",
+   "locator": "funds.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f092",
+   "text": "On 30 November 2026, 3 of 37 funds stood at their highest NAV. The middle fund was 3.04% below its own high and the furthest 9.10%.",
+   "value": -3.04,
+   "unit": "%",
+   "source": "nav",
+   "locator": "K054's falls.py; funds.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f093",
+   "text": "In 2025 the middle of 26 funds gained 18.15%, while gold gained 71.51%, silver 161.71% and the Nifty 50 index fund 11.41%.",
+   "value": 18.15,
+   "unit": "%",
+   "source": "nav",
+   "locator": "extra.py",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f094",
+   "text": "Closed and merged funds are missing from this record, so it is likely to flatter the group. One such fund is Motilal Oswal Multi Asset Fund, merged in July 2025.",
+   "value": null,
+   "unit": null,
+   "source": "nav",
+   "locator": "funds.py; notice point 7",
+   "as_of": "2026-11-30",
+   "also": [
+    "momerge"
+   ]
+  },
+  {
+   "id": "f095",
+   "text": "AMFI's expense page printed 22 of the 37 funds on 30 November 2026. Base expense ratio, regular plans: middle 1.60%, lowest 1.06% (ICICI Prudential), highest 2.06% (Shriram).",
+   "value": 1.6,
+   "unit": "%",
+   "source": "ter",
+   "locator": "rows dated 30 November 2026; ter.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f096",
+   "text": "Direct plans of the same 22: middle 0.445%, from 0.30% (Nippon India) to 0.73% (Baroda BNP Paribas). Brokerage, transaction cost and levies come on top.",
+   "value": 0.445,
+   "unit": "%",
+   "source": "ter",
+   "locator": "rows dated 30 November 2026; ter.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f097",
+   "text": "Total expense ratio of the same 22 regular plans: middle 2.125%, from 1.41% (ICICI Prudential) to 3.70% (Samco).",
+   "value": 2.125,
+   "unit": "%",
+   "source": "ter",
+   "locator": "rows dated 30 November 2026; ter.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f098",
+   "text": "SBI's regular plan had a base expense ratio of 1.09% and Aditya Birla Sun Life's 1.49%, from their own factsheets.",
+   "value": 1.09,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "pages 72 and 73",
+   "as_of": "2026-11-30",
+   "also": [
+    "abslfs"
+   ]
+  },
+  {
+   "id": "f099",
+   "text": "The category on 30 November 2026: 37 schemes, 62,86,719 folios, assets of ₹2,11,224.68 crore. Net inflow in the month was ₹179.09 crore.",
+   "value": 211224.68,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block, row v",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "In April 2019 it had 8 schemes, 6,14,524 folios and ₹12,610.24 crore.",
+   "value": 12610.24,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "April 2019 file, row 30",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f101",
+   "text": "United Kingdom: the Investment Association sorts mixed funds by the share of equity they may hold, such as 0% to 35% or 40% to 85%, not by a count of asset classes.",
+   "value": 85,
+   "unit": "%",
+   "source": "ia",
+   "locator": "Mixed Investment sectors",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f102",
+   "text": "Euro area: the ECB calls a fund mixed when it invests in both equity and bonds with no prevalent policy in favour of either.",
+   "value": null,
+   "unit": null,
+   "source": "ecb",
+   "locator": "investment policy, mixed",
+   "as_of": "2018-10-31"
+  },
+  {
+   "id": "f103",
+   "text": "One study found: 617 multi-asset funds in the United States, the United Kingdom and Canada, 2000 to 2012. Only \"a tiny minority\" showed skill at timing asset classes. It did not cover India.",
+   "value": 617,
+   "unit": "funds",
+   "source": "city",
+   "locator": "abstract; data section, page 7 of the paper; conclusions, page 14",
+   "as_of": "2012-12-31"
+  },
+  {
+   "id": "f104",
+   "text": "SEBI's letter of 28 November 2019: schemes other than gold ETFs may not hold physical gold. Multi asset funds got 3 months to rebalance and could buy no more.",
+   "value": 3,
+   "unit": "months",
+   "source": "let",
+   "locator": "item 48, page 50",
+   "as_of": "2019-11-28"
+  },
+  {
+   "id": "f105",
+   "text": "SBI's fund was recategorised under SEBI's 2017 circular, with changes to asset allocation, benchmark and objective, from 16 May 2018. Its document starts the record on that date, though AMFI has NAVs from April 2006.",
+   "value": null,
+   "unit": null,
+   "source": "sidsb",
+   "locator": "page 15",
+   "as_of": "2018-05-16",
+   "also": [
+    "nav"
+   ]
+  },
+  {
+   "id": "f106",
+   "text": "SBI changed the fund's benchmark on 31 October 2023, from 45% gilt, 40% Nifty and 15% gold to 45% BSE 500, 40% composite bond, 10% gold and 5% silver.",
+   "value": null,
+   "unit": null,
+   "source": "sbifs",
+   "locator": "pages 72 and 73",
+   "as_of": "2023-10-31"
+  },
+  {
+   "id": "f107",
+   "text": "Between the NAVs of 29 January and 2 February 2026 the middle of 33 multi asset funds lost 4.91%. The largest loss was 8.77% (Kotak) and one fund gained. The Nifty 50 index fund lost 1.30%.",
+   "value": -4.91,
+   "unit": "%",
+   "source": "nav",
+   "locator": "extra.py",
+   "as_of": "2026-02-02"
+  },
+  {
+   "id": "f108",
+   "text": "From 29 January to 23 March 2026 the middle fund lost 10.92%, gold 21.22%, silver 44.56% and the Nifty 50 index fund 11.43%. Shares and metals fell together in those weeks.",
+   "value": -10.92,
+   "unit": "%",
+   "source": "nav",
+   "locator": "extra.py",
+   "as_of": "2026-03-23"
+  },
+  {
+   "id": "f109",
+   "text": "Motilal Oswal merged its Multi Asset Fund into its Balanced Advantage Fund at the close of 18 July 2025. Holders could leave from 18 June to 17 July 2025.",
+   "value": null,
+   "unit": null,
+   "source": "momerge",
+   "locator": "points 6 and 7",
+   "as_of": "2025-07-18",
+   "also": [
+    "mopres"
+   ]
+  },
+  {
+   "id": "f110",
+   "text": "The notice says the two funds may overlap in shares and bonds and that the merger leaves one hybrid offering \"except exposure to gold\". Its benchmark had 50% shares, 35% short-term debt, 13% gold and 2% silver.",
+   "value": 13,
+   "unit": "%",
+   "source": "momerge",
+   "locator": "points 3, 5 and 9",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f111",
+   "text": "Same 65, 25 and 10 mix from other starts to November 2026: from December 2008, ₹80,42,509 reset and ₹79,85,722 left alone, 0.71% apart; from December 2007, 15.25% apart. Six pairs of dates in all, on ₹10,00,000. In figures: December 2007 to November 2026, ₹59,46,217 and ₹51,59,513; December 2007 to December 2009, ₹11,29,789 and ₹10,28,204; December 2008 to November 2026, ₹80,42,509 and ₹79,85,722; December 2012 to December 2017, ₹16,55,475 and ₹16,65,038; December 2018 to December 2023, ₹18,75,958 and ₹18,83,785; December 2022 to December 2025, ₹14,98,443 and ₹15,03,988.",
+   "value": 0.71,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scripts/writer.py and extra.py",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "December 2007",
+     "November 2026",
+     5946217,
+     5159513
+    ],
+    [
+     "December 2007",
+     "December 2009",
+     1129789,
+     1028204
+    ],
+    [
+     "December 2008",
+     "November 2026",
+     8042509,
+     7985722
+    ],
+    [
+     "December 2012",
+     "December 2017",
+     1655475,
+     1665038
+    ],
+    [
+     "December 2018",
+     "December 2023",
+     1875958,
+     1883785
+    ],
+    [
+     "December 2022",
+     "December 2025",
+     1498443,
+     1503988
+    ]
+   ],
+   "rows_columns": [
+    "from",
+    "to",
+    "reset each December",
+    "left alone"
+   ]
+  },
+  {
+   "id": "f112",
+   "text": "Monthly standard deviation over 235 months, May 2007 to November 2026: half equity and half gold, reset monthly, 3.62%; 65% equity, 25% short debt and 10% gold, 3.85%; 65% equity and 35% short debt, 3.90%.",
+   "value": 3.62,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scripts/writer.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f113",
+   "text": "In the 36 months from December 2023 to November 2026, 15 multi asset funds with NAVs for all of them had a middle correlation of monthly returns of +0.86 with the equity index fund and +0.22 with the gold ETF. The lowest link with equity was Edelweiss's, +0.21.",
+   "value": 0.86,
+   "unit": "correlation",
+   "source": "nav",
+   "locator": "scripts/writer.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "UTI Gold ETF lost 29.80% from its high of 28 August 2013 to 31 July 2015 and regained that high on 5 August 2019.",
+   "value": -29.8,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scripts/writer.py",
+   "as_of": "2019-08-05"
+  },
+  {
+   "id": "f115",
+   "text": "In calendar 2008 the Nifty 50 index fund lost 50.4%; in calendar 2009 it gained 75.6%.",
+   "value": -50.4,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scripts/writer.py",
+   "as_of": "2009-12-31"
+  },
+  {
+   "id": "f116",
+   "text": "Gold ETF: −22.51% from 10 to 24 October 2008. Equity and gold: 47 of the 200 runs of 36 months had a correlation below −0.30. The worst one-year return, −45.66%, was ICICI Prudential's fund in the year to November 2008.",
+   "value": -22.51,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scripts/extra.py and writer2.py",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.65
+   },
+   "result": 650000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,50,000"
+  },
+  {
+   "id": "c02",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.25
+   },
+   "result": 250000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,50,000"
+  },
+  {
+   "id": "c03",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000000,
+    "share": 0.1
+   },
+   "result": 100000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,00,000"
+  },
+  {
+   "id": "c04",
+   "fn": "total",
+   "args": {
+    "values": [
+     910000,
+     300000,
+     250000
+    ]
+   },
+   "result": 1460000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹14,60,000"
+  },
+  {
+   "id": "c05",
+   "fn": "ratio",
+   "args": {
+    "part": 250000,
+    "whole": 1460000.0
+   },
+   "result": 0.17123287671232876,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "17.12"
+  },
+  {
+   "id": "c06",
+   "fn": "share_of",
+   "args": {
+    "amount": 1460000.0,
+    "share": 0.1
+   },
+   "result": 146000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,46,000"
+  },
+  {
+   "id": "c07",
+   "fn": "less",
+   "args": {
+    "amount": 250000,
+    "minus": 146000.0
+   },
+   "result": 104000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,04,000"
+  },
+  {
+   "id": "c08",
+   "fn": "share_of",
+   "args": {
+    "amount": 104000.0,
+    "share": 0.6
+   },
+   "result": 62400.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹62,400"
+  },
+  {
+   "id": "c09",
+   "fn": "charge_at",
+   "args": {
+    "amount": 62400.0,
+    "rate": 0.13
+   },
+   "result": 8112.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,112"
+  },
+  {
+   "id": "c10",
+   "fn": "less",
+   "args": {
+    "amount": 1460000.0,
+    "minus": 1000000
+   },
+   "result": 460000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,60,000"
+  },
+  {
+   "id": "c11",
+   "fn": "charge_at",
+   "args": {
+    "amount": 335000.0,
+    "rate": 0.13
+   },
+   "result": 43550.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹43,550"
+  },
+  {
+   "id": "c12",
+   "fn": "charge_at",
+   "args": {
+    "amount": 460000.0,
+    "rate": 0.13
+   },
+   "result": 59800.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹59,800"
+  },
+  {
+   "id": "c13",
+   "fn": "less",
+   "args": {
+    "amount": 1300000,
+    "minus": 1105000.0
+   },
+   "result": 195000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,95,000"
+  },
+  {
+   "id": "c14",
+   "fn": "share_of",
+   "args": {
+    "amount": 195000.0,
+    "share": 0.5
+   },
+   "result": 97500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹97,500"
+  },
+  {
+   "id": "c15",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.016
+   },
+   "result": 1600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,600"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 87207.66,
+    "whole": 211224.68
+   },
+   "result": 0.41286681082911336,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "41.29"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 211224.68,
+    "whole": 12610.24
+   },
+   "result": 16.7502505899967,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "16.75"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 68.61,
+    "minus": 5.02
+   },
+   "result": 63.59,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "63.59"
+  },
+  {
+   "id": "c19",
+   "fn": "share_of",
+   "args": {
+    "amount": 38.22,
+    "share": 0.65
+   },
+   "result": 24.843,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "24.84"
+  },
+  {
+   "id": "c20",
+   "fn": "share_of",
+   "args": {
+    "amount": 0.39,
+    "share": 0.25
+   },
+   "result": 0.0975,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.10"
+  },
+  {
+   "id": "c21",
+   "fn": "share_of",
+   "args": {
+    "amount": 3.12,
+    "share": 0.1
+   },
+   "result": 0.31200000000000006,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.31"
+  },
+  {
+   "id": "c22",
+   "fn": "total",
+   "args": {
+    "values": [
+     24.843,
+     0.0975,
+     -0.31200000000000006
+    ]
+   },
+   "result": 24.6285,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "24.63"
+  },
+  {
+   "id": "c23",
+   "fn": "amount_for",
+   "args": {
+    "units": 696.6666666666666,
+    "per_unit": 41.3485
+   },
+   "result": 28806.121666666666,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹28,806"
+  },
+  {
+   "id": "c24",
+   "fn": "amount_for",
+   "args": {
+    "units": 3441.5,
+    "per_unit": 87.1661
+   },
+   "result": 299982.13315,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,99,982"
+  },
+  {
+   "id": "c25",
+   "fn": "absolute_return",
+   "args": {
+    "start": 28806.121666666666,
+    "end": 299982.13315
+   },
+   "result": 9.413832747819287,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "941.4"
+  },
+  {
+   "id": "c26",
+   "fn": "absolute_return",
+   "args": {
+    "start": 7985722.472269207,
+    "end": 8042509.131823676
+   },
+   "result": 0.007111023423574059,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.71"
+  },
+  {
+   "id": "c27",
+   "fn": "absolute_return",
+   "args": {
+    "start": 5159512.681236749,
+    "end": 5946216.829985757
+   },
+   "result": 0.15247644445374897,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "15.25"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r04",
+   "rule": "A multi asset allocation fund invests in at least three asset classes, with at least 10% in each of the three.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 37)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the multi asset allocation category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r09",
+   "rule": "The residual part of hybrid schemes may go into InvITs (except arbitrage funds), exchange traded commodity derivatives, gold ETFs and silver ETFs, within the ceilings.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.3 note (a) (page 38)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "schemes in the hybrid category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r10",
+   "rule": "Existing schemes had to comply with the 2026 categorisation provisions by August 26, 2026, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.9 (page 40)",
+   "effective": "2026-08-26",
+   "source": "mc26",
+   "applies_to": "existing schemes; existing sectoral and thematic schemes have longer to meet the portfolio overlap limit",
+   "effective_basis": "start",
+   "start_read": "Master Circular of 20 March 2026, para 3.8.9, page 40: by 26 August 2026"
+  },
+  {
+   "id": "r11",
+   "rule": "After a passive breach of its asset allocation, a scheme has 30 business days to rebalance; the investment committee may add up to 60 business days.",
+   "instrument": "Circular of 30 March 2022 on rebalancing timelines, paras 1(a), 1(b) and 2; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2022-07-01",
+   "source": "reb22",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds",
+   "effective_basis": "start",
+   "start_read": "circular of 30 March 2022, para 2, page 2: \"shall be effective from July 01, 2022\""
+  },
+  {
+   "id": "r13",
+   "rule": "REITs count as equity related instruments for mutual fund investment; InvITs stay hybrid instruments.",
+   "instrument": "circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025, para 1(a); now Master Circular of 20 March 2026, para 13.13",
+   "effective": "2026-01-01",
+   "source": "reit25",
+   "applies_to": "investments in REITs and InvITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered",
+   "effective_basis": "start",
+   "start_read": "circular of 28 November 2025, para 1(a): 1 January 2026"
+  },
+  {
+   "id": "t1",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t3",
+   "rule": "An equity oriented fund has at least 65% of its proceeds in listed shares of domestic companies, on the annual average of monthly averages.",
+   "instrument": "Income-tax Act, 2025, section 198(8) (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "a fund set up under a scheme of a mutual fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t4",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "t5",
+   "rule": "Units of a fund that is neither equity oriented nor a specified mutual fund are long-term after 24 months, or after 12 months if listed on an exchange, and then taxed at 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t6",
+   "rule": "Tax is deducted at 10% on income paid out by a mutual fund above ₹10,000 a year. No tax is deducted on a resident's capital gain from fund units.",
+   "instrument": "Income-tax Act, 2025, section 393(1) table and 393(4) (pages 400 and 411; earlier section 194K)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "payments to residents",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "m1",
+   "rule": "A multi asset allocation scheme may hold up to 30% of its NAV in exchange traded commodity derivatives; those of one commodity are limited to 10% of a scheme's NAV, except investments through gold and silver ETFs.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.16.9 (page 222)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "multi asset allocation schemes that take part in exchange traded commodity derivatives",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "m2",
+   "rule": "No scheme invests in physical goods, except gold and silver through gold and silver ETFs. Gold and silver received on physical settlement is disposed of within 180 calendar days.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.16.2 (page 221)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes; the 180 days: those that take part in exchange traded commodity derivatives",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "m3",
+   "rule": "InvIT units: a fund house's schemes together hold up to 10% of the units of one issuer; one scheme holds up to 10% of its NAV in InvITs and 5% in one issuer.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.13.5 (page 217)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes; the two NAV limits do not apply to index, sector or industry specific InvIT schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "m4",
+   "rule": "Overseas investment is limited to US$1 billion for a fund house and US$7 billion for the industry; in overseas ETFs, to US$300 million and US$1 billion.",
+   "instrument": "now Master Circular of 20 March 2026, para 13.11.2 (page 211)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "m5",
+   "rule": "Physical gold and silver are valued at the polled spot prices published by recognised stock exchanges.",
+   "instrument": "now Master Circular of 20 March 2026, para 10.9.1 (page 183)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "schemes that hold physical gold or silver",
+   "effective_basis": "consolidated"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "SEBI's framework for vault managers will cover bullion that stands behind exchange traded funds and bullion derivatives, beside Electronic Gold Receipts. Fund houses are among those told to change their systems.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-16",
+   "expected": "2027-01-07",
+   "source": "egr"
+  },
+  {
+   "id": "a2",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  },
+  {
+   "id": "a3",
+   "change": "A person who asks for no tax to be deducted from fund income or interest may also give the declaration electronically to the depository, for listed securities or units held there.",
+   "stage": "enacted, effective later",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "fa26"
+  },
+  {
+   "id": "a4",
+   "change": "Custodians will have to use a vault manager registered with SEBI to keep the gold or silver of gold and silver exchange traded funds. The press release gives no start date.",
+   "stage": "SEBI board decision",
+   "announced": "2026-12-22",
+   "expected": "not announced",
+   "source": "bd22"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a multi asset allocation fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much gold does a multi asset fund hold?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does gold rise when the share market falls?",
+   "bank_ids": []
+  },
+  {
+   "q": "Are multi asset funds taxed like equity funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the investor pay tax when the fund moves money from shares to gold?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do foreign shares count as a separate asset class?",
+   "bank_ids": []
+  },
+  {
+   "q": "How often does the fund reset its mix?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a multi asset fund lose money?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a multi asset fund the same as a balanced advantage fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does the fund own real gold bars?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/gold-and-metals",
+   "/learn/indices/nifty-50",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/tools/correlation-charts",
+   "/learn/tools/mf-portfolio"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "A multi asset fund puts these under one NAV, so the holder sees one number each day and not three."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "To put gold back at 10%, or ₹1,46,000, metal worth ₹1,04,000 is sold and the money goes to shares and debt."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Nine of the 15 allow 65% to 80% in shares"
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Weight of a part = its market value ÷ the fund's net assets."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A multi asset scheme may have up to 30% of its NAV in exchange traded commodity derivatives, and any other hybrid 10%."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 7 January 2027 the vaults that store the bullion of exchange traded funds come under SEBI's framework for vault managers."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "It asks what a fund's money was in, on average, over the year."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Neither text asks for three asset classes or a floor in each."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Then shares gave way too."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "For an Indian holder, gold is also a holding in dollars."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "Shares still decide most of the result."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Sold futures lower the real exposure."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages"
+  }
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report, the eight portfolios and the expense page each quarter; redo the correlations, falls and latest-high count twice a year; re-read the scheme documents and tax notes once a year and on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any change to row 5 or the notes of para 3.8.3 of the Master Circular",
+   "Any change to section 76, 197 or 198(8) of the Income-tax Act, 2025",
+   "The vaulting framework from 7 January 2027",
+   "Customs duty on gold and silver in the Budget of February 2027",
+   "The tax group printed by Tata, SBI and DSP for their funds",
+   "A merger or a new launch in the category"
+  ]
+ },
+ "glossary": {
+  "Asset class": "A group of holdings that earn their return in a similar way, such as shares, debt or gold.",
+  "Multi asset allocation fund": "A hybrid scheme with at least 10% in each of at least three asset classes.",
+  "Correlation": "A number from −1 to +1 that shows how closely two returns moved together in the past.",
+  "Rebalancing (reset)": "Trading the parts of a mix back to their chosen weights.",
+  "Passive breach": "A part leaving the scheme's stated range because of prices or withdrawals, without a trade by the manager.",
+  "Exchange traded commodity derivative": "A futures or similar contract on a commodity, such as gold or copper, traded on an exchange.",
+  "Composite benchmark": "A yardstick built from several indices, each with a fixed weight.",
+  "Gilt": "A bond issued by the government.",
+  "Equity oriented fund": "A tax group: over the year, 65% or more of the money was, on average, in domestic companies' listed shares.",
+  "Specified mutual fund": "A tax group for funds mostly in debt: above 65% in bonds and money market paper, or 65% or more in units of such a fund."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 56,
+  "calcs_recomputed": 27,
+  "findings": 23,
+  "fixed": 23,
+  "notes": 4,
+  "notes_open": []
+ }
+}
