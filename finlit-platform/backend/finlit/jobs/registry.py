@@ -1021,7 +1021,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
                  "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
                  "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
-        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "120", "--batch", "10"), cls="light", priority=63,
+        # --limit 600 (26 Dec 2026, task #923): 120 filings took 16 s and 9.7 s on the server (24 and 26 Dec), the time went on waiting for a turn; one
+        # filing's pages are in memory at a time, so the peak (86 MB measured) does not grow with the limit; --max-minutes 8 still ends a slow run
+        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "600", "--batch", "10"), cls="light", priority=63,
             max_runtime_min=12, weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5,
             probe="results-reader", min_gap_min=30,
             what="Results reader (task #923, docs/finlit-ai/RESULTS-READER.md): each kept results filing read by rules, no model, for its "
