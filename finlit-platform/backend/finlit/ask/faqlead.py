@@ -130,11 +130,49 @@ def _said(text: str) -> str:
     return " ".join(re.findall(r"[a-z0-9&]+", html.unescape(str(text or "")).lower()))
 
 
+# Short words that carry the whole question (the coordinator, 27 Dec 2026): never dropped for being short. Words in capitals count too.
+_SHORT = {"call", "put", "buy", "sell", "sip", "emi", "nri", "etf", "ipo", "gst", "tds", "nav", "pe", "pb", "f&o", "fd", "rd", "ppf", "nps", "elss",
+          "huf", "kyc", "ltcg", "stcg", "tax", "fee", "gold", "debt", "loan", "rent", "min", "max", "low", "high", "long", "short"}
+# Words that are the same thing, by a short written list; opposites are never equal.
+_EQUAL = {"moved": "trans", "move": "trans", "moves": "trans", "transf": "trans", "taxed": "tax", "taxes": "tax", "taxat": "tax", "stock": "share",
+          "stocks": "share", "cost": "fee", "costs": "fee", "charg": "fee", "fees": "fee", "purch": "buy", "bough": "buy", "buyin": "buy",
+          "sold": "sell", "selli": "sell", "payme": "pay", "paid": "pay", "pays": "pay"}
+
+
+def _content(text: str) -> set:
+    """A question's content words for the swap test: no stop word, every short word in _SHORT or in capitals kept, plurals and the equal
+    words of _EQUAL read as one, the when-words (this month, last week) left out, an aside in brackets left out."""
+    out = set()
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9&'-]*", re.sub(r"\([^)]*\)", " ", html.unescape(str(text or "")))):
+        low = w.lower().rstrip("'").removesuffix("'s")
+        if low in _STOP and low not in _SHORT:
+            continue
+        if len(low) < 3 and low not in _SHORT and not (w.isupper() and len(w) >= 2):
+            continue
+        if len(low) > 3 and low.endswith("s") and not low.endswith("ss"):
+            low = low[:-1]
+        stem = low if low in _SHORT else low[:5]
+        stem = _EQUAL.get(low, _EQUAL.get(stem, _EQUAL.get(low[:6], stem)))
+        if stem not in _WHEN:
+            out.add(stem)
+    return out
+
+
+def swapped(asked: str, held: str) -> bool:
+    """One word swapped in a longer question (the coordinator, 27 Dec 2026: "capital gains on equity funds" is not "on debt funds"): the
+    question asked has a content word the FAQ's question lacks, and the FAQ's question one the asked lacks. Never straight, however many of
+    the other words meet."""
+    x, y = _content(asked), _content(held)
+    return bool(x - y) and bool(y - x)
+
+
 def straight(asked: str, held: str, answer: str = "") -> bool:
-    """The page's own question is the one asked: word for word (case and punctuation aside: "What is 112?"), else asks_same or strict_match,
-    never across India and the world."""
+    """The page's own question is the one asked: word for word (case and punctuation aside: "What is 112?"); else no word swapped (one
+    question's content words all stand in the other's) and asks_same or strict_match, never across India and the world."""
     if _said(asked) and _said(asked) == _said(held):
         return True
+    if swapped(asked, held):
+        return False
     return _places(asked) == _places(held) and (asks_same(asked, held) or strict_match(asked, held, answer))
 
 
@@ -163,6 +201,11 @@ def _pairs(piece: Dict[str, Any]) -> List[Dict[str, str]]:
     return [x for x in out if x["q"].endswith("?")]
 
 
+def _marks(text: str) -> set:
+    """The acronyms a text names (SIPs, NRI, EMI), the most specific words a question has."""
+    return {w.rstrip("s").lower() for w in re.findall(r"\b[A-Z][A-Z&]{1,5}s?\b", html.unescape(str(text or ""))) if w.rstrip("s").isupper()}
+
+
 def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optional[Dict[str, str]]]:
     """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
     ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
@@ -176,8 +219,9 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
     hit = next((x for x in pairs if straight(question, x["q"], x["a"])), None)
     if hit is not None:
         return "straight", hit
-    want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie
-    near = max(pairs, key=lambda x: (len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
+    want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie; a pair that names
+    marks = _marks(question)                                        # the question's own acronym (SIP, NRI, EMI) before any other (MKT-19)
+    near = max(pairs, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))
     said = " ".join(x["q"] + " " + x["a"] for x in pairs) + " " + _page(piece)
     if not near["q"].endswith("?") or not (want & _stems(said)):
         return "off", None                                          # not one word of the question in it

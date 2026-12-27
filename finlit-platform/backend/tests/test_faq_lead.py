@@ -277,3 +277,40 @@ def test_a_question_that_is_its_own_faq_word_for_word_is_always_answered_straigh
             if how != "straight" or pair["q"] != q:
                 missed.append((page, q, how, pair and pair["q"]))
     assert missed == []
+
+
+SWAPS = [   # the coordinator's near pairs (27 Dec 2026): three words in four shared, and the fourth is the whole question
+    ("How are capital gains on equity funds taxed?", "How are capital gains on debt funds taxed?"),
+    ("What are the benefits of investing in gold ETFs?", "What are the risks of investing in gold ETFs?"),
+    ("What is the minimum amount to invest in a corporate bond?", "What is the maximum amount to invest in a corporate bond?"),
+    ("How is a long-term gain on shares taxed?", "How is a short-term gain on shares taxed?"),
+    ("What happens to my SIP if I miss one payment?", "What happens to my EMI if I miss one payment?"),
+    ("Can an NRI buy sovereign gold bonds?", "Can a minor buy sovereign gold bonds?"),
+    ("How much stamp duty is paid when shares are bought?", "How much stamp duty is paid when shares are sold?"),
+    ("What does a call option buyer pay?", "What does a put option buyer pay?"),
+    ("How do I transfer shares from one demat account to another?", "How do I transfer shares from my demat account to a relative?"),
+    ("Why do bond prices fall when yields rise?", "If yields fall 1%, how much does a bond with a duration of 7 years gain?"),   # B7: BND-04
+]
+
+
+@pytest.mark.parametrize("asked,held", SWAPS)
+def test_one_word_swapped_is_never_straight_either_way_round(asked, held):
+    for a, h in ((asked, held), (held, asked)):
+        how, pair = G.faq_lead(a, _piece("X", [(h, "An answer.")]))
+        assert how == "closest_question" and pair["q"] == h
+
+
+def test_the_same_thing_in_other_words_or_fewer_words_may_still_be_straight():
+    assert G.straight("How are capital gains on equity funds taxed?", "How are equity funds' capital gains taxed?")         # word order
+    assert G.straight("How are gains on equity funds taxed?", "How are capital gains on equity funds taxed?")            # fewer words
+    assert not G.swapped("How are equity funds taxed?", "What is the tax on equity funds?")                          # tax/taxed
+    assert G.straight("How do I move shares to another demat account?", "How do I transfer shares to another demat account?")  # moved/transferred
+    assert not G.swapped("What is a stock split?", "What is a share split?")
+
+
+def test_the_nearest_pair_is_the_one_naming_the_question_s_own_acronym():
+    """B7, MKT-19: SIP money is not equity funds' net inflow; the pair that names SIPs is nearer than one sharing more general words."""
+    pairs = [("How much came into equity funds in November 2026?", "Net equity inflows were ₹29,911 crore."),
+             ("Did SIPs fall?", "No: ₹31,965 Cr, up 8.6% from a year earlier.")]
+    how, pair = G.faq_lead("How much money came into equity mutual funds through SIPs last month?", _piece("Mutual fund flows", pairs))
+    assert how == "closest_question" and pair["q"] == "Did SIPs fall?"
