@@ -24,3 +24,23 @@ describe("the shared overlap matching rule (compare page side)", () => {
     expect(o.pairs[0].common).toBe(1);
   });
 });
+
+describe("My mutual funds: a fund whose holdings are not loaded is left out of the overlap and named", () => {
+  it("the overlap tile says it, never \"Low\" with no pair", async () => {
+    const { notLoadedLine } = await import("../mf/pack/MfMix");
+    expect(notLoadedLine(1)).toBe(" Holdings of 1 fund not loaded yet: left out.");
+    expect(notLoadedLine(2)).toBe(" Holdings of 2 funds not loaded yet: left out.");
+    expect(notLoadedLine(0)).toBe("");
+    expect(notLoadedLine(undefined)).toBe("");
+  });
+  it("one fund known and one not loaded: \"Not known\", no figure, and the line names the fund left out", async () => {
+    const { readingTiles } = await import("../mf/pack/MfMix");
+    const R = (word: string, extra: object) => ({ word, ...extra });
+    const sp = { count: 2, readings: { together: R("Not known", { independent: 0, of: 0, range: null }), underneath: R("Concentrated", { stocks: 2, inTwoOrMore: 0, inTwoOrMoreShare: 0 }),
+      overlap: R("Not known", { top: null, notLoaded: 1 }), theme: R("None", { theme: null, funds: [] }), houses: R("Spread", { top: "House 1", count: 1 }), assets: R("Mostly equity", { equityShare: 1 }) } };
+    const t = readingTiles(sp as never).find((x) => x.k === "overlap")!;
+    expect(t.word).toBe("Not known");
+    expect(t.fig).toBe("–");
+    expect(t.line).toBe("Not known. Holdings of 1 fund not loaded yet: left out.");
+  });
+});

@@ -292,19 +292,24 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     # readings -> words (kept on the server)
     r = independent / len(moving) if moving else 1.0
     wide = bool(stock_list) and stock_list[0]["w"] < 0.03
-    low_ov = top_overlap is None or top_overlap["pct"] < 15
+    # 27 Dec 2026 (the coordinator): a fund whose holdings are not loaded is left out of every overlap figure and named, never read as 0. With no
+    # known pair the overlap is "Not known" and has no level, so it does not count in the overall word (it used to read "Low" at the best level)
+    not_loaded = sum(1 for f in funds if not f.get("holdings"))
+    low_ov = top_overlap is not None and top_overlap["pct"] < 15
     lean = top_house[1] / len(funds) >= 0.4
     readings = {
         "together": {"word": "Move as one" if r < 0.35 else "Move partly together" if r < 0.6 else "Move on their own", "level": 0 if r < 0.35 else 1 if r < 0.6 else 2,
                      "independent": independent, "of": len(moving), "range": [min(pairs), max(pairs)] if pairs else None},
         "underneath": {"word": "Widely spread" if wide else "Concentrated", "level": 2 if wide else 0, "stocks": len(stock_list), "inTwoOrMore": len(multi),
                        "inTwoOrMoreShare": sum(s["w"] for s in multi)},
-        "overlap": {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0, "top": top_overlap},
+        "overlap": ({"word": "Not known", "level": None, "top": None, "notLoaded": not_loaded} if top_overlap is None else
+                    {"word": "Low" if low_ov else "Moderate" if top_overlap["pct"] < 30 else "High", "level": 2 if low_ov else 1 if top_overlap["pct"] < 30 else 0,
+                     "top": top_overlap, "notLoaded": not_loaded}),
         "theme": {"word": "Repeated" if theme else "None", "level": 0 if theme else 2, "theme": theme[0] if theme else None, "funds": theme[1] if theme else []},
         "houses": {"word": "Leans on one" if lean else "Spread", "level": 1 if lean else 2, "top": top_house[0], "count": top_house[1]},
         "assets": {"word": "Mostly equity" if equity_share >= 0.65 else "Balanced", "level": 1 if equity_share >= 0.65 else 2, "equityShare": equity_share},
     }
-    avg = mean([x["level"] for x in readings.values()])
+    avg = mean([x["level"] for x in readings.values() if x["level"] is not None])   # a reading that is not known does not count
     overall = "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
 
     return {

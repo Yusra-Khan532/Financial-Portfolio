@@ -192,7 +192,7 @@ export type MfSpread = {
   /** task #493: why the funds count the same (C3); the funds with no units left out of every reading (C3); the holdings (folios and plans) behind the rows (C4) */
   basisWhy?: string | null; leftOut?: LeftOut; holdings?: number;
   readings: { together: SpreadReading & { independent: number; of: number; range: [number, number] | null }; underneath: SpreadReading & { stocks: number; inTwoOrMore: number; inTwoOrMoreShare: number };
-    overlap: SpreadReading & { top: { a: number; b: number; pct: number; n: number } | null }; theme: SpreadReading & { theme: string | null; funds: number[] };
+    overlap: SpreadReading & { top: { a: number; b: number; pct: number; n: number } | null; notLoaded?: number }; theme: SpreadReading & { theme: string | null; funds: number[] };
     houses: SpreadReading & { top: string; count: number }; assets: SpreadReading & { equityShare: number } };
   mix: { shares: number; sharesUnknown: number; debt: number; other: number };
   size: { Large: number; Mid: number; Small: number; Micro?: number; Other: number };   // FinLit's four sizes (Micro since task #262)

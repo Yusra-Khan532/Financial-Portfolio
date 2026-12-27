@@ -143,13 +143,15 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
 
 // ------------------------------------------------------------------------------------------------ 2 Spread
 const READS: [keyof MfSpread["readings"], string][] = [["together", "Mutual funds that move together"], ["underneath", "Stocks underneath"], ["overlap", "Overlap between funds"], ["theme", "Same theme"], ["houses", "Fund houses"], ["assets", "Asset mix"]];
+/** 27 Dec 2026 (the coordinator): a fund whose holdings are not loaded is left out of the overlap, and said so; it is never read as 0 overlap. */
+export const notLoadedLine = (n?: number) => (n ? ` Holdings of ${n} ${n === 1 ? "fund" : "funds"} not loaded yet: left out.` : "");
 export function readingTiles(sp: MfSpread) {
   const r = sp.readings, top = r.overlap.top;
   const fig: Record<string, string> = { together: r.together.of ? `${r.together.independent.toFixed(1)} of ${r.together.of}` : "–", underneath: String(r.underneath.stocks || "–"), overlap: top ? `${Math.round(top.pct)}%` : "–",
     theme: r.theme.theme || "–", houses: `${r.houses.count} of ${sp.count}`, assets: p0(r.assets.equityShare) };
   const line: Record<string, string> = {
     together: r.together.range ? `Weekly NAV changes line up between ${r.together.range[0].toFixed(2)} and ${r.together.range[1].toFixed(2)}.` : "Needs two equity-type funds with a year of NAVs.",
-    underneath: `${r.underneath.inTwoOrMore} are held through two or more funds.`, overlap: top ? "What the two most alike funds hold in common." : "Needs the holdings of two funds.",
+    underneath: `${r.underneath.inTwoOrMore} are held through two or more funds.`, overlap: (top ? "What the two most alike funds hold in common." : r.overlap.notLoaded ? "Not known." : "Needs the holdings of two funds.") + notLoadedLine(r.overlap.notLoaded),
     theme: r.theme.theme ? `${r.theme.funds.length === 2 ? "Two" : r.theme.funds.length} thematic funds follow it.` : "No two thematic funds share a theme.", houses: `${r.houses.top} runs ${r.houses.count} of your funds.`,
     assets: "In shares, counting funds whose split is not loaded as shares." };
   return READS.map(([k, label]) => ({ k, label, word: (r[k] as { word: string }).word, fig: fig[k], line: line[k] }));
