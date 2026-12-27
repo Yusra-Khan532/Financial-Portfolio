@@ -10,7 +10,7 @@ import asyncio
 import json
 import logging
 import re
-from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
+from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional, Sequence
 
 from starlette.responses import StreamingResponse
 
@@ -25,6 +25,7 @@ from . import (
     answermove,
     answerplan,
     companies,
+    companywords,
     explainswitch,
     reasons,
     routing,
@@ -63,7 +64,7 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
         return None
 
 
-async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
+async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed."""
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
     split = ""
@@ -87,18 +88,18 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
-        who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
+        who = await asyncio.gather(*(_company(gw, s, pool, ratios=True, levels=levels) for s in syms))
         # beside another company, members mean the carmaker: the truck maker is told in one part under the table
         aside = next((w for w in who if w["symbol"] == "TMCV"), None) if split and len(who) > 2 else None
         who = [w for w in who if w is not aside]
         doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split, aside)
     elif len(syms) == 1 and plan["type"] in ("overview", "change", "lately", "advice"):
-        c = await _company(gw, syms[0], pool, ratios=True, more=plan["type"])
+        c = await _company(gw, syms[0], pool, ratios=True, more=plan["type"], levels=levels)
         doc = answeradvice.advice(c, question) if plan["type"] == "advice" else answerabout.change(c) if plan["type"] == "change" else answerabout.overview(c, plan["sides"]) if plan["type"] == "overview" else \
             answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":
-        c = await _company(gw, syms[0], pool, quote=question)
-        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"])
+        c = await _company(gw, syms[0], pool, quote=question, levels=levels)
+        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"], c["words"])
     else:
         return None
     faults = answerdoc.validate(doc) if doc else []
@@ -161,7 +162,16 @@ async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     return answermove.move(sym, _name(stock, sym), prices, index, events, question)
 
 
-async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None, more: str = "") -> Dict[str, Any]:
+def _words(sym: str, levels: Sequence[str]) -> Dict[str, Any]:
+    """What FinLit's own industry reports say of the company, at the levels this member's plan opens; nothing on any fault."""
+    try:
+        return companywords.company_words(sym, levels)
+    except Exception:                                      # noqa: BLE001 (a report that cannot be read leaves the answer without its words)
+        log.warning("ask: the industry reports were not read for %s", sym, exc_info=True)
+        return {"does": None, "said": []}
+
+
+async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Optional[str] = None, more: str = "", levels: Sequence[str] = ("free",)) -> Dict[str, Any]:
     """What a filler needs about one company, read together; a part that cannot be read is None."""
     async def read(path: str, subject: str) -> Any:        # without the quarter itself there is no document
         return await _read(gw, path, subject)
@@ -177,13 +187,14 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
+    words = await asyncio.to_thread(_words, sym, levels)
     industry = str((sector or {}).get("industry") or "")
     name = _name(stock, sym)
     short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": answerlenders.checked(sym, registry) if industry in KIND_OF else registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "said": said, "stock": stock, "ownership": own, "events": events, "prices": prices}
+            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

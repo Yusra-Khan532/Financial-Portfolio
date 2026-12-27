@@ -49,10 +49,11 @@ def test_every_yearly_figure_is_the_stored_one(sym):
 
 
 def test_the_change_leads_with_sales_profit_and_what_is_kept():
-    assert first(A.change(who("TITAN"))) == "Titan Company's sales in FY26 were 4.0 times the FY21 figure, and its net profit 5.2 times. It keeps more of each rupee of sales: 9.5%, against 8.0%."
+    assert first(A.change(who("TITAN"))) == "Titan Company's sales in FY26 were 4.0 times the FY21 figure, and its net profit 5.2 times. Its operating margin rose to 9.5%, from 8.0%. " \
+        "Its borrowings went from \u20b9164 crore to \u20b911,378 crore."
     dixon = A.change(who("DIXON"))
-    assert "keeps less of each rupee of sales: 3.8%, against 4.4%" in first(dixon)                      # a thin margin: a small fall is a large part of it
-    assert any(p.startswith("It keeps less") for p in block(dixon, "twosides")["right"]["points"])
+    assert "operating margin fell to 3.8%, from 4.4%" in first(dixon)                      # a thin margin: a small fall is a large part of it
+    assert any(p.startswith("Its operating margin is lower") for p in block(dixon, "twosides")["right"]["points"])
     assert "It owes more." in text(A.change(who("TITAN")))
 
 

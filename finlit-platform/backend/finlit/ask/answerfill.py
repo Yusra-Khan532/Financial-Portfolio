@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answerdoc as D
 from . import companyblock as B
 from .answerplan import BLOCKS
+from . import companywords
 from .reasons import agrees
 
 RESULTS_SRC = "FinLit company report, quarterly results"
@@ -841,7 +842,7 @@ METHOD = {
 
 
 def results(sym: str, name: str, fin: Any, registry: Any = None, question: str = "", lender: Any = False,
-            sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None, reasons: Any = None) -> Optional[Dict[str, Any]]:
+            sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None, reasons: Any = None, words: Any = None) -> Optional[Dict[str, Any]]:
     """The document for a quarter's results, whole; None when the quarter is not held (the answer then takes another road). `lender`: "bank",
     "nbfc" or False."""
     q = quarter_of(fin, asked_quarter(question))
@@ -906,11 +907,19 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["quote"] = {"kind": "quote", "title": "What the company said about the quarter", "items": [
             {"text": w["text"], "speaker": w.get("speaker") or f"{name}'s own document", **({"about": w["scope"]} if w["scope"] != "company" else {}), "source": d.source(str(w.get("kind") or "Company filing"), date=str(w["filed"])[:10], page=w.get("page"), link=w["link"])}
             for w in quotes]}
+    # what FinLit's own industry report says lies behind this quarter, whole and dated, beside the company's own words
+    behind = companywords.behind(words, q["ends"][q["i"]], most=2 if len(quotes) < 2 else 1)
+    if behind:
+        blocks.setdefault("quote", {"kind": "quote", "items": []})
+        blocks["quote"]["title"] = "What lies behind the quarter"        # type: ignore[index]
+        blocks["quote"]["items"] += [{"text": w["text"], "speaker": f"FinLit's report on {w['report']}, {D.day(w['date'])}", "source": companywords.sourced(d, w)} for w in behind]        # type: ignore[index]
     # the reason: the company's own words, else a volume it files, else plainly that the figures do not show it
     volume = next((m for m in measures if VOLUME.search(m["label"]) and (x.d.cells.get(f"{m['key']}.chg") or {}).get("unit") == "pct"), None)
     for f in found:
         if not f.late and any(w["scope"] == "company" and w.get("topic") in TOPIC_OF.get(f.about, ()) for w in quotes):
             f.text = f.text.replace(UNKNOWN, "the company's own words are below")
+        elif not f.late and UNKNOWN in f.text and any("profit" in companywords.topics_of(w) for w in behind):
+            f.text = f.text.replace(UNKNOWN, "what lies behind it is below")
         elif volume and UNKNOWN in f.text:
             vid = f"{volume['key']}.by"
             c = x.d.cells[f"{volume['key']}.chg"]

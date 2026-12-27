@@ -260,40 +260,6 @@
    "source": "s2",
    "display": "0.4 times"
   },
-  "y.rev.now": {
-   "value": 1075675.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹10,75,675 crore",
-   "short": "10,75,675"
-  },
-  "y.rev.then": {
-   "value": 486326.0,
-   "unit": "inr_cr",
-   "period": "FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹4,86,326 crore",
-   "short": "4,86,326"
-  },
-  "y.rev.times": {
-   "value": 2.2,
-   "unit": "x",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "2.2 times",
-   "derived": {
-    "formula": "the FY26 figure divided by the FY21 one",
-    "op": "times",
-    "inputs": [
-     "y.rev.now",
-     "y.rev.then"
-    ]
-   }
-  },
   "y.n.steps": {
    "value": 5,
    "unit": "count",
@@ -301,90 +267,6 @@
    "basis": null,
    "source": "s3",
    "display": "5"
-  },
-  "y.np.now": {
-   "value": 80775.0,
-   "unit": "inr_cr",
-   "period": "FY26",
-   "basis": "consolidated",
-   "source": "s3",
-   "loss": true,
-   "display": "₹80,775 crore",
-   "short": "80,775"
-  },
-  "y.np.then": {
-   "value": 49128.0,
-   "unit": "inr_cr",
-   "period": "FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "loss": true,
-   "display": "₹49,128 crore",
-   "short": "49,128"
-  },
-  "y.np.chg": {
-   "value": 64.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+64.4%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.np.now",
-     "y.np.then"
-    ]
-   }
-  },
-  "y.np.by": {
-   "value": 64.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "64.4%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.np.chg"
-    ]
-   }
-  },
-  "y.rev.chg": {
-   "value": 121.2,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+121.2%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.rev.now",
-     "y.rev.then"
-    ]
-   }
-  },
-  "y.rev.by": {
-   "value": 121.2,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "121.2%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.rev.chg"
-    ]
-   }
   },
   "y.debt.now": {
    "value": 374421.0,
@@ -418,7 +300,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Reliance Industries: sales grew from FY21 to FY26. Against it: profit grew more slowly than sales."
+   "text": "FinLit describes and doesn't advise, so this is no yes or no. For Reliance Industries: sales grew from FY21 to FY26. Against it: it owes more."
   },
   {
    "kind": "scope",
@@ -429,14 +311,13 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years.",
      "In the Sep 2026 quarter: profit rose on the year and on the quarter. It was {q.np.by} higher than a year earlier and {q.np.qby} higher than in the Jun 2026 quarter."
     ]
    },
    "right": {
     "title": "What stands against it",
     "points": [
-     "Profit grew more slowly than sales. Net profit rose {y.np.by} and sales rose {y.rev.by}, FY21 to FY26.",
      "It owes more. Borrowings were {y.debt.now} in FY26 and {y.debt.then} in FY21, against an operating profit of {y.op.now} in FY26.",
      "In the Sep 2026 quarter: less of each rupee of sales was kept. Operating profit rose {q.op.by}, while revenue rose {q.rev.by}."
     ]

@@ -36,8 +36,10 @@ def test_a_comparison_s_figure_belongs_to_its_company():
 def test_a_place_is_given_only_its_own_measures_and_every_code_line_passes(make):
     doc = make(who("TITAN"))
     asks = W.requests(doc)
-    row = next(a for a in asks if a["block"] == "table")
-    assert {c["measure"] for c in row["cells"]} == {"rev"} and {c["company"] for c in row["cells"]} == {"TITAN"}
+    row = next((a for a in asks if a["block"] == "table"), None)
+    assert (row is None) == (make is A.change)                       # its table is a row for each year: figures alone, with no words to write
+    if row:
+        assert {c["measure"] for c in row["cells"]} == {"rev"} and {c["company"] for c in row["cells"]} == {"TITAN"}
     assert W.fill(doc, [{"slot": a["slot"], "text": a["now"]} for a in asks])[1] == []
 
 

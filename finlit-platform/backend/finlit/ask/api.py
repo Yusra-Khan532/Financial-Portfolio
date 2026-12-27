@@ -347,10 +347,12 @@ def with_document(handler):
         async def make() -> Optional[Dict[str, Any]]:
             if body.kind != "question":
                 return None
+            from ..learn.access import doc_plan
+            from ..learn.search import access_levels
             gw = gateway_of(request, request.app.state.settings, ctx)
             try:
                 asked, back = await carried(request, gw, body.question.strip(), body)
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool)
+                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
             finally:
                 await gw.aclose()
         return answersend.with_doc(resp, make)
