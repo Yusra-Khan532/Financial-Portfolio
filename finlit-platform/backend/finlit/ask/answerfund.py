@@ -1111,8 +1111,8 @@ async def twin_of(gw: Any, etf: Dict[str, Any]) -> str:
 def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, question: str = "", twin: str = "") -> Optional[Dict[str, Any]]:
     """An ETF's price against its NAV (ETF-07) or how much it trades (ETF-09). The price FinLit stores is the day's last trade on NSE, from its
     market-data feed (the broker's daily candle, or its quote after 15:45 when the candle isn't out yet: finlit/etf.py quote_candle,
-    merge_series), never NSE's official close, which is a weighted average of the last half hour; so no premium is worked out from it and line
-    one says so (the coordinator, 27 Dec). `twin`: the largest index fund on the same index, for the next question."""
+    merge_series), never NSE's official close (an average of the last half hour): the premium is worked out from that trade, as the ETF page
+    does, and the scope says what the price is (the coordinator, 27 Dec). `twin`: the largest index fund on the same index, for the next question."""
     link = f"/etfs/{sym}"
     nav = etf.get("nav") or {}
     price, pday = etf.get("price"), etf.get("priceDate") or etf.get("asOf")
@@ -1129,11 +1129,17 @@ def etf_doc(d: _Doc, name: str, sym: str, etf: Dict[str, Any], what: str, questi
             v = f"{name}'s gap to its NAV is being checked before FinLit shows it: a gap of more than 10% is always checked first."
             v = v.replace("10%", "{chk}")
             d.put("chk", D.cell(10, "pctn", "the check's line", amfi))
+        elif not isinstance(nav.get("premium"), (int, float)):
+            return None
         else:
-            v = (f"FinLit doesn't hold {F_whose(name)} official NSE closing price, so it doesn't work out a premium or discount to its NAV. "
-                 f"Its last trade on {D.day(pday)} was at {{price}}; its NAV " + ("that day was {enav}." if same else f"of {D.day(nav.get('date'))} was {{enav}}."))
+            prem = nav["premium"]
+            d.put("prem", D.cell(abs(round(prem, 2)), "pct2", "last trade against NAV" + ("" if same else ", different days"), amfi))
+            at = "about at its NAV of {enav}" if abs(prem) < AT_NAV else f"{{prem}} {'above' if prem > 0 else 'below'} its NAV of {{enav}}"
+            v = (f"{name} last traded at {{price}} on NSE on {D.day(pday)}, {at}" +
+                 (" that day." if same else f" of {D.day(nav.get('date'))}. The trade and the NAV are not of the same day."))
         blocks += [{"kind": "verdict", "text": v},
-                   {"kind": "scope", "text": "The day's last trade on NSE, from FinLit's market-data feed, and the NAV AMFI publishes" + (", of the same day." if same else ", of the days named.")},
+                   {"kind": "scope", "text": "FinLit holds the day's last trade, not NSE's official closing price, which is an average of the last half hour; the NAV is "
+                                             "AMFI's" + (", of the same day." if same else ", of the day named.")},
                    {"kind": "howtoread", "title": "Why an ETF's price and its NAV differ",
                     "text": "NSE's official close is a weighted average of the last half hour's trades, so it can differ from the last trade. An ETF's price is set by buyers "
                             "and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large "

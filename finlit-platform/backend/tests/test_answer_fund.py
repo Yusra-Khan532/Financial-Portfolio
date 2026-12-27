@@ -259,23 +259,26 @@ def test_who_holds_a_stock():
 
 
 def test_etf_price_against_nav():
-    """The price FinLit stores is the day's last trade, never NSE's official close: no premium is worked out from it (the coordinator, 27 Dec)."""
-    doc, text = run("Why is Nifty BeES trading at a premium to its NAV?")
-    assert text.startswith("FinLit doesn't hold Nippon India ETF Nifty 50 BeES' official NSE closing price, so it doesn't work out a premium or discount to its NAV. "
-                           "Its last trade on 24 Dec 2026 was at ₹288.53; its NAV that day was ₹288.53.")
-    assert "premium" not in doc["cells"] and "weighted average of the last half hour" in text
+    """The price FinLit stores is the day's last trade on NSE, not the official close: the premium is worked out from it, as the ETF page does,
+    and the scope says so (the coordinator, 27 Dec)."""
+    _, text = run("Why is Nifty BeES trading at a premium to its NAV?")
+    assert text.startswith("Nippon India ETF Nifty 50 BeES last traded at ₹288.53 on NSE on 24 Dec 2026, about at its NAV of ₹288.53 that day.")
+    assert "FinLit holds the day's last trade, not NSE's official closing price, which is an average of the last half hour" in text
+    doc, _ = run("Why is Nifty BeES trading at a premium to its NAV?")
     follow = [i["text"] for b in doc["blocks"] if b["kind"] == "followups" for i in b["items"]]
     assert follow == ["How liquid is Nippon India ETF Nifty 50 BeES?", "How has UTI Nifty 50 Index Fund done?"]     # never what was just answered
     fx = copy.deepcopy(FX)
     e = fx["etf"]["NIFTYBEES"]
     e["price"], e["nav"]["premium"], e["nav"]["date"] = 295.0, 2.24, "2026-12-23"
+    _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
+    assert text.startswith("Nippon India ETF Nifty 50 BeES last traded at ₹295.00 on NSE on 24 Dec 2026, 2.24% above its NAV of ₹288.53 "
+                           "of 23 Dec 2026. The trade and the NAV are not of the same day.")
     _, text = run("Is Nifty BeES trading at a discount to its NAV?", gw=GW(fx))
-    assert "Its last trade on 24 Dec 2026 was at ₹295.00; its NAV of 23 Dec 2026 was ₹288.53." in text and "2.24" not in text
+    assert text.startswith("Nippon India ETF Nifty 50 BeES last traded at ₹295.00 on NSE on 24 Dec 2026, 2.24% above its NAV")
     e["nav"]["held"] = True
     _, text = run("Why is Nifty BeES trading at a premium to its NAV?", gw=GW(fx))
     assert "being checked before FinLit shows it" in text
-    src = Path(F.__file__).read_text()
-    assert 'etf.get("close")' not in src                                                       # no field falls back in for the price
+    assert 'etf.get("close")' not in Path(F.__file__).read_text()                               # no field falls back in for the price
 
 
 def test_etf_liquidity():

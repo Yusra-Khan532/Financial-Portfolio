@@ -28,7 +28,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit doesn't hold Nippon India ETF Nifty 50 BeES' official NSE closing price, so it doesn't work out a premium or discount to its NAV. Its last trade on 24 Dec 2026 was at {price}; its NAV that day was {enav}.",
+   "text": "Nippon India ETF Nifty 50 BeES last traded at {price} on NSE on 24 Dec 2026, about at its NAV of {enav} that day.",
    "sources": [
     "s1",
     "s2"
@@ -36,7 +36,7 @@
   },
   {
    "kind": "scope",
-   "text": "The day's last trade on NSE, from FinLit's market-data feed, and the NAV AMFI publishes, of the same day."
+   "text": "FinLit holds the day's last trade, not NSE's official closing price, which is an average of the last half hour; the NAV is AMFI's, of the same day."
   },
   {
    "kind": "howtoread",

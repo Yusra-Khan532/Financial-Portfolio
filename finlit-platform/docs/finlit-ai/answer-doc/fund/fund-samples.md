@@ -484,9 +484,9 @@ Sources
 ```
 Q: Why is Nifty BeES trading at a premium to its NAV?
 
-FinLit doesn't hold Nippon India ETF Nifty 50 BeES' official NSE closing price, so it doesn't work out a premium or discount to its NAV. Its last trade on 24 Dec 2026 was at ₹288.53; its NAV that day was ₹288.53.
+Nippon India ETF Nifty 50 BeES last traded at ₹288.53 on NSE on 24 Dec 2026, about at its NAV of ₹288.53 that day.
 
-The day's last trade on NSE, from FinLit's market-data feed, and the NAV AMFI publishes, of the same day.
+FinLit holds the day's last trade, not NSE's official closing price, which is an average of the last half hour; the NAV is AMFI's, of the same day.
 
 Why an ETF's price and its NAV differ
 NSE's official close is a weighted average of the last half hour's trades, so it can differ from the last trade. An ETF's price is set by buyers and sellers on the exchange; its NAV is the value of what it holds. When the price runs above the NAV (a premium) or below it (a discount), large dealers can create or redeem units with the fund house, which usually pulls the two back together. A gap can stay wide when trading is thin, when the NAV is of another day than the price, or when the ETF holds shares traded abroad.
