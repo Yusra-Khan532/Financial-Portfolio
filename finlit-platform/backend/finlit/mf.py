@@ -2276,6 +2276,21 @@ async def _facts(conn) -> dict:
 NOT_LOADED_HOUSE = "FinLit doesn't load this fund house's holdings."
 
 
+def new_fund_why(launch: Optional[date], today: date) -> Optional[str]:
+    """Why a new fund has no portfolio, or None for an older one. A fund house publishes a month's portfolio within 10 days of its end
+    (fund_files.month_due gives the newest month due). Started after that month's end: no portfolio of it is due yet. Started within that month: it may
+    be in the house's file of that month, so FinLit says only that it does not have it yet. Pure: tested."""
+    if not launch:
+        return None
+    from .fund_files import month_due
+    due = month_due(today)
+    if launch > due:
+        return f"This fund started on {launch.day} {launch:%b %Y}: its first monthly portfolio is not published yet."
+    if (launch.year, launch.month) == (due.year, due.month):
+        return f"This fund started on {launch.day} {launch:%b %Y}: its first monthly portfolio is not in FinLit yet."
+    return None
+
+
 def split_excluded(amcs: Sequence[str]) -> Tuple[List[str], List[str]]:
     """27 Dec 2026 (the coordinator): AMFI now names Zerodha's house "Zerodha CASE Mutual Fund", which the whole-name exclusion does not match, so its
     schemes are shown while the portfolio job (portfolios.looks_excluded) never loads their holdings. (houses shown whose holdings FinLit never loads,
@@ -2871,6 +2886,12 @@ async def portfolio_route(request: Request, code: str) -> Response:
         from .portfolios import looks_excluded
         if looks_excluded(row["amc"] or ""):              # never loaded by design (Zerodha CASE): "not loaded yet" would be untrue (27 Dec 2026)
             return {"unavailable": NOT_LOADED_HOUSE}
+        if got is None:                                    # a new fund: its first monthly portfolio may not be out yet (27 Dec 2026, the coordinator)
+            async with request.app.state.store.pool.acquire() as conn:
+                launch = await conn.fetchval("SELECT x_launch FROM mf_screen WHERE x_code = $1", code)
+            why = new_fund_why(launch, date.today())
+            if why:
+                return {"unavailable": why}
         return {"unavailable": NO_PORTFOLIO if got is None else "No portfolio is published for this scheme in the sources loaded."}
     return await cached_json(request, "portfolio2", str(code), build)   # "2": holdings named by NSE industry (task #192 round 3)
 

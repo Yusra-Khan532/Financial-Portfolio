@@ -11,7 +11,7 @@ import { dateFormat } from "../../lib/format";
 type HouseRow = { key: string; title: string; blocked: boolean; site: string; page: string; why: string; pdf: boolean; latest: string | null; latestLabel: string | null; needs: string | null };
 type Upload = { id: number; house: string; month: string; file: string; kind: string; sizeBytes: number; by: string | null; at: string; status: string; stored: number };
 type Overview = { due: string; dueLabel: string; houses: HouseRow[]; uploads: Upload[] };
-type Result = { status: string; why: string; houseTitle: string; monthLabel: string; file: string; portfolios: number; stored: number; keptExisting: number;
+type Result = { id?: number; status: string; why: string; houseTitle: string; monthLabel: string; file: string; portfolios: number; stored: number; keptExisting: number;
   olderThanKept: number; schemes: { scheme: string; asOf: string; holdings: number; result: string }[]; unmatched: string[]; rejected: { scheme: string; problems: string[] }[]; errors: string[] };
 
 const MAX_MB = 25;
@@ -26,6 +26,19 @@ function toBase64(f: File): Promise<string> {
     r.onload = () => resolve(String(r.result).split(",")[1] || "");
     r.readAsDataURL(f);
   });
+}
+
+/** 27 Dec 2026 (the coordinator): a large file answers at once with "Being read" (Cloudflare ends a request after about 100 s and a factsheet takes
+ *  about that long); the row is asked for every 5 s until it says how the read ended, or that it stopped. */
+export const POLL = { ms: 5000 };
+const EMPTY = { portfolios: 0, stored: 0, keptExisting: 0, olderThanKept: 0, schemes: [], unmatched: [], rejected: [], errors: [] };
+export async function untilRead(first: Result): Promise<Result> {
+  let r = first;
+  while (r.status === "Being read") {
+    await new Promise((res) => setTimeout(res, POLL.ms));
+    r = await apiGet<Result>(`/api/admin/fund-files/${r.id}`);
+  }
+  return { ...EMPTY, ...r } as Result;
 }
 
 /** The months to choose from: the month due first, then the eleven before it ("YYYY-MM"). */
@@ -47,7 +60,7 @@ export function FundFiles() {
       const out: Result[] = [];
       for (const f of files) {
         if (f.size > MAX_MB * 1024 * 1024) throw new Error(`${f.name} is larger than ${MAX_MB} MB.`);
-        out.push(await apiSend<Result>("POST", "/api/admin/fund-files", { house, month, name: f.name, file: await toBase64(f) }));
+        out.push(await untilRead(await apiSend<Result>("POST", "/api/admin/fund-files", { house, month, name: f.name, file: await toBase64(f) })));
       }
       return out;
     },

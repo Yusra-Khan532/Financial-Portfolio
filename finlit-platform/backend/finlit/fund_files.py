@@ -215,13 +215,30 @@ async def read_in_child(path: str, house: House, month: date, file_name: str, id
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-async def store_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> dict:
-    """Keep the raw file, read it, store what passed, record the result. Returns the result shown on the page."""
-    from . import portfolios as P
+BEING_READ = "Being read"
+STOPPED = "Reading stopped. Upload the file again."
+_READING: set = set()      # the background reads of this process, kept so they are not collected before they end
 
+
+async def keep_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> Tuple[int, str, bool]:
+    """Keep the raw file (once per house and SHA-256) with the status "Being read". Returns (row id, SHA-256, kept before)."""
     sha = hashlib.sha256(data).hexdigest()
     async with pool.acquire() as conn:
-        same = await conn.fetchrow("SELECT id, uploaded_at, status, result FROM fund_house_files WHERE house = $1 AND sha256 = $2", house.key, sha)
+        same = await conn.fetchrow("SELECT id FROM fund_house_files WHERE house = $1 AND sha256 = $2", house.key, sha)
+        if same:
+            await conn.execute("UPDATE fund_house_files SET month_end = $2, file_name = $3, uploaded_by = $4, uploaded_at = now(), status = $5, "
+                               "result = '{}'::jsonb WHERE id = $1", same["id"], month, file_name[:200], who, BEING_READ)
+            return same["id"], sha, True
+        fid = await conn.fetchval("INSERT INTO fund_house_files (house, month_end, file_name, kind, size_bytes, sha256, content, uploaded_by, status, result) "
+                                  "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'{}'::jsonb) RETURNING id",
+                                  house.key, month, file_name[:200], kind, len(data), sha, data, who, BEING_READ)
+    return fid, sha, False
+
+
+async def read_kept(pool, fid: int, house: House, month: date, file_name: str, data: bytes, kind: str) -> dict:
+    """Read a kept file, store what passed, and record the result on its row. Returns the result shown on the page."""
+    from . import portfolios as P
+
     tmp = tempfile.mkdtemp(prefix=f"upload_{house.key}_")
     path = os.path.join(tmp, "f." + kind)
     try:
@@ -262,16 +279,38 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
               "olderThanKept": too_old, "schemes": schemes[:200], "unmatched": [u["scheme"] for u in stats["unmapped"]][:200],
               "rejected": stats["rejected"][:50], "errors": (stats["errors"] + [f["why"] for f in stats.get("failures", [])])[:50]}
     async with pool.acquire() as conn:
-        if same:
-            await conn.execute("UPDATE fund_house_files SET month_end = $2, file_name = $3, uploaded_by = $4, uploaded_at = now(), status = $5, result = $6::jsonb "
-                               "WHERE id = $1", same["id"], month, file_name[:200], who, status, json.dumps(result, default=str))
-            fid = same["id"]
-        else:
-            fid = await conn.fetchval("INSERT INTO fund_house_files (house, month_end, file_name, kind, size_bytes, sha256, content, uploaded_by, status, result) "
-                                      "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb) RETURNING id",
-                                      house.key, month, file_name[:200], kind, len(data), sha, data, who, status, json.dumps(result, default=str))
+        await conn.execute("UPDATE fund_house_files SET status = $2, result = $3::jsonb WHERE id = $1", fid, status, json.dumps(result, default=str))
+    return result
+
+
+def _head(fid: int, house: House, month: date, file_name: str, kind: str, size: int, sha: str, again: bool) -> dict:
     return {"id": fid, "house": house.key, "houseTitle": house.title, "month": month.isoformat()[:7], "monthLabel": month_label(month), "file": file_name,
-            "kind": kind, "sizeBytes": len(data), "sha256": sha, "again": bool(same), **result}
+            "kind": kind, "sizeBytes": size, "sha256": sha, "again": again}
+
+
+async def store_file(pool, house: House, month: date, file_name: str, data: bytes, kind: str, who: Optional[str]) -> dict:
+    """Keep the raw file, read it, store what passed, record the result: all in this call (a small file reads in a second or two)."""
+    fid, sha, again = await keep_file(pool, house, month, file_name, data, kind, who)
+    try:
+        result = await read_kept(pool, fid, house, month, file_name, data, kind)
+    except Exception as exc:     # the row must never stay "Being read" when its read is over
+        result = {"status": "not read", "why": f"The file is kept, but reading it failed ({type(exc).__name__}). Nothing was stored.", "reader": None,
+                  "portfolios": 0, "stored": 0, "keptExisting": 0, "olderThanKept": 0, "schemes": [], "unmatched": [], "rejected": [], "errors": [str(exc)[:200]]}
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE fund_house_files SET status = $2, result = $3::jsonb WHERE id = $1", fid, result["status"], json.dumps(result))
+    return {**_head(fid, house, month, file_name, kind, len(data), sha, again), **result}
+
+
+def shown_status(status: str, uploaded_at, lock_holder: Optional[str], fid: int, now=None) -> Tuple[str, Optional[str]]:
+    """What a row shows: a row still "Being read" whose read no process holds any more (the lock is gone or another file's, or more than
+    CHILD_SECONDS + 90 s have passed, as after a restart) shows "Reading stopped. Upload the file again." Pure: tested."""
+    from datetime import datetime, timezone
+    if status != BEING_READ:
+        return status, None
+    now = now or datetime.now(timezone.utc)
+    if lock_holder != str(fid) or (now - uploaded_at).total_seconds() > CHILD_SECONDS + 90:
+        return "stopped", STOPPED
+    return status, None
 
 
 async def latest_by_house(conn) -> List[Tuple[House, Optional[date]]]:
@@ -286,7 +325,7 @@ async def latest_by_house(conn) -> List[Tuple[House, Optional[date]]]:
     return out
 
 
-async def overview(pool, today: Optional[date] = None) -> dict:
+async def overview(pool, today: Optional[date] = None, lock_holder: Optional[str] = None) -> dict:
     """Each house with the latest month of holdings stored for its schemes, the month due now, and the recent uploads."""
     from . import portfolios as P
     today = today or P._today()
@@ -304,13 +343,34 @@ async def overview(pool, today: Optional[date] = None) -> dict:
                      "needs": needs if blocked else None})
     return {"due": due.isoformat()[:7], "dueLabel": month_label(due), "houses": rows,
             "uploads": [{"id": u["id"], "house": u["house"], "month": u["month_end"].isoformat()[:7], "file": u["file_name"], "kind": u["kind"],
-                         "sizeBytes": u["size_bytes"], "by": u["uploaded_by"], "at": u["uploaded_at"].isoformat(), "status": u["status"],
+                         "sizeBytes": u["size_bytes"], "by": u["uploaded_by"], "at": u["uploaded_at"].isoformat(),
+                         "status": shown_status(u["status"], u["uploaded_at"], lock_holder, u["id"])[0],
                          "stored": int(u["stored"] or 0)} for u in ups]}
 
 
 @router.get("")
 async def list_files(request: Request, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
-    return JSONResponse(await overview(request.app.state.store.pool), headers=NO_STORE)
+    holder = await request.app.state.store.redis.get(READ_LOCK)
+    holder = holder.decode() if isinstance(holder, bytes) else holder
+    return JSONResponse(await overview(request.app.state.store.pool, lock_holder=holder), headers=NO_STORE)
+
+
+@router.get("/{fid}")
+async def one_file(request: Request, fid: int, ctx: Ctx = Depends(admin_ctx)) -> JSONResponse:
+    """One upload's state, asked every 5 s by the page while it is "Being read"."""
+    store = request.app.state.store
+    async with store.pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT id, house, month_end, file_name, kind, size_bytes, sha256, uploaded_at, status, result FROM fund_house_files WHERE id = $1", fid)
+    if r is None:
+        raise fail(404, "not_found", "No such upload.")
+    holder = await store.redis.get(READ_LOCK)
+    holder = holder.decode() if isinstance(holder, bytes) else holder
+    status, why = shown_status(r["status"], r["uploaded_at"], holder, r["id"])
+    res = r["result"] if isinstance(r["result"], dict) else json.loads(r["result"] or "{}")
+    house = house_of(r["house"]) or House(r["house"], r["house"], r"^$", "", "", "")
+    return JSONResponse({**_head(r["id"], house, r["month_end"], r["file_name"], r["kind"], r["size_bytes"], r["sha256"], False), **res,
+                         "status": status, "why": why or res.get("why") or ("The file is kept and is being read." if status == BEING_READ else "")},
+                        headers=NO_STORE)
 
 
 @router.post("")
@@ -330,11 +390,40 @@ async def upload(request: Request, body: UploadIn, ctx: Ctx = Depends(admin_ctx)
     kind = kind_of(data)
     if kind is None:
         raise fail(422, "bad_file", "This is not an Excel workbook (.xlsx or .xls), a zip of workbooks or a PDF.")
-    redis = request.app.state.store.redis
-    if not await redis.set(READ_LOCK, body.house, nx=True, ex=CHILD_SECONDS + 90):      # one file at a time, across both website containers
+    store, who = request.app.state.store, getattr(ctx, "email", None)
+    redis = store.redis
+    if not await redis.set(READ_LOCK, "starting", nx=True, ex=CHILD_SECONDS + 90):      # one file at a time, across both website containers
         raise fail(409, "busy", BUSY)
+    if len(data) >= CHILD_FROM_BYTES:
+        # 27 Dec 2026 (the coordinator): Cloudflare ends a request after about 100 s and a factsheet takes about that long to read, so a large file
+        # is checked and kept, the answer comes at once ("Being read"), and the read goes on in this process; the page asks for the row every 5 s
+        try:
+            fid, sha, again = await keep_file(store.pool, house, month, body.name, data, kind, who)
+            await redis.set(READ_LOCK, str(fid), ex=CHILD_SECONDS + 90)
+        except Exception:
+            await redis.delete(READ_LOCK)
+            raise
+
+        async def read_in_background():
+            try:
+                res = await read_kept(store.pool, fid, house, month, body.name, data, kind)
+                log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, res["status"], res["stored"])
+            except Exception as exc:
+                log.warning("fund-house file %s %s not read", house.key, body.name, exc_info=True)
+                async with store.pool.acquire() as conn:
+                    await conn.execute("UPDATE fund_house_files SET status = 'not read', result = $2::jsonb WHERE id = $1", fid,
+                                       json.dumps({"status": "not read", "why": f"The file is kept, but reading it failed ({type(exc).__name__}). Nothing was stored."}))
+            finally:
+                await redis.delete(READ_LOCK)
+
+        task = asyncio.get_running_loop().create_task(read_in_background())
+        _READING.add(task)
+        task.add_done_callback(_READING.discard)
+        return JSONResponse({**_head(fid, house, month, body.name, kind, len(data), sha, again), "status": BEING_READ,
+                             "why": "The file is kept and is being read. This page shows the result when it is done, in a minute or two."},
+                            status_code=202, headers=NO_STORE)
     try:
-        result = await store_file(request.app.state.store.pool, house, month, body.name, data, kind, getattr(ctx, "email", None))
+        result = await store_file(store.pool, house, month, body.name, data, kind, who)
     finally:
         await redis.delete(READ_LOCK)
     log.info("fund-house file %s %s %s: %s, %s stored", house.key, body.month, body.name, result["status"], result["stored"])
