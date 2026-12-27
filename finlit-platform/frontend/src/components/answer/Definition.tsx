@@ -1,8 +1,10 @@
 import type { Definition as D } from "../../lib/answerDoc";
+import { Cites, Words, sourcesOf, useDoc } from "./Words";
 
-/** What a term is in plain words, its formula in words, and a worked example whose round numbers are marked as made up. */
+/** What a term is in plain words, its formula in words, and a worked example. */
 export function Definition({ b }: { b: D }) {
-  return <section className="ans-def"><h4 className="ans-h">{b.term}</h4><p>{b.text}</p>
-    {b.formula && <p className="ans-formula">{b.formula}</p>}
-    {b.example && <p className="ans-example"><span className="ans-tag">Example, made-up numbers</span> {b.example.text}</p>}</section>;
+  const doc = useDoc();
+  return <section className="ans-def">{b.term && <h4 className="ans-h">{b.term}</h4>}<p><Words l={b.text} /><Cites ids={sourcesOf(doc, [b.text], [b.source])} /></p>
+    {b.formula && <p className="ans-formula"><Words l={b.formula} /></p>}
+    {b.example && <p><span className="ans-tag">For example</span> <Words l={b.example} /></p>}</section>;
 }

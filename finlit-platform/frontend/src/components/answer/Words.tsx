@@ -1,0 +1,71 @@
+// The shared parts of a drawn answer: the document in context, words with their cells in place (a figure FinLit worked out shows how on tap),
+// and the small source numbers (a tap shows the source in full, its name a working link; never a web address in the text).
+import { createContext, useContext, useId, useState } from "react";
+import { Link } from "react-router";
+import type { AnswerDoc, Cell, Line, Source } from "../../lib/answerDoc";
+
+export const DocCtx = createContext<AnswerDoc | null>(null);
+export const useDoc = () => useContext(DocCtx)!;
+
+/** A source's name as a link FinLit may open: its own page in the app, a filing in a new tab; plain text when there is no safe link. */
+export function SourceName({ s }: { s: Source }) {
+  const label = `${s.name}${s.date ? `, ${s.date}` : ""}${s.page ? `, p.${s.page}` : ""}`;
+  if (!s.link) return <span>{label}</span>;
+  return s.link.startsWith("/") ? <Link className="ans-a" to={s.link}>{label}</Link>
+    : <a className="ans-a" href={s.link} target="_blank" rel="noopener noreferrer">{label}<span className="ans-sr"> (opens in a new tab)</span></a>;
+}
+
+/** Small source numbers. With one source in the whole answer they are left out of the text (it is named once at the foot and under the chart). */
+export function Cites({ ids, always = false }: { ids: (string | undefined)[]; always?: boolean }) {
+  const doc = useDoc();
+  const [open, setOpen] = useState<string | null>(null);
+  const id = useId();
+  const list = [...new Set(ids.filter((x): x is string => !!x && doc.sources.has(x)))];
+  if (!list.length || (!always && doc.sources.size < 2)) return null;
+  const s = open ? doc.sources.get(open) : undefined;
+  return <span className="ans-cite">{list.map((k) => { const src = doc.sources.get(k)!;
+    return <button key={k} type="button" className={"ans-cn" + (open === k ? " on" : "")} aria-expanded={open === k} aria-controls={id}
+      aria-label={`Source ${src.n}: ${src.name}`} onClick={() => setOpen((o) => (o === k ? null : k))}>{src.n}</button>; })}
+    {s && <span className="ans-srccard" id={id} role="note"><b>{s.n}</b> <SourceName s={s} /></span>}
+  </span>;
+}
+
+/** One figure: its display as the server wrote it (never formatted here); a derived one explains itself on tap. */
+export function Fig({ k, short = false }: { k: string; short?: boolean }) {
+  const doc = useDoc();
+  const [open, setOpen] = useState(false);
+  const c: Cell | undefined = doc.cells[k];
+  if (!c) return null;
+  // the server's display as written; only its number and unit are bound so a line never ends between them ("₹5,961" / "crore")
+  const text = (short && c.short ? c.short : c.display).replace(/([\d%]) (crore|lakh|Cr|pp|percentage|days|times)\b/g, "$1\u00a0$2");
+  if (!c.derived) return <span className="ans-fig">{text}</span>;
+  // a truly inline control (a <button> is a box a line may break after, "6.3%" / "."): Enter or Space opens it like a button
+  const toggle = () => setOpen((o) => !o);
+  return <span className="ans-fig ans-der">
+    <span role="button" tabIndex={0} className="ans-derb" aria-expanded={open} title={`Worked out by FinLit: ${c.derived.formula}`} onClick={toggle}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } }}>{text}</span>
+    {open && <span className="ans-dernote" role="note">Worked out by FinLit: {c.derived.formula}</span>}
+  </span>;
+}
+
+/** Words with their figures in place (their sources are named once on the block's heading, or at the end when `cite`). */
+export function Words({ l, cite = false }: { l?: Line; cite?: boolean }) {
+  const doc = useDoc();
+  if (!l) return null;
+  return <>{l.map((r, i) => ("t" in r ? <span key={i}>{r.t}</span> : <Fig key={i} k={r.cell} />))}
+    {cite && <Cites ids={l.flatMap((r) => ("cell" in r ? [doc.cells[r.cell]?.source] : []))} />}</>;
+}
+
+/** A point whose first sentence is its claim: that sentence in bold, the rest plain (as "The core business grew. Net interest income rose …"). */
+export function Claimed({ l }: { l: Line }) {
+  const first = l[0];
+  if (first && "t" in first) {
+    const m = /^(.+?[.!?])(\s+)(.*)$/s.exec(first.t);
+    if (m && (m[3] || l.length > 1)) return <><b>{m[1]}</b>{m[2]}<Words l={[...(m[3] ? [{ t: m[3] }] : []), ...l.slice(1)]} /></>;
+  }
+  return <Words l={l} />;
+}
+
+/** Every source a block's lines draw on, once each (for one small number set on its heading). */
+export const sourcesOf = (doc: AnswerDoc, lines: (Line | undefined)[], extra: (string | undefined)[] = []): string[] =>
+  [...new Set([...lines.flatMap((l) => (l ?? []).flatMap((r) => ("cell" in r && doc.cells[r.cell] ? [doc.cells[r.cell].source] : []))), ...extra.filter((x): x is string => !!x)])];

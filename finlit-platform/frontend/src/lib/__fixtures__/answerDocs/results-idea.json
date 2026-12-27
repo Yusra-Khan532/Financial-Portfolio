@@ -1,0 +1,656 @@
+{
+ "v": 1,
+ "type": "results",
+ "subject": {
+  "kind": "company",
+  "id": "IDEA",
+  "name": "Vodafone Idea"
+ },
+ "private": false,
+ "cells": {
+  "rev.now": {
+   "value": 11884.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹11,884 crore"
+  },
+  "rev.then": {
+   "value": 11194.7,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹11,195 crore"
+  },
+  "rev.chg": {
+   "value": 6.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+6.2%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "rev.now",
+     "rev.then"
+    ]
+   }
+  },
+  "op.now": {
+   "value": 4981.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,981 crore"
+  },
+  "op.then": {
+   "value": 4685.1,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,685 crore"
+  },
+  "op.chg": {
+   "value": 6.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+6.3%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "op.now",
+     "op.then"
+    ]
+   }
+  },
+  "opm.now": {
+   "value": 41.9,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "41.9%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.now",
+     "rev.now"
+    ]
+   }
+  },
+  "opm.then": {
+   "value": 41.9,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "41.9%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "op.then",
+     "rev.then"
+    ]
+   }
+  },
+  "opm.chg": {
+   "value": 0.0,
+   "unit": "pp",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "0.0 percentage points",
+   "derived": {
+    "formula": "this quarter's share less the other quarter's",
+    "op": "difference",
+    "inputs": [
+     "opm.now",
+     "opm.then"
+    ]
+   }
+  },
+  "exc.now": {
+   "value": -462.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "−₹462 crore"
+  },
+  "exc.then": {
+   "value": 37.6,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹37.6 crore"
+  },
+  "pbt.now": {
+   "value": -5961.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,961 crore"
+  },
+  "pbt.then": {
+   "value": -5527.3,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,527 crore"
+  },
+  "pbt.chg": {
+   "value": "loss wider by ₹434 crore",
+   "unit": "text",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "loss wider by ₹434 crore",
+   "derived": {
+    "formula": "the change between the two quarters",
+    "op": "change",
+    "inputs": [
+     "pbt.now",
+     "pbt.then"
+    ]
+   }
+  },
+  "pbx.now": {
+   "value": -5499.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,499 crore",
+   "derived": {
+    "formula": "profit before tax less the exceptional items",
+    "op": "difference",
+    "inputs": [
+     "pbt.now",
+     "exc.now"
+    ]
+   }
+  },
+  "pbx.then": {
+   "value": -5564.9,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,565 crore",
+   "derived": {
+    "formula": "profit before tax less the exceptional items",
+    "op": "difference",
+    "inputs": [
+     "pbt.then",
+     "exc.then"
+    ]
+   }
+  },
+  "pbx.chg": {
+   "value": "loss narrower by ₹65.9 crore",
+   "unit": "text",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "loss narrower by ₹65.9 crore",
+   "derived": {
+    "formula": "the change between the two quarters",
+    "op": "change",
+    "inputs": [
+     "pbx.now",
+     "pbx.then"
+    ]
+   }
+  },
+  "tax.now": {
+   "value": 14.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹14.0 crore"
+  },
+  "tax.then": {
+   "value": -3.1,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "−₹3.1 crore"
+  },
+  "np.now": {
+   "value": -5975.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,975 crore"
+  },
+  "np.then": {
+   "value": -5524.2,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹5,524 crore"
+  },
+  "np.chg": {
+   "value": "loss wider by ₹451 crore",
+   "unit": "text",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "loss wider by ₹451 crore",
+   "derived": {
+    "formula": "the change between the two quarters",
+    "op": "change",
+    "inputs": [
+     "np.now",
+     "np.then"
+    ]
+   }
+  },
+  "rev.by": {
+   "value": 6.2,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "6.2%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "rev.chg"
+    ]
+   }
+  },
+  "op.by": {
+   "value": 6.3,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "6.3%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "op.chg"
+    ]
+   }
+  },
+  "fin.now": {
+   "value": 5351.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,351 crore"
+  },
+  "dep.now": {
+   "value": 5505.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹5,505 crore"
+  },
+  "np.prev": {
+   "value": -3754.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "loss of ₹3,754 crore"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Operating profit did not cover interest and depreciation, but without the one-off items the loss before tax narrowed."
+  },
+  {
+   "kind": "scope",
+   "text": "Vodafone Idea, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Net profit, Sep 2026",
+     "cell": "np.now",
+     "change": "np.chg"
+    },
+    {
+     "name": "Revenue, Sep 2026",
+     "cell": "rev.now",
+     "change": "rev.chg"
+    },
+    {
+     "name": "Operating profit, Sep 2026",
+     "cell": "op.now",
+     "change": "op.chg",
+     "says": "{opm.now} of sales"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 4
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "rev.now"
+      },
+      "then": {
+       "cell": "rev.then"
+      },
+      "chg": {
+       "cell": "rev.chg"
+      },
+      "means": {
+       "text": "What the company sold in the quarter, before any cost."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "op.now"
+      },
+      "then": {
+       "cell": "op.then"
+      },
+      "chg": {
+       "cell": "op.chg"
+      },
+      "means": {
+       "text": "What is left after running costs, before interest, depreciation and tax."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Operating margin"
+      },
+      "now": {
+       "cell": "opm.now"
+      },
+      "then": {
+       "cell": "opm.then"
+      },
+      "chg": {
+       "cell": "opm.chg"
+      },
+      "means": {
+       "text": "How much of each rupee of sales is left after running costs."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Exceptional items, before tax"
+      },
+      "now": {
+       "cell": "exc.now"
+      },
+      "then": {
+       "cell": "exc.then"
+      },
+      "chg": {
+       "blank": "one-off"
+      },
+      "means": {
+       "text": "A one-off charge is inside this quarter's result."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Profit before tax"
+      },
+      "now": {
+       "cell": "pbt.now"
+      },
+      "then": {
+       "cell": "pbt.then"
+      },
+      "chg": {
+       "cell": "pbt.chg"
+      },
+      "means": {
+       "text": "What is left before the tax bill."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Profit before tax, without one-off items"
+      },
+      "now": {
+       "cell": "pbx.now"
+      },
+      "then": {
+       "cell": "pbx.then"
+      },
+      "chg": {
+       "cell": "pbx.chg"
+      },
+      "means": {
+       "text": "What the result before tax would be with the one-off items left out."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Tax"
+      },
+      "now": {
+       "cell": "tax.now"
+      },
+      "then": {
+       "cell": "tax.then"
+      },
+      "chg": {
+       "blank": "not comparable"
+      },
+      "means": {
+       "text": "What goes to the government out of the profit."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Net profit"
+      },
+      "now": {
+       "cell": "np.now"
+      },
+      "then": {
+       "cell": "np.then"
+      },
+      "chg": {
+       "cell": "np.chg"
+      },
+      "means": {
+       "text": "What shareholders lost in the quarter."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "One-off items made the change look worse. Before tax, the quarter ended in a {pbt.now}; without them it is a {pbx.now}, against a {pbx.then} a year earlier.",
+     "Sales and operating profit grew together. Revenue rose {rev.by}, while operating profit rose {op.by}."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Operating profit did not cover what comes after it. It was {op.now}, against {fin.now} of interest and {dep.now} of depreciation.",
+     "The loss widened on both counts. It was a {np.now}, against a {np.then} a year earlier and a {np.prev} in the Jun 2026 quarter."
+    ]
+   }
+  },
+  {
+   "kind": "chart",
+   "title": "Operating profit was higher in one of the eight quarters shown than in the latest",
+   "form": "bar",
+   "unit": "inr_cr",
+   "x": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "Operating profit",
+     "values": [
+      4712.4,
+      4659.7,
+      4612.1,
+      4685.1,
+      4817.0,
+      4889.0,
+      5034.0,
+      4981.0
+     ],
+     "loss": true
+    }
+   ],
+   "source": "s1",
+   "note": "Net profit is not drawn: Mar 2026 was more than five times any other quarter, with a one-off gain or loss inside it."
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read a loss-making quarter",
+   "text": "Start with operating profit: it shows whether the business itself earns money. Then see how much interest and depreciation take out of it. A one-off item can make a single quarter look much better or worse than that.",
+   "source": "s2"
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Whether operating profit gets closer to covering interest and depreciation."
+    },
+    {
+     "measure": "Whether the next results hold another one-off item."
+    },
+    {
+     "measure": "Whether operating profit keeps pace with sales."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results, quarter ended 30 Sep 2026",
+     "link": "/stocks/IDEA#financials"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Interest coverage ratio",
+     "link": "/glossary/interest-coverage-ratio"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is the interest coverage ratio?"
+    },
+    {
+     "text": "How has Vodafone Idea's net profit changed over five years?"
+    },
+    {
+     "text": "How is Vodafone Idea valued against its own history?"
+    }
+   ]
+  }
+ ]
+}

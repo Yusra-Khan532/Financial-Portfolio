@@ -1,321 +1,297 @@
-// FinLit AI's answer presentation system (docs/finlit-ai/ANSWER-PRESENTATION.md, 27 Dec 2026): an answer is a document of typed blocks. The server
-// fills every figure, table and chart from what FinLit read (ask/answerdoc.py); this file checks the same contract again on the page, so nothing
-// invalid is drawn: a block that breaks its limits is left out, and a document without its verdict first is not drawn at all (the answer's
-// plain text stays, as before). It also formats every figure the one way (section 6): Indian grouping, ₹ crore, one decimal for percentages,
-// the same decimals down a column, a loss says "loss", and a change carries its sign whatever its colour. Pure: tested.
+// FinLit AI's answer document on the page (docs/finlit-ai/ANSWER-PRESENTATION.md; the contract is docs/finlit-ai/answer-doc/schema.json, owned by the
+// answer-format session). The server fills every figure as a cell with its final `display` (Indian grouping, sign, "loss of"); words refer to a
+// cell as "{np.now}". This file checks the document again so nothing invalid is drawn: a block of a kind it doesn't know is skipped, a block that
+// breaks its limits or names a cell the document lacks is left out, and a document without its verdict first is not drawn at all (the answer's
+// plain text stays, as before). It never formats a cell: `display` is final; a chart's `value` is only placed, and named in its labels. Pure.
 
 export const DOC_VERSION = 1;
+export type Unit = "inr_cr" | "inr" | "pct" | "pct2" | "pp" | "pp2" | "x" | "count" | "days" | "text";
+export type Derived = { formula: string; op: string; inputs: string[] };
+export type Cell = { value: number | string; unit: Unit; period: string; basis: string | null; source: string; display: string; short?: string;
+  derived?: Derived; signed?: boolean; loss?: boolean };
+export type Source = { id: string; n: number; name: string; date?: string; page?: number; link?: string };
 
-export type Unit = "inr_cr" | "inr" | "pct" | "pp" | "x" | "num";
-/** Which way is good for a measure: profit "up", costs and bad loans "down", most others "none" (never painted). */
-export type Good = "up" | "down" | "none";
-export type Fig = { v: number | null; unit: Unit; period: string; src: number[]; loss?: boolean };
-export type Source = { n: number; name: string; date?: string; page?: string; link?: string };
+/** A line of words with its cells in place: text runs, and cells (drawn as their display). */
+export type Run = { t: string } | { cell: string };
+export type Line = Run[];
 
-export type ColType = "text" | "money" | "percent" | "multiple" | "number" | "change" | "date";
-export type Col = { head: string; type: ColType; unit?: Unit; priority?: 1 | 2 | 3; good?: Good; loss?: boolean };
-export type Cell = { t?: string; v?: number | null; src?: number[]; /** a row whose measure has its own unit ("EPS (₹)" in a ₹ crore column) */ unit?: Unit; /** a profit-type figure: below zero it reads "loss" */ loss?: boolean };
+export type TCell = { cell: string } | { text: string } | { blank: string };
+export type Column = { key: string; label: string; type: "text" | "money" | "percent" | "multiple" | "number" | "date"; unit?: string; priority: number };
 
-export type Verdict = { kind: "verdict"; text: string; src?: number[] };
-export type Scope = { kind: "scope"; company?: string; period?: string; basis?: string; asOf?: string; method?: string };
-export type Tile = { name: string; fig: Fig; change?: { v: number; unit: "pct" | "pp"; vs: string }; good?: Good; says?: string };
-export type KeyFigures = { kind: "keyfigures"; tiles: Tile[] };
-export type Table = { kind: "table"; title?: string; cols: Col[]; rows: Cell[][]; src?: number[]; period?: string };
-export type ChartBlock = { kind: "chart"; title: string; type: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[] }[]; src: number[] };
-export type Point = { claim: string; fig?: Fig; means?: string; src?: number[] };
-export type Points = { kind: "points"; head: string; items: Point[] };
-export type Side = { head: string; items: { text: string; src?: number[] }[]; empty?: string };
-export type TwoSides = { kind: "twosides"; left: Side; right: Side };
-export type Definition = { kind: "definition"; term: string; text: string; formula?: string; example?: { text: string; madeUp: true } };
-export type Timeline = { kind: "timeline"; items: { date: string; what: string; why?: string; src?: number[] }[] };
-export type Quote = { kind: "quote"; text: string; speaker: string; doc: string; date: string; page?: string; src?: number[] };
-export type HowToRead = { kind: "howtoread"; text: string; src?: number[] };
-export type Watch = { kind: "watch"; items: { measure: string; when?: string; why?: string }[] };
-export type NotHold = { kind: "nothold"; text: string; where?: string };
+export type Verdict = { kind: "verdict"; text: Line };
+export type Scope = { kind: "scope"; text: Line };
+export type NotHold = { kind: "nothold"; text: Line };
+export type HowToRead = { kind: "howtoread"; title?: string; text: Line; source?: string };
+export type KeyFigures = { kind: "keyfigures"; items: { name: string; cell: string; change?: string; says?: Line }[] };
+export type Table = { kind: "table"; title?: string; note?: Line; columns: Column[]; rows: { cells: Record<string, TCell> }[] };
+export type Chart = { kind: "chart"; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
+  source: string; note?: Line; marks?: number[] };
+export type Points = { kind: "points"; title: string; items: { claim: Line; meaning?: Line }[] };
+export type Side = { title: string; points: Line[]; emptyWhy?: Line };
+export type TwoSides = { kind: "twosides"; title?: string; left: Side; right: Side };
+export type Definition = { kind: "definition"; term?: string; text: Line; formula?: Line; example?: Line; source?: string };
+export type Timeline = { kind: "timeline"; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
+export type Quote = { kind: "quote"; items: { text: string; speaker: string; source: string }[] };
+export type Watch = { kind: "watch"; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
 export type Sources = { kind: "sources"; items: Source[] };
 export type Followups = { kind: "followups"; items: string[] };
-export type Steps = { kind: "steps"; items: { text: string; to?: string; label?: string }[] };
-
-export type Block = Verdict | Scope | KeyFigures | Table | ChartBlock | Points | TwoSides | Definition | Timeline | Quote | HowToRead | Watch | NotHold
-  | Sources | Followups | Steps;
-export type AnswerDoc = { v: number; type: string; blocks: Block[] };
+export type Block = Verdict | Scope | NotHold | HowToRead | KeyFigures | Table | Chart | Points | TwoSides | Definition | Timeline | Quote | Watch | Sources | Followups;
+export type AnswerDoc = { v: number; type: string; subject: { kind: string; id?: string; name?: string }; cells: Record<string, Cell>; sources: Map<string, Source>; blocks: Block[] };
 export type Checked = { doc: AnswerDoc | null; dropped: string[] };
 
-// ---- text ---------------------------------------------------------------------------------------------------------------------------------
+// ---- words ----------------------------------------------------------------------------------------------------------------------------------
 const WEB = /\b(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|in|org|net|gov\.in|co\.in)(?:\/\S*)?/gi;
-/** A line of the answer as drawn: one line, no web address (section 6), never cut. */
-export const clean = (x: unknown, max = 600): string => {
-  if (typeof x !== "string") return "";
-  const t = x.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim()
-    .replace(/(\d) (Cr|crore|lakh|pp|bn)\b/g, "$1\u00a0$2");          // a figure and its unit never part at a line end
-  return t.length > max ? "" : t;                                   // too long is a contract error, never cut with "…"
-};
-export const words = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
-const sentences = (t: string): number => (t.match(/[.!?](?:\s|$)/g) || []).length || (t.trim() ? 1 : 0);
-const isNum = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
-const srcs = (x: unknown, max: number): number[] => (Array.isArray(x) ? x.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= max) : []);
-/** Only words? A claim that is only a figure ("₹1,630 Cr") is not a point. */
-const onlyFigure = (t: string) => !/[A-Za-z]{3,}/.test(t.replace(/\b(?:Cr|cr|crore|lakh|bn|pp)\b/g, ""));
+const KEY = /^[a-z][a-z0-9_.]*$/;
+const PH = /\{([a-z][a-z0-9_.]*)\}/g;
+const str = (x: unknown, max = 1200): string => (typeof x === "string" ? x : "").slice(0, max);
+const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2");
+/** Words as drawn: one line, no web address (section 6), a figure kept with its unit at a line end. */
+export const tidy = (t: string): string => keepUnit(t.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim());
+export const wordCount = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
 
-/** A link FinLit may open: one of its own pages, or an https filing address (drawn as "Open", never as the address). */
+/** A string of the document as a line: "{np.now}" becomes a cell run. Null when it names a cell the document doesn't hold, or holds no words. */
+export function lineOf(x: unknown, cells: Record<string, Cell>, max = 1200): Line | null {
+  const s = str(x, max);
+  if (!s.trim()) return null;
+  const out: Line = [];
+  let at = 0;
+  const text = (t: string) => { const v = keepUnit(t.replace(WEB, "").replace(/\s+/g, " ")); if (v) out.push({ t: v }); };
+  for (const m of s.matchAll(PH)) {
+    if (!cells[m[1]]) return null;                                   // a figure the document doesn't hold: never drawn as "{np.now}"
+    text(s.slice(at, m.index));
+    out.push({ cell: m[1] });
+    at = m.index! + m[0].length;
+  }
+  text(s.slice(at));
+  if (out.length && "t" in out[0]) out[0] = { t: out[0].t.trimStart() };
+  if (out.length && "t" in out[out.length - 1]) out[out.length - 1] = { t: (out[out.length - 1] as { t: string }).t.trimEnd() };
+  const kept = out.filter((r) => !("t" in r) || r.t);
+  return kept.length ? kept : null;
+}
+/** The line as plain text, every cell as its display. */
+export const lineText = (l: Line | undefined, cells: Record<string, Cell>): string =>
+  tidy((l ?? []).map((r) => ("t" in r ? r.t : cells[r.cell]?.display ?? "")).join(""));
+/** The sources a line's cells come from, once each, in order. */
+export const lineSources = (l: Line | undefined, cells: Record<string, Cell>): string[] =>
+  [...new Set((l ?? []).flatMap((r) => ("cell" in r && cells[r.cell] ? [cells[r.cell].source] : [])))];
+
+/** A link FinLit may open: one of its own pages, or an https address (a filing); drawn as the source's name, never as the address. */
 export function safeLink(x: unknown): string | undefined {
   if (typeof x !== "string") return undefined;
   const s = x.trim();
-  if (/^\/[a-z0-9][\w\-./?=&#%]*$/i.test(s) && !s.startsWith("//") && s.length <= 300) return s;
+  if (/^\/[a-z0-9][\w\-./?=&#%~]*$/i.test(s) && !s.startsWith("//") && s.length <= 300) return s;
   try { const u = new URL(s); return u.protocol === "https:" && s.length <= 500 ? u.href : undefined; } catch { return undefined; }
 }
-
-// ---- figures ------------------------------------------------------------------------------------------------------------------------------
-const MINUS = "−";
-const group = (a: number, d: number) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }).format(a);
-const natural = (v: number) => { const s = String(Math.abs(v)); const i = s.indexOf("."); return i < 0 ? 0 : Math.min(2, s.length - i - 1); };
-/** Decimals for a set of figures in one unit: percent and multiples one, pp one, money as written (0 to 2), the same for all of them. */
-export function decimalsFor(values: (number | null | undefined)[], unit: Unit): number {
-  if (unit === "pct" || unit === "pp" || unit === "x") return 1;
-  const vs = values.filter(isNum);
-  if (!vs.length) return 0;
-  if (unit === "inr_cr" && vs.every((v) => Math.abs(v) >= 100)) return 0;
-  if (unit === "inr") return 2;                                                      // a per-share or price figure: ₹7.70 and ₹7.00, never ₹7.7 or ₹7
-  return Math.max(...vs.map(natural));
-}
-/** A figure in its unit: "₹1,630 Cr", "₹7.70", "2.8%", "12.4×", "+0.2 pp"; a loss ("loss": profit-type figures) reads "₹120 Cr loss". */
-export function fmt(v: number | null | undefined, unit: Unit, d?: number, o: { loss?: boolean; signed?: boolean } = {}): string {
-  if (!isNum(v)) return "not held";
-  const dd = d ?? decimalsFor([v], unit), a = Math.abs(v);
-  const sign = v < 0 ? MINUS : o.signed && v > 0 ? "+" : "";
-  if (o.loss && v < 0 && (unit === "inr_cr" || unit === "inr")) return `${unit === "inr_cr" ? `₹${group(a, dd)}\u00a0Cr` : `₹${group(a, dd)}`}\u00a0loss`;
-  switch (unit) {
-    case "inr_cr": return `${sign}₹${group(a, dd)}\u00a0Cr`;
-    case "inr": return `${sign}₹${group(a, dd)}`;
-    case "pct": return `${sign}${group(a, dd)}%`;
-    case "pp": return `${sign}${group(a, dd)}\u00a0pp`;
-    case "x": return `${sign}${group(a, dd)}×`;
-    default: return `${sign}${group(a, dd)}`;
-  }
-}
-/** The colour a change wears: only where up is good or bad for the measure; "none" stays plain (section 6). */
-export function tone(v: number | null | undefined, good: Good | undefined): "good" | "bad" | "" {
-  if (!isNum(v) || v === 0 || !good || good === "none") return "";
-  return (v > 0) === (good === "up") ? "good" : "bad";
-}
-const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pp", "x", "num"];
-const colUnit = (c: Col): Unit => c.unit ?? (c.type === "money" ? "inr_cr" : c.type === "percent" || c.type === "change" ? "pct" : c.type === "multiple" ? "x" : "num");
-export const numericCol = (c: Col) => c.type !== "text" && c.type !== "date";
-const cellUnit = (c: Col, cell: Cell | undefined): Unit => (c.type !== "change" && cell?.unit) || colUnit(c);
-/** Each column's decimals, worked out once for every figure of the column in the same unit (a ₹ crore column with an EPS row: ₹5,450 Cr and ₹7.70). */
-export const colDecimals = (t: Table): Record<Unit, number>[] => t.cols.map((c, j) => {
-  const out = {} as Record<Unit, number>;
-  if (!numericCol(c)) return out;
-  for (const u of UNITS) { const vs = t.rows.filter((r) => cellUnit(c, r[j]) === u).map((r) => r[j]?.v); if (vs.length) out[u] = decimalsFor(vs, u); }
-  return out;
-});
-export const cellText = (t: Table, i: number, j: number, d: Record<Unit, number>[]): string => {
-  const c = t.cols[j], cell = t.rows[i][j];
-  if (!numericCol(c)) return cell.t ?? "";
-  if (!isNum(cell.v)) return cell.t || "—";
-  const u = cellUnit(c, cell);
-  return fmt(cell.v, u, d[j][u], { loss: cell.loss ?? c.loss, signed: c.type === "change" });
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2027-01-16" as "16 Jan 2027" (a date, not a figure); anything else as written. */
+export const dateText = (s: string): string => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  return m && +m[2] >= 1 && +m[2] <= 12 ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : s.trim();
 };
-export { colUnit };
+
+// ---- chart labels (the one place the page writes a figure: a chart's own value, for its marks and tooltip) ------------------------------------
+const grp = (a: number, d: number) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }).format(a);
+/** A chart value in its unit, short ("20,700" under a "₹ crore" caption) or whole ("₹20,700 crore"), "loss of" below zero on a loss series. */
+export function chartValue(v: number | null, unit: Unit, loss = false, whole = false): string {
+  if (v == null) return "not held";
+  const a = Math.abs(v);
+  const n = unit === "inr_cr" ? grp(a, a < 100 ? 1 : 0) : unit === "inr" ? grp(a, 2) : unit === "pct" || unit === "pp" || unit === "x" ? grp(a, 1)
+    : unit === "pct2" || unit === "pp2" ? grp(a, 2) : grp(a, 0);
+  const body = unit === "inr_cr" ? (whole ? `₹${n}\u00a0crore` : n) : unit === "inr" ? `₹${n}`
+    : n + (unit === "pct" || unit === "pct2" ? "%" : unit === "pp" || unit === "pp2" ? "\u00a0pp" : unit === "x" ? "×" : unit === "days" ? "\u00a0days" : "");
+  return v < 0 ? (loss ? `loss of ${body}` : `−${body}`) : body;
+}
+export const UNIT_CAPTION: Record<Unit, string> = { inr_cr: "₹ crore", inr: "₹", pct: "%", pct2: "%", pp: "percentage points", pp2: "percentage points", x: "times", count: "", days: "days", text: "" };
 
 // ---- the check ----------------------------------------------------------------------------------------------------------------------------
-const FIGURE_KINDS = new Set(["keyfigures", "table", "chart"]);
-const fig = (x: unknown, nSrc: number): Fig | null => {
-  const f = x as Partial<Fig> | null;
-  if (!f || !UNITS.includes(f.unit as Unit) || !(isNum(f.v) || f.v === null)) return null;
-  const period = clean(f.period, 60), src = srcs(f.src, nSrc);
-  return period && src.length ? { v: f.v ?? null, unit: f.unit as Unit, period, src, ...(f.loss ? { loss: true } : {}) } : null;   // never a figure without its period and source
-};
-const good = (x: unknown): Good | undefined => (x === "up" || x === "down" || x === "none" ? x : undefined);
+const UNITS: Unit[] = ["inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text"];
+const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
+const rec = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? x as Record<string, unknown> : {});
 
-function checkBlock(raw: unknown, nSrc: number, why: (s: string) => void): Block | null {
-  const b = raw as Record<string, unknown> | null;
-  const kind = b && typeof b.kind === "string" ? b.kind : "";
-  const no = (s: string): null => { why(`${kind || "?"}: ${s}`); return null; };
-  if (!b) return no("not a block");
+function checkCells(raw: unknown, sources: Map<string, Source>, why: (s: string) => void): Record<string, Cell> {
+  const out: Record<string, Cell> = {};
+  for (const [k, v] of Object.entries(rec(raw))) {
+    const c = rec(v);
+    const display = str(c.display, 80).trim(), source = str(c.source, 40), period = str(c.period, 60).trim();
+    if (!KEY.test(k) || !display || !period || !sources.has(source) || !UNITS.includes(c.unit as Unit) || !(typeof c.value === "number" || typeof c.value === "string")) {
+      why(`cell ${k}: no display, period or source the list holds`);
+      continue;                                                       // never a figure without its period and source
+    }
+    const d = rec(c.derived);
+    out[k] = { value: c.value as number | string, unit: c.unit as Unit, period, basis: typeof c.basis === "string" ? c.basis : null, source, display,
+      ...(str(c.short, 60).trim() ? { short: str(c.short, 60).trim() } : {}), ...(c.signed === true ? { signed: true } : {}), ...(c.loss === true ? { loss: true } : {}),
+      ...(str(d.formula, 200).trim() ? { derived: { formula: str(d.formula, 200).trim(), op: str(d.op, 20), inputs: arr(d.inputs).map((i) => str(i, 60)).filter((i) => KEY.test(i)) } } : {}) };
+  }
+  return out;
+}
+
+function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<string, Source>, why: (s: string) => void): Block | null | undefined {
+  const b = rec(raw), kind = str(b.kind, 20);
+  const no = (s: string): null => { why(`${kind}: ${s}`); return null; };
+  const L = (x: unknown, max?: number) => lineOf(x, cells, max);
+  const opt = (x: unknown, max?: number) => (x == null ? undefined : L(x, max) ?? undefined);
+  const src = (x: unknown) => (sources.has(str(x, 40)) ? str(x, 40) : undefined);
   switch (kind) {
     case "verdict": {
-      const text = clean(b.text, 400);
-      if (!text) return no("no text");
-      if (words(text) > 45) return no("over 45 words");
-      return { kind, text, src: srcs(b.src, nSrc) };
+      const text = L(b.text, 600);
+      if (!text) return no("no words, or a figure the document doesn't hold");
+      return wordCount(lineText(text, cells)) > 45 ? no("over 45 words") : { kind, text };
     }
-    case "scope": {
-      const s: Scope = { kind, company: clean(b.company, 80) || undefined, period: clean(b.period, 60) || undefined, basis: clean(b.basis, 40) || undefined,
-        asOf: clean(b.asOf, 30) || undefined, method: clean(b.method, 200) || undefined };
-      return s.company || s.period || s.basis || s.asOf || s.method ? s : no("empty");
+    case "scope": case "nothold": { const text = L(b.text, 400); return text ? { kind, text } : no("no words"); }
+    case "howtoread": {
+      const text = L(b.text, 900);
+      return text ? { kind, title: str(b.title, 120).trim() || undefined, text, source: src(b.source) } : no("no words");
     }
     case "keyfigures": {
-      const tiles: Tile[] = [];
-      for (const t of Array.isArray(b.tiles) ? b.tiles : []) {
-        const r = t as Record<string, unknown>, f = fig(r?.fig, nSrc), name = clean(r?.name, 40);
-        if (!f || !name) { why("keyfigures: a tile without its name, period or source"); continue; }
-        const ch = r.change as { v?: unknown; unit?: unknown; vs?: unknown } | undefined;
-        tiles.push({ name, fig: f, good: good(r.good), says: clean(r.says, 120) || undefined,
-          ...(ch && isNum(ch.v) && (ch.unit === "pct" || ch.unit === "pp") && clean(ch.vs, 40) ? { change: { v: ch.v, unit: ch.unit, vs: clean(ch.vs, 40) } } : {}) });
-      }
-      if (tiles.length < 2) return no("fewer than 2 tiles");
-      return { kind, tiles: tiles.slice(0, 4) };
+      const items = arr(b.items).map((i) => {
+        const r = rec(i), cell = str(r.cell, 60), change = str(r.change, 60), name = str(r.name, 60).trim();
+        return name && cells[cell] ? { name, cell, change: cells[change] ? change : undefined, says: opt(r.says, 200) } : null;
+      }).filter((i): i is NonNullable<typeof i> => !!i);
+      return items.length >= 2 && items.length <= 4 ? { kind, items } : no("2 to 4 figures, each a cell the document holds");
     }
     case "table": {
-      const cols: Col[] = (Array.isArray(b.cols) ? b.cols : []).map((c) => {
-        const r = c as Record<string, unknown>;
-        const type = (["text", "money", "percent", "multiple", "number", "change", "date"] as ColType[]).includes(r?.type as ColType) ? r.type as ColType : null;
-        const head = clean(r?.head, 60);
-        return type && head ? { head, type, unit: UNITS.includes(r.unit as Unit) ? r.unit as Unit : undefined, good: good(r.good), loss: r.loss === true,
-          priority: r.priority === 2 || r.priority === 3 ? r.priority : 1 } as Col : null;
-      }).filter((c): c is Col => !!c);
-      if (cols.length !== (Array.isArray(b.cols) ? b.cols.length : -1) || cols.length < 2 || cols.length > 5) return no("2 to 5 columns, each with a head and a type");
-      const rows: Cell[][] = [];
-      for (const r of Array.isArray(b.rows) ? b.rows : []) {
-        if (!Array.isArray(r) || r.length !== cols.length) return no("a row of the wrong width");
-        rows.push(r.map((c, j) => {
-          const x = (c ?? {}) as Record<string, unknown>;
-          return numericCol(cols[j]) ? { v: isNum(x.v) ? x.v : null, t: clean(x.t, 40) || undefined, src: srcs(x.src, nSrc), unit: UNITS.includes(x.unit as Unit) ? x.unit as Unit : undefined, ...(x.loss === true ? { loss: true } : {}) }
-            : { t: clean(x.t, 240) };
-        }));
+      const columns = arr(b.columns).map((c): Column | null => {
+        const r = rec(c), type = str(r.type, 10) as Column["type"];
+        return str(r.key, 40) && str(r.label, 60).trim() && ["text", "money", "percent", "multiple", "number", "date"].includes(type) && Number.isInteger(r.priority)
+          ? { key: str(r.key, 40), label: str(r.label, 60).trim(), type, unit: str(r.unit, 30).trim() || undefined, priority: r.priority as number } : null;
+      }).filter((c): c is Column => !!c);
+      if (columns.length !== arr(b.columns).length || columns.length < 2 || columns.length > 5) return no("2 to 5 columns, each with a key, label, type and priority");
+      const rows: Table["rows"] = [];
+      for (const r of arr(b.rows)) {
+        const cs = rec(rec(r).cells), out: Record<string, TCell> = {};
+        for (const col of columns) {
+          const c = rec(cs[col.key]);
+          if (str(c.cell, 60)) { if (!cells[str(c.cell, 60)]) return no(`a row names cell ${str(c.cell, 60)}, which the document doesn't hold`); out[col.key] = { cell: str(c.cell, 60) }; }
+          else if (str(c.text, 300).trim()) out[col.key] = { text: tidy(str(c.text, 300)) };
+          else if (str(c.blank, 40).trim()) out[col.key] = { blank: str(c.blank, 40).trim() };
+        }
+        const first = out[columns[0].key];
+        if (!first || "blank" in first) return no("a row with no name");
+        rows.push({ cells: out });
       }
       if (rows.length < 2 || rows.length > 10) return no("2 to 10 rows");
-      const src = srcs(b.src, nSrc), period = clean(b.period, 60) || undefined;
-      const hasFig = rows.some((r) => r.some((c, j) => numericCol(cols[j]) && isNum(c.v)));
-      if (hasFig && !src.length && rows.some((r) => r.some((c, j) => numericCol(cols[j]) && isNum(c.v) && !c.src?.length))) return no("a figure with no source");
-      if (rows.some((r) => !r[0].t && !isNum(r[0].v))) return no("a row with no name");
-      return { kind, title: clean(b.title, 120) || undefined, cols, rows, src, period };
+      return { kind, title: str(b.title, 120).trim() || undefined, note: opt(b.note, 300), columns, rows };
     }
     case "chart": {
-      const x = (Array.isArray(b.x) ? b.x : []).map((p) => clean(p, 24));
-      const series = (Array.isArray(b.series) ? b.series : []).slice(0, 3).map((s) => {
-        const r = s as { name?: unknown; values?: unknown };
-        return { name: clean(r?.name, 40), values: (Array.isArray(r?.values) ? r.values : []).map((v) => (isNum(v) ? v : null)) };
-      }).filter((s) => s.name && s.values.length === x.length && s.values.filter((v) => v != null).length >= 3);
-      const title = clean(b.title, 120), src = srcs(b.src, nSrc);
+      const x = arr(b.x).map((p) => str(p, 24).trim());
+      const series = arr(b.series).slice(0, 3).map((s) => {
+        const r = rec(s);
+        return { name: str(r.name, 60).trim(), values: arr(r.values).map((v) => (typeof v === "number" && Number.isFinite(v) ? v : null)), ...(r.loss === true ? { loss: true } : {}) };
+      }).filter((s) => s.name && s.values.length === x.length && s.values.some((v) => v != null));
+      const title = str(b.title, 140).trim(), source = src(b.source);
       if (x.length < 3 || x.some((p) => !p)) return no("fewer than 3 points");
-      if (!series.length || !title || !src.length || !UNITS.includes(b.unit as Unit)) return no("no series, title, unit or source");
-      return { kind, title, type: b.type === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, src };
+      if (!series.length || !title || !source || !UNITS.includes(b.unit as Unit)) return no("no series, title, unit or source the list holds");
+      const marks = arr(b.marks).filter((i): i is number => Number.isInteger(i) && (i as number) >= 0 && (i as number) < x.length);
+      return { kind, title, form: b.form === "line" ? "line" : "bar", unit: b.unit as Unit, x, series, source, note: opt(b.note, 300), ...(marks.length ? { marks } : {}) };
     }
     case "points": {
-      const head = clean(b.head, 120);
-      const items: Point[] = (Array.isArray(b.items) ? b.items : []).map((p) => {
-        const r = p as Record<string, unknown>, claim = clean(r?.claim, 300);
-        return claim && !onlyFigure(claim) ? { claim, fig: fig(r.fig, nSrc) ?? undefined, means: clean(r.means, 300) || undefined, src: srcs(r.src, nSrc) } : null;
-      }).filter((p): p is NonNullable<typeof p> => !!p);
-      if (!head || items.length < 2) return no("a heading and 2 to 5 points");
-      return { kind, head, items: items.slice(0, 5) };
+      const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300) } : null; })
+        .filter((i): i is NonNullable<typeof i> => !!i);
+      const title = str(b.title, 140).trim();
+      return title && items.length >= 2 && items.length <= 5 ? { kind, title, items } : no("a title and 2 to 5 points");
     }
     case "twosides": {
       const side = (x: unknown): Side | null => {
-        const r = x as Record<string, unknown> | null, head = clean(r?.head, 60);
-        const items = (Array.isArray(r?.items) ? r!.items as unknown[] : []).map((i) => ({ text: clean((i as Record<string, unknown>)?.text, 300), src: srcs((i as Record<string, unknown>)?.src, nSrc) }))
-          .filter((i) => i.text).slice(0, 4);
-        const empty = clean(r?.empty, 200);
-        return head && (items.length >= 2 || (items.length === 0 && empty) || (items.length === 1 && empty)) ? { head, items, empty: items.length < 2 ? empty : undefined } : null;
+        const r = rec(x), title = str(r.title, 60).trim();
+        const points = arr(r.points).map((p) => L(p, 400)).filter((p): p is Line => !!p);
+        const emptyWhy = opt(r.emptyWhy, 300);
+        if (!title || points.length > 4 || points.length !== arr(r.points).length) return null;
+        return points.length >= 2 || emptyWhy ? { title, points, emptyWhy } : null;      // both filled, or the short one says why
       };
       const left = side(b.left), right = side(b.right);
-      return left && right ? { kind, left, right } : no("each side needs 2 to 4 points, or says why it is empty");
+      return left && right ? { kind, title: str(b.title, 120).trim() || undefined, left, right } : no("each side needs 2 to 4 points, or says why it has fewer");
     }
     case "definition": {
-      const term = clean(b.term, 60), text = clean(b.text, 900), formula = clean(b.formula, 200) || undefined;
-      const ex = b.example as { text?: unknown; madeUp?: unknown } | undefined;
-      const example = ex && ex.madeUp === true && clean(ex.text, 500) ? { text: clean(ex.text, 500), madeUp: true as const } : undefined;
-      if (!term || !text) return no("no term or text");
-      if (words([text, formula ?? "", example?.text ?? ""].join(" ")) > 120) return no("over 120 words");
-      return { kind, term, text, formula, example };
+      const text = L(b.text, 900);
+      if (!text) return no("no words");
+      const d: Definition = { kind, term: str(b.term, 60).trim() || undefined, text, formula: opt(b.formula, 200), example: opt(b.example, 600), source: src(b.source) };
+      return wordCount([d.text, d.formula, d.example].map((l) => lineText(l, cells)).join(" ")) > 120 ? no("over 120 words") : d;
     }
     case "timeline": {
-      const items = (Array.isArray(b.items) ? b.items : []).map((i) => {
-        const r = i as Record<string, unknown>;
-        return { date: clean(r?.date, 30), what: clean(r?.what, 240), why: clean(r?.why, 240) || undefined, src: srcs(r?.src, nSrc), at: Date.parse(String(r?.at ?? r?.date ?? "")) };
-      }).filter((i) => i.date && i.what);
-      if (items.length < 2) return no("fewer than 2 events");
-      items.sort((a, c) => (Number.isFinite(c.at) ? c.at : 0) - (Number.isFinite(a.at) ? a.at : 0));    // newest first
-      return { kind, items: items.slice(0, 6).map(({ at: _at, ...i }) => i) };
+      const items = arr(b.items).map((i) => {
+        const r = rec(i), what = L(r.what, 300), source = src(r.source), date = str(r.date, 30).trim();
+        return what && source && date ? { date: dateText(date), what, why: opt(r.why, 300), source } : null;
+      }).filter((i): i is NonNullable<typeof i> => !!i);
+      return items.length >= 2 && items.length <= 6 ? { kind, title: str(b.title, 120).trim() || undefined, items } : no("2 to 6 dated events, each with its source");
     }
     case "quote": {
-      const q: Quote = { kind, text: clean(b.text, 600), speaker: clean(b.speaker, 80), doc: clean(b.doc, 120), date: clean(b.date, 30), page: clean(b.page, 20) || undefined, src: srcs(b.src, nSrc) };
-      return q.text && q.speaker && q.doc && q.date ? q : no("a quote needs its words, speaker, document and date");
-    }
-    case "howtoread": {
-      const text = clean(b.text, 700), n = sentences(text);
-      return text && n >= 2 && n <= 4 ? { kind, text, src: srcs(b.src, nSrc) } : no("2 to 4 sentences");
+      const items = arr(b.items).map((i) => { const r = rec(i), source = src(r.source); return str(r.text, 600).trim() && str(r.speaker, 80).trim() && source
+        ? { text: str(r.text, 600).trim(), speaker: str(r.speaker, 80).trim(), source } : null; }).filter((i): i is NonNullable<typeof i> => !!i);
+      return items.length >= 1 && items.length <= 3 ? { kind, items } : no("a quote needs its words, speaker and source");
     }
     case "watch": {
-      const items = (Array.isArray(b.items) ? b.items : []).map((i) => {
-        const r = i as Record<string, unknown>;
-        return { measure: clean(r?.measure, 120), when: clean(r?.when, 60) || undefined, why: clean(r?.why, 200) || undefined };
-      }).filter((i) => i.measure && !/₹\s?\d|\bprice (?:level|target)|\btarget price\b/i.test(`${i.measure} ${i.why ?? ""}`));   // never a price level
-      return items.length ? { kind, items: items.slice(0, 3) } : no("no measure to watch");
+      const items = arr(b.items).map((i) => { const r = rec(i), measure = L(r.measure, 300); return measure ? { measure, why: opt(r.why, 300), date: str(r.date, 30).trim() ? dateText(str(r.date, 30)) : undefined } : null; })
+        .filter((i): i is NonNullable<typeof i> => !!i)
+        .filter((i) => !/₹\s?\d|\bprice (?:level|target)\b|\btarget price\b/i.test(lineText(i.measure, cells)));     // never a price level
+      return items.length >= 1 && items.length <= 3 ? { kind, title: str(b.title, 120).trim() || undefined, items } : no("1 to 3 measures to watch");
     }
-    case "nothold": {
-      const text = clean(b.text, 400);
-      return text ? { kind, text, where: clean(b.where, 160) || undefined } : no("no text");
-    }
-    case "sources": {
-      const items = (Array.isArray(b.items) ? b.items : []).map((s): Source | null => {
-        const r = s as Record<string, unknown>;
-        return Number.isInteger(r?.n) && clean(r?.name, 160) ? { n: r.n as number, name: clean(r.name, 160), date: clean(r.date, 30) || undefined,
-          page: clean(r.page, 20) || undefined, link: safeLink(r.link) } : null;
-      }).filter((s): s is Source => !!s);
-      return items.length ? { kind, items } : no("no sources");
-    }
+    case "sources": return sources.size ? { kind, items: [...sources.values()] } : no("no sources");
     case "followups": {
-      const items = (Array.isArray(b.items) ? b.items : []).map((q) => clean(q, 160)).filter(Boolean);
-      return items.length >= 2 ? { kind, items: [...new Set(items)].slice(0, 3) } : no("fewer than 2 questions");
+      const items = [...new Set(arr(b.items).map((i) => tidy(str(rec(i).text, 200))).filter(Boolean))].slice(0, 3);
+      return items.length >= 2 ? { kind, items } : no("fewer than 2 questions");
     }
-    case "steps": {
-      const items = (Array.isArray(b.items) ? b.items : []).map((i) => {
-        const r = i as Record<string, unknown>;
-        return { text: clean(r?.text, 240), to: safeLink(r?.to)?.startsWith("/") ? safeLink(r?.to) : undefined, label: clean(r?.label, 40) || undefined };
-      }).filter((i) => i.text);
-      return items.length >= 2 ? { kind, items: items.slice(0, 8) } : no("fewer than 2 steps");
-    }
-    default:
-      return no("not a block of the list");
+    default: return undefined;                                            // a kind this page doesn't know: drawn as nothing, by the contract
   }
 }
 
-/** The document as the page may draw it, or null (then the answer's text is drawn as before), with the reasons for each block left out. */
+/** The document as the page may draw it, or null (then the answer's text is drawn as before), with the reasons for each part left out. */
 export function checkDoc(raw: unknown): Checked {
   const dropped: string[] = [];
-  const d = raw as { v?: unknown; type?: unknown; blocks?: unknown } | null;
-  if (!d || d.v !== DOC_VERSION || !Array.isArray(d.blocks)) return { doc: null, dropped: ["not a version-1 document"] };
-  const srcRaw = d.blocks.find((b) => (b as { kind?: unknown })?.kind === "sources");
-  const nSrc = Array.isArray((srcRaw as { items?: unknown })?.items) ? Math.max(0, ...((srcRaw as { items: { n?: unknown }[] }).items.map((s) => (Number.isInteger(s?.n) ? s.n as number : 0)))) : 0;
+  const why = (s: string) => dropped.push(s);
+  const d = rec(raw);
+  if (d.v !== DOC_VERSION || !Array.isArray(d.blocks)) return { doc: null, dropped: ["not a version-1 document"] };
+  const srcBlock = rec(d.blocks.find((b) => rec(b).kind === "sources"));
+  const sources = new Map<string, Source>();
+  for (const s of arr(srcBlock.items)) {
+    const r = rec(s), id = str(r.id, 40), name = tidy(str(r.name, 200));
+    if (!id || !name || sources.has(id)) { why("a source without its id or name"); continue; }
+    const link = safeLink(r.link);
+    if (!link) why(`source ${id}: no link FinLit may open`);
+    sources.set(id, { id, n: sources.size + 1, name, date: str(r.date, 30).trim() || undefined, page: Number.isInteger(r.page) ? r.page as number : undefined, link });
+  }
+  const cells = checkCells(d.cells, sources, why);
   const blocks: Block[] = [];
-  for (const raw of d.blocks.slice(0, 20)) {
-    const b = checkBlock(raw, nSrc, (s) => dropped.push(s));
+  for (const raw of d.blocks.slice(0, 24)) {
+    const b = checkBlock(raw, cells, sources, why);
     if (!b) continue;
-    if (b.kind !== "followups" && b.kind !== "steps" && blocks.some((x) => x.kind === b.kind) && ["verdict", "scope", "sources", "keyfigures"].includes(b.kind)) { dropped.push(`${b.kind}: twice`); continue; }
+    if (["verdict", "scope", "sources", "keyfigures", "followups"].includes(b.kind) && blocks.some((x) => x.kind === b.kind)) { why(`${b.kind}: twice`); continue; }
     blocks.push(b);
   }
   if (blocks[0]?.kind !== "verdict") return { doc: null, dropped: [...dropped, "the verdict is not first"] };
-  // figures: tiles, a chart, or a table that holds a number (a table of words, "how to use P/E for each kind of company", needs no scope)
-  const figures = blocks.some((b) => FIGURE_KINDS.has(b.kind) && (b.kind !== "table" || b.rows.some((r) => r.some((c, j) => numericCol(b.cols[j]) && isNum(c.v)))));
-  if (figures && !blocks.some((b) => b.kind === "scope")) return { doc: null, dropped: [...dropped, "figures without a scope line"] };
-  // a source number nothing points to is fine; a block pointing to a number the list doesn't hold was already refused by srcs()
-  return { doc: { v: DOC_VERSION, type: clean(d.type, 40) || "answer", blocks }, dropped };
+  const subject = rec(d.subject);
+  return { doc: { v: DOC_VERSION, type: str(d.type, 20) || "answer", subject: { kind: str(subject.kind, 20), id: str(subject.id, 40) || undefined, name: str(subject.name, 80) || undefined },
+    cells, sources, blocks }, dropped };
 }
 
-/** The document as plain text, for copy, share and history (the server's to_text() is the one the graders read; this one is the page's own). */
+/** Which columns a narrow answer keeps: the name, then figure columns by priority (lowest number first) up to `figures`, and the text columns
+ *  after the first ("What it means"), drawn full width under the row. */
+export function phoneColumns(t: Table, figures: number): { keep: Column[]; under: Column[] } {
+  const [name, ...rest] = t.columns;
+  const figs = rest.filter((c) => c.type !== "text").sort((a, b) => a.priority - b.priority).slice(0, figures);
+  return { keep: [name, ...rest.filter((c) => figs.includes(c))], under: rest.filter((c) => c.type === "text") };
+}
+/** A table of words only (no figure column): it stacks on a phone. */
+export const wordsOnly = (t: Table) => t.columns.every((c) => c.type === "text" || c.type === "date");
+
+/** The document as plain text, for copy, share and history (the server's own text is what the graders read). */
 export function docText(doc: AnswerDoc): string {
+  const c = doc.cells, T = (l?: Line) => lineText(l, c);
+  const cellT = (x: TCell | undefined) => (!x ? "" : "cell" in x ? c[x.cell].display : "text" in x ? x.text : x.blank);
   const out: string[] = [];
   for (const b of doc.blocks) {
     switch (b.kind) {
-      case "verdict": out.push(b.text); break;
-      case "scope": out.push([b.company, b.period, b.basis, b.asOf && `as of ${b.asOf}`, b.method].filter(Boolean).join(" · ")); break;
-      case "keyfigures": out.push(b.tiles.map((t) => `${t.name} (${t.fig.period}): ${fmt(t.fig.v, t.fig.unit, undefined, { loss: t.fig.loss })}` +
-        (t.change ? `, ${fmt(t.change.v, t.change.unit, 1, { signed: true })} ${t.change.vs}` : "")).join("\n")); break;
-      case "table": { const d = colDecimals(b); out.push([b.title, b.cols.map((c) => c.head).join(" | "), ...b.rows.map((r, i) => r.map((_, j) => cellText(b, i, j, d)).join(" | "))].filter(Boolean).join("\n")); break; }
-      case "chart": out.push(`${b.title} (chart)`); break;
-      case "points": out.push([b.head, ...b.items.map((p) => `- ${p.claim}${p.means ? ` ${p.means}` : ""}`)].join("\n")); break;
-      case "twosides": out.push([b.left, b.right].map((s) => [s.head, ...s.items.map((i) => `- ${i.text}`), s.empty ?? ""].filter(Boolean).join("\n")).join("\n")); break;
-      case "definition": out.push([`${b.term}: ${b.text}`, b.formula, b.example && `Example (made-up numbers): ${b.example.text}`].filter(Boolean).join("\n")); break;
-      case "timeline": out.push(b.items.map((i) => `${i.date}: ${i.what}${i.why ? ` ${i.why}` : ""}`).join("\n")); break;
-      case "quote": out.push(`"${b.text}" (${b.speaker}, ${b.doc}, ${b.date}${b.page ? `, p.${b.page}` : ""})`); break;
-      case "howtoread": out.push(b.text); break;
-      case "watch": out.push(["What to watch", ...b.items.map((i) => `- ${i.measure}${i.when ? ` (${i.when})` : ""}${i.why ? `: ${i.why}` : ""}`)].join("\n")); break;
-      case "nothold": out.push(`${b.text}${b.where ? ` ${b.where}` : ""}`); break;
+      case "verdict": case "scope": case "nothold": out.push(T(b.text)); break;
+      case "howtoread": out.push([b.title, T(b.text)].filter(Boolean).join("\n")); break;
+      case "keyfigures": out.push(b.items.map((i) => `${i.name}: ${c[i.cell].display}${i.change ? ` (${c[i.change].display})` : ""}${i.says ? `, ${T(i.says)}` : ""}`).join("\n")); break;
+      case "table": out.push([b.title, b.columns.map((x) => x.label).join(" | "), ...b.rows.map((r) => b.columns.map((x) => cellT(r.cells[x.key])).join(" | ")), T(b.note)].filter(Boolean).join("\n")); break;
+      case "chart": out.push([b.title, ...b.series.map((s) => `${s.name}: ${b.x.map((p, i) => `${p} ${chartValue(s.values[i], b.unit, s.loss, true)}`).join(", ")}`), T(b.note)].filter(Boolean).join("\n")); break;
+      case "points": out.push([b.title, ...b.items.map((i) => `- ${T(i.claim)}${i.meaning ? ` ${T(i.meaning)}` : ""}`)].join("\n")); break;
+      case "twosides": out.push([b.left, b.right].map((s) => [s.title, ...s.points.map((p) => `- ${T(p)}`), T(s.emptyWhy)].filter(Boolean).join("\n")).join("\n\n")); break;
+      case "definition": out.push([b.term, T(b.text), T(b.formula), b.example && `Example: ${T(b.example)}`].filter(Boolean).join("\n")); break;
+      case "timeline": out.push([b.title, ...b.items.map((i) => `${i.date}: ${T(i.what)}${i.why ? ` ${T(i.why)}` : ""}`)].filter(Boolean).join("\n")); break;
+      case "quote": out.push(b.items.map((q) => `"${q.text}" (${q.speaker})`).join("\n")); break;
+      case "watch": out.push([b.title || "What to watch", ...b.items.map((i) => `- ${T(i.measure)}${i.date ? ` (${i.date})` : ""}${i.why ? ` ${T(i.why)}` : ""}`)].join("\n")); break;
       case "sources": out.push(["Sources", ...b.items.map((s) => `${s.n}. ${s.name}${s.date ? `, ${s.date}` : ""}${s.page ? `, p.${s.page}` : ""}`)].join("\n")); break;
-      case "steps": out.push(b.items.map((s, i) => `${i + 1}. ${s.text}`).join("\n")); break;
       default: break;
     }
   }

@@ -2,12 +2,13 @@
 // and 1280 px, light and dark, and measured, not read. It fails on:
 //   a sideways scroll (any part of the answer wider than the answer), a cut word (an ellipsis, or text clipped by its box),
 //   an empty block, a missing verdict (the first block is not the verdict, or no document was drawn), and a figure with no period or source
-//   (a tile without its period or source number, a table or chart holding figures with no source number).
+//   (the document's own check refuses a cell without them; drawn, an answer with figures must show its sources, each a working link, and a chart
+//   its source number), chart labels that run into each other, and a web address in the text.
 //
-//   node --experimental-strip-types e2e/answer_drawn.mjs              start vite here, draw the sample documents (src/components/answer/samples.ts)
-//   AD_DOCS=path/to/docs.json node --experimental-strip-types e2e/answer_drawn.mjs     draw these documents instead ({"name": doc, ...})
+//   node --experimental-strip-types e2e/answer_drawn.mjs              start vite here, draw the filled example documents (src/lib/__fixtures__/answerDocs)
+//   AD_DOCS=path/to/folder-or-docs.json node --experimental-strip-types e2e/answer_drawn.mjs     draw these documents instead
 // Env: AD_BASE=http://127.0.0.1:5183 (a running dev server), AD_OUT=.answer-drawn (report + screenshots), AD_SHOTS=1 (every view, not only
-//      failures), AD_SCALE=2 (screenshots at 2x for people; 1 for the check alone), AD_ONLY=results (one document).
+//      failures), AD_SCALE=2 (screenshots at 2x for people; 1 for the check alone), AD_ONLY=results-hdfcbank (some documents, by name).
 // Every /api call is answered here (a Gold member; /api/ask streams the document); nothing reaches a server.
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -16,7 +17,12 @@ import { checkDoc, docText } from "../src/lib/answerDoc.ts";
 
 const OUT = process.env.AD_OUT || ".answer-drawn";
 const SHOTS = process.env.AD_SHOTS === "1", SCALE = Number(process.env.AD_SCALE || 1);
-const docs = process.env.AD_DOCS ? JSON.parse(fs.readFileSync(process.env.AD_DOCS, "utf8")) : (await import("../src/components/answer/samples.ts")).SAMPLES;
+// the documents: a folder of answer documents (one per .json file, named by the file), or one JSON file {name: doc}; by default the filled examples
+// kept beside the contract (src/lib/__fixtures__/answerDocs, from docs/finlit-ai/answer-doc on claude/answer-format)
+const DOCS = process.env.AD_DOCS || new URL("../src/lib/__fixtures__/answerDocs", import.meta.url).pathname;
+const docs = fs.statSync(DOCS).isDirectory()
+  ? Object.fromEntries(fs.readdirSync(DOCS).filter((f) => f.endsWith(".json") && !f.startsWith("schema") && !f.startsWith("word-")).map((f) => [f.replace(/\.json$/, ""), JSON.parse(fs.readFileSync(`${DOCS}/${f}`, "utf8"))]))
+  : JSON.parse(fs.readFileSync(DOCS, "utf8"));
 const only = process.env.AD_ONLY ? process.env.AD_ONLY.split(",") : null;
 let base = (process.env.AD_BASE || "").replace(/\/$/, ""), server = null;
 if (!base) {
@@ -82,17 +88,31 @@ try {
         if (/\w…|\.\.\.(?!\w)/.test(doc.innerText)) out.push("cut word: an ellipsis in the answer's text");
         if (/https?:\/\/|www\.|finlitventures\.com/i.test(doc.innerText)) out.push("a web address in the answer's text");
         for (const b of doc.querySelectorAll(":scope > .ans-b")) if (!b.textContent.trim() && !b.querySelector("svg")) out.push(`empty block: ${b.className}`);
-        for (const t of doc.querySelectorAll(".ans-tile")) {
-          if (!t.querySelector(".ans-tile-per")?.textContent.trim()) out.push(`a figure with no period: tile "${t.querySelector(".ans-tile-name")?.textContent}"`);
-          if (!t.querySelector(".ans-cn")) out.push(`a figure with no source: tile "${t.querySelector(".ans-tile-name")?.textContent}"`);
+        const figures = doc.querySelectorAll(".ans-fig").length;
+        const foot = doc.querySelector(".ans-src");
+        if (figures && !foot) out.push("a figure with no source: the answer shows no sources");
+        for (const li of doc.querySelectorAll(".ans-src li")) if (!li.querySelector("a[href]")) out.push(`a source that is not a link: "${li.textContent.trim().slice(0, 60)}"`);
+        for (const c of doc.querySelectorAll(".ans-chart")) {
+          if (!c.querySelector(".ans-cap .ans-cn")) out.push(`a figure with no source: chart "${c.querySelector("figcaption")?.textContent}"`);
+          const box = c.querySelector("svg").getBoundingClientRect();
+          const labels = [...c.querySelectorAll("svg text")].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
+          for (const l of labels) if (l.r.left < box.left - 1 || l.r.right > box.right + 1) out.push(`cut word: chart label "${l.t}" runs past the chart`);
+          for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) {
+            const a = labels[i].r, b = labels[j].r;
+            if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(`chart labels "${labels[i].t}" and "${labels[j].t}" run into each other`);
+          }
         }
-        for (const t of doc.querySelectorAll(".ans-tblw")) {
-          const figs = [...t.querySelectorAll("td.num, th.num")].filter((c) => /\d/.test(c.textContent) && c.closest("tbody"));
-          if (figs.length && !t.querySelector(".ans-cn")) out.push(`a figure with no source: table "${t.querySelector("figcaption")?.textContent || t.querySelector("tbody th")?.textContent}"`);
+        // a figure broken across lines ("₹1,00,696" / "crore")
+        // (a figure of words, "loss wider by ₹434 crore", may wrap between its words; a bare figure, "₹11,884 crore" or "+6.2%", never)
+        for (const f of doc.querySelectorAll(".ans-fig")) {
+          const t = f.textContent.replace(/\s+/g, " ").trim();
+          if (/^[−+-]?₹?[\d,.]+ ?(crore|Cr|lakh|%|pp|×)?$/.test(t) && f.getClientRects().length > 1 && !f.querySelector(".ans-dernote")) out.push(`cut word: figure "${t}" wraps`);
         }
-        for (const c of doc.querySelectorAll(".ans-chart")) if (!/Source:/.test(c.textContent)) out.push("a figure with no source: chart");
-        // a word broken across lines inside a figure (a cell too narrow for "₹5,450 Cr")
-        for (const c of doc.querySelectorAll(".ans-tbl .num, .ans-tile-fig")) { const rs = c.getClientRects(); if (c.closest(".ans-tbl:not(.wide)") && rs.length > 1 && !c.querySelector(".ans-srccard")) out.push(`cut word: figure "${c.textContent.trim()}" wraps`); }
+        // a table of figures stays a table at every width: its figures beside the row's name, never stacked under it
+        for (const tr of doc.querySelectorAll(".ans-tbl:not(.txt) tbody tr:not(.ans-mrow)")) {
+          const name = tr.querySelector("th")?.getBoundingClientRect();
+          for (const td of tr.querySelectorAll("td.n")) { const r = td.getBoundingClientRect(); if (r.width && name && r.top >= name.bottom - 1) out.push(`a table figure dropped under its row name: "${td.textContent.trim()}"`); }
+        }
         return out;
       });
       if (errs.length) why.push(...errs.map((e) => "page error: " + e));

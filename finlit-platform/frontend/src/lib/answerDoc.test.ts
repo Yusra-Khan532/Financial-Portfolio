@@ -1,149 +1,143 @@
-// ANSWER-PRESENTATION.md: the page checks the answer document again and draws nothing invalid; every figure is formatted the one way.
+// ANSWER-PRESENTATION.md and docs/finlit-ai/answer-doc/schema.json: the page checks the answer document again and draws nothing invalid; it never
+// formats a cell (the server's display is final), and only a chart's own value is written here.
 import { describe, expect, it } from "vitest";
-import { SAMPLES } from "../components/answer/samples";
-import { checkDoc, clean, docText, fmt, safeLink, tone, type AnswerDoc } from "./answerDoc";
+import HDFC from "./__fixtures__/answerDocs/results-hdfcbank.json";
+import IDEA from "./__fixtures__/answerDocs/results-idea.json";
+import BANK from "./__fixtures__/answerDocs/results-made-up-bank-with-ratios.json";
+import ITC from "./__fixtures__/answerDocs/results-itc.json";
+import TMPV from "./__fixtures__/answerDocs/results-tmpv.json";
+import { chartValue, checkDoc, dateText, docText, lineOf, lineText, phoneColumns, safeLink, tidy, type Table } from "./answerDoc";
 
-const V = { kind: "verdict", text: "Profit rose 10.0% on a year earlier." };
-const SRC = { kind: "sources", items: [{ n: 1, name: "Quarterly results", date: "18 Oct 2026", page: "2" }] };
-const SCOPE = { kind: "scope", company: "Sindhu Bank Ltd", period: "Q2 FY27" };
-const doc = (...blocks: unknown[]) => ({ v: 1, type: "results", blocks });
+const REAL = { HDFC, IDEA, BANK, ITC, TMPV };
+const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
+const SRC = { kind: "sources", items: [{ id: "s1", name: "Quarterly results", link: "/stocks/X" }, { id: "s2", name: "FinLit Glossary: P/E", link: "/glossary/pe" }] };
+const CELLS = { "np.now": { value: 770, unit: "inr_cr", period: "Sep 2026", basis: "consolidated", source: "s1", display: "₹770 crore" },
+  "np.by": { value: 10, unit: "pct", period: "Sep 2026", basis: "consolidated", source: "s1", display: "10.0%" } };
+const V = { kind: "verdict", text: "Net profit rose {np.by} to {np.now}." };
+const doc = (...blocks: unknown[]) => ({ v: 1, type: "results", subject: { kind: "company", id: "X" }, cells: CELLS, blocks: [...blocks, SRC] });
 
-describe("the samples pass the contract whole", () => {
-  for (const [name, d] of Object.entries(SAMPLES)) it(name, () => {
+describe("the filled examples pass the contract whole", () => {
+  for (const [name, d] of Object.entries(REAL)) it(name, () => {
     const c = checkDoc(d);
     expect(c.dropped).toEqual([]);
-    expect(c.doc!.blocks.length).toBe(d.blocks.length);
+    expect(c.doc!.blocks.map((b) => b.kind)).toEqual((d.blocks as { kind: string }[]).map((b) => b.kind));
   });
 });
 
 describe("a document is drawn only with its verdict first", () => {
   it("refuses another version, no blocks, or a verdict not first", () => {
-    expect(checkDoc({ v: 2, blocks: [V] }).doc).toBeNull();
+    expect(checkDoc({ ...doc(V), v: 2 }).doc).toBeNull();
     expect(checkDoc(null).doc).toBeNull();
-    expect(checkDoc(doc({ kind: "howtoread", text: "One. Two." }, V)).doc).toBeNull();
+    expect(checkDoc(doc({ kind: "scope", text: "Quarter ended 30 Sep 2026." }, V)).doc).toBeNull();
   });
-  it("refuses a verdict over 45 words, and then the document", () => {
-    const long = { kind: "verdict", text: Array(46).fill("word").join(" ") };
-    expect(checkDoc(doc(long)).doc).toBeNull();
+  it("a verdict over 45 words, or naming a cell the document lacks, is refused, and then the document", () => {
+    expect(checkDoc(doc({ kind: "verdict", text: Array(46).fill("word").join(" ") })).doc).toBeNull();
+    expect(checkDoc(doc({ kind: "verdict", text: "Profit was {np.gone}." })).doc).toBeNull();
   });
-  it("refuses figures without a scope line; a table of words needs none", () => {
-    const tbl = { kind: "table", src: [1], cols: [{ head: "Measure", type: "text" }, { head: "Q2", type: "money" }], rows: [[{ t: "A" }, { v: 1 }], [{ t: "B" }, { v: 2 }]] };
-    expect(checkDoc(doc(V, tbl, SRC)).doc).toBeNull();
-    expect(checkDoc(doc(V, SCOPE, tbl, SRC)).doc).not.toBeNull();
-    const words = { kind: "table", cols: [{ head: "Kind", type: "text" }, { head: "Read with", type: "text" }], rows: [[{ t: "Bank" }, { t: "book" }], [{ t: "IT" }, { t: "growth" }]] };
-    expect(checkDoc(doc(V, words)).doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "table"]);
-  });
-  it("drops a block that is not in the list, and says why", () => {
+  it("a kind the page doesn't know is drawn as nothing, by the contract, and the rest stays", () => {
     const c = checkDoc(doc(V, { kind: "banner", text: "x" }));
-    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict"]);
-    expect(c.dropped[0]).toMatch(/banner: not a block of the list/);
+    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
+  });
+  it("a cell with no source the list holds is dropped, and words naming it are left out", () => {
+    const d = clone(doc(V, { kind: "scope", text: "{np.odd} is the one." }));
+    (d.cells as Record<string, unknown>)["np.odd"] = { value: 1, unit: "pct", period: "Sep 2026", basis: null, source: "s9", display: "1.0%" };
+    const c = checkDoc(d);
+    expect(c.doc!.blocks.map((b) => b.kind)).toEqual(["verdict", "sources"]);
+    expect(c.dropped.join(" ")).toMatch(/cell np\.odd/);
   });
 });
 
 describe("each block keeps its limits", () => {
-  const ok = (b: unknown) => checkDoc(doc(V, SCOPE, b, SRC)).doc!.blocks.find((x) => x.kind === (b as { kind: string }).kind);
-  it("a tile needs its period and a source the list holds", () => {
-    const t = (src: number[], period = "Q2 FY27") => ({ name: "Net profit", fig: { v: 770, unit: "inr_cr", period, src } });
-    expect(ok({ kind: "keyfigures", tiles: [t([1]), t([1])] })).toBeTruthy();
-    expect(ok({ kind: "keyfigures", tiles: [t([1]), t([1], "")] })).toBeUndefined();     // one tile left: fewer than 2
-    expect(ok({ kind: "keyfigures", tiles: [t([1]), t([9])] })).toBeUndefined();         // source 9 is not in the list
+  const kept = (b: unknown) => checkDoc(doc(V, b)).doc!.blocks.find((x) => x.kind === (b as { kind: string }).kind);
+  it("key figures: 2 to 4, each a cell", () => {
+    expect(kept({ kind: "keyfigures", items: [{ name: "Net profit", cell: "np.now" }, { name: "Growth", cell: "np.by" }] })).toBeTruthy();
+    expect(kept({ kind: "keyfigures", items: [{ name: "Net profit", cell: "np.now" }, { name: "Gone", cell: "np.gone" }] })).toBeUndefined();
   });
-  it("a table: 2 to 10 rows, at most 5 columns, rows as wide as the columns, figures with a source", () => {
-    const cols = [{ head: "M", type: "text" }, { head: "Q2", type: "money" }];
-    const rows = (n: number) => Array.from({ length: n }, (_, i) => [{ t: `R${i}` }, { v: i }]);
-    expect(ok({ kind: "table", src: [1], cols, rows: rows(2) })).toBeTruthy();
-    expect(ok({ kind: "table", src: [1], cols, rows: rows(1) })).toBeUndefined();
-    expect(ok({ kind: "table", src: [1], cols, rows: rows(11) })).toBeUndefined();
-    expect(ok({ kind: "table", src: [1], cols: Array(6).fill(cols[1]), rows: [] })).toBeUndefined();
-    expect(ok({ kind: "table", src: [1], cols, rows: [[{ t: "A" }], [{ t: "B" }, { v: 1 }]] })).toBeUndefined();
-    expect(ok({ kind: "table", cols, rows: rows(2) })).toBeUndefined();                  // a figure with no source
+  it("a table: 2 to 10 rows, 2 to 5 columns, every cell it names held, every row named", () => {
+    const cols = [{ key: "name", label: "Measure", type: "text", priority: 1 }, { key: "now", label: "Sep 2026", type: "number", priority: 1 }];
+    const row = (name: string, cell = "np.now") => ({ cells: { name: { text: name }, now: { cell } } });
+    expect(kept({ kind: "table", columns: cols, rows: [row("A"), row("B")] })).toBeTruthy();
+    expect(kept({ kind: "table", columns: cols, rows: [row("A")] })).toBeUndefined();
+    expect(kept({ kind: "table", columns: cols, rows: Array.from({ length: 11 }, (_, i) => row(`R${i}`)) })).toBeUndefined();
+    expect(kept({ kind: "table", columns: cols, rows: [row("A"), row("B", "np.gone")] })).toBeUndefined();
+    expect(kept({ kind: "table", columns: cols, rows: [row("A"), { cells: { name: { blank: "not held" }, now: { cell: "np.now" } } }] })).toBeUndefined();
   });
-  it("a chart: 3 points or more, at most 3 series, a title and a source", () => {
-    const c = (x: string[]) => ({ kind: "chart", title: "Profit rose", type: "bar", unit: "inr_cr", src: [1], x, series: [{ name: "Net profit", values: x.map((_, i) => i + 1) }] });
-    expect(ok(c(["Q1", "Q2", "Q3"]))).toBeTruthy();
-    expect(ok(c(["Q1", "Q2"]))).toBeUndefined();
+  it("a table cell may be blank, with its reason", () => {
+    const t = kept({ kind: "table", columns: [{ key: "name", label: "M", type: "text", priority: 1 }, { key: "chg", label: "Change", type: "number", priority: 2 }],
+      rows: [{ cells: { name: { text: "Tax" }, chg: { blank: "not comparable" } } }, { cells: { name: { text: "Net profit" }, chg: { cell: "np.by" } } }] }) as Table;
+    expect(t.rows[0].cells.chg).toEqual({ blank: "not comparable" });
   });
-  it("points: never a point that is only a figure", () => {
-    const p = ok({ kind: "points", head: "What stands out", items: [{ claim: "₹1,630 Cr" }, { claim: "Margins rose." }, { claim: "Costs fell." }] });
-    expect(p && p.kind === "points" && p.items.map((i) => i.claim)).toEqual(["Margins rose.", "Costs fell."]);
+  it("a chart: 3 points or more, a series as long as its periods, a gap kept as a gap", () => {
+    const c = (x: string[], values: (number | null)[]) => ({ kind: "chart", title: "Profit rose", form: "bar", unit: "inr_cr", x, series: [{ name: "Net profit", values }], source: "s1" });
+    const got = kept(c(["Jun", "Sep", "Dec"], [1, null, 3]));
+    expect(got && got.kind === "chart" && got.series[0].values).toEqual([1, null, 3]);
+    expect(kept(c(["Jun", "Sep"], [1, 2]))).toBeUndefined();
+    expect(kept(c(["Jun", "Sep", "Dec"], [1, 2]))).toBeUndefined();
   });
-  it("two sides: both filled, or the empty one says why", () => {
-    const side = (n: number, empty?: string) => ({ head: "H", items: Array.from({ length: n }, (_, i) => ({ text: `p${i}` })), empty });
-    expect(ok({ kind: "twosides", left: side(2), right: side(2) })).toBeTruthy();
-    expect(ok({ kind: "twosides", left: side(2), right: side(0) })).toBeUndefined();
-    expect(ok({ kind: "twosides", left: side(2), right: side(0, "Nothing went badly in the figures FinLit holds.") })).toBeTruthy();
+  it("two sides: both filled, or the short side says why", () => {
+    const side = (n: number, emptyWhy?: string) => ({ title: "H", points: Array.from({ length: n }, (_, i) => `Point ${i}.`), ...(emptyWhy ? { emptyWhy } : {}) });
+    expect(kept({ kind: "twosides", left: side(2), right: side(2) })).toBeTruthy();
+    expect(kept({ kind: "twosides", left: side(2), right: side(0) })).toBeUndefined();
+    expect(kept({ kind: "twosides", left: side(2), right: side(0, "Nothing went badly in the figures FinLit holds.") })).toBeTruthy();
+    expect(kept({ kind: "twosides", left: side(2), right: side(1, "Only one point is held.") })).toBeTruthy();
   });
-  it("a definition: at most 120 words; its example only when marked made up", () => {
-    const d = ok({ kind: "definition", term: "P/E", text: "Price over earnings.", example: { text: "₹200 over ₹10 is 20.", madeUp: false } });
-    expect(d && d.kind === "definition" && d.example).toBeUndefined();
-    expect(ok({ kind: "definition", term: "P/E", text: Array(121).fill("w").join(" ") })).toBeUndefined();
+  it("watch: never a price level; a date reads as a date", () => {
+    const w = kept({ kind: "watch", items: [{ measure: "Whether the price holds ₹300" }, { measure: "Gross NPA in the next results", date: "2027-01-16" }] });
+    expect(w && w.kind === "watch" && w.items.map((i) => [lineText(i.measure, CELLS as never), i.date])).toEqual([["Gross NPA in the next results", "16 Jan 2027"]]);
   });
-  it("a timeline: newest first", () => {
-    const t = ok({ kind: "timeline", items: [{ date: "14 Oct 2026", at: "2026-10-14", what: "a" }, { date: "2 Dec 2026", at: "2026-12-02", what: "b" }] });
-    expect(t && t.kind === "timeline" && t.items.map((i) => i.what)).toEqual(["b", "a"]);
-  });
-  it("watch: never a price level", () => {
-    const w = ok({ kind: "watch", items: [{ measure: "Whether the price holds ₹300" }, { measure: "Gross NPA in the next results" }] });
-    expect(w && w.kind === "watch" && w.items.map((i) => i.measure)).toEqual(["Gross NPA in the next results"]);
-  });
-  it("how to read: 2 to 4 sentences", () => {
-    expect(ok({ kind: "howtoread", text: "Just one." })).toBeUndefined();
-    expect(ok({ kind: "howtoread", text: "One. Two." })).toBeTruthy();
+  it("a definition: at most 120 words", () => {
+    expect(kept({ kind: "definition", term: "P/E", text: Array(121).fill("w").join(" ") })).toBeUndefined();
+    expect(kept({ kind: "definition", term: "P/E", text: "Price over earnings.", source: "s2" })).toBeTruthy();
   });
 });
 
-describe("text and links", () => {
+describe("words and links", () => {
+  it("a placeholder becomes its cell; the words around it keep their spaces", () => {
+    const l = lineOf("Net profit rose {np.by} to {np.now}.", CELLS as never)!;
+    expect(l).toEqual([{ t: "Net profit rose " }, { cell: "np.by" }, { t: " to " }, { cell: "np.now" }, { t: "." }]);
+    expect(lineText(l, CELLS as never)).toBe("Net profit rose 10.0% to ₹770\u00a0crore.");
+  });
   it("no web address in the text, and a figure keeps its unit on its line", () => {
-    expect(clean("See finlitventures.com/stocks/TCS for more.")).toBe("See for more.");
-    expect(clean("Read https://example.com/a now")).toBe("Read now");
-    expect(clean("rose to ₹5,450 Cr")).toBe("rose to ₹5,450\u00a0Cr");
+    expect(tidy("See finlitventures.com/stocks/TCS for more.")).toBe("See for more.");
+    expect(tidy("Read https://example.com/a now")).toBe("Read now");
+    expect(tidy("rose to ₹5,450 crore")).toBe("rose to ₹5,450\u00a0crore");
   });
-  it("a line too long for its place is refused, never cut with an ellipsis", () => {
-    expect(clean("x".repeat(50), 40)).toBe("");
-  });
-  it("a link FinLit may open: its own page, or https", () => {
-    expect(safeLink("/stocks/TCS")).toBe("/stocks/TCS");
+  it("every source a link FinLit may open: its own page, or https", () => {
+    expect(safeLink("/stocks/HDFCBANK#financials")).toBe("/stocks/HDFCBANK#financials");
     expect(safeLink("https://example.com/f.pdf")).toBe("https://example.com/f.pdf");
     expect(safeLink("javascript:alert(1)")).toBeUndefined();
     expect(safeLink("//evil.example")).toBeUndefined();
     expect(safeLink("http://example.com")).toBeUndefined();
+    const c = checkDoc(doc(V));
+    expect([...c.doc!.sources.values()].map((s) => [s.n, s.link])).toEqual([[1, "/stocks/X"], [2, "/glossary/pe"]]);
+  });
+  it("a watch date as a date", () => {
+    expect(dateText("2027-01-16")).toBe("16 Jan 2027");
+    expect(dateText("mid-January 2027")).toBe("mid-January 2027");
   });
 });
 
-describe("figures, the one way", () => {
-  it("Indian grouping, ₹ crore, one decimal for percentages, multiples, pp", () => {
-    expect(fmt(123456, "inr_cr")).toBe("₹1,23,456\u00a0Cr");
-    expect(fmt(9.04, "pct")).toBe("9.0%");
-    expect(fmt(24.63, "x")).toBe("24.6×");
-    expect(fmt(0.2, "pp", 1, { signed: true })).toBe("+0.2\u00a0pp");
-    expect(fmt(-26.4, "pct", 1, { signed: true })).toBe("−26.4%");
-    expect(fmt(7, "inr")).toBe("₹7.00");
+describe("cells are never formatted here; a chart's own values are", () => {
+  it("the display is drawn as the server wrote it", () => {
+    const d = checkDoc(IDEA).doc!;
+    expect(docText(d)).toContain("loss of ₹5,975 crore");
+    expect(Object.values(d.cells).every((c) => (IDEA.cells as Record<string, { display: string }>)[Object.keys(d.cells).find((k) => d.cells[k] === c)!].display === c.display)).toBe(true);
   });
-  it("a loss says loss; a negative that is not a profit keeps its sign", () => {
-    expect(fmt(-412, "inr_cr", 0, { loss: true })).toBe("₹412\u00a0Cr\u00a0loss");
-    expect(fmt(-4100, "inr_cr", 0)).toBe("−₹4,100\u00a0Cr");
-    expect(fmt(null, "inr_cr")).toBe("not held");
-  });
-  it("the same decimals down a column, per unit", () => {
-    const d = checkDoc(SAMPLES.results).doc!;
-    const t = docText(d);
-    expect(t).toContain("Total income | ₹5,450\u00a0Cr | ₹5,000\u00a0Cr | +9.0%");
-    expect(t).toContain("EPS | ₹7.70 | ₹7.00 | +10.0%");
-  });
-  it("up is painted good only where up is good: never for costs or bad loans, never for 'none'", () => {
-    expect(tone(10, "up")).toBe("good");
-    expect(tone(0.2, "down")).toBe("bad");
-    expect(tone(-3, "down")).toBe("good");
-    expect(tone(5, "none")).toBe("");
-    expect(tone(5, undefined)).toBe("");
+  it("chart values: short under their caption, whole in the tooltip, 'loss of' below zero on a loss series, a gap 'not held'", () => {
+    expect(chartValue(20700.03, "inr_cr")).toBe("20,700");
+    expect(chartValue(20700.03, "inr_cr", false, true)).toBe("₹20,700\u00a0crore");
+    expect(chartValue(-5975, "inr_cr", true)).toBe("loss of 5,975");
+    expect(chartValue(-5975, "inr_cr", false)).toBe("−5,975");
+    expect(chartValue(41.94, "pct")).toBe("41.9%");
+    expect(chartValue(null, "inr_cr")).toBe("not held");
   });
 });
 
-describe("the document as text", () => {
-  it("keeps every block's words in order, for copy and history", () => {
-    const t = docText(checkDoc(SAMPLES.compare).doc as AnswerDoc);
-    expect(t.indexOf("Rath Motors is the larger")).toBe(0);
-    expect(t).toContain("Net profit | ₹3,120\u00a0Cr | ₹412\u00a0Cr\u00a0loss");
-    expect(t).toContain("Sources\n1. Rath Motors, quarterly results (consolidated), 28 Oct 2026, p.3");
+describe("a phone keeps a table a table", () => {
+  const t = checkDoc(HDFC).doc!.blocks.find((b) => b.kind === "table") as Table;
+  it("the name, figure columns by priority, and 'What it means' under the row", () => {
+    expect(phoneColumns(t, 2).keep.map((c) => c.key)).toEqual(["name", "now", "chg"]);
+    expect(phoneColumns(t, 3).keep.map((c) => c.key)).toEqual(["name", "now", "then", "chg"]);
+    expect(phoneColumns(t, 2).under.map((c) => c.key)).toEqual(["means"]);
   });
 });
