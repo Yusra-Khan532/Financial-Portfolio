@@ -1,11 +1,12 @@
 """Task #923 step 4: the quarters read from results filings kept (migration 333) and merged into the report build (docs/finlit-ai/RESULTS-READER.md)."""
 import asyncio
 import json
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
+from finlit import finedge_end as FE
 from finlit.resultsread import pl, proof
 from finlit.resultsread import store as RS
 
@@ -275,17 +276,23 @@ def test_a_quarter_the_store_shows_blank_as_a_copy_is_replaced_whole_by_the_fili
 def test_after_the_provider_ends_its_quarters_are_marked_with_the_date_the_copy_stops():
     provider = [{"period_end": 20260630}, {"period_end": 20260930}, {"period_end": 20260331}]
     done = {"filled": ["2026-12-31"], "changed": ["2026-09-30: the whole quarter (the copy replaced)", "2026-06-30: revenueFromOperations"]}
-    assert RS.provider_mark(provider, done, date(2026, 12, 26)) == {}                       # the feed still runs that day
-    mark = RS.provider_mark(provider, done, date(2026, 12, 27))
-    assert mark == {"providerAsOf": "2026-12-26", "providerNote": "provider figures as of 26 Dec 2026",
+    assert RS.provider_mark(provider, done, FE.LAST_DAY) == {}                              # the feed still runs on its last day
+    assert RS.provider_mark(provider, done, date(2026, 12, 27)) == {}                       # 26 Dec was an earlier end (finedge_end.py): no mark after it
+    mark = RS.provider_mark(provider, done, FE.LAST_DAY + timedelta(days=1))
+    assert mark == {"providerAsOf": FE.LAST_DAY.isoformat(), "providerNote": f"provider figures as of {FE.LAST_DAY_TEXT}",
                     "providerQuarters": ["2026-03-31", "2026-06-30"]}                        # a partly overridden quarter is still the provider's
+
+
+def test_the_end_date_is_finedge_ends_one_date():
+    # one place says when FinEdge's access ends (finlit/finedge_end.py); the reader's mark reads it, so moving the end moves the mark too
+    assert RS.PROVIDER_ENDED == FE.LAST_DAY and RS.PROVIDER_NOTE == f"provider figures as of {FE.LAST_DAY_TEXT}"
 
 
 def test_a_company_with_no_filing_quarter_is_still_marked_after_the_end():
     c = _Conn()
     bundle = {"statement": "consolidated", "pl_quarterly": {"financials": [{"period_end": 20260930, "revenueFromOperations": 4.0}]}}
-    asyncio.run(RS.supplement(_Store(c), "ITC", bundle, today=date(2027, 1, 5)))
-    assert bundle["_filing"]["providerQuarters"] == ["2026-09-30"] and bundle["_filing"]["providerNote"] == "provider figures as of 26 Dec 2026"
+    asyncio.run(RS.supplement(_Store(c), "ITC", bundle, today=FE.LAST_DAY + timedelta(days=14)))
+    assert bundle["_filing"]["providerQuarters"] == ["2026-09-30"] and bundle["_filing"]["providerNote"] == f"provider figures as of {FE.LAST_DAY_TEXT}"
     assert bundle["pl_quarterly"]["financials"] == [{"period_end": 20260930, "revenueFromOperations": 4.0}]
     early = {"statement": "consolidated", "pl_quarterly": {"financials": [{"period_end": 20260930}]}}
     asyncio.run(RS.supplement(_Store(c), "ITC", early, today=date(2026, 12, 22)))
