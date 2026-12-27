@@ -664,3 +664,31 @@ def institutions(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
         at = next(i for i, b in enumerate(doc["blocks"]) if b["kind"] == "sources")
         doc["blocks"].insert(at, note)
     return D.with_sources(doc)
+
+
+# ------------------------------------------------------------------------------------------------ which answer a question asks for
+_VIEW = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b(?! back)|\bsell\b(?!ing)|\bgood\b|\bbad\b|\bsafe\b|\bworth (?:buying|it)\b|\bforecast\w*\b|\btarget\b|"
+                   r"\bwhat (?:is|are) an?\b|\bmean(?:s|ing)?\b|\bdefin\w*\b", re.I)
+
+
+_DEFINE = re.compile(r"^\s*[Ww]hat (?:is|are) (?!the\b|its\b|their\b|this\b|[A-Z][\w&.-]*(?:'s?|’s?)?\s)[a-z][a-z /-]*\?\s*$")
+
+
+def asked(question: str) -> Optional[str]:
+    """The answer a question about one company asks for: "mix", "dates", "share", "pay", "insiders", "institutions", "volatility", "redflags",
+    or an own-words key of ASKS ("contingent", "related_parties", "auditor", "risks", "management"); None for any other question, or one that
+    asks for a view or a definition. Pure: tested."""
+    q = question or ""
+    if _DEFINE.match(q):                                   # "What is market share?": a term, for the Glossary, not a company's figure
+        return None
+    if FLAGS.search(q):
+        return "redflags"
+    if _VIEW.search(q) and not re.search(r"\bwhat (?:is|are) the (?:main )?risks\b|\bwhat are the contingent\b", q, re.I):
+        return None
+    for key, rx in (("pay", PAY), ("share", SHARE), ("dates", DATES), ("insiders", INSIDERS), ("institutions", INSTITUTIONS), ("volatility", VOLATILE)):
+        if rx.search(q):
+            return key
+    own = asked_words(q)
+    if own:
+        return own
+    return "mix" if SEGMENTS.search(q) else None

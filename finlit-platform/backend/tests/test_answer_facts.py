@@ -236,3 +236,15 @@ def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
     assert "Mutual funds are counted inside the Indian institutions" in D.to_text(doc)
     plain = AF.institutions(TH.who(), "Have FIIs been buying this stock?")
     assert "Mutual funds" not in D.to_text(plain)
+
+
+def test_each_of_the_thirteen_bank_questions_finds_its_answer():
+    import json
+    import pathlib
+    bank = {q["id"]: q["question"] for q in json.loads((pathlib.Path(AF.__file__).parent / "qbank.json").read_text())["questions"]}
+    want = {"COM-02": "mix", "COM-05": "share", "COM-19": "contingent", "COM-25": "management", "COM-26": "pay", "COM-27": "related_parties",
+            "COM-28": "auditor", "COM-31": "institutions", "COM-32": "insiders", "COM-37": "dates", "COM-41": "risks", "COM-43": "volatility",
+            "COM-44": "redflags"}
+    assert {k: AF.asked(bank[k]) for k in want} == want
+    for q in ("Should I buy Reliance?", "What is market share?", "Why did the share price fall?", "What is a record date?"):
+        assert AF.asked(q) is None, q
