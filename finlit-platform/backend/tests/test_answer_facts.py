@@ -597,7 +597,7 @@ def test_the_listed_group_is_whole_on_one_year_and_one_basis_or_there_is_none(mo
 
     from finlit.ask import answersend as S
     bi = "Refineries & Marketing"
-    pool = _Pool([{"symbol": s, "basic_industry": bi} for s in ("RELIANCE", "IOC", "BPCL", "HINDPETRO")])
+    pool = _Pool([{"symbol": s, "basic_industry": bi, "market_cap": c} for s, c in (("RELIANCE", 1900000.0), ("IOC", 200000.0), ("BPCL", 140000.0), ("HINDPETRO", 90000.0))])
     fins = {"RELIANCE": _fin(1040000.0), "IOC": _fin(860000.0), "BPCL": _fin(500000.0), "HINDPETRO": _fin(450000.0)}
 
     async def read(_gw, path, *_):
@@ -610,13 +610,21 @@ def test_the_listed_group_is_whole_on_one_year_and_one_basis_or_there_is_none(mo
     group = asyncio.run(S._peer_group(None, pool, "RELIANCE"))
     assert group["industry"] == "Refineries & Marketing" and [r["symbol"] for r in group["rows"]] == ["RELIANCE", "IOC", "BPCL", "HINDPETRO"]
     doc = AF.market_share({"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance", "group": group}, "What is Reliance's market share?")
-    assert D.validate(doc) == [] and "Among the 4 listed companies FinLit covers in Refineries & Marketing, Reliance had 36.5% of their revenue in FY26." in D.to_text(doc)
+    assert D.validate(doc) == [] and "Among the 4 listed companies FinLit covers in Refineries & Marketing, Reliance had 36.5% of their combined revenue in FY26." in D.to_text(doc)
     fins["BPCL"] = _fin(500000.0, basis="standalone")                                         # its own accounts only: counted, and named
     assert [r["basis"] for r in asyncio.run(S._peer_group(None, pool, "RELIANCE"))["rows"]] == ["consolidated", "consolidated", "standalone", "consolidated"]
     for broken in ({**fins, "IOC": _fin(860000.0, period="FY25")}, {**fins, "HINDPETRO": None}, {**fins, "BPCL": {"meta": {}, "yearly": {}}}):
         fins.clear()
         fins.update(broken)
-        assert asyncio.run(S._peer_group(None, pool, "RELIANCE")) is None                     # one company short: no group, never a part of one
+        assert asyncio.run(S._peer_group(None, pool, "RELIANCE")) is None                     # four less one is under four: no group
+    five = _Pool(pool.rows + [{"symbol": "MRPL", "basic_industry": bi, "market_cap": 50000.0}])
+    fins.update({"IOC": _fin(860000.0, period="FY25"), "HINDPETRO": _fin(450000.0), "BPCL": _fin(500000.0), "MRPL": _fin(100000.0)})
+    short = asyncio.run(S._peer_group(None, five, "RELIANCE"))
+    assert [r["symbol"] for r in short["rows"]] == ["RELIANCE", "BPCL", "HINDPETRO", "MRPL"] and short["left_out"] == ["Ioc"]   # left out and named
+    doc = AF.market_share({"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance", "group": short}, "market share?")
+    assert D.validate(doc) == [] and "Ioc is left out: FinLit holds no revenue of it for FY26." in D.to_text(doc)
+    fins["RELIANCE"] = _fin(1040000.0, period="FY25")
+    assert asyncio.run(S._peer_group(None, five, "RELIANCE")) is None                         # never without the company asked about
     assert asyncio.run(S._peer_group(None, _Pool(pool.rows[:3]), "RELIANCE")) is None          # under four
     part = {"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance",
             "group": {"industry": "x", "rows": [*group["rows"][:3], {**group["rows"][3], "period": "FY25"}]}}
@@ -679,7 +687,7 @@ def test_the_group_is_read_three_at_a_time_and_kept_a_day_by_industry(monkeypatc
     import json as js
 
     from finlit.ask import answersend as S
-    pool = _Pool([{"symbol": s, "basic_industry": "Refineries & Marketing"} for s in ("RELIANCE", "IOC", "BPCL", "HINDPETRO", "MRPL")])
+    pool = _Pool([{"symbol": s, "basic_industry": "Refineries & Marketing", "market_cap": 100.0 - i} for i, s in enumerate(("RELIANCE", "IOC", "BPCL", "HINDPETRO", "MRPL"))])
     now, most, reads = [0], [0], []
 
     async def read(_gw, path, *_):
@@ -709,7 +717,7 @@ def test_the_group_is_read_three_at_a_time_and_kept_a_day_by_industry(monkeypatc
     group = asyncio.run(S._peer_group(gw, pool, "RELIANCE"))
     assert most[0] <= 3 and len(reads) == 5
     (k, (v, ex)), = redis.kept.items()
-    assert k == "ask:facts:group:v1:refineries-marketing" and ex == 86400 and js.loads(v) == group
+    assert k == "ask:facts:group:v2:refineries-marketing" and ex == 86400 and js.loads(v) == group
     redis.kept[k] = v
     assert asyncio.run(S._peer_group(gw, pool, "RELIANCE")) == group and len(reads) == 5      # kept: no read again
 
@@ -726,3 +734,34 @@ def test_its_risks_and_a_plan_line_for_every_paid_plan():
     free = AF.volatility(_co(stock=STOCK, stats=STATS, prism=PRISM), Q43, "basic")
     plans = {b["plan"]: b["text"] for b in free["blocks"] if b["kind"] == "plan"}
     assert D.validate(free) == [] and "every paid plan" in plans["silver"] and "Gold" in plans["gold"]
+
+
+def test_the_group_is_the_ten_largest_by_market_value_and_the_company_itself(monkeypatch):
+    """The coordinator, 27 Dec: the ten largest by market value FinLit covers in the basic industry, plus the company itself when it isn't
+    among them (at most eleven reads); named so."""
+    import asyncio
+
+    from finlit.ask import answersend as S
+    names = [f"CO{i:02d}" for i in range(14)]
+    pool = _Pool([{"symbol": s, "basic_industry": "Paints", "market_cap": 1000.0 - 10 * i} for i, s in enumerate(names)] +
+                 [{"symbol": "STYLAM", "basic_industry": "Paints", "market_cap": None}])
+    reads = []
+
+    async def read(_gw, path, *_):
+        reads.append(path.split("/")[3])
+        return _fin(5000.0 if path.split("/")[3] == "STYLAM" else 1000.0)
+
+    async def listed(_gw, s):
+        return "Stylam" if s == "STYLAM" else s.title()
+    monkeypatch.setattr(S, "_read", read)
+    monkeypatch.setattr(S, "_listed", listed)
+    group = asyncio.run(S._peer_group(None, pool, "STYLAM"))
+    assert sorted(reads) == sorted(names[:10] + ["STYLAM"]) and group["largest"] and group["added"]
+    t = D.to_text(AF.market_share({"symbol": "STYLAM", "name": "Stylam Industries", "short": "Stylam", "group": group}, "market share?"))
+    assert "Stylam had 33.3% of the combined revenue of the ten largest listed companies FinLit covers in Paints and itself in FY26." in t
+    assert "The ten largest by market value, the latest FinLit holds, and Stylam beside them." in t
+    reads.clear()
+    top = asyncio.run(S._peer_group(None, pool, "CO03"))
+    assert sorted(reads) == sorted(names[:10]) and not top["added"]
+    t = D.to_text(AF.market_share({"symbol": "CO03", "name": "Co03", "short": "Co03", "group": top}, "market share?"))
+    assert "Among the ten largest listed companies FinLit covers in Paints, Co03 had 10.0% of their combined revenue in FY26." in t
