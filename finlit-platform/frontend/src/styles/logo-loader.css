@@ -24,6 +24,16 @@ html[data-text-first="page"] #root:has(> main[data-seo]) ~ #ll-boot { display: n
 html[data-text-first="page"] main > * { animation: none; }
 /* a page's title card fades in as well (styles/page-header.css): in the text's place that left the reader with nothing for half a second */
 html[data-text-first="page"] .ph { animation: none; }
+/* The home page the server sent (seo.py home_page): at once, without the logo; the header's room above it; its links to the site's parts under it until the footer comes. */
+html[data-text-first="home"] #root:has(> main[data-home]) ~ #ll-boot { display: none; }
+html[data-text-first="home"] main > * { animation: none; }
+/* another view of it is asked for (/#pricing, /#compare-hub), or the switch is off: not a glimpse of it before the logo, which stands below it in the page */
+html:is([data-text-first="on"], [data-text-first="off"]) #root > main[data-home] { visibility: hidden; }
+/* its first view is on screen already: the entrance (landing/r926/landing.css .rd-enter) would take it away and bring it back */
+html[data-text-first="home"] .hh-top.rd-enter :is(.hh-strip, .lp-vid, .hh-top-cols > div:first-child > *) { animation: none; }
+#root > main[data-home] { padding-top: calc(65px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 760px) { #root > main[data-home] { padding-top: calc(57px + env(safe-area-inset-top, 0px)); } }
+.home-links { max-width: 760px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; }
 /* the header's room (65 px, 57 on a phone) and, up to 860 px where a kind of page has them, the section chips' under it (51 px), so the text does not move
    when they come (styles/mobile-app.css .ma-hub; data-text-chips is set in public/theme-init.js) */
 html[data-text-first="page"] #root > main[data-seo] { border-top: calc(65px + env(safe-area-inset-top, 0px)) solid transparent; }

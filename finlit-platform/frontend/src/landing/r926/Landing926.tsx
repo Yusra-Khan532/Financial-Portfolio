@@ -11,6 +11,7 @@ import { useDocTitle } from "../../lib/title";
 import { initLanding926, type Article } from "./behaviour";
 import { withFigures } from "./figures";
 import { siteLink, viewOf } from "./views";
+import { moveHome, placeOnHome, sentHome } from "./homePage";
 import PAGE from "./page.html?raw";
 import CONTACT from "./contact.html?raw";
 import ARTICLES from "./articles.json?raw";
@@ -32,8 +33,11 @@ export function landingHtml(tour: { src: string; poster: string }): string {
 export function LandingMarkup({ tour, member = null }: { tour: { src: string; poster: string }; member?: string | null }) {
   const page = useRef<HTMLDivElement>(null);
   // drawn once: what the page's scripts add stays in place when React draws again
-  const [html] = useState(() => ({ __html: landingHtml(tour) }));
-  const inner = useMemo(() => <div className="hh" data-text-asis="" ref={page} dangerouslySetInnerHTML={html} />, [html]);
+  // task #666: a visitor's home page is on screen before the app: its own elements move in here, before anything is painted, and are never drawn again
+  const [sent] = useState(sentHome), [at] = useState(() => placeOnHome(sent));
+  const [html] = useState(() => (sent ? null : { __html: landingHtml(tour) }));
+  const inner = useMemo(() => (html ? <div className="hh" data-text-asis="" ref={page} dangerouslySetInnerHTML={html} /> : <div className="hh" data-text-asis="" ref={page} />), [html]);
+  useLayoutEffect(() => { if (sent && at && page.current && !page.current.firstChild) moveHome(sent, page.current, at); }, [sent, at]);
 
   // a member's start button and first door (task #542 item 15; the owner, 25 Nov 2026)
   useLayoutEffect(() => {
@@ -98,9 +102,12 @@ export default function Landing926({ tour, live, member }: { tour: { src: string
       if (document.readyState === "complete") frames(); else window.addEventListener("load", frames, { once: true });
       cancelWait = () => window.removeEventListener("load", frames);
     });
-    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (gone) return; stop = initGoLive(live); running.current = true; place(false); });
+    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (gone) return; stop = initGoLive(live); running.current = true; place(false); early(); });
     return () => { gone = true; running.current = false; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
   }, [live]);   // eslint-disable-line react-hooks/exhaustive-deps -- place() reads the address of the moment it runs
+
+  // task #666: a company typed in the search box before the box worked is looked up as soon as it does
+  const early = () => { const box = document.getElementById("lp-co-in"); if (box instanceof HTMLInputElement && box.value) box.dispatchEvent(new Event("input", { bubbles: true })); };
 
   // each view opens at its top, or at the part the address names; again once the plan table is drawn (it changes the height above #business)
   const at = useRef(id);

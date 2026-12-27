@@ -17,9 +17,23 @@
   // The text must be this address's own, which the canonical link the server sent with it says: offline, the last good page answers any address (sw.js).
   // That link stands below this script, so it is read as it arrives, before anything is painted.
   var TEXT_FIRST = /^\/(stocks\/[^/]+|(funds|ipo)\/\d+|glossary\/[^/]+|learn\/(sectors|economy|indices|tools)\/.+?)\/?$/;
+  root.setAttribute("data-text-first", TEXT_FIRST ? "on" : "off");
   if (TEXT_FIRST) {
-    root.setAttribute("data-text-first", "on");
     try {
+      // The home page itself, not a text, when the server sent it (seo.py home_page: to visitors only). Not where the address asks for another view of it
+      // (landing/r926/views.ts) or for the opening animation.
+      if (location.pathname === "/" && !/^#(pricing|begin|compare|business|compare-hub)$/.test(location.hash) && !/[?&]splash=1(&|$)/.test(location.search)) {
+        root.setAttribute("data-text-first", "home");
+        if (t === "light") {           // the tour's still for this theme, before it is painted (pages/Home.tsx TOURS)
+          var tour = new MutationObserver(function () {
+            var v = document.querySelector("#root > main[data-home] video[data-dark-poster]");
+            if (!v && document.readyState === "loading") return;
+            tour.disconnect();
+            if (v) { v.setAttribute("poster", v.getAttribute("data-dark-poster")); v.setAttribute("src", v.getAttribute("data-dark")); }
+          });
+          tour.observe(root, { childList: true, subtree: true });
+        }
+      }
       if (TEXT_FIRST.test(location.pathname)) {
         var plain = function (s) { try { s = decodeURIComponent(s); } catch (e) {} return s.replace(/\/+$/, "").toLowerCase(); };
         var seen = new MutationObserver(function () {

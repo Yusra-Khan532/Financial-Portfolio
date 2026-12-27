@@ -18,6 +18,7 @@ import { VisitCounter } from "./lib/visits";
 import { startVitals } from "./lib/vitals";
 import { handOverSplash, SplashDone } from "./lib/splash";
 import { textFirst } from "./lib/textFirst";
+import { takeHome } from "./landing/r926/homePage";
 import "@fontsource-variable/inter/wght.css";
 import "./styles/rupee.css";   // S6 (task #666): the rupee sign from its own small file (after the font's sheet, so it wins)
 import { aliasInter } from "./lib/interAlias";
@@ -104,7 +105,8 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
 keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
-if (textFirst(window.location.pathname)) handOverSplash();   // task #666: this page's text is on screen already, so the logo never comes over it
+const home = takeHome();   // task #666: before the server's page is kept or replaced
+if (home || textFirst(window.location.pathname)) handOverSplash();   // task #666: this page's text is on screen already, so the logo never comes over it
 startVitals();  // task #672: real-visitor page speed, one page load in five, first-party only (lib/vitals.ts)
 const draw = () => createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -125,7 +127,8 @@ const draw = () => createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 // S6 (task #666): the landing page is drawn once, whole, as soon as its own file is here (landing/r926/early.ts); every other page at once
-if (onLanding()) void landingReady().then(draw); else draw();
+// Where the server's own home page is on screen already (task #666) there is no hurry: it stays until that file is here, never a loading screen in its place.
+if (onLanding()) void (home ? landingReady(undefined, 60_000) : landingReady()).then(draw); else draw();
 
 // Installable app + offline shell (not in demo or development, where a cached build would confuse changes).
 if ("serviceWorker" in navigator && import.meta.env.PROD && import.meta.env.VITE_DEMO !== "1") {

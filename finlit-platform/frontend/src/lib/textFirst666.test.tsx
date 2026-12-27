@@ -39,7 +39,8 @@ describe("which pages open with their text (public/theme-init.js)", () => {
     expect(await opened("/funds/900001", "/funds/900001")).toBe("page");
     expect(await opened("/ipo/900001", "/ipo/900001")).toBe("page");
     for (const p of ["/glossary/roe", "/learn/sectors/chemicals", "/learn/sectors/chemicals/paints", "/learn/economy/gdp"]) expect(await opened(p, p)).toBe("page");
-    for (const p of ["/", "/glossary", "/learn", "/learn/sectors", "/learn/paths/x", "/screener", "/ipo", "/ipo/year/2026", "/funds", "/funds/house/madeup", "/funds/900001/similar", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
+    expect(await opened("/", "/")).toBe("home");   // landing/r926/homePage666.test.tsx
+    for (const p of ["/glossary", "/learn", "/learn/sectors", "/learn/paths/x", "/screener", "/ipo", "/ipo/year/2026", "/funds", "/funds/house/madeup", "/funds/900001/similar", "/stocks", "/stocks/MADEUP/annual-report"]) expect(await opened(p, p)).toBe("on");
   });
   it("never another page's text: offline, the last good page answers any address", async () => {
     expect(await opened("/stocks/MADEUP", "/stocks/OTHER")).toBe("on");
@@ -48,7 +49,7 @@ describe("which pages open with their text (public/theme-init.js)", () => {
   it("one switch brings the logo screen and its minimum time back", async () => {
     const off = init.replace(/var TEXT_FIRST = .*;/, "var TEXT_FIRST = null;");
     expect(off).not.toBe(init);
-    expect(await opened("/stocks/MADEUP", "/stocks/MADEUP", off)).toBeNull();
+    expect(await opened("/stocks/MADEUP", "/stocks/MADEUP", off)).toBe("off");
   });
 });
 
