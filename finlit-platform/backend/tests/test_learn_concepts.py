@@ -174,7 +174,18 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # B91's deposit answer and its mutual fund answer first and second; B99, B88 (deposit insurance), B49 and the Banks FAQ follow
                 "What is a fixed deposit, and how is it different from a debt fund?": 2,
                 # B91's SIP answer and its SIP-or-lump-sum answer first and second; D08, D20 and B25 (SIP flows) share "SIP", a rare word
-                "What is a SIP?": 2}
+                "What is a SIP?": 2,
+                # The beginners' batch 2 (27 Dec 2026), measured on a fresh seed, each own answer first: rare words pull other docs into the rest.
+                # "limit": B58's mutual fund limits, B47 (LRS) and B45 (P2P lending limits)
+                "What is a market order, and what is a limit order?": 2,
+                # "book" and "terms": the industry docs' glossary sections ("The terms used here")
+                "What is book value, and what is price-to-book?": 2,
+                # B88 (XIRR on dated cash flows) and the industry docs' "Balance sheets and cash flows" method notes
+                "What is the difference between profit and cash flow?": 2,
+                # "score": B62 (ESG scores) and D07 (Mutual Fund Score)
+                "What is a credit score, and why does it matter?": 2,
+                # "bull": B94's bull call spread, and an industry doc's market-size piece
+                "What is a bull market and a bear market?": 2}
 # The beginners' batch: a member's first questions; each one's own answer must come FIRST in Learn search, not only in the first three
 BEGINNER_FIRST = {q for asked in ASKED.values() for k, q in asked.items() if k.startswith("BEG-")}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent

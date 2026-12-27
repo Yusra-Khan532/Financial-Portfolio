@@ -28,7 +28,7 @@ ALLOW = checks.ALLOW
 pg = pytest.mark.integration
 # Concept docs numbered past B94: B95-B97 are taken by open pull requests, so the beginners' batch (26 Dec 2026) starts at B98
 LATER_B = ["B98", "B99", "B100"]
-BY_NUMBER = lambda doc_id: (len(doc_id), doc_id)          # B100 after B99, not between B10 and B11
+BY_NUMBER = lambda doc_id: (len(doc_id), doc_id)          # ids sort by number: as text, "B100" falls between "B10" and "B11", which is not how the hub lists docs (content.ECON_GROUPS, B100 after B99)
 
 
 @pytest.fixture(autouse=True)
