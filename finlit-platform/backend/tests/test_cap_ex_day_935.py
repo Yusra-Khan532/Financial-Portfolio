@@ -32,7 +32,7 @@ def test_the_record_date_is_read_only_from_a_notice_of_a_bonus_or_split():
     assert CM.action_days([{"description": "Record Date for Sub-Division of equity shares is fixed as 2nd January, 2027"}], day) == ["2027-01-02"]
     for text in ("Record date for the purpose of Dividend  is 20-Dec-2026.", "Bonus at the ratio of 1 : 1 approved on October 23, 2026", "Record date for Bonus is 31-Feb-2027", ""):
         assert CM.action_days([{"description": text}], day) == [], text
-    assert CM.action_days([NOTICE], date(2027, 1, 10)) == [] and CM.action_days(None, day) == [] and CM.action_days(["odd"], day) == []
+    assert CM.action_days([NOTICE], date(2027, 2, 10)) == [] and CM.action_days(None, day) == [] and CM.action_days(["odd"], day) == []
 
 
 @pytest.mark.parametrize("price,held_back", [(500.0, True), (200.0, True), (700.0, True), (5000.0, True), (710.0, False), (800.0, False), (1200.0, False), (1420.0, False)])

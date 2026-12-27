@@ -121,6 +121,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ahead = capmove.action_days(notices, date.today())
     if live.get("price"):               # task #935: the record dates of a bonus or split still to come (and of the last days)
         live = {**{k: v for k, v in live.items() if k != "actionDays"}, **({"actionDays": ahead} if ahead else {})}
+    live = capmove.day_change(live)
     hold = None if settled else live.get("capHold")
     if hold:
         prof["marketCapCr"] = None

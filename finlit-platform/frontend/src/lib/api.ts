@@ -25,6 +25,7 @@ export type Quote = {
   high: number | null; low: number | null; high52: number | null; low52: number | null; volume: number | null;
   marketCapCr: number | null; asOf: string | null;
   upperCircuit?: number | null; lowerCircuit?: number | null;   // the day's price band, only in a quote from Dhan (worker.refresh_quotes)
+  changeNote?: string; actionDays?: string[];   // task #935: why no day's change is shown (over a bonus or split), and the announced record dates (finlit/capmove.py)
 };
 export type Note = { key: string; title: string; text: string; value: number | null };
 export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string; basis?: string };   // basis: task #874, the P/E's basis in words

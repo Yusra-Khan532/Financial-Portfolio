@@ -15,6 +15,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+from ..livequote import ACTIONS_KEY
 from ..normalize import market
 from . import trading
 
@@ -99,6 +100,15 @@ HELD_SQL = ("SELECT symbol, price::float8 AS price, change_pct::float8 AS change
 NOTICES_SQL = "SELECT symbol, item_date, concat_ws(' ', title, summary) AS text FROM feed_items WHERE symbol = ANY($1::text[]) AND item_date BETWEEN $2 AND $3"
 
 
+# the filings that name a bonus or a split: about a hundred a quarter, found by the (kind, item_date) index. A stored title is cut at 140 characters, and
+# Choice International's record date fell behind the cut, so the dates its report read in the whole notice count too (REPORT_DAYS_SQL)
+ACTIONS_SQL = ("SELECT symbol, item_date, concat_ws(' ', title, summary) AS text FROM feed_items WHERE kind = 'document' AND item_date >= $1 AND symbol IS NOT NULL "
+               "AND concat_ws(' ', title, summary) ~* 'bonus|split|sub-? ?division|record date for the purpose of consolidation'")
+REPORT_DAYS_SQL = ("SELECT DISTINCT ON (symbol) symbol, body::jsonb #> '{quote,actionDays}' AS days FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'summary' "
+                   "ORDER BY symbol, (statement = 'consolidated') DESC")
+NOTICE_DAYS = 90          # a record date is announced at most about two months ahead
+
+
 def keep_newest(records: List[dict], held: Dict[str, dict]) -> int:
     """A row whose list quote is older than the price held (or has no time) keeps the held price, its day change, volume and time. The market value
     is the list's own, moved from the list's price to the held one: its share count is the list's, which may be newer than the row's. Returns how
@@ -123,28 +133,57 @@ def _quote(r: Optional[dict]) -> dict:
             **({"sharesDay": day.isoformat()} if day else {}), **({"capHold": json.loads(hold) if isinstance(hold, str) else hold} if hold else {})}
 
 
-def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, dict], notices: Dict[str, List[dict]]) -> Dict[str, int]:
+def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, dict], notices: Dict[str, List[dict]],
+                  actions: Optional[Dict[str, List[str]]] = None) -> Dict[str, int]:
     """Task #935, C2: each row's market value is its final price x the newest share count, the provider list's (`lists`, the row as it came) or the
     row's own of the last run, by the same rules as a company's page: an older stored list never brings an older count back, a company the list has
-    no market value for (BSE only, after the provider ends) keeps its last count, and over a bonus or split the value is held back. Pure."""
+    no market value for (BSE only, after the provider ends) keeps its last count, and over a bonus or split the value is held back. `actions` (_actions): the announced record
+    dates, so a small bonus is held too, and the day's change over such a day is left out. Pure."""
     from .. import capmove, settled_shares
     out = {"heldCount": 0, "heldBack": 0}
     for r in records:
         sym, src, h = r["symbol"], _quote(lists.get(r["symbol"])), _quote(held.get(r["symbol"]))
         r["shares_day"], r["cap_hold"] = None, None
+        days = (actions or {}).get(sym) or []
         if settled_shares.covers(sym):                # a count settled from a filing: its own rule, already on the list's price
             r["market_cap"] = (settled_shares.value(sym, r["price"]) or (None,))[0]
+            _day_change(r, days)
             continue
         if not r["price"]:
             continue
-        h = capmove.with_notice(h, notices.get(sym)) or h
+        h = {**(capmove.with_notice(h, notices.get(sym)) or h), "actionDays": days}
         got = market.newest_count({"price": r["price"], "marketCapCr": None, "asOf": r["traded_at"].isoformat() if r["traded_at"] else None}, src, h if h.get("price") else None)
         r["market_cap"] = got.get("marketCapCr")
         r["shares_day"] = date.fromisoformat(got["sharesDay"]) if got.get("sharesDay") else None
         r["cap_hold"] = capmove.with_notice(got, notices.get(sym))["capHold"] if got.get("capHold") else None      # type: ignore[index]
+        _day_change(r, days)
         out["heldBack"] += bool(r["cap_hold"])
         out["heldCount"] += bool(r["market_cap"] and not src["marketCapCr"])
     return out
+
+
+def _day_change(r: dict, days: List[str]) -> None:
+    """The row's day change, left out over a bonus or split (capmove.no_change)."""
+    from .. import capmove
+    if r["change_pct"] is not None and capmove.no_change({"price": r["price"], "changePct": r["change_pct"], "asOf": r["traded_at"].isoformat() if r["traded_at"] else None,
+                                                          "capHold": r.get("cap_hold")}, days):
+        r["change_pct"] = None
+
+
+async def _actions(conn, today: date) -> Dict[str, List[str]]:
+    """{symbol: [record dates]} of the bonuses and splits announced, of the last weeks and to come (capmove.action_days)."""
+    from .. import capmove
+    told: Dict[str, List[dict]] = {}
+    for r in await conn.fetch(ACTIONS_SQL, today - timedelta(days=capmove.ACTION_DAYS + NOTICE_DAYS)):
+        told.setdefault(r["symbol"], []).append({"date": r["item_date"].isoformat(), "description": r["text"]})
+    if not told:
+        return {}
+    read = {r["symbol"]: json.loads(r["days"]) if isinstance(r["days"], str) else r["days"] for r in await conn.fetch(REPORT_DAYS_SQL, sorted(told))}
+    for s, a in told.items():         # a report built before a revised date still holds the first one: there the filings alone count
+        if any("revised" in x["description"].lower() for x in a):
+            read.pop(s, None)
+    since = (today - timedelta(days=capmove.ACTION_DAYS)).isoformat()
+    return {s: d for s, a in told.items() if (d := sorted({*capmove.action_days(a, today), *(x for x in read.get(s) or [] if x >= since)}))}
 
 
 async def _notices(conn, held: Dict[str, dict]) -> Dict[str, List[dict]]:
@@ -231,10 +270,15 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
     async with store.pool.acquire() as conn:
         held = {h["symbol"]: dict(h) for h in await conn.fetch(HELD_SQL)}
         notices = await _notices(conn, held)
+        try:
+            actions = await _actions(conn, datetime.now(IST).date())
+        except Exception:        # the prices are stored all the same
+            log.exception("the record dates of bonuses and splits could not be read; this run goes without them")
+            actions = {}
     lists = {r["symbol"]: {k: r[k] for k in ("price", "market_cap", "traded_at")} for r in records}
     kept = keep_newest(records, held)
     from_dhan = await dhan_overlay(records, store, dhan_client)
-    counts = settle_counts(records, lists, held, notices)
+    counts = settle_counts(records, lists, held, notices, actions)
     rows = [(r["symbol"], r["price"], r["change_pct"], r["market_cap"], r["high52"], r["low52"], r["volume"], r["traded_at"], r["shares_day"],
              json.dumps(r["cap_hold"]) if r["cap_hold"] else None) for r in records]
     async with store.pool.acquire() as conn:
@@ -253,6 +297,11 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
             # a newer price than the stored all-time high raises it (the long history is only re-read every 90 days); one short UPDATE, no history scan
             await conn.execute("UPDATE price_history_long h SET ath = l.price, ath_date = (now() AT TIME ZONE 'Asia/Kolkata')::date FROM listing_quotes l "
                                "WHERE l.symbol = h.symbol AND h.ath IS NOT NULL AND l.price > h.ath")
+    if actions:
+        try:        # for the latest prices every page reads (livequote.read)
+            await store.redis.set(ACTIONS_KEY, json.dumps(actions), ex=7 * 86400)
+        except Exception:
+            log.exception("the record dates were not shared")
     with_price = sum(1 for r in records if r["price"] is not None)
     log.info("listing refreshed: %d listed, %d quoted, %d with a price", len(universe), len(records), with_price)
     return {"listed": len(universe), "quoted": len(records), "withPrice": with_price, "fromDhan": from_dhan, "keptNewer": kept, **counts, "stoppedTrading": stopped}

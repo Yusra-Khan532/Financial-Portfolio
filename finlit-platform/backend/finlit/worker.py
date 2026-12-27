@@ -737,6 +737,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
             from .livequote import keep_change
             keep_change(summary["quote"], old, live)
+        summary["quote"].pop("changeNote", None)
+        capmove.day_change(summary["quote"])       # task #935: no change over a bonus or split
         one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:

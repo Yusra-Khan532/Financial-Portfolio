@@ -596,12 +596,15 @@ def plausible(new: dict, old: dict, limit: float = 0.25) -> bool:
     """A Dhan quote is used only if its previous close is within 25% of the price we already hold: a wrong company match, or a split the
     report has not caught up with, falls back to the main provider instead of showing a wrong price.
     Either the held quote's previous close or its price will do (task #935): on the day after a bonus the new previous close is the price held, half
-    the held previous close, and the page's price stood still until the next rebuild."""
+    the held previous close, and the page's price stood still until the next rebuild. On the day itself the exchange's previous close is the old one, three
+    times the price: there the new price against the held one will do too (27 Dec 2026; the held quote has no previous close on that day)."""
+    from .capmove import jumped
     refs = [x for x in (old.get("previousClose"), old.get("price")) if x]
     base = new.get("previousClose") or new.get("price")
     if not refs or not base:
         return True
-    return any(abs(base / ref - 1) <= limit for ref in refs)
+    now = [base] + ([new["price"]] if jumped(new.get("previousClose"), new.get("price")) else [])
+    return any(abs(b / ref - 1) <= limit for b in now for ref in refs)
 
 
 async def check(settings: Optional[Settings] = None, redis: Any = None) -> dict:
