@@ -133,7 +133,8 @@ def test_a_list_answer_keeps_its_header_and_every_point_in_order(on):
              "", "- Price: ₹1,184 (-1.21% on the day), as of 2026-09-29 (FinLit's RELIANCE company page, finlitventures.com/stocks/RELIANCE)"]
     got = explain.compose("Who owns Reliance?", lines)
     assert got["lines"][:3] == lines[:3]
-    assert got["lines"].index(lines[4]) > got["lines"].index("2. Context")
+    context = next(i for i, x in enumerate(got["lines"]) if x.endswith(". Context"))      # numbered as printed: no meaning held, so it is 1
+    assert got["lines"].index(lines[4]) > context
 
 
 def test_a_note_or_source_line_in_a_block_is_never_dropped(on):
@@ -192,7 +193,8 @@ def test_c_not_yet_stored_lines_are_left_out_and_the_reason_is_said_once(on):
     got = explain.compose("How much GST did the government collect last month?", GST)
     text = "\n".join(got["lines"])
     assert "holds no figure yet" not in text and "From the official monthly releases" not in text
-    assert text.count("No earlier period, peer or driver is held") == 1
+    # the reason is kept for the page and the graders, never printed (the coordinator, 27 Dec 2026: no line about what FinLit holds beside)
+    assert "is held beside" not in text and got["parts"]["missing"]["context"].startswith("No earlier period, peer or driver is held")
 
 
 def test_d_a_cut_piece_ends_at_a_sentence(on):

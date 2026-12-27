@@ -1,5 +1,5 @@
 {
- "captured_from": "main 965d898ba, ASK_EXPLAIN unset",
+ "captured_from": "main 965d898ba, ASK_EXPLAIN unset; on 27 Dec 2026 the no-model intro line was taken out of the \"data\" case by the coordinator's ruling (the owner's 35 answers: no line about how an answer was made), nothing else changed",
  "cases": {
   "have": {
    "q": "What is the implied volatility of Infosys options before results?",
@@ -14,7 +14,7 @@
   "data": {
    "q": "How is cement demand doing?",
    "rung": "data",
-   "text": "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\nFrom FinLit Learn:\n- 41 listed cement companies are worth ₹4,21,000 Cr; cement demand grew 6% in the quarter. (FinLit Learn: Cement & Cement Products › Key highlights · 18 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#key)"
+   "text": "From FinLit Learn:\n- 41 listed cement companies are worth ₹4,21,000 Cr; cement demand grew 6% in the quarter. (FinLit Learn: Cement & Cement Products › Key highlights · 18 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#key)"
   }
  }
 }
