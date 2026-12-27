@@ -172,3 +172,22 @@ def test_a_line_with_no_figure_still_names_the_report_it_came_from_and_a_report_
     d["blocks"][-1]["items"] = [SRC, kept, dropped]
     out = D.with_sources(d)
     assert out["blocks"][0]["sources"] == ["s1", "s2"] and [s["id"] for s in out["blocks"][-1]["items"]] == ["s1", "s2"] and D.validate(out) == []
+
+
+PAGE = "Bonds pay a fixed sum. A bond's price falls when yields rise because new bonds pay more. The price can fall by 5% because yields rose."
+
+
+def test_a_page_s_own_sentence_may_say_why_in_line_one_and_nothing_else_may():
+    def faults(text="A bond's price falls when yields rise because new bonds pay more.", kind="concept", link="/learn/bonds", quoted=PAGE, source="s1"):
+        cells = {"np.by": D.cell(5.0, "pct", "Sep 2026", "s1")}
+        line = {"kind": "verdict", "text": text, **({"quoted": {"source": source, "text": quoted}} if quoted else {})}
+        doc = {"v": 1, "type": kind, "subject": {"kind": "concept", "id": "x", "name": "X"}, "private": False, "cells": cells, "blocks": [
+            line, {"kind": "scope", "text": "From FinLit's Learn page."}, {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn", "link": link}]}]}
+        return [f for f in D.validate(doc) if "a cause" in f]
+    assert faults() == [] and faults(kind="howto") == [] and faults(link="/glossary#bond") == []
+    assert faults(text="The price can fall by 5% because yields rose.")                                    # the page's own, with a figure in it
+    assert faults(text="A bond's price drops when yields rise because new bonds pay more.")                # one word changed
+    assert faults(text="A bond's price falls when yields rise because new bonds pay")                      # and one cut short
+    assert faults(text="Profit fell because sales fell.") and faults(text="Profit fell {np.by} because sales fell.")          # our own code's
+    assert faults(text="It is {np.by} here. A bond's price falls when yields rise because new bonds pay more.")               # a figure beside it
+    assert faults(quoted="") and faults(source="s2") and faults(kind="results") and faults(link="/stocks/ITC")

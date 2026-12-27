@@ -8,6 +8,14 @@
  },
  "private": false,
  "cells": {
+  "apart.0": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
+  },
   "q.op.now": {
    "value": 2984.0,
    "unit": "inr_cr",
@@ -920,11 +928,12 @@
     },
     {
      "claim": "In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
-     "meaning": "Higher operating profit added the most: {q.op.effby} of the {q.pbt.effby} rise in profit before tax.",
+     "meaning": "The change is {apart.0} without a one-time gain. Higher operating profit added the most: {q.op.effby} of the {q.pbt.effby} rise in profit before tax.",
      "about": "quarter"
     }
    ],
    "sources": [
+    "s2",
     "s4",
     "s5"
    ]
@@ -947,7 +956,8 @@
    },
    "sources": [
     "s4"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "sources",
@@ -957,6 +967,12 @@
      "name": "FinLit Learn: Consumer Durables, company snapshots",
      "date": "2026-12-18",
      "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Gems, Jewellery And Watches, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full"
     },
     {
      "id": "s4",

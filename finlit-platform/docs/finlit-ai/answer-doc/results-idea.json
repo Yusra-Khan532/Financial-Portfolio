@@ -884,25 +884,25 @@
     ]
    }
   },
-  "op.low": {
-   "value": 4612.1,
+  "op.first": {
+   "value": 4712.4,
    "unit": "inr_cr",
-   "period": "Jun 2025",
+   "period": "Dec 2024",
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹4,612 crore",
-   "short": "4,612"
+   "display": "₹4,712 crore",
+   "short": "4,712"
   },
-  "op.high": {
-   "value": 5034.0,
+  "op.last": {
+   "value": 4981.0,
    "unit": "inr_cr",
-   "period": "Jun 2026",
+   "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹5,034 crore",
-   "short": "5,034"
+   "display": "₹4,981 crore",
+   "short": "4,981"
   }
  },
  "blocks": [
@@ -1200,11 +1200,12 @@
    },
    "sources": [
     "s1"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",
-   "title": "Operating profit has stayed between {op.low} and {op.high} over eight quarters",
+   "title": "Operating profit went up from {op.first} to {op.last} over eight quarters",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

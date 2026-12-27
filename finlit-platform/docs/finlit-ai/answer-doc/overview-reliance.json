@@ -720,7 +720,8 @@
    "sources": [
     "s3",
     "s5"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

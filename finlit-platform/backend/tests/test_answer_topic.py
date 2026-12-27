@@ -298,3 +298,30 @@ async def test_a_reit_named_in_the_question_still_gets_the_reit_page():
         assert doc and doc["subject"]["id"] == "reit"
     finally:
         S.companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+def test_reits_and_invits_are_set_side_by_side():
+    q = "What are REITs and InvITs, and how do they pay investors?"
+    assert T.asked("What is an InvIT?") == "invit" and T.asked("What is a REIT?") == "reit"
+    doc = T.topic(q, ("free",), {})
+    said = D.to_text(doc)
+    assert D.validate(doc) == [] and doc["private"] is False and T.topic("What is an InvIT?", ("free",), {})["subject"]["id"] == "invit"
+    assert "InvIT" not in D.to_text(T.topic("What is a REIT?", ("free",), {}))
+    assert "| What it owns | Mostly finished offices and malls" in said and "2,345 km of roads" in said and "\u20b943,638 crore" in said
+    assert "FinLit doesn't hold what each trust paid for a unit" in said
+
+
+def test_the_newest_day_s_price_stands_with_the_picture_when_line_one_gives_a_month():
+    days = [[f"2026-{m:02d}-{d:02d}", 60.0 + m] for m in range(5, 13) for d in range(1, 29)]
+    doc = T.topic(CRUDE, ("free", "paid"), {"brent": days})
+    note = next(b for b in doc["blocks"] if b["kind"] == "chart")["note"]
+    assert D.validate(doc) == [] and D.said(note, doc["cells"]).startswith("The newest daily price FinLit's page gives is $101.36, on 8 Dec 2026.")
+
+
+def test_the_beginner_s_answer_and_the_it_shares_have_a_picture():
+    days = [[f"2026-{m:02d}-{d:02d}", 60.0 + m] for m in range(5, 13) for d in range(1, 29)]
+    simple = T.topic("Explain crude oil prices to me as a beginner.", ("free",), {"brent": days})
+    shares = T.topic("Why have Indian IT stocks moved the way they have over the last three months?", ("free", "paid"), {})
+    bars = next(b for b in shares["blocks"] if b["kind"] == "chart")
+    assert D.validate(simple) == [] and any(b["kind"] == "chart" for b in simple["blocks"])
+    assert D.validate(shares) == [] and bars["form"] == "bar" and bars["series"][0]["values"] == [-13.0, -22.6, -29.1, -32.5] and bars["x"][0] == "HCL Technologies"

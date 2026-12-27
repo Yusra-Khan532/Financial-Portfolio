@@ -1,0 +1,379 @@
+{
+ "v": 1,
+ "type": "figure",
+ "subject": {
+  "kind": "concept",
+  "id": "cpi",
+  "name": "CPI inflation, India"
+ },
+ "private": false,
+ "cells": {
+  "now": {
+   "value": 5.54,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.54%"
+  },
+  "prev": {
+   "value": 5.1,
+   "unit": "pct2",
+   "period": "Aug 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.10%"
+  },
+  "year": {
+   "value": 2.05,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "2.05%"
+  },
+  "hi": {
+   "value": 7.5,
+   "unit": "pct2",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "7.50%"
+  },
+  "lo": {
+   "value": 1.5,
+   "unit": "pct2",
+   "period": "Nov 2024",
+   "basis": null,
+   "source": "s1",
+   "display": "1.50%"
+  },
+  "part0": {
+   "value": 7.36,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "7.36%"
+  },
+  "part1": {
+   "value": 3.1,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "3.10%"
+  },
+  "aim": {
+   "value": 4.0,
+   "unit": "pctn",
+   "period": "1 Apr 2026 to 31 Mar 2031",
+   "basis": null,
+   "source": "s2",
+   "display": "4%"
+  },
+  "top": {
+   "value": 6.0,
+   "unit": "pctn",
+   "period": "1 Apr 2026 to 31 Mar 2031",
+   "basis": null,
+   "source": "s2",
+   "display": "6%"
+  },
+  "floor": {
+   "value": 2.0,
+   "unit": "pctn",
+   "period": "1 Apr 2026 to 31 Mar 2031",
+   "basis": null,
+   "source": "s2",
+   "display": "2%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "India's CPI inflation was {now} in Sep 2026, up from {prev} in Aug 2026 and {year} a year earlier.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "It is how much more households pay for the same basket of goods and services than in the same month a year earlier. The figures are the official ones."
+  },
+  {
+   "kind": "table",
+   "title": "The latest beside earlier readings",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Reading",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "CPI inflation",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "c2",
+     "label": "When",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Latest"
+      },
+      "c1": {
+       "cell": "now"
+      },
+      "c2": {
+       "text": "Sep 2026"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "The one before"
+      },
+      "c1": {
+       "cell": "prev"
+      },
+      "c2": {
+       "text": "Aug 2026"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "A year earlier"
+      },
+      "c1": {
+       "cell": "year"
+      },
+      "c2": {
+       "text": "Sep 2025"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Highest since Oct 2024"
+      },
+      "c1": {
+       "cell": "hi"
+      },
+      "c2": {
+       "text": "Oct 2025"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Lowest since Oct 2024"
+      },
+      "c1": {
+       "cell": "lo"
+      },
+      "c2": {
+       "text": "Nov 2024"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pct2",
+   "title": "CPI inflation, each month",
+   "x": [
+    "Oct 2024",
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025",
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026"
+   ],
+   "series": [
+    {
+     "name": "CPI inflation",
+     "values": [
+      4.5,
+      1.5,
+      5.0,
+      2.0,
+      5.5,
+      2.5,
+      6.0,
+      3.0,
+      6.5,
+      3.5,
+      7.0,
+      2.05,
+      7.5,
+      4.5,
+      1.5,
+      5.0,
+      2.0,
+      5.5,
+      2.5,
+      6.0,
+      3.0,
+      6.5,
+      5.1,
+      5.54
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What rose fastest in Sep 2026",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Part",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "Change on a year earlier",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Food and beverages"
+      },
+      "c1": {
+       "cell": "part0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Housing"
+      },
+      "c1": {
+       "cell": "part1"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Food prices rose {part0} on a year earlier.",
+     "meaning": "FinLit holds food as one group. It doesn't hold which foods drove it.",
+     "source": "s1"
+    },
+    {
+     "claim": "It is inside the RBI's range, above its target.",
+     "meaning": "The government has set the target at {aim}, and inflation has to stay between {floor} and {top}. That is for 1 Apr 2026 to 31 Mar 2031.",
+     "source": "s2"
+    },
+    {
+     "claim": "Lower inflation doesn't mean lower prices.",
+     "meaning": "It means that prices rose more slowly.",
+     "source": "s1"
+    },
+    {
+     "claim": "The next inflation figure is due on 12 Jan 2027.",
+     "meaning": "The date is from FinLit's economic calendar and can change.",
+     "source": "s3"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "MoSPI: CPI inflation, on FinLit's India economy page",
+     "link": "/macro"
+    },
+    {
+     "id": "s2",
+     "name": "Government gazette: the RBI's inflation target, on FinLit's India economy page",
+     "link": "/macro",
+     "date": "2026-03-25"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit economic calendar",
+     "link": "/world/calendar"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is the RBI repo rate now, and when did it last change?"
+    },
+    {
+     "text": "Chart India's inflation and repo rate since 2014."
+    }
+   ]
+  }
+ ]
+}

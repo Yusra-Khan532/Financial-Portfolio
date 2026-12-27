@@ -27,6 +27,7 @@ from starlette.responses import StreamingResponse
 from . import (
     answerabout,
     answeradvice,
+    answercalc,
     answercompare,
     answerconcept,
     answerdebt,
@@ -40,6 +41,7 @@ from . import (
     answermove,
     answerplan,
     answerrank,
+    answerseries,
     answerreport,
     answersector,
     answertopic,
@@ -93,6 +95,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
         named += [s for s in both if s in listed and s not in named]
         split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
+    if not named:                                          # a sum, or a figure read again and again: no company is in it
+        doc = await _worked(gw, question, page_symbol)
+        if doc:
+            return doc
     if len(named) >= 2 and answermix.kind(question):        # the member's own mix (C3.1 to C3.3, B3): a private document, never to the word writer
         doc = await _mix(gw, named, question, levels)
         faults = answerdoc.validate(doc) if doc else []
@@ -288,6 +294,25 @@ async def _listed(gw: Any, sym: str) -> str:
         return ""
 
 
+async def _worked(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A calculation (answercalc) or a series' newest figure (answerseries). On a company's page "the growth in the price" is that company's, and a
+    made-up example would be a lesser answer than the text's."""
+    doc = answercalc.document(question)
+    if doc and page_symbol and not doc["private"] and re.search(r"\breverse dcf\b|\boptions? market\b", question, re.I):
+        return None
+    ask = None if doc else answerseries.asked(question)
+    if ask:
+        from ..calendars import today_ist
+        today = today_ist()
+        wanted = answerseries.reads(ask, today)
+        got = await asyncio.gather(*(_read(gw, path, "The figure asked for", params) for _, path, params in wanted))
+        doc = answerseries.document(ask, {name: x for (name, *_), x in zip(wanted, got)}, today)
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the worked document is not sent: %s", "; ".join(faults[:3]))
+    return answerdoc.with_sources(doc) if doc and not faults else None
+
+
 async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     """The daily series a market answer draws or measures; without one the answer stands, with that part left out."""
     if key == "crude":
@@ -365,7 +390,7 @@ async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
 async def _idea(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     """A Glossary term; the P/E also with the figure of three known companies."""
     doc = answerconcept.about(question)
-    if not doc or doc["subject"]["id"] != "price-to-earnings-ratio-p-e":
+    if not answerconcept.wants_real(doc):
         return doc
     syms = [s for s, _, _ in answerconcept.REAL]
     got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ratios", "The ratios") for s in syms))
@@ -385,7 +410,7 @@ async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     prices, events, index, stock = await asyncio.gather(
         _read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}/events", "The filings"),
         _read(gw, "/api/indices/NIF50/history", "FinLit's index history", {"years": 2}), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
-    return answermove.move(sym, _name(stock, sym), prices, index, events, question)
+    return answermove.move(sym, _name(stock, sym), prices, index, events, question, _today())
 
 
 def _words(sym: str, levels: Sequence[str]) -> Dict[str, Any]:

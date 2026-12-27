@@ -768,7 +768,8 @@
    "sources": [
     "s2",
     "s4"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

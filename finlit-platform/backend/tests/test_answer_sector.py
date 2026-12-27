@@ -93,9 +93,16 @@ def test_growth_and_margin_are_of_the_newest_quarter_over_when_the_report_was_wr
 def test_the_companies_table_leaves_no_larger_one_out_and_says_why_sales_swung():
     doc = X.sector("Explain the aerospace and defence sector in India and the companies in it", ("free", "paid"))
     t = next(b for b in doc["blocks"] if b["kind"] == "table")
-    assert t["title"] == "Its eight largest listed companies, by market value" and [bool(r.get("detail")) for r in t["rows"]] == [False] * 6 + [True] * 2
-    sigma = next(r for r in t["rows"] if r["cells"]["name"]["text"] == "Sigma Advanced Systems")
-    assert sigma["cells"]["does"] == {"blank": "not in FinLit's reports"} and "cell" in sigma["cells"]["value"]
+    # the title and Sigma's place follow the coordinator's order of 27 Dec 2026, before this file was merged: a page that shows six rows names no
+    # eight, and a company whose business isn't held is named under the table with its value and has no row of its own
+    assert t["title"] == "The largest listed companies, by market value" and [bool(r.get("detail")) for r in t["rows"]] == [False] * 6 + [True] * 2
+    note = D.said(t["note"], doc["cells"])
+    assert "Sigma Advanced Systems (\u20b918,746 crore) is left out: FinLit doesn't hold what it makes." in note
+    shown = {r["cells"]["name"]["text"]: float(re.sub(r"[^\d.]", "", doc["cells"][r["cells"]["value"]["cell"]]["display"])) for r in t["rows"]}
+    body = {s["key"]: s["body_html"] for s in X.pack.doc("A-I-capital-goods--aerospace-defense", "full")["sections"]}["cos"]
+    for _, name, held in X.W._snapshots(body):          # the proof: whoever is worth more than the last row shown stands in a row or in the note
+        worth = X._WORTH.search(X._text(held))
+        assert name in shown or name in note or worth and float((worth[1] or worth[2]).replace(",", "")) <= min(shown.values()), name
     assert "Data Patterns (India)'s quarter was weak after a strong year." in t["note"] and "Zen Technologies' revenue swings with orders." in t["note"]
 
 
@@ -121,3 +128,21 @@ def test_largest_is_claimed_only_when_the_report_proves_it():
 def test_sales_that_jumped_with_a_business_bought_say_so(q, note):
     doc = X.sector(q, ("free", "paid"))
     assert D.validate(doc) == [] and note in next(b for b in doc["blocks"] if b["kind"] == "table")["note"]
+
+
+def test_defence_names_the_shipyards_classed_elsewhere_and_leaves_the_years_not_held_open():
+    from finlit.ask import companywords as W
+    doc = X.sector("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.", ("free", "paid"))
+    text, bars = D.to_text(doc), next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert D.validate(doc) == [] and "Mazagon Dock and Cochin Shipyard are in FinLit's shipbuilding report." in text and doc["links"]["Cochin Shipyard"] == "/stocks/COCHINSHIP"
+    assert any("ship-building" in (s.get("link") or "") for s in block(doc, "sources")["items"])
+    assert all(any("ship-building" in r for r in W.reports_of(s)) and not any("aerospace-defense" in r for r in W.reports_of(s)) for s in ("MAZDOCK", "COCHINSHIP"))
+    assert bars["x"] == ["FY19", "FY25", "FY26"] and bars["at"] == [0, 6, 7]          # six years apart, then one
+    assert "assume" not in text and "the share price is 83.7 times a year's profit" in text
+    sides = next(b for b in doc["blocks"] if b["kind"] == "twosides")
+    assert sides["claims"] is True          # each point opens with its heading, so all are drawn alike
+
+
+def test_a_box_with_one_point_without_a_claim_has_none():
+    doc = {"cells": {}, "blocks": [{"kind": "twosides", "left": {"title": "a", "points": ["Costs outran income. Expenses grew faster."]}, "right": {"title": "b", "points": ["Sales fell in the year."]}}]}
+    assert D.with_sources(doc)["blocks"][0]["claims"] is False

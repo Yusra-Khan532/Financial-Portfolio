@@ -1382,7 +1382,8 @@
    "sources": [
     "s1",
     "s3"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",

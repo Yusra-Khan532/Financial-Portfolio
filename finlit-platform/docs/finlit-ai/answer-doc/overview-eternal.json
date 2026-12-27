@@ -384,6 +384,24 @@
    "display": "₹4,192 crore",
    "short": "4,192"
   },
+  "y.rev.more": {
+   "value": 50171.6,
+   "unit": "inr_cr",
+   "period": "FY26 against FY22",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+₹50,172 crore",
+   "short": "+50,172",
+   "derived": {
+    "formula": "the later amount less the earlier one",
+    "op": "difference",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
+  },
   "y.op.now": {
    "value": 1208.0,
    "unit": "inr_cr",
@@ -617,7 +635,7 @@
        "cell": "y.rev.then"
       },
       "chg": {
-       "blank": "see the amounts"
+       "cell": "y.rev.more"
       },
       "means": {
        "text": "What it sold in the year; businesses bought are counted."
@@ -728,7 +746,8 @@
    "sources": [
     "s3",
     "s5"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

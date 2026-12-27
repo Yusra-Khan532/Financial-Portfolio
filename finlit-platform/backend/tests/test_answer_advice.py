@@ -97,3 +97,25 @@ def test_a_free_member_s_answer_holds_nothing_of_the_paid_report():
 def test_a_one_time_gain_stands_beside_the_growth_in_line_one():
     _, doc = told("TITAN")
     assert D.validate(doc) == [] and first(doc).startswith("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year, or 54% without a one-time gain.") and "27.2% of" in first(doc)
+
+
+def test_line_one_gives_the_reason_the_other_answers_give_on_every_plan():
+    paid, free = V.advice({**who("DIXON"), "words": W.company_words("DIXON", ("free", "paid"))}, ""), V.advice({**who("DIXON"), "words": W.company_words("DIXON", ("free",))}, "")
+    assert "down 48.7% on the year, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier." in first(paid)
+    assert "down 48.7% on the year, and lower other income took away \u20b9427 crore." in first(free) and "Against it: operating margin 2.7%, down from 3.8%." in first(free)
+
+
+def test_a_thin_side_is_filled_from_the_years_of_return_on_capital_and_never_with_a_debt():
+    doc = V.advice({**who("DIXON"), "words": W.company_words("DIXON", ("free",))}, "")
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "- In every year held from FY19 to FY26 it earned at least 19.4% on the money put into the business (ROCE)." in text and "owes little" not in text
+    told = who("ETERNAL")
+    assert "it earned at most 2.9% on the money put into the business (ROCE)" in D.to_text(V.advice(told, ""))
+    told = {**told, "ratios": {**told["ratios"], "history": {"periods": ["FY25", "FY26"], "rows": {"roce": [2.0, 3.0]}}}}          # two years are no record
+    assert "In every year held" not in D.to_text(V.advice(told, ""))
+
+
+def test_a_median_says_whose_it_is_and_what_a_company_does_is_no_reason_for_it():
+    text = D.to_text(V.advice({**who("RELIANCE"), "words": W.company_words("RELIANCE", ("free", "paid"))}, ""))
+    assert "ROCE was 9.1%, below 13.8%, the median of the companies in FinLit's Energy report." in text and "refineries" not in text.split("What stands against it")[0]
+    assert "- Its operating margin was 17.0% in the Sep 2026 quarter, against 17.7% a year earlier." in text

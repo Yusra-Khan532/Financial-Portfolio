@@ -931,7 +931,8 @@
    },
    "sources": [
     "s4"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "sources",

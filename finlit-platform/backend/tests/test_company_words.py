@@ -217,3 +217,8 @@ def test_a_reason_that_points_against_the_move_never_stands_as_its_reason(text, 
     w = {"said": [{"text": f"Its net profit {said} 5.0% in Jul\u2013Sep 2026 {text}.", "section": "quarter", "title": "", "quarters": ["Jul\u2013Sep 2026"], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": None}
     if no:
         assert W.cause(F._Doc("X"), w, "2026-09-30", went) == ""
+
+
+def test_thousand_tonnes_are_told_in_millions():
+    said = " ".join(w["text"] for w in W.company_words("RELIANCE", ALL)["said"])
+    assert "33 and 35.2 million tonnes a year" in said and "47.43 million tonnes of crude" in said and "thousand tonnes" not in said

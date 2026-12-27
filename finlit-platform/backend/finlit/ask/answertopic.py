@@ -25,6 +25,7 @@ REIT = "A-B-realty--realty--real-estate-investment-trusts"
 _FOLLOWS = re.compile(r"^(?:and )?(?:which|what) (?:listed )?(?:companies|stocks)\b.{0,30}\b(?:exposed|affected|hit)\b[^,;]{0,12}\??$|\b(?:explain|simplify|say|tell me) (?:that|this|it)\b.*\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
 _SIMPLE = re.compile(r"\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
 _COMPANIES = re.compile(r"\b(?:companies|stocks)\b", re.I)
+_INVIT = re.compile(r"\bInvITs?\b|\binfrastructure investment trusts?\b", re.I)
 _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("crude", re.compile(r"\b(?:crude|brent|oil prices?)\b", re.I), re.compile(r"\b(?:happening|affect\w*|sectors?|impact\w*|explain|exposed|mean|matter\w*|hit|benefit\w*)\b", re.I)),
     ("small", re.compile(r"\bsmall[- ]?caps?\b|\bsmall companies\b", re.I), re.compile(r"\brisk\w*\b", re.I)),
@@ -33,6 +34,7 @@ _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("rural", re.compile(r"\brural\b", re.I), re.compile(r"\b(?:fmcg|household[- ]goods|consumer (?:goods )?companies)\b", re.I)),
     ("owners", re.compile(r"\bbanks\b|\bbank (?:stocks|shares)\b", re.I), re.compile(r"\b(?:foreign|fiis?|fpis?|mutual funds?)\b.*\b(?:position\w*|own\w*|hold\w*|stakes?)\b|\b(?:own\w*|hold\w*|stakes?)\b.*\b(?:foreign|fiis?|fpis?|mutual funds?)\b", re.I)),
     ("pledge", re.compile(r"\bpledg\w*", re.I), re.compile(r"\bpromoters?\b.*\b(?:sell\w*|sale|sales|sold)\b|\b(?:recent|latest|examples?|cases?)\b", re.I)),
+    ("invit", _INVIT, re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bhow do\b", re.I)),
     ("reit", re.compile(r"\bREITs?\b", re.I), re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bdeposits?\b|\bfds?\b|\bhow do\b", re.I)),
 )
 
@@ -204,7 +206,7 @@ def _crude(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
     if _COMPANIES.search(question):
         return _crude_companies(m, p, levels, up, series, f"{now} a barrel in {month}, against {then} in {was}")
     if _SIMPLE.search(question):
-        return _crude_simply(m, p, up, now, then, month, was, abroad)
+        return _crude_simply(m, p, up, now, then, month, was, abroad, series)
     day = p.said("changed", r"(\d{1,2} \w{3}) Brent was (\$[\d.]+) a barrel")
     avg = p.said("changed", r"Brent averaged (\$\d+\.\d+)")
     brent, mean = m.cell(p, "brent.day", day[2], p.when(day[1])), m.cell(p, "brent.month", avg[1], month)
@@ -225,6 +227,8 @@ def _crude(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
     points = points[:4] + ([refiners] if refiners else [])
     lead = f"Crude oil is {'much dearer' if _number(m.doc.cells['basket.now']['value']) > 1.25 * _number(m.doc.cells['basket.then']['value']) else 'dearer' if up else 'cheaper'} than a year ago: the crude India buys averaged {now} a barrel in {month}, against {then} in {was}. " + (
         "Oil producers gain; refiners, airlines and makers of paints and tyres face higher costs." if up else "Oil producers earn less a barrel; refiners, airlines and makers of paints and tyres face lower costs.")
+    if chart:                                              # line one is the month's average, so the newest day's price stands with the picture
+        chart["note"] = f"The newest daily price FinLit's page gives is {brent}, on {p.when(day[1])}. " + chart["note"]
     return m.close("crude-oil", "Crude oil", [
         {"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"Prices in dollars a barrel; FinLit's Learn page of {D.day(p.as_of)}."},
         chart,
@@ -274,10 +278,10 @@ def _crude_companies(m: _Made, p: _Page, levels: Sequence[str], up: bool, series
         ["What is happening with crude oil prices, and which sectors does it affect?", "Explain crude oil prices to me as a beginner."])
 
 
-def _crude_simply(m: _Made, p: _Page, up: bool, now: str, then: str, month: str, was: str, abroad: str) -> Dict[str, Any]:
+def _crude_simply(m: _Made, p: _Page, up: bool, now: str, then: str, month: str, was: str, abroad: str, series: Dict[str, Any]) -> Dict[str, Any]:
     return m.close("crude-oil-simply", "Crude oil, simply", [
         {"kind": "verdict", "text": f"Crude oil is what petrol, diesel and jet fuel are made from. India buys most of it from abroad, so when the world price {'rises, many companies here pay more' if up else 'falls, many companies here pay less'} and a few that sell oil earn {'more' if up else 'less'}."},
-        {"kind": "scope", "text": f"FinLit's Learn page of {D.day(p.as_of)}."},
+        {"kind": "scope", "text": f"FinLit's Learn page of {D.day(p.as_of)}."}, _brent_chart(m, series),
         {"kind": "points", "title": "Step by step", "items": [
             {"claim": f"The price {'went up' if up else 'came down'}.", "meaning": f"A barrel cost India {now} on average in {month}. A year earlier, in {was}, it was {then}."},
             {"claim": "Most of it comes from other countries.", "meaning": f"{abroad} of the crude India used in {m.doc.cells['abroad']['period']} was bought abroad, so the world price is India's price too."},
@@ -355,6 +359,8 @@ def _small(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
 
 # ------------------------------------------------------------------------------------------------ a REIT beside a deposit
 def _reit(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    if _INVIT.search(question):
+        return _trusts(question, levels, series)
     m, p, rates = _Made(), _Page(REIT, levels), _Page(RATES, levels)
     p.said("what", r"must pay out most of its distributable cash")          # what line 1 rests on
     m.source(p)
@@ -383,6 +389,40 @@ def _reit(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[
             {"claim": "Compare them after tax.", "meaning": "A REIT's payout has parts that are taxed in different ways, while interest is added to your income."}], "sources": [m.source(rates), m.source(p)]},
         {"kind": "nothold", "text": f"FinLit doesn't hold payout figures for {who}, so the two are compared by how they work and not by what they paid."} if one or deposit else None],
         ["What is dividend yield?", "Where are bank deposit rates now?"])
+
+
+ROADS = "A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity"
+LINES = "A-B-power--power--power-transmission"
+
+
+def _trusts(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    """REITs and InvITs side by side: what each owns, what it earns and how that reaches the unit holder."""
+    m, p, roads, lines = _Made(), _Page(REIT, levels), _Page(ROADS, levels, "full"), _Page(LINES, levels, "full")
+    p.said("what", r"must pay out most of its distributable cash")
+    roads.said("gloss", r"A trust that owns infrastructure such as roads, raises money by issuing units and pays out their cash flow")
+    lines.said("overview", r"two listed infrastructure trusts, IndiGrid and the Power Grid InvIT, own operating lines")
+    held = roads.said("faq", r"NHAI alone had moved ([\d,]+) km into its InvIT, raising \u20b9([\d,]+) Cr, .{0,120}? by (FY\d\d)")
+    km, raised = m.cell(roads, "km", held[1], f"till {held[3]}"), m.cell(roads, "raised", f"\u20b9{held[2]} Cr", f"till {held[3]}")
+    both = [m.source(p), m.source(roads)]
+    return m.close("invit", "REITs and InvITs", [
+        {"kind": "verdict", "text": "Both are trusts that own things which earn steady money, and pass most of that cash to the people who hold their units. A REIT owns rented buildings; an InvIT owns roads, power lines and other infrastructure."},
+        {"kind": "scope", "text": f"What the two are, from FinLit's Learn pages of {D.day(p.as_of)} and {D.day(roads.as_of)}. FinLit describes; it doesn't advise."},
+        {**_table("A REIT beside an InvIT", (("name", "Question"), ("reit", "REIT"), ("invit", "InvIT")), [
+            ("What it owns", "Mostly finished offices and malls that are rented out.", "Roads, power lines and similar assets already in use."),
+            ("Where the money comes from", "Rent from tenants.", "Tolls, or fixed charges for using the lines."),
+            ("What can lower it", "Empty space, lower rents, dearer loans.", "Less traffic, dearer loans, or a contract that ends."),
+            ("How long it lasts", "A building can be let again and again.", "Many roads are held for a set number of years, then go back to the government."),
+            ("Who sets the rules", "SEBI", "SEBI")]), "sources": both},
+        {"kind": "points", "title": "How they pay you", "items": [
+            {"claim": "You are paid for each unit you hold.", "meaning": "The trust collects its income, pays its costs and loan interest, and shares out most of what is left, usually every few months."},
+            {"claim": "The payment has parts.", "meaning": "It can be interest, dividend and a return of your own money. Each part is taxed in its own way, and the trust says how much of each it paid."},
+            {"claim": "Money returned to you is not income earned.", "meaning": "An asset with a set life is worth less as its end comes near, so part of a high payout can be your own money coming back."},
+            {"claim": "The unit's price moves too.", "meaning": "Units trade on the exchanges like shares. When interest rates rise, steady payouts look less attractive and prices often slip."}], "sources": both},
+        {"kind": "points", "title": "InvITs in India", "items": [
+            {"claim": "Most finished toll roads now sit in InvITs.", "meaning": f"The national highways authority (NHAI) alone had moved {km} km of roads into its own trust till {held[3]}, and raised {raised} from it.", "source": m.source(roads)},
+            {"claim": "IndiGrid and the Power Grid InvIT own power lines.", "meaning": "Both are listed on the exchanges.", "source": m.source(lines)}]},
+        {"kind": "nothold", "text": "FinLit doesn't hold what each trust paid for a unit, so it can't show their payouts side by side."}],
+        ["What is a REIT, and how is it different from a bank deposit?", "What is dividend yield?"])
 
 
 # ------------------------------------------------------------------------------------------------ why IT shares moved
@@ -433,7 +473,7 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
         {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. {'Growth at the largest companies was slow; ' if 'a year earlier' not in moved_by else ''}FinLit's reports don't say what moved the shares." if moved_by else
          f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
-        _four(m, p, year),
+        *_four_drawn(m, p, year),
         {"kind": "points", "title": "What their results show", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Growth without the rupee's effect, at the largest companies.", "why": "It shows whether clients are buying more work."},
                                                                    {"measure": "What each company says it expects for the year.", "why": "A change there is the company's own view of demand."}]},
@@ -442,6 +482,18 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
 
 
 _LARGEST_IT = (("Tata Consultancy Services", "TCS"), ("Infosys", "INFY"), ("HCL Technologies", "HCLTECH"), ("Wipro", "WIPRO"))
+
+
+def _four_drawn(m: _Made, p: _Page, year: str) -> List[Dict[str, Any]]:
+    """The four largest companies' share prices over the year as bars, then the table with their results."""
+    table = _four(m, p, year)
+    if not table:
+        return []
+    held = [(r["cells"]["name"]["text"], m.doc.cells[r["cells"]["price"]["cell"]]) for r in table["rows"]]
+    held.sort(key=lambda h: _number(str(h[1]["value"])) * (-1 if str(h[1]["value"]).startswith(D.MINUS) else 1))
+    values = [_number(str(c["value"])) * (-1 if str(c["value"]).startswith(D.MINUS) and _number(str(c["value"])) > 0 else 1) for _, c in held]
+    return [{"kind": "chart", "form": "bar", "unit": "pct", "title": f"The four largest companies' share prices over {year}, change in percent", "x": [n for n, _ in held], "series": [{"name": "Share price, one year", "values": values}],
+             "source": held[0][1]["source"]}, table]
 
 
 def _four(m: _Made, p: _Page, year: str) -> Optional[Dict[str, Any]]:
@@ -728,13 +780,15 @@ def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         ["What is promoter holding?", "What is a block deal?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
+MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
 
 
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
+    if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
+        hit = ["reit"]
     if _OTHER_PART.search(q):
         return None
     return hit[0] if len(hit) == 1 and not (hit[0] == "gst" and re.search(r"\b(?:cement|steel|insurance|food|textiles?)\b", q, re.I)) and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None

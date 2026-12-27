@@ -1,5 +1,6 @@
 """The `doc` event (ask/answersend.py): beside the text on every path with the switch on, and not one byte changed with it off."""
 import asyncio
+import datetime as dt
 import json
 
 import pytest
@@ -225,6 +226,7 @@ async def test_why_a_share_moved_is_answered_from_its_prices_filings_and_the_ind
     async def named(gw, q, limit=2):
         return ["ITC"]
     monkeypatch.setattr(S.companies, "named_in", named)
+    monkeypatch.setattr(S, "_today", lambda: dt.date(2026, 10, 1))          # the prices were saved to 28 Sep 2026; a last close over a week old gives no document (approved by the coordinator, 27 Dec 2026)
     assert await S.build(Moves(), "Why did ITC fall last month?") is None                      # held until its index line is proven
     monkeypatch.setattr(S, "MOVE_ON", True)
     doc = await S.build(Moves(), "Why did ITC fall last month?")

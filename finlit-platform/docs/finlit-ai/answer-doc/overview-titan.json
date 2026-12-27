@@ -500,6 +500,24 @@
    "display": "₹164 crore",
    "short": "164"
   },
+  "y.debt.more": {
+   "value": 11213.8,
+   "unit": "inr_cr",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+₹11,214 crore",
+   "short": "+11,214",
+   "derived": {
+    "formula": "the later amount less the earlier one",
+    "op": "difference",
+    "inputs": [
+     "y.debt.now",
+     "y.debt.then"
+    ]
+   }
+  },
   "y.n.steps": {
    "value": 5,
    "unit": "count",
@@ -733,7 +751,7 @@
        "cell": "y.debt.then"
       },
       "chg": {
-       "blank": "see the amounts"
+       "cell": "y.debt.more"
       },
       "means": {
        "text": "What it owes to lenders."
@@ -757,15 +775,16 @@
    "right": {
     "title": "Risks",
     "points": [
-     "Borrowings grew faster than sales. They went from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure.",
      "Its operating margin is well under its best year. It was {y.opm.now} in FY26, against {y.opm.peak} in FY23.",
+     "Borrowings went from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure. FinLit's figures don't show whether what is counted changed.",
      "In the Sep 2026 quarter: interest took more of operating profit. It was {q.fins.now}, against {q.fins.then} a year earlier."
     ]
    },
    "sources": [
     "s3",
     "s5"
-   ]
+   ],
+   "claims": false
   },
   {
    "kind": "watch",

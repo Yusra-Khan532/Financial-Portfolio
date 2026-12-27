@@ -43,6 +43,21 @@
     ]
    }
   },
+  "q.rev.by": {
+   "value": 77.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "77.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.rev.chg"
+    ]
+   }
+  },
   "q.op.now": {
    "value": 752.0,
    "unit": "inr_cr",
@@ -77,6 +92,21 @@
     "inputs": [
      "q.op.now",
      "q.op.then"
+    ]
+   }
+  },
+  "q.op.by": {
+   "value": 214.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "214.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.op.chg"
     ]
    }
   },
@@ -115,6 +145,15 @@
     ]
    }
   },
+  "q.tax.then": {
+   "value": 64.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "₹64 crore",
+   "short": "64"
+  },
   "q.pbt.then": {
    "value": 129.0,
    "unit": "inr_cr",
@@ -124,6 +163,22 @@
    "loss": true,
    "display": "₹129 crore",
    "short": "129"
+  },
+  "q.taxs.then": {
+   "value": 49.6,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "49.6%",
+   "derived": {
+    "formula": "tax as a share of profit before tax",
+    "op": "share",
+    "inputs": [
+     "q.tax.then",
+     "q.pbt.then"
+    ]
+   }
   },
   "q.oi.now": {
    "value": 351.0,
@@ -250,6 +305,48 @@
     "inputs": [
      "q.op.now",
      "q.below.now"
+    ]
+   }
+  },
+  "q.np.prev": {
+   "value": 92.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "loss": true,
+   "display": "₹92 crore",
+   "short": "92"
+  },
+  "q.np.qchg": {
+   "value": 35.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "signed": true,
+   "display": "+35.9%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.prev"
+    ]
+   }
+  },
+  "q.np.qby": {
+   "value": 35.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s5",
+   "display": "35.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.qchg"
     ]
    }
   },
@@ -459,6 +556,28 @@
    "sources": [
     "s5"
    ]
+  },
+  {
+   "kind": "twosides",
+   "title": "The Sep 2026 quarter",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Operating profit grew far faster than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher.",
+     "Profit rose on the year and on the quarter. It was {q.np.by} higher than a year earlier and {q.np.qby} higher than in the Jun 2026 quarter."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Without other income it would have made a loss before tax. That income was {q.oi.now}, more than the whole {q.pbt.now} of profit before tax.",
+     "Tax took more. It was {q.taxs.now} of profit before tax, against {q.taxs.then} a year earlier."
+    ]
+   },
+   "sources": [
+    "s5"
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

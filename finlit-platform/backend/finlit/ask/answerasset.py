@@ -3,14 +3,20 @@ line: answerlenders.checked). One basis for every quarter, named; a figure the r
 quarter whose figure was printed in a later filing, beside the newer quarter's, says so. Pure: tested."""
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Mapping, Optional
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import companywords as W
 
 QUARTERS, LEAST = 5, 3
 SHOWN = (("gnpa", "Gross bad loans"), ("nnpa", "Net bad loans"), ("car", "Capital ratio"))
-BLANK = {"not_printed": "not found in the filing by FinLit", "not_read": "not read by FinLit"}
+NOT_FOUND = "not found in the filing by FinLit"
+BLANK = {"not_found": NOT_FOUND, "not_printed": NOT_FOUND, "not_read": "not read by FinLit"}          # "not_printed" is the registry's older word for it
+NPA_PAGE = "/glossary#non-performing-asset-npa"
+_LOANS = re.compile(r"\b(?:NPAs?|bad loans?|asset quality|stage (?:3|three)|slippages?)\b", re.I)
+_WHY = re.compile(r"\b(?:after|because|due to|owing to|as (?:it|the|its|a|new|more|fewer)|on account of|write-?offs?|wrote off|written off|led by|driven by|rule change|new rules?)\b", re.I)
 
 
 def _basis(cell: Mapping[str, Any]) -> Optional[str]:
@@ -23,6 +29,24 @@ def _filed(cell: Any) -> bool:
 
 def _month(end: str) -> str:
     return " ".join(D.day(end).split()[1:])
+
+
+_ROSE = re.compile(r"\b(?:rose|rise|risen|higher|increased?|went up|climbed|worsened|up)\b", re.I)
+_FELL = re.compile(r"\b(?:fell|fall|fallen|lower|eased?|declined?|dropped|went down|improved|down)\b", re.I)
+
+
+def _points(text: str, verb: str) -> bool:
+    """Whether a sentence tells of bad loans going the way shown: a reason for a rise is no reason for a fall."""
+    said = text[: m.start()] if (m := _WHY.search(text)) else text          # the move stands before its reason
+    said = said if _ROSE.search(said) or _FELL.search(said) else text
+    return bool((_ROSE if verb == "rose" else _FELL).search(said)) and not (_FELL if verb == "rose" else _ROSE).search(said) if verb != "stayed" else False
+
+
+def _reason(who: Mapping[str, Any], end: str, verb: str) -> Optional[Dict[str, Any]]:
+    """The sentence of FinLit's own reports that says why this lender's bad loans moved, the way they did, in the newest quarter, or None: most
+    name the figure only."""
+    words = who.get("words") or {}
+    return next((w for w in words.get("said") or [] if _LOANS.search(w["text"]) and _points(w["text"], verb) and _WHY.search(w["text"]) and W.quarter_name(end) in (w.get("quarters") or [])), None)
 
 
 def _way(now: float, then: float) -> str:
@@ -95,26 +119,33 @@ def loans(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         more = f" Net bad loans, after the money already set aside, were {{nnpa.n{last}}}" + (f", against {{nnpa.n{year}}}." if net_then is not None else ".")
         if D.words_in(lead + more, doc.cells) <= F.VERDICT_WORDS:
             lead += more
-    points: List[Dict[str, Any]] = [{"claim": "Gross bad loans count every loan on which payments have stopped.", "meaning": "They are shown as a share of all loans. Finance companies call them stage three loans. A lower share is better."},
+    npa = doc.source("FinLit Glossary: Non-performing asset (NPA)", link=NPA_PAGE)
+    points: List[Dict[str, Any]] = [{"claim": "A loan counts as bad once interest or principal is more than 90 days overdue.", "source": npa,
+                                     "meaning": "That is the central bank's rule for a non-performing asset (NPA); finance companies call these stage three loans. Gross bad loans are all of them, as a share of all loans. A lower share is better."},
                                     {"claim": "Net bad loans leave out what has already been set aside.", "meaning": "What remains is the part that could still cost the lender profit."}]
     figures = [val("gnpa", n) for n in range(len(ends))]
     if None not in figures:
         low, high = min(range(len(ends)), key=lambda n: figures[n]), max(range(len(ends)), key=lambda n: figures[n])          # type: ignore[arg-type,return-value]
         if low != high and low not in (last,) and high not in (last,):
             points.insert(0, {"claim": f"The highest of these quarters was {_month(ends[high])}, at {{gnpa.n{high}}}, and the lowest {_month(ends[low])}, at {{gnpa.n{low}}}.", "meaning": "One quarter's rise or fall is not yet a direction."})
+    why_said = _reason(who, ends[-1], verb)
+    told = W.carried(doc, why_said, "why.") if why_said else ""
+    if why_said and told:
+        lost.append(W.sourced(doc, why_said))
+        points.insert(0, {**D.claimed(told, doc.cells, "What lies behind it"), "source": lost[-1]})
     if any(k == "car" for k, _ in keys):
         points.append({"claim": "The capital ratio is the lender's own money against the risk it carries.", "meaning": "It is the cushion that takes a loss before depositors and other lenders do."})
     notes = [f"{m}'s figures are {t}." for m, t in later.items()]
     notes += [f"FinLit {"couldn't read" if 'not read' in why else "didn't find"} these in the filing: {', '.join(what)}." if why != "not held" else f"FinLit doesn't hold {', '.join(what)}." for why, what in missing.items()]
     table = {"kind": "table", "title": f"Bad loans and capital, {_month(ends[0])} to {_month(ends[-1])}", "columns": [{"key": "when", "label": "Quarter ended", "type": "text", "priority": 1}, *(
         {"key": k, "label": w, "type": "percent", "priority": 1 if k != "car" else 2} for k, w in keys)], "rows": rows, **({"note": " ".join(notes)} if notes else {})}
-    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"{name}, last {F.NUMBERS[len(ends)]} quarters held, to {_month(ends[-1])}; figures for {of}."}, table]
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"{name}, last {F.NUMBERS[len(ends)]} quarters held, to {_month(ends[-1])}; figures for {of}." + ("" if told else " No report FinLit holds says why they moved.")}, table]
     series = [{"name": w, "values": [val(k, n) for n in range(len(ends))]} for k, w in keys if k != "car" and all(val(k, n) is not None for n in range(len(ends)))]
     if len(ends) >= 4 and series:
         blocks.append({"kind": "chart", "form": "line", "unit": "pct2", "title": "Bad loans as a share of all loans, each quarter", "x": [_month(e) for e in ends], "series": series, "source": doc.cells[f"gnpa.n{last}"]["source"]})
     blocks.append({"kind": "points", "title": "How to read it", "items": points[:5]})
     blocks.append({"kind": "watch", "title": "What to watch next", "items": [{"measure": "Gross and net bad loans in the next results filing.", "why": "Another move the same way would say more than one quarter does.", **({"date": who["next"]} if D.day(who.get("next")) else {})}]})
-    ids = {c["source"] for c in doc.cells.values()} | set(lost)
+    ids = {c["source"] for c in doc.cells.values()} | set(lost) | {npa}
     blocks += [{"kind": "sources", "items": [s for s in doc.sources if s["id"] in ids]},
                {"kind": "followups", "items": [{"text": "What is gross NPA?"}, {"text": f"What went well and what did not in {whose} latest results?"}]}]
     return {"v": D.VERSION, "type": "report", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": doc.cells, "blocks": blocks}

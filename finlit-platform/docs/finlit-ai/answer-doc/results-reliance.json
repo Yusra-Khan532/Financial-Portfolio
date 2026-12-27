@@ -781,25 +781,25 @@
     ]
    }
   },
-  "np.low": {
-   "value": 16971.0,
+  "np.first": {
+   "value": 18540.0,
    "unit": "inr_cr",
-   "period": "Mar 2026",
+   "period": "Dec 2024",
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹16,971 crore",
-   "short": "16,971"
+   "display": "₹18,540 crore",
+   "short": "18,540"
   },
-  "np.high": {
-   "value": 26994.0,
+  "np.last": {
+   "value": 25548.0,
    "unit": "inr_cr",
-   "period": "Jun 2025",
+   "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
    "loss": true,
-   "display": "₹26,994 crore",
-   "short": "26,994"
+   "display": "₹25,548 crore",
+   "short": "25,548"
   },
   "why.0": {
    "value": "68%",
@@ -1061,11 +1061,12 @@
    },
    "sources": [
     "s1"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "chart",
-   "title": "Net profit has ranged from {np.low} to {np.high} over eight quarters",
+   "title": "Net profit went up from {np.first} to {np.last} over eight quarters",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

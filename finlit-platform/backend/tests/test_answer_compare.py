@@ -212,3 +212,22 @@ def test_a_p_e_that_rests_on_one_off_items_is_not_compared(level, said):
     doc = C.compare([a, who("ITC")])
     cell = next(r["cells"]["a"] for r in block(doc, "table")["rows"] if r["cells"]["name"]["text"].startswith("P/E"))
     assert D.validate(doc) == [] and cell.get("blank") == said
+
+
+def test_a_change_with_a_one_time_gain_in_it_says_what_it_is_without_it():
+    from test_answer_about import who as whole
+
+    from finlit.ask import companywords as W
+    told = W.company_words("TITAN", ("free", "paid"))
+    doc = C.compare([whole("TITAN", words=told), whole("DIXON")], "")
+    row = table(doc)["Net profit, change"]
+    assert D.validate(doc) == [] and row["means"] == "Titan Company's change is 54% without a one-time gain."
+    assert table(C.compare([whole("TITAN"), whole("DIXON")], ""))["Net profit, change"]["means"] == "Against the same quarter a year earlier."
+
+
+def test_a_heading_stands_over_two_rows_or_more_and_a_single_row_carries_its_time():
+    doc = compare("MARUTI", "TMPV")
+    rows = block(doc, "table")["rows"]
+    assert D.validate(doc) == [] and [r["when"] for r in rows if r["cells"]["name"]["text"] == "Sales"] == ["last 12 months"]
+    for r in rows:
+        assert bool(r.get("solo")) == (sum(o["group"] == r["group"] for o in rows) == 1)

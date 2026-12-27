@@ -696,7 +696,7 @@
        "cell": "y.nii.chg"
       },
       "means": {
-       "text": "What it earns from lending after paying for its money; businesses bought are counted."
+       "text": "What it earns from lending after paying for its money."
       }
      }
     },
@@ -781,7 +781,8 @@
    },
    "sources": [
     "s3"
-   ]
+   ],
+   "claims": true
   },
   {
    "kind": "watch",

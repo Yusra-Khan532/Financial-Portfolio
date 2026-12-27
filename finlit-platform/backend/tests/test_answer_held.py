@@ -1,5 +1,7 @@
 """One company, one held figure and what stands behind it (ask/answerheld.py), on figures made up for the test."""
 import asyncio
+import json
+from pathlib import Path
 
 import pytest
 
@@ -20,10 +22,10 @@ def fin(pl=None, bs=None, cf=None):
         "cf": part({"operating": [110.0, 130.0, 150.0], "dividends_paid": [-20.0, -25.0, -30.0], "free_cash_flow": [80.0, 90.0, 130.0], **(cf or {})})}}
 
 
-def who(lender=False, ratios=True, **parts):
+def who(lender=False, ratios=True, roe=None, **parts):
     latest = {"roe": {"value": 21.3, "period": "TTM"}, "cash_conversion_cycle": {"value": 84.0, "period": "TTM"}}
     return {"symbol": "CEDAR", "name": "Cedar", "fin": fin(**parts), "ratios": {"meta": {"statement": "consolidated"}, "latest": latest,
-            "history": {"periods": ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"], "rows": {"roce": [30.0, None, 25.0, 20.0, 24.0, 26.0], "roe": [15.0, 16.0, 17.0, 20.0, 21.0, 20.0]}}} if ratios else None, "lender": lender, "words": None}
+            "history": {"periods": ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"], "rows": {"roce": [30.0, None, 25.0, 20.0, 24.0, 26.0], "roe": roe or [15.0, 16.0, 17.0, 20.0, 21.0, 20.0]}}} if ratios else None, "lender": lender, "words": None}
 
 
 def first(doc):
@@ -54,12 +56,76 @@ def test_roe_is_told_in_the_three_parts_that_make_it():
 
 
 def test_a_one_off_in_either_year_is_told_beside_its_roe():
-    sold = H.roe(who(pl={"discontinued_profit": [0.0, 60.0, 0.0]}))
     gain = H.roe(who(pl={"exceptional_items": [0.0, 0.0, 40.0]}))
-    assert D.validate(sold) == [] == D.validate(gain)
-    assert "FY25's profit held a gain of \u20b960 crore from a business it has since sold or separated." in first(sold)
+    assert D.validate(gain) == []
     assert "FY26's profit held a one-off gain of \u20b940 crore before tax." in first(gain) and "FY26: not a usual year." in D.to_text(gain)
     assert "one-off" not in D.to_text(H.roe(who(pl={"exceptional_items": [0.0, 0.0, 10.0]})))          # too small to matter
+
+
+def live(sym, name, **more):
+    held = json.loads((Path(__file__).parent / "fixtures/answer_doc/held.json").read_text(encoding="utf-8"))[sym]
+    return {"symbol": sym, "name": name, "lender": False, "words": None, **held, **more}
+
+
+@pytest.mark.parametrize("sym, name, starts, sold", [
+    ("HINDUNILVR", "Hindustan Unilever", "Hindustan Unilever's return on equity (ROE) was 21.8% in FY26, up from 21.6% the year before.", "In FY26 it added \u20b94,407 crore."),
+    ("ITC", "ITC", "ITC's return on equity (ROE) was 28.5% in FY26, up from 28.2% the year before.", "In FY25 it added \u20b915,016 crore."),
+    ("DMART", "Avenue Supermarts", "Avenue Supermarts' return on equity (ROE) was 12.1% in FY26, down from 12.6% the year before.", "")])
+def test_roe_is_the_company_page_s_own_in_every_year(sym, name, starts, sold):
+    w = live(sym, name)
+    doc = H.roe(w)
+    text = D.to_text(doc)
+    page = dict(zip(w["ratios"]["history"]["periods"], w["ratios"]["history"]["rows"]["roe"], strict=True))
+    mine = {c["period"]: c["value"] for k, c in doc["cells"].items() if k.startswith("roe.y")}
+    assert D.validate(doc) == [] and first(doc).startswith(starts) and len(mine) == 6
+    assert all(abs(v - page[p]) <= 0.1 for p, v in mine.items())
+    assert (sold in text and "Profit here leaves out a business since sold or separated" in text) if sold else "since sold" not in text
+
+
+def test_a_year_that_differs_from_the_company_page_is_blank_and_the_newest_one_ends_it():
+    w = live("ITC", "ITC")
+    roe = w["ratios"]["history"]["rows"]["roe"]
+    w["ratios"]["history"]["rows"]["roe"] = [*roe[:-3], roe[-3] + 3, *roe[-2:]]
+    doc = H.roe(w)
+    assert D.validate(doc) == [] and "| FY24 | differs from the company page |" in D.to_text(doc) and "roe.y3" not in doc["cells"]
+    w["ratios"]["history"]["rows"]["roe"] = [*roe[:-1], roe[-1] + 3]
+    assert H.roe(w) is None and H.roe({**w, "ratios": None}) is None
+
+
+def test_the_last_twelve_months_are_told_only_where_they_differ():
+    assert "last 12 months" not in D.to_text(H.roe(live("HINDUNILVR", "Hindustan Unilever"))) and "Over the last 12 months it was 26.4%." in first(H.roe(live("ITC", "ITC")))
+
+
+@pytest.mark.parametrize("cycle, says", [
+    (-97.0, "Cedar's suppliers are paid about 97 days after customers have paid, so it runs on its suppliers' money. Its customers owed it 50 days"),
+    (0.0, "Cedar's suppliers are paid at about the time its customers pay, so its cash cycle comes to 0 days. Its customers owed it 50 days"),
+    (204.0, "Counting the stock it holds and the time it takes to pay suppliers, Cedar's cash is tied up for 204 days. Its customers owed it 50 days"),
+    (None, "FinLit doesn't hold Cedar's whole cash cycle. Its customers owed it 50 days")])
+def test_a_question_on_the_cycle_gets_the_cycle_first(cycle, says):
+    w = who()
+    w["ratios"]["latest"]["cash_conversion_cycle"] = {"value": cycle, "period": "TTM"}
+    doc = H.days(w, "What is Cedar's cash conversion cycle?")
+    assert D.validate(doc) == [] and first(doc).startswith(says) and "roughly" in D.to_text(doc)
+    assert first(H.days(w, "How long does Cedar take to collect cash from customers (working-capital days)?")).startswith("Cedar's customers owed it 50 days")
+
+
+def test_a_missing_year_ends_the_run():
+    assert "years FY25 to FY26" not in D.to_text(H.cash(who())) and H.cash(who(bs={"cash": [50.0, None, 70.0]})) is None
+    w = live("DMART", "Avenue Supermarts")
+    w["fin"]["yearly"]["cf"]["rows"]["free_cash_flow"][-4] = None
+    assert "Over the three years from FY24 to FY26" in first(H.turned(w))
+
+
+def test_profit_beside_cash_leaves_out_the_business_that_was_sold():
+    doc = H.turned(live("HINDUNILVR", "Hindustan Unilever"))
+    assert D.validate(doc) == [] and first(doc).startswith("More cash than profit came in.") and "leaves out a business since sold or separated (FY26)" in D.to_text(doc)
+
+
+def test_the_business_model_never_leaves_a_bent_profit_unnamed():
+    paid = ("free", "paid")
+    doc = H.model(live("HINDUNILVR", "Hindustan Unilever", words=H.W.company_words("HINDUNILVR", paid)), paid)
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "left as net profit" not in first(doc) and "FY26's net profit held a gain of \u20b94,407 crore from a business it has since sold or separated." in text and "| Share of sales |" in text
 
 
 def test_a_year_of_loss_or_without_a_balance_sheet_has_no_roe():
@@ -183,3 +249,33 @@ def test_why_did_its_margin_fall_opens_with_the_margin():
     doc = F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, ask)
     assert D.validate(doc) == [] and first(doc).startswith("Maruti's operating margin ") and "operating profit" in first(doc)
     assert first(F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, "How were its results?")).startswith("Maruti's net profit")
+
+
+def test_a_heading_from_the_exchange_is_told_as_a_person_would():
+    from finlit.ask import answerabout as A
+    assert A._heading("Change in Director(s)", "2026-12-15") == "a change of director (15 Dec 2026)" and A._heading("Change in Management", "2026-12-14") == "a change in senior management (14 Dec 2026)"
+    assert A._heading("News Verification", "2026-12-14") == "a notice headed \u201cNews Verification\u201d (14 Dec 2026)"
+
+
+def test_the_last_month_and_the_results_tell_one_story():
+    held = Path(__file__).resolve().parents[2] / "docs/finlit-ai/answer-doc"
+    month, quarter = (json.loads((held / f"{k}-hdfcbank.json").read_text(encoding="utf-8")) for k in ("lately", "results"))
+    text = [D.to_text(d.get("doc", d)) for d in (month, quarter)]
+    assert all("Costs outran income." in t for t in text) and text[0].count("a change of director") == 1 and "Also filed" not in text[0]
+
+
+@pytest.mark.parametrize("sym, name", [("HINDUNILVR", "Hindustan Unilever"), ("ITC", "ITC"), ("DMART", "Avenue Supermarts")])
+def test_a_reader_who_multiplies_the_three_parts_shown_gets_the_roe_shown(sym, name):
+    doc = H.roe(live(sym, name))
+    shown = lambda cid: float(doc["cells"][cid]["display"].split()[0].rstrip("%"))          # noqa: E731
+    for cid in [c for c in doc["cells"] if c.startswith("roe.y")]:
+        n = cid[4:]
+        assert shown(f"kept.{n}") * shown(f"turn.{n}") / 100 * shown(f"lev.{n}") == pytest.approx(shown(cid), abs=0.3 if "rounded here" in D.to_text(doc) else 0.1), n
+    assert ("rounded here" in D.to_text(doc)) is (sym != "HINDUNILVR")          # DMart keeps 4.7% of sales: the rounding alone moves the product by one part in a hundred
+
+
+def test_a_few_days_are_told_with_a_decimal_so_a_change_can_be_seen():
+    assert [D.show(v, "days") for v in (0.72, 1.0, 1, 9.96, 10.4, 84)] == ["0.7 days", "1 day", "1 day", "10 days", "10 days", "84 days"]
+    doc = H.days(live("DMART", "Avenue Supermarts"))
+    held = [c["display"] for k, c in doc["cells"].items() if k.startswith("days.y")]
+    assert D.validate(doc) == [] and len(set(held)) > 2 and "1 day" not in held
