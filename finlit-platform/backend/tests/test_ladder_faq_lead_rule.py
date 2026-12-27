@@ -69,3 +69,26 @@ async def test_the_data_rung_answers_another_question_with_the_closest_question_
 async def test_the_data_rung_answers_the_faq_asked_word_for_word_straight(switch):
     got = await ladder.no_model(GW([VEGA_FAQ]), "What is the Vega rate now?", intro=ladder.DATA_INTRO_NO_MODEL)
     assert "The closest question" not in got["text"] and "4.10%" in got["text"]
+
+
+FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who sets the Vega rate? Its six-member board. (FinLit Learn: Vega rates › "
+        "Questions people ask › When does Vega Central Bank meet next? · 18 Dec 2026, finlitventures.com/learn/economy/vega#faq2)")
+FACT = "- The Vega rate was 4.10% on 3 Dec 2026. (FinLit Learn: Vega rates › At a glance · 18 Dec 2026, finlitventures.com/learn/economy/vega#glance)"
+
+
+def test_the_closest_question_is_said_once_by_the_faq_that_leads_and_a_later_faq_keeps_only_its_nearest_pair():
+    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ, FAQ2], "What were Vega prices in November 2026?")
+    assert sum("The closest question" in x for x in got) == 1 and got[1].startswith("- The closest question")
+    assert "The closest question" not in got[2] and got[2].startswith("- **") and got[2].count("?**") == 1    # one pair, under its own question
+
+
+def test_an_faq_below_a_fact_line_never_opens_with_the_closest_question():
+    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FACT, FAQ], "What were Vega prices in November 2026?")
+    assert got[1] == FACT and not any("The closest question" in x for x in got)
+    assert got[2] == "- **Why did Vega Central Bank raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE
+
+
+def test_a_header_line_above_does_not_count_as_a_fact():
+    header = "- From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:"
+    got, _ = ladder.faq_lead_lines([header, FAQ], "What were Vega prices in November 2026?")
+    assert got[1].startswith("- The closest question")

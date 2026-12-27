@@ -4120,27 +4120,36 @@ def _cite_at(line: str) -> int:
 
 
 def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
-    """The one FAQ-lead rule (faqlead.faq_lead, WRITER's, the coordinator's ruling of 27 Dec 2026) on the line that would lead, when it is a
-    Learn FAQ: "straight" keeps only the pair asked, under its question; "closest_question" makes it open with CLOSEST_QUESTION and that pair's answer, words unchanged, its cite
-    kept; "off" takes it out (another line leads, or the honest reply follows). Returns (lines, taken out). Pure: tested."""
+    """The one FAQ-lead rule (faqlead.faq_lead, WRITER's, the coordinator's ruling of 27 Dec 2026) on every Learn FAQ line, since the composer may
+    lead with any of them: "straight" keeps only the pair asked, under its question (no other question's pair: the coordinator's rule 4);
+    "closest_question" opens the first FAQ line, when no fact line stands above it (the one that leads), with CLOSEST_QUESTION and that pair's answer, words
+    unchanged, its cite kept, and gives a later one only that pair under its own question; "off" takes the line out
+    (another line leads, or the honest reply follows). Returns (lines, taken out). Pure: tested."""
     from .faqlead import CLOSEST_QUESTION, faq_lead
-    out = list(lines)
-    at = next((i for i, x in enumerate(out) if x.startswith("- ")), None)
-    if at is None or faq_question_of(out[at]) is None:
-        return out, []
-    line = out[at]
-    cut = _cite_at(line)
-    cite = line[cut:]
-    inner = cite.strip().lstrip("(").rstrip(".").rstrip(")")
-    source = inner.split(" · ")[0].split(", finlitventures")[0].strip()
-    how, pair = faq_lead(question, {"kind": "faq", "text": line[2:cut].strip(), "source": source})
-    if how == "off":
-        return out[:at] + out[at + 1:], [line]
-    if how == "closest_question" and pair:
-        out[at] = "- " + CLOSEST_QUESTION.format(ask=pair["q"]) + " " + pair["a"] + cite
-    elif how == "straight" and pair:                # the pair asked, and no other question's pair (the coordinator's rule 4)
-        out[at] = "- **" + pair["q"] + "** " + pair["a"] + cite
-    return out, []
+    out: List[str] = []
+    gone: List[str] = []
+    seen = False
+    facts_before = False
+    for line in lines:
+        if faq_question_of(line) is None:
+            out.append(line)
+            facts_before = facts_before or (line.startswith("- ") and not line.rstrip().endswith(":"))
+            continue
+        cut = _cite_at(line)
+        cite = line[cut:]
+        source = cite.strip().lstrip("(").rstrip(".").rstrip(")").split(" · ")[0].split(", finlitventures")[0].strip()
+        how, pair = faq_lead(question, {"kind": "faq", "text": line[2:cut].strip(), "source": source})
+        first = not seen and not facts_before             # the line that leads: no fact line above it
+        seen = True
+        if how == "off":
+            gone.append(line)
+        elif how == "closest_question" and pair and first:      # the FAQ that leads: which question it answers, said once
+            out.append("- " + CLOSEST_QUESTION.format(ask=pair["q"]) + " " + pair["a"] + cite)
+        elif how in ("straight", "closest_question") and pair:  # a later FAQ: only its nearest pair, under its own question
+            out.append("- **" + pair["q"] + "** " + pair["a"] + cite)
+        else:
+            out.append(line)
+    return out, gone
 
 
 WHICH_COMPANY = ("Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the "
