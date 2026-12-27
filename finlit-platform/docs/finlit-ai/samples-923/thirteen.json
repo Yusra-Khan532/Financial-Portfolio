@@ -1260,7 +1260,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "Reliance Industries' promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "text": "Foreign institutions held {fii.now} of Reliance Industries' shares in Sep 2026, down from {fii.then} a year earlier; Indian institutions, mutual funds among them, held {dii.now}, up from {dii.then}.",
      "sources": [
       "s1"
      ]
@@ -3119,7 +3119,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "HDFC Bank's promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "text": "Foreign institutions held {fii.now} of HDFC Bank's shares in Sep 2026, down from {fii.then} a year earlier; Indian institutions, mutual funds among them, held {dii.now}, up from {dii.then}.",
      "sources": [
       "s1"
      ]
@@ -4601,7 +4601,7 @@
    "blocks": [
     {
      "kind": "verdict",
-     "text": "Stylam Industries' promoters hold {promoters.now} of its shares, up from {promoters.then} a year earlier. None of those shares are pledged for loans.",
+     "text": "Foreign institutions held {fii.now} of Stylam Industries' shares in Sep 2026, down from {fii.then} a year earlier; Indian institutions, mutual funds among them, held {dii.now}, up from {dii.then}.",
      "sources": [
       "s1"
      ]
