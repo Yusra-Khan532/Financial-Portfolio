@@ -288,3 +288,20 @@ def test_an_unheld_asked_term_is_not_replaced_by_a_later_one(q):
 def test_a_held_acronym_before_the_term_does_not_stop_its_meaning_leading():
     assert nearest.opener_leads("What is IPO grey market premium?")
     assert not nearest.opener_leads("What is Bajaj Finance's ROE?")          # a figure of a company: the gap leads, as before
+
+
+@pytest.mark.parametrize("q", [
+    # the coordinator, 27 Dec 2026: the asked phrase is taken whole; not held whole or by its last words, a term from the question's second
+    # half is never its answer. Invented terms, so that no Glossary entry can ever hold them.
+    "What is a copper kettle spread, and how does it compare to a fixed deposit?",
+    "What is a velvet ladder bond, and how does it differ from a fixed deposit?",
+    "What is the tangerine quarter effect, and why does it matter for the Nifty 50?",
+])
+def test_an_unheld_asked_phrase_of_any_length_is_not_answered_by_a_later_term(q):
+    assert nearest.glossary_term(q) is None
+
+
+def test_a_term_from_the_first_half_or_the_head_of_x_of_y_stays():
+    assert nearest.glossary_term("What is the minimum public shareholding rule, and who is exempt?")["term"] == "Public float"
+    assert nearest.glossary_term("What is the beta of a portfolio of 40% HDFC Bank and 60% Infosys against the Nifty 50?")["term"] == "Beta"
+    assert "Carried interest" in nearest.glossary_term('What are the "2 and 20" fees, hurdle rate and carried interest?')["term"]
