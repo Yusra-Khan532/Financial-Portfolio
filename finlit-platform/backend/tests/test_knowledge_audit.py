@@ -309,7 +309,7 @@ def test_the_register_carries_the_288_primary_bank_questions_once_each():
     # answered elsewhere, not dropped. ETF-10 and PRT-03 stay with the concept doc B58 on main, guarded by test_learn_concepts
     # (coordinator, 27 Dec 2026): K060 answers them in its FAQ and links to B58.
     homes = [b for r in knowledge.registry() for b in (r.get("bank_primary") or "").split()]
-    assert len(homes) == len(set(homes)) == 283 and not {"DEA-06", "MFD-22", "ETF-15", "MAC-15", "PRT-05", "ETF-10", "PRT-03"} & set(homes)
+    assert len(homes) == len(set(homes)) == 282 and not {"DEA-06", "MFD-22", "ETF-15", "MAC-15", "PRT-05", "ETF-10", "PRT-03", "ALT-06"} & set(homes)
     assert knowledge.primaries("K062") == ["MFD-21", "PFT-02"] and knowledge.primaries("K084") == []
 
 
