@@ -195,15 +195,9 @@ def _basis_key(basis: Optional[str]) -> Tuple[str, str]:
 
 
 def disagree(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], List[Dict[str, Any]]]:
-    """Task #938: the (symbol, kpi, period_end) where two documents give figures on one basis more than PAIR_GAP apart; neither is shown until
-    the two are read by eye. One document's own two readings are its reader's affair; a figure FinLit works out (derived) is not a document's.
-    Pure: tested."""
-    out: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
-    for k, vs in _groups(values).items():
-        own = [v for v in vs if _own_quarter(v)]      # a later filing's year-earlier column is a restatement (`restated`), not a disagreement
-        if len({v.get("link") for v in own}) >= 2 and _apart([float(v["value"]) for v in own]):
-            out.setdefault(k[:3], []).extend(own)
-    return out
+    """Task #938: the (symbol, kpi, period_end) blanked because two of the quarter's own documents give figures more than PAIR_GAP apart on
+    the basis of the figure that would be shown (`settle` over `pick`). Pure: tested."""
+    return settle(values, pick(values))[1]
 
 
 def _groups(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[Any, ...], List[Dict[str, Any]]]:
@@ -221,29 +215,62 @@ def _own_quarter(v: Dict[str, Any]) -> bool:
     return not (hasattr(filed, "toordinal") and hasattr(end, "toordinal")) or reports_on(filed) <= end
 
 
-def _apart(nums: Sequence[float]) -> bool:
-    """More than PAIR_GAP apart, and not merely one figure rounded coarser ("1.2%" beside "1.24%"). Pure."""
+def _apart(rows: Sequence[Dict[str, Any]]) -> bool:
+    """More than PAIR_GAP apart, and not merely one figure printed coarser ("1.2%" beside "1.24%"): each figure's decimals as printed in its
+    quote where the figure stands there (a stored 2.0 printed "2.0" has one decimal), else as stored (a converted unit). Pure."""
+    nums = [float(v["value"]) for v in rows]
     hi, lo = max(nums), min(nums)
     top = max(abs(hi), abs(lo))
     if not top or (hi - lo) / top <= PAIR_GAP:
         return False
-    d = min(_decimals(x) for x in nums)
+    d = min(_printed_decimals(v) for v in rows)
     return len({round(x, d) for x in nums}) > 1
 
 
+_FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _printed_decimals(v: Dict[str, Any]) -> int:
+    x = float(v["value"])
+    shown = [t for t in _FIGURE.findall(str(v.get("quote") or "")) if abs(float(t.replace(",", "")) - x) < 1e-9]
+    if shown:
+        return max(len(t.split(".")[1]) if "." in t else 0 for t in shown)
+    return _decimals(x)
+
+
 def restated(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
-    """Task #938 (the coordinator): where a later filing prints a quarter again (the year-earlier column) with a figure more than PAIR_GAP from
-    the quarter's own documents, it is a restatement: the newest filing's figure stands. (symbol, kpi, period_end) -> that figure. Pure."""
-    out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
-    for k, vs in _groups(values).items():
+    """Task #938: the (symbol, kpi, period_end) where a later filing's figure stands over the quarter's own documents (`settle` over `pick`):
+    a restatement, or the confirmation of a disagreement. Pure: tested."""
+    return settle(values, pick(values))[2]
+
+
+def settle(values: Sequence[Dict[str, Any]], chosen: Dict[Tuple[str, str, date], Dict[str, Any]]
+           ) -> Tuple[Dict[Tuple[str, str, date], Dict[str, Any]], Dict[Tuple[str, str, date], List[Dict[str, Any]]],
+                      Dict[Tuple[str, str, date], Dict[str, Any]]]:
+    """Task #938 (the coordinator's review of 854c409db): what the documents say about each cell that `chosen` (the figure one basis and pick
+    would show) holds, on THAT figure's basis only (scope, and gross or net), so another basis never restates or blanks it.
+      * A later filing printing the quarter again (its year-earlier column) more than PAIR_GAP from the quarter's own documents, or after two
+        of them disagree: the newest such filing's figure stands (a restatement, or the confirmation).
+      * Otherwise two of the quarter's own documents more than PAIR_GAP apart (coarser rounding is the same figure): the cell is blank.
+    Returns (chosen with the standing figures, {key: the disagreeing own documents}, {key: the later figure that stands}). One function over
+    the chosen rows, so the one-basis rule before it and the hold after it (RESULTS-READER's) only call it. Pure: tested."""
+    out = dict(chosen)
+    split: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
+    newer: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
+    groups = _groups(values)
+    for k, shown in chosen.items():
+        vs = groups.get((*k, *_basis_key(shown.get("basis"))), [])
         own = [v for v in vs if _own_quarter(v)]
         later = [v for v in vs if not _own_quarter(v)]
-        if not own or not later:
-            continue
-        newest = max(later, key=lambda v: v["filed"])
-        if _apart([float(newest["value"])] + [float(v["value"]) for v in own]):
-            out[k[:3]] = newest
-    return out
+        dispute = len({v.get("link") for v in own}) >= 2 and _apart(own)
+        if later and own:
+            last = max(later, key=lambda v: v["filed"])
+            if dispute or _apart([last] + own):
+                out[k] = newer[k] = last
+                continue
+        if dispute:
+            split[k] = own
+    return out, split, newer
 
 
 def _decimals(x: float) -> int:
@@ -256,10 +283,10 @@ def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[s
     the rule reader before the model on the same document kind; then the newest filing. Pure."""
     out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
 
-    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int]:
+    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int, int]:
         # a figure the company prints always before one FinLit works out (derive_cost, results_derived), whatever the document
-        return (1 if v["source"] == "derived" else 0, KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1,
-                -(v["filed"].toordinal() if v.get("filed") else 0))
+        return (1 if v["source"] == "derived" else 0, 0 if _own_quarter(v) else 1, KIND_RANK.get(v.get("kind") or "", 9),
+                0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
 
     for v in values:
         k = (v["symbol"], v["kpi"], v["period_end"])
@@ -368,10 +395,7 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
           read: Dict[str, str], today: date, titles: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """The per-company KPI table and its coverage. Pure: tested."""
     titles = titles or {}
-    chosen = pick(values)
-    newer = restated(values)
-    chosen.update(newer)                          # the newest filing's figure stands where a later filing restates the quarter
-    split = disagree(values)
+    chosen, split, newer = settle(values, pick(values))   # (RESULTS-READER's one_basis before pick, and their hold after, call around it)
     seen = [v["period_end"] for v in values if not str(v.get("period") or "").startswith("as given")] + [reports_on(d["filed"]) for d in docs if d.get("filed")]
     qs = quarters(today, max(seen) if seen else None)
     by_doc: Dict[str, List[Dict[str, Any]]] = {}

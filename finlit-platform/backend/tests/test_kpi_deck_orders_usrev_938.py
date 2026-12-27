@@ -264,3 +264,52 @@ def test_a_figure_finlit_worked_out_never_gets_basis_not_stated_and_constant_cur
     assert S.cell({**base, "source": "derived", "basis": "worked out by FinLit: 100 x EBITDA / revenue"}, {})["basis"] == \
         "worked out by FinLit: 100 x EBITDA / revenue"
     assert S.cell({**base, "kpi": "cc_growth", "value": 7.2, "source": "rules", "basis": ""}, {})["basis"] == "basis not stated on the page"
+
+
+# ---------------------------------------------------------------------------------------------------- one basis at a time (the coordinator's runs)
+def _bank_cell(values):
+    from finlit.kpireg import service as S
+    from finlit.kpireg import registry as R
+    t = S.table(R.find("banks")[0], [{"symbol": "ZZBANK", "name": "ZZ Bank"}], values, [], {}, date(2027, 12, 27))
+    return next(x for x in t["companies"][0]["kpis"]["gnpa"] if x["quarter"] == "Q2 FY27")
+
+
+def _g(value, basis, kind, link, filed=date(2026, 11, 2), quote=None):
+    quote = quote or f"GNPA {value}%"                                             # the figure as printed ("2.0" has one decimal)
+    return {"id": link, "symbol": "ZZBANK", "kpi": "gnpa", "period": "Q2 FY27", "period_end": date(2026, 9, 30), "value": value, "unit": "%",
+            "basis": basis, "link": link, "source": "rules", "kind": kind, "filed": filed, "page": 4, "quote": quote, "made_at": None}
+
+
+BASE = [_g(2.0, "consolidated", "Results filing", "res"), _g(1.0, "standalone", "Investor presentation", "deck")]
+
+
+def test_the_shown_basis_alone_is_restated_or_disputed_never_the_other():
+    """The coordinator's runs on 854c409db (gnpa, Q2 FY27 here): consolidated 2.0 in the results filing, standalone 1.0 in the deck."""
+    assert _bank_cell(BASE)["value"] == 2.0 and _bank_cell(BASE)["basis"] == "consolidated"
+    later_standalone = BASE + [_g(1.5, "standalone", "Results filing", "res28", filed=date(2027, 11, 3))]
+    c = _bank_cell(later_standalone)
+    assert c["value"] == 2.0 and c["basis"] == "consolidated"                 # a standalone restatement never enters a consolidated cell
+    second_deck = BASE + [_g(1.5, "standalone", "Investor presentation", "deck2")]
+    c = _bank_cell(second_deck)
+    assert c["value"] == 2.0 and c.get("reason") != "documents_disagree"     # a standalone dispute never blanks the consolidated figure
+    restated_shown = BASE + [_g(2.4, "consolidated", "Results filing", "res28", filed=date(2027, 11, 3), quote="GNPA (restated) 2.4%")]
+    c = _bank_cell(restated_shown)
+    assert c["value"] == 2.4 and c["document"]["link"] == "res28" and c["restated"] is True
+
+
+def test_a_later_filing_settles_a_disagreement_on_the_shown_basis():
+    """Two of the quarter's own documents disagree on the shown basis, and a later filing prints the quarter again: the newest filing's figure
+    is the confirmation and is shown, on that basis; never a blank."""
+    disputed = BASE + [_g(2.3, "consolidated", "Investor presentation", "deck-c")]
+    assert _bank_cell(disputed)["reason"] == "documents_disagree"
+    settled = disputed + [_g(2.3, "consolidated", "Results filing", "res28", filed=date(2027, 11, 3))]
+    c = _bank_cell(settled)
+    assert c["value"] == 2.3 and c["document"]["link"] == "res28" and c["basis"] == "consolidated"
+
+
+def test_settle_is_one_function_over_the_chosen_rows_for_whoever_lands_second():
+    from finlit.kpireg import service as S
+    chosen = S.pick(BASE + [_g(2.3, "consolidated", "Investor presentation", "deck-c")])
+    out, split, newer = S.settle(BASE + [_g(2.3, "consolidated", "Investor presentation", "deck-c")], chosen)
+    k = ("ZZBANK", "gnpa", date(2026, 9, 30))
+    assert set(split) == {k} and {d["link"] for d in split[k]} == {"res", "deck-c"} and newer == {}
