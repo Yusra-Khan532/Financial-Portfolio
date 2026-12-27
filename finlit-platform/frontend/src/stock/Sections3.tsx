@@ -12,6 +12,7 @@ import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
+import { OneOffMark } from "./oneOffMark";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -69,6 +70,7 @@ export function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Rati
       {/* task #502 (dev-44 R13): the date ("As of 02 Dec 2026", "TTM") has its own line under the value; beside it, it wrapped into the figure */}
       <div className="mtr-v">{fmtUnit(x, e.unit)}</div>
       {e.period !== "latest" && <div className="mtr-as">{houseDate(e.period)}</div>}
+      <OneOffMark r={r} k={m.key} />
       {m.outcome && <div className="mtr-lv">Level: {m.words[zone].toLowerCase()}, {levelRange(m, zone, e.unit)}</div>}
       <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${pill}${m.outcome ? `, level ${m.words[zone].toLowerCase()}` : ""}`}>
         <span style={{ left: 0, width: `${a}%`, background: v(zc[0]) }} /><span style={{ left: `${a}%`, width: `${b - a}%`, background: v(zc[1]) }} /><span style={{ left: `${b}%`, width: `${100 - b}%`, background: v(zc[2]) }} />
@@ -184,7 +186,7 @@ export function OneOffLines({ r }: { r: Ratios }) {
     return text && shown ? [{ k, label: shown.label, line: text }] : [];
   });
   if (!items.length) return null;
-  return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k}><b>{x.label}</b> {x.line}</li>)}</ul>;
+  return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k} id={`oneoff-${x.k}`}><b>{x.label}</b> {x.line}</li>)}</ul>;
 }
 
 export function RatiosSection({ r, lender = false, sector, industry, labels }: { r?: Ratios; lender?: boolean; sector?: string | null; industry?: string | null; labels?: (string | null | undefined)[] }) {
