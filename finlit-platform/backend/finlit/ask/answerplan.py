@@ -51,9 +51,25 @@ def headings(question: str, kind: str) -> Tuple[str, str]:
     return "What went well", "What did not"
 
 
-def plan(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Optional[Dict[str, Any]]:
-    """{type, blocks, sides} for a question, or None when it needs no document of its own (a greeting, the member's own holdings, outside
-    markets). A one-figure question keeps its one line."""
+# a wrong kind of answer is worse than a plain one: each kind is given only to a question that asks for it
+_CONCEPT = re.compile(r"\bdifference between\b|\bwhat (?:is|are|does|do) (?:an? |the meaning of )|\bmeaning of\b|\bwhat do(?:es)? .{1,80}\b(?:mean|tell|say about|signal)\b|"
+                      r"\bhow (?:is|are) .{1,60}\b(?:calculated|worked out)\b", re.I)
+_DEFINE = re.compile(r"^(?:what(?:'s| is| are)|explain|define) (?!happening|the )(?!.*\brisks?\b)[\w/&' -]{2,60}\??$", re.I)
+_SECTOR = re.compile(r"\b(?:explain|tell me about|overview of|describe|understand|what drives|how is)\b.{0,80}\b(?:sector|industry)\b|"
+                     r"\bhow (?:do|does) (?:an? )?[\w &-]{2,40}\b(?:company|companies|banks?|insurers?|business(?:es)?|makers?) (?:make|earn) money\b", re.I)
+_GROUP_MOVED = re.compile(r"\bwhy (?:have|has|did|are|is) .{1,80}\bmov(?:ed|ing|e)\b", re.I)
+_WHICH = re.compile(r"\bwhich (?:[\w-]+ ){0,3}(?:companies|stocks|banks|funds|firms)\b.*\b(?:most|least|highest|lowest|largest|biggest|fastest|best|worst)\b", re.I)
+_NO_MEASURE = re.compile(r"\b(?:exposed|affected|benefit\w*|hit)\b", re.I)
+_ABOUT = re.compile(r"\b(?:tell me (?:more )?about|overview|what does .{1,60} do\b|how (?:is|are) .{1,60}\b(?:doing|performing|placed)|analy[sz]e|analysis|explain|describe|introduce|"
+                    r"good company|fundamentals?|review|who (?:is|are)|ke baare)\b", re.I)
+_LINE_ASKED = re.compile(r"\b(?:asset quality|order ?book|(?:profit|operating|net|gross) margins?|debt|roe|roce|gross npa|net npa|nim|casa|market share)\b", re.I)
+_THAT = re.compile(r"\b(?:explain|simplify|say|tell me) (?:that|this|it)\b(?! company| stock| share| business)", re.I)      # about the last answer, not a kind of its own
+_I_HOLD = re.compile(r"\bi (?:hold|own)\b|\bam i missing\b|\bmore diversified\b", re.I)
+
+
+def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
+    """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
+    named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
     q = " ".join((question or "").split())
     kind = blueprints.kind_of(q, kinds, bank)
     if kind == "move" and _LINE.search(q) and not re.search(r"\b(?:share|stock) ?price\b|\bshares?\b|\bstocks?\b", q, re.I):
@@ -61,25 +77,40 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Option
     if not q or kind in ("greeting", "mine"):
         return None
     company = bool({"company", "financials"} & set(kinds))
+    typ: Optional[str] = None
     if advice_intent(q):
         typ = "advice"
-    elif kind == "lookup" or (kind == "howto" and not company):
-        typ = OF_KIND[kind]
+    elif _I_HOLD.search(q) or _THAT.search(q):
+        return None
+    elif (_CONCEPT.search(q) and named < 2) or (not company and _DEFINE.search(q) and not _SECTOR.search(q)):
+        typ = "concept"
     elif _SAID.search(q):
         typ = "management"
-    elif kind in ("move", "compare", "compare_concept", "valuation"):
+    elif _SECTOR.search(q):
+        typ = "sector"
+    elif kind == "lookup" or (kind == "howto" and not company):
         typ = OF_KIND[kind]
-    elif _RANK.search(q):
-        typ = "ranking"
-    elif company and _LATELY.search(q):
+    elif kind == "move" or _GROUP_MOVED.search(q):
+        typ = "move"
+    elif kind == "compare_concept":
+        typ = "comparison" if named else "concept"
+    elif kind in ("compare", "valuation"):
+        typ = OF_KIND[kind]
+    elif _RANK.search(q) or _WHICH.search(q):
+        typ = None if _NO_MEASURE.search(q) else "ranking"
+    elif not company:
+        typ = None
+    elif _LATELY.search(q):
         typ = "lately"
-    elif company and _CHANGED.search(q):
+    elif _CHANGED.search(q):
         typ = "change"
-    elif company and _MEASURE.search(q):
+    elif kind in ("results", "bank_results"):
+        typ = "results"
+    elif _MEASURE.search(q) or _LINE_ASKED.search(q):
         typ = "measure"
-    elif kind in OF_KIND:
-        typ = OF_KIND[kind]
-    else:
+    elif _RISKS.search(q) or _ABOUT.search(q) or len(q.split()) <= 3:
+        typ = "overview"
+    if typ is None:
         return None
     blocks = ("verdict", "sources") if typ == "figure" else ("verdict", "scope", *BLOCKS[typ], *_CLOSE)
     return {"type": typ, "blocks": blocks, "sides": headings(q, typ)}

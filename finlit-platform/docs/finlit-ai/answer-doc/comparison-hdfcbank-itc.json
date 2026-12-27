@@ -1525,13 +1525,13 @@
      "about": "bridge"
     },
     {
-     "claim": "ITC: sales rose but operating profit fell.",
-     "meaning": "Sales were {b.rev.by} higher and operating profit {b.op.by} lower; FinLit's figures don't show why.",
-     "about": "margin"
+     "claim": "HDFC Bank: lending income grew faster than other income.",
+     "meaning": "Net interest income rose {a.nii.by}, while other income rose {a.oi.by}."
     },
     {
-     "claim": "HDFC Bank: the core business grew.",
-     "meaning": "Net interest income rose {a.nii.by}, while other income rose {a.oi.by}."
+     "claim": "ITC: before one-off items, profit before tax fell.",
+     "meaning": "Profit before tax fell {b.pbx.by} without them and fell {b.pbt.by} with them.",
+     "about": "one-off"
     }
    ]
   },

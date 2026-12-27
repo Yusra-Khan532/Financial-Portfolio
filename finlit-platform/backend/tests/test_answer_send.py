@@ -230,3 +230,24 @@ async def test_why_a_share_moved_is_answered_from_its_prices_filings_and_the_ind
     assert ("/api/indices/NIF50/history", {"years": 2}) in asked and not any("financials" in p for p, _ in asked)
     assert "is not held" in D.to_text(await S.build(Moves(fail=("NIF50",)), "Why did ITC fall last month?"))
     assert await S.build(Moves(fail=("price-1Y",)), "Why did ITC fall last month?") is None
+
+
+async def test_tata_motors_is_two_listed_companies_and_both_are_answered(monkeypatch):
+    from test_answer_compare import FIVE, RATIOS
+    full = {"MARUTI": "Maruti Suzuki India Limited", "TMCV": "Tata Motors Limited", "TMPV": "Tata Motors Passenger Vehicles Limited"}
+
+    class Listed(GW):
+        async def json(self, path, params=None, **k):
+            sym = path.split("/")[3]
+            return FIVE[sym] if path.endswith("/financials") else RATIOS[sym] if path.endswith("/ratios") else {"industry": "Trucks" if path.endswith("TMCV") else "Automobiles"} if "taxonomy" in path else {"profile": {"name": full.get(sym)}}
+
+    async def load(gw):
+        return S.companies.index_from([[k, v] for k, v in full.items()])
+    monkeypatch.setattr(S.companies, "load", load)
+    doc = await S.build(Listed(), "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.")
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "| Measure | Maruti Suzuki | Tata Motors CV | Tata Motors PV |" in text and "two listed companies since its demerger" in text
+    assert text.startswith("These are ") and "margins don't rank" in text.split("\n")[0] and "Tata Motors CV swung to a profit" in text.split("\n")[0]
+    alone = await S.build(Listed(), "How were Tata Motors results?")
+    assert alone["type"] == "comparison" and "Tata Motors CV" in D.to_text(alone)
+    assert (await S.build(Listed(), "How were Tata Motors Passenger Vehicles results?"))["subject"]["id"] == "TMPV"

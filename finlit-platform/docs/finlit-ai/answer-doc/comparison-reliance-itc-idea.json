@@ -2269,7 +2269,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}, ITC's net profit fell {b.np.by} and Vodafone Idea made a loss."
+   "text": "These are three different businesses, so their margins don't rank. In the Sep 2026 quarter, Reliance Industries' net profit rose {a.np.by}; ITC's net profit fell {b.np.by}; Vodafone Idea made a loss."
   },
   {
    "kind": "scope",
@@ -2602,9 +2602,14 @@
      "about": "bridge"
     },
     {
-     "claim": "Vodafone Idea: operating profit did not cover interest and depreciation.",
-     "meaning": "It was {c.op.now}, against {c.fin.now} of interest and {c.dep.now} of depreciation.",
-     "about": "cover"
+     "claim": "Reliance Industries: less of each rupee of sales was kept.",
+     "meaning": "Operating profit rose {a.op.by}, while revenue rose {a.rev.by}.",
+     "about": "margin"
+    },
+    {
+     "claim": "ITC: before one-off items, profit before tax fell.",
+     "meaning": "Profit before tax fell {b.pbx.by} without them and fell {b.pbt.by} with them.",
+     "about": "one-off"
     }
    ]
   },

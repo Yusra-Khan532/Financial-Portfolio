@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
@@ -48,7 +49,13 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed."""
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
-    plan = answerplan.plan(question, ["company"])
+    split = ""
+    if companies.demerger_note(question):                  # one name, two listed companies since a demerger: both, whichever the list matched
+        _, listed = await companies.load(gw)
+        both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
+        named += [s for s in both if s in listed and s not in named]
+        split = "Tata Motors is two listed companies since its demerger, so both are here: passenger vehicles (PV) and commercial vehicles (CV)."
+    plan = answerplan.plan(question, ["company"] if named or page_symbol else [], named=len(named))
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in ("results", "comparison", "move"):
         return None
     page = ""
@@ -62,7 +69,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif len(syms) > 1:
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
-        doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]})
+        doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split)
     elif len(syms) == 1 and plan["type"] == "results":
         c = await _company(gw, syms[0], pool, quote=question)
         doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"])
@@ -82,7 +89,13 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
         return None
 
 
+# since the Tata Motors demerger the commercial vehicle company carries the old name alone: told apart by what it makes
+MEANT = {"TMCV": "Tata Motors Commercial Vehicles"}
+
+
 def _name(stock: Any, sym: str) -> str:
+    if sym in MEANT:
+        return MEANT[sym]
     name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or sym).split())
     for end in (" Limited", " Ltd.", " Ltd"):
         name = name.removesuffix(end)
@@ -112,6 +125,8 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     industry = str((sector or {}).get("industry") or "")
     name = _name(stock, sym)
     short = name.replace("Passenger Vehicles", "PV").replace("Commercial Vehicles", "CV")
+    if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
+        short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
             "ratios": rat, "said": said}
 

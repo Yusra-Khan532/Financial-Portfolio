@@ -442,6 +442,10 @@
            "type": "string",
            "minLength": 1
           },
+          "best": {
+           "type": "string",
+           "minLength": 1
+          },
           "good": {
            "enum": [
             "up",

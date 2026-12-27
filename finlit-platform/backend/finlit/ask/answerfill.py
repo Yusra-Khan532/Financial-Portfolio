@@ -315,9 +315,9 @@ def findings(x: _Lines, when: str) -> List[Finding]:
             up = nii > 0 and nii > p
             if x.kind == "bank":
                 out.append(Finding(up, abs((v("nii") or 0) - (then("nii") or 0)),
-                                   ("The core business grew. " if nii > 0 else "The core income fell. ")
+                                   (f"Lending income grew {'faster' if up else 'more slowly'} than other income. " if nii > 0 else "Lending income fell. ")
                                    + _pair(x, "nii", other, when) + since + ".",
-                                   ("the core lending income grew" if up else "other income grew faster than the core lending income" if nii > 0 else "the core lending income fell"),
+                                   ("lending income grew faster than other income" if up else "other income grew faster than lending income" if nii > 0 else "lending income fell"),
                                    "Whether net interest income keeps growing faster than expenses.", "What is net interest income?"))
             elif rev is not None and abs(p - rev) >= 0.3:
                 up = rev > p

@@ -223,6 +223,8 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
             p.append(f"table row {i + 1}: a cell with no column")
         for k in keys:
             v = got.get(k)
+            if r.get("best") is not None and k == keys[0] and (r.get("good") not in ("up", "down") or "cell" not in (got.get(r["best"]) or {})):
+                p.append(f"table row {i + 1}: a best value on a row that is not ranked")
             if not isinstance(v, dict) or not (v.get("cell") or v.get("text") or v.get("blank")):
                 p.append(f"table row {i + 1}, {k}: empty with no reason")
     return p
@@ -495,7 +497,7 @@ def schema() -> Dict[str, Any]:
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
-              rows=arr(obj(["cells"], group=text, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
+              rows=arr(obj(["cells"], group=text, best=text, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text), 2, 5)),

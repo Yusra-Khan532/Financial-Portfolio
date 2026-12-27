@@ -49,7 +49,7 @@ def test_any_two_or_three_companies_give_a_sound_document(syms):
     assert "Size and growth" in groups(doc) or len({bool(NAMES[s][1]) for s in syms}) == 2          # a year's profit bent by one-offs is no size
     kinds, lossmaker = {bool(NAMES[s][1]) for s in syms}, {"IDEA", "TMPV"} & set(syms)
     assert (block(doc, "chart") is None) == (len(kinds) == 2 and bool(lossmaker))      # a loss has no growth line beside a lender; else there is a picture
-    said = [p["claim"].split(": ")[0] for p in block(doc, "points")["items"]]
+    said = [p["claim"].split(": ")[0] for p in block(doc, "points")["items"] if p.get("about") != "pair"]
     assert {who(s)["short"] for s in syms} == set(said) and max(map(said.count, said)) <= 2          # every company is heard, none takes over
     for i, s in enumerate(syms):
         assert doc["cells"][f"{'abc'[i]}.np.now"]["value"] == FIVE[s]["quarterly"]["pl"]["rows"]["net_profit"][-1]
@@ -68,6 +68,30 @@ def test_two_car_makers_are_compared_over_the_year_and_then_the_quarter():
     assert "Tata Motors PV is larger by sales" in v and "net profit fell 26.4%" in v and "made a loss after a one-off charge" in v and len(v.split()) <= 45
     assert "Tata Motors PV is Tata Motors Passenger Vehicles." in block(doc, "scope")["text"]
     assert block(doc, "followups")["items"][0]["text"] == "Why did Maruti Suzuki's operating margin fall over the year?"
+
+
+def test_the_best_value_is_named_only_where_a_row_can_be_ranked():
+    def best(doc):
+        return {r["cells"]["name"]["text"]: r.get("best") for r in block(doc, "table")["rows"]}
+    b = best(compare("MARUTI", "TMPV"))
+    assert b["Operating margin, last 12 months"] == "a" and b["Debt against equity, last 12 months"] == "a"          # less debt is the stronger figure
+    assert b["Sales, last 12 months"] is b["Net profit"] is b["P/E, last 12 months"] is None                        # size and price are not strength
+    assert not any(best(compare("RELIANCE", "ITC", "IDEA")).values()) and not any(best(compare("HDFCBANK", "ITC")).values())
+    doc = compare("MARUTI", "TMPV")
+    block(doc, "table")["rows"][0]["best"] = "a"
+    assert any("not ranked" in p for p in D.validate(doc))
+
+
+def test_what_stands_out_is_the_pair_first_then_each_and_nothing_twice():
+    said = [p["claim"] for p in block(compare("MARUTI", "TMPV"), "points")["items"]]
+    assert said[0].startswith("Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.")
+    assert sum("other income" in s for s in said) == 1
+
+
+def test_a_company_that_owes_more_than_it_owns_says_so():
+    fin = {**FIVE["IDEA"], "yearly": {"bs": {"rows": {"total_equity": [100.0, -70320.0]}}}}
+    t = table(C.compare([who("RELIANCE"), who("ITC"), who("IDEA", fin=fin)]))
+    assert t["Debt against equity, last 12 months"]["c"] == "no ratio: its equity is below zero"
 
 
 def test_a_ratio_made_from_a_year_bent_by_one_offs_is_not_shown():

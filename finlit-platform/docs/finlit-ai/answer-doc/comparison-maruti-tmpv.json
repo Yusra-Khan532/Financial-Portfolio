@@ -1696,6 +1696,7 @@
     },
     {
      "group": "What it keeps",
+     "best": "a",
      "good": "up",
      "cells": {
       "name": {
@@ -1714,6 +1715,7 @@
     },
     {
      "group": "Strength",
+     "best": "a",
      "good": "down",
      "cells": {
       "name": {
@@ -1732,6 +1734,7 @@
     },
     {
      "group": "Strength",
+     "best": "a",
      "good": "up",
      "cells": {
       "name": {
@@ -1768,6 +1771,7 @@
     },
     {
      "group": "The latest quarter",
+     "best": "a",
      "good": "up",
      "cells": {
       "name": {
@@ -1909,6 +1913,10 @@
    "title": "What stands out",
    "items": [
     {
+     "claim": "Where each has the higher or stronger figure: Tata Motors PV on sales; Maruti Suzuki on operating margin, lower debt and interest cover.",
+     "about": "pair"
+    },
+    {
      "claim": "Maruti Suzuki: lower other income took away the most: {a.oi.effby} of the {a.pbt.effby} fall in profit before tax.",
      "about": "bridge"
     },
@@ -1918,13 +1926,9 @@
      "about": "one-off"
     },
     {
-     "claim": "Tata Motors PV: higher operating profit added the most: {b.op.effby}, more than the whole {b.pbt.effby} cut in the loss before tax.",
-     "about": "bridge"
-    },
-    {
-     "claim": "Maruti Suzuki: less came from other income.",
-     "meaning": "Other income fell {a.oi.by}, while operating profit fell {a.op.by}.",
-     "about": "other income"
+     "claim": "Maruti Suzuki: sales rose but operating profit fell.",
+     "meaning": "Sales were {a.rev.by} higher and operating profit {a.op.by} lower; FinLit's figures don't show why.",
+     "about": "margin"
     }
    ]
   },

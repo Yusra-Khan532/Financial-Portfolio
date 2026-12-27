@@ -1499,6 +1499,7 @@
     },
     {
      "group": "Size and growth",
+     "best": "b",
      "good": "up",
      "cells": {
       "name": {
@@ -1517,6 +1518,7 @@
     },
     {
      "group": "What it keeps",
+     "best": "b",
      "good": "up",
      "cells": {
       "name": {
@@ -1535,6 +1537,7 @@
     },
     {
      "group": "What it keeps",
+     "best": "b",
      "good": "up",
      "cells": {
       "name": {
@@ -1589,6 +1592,7 @@
     },
     {
      "group": "The latest quarter",
+     "best": "b",
      "good": "up",
      "cells": {
       "name": {
@@ -1625,6 +1629,7 @@
     },
     {
      "group": "The latest quarter",
+     "best": "b",
      "good": "up",
      "cells": {
       "name": {
@@ -1694,6 +1699,10 @@
    "title": "What stands out",
    "items": [
     {
+     "claim": "Where each has the higher or stronger figure: HDFC Bank on income from lending; Bajaj Finance on profit growth and return on equity.",
+     "about": "pair"
+    },
+    {
      "claim": "HDFC Bank: higher net interest income added {a.nii.effby}, but higher other costs took away {a.oth.effby}.",
      "about": "bridge"
     },
@@ -1702,13 +1711,8 @@
      "about": "bridge"
     },
     {
-     "claim": "HDFC Bank: the core business grew.",
+     "claim": "HDFC Bank: lending income grew faster than other income.",
      "meaning": "Income after interest paid rose {a.nii.by}, while other income rose {a.oi.by}."
-    },
-    {
-     "claim": "Bajaj Finance: income outran costs.",
-     "meaning": "Total expenses rose {b.exp.by}, while total income rose {b.inc.by}.",
-     "about": "costs"
     }
    ]
   },
