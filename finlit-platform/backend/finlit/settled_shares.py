@@ -84,7 +84,7 @@ def on_quote(quote: Dict[str, Any], symbol: Any, today: Optional[date] = None) -
     """The quote with its settled market value (None while it is being checked); the same object for every other company. Pure."""
     if not quote or not covers(symbol):
         return quote
-    return {**quote, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
+    return {**{k: v for k, v in quote.items() if k != "capHold"}, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
 
 
 def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = None) -> bool:
@@ -95,6 +95,7 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
         return False
     cap, source, words = value(symbol, q.get("price"), today)      # type: ignore[misc]
     q["marketCapCr"] = cap
+    q.pop("capHold", None)      # a bonus day's hold (capmove): the row is the later word
     if isinstance(summary.get("profile"), dict):
         summary["profile"].update(marketCapCr=cap, marketCapSource=source, marketCapNote=words)
     for m in summary.get("keyMetrics") or []:

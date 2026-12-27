@@ -60,6 +60,11 @@ def test_a_settled_count_wins_over_a_hold(reliance_bundle, monkeypatch):
     b["heldQuote"] = {"price": 1100.0, "marketCapCr": None, "asOf": f"{day}T09:16:00+05:30", "capHold": hold}
     s = build(b)["summary"]
     assert s["quote"]["marketCapCr"] == s["profile"]["marketCapCr"] == round(s["quote"]["price"] * 100, 2) and s["profile"]["marketCapSource"] == "filing"
+    assert "capHold" not in s["quote"] and "being checked" not in json.dumps([s["profile"], s["keyMetrics"], s["quote"]])
+    stored = {"quote": {"price": 1200.0, "marketCapCr": None, "capHold": hold}, "profile": {"symbol": "RELIANCE", "marketCapSource": "checking", "marketCapNote": CM.note(hold)},
+              "keyMetrics": [{"key": "market_cap", "value": None, "period": "Today"}]}
+    worker.one_market_cap(stored)                                                                             # the quote job, on a report stored while it was held
+    assert stored["quote"] == {"price": 1200.0, "marketCapCr": 120000.0} and stored["profile"]["marketCapSource"] == "filing" and stored["keyMetrics"][0]["value"] == 120000.0
     assert s["quote"]["changePct"] is None and s["quote"]["changeNote"]                                      # the day's change is left out all the same
     at = datetime(2026, 12, 24, 15, 30, tzinfo=IST)
     r = {"symbol": "RELIANCE", "price": 1200.0, "change_pct": -50.0, "market_cap": 9.0, "traded_at": at}
