@@ -1197,7 +1197,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = await filing_words.with_words(app.state.store.pool, symbol, jsonx.loads(hit[0]))
             return jsonx.dumps(body), filing_words.words_etag(hit[1], body)
         except Exception:
-            logging.getLogger("finlit.api").exception("events: the filings' words were not read for %s; served as stored", symbol)
+            logging.getLogger("finlit.api").exception("events: the filings' words were not read; served as stored")   # fixed text: no request value in a log line
             return hit
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
