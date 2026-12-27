@@ -89,7 +89,7 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
     when it was last mailed. A server that is down cannot mail: the outside check does that.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
-- **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)
+- **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance); the summary also lists each page's p95 and max (`http_req_duration{page:...}`, 27 Dec 2026), which name the slow page. Only the overall limit decides red or green
   or more than 1% failed. Open the run's summary artifact; compare with the previous week.
 - **Recovery** emails follow automatically once checks pass again.
 

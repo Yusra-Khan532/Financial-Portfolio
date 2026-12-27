@@ -39,11 +39,15 @@ def k6_body(run: str, summary: dict, code: int, vus: int) -> dict:
     failed = (m.get("http_req_failed") or {}).get("value")
     if failed is None:
         failed = (m.get("http_req_failed") or {}).get("rate")
+    # 27 Dec 2026: each page's p95 and max (smoke.js tags every request with its page), so a red night shows which page was slow
+    pages = {k[len("http_req_duration{page:"):-1]: {"p95Ms": v.get("p(95)"), "maxMs": v.get("max")}
+             for k, v in m.items() if k.startswith("http_req_duration{page:") and k.endswith("}") and isinstance(v, dict)}
     run_url = os.environ.get("RUN_URL") or None
     return {"kind": "k6", "k6": {"run": run, "passed": code == 0, "requests": int((m.get("http_reqs") or {}).get("count") or 0),
                                  "p95Ms": dur.get("p(95)"), "avgMs": dur.get("avg"),
                                  "errorPct": round(100.0 * failed, 2) if isinstance(failed, (int, float)) else None,
-                                 "vus": vus, "runUrl": run_url if run_url and run_url.startswith("https://github.com/") else None}}
+                                 "vus": vus, "runUrl": run_url if run_url and run_url.startswith("https://github.com/") else None,
+                                 **({"pages": pages} if pages else {})}}
 
 
 FROM = "FinLit Alerts <alerts@finlitventures.com>"
