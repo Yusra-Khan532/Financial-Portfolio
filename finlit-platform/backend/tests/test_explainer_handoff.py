@@ -242,3 +242,32 @@ def test_a_question_owners_held_kind_names_is_never_the_explainers(three, monkey
     monkeypatch.setitem(sys.modules, "finlit.ask.owners", fake)
     assert X.owns("Has Freshfield Power's CFO cut costs to lift profit?") is False
     assert X.owns("Has Freshfield Power cut costs to lift profit?") is True
+
+
+# The coordinator's leftovers (27 Dec 2026, on 79822dc4), each with a near miss
+@pytest.mark.parametrize("q,owned", [
+    ("What did the analysts ask Freshfield Power's management?", False),       # the call: what its management was asked and said
+    ("What would an analyst check first at Freshfield Power?", True),          # a reader's first checks
+    ("What is the record date for Freshfield Power's dividend?", False),       # a date: the held rung
+    ("What dividend yield does Freshfield Power give?", True),                 # one figure
+    ("What dividend payout ratio does Freshfield Power keep?", True),
+    ("Compare Freshfield Power's margins before and after 2024", True),        # the company's own periods
+    ("Compare Freshfield Power's profit between 2023 and 2025", True),
+    ("Compare Freshfield Power's margins with its peers", False),              # the comparison path
+])
+def test_the_leftovers_and_their_near_misses(three, q, owned):
+    assert X.owns(q) is owned, (q, X.own_sign(q), X.asked_no_line(q))
+
+
+async def test_a_question_naming_no_company_never_reaches_the_explainer_end_to_end(three, monkeypatch):
+    # owns() alone would own "How do I calculate a company's margin?" (a money word, no company); the ladder's one-company count keeps it out
+    q = "How do I calculate a company's margin?"
+    assert X.owns(q) is True
+    calls = []
+
+    async def spy(*a, **k):
+        calls.append(a)
+        return None
+    monkeypatch.setattr(X, "default_card", spy)
+    got = await ladder.no_model(GW(ROUTES), q, named=[], reads=[], read_more=False)
+    assert calls == [] and got["text"]

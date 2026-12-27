@@ -506,7 +506,8 @@ _ASKED_ALWAYS = (
      r"board meeting|results? date)\b|\b(?:agm|egm|record date|ex-date|book closure) (?:date|kab)\b|\bdividend (?:date|record date|payment date|kab)\b|"
      r"\bex-dividend\b|\bwhen is (?:the |its )?(?:agm|egm)\b|\b(?:agm|egm)\b", "its meeting, record and listing dates"),
     (r"\bwhen (?:are|is|will|do|does) .{0,40}?\bresults?\b|\bresults? (?:date|kab)\b|\bresults? kab\b", "the date of its next results"),
-    (r"\b(?:what|how much|which) dividends?\b|\bdividends? (?:paid|declared|history|kitna|per share)\b|"
+    (r"\brecord date\b|\bex-date\b|\bex date\b|\bbook closure\b", "its meeting, record and listing dates"),
+    (r"\b(?:what|how much|which) dividends?\b(?! yield| payout| cover)|\bdividends? (?:paid|declared|history|kitna|per share)\b|"
      r"\b(?:did|has|have|will|when) .{0,40}?\b(?:pay|paid|declare\w*|announce\w*) .{0,20}?\bdividends?\b|\b(?:last|latest|recent|interim|final) dividends?\b|"
      r"\bdividends? (?:diya|diye|di|mila|mile|de\w*)\b",
      "its dividends and their dates"),
@@ -523,7 +524,8 @@ _ASKED_ALWAYS = (
     (r"\bhow many (?:employees|people work|staff|plants|factories)\b", "counts of its employees or plants"),
     (r"\b(?:annual report|presentation|transcript|filing)\b.{0,40}?\b(?:say|said|says|mention\w*|talk\w*)\b", "the text of its reports and presentations"),
     (r"\b(?:management|ceo|cfo|md|chairman|chairperson|promoters?|the call|concall|con-call|earnings call)\b"
-     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b", "what its management said in calls or guidance"),
+     r".{0,40}?\b(?:say|said|says|guided|commented|talk\w*)\b|\banalysts? (?:ask|asked|asking|question\w*)\b|"
+     r"\bquestions? (?:on|in|during|at) the (?:call|concall|earnings call)\b", "what its management said in calls or guidance"),
     (r"\b(?:any|latest|recent) news\b|\bnews (?:on|about|of|from)\b|\bpress releases?\b|\bannouncements?\b|\bkhabar\w*\b|\bsamachar\b",
      "its latest news and announcements"),
     (r"\bauditors?\b", "its auditors"),
@@ -638,7 +640,8 @@ def own_sign(question: str) -> bool:
 
 _OWN_PERIODS = re.compile(r"\b(?:this|last|previous|prior|same|latest) (?:quarter|year)\b|\b(?:quarter|year) (?:and|vs|versus|on|to) (?:the )?"
                           r"(?:last|previous|prior)\b|\bq[1-4]\b.{0,20}?\bq[1-4]\b|\bfy ?\d{2,4}\b.{0,20}?\bfy ?\d{2,4}\b|\byear on year\b|"
-                          r"\bquarter on quarter\b|\byoy\b|\bqoq\b|\bpichhl[aei] (?:quarter|saal)\b", re.I)
+                          r"\bquarter on quarter\b|\byoy\b|\bqoq\b|\bpichhl[aei] (?:quarter|saal)\b|\bbefore and after\b|"
+                          r"\b(?:19|20)\d{2}\b.{0,20}?\b(?:19|20)\d{2}\b|\bsince (?:19|20)\d{2}\b|\bover (?:the )?(?:years|quarters)\b", re.I)
 _OTHERS = re.compile(r"\bpeers?\b|\brivals?\b|\bcompetitors?\b|\bcompetition\b|\bindustry\b|\bsector\b|\bothers\b|\bother (?:companies|banks|firms)\b|"
                      r"\bindex\b|\bnifty\b|\bsensex\b|\bmarket\b", re.I)
 
