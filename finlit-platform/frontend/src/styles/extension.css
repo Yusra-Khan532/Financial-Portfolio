@@ -9,6 +9,9 @@
 .ext-card p { margin: 0 0 12px; color: var(--muted); max-width: none; }
 .ext-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: var(--ui-r-pill); padding: 4px 12px; font-size: var(--fs-12); font-weight: 700; border: 1px solid var(--border); background: var(--s2); color: var(--muted); }
 .ext-badge.ok { color: var(--gain); border-color: var(--gain); background: color-mix(in srgb, var(--gain) 12%, var(--s1)); }
+.ext-badge.ext-old { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+.ext-upd { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 10px; color: var(--muted); }
+.ext-upd b { color: var(--text); }
 .ext-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
 .ext-hero > .ext-card { justify-content: flex-start; }   /* the first box now holds the four-line list, so it starts at the top like the example card (task #66) */
 .ext-hero > .ext-card > .ext-btns { margin-top: auto; padding-top: 14px; }   /* the button sits at the bottom edge of the box */
