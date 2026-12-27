@@ -1,0 +1,113 @@
+"""The member's own mix of companies (C3.1 to C3.3 of the owner's 35; the plan approved on 27 Dec 2026 with the coordinator's five changes):
+verdict first, scope second, what the mix leans on and never a judgement of the member, two sides for C3.1, equal amounts said and "Tell me the
+amounts" offered, C3.2 not repeating C3.1, FinLit choosing no investments, and the document private (never to the word writer). The companies'
+figures are the local live data pack's (27 Dec 2026); the risk lines and the Nifty 500's weights are FinLit Learn's own, as the pack holds them."""
+from __future__ import annotations
+
+import pytest
+
+from finlit.ask import answerdoc as D, answermix as M
+
+C31 = "I hold HDFC Bank, Infosys and ITC. What are the main risks in this mix?"
+C32 = "What would make it more diversified, in general terms?"
+C33 = "Which sectors am I missing?"
+HELD = [{"symbol": "HDFCBANK", "name": "HDFC Bank", "sector": "Financial Services", "industry": "Banks", "basic_industry": "Private Sector Bank",
+         "market_cap": 1327849.62, "roe": 13.27, "debt_to_equity": None, "report": "2026-12-27"},
+        {"symbol": "INFY", "name": "Infosys", "sector": "Information Technology", "industry": "IT - Software",
+         "basic_industry": "Computers - Software & Consulting", "market_cap": 439105.53, "roe": 31.03, "debt_to_equity": 0.0, "report": "2026-12-27"},
+        {"symbol": "ITC", "name": "ITC", "sector": "Fast Moving Consumer Goods", "industry": "Diversified FMCG", "basic_industry": "Diversified FMCG",
+         "market_cap": 370276.78, "roe": 26.44, "debt_to_equity": 0.0, "report": "2026-12-27"}]
+GOLD = ("free", "paid")
+
+
+@pytest.mark.parametrize("q, k", [(C31, "risks"), ("I own TCS and Wipro; how risky is this mix?", "risks"), (C32, "diversify"), (C33, "missing"),
+                                  ("My portfolio has HDFC Bank and ICICI Bank. What does it depend on?", "risks"),
+                                  ("What are the risks of HDFC Bank?", None), ("Which sector is the largest in the Nifty 500?", None)])
+def test_the_three_questions_are_read(q, k):
+    assert M.kind(q) == k
+
+
+def test_a_follow_up_takes_the_companies_named_before():
+    assert M.carried(C32, [C31]) == "I hold HDFC Bank, Infosys and ITC. What would make it more diversified, in general terms?"
+    assert M.carried(C33, [C32, C31]) == "I hold HDFC Bank, Infosys and ITC. Which sectors am I missing?"
+    assert M.carried(C33, ["What is a REIT?"]) == C33                         # no mix named before: as asked
+    assert M.carried("What are the risks of HDFC Bank?", [C31]) == "What are the risks of HDFC Bank?"
+
+
+def _doc(q, levels=GOLD):
+    d = M.mix(q if "I hold" in q else M.carried(q, [C31]), HELD, levels)
+    assert d is not None and D.validate(d) == [], D.validate(d) if d else None
+    return d
+
+
+@pytest.mark.parametrize("levels", [GOLD, ("free",)])
+@pytest.mark.parametrize("q", [C31, C32, C33])
+def test_every_document_is_valid_private_and_starts_with_its_verdict_then_scope(q, levels):
+    d = _doc(q, levels)
+    kinds = [b["kind"] for b in d["blocks"]]
+    assert kinds[:2] == ["verdict", "scope"] and d["private"] is True and D.is_private(d)
+    assert "read as equal amounts, since none were given" in d["blocks"][1]["text"]
+    low = D.to_text(d).lower()
+    assert not any(w in low for w in ("well diversified", "poorly diversified", "you should", "we recommend", "buy ", "sell "))
+
+
+def test_c31_says_what_the_mix_leans_on_with_each_industrys_risk_line():
+    d = _doc(C31)
+    text = D.to_text(d)
+    assert text.splitlines()[0] == ("These three companies are in three different sectors, but all three are large companies, each worth ₹3,70,277 "
+                                    "crore or more, so a fall in the whole market would touch them all.")
+    sides = next(b for b in d["blocks"] if b["kind"] == "twosides")
+    assert sides["left"]["title"] == "What this mix spreads" and sides["right"]["title"] == "What it leans on"
+    assert sides["right"]["points"] == [
+        "HDFC Bank (Banks): Deposit costs, unsecured-loan stress and the new loss rules are the risks to watch.",
+        "Infosys (IT - Software): A US slowdown, AI price cuts and a stronger rupee would show first.",
+        "ITC (Diversified FMCG): Slower volumes, input costs and more tobacco tax would show first."]
+    assert [f["text"] for f in d["blocks"][-1]["items"]][0] == "Tell me the amounts"
+
+
+def test_c31_on_a_plan_that_opens_no_risk_section_keeps_the_side_and_says_why():
+    sides = next(b for b in _doc(C31, ("free",))["blocks"] if b["kind"] == "twosides")
+    assert sides["right"]["points"] == [] and "no risk line open to your plan" in sides["right"]["emptyWhy"]
+
+
+def test_c32_does_not_repeat_c31_and_says_finlit_chooses_no_investments():
+    d = _doc(C32)
+    text = D.to_text(d)
+    assert text.startswith("FinLit doesn't choose investments.")
+    assert "Deposit costs" not in text and "twosides" not in [b["kind"] for b in d["blocks"]]       # C3.1's lines are not said again
+    assert "Healthcare (7.4%), Automobile and Auto Components (7.3%) and Oil, Gas & Consumable Fuels (6.8%)" in text
+
+
+def test_c33_names_the_sectors_held_and_the_largest_not_held_with_their_weights():
+    d = _doc(C33)
+    first = D.to_text(d).splitlines()[0]
+    assert first == ("These companies are in Financial Services, Information Technology and Fast Moving Consumer Goods, which together weigh 44.0% "
+                     "of the Nifty 500. The largest sectors they're not in are Healthcare (7.4%), Automobile and Auto Components (7.3%) and Oil, "
+                     "Gas & Consumable Fuels (6.8%).")
+    table = next(b for b in d["blocks"] if b["kind"] == "table")
+    assert len(table["rows"]) == 10 and table["note"] == "The smaller sectors, {rest} together, are not shown."
+
+
+def test_c33_on_a_plan_without_the_weights_says_so():
+    d = _doc(C33, ("free",))
+    assert any(b["kind"] == "nothold" and "your plan doesn't open" in b["text"] for b in d["blocks"])
+
+
+def test_fewer_than_two_companies_read_is_no_document():
+    assert M.mix(C31, HELD[:1], GOLD) is None and M.mix("What is a REIT?", HELD, GOLD) is None
+
+
+async def test_the_answer_document_is_built_from_the_companies_routes():
+    from finlit.ask import answersend, companies
+    from test_ask import FakeGateway
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    rows = [["HDFCBANK", "HDFC Bank Ltd"], ["INFY", "Infosys Ltd"], ["ITC", "ITC Ltd"]]
+    routes = {"/api/stocks/search-index": {"rows": rows}}
+    for h in HELD:
+        routes[f"/api/taxonomy/company/{h['symbol']}"] = {k: h[k] for k in ("sector", "industry", "basic_industry")}
+        routes[f"/api/stocks/{h['symbol']}/ratios"] = {"latest": {"market_cap": {"value": h["market_cap"]}, "roe": {"value": h["roe"]},
+                                                                  **({"debt_to_equity": {"value": h["debt_to_equity"]}} if h["debt_to_equity"] is not None else {})},
+                                                       "meta": {"generatedAt": "2026-12-27T01:25:13+00:00"}}
+    d = await answersend.build(FakeGateway(routes), C31, None, None, GOLD)
+    companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    assert d is not None and d["private"] is True and D.to_text(d).startswith("These three companies are in three different sectors")

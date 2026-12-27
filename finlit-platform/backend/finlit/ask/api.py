@@ -49,7 +49,7 @@ from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
-from . import answermeasure, answersend, answertopic, companyblock, evidence
+from . import answermeasure, answermix, answersend, answertopic, companyblock, evidence
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -355,6 +355,7 @@ def with_document(handler):
                 asked = answertopic.carried(body.question.strip(), turns)                          # "explain that to me like I am a beginner": on the topic asked before
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
+                asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
                 return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)))
             finally:
                 await gw.aclose()

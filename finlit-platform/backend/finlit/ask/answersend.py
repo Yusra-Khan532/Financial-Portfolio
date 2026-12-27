@@ -17,6 +17,7 @@ from starlette.responses import StreamingResponse
 
 from . import (
     answerabout,
+    answermix,
     answeradvice,
     answercompare,
     answerconcept,
@@ -77,6 +78,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         both = [s for name in companies.DEMERGED if f" {name} " in f" {companies.norm(question)} " for s in companies.alias_symbols(companies.ALIASES[name])]
         named += [s for s in both if s in listed and s not in named]
         split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
+    if len(named) >= 2 and answermix.kind(question):        # the member's own mix (C3.1 to C3.3, B3): a private document, never to the word writer
+        doc = await _mix(gw, named, question, levels)
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the mix document is not sent: %s", "; ".join(faults[:3]))
+        return doc if doc and not faults else None
     if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
         doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels))
         faults = answerdoc.validate(doc) if doc else []
@@ -122,6 +129,26 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
     return doc if doc and not faults else None
+
+
+async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """Each company of the member's mix as answermix reads it: its name on FinLit's list, its NSE classification and its ratios (market value,
+    return on equity, debt against equity); a company whose ratios are not read is left out."""
+    await companies.load(gw)
+
+    async def one(sym: str) -> Optional[Dict[str, Any]]:
+        cls, rat = await asyncio.gather(_read(gw, f"/api/taxonomy/company/{sym}", "The classification"), _read(gw, f"/api/stocks/{sym}/ratios", "The ratios"))
+        if not isinstance(rat, dict):
+            return None
+        latest = rat.get("latest") or {}
+        num = lambda k: (latest.get(k) or {}).get("value") if isinstance((latest.get(k) or {}).get("value"), (int, float)) else None   # noqa: E731
+        c = cls if isinstance(cls, dict) else {}
+        listed = (companies._cache.get("codes") or {}).get(sym)          # the name on FinLit's company list (symbol -> (symbol, name))
+        return {"symbol": sym, "name": answermix.short(listed[1] if listed and listed[0] == sym else sym), "sector": c.get("sector"), "industry": c.get("industry"),
+                "basic_industry": c.get("basic_industry"), "market_cap": num("market_cap"), "roe": num("roe"), "debt_to_equity": num("debt_to_equity"),
+                "report": str((rat.get("meta") or {}).get("generatedAt") or "")[:10] or None}
+    held = [h for h in await asyncio.gather(*(one(s) for s in named[:answermix.MOST])) if h]
+    return answermix.mix(question, held, levels)
 
 
 def _today() -> Any:
