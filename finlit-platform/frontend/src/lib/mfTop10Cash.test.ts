@@ -39,7 +39,8 @@ describe("the fund page: the 10 largest leave cash out, as the backend's summary
     expect(m.rest.map((r) => r.kind)).toEqual(expect.arrayContaining(["cash", "cash"]));
     expect(m.kinds.find((k) => k.kind === "cash")).toEqual({ kind: "cash", n: 2, pct: 12.8 });
     expect(m.cash).toEqual({ n: 2, pct: 12.8 });
-    expect(m.top.length + m.rest.length).toBe(m.count);                  // every line once, nothing dropped
+    expect(m.top.length + m.rest.length).toBe(m.rows.length);            // every line once, nothing dropped
+    expect(m.count).toBe(m.rows.length - 2);                            // the 2 cash lines are not counted as holdings
   });
   it("a fund with no cash line has no cash note", () => {
     const noCash = holdingsModel({ ...PF, holdings: HOLD.filter((h) => h.assetClass !== "cash") });

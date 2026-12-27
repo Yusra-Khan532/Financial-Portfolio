@@ -92,12 +92,15 @@ export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): Holdi
     .map((h, i) => ({ i, rank: 0, raw: h.name, name: holdingName(h.name), short: shortHolding(h.name), industry: h.industry && h.industry !== "Not classified" ? h.industry : null, sector: h.sector || null, isin: h.isin || null,
       pct: h.pct as number, valueLakh: h.valueLakh ?? null, kind: kindOf(h), symbol: h.stockSymbol || null }))
     .sort((a, b) => b.pct - a.pct || a.name.localeCompare(b.name));
-  rows.forEach((r, k) => { r.rank = k + 1; });
+  // 27 Dec 2026 (the coordinator's ruling): "holdings" are securities, without cash, everywhere (as the screener counts them). The size rank,
+  // the count and the 1% figures follow that set; a cash line keeps rank 0 and is shown in the full list, marked as cash
+  const sec = rows.filter((r) => r.kind !== "cash");
+  sec.forEach((r, k) => { r.rank = k + 1; });
   // 27 Dec 2026 (the coordinator, KC-2's checker): the 10 largest are the 10 largest holdings that are NOT cash, the basis of the backend's
   // summary.top10Pct and of the similar-fund median printed beside it; cash lines stay in the full list (rest) and in By asset type
-  const top = rows.filter((r) => r.kind !== "cash").slice(0, 10), inTop = new Set(top), rest = rows.filter((r) => !inTop.has(r));
+  const top = sec.slice(0, 10), inTop = new Set(top), rest = rows.filter((r) => !inTop.has(r));
   const cashRows = rows.filter((r) => r.kind === "cash");
-  const small = rows.filter((r) => r.pct < 1);
+  const small = sec.filter((r) => r.pct < 1);
   const kinds = KINDS.map((kind) => { const a = rows.filter((r) => r.kind === kind); return { kind, n: a.length, pct: r2(sum(a.map((r) => r.pct))) }; }).filter((k) => k.n > 0);
   const eq = rows.filter((r) => r.kind === "india" || r.kind === "abroad");
   const byInd = new Map<string, HRow[]>();
@@ -106,7 +109,7 @@ export function holdingsModel(p: Pick<Portfolio, "holdings" | "summary">): Holdi
     : [...byInd.entries()].map(([name, hs]) => ({ name, pct: r2(sum(hs.map((h) => h.pct))) })).sort((a, b) => b.pct - a.pct))
     .filter((x) => x.name && x.name !== "Not classified");
   return {
-    rows, top, rest, count: rows.length, top10: r2(sum(top.map((r) => r.pct))), big: rows.length - small.length, small: small.length, smallPct: r2(sum(small.map((r) => r.pct))),
+    rows, top, rest, count: sec.length, top10: r2(sum(top.map((r) => r.pct))), big: sec.length - small.length, small: small.length, smallPct: r2(sum(small.map((r) => r.pct))),
     totalPct: r2(sum(rows.map((r) => r.pct))), kinds, equity: { n: eq.length, pct: r2(sum(eq.map((r) => r.pct))) },
     cash: { n: cashRows.length, pct: r2(sum(cashRows.map((r) => r.pct))) },
     industries: inds.map((x) => ({ ...x, holdings: byInd.get(x.name) || [] })),
