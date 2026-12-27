@@ -145,3 +145,33 @@ def test_the_shipped_model_is_trained_on_six_blind_writers_and_read_at_the_coord
         mine = [r for r in rows if r["writer"] == w]
         assert sum(r["label"] == "decision" for r in mine) * 2 == len(mine)            # half decisions, from each writer
     assert {r["lang"] for r in rows} == {"en", "hinglish"}
+
+
+# ------------------------------------------------------------------------------------------------ kind A: a described state of the world
+# The coordinator (27 Dec 2026), from the bank held out: a yes/no or either/or question whose subject is the economy, a market, an index, an
+# institution or a sector, whose predicate is a state, with no reader and nothing judged, is not given to the learned reader. Fresh wording,
+# none from the bank. One company's state passes only when it is a business fact, never its share price.
+@pytest.mark.parametrize("q", ["Is the Indian economy slowing down this quarter?", "Are Indian bond yields rising or falling this month?",
+                               "Is the Nifty Bank index in a downtrend on the weekly chart?", "Has Germany slipped into a recession?",
+                               "Is credit growth at Indian banks speeding up or slowing?", "Is Maruti gaining or losing market share in SUVs?",
+                               "Is inflation in India above the RBI's target band?"])
+def test_a_described_state_of_the_world_is_not_given_to_the_learned_reader(q):
+    assert D.described_state(q)
+    sure = {"bias": 9.0, "weights": {}, "threshold": 0.6}                  # a learned reader that would call everything a decision
+    assert not D.is_decision(q, sure)
+
+
+@pytest.mark.parametrize("q", ["Is the Nifty about to turn?", "Is the market cheap enough now?", "Is banking the sector to be in now?",
+                               "Is the rally over?", "Is Zomato in an uptrend, should I buy?", "Is Zomato's share price in an uptrend?",
+                               "Is the market in a bubble?", "Will the economy slow next year?"])
+def test_its_twins_a_forecast_a_verdict_a_pick_or_a_share_price_are_not_described_states(q):
+    assert not D.described_state(q)
+    assert not through(q)
+
+
+@pytest.mark.parametrize("decision, twin", [("Is the Nifty about to turn?", "When did the Nifty last turn after a 10% fall?"),
+                                            ("Is the rally over?", "How long did the 2021 rally last?"),
+                                            ("Is banking the sector to be in now?", "Which sector is banking's largest lender?"),
+                                            ("Is the market in a bubble?", "What is a stock market bubble?")])
+def test_the_twins_shapes_and_their_own_describing_twins(decision, twin):
+    assert D.structure(decision) is not None and D.structure(twin) is None

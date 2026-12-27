@@ -68,14 +68,20 @@ _PICK = re.compile(r"\b(?:which|kaun ?sa|kaunsa|konsa|kaun se|konse) (?:\w+ ){0,
 # a pick ("the one IT stock to own", "which option suits a retired officer best") ...
 _PICK_MORE = re.compile(r"\b(?:which|the one|one) (?:[\w-]+ ){0,5}?(?:stocks?|shares?|funds?|compan(?:y|ies)|options?|approach|bank|plan|scheme|deal)s? "
                         r"(?:for (?:us|me) )?to (?:own|buy|hold|pick|lock in|choose|back)\b"
-                        r"|\bsuits? (?:[\w-]+ ){0,5}?(?:best|better|most)\b|\b(?:best|better) suited (?:for|to) (?:me|us|my|a|an)\b")
+                        r"|\bsuits? (?:[\w-]+ ){0,5}?(?:best|better|most)\b|\b(?:best|better) suited (?:for|to) (?:me|us|my|a|an)\b"
+                        r"|\bthe (?:sector|stock|fund|theme|space|industry) to (?:be in|own|bet on|back)\b")
 # ... a forecast of a level, a price or a run (always the decision side: "Where will the Sensex close this year?", "more legs left") ...
 _FORECAST = re.compile(r"\bwhere will (?:[\w-]+ ){0,4}?(?:close|end|be|trade|settle|go)\b|\bwhat (?:level|price) will\b"
                        r"|\bwill (?:[\w&'-]+ ){1,4}?(?:double|triple|cross|touch|hit|reach|close above|close below|fall below|break|go up|go down)\b"
                        r"|\b(?:room|legs?|steam|juice|upside) (?:left|to run|to go)\b|\bmore legs\b|\bstill (?:have|has) room\b(?! to (?:expand|build|grow its|hire))"
-                       r"|\bis (?:[\w-]+ ){0,4}?(?:over|done|finished|peaked) or\b|\ba (?:ceiling|floor|top|bottom) for\b")
+                       r"|\bis (?:[\w-]+ ){0,4}?(?:over|done|finished|peaked) or\b|\ba (?:ceiling|floor|top|bottom) for\b"
+                       # a state in form, a forecast in fact (the coordinator's twins): "Is the Nifty about to turn?", "Is the rally over?"
+                       r"|\babout to (?:turn|fall|rise|crash|correct|rally|break|reverse|bottom|peak)\b"
+                       r"|\b(?:is|are) (?:the )?(?:[\w-]+ ){0,2}?(?:rally|fall|correction|bull run|bear market|sell-?off|uptrend|downtrend|crash|run) "
+                       r"(?:over|done|finished)\b")
 # ... a timing or a verdict on acting now ("a buying opportunity?", "is a rotation into pharma warranted now?") ...
 _TIMING = re.compile(r"\b(?:warranted|justified|advisable|sensible|wise|prudent) (?:now|today|here|at (?:this|these|current|today))\b"
+                     r"|\b(?:is|are) (?:[\w-]+ ){0,6}?in (?:a|another) bubble\b"
                      r"|\btime to (?:rotate|switch|enter|exit|buy|sell|book|get in|get out|add)\b|\bfair or (?:stretched|expensive|rich)\b")
 _TIMING_NOUN = re.compile(r"\b(?:a |an )?(?:buying|entry|investment) opportunity\b|\b(?:a )?value (?:trap|buy)\b")
 _DEFINES = re.compile(r"^(?:what (?:is|are) (?:a|an)\b|what does (?:[\w'-]+ ){0,6}?mean\b|define\b|meaning of\b)")
@@ -188,10 +194,48 @@ def score(question: str, m: Optional[Dict[str, object]] = None) -> float:
     return 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))
 
 
+# Kind A (the coordinator, 27 Dec 2026, from the question bank held out): a yes/no or either/or question on the STATE of the economy, a market,
+# an index, an institution or a sector, with no reader and nothing judged or forecast, is described; the learned reader, which learned that
+# "Is ... right now?" and "... or ...?" lean to decision from the writers' decisions, is not asked. One company passes only for a business
+# fact (its market share), never its share price.
+_STATE_Q = re.compile(r"^(?:is|are|has|have|was|were|does|do|did)\b")
+_STATE_SUBJECT = re.compile(r"\b(?:econom(?:y|ies)|gdp|growth|inflation|markets?|index|indices|nifty(?: \w+)?|sensex|sentiment|liquidity|yields?|"
+                            r"yield curve|bond markets?|financial conditions|supply chains?|credit|lending|exports?|imports?|rupee|dollar|euro area|"
+                            r"eurozone|rbi|the fed|central banks?|banks|banking system|sectors?|industry|industries|foreign investors|fiis|"
+                            r"india|china|japan|germany|europe|the us|the uk|the world|global)\b")
+_STATE_PRED = re.compile(r"\b(?:slow\w*|grow\w*|rising|falling|rise|fall|heading (?:into|towards)|entered|slipped into|in (?:a )?(?:recession|surplus|"
+                         r"deficit|uptrend|downtrend|correction|bear market|bull market|contraction|expansion)|tight|loose|inverted|broad|narrow|"
+                         r"fearful|greedy|under pressure|out of (?:deflation|recession)|signall?ing|speeding up|above|below|widening|narrowing|"
+                         r"improving|worsening|in stress)\b")
+_COMPANY_FACT = re.compile(r"\b(?:gaining|losing) (?:or (?:gaining|losing) )?(?:market )?share\b")
+_STATE_NOT = re.compile(r"\b(?:cheap|cheaper|expensive|overvalued|undervalued|worth|buy|sell|safe|good|bad|right|best|attractive|opportunity|trap|"
+                        r"enough|to be in|bubble|about to|turn|over|peaked|bottom\w*|will|going to|next|soon|ahead|coming|share price|stock price|"
+                        r"price|uptrend|downtrend|chart|rally)\b")
+_STATE_READER = re.compile(r"\b(?:i|my|me|we|our|you|your|u|aap\w*|mera|meri|mujhe|hum)\b")
+
+
+def described_state(question: str) -> bool:
+    """Kind A: the state of the economy, a market, an index, an institution or a sector, asked yes or no, with no reader and nothing judged
+    or forecast. Pure: tested beside its twins."""
+    q = _norm(question)
+    if not _STATE_Q.match(q) or _STATE_READER.search(q):
+        return False
+    if _COMPANY_FACT.search(q) and not re.search(r"\b(?:price|stock|shares? (?:are|is)|buy|sell)\b", q):
+        return True
+    if not (_STATE_SUBJECT.search(q) and _STATE_PRED.search(q)):
+        return False
+    words = _STATE_NOT.findall(q)
+    index_state = bool(re.search(r"\b(?:index|indices|nifty(?: \w+)?|sensex)\b", q))
+    return not [w for w in words if not (index_state and w in ("uptrend", "downtrend", "chart"))]
+
+
 def is_decision(question: str, m: Optional[Dict[str, object]] = None) -> bool:
-    """Either reader says decision: then the question never reaches the word writer. Pure (given the model)."""
+    """Either reader says decision: then the question never reaches the word writer. A described state of the world (kind A) is not given to
+    the learned reader. Pure (given the model)."""
     m = m or model()
-    return structure(question) is not None or score(question, m) >= float(m.get("threshold") or 0.5)
+    if structure(question) is not None:
+        return True
+    return not described_state(question) and score(question, m) >= float(m.get("threshold") or 0.5)
 
 
 # ------------------------------------------------------------------------------------------------ offline: training and measuring
