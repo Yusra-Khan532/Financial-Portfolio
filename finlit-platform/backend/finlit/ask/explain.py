@@ -21,7 +21,9 @@ not-held lines alone: the lines are left as they are. OWN-AI's conditions for th
 before the text is joined, behind ASK_EXPLAIN (off by default, so today's text is unchanged byte for byte)."""
 from __future__ import annotations
 
+import html.parser as html_parser
 import re
+from functools import lru_cache
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .figcheck import figures_in
@@ -397,6 +399,183 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
     return f"{t.get('term')}: {text} (FinLit Glossary: {t.get('term')}, finlitventures.com/glossary#{t.get('id')})"
 
 
+# WRITER's GENERAL document (the coordinator, 27 Dec 2026): the composer's pick handed over as data, by compose() itself, so the text answer and
+# the designed document read the same pieces in the same order. Kinds are read off the line and its cite; nothing is added or reworded.
+_TAIL_CITE = re.compile(r"\s*\(((?:FinLit|[^()]{0,80}?finlitventures\.com)[^()]*)\)\s*\.?\s*$")
+_LINK = re.compile(r"(finlitventures\.com/[^\s(),]*)")
+_ASOF = re.compile(r"·\s*([^,()]{4,30}?)\s*,\s*finlitventures")
+_FORMULA = re.compile(r"\bdivided by\b| = |÷|\bminus\b.{0,40}\bdivided\b", re.I)
+_STEPS = re.compile(r"^(?:\d{1,2}[.)] |step \d{1,2}\b)|\bfirst\b.{0,120}\bthen\b", re.I)
+_DATED = re.compile(r"\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{4}|FY ?\d{2,4}|Q[1-4] FY ?\d{2,4}|(?:19|20)\d{2})\b")
+
+
+def piece_of(line: str, role: str) -> Dict[str, Any]:
+    """One shown line as data: {"role", "kind", "text", "source", "link", "date", "doc"} (and "rows" for a table row). Pure: tested."""
+    raw = str(line or "")
+    body = raw[2:] if raw.startswith("- ") else raw
+    m = _TAIL_CITE.search(body)
+    cite = m.group(1).strip() if m else ""
+    text = (body[:m.start()] if m else body).strip()
+    at = body.rfind("(FinLit")
+    if at >= 0 and body.rstrip().rstrip(".").endswith(")") and (not m or at < m.start()):
+        cite = body[at + 1:len(body.rstrip().rstrip(".")) - 1].strip()           # a cite holding its own brackets ("(part 1)")
+        text = body[:at].strip()
+    link_m = _LINK.search(cite)
+    source = (cite[:cite.find(",", cite.rfind("·")) if "·" in cite else cite.rfind(",")] if link_m and "," in cite else cite).strip(" ,·")
+    if "·" in source:
+        source = source[:source.rfind("·")].strip()
+    date_m = _ASOF.search(cite)
+    doc_m = re.search(r"/learn/(?:[a-z0-9-]+/)*([a-z0-9-]+)(?:\?|#|$)", link_m.group(1)) if link_m else None
+    if text.startswith("|"):
+        kind = "table"
+    elif source.startswith("FinLit Glossary"):
+        kind = "definition"
+    elif _FORMULA.search(text):
+        kind = "formula"                     # how a measure is worked out, even under a "how to read it" heading
+    elif cite and _EXPLAINS.search("(" + cite + ")"):
+        kind = "definition"
+    elif "Questions people ask" in source or re.search(r"›[^›]*\?\s*$", source):
+        kind = "faq"
+    elif _STEPS.search(text):
+        kind = "steps"
+    elif len(_DATED.findall(text)) >= 3 and len(figures_in(text)) >= 3:
+        kind = "series"
+    elif not raw.startswith("- ") and text.endswith(":"):
+        kind = "header"
+    else:
+        kind = "fact"
+    out: Dict[str, Any] = {"role": role, "kind": kind, "text": text, "source": source or None,
+                           "link": link_m.group(1) if link_m else None, "date": date_m.group(1).strip() if date_m else None,
+                           "doc": doc_m.group(1) if doc_m and "/learn/" in link_m.group(1) else None}
+    if kind == "table":
+        out["rows"] = [c.strip() for c in text.strip().strip("|").split("|")]
+    if out["date"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", out["date"]):
+        from datetime import date as _date
+        try:                                     # one form for every date: "21 Dec 2026" (some Learn cites carry the ISO form)
+            d = _date.fromisoformat(out["date"])
+            out["date"] = f"{d.day} {d.strftime('%b %Y')}"
+        except ValueError:
+            pass
+    if kind == "faq":
+        out["qa"] = faq_pairs(text, source)
+    return out
+
+
+def faq_pairs(text: str, source: str = "") -> List[Dict[str, str]]:
+    """A FAQ piece's answers as {"q", "a"} pairs: a Learn FAQ piece often runs several answers together with the later questions inside ("The
+    IMF expects 3.1% ... How fast is China growing? 4.5% a year ..."). The first question is the bold one leading the text, else the cite's own
+    heading when it is a question; a sentence ending in "?" opens the next pair. Words are never changed. Pure: tested."""
+    body = " ".join(str(text or "").split())
+    m = re.match(r"\*\*([^*]{3,200}\?)\*\*\s*", body)
+    first = m.group(1).strip() if m else (source.rsplit(" › ", 1)[-1].strip() if source.rstrip().endswith("?") else "")
+    body = body[m.end():] if m else body
+    pairs: List[Dict[str, str]] = [{"q": first, "a": ""}]
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹\"'(])", body):
+        if sent.endswith("?") and len(sent) <= 200 and pairs[-1]["a"]:
+            pairs.append({"q": sent, "a": ""})
+        else:
+            pairs[-1]["a"] = (pairs[-1]["a"] + " " + sent).strip()
+    return [x for x in pairs if x["a"]]
+
+
+def pieces_of(shown: Sequence[Tuple[str, str]], tables: bool = True) -> List[Dict[str, Any]]:
+    """The shown lines (role, line), in the text answer's order, as data ("shown": True); a table's separator row ("|---|") is no piece. After a
+    Learn piece whose own section holds a table (in the section, under its heading), that table follows as a table piece with its rows
+    ("shown": False: the text answer does not print it), once per section (the coordinator, 27 Dec 2026: each document's one thing to look at).
+    Pure apart from the Learn pack (read once): tested."""
+    out: List[Dict[str, Any]] = []
+    seen: set = set()
+    for role, y in shown:
+        if not str(y).strip() or re.fullmatch(r"\|?(?:\s*:?-{2,}:?\s*\|)+\s*", str(y).strip()):
+            continue
+        p = dict(piece_of(y, role), shown=True)
+        out.append(p)
+        link = p.get("link") or ""
+        if not tables or "/learn/" not in link or "#" not in link or tuple(link.split("#", 1)) in seen:
+            continue
+        seen.add(tuple(link.split("#", 1)))
+        t = section_table(link)
+        if t:
+            out.append({"role": role, "kind": "table", "text": t["title"], "source": (p.get("source") or "").split(" › ")[0] + " › " + t["title"],
+                        "link": link, "date": p.get("date"), "doc": p.get("doc"), "rows": t["rows"], "shown": False})
+    return out
+
+
+@lru_cache(maxsize=1)
+def _learn_paths() -> Dict[str, Tuple[Tuple[str, str], ...]]:
+    """Every Learn page's path (no query) -> its (doc id, view) pairs in the Learn pack, read once."""
+    try:
+        from ..learn import pack
+    except Exception:
+        return {}
+    out: Dict[str, List[Tuple[str, str]]] = {}
+    for did, view in pack.keys():
+        d = pack.doc(did, view) or {}
+        out.setdefault(str(d.get("path") or "").split("?")[0], []).append((did, view))
+    return {k: tuple(v) for k, v in out.items()}
+
+
+class _Cells(html_parser.HTMLParser):
+    """A table's rows as cell texts (a cell's "i" button and its hidden text left out)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.rows: List[List[str]] = []
+        self._cell: Optional[List[str]] = None
+        self._skip = 0
+        self._depth = 0
+
+    def handle_starttag(self, tag: str, attrs: Any) -> None:
+        if tag == "table":
+            self._depth += 1
+        elif tag == "tr" and self._depth == 1:
+            self.rows.append([])
+        elif tag in ("td", "th") and self._depth == 1 and self.rows:
+            self._cell = []
+        elif tag == "button":
+            self._skip += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table":
+            self._depth -= 1
+        elif tag in ("td", "th") and self._cell is not None and self.rows:
+            self.rows[-1].append(" ".join("".join(self._cell).split()))
+            self._cell = None
+        elif tag == "button" and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._cell is not None and not self._skip:
+            self._cell.append(data)
+
+
+def section_table(link: str) -> Optional[Dict[str, Any]]:
+    """{"title", "rows"} for the first table in the Learn section a link points at (its page and #anchor), as served by the Learn pack, or None
+    (no such page or section, no table, or a table of fewer than two rows or columns). Pure apart from the Learn pack: tested."""
+    if not link or "#" not in link or "/learn/" not in link:
+        return None
+    path = "/" + link.split("finlitventures.com/", 1)[-1].split("#")[0].split("?")[0].lstrip("/")
+    anchor = link.split("#", 1)[1]
+    view = "full" if "view=full" in link else "quick"
+    pairs = sorted(_learn_paths().get(path, ()), key=lambda x: x[1] != view)
+    try:
+        from ..learn import pack
+    except Exception:
+        return None
+    for did, v in pairs:
+        sec = next((x for x in (pack.doc(did, v) or {}).get("sections") or [] if x.get("key") == anchor), None)
+        body = str((sec or {}).get("body_html") or "")
+        i = body.find("<table")
+        if sec is None or i < 0:
+            continue
+        cells = _Cells()
+        cells.feed(body[i:body.find("</table>", i) + 8])
+        rows = [r for r in cells.rows if any(c for c in r)]
+        if len(rows) >= 2 and max(len(r) for r in rows) >= 2:
+            return {"title": " ".join(str(sec.get("title") or "").split()), "rows": rows}
+    return None
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
@@ -499,6 +678,10 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
            and x not in lead_block
            and not (not x.startswith("- ") and x.rstrip().endswith(":")) for x in lines):
         return None
+    shown = [("lead", y) for y in lead_out] + [(role, y) for role, (t, body) in
+                                               ((dict(zip(HEADINGS, ("meaning", "context", "watch")))[t], (t, body)) for t, body in sections)
+                                               for y in body]
     return {"lines": out, "parts": {"lead": answer[2:].strip(), "meaning": meaning, "context": context, "watch": watch, "missing": missing},
+            "pieces": pieces_of(shown),
             "followups": followups_for(question, [y for y in lead_block + context_lines + watch_lines if y not in dropped],
                                        glossary_term=gloss_term)}
