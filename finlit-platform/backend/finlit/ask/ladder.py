@@ -3960,14 +3960,143 @@ def asked_learn_lines(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], 
         out.append(x)
     if not gone:
         return list(lines), []
-    tidy: List[str] = []                       # a "From FinLit Learn:" heading with nothing left under it goes too
+    return _tidy_learn(out), gone
+
+
+def _tidy_learn(out: List[str]) -> List[str]:
+    """A "From FinLit Learn:" heading with nothing left under it goes, and so do trailing blank lines."""
+    tidy: List[str] = []
     for i, x in enumerate(out):
         if x == "From FinLit Learn:" and not any(y.startswith("- ") for y in out[i + 1:i + 2] or [""]):
             continue
         tidy.append(x)
     while tidy and not tidy[-1].strip():
         tidy.pop()
-    return tidy, gone
+    return tidy
+
+
+def names_particular(question: str, line: str, named: str = "") -> bool:
+    """Whether a line names the question's particular subject (particular(): "China" in "the People's Bank of China", "RBI", "CBAM"), its Learn
+    cite left out; True when the question names none. A hyphened name stays whole ("G-secs"), a plural reads as its singular. Pure: tested."""
+    want = particular(question, named)
+    if not want:
+        return True
+    body = line.partition(_LEARN_LINE)[0].lower()
+    toks = set()
+    for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", body):
+        for x in (w, w.replace("-", "")) + tuple(w.split("-")):
+            toks |= {x, x[:-1] if len(x) > 3 and x.endswith("s") else x}
+    return any(w in toks or w.replace("-", "") in toks or (w[:-1] if len(w) > 3 and w.endswith("s") else w) in toks for w in want)
+
+
+def particular_lead(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str,
+                    named: str = "") -> Tuple[List[str], List[str]]:
+    """The coordinator (27 Dec 2026, WRITER's run of the composed answers): the answer's first line must speak of what was asked. When the
+    question names a particular subject and the line that would lead (explain.answer_line) is an open-search Learn line that does not name it
+    ("How is the People's Bank of China easing policy?" led by the RBI's small-finance-bank rules), the open search's Learn lines that do not name
+    it are left out: one that names it then leads, and with none left the reply is the honest one with the nearest page. A Learn FAQ written for
+    this very question, an industry the question names, a lead that names the subject, and an answer whose other reads (the driver library,
+    a card) name it are left as they are. Returns (lines, taken out).
+    Pure apart from the on-topic switch: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return list(lines), []
+    if not question or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used) or faq_answers(question, lines):
+        return list(lines), []
+    from .explain import answer_line
+    lead = answer_line(lines)
+    if lead is None or _LEARN_LINE not in lead or names_particular(question, lead, named):
+        return list(lines), []
+    if any(x.startswith("- ") and _LEARN_LINE not in x and not _NOT_HELD_LINE.match(x) and names_particular(question, x, named) for x in lines):
+        return list(lines), []                 # another read (the driver library, a card) already speaks of the subject: its lines answer
+    gone = [x for x in lines if x.startswith("- ") and _LEARN_LINE in x and not names_particular(question, x, named)]
+    return _tidy_learn([x for x in lines if x not in gone]), gone
+
+
+# A known looseness, noted at the coordinator's word (27 Dec 2026), no change now: asked_words (#2785) reads "debt" in "equity and debt
+# mutual funds" as the debt measure, so a Learn line on fund taxation must say "debt" to stay; a real tax page does ("debt fund gains").
+# The coordinator (27 Dec 2026, MFD-23: "How are equity and debt mutual funds taxed now?" answered with fund flows): a closed list of asked
+# attributes. When the question asks one and no line read speaks of it, the reply is the honest one with the nearest page. Literal words,
+# bounded gaps (CodeQL).
+ATTRIBUTES: Tuple[Tuple[str, Any, Any], ...] = tuple((k, re.compile(a, re.I), re.compile(s, re.I)) for k, a, s in (
+    ("tax", r"\btax(?:ed|es|ing|ation|able)?\b|\btds\b|\bcapital gains?\b|\bstcg\b|\bltcg\b",
+     r"\btax(?:ed|es|ing|ation|able)?\b|\btds\b|\bcapital gains?\b|\bstcg\b|\bltcg\b|\bslab\b|\bindexation\b|\blev(?:y|ies)\b|\bdut(?:y|ies)\b|"
+     r"\btariffs?\b|\bcharges?\b"),
+    ("fee", r"\bfees?\b|\bcharges\b|\b(?:a|the|any|what) charge\b|\bcommissions?\b|\bbrokerage\b|\bexpense ratios?\b",
+     r"\bfees?\b|\bcharges?\b|\bcommissions?\b|\bbrokerage\b|\bexpense ratios?\b|\bter\b|\bload\b"),
+    ("lock-in", r"\block[- ]?in\b|\blocked in\b", r"\block[- ]?in\b|\blocked in\b|\bcannot (?:be )?(?:sold|redeemed|withdrawn)\b"),
+    ("lot size", r"\blot sizes?\b|\bcontract sizes?\b", r"\blot sizes?\b|\bcontract sizes?\b|\blots?\b"),
+    ("minimum investment", r"\bminimum (?:investment|amount|sip|ticket|subscription)\b|\bmin(?:imum)? to invest\b|\binvest at least\b",
+     r"\bminimum\b|\bat least ₹|\bat least rs\b"),
+    ("eligibility", r"\beligib(?:le|ility)\b|\bwho can (?:open|invest|apply|buy|hold)\b|\bcan an? (?:nri|minor|huf|company)\b",
+     r"\beligib(?:le|ility)\b|\bonly (?:residents?|individuals?|nris?|indians?)\b|\bcan (?:open|invest|apply|buy|hold)\b|\bnot allowed\b|\bmay (?:open|invest|apply)\b"),
+    ("penalty", r"\bpenalt(?:y|ies)\b|\bpenali[sz]e[ds]?\b", r"\bpenalt(?:y|ies)\b|\bpenali[sz]e[ds]?\b|\bfined?\b"),
+))
+
+
+_CLAUSE = re.compile(r", and |\band (?:is|are|was|what|how|does|do|did|can|which|who|when|where|why)\b|\? ", re.I)
+
+
+def asked_attribute(question: str) -> Optional[str]:
+    """The attribute of the closed list (ATTRIBUTES) a question asks for, else None. When the attribute is only a later part of a question that
+    asks something else first ("How do I switch to a direct plan, and is it taxed?"), None: its other part may be answered. Pure: tested."""
+    q = " ".join((question or "").split())[:400]
+    parts = [p for p in _CLAUSE.split(q) if p.strip()]
+    for k, ask, _ in ATTRIBUTES:
+        if not ask.search(q):
+            continue
+        if len(parts) > 1 and not ask.search(parts[0]):
+            return None
+        return k
+    return None
+
+
+def attribute_unheld(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str) -> Tuple[List[str], List[str]]:
+    """When the question asks an attribute of the closed list and no line read speaks of it, every point goes (the honest reply follows, with
+    the nearest page of the Learn lines taken out); else the lines as they are. Only an answer of the open search's reads; the switch as for
+    the other on-topic checks. Returns (lines, taken out). Pure apart from the switch: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return list(lines), []
+    if not question or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used):
+        return list(lines), []
+    key = asked_attribute(question)
+    if key is None:
+        return list(lines), []
+    speaks = next(s for k, _, s in ATTRIBUTES if k == key)
+    points = [x for x in lines if x.startswith("- ") and not _NOT_HELD_LINE.match(x)]
+    if not points or any(speaks.search(x.partition(_LEARN_LINE)[0]) for x in points):
+        return list(lines), []
+    return [x for x in lines if not x.startswith("- ") or _NOT_HELD_LINE.match(x)], points
+
+
+# WRITER's cause A (27 Dec 2026, the 204 composed answers read by hand): a sector report's own glossary block ("› The terms used here") led a
+# general question ("What is the term premium?" led by General Insurance's terms; "How do repo cuts reach home-loan rates?" by Housing Finance
+# Company's). Such a block leads only a question that names its sector.
+_TERMS_HERE = re.compile(r"\(FinLit Learn: ([^›()]{2,80}?) › The terms used here\b")
+_SECTOR_GENERIC = {"company", "companies", "products", "product", "services", "service", "other", "and", "the", "related", "allied"}
+
+
+def _sector_named(question: str, sector: str) -> bool:
+    q = {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in re.findall(r"[a-z0-9]+", (question or "").lower())}
+    words = {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in re.findall(r"[a-z0-9]+", sector.lower())} - _SECTOR_GENERIC
+    return any(len(w) >= 4 and w in q for w in words)
+
+
+def sector_terms_lead(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], question: str, named: str = "") -> Tuple[List[str], List[str]]:
+    """When the line that would lead is a sector report's glossary block whose sector the question does not name, every such block of a sector
+    not named goes: another line leads, or the honest reply follows with the nearest page. A question naming a company is left as it is (the
+    block may be its sector's: the coordinator's "or a company in it"). Returns (lines, taken out). Pure apart from the on-topic switch:
+    tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return list(lines), []
+    if not question or named.strip() or not any(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used):
+        return list(lines), []
+    from .explain import answer_line
+    lead = answer_line(lines)
+    m = _TERMS_HERE.search(lead or "")
+    if not m or _sector_named(question, m.group(1)):
+        return list(lines), []
+    gone = [x for x in lines if x.startswith("- ") and (t := _TERMS_HERE.search(x)) and not _sector_named(question, t.group(1))]
+    return _tidy_learn([x for x in lines if x not in gone]), gone
 
 
 class _OnlyNotHeld(Exception):
@@ -4071,6 +4200,10 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             except Exception:
                 log.warning("ask ladder: the named companies' names could not be read", exc_info=True)
         lines, not_asked = asked_learn_lines(lines, used, question, named_as)
+        lines, off_lead = particular_lead(lines, used, question, named_as)     # the lead must name the subject asked about
+        lines, no_attr = attribute_unheld(lines, used, question)               # an asked tax, fee, lock-in ... that no line speaks of
+        lines, terms = sector_terms_lead(lines, used, question, named_as)     # a sector's glossary block leads only its own sector's question
+        not_asked = not_asked + off_lead + no_attr + terms
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
