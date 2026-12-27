@@ -208,7 +208,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
     const row = document.querySelector(".rrc-optrow") as HTMLElement;
     expect(within(row).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is All periods?", "What is Dividing by the periods below the MAR?"]);   // task #660 T (19-if2): named for the method, apart from the count of periods below the MAR on the result
     expect(TIPS.all.what).toMatch(/every period \(n\)/);
-    expect(TIPS.belowOnly.what).toMatch(/larger downside deviation and a lower ratio/);
+    expect(TIPS.belowOnly.what).toMatch(/larger downside deviation, which pulls the ratio towards zero: lower when the ratio is above zero, higher \(less negative\) when it is below/);
   });
   it("Calculate is the one main button; the secondary actions are folded under Advanced options; each works", async () => {
     page("sortino");
