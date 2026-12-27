@@ -282,6 +282,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # the provider's figure beside it for the change-over; 0 = a report built before it (the provider's figure in roce itself)
     prov = ratios.get("roceProvider")
     out["roce_finlit"] = 1.0 if isinstance(prov, dict) else 0.0
+    rb = ((ratios.get("latest") or {}).get("roce") or {}).get("roceBasis") if isinstance(prov, dict) else None
+    out["roce_c"] = 1.0 if rb == "C" else 0.0              # four quarters over the newest half-year capital (rule C); else the labelled year (B)
+    # the basis word the alerts read beside the value (#796 note 7533: a changed basis is learnt again, nothing fires); none for the provider's
+    out["roce_basis"] = f"finlit-{rb}" if rb else None
     out["roce_provider"] = _n(prov.get("value")) if isinstance(prov, dict) else None
     out["roce_3y_provider"] = _mean([_n(x) for x in (prov.get("history") or [])][-3:]) if isinstance(prov, dict) else None
     out["opm_3y"] = _mean(opm_series[-3:])

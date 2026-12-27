@@ -444,6 +444,15 @@ def _end_date(table: dict, i: int = -1) -> Optional[date]:
         return None
 
 
+def _half_year_end(d: date) -> date:
+    """The half-year end (31 Mar or 30 Sep) on or before a date: the balance sheet the four quarters to that date are measured on."""
+    if (d.month, d.day) >= (9, 30):
+        return date(d.year, 9, 30)
+    if (d.month, d.day) >= (3, 31):
+        return date(d.year, 3, 31)
+    return date(d.year - 1, 9, 30)
+
+
 def _twelve_months(pl_q: dict) -> int:
     """How many of the newest periods make up the last twelve months: 4 when the last four quarter ends are consecutive (about three months
     apart), 2 when the table holds half-years only (every end about six months apart, a half-yearly filer), else 0 (a missing quarter between
@@ -525,11 +534,13 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
     cap_end = _end_date(bs, bs_periods.index(cap_p))
     cap_at = day_text(cap_end) if cap_end else cap_p
     capital = ta[cap_p] - cl[cap_p]
+    ann_capital, ann_at = capital, cap_at
+    sheet_capital = None
     # the newest balance sheet a results filing printed (the half-year statement of assets and liabilities, read by RESULTS-READER:
     # resultsread/statements.newest_sheet), when newer than the yearly one: the capital moves to it, with its date
     sheet_end = parse_date((newest_sheet or {}).get("period_end"))
     if sheet_end and (not cap_end or sheet_end > cap_end) and (newest_sheet or {}).get("assets") is not None and newest_sheet.get("currentLiabilities") is not None:
-        capital = round((float(newest_sheet["assets"]) - float(newest_sheet["currentLiabilities"])) / 1e7, 2)
+        capital = sheet_capital = round((float(newest_sheet["assets"]) - float(newest_sheet["currentLiabilities"])) / 1e7, 2)
         cap_end, cap_at = sheet_end, day_text(sheet_end)
     qrows = pl_q.get("rows") or {}
     q_end = _end_date(pl_q)
@@ -541,32 +552,43 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
         return drop(ROCE_STALE.format(at=day_text(newest)))
     if capital <= 0:
         return drop(ROCE_NO_CAPITAL.format(at=cap_at, cap=f"{capital:,.2f}"))
-    if n_twelve and len(qp) == n_twelve and None not in qp and q_end and (today - q_end).days <= ROCE_STALE_DAYS:
+    twelve = bool(n_twelve and len(qp) == n_twelve and None not in qp and q_end and (today - q_end).days <= ROCE_STALE_DAYS)
+    half_end = _half_year_end(q_end) if q_end else None
+    why_year = None
+    if twelve and half_end and (not cap_end or cap_end < half_end):
+        # rule C needs the capital of the four quarters' last half-year end; without that sheet, the full year, profit and capital of one date
+        why_year = f"FinLit holds no balance sheet for {day_text(half_end)}, so the latest full year is shown, profit and capital of the same date."
+    elif twelve and sheet_capital is not None and ann_capital > 0 and abs(sheet_capital - ann_capital) > ann_capital / 3:
+        # bought, raised or split off since the year end: four quarters' profit earned on one capital over another misleads either way
+        why_year = (f"Capital changed by more than a third between {ann_at} and {cap_at} (₹{ann_capital:,.2f} crore to ₹{sheet_capital:,.2f} "
+                    "crore), so the latest full year is shown, profit and capital of the same date.")
+    if twelve and not why_year:
         ebit = sum(qp) + sum(x or 0 for x in qe)
         to = (pl_q.get("periods") or [""])[-1]
         span = "four quarters" if n_twelve == 4 else "two half-years"
-        value, period = round(ebit / capital * 100, 2), "TTM"
+        value, period, code = round(ebit / capital * 100, 2), "TTM", "C"
         note = (f"FinLit's ROCE: profit before tax plus finance costs for the {span} to {to} (₹{ebit:,.2f} crore), over total assets "
                 f"less current liabilities at {cap_at} (₹{capital:,.2f} crore).")
         basis = f"{span.capitalize()} to {to} · capital at {cap_at}"
-    elif _quarters_incomplete(pl_q):
+    elif not twelve and _quarters_incomplete(pl_q):
         return drop(ROCE_INCOMPLETE)
     else:
-        # fewer than four quarters since listing, or none held: the latest full year on the same formula (the history row's last cell), labelled
+        # the latest full year on the same formula (the history row's last cell), labelled: where no current sheet is held, where capital
+        # moved by more than a third, or where four quarters aren't held (a new listing, a half-yearly filer without half-years)
         yp = next((p for p in reversed(pl.get("periods") or []) if year(p) is not None), None)
         if yp is None:
             return drop(ROCE_NO_INPUTS)
         y_end = _end_date(pl, (pl.get("periods") or []).index(yp))
         if y_end and (today - y_end).days > ROCE_STALE_DAYS:
             return drop(ROCE_STALE.format(at=day_text(y_end)))
-        value, period = year(yp), yp
+        value, period, code = year(yp), yp, "B"
         y_at = day_text(y_end) if y_end else yp
         note = (f"FinLit's ROCE: profit before tax plus finance costs for the year to {y_at} (₹{pbt[yp] + (fin.get(yp) or 0):,.2f} crore), over "
-                f"total assets less current liabilities at {y_at} (₹{ta[yp] - cl[yp]:,.2f} crore). FinLit holds fewer than four quarters, so the "
-                "latest full year is shown.")
+                f"total assets less current liabilities at {y_at} (₹{ta[yp] - cl[yp]:,.2f} crore). "
+                + (why_year or "FinLit holds fewer than four quarters, so the latest full year is shown."))
         basis = f"{yp} · year to {y_end.strftime('%b %Y')}" if y_end else yp      # "FY26 · year to Mar 2026", wherever the number stands
     latest["roce"] = {**ROCE_ENTRY, **{k: old[k] for k in ("label", "unit", "better", "group") if old.get(k)}, "value": value, "period": period,
-                      "rule": "finlit", "note": note, "basis": basis}
+                      "rule": "finlit", "note": note, "basis": basis, "roceBasis": code}
     blanks.pop("roce", None)
     groups = ratio_view.setdefault("groups", [])
     if not any("roce" in (g.get("keys") or []) for g in groups):
