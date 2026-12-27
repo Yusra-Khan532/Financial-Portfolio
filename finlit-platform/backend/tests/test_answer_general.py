@@ -609,3 +609,11 @@ def test_a_table_of_several_events_keeps_only_the_rows_the_question_names():
     doc2 = G.general(q2, [lead2, rules], [])
     assert "Bonus issue: Out of free reserves; never in place of a dividend." in D.to_text(doc2) and "Open offer" not in D.to_text(doc2)
     assert D.said(doc2["blocks"][0]["text"], doc2["cells"]).startswith("Both the bonus issue and stock split give you more shares")
+
+
+def test_a_section_lead_answers_when_it_carries_every_word_of_the_subject():
+    tax = {"role": "lead", "kind": "fact", "text": "Equity gains in Vegaland are taxed at 20% within 12 months, under the budget's new slab table.",
+           "source": "FinLit Learn: Vega tax › Capital gains"}
+    assert G._answers("What changed in income tax slabs and capital gains in the latest budget?", tax)
+    fuel = {"role": "lead", "kind": "fact", "text": "Vega Cement's kiln fuel cost rose and its capacity use fell.", "source": "FinLit Learn: Cement › Risks"}
+    assert not G._answers("How concentrated is the cement industry? What share of capacity do the top five companies hold?", fuel)
