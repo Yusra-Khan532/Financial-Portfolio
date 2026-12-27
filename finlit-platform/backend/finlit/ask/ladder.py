@@ -2994,7 +2994,7 @@ async def monthly_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
 # OWN-AI (train 25, 23 Dec 2026): Indian index levels and returns with no model. "Where did the Nifty 50 and Sensex close today?" (MKT-01),
 # "What is India VIX now, and what does a high reading mean?" (MKT-21) and "How much has the Nifty returned this year, and over 3, 5 and 10
 # years?" (MKT-02) were "not held", though FinLit's index prices (/api/indices: each index's level, day move and date, Dhan's live level in
-# the session, else FinEdge's close; India VIX among them) and daily closes (/api/indices/<code>/history, five years) are public. Levels with
+# the session, else FinEdge's close; India VIX among them) and daily closes (/api/indices/<code>/history, as many years as asked) are public. Levels with
 # their source and time; returns worked from the closes, price only (dividends are not in an index's level), and a span longer than the history
 # held is said as not held. The distance from a high and the trend stay with the index cards (cards.index_high_ask, index_trend_ask).
 INDEX_NAMES: Tuple[Tuple[str, str, str], ...] = (       # (pattern, code, name), the longer names first
@@ -3114,12 +3114,22 @@ def index_return_lines(ask: Dict[str, Any], hist: Optional[Dict[str, Any]]) -> L
     return out
 
 
+def history_years(ask: Dict[str, Any]) -> int:
+    """The years of daily closes to ask for: the longest span asked and one more (a span starts on the last close on or before its first
+    day), at least the route's five, at most what it serves (indices.MAX_YEARS). The coordinator, 27 Dec 2026 (MKT-02): asking for five
+    said ten years was not held though the route reaches further; the reply and the series document now ask for the same reach, and a
+    span is said as not held only when the closes do not reach it. Pure: tested."""
+    from ..indices import MAX_YEARS
+    return max(5, min(MAX_YEARS, max([int(n) for n in ask.get("years") or [0]]) + 1))
+
+
 async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     """The index prices or one index's history, then the lines; a failed read is said, never guessed."""
     try:
         if ask["kind"] == "level":
             return index_level_lines(ask, await gw.json("/api/indices", None, subject="FinLit's index prices"))
-        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": 5}, subject="FinLit's index history"))
+        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": history_years(ask)},
+                                                     subject="FinLit's index history"))
     except Exception:
         return (index_level_lines(ask, None) if ask["kind"] == "level" else
                 [f"- FinLit could not read its index history right now, so no return is given; nothing is guessed. Ask again in a few minutes."])
