@@ -36,7 +36,7 @@
  "ai_answers": [
   {
    "q": "What is the equity risk premium, and what does it say about valuations now?",
-   "a": "The extra return expected from shares over bonds, only ever estimated. Seen: Nifty 50 earnings yield 4.80% (22 Dec 2026) against 10-year G-sec 7.34% (4 Dec 2026), a gap of -2.54 points.",
+   "a": "The extra return expected from shares over bonds, only ever estimated. Seen: Nifty 50 earnings yield 4.80% (22 Dec 2026) against 10-year G-sec 7.34% (4 Dec 2026), a gap of −2.54 points.",
    "src": "From The equity risk premium › The gap now · FinLit; FBIL"
   }
  ],
@@ -105,7 +105,7 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the equity risk premium.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What is the equity risk premium, and what does it say about valuations now?</summary><div><p>The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of -2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is the equity risk premium, and what does it say about valuations now?</summary><div><p>The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of −2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,

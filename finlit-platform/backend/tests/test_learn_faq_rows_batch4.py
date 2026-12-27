@@ -24,7 +24,7 @@ ROWS = [
 FACTS = {
     "ECO-08": ["reaffirmed effective 27 Jan 2026", "as measured by the annual change in the price index for personal consumption expenditures",
                "FinLit's world calendar lists each US PCE release with its published figure"],
-    "MKT-15": ["the index gains 8% but the equal-weighted average only 2%", "its Sector Pulse page counts, across the stocks it scans"],
+    "MKT-15": ["the index gains 8% but the equal-weighted average only 2%", "its Sector Pulse page, on the Gold and Platinum plans, counts, across the stocks it scans"],
     "CUR-04": ["FinLit doesn't have it, so FinLit can't say why it is rising", "H.10 release"],
     "CUR-12": ["about ₹92.16 (90 × 1.065 ÷ 1.04)", "about 2.4% a year", "FinLit doesn't show live forward rates"],
     "CUR-11": ["gets ₹91 lakh whether the dollar then trades at ₹88 or ₹94", "which FinLit doesn't have"],
