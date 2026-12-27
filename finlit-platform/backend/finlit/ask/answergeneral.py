@@ -114,6 +114,12 @@ class _Made:
         self.sources.append({"id": sid, "name": name, "link": link})
         return sid
 
+    def count(self, n: int, sid: str, date: str) -> str:
+        cid = f"held.{len(self.cells) + 1}"
+        self.cells[cid] = {"value": n, "unit": "count", "period": f"as of {date}" if date else "as published", "basis": None, "source": sid,
+                           "display": D.show(n, "count")}
+        return "{" + cid + "}"
+
     def named(self, text: str, sid: str, date: str) -> str:
         """The words with each figure named by a text cell of its page, so that no figure stands typed."""
         def cell(m: "re.Match[str]") -> str:
@@ -141,17 +147,29 @@ def _line_one(lead: Dict[str, Any]) -> Tuple[str, List[str]]:
     return line, rest
 
 
+TABLE_ROWS = 6                                   # the coordinator: at most six rows as first drawn
+
+
+def _about(question: str, piece: Dict[str, Any]) -> bool:
+    """A table about what is asked: its title or its header and first column share a content word with the question (a table from a
+    neighbouring section can answer something else)."""
+    rows = piece.get("rows") or []
+    said = " ".join([str(piece.get("text") or ""), _heading(piece.get("source") or ""), *map(str, rows[0] if rows else []),
+                     *(str(r[0]) for r in rows[1:] if r)])
+    return bool(_stems(question) & _stems(said))
+
+
 def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, Any]]:
     rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
-    if len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
-        return None
-    head, body = rows[0], rows[1:11]
+    if not str(piece.get("date") or "").strip() or len(rows) < 3 or len({len(r) for r in rows}) != 1 or not 2 <= len(rows[0]) <= 5:
+        return None                                              # a table carries its date, or is not shown
+    head, body = rows[0], rows[1:1 + TABLE_ROWS]
     keys = ["name"] + [chr(ord("a") + i) for i in range(len(head) - 1)]
     date = str(piece.get("date") or "")
     return {"kind": "table", "title": _heading(piece.get("source") or "") or "As FinLit's page has it",
             "columns": [{"key": k, "label": str(h).strip(), "type": "text", "priority": i + 1} for i, (k, h) in enumerate(zip(keys, head))],
             "rows": [{"good": "none", "cells": {k: {"text": made.named(str(v), sid, date)} for k, v in zip(keys, r)}} for r in body],
-            "sources": [sid]}
+            "sources": [sid], **({"note": made.count(len(rows) - 1 - TABLE_ROWS, sid, date) + " more rows on the page"} if len(rows) - 1 > TABLE_ROWS else {})}
 
 
 def _read(piece: Dict[str, Any], sentences: Sequence[str], made: _Made, sid: str, title: str = "") -> Optional[Dict[str, Any]]:
@@ -190,7 +208,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     rest = made.fresh(rest)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
     others = [p for p in pieces if p is not lead]
-    look = next((p for p in others if p.get("kind") == "table" and made.source(p)), None)
+    look = next((p for p in others if p.get("kind") == "table" and _about(question, p) and made.source(p)), None)
+    others = [p for p in others if p.get("kind") != "table" or p is look]       # a table not about the question is left out, not read as words
     defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look]
     if rest:                                                     # the lead's own further sentences: read first, under its heading
         b = _read(lead, rest, made, sid, "What it means")

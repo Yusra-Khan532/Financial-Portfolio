@@ -118,3 +118,22 @@ def test_two_pieces_that_say_the_same_thing_stand_once_and_nothing_repeats_line_
     doc = G.general(Q, [LEAD, GLANCE, echo], ASKS)
     text = D.to_text(doc)
     assert text.count("gains about 7%") == 1 and text.count("Longer bonds move more") == 1 and "Shorter bonds move less" in text
+
+
+def _rows(n):
+    return [["Duration", "Gain if yields fall 1%"], *[[f"{k} years", f"about {k}%"] for k in range(1, n + 1)]]
+
+
+def test_a_table_shows_at_most_six_rows_and_says_how_many_more_the_page_holds():
+    t = _p("context", "table", "Duration in practice", "Duration in practice", "practice", rows=_rows(9))
+    doc = G.general(Q, [LEAD, t], ASKS)
+    tb = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert len(tb["rows"]) == 6 and D.said(tb["note"], doc["cells"]) == "3 more rows on the page"
+
+
+def test_a_table_without_its_date_or_about_something_else_is_left_out():
+    undated = _p("context", "table", "Duration in practice", "Duration in practice", "practice", rows=_rows(3), date="")
+    other = _p("context", "table", "Index weights", "Sector weights", "weights", rows=[["Sector", "Weight"], ["Banks", "33%"], ["IT", "12%"]])
+    for t in (undated, other):
+        doc = G.general(Q, [LEAD, t, GLANCE], ASKS)
+        assert "table" not in _kinds(doc) and "Banks" not in D.to_text(doc)
