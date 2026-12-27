@@ -965,6 +965,8 @@ def claim_of(question: str) -> Optional[Dict[str, Any]]:
         return {"kind": "debtfree"}
     if _LOSING.search(q):
         return {"kind": "losing"}
+    if _PROFITABLE.search(q):
+        return {"kind": "profitable"}
     m = _LEVEL.search(q)
     if m:
         w = m.group(1).lower()
@@ -1010,9 +1012,13 @@ _TAIL_DROP = set("hit reached a an the has have had is are was were been saw pos
 # a level ("profit was ₹900 crore", "revenue crossed ₹5,000 crore", "margin above 30%"), debt free, losing money (the coordinator, 26 Dec 2026)
 _LEVEL = re.compile(r"\b(was|is|were|are|stood at|came in at|reached|hit|crossed|exceeded|topped|above|below|over|under|more than|less than|"
                     r"at least)\s+(?=(?:about |around |nearly |almost |roughly )?(?:₹ ?|rs\.? ?|inr )?\d)", re.I)
-_DEBTFREE = re.compile(r"\bdebt[- ]free\b|\bzero[- ]debt\b", re.I)
+_DEBTFREE = re.compile(r"\bdebt[- ]free\b|\bzero[- ]debt\b|\b(?:has|have|had|carries|carry|with) no (?:debt|borrowings)\b|\bno debt\b|"
+                       r"\bkoi (?:karz|karza|debt) nahi\b", re.I)
+# the coordinator (26 Dec 2026, #2699): "Vega is profitable" gets a claim line: a net profit in the latest quarter
+_PROFITABLE = re.compile(r"(?<!how )(?<!most )(?<!more )(?<!less )(?<!very )\b(?:still )?profitable\b(?! than)|\bmak(?:es|ing) (?:a )?profits?\b|"
+                         r"\bin profit\b|\bmunafe mein\b", re.I)
 _LOSING = re.compile(r"\blosing money\b|\bloss[- ]making\b|\bmaking (?:a )?loss(?:es)?\b|\bin (?:the )?red\b|\bin loss\b|\bghaate mein\b", re.I)
-_ANCHORS = (_NEG, _HMULT, _HDIR, _MULT, _TURN, _RECORD, _PCT_CLAIM, _DIRCLAIM, _LEVEL, _DEBTFREE, _LOSING)
+_ANCHORS = (_NEG, _HMULT, _HDIR, _MULT, _TURN, _RECORD, _PCT_CLAIM, _DIRCLAIM, _LEVEL, _DEBTFREE, _LOSING, _PROFITABLE)
 
 
 def _anchors(q: str) -> List[Any]:
@@ -1815,6 +1821,10 @@ def _level_line(c: Dict[str, Any], fig: Tuple[str, Any], t: Dict[str, Any], peri
     if c["kind"] == "losing":
         return (f"Yes: {name} made a net loss of {_fmt('net_profit', -v)} in {when}. {cite}" if v < 0 else
                 f"No: {name}'s net profit was {_fmt('net_profit', v)} in {when}. {cite}")
+    if c["kind"] == "profitable":
+        return (f"Yes: {name}'s net profit was {_fmt('net_profit', v)} in {when}. {cite}" if v > 0 else
+                f"No: {name} made a net loss of {_fmt('net_profit', -v)} in {when}. {cite}" if v < 0 else
+                f"No: {name}'s net profit was nil in {when}. {cite}")
     vals = [x for x in t["values"] if x["how"] in (None, "at", "to")]
     if len(vals) != 1 or len(t["values"]) != 1:
         return nv("this answer checks one level at a time")[0]["text"]
@@ -1828,7 +1838,7 @@ def _level_line(c: Dict[str, Any], fig: Tuple[str, Any], t: Dict[str, Any], peri
     x = a["num"]
     shown = f"{x:g}%" if pct_m else said(x)
     if c["cmp"] == "=":
-        word = _band(v, x, a["qual"], False)
+        word = _band(v, x, a["qual"], False, level=True)
         if word is None:
             return nv("\"less than\" is a claim this answer doesn't check")[0]["text"]
         tail = ("." if said(v, at) == shown else f", near the {shown} said.") if word == "Yes" else f", not the {shown} said."
@@ -1836,12 +1846,14 @@ def _level_line(c: Dict[str, Any], fig: Tuple[str, Any], t: Dict[str, Any], peri
         above = v >= x if c["cmp"] == ">=" else v <= x
         word = "Yes" if above else "No"
         tail = f", {'above' if v > x else 'below' if v < x else 'at'} {shown}."
-    return f"{word}: {name}'s {label} was {said(v, at)} in {when}{tail} {cite}"
+    verb = "were" if label.lower().endswith(("borrowings", "sales", "earnings", "deposits", "advances", "expenses", "costs")) else "was"
+    return f"{word}: {name}'s {label} {verb} {said(v, at)} in {when}{tail} {cite}"
 
 
-def _band(actual: float, claimed: float, qual: Optional[str], down: bool) -> Optional[str]:
+def _band(actual: float, claimed: float, qual: Optional[str], down: bool, level: bool = False) -> Optional[str]:
     """Yes / Nearly / No for a measured value against a claimed one: "about" or none, within 5% then 15%; "more than" (at least), at or
-    beyond the claim in its direction; "almost" / "nearly", within 15%; "less than": None (no verdict). Pure."""
+    beyond the claim in its direction; "almost" / "nearly", within 15%; "less than": None (no verdict). `level`: a level said ("profit was
+    ₹600 crore") is Yes within 5% and No beyond, never "Nearly" (the coordinator, 26 Dec 2026: 520 against 600 was called "Nearly"). Pure."""
     if qual == "below":
         return None
     dd = abs(actual - claimed) / max(abs(claimed), 1e-9)
@@ -1849,6 +1861,8 @@ def _band(actual: float, claimed: float, qual: Optional[str], down: bool) -> Opt
         return "Yes" if ((actual <= claimed + 1e-9) if down else (actual >= claimed - 1e-9)) else "No"
     if qual == "nearly":
         return "Yes" if dd <= 0.15 + 1e-9 else "No"
+    if level:
+        return "Yes" if dd <= 0.05 + 1e-9 else "No"
     return "Yes" if dd <= 0.05 + 1e-9 else ("Nearly" if dd <= 0.15 + 1e-9 else "No")
 
 
@@ -1921,16 +1935,16 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
         fig: Optional[Tuple[str, Any]] = ("fig", "net_profit")
     else:
         fig = claim_figure(phrase, block)
-    if c["kind"] in ("debtfree", "losing"):
+    if c["kind"] in ("debtfree", "losing", "profitable"):
         fig = ("fig", "borrowings" if c["kind"] == "debtfree" else "net_profit")
     if fig is None and c["kind"] == "level":
         return []                                        # a level of a figure this answer doesn't hold: the usual answer, not a claim line
     if fig is None:
         return nv(f"this answer can't check {phrase}")
-    if c["kind"] in ("level", "debtfree", "losing"):
+    if c["kind"] in ("level", "debtfree", "losing", "profitable"):
         if t["unknown"] or t["compare"] or t["every"] or every:
             return nv(f"this answer didn't check the part \"{said_part}\"" if said_part else "this answer checks one level in one period")
-        subj = {"debtfree": "debt", "losing": "profit"}.get(c["kind"], phrase)
+        subj = {"debtfree": "debt", "losing": "profit", "profitable": "profit"}.get(c["kind"], phrase)
         return lead(_level_line(c, fig, t, t["period"] or before_period or claim_period(q[:m0.start()]), name, fin, block,
                                 lambda why: nv(why, subj)))
     if c.get("judged") and not (fig[0] == "fig" and fig[1] in ("net_profit", "revenue", "operating_profit", "eps", "operating_margin")):

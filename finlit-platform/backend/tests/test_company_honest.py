@@ -411,3 +411,32 @@ def test_never_and_always_are_never_judged_from_one_pair():
 
 def test_a_level_of_a_figure_not_held_leaves_the_usual_answer():
     assert X.claim_items("Vega Motors Ltd", COORD, False, "Vega's P/E is 22, right?", [], "VEGA", COORD_BLOCK, NOT_TODAY) == []
+
+
+# the coordinator's three small points on #2699 (26 Dec 2026), each with its near misses
+@pytest.mark.parametrize("question,word,phrase", [
+    ("Vega's borrowings were 220 crore in FY26, right?", "Yes", "borrowings were ₹220 Cr in FY26"),                  # "were", never "borrowings was"
+    ("Vega's profit was 600 crore in the September quarter", "No:", "net profit was ₹560 Cr in the Sep 2026 quarter, not the ₹600 Cr said"),
+    ("Vega's profit was 580 crore in the September quarter", "Yes", "net profit was ₹560 Cr in the Sep 2026 quarter, near the ₹580 Cr said"),
+    ("Vega's profit was nearly 600 crore in the September quarter", "Yes", "net profit was ₹560 Cr"),        # "nearly" said: within 15%
+    ("Vega has no debt", "No:", "borrowings were ₹220 Cr in FY26"),
+    ("Vega carries no borrowings, right?", "No:", "borrowings were ₹220 Cr in FY26"),
+    ("Vega is profitable", "Yes", "net profit was ₹560 Cr in the Sep 2026 quarter"),
+    ("Is Vega still profitable?", "Yes", "net profit was ₹560 Cr in the Sep 2026 quarter"),
+    ("Vega is making a profit", "Yes", "net profit was ₹560 Cr in the Sep 2026 quarter"),
+])
+def test_borrowings_were_a_level_is_yes_or_no_and_no_debt_and_profitable_are_checked(question, word, phrase):
+    first = X.claim_items("Vega Motors Ltd", COORD, False, question, METRICS, "VEGA", COORD_BLOCK, NOT_TODAY)[0]["text"]
+    assert first.startswith(word) and phrase in first, first
+    assert "borrowings was" not in first and not first.startswith("Nearly")
+
+
+def test_a_level_is_never_called_nearly():
+    assert X._band(520, 600, None, False, level=True) == "No" and X._band(580, 600, None, False, level=True) == "Yes"
+    assert X._band(520, 600, None, False) == "Nearly"                       # a change keeps its bands
+    assert X._band(520, 600, "nearly", False, level=True) == "Yes"
+
+
+def test_how_profitable_asks_a_measure_not_a_claim():
+    for q in ("How profitable is Vega?", "Is Vega more profitable than Tarang?", "Which is the most profitable carmaker?"):
+        assert X.claim_of(q) is None or X.claim_of(q).get("kind") != "profitable", q
