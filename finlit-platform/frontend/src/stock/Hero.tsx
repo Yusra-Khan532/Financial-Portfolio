@@ -207,8 +207,9 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
                 <div className="v">{key === "market_cap" && val != null ? <>₹{val >= 100000 ? nf(val / 100000) : nf(val, 0)}<span className="unit">{val >= 100000 ? "L Cr" : "Cr"}</span></> : fmtUnit(val, unit)}</div>
                 {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {why.long}</span></div>
                   : <div className="s">{basis ?? (period === "latest" ? "Latest" : period || "")}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
-                {/* #2778: a P/E or ROCE made mostly of one-off items says so at the head of the page, leading to the line under the ratios */}
-                {val != null && ratios?.oneOff?.[key as "pe" | "roce"]?.level === "most" && <OneOffMark r={ratios} k={key} />}
+                {/* #2778: a P/E or ROCE made mostly of one-off items says so at the head of the page, leading to the line under the ratios; #2786: so does a
+                    P/E that leaves out a sold business's profit (ABB's nearly doubles in one night: the reader sees why where they meet it) */}
+                {val != null && (ratios?.oneOff?.[key as "pe" | "roce"]?.level === "most" || (key === "pe" && ratios?.oneOff?.peLeftOut?.line)) && <OneOffMark r={ratios} k={key} />}
               </div>
             );
           })}

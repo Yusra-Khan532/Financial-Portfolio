@@ -7,6 +7,7 @@ export function oneOffMarkText(r: Ratios | undefined, k: string): string | null 
   if (!r || (k !== "pe" && k !== "roce") || !r.latest[k]) return null;
   const e = r.oneOff?.[k];
   if (e?.line) return e.level === "most" ? "Mostly one-off items" : "One-off items inside";
+  if (k === "pe" && r.oneOff?.peLeftOut?.line) return "Sold business left out";   // #2786: profit from a business sold or closed left out of the P/E
   return null;
 }
 
