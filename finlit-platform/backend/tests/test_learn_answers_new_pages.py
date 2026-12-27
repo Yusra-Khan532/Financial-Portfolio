@@ -15,7 +15,7 @@ def test_the_new_pages_answers_are_whole_and_built_from_their_page(doc_id):
     faq = answers.faq_answers(doc)
     for a in doc["ai_answers"]:
         assert a["q"] in faq, (doc_id, a["q"])                          # every answer comes from a question the page answers
-        assert not answers.faults(a["a"]), (doc_id, a["q"], a["a"], answers.faults(a["a"]))
+        assert not answers.faults(a["a"], a["q"]), (doc_id, a["q"], a["a"], answers.faults(a["a"], a["q"]))
     assert answers.build(doc) == doc["ai_answers"], doc_id             # nothing left for the builder to rebuild
 
 
@@ -49,3 +49,26 @@ def test_short_answers():
 ])
 def test_the_faults_found_on_27_dec(text, fault):
     assert fault in answers.faults(text)
+
+
+def test_a_how_or_what_answer_that_only_names_the_law_is_a_fault_and_the_builder_adds_what_happens():
+    # the coordinator (27 Dec 2026): "each part keeps its nature in the unit holder's hands (section 223)" tells a beginner nothing
+    law = ("Under the Income-tax Act, 2025 (21 Aug 2025), as amended by Act No. 21 of 2026, for a resident individual: each part keeps its nature "
+           "in the unit holder's hands (section 223).")
+    assert answers.law_share(law) >= answers.LAW_SHARE
+    assert "only names a law or a section" in answers.faults(law, "How is a REIT payout taxed?")
+    assert "only names a law or a section" not in answers.faults(law, "Which law taxes a REIT payout?")     # the rule is for how and what
+    page = "<p>" + law + " Interest and rent passed on are taxed as the holder's income. A dividend part is exempt.</p>"
+    got = answers.short_answer("How is a REIT payout taxed?", page)
+    assert got.startswith(law) and "taxed as the holder's income" in got
+    assert answers.law_share("A deposit's rate is fixed when it is opened and the bank owes it.") == 0
+
+
+def test_b102_says_how_a_reit_payout_is_taxed_not_only_which_law_taxes_it():
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parents[1] / "finlit/learn/data/concepts/B102.json").read_text(encoding="utf-8"))
+    a = next(x["a"] for x in d["ai_answers"] if x["q"] == "How is a REIT payout taxed?")
+    assert a.startswith("Each part is taxed as what it is.")
+    assert "taxed as the holder's income, and the REIT deducts tax at 10% on them for resident holders" in a
+    assert "exempt for the holder from 1 April 2026" in a and "This is for a resident individual" in a
