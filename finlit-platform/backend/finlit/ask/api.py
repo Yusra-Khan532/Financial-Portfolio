@@ -358,13 +358,31 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
-    spent = await engines.spent_today(store.redis) if cfg.get("budgets") else None     # a daily budget per engine (Console), at most every 30 s
+    spent = await engines.spent_today(store.redis, store.pool)      # today's spend per engine (Console budgets), at most every 30 s; None: unreadable
+    if spent is not None and not await engines.seed(store.redis, store.pool):
+        spent = None                    # the day's spend vanished from Redis and could not be restored from ask_cost_log: fails closed
+    cap_redis = None if (is_admin and body.engine) else store.redis     # an administrator's own engine check is not capped (W1)
+    holds: List[Tuple[Any, ...]] = []   # this answer's reservations (keys, held, cost, engine, model), given back once its cost is recorded
     # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
     qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     # W1 (docs/finlit-ai/ANSWER-PIPELINE.md section 4): the daily budget is a hard cap. Every engine with a key at its cap: FinLit's own data
     # answers until midnight, without a model (an administrator who asks one engine on purpose is not capped, as choose() allows)
+    # The cap fails closed (26 Dec 2026): no budget set (0 or empty), the spend unreadable, or the engine's budget or the all-engines total used
+    # up stops the writer too (engines.cap_reason). Decided here, before the answer cards (B3's depth gate reads over_cap), and with the answers
+    # already running and room for this question's first request counted, read fresh (engines.headroom), so a budget that is full a moment
+    # before the writer would start opens the card gate instead of failing at the reservation.
     over_cap = not (is_admin and body.engine) and engines.capped(st, cfg, spent)
+    cap_why = (engines.cap_reason(st, cfg, spent) or "budget") if over_cap else None
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng) and not engines.price_known(engines.model_of(eng, st, cfg)):
+        over_cap, cap_why = True, "no_price"     # the cap is only as right as the price table: a model with no price never answers
+    if not over_cap and not (is_admin and body.engine) and engines.keys(st).get(eng):
+        # room for this question's first request at its own level (the coordinator, 26 Dec 2026: not the heaviest answer; each later request
+        # is topped up before it is sent, ask/meter.py)
+        lvl = body.depth if body.depth in depth.LEVELS else "standard"
+        cap_why = await engines.headroom(store.redis, cfg, eng, engines.request_usd(engines.model_of(eng, st, cfg), engines.RESERVE_INPUT,
+                                                                                     depth.max_tokens(lvl, st)))
+        over_cap = cap_why is not None
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
@@ -566,7 +584,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
         # Task #875: on a plan with questions (no key, or local mode), FinLit's data answer is one of them when delivered; Free keeps it uncounted
         return data_answer(request, st, ctx, body, question, kind, cap, n_f, month,
-                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else "budget",
+                           "free_plan" if cap <= 0 else "local_mode" if local else "no_key" if no_key else "own_data" if own else cap_why or "budget",
                            ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0, count=cap > 0,
                            whats_new=wn if wn and wn.get("companies") and cap > 0 else None)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
@@ -709,7 +727,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await emit(event, data)
 
         again = messages + [{"role": "assistant", "content": result["text"]}, {"role": "user", "content": service.stance_retry_note(problems) + notes.CLEAN_REWRITE}]
-        r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+        try:
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                      redis=cap_redis, pool=store.pool, holds=holds)
+        except engines.Capped:              # the daily cap: the rewrite may not start; the first text was not a stance, as on a rewrite that is not one
+            log.warning("ask summary: the rewrite may not start (the daily cap)")
+            await emit("replace", {"text": ""})
+            return {**result, "text": "", "unfit": True}
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
                   "usage": usage}
@@ -766,7 +790,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
         again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": growth.retry_note(wrong) + notes.CLEAN_REWRITE}]
         try:
-            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                    redis=cap_redis, pool=store.pool, holds=holds)
         except Exception:
             log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
             r2 = {"text": "", "stop": "failed"}
@@ -817,7 +842,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         note = disclosed.retry_note(hits, [r["text"] for k, r in got if k in kinds_hit])
         again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": note + notes.CLEAN_REWRITE}]
         try:
-            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False,
+                                    redis=cap_redis, pool=store.pool, holds=holds)
         except Exception:
             log.exception("ask: the not-disclosed rewrite failed; the pages that name the terms are added under the first answer")
             r2 = {"text": "", "stop": "failed"}
@@ -1019,7 +1045,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
                        named=named, want=want, page=page)
             result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
-                                          on_failure=heard)
+                                          on_failure=heard, redis=cap_redis, pool=store.pool, holds=holds)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
@@ -1051,6 +1077,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
+            state["result"] = result
         except Exception as e:                  # every engine failed (ask/engine.py tried the stand-ins): the no-model rungs answer below
             why = fails[0] if fails else ladder.reason_of(e)
             if ladder.reason_of(e) == "failed":
@@ -1079,6 +1106,34 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = "working_note"
                 log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
                             len((result.get("text") or "").split()))
+        if err is not None and why in engines.CAP_REASONS and kind == "question" and wn is None and not body.history:
+            # The daily cap (26 Dec 2026, the coordinator): the budget passed the check above but the reservation was refused when the writer
+            # would start (answers running at once filled it, or the spend became unreadable). The member gets the answer card the card gate
+            # would have given, never the bare figures line; with no card, the no-model answer below. Not counted (given back), like it.
+            try:
+                cd_late = await card_lookup(request, st, store, ctx, body, question)
+            except Exception:
+                log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
+                cd_late = None
+            if cd_late is not None:
+                await gw.aclose()
+                await ladder.count(store.redis, why, "card", checking=checking)
+                await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+                if took:
+                    await give_back_safe(store, ctx.user_id, month, kind, owed)
+                    state["returned"] = True
+                state["delivered"] = True
+                yield sse("replace", {"text": cd_late["text"]})
+                yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd_late["kind"] in ("figures", "compare") else
+                                                                        (cd_late.get("subject") or {}).get("kind")),
+                                   "sources": cd_late.get("sources") or [], "pages": cd_late.get("pages") or [], "engine": cards.ENGINE,
+                                   "label": cards.LABEL, "card": cd_late["kind"], "level": cd_late.get("level") or shapedcards.level_of(cd_late),
+                                   "reason": why, "counted": False,
+                                   **({"followups": list(cd_late["followups"])} if cd_late.get("followups") else {}),
+                                   **({"parts": cd_late["parts"]} if cd_late.get("parts") else {}),
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None,
+                                                 "card": cd_late["kind"], "stop": "card", "usage": {}, "reason": why}} if checking else {})})
+                return
         if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
@@ -1218,6 +1273,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                          **({"figureCheck": figcheck.public(fc)} if fc else {})}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started, first_seconds=first)
+        state["recorded"] = True
+        await engines.release_holds(store.redis, holds)      # the cost is in the day's spend now: the reservations go
         await served(store, "fresh", figures=m["figures"], cited=m["citedFigures"])
         personal = any(t.startswith("get_my_") for t in result["tools"])
         # "aligned with the web pages" (task #218): the FinLit pages this answer read, as links under it; the companies read before the model started count first
@@ -1263,7 +1320,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                            **({"figureCheck": figcheck.public(fc)} if fc and fc.get("figures") else {}),
                            **({"trace": trace} if trace else {})})
 
-    state = {"delivered": False, "returned": False}
+    state: Dict[str, Any] = {"delivered": False, "returned": False, "recorded": False, "result": None}
+
+    async def close_holds() -> None:
+        """The daily cap: an answer whose cost record() did not write (not shown, a test question, the member left, an error) still cost
+        money: each finished attempt's cost added to the day's spend as "extra", then its reservations given back."""
+        await engines.release_holds(store.redis, holds, store.pool, unrecorded=not state["recorded"])
 
     async def guarded() -> AsyncIterator[bytes]:
         """Task #312: a summary the member did not receive is given back: the client left (Stop, a closed page) or the stream was cut (a deploy)
@@ -1280,6 +1342,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 asyncio.get_running_loop().create_task(repeat.finished(store.redis, rkey, state["delivered"] or state["returned"], rowner))
             if rkey and state["delivered"] and not state["returned"]:     # task #875: a same-day replay of this answer is free for this member
                 asyncio.get_running_loop().create_task(repeat.mark_paid(store.redis, rkey, ist_today()))
+            if holds:
+                asyncio.get_running_loop().create_task(close_holds())
 
     return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
@@ -1772,6 +1836,11 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
     """Daily totals for the Console (questions, tokens, dollars): the cost of FinLit AI can be watched without the providers' dashboards. Kept in
     all and per engine (ask:usage:<day>:claude / :openai / :perplexity, with the model that answered; spent_micro is the day's cost in millionths
     of a dollar, which the daily budgets read), and one row per answer in ask_cost_log (Console > FinLit AI > Cost)."""
+    # the daily cap (the coordinator, 26 Dec 2026): the durable row first, then the Redis counter, so a Redis restart between the two makes a
+    # restore from ask_cost_log (engines.seed) count this answer twice at most, never miss it
+    if ctx is not None and getattr(store, "pool", None) is not None:
+        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
+                               qtypes, seconds, first_seconds)
     try:
         day = datetime.now(service.IST).date().isoformat()
         u = result["usage"]
@@ -1789,11 +1858,17 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
             if result.get("fellBack"):
                 p.hincrby(f"ask:usage:{day}:{eng}", "fell_back", 1)
             await p.execute()
+        counted = True
     except Exception:   # nosec B110 - a counter must never break an answer
-        pass
-    if ctx is not None and getattr(store, "pool", None) is not None:
-        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
-                               qtypes, seconds, first_seconds)
+        counted = False
+    if not counted:
+        # the daily cap (26 Dec 2026): the day's spend in Redis missed this answer, so its marks go and the next check restores the spend from
+        # ask_cost_log (engines.seed); if Redis cannot even do this, the next check cannot read it either and nothing outside starts
+        try:
+            for k in (f"ask:usage:{day}:{e}" for e in engines.ENGINES):
+                await store.redis.hdel(k, engines.SEED_FIELD)
+        except Exception:   # nosec B110 - see above
+            log.warning("ask: today's spend could not be marked for a restore after a failed counter write")
 
 
 
