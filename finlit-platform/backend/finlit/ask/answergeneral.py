@@ -251,7 +251,7 @@ def _table(piece: Dict[str, Any], made: _Made, sid: str) -> Optional[Dict[str, A
     rows = [r for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
     if piece.get("asked_rows") and len(rows) == 2 and str(piece.get("date") or "").strip():
         head, row = rows[0], rows[1]                              # one row asked: said in words under the table's title
-        said = f"{row[0]}: " + "; ".join(f"{h} {v}" if i else str(v) for i, (h, v) in enumerate(zip(head[1:], row[1:])) if str(v).strip()) + "."
+        said = crore(f"{row[0]}: " + "; ".join(f"{h} {v}" if i else str(v) for i, (h, v) in enumerate(zip(head[1:], row[1:])) if str(v).strip()) + ".")
         date = str(piece.get("date") or "")
         return {"kind": "howtoread", "title": made.named(_whose(piece), sid, date), "text": made.named(said, sid, date), "source": sid}
     least = 2 if piece.get("asked_rows") else 3                  # the rows asked: two or more stay a table
@@ -449,6 +449,12 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         line = _with_subject(line, held)
         line = answer_line(line, held) if held.endswith("?") else line    # They, It, Its ... take the FAQ's own subject, or no document
         line = _with_period(line, held) if line else line
+        if len(line.split()) > LINE_ONE and worked is None:      # the answering sentence joined made line one too long: the first stands
+            line, rest = _line_one(lead)
+            rest = _own_pair(rest)
+            line = _with_subject(line, held)
+            line = answer_line(line, held) if held.endswith("?") else line
+            line = _with_period(line, held) if line else line
     if not sid or not line:
         return None
     made.fresh([line])
@@ -587,6 +593,11 @@ def _year_before(label: str) -> str:
     return _YEAR.sub(lambda m: str(int(m.group(1)) - 1) + (f"-{int(m.group(2)) - 1:02d}" if m.group(2) else ""), label)
 
 
+def crore(line: str) -> str:
+    """"Cr" in full in the lines made from cells (the coordinator, 27 Dec 2026): "₹2.17 lakh crore", "₹10,768 crore"."""
+    return re.sub(r"(?<=[\d\s])Cr\b\.?(?=[\s,;:.)]|$)", "crore", line)
+
+
 def table_line(question: str, piece: Dict[str, Any]) -> str:
     """Line one made from a table that answers (the coordinator, 27 Dec 2026), in words of its cells only, or "" when no sentence can be
     made. The row is the one the question names, else the newest: the last when the rows run oldest first, else the first (a page puts its
@@ -629,6 +640,7 @@ def table_line(question: str, piece: Dict[str, Any]) -> str:
     else:                                                         # a row by name, the columns its periods: "World: 3.5% in 2025, ..."
         parts = [f"{v} in {h}" if _when(h) else f"{h} {v}" for h, v in cells]
         line = f"{title}: {row[0]} " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + "."
+    line = crore(line)
     return line if len(line.split()) <= LINE_ONE else ""
 
 

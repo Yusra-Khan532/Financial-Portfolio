@@ -444,11 +444,11 @@ QUARTERS = [["Quarter", "Revenue", "Net profit", "Operating margin"], ["Jul–Se
 B_CASES = [
     ("How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",               # DEEP-autos: oldest first
      _tab("Automobiles", "The latest quarter in numbers", QUARTERS),
-     "Automobiles in Jul–Sep 2026: revenue ₹3,01,822 Cr, up from ₹2,31,366 Cr in Jul–Sep 2025; net profit ₹10,768 Cr; operating margin 11.1%."),
+     "Automobiles in Jul–Sep 2026: revenue ₹3,01,822 crore, up from ₹2,31,366 crore in Jul–Sep 2025; net profit ₹10,768 crore; operating margin 11.1%."),
     ("How much GST did the government collect last month?",                                                         # FIS-11: newest first
      _tab("GST collections", "History", [["Period", "Gross GST", "Growth"], ["Nov 2026", "₹2.17 lakh Cr", "+27.2%"], ["Oct 2026", "≈₹2.31 lakh Cr", "+22.9%"],
                                          ["Apr–Nov 2026", "₹16.94 lakh Cr", "+14.8%"], ["Nov 2025", "₹1.70 lakh Cr", "+0.7%"]], "27 Dec 2026"),
-     "GST collections in Nov 2026: gross GST ₹2.17 lakh Cr, up from ₹1.70 lakh Cr in Nov 2025; growth +27.2%."),
+     "GST collections in Nov 2026: gross GST ₹2.17 lakh crore, up from ₹1.70 lakh crore in Nov 2025; growth +27.2%."),
     ("What did the RBI project for growth and inflation in its latest policy?",                                     # CBK-08: a forecast, "for"
      _tab("RBI monetary policy", "RBI's forecasts", [["Quarter", "CPI inflation", "GDP growth"], ["2026-27 (full year)", "5.3%", "7.5%"],
                                                      ["Q3 (Oct–Dec 2026)", "6.3%", "7.5%"], ["Q4 (Jan–Mar 2027)", "6.1%", "7.1%"]], "27 Dec 2026"),
@@ -464,7 +464,7 @@ B_CASES = [
     ("How did cement companies do in the latest quarter?",                                                          # unseen: a fall in words
      _tab("Cement", "The latest quarter in numbers", [["Quarter", "Revenue", "Operating margin"], ["Jul–Sep 2025", "₹48,210 Cr", "14.2%"],
                                                       ["Apr–Jun 2026", "₹55,004 Cr", "18.9%"], ["Jul–Sep 2026", "₹46,880 Cr", "13.0%"]]),
-     "Cement in Jul–Sep 2026: revenue ₹46,880 Cr, down from ₹48,210 Cr in Jul–Sep 2025; operating margin 13.0%."),
+     "Cement in Jul–Sep 2026: revenue ₹46,880 crore, down from ₹48,210 crore in Jul–Sep 2025; operating margin 13.0%."),
 ]
 
 
@@ -475,6 +475,7 @@ def test_a_table_that_answers_gives_line_one_in_its_own_cells(question, table, l
     said = D.said(doc["blocks"][0]["text"], doc["cells"])
     assert said == line and "doesn't hold" not in D.to_text(doc)
     shown = " ".join(" ".join(r) for r in table["rows"])
+    assert not re.search(r"\bCr\b", said)                                       # "crore" in full in a line made from cells
     figs = [f.rstrip(",.") for f in re.findall(r"[₹+]?\d[\d,.]*%?", said)]
     assert all(f in shown for f in figs if not re.fullmatch(r"20\d\d", f))      # no figure the table lacks
 
@@ -609,3 +610,27 @@ def test_a_table_of_several_events_keeps_only_the_rows_the_question_names():
     doc2 = G.general(q2, [lead2, rules], [])
     assert "Bonus issue: Out of free reserves; never in place of a dividend." in D.to_text(doc2) and "Open offer" not in D.to_text(doc2)
     assert D.said(doc2["blocks"][0]["text"], doc2["cells"]).startswith("Both the bonus issue and stock split give you more shares")
+
+
+def test_an_answering_second_sentence_never_makes_line_one_too_long():
+    """COM-40: the FAQ's first sentence with its second would run past 45 words; the first stands alone, its subject from the question."""
+    q = "What does the bonus issue or stock split mean for my holding?"
+    a = ("Both give you more shares at a lower price and leave the value of your holding unchanged; no money comes in or goes out. A bonus "
+         "issue turns the company's free reserves, securities premium or capital redemption reserve into new shares and cannot replace a "
+         "dividend (ICDR regulation 294).")
+    lead = {"role": "lead", "kind": "faq", "text": f"**{q}** {a}", "qa": [{"q": q, "a": a}],
+            "source": f"FinLit Learn: Shareholder events › Questions people ask › {q}", "link": "finlitventures.com/learn/shareholder-events#q",
+            "date": "27 Dec 2026"}
+    doc = G.general(q, [lead], [])
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("Both the bonus issue and stock split give you more shares at a lower price and "
+                                                               "leave the value of your holding unchanged; no money comes in or goes out.")
+
+
+def test_a_pronoun_subject_reaches_past_against():
+    q = "How has the rupee done against the dollar, euro and yuan over 10 years?"
+    a = "It weakened against all three. From 16 Dec 2016 to 18 Dec 2026 a dollar went from ₹67.82 to ₹92.31 (+36.1%)."
+    lead = {"role": "lead", "kind": "faq", "text": f"**{q}** {a}", "qa": [{"q": q, "a": a}],
+            "source": f"FinLit Learn: The rupee › Questions people ask › {q}", "link": "finlitventures.com/learn/rupee#q", "date": "27 Dec 2026"}
+    doc = G.general(q, [lead], [])
+    assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The rupee weakened against all three.")
