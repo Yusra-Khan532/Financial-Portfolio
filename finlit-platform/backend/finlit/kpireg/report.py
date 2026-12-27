@@ -76,7 +76,8 @@ def _cell(v: Optional[Dict[str, Any]]) -> str:
         return '<span title="Not in the table">–</span>'
     if v.get("value") is None:
         why = v.get("why") or {"due": "not due yet", "no_document": "no filing kept for this quarter", "not_kept": "printed in a document not kept",
-                               "not_read": "filing kept, not read yet", "not_printed": "not printed in the filings read"}.get(v.get("reason"), "not filed")
+                               "not_read": "filing kept, not read yet", "not_printed": "not found by FinLit in the filings read",
+                               "not_found": "not found by FinLit in the filings read"}.get(v.get("reason"), "not filed")   # never "not printed" (#2771)
         return f'<span title="{html.escape(why, quote=True)}">–</span>'
     d = v.get("document") or {}
     where = f"{d.get('kind') or 'filing'}, {d.get('filed') or ''}{', page ' + str(d['page']) if d.get('page') else ''}"
