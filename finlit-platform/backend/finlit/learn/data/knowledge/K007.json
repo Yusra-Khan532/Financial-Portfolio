@@ -1,0 +1,2592 @@
+{
+ "schema": 1,
+ "doc_id": "K007",
+ "path": "/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp",
+ "title": "Government Debt and Debt-to-GDP",
+ "category": "Macroeconomics & Economic Indicators",
+ "sub": "What a government owes and how it compares with the economy: why India has several debt figures, what moves the ratio, what the law and the studies say, and what the US debt ceiling is",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Government debt is what a government has borrowed and not yet repaid, and debt-to-GDP compares it with what the country produces in a year. India's central government owed 58.5% of GDP at end-March 2025, by the finance ministry's status paper.",
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>Debt is not the deficit.</b> The deficit is the gap of one year. The debt is what all the past gaps have left behind.</li><li><b>India has more than one correct debt figure.</b> The centre alone owed 58.5% of GDP at end-March 2025. Centre and states together, called general government, owed 83.8%, with the states' part still an estimate. Both use the new GDP series of February 2026.</li><li><b>The Budget prints lower ratios.</b> It gives 56.1% for March 2026 and 55.6% for March 2027. Those are estimates for the centre alone, made on the old GDP series, so they cannot be set beside the 58.5%.</li><li><b>The rupee amount rose while the ratio fell.</b> The centre's debt grew by ₹14,24,930 crore in 2024-25. The ratio went from 59.2% to 58.5%, because GDP grew faster still.</li><li><b>Interest is the yearly cost.</b> It took 36.7% of the centre's revenue receipts in 2024-25.</li><li><b>The law named two marks for the end of 2024-25:</b> 40% for the centre and 60% for general government. Both debt levels were above them.</li><li><b>There is no agreed danger line.</b> The finance ministry's own paper says so, and the studies told on this page point in different directions.</li><li><b>The US debt ceiling is a legal cap on US federal borrowing.</b> It stands at $41,104.0 billion, and $471.1 billion of room was left on 23 December 2026.</li></ul><p>The yearly gap has its own page, <a href=\"/learn/knowledge/macroeconomics/fiscal-deficit-revenue-deficit-and-primary-deficit\">fiscal, revenue and primary deficit</a>. How rating agencies look at these numbers, and what the IMF's figures show, is on <a href=\"/learn/economy/fiscal-deficit-and-sovereign-ratings\">fiscal deficit and sovereign ratings</a>.</p><p>The accounts of the central government change every month, and FinLit follows them on <a href=\"/learn/economy/government-finances\">government finances</a>. The figures here each carry their own date. FinLit gives no verdict on whether any country's debt is safe.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Government debt is the total a government owes at one moment, while debt-to-GDP divides that total by the country's yearly output to show how large it is beside the economy.",
+   "body_html": "<h3>Debt, deficit and GDP</h3><p>A government that spends more than it collects must borrow the difference. The yearly difference is the <b>fiscal deficit</b>. The borrowed money that has not been repaid is the <b>debt</b>. A deficit belongs to a year, such as 2024-25. A debt belongs to a day, such as 31 March 2025.</p><p><b>GDP</b>, or gross domestic product, is the value of everything a country produces in a year. For debt ratios it is taken at the prices of that year, which is called <b>nominal GDP</b>. <a href=\"/learn/knowledge/macroeconomics/gdp\">The GDP page</a> explains how it is measured.</p><p>A number in crore says little by itself. A loan of ₹6 lakh is heavy for one household and light for another. For a household with a yearly income of ₹10 lakh it is 60% of a year's income. Debt-to-GDP does the same for a country. The comparison has a limit: GDP is the income of everybody in the country, not of the government. The government can use only the part it collects as taxes and other receipts.</p><p>A ratio of 58.5% does not mean that 58.5% of this year's output must be handed over. The debt falls due over many years. Governments also tend to repay old bonds by selling new ones.</p><h3>Why India's debt has several figures</h3><p>Four questions explain nearly all the differences between the figures in the news.</p><ul><li><b>Whose debt?</b> The centre alone, the states alone, or both together. When both are joined, what they owe each other is taken out.</li><li><b>What is counted?</b> The Fiscal Responsibility and Budget Management Act, or FRBM Act, defines the centre's debt. It covers loans raised by the Government, money it holds for others, and certain bonds of public bodies that it repays. The cash it has in hand is subtracted.</li><li><b>At which exchange rate?</b> A dollar loan can be counted at today's rate or at the rate on the day it was taken.</li><li><b>Divided by which GDP?</b> On 27 February 2026 the statistics office replaced its GDP series with a new one, based on 2022-23. It puts the GDP of 2024-25 at ₹3,18,07,309 crore. The old series had ₹3,30,68,145 crore. A smaller GDP gives a higher ratio for the same debt.</li></ul><p>The table shows what each published figure is. Only rows that agree on all four questions can be compared.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Figure</th><th>Whose debt, and how counted</th><th>Date and stage</th><th>GDP series</th></tr></thead><tbody><tr><td>58.5%</td><td>Centre, by the FRBM Act's definition, foreign loans at the current rate</td><td>31 March 2025, actual</td><td>New</td></tr><tr><td>57.5%</td><td>Centre, as the Budget's accounts report it: foreign loans at the original rates, without the bonds of public bodies, and with no cash subtracted</td><td>31 March 2025, actual</td><td>New</td></tr><tr><td>57.0%</td><td>Centre, as in the first row, less what the small savings fund has lent to states and public bodies and post office insurance money placed with fund managers</td><td>31 March 2025, actual</td><td>New</td></tr><tr><td>83.8%</td><td>Centre and states together</td><td>31 March 2025, states' part a revised estimate</td><td>New</td></tr><tr><td>56.1%</td><td>Centre, FRBM definition</td><td>31 March 2026, revised estimate of February 2026</td><td>Old</td></tr><tr><td>55.6%</td><td>Centre, FRBM definition</td><td>31 March 2027, budget estimate</td><td>Old</td></tr></tbody></table></div><p>How much the series alone matters can be worked out. The centre's debt of March 2025 is 58.5% of GDP on the new series and 56.2% on the old one. The second ratio is FinLit's own sum. Not one rupee of debt differs between them.</p><p>So the step from 58.5% to 56.1% does not measure the change of one year. It mixes two GDP series. The amounts now available for March 2026 are ₹2,01,16,889 crore of debt and a GDP of ₹346.36 lakh crore, both provisional. On the new series they give 58.1%. That too is FinLit's own sum. FinLit found no official paper that prints this ratio.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Government debt grows whenever the government borrows more than it repays, but debt-to-GDP can still fall in the same year if the economy's output grows faster than the debt.",
+   "body_html": "<h3>How the centre borrows</h3><p>The centre's fiscal deficit in 2024-25 was ₹15,74,431 crore, or 4.9% of GDP on the new series. Two sources paid for nearly all of it. Bonds sold in the market, after repayments, brought ₹10,74,512 crore, which was 68.2% of the deficit. Small savings, such as post office deposits, brought ₹4,29,502 crore, or 27.3%.</p><p>Most of the bonds are <b>dated securities</b>. They have a fixed repayment date more than a year away when they are issued, and they pay interest until then. For shorter needs the government sells <a href=\"/learn/knowledge/financial-instruments/treasury-bills\">treasury bills</a>, which are repaid within a year. <a href=\"/learn/knowledge/financial-instruments/government-and-corporate-bonds\">Government and corporate bonds</a> explains how these papers work.</p><h3>Repaying by borrowing again</h3><p>When a bond falls due, the government usually sells a new one and uses the money to repay the old one. This is called <b>rolling over</b>. The amount of debt stays the same, but the interest rate changes to the market rate of that day.</p><p>An invented case shows the effect. A bond of ₹1,000 crore paid 6% a year, which is ₹60 crore. It is replaced by one that pays 7%. The yearly interest becomes ₹70 crore, though nothing extra was borrowed. A rise in market rates therefore reaches the government's bill slowly, as old bonds fall due.</p><p>That is why the length of the debt matters. At end-June 2026 the centre's dated securities had 13.77 years left on average. Only 4.2% of them fell due within a year, and 25.9% within five years.</p><h3>What moved the ratio in 2024-25</h3><p>Four things move debt-to-GDP: interest, the rest of the deficit, growth and a remainder. The deficit without interest is called the <b>primary deficit</b>. FinLit took the centre's published figures for 2024-25 apart in this way.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Step</th><th>% of GDP</th></tr></thead><tbody><tr><td>Ratio at end-March 2024</td><td>59.24</td></tr><tr><td>The same debt measured against the larger GDP of 2024-25</td><td>53.98</td></tr><tr><td>Plus interest of ₹11,15,575 crore</td><td>3.51</td></tr><tr><td>Plus the primary deficit of ₹4,58,856 crore</td><td>1.44</td></tr><tr><td>Less other items of ₹1,49,501 crore</td><td>0.47</td></tr><tr><td>Ratio at end-March 2025</td><td>58.46</td></tr></tbody></table></div><p>Growth did the work in the second row. Nominal GDP rose by 9.7%, so the old debt shrank beside it without any being repaid. Interest and new borrowing then pushed the ratio up again, though not all the way back. The other items are the part of the change in debt that the deficit does not explain. FinLit found no official split of them for that year.</p><h3>The race between interest and growth</h3><p>Interest makes the debt larger, and growth makes the economy larger. If interest runs below growth, the ratio tends to drift down, unless the primary deficit is large enough to undo that. If interest runs above growth, the ratio rises even with no primary deficit at all.</p><p>The table is an illustration with assumed numbers, not a forecast. It starts at 58.5% of GDP. Interest is 6.2% of the debt each year, the primary deficit is 0.7% of GDP every year, and nothing else changes. Only the growth of nominal GDP differs.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Assumed yearly growth of nominal GDP</th><th>Ratio after one year</th><th>Ratio after ten years</th></tr></thead><tbody><tr><td>10%</td><td>57.2%</td><td>47.2%</td></tr><tr><td>8%</td><td>58.2%</td><td>55.9%</td></tr><tr><td>6%</td><td>59.3%</td><td>66.7%</td></tr></tbody></table></div><p>One year makes a small difference and ten years a large one. Real life is less tidy, since growth, interest and deficits all change, and they affect one another.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Government debt is sorted by who owes it, where and in which currency it was raised, how soon it falls due and whether the government's assets are subtracted.",
+   "body_html": "<h3>Centre, states and general government</h3><p>At end-March 2025 the centre owed ₹1,85,95,002 crore. The states, and union territories with their own legislatures, owed ₹93,86,244 crore by revised estimates, or 29.5% of GDP. Adding the two ratios gives 88.0%. The general government figure is 83.8%.</p><p>The gap comes from money that one government owes the other. The centre lends to states. The small savings fund, which the centre runs, holds bonds issued by states. States keep spare cash in the centre's treasury bills. Seen from outside, these are debts inside one family, so they are removed.</p><h3>Public debt and Public Account</h3><p>In Indian accounts <b>public debt</b> has a narrow meaning. It is what the centre has borrowed on the security of the Consolidated Fund of India, the main account into which its revenue flows. It came to ₹1,68,00,249 crore at end-March 2025. That was 90.3% of the centre's total debt.</p><p>The <b>Public Account</b> holds money the government keeps for others, such as state provident funds, deposits and part of the small savings. It owes this money too: ₹17,38,251 crore, or 5.5% of GDP.</p><p>A smaller item is <b>extra-budgetary bonds</b>. Public bodies issued them, but the Government repays them. They have stood at ₹1,37,869 crore since end-March 2023.</p><h3>Internal and external</h3><p><b>Internal debt</b> is owed on paper issued in India, in rupees. <b>External debt</b> of the government is borrowed abroad, mostly from bodies such as development banks. Internal debt was 94.8% of the centre's public debt at end-March 2025. Of the external part, 59.1% was in US dollars, 23.4% in yen, 11.6% in the IMF's unit of account and 5.9% in euros.</p><p>A foreign fund that owns a rupee bond of the Government is a foreign lender, but the debt is still in rupees. The government's external debt is also not the same as the country's. India's total external debt was $762.8 billion at end-March 2026, private borrowers included. General government owed $167.5 billion of it. How India's reserves stand beside such debts belongs to <a href=\"/learn/knowledge/macroeconomics/foreign-exchange-reserves\">foreign exchange reserves</a>.</p><h3>Short and long, gross and net</h3><p>Debt due within a year was 8.6% of the centre's public debt at end-March 2025, down from 11.4% four years earlier. The rest is longer.</p><p><b>Gross debt</b> is all that is owed. <b>Net debt</b> takes off some assets, such as cash or foreign exchange reserves. Each country chooses which ones, so two net figures can mean different things.</p><h3>Promises outside the debt</h3><p>A <b>guarantee</b> is a promise to pay a lender if the borrower does not. No money is paid unless it is called, so it stays outside the debt. Guarantees given by the centre stood at ₹3,37,446.58 crore at end-June 2026, a provisional figure. States have another item to watch: loans raised by their companies but repaid from the state's budget. The Sixteenth Finance Commission found that several states had built up large amounts of such off-budget borrowing.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Debt-to-GDP is only one of several measures of government debt, and it reads best beside the interest bill, the cost of borrowing, the time left to repay and the direction over several years.",
+   "body_html": "<h3>Debt-to-GDP</h3><p>Debt-to-GDP = debt on a given day ÷ nominal GDP of the year ending then × 100. For the centre at end-March 2025 it is ₹1,85,95,002 crore ÷ ₹3,18,07,309 crore, or 58.5%.</p><h3>Interest against income</h3><p>Interest payments ÷ revenue receipts shows how much of the government's own income is spoken for before anything else is paid. <b>Revenue receipts</b> are taxes and other income, without borrowing. The ratio was 36.7% for the centre in 2024-25, down from 41.6% in 2020-21. For the states it was 12.3%, and for both together 24.2%.</p><p>The Budget for 2026-27 puts interest at ₹14,03,972 crore. Three different shares can be drawn from that one amount.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Interest in 2026-27, budget estimate, as a share of</th><th>Share</th></tr></thead><tbody><tr><td>The centre's revenue receipts of ₹35,33,150 crore</td><td>39.7%</td></tr><tr><td>The centre's total spending of ₹53,47,315 crore</td><td>26.3%</td></tr><tr><td>The rupee in the Budget's \"Rupee goes to\" chart</td><td>20 paise</td></tr></tbody></table></div><p>The first two are FinLit's own sums, and the third is the Budget's. The chart gives a lower share because its rupee also counts the taxes that are passed on to the states. A headline that calls interest a fifth or two-fifths of the Budget may be using the same amount over a different total.</p><h3>Average interest cost against growth</h3><p>Average interest cost = interest paid in the year ÷ the average of the debt at its start and end. For the centre it was 6.2% in 2024-25. Nominal GDP grew by 9.7%, about 3.5 percentage points more. In 2020-21, when the economy shrank, the gap was minus 7.2 points. So a gap that helps in most years can turn against a government at once.</p><h3>Time left to repay</h3><p>Average maturity is the average time until the bonds are repaid, with larger bonds counting for more. For the centre's dated securities it was 13.77 years at end-June 2026. Their average coupon, which is the yearly interest promised on them, was 7.17%.</p><h3>Debt per person</h3><p>Dividing the centre's debt of March 2025 by the World Bank's count of India's people in 2025 gives ₹1,27,027 each. For centre and states together it is ₹1,82,118. These are FinLit's own sums. They are averages to give a sense of size, not a bill that anyone will receive.</p><h3>Reading a debt figure in order</h3><ul><li><b>Which government?</b> Centre, states or both.</li><li><b>Which definition?</b> Gross or net, and what is left out.</li><li><b>Which day and stage?</b> An actual figure, a provisional one, a revised estimate or a budget estimate. A budget estimate is a plan.</li><li><b>Which GDP series?</b> Old or new. Two series in one comparison make a false change.</li><li><b>Which direction?</b> Several years on one definition say more than one level.</li><li><b>What does it cost?</b> Interest over receipts, and the interest rate beside growth.</li><li><b>What stands outside?</b> Guarantees and off-budget borrowing.</li></ul>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India limits government debt through the Constitution and the FRBM Act of 2003, whose debt marks for the end of 2024-25 were not met, and through yearly borrowing ceilings for the states.",
+   "body_html": "<h3>Who may borrow</h3><p>Article 292 of the Constitution lets the Union borrow, within any limits that Parliament sets by law. Article 293 lets a state borrow within India only. A state that still owes money to the centre, or has a loan guaranteed by it, needs the centre's consent for any new loan. That consent is what gives the centre a say in how much states borrow.</p><h3>What the FRBM Act says on debt</h3><p>The Act was changed by the Finance Act, 2018. Since 29 March 2018 its section 4 has said that the centre shall <i>endeavour</i> to keep two debt levels within marks by the end of 2024-25. General government debt was not to exceed 60% of GDP, and the centre's own debt 40%. The centre shall also endeavour not to exceed them after that date.</p><p>The date passed and neither mark was met. At end-March 2025 the centre's debt was 58.5% of GDP, which is 18.5 percentage points above the mark. General government debt was 83.8%, or 23.8 points above. The Act also named 3% of GDP for the fiscal deficit by 31 March 2021. The deficit of 2020-21, the pandemic year, was 9.2%.</p><p>The yearly deficit targets on the way to 2021 had an escape clause. On grounds such as war, a national calamity, a collapse of farming or a sharp fall in growth, the target could be missed by up to 0.5% of GDP in a year. Those yearly targets ended on 31 March 2021. The clause was written for them and not for the two debt marks.</p><p>The word endeavour asks for an effort. FinLit found no penalty in the Act for missing the marks. What the Act does ask for is an explanation: the minister must tell both Houses of Parliament about any deviation, whether it is large, and what will be done. The Budget papers of February 2026 carry such a statement. They point to uncertainty in the world economy and say that the government will try to keep the debt ratio on a declining path.</p><p>The same section limits new guarantees by the centre to 0.5% of GDP in a year. Net new guarantees in 2024-25 were 0.13%. Section 5 bars the centre from borrowing straight from RBI, apart from short advances to bridge a gap between receipts and payments. On the grounds of the escape clause RBI may also buy new government bonds directly.</p><h3>The present aim</h3><p>The Budget speech of 1 February 2026 repeated an aim of 50±1% of GDP for the centre's debt by 2030-31. <a href=\"/learn/economy/union-budget\">The Union Budget page</a> follows it. It is a stated aim of the government and not a limit in the Act. It was fixed on the old GDP series. A review laid before Parliament for 2025-26 says the number may have to be adjusted to the new series, while the commitment to a falling ratio stays.</p><h3>The states</h3><p>For 2026-27 the normal net borrowing of each state is limited to 3% of what the state produces. That comes to ₹11,60,973 crore for all of them. Some room is given on top, for example for pension contributions. By 27 October 2026 the centre had consented to ₹9,74,151 crore of market borrowing.</p><p>The states differ widely. At the end of 2023-24 state debt ranged from 15.7% of the state's own output in Odisha to 42.9% in Punjab. The Sixteenth Finance Commission's range leaves out the north-eastern and Himalayan states.</p><p>The Commission also asked states to stop off-budget borrowing, and advised the centre to bring its fiscal deficit down to 3.5% of GDP by 2030-31. These two points are recommendations, and the government said it would examine them separately. What it accepted in principle is the size of the states' borrowing ceilings, which is where the 3% comes from.</p><p>States paid 7.20% on average on the bonds they issued in 2024-25, about 0.24 points more than the centre. <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">State development loans and RBI Retail Direct</a> explains those bonds and how a person can own government paper directly. The budget process itself is on <a href=\"/learn/knowledge/macroeconomics/fiscal-policy-and-government-budgeting\">fiscal policy and government budgeting</a>.</p><h3>Thirty-five years on one definition</h3><p>RBI prints one long series, with foreign loans at current exchange rates and debts between governments removed. It allows a fair look at direction. Its levels differ from the status paper's in recent years. Its last row uses the GDP of the Budget of 2025-26, on the old series, and its notes do not say which series each earlier year uses.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>End-March of</th><th>Centre, % of GDP</th><th>Centre and states, % of GDP</th></tr></thead><tbody><tr><td>1991</td><td>59.59</td><td>68.85</td></tr><tr><td>1997</td><td>54.32</td><td>64.37</td></tr><tr><td>2003</td><td>66.85</td><td>82.86</td></tr><tr><td>2004</td><td>65.98</td><td>83.23</td></tr><tr><td>2011</td><td>52.16</td><td>65.60</td></tr><tr><td>2018</td><td>49.47</td><td>69.57</td></tr><tr><td>2020</td><td>52.51</td><td>75.12</td></tr><tr><td>2021</td><td>62.58</td><td>89.24</td></tr><tr><td>2024</td><td>57.58</td><td>82.14</td></tr><tr><td>2025, revised estimate</td><td>56.15</td><td>81.13</td></tr><tr><td>2026, budget estimate</td><td>56.17</td><td>81.85</td></tr></tbody></table></div><p>The line went up and down more than once. The centre's ratio was highest in March 2003 and lowest in March 2018. The highest combined ratio since 1991 was that of March 2021.</p><h3>Who lends to the centre</h3><p>The holders are mostly Indian institutions that look after other people's money. At end-June 2026 banks held 32.95% of the centre's dated securities, insurers 25.65% and RBI 17.25%. Pension funds held 4.61%, provident funds 4.50% and mutual funds 1.70%. Foreign portfolio investors held 3.24%. RBI's share had been 12.8% at end-March 2025. It buys bonds from other holders in the market, which the Act allows.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Debt-to-GDP figures of different countries count different things, so they cannot be lined up as a ranking, and the United States adds a legal ceiling of its own on federal debt.",
+   "body_html": "<h3>What each country counts</h3><p>The table is in alphabetical order. The second column matters as much as the third.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Country or area</th><th>What is counted</th><th>% of GDP</th><th>Date</th></tr></thead><tbody><tr><td>Brazil</td><td>Gross debt of general government</td><td>83.7%</td><td>October 2026</td></tr><tr><td>Brazil</td><td>Net debt of the public sector</td><td>69.7%</td><td>October 2026</td></tr><tr><td>China</td><td>Debt within the legal limits, centre and local</td><td>68.5%</td><td>End of 2025</td></tr><tr><td>China</td><td>The same with hidden local debt</td><td>73.2%</td><td>End of 2025</td></tr><tr><td>Euro area</td><td>Gross debt of general government, at face value</td><td>88.8%</td><td>June 2026</td></tr><tr><td>India</td><td>Debt of general government</td><td>83.8%</td><td>March 2025, states estimated</td></tr><tr><td>Japan</td><td>Long-term debt of central and local government</td><td>194%</td><td>End of fiscal 2026, expected</td></tr><tr><td>United Kingdom</td><td>Net debt of the public sector</td><td>95.8%</td><td>November 2026, provisional</td></tr><tr><td>United States</td><td>Gross federal debt, states not included</td><td>121.48%</td><td>Third quarter of 2026</td></tr><tr><td>United States</td><td>Federal debt held by the public only</td><td>98.12%</td><td>Third quarter of 2026</td></tr></tbody></table></div><p>The UK takes off liquid assets such as foreign exchange reserves. Its wider measure, with more assets and debts counted, stood at 84.6%. The US gross figure includes what the government owes its own trust funds. Two people quoting different numbers for one country can both be right.</p><p>The holder matters too. The Bank of Japan held 45.2% of Japan's government bonds in September 2026, and foreigners 7.5%, by preliminary figures. The European Union's treaty protocol uses 60% of GDP as a reference value. A higher ratio can still pass if it is falling towards 60% at a satisfactory pace. The bond markets behind these debts are on <a href=\"/learn/knowledge/global-markets/global-bond-markets\">global bond markets</a>, and the euro area's economy is on <a href=\"/learn/economy/euro-area-economy-growth-inflation-and-jobs\">its own page</a>.</p><h3>The US debt ceiling</h3><p>The US debt ceiling, or debt limit, is a cap in law on how much federal debt may be outstanding at one time. It stands in section 3101 of title 31 of the US Code. The section still prints an old amount. Later Acts have raised the cap or put it aside for a time.</p><p>The latest change is Public Law 119-21 of 4 July 2025, which added $5 trillion. The limit is now $41,104.0 billion. The debt that counts towards it was $40,632.9 billion on 23 December 2026, the latest day FinLit could read. That includes what the public holds and what the government owes its own funds. It left $471.1 billion of room.</p><p>All federal debt that day came to $40,833.9 billion. A small part, $201.0 billion, is outside the limit. Subtracting the total from the limit would therefore give the wrong answer.</p><p>The limit is often taken for a brake on spending. It is not one. The US Treasury says it approves no new spending and only lets the government pay for what Congress has already decided.</p><h3>Extraordinary measures</h3><p>When the debt reaches the limit, the Treasury can gain time through accounting steps called <b>extraordinary measures</b>. One is to stop investing a savings fund of federal employees in government paper for a while. That lowers the debt that counts, and new borrowing becomes possible. The fund must be made whole later. For 2025 the Treasury put the room from this one step at $298 billion.</p><p>On 27 December 2026 FinLit found no Act that suspends the limit now and no notice from the Treasury that such measures are running. That rests on the notes to the law, the Treasury's debt limit page and its statement of 4 November 2026.</p><h3>When the ceiling is not raised in time</h3><p>Once the measures and the cash run out, the Treasury can pay only from the money that comes in. The Congressional Research Service, which advises the US Congress, says it is unclear what the Treasury would do. It might delay payments until it can make them in full, or pay parts on time. Whether it may lawfully put some payments first is in doubt.</p><p>The bills at stake are not only bonds. They include pensions, health care, salaries and tax refunds. If investors came to doubt payment on the bonds, the same service expects them to ask for higher interest, which would add to the debt. Falling bond values could also strain banks and funds that use these bonds as security.</p><p>Staff of the Federal Reserve wrote in October 2013 that the effects were extremely uncertain. They could run from a short dip to a serious crisis. In one worked illustration, share prices ended up 30% below where they would otherwise have been, and unemployment rose to almost 8%. It was an example for a default of about a month, not a forecast.</p><h3>What happened in earlier disputes</h3><p>The Treasury says Congress has acted 78 times since 1960 to raise, extend or redefine the limit. A default on the government's legal obligations, it says, would be without precedent. Recent examples are the Acts of August 2011, February and October 2013, June 2023 and July 2025. Markets still felt some of the delays. The case of 2011 is told in the next section.</p><p>One study, published by the Chicago Fed, looked at 2023. Treasury bills due around the day the money might run out yielded about one percentage point more than others. Up to May 2025, when the paper was written, the gap for 2025 was small. It is a working paper. Its authors stress that their measure of default risk comes from a thinly traded market.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Government debt has led to very different outcomes, and six dated cases show that currency, trust, growth and the time left to repay mattered as well as debt-to-GDP itself.",
+   "body_html": "<h3>India, July 1991: reserves for a fortnight</h3><p>On 24 July 1991 the Finance Minister told Parliament that foreign exchange reserves of about ₹2,500 crore would pay for a mere fortnight of imports. He put the fiscal deficit of 1990-91 at more than 8% of GDP and the centre's internal debt at about 55%. Interest took almost a fifth of the centre's spending.</p><p>The speech traced the trouble to spending that had outrun income for years, and to payments abroad that were met by loans. On RBI's long series the centre's debt was 63.42% of GDP in March 1992. The part owed abroad was 16.28% of GDP.</p><p>By March 1997 the total was down to 54.32%. The part owed abroad is far smaller today: 2.51% of GDP for March 2026, by budget estimate. What ran short in 1991 was foreign money. <a href=\"/learn/economy/india-balance-of-payments-crisis\">The 1991 page</a> tells the crisis itself.</p><h3>India, 2020-21: the pandemic year</h3><p>In one year the debt of centre and states went from 75.12% to 89.24% of GDP on RBI's series, a rise of 14.12 percentage points. The centre's fiscal deficit was ₹18,18,291 crore, or 9.2% of GDP.</p><p>Two forces worked together. The government borrowed more, and the economy it is measured against became smaller. The finance ministry's paper names the measures against the pandemic as the main cause.</p><p>The way down has been slower. On the ministry's own count, general government debt went from 87.7% in March 2021 to 83.8% in March 2025. Those two rest on different GDP series, so the change is only a rough guide.</p><h3>United States, August 2011: a late deal on the ceiling</h3><p>In 2011 the debt neared the ceiling while Congress argued over the terms of raising it. An Act of 2 August 2011 settled it. No payment was missed. Even so, the rating agency S&P took the US rating down from its top grade of AAA, and named the political brinkmanship as a reason, the Treasury recalls.</p><p>By the Treasury's paper of October 2013, the S&P 500 share index fell by about 17% around the dispute. Consumer confidence fell by 22% between June and August. The paper adds that other forces were at work, among them Europe's debt crisis, so the whole fall cannot be put down to the ceiling. The Treasury is part of the government whose limit was in dispute, and it wrote the paper during the next such dispute.</p><p>In 2013 Congress suspended the limit twice. The Fiscal Responsibility Act suspended it from 3 June 2023 to 1 January 2025. The limit came back on 2 January 2025 at $36.1 trillion, and the Treasury used extraordinary measures until the Act of July 2025.</p><h3>Greece, 2009 to 2010: the figures themselves were wrong</h3><p>In April 2009 Greece's deficit for that year was put at 3.7% of GDP. In October 2009 it was 12.7%, and by April 2010 it was 13.6%. Lenders had been judging the country on numbers that did not hold. Yields rose sharply.</p><p>On 2 May 2010 euro area states and the IMF agreed loans of €110 billion, tied to a programme of cuts and reforms. The ratio still went on rising for years. By Eurostat's present figures it was 128.5% in 2009, 175.1% in 2011, 209.4% in 2020 and 145.4% in 2025. A rescue does not lower a debt ratio by itself.</p><h3>United Kingdom, September 2022: yields jump in days</h3><p>A yield is the return a buyer gets on a bond at its price of the day. It is also what new borrowing costs the government. British 20-year yields stood at 1.6% in March 2022. After a plan of tax cuts they reached 4.5% on 26 September.</p><p>Pension funds that had invested with borrowed money were pushed towards forced sales. The Bank of England began to buy long bonds on 28 September, for a limited time until 14 October, to stop the spiral. In November the UK's budget watchdog forecast debt interest of £120.4 billion for 2022-23, against £56.4 billion the year before. The case is not about the level of debt alone. It shows how fast its price can change.</p><h3>Sri Lanka, April 2022: a halt to payments abroad</h3><p>By April 2022 Sri Lanka's usable reserves were near zero. It stopped paying part of its debt in foreign currency. Its finance ministry later named large tax cuts at the end of 2019, financing by the central bank and a fixed exchange rate among the causes. The pandemic and dearer commodities came on top.</p><p>Agreements with official lenders followed on 24 June 2024, and a bond exchange covered 98% of the old bonds. By August 2026 terms had been agreed with just under 99% of external creditors. Public debt, with state companies included, was 95% of GDP at the end of 2025. What ran out was foreign money, and the debt that stopped being paid was in foreign currency.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Government debt reaches Indian savers mainly through interest rates, through the banks, insurers and pension funds that hold government bonds, and through the share of taxes that interest absorbs.",
+   "body_html": "<h3>Through interest rates</h3><p>The centre is a very large borrower in the bond market. For 2026-27 it budgeted gross market borrowing of ₹17.20 lakh crore, before repayments, and later cut the figure to ₹16.06 lakh crore. The yields it pays are a yardstick for other loans.</p><p>Does more borrowing push yields up? One study in RBI's Bulletin used monthly data from January 2012 to May 2023. When government borrowing rose by 100 basis points relative to trading in the bond market, the 10-year yield was about 19 basis points higher in the long run. A <b>basis point</b> is one hundredth of a percentage point. RBI's own rate, US yields, inflation and the cash in the banking system mattered as well. Earlier Indian studies that the authors list are divided: some found that deficits or debt push rates up, and others found hardly any effect.</p><p>India's 10-year government yield was 7.21% in the week ended 18 December 2026, against 6.67% a year before. That rise has several possible causes, and the figures alone do not say how much of it came from debt. <a href=\"/learn/economy/interest-rates-and-bond-yields\">Interest rates and bond yields</a> follows the rates, and <a href=\"/learn/knowledge/macroeconomics/interest-rates-and-the-cost-of-money\">interest rates and the cost of money</a> explains them.</p><h3>Through bonds and bond funds</h3><p>When yields rise, the price of an existing bond falls, because its fixed interest is worth less beside new bonds. The longer the bond, the larger the move. This touches anyone who owns government bonds or a fund that holds them. <a href=\"/learn/economy/bond-arithmetic\">Bond arithmetic</a> shows the sums, and <a href=\"/learn/knowledge/mutual-funds/gilt-and-government-securities-funds\">gilt and government securities funds</a> covers the funds.</p><p>A holder who waits until a bond is repaid gets the promised rupees, but what they will buy depends on inflation. A government that owes money in its own currency is less likely to run out of it than one that owes dollars. Repayment and a steady price are still two different things.</p><h3>Through savings that lead to the state</h3><p>Many households lend to the government without thinking of it that way. A bank deposit, a life insurance policy or a pension account is partly invested in government bonds. Small savings are a direct loan: the paper that the centre issued against them stood at ₹31,60,681 crore at end-March 2025, or 9.9% of GDP. The government fixes the interest on small savings each quarter. For October to December 2026 it left the rates as they were.</p><h3>Through the Budget</h3><p>Interest has to be paid every year. What goes to interest is not available for roads, schools or lower taxes, unless the government borrows more. On the other side, borrowed money that builds something useful can raise the income from which debt is repaid. The ratio does not show which of the two took place.</p><h3>Through ratings and shares</h3><p>Rating agencies look at debt when they judge a government. The Budget papers of February 2026 mention three upgrades of India's rating in the year. FinLit could not read the agencies' own notices, so no rating level is given here. <a href=\"/learn/knowledge/global-markets/sovereign-credit-ratings\">Sovereign credit ratings</a> is the page for the method.</p><p>FinLit read no study that measures how Indian share prices respond to government debt, and makes no claim about it.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "High government debt can raise borrowing costs and leave less room in a crisis, yet debt-to-GDP alone does not tell when trouble starts, and studies disagree on whether a threshold exists.",
+   "body_html": "<h3>What can go wrong</h3><ul><li><b>Rates rise when much debt falls due.</b> New bonds then replace old ones at a higher cost. A long average maturity spreads this over time.</li><li><b>Growth slows.</b> The ratio rises even if the government borrows no more than planned. The year 2020-21 showed it.</li><li><b>The debt is in foreign money.</b> A weaker currency makes it larger overnight. The centre's external debt was ₹9,94,566 crore at the rate of end-June 2026. At the original rates it was ₹6,84,259 crore. The ₹3,10,307 crore between them comes from the exchange rate.</li><li><b>Interest crowds out other spending.</b> The larger the interest share of receipts, the less is left to choose.</li><li><b>Guarantees are called.</b> A debt that stood outside the total then moves inside.</li><li><b>Trust goes.</b> Lenders may ask for more, or stop lending, before any ratio looks extreme. Greece and Sri Lanka are examples.</li></ul><h3>Is there a dangerous level?</h3><p>India's own status paper says there is no consensus on the level of debt that can be called sustainable. It treats a ratio that keeps rising over the long run as the sign of trouble.</p><p>One study looked at 40 countries, India among them, over 1965 to 2010. It is a working paper of the Dallas Fed's research institute. It found no threshold that fits every country, once shocks shared by all countries were allowed for. Debt that kept rising went with slower growth in the long run. A threshold showed up only where the ratio was above some 50% to 60% of GDP <i>and</i> still rising. Countries with high but falling debt grew as fast as others.</p><p>The authors add cautions. The true thresholds probably differ by country, and there is too little data to estimate each one. The evidence was weak for the richer countries and weaker still for the developing ones. For many countries, India included, they had to use central government debt only.</p><p>A paper by two RBI researchers reached another result for India alone. With yearly data from 1981-82 to 2012-13 they estimated that growth began to suffer above about 61% of GDP for centre and states together. The actual ratio in March 2013 was 66.0%. They judged the debt sustainable in the long run, yet asked for deficits to be brought down further. They also note that slow growth can itself raise debt, so the link does not prove a cause. The views are the authors' own, the data end more than a decade ago, and the GDP series has changed since.</p><p>Such results are averages over the past. None of them says what will happen at a given level in a given country.</p><h3>Limits of the ratio itself</h3><ul><li><b>It sets a stock beside a flow.</b> Debt has built up over decades. GDP is one year.</li><li><b>GDP is revised.</b> India's new series moved the ratio without any new loan.</li><li><b>It says nothing on use.</b> Money spent on a railway and money spent on last year's interest look alike.</li><li><b>It leaves out promises.</b> Guarantees are outside, and so are most future pension costs.</li><li><b>It hides the lender and the currency.</b> The same percentage can be a loan from the country's own savers or a loan in dollars.</li><li><b>Early figures change.</b> Provisional and estimated figures give way to actual ones, often a year or two later.</li></ul><p>Japan's finance ministry adds one more warning. A ratio kept in check only because interest is below growth rests on something uncertain. In the past, it says, interest rates have mostly been higher than growth.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Government debt can be followed through a few free official releases, from the finance ministry's quarterly debt report to the daily statement of the US Treasury.",
+   "body_html": "<h3>For India</h3><ul><li><b>Quarterly report on public debt management</b> (finance ministry). Total debt, holders, maturities and yields. The report for April to June 2026 was listed on 1 October 2026. The centre owed ₹2,03,85,692 crore at end-June 2026, a provisional figure, 1.3% more than three months before.</li><li><b>Status Paper on Government Debt</b> (finance ministry, once a year). The one place with centre, states and general government on one basis. The paper for 2024-25 was listed on 26 October 2026.</li><li><b>Union Budget</b>, each February. The estimates for the year that is ending and the year ahead. The next one will show which GDP series the ratios and the aim use.</li><li><b>GDP releases</b> (statistics office). Nominal GDP in July to September 2026 was 12.5% above a year earlier, and real growth was 7.9%. Debt ratios need the first of the two.</li><li><b>RBI's study of state budgets</b> and its yearly Handbook of Statistics, with the long series.</li></ul><p>One caution on amounts. Another page of the same ministry gives ₹2,08,53,517.24 crore for end-June 2026. It adds a sum linked to the IMF and does not subtract cash. It is a different count, not a jump in debt. The month-by-month accounts are on <a href=\"/learn/economy/government-finances\">government finances</a>.</p><h3>Outside India</h3><ul><li><b>Daily Treasury Statement</b> of the US. It prints the limit and the parts of the debt on each working day.</li><li><b>Eurostat</b>, every quarter, for the euro area and each member state.</li><li><b>UK Office for National Statistics</b>, every month.</li><li><b>The US Treasury's debt limit page</b>, where letters to Congress appear when the limit comes near.</li></ul><h3>Questions for a headline</h3><p>Is the figure for the centre or for everyone? Is it an estimate? Is the earlier figure on the same GDP series? And is the news about the amount, which rises in most years, or about the ratio?</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Common questions on government debt and debt-to-GDP are answered here in a few sentences each, followed by a list of the terms used on the page.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is debt-to-GDP, in simple words?</summary><div><p>Debt-to-GDP is a government's debt divided by the value of what the country produces in a year. It works like comparing a family's loan with its yearly income. A ratio of 58.5% means the debt equals a little over half of one year's output. It does not mean the debt has to be repaid this year.</p></div></details><details class=\"kd-dd\"><summary>Is government debt the same as the fiscal deficit?</summary><div><p>Government debt is not the fiscal deficit: the deficit is one year's gap, and the debt is what the gaps have added up to. India's centre had a deficit of ₹15,74,431 crore in 2024-25. Its debt at the end of that year was ₹1,85,95,002 crore. A smaller deficit slows the growth of debt but does not reduce it.</p></div></details><details class=\"kd-dd\"><summary>Why do papers give different figures for India's debt?</summary><div><p>India's debt figures differ because they cover different governments, count different items, or divide by a different GDP. The centre alone owed 58.5% of GDP at end-March 2025 on the new GDP series, and centre and states together 83.8%. The Budget's 56.1% for March 2026 is an estimate for the centre on the old GDP series.</p></div></details><details class=\"kd-dd\"><summary>Did India's debt ratio rise in 2026 because of the new GDP series?</summary><div><p>India's debt ratio looks higher on the new GDP series because that series puts output lower for the same year. The centre's debt of March 2025 is 58.5% of GDP on the new series. On the old one it is 56.2%, by FinLit's own sum. The debt itself did not change, so this is a change of measure and not of borrowing.</p></div></details><details class=\"kd-dd\"><summary>How much of the centre's income goes to interest?</summary><div><p>Interest on government debt took 36.7% of the centre's revenue receipts in 2024-25, down from 41.6% in 2020-21. The Budget for 2026-27 plans interest of ₹14,03,972 crore, which is 39.7% of planned revenue receipts by FinLit's sum. As a share of all spending by the centre it is lower, at 26.3%.</p></div></details><details class=\"kd-dd\"><summary>Who lends to the Government of India?</summary><div><p>The Government of India borrows mostly from Indian institutions. Banks held 32.95% of its dated securities at end-June 2026, insurers 25.65% and RBI 17.25%. Foreign portfolio investors held 3.24%. Households lend through small savings, and indirectly through deposits, insurance and pensions.</p></div></details><details class=\"kd-dd\"><summary>Did India meet the 40% debt mark in the FRBM Act?</summary><div><p>India's central government did not meet the debt mark of 40% of GDP that the FRBM Act named for the end of 2024-25. The centre's debt was 58.5% on 31 March 2025, on the new GDP series. The Act says the government shall endeavour to stay within the mark, and asks for an explanation to Parliament when it deviates. The present aim of 50±1% by 2030-31 is a stated aim and not part of the Act.</p></div></details><details class=\"kd-dd\"><summary>Is there a debt level at which a country gets into trouble?</summary><div><p>No agreed debt level marks the start of trouble. One study of 40 countries over 1965 to 2010 found no threshold that fits all of them, though debt that kept rising went with slower growth. An older paper by RBI researchers put a threshold for India at about 61% of GDP. The currency of the debt, the time left to repay and the trust of lenders matter too.</p></div></details><details class=\"kd-dd\"><summary>What is the US debt ceiling, and what follows when it is not raised?</summary><div><p>The US debt ceiling is a limit in law on how much federal debt may be outstanding at one time: $41,104.0 billion since the Act of 4 July 2025. On 23 December 2026 the debt that counts was $40,632.9 billion. If the limit is reached and not raised, the Treasury first uses extraordinary measures, which are accounting steps that free some room. After that it could pay only from money coming in. Some bills might be paid late or in part, and official papers warn of higher interest rates and harm to markets. The Treasury says a default has never happened. In 2011 a deal came late, S&P cut the US rating, and share prices fell while Europe's debt crisis was also at work.</p></div></details><details class=\"kd-dd\"><summary>Does a very high debt ratio always lead to default?</summary><div><p>A very high debt-to-GDP ratio does not by itself lead to default, because the currency and the lenders matter as well. Japan expects a ratio of 194% at the end of fiscal 2026, and owes mainly at home. Its central bank held 45.2% of the country's government bonds in September 2026, and foreigners 7.5%. Sri Lanka's usable reserves were near zero by April 2022, when it stopped paying part of its foreign currency debt. Japan's own ministry still warns that low interest rates may not last.</p></div></details><details class=\"kd-dd\"><summary>Can a state government borrow as much as it wants?</summary><div><p>A state government in India cannot borrow without limit. It needs the centre's consent while it owes the centre money, and it may borrow only within India. For 2026-27 the normal ceiling is 3% of the state's own output, or ₹11,60,973 crore for all states together. Some extra room is given for named purposes.</p></div></details><details class=\"kd-dd\"><summary>Does more government borrowing push up bond yields?</summary><div><p>More government borrowing went with somewhat higher bond yields in one study in RBI's Bulletin, which used data from 2012 to 2023. The effect was about 19 basis points on the 10-year yield for a rise of 100 basis points in borrowing relative to trading. RBI's rate, US yields and inflation mattered too. Earlier Indian studies are divided: some found an effect and others hardly any.</p></div></details><h3>Terms used on this page</h3><ul><li><b>Debt-to-GDP ratio:</b> A government's debt divided by the value of what the country produces in a year.</li><li><b>General government:</b> The centre and the states together, with what they owe one another taken out.</li><li><b>Public debt (India):</b> Debt on the security of the Consolidated Fund of India, both internal and external.</li><li><b>Public Account:</b> Money the government holds for others, such as provident funds and deposits.</li><li><b>Dated securities:</b> Government bonds with a fixed repayment date more than a year away when issued.</li><li><b>Extra-budgetary bonds:</b> Bonds issued by public bodies but repaid by the Government.</li><li><b>Net debt:</b> Gross debt less certain assets, which each country picks for itself.</li><li><b>Rolling over:</b> Repaying a bond that falls due with money from a new one.</li><li><b>Average maturity:</b> The average time left until the bonds are repaid.</li><li><b>Average interest cost:</b> The interest paid in a year divided by the average debt of that year.</li><li><b>Guarantee:</b> A promise to pay a lender when the borrower does not.</li><li><b>Budget estimate:</b> The figure a Budget plans for the year ahead; it is later revised and then replaced by the actual figure.</li><li><b>Debt ceiling:</b> The legal limit on US federal debt, also called the debt limit.</li><li><b>Extraordinary measures:</b> Accounting steps by the US Treasury that free room under the debt limit for a time.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The figures on government debt come from finance ministries, central banks, statistics offices, laws and official research papers, each read on the day shown.",
+   "body_html": "<h3>How the page was built</h3><p>India's debt is taken from the finance ministry's status paper for 2024-25 and its quarterly report, both on the definition in the FRBM Act. Unless the page says otherwise, foreign loans are counted at the current exchange rate. The long series is RBI's. Where a figure is provisional, revised or a budget estimate, the page says so beside it.</p><p>The findings of studies are told only where the full text was read, tables included. That was done for the Dallas Fed working paper, the Chicago Fed working paper, the US Treasury's paper of 2013, the Federal Reserve staff memo, and the two RBI papers. The views in the working papers and in the RBI papers are their authors' own.</p><h3>FinLit's own sums</h3><p>These cover India's ratios for March 2025 on the old GDP series and for March 2026, the parts of the change in 2024-25, and interest as a share of the 2026-27 Budget. They also cover debt per person, the points above the FRBM marks, the exchange rate effect and the room under the US limit. The household loan, the bond of ₹1,000 crore and the ten-year paths use invented or assumed numbers, chosen to show a sum.</p><h3>What could not be checked</h3><ul><li>No rating level of India is given, because the rating agencies' own pages could not be read.</li><li>RBI does not state the GDP series behind each year of its long table.</li><li>The start of the state borrowing ceiling is counted from the first day of the financial year, as no other date is printed.</li><li>Sri Lanka's central bank report could not be read. The case rests on the finance ministry's papers, and the exact day of the halt is not given.</li><li>The European reference value comes from the European Central Bank's page, not from the treaty text.</li><li>That no US measure runs today is drawn from three official pages together. No single official sentence says it.</li></ul><p>Tax on the interest a person earns from government bonds was not read for this page. It belongs to <a href=\"/learn/economy/income-tax-and-capital-gains\">income tax and capital gains tax</a>.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "sp25",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Status Paper on Government Debt for 2024-25",
+   "section": "Executive summary; Tables 1.1 to 1.3, 2.10, 2.21, 4.2, 4.10, 5.1; paras 1.4 to 1.7 and 5.13 to 5.18; Chart 5.8; the paper prints no date of issue; listed on 26 October 2026",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/StatusPaperonGovernmentDebtfor2024-25.pdf",
+   "published": "2026-10-26",
+   "read": "2026-12-27",
+   "date_note": "the paper prints no date of issue; listed on 26 October 2026"
+  },
+  {
+   "id": "cgd",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Central Government Debt, SDDS national summary data page, April to June 2026",
+   "section": "whole page; data to end-June 2026; listed on 30 September 2026",
+   "url": "https://dea.gov.in/files/central_government_borrowings_documents/D.pdf",
+   "published": "2026-09-30",
+   "read": "2026-12-27",
+   "date_note": "data to end-June 2026; listed on 30 September 2026"
+  },
+  {
+   "id": "pdm",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Public Debt Management, Quarterly Report, April-June 2026",
+   "section": "Sections 1 to 5, Table 4.1; the paper prints no date of issue; listed on 1 October 2026",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/Q.pdf",
+   "published": "2026-10-01",
+   "read": "2026-12-27",
+   "date_note": "the paper prints no date of issue; listed on 1 October 2026"
+  },
+  {
+   "id": "frbm1",
+   "publisher": "Ministry of Finance, India",
+   "document": "Statements of Fiscal Policy as required under the FRBM Act, 2003 (Union Budget 2026-27)",
+   "section": "paras 37, 51 to 55; fiscal indicators table",
+   "url": "https://www.indiabudget.gov.in/doc/frbm1.pdf",
+   "published": "2026-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "newgdp",
+   "publisher": "Ministry of Statistics and Programme Implementation (PIB)",
+   "document": "New series of GDP with base year 2022-23",
+   "section": "annual estimates",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233518&reg=48&lang=2",
+   "published": "2026-02-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pe26",
+   "publisher": "Ministry of Statistics and Programme Implementation (PIB)",
+   "document": "Provisional estimates of GDP for 2025-26",
+   "section": "annual estimates",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269286&reg=48&lang=1",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "q2gdp",
+   "publisher": "Ministry of Statistics and Programme Implementation (PIB)",
+   "document": "GDP estimates for July to September 2026",
+   "section": "Q2 estimates",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758&reg=48&lang=1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "hb240",
+   "publisher": "Reserve Bank of India",
+   "document": "Handbook of Statistics on the Indian Economy, Table 240: Select debt indicators of the central and state governments",
+   "section": "whole table and notes",
+   "url": "https://rbi.org.in/Scripts/PublicationsView.aspx?id=24065",
+   "published": "2026-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fc16",
+   "publisher": "Sixteenth Finance Commission",
+   "document": "Report of the Sixteenth Finance Commission for 2026-31, Volume I",
+   "section": "paras 6.6, 6.7, 6.53; 12.12 to 12.32",
+   "url": "https://www.indiabudget.gov.in/doc/16fcvol1.pdf",
+   "published": "2025-11-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bag",
+   "publisher": "Ministry of Finance, India",
+   "document": "Budget at a Glance 2026-27",
+   "section": "PDF pp. 3, 5, 8, 12",
+   "url": "https://www.indiabudget.gov.in/doc/Budget_at_Glance/budget_at_a_glance.pdf",
+   "published": "2026-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ied",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "India's External Debt: A Status Report 2025-26",
+   "section": "PDF pp. 12 to 31, 39, 40",
+   "url": "https://dea.gov.in/files/external_debt_documents/IED.pdf",
+   "published": "2026-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "frbmact",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Fiscal Responsibility and Budget Management Act, 2003 and Rules, 2004, as amended",
+   "section": "sections 2 to 7A with footnotes; consolidated text, prints no date; day it was read",
+   "url": "https://dea.gov.in/files/budget_division_documents/FRBM_Act_2003_and_FRBM_Rules_2004.pdf",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "consolidated text, prints no date; day it was read"
+  },
+  {
+   "id": "speech",
+   "publisher": "Ministry of Finance, India",
+   "document": "Budget Speech 2026-27",
+   "section": "paras 92 to 95",
+   "url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+   "published": "2026-02-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "h2",
+   "publisher": "Ministry of Finance, India",
+   "document": "Half yearly review at the end of 2025-26 and statement explaining deviation, sections 7(1) and 7(3)(b) of the FRBM Act",
+   "section": "PDF pp. 4, 5, 12, 13; the paper prints no full date; listed in August 2026",
+   "url": "https://dea.gov.in/files/announcements_documents/H2_2025-26_English.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27",
+   "date_note": "the paper prints no full date; listed in August 2026"
+  },
+  {
+   "id": "doe",
+   "publisher": "Department of Expenditure, Ministry of Finance (PIB)",
+   "document": "Year End Review 2026",
+   "section": "Net Borrowing Ceilings for 2026-27",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351009&reg=48&lang=2",
+   "published": "2026-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "atr",
+   "publisher": "Ministry of Finance, India",
+   "document": "Explanatory memorandum on action taken on the Sixteenth Finance Commission's report",
+   "section": "para 26",
+   "url": "https://www.indiabudget.gov.in/doc/16fc.pdf",
+   "published": "2026-02-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dallas",
+   "publisher": "Federal Reserve Bank of Dallas",
+   "document": "Chudik, Mohaddes, Pesaran and Raissi, Is There a Debt-threshold Effect on Output Growth? Globalization Institute Working Paper 245",
+   "section": "whole paper, with Tables 1 to 9 and the data appendix",
+   "url": "https://www.dallasfed.org/-/media/documents/institute/wpapers/2015/0245.pdf",
+   "published": "2015-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "thr",
+   "publisher": "Reserve Bank of India",
+   "document": "Kaur and Mukherjee, Threshold Level of Debt and Public Debt Sustainability: The Indian Experience (RBI Occasional Papers)",
+   "section": "whole paper; page prints no date; data end in March 2013; day it was read",
+   "url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=2843",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; data end in March 2013; day it was read"
+  },
+  {
+   "id": "jpfact",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Japanese Public Finance Fact Sheet, FY2026",
+   "section": "PDF pp. 4, 9, 21, 26",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/02.pdf",
+   "published": "2026-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nsdp",
+   "publisher": "Reserve Bank of India",
+   "document": "National Summary Data Page",
+   "section": "10-year yield; repo rate",
+   "url": "https://www.rbi.org.in/Scripts/BS_NSDPDisplay.aspx?param=4",
+   "published": "2026-12-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "yield23",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI Bulletin article on government borrowing and G-sec yields",
+   "section": "whole article",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22257",
+   "published": "2023-12-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ssr",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Office Memorandum F.No.1/4/2019-NS: interest rates on small savings schemes, October to December 2026",
+   "section": "whole order",
+   "url": "https://dea.gov.in/files/budget_division_documents/R.pdf",
+   "published": "2026-09-30",
+   "read": "2026-12-27",
+   "date_note": "a scanned image, read by eye"
+  },
+  {
+   "id": "fddebt",
+   "publisher": "US Department of the Treasury, Fiscal Data",
+   "document": "Debt to the Penny",
+   "section": "23 December 2026",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=5",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fredr",
+   "publisher": "Federal Reserve Bank of St. Louis, FRED",
+   "document": "Federal debt as percent of GDP (GFDEGDQ188S)",
+   "section": "third quarter of 2026; file prints quarters only; day it was read",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GFDEGDQ188S",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "file prints quarters only; day it was read"
+  },
+  {
+   "id": "fredp",
+   "publisher": "Federal Reserve Bank of St. Louis, FRED",
+   "document": "Federal debt held by the public as percent of GDP (FYGFGDQ188S)",
+   "section": "third quarter of 2026; file prints quarters only; day it was read",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYGFGDQ188S",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "file prints quarters only; day it was read"
+  },
+  {
+   "id": "esq2",
+   "publisher": "Eurostat",
+   "document": "Government debt in the second quarter of 2026",
+   "section": "whole release",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-21102026-bp",
+   "published": "2026-10-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ons",
+   "publisher": "UK Office for National Statistics",
+   "document": "Public sector finances, UK: November 2026",
+   "section": "debt section",
+   "url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/november2026",
+   "published": "2026-12-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "jphold",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Breakdown by JGB and T-Bill holders, September 2026",
+   "section": "whole table",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/Others/holdings01.pdf",
+   "published": "2026-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cn",
+   "publisher": "National People's Congress of China",
+   "document": "Report on government debt in 2025, to the Standing Committee",
+   "section": "debt totals at end of 2025",
+   "url": "http://www.npc.gov.cn/npc/c2/c30834/202608/t20260831_457292.html",
+   "published": "2026-08-31",
+   "read": "2026-12-27",
+   "date_note": "report made on 25 August 2026; date in the address is 31 August 2026"
+  },
+  {
+   "id": "bcb",
+   "publisher": "Banco Central do Brasil",
+   "document": "Fiscal statistics, November 2026",
+   "section": "gross and net debt; interest",
+   "url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticasfiscais/202611_Texto_de_estatisticas_fiscais.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecbconv",
+   "publisher": "European Central Bank",
+   "document": "Convergence criteria",
+   "section": "government finances; page prints no date; day it was read",
+   "url": "https://www.ecb.europa.eu/ecb/orga/escb/html/convergence-criteria.en.html",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; day it was read"
+  },
+  {
+   "id": "usc",
+   "publisher": "US House of Representatives, Office of the Law Revision Counsel",
+   "document": "31 U.S.C. chapter 31, subchapter I (sections 3101 and 3101A)",
+   "section": "section 3101(b) and statutory notes; text as updated to 17 December 2026; day it was read",
+   "url": "https://uscode.house.gov/us/usc/119-162not155/t31/subtitleIII-chapter31-subchapterI.html",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "text as updated to 17 December 2026; day it was read"
+  },
+  {
+   "id": "pl119",
+   "publisher": "US Government Publishing Office (govinfo)",
+   "document": "Public Law 119-21",
+   "section": "section 72001",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "published": "2025-07-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pl118",
+   "publisher": "US Government Publishing Office (govinfo)",
+   "document": "Fiscal Responsibility Act of 2023, Public Law 118-5",
+   "section": "section 401",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-118publ5/html/PLAW-118publ5.htm",
+   "published": "2023-06-03",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dts",
+   "publisher": "US Department of the Treasury, Fiscal Data",
+   "document": "Daily Treasury Statement, debt subject to limit",
+   "section": "23 December 2026",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/debt_subject_to_limit?sort=-record_date&page[size]=40",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "crsif",
+   "publisher": "Congressional Research Service",
+   "document": "The Debt Limit, In Focus IF10292, version 22",
+   "section": "whole paper",
+   "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF10292/IF10292.22.pdf",
+   "published": "2026-09-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "trdl",
+   "publisher": "US Department of the Treasury",
+   "document": "Debt Limit",
+   "section": "whole page; page prints no date; day it was read",
+   "url": "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/debt-limit",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; day it was read"
+  },
+  {
+   "id": "sb0678",
+   "publisher": "US Department of the Treasury",
+   "document": "Quarterly Refunding Statement, November 2026",
+   "section": "whole statement",
+   "url": "https://home.treasury.gov/news/press-releases/sb0678",
+   "published": "2026-11-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "crsin",
+   "publisher": "Congressional Research Service",
+   "document": "Debt Limit Policy Questions: What Are Extraordinary Measures? IN10837",
+   "section": "whole paper; Table 1",
+   "url": "https://www.congress.gov/crs_external_products/IN/PDF/IN10837/IN10837.17.pdf",
+   "published": "2025-12-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "crsr",
+   "publisher": "Congressional Research Service",
+   "document": "Debt Limit Policy Questions: What Are the Potential Economic Effects of a Binding Federal Debt Limit? R47574",
+   "section": "summary and section on effects",
+   "url": "https://www.congress.gov/crs_external_products/R/PDF/R47574/R47574.7.pdf",
+   "published": "2025-12-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fomc13",
+   "publisher": "Federal Reserve Board",
+   "document": "Staff memo to the FOMC on the effects of a federal debt default",
+   "section": "whole memo, with its table",
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC20131004memo02.pdf",
+   "published": "2013-10-04",
+   "read": "2026-12-27",
+   "date_note": "released in 2019 under the usual delay"
+  },
+  {
+   "id": "brink",
+   "publisher": "US Department of the Treasury",
+   "document": "The Potential Macroeconomic Effect of Debt Ceiling Brinkmanship",
+   "section": "whole paper",
+   "url": "https://home.treasury.gov/system/files/276/POTENTIAL-MACROECONOMIC-IMPACT-OF-DEBT-CEILING-BRINKMANSHIP.pdf",
+   "published": "2013-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "jy1136",
+   "publisher": "US Department of the Treasury",
+   "document": "Remarks on the debt limit",
+   "section": "whole text",
+   "url": "https://home.treasury.gov/news/press-releases/jy1136",
+   "published": "2022-12-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "chi",
+   "publisher": "Federal Reserve Bank of Chicago",
+   "document": "Benzoni and Wernick, Working Paper 2025-07 on US default risk",
+   "section": "whole paper, with the appendix",
+   "url": "https://www.chicagofed.org/-/media/publications/working-papers/2025/wp2025-07.pdf?sc_lang=en",
+   "published": "2025-05-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sp91",
+   "publisher": "Ministry of Finance, India",
+   "document": "Budget Speech 1991-92",
+   "section": "paras 2 to 5",
+   "url": "https://www.indiabudget.gov.in/budget2021-22/doc/bspeech/bs199192.pdf",
+   "published": "1991-07-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ocp61",
+   "publisher": "European Commission",
+   "document": "The Economic Adjustment Programme for Greece, Occasional Paper 61",
+   "section": "PDF pp. 5 to 11",
+   "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2010/pdf/ocp61_en.pdf",
+   "published": "2010-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esdb",
+   "publisher": "Eurostat",
+   "document": "Government deficit and debt, table gov_10dd_edpt1: debt",
+   "section": "EA20, Greece, Ireland and others, yearly",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=EA20&geo=EL&geo=DE&geo=IT&geo=ES&geo=PT&geo=IE&sinceTimePeriod=2006",
+   "published": "2026-10-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "obr",
+   "publisher": "UK Office for Budget Responsibility",
+   "document": "Economic and fiscal outlook, November 2022",
+   "section": "gilt yields, PDF p. 18; debt interest, para 42, PDF p. 44",
+   "url": "https://obr.uk/docs/dlm_uploads/CCS0822661240-002_SECURE_OBR_EFO_November_2022_WEB_ACCESSIBLE.pdf",
+   "published": "2022-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fpc22",
+   "publisher": "Bank of England",
+   "document": "Financial Policy Summary and Record, October 2022",
+   "section": "gilt market section",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/financial-policy-summary-and-record/2022/fpc-summary-and-record-october-2022.pdf",
+   "published": "2022-10-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lk25",
+   "publisher": "Ministry of Finance, Sri Lanka",
+   "document": "Presentation on the need for debt restructuring",
+   "section": "PDF pp. 3, 4, 14 and 19",
+   "url": "https://www.treasury.gov.lk/api/file/fca81023-667c-407f-99cc-ad32e50a21cf",
+   "published": "2025-01-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lk26",
+   "publisher": "Ministry of Finance, Sri Lanka",
+   "document": "Investor presentation, August 2026",
+   "section": "PDF pp. 7 to 13",
+   "url": "https://www.treasury.gov.lk/api/file/ab8b48ab-a247-4ea3-afc2-224d502af7a3",
+   "published": "2026-08-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pop",
+   "publisher": "World Bank",
+   "document": "Population, total (SP.POP.TOTL), India and United States",
+   "section": "2025",
+   "url": "https://api.worldbank.org/v2/country/IND;USA/indicator/SP.POP.TOTL?format=json&date=2020:2025&per_page=50",
+   "published": "2026-12-16",
+   "read": "2026-12-27",
+   "date_note": "date the data were last updated"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Government Debt and Debt-to-GDP: FinLit's own sums, counts and assumptions on this page",
+   "section": "worked examples and tables marked as FinLit's own sums or as assumed",
+   "url": "https://finlitventures.com/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  },
+  {
+   "id": "const",
+   "publisher": "Legislative Department, Government of India",
+   "document": "The Constitution of India, text kept by the Legislative Department",
+   "section": "Articles 292, 293 and 394; current text, prints no date; day it was read",
+   "url": "https://www.legislative.gov.in/static/uploads/2025/07/a9a17323c7cf9baa66a29fa8887e5c3e.pdf",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "current text, prints no date; day it was read"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "The status paper counts the centre's debt as section 2(aa) of the FRBM Act does: public debt with external debt at current exchange rates, the liabilities in the Public Account, and bonds raised outside the budget but serviced by the Government, less the cash balance.",
+   "value": "",
+   "unit": "",
+   "source": "sp25",
+   "locator": "para 1.4 with footnote 4; Table 1.2(A) row H",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f2",
+   "text": "The status paper uses the words liabilities and debt interchangeably.",
+   "value": "",
+   "unit": "",
+   "source": "sp25",
+   "locator": "footnote 1, p. i",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f3",
+   "text": "The centre's fiscal deficit in 2024-25 was ₹15,74,431 crore, or 4.9% of GDP on the new series.",
+   "value": "1574431",
+   "unit": "₹ crore",
+   "source": "sp25",
+   "locator": "Table 1.1",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f4",
+   "text": "Net market borrowing of ₹10,74,512 crore paid for 68.2% of that deficit and small savings of ₹4,29,502 crore for 27.3%.",
+   "value": "68.2",
+   "unit": "% of fiscal deficit",
+   "source": "sp25",
+   "locator": "Table 1.1",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f5",
+   "text": "The centre's gross liabilities rose from ₹1,71,70,072 crore to ₹1,85,95,002 crore in 2024-25.",
+   "value": "18595002",
+   "unit": "₹ crore",
+   "source": "sp25",
+   "locator": "Table 1.2(A)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f6",
+   "text": "The centre's gross liabilities were 58.5% of GDP at end-March 2025 (actual, new GDP series), against 59.2% a year earlier.",
+   "value": "58.5",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.2(B)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f7",
+   "text": "After taking out securities issued by states to the small savings fund, its loans to public agencies and post office insurance money with fund managers, the centre's net adjusted liabilities were ₹1,81,35,121 crore, or 57.0% of GDP.",
+   "value": "57.0",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "para 1.7; Table 1.2",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f8",
+   "text": "On the Budget's own reporting basis, with external debt at the rate when it was borrowed, the centre owed ₹1,82,95,633 crore at end-March 2025, or 57.5% of GDP.",
+   "value": "57.5",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.2; the amount is also in Receipt Budget, PDF p. 62",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f9",
+   "text": "Public debt was ₹1,68,00,249 crore at end-March 2025, 52.8% of GDP and 90.3% of the centre's gross liabilities.",
+   "value": "90.3",
+   "unit": "% of gross liabilities",
+   "source": "sp25",
+   "locator": "Tables 1.2 and 2.1",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f11",
+   "text": "Special securities issued against small savings stood at ₹31,60,681 crore, 9.9% of GDP. They sit inside public debt.",
+   "value": "9.9",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.2; para 1.5(ii)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f12",
+   "text": "Public Account liabilities were ₹17,38,251 crore, 5.5% of GDP: state provident funds ₹2,71,407 crore, reserve funds and deposits ₹7,84,818 crore, the rest of the small savings fund ₹3,25,995 crore and other accounts ₹3,56,032 crore.",
+   "value": "5.5",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Tables 1.2 and 3.1",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f13",
+   "text": "Extra-budgetary bonds serviced by the Government have stood unchanged at ₹1,37,869 crore since end-March 2023. That was 0.4% of GDP in 2025.",
+   "value": "137869",
+   "unit": "₹ crore",
+   "source": "sp25",
+   "locator": "Table 1.2(A)",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f14",
+   "text": "External debt of the centre was ₹8,74,300 crore at the current exchange rate, 2.7% of GDP. At the original rates it was ₹6,31,733 crore, 2.0%.",
+   "value": "2.7",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.2",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f15",
+   "text": "States and union territories with legislatures owed ₹93,86,244 crore, 29.5% of GDP, at end-March 2025 (revised estimate).",
+   "value": "29.5",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 4.2",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f16",
+   "text": "General government debt was ₹2,66,59,591 crore, 83.8% of GDP, at end-March 2025, against 87.7% at end-March 2021.",
+   "value": "83.8",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 4.10",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f17",
+   "text": "General government debt is not the plain sum of centre and states. The centre's loans to states, state securities held by the small savings fund and treasury bills held by states are taken out.",
+   "value": "",
+   "unit": "",
+   "source": "sp25",
+   "locator": "Table 4.10",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f18",
+   "text": "Guarantees are kept outside these totals. Central guarantees outstanding were ₹3,37,446.58 crore at end-June 2026 (provisional), up from ₹3,31,743.42 crore at end-March.",
+   "value": "337446.58",
+   "unit": "₹ crore",
+   "source": "cgd",
+   "locator": "Guaranteed debt lines",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f20",
+   "text": "The centre's gross liabilities were ₹2,03,85,692 crore at end-June 2026 (provisional), 1.3% more than ₹2,01,16,889 crore at end-March 2026.",
+   "value": "20385692",
+   "unit": "₹ crore",
+   "source": "pdm",
+   "locator": "Table 4.1, PDF p. 13",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f21",
+   "text": "Another page of the same department gives ₹2,08,53,517.24 crore for end-June 2026. It adds the IMF's SDR allocation and does not adjust for extra-budgetary bonds and the cash balance.",
+   "value": "20853517.24",
+   "unit": "₹ crore",
+   "source": "cgd",
+   "locator": "line 5 and notes",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f22",
+   "text": "The Union Budget 2026-27 put the centre's debt at 56.1% of GDP for end-March 2026 (revised estimate) and 55.6% for end-March 2027 (budget estimate). Both used the old GDP series.",
+   "value": "55.6",
+   "unit": "% of GDP",
+   "source": "frbm1",
+   "locator": "fiscal indicators table, PDF p. 10",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f24",
+   "text": "Nominal GDP of 2024-25 is ₹3,18,07,309 crore on the 2022-23 base.",
+   "value": "31807309",
+   "unit": "₹ crore",
+   "source": "sp25",
+   "locator": "Table 1.3, GDP row",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f25",
+   "text": "The status paper uses the old GDP series up to 2021-22 and the new one from 2022-23, so its ratios have a break there.",
+   "value": "",
+   "unit": "",
+   "source": "sp25",
+   "locator": "footnote 2, p. i",
+   "as_of": "2026-02-27"
+  },
+  {
+   "id": "f26",
+   "text": "India's statistics office replaced the GDP series with base 2011-12 by one with base 2022-23 on 27 February 2026.",
+   "value": "",
+   "unit": "",
+   "source": "newgdp",
+   "locator": "release headline",
+   "as_of": "2026-02-27"
+  },
+  {
+   "id": "f27",
+   "text": "Nominal GDP of 2025-26 is put at ₹346.36 lakh crore, 8.9% above ₹318.07 lakh crore in 2024-25 (provisional estimate).",
+   "value": "346.36",
+   "unit": "₹ lakh crore",
+   "source": "pe26",
+   "locator": "annual estimates",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "f28",
+   "text": "Nominal GDP in July to September 2026 was ₹89.84 lakh crore, 12.5% above a year earlier. Real growth was 7.9%.",
+   "value": "12.5",
+   "unit": "% growth",
+   "source": "q2gdp",
+   "locator": "Q2 estimates",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f31",
+   "text": "RBI's series values foreign loans at current exchange rates and removes what governments owe one another from the combined figure. Its 2025-26 row divides by the GDP in the Budget of 2025-26.",
+   "value": "",
+   "unit": "",
+   "source": "hb240",
+   "locator": "notes 2, 5 and 6",
+   "as_of": "2026-07-31"
+  },
+  {
+   "id": "f32",
+   "text": "On RBI's one-definition series the centre's debt was 59.59% of GDP at end-March 1991 and 63.42% a year later.",
+   "value": "63.42",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "rows 1990-91 and 1991-92",
+   "as_of": "1992-03-31"
+  },
+  {
+   "id": "f33",
+   "text": "The same series peaked before the pandemic at 66.85% for the centre in 2002-03 and 83.23% for centre and states together in 2003-04.",
+   "value": "83.23",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "rows 2002-03 and 2003-04",
+   "as_of": "2004-03-31"
+  },
+  {
+   "id": "f34",
+   "text": "The centre's ratio on that series was lowest in 2017-18, at 49.47%.",
+   "value": "49.47",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "row 2017-18",
+   "as_of": "2018-03-31"
+  },
+  {
+   "id": "f35",
+   "text": "The combined ratio went from 75.12% in 2019-20 to 89.24% in 2020-21, the highest of the series since 1990-91.",
+   "value": "89.24",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "rows 2019-20 and 2020-21",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f36",
+   "text": "The last rows are not final. The combined ratio is 81.13% for 2024-25 (revised estimate) and 81.85% for 2025-26 (budget estimate).",
+   "value": "81.13",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "last rows",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f37",
+   "text": "External liabilities of the centre were 11.31% of GDP in 1990-91, 16.28% in 1991-92 and 2.51% in 2025-26 on that series.",
+   "value": "16.28",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "external liabilities column",
+   "as_of": "1992-03-31"
+  },
+  {
+   "id": "f38",
+   "text": "Among states outside the north-eastern and Himalayan group, debt ranged from 15.7% of the state's own product in Odisha to 42.9% in Punjab at the end of 2023-24.",
+   "value": "42.9",
+   "unit": "% of GSDP",
+   "source": "fc16",
+   "locator": "para 12.15, PDF p. 122",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "f39",
+   "text": "The centre's interest payments were ₹11,15,575 crore in 2024-25 (actual) and are budgeted at ₹14,03,972 crore for 2026-27.",
+   "value": "1403972",
+   "unit": "₹ crore",
+   "source": "bag",
+   "locator": "PDF p. 5, line 11",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f40",
+   "text": "Budgeted revenue receipts for 2026-27 are ₹35,33,150 crore and total expenditure ₹53,47,315 crore.",
+   "value": "3533150",
+   "unit": "₹ crore",
+   "source": "bag",
+   "locator": "PDF p. 5",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f41",
+   "text": "The Budget says 20 paise of each rupee go to interest in 2026-27. That rupee also counts the states' share of taxes, which is why the share is lower than interest over the centre's own spending.",
+   "value": "20",
+   "unit": "paise per rupee",
+   "source": "bag",
+   "locator": "Rupee goes to",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f43",
+   "text": "Interest took 36.7% of the centre's revenue receipts in 2024-25, against 41.6% in 2020-21. For the states it was 12.3%, and for both together 24.2%.",
+   "value": "36.7",
+   "unit": "% of revenue receipts",
+   "source": "sp25",
+   "locator": "Chart 5.8, PDF p. 70",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f44",
+   "text": "The centre's average interest cost was 6.2% in 2024-25 and the states' 6.3%. It is the year's interest over the average of opening and closing debt.",
+   "value": "6.2",
+   "unit": "%",
+   "source": "sp25",
+   "locator": "para 5.17 and footnote 19",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f45",
+   "text": "Nominal GDP grew 9.7% in 2024-25, about 3.5 points more than the centre's average interest cost. In 2020-21 the gap was minus 7.2 points.",
+   "value": "3.5",
+   "unit": "percentage points",
+   "source": "sp25",
+   "locator": "p. ii table; para 5.18",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f46",
+   "text": "The dated securities outstanding had an average of 13.77 years left at end-June 2026 and an average coupon of 7.17%.",
+   "value": "13.77",
+   "unit": "years",
+   "source": "pdm",
+   "locator": "PDF pp. 14 and 24",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f47",
+   "text": "Of the dated securities, 4.2% fell due within a year and 25.9% within five years at end-June 2026.",
+   "value": "25.9",
+   "unit": "% of dated securities",
+   "source": "pdm",
+   "locator": "PDF p. 14",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f49",
+   "text": "Debt due within a year was 8.6% of the centre's public debt at end-March 2025, down from 11.4% in 2021.",
+   "value": "8.6",
+   "unit": "% of public debt",
+   "source": "sp25",
+   "locator": "Table 5.1",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f50",
+   "text": "Banks held 32.95% of the centre's dated securities at end-June 2026, insurers 25.65%, RBI 17.25%, pension funds 4.61%, provident funds 4.50% and foreign portfolio investors 3.24%.",
+   "value": "32.95",
+   "unit": "%",
+   "source": "pdm",
+   "locator": "ownership table, PDF p. 15",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f51",
+   "text": "A year and a quarter earlier RBI held 12.8% and banks 36.2%.",
+   "value": "12.8",
+   "unit": "%",
+   "source": "sp25",
+   "locator": "Table 2.10",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f52",
+   "text": "At end-March 2025, 94.8% of the centre's public debt was internal. The rest was mostly owed to official lenders, 68.4% of it to multilateral bodies.",
+   "value": "94.8",
+   "unit": "% of public debt",
+   "source": "sp25",
+   "locator": "p. ii; PDF pp. 30 and 44",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f53",
+   "text": "Of the centre's external debt 59.1% was in US dollars, 23.4% in yen, 11.6% in SDRs and 5.9% in euros.",
+   "value": "59.1",
+   "unit": "%",
+   "source": "sp25",
+   "locator": "Table 2.21",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f55",
+   "text": "India's total external debt, private borrowers included, was $762.8 billion at end-March 2026, 20.8% of GDP. General government owed $167.5 billion of it.",
+   "value": "762.8",
+   "unit": "US$ billion",
+   "source": "ied",
+   "locator": "PDF pp. 12 and 14",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f56",
+   "text": "The centre's external debt at end-June 2026 was ₹9,94,566 crore at the current rate and ₹6,84,259 crore at the original rates.",
+   "value": "994566",
+   "unit": "₹ crore",
+   "source": "pdm",
+   "locator": "Table 4.1",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f57",
+   "text": "Section 4 told the centre to endeavour to hold its debt at or below 40% of GDP, and general government debt at or below 60%, by the end of 2024-25.",
+   "value": "40",
+   "unit": "% of GDP",
+   "source": "frbmact",
+   "locator": "section 4(1)(b), PDF pp. 5 and 6",
+   "as_of": "2018-03-29"
+  },
+  {
+   "id": "f58",
+   "text": "Both debt levels were above those marks at end-March 2025: 58.5% for the centre and 83.8% for general government.",
+   "value": "58.5",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.2(B) and Table 4.10",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f59",
+   "text": "The Finance Minister said the centre would target a debt-to-GDP ratio of 50±1% by 2030-31.",
+   "value": "50",
+   "unit": "% of GDP",
+   "source": "speech",
+   "locator": "paras 92 and 93",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f60",
+   "text": "The review laid under the Act says the numerical target may have to be aligned with the new GDP series, while the commitment to a declining ratio remains firm.",
+   "value": "",
+   "unit": "",
+   "source": "h2",
+   "locator": "para 5, PDF p. 13",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f62",
+   "text": "The states' normal net borrowing ceiling for 2026-27 is 3% of gross state domestic product, ₹11,60,973 crore in all.",
+   "value": "3",
+   "unit": "% of GSDP",
+   "source": "doe",
+   "locator": "Net Borrowing Ceilings",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f63",
+   "text": "By 27 October 2026 the centre had consented to ₹9,74,151 crore of market borrowing by states and ₹94,092.39 crore of negotiated loans.",
+   "value": "974151",
+   "unit": "₹ crore",
+   "source": "doe",
+   "locator": "Net Borrowing Ceilings",
+   "as_of": "2026-10-27"
+  },
+  {
+   "id": "f64",
+   "text": "The Sixteenth Finance Commission recommended a state deficit cap of 3% of state product, leaving out the centre's special capital loans, and a fall in the Union's deficit to 3.5% of GDP by the last year, 2030-31.",
+   "value": "3.5",
+   "unit": "% of GDP",
+   "source": "atr",
+   "locator": "para 26, PDF p. 13",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f67",
+   "text": "The Government accepted in principle the size of the state borrowing ceilings. It said the advice on off-budget borrowing, state fiscal laws and the Union's deficit will be examined separately.",
+   "value": "",
+   "unit": "",
+   "source": "atr",
+   "locator": "PDF p. 13",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f68",
+   "text": "The Commission found that several states had built up large off-budget borrowings through their companies and asked that they stop, with yearly reporting where they cannot be avoided.",
+   "value": "",
+   "unit": "",
+   "source": "fc16",
+   "locator": "paras 5.39 and 12.23",
+   "as_of": "2025-11-17"
+  },
+  {
+   "id": "f70",
+   "text": "Net new central guarantees in 2024-25 were ₹43,628.39 crore, 0.13% of GDP, against the legal limit of 0.5%.",
+   "value": "0.13",
+   "unit": "% of GDP",
+   "source": "frbm1",
+   "locator": "PDF p. 11",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f71",
+   "text": "India's status paper says there is no consensus on the level of debt that may be considered sustainable, and that a ratio rising over the long run is taken as a sign of trouble.",
+   "value": "",
+   "unit": "",
+   "source": "sp25",
+   "locator": "para 5.13, PDF p. 69",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f72",
+   "text": "One working paper of 40 countries over 1965 to 2010 found no evidence for a threshold that fits every country once shared global shocks were allowed for. Debt that kept rising was tied to slower long-run growth.",
+   "value": "40",
+   "unit": "countries",
+   "source": "dallas",
+   "locator": "whole paper; section 4, Tables 4 to 9, section 5",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f73",
+   "text": "In that study a threshold showed up only for countries whose debt was rising beyond 50% to 60% of GDP. Countries with high but falling debt grew as fast as others.",
+   "value": "50",
+   "unit": "% of GDP",
+   "source": "dallas",
+   "locator": "section 1; section 4.1, Table 4; section 5",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "f75",
+   "text": "A paper by two RBI researchers estimated, with yearly data from 1981-82 to 2012-13, a growth-reducing threshold of about 61% of GDP for India's general government debt, against an actual 66.0% in March 2013. It judged the position sustainable in the long run, called for more fiscal consolidation, and noted that the direction of cause between debt and growth is not settled. The views are the authors'.",
+   "value": "61",
+   "unit": "% of GDP",
+   "source": "thr",
+   "locator": "abstract; sections VI and VII",
+   "as_of": "2013-03-31"
+  },
+  {
+   "id": "f77",
+   "text": "Japan's finance ministry warns that interest rates staying below growth is uncertain, and that in the past they have mostly been higher.",
+   "value": "",
+   "unit": "",
+   "source": "jpfact",
+   "locator": "PDF pp. 21 and 24",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f78",
+   "text": "India's 10-year government par yield was 7.21% in the week ended 18 December 2026, against 6.67% a year before.",
+   "value": "7.21",
+   "unit": "%",
+   "source": "nsdp",
+   "locator": "10-year G-sec yield row",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f79",
+   "text": "The centre budgeted gross market borrowing of ₹17.20 lakh crore for 2026-27 and later cut it to ₹16.06 lakh crore.",
+   "value": "16.06",
+   "unit": "₹ lakh crore",
+   "source": "pdm",
+   "locator": "PDF p. 9",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f80",
+   "text": "One RBI Bulletin article with monthly data from January 2012 to May 2023 found that a rise of 100 basis points in the ratio of government borrowing to trading volume went with a 10-year yield about 19 basis points higher in the long run.",
+   "value": "19",
+   "unit": "basis points",
+   "source": "yield23",
+   "locator": "ARDL results, Table 5",
+   "as_of": "2023-05-31"
+  },
+  {
+   "id": "f81",
+   "text": "The same article found that RBI's own rate, US Treasury yields, inflation and bank liquidity also mattered. The earlier Indian studies it lists are divided: some found that deficits or debt raise interest rates or yields, others found hardly any effect.",
+   "value": "",
+   "unit": "",
+   "source": "yield23",
+   "locator": "introduction and conclusion",
+   "as_of": "2023-12-20"
+  },
+  {
+   "id": "f82",
+   "text": "States paid 7.20% on average on bonds issued in 2024-25, about 0.24 points more than the centre's 6.96%.",
+   "value": "0.24",
+   "unit": "percentage points",
+   "source": "sp25",
+   "locator": "chapter IV; Table 2.6",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f83",
+   "text": "Interest rates on small savings schemes for October to December 2026 were left as in the quarter before.",
+   "value": "",
+   "unit": "",
+   "source": "ssr",
+   "locator": "whole order",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f85",
+   "text": "The Budget papers of February 2026 say India got three sovereign rating upgrades during the year. They do not name the levels there.",
+   "value": "3",
+   "unit": "upgrades",
+   "source": "frbm1",
+   "locator": "PDF p. 8",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "f87",
+   "text": "US federal debt was $40.83 trillion on 23 December 2026.",
+   "value": "40.83",
+   "unit": "US$ trillion",
+   "source": "fddebt",
+   "locator": "record of 23 December 2026",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f88",
+   "text": "That gross debt was 121.48% of US GDP in the third quarter of 2026.",
+   "value": "121.48",
+   "unit": "% of GDP",
+   "source": "fredr",
+   "locator": "2026 Q3",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f89",
+   "text": "Government debt in the euro area was 88.8% of GDP at the end of June 2026, and 82.9% in the EU as a whole.",
+   "value": "88.8",
+   "unit": "% of GDP",
+   "source": "esq2",
+   "locator": "headline",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f90",
+   "text": "Eurostat counts the consolidated gross debt of general government at face value: currency and deposits, debt securities and loans. Unpaid trade bills are left out.",
+   "value": "",
+   "unit": "",
+   "source": "esq2",
+   "locator": "methods and definitions",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f91",
+   "text": "UK public sector net debt was £3,063.5 billion, 95.8% of GDP, at the end of November 2026 (provisional).",
+   "value": "95.8",
+   "unit": "% of GDP",
+   "source": "ons",
+   "locator": "debt section",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f92",
+   "text": "The UK figure takes off liquid assets such as foreign exchange reserves. A wider measure that also counts assets such as loans came to 84.6% of GDP.",
+   "value": "84.6",
+   "unit": "% of GDP",
+   "source": "ons",
+   "locator": "debt section and glossary",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f93",
+   "text": "Japan's ministry expects long-term debt of central and local governments of ¥1,344 trillion, 194% of GDP, at the end of fiscal 2026.",
+   "value": "194",
+   "unit": "% of GDP",
+   "source": "jpfact",
+   "locator": "PDF p. 9",
+   "as_of": "2027-03-31"
+  },
+  {
+   "id": "f94",
+   "text": "The Bank of Japan held 45.2% of Japan's government bonds in September 2026 and foreigners 7.5% (preliminary).",
+   "value": "45.2",
+   "unit": "%",
+   "source": "jphold",
+   "locator": "JGB columns",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f95",
+   "text": "China's government reported statutory debt of ¥96 trillion at the end of 2025, 68.5% of GDP. With hidden local debt of ¥6.5 trillion the ratio was 73.2%.",
+   "value": "73.2",
+   "unit": "% of GDP",
+   "source": "cn",
+   "locator": "debt totals",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f96",
+   "text": "Brazil's gross general government debt was 83.7% of GDP in October 2026 and its net public sector debt 69.7%. Interest cost 9.03% of GDP over 12 months.",
+   "value": "83.7",
+   "unit": "% of GDP",
+   "source": "bcb",
+   "locator": "PDF pp. 2 and 3",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f97",
+   "text": "The EU treaty protocol sets a reference value of 60% of GDP for government debt. A higher ratio passes if it is falling enough towards 60% at a satisfactory pace.",
+   "value": "60",
+   "unit": "% of GDP",
+   "source": "ecbconv",
+   "locator": "government finances criterion",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f98",
+   "text": "US law caps the face amount of federal debt that may be outstanding at one time. Section 3101(b) of title 31 still prints $14,294 billion, and later Acts raise or suspend it by notes to the section. The Budget Control Act that settled the dispute of 2011 is of 2 August 2011.",
+   "value": "14294",
+   "unit": "US$ billion",
+   "source": "usc",
+   "locator": "section 3101(b) and notes",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f99",
+   "text": "Public Law 119-21 of 4 July 2025 raised the limit by $5 trillion.",
+   "value": "5",
+   "unit": "US$ trillion",
+   "source": "pl119",
+   "locator": "section 72001",
+   "as_of": "2025-07-04"
+  },
+  {
+   "id": "f100",
+   "text": "The limit is $41,104.0 billion. Debt subject to it was $40,632.9 billion on 23 December 2026, which leaves $471.1 billion.",
+   "value": "41103996",
+   "unit": "US$ million",
+   "source": "dts",
+   "locator": "23 December 2026; debt subject to limit is FinLit's sum of the rows",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f101",
+   "text": "No later Act appears in the notes to the law as updated to 17 December 2026. The Treasury's debt limit page lists no letter after July 2025.",
+   "value": "",
+   "unit": "",
+   "source": "usc",
+   "locator": "notes to section 3101; also source trdl",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "f102",
+   "text": "Debt subject to the limit is more than 99% of all federal debt. It covers debt held by the public and debt held by the government's own funds.",
+   "value": "99",
+   "unit": "%",
+   "source": "crsif",
+   "locator": "p. 1",
+   "as_of": "2026-09-21"
+  },
+  {
+   "id": "f103",
+   "text": "The limit does not approve new spending. It lets the Treasury pay for obligations that Congress has already made.",
+   "value": "",
+   "unit": "",
+   "source": "trdl",
+   "locator": "opening text",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f104",
+   "text": "Extraordinary measures are accounting steps that free room under the limit for a time, such as holding back investment in a federal employees' retirement fund. The fund is made whole afterwards.",
+   "value": "",
+   "unit": "",
+   "source": "crsin",
+   "locator": "What Are Extraordinary Measures?",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f105",
+   "text": "For 2025 the Treasury projected that pausing the retirement fund known as the G Fund would add $298 billion of room. An issuance suspension for other funds would add $145 billion once and $8.8 billion a month.",
+   "value": "298",
+   "unit": "US$ billion",
+   "source": "crsin",
+   "locator": "Table 1",
+   "as_of": "2025-07-04"
+  },
+  {
+   "id": "f106",
+   "text": "The Fiscal Responsibility Act suspended the limit from 3 June 2023 to 1 January 2025. It came back on 2 January 2025 at $36.1 trillion, and the Treasury used extraordinary measures until the July Act.",
+   "value": "36.1",
+   "unit": "US$ trillion",
+   "source": "crsin",
+   "locator": "opening paragraph",
+   "as_of": "2025-07-04"
+  },
+  {
+   "id": "f107",
+   "text": "The Treasury says Congress has acted 78 times since 1960 to raise, extend or redefine the limit, and that failing to do so would make the government default on its legal obligations, which has never happened.",
+   "value": "78",
+   "unit": "times",
+   "source": "trdl",
+   "locator": "closing paragraphs",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f108",
+   "text": "The Congressional Research Service says it is unclear how the Treasury would act with no room left. It might delay payments or pay some in part, and its power to put some payments first is in doubt.",
+   "value": "",
+   "unit": "",
+   "source": "crsr",
+   "locator": "summary, PDF p. 2",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "f109",
+   "text": "Federal Reserve staff wrote in October 2013 that the effects of a default were extremely uncertain, from a brief dip to a major crisis. In an illustration in which the Treasury pays only in part from mid-October to mid-November, stock prices fall 30% relative to the path without a default and unemployment rises to almost 8%.",
+   "value": "30",
+   "unit": "%",
+   "source": "fomc13",
+   "locator": "PDF pp. 1 and 3",
+   "as_of": "2013-10-04"
+  },
+  {
+   "id": "f110",
+   "text": "The S&P 500 fell about 17% around the 2011 dispute. The Treasury's paper adds that Europe's debt crisis was at work too.",
+   "value": "17",
+   "unit": "%",
+   "source": "brink",
+   "locator": "section on equity market prices; section on corporate credit risk spread",
+   "as_of": "2011-08-31"
+  },
+  {
+   "id": "f111",
+   "text": "S&P took the US rating down from AAA after the 2011 dispute and named political brinkmanship as a reason, the Treasury recalls.",
+   "value": "",
+   "unit": "",
+   "source": "jy1136",
+   "locator": "paragraph on borrowing costs",
+   "as_of": "2022-12-01"
+  },
+  {
+   "id": "f112",
+   "text": "In 2013 Congress suspended the limit twice, by Acts of 4 February and 17 October.",
+   "value": "2",
+   "unit": "suspensions",
+   "source": "usc",
+   "locator": "statutory notes: Pub. L. 113-3 and 113-46",
+   "as_of": "2013-10-17"
+  },
+  {
+   "id": "f115",
+   "text": "In 2023 treasury bills due around the projected date yielded about one percentage point more than others. Up to May 2025 the distortion that year was small. The paper calls the market for insurance against a US default tiny and mostly dormant. Its views are the authors'.",
+   "value": "1",
+   "unit": "percentage point",
+   "source": "chi",
+   "locator": "abstract; sections 1, 3 and 5; whole paper read",
+   "as_of": "2025-05-27"
+  },
+  {
+   "id": "f117",
+   "text": "The Budget speech of 24 July 1991 put the 1990-91 fiscal deficit at more than 8% of GDP, the centre's internal debt at about 55% and interest at almost 20% of the centre's spending.",
+   "value": "8",
+   "unit": "% of GDP",
+   "source": "sp91",
+   "locator": "PDF p. 2",
+   "as_of": "1991-07-24"
+  },
+  {
+   "id": "f118",
+   "text": "Foreign exchange reserves of about ₹2,500 crore would pay for a mere fortnight of imports, the speech said.",
+   "value": "2500",
+   "unit": "₹ crore",
+   "source": "sp91",
+   "locator": "PDF p. 2",
+   "as_of": "1991-07-24"
+  },
+  {
+   "id": "f119",
+   "text": "The status paper puts the rise of the centre's ratio from 52.3% to 61.4% in 2020-21 mainly down to fiscal measures against the risk of Covid-19.",
+   "value": "61.4",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "chapter V, PDF p. 63",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f120",
+   "text": "The fiscal deficit of 2020-21 was ₹18,18,291 crore, 9.2% of GDP.",
+   "value": "9.2",
+   "unit": "% of GDP",
+   "source": "sp25",
+   "locator": "Table 1.1",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f121",
+   "text": "Greece's 2009 deficit was put at 3.7% of GDP in April 2009, 12.7% in October 2009 and 13.6% in April 2010.",
+   "value": "13.6",
+   "unit": "% of GDP",
+   "source": "ocp61",
+   "locator": "Table 1, PDF p. 9",
+   "as_of": "2010-04-30"
+  },
+  {
+   "id": "f122",
+   "text": "On 2 May 2010 euro area states and the IMF agreed a package of €110 billion for Greece.",
+   "value": "110",
+   "unit": "€ billion",
+   "source": "ocp61",
+   "locator": "PDF p. 11",
+   "as_of": "2010-05-02"
+  },
+  {
+   "id": "f123",
+   "text": "Greek debt went from 128.5% of GDP in 2009 to 175.1% in 2011, 209.4% in 2020 and 145.4% in 2025 by Eurostat's present figures.",
+   "value": "209.4",
+   "unit": "% of GDP",
+   "source": "esdb",
+   "locator": "Greece, GD, PC_GDP",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f124",
+   "text": "UK 20-year gilt yields rose from 1.6% in March 2022 to 4.5% on 26 September 2022, after the Growth Plan.",
+   "value": "4.5",
+   "unit": "%",
+   "source": "obr",
+   "locator": "PDF p. 18",
+   "as_of": "2022-09-26"
+  },
+  {
+   "id": "f125",
+   "text": "The Bank of England began to buy long gilts on 28 September 2022, for a limited time until 14 October, because pension funds with borrowed money faced forced sales.",
+   "value": "",
+   "unit": "",
+   "source": "fpc22",
+   "locator": "gilt market section",
+   "as_of": "2022-10-12"
+  },
+  {
+   "id": "f126",
+   "text": "The UK's budget watchdog forecast debt interest of £120.4 billion for 2022-23, 4.8% of GDP, against £56.4 billion the year before.",
+   "value": "120.4",
+   "unit": "£ billion",
+   "source": "obr",
+   "locator": "para 42",
+   "as_of": "2022-11-30"
+  },
+  {
+   "id": "f127",
+   "text": "Sri Lanka's usable reserves were near zero by April 2022, and it declared a standstill on part of its foreign currency debt.",
+   "value": "",
+   "unit": "",
+   "source": "lk25",
+   "locator": "PDF p. 3",
+   "as_of": "2022-04-30"
+  },
+  {
+   "id": "f128",
+   "text": "Its finance ministry names large tax cuts at the end of 2019, central bank financing and a fixed exchange rate among the causes, with the pandemic and dearer commodities on top.",
+   "value": "",
+   "unit": "",
+   "source": "lk25",
+   "locator": "PDF p. 3",
+   "as_of": "2025-01-01"
+  },
+  {
+   "id": "f129",
+   "text": "By August 2026 Sri Lanka had agreed terms with just under 99% of external creditors. Public debt was $103.9 billion, 95% of GDP, at the end of 2025.",
+   "value": "95",
+   "unit": "% of GDP",
+   "source": "lk26",
+   "locator": "PDF pp. 8 and 10",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f130",
+   "text": "Sri Lanka signed with its official creditors and China's Exim Bank on 24 June 2024, and its bond exchange covered 98% of the old bonds.",
+   "value": "98",
+   "unit": "%",
+   "source": "lk25",
+   "locator": "PDF pp. 14 and 19",
+   "as_of": "2025-01-01"
+  },
+  {
+   "id": "f131",
+   "text": "The World Bank puts the population of India at 146.4 crore and of the United States at 34.2 crore in 2025.",
+   "value": "1463865525",
+   "unit": "people",
+   "source": "pop",
+   "locator": "SP.POP.TOTL, 2025",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "n1",
+   "text": "Nominal GDP of 2023-24 is ₹2,89,83,909 crore on the 2022-23 base.",
+   "value": "28983909",
+   "unit": "₹ crore",
+   "source": "sp25",
+   "locator": "Table 1.3, GDP row",
+   "as_of": "2024-03-31"
+  },
+  {
+   "id": "n2",
+   "text": "The Budget papers of February 2026 put the nominal GDP of 2024-25 at ₹3,30,68,145 crore, on the old series with base 2011-12.",
+   "value": "33068145",
+   "unit": "₹ crore",
+   "source": "frbm1",
+   "locator": "Macro-Economic Framework Statement, table of indicators, row at current price",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "n3",
+   "text": "Section 2(aa) of the FRBM Act defines Central Government debt: liabilities on the security of the Consolidated Fund with external debt at current exchange rates, liabilities in the public account, and liabilities of bodies that the Government is to repay, reduced by the cash balance.",
+   "value": "",
+   "unit": "",
+   "source": "frbmact",
+   "locator": "section 2(aa), substituted from 29 March 2018",
+   "as_of": "2018-03-29"
+  },
+  {
+   "id": "n4",
+   "text": "US consumer confidence fell 22% from June to August 2011, by the US Treasury's paper of October 2013.",
+   "value": "22",
+   "unit": "%",
+   "source": "brink",
+   "locator": "section on household and business confidence",
+   "as_of": "2011-08-31"
+  },
+  {
+   "id": "n5",
+   "text": "The authors of the 40-country study say that thresholds most likely differ by country and that far longer data would be needed to estimate them. Evidence was weak for advanced and weaker for developing economies. General government debt was available for ten countries only; central government debt was used for the others, India among them.",
+   "value": "",
+   "unit": "",
+   "source": "dallas",
+   "locator": "footnote 1; section 4.1; data appendix and Table A.1",
+   "as_of": "2010-12-31"
+  },
+  {
+   "id": "n6",
+   "text": "The Budget papers of February 2026 hold a statement on the deviation from the fiscal targets of section 4. It points to world uncertainty and says the Government would endeavour to keep the centre's debt on a declining path.",
+   "value": "",
+   "unit": "",
+   "source": "frbm1",
+   "locator": "paras 51 to 55",
+   "as_of": "2026-02-01"
+  },
+  {
+   "id": "n7",
+   "text": "Mutual funds held 1.70% of the centre's dated securities at end-June 2026.",
+   "value": "1.70",
+   "unit": "%",
+   "source": "pdm",
+   "locator": "Table 4.3, ownership",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "n8",
+   "text": "With no room left, the Treasury could pay only from incoming money. The Congressional Research Service expects doubt about payment to raise the interest investors ask, and sees a risk to the markets where these bonds serve as collateral.",
+   "value": "",
+   "unit": "",
+   "source": "crsr",
+   "locator": "summary",
+   "as_of": "2025-12-05"
+  },
+  {
+   "id": "n9",
+   "text": "An assumed household with a yearly income of ₹10 lakh and a loan of ₹6 lakh: chosen for the example.",
+   "value": "",
+   "unit": "",
+   "source": "finlit",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n10",
+   "text": "An assumed bond of ₹1,000 crore that paid 6% a year and is replaced by one that pays 7%: chosen for the example.",
+   "value": "",
+   "unit": "",
+   "source": "finlit",
+   "locator": "assumption chosen for the example",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n11",
+   "text": "Assumed paths of the ratio: start 58.5% of GDP, interest at 6.2% of the debt each year, a primary deficit of 0.7% of GDP every year, and nominal GDP growth of 10%, 8% or 6%. An illustration, not a forecast.",
+   "value": "",
+   "unit": "",
+   "source": "finlit",
+   "locator": "assumptions; the start and the interest cost are those of 2024-25",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n12",
+   "text": "RBI's long series, centre and combined, % of GDP at end-March: 1990-91: 59.59 and 68.85; 1996-97: 54.32 and 64.37; 2002-03: 66.85 and 82.86; 2003-04: 65.98 and 83.23; 2010-11: 52.16 and 65.60; 2017-18: 49.47 and 69.57; 2019-20: 52.51 and 75.12; 2020-21: 62.58 and 89.24; 2023-24: 57.58 and 82.14; 2024-25: 56.15 and 81.13; 2025-26: 56.17 and 81.85. The row for 2024-25 is a revised and that for 2025-26 a budget estimate.",
+   "value": "",
+   "unit": "% of GDP",
+   "source": "hb240",
+   "locator": "Table 240, columns of total liabilities",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "n13",
+   "text": "Section 4(2) of the FRBM Act provided for yearly fiscal deficit targets up to 31 March 2021. They could be exceeded on grounds of national security, war, national calamity, a collapse of farming, structural reforms with unforeseen costs, or a fall in a quarter's real growth of at least 3 points below the average of the four quarters before, by at most 0.5% of GDP in a year. Section 5(3) lets RBI subscribe to new central securities on the same grounds.",
+   "value": 0.5,
+   "unit": "% of GDP",
+   "source": "frbmact",
+   "locator": "sections 4(2), 4(3) and 5(3)",
+   "as_of": "2018-03-29"
+  },
+  {
+   "id": "n14",
+   "text": "US federal debt held by the public was 98.12% of GDP in the third quarter of 2026.",
+   "value": 98.12,
+   "unit": "% of GDP",
+   "source": "fredp",
+   "locator": "2026 Q3",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "n15",
+   "text": "The US Treasury's quarterly refunding statement of 4 November 2026 does not mention the debt limit.",
+   "value": "",
+   "unit": "",
+   "source": "sb0678",
+   "locator": "whole statement",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "n16",
+   "text": "Section 401 of the Fiscal Responsibility Act suspended the US limit from 3 June 2023 to 1 January 2025 and brought it back on 2 January 2025.",
+   "value": "",
+   "unit": "",
+   "source": "pl118",
+   "locator": "section 401",
+   "as_of": "2023-06-03"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "ratio",
+   "args": {
+    "part": 18595002,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.5846141212386121,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "58.5"
+  },
+  {
+   "id": "c2",
+   "fn": "ratio",
+   "args": {
+    "part": 18595002,
+    "whole": 33068145
+   },
+   "key": null,
+   "result": 0.5623237106284613,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "56.2"
+  },
+  {
+   "id": "c3",
+   "fn": "less",
+   "args": {
+    "amount": 18595002,
+    "minus": 17170072
+   },
+   "key": null,
+   "result": 1424930.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "14,24,930"
+  },
+  {
+   "id": "c4",
+   "fn": "less",
+   "args": {
+    "amount": 1574431,
+    "minus": 1115575
+   },
+   "key": null,
+   "result": 458856.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "4,58,856"
+  },
+  {
+   "id": "c5",
+   "fn": "less",
+   "args": {
+    "amount": 1574431,
+    "minus": 1424930.0
+   },
+   "key": null,
+   "result": 149501.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,49,501"
+  },
+  {
+   "id": "c6",
+   "fn": "ratio",
+   "args": {
+    "part": 17170072,
+    "whole": 28983909
+   },
+   "key": null,
+   "result": 0.5924001486479964,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "59.24"
+  },
+  {
+   "id": "c7",
+   "fn": "ratio",
+   "args": {
+    "part": 17170072,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.5398152984271634,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "53.98"
+  },
+  {
+   "id": "c8",
+   "fn": "ratio",
+   "args": {
+    "part": 1115575,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.03507291358725128,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.51"
+  },
+  {
+   "id": "c9",
+   "fn": "ratio",
+   "args": {
+    "part": 458856.0,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.014426118223330368,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.44"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 149501.0,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.004700208999132872,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.47"
+  },
+  {
+   "id": "c11",
+   "fn": "ratio",
+   "args": {
+    "part": 18595002,
+    "whole": 31807309
+   },
+   "key": null,
+   "result": 0.5846141212386121,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "58.46"
+  },
+  {
+   "id": "c12",
+   "fn": "ratio",
+   "args": {
+    "part": 1403972,
+    "whole": 3533150
+   },
+   "key": null,
+   "result": 0.39737118435390517,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "39.7"
+  },
+  {
+   "id": "c13",
+   "fn": "ratio",
+   "args": {
+    "part": 1403972,
+    "whole": 5347315
+   },
+   "key": null,
+   "result": 0.2625564418778396,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "26.3"
+  },
+  {
+   "id": "c14",
+   "fn": "ratio",
+   "args": {
+    "part": 20116889,
+    "whole": 34636000
+   },
+   "key": null,
+   "result": 0.5808086672825962,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "58.1"
+  },
+  {
+   "id": "c15",
+   "fn": "total",
+   "args": {
+    "values": [
+     58.5,
+     29.5
+    ]
+   },
+   "key": null,
+   "result": 88.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "88.0"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 185950020000000,
+    "whole": 1463865525
+   },
+   "key": null,
+   "result": 127026.70895948588,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,27,027"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 266595910000000,
+    "whole": 1463865525
+   },
+   "key": null,
+   "result": 182117.75975802148,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,82,118"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 58.5,
+    "minus": 40
+   },
+   "key": null,
+   "result": 18.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "18.5"
+  },
+  {
+   "id": "c19",
+   "fn": "less",
+   "args": {
+    "amount": 83.8,
+    "minus": 60
+   },
+   "key": null,
+   "result": 23.799999999999997,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "23.8"
+  },
+  {
+   "id": "c20",
+   "fn": "less",
+   "args": {
+    "amount": 89.24,
+    "minus": 75.12
+   },
+   "key": null,
+   "result": 14.11999999999999,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "14.12"
+  },
+  {
+   "id": "c21",
+   "fn": "less",
+   "args": {
+    "amount": 994566,
+    "minus": 684259
+   },
+   "key": null,
+   "result": 310307.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,10,307"
+  },
+  {
+   "id": "c22",
+   "fn": "total",
+   "args": {
+    "values": [
+     33053.727,
+     7780.208
+    ]
+   },
+   "key": null,
+   "result": 40833.935,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "40,833.9"
+  },
+  {
+   "id": "c23",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.474,
+     196.955,
+     3.591
+    ]
+   },
+   "key": null,
+   "result": 201.02,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "201.0"
+  },
+  {
+   "id": "c24",
+   "fn": "less",
+   "args": {
+    "amount": 40833.935,
+    "minus": 201.02
+   },
+   "key": null,
+   "result": 40632.915,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "40,632.9"
+  },
+  {
+   "id": "c25",
+   "fn": "less",
+   "args": {
+    "amount": 41103.996,
+    "minus": 40632.915
+   },
+   "key": null,
+   "result": 471.0809999999983,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "471.1"
+  },
+  {
+   "id": "c26",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 0.06
+   },
+   "key": null,
+   "result": 60.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "60"
+  },
+  {
+   "id": "c27",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 0.07
+   },
+   "key": null,
+   "result": 70.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "70"
+  },
+  {
+   "id": "c28",
+   "fn": "ratio",
+   "args": {
+    "part": 6,
+    "whole": 10
+   },
+   "key": null,
+   "result": 0.6,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "60"
+  },
+  {
+   "id": "c31a",
+   "fn": "total",
+   "args": {
+    "values": [
+     56.47909090909091,
+     0.7
+    ]
+   },
+   "key": null,
+   "result": 57.17909090909091,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "57.2",
+   "note": "opening ratio 58.5 x (1.062/1.10)^1, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  },
+  {
+   "id": "c31b",
+   "fn": "total",
+   "args": {
+    "values": [
+     41.15988777437474,
+     0.7,
+     0.6758181818181818,
+     0.6524717355371901,
+     0.6299318028549962,
+     0.6081705223927327,
+     0.5871609952555292,
+     0.5668772517830655,
+     0.5472942194487415,
+     0.5283876918677849,
+     0.5101342988759887
+    ]
+   },
+   "key": null,
+   "result": 47.166134474208945,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "47.2",
+   "note": "opening ratio 58.5 x (1.062/1.10)^10, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  },
+  {
+   "id": "c32a",
+   "fn": "total",
+   "args": {
+    "values": [
+     57.525,
+     0.7
+    ]
+   },
+   "key": null,
+   "result": 58.225,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "58.2",
+   "note": "opening ratio 58.5 x (1.062/1.08)^1, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  },
+  {
+   "id": "c32b",
+   "fn": "total",
+   "args": {
+    "values": [
+     49.44967921915139,
+     0.7,
+     0.6883333333333332,
+     0.676861111111111,
+     0.6655800925925924,
+     0.6544870910493825,
+     0.6435789728652261,
+     0.6328526566508057,
+     0.6223051123732922,
+     0.6119333605004039,
+     0.6017344711587305
+    ]
+   },
+   "key": null,
+   "result": 55.94734542078627,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "55.9",
+   "note": "opening ratio 58.5 x (1.062/1.08)^10, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  },
+  {
+   "id": "c33a",
+   "fn": "total",
+   "args": {
+    "values": [
+     58.610377358490574,
+     0.7
+    ]
+   },
+   "key": null,
+   "result": 59.31037735849058,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "59.3",
+   "note": "opening ratio 58.5 x (1.062/1.06)^1, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  },
+  {
+   "id": "c33b",
+   "fn": "total",
+   "args": {
+    "values": [
+     59.61319255648502,
+     0.7,
+     0.7013207547169812,
+     0.7026440014239943,
+     0.7039697448229076,
+     0.7052979896244604,
+     0.7066287405482802,
+     0.7079620023228997,
+     0.7092977796857731,
+     0.7106360773832937,
+     0.7119769001708093
+    ]
+   },
+   "key": null,
+   "result": 66.67292654718442,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "66.7",
+   "note": "opening ratio 58.5 x (1.062/1.06)^10, plus a primary deficit of 0.7 added each year and carried on at the same factor"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "The Union may borrow on the security of the Consolidated Fund of India, and give guarantees, within limits that Parliament may fix by law.",
+   "instrument": "Constitution of India, Article 292",
+   "effective": "1950-01-26",
+   "source": "const",
+   "effective_basis": "start",
+   "applies_to": "Government of India",
+   "start_read": "Article 394: the remaining provisions come into force on the twenty-sixth day of January, 1950",
+   "other_dates": "none"
+  },
+  {
+   "id": "r2",
+   "rule": "A state may borrow only within India, on the security of its own Consolidated Fund and within limits its legislature may fix.",
+   "instrument": "Constitution of India, Article 293(1)",
+   "effective": "1950-01-26",
+   "source": "const",
+   "effective_basis": "start",
+   "applies_to": "state governments",
+   "start_read": "Article 394, same words",
+   "other_dates": "none"
+  },
+  {
+   "id": "r3",
+   "rule": "A state needs the centre's consent for any new loan while it still owes the centre, or while a loan guaranteed by the centre is outstanding. The centre may attach conditions.",
+   "instrument": "Constitution of India, Article 293(3) and (4)",
+   "effective": "1950-01-26",
+   "source": "const",
+   "effective_basis": "start",
+   "applies_to": "state governments",
+   "start_read": "Article 394, same words",
+   "other_dates": "none"
+  },
+  {
+   "id": "r4",
+   "rule": "The central government shall not borrow from RBI, except advances to meet a temporary gap between payments and receipts. RBI may also subscribe to new central securities on the grounds named in section 4(2), in words that date from 29 March 2018.",
+   "instrument": "Fiscal Responsibility and Budget Management Act, 2003, section 5(1) and (2); section 5(3) as substituted by section 214 of the Finance Act, 2018",
+   "effective": "2004-07-05",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "PDF p. 2 footnote: in force from 5 July 2004, G.S.R. 395(E) of 2 July 2004",
+   "other_dates": "29 March 2018: start of section 5(3) in its present words"
+  },
+  {
+   "id": "r5",
+   "rule": "The central government shall endeavour to ensure that general government debt does not exceed 60% of GDP and its own debt 40% by the end of 2024-25 (31 March 2025, now past), and that these levels are not exceeded afterwards.",
+   "instrument": "FRBM Act, 2003, section 4(1)(b) and (d), as substituted by section 213 of the Finance Act, 2018 (Act 13 of 2018)",
+   "effective": "2018-03-29",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "footnote 15, PDF p. 5: Subs. by s. 213 of Act 13 of 2018 (w.e.f. 29.03.2018)",
+   "other_dates": "31 March 2025 is the target date, not a start"
+  },
+  {
+   "id": "r6",
+   "rule": "The central government shall take steps to limit the fiscal deficit to 3% of GDP by 31 March 2021 (now past), and endeavour not to exceed it afterwards.",
+   "instrument": "FRBM Act, 2003, section 4(1)(a) and (d), as substituted in 2018",
+   "effective": "2018-03-29",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "same footnote",
+   "other_dates": "31 March 2021 is the target date, not a start"
+  },
+  {
+   "id": "r7",
+   "rule": "The central government shall not give additional guarantees above 0.5% of GDP in any financial year.",
+   "instrument": "FRBM Act, 2003, section 4(1)(c), as substituted in 2018",
+   "effective": "2018-03-29",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "same footnote; limit also restated in the Government Guarantee Policy, 2022",
+   "other_dates": "none"
+  },
+  {
+   "id": "r9",
+   "rule": "The Finance Minister reviews receipts and spending every half year (every quarter before the change of 2018) and lays the review before both Houses.",
+   "instrument": "FRBM Act, 2003, section 7(1), as amended in 2018",
+   "effective": "2018-03-29",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "footnote to section 7 with w.e.f. 29.03.2018",
+   "other_dates": "none"
+  },
+  {
+   "id": "r10",
+   "rule": "Where a deviation from the duties under the Act is owing to unforeseen circumstances, the minister must explain it in a statement to both Houses, with the remedy proposed.",
+   "instrument": "FRBM Act, 2003, section 7(3)(b)",
+   "effective": "2004-07-05",
+   "source": "frbmact",
+   "effective_basis": "start",
+   "applies_to": "central government",
+   "start_read": "PDF p. 2 footnote on commencement",
+   "other_dates": "none"
+  },
+  {
+   "id": "r12",
+   "rule": "For 2026-27 each state's normal net borrowing is limited to 3% of its gross state domestic product, with some additions outside the ceiling. The start shown is the first day of that financial year, by FinLit's count.",
+   "instrument": "Department of Expenditure's net borrowing ceiling for 2026-27, on the Sixteenth Finance Commission's recommendation",
+   "effective": "2026-04-01",
+   "source": "doe",
+   "effective_basis": "count",
+   "applies_to": "state governments",
+   "start_read": "no start date is printed; the ceiling is stated for FY 2026-27, which starts on 1 April 2026",
+   "other_dates": "none"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "The centre aims to bring its debt to 50±1% of GDP by 2030-31. This is a stated aim and not a limit in the Act. It was fixed on the old GDP series, and a later review says the number may have to be aligned with the new one.",
+   "stage": "announced as an aim; repeated in the Budget speech of 1 February 2026",
+   "announced": "2026-02-01",
+   "expected": "2031-03-31",
+   "source": "speech"
+  },
+  {
+   "id": "a2",
+   "change": "State fiscal laws would follow a common pattern, state off-budget borrowing would stop, and the centre's fiscal deficit would fall to 3.5% of GDP by 2030-31.",
+   "stage": "recommended by the Sixteenth Finance Commission; the Government will examine these points separately",
+   "announced": "2026-02-01",
+   "expected": "not announced",
+   "source": "atr"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is debt-to-GDP, in simple words?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is government debt the same as the fiscal deficit?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why do papers give different figures for India's debt?",
+   "bank_ids": []
+  },
+  {
+   "q": "Did India's debt ratio rise in 2026 because of the new GDP series?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much of the centre's income goes to interest?",
+   "bank_ids": []
+  },
+  {
+   "q": "Who lends to the Government of India?",
+   "bank_ids": []
+  },
+  {
+   "q": "Did India meet the 40% debt mark in the FRBM Act?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is there a debt level at which a country gets into trouble?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the US debt ceiling, and what follows when it is not raised?",
+   "bank_ids": [
+    "FIS-08"
+   ]
+  },
+  {
+   "q": "Does a very high debt ratio always lead to default?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a state government borrow as much as it wants?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does more government borrowing push up bond yields?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/fiscal-deficit-and-sovereign-ratings",
+   "/learn/economy/union-budget",
+   "/learn/economy/state-development-loans-and-rbi-retail-direct",
+   "/learn/economy/government-finances",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/economy/euro-area-economy-growth-inflation-and-jobs"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The borrowed money that has not been repaid is the debt"
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Growth did the work in the second row."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "Gross debt is all that is owed."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Debt-to-GDP = debt on a given day ÷ nominal GDP of the year ending then × 100."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Since 29 March 2018 its section 4 has said that the centre shall endeavour"
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "It is a stated aim of the government and not a limit in the Act."
+  },
+  "tax": {
+   "status": "not_applicable",
+   "reason": "The page is about what governments owe. Tax on the interest a person earns from government bonds belongs to FinLit's income tax page, which is linked in the sources section."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The US debt ceiling, or debt limit, is a cap in law"
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "What ran out was foreign money"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "When yields rise, the price of an existing bond falls"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "It treats a ratio that keeps rising over the long run as the sign of trouble."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Is the earlier figure on the same GDP series?"
+  },
+  "live": {
+   "status": "covered",
+   "section": "summary",
+   "evidence": "The accounts of the central government change every month, and FinLit follows them on"
+  }
+ },
+ "glossary": {
+  "Debt-to-GDP ratio": "A government's debt divided by the value of what the country produces in a year.",
+  "General government": "The centre and the states together, with what they owe one another taken out.",
+  "Public debt (India)": "Debt on the security of the Consolidated Fund of India, both internal and external.",
+  "Public Account": "Money the government holds for others, such as provident funds and deposits.",
+  "Dated securities": "Government bonds with a fixed repayment date more than a year away when issued.",
+  "Extra-budgetary bonds": "Bonds issued by public bodies but repaid by the Government.",
+  "Net debt": "Gross debt less certain assets, which each country picks for itself.",
+  "Rolling over": "Repaying a bond that falls due with money from a new one.",
+  "Average maturity": "The average time left until the bonds are repaid.",
+  "Average interest cost": "The interest paid in a year divided by the average debt of that year.",
+  "Guarantee": "A promise to pay a lender when the borrower does not.",
+  "Budget estimate": "The figure a Budget plans for the year ahead; it is later revised and then replaced by the actual figure.",
+  "Debt ceiling": "The legal limit on US federal debt, also called the debt limit.",
+  "Extraordinary measures": "Accounting steps by the US Treasury that free room under the debt limit for a time."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 53,
+  "calcs_recomputed": 34,
+  "findings": 11,
+  "fixed": 11,
+  "notes": 4,
+  "notes_open": [
+   "That no US measure runs today is drawn from the notes to the law, the Treasury's page and its statement of 4 November 2026; no single official sentence says it, and the page says so.",
+   "The FRBM Act's text is the finance ministry's consolidated copy, which prints no date; no amendment after the Finance Act, 2018 was found.",
+   "Rating levels are not given, because the agencies' own notices could not be read; the page says so.",
+   "RBI does not say which GDP series stands behind each year of its long table; the page says so."
+  ]
+ },
+ "refresh": {
+  "rule": "Move India's figures together to the next status paper and quarterly report, and keep each beside its GDP series. After the next Budget, replace the two estimates and the aim. Read the US limit, the debt under it and the Treasury's page again on one day. Keep the cases at their dates.",
+  "every": "quarter",
+  "next_review": "2027-03-01",
+  "watch": [
+   "The Union Budget 2027-28: debt ratios on the new GDP series, and the number of the aim",
+   "The quarterly debt report for July to September 2026 and the holders' table",
+   "The US debt limit: any new Act, letter or suspension as the room shrinks",
+   "Eurostat, ONS, Japan, Brazil and China: the next official figures",
+   "RBI State Finances study and the next Handbook table"
+  ]
+ }
+}
