@@ -6,6 +6,7 @@
 // reads; the source number and unit under it, then the chart's note.
 import { useEffect, useRef, useState } from "react";
 import { UNIT_CAPTION, chartValue, type Chart } from "../../lib/answerDoc";
+import { ChartZoom } from "../ChartZoom";
 import { Cites, Words } from "./Words";
 
 function useWidth(): [React.RefObject<HTMLDivElement | null>, number] {
@@ -89,7 +90,7 @@ export function AnswerBars({ b }: { b: Chart }) {
   const starts = place((si) => firstOf(b.series[si].values), (si) => [startT[si]]);
   return <figure className="ans-chart">
     <figcaption className="ans-h">{b.title}</figcaption>
-    <div ref={box} className="ans-chart-box">
+    <ChartZoom label={b.title}><div ref={box} className="ans-chart-box">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={b.title}>
         {(!line || (lo < 0 && hi > 0)) && <line className="ans-base" x1={LG} x2={PW} y1={y(0)} y2={y(0)} />}
         {!line ? b.series[0].values.map((v, i) => {
@@ -116,7 +117,7 @@ export function AnswerBars({ b }: { b: Chart }) {
         {starts.map((e) => <text key={"s" + e.si} className="ans-end val" x={LG - 6} y={e.y + 5} textAnchor="end">{e.lines[0]}</text>)}
         {named.map((i) => { const [anchor, x] = xAnchor(i); return <text key={i} className="ans-x" x={x} y={H - 8} textAnchor={anchor}>{label(i)}</text>; })}
       </svg>
-    </div>
+    </div></ChartZoom>
     <p className="ans-tip" aria-live="polite">{pick != null ? tip(pick) : ""}</p>
     {line && !named2 && <ul className="ans-legend">{b.series.map((s, si) => <li key={si}><svg width="22" height="10" aria-hidden="true" className={"ans-line s" + si}><path d="M1,5H21" /></svg>{s.name}</li>)}</ul>}
     <ul className="ans-sr">{b.x.map((_, i) => <li key={i}>{tip(i)}</li>)}</ul>

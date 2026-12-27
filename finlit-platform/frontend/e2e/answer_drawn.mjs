@@ -110,9 +110,9 @@ try {
           const t = f.textContent.replace(/\s+/g, " ").trim();
           if (/^[−+-]?₹?[\d,.]+ ?(crore|Cr|lakh|%|pp|×)?$/.test(t) && f.getClientRects().length > 1 && !f.querySelector(".ans-dernote")) out.push(`cut word: figure "${t}" wraps`);
         }
-        // nothing under 14 px but the small source numbers (the coordinator's point 9)
+        // nothing under 14 px but the small source numbers (the coordinator's point 9) and table headings (12 px semibold everywhere, task #542)
         for (const el of doc.querySelectorAll("*")) {
-          if (el.closest(".ans-cn, .ans-n, .ans-sr") || !el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
+          if (el.closest(".ans-cn, .ans-n, .ans-sr, thead") || !el.childNodes.length || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
           const fs = parseFloat(getComputedStyle(el).fontSize);
           if (fs < 13.9 && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width) out.push(`text under 14 px (${fs}px): "${el.textContent.trim().slice(0, 30)}"`);
         }

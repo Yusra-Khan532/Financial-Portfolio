@@ -45,7 +45,7 @@
 .ans-doc table.ans-tbl th, .ans-doc table.ans-tbl td { padding: 10px 12px; border: 0; border-bottom: 1px solid var(--border); text-align: left !important; vertical-align: top; color: var(--text);
   font: inherit; letter-spacing: normal; text-transform: none; background: transparent; position: static; border-radius: 0; white-space: normal; box-shadow: none; }
 .ans-doc table.ans-tbl tr > :first-child { padding-left: 0; } .ans-doc table.ans-tbl tr > :last-child { padding-right: 0; }
-.ans-doc table.ans-tbl thead th { color: var(--muted); font-weight: 600; font-size: var(--fs-14); border-bottom-color: var(--border-strong); }
+.ans-doc table.ans-tbl thead th { color: var(--muted); font-weight: 600; font-size: var(--fs-12); border-bottom-color: var(--border-strong); }   /* the house rule for every table heading: 12 px semibold (task #542) */
 .ans-doc table.ans-tbl:not(.ans-measures) thead th.n { white-space: nowrap; }
 .ans-doc table.ans-tbl tr.ans-grp > th { padding: 16px 0 6px; color: var(--muted); font-weight: 600; border-bottom-color: var(--border-strong); }
 .ans-doc table.ans-tbl tbody tr.ans-grp:first-child > th { padding-top: 8px; }
@@ -73,7 +73,7 @@
 .ans-points b, .ans-side b { font-weight: 600; }
 
 /* the chart */
-.ans-chart { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.ans-chart { margin: 0; display: grid; gap: 4px; min-width: 0; border: 1px solid transparent; }   /* ChartZoom puts its enlarge arrow in the corner of the nearest box with a border: the chart's own, not the answer's */
 .ans-chart .ans-h { margin-bottom: 0; }
 .ans-chart-box { min-width: 0; }
 .ans-chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
