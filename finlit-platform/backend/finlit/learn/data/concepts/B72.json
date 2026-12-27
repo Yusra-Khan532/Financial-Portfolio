@@ -33,7 +33,8 @@
   "Are emerging markets expected to do better than developed markets next year?",
   "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
   "What is the global growth outlook for 2027?",
-  "Which major economies are growing fastest this year?"
+  "Which major economies are growing fastest this year?",
+  "What happens to emerging markets when US bond yields rise?"
  ],
  "ai_answers": [
   {
@@ -54,6 +55,11 @@
   {
    "q": "Which major economies are growing fastest this year?",
    "a": "Among major economies, India is projected to grow fastest in 2026, at 7.4% on a calendar-year basis, followed by China at 4.5%, the IMF's October 2026 projections show; the US is at 2.3%, the euro area 1.1% and Japan 0.7%.",
+   "src": "From Emerging and developed economies next year › Questions people ask · FinLit"
+  },
+  {
+   "q": "What happens to emerging markets when US bond yields rise?",
+   "a": "When US bond yields rise, emerging markets tend to see foreign money leave, weaker currencies and higher borrowing costs, because safe dollar assets pay more and dollar debts cost more to service.",
    "src": "From Emerging and developed economies next year › Questions people ask · FinLit"
   }
  ],
@@ -108,11 +114,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on emerging and developed economies next year.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details><details class=\"kd-dd\"><summary>I keep hearing \"soft landing\". What does it mean, and are we getting one?</summary><div><p>A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it. The signs usually looked for are inflation falling towards the central bank's target, unemployment staying low and growth slowing but staying positive. In the US, the Federal Reserve's statement of 9 Dec 2026 said economic activity is expanding at a strong pace and inflation remains elevated, and it raised its rate to 4–4¼%. The IMF's October 2026 projections give its own view of next year's growth. What to watch: inflation, unemployment and GDP growth together, quarter by quarter.</p></div></details><details class=\"kd-dd\"><summary>What is the global growth outlook for 2027?</summary><div><p>The IMF projects world growth of 3.4% in 2027, up from 3.1% in 2026, with emerging and developing economies at 4.4% and advanced economies at 1.8% (World Economic Outlook, October 2026, published 13 Oct 2026). For 2027 it projects 2.3% for the US, 1.2% for the euro area, 0.7% for Japan, 4.0% for China and 7.0% for India in its fiscal year 2027/28. These are the IMF's projections, not FinLit's, and the IMF warns that its risk scenario would mean lower growth. What to watch: the IMF's next World Economic Outlook and how its projections are revised.</p></div></details><details class=\"kd-dd\"><summary>Which major economies are growing fastest this year?</summary><div><p>Among major economies, India is projected to grow fastest in 2026, at 7.4% on a calendar-year basis, followed by China at 4.5%, the IMF's October 2026 projections show; the US is at 2.3%, the euro area 1.1% and Japan 0.7%. Emerging and developing Asia is projected at 5.1% and the world at 3.1% (World Economic Outlook, October 2026, published 13 Oct 2026). These are projections made in October, not final figures. What to watch: each country's official GDP releases for the year.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Are emerging markets expected to do better than developed markets next year?</summary><div><p>For economic growth, the IMF's October 2026 projections say yes: emerging market and developing economies are projected to grow 4.4% in 2027, against 1.8% for advanced economies, a gap of 2.6 percentage points (IMF, World Economic Outlook, October 2026, Table 1.1 (published 13 Oct 2026)). That is a projection of output, not of share prices: FinLit holds no forecast of market returns and makes none, and the IMF warns its own risk scenario would mean lower growth.</p></div></details><details class=\"kd-dd\"><summary>I keep hearing \"soft landing\". What does it mean, and are we getting one?</summary><div><p>A soft landing is an economy slowing enough to bring inflation down without falling into recession; whether one is under way is a judgement, and FinLit doesn't forecast it. The signs usually looked for are inflation falling towards the central bank's target, unemployment staying low and growth slowing but staying positive. In the US, the Federal Reserve's statement of 9 Dec 2026 said economic activity is expanding at a strong pace and inflation remains elevated, and it raised its rate to 4–4¼%. The IMF's October 2026 projections give its own view of next year's growth. What to watch: inflation, unemployment and GDP growth together, quarter by quarter.</p></div></details><details class=\"kd-dd\"><summary>What is the global growth outlook for 2027?</summary><div><p>The IMF projects world growth of 3.4% in 2027, up from 3.1% in 2026, with emerging and developing economies at 4.4% and advanced economies at 1.8% (World Economic Outlook, October 2026, published 13 Oct 2026). For 2027 it projects 2.3% for the US, 1.2% for the euro area, 0.7% for Japan, 4.0% for China and 7.0% for India in its fiscal year 2027/28. These are the IMF's projections, not FinLit's, and the IMF warns that its risk scenario would mean lower growth. What to watch: the IMF's next World Economic Outlook and how its projections are revised.</p></div></details><details class=\"kd-dd\"><summary>Which major economies are growing fastest this year?</summary><div><p>Among major economies, India is projected to grow fastest in 2026, at 7.4% on a calendar-year basis, followed by China at 4.5%, the IMF's October 2026 projections show; the US is at 2.3%, the euro area 1.1% and Japan 0.7%. Emerging and developing Asia is projected at 5.1% and the world at 3.1% (World Economic Outlook, October 2026, published 13 Oct 2026). These are projections made in October, not final figures. What to watch: each country's official GDP releases for the year.</p></div></details><details class=\"kd-dd\"><summary>What happens to emerging markets when US bond yields rise?</summary><div><p>When US bond yields rise, emerging markets tend to see foreign money leave, weaker currencies and higher borrowing costs, because safe dollar assets pay more and dollar debts cost more to service. Countries with large current-account deficits, short-term dollar debt or thin reserves tend to be hit harder, and those with large reserves and debt in their own currency less. SEBI's annual report for 2025-26 says net foreign portfolio outflows from India accelerated that year amid higher US bond yields and tensions in West Asia, with equity outflows of about ₹1.17 lakh crore in March 2026 alone. India's forex reserves were $698.59 bn on 4 Dec 2026 (RBI data, via All India Radio), a buffer the RBI can draw on, as FinLit's Rupee and forex reserves page describes. The US 2-year and 10-year yields are on FinLit's world markets screen. What to watch: US 10-year yields, the dollar and monthly foreign portfolio flows.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 405
+   "words": 568
   },
   {
    "no": 5,
@@ -122,11 +128,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The projections are the IMF's, from its World Economic Outlook of October 2026, Table 1.1, published on 13 Oct 2026.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>: World Economic Outlook, October 2026, Table 1.1 and its notes, published 13 Oct 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: FOMC statement, 9 Dec 2026, read 27 Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">IMF</a>: World Economic Outlook, October 2026, Table 1.1 and its notes, published 13 Oct 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: FOMC statement, 9 Dec 2026, read 27 Dec 2026</li><li>SEBI: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2006.pdf\" target=\"_blank\" rel=\"noopener\">Annual Report 2025-26, Chapter 6</a>, Aug 2026, read 27 Dec 2026</li><li>All India Radio: <a class=\"kd-lk2\" href=\"https://newsonair.gov.in/indias-foreign-exchange-reserves-decline-in-the-first-week-of-december/\" target=\"_blank\" rel=\"noopener\">India's foreign exchange reserves, week to 4 Dec 2026 (RBI data)</a>, 11 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 28
+   "words": 59
   }
  ]
 }

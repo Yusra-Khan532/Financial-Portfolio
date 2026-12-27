@@ -31,13 +31,19 @@
   "Distributable earnings": "Blackstone's measure of the earnings available to pay out, mostly from fee and realized performance income."
  },
  "questions": [
-  "How do listed managers like Blackstone and KKR make money, and how are they valued?"
+  "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+  "What are IRR, TVPI, DPI and PME, and why can IRR mislead?"
  ],
  "ai_answers": [
   {
    "q": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
    "a": "Fees on assets managed plus a share of gains on sales. 2025: Blackstone fee related earnings $5.7 bn of $7.1 bn distributable; KKR fee related earnings $3.7 bn. Each measure is read per share against the price.",
    "src": "From Listed private-markets managers › Where the money comes from · Blackstone; KKR 10-K 2025"
+  },
+  {
+   "q": "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
+   "a": "IRR is a fund's yearly return on its dated cash flows, TVPI is total value (paid back plus still held) over money paid in, DPI is the part paid back over money paid in, and PME compares it with an index over the same dates.",
+   "src": "From Listed private-markets managers › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -105,11 +111,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how listed private-markets managers earn and are valued.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How do listed managers like Blackstone and KKR make money, and how are they valued?</summary><div><p>Mostly from fees on the money they manage, plus a share of gains when investments are sold. In 2025 Blackstone earned $8.0 bn of management and advisory fees and $2.8 bn of realized performance revenues; its fee related earnings were $5.7 bn, 81% of its distributable earnings of $7.1 bn. KKR's fee related earnings were $3.7 bn. Both report these measures, and the steadier fee earnings and the less predictable gains are read separately, often per share against the share price (Blackstone and KKR annual reports for 2025, filed 27 Feb 2026). FinLit gives no view on either share.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do listed managers like Blackstone and KKR make money, and how are they valued?</summary><div><p>Mostly from fees on the money they manage, plus a share of gains when investments are sold. In 2025 Blackstone earned $8.0 bn of management and advisory fees and $2.8 bn of realized performance revenues; its fee related earnings were $5.7 bn, 81% of its distributable earnings of $7.1 bn. KKR's fee related earnings were $3.7 bn. Both report these measures, and the steadier fee earnings and the less predictable gains are read separately, often per share against the share price (Blackstone and KKR annual reports for 2025, filed 27 Feb 2026). FinLit gives no view on either share.</p></div></details><details class=\"kd-dd\"><summary>What are IRR, TVPI, DPI and PME, and why can IRR mislead?</summary><div><p>IRR is a fund's yearly return on its dated cash flows, TVPI is total value (paid back plus still held) over money paid in, DPI is the part paid back over money paid in, and PME compares it with an index over the same dates. IRR can mislead because it rewards speed rather than size: as a worked example on assumed figures, ₹100 doubled in one year is an IRR of 100% but a TVPI of only 2.0, while ₹100 turned into ₹300 over ten years is an IRR of about 11.6% with a TVPI of 3.0. Managers can also raise IRR by calling capital late, using short-term borrowing before calling it, or valuing unsold investments generously, and IRR assumes money paid back early could be reinvested at the same rate. TVPI includes unrealised value, the manager's own estimate, while DPI counts only cash returned, so a fund with a TVPI of 1.8 and a DPI of 0.3 has most of its value still on paper. A PME above 1 means the fund did better than the same money put into the index on the same dates. What to watch: DPI against TVPI, and PME beside IRR.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 114
+   "words": 323
   },
   {
    "no": 6,
