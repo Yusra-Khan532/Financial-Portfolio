@@ -1,0 +1,3264 @@
+{
+ "schema": 1,
+ "doc_id": "K080",
+ "path": "/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference",
+ "title": "Tracking Error and Tracking Difference",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How far an index fund or ETF ended from its index, how unsteady the gap was on the way, what SEBI asks funds to show, and how to read the two printed figures",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "Tracking difference is how far a fund ended from its index over a period, and tracking error is how unsteady the daily gap was. AMFI's tables for November 2026 show one index fund's direct plan at −0.89 points and 0.06%.",
+   "body_html": "<p>Picture a guide and two friends who start side by side and walk for ten minutes. The first friend loses one step every minute. She ends ten steps behind, yet nothing about her walk was jumpy. The second friend is sometimes three steps ahead and sometimes three behind, and ends beside the guide.</p><p>The first friend has a large tracking difference and no tracking error. The second has no tracking difference and a clear tracking error. Funds that copy an index can behave like either, or like a mix.</p><ul><li><b>Tracking difference</b> is the fund's yearly return less the index's yearly return. On this page a minus means that the fund ended behind.</li><li><b>Tracking error</b> is a yearly figure for how much the daily gap jumped about. It has no plus or minus, so it cannot say who was ahead.</li><li><b>Costs</b> are taken from a fund in small, nearly equal daily slices. They show mostly in the difference and hardly in the error.</li><li><b>In India</b> funds publish the error daily and the difference monthly. SEBI sets 2% for the error of funds other than debt funds, and 1.25% for the difference of debt funds.</li><li><b>Both figures use the NAV and the total return index.</b> An investor who trades an ETF on the exchange also meets its market price, which neither figure covers.</li></ul><p>The fund in the first lines was close to a steady walker: a wide lag, a small wobble. Its two figures come from the table for November 2026 and from the one for 30 November 2026. In the same month another fund on the same index had the larger error and the smaller lag. The case studies show both.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Tracking difference and tracking error both compare a fund with the index it copies, but one looks at where the fund ended and the other at the way there.",
+   "body_html": "<h3>The two terms in SEBI's words</h3><p>An index fund or an ETF sets out to copy an index, such as the <a href=\"/learn/indices/nifty-50\">Nifty 50</a>. It does not try to beat it. So the question is how closely it copies. SEBI's Master Circular of 20 March 2026 answers it with two figures.</p><ul><li><b>Tracking error</b> is the “annualized standard deviation of the difference in daily returns” between the index and the fund's NAV, based on the past one year of rolling data.</li><li><b>Tracking difference</b> is the “annualized difference of daily returns” between the index and the fund's NAV.</li></ul><p>Annualised means turned into a yearly figure. The <a href=\"/learn/knowledge/mutual-funds/standard-deviation-and-maximum-drawdown\">standard deviation</a> is the usual distance of a set of numbers from their average, and has its own page. Here the numbers are the daily gaps: the fund's return on a day less the index's return on that day. For gold and silver ETFs the metal takes the place of the index, which is why SEBI writes “index or goods”.</p><h3>The sign used on this page</h3><p>Tracking difference = fund return − index return. A minus means that the fund ended behind its index, and a plus means that it ended ahead. The word “lag” stands for a minus. The unit is percentage points a year, called points here.</p><p>AMFI's table follows the same sign in nearly every place where it can be tested. FinLit compared the one-year figures of the two plans of each fund. The regular plan, which costs more, carries the larger minus in 26 of 27 fund houses. In one house it carries the larger plus. The NAVs of its Nifty 50 fund settle the matter. In the year to 30 November 2026 the regular plan gained 0.33% and the direct plan 0.58%, while the index gained 0.82%. So both are lags, printed without the minus. Eight more houses print too little for the test. Tracking error is never below zero.</p><h3>What stands behind a printed figure</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>What to look for</th></tr></thead><tbody><tr><td>Which plan?</td><td>The regular plan pays a distributor and costs more, so its lag is usually wider. Some factsheets do not name the plan.</td></tr><tr><td>Which period?</td><td>The error covers one year in SEBI's rule. The difference comes for 1, 3, 5 and 10 years and since allotment.</td></tr><tr><td>Daily or not?</td><td>SEBI's rule and AMFI's steps use daily returns. The same two funds give another error on monthly returns.</td></tr><tr><td>Yearly scale?</td><td>The figure is stretched from a day to a year, by the square root of about 250 trading days.</td></tr><tr><td>Which index?</td><td>The total return index, which counts dividends. The price index leaves them out.</td></tr><tr><td>Which value of the fund?</td><td>The NAV, after costs. Not the market price of an ETF.</td></tr><tr><td>Which date?</td><td>Factsheets of August and November cover different years, even with the same label.</td></tr></tbody></table></div><h3>Where this page ends</h3><p><a href=\"/learn/knowledge/mutual-funds/index-funds\">Index funds</a> and <a href=\"/learn/knowledge/mutual-funds/exchange-traded-funds-etfs\">exchange-traded funds</a> are explained on their own pages. <a href=\"/learn/knowledge/mutual-funds/alpha-beta-and-r-squared\">Alpha, beta and R-squared</a> describe how a fund moves with an index that it need not copy. The <a href=\"/learn/knowledge/mutual-funds/sharpe-sortino-and-information-ratios\">information ratio</a> divides a fund's lead over its index by its tracking error, a use for funds that are run to differ from their index. Which index is a fair yardstick at all is the subject of <a href=\"/learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison\">benchmark selection and peer comparison</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Tracking difference adds up what the fund lost or gained against its index, while tracking error measures only how uneven those daily gaps were.",
+   "body_html": "<h3>Five days by hand</h3><p>Take an invented index and two invented funds. The table shows the return of the index on five days, and the gap of each fund on that day.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Day</th><th>Index</th><th>Fund P: gap to the index</th><th>Fund Q: gap to the index</th></tr></thead><tbody><tr><td>1</td><td>1.00%</td><td>−0.01</td><td>+0.05</td></tr><tr><td>2</td><td>−0.50%</td><td>−0.01</td><td>−0.05</td></tr><tr><td>3</td><td>0.30%</td><td>−0.01</td><td>+0.04</td></tr><tr><td>4</td><td>0.00%</td><td>−0.01</td><td>−0.04</td></tr><tr><td>5</td><td>0.70%</td><td>−0.01</td><td>0.00</td></tr></tbody></table></div><p>Fund P is behind on every day, always by the same 0.01 points. Its gaps do not vary at all, so its tracking error is 0.00%. Yet the lag builds up. At this pace, 250 trading days would make it −2.50 points, by simple adding.</p><p>Fund Q's gaps are larger, but they cancel out: the five add up to nothing. By simple adding, its tracking difference over the five days is zero. The usual size of its daily gap is 0.045%, and on a yearly scale its tracking error is 0.72%.</p><p>Read alone, the error makes Fund P look perfect. Read alone, the difference makes Fund Q look perfect. That is why the two are printed side by side. Five days are far too few for a real figure; they only show the arithmetic.</p><h3>Why costs show mostly in the difference</h3><p>A fund's <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">expense ratio</a> is a yearly rate, charged to the NAV day by day. Each slice is tiny and nearly the same size. A gap of the same size every day moves the end result, but not the standard deviation, because nothing varies.</p><p>Real NAVs show it well. FinLit took the regular and the <a href=\"/learn/knowledge/mutual-funds/direct-vs-regular-plans\">direct plan</a> of one Nifty 50 index fund, called Fund C here. Both plans own the same shares and differ in cost. For once the direct plan plays the part of the index. From 28 November 2025 to 30 November 2026 there are 246 daily returns, and the regular plan was behind on all of them. For the year its return less the direct plan's is −0.36 points. The error of the regular plan against the direct plan was only 0.014%.</p><p>The rule has a limit. If a fund changes its expense ratio during the year, the daily slice changes too, and that adds a little to the error.</p><h3>What else pulls a fund away from its index</h3><p>The index is a sum on paper. It pays no costs, holds no cash and trades at once at the closing price. A real fund cannot do that. The offer document of one Nifty 50 ETF, dated 25 November 2026, and a report by the UK regulator of November 2016 name these causes between them.</p><ul><li><b>Costs.</b> The expense ratio, and the cost of trading.</li><li><b>Cash.</b> A fund keeps some money ready for redemptions and bills. That part does not move with the index. It holds the fund back when the index rises and cushions it when the index falls.</li><li><b>Dividends.</b> The total return index counts a dividend as put back into the index. The fund receives the money and then has to invest it.</li><li><b>Taxes and exchange rates.</b> The UK report names both.</li><li><b>Dealing at another price.</b> The index uses the closing price. The fund may trade at other times of the day.</li><li><b>Shares that cannot be traded.</b> When a circuit filter stops trading in a share, the fund has to wait.</li><li><b>Company events, rounding and large orders.</b> A merger, a rights issue or a big purchase leaves the portfolio slightly off for a while.</li><li><b>Income from lending shares.</b> The UK report lists it. It works in the fund's favour.</li></ul><p>Several of these can push either way on a given day. If the pushes cancel, they raise the error and leave the difference small. If they all go one way, they widen the difference. They raise the error as well, unless they are of the same size every day.</p><h3>No source splits the gap</h3><p>None of the sources read here says how much of the gap comes from cash, how much from dividends and how much from dealing. So this page gives no shares. What can be set beside the gap is the total expense ratio, because it is published. The case studies do that.</p><h3>When the index itself changes</h3><p>Index providers review their lists from time to time. A share leaves, another enters. The index makes the swap on paper in an instant. An equity fund rebalances within 7 calendar days under SEBI's rule. The trades cost money, and on the days in between it may not match the index exactly.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Tracking difference and tracking error come in several forms, set by the kind of fund, the return that is used, and whether the figure is measured or only expected.",
+   "body_html": "<h3>By kind of fund</h3><p>AMFI publishes one table for each measure. FinLit sorted the schemes into four groups by name and index and took the middle figure of each group. One figure was used for each scheme: the direct plan, or the only plan it has.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Group</th><th>Lag or lead, 1 year: November 2025</th><th>November 2026</th><th>Tracking error: 28 November 2025</th><th>30 November 2026</th></tr></thead><tbody><tr><td>Equity and other</td><td>−0.33 points (344 schemes)</td><td>−0.34 (469)</td><td>0.09% (452)</td><td>0.09% (569)</td></tr><tr><td>Gold</td><td>−2.28 (18)</td><td>−0.46 (23)</td><td>0.34% (22)</td><td>0.56% (25)</td></tr><tr><td>Silver</td><td>−3.21 (12)</td><td>−0.20 (16)</td><td>0.61% (15)</td><td>0.99% (18)</td></tr><tr><td>Debt</td><td>−0.20 (122)</td><td>−0.17 (121)</td><td>0.39% (142)</td><td>0.35% (136)</td></tr></tbody></table></div><p>The gold and silver rows teach something. Between the two dates their middle lag became much smaller, while their middle error became larger. The two measures moved in opposite directions, which they can do because they answer different questions. The groups are not the same schemes in both years, since new ones have joined.</p><p>The table gives no reasons. One date belongs beside it: since 1 April 2026 SEBI has had funds value gold and silver at prices from Indian exchanges, where a London price was the base before. No source read here links the two, and this page does not either. More on these schemes is on the page on <a href=\"/learn/knowledge/mutual-funds/gold-and-silver-funds\">gold and silver funds</a>.</p><h3>By the return that is used</h3><ul><li><b>After costs or before.</b> SEBI's letter of 29 June 2022 asks for returns net of the total expense ratio. The figures in AMFI's tables are therefore after costs. The US form asks for both.</li><li><b>NAV or market price.</b> The official figures use the NAV. A figure from an ETF's market price also contains the moves of the price around the NAV.</li><li><b>Total return or price index.</b> Against the price index a fund can seem to be ahead, simply because it receives dividends that this index does not count.</li></ul><h3>Measured or expected</h3><p>The figures in AMFI's tables are measured: they come from past days. A fund can also state what it expects. The offer document of the Nifty 50 ETF mentioned above says that under normal conditions its tracking error is not expected to exceed 2% a year. It adds that nothing is assured. The EU guidelines ask for an expected figure in the prospectus and a measured one in the reports.</p><h3>By length of the record</h3><p>A tracking difference exists for each period, and a fund can lag by little in one and by more in another. Fund D in the case studies shows −0.89 for one year and −1.04 for three years on its direct plan. The error in SEBI's rule looks back one year and moves forward day by day. A fund younger than a year uses the days it has, so its figure rests on fewer days.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Tracking difference needs two yearly returns and one subtraction, while tracking error needs a year of daily gaps, their standard deviation and a yearly scale.",
+   "body_html": "<h3>Tracking difference</h3><p>Fund's yearly return − index's yearly return.</p><p>One year, with invented levels: the index goes from 20,000 to 22,400, a gain of 12.00%. The NAV goes from ₹50 to ₹55.80, a gain of 11.60%. The tracking difference is −0.40 points.</p><p>For longer periods both returns are first turned into compound yearly rates. Over three years the index goes from 20,000 to 26,620, which is 10.00% a year. The NAV goes from ₹50 to ₹65.64, which is 9.50% a year. The tracking difference is −0.50 points a year. It is not the total gap over the three years.</p><h3>Tracking error in five steps</h3><ol><li>Work out the fund's return for each day from its NAV.</li><li>Work out the index's return for the same day, from the total return index.</li><li>Subtract: fund less index. This is the daily gap.</li><li>Take the standard deviation of the daily gaps.</li><li>Multiply by the square root of 250, the usual number of trading days, to get a yearly figure.</li></ol><p>These are the steps of AMFI's circular of 14 September 2015 and of the undated method sheet of Franklin Templeton Mutual Fund. The examples here use the sample form of the standard deviation, which divides by the number of days less one. For a year of days the choice hardly matters.</p><p>The word “rolling” in SEBI's text means that the year moves on: each new day enters and the oldest day drops out.</p><h3>A check on a real fund</h3><p>SEBI's text speaks of an annualised difference of daily returns. FinLit tested what the printed numbers are. For Fund C the NAV of the regular plan was ₹211.4943 on 28 November 2025 and ₹212.1429 on 30 November 2026. That is 0.31% a year over 367 days. The Nifty 50 total return index gained 0.82% a year in that time, a figure taken from another fund house's statement. The gap is −0.51 points. For the direct plan the return is 0.67% and the gap −0.15 points. AMFI's table prints −0.51 and −0.15.</p><p>FinLit did this for ten Nifty 50 index funds, both plans, over 1, 3, 5 and 10 years: 80 cases. In 77 of them the result is within 0.02 points of AMFI's table. So for these funds the printed figure is, in practice, one compound yearly return less another. Para 4.5.4 itself says only “the underlying index”. The total return form comes from para 7.23 and from AMFI's steps, and the printed figures of these funds fit it. The other three cases differ by 0.06 to 0.10 points. They belong to one fund, over 5 and 10 years, and FinLit found no reason.</p><h3>Four prints, four dates</h3><p>Fund houses print the two figures in their own way. These four are all for Nifty 50 index funds, and they are not a like-for-like list.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Document</th><th>Tracking error</th><th>Tracking difference, 1 year</th><th>Note</th></tr></thead><tbody><tr><td>Franklin Templeton factsheet, 30 October 2026</td><td>0.13% (1 year), 0.15% (3 years)</td><td>−0.48</td><td>The plan is not named. The regular plan's return of −9.95% less the index's −9.47% gives −0.48</td></tr><tr><td>DSP factsheet, 31 August 2026</td><td>0.05% on both plans</td><td>−0.35, regular plan</td><td>Daily excess returns of the past year, says its note</td></tr><tr><td>Tata factsheet, November 2026</td><td>0.10% (1 year), 0.12% (3 years)</td><td>−0.56</td><td>Its rounded returns, 0.25% and 0.82%, give 0.57 points</td></tr><tr><td>Offer document of a fourth house, figures of 30 September 2026</td><td>0.07% regular, 0.06% direct</td><td>−0.77 regular, −0.20 direct</td><td>Both plans shown</td></tr></tbody></table></div><p>A gap of 0.01 points between two sources can be mere rounding, as in the Tata row. For a larger one, the date, the plan and the period are the first things to compare.</p><h3>Daily, weekly or monthly</h3><p>The error depends on how often the gap is measured. FinLit compared the direct plans of two Nifty 50 index funds with each other, Fund C and a fund of another house, called Fund E. Daily values of the total return index were not at hand, so the second fund stands in for the index.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Data used</th><th>1 year to 30 November 2026</th><th>3 years to 30 November 2026</th></tr></thead><tbody><tr><td>Daily</td><td>0.14%</td><td>0.15%</td></tr><tr><td>Weekly</td><td>0.13%</td><td>0.11%</td></tr><tr><td>Monthly</td><td>0.13%</td><td>0.12%</td></tr><tr><td>Difference in yearly return</td><td>−0.03 points</td><td>−0.04 points</td></tr></tbody></table></div><p>Here the daily figure is the highest. If a fund slips on one day and makes it good on the next, both days count in the daily figure, while a monthly figure does not see them. Other funds may give another order. The lesson is to compare figures with the same step.</p><h3>The wrong index and the wrong price</h3><p>Say a price index gains 10% in a year and its shares pay dividends worth another 1.2 points. By simple adding, the total return index gains 11.2%. A fund gains 10.9%. Against the price index it seems 0.90 points ahead. Against the total return index it is −0.30 points away, a lag.</p><p>Now an ETF. The index gains 1% in a day, and the NAV goes from ₹100 to ₹101. The copy is exact. On the exchange the units went from ₹100.20 to ₹100.90, a gain of 0.70%. Measured by price, the day shows a gap of −0.30 points. The portfolio did nothing wrong. The price merely stood above the NAV on one day and below it on the next.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Tracking error and tracking difference are defined, limited and made public by SEBI's Master Circular, in para 4.5.4, and AMFI's guidance of 2015 came before that.",
+   "body_html": "<h3>What funds have to show, and where</h3><p>SEBI's circular of 23 May 2022 made one set of rules for passive funds. It has applied since 1 July 2022, to funds that already existed as well. The text now stands in para 4.5.4 of the Master Circular of 20 March 2026.</p><ul><li><b>Tracking error:</b> disclosed daily, on the websites of the fund house and of AMFI. Debt funds are included.</li><li><b>Tracking difference:</b> disclosed monthly on the same two websites, for 1, 3, 5 and 10 years and since allotment.</li><li><b>Both plans:</b> a SEBI letter to AMFI of 29 June 2022 asks index funds to show the direct and the regular plan separately. It also accepts the formula that AMFI had submitted, on returns net of the total expense ratio. The letter does not print the formula, and FinLit did not find it.</li><li><b>In the offer document:</b> the <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">scheme information document</a> carries both figures.</li></ul><h3>The limits</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Tracking error</th><th>Tracking difference</th></tr></thead><tbody><tr><td>ETFs and index funds other than debt, gold and silver ETFs included</td><td>Shall not exceed 2%</td><td>For equity funds on permitted indices: a target of 50 basis points over the total expense ratio actually charged</td></tr><tr><td>Debt ETFs and debt index funds</td><td>No limit in para 4.5.4</td><td>Shall not exceed 1.25%, yearly figure averaged over one year</td></tr><tr><td>Hybrid passive funds</td><td>The 2%, by the words of para 4.5.4, which leave out debt funds only; it does not name hybrid funds</td><td>Specified by AMFI in consultation with SEBI; FinLit did not find the figure</td></tr></tbody></table></div><p>None of these is a plain ban. The error may go above 2% in unavoidable circumstances, in the nature of force majeure, beyond the fund house's control. The trustees are then told, with the corrective actions taken, if any. A debt fund above 1.25% is also a matter for the trustees. The same goes for an equity fund that misses its target.</p><p>The target for equity funds comes from SEBI's circular of 31 December 2024 on passive schemes, the MF Lite framework. It took effect on 16 March 2025 and covers such schemes whether or not the fund house itself is registered under that framework. Fifty basis points are 0.50 percentage points. So a fund with total costs of 0.30% has a target of 0.80 points. A mail of AMFI to its members of 15 March 2025, which records SEBI's comments, calls the sum of the two an upper limit. The circular itself speaks of a target.</p><p>The 1.25% for a debt fund counts from the day it completes one year, for both plans, says the letter of 2022. Debt passive funds also publish a Debt Index Replication Factor, which shows how much of the index they really hold.</p><h3>AMFI's older guidance</h3><p>AMFI is an industry body, and its circulars are guidance, not SEBI rules. The one of 14 September 2015 lists the five steps for tracking error. The one of 29 October 2015 suggests showing the figure for funds that have completed 3 years. Neither mentions tracking difference.</p><p>SEBI's rule of 2022 goes beyond this. It covers young funds too, asks for the figure every day and adds the tracking difference. It also sets the period at one year. A method sheet can still follow the older habit. Franklin Templeton's undated one uses 3 years of data for funds that have completed 3 years. A factsheet figure and AMFI's figure for one fund can therefore rest on different periods.</p><h3>Rules that keep a fund close to its index</h3><ul><li>An index fund or ETF holds at least 95% of its total assets in securities of its index.</li><li>After a periodic review of the index, an equity fund rebalances within 7 calendar days. Its trades for purchases and redemptions keep it a replica of the index at all times.</li><li>A corporate debt index fund may differ more. Issuers that stand for at least 60% of the index weight make up at least 80% of its NAV, and up to 20% may lie outside the index. It rebalances within 7 calendar days after a review, and within 30 when a security falls below the rating the index asks for.</li><li>The base expense ratio is at most 0.90% of daily net assets, in force since 1 April 2026. Levies and trading costs come on top.</li><li>Performance is set against the total return index, since 1 February 2018.</li></ul><h3>The closing price</h3><p>An index is worked out on closing prices. Since 3 August 2026 the closing price of shares with derivative contracts comes from a separate closing auction. Before, it was the average of the last thirty minutes, weighted by volume, and other shares still use that. SEBI's circular of 16 January 2026 says that the auction lets passive funds trade at the closing price, “thereby reducing the tracking error”. That is the aim. FinLit found no official measurement of the effect.</p><p>To take part in the auction, equity index funds and ETFs may borrow when their sell trades are only partly executed. The cap is 20% of net assets for up to six months.</p><h3>What was looked for and not found</h3><p>On 27 December 2026 FinLit searched the SEBI (Mutual Funds) Regulations, 2026, as amended to 10 October 2026, for “tracking”, “tracking error” and “tracking difference”. There was no hit: the rules sit in the Master Circular. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>Tax</h3><p>Neither figure has a tax effect of its own. Both are worked out before the investor's own tax. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual fund taxation in India</a> has the rules on gains.</p><h3>Announced, not yet in force</h3><ul><li>From 8 February 2027 some unexecuted iceberg orders, large orders shown in parts, go into the closing auction as fully disclosed orders. This touches how a closing price is formed.</li><li>On 8 April 2027 a Common Advertisement Code starts to cover fund houses. FinLit searched its text: neither tracking error nor tracking difference is in it.</li></ul>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Tracking error and tracking difference are defined much alike in the EU and the US, but the duty to publish them differs in how often and where.",
+   "body_html": "<h3>European Union</h3><p>The guidelines of ESMA, the EU's markets authority, define the annual tracking difference as the fund's annual return less the index's. Tracking error is the volatility of that difference. The prospectus of a fund that tracks an index states the error to be expected in normal markets. The annual and half-yearly reports state the size of the error at the end of the period. The annual report also explains the tracking difference for the year.</p><p>These parts have applied since 18 February 2013. FinLit read them in the text of 1 August 2014. They are guidelines for supervisors and fund companies, not a law.</p><h3>United States</h3><p>The regulator, the SEC, adopted a yearly report for funds, Form N-CEN, in a rule published on 18 November 2016. Index funds give both measures there, before and after fees. ETFs use returns on NAV, not on the market price. A note calls tracking error the standard deviation of the daily difference, annualised. This describes the text of 2016; later changes to the form were not read.</p><h3>United Kingdom</h3><p>The UK regulator studied asset managers in 2016. It wrote that charges are “a large component of the tracking difference” of passive funds. On a small set of 86 funds it found a correlation of −0.75: a higher charge went with a wider lag, though not in every case. A correlation runs from −1 to 1, and 0 means no straight-line link. A correlation alone does not prove a cause.</p><p>FinLit searched the UK rulebook for funds, COLL, as last updated in November 2026. Neither term is in it. Other UK rulebooks were not searched.</p><h3>Side by side</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Place</th><th>Tracking error</th><th>Tracking difference</th><th>Limit in the text read</th></tr></thead><tbody><tr><td>India</td><td>Daily, on websites, one year of data</td><td>Monthly, on websites, up to 10 years and since allotment</td><td>2%, and 1.25% for debt funds, on different measures</td></tr><tr><td>EU, text of 2014</td><td>Expected in the prospectus, measured in the reports</td><td>Explained in the annual report</td><td>None</td></tr><tr><td>US, text of 2016</td><td>Once a year, on Form N-CEN</td><td>Once a year, on Form N-CEN</td><td>None in the part read</td></tr></tbody></table></div>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "These cases show tracking error and tracking difference pointing in different directions, with real figures from AMFI's tables, fund houses and SEBI's circulars.",
+   "body_html": "<h3>One index, four funds, two rankings: November 2026</h3><p>Four Nifty 50 index funds of four fund houses, called Fund A to Fund D. The tracking errors are those of 30 November 2026 and the differences those of November 2026, all from AMFI. The costs are the total expense ratios of 30 November 2026, also from AMFI. Each cell gives the regular plan first, then the direct plan.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Tracking error</th><th>Difference, 1 year</th><th>Total expense ratio</th><th>Difference, 10 years</th></tr></thead><tbody><tr><td>A</td><td>0.02% / 0.02%</td><td>−0.31 / −0.20</td><td>0.31% / 0.25%</td><td>−0.41 / −0.30</td></tr><tr><td>B</td><td>0.02% / 0.02%</td><td>−0.44 / −0.28</td><td>0.44% / 0.29%</td><td>−0.56 / −0.36</td></tr><tr><td>C</td><td>0.15% / 0.15%</td><td>−0.51 / −0.15</td><td>0.67% / 0.31%</td><td>−1.11 / −0.65</td></tr><tr><td>D</td><td>0.07% / 0.06%</td><td>−1.17 / −0.89</td><td>1.12% / 0.83%</td><td>−1.12 / −0.65</td></tr></tbody></table></div><p>Among the direct plans, Fund C has the largest error and yet the smallest one-year lag. Funds A and B have the same error and different lags. An order by one column is not an order by the other.</p><p>The lag sits near the cost. In these eight figures the two are at most 0.16 points apart. FinLit checked the wider group too: 52 one-year figures of Nifty 50 index fund plans. In 38 of them the lag is within 0.10 points of the total expense ratio. The ratio is that of one day, not the average of the year, so an exact match is not to be expected.</p><p>The last column adds a warning. Over one year the direct plans of C and D lie far apart. Over ten years both show −0.65. One year does not stand for ten.</p><h3>Behind on every single day: December 2025 to November 2026</h3><p>This is the pair from the section on how it works: two plans of Fund C with the same portfolio. The regular plan's base expense ratio was 0.55% on 30 November 2026, the direct plan's 0.24%. The regular plan fell behind on all 246 trading days of the year and on all 737 days of three years. The gap was −0.36 points in the year and −0.41 points a year over the three years. The error of one plan against the other was 0.014% and 0.014%.</p><p>Set against its real index, Fund C shows 0.15% on both plans. The two plans are equally unsteady against the index, and still one ends well behind the other. The steady part of a gap is invisible to tracking error.</p><h3>A silver ETF in a year when silver doubled: August 2026</h3><p>DSP Mutual Fund's factsheet of 31 August 2026 gives its silver ETF a one-year return of 97.92%. The benchmark made 100.87%. The printed difference is −2.94; the rounded returns give −2.95. The base expense ratio was 0.34% and the tracking error 0.64%.</p><p>A lag of nearly three points looks large beside such a cost. Part of the answer is scale. When money doubles, a small shortfall doubles with it. The ETF's final value differs from the benchmark's by −1.47%. The rest is unexplained: the house gives no reason.</p><p>The factsheet records that the benchmark changed on 1 April 2026, from a price based on London to the “Price of Silver”. SEBI's new valuation rule started on that day. In AMFI's table for November 2026 the ETF stands at −0.74 for one year, against −2.96 a year before. The dates stand side by side; no source read here says that one caused the other.</p><h3>From one kind of fund to nearly all: 2021 to 2022</h3><p>On 24 November 2021 SEBI issued a circular on silver ETFs. The tracking error was limited to 2% and disclosed monthly on the fund house's website. Going above it needed the approval of the fund house's board and the trustees. The same paragraph was carried over to gold ETFs.</p><p>Six months later the circular of 23 May 2022 set the 2% for ETFs and index funds of every kind except debt, from 1 July 2022. Disclosure went from monthly to daily. The approval gave way to a notice to the trustees. Tracking difference became a published figure with five periods. The circular does not say why the figure is 2%.</p><h3>Above 2% on one day: 30 November 2026</h3><p>Four of the 751 rows in AMFI's table of tracking error stood above 2%. Two were index funds of state government loans, at 2.51% and 2.38%. One was an index fund of government bonds, at 2.02%. The fourth was a gold ETF, at 2.11%, too young for a one-year difference.</p><p>The three debt funds do not fall under the 2%, since para 4.5.4 sets their limit on the tracking difference. For the gold ETF the rule leaves room for unavoidable circumstances, and the table gives no reasons. So the row alone does not say whether a rule was met.</p><p>A high figure can also pass. On 28 November 2025 a private bank index fund stood at 3.38% and an infrastructure ETF at 2.65%. A year later they stood at 0.21% and 0.06%. By then the one-year window had moved on so far that it held none of the same days.</p><h3>When the index itself had to change: up to 31 March 2026</h3><p>On 30 October 2025 SEBI set out how three share indices with derivatives, the Bank Nifty among them, had to meet new limits on weights. The limits date from a circular of 29 May 2025. It wrote that such a change “can impact passive funds tracking the indices”. The Bank Nifty was therefore allowed to move in four monthly steps, “to ensure orderly rebalancing of AUM tracking the index”. The last step was due by 31 March 2026.</p><p>A fund that copies an index has to adjust its portfolio after such a change. How the funds' tracking figures moved in those months was not found in any source read here.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Tracking difference shows how much less or more than the index a fund returned over a period, while tracking error shows how even that gap was on the way.",
+   "body_html": "<h3>What ten years did to ₹10,000</h3><p>₹10,000 was put into each plan on 30 November 2016 and left there until 30 November 2026. The values follow from AMFI's NAVs. The same sum in the Nifty 50 total return index became ₹35,851, before any cost.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>Regular plan</th><th>Direct plan</th></tr></thead><tbody><tr><td>A</td><td>₹34,590</td><td>₹34,917</td></tr><tr><td>B</td><td>₹34,128</td><td>₹34,729</td></tr><tr><td>C</td><td>₹32,500</td><td>₹33,847</td></tr><tr><td>D</td><td>₹32,465</td><td>₹33,856</td></tr></tbody></table></div><p>The smallest shortfall in the table is ₹935 and the largest ₹3,386. All eight plans copied the same index. These are past figures. They do not say how the funds will do in the next ten years.</p><h3>What a steady lag does: an example</h3><p>Now an assumption, not a forecast: an index gains 10% a year, every year, and ₹1,00,000 is left to grow.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Lag a year</th><th>After 10 years</th><th>Short of the index by</th><th>After 20 years</th><th>Short of the index by</th></tr></thead><tbody><tr><td>None</td><td>₹2,59,374</td><td></td><td>₹6,72,750</td><td></td></tr><tr><td>0.2 points</td><td>₹2,54,697</td><td>₹4,677</td><td>₹6,48,704</td><td>₹24,046</td></tr><tr><td>0.5 points</td><td>₹2,47,823</td><td>₹11,551</td><td>₹6,14,161</td><td>₹58,589</td></tr><tr><td>1.0 points</td><td>₹2,36,736</td><td>₹22,638</td><td>₹5,60,441</td><td>₹1,12,309</td></tr></tbody></table></div><p>Doubling the time more than doubles the shortfall, because the missing money would have grown too. In real life neither the index nor the lag is steady.</p><h3>What the error means for an investor</h3><p>A tracking error says little about the long run by itself. It tells how far the fund's result may stray from its usual lag over short spells. If a fund's gap jumps about, its result for a single month or quarter is harder to foresee. For somebody who needs the index return on a certain date, that matters more than for somebody who stays for many years.</p><h3>ETF investors meet a third gap</h3><p>The tracking figures of an ETF come from its NAV. An investor who trades on the exchange pays and receives the market price, plus the costs of dealing. If the price stood above the NAV at the purchase and below it at the sale, the investor's own result is lower than the ETF's. The tracking difference does not show that.</p><p>FinLit's <a href=\"/learn/tools/etf-portfolio\">ETF portfolio tool</a> shows price returns, not returns by NAV. The page on <a href=\"/learn/economy/smart-beta-factor-etfs\">smart-beta and factor ETFs</a> looks at ETFs whose index weighs shares by a rule other than company size.</p><h3>For markets</h3><p>Funds that copy an index trade when the index changes, and many of them trade in the same shares at the same time. SEBI's texts on the Bank Nifty change and on the closing auction both mention passive funds. The first spreads the trades out. The second gathers orders at one price.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Tracking error and tracking difference describe the past of one fund against one index, and each is easy to read as something it is not.",
+   "body_html": "<h3>What the figures do not say</h3><ul><li><b>A low error is not a low cost.</b> The two plans of Fund C show the same error against the index, 0.15%, and lags of 0.51 and 0.15 points.</li><li><b>A small lag does not make the index a good one.</b> Both measures ask only how closely the fund copied. An index can fall, and a fund that copies it exactly falls with it.</li><li><b>A lead is not skill.</b> A bond ETF stands at +1.29 points for one year in AMFI's November 2026 table, with a tracking error of 1.95%. A fund that sets out to copy an index and ends far ahead has also strayed from it.</li><li><b>A limit is not a promise.</b> The 2% is about the error, not the lag. A fund can lag by more than 2 points a year and still have an error below 2%.</li><li><b>The past year may not repeat.</b> Costs, cash and index rules change.</li></ul><h3>Where a comparison goes wrong</h3><ul><li><b>Different indices.</b> Each fund is measured against its own index. Setting the lag of a gold ETF beside that of a Nifty 50 fund says little about either.</li><li><b>Different plans.</b> A regular plan of one fund against a direct plan of another mixes the distributor's commission into the comparison.</li><li><b>Different dates.</b> For the year to 30 October 2026 Franklin Templeton's factsheet shows the regular plan of its Nifty 50 index fund at −9.95%. Tata's, for the year to November 2026, shows the regular plan of its own fund at 0.25%. The index made −9.47% in the first and 0.82% in the second. A window that starts and ends one month later was enough for that.</li><li><b>A sign turned round.</b> One house's Nifty 50 index fund stands at +0.51 and +0.25 in AMFI's table. Both are lags, as the NAVs of the fund show.</li><li><b>The base expense ratio alone.</b> Levies and trading costs come on top. For Fund A's regular plan they add 0.08 points.</li></ul><h3>Short records and single days</h3><p>A new Nifty 50 index fund shows an error of 1.88% on its regular plan and 1.85% on its direct plan. Since launch it stands at −8.28 and −4.38 points. They read as yearly figures made from a record that is shorter than a year. A small gap over a short time grows large when it is stretched to a year. The NAVs of the two plans on 30 November 2026 were ₹11.4850 and ₹11.4941, only 0.08% apart, yet the two figures are 3.90 points apart. The error rests on few days as well, so a few unusual ones weigh heavily.</p><p>A tracking difference also depends on its first and last day. If a fund happened to be a little ahead or behind on one of the two, the figure carries that. Longer periods thin this out, since the slip is spread over more years.</p><h3>Limits of the measure itself</h3><p>Standard deviation treats a gap in the investor's favour and a gap against the investor alike. It also gives extra weight to a few large gaps, because the gaps are squared. And it takes the average gap out of the sum. That is why a steady lag vanishes from it.</p><p>A yearly scale made with the square root of 250 suits gaps that do not depend on one another. When a slip on one day is made good on the next, the daily figure overstates how far the fund strays from its usual lag over a year. When gaps run in the same direction for several days, the daily figure understates it. The table with daily, weekly and monthly data hints at this.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Tracking error and tracking difference can be looked up on AMFI's website and on the fund house's, for each plan, and a few checks keep the comparison fair.",
+   "body_html": "<h3>An order of reading</h3><ol><li><b>Match.</b> Same index, same kind of plan.</li><li><b>Open the tables.</b> AMFI's page lets a reader pick a fund house and a date, separately for each measure.</li><li><b>Check the sign.</b> A regular plan with the larger minus than its direct plan confirms that minus means behind.</li><li><b>Read the difference.</b> One year beside three, five and ten, as far as they exist.</li><li><b>Set it beside the cost.</b> The total expense ratio, not only the base ratio.</li><li><b>Read the error.</b> It shows how even the gap was in the past year.</li><li><b>Look for a change.</b> A new index, a new expense ratio or a short record alters the meaning of both.</li></ol><h3>What a pattern can point to</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Pattern</th><th>A possible reading</th><th>What it does not prove</th></tr></thead><tbody><tr><td>Lag close to the total expense ratio, low error</td><td>Costs account for most of the gap</td><td>That the lag will stay the same</td></tr><tr><td>Lag well above the total expense ratio</td><td>Something that the expense ratio does not count held the fund back</td><td>Which cause it was</td></tr><tr><td>Low lag, high error</td><td>Gaps in both directions that cancelled out</td><td>That they will cancel out again</td></tr><tr><td>Error jumps from one month to the next</td><td>A few unusual days entered or left the one-year window</td><td>A lasting change</td></tr></tbody></table></div><h3>What FinLit's own pages show</h3><p>FinLit's <a href=\"/etfs/compare-index-funds\">comparison of ETFs and index funds</a> and its ETF pages will show other numbers than AMFI's table, for two reasons. For ETFs they use the closing price on the exchange, not the NAV. And they measure against the price index, which leaves dividends out, since FinLit does not hold the total return index. The first adds to the error. The second usually makes the difference look better, by about the dividends of the year. Index funds are measured there by NAV, but also against the price index.</p><p>The error on those pages needs at least 240 daily gaps and uses the square root of 252, not 250. That changes the figure by less than one part in a hundred. Among FinLit's <a href=\"/learn/tools/mutual-funds-etfs\">mutual fund and ETF tools</a>, the fund screener lists tracking error and tracking difference as not available. For the official figures AMFI's page is the place.</p><h3>Dates to watch</h3><ul><li>AMFI's table of tracking difference changes every month, the one of tracking error every day.</li><li>SEBI's next Master Circular for Mutual Funds may renumber or change para 4.5.4.</li><li>The closing auction changes again on 8 February 2027.</li></ul>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "These answers on tracking error and tracking difference take up common questions: what the figures mean, how they are worked out, and where they can be found.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is the difference between tracking error and tracking difference?</summary><div><p>Tracking difference is how far a fund ended from its index over a period, and tracking error is how unevenly the gap moved from day to day. The first has a sign and is given in points a year. The second is never below zero.</p></div></details><details class=\"kd-dd\"><summary>Is a tracking difference of minus 0.50 good or bad?</summary><div><p>A tracking difference of −0.50 says that the fund ended half a point a year behind its index. By itself it is neither. It says more beside the fund's total expense ratio and beside other funds on the same index, for the same plan and the same date.</p></div></details><details class=\"kd-dd\"><summary>Can a tracking difference be positive?</summary><div><p>Yes, a tracking difference can be positive when the fund ended ahead of its index. In AMFI's November 2026 table the Nifty 50 ETFs run from −0.14 to +0.22 for one year. One house prints a lag without the minus, so a plus needs a second look.</p></div></details><details class=\"kd-dd\"><summary>Does a low tracking error mean higher returns?</summary><div><p>No, a low tracking error only means that the daily gap to the index was even. Fund D here has an error of 0.06% on its direct plan and still ended 0.89 points behind in the year. The return depends on the index first and on the lag second.</p></div></details><details class=\"kd-dd\"><summary>How is tracking error calculated?</summary><div><p>Tracking error is the standard deviation of the fund's daily gaps to its index, turned into a yearly figure. AMFI's steps multiply by the square root of 250. SEBI's rule uses the past year of daily returns, against the total return index in AMFI's steps.</p></div></details><details class=\"kd-dd\"><summary>Why do two Nifty 50 index funds have different returns?</summary><div><p>Two Nifty 50 index funds differ in costs, in the cash they hold and in the way they trade, so their tracking differences are not equal. In AMFI's November 2026 table the direct plans run from −0.89 to +0.04 points for one year.</p></div></details><details class=\"kd-dd\"><summary>Do ETFs track more closely than index funds?</summary><div><p>In AMFI's November 2026 table the Nifty 50 ETFs show smaller tracking differences than the index funds as a group. The middle one-year figure is −0.05 points for 21 ETFs, −0.20 for 27 direct plans and −0.50 for 25 regular plans. One ETF's offer document gives a reason for a low tracking error: units are created and redeemed in exchange for shares, so the fund needs less cash. All these figures are by NAV. Buying and selling an ETF adds dealing costs and the gap between price and NAV.</p></div></details><details class=\"kd-dd\"><summary>What is the limit for tracking error in India?</summary><div><p>SEBI's limit for tracking error is 2% for ETFs and index funds other than debt ones, with room for unavoidable circumstances. For debt funds SEBI limits the tracking difference instead, at 1.25%. Equity funds on permitted indices also have a target for the difference.</p></div></details><details class=\"kd-dd\"><summary>Does tracking error apply to an actively managed fund?</summary><div><p>Tracking error can be worked out for any fund that has a benchmark, but its meaning changes. An active fund differs from its benchmark on purpose, so a large figure is no failure to copy. AMFI's guidance of October 2015 asks for the figure only for ETFs and index funds.</p></div></details><details class=\"kd-dd\"><summary>Where can the tracking difference of a fund be found?</summary><div><p>The tracking difference of an index fund or ETF is published each month on the website of AMFI and on that of the fund house. Many factsheets carry it as well. The plan, the date and the sign are the three things to check.</p></div></details><h3>Terms</h3><ul><li><b>Tracking difference:</b> the fund's yearly return less the index's yearly return, in percentage points.</li><li><b>Tracking error:</b> the standard deviation of the daily gaps between fund and index, on a yearly scale.</li><li><b>Lag:</b> a tracking difference with a minus: the fund ended behind.</li><li><b>Percentage point:</b> the step from 10% to 11% is one point.</li><li><b>Basis point:</b> one hundredth of a percentage point.</li><li><b>Total return index:</b> an index that counts dividends or interest as well as price changes.</li><li><b>Price index:</b> an index that counts price changes only.</li><li><b>Passive fund:</b> a fund that copies an index, such as an index fund or an ETF.</li><li><b>Rebalancing:</b> buying and selling so that the portfolio matches the index again.</li><li><b>Debt Index Replication Factor:</b> a figure that shows how much of a debt index a fund really holds.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Every tracking error and tracking difference on this page is AMFI's or a fund house's print, or FinLit's own sum on AMFI's NAVs, and is labelled so.",
+   "body_html": "<h3>Which funds stand behind the letters</h3><p>Fund A is UTI Nifty 50 Index Fund (scheme codes 100822 regular, 120716 direct). Fund B is HDFC Nifty 50 Index Fund (101525, 119063). Fund C is Franklin India NSE Nifty 50 Index Fund (100484, 118581). Fund D is Taurus Nifty 50 Index Fund (112948, 118881). Fund E is Motilal Oswal Nifty 50 Index Fund, direct plan (147794). All are growth options. They were picked to show different patterns. The letters are no ranking.</p><h3>How the sums were made</h3><p>AMFI's table of tracking difference for November 2026 has 741 rows from 35 fund houses. The table of tracking error for 30 November 2026 has 751 rows from 34. Both were read on 27 December 2026. One house prints the difference with the opposite sign; FinLit turned it round for the counts.</p><p>The index returns come from PPFAS Mutual Fund's statement of 30 November 2026, which prints the Nifty 50 total return index over 1, 3, 5 and 10 years. Yearly returns are compound, on days divided by 365. The 80 cases use ten Nifty 50 index funds of ten houses, the first four among them.</p><p>The 52 figures in the comparison with costs are the 25 regular and 27 direct plans of Nifty 50 index funds with a one-year figure, two tax-saver funds on the same index included. The groups of equity, gold, silver and debt are FinLit's own sorting by name and index. Overseas and mixed funds sit in “equity and other”.</p><p>Two separate programs were run on the saved files, and their results agree.</p><h3>What could not be found or was not read</h3><ul><li>Daily values of the Nifty 50 total return index. The index provider's sites could not be used, so FinLit did not work out a tracking error against the index itself.</li><li>The formula that AMFI sent to SEBI in 2022, and the limit that AMFI set for hybrid passive funds.</li><li>The average expense ratio of each fund over the year. The ratios here are those of 30 November 2026.</li><li>An official split of the gap into cash, dividends, taxes and dealing.</li><li>SEBI's circulars of 21 March to 26 October 2026, which were not all read.</li><li>Today's text of the US form, and any later change to the EU guidelines.</li><li>A SEBI order on a tracking error. A web search of SEBI's site on 27 December 2026 found none. That is no proof that none exists, and no order is told here.</li></ul><h3>What is left to other pages</h3><p><a href=\"/learn/knowledge/mutual-funds/how-to-analyse-a-mutual-fund\">How to analyse a mutual fund</a> puts the figures in a wider check of a fund. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Portfolio disclosure</a> explains factsheets, and <a href=\"/learn/knowledge/mutual-funds/rolling-returns-vs-point-to-point-returns\">rolling returns</a> show results for many starting days.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds as on March 20, 2026, HO/24/13/11(1)2026-IMD-POD-1/I/7602/2026",
+   "section": "paras 3.8.5, 4.2.9, 4.4.5, 4.5.4, 4.5.5, 4.5.8, 4.5.10, 5.9.2, 7.23, 10.9, 20.5.6; whole text searched",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "regs",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to October 10, 2026)",
+   "section": "regs 1(2), 42(1), 66(7); whole text searched",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "c2022",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DOF2/P/CIR/2022/69, Development of Passive Funds",
+   "section": "para 2(I), 2(V), 2(VIII) to 2(X); para 3",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2022/1653307308174.pdf",
+   "published": "2022-05-23",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c2021s",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF2/CIR/P/2021/668, norms for Silver ETFs and Gold ETFs",
+   "section": "paras A, B.9, C, D",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2021/1637751524607.pdf",
+   "published": "2021-11-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lite",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/PoD2/P/CIR/2024/183, Introduction of a Mutual Funds Lite (MF Lite) framework",
+   "section": "Section 2 para F; Section 3 paras A, B; para 9",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2025/1735711711401.pdf",
+   "published": "2024-12-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "letters",
+   "publisher": "SEBI",
+   "document": "Policy related Letters and Emails issued by SEBI as on March 20, 2026",
+   "section": "item 85.5, p. 94; item 176, pp. 211 to 218",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "c2018j",
+   "publisher": "SEBI",
+   "document": "Circular SEBI/HO/IMD/DF3/CIR/P/2018/04, Benchmarking of scheme performance to Total Return Index",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2018/1515066187290.pdf",
+   "published": "2018-01-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "gold26",
+   "publisher": "SEBI",
+   "document": "Circular HO/(68)2026-IMD-POD-2/I/5780/2026, valuation of physical gold and silver",
+   "section": "whole",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772102397057.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "cas",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026, Introduction of Closing Auction Session",
+   "section": "paras 1, 2.4, 4.1, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf",
+   "published": "2026-01-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cas2",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, review of the Closing Auction Session",
+   "section": "paras 4, 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nbi",
+   "publisher": "SEBI",
+   "document": "Circular HO/47/15/11(1)2025-MRD-TPD1/I/63/2025, eligibility criteria for derivatives on existing non-benchmark indices",
+   "section": "paras 3, 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761883473456.pdf",
+   "published": "2025-10-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adc",
+   "publisher": "SEBI",
+   "document": "Circular HO/38/14/(8)2026-MIRSD-POD/I/28230/2026, Common Advertisement Code",
+   "section": "whole text searched",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "a61",
+   "publisher": "AMFI",
+   "document": "Best Practice Guidelines Circular No. 61/2015-16, Standardization of Information in Factsheets",
+   "section": "Schedule 1 p. 3; Schedule 2 p. 5",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU81-AMFI%20BP%20Circular%20No.%2061%20dt.%2014-Sep-15-Standardization%20of%20information%20in%20Factsheets.pdf",
+   "published": "2015-09-14",
+   "read": "2026-12-27",
+   "date_note": "scanned pages, read as pictures (src/pic)"
+  },
+  {
+   "id": "a64",
+   "publisher": "AMFI",
+   "document": "Best Practice Guidelines Circular No. 64/2015-16, Clarification in respect of Circular No. 61",
+   "section": "annexure, p. 2",
+   "url": "https://www.amfiindia.com/Themes/Theme1/downloads/circulars/SEBI/CU84-AMFI%20Best%20Practice%20Cir.%2064%20dt.%2029-Oct-15-Clarification%20of%20Cir%2061.pdf",
+   "published": "2015-10-29",
+   "read": "2026-12-27",
+   "date_note": "scanned pages, read as pictures (src/pic)"
+  },
+  {
+   "id": "amfip",
+   "publisher": "AMFI",
+   "document": "Web page: Tracking error and tracking difference",
+   "section": "whole",
+   "url": "https://www.amfiindia.com/otherdata/tracking-error",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no date printed; dated by the day FinLit read it"
+  },
+  {
+   "id": "td26",
+   "publisher": "AMFI",
+   "document": "Tracking difference table, November 2026, all fund houses",
+   "section": "741 rows, 35 houses",
+   "url": "https://www.amfiindia.com/api/tracking-difference?MF_ID=all&&date=01-Nov-2026",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "date_note": "the table gives the month only; read on 27 December 2026"
+  },
+  {
+   "id": "te26",
+   "publisher": "AMFI",
+   "document": "Tracking error table, 30 November 2026, all fund houses",
+   "section": "751 rows, 34 houses",
+   "url": "https://www.amfiindia.com/api/tracking-error-data?MF_ID=all&strdt=30-nov-2026",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the data date"
+  },
+  {
+   "id": "td25",
+   "publisher": "AMFI",
+   "document": "Tracking difference table, November 2025, all fund houses",
+   "section": "613 rows, 30 houses",
+   "url": "https://www.amfiindia.com/api/tracking-difference?MF_ID=all&&date=01-Nov-2025",
+   "published": "2025-11",
+   "read": "2026-12-27",
+   "date_note": "the table gives the month only; read on 27 December 2026"
+  },
+  {
+   "id": "te25",
+   "publisher": "AMFI",
+   "document": "Tracking error table, 28 November 2025, all fund houses",
+   "section": "631 rows, 31 houses",
+   "url": "https://www.amfiindia.com/api/tracking-error-data?MF_ID=all&strdt=28-nov-2025",
+   "published": "2025-11-28",
+   "read": "2026-12-27",
+   "date_note": "dated by the data date"
+  },
+  {
+   "id": "ter",
+   "publisher": "AMFI",
+   "document": "Total expense ratio of schemes, November 2026 (spreadsheet)",
+   "section": "rows of 30 November 2026",
+   "url": "https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month=11-2026&strCat=-1&strType=-1&excel=true",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the last data date"
+  },
+  {
+   "id": "nav2026",
+   "publisher": "AMFI",
+   "document": "NAV history report, all fund houses, 30-Nov-2026",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2026&todt=30-Nov-2026",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the NAV date"
+  },
+  {
+   "id": "nav2025",
+   "publisher": "AMFI",
+   "document": "NAV history report, all fund houses, 28-Nov-2025",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=28-Nov-2025&todt=28-Nov-2025",
+   "published": "2025-11-28",
+   "read": "2026-12-27",
+   "date_note": "dated by the NAV date"
+  },
+  {
+   "id": "nav2023",
+   "publisher": "AMFI",
+   "document": "NAV history report, all fund houses, 30-Nov-2023",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2023&todt=30-Nov-2023",
+   "published": "2023-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the NAV date"
+  },
+  {
+   "id": "nav2021",
+   "publisher": "AMFI",
+   "document": "NAV history report, all fund houses, 30-Nov-2021",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2021&todt=30-Nov-2021",
+   "published": "2021-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the NAV date"
+  },
+  {
+   "id": "nav2016",
+   "publisher": "AMFI",
+   "document": "NAV history report, all fund houses, 30-Nov-2016",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=30-Nov-2016&todt=30-Nov-2016",
+   "published": "2016-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the NAV date"
+  },
+  {
+   "id": "ppn",
+   "publisher": "PPFAS Mutual Fund",
+   "document": "Parag Parikh Flexi Cap Fund, Monthly Portfolio Statement as on November 30, 2026 (spreadsheet)",
+   "section": "table Lumpsum Investment Performance",
+   "url": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFCF_PPFAS_Monthly_Portfolio_Report_November_30_2026.xlsx?09122026",
+   "published": "2026-11-30",
+   "read": "2026-12-26",
+   "date_note": "dated by the data date"
+  },
+  {
+   "id": "fact",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Factsheet as on October 30, 2026",
+   "section": "p. 67",
+   "url": "https://www.franklintempletonindia.com/download/en-in/fund-factsheets/156ab331-0352-408b-80e6-6bdde7b3c297/Factsheet-as-on-October-30-2026_web.pdf",
+   "published": "2026-10-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "ftm",
+   "publisher": "Franklin Templeton Mutual Fund",
+   "document": "Calculation methodology for factsheet measures",
+   "section": "items 11, 12 and notes",
+   "url": "https://franklintempletonprod.widen.net/s/wrwwtdlhhs/calculation-and-methodology",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "no date printed; dated by the day FinLit read it"
+  },
+  {
+   "id": "dsp",
+   "publisher": "DSP Mutual Fund",
+   "document": "Factsheet, August 31, 2026",
+   "section": "pp. 35, 59, 98 to 100",
+   "url": "https://www.dspim.com/media/pages/downloads/33cdbbf589-1791792494/dsp-factsheet-august-2026.pdf",
+   "published": "2026-08-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "tata",
+   "publisher": "Tata Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "pp. 40, 41, 76",
+   "url": "https://www.tatamutualfund.com/system/files/2026-12/TataMF%20Factsheet-November2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27",
+   "date_note": "dated by the data date it prints"
+  },
+  {
+   "id": "sidm",
+   "publisher": "Mirae Asset Mutual Fund (filed on AMFI portal)",
+   "document": "Scheme Information Document: Mirae Asset Nifty 50 Index Fund",
+   "section": "items VII, VIII",
+   "url": "https://portal.amfiindia.com/spages/14029.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "sidh",
+   "publisher": "HDFC Mutual Fund (filed on AMFI portal)",
+   "document": "Scheme Information Document: HDFC Nifty 50 ETF",
+   "section": "risk factors, tracking error risk",
+   "url": "https://portal.amfiindia.com/spages/9502.pdf",
+   "published": "2026-11-25",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "esma",
+   "publisher": "ESMA",
+   "document": "Guidelines on ETFs and other UCITS issues, ESMA/2014/937EN",
+   "section": "paras 2, 9, 11; definitions",
+   "url": "https://www.esma.europa.eu/sites/default/files/library/2015/11/esma-2014-0011-01-00_en_0.pdf",
+   "published": "2014-08-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fr16",
+   "publisher": "US Government Publishing Office, Federal Register",
+   "document": "Investment Company Reporting Modernization, final rule, 81 FR 81870",
+   "section": "pp. 81936 to 81937, notes 919 to 921; DATES",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2016-11-18/html/2016-25349.htm",
+   "published": "2016-11-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fca",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "Asset Management Market Study, Interim Report, MS15/2.2",
+   "section": "para 4.56 and note 123; para 6.57",
+   "url": "https://www.fca.org.uk/publication/market-studies/ms15-2-2-interim-report.pdf",
+   "published": "2016-11",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "coll",
+   "publisher": "Financial Conduct Authority, UK",
+   "document": "COLL, Collective Investment Schemes sourcebook",
+   "section": "whole text searched",
+   "url": "https://api-handbook.fca.org.uk/files/sourcebook/COLL.pdf",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "date_note": "the file prints \"last updated in November 2026\""
+  },
+  {
+   "id": "d27",
+   "publisher": "AMFI",
+   "document": "Daily NAV history reports, fund house code 27, files covering 30 November 2023 to 30 November 2026",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=27&tp=1&frmdt=23-Dec-2026&todt=24-Dec-2026",
+   "published": "2026-12-24",
+   "read": "2026-12-24",
+   "date_note": "a folder of quarterly files; the address is that of the last file, the others follow by date in their names"
+  },
+  {
+   "id": "d55",
+   "publisher": "AMFI",
+   "document": "Daily NAV history reports, fund house code 55, files covering 30 November 2023 to 30 November 2026",
+   "section": "rows by scheme code",
+   "url": "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?mf=55&tp=1&frmdt=07-Oct-2026&todt=24-Dec-2026",
+   "published": "2026-12-24",
+   "read": "2026-12-24",
+   "date_note": "a folder of quarterly files; the address is that of the last file, the others follow by date in their names"
+  },
+  {
+   "id": "finlit",
+   "publisher": "FinLit",
+   "document": "Tracking Error and Tracking Difference: assumptions and counts used on this page",
+   "section": "invented examples; counts made from AMFI's tables and NAVs",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/tracking-error-and-tracking-difference",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "this page; dated by the day it was written"
+  },
+  {
+   "id": "ftool",
+   "publisher": "FinLit",
+   "document": "ETF and index fund comparison: how the difference and the error are worked out",
+   "section": "method",
+   "url": "https://finlitventures.com/etfs/compare-index-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "read in the tool's own method on this day"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "SEBI's Master Circular of 20 March 2026 defines tracking error as the annualised standard deviation of the difference in daily returns between the index, or the goods, and the fund's NAV, on the past one year of rolling data.",
+   "value": null,
+   "unit": "definition",
+   "source": "mc",
+   "locator": "para 4.5.4(a), PDF p. 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f2",
+   "text": "SEBI's circular of 23 May 2022 defines tracking difference as the annualised difference of daily returns between the index, or the goods, and the fund's NAV.",
+   "value": null,
+   "unit": "definition",
+   "source": "c2022",
+   "locator": "para 2(V)(B)(i), PDF p. 10",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f3",
+   "text": "A fund under one year old works out its tracking error on the data available, under para 4.5.4 of the Master Circular of 20 March 2026.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.5.4(a), PDF p. 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f4",
+   "text": "SEBI's circular of 23 May 2022 says that the tracking error of an ETF or index fund, other than a debt one, shall not exceed 2%.",
+   "value": 2,
+   "unit": "% a year",
+   "source": "c2022",
+   "locator": "para 2(V)(A)(i), PDF p. 9",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f5",
+   "text": "The 2% may be exceeded in unavoidable circumstances in the nature of force majeure, beyond the control of the fund house. The trustees are then told, with the corrective actions taken, if any.",
+   "value": null,
+   "unit": "rule text",
+   "source": "c2022",
+   "locator": "para 2(V)(A)(i), PDF p. 9; Master Circular 2026 para 4.5.4(c)",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f6",
+   "text": "SEBI's circular of 23 May 2022 says that for debt ETFs and debt index funds the annualised tracking difference averaged over one year shall not exceed 1.25%.",
+   "value": 1.25,
+   "unit": "% a year",
+   "source": "c2022",
+   "locator": "para 2(V)(B)(ii), PDF p. 10",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f7",
+   "text": "When a debt fund's tracking difference goes above 1.25%, the matter goes to the trustees with the corrective actions taken, if any.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.5.4(c), PDF p. 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f8",
+   "text": "ETFs and index funds, debt ones included, disclose tracking error on a daily basis on the websites of the fund house and of AMFI, under the Master Circular of 20 March 2026.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.5.4(b), PDF p. 60",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f9",
+   "text": "Tracking difference is disclosed monthly on the websites of the fund house and of AMFI, for 1, 3, 5 and 10 years and since allotment.",
+   "value": "1; 3; 5; 10",
+   "unit": "years",
+   "source": "c2022",
+   "locator": "para 2(V)(B)(i), PDF p. 10",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f10",
+   "text": "SEBI's rules on tracking error and tracking difference have been in force since 1 July 2022 and apply to existing ETFs and index funds too.",
+   "value": "2022-07-01",
+   "unit": "date",
+   "source": "c2022",
+   "locator": "para 3, PDF p. 13",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f11",
+   "text": "SEBI's letter of 29 June 2022 accepts the formula AMFI had submitted for both measures, and asks that both use returns net of the total expense ratio.",
+   "value": null,
+   "unit": "letter text",
+   "source": "letters",
+   "locator": "item 85.5(b), printed p. 94, PDF p. 94",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f12",
+   "text": "SEBI's letter of 29 June 2022 asks index funds to disclose tracking error and tracking difference for the direct and the regular plan separately.",
+   "value": null,
+   "unit": "letter text",
+   "source": "letters",
+   "locator": "item 85.5(c), printed p. 94, PDF p. 94",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f13",
+   "text": "SEBI's letter of 29 June 2022 says that the 1.25% condition applies once a debt fund completes one year, on a daily basis, and for both plans of an index fund.",
+   "value": null,
+   "unit": "letter text",
+   "source": "letters",
+   "locator": "item 85.5(a), printed p. 94, PDF p. 94",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f14",
+   "text": "SEBI's circular of 31 December 2024 has equity passive schemes on permitted indices target a tracking difference of 50 basis points over the total expense ratio actually charged.",
+   "value": 50,
+   "unit": "basis points over the total expense ratio",
+   "source": "lite",
+   "locator": "Section 2, para F, PDF p. 16",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f15",
+   "text": "When an equity passive scheme's tracking difference goes over the target, the trustees are told, with corrective actions, if any.",
+   "value": null,
+   "unit": "rule text",
+   "source": "lite",
+   "locator": "Section 2, para F, PDF p. 16",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f16",
+   "text": "SEBI's circular of 31 December 2024 on passive schemes came into effect on 16 March 2025.",
+   "value": "2025-03-16",
+   "unit": "date",
+   "source": "lite",
+   "locator": "para 9, PDF p. 19",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f18",
+   "text": "For hybrid passive schemes the targeted tracking difference is specified by AMFI in consultation with SEBI. FinLit did not find the figure.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.5.8(i), PDF p. 62",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f19",
+   "text": "The provisions on tracking error and tracking difference apply to gold and silver ETFs too, by para 4.2.9 of the Master Circular of 20 March 2026.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.2.9, PDF p. 47",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f20",
+   "text": "SEBI's circular of 24 November 2021 set a 2% limit on the tracking error of silver ETFs, disclosed monthly on the fund house's website.",
+   "value": 2,
+   "unit": "% a year",
+   "source": "c2021s",
+   "locator": "para B.9.1, PDF p. 3",
+   "as_of": "2021-11-24"
+  },
+  {
+   "id": "f21",
+   "text": "Under the circular of 24 November 2021 a tracking error above 2% needed the approval of the fund house's board and of the trustees.",
+   "value": null,
+   "unit": "rule text",
+   "source": "c2021s",
+   "locator": "para B.9.2, PDF p. 3",
+   "as_of": "2021-11-24"
+  },
+  {
+   "id": "f22",
+   "text": "The circular of 24 November 2021 carried the same paragraph over to gold ETFs, and gave existing gold ETFs three months.",
+   "value": 3,
+   "unit": "months",
+   "source": "c2021s",
+   "locator": "paras C, D.2, PDF p. 5",
+   "as_of": "2021-11-24"
+  },
+  {
+   "id": "f23",
+   "text": "An equity ETF or index fund rebalances its portfolio within 7 calendar days when a periodic review changes the index.",
+   "value": 7,
+   "unit": "calendar days",
+   "source": "c2022",
+   "locator": "para 2(IX)(A), PDF p. 11",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f24",
+   "text": "Trades that meet purchases and redemptions keep the portfolio a replica of the index at all points of time, says para 4.5.5(b) of the Master Circular.",
+   "value": null,
+   "unit": "rule text",
+   "source": "mc",
+   "locator": "para 4.5.5(b), PDF p. 61",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f25",
+   "text": "A corporate debt ETF or index fund rebalances within 7 calendar days after a periodic review of its index, and within 30 when a security is downgraded below the rating the index asks for.",
+   "value": "7; 30",
+   "unit": "calendar days",
+   "source": "c2022",
+   "locator": "para 2(I)(B)(x), PDF p. 5",
+   "as_of": "2022-05-23"
+  },
+  {
+   "id": "f26",
+   "text": "An index fund or ETF holds at least 95% of its total assets in securities of its index, under para 3.8.5 of the Master Circular of 20 March 2026.",
+   "value": 95,
+   "unit": "% of total assets",
+   "source": "mc",
+   "locator": "para 3.8.5, PDF p. 39",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f27",
+   "text": "A corporate debt index fund may hold up to 20% of its NAV in issuers outside its index.",
+   "value": 20,
+   "unit": "% of NAV",
+   "source": "mc",
+   "locator": "para 4.4.5(b), PDF p. 53",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f28",
+   "text": "For a corporate debt index fund, issuers standing for at least 60% of the index weight make up at least 80% of its NAV.",
+   "value": "60; 80",
+   "unit": "% of index weight",
+   "source": "mc",
+   "locator": "para 4.4.5(a), PDF p. 53",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f29",
+   "text": "The base expense ratio of an index fund or ETF is at most 0.90% of daily net assets.",
+   "value": 0.9,
+   "unit": "% of daily net assets",
+   "source": "regs",
+   "locator": "reg 66(7)(b)(i), PDF p. 56",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f30",
+   "text": "The total return form of an index counts all dividends and interest as well as capital gains, says SEBI's circular of 4 January 2018.",
+   "value": null,
+   "unit": "definition",
+   "source": "c2018j",
+   "locator": "para 2, PDF p. 1",
+   "as_of": "2018-01-04"
+  },
+  {
+   "id": "f35",
+   "text": "Since 1 April 2026 physical gold and silver held by mutual funds are valued at the polled spot prices of recognised stock exchanges. Before that the base was the London morning price.",
+   "value": "2026-04-01",
+   "unit": "date",
+   "source": "gold26",
+   "locator": "paras 1, 3, PDF p. 1",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "f39",
+   "text": "Debt passive schemes also disclose the Debt Index Replication Factor, which shows how much of the index they hold, issuer by issuer.",
+   "value": null,
+   "unit": "rule text",
+   "source": "lite",
+   "locator": "Section 3, para B, PDF p. 18",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f41",
+   "text": "SEBI's circular of 16 January 2026 says that the closing auction helps passive funds trade at the closing price, “thereby reducing the tracking error”.",
+   "value": "quote",
+   "unit": "quoted words",
+   "source": "cas",
+   "locator": "para 2.4, PDF p. 2",
+   "as_of": "2026-01-16"
+  },
+  {
+   "id": "f42",
+   "text": "Before the closing auction, the closing price of a share was the volume-weighted average of its trades in the last thirty minutes.",
+   "value": 30,
+   "unit": "minutes",
+   "source": "cas",
+   "locator": "para 1, PDF p. 1",
+   "as_of": "2026-01-16"
+  },
+  {
+   "id": "f43",
+   "text": "The closing auction started on 3 August 2026 for shares on which derivative contracts are available.",
+   "value": "2026-08-03",
+   "unit": "date",
+   "source": "cas",
+   "locator": "paras 4.1.1, 6.1, PDF p. 11",
+   "as_of": "2026-01-16"
+  },
+  {
+   "id": "f46",
+   "text": "SEBI's circular of 30 October 2025 let the weights of the Bank Nifty change over four monthly steps, “to ensure orderly rebalancing of AUM tracking the index”.",
+   "value": 4,
+   "unit": "monthly steps",
+   "source": "nbi",
+   "locator": "para 4.2.2, PDF p. 2",
+   "as_of": "2025-10-30"
+  },
+  {
+   "id": "f47",
+   "text": "The Bank Nifty change was to be complete by 31 March 2026.",
+   "value": "2026-03-31",
+   "unit": "date",
+   "source": "nbi",
+   "locator": "para 4.3.1, PDF p. 4",
+   "as_of": "2025-10-30"
+  },
+  {
+   "id": "f48",
+   "text": "SEBI's circular of 30 October 2025 says that a change in these indices “can impact passive funds tracking the indices”.",
+   "value": null,
+   "unit": "quote",
+   "source": "nbi",
+   "locator": "para 3, PDF p. 2",
+   "as_of": "2025-10-30"
+  },
+  {
+   "id": "f49",
+   "text": "AMFI's circular of 14 September 2015 works out tracking error in five steps: the daily change in the NAV, the daily change in the total return index, the difference, its standard deviation, and that figure times the square root of 250.",
+   "value": "5; 250",
+   "unit": "steps; days",
+   "source": "a61",
+   "locator": "Schedule 2, p. 5",
+   "as_of": "2015-09-14"
+  },
+  {
+   "id": "f50",
+   "text": "AMFI's circular of 29 October 2015 says that tracking error is shown only for ETFs and index funds, and suggests showing it for those that have completed 3 years.",
+   "value": 3,
+   "unit": "years",
+   "source": "a64",
+   "locator": "annexure, p. 2",
+   "as_of": "2015-10-29"
+  },
+  {
+   "id": "f51",
+   "text": "Franklin Templeton Mutual Fund's undated method sheet has the same five steps, with the square root of 250. For tracking difference it says: “Scheme returns – Benchmark index returns”.",
+   "value": "5; 250",
+   "unit": "steps; days",
+   "source": "ftm",
+   "locator": "items 11, 12, PDF p. 2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f52",
+   "text": "Franklin Templeton Mutual Fund's undated method sheet uses 3 years of data for funds that have completed 3 years, and 1 year for younger ones.",
+   "value": "3; 1",
+   "unit": "years",
+   "source": "ftm",
+   "locator": "note b, PDF p. 2",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f53",
+   "text": "The offer document of a Nifty 50 ETF, dated 25 November 2026, lists reasons for tracking error: costs, cash held, dividends received, corporate actions, rounding of share quantities, large orders and shares that cannot be traded.",
+   "value": null,
+   "unit": "list",
+   "source": "sidh",
+   "locator": "tracking error risk, items a to m, PDF p. 33",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f54",
+   "text": "The offer document of a Nifty 50 ETF says that the index uses the closing price, while the fund may trade at other times in the day.",
+   "value": null,
+   "unit": "statement",
+   "source": "sidh",
+   "locator": "tracking error risk, item l, PDF p. 33",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f55",
+   "text": "Franklin Templeton Mutual Fund's factsheet of 30 October 2026 prints a tracking error of 0.13% for 1 year and 0.15% for 3 years for its Nifty 50 index fund, without naming the plan.",
+   "value": "0.13; 0.15",
+   "unit": "% a year",
+   "source": "fact",
+   "locator": "scheme page, PDF p. 67",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f56",
+   "text": "Franklin Templeton Mutual Fund's factsheet of 30 October 2026 prints a tracking difference of −0.48 for 1 year, −0.65 for 3, −0.68 for 5 and −1.09 for 10 years for its Nifty 50 index fund.",
+   "value": "-0.48; -0.65; -0.68; -1.09",
+   "unit": "percentage points a year",
+   "source": "fact",
+   "locator": "scheme page, PDF p. 67",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f57",
+   "text": "Franklin Templeton Mutual Fund's factsheet of 30 October 2026 prints 1-year returns of −9.95% for the regular plan, −9.63% for the direct plan and −9.47% for the benchmark of its Nifty 50 index fund.",
+   "value": "-9.95; -9.63; -9.47",
+   "unit": "%",
+   "source": "fact",
+   "locator": "scheme page, PDF p. 67",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f58",
+   "text": "Franklin Templeton Mutual Fund's factsheet of 30 October 2026 prints base expense ratios of 0.55% regular and 0.24% direct for its Nifty 50 index fund.",
+   "value": "0.55; 0.24",
+   "unit": "% a year",
+   "source": "fact",
+   "locator": "scheme page, PDF p. 67",
+   "as_of": "2026-10-30"
+  },
+  {
+   "id": "f59",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 prints a tracking error of 0.05% for the regular and for the direct plan of its Nifty 50 index fund.",
+   "value": 0.05,
+   "unit": "% a year",
+   "source": "dsp",
+   "locator": "scheme page, PDF p. 59",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f60",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 says that tracking error rests on daily excess returns over the benchmark in the past one year, annualised.",
+   "value": null,
+   "unit": "method note",
+   "source": "dsp",
+   "locator": "scheme page, PDF p. 59",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f61",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 shows its Nifty 50 index fund's regular plan at −0.35 for 1 year, −0.45 for 3 and −0.46 for 5 years.",
+   "value": "-0.35; -0.45; -0.46",
+   "unit": "percentage points a year",
+   "source": "dsp",
+   "locator": "performance pages, PDF p. 98",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f62",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 shows its Nifty 50 ETF at −0.02 for 1 year and −0.06 for 3 years.",
+   "value": "-0.02; -0.06",
+   "unit": "percentage points a year",
+   "source": "dsp",
+   "locator": "performance pages, PDF p. 100",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f63",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 gives its silver ETF a one-year return of 97.92% against 100.87% for the benchmark, and prints the difference as −2.94.",
+   "value": "97.92; 100.87; -2.94",
+   "unit": "percentage points",
+   "source": "dsp",
+   "locator": "performance pages, PDF p. 100",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f64",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 prints a base expense ratio of 0.34% and a tracking error of 0.64% for its silver ETF.",
+   "value": "0.34; 0.64",
+   "unit": "% a year",
+   "source": "dsp",
+   "locator": "scheme page, PDF p. 35",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f65",
+   "text": "DSP Mutual Fund's factsheet of 31 August 2026 says that the silver ETF's benchmark changed on 1 April 2026, from a price based on London to the “Price of Silver”.",
+   "value": "2026-04-01",
+   "unit": "date",
+   "source": "dsp",
+   "locator": "performance pages, PDF p. 100",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f66",
+   "text": "Tata Mutual Fund's factsheet for November 2026 prints a tracking error of 0.10% for 1 year and 0.12% for 3 years for its Nifty 50 index fund.",
+   "value": "0.10; 0.12",
+   "unit": "% a year",
+   "source": "tata",
+   "locator": "scheme page, PDF p. 40",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f67",
+   "text": "Tata Mutual Fund's factsheet for November 2026 prints a tracking difference of −0.56 for 1 year, −0.69 for 3 and −0.69 for 5 years for its Nifty 50 index fund.",
+   "value": "-0.56; -0.69; -0.69",
+   "unit": "percentage points a year",
+   "source": "tata",
+   "locator": "scheme page, PDF p. 40",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f68",
+   "text": "Tata Mutual Fund's factsheet for November 2026 prints 1-year returns of 0.25% regular, 0.57% direct and 0.82% for the benchmark of its Nifty 50 index fund.",
+   "value": "0.25; 0.57; 0.82",
+   "unit": "%",
+   "source": "tata",
+   "locator": "scheme page, PDF p. 40",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f69",
+   "text": "Tata Mutual Fund's factsheet for November 2026 prints a tracking error of 0.11% and a 1-year tracking difference of −0.05 for its Nifty 50 ETF.",
+   "value": "0.11; -0.05",
+   "unit": "percentage points a year",
+   "source": "tata",
+   "locator": "scheme page, PDF p. 76",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f71",
+   "text": "The offer document of one Nifty 50 index fund prints 1-year tracking differences of −0.77% regular and −0.20% direct on 30 September 2026.",
+   "value": "-0.77; -0.20",
+   "unit": "% a year",
+   "source": "sidm",
+   "locator": "item VIII, PDF p. 6",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f72",
+   "text": "The offer document of one Nifty 50 index fund prints a tracking error of 0.07% regular and 0.06% direct on 30 September 2026.",
+   "value": "0.07; 0.06",
+   "unit": "% a year",
+   "source": "sidm",
+   "locator": "item VII, PDF p. 6",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f73",
+   "text": "AMFI's page on tracking error and tracking difference lets a reader pick a fund house and a date.",
+   "value": null,
+   "unit": "page",
+   "source": "amfip",
+   "locator": "whole page",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f74",
+   "text": "In AMFI's table of tracking error for 30 November 2026, Fund A, a Nifty 50 index fund, stands at 0.02% regular and 0.02% direct.",
+   "value": 0.02,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row UTI Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f75",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund A stands at −0.31 regular and −0.20 direct for 1 year.",
+   "value": "-0.31; -0.20",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row UTI Nifty 50 Index Fund, 1 year",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f76",
+   "text": "In AMFI's table of tracking error for 30 November 2026, Fund B, a Nifty 50 index fund, stands at 0.02% regular and 0.02% direct.",
+   "value": 0.02,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row HDFC Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f77",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund B stands at −0.44 regular and −0.28 direct for 1 year.",
+   "value": "-0.44; -0.28",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row HDFC Nifty 50 Index Fund, 1 year",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f78",
+   "text": "In AMFI's table of tracking error for 30 November 2026, Fund C, a Nifty 50 index fund, stands at 0.15% regular and 0.15% direct.",
+   "value": 0.15,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row Franklin India NSE Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f79",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund C stands at −0.51 regular and −0.15 direct for 1 year.",
+   "value": "-0.51; -0.15",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row Franklin India NSE Nifty 50 Index Fund, 1 year",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f80",
+   "text": "In AMFI's table of tracking error for 30 November 2026, Fund D, a Nifty 50 index fund, stands at 0.07% regular and 0.06% direct.",
+   "value": "0.07; 0.06",
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row Taurus Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f81",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund D stands at −1.17 regular and −0.89 direct for 1 year.",
+   "value": "-1.17; -0.89",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row Taurus Nifty 50 Index Fund, 1 year",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f84",
+   "text": "In AMFI's table of tracking difference for November 2026, one house's Nifty 50 index fund stands at +0.51 regular and +0.25 direct, with the opposite sign.",
+   "value": "0.51; 0.25",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row 360 ONE ELSS Tax Saver Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f85",
+   "text": "In AMFI's table of tracking error for 30 November 2026, a new Nifty 50 index fund stands at 1.88% regular and 1.85% direct. It has no 1-year tracking difference yet.",
+   "value": "1.88; 1.85",
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row quant Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f86",
+   "text": "In AMFI's table of tracking difference for November 2026, the new Nifty 50 index fund stands at −8.28 regular and −4.38 direct since launch. The table gives no reason.",
+   "value": "-8.28; -4.38",
+   "unit": "as printed",
+   "source": "td26",
+   "locator": "row quant Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f87",
+   "text": "In AMFI's table of tracking error for 30 November 2026, an index fund of state government loans stands at 2.51%.",
+   "value": 2.51,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row Kotak Nifty SDL Jul 2033 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f88",
+   "text": "In AMFI's table of tracking error for 30 November 2026, a second index fund of state government loans stands at 2.38%.",
+   "value": 2.38,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row Kotak Nifty SDL Apr 2032 Top 12 Equal Weight Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f89",
+   "text": "In AMFI's table of tracking error for 30 November 2026, an index fund of government bonds stands at 2.02%.",
+   "value": 2.02,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row HDFC Nifty G-Sec Sep 2032 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f90",
+   "text": "In AMFI's table of tracking error for 30 November 2026, a gold ETF without a 1-year tracking difference stands at 2.11%.",
+   "value": 2.11,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row The Wealth Company Gold ETF",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f91",
+   "text": "In AMFI's table of tracking error for 28 November 2025 a private bank index fund stands at 3.38%.",
+   "value": 3.38,
+   "unit": "% a year",
+   "source": "te25",
+   "locator": "row ICICI Prudential Nifty Private Bank Index Fund; 0.21 from te26",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f92",
+   "text": "In AMFI's table of tracking error for 28 November 2025 an infrastructure ETF stands at 2.65%.",
+   "value": 2.65,
+   "unit": "% a year",
+   "source": "te25",
+   "locator": "row Motilal Oswal BSE India Infrastructure ETF; 0.06 from te26",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f93",
+   "text": "In AMFI's table of tracking difference for November 2026, DSP's silver ETF stands at −0.74 for 1 year.",
+   "value": -0.74,
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row DSP Silver ETF; −2.96 from td25",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f94",
+   "text": "In AMFI's table of tracking difference for November 2026, a bond ETF stands at +1.29 for 1 year.",
+   "value": 1.29,
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row BHARAT Bond ETF - April 2033; 1.95 from te26",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f95",
+   "text": "On 30 November 2026 Fund A charged a base expense ratio of 0.23% regular and 0.18% direct; with levies and trading costs the total was 0.31% and 0.25%.",
+   "value": "0.23; 0.18; 0.31; 0.25",
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "row UTI Nifty 50 Index Fund, 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f96",
+   "text": "On 30 November 2026 Fund B charged a base expense ratio of 0.35% regular and 0.22% direct; with levies and trading costs the total was 0.44% and 0.29%.",
+   "value": "0.35; 0.22; 0.44; 0.29",
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "row HDFC Nifty 50 Index Fund, 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f97",
+   "text": "On 30 November 2026 Fund C charged a base expense ratio of 0.55% regular and 0.24% direct; with levies and trading costs the total was 0.67% and 0.31%.",
+   "value": "0.55; 0.24; 0.67; 0.31",
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "row Franklin India NSE Nifty 50 Index Fund, 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f98",
+   "text": "On 30 November 2026 Fund D charged a base expense ratio of 0.90% regular and 0.65% direct; with levies and trading costs the total was 1.12% and 0.83%.",
+   "value": "0.90; 0.65; 1.12; 0.83",
+   "unit": "% a year",
+   "source": "ter",
+   "locator": "row Taurus Nifty 50 Index Fund, 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f99",
+   "text": "The Nifty 50 total return index gained 0.82% a year from 28 November 2025 to 30 November 2026.",
+   "value": 0.81758,
+   "unit": "% a year",
+   "source": "ppn",
+   "locator": "table Lumpsum Investment Performance",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "The Nifty 50 total return index gained 10.35% a year from 30 November 2023 to 30 November 2026.",
+   "value": 10.352078,
+   "unit": "% a year",
+   "source": "ppn",
+   "locator": "table Lumpsum Investment Performance",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "The Nifty 50 total return index gained 10.29% a year from 30 November 2021 to 30 November 2026.",
+   "value": 10.285383,
+   "unit": "% a year",
+   "source": "ppn",
+   "locator": "table Lumpsum Investment Performance",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "The Nifty 50 total return index gained 13.61% a year from 30 November 2016 to 30 November 2026.",
+   "value": 13.610873,
+   "unit": "% a year",
+   "source": "ppn",
+   "locator": "table Lumpsum Investment Performance",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f103",
+   "text": "Fund C (scheme code 100484, regular plan, growth) had an NAV of ₹212.1429 on 30 November 2026.",
+   "value": 212.1429,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "scheme code 100484",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "Fund C (scheme code 118581, direct plan, growth) had an NAV of ₹223.9726 on 30 November 2026.",
+   "value": 223.9726,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "scheme code 118581",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "Fund C (scheme code 100484, regular plan, growth) had an NAV of ₹211.4943 on 28 November 2025.",
+   "value": 211.4943,
+   "unit": "₹ per unit",
+   "source": "nav2025",
+   "locator": "scheme code 100484",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f106",
+   "text": "Fund C (scheme code 118581, direct plan, growth) had an NAV of ₹222.4846 on 28 November 2025.",
+   "value": 222.4846,
+   "unit": "₹ per unit",
+   "source": "nav2025",
+   "locator": "scheme code 118581",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f107",
+   "text": "The EU guidelines define annual tracking difference as the annual return of the fund less that of the index, and tracking error as the volatility of the difference.",
+   "value": null,
+   "unit": "definition",
+   "source": "esma",
+   "locator": "part II, definitions, PDF p. 3",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f108",
+   "text": "Under the EU guidelines the prospectus of an index-tracking fund gives the tracking error expected in normal market conditions.",
+   "value": null,
+   "unit": "guideline",
+   "source": "esma",
+   "locator": "para 9(c), PDF p. 5",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f109",
+   "text": "Under the EU guidelines the annual and half-yearly reports of an index-tracking fund state the size of the tracking error, and the annual report explains the annual tracking difference.",
+   "value": null,
+   "unit": "guideline",
+   "source": "esma",
+   "locator": "para 11, PDF p. 6",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f110",
+   "text": "The parts of the EU guidelines on index-tracking funds have applied since 18 February 2013.",
+   "value": "2013-02-18",
+   "unit": "date",
+   "source": "esma",
+   "locator": "para 2, PDF p. 3",
+   "as_of": "2014-08-01"
+  },
+  {
+   "id": "f111",
+   "text": "Under the US rule of 18 November 2016, index funds report tracking difference and tracking error once a year on Form N-CEN, before and after fees.",
+   "value": null,
+   "unit": "rule text",
+   "source": "fr16",
+   "locator": "81 FR 81936",
+   "as_of": "2016-11-18"
+  },
+  {
+   "id": "f112",
+   "text": "For ETFs the US form uses returns on NAV, not on the market price.",
+   "value": null,
+   "unit": "rule text",
+   "source": "fr16",
+   "locator": "note 919",
+   "as_of": "2016-11-18"
+  },
+  {
+   "id": "f113",
+   "text": "The US regulator describes tracking error as the standard deviation of the daily difference in returns, annualised.",
+   "value": null,
+   "unit": "definition",
+   "source": "fr16",
+   "locator": "note 921",
+   "as_of": "2016-11-18"
+  },
+  {
+   "id": "f114",
+   "text": "Form N-CEN took effect on 1 June 2018.",
+   "value": "2018-06-01",
+   "unit": "date",
+   "source": "fr16",
+   "locator": "DATES",
+   "as_of": "2016-11-18"
+  },
+  {
+   "id": "f115",
+   "text": "The UK regulator wrote in November 2016 that charges are “a large component of the tracking difference” of passive funds.",
+   "value": null,
+   "unit": "quote",
+   "source": "fca",
+   "locator": "para 4.56, PDF p. 58",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f116",
+   "text": "On 86 funds, the UK regulator's note of November 2016 gives a correlation of −0.75 between charges and tracking difference.",
+   "value": "86; -0.75",
+   "unit": "funds; correlation",
+   "source": "fca",
+   "locator": "note 123, PDF p. 58",
+   "as_of": "2016-09-13"
+  },
+  {
+   "id": "f117",
+   "text": "The UK regulator's report of November 2016 lists causes of tracking difference: charges, trading costs, a portfolio unlike the index, income from lending securities, taxes and exchange rates.",
+   "value": null,
+   "unit": "list",
+   "source": "fca",
+   "locator": "para 6.57, PDF p. 109",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f118",
+   "text": "FinLit searched the UK rulebook for funds, COLL, as last updated in November 2026. It has neither “tracking error” nor “tracking difference”.",
+   "value": "0",
+   "unit": "hits",
+   "source": "coll",
+   "locator": "whole text searched, PDF p. 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1001",
+   "text": "Fifty basis points are 0.50 percentage points. AMFI's mail to its members of 15 March 2025, which records SEBI's comments, gives the upper limit as the total expense ratio actually charged plus 50 basis points.",
+   "value": "0.50; 50",
+   "unit": "percentage points; basis points",
+   "source": "letters",
+   "locator": "item 176, row 9, pp. 215-216",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f1002",
+   "text": "From 7 December 2026 the closing auction runs from 3:30 pm to 3:40 pm.",
+   "value": "2026-12-07",
+   "unit": "date",
+   "source": "cas2",
+   "locator": "paras 4.2.1, 6.1",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f1003",
+   "text": "The offer document of a Nifty 50 ETF says that the tracking error of ETFs is likely to be low compared with a normal index fund, since units are created and redeemed in kind and less cash is needed.",
+   "value": "reason",
+   "unit": "statement",
+   "source": "sidh",
+   "locator": "p. 13",
+   "as_of": "2026-11-25"
+  },
+  {
+   "id": "f1004",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund A stands at −0.37 regular and −0.24 direct for 3 years, −0.37 and −0.25 for 5 years, and −0.41 and −0.30 for 10 years.",
+   "value": "-0.37; -0.24; -0.37; -0.25; -0.41; -0.30",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row UTI Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1005",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund B stands at −0.47 regular and −0.30 direct for 3 years, −0.48 and −0.30 for 5 years, and −0.56 and −0.36 for 10 years.",
+   "value": "-0.47; -0.30; -0.48; -0.30; -0.56; -0.36",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row HDFC Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1006",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund C stands at −0.65 regular and −0.24 direct for 3 years, −0.72 and −0.31 for 5 years, and −1.11 and −0.65 for 10 years.",
+   "value": "-0.65; -0.24; -0.72; -0.31; -1.11; -0.65",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row Franklin India NSE Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1007",
+   "text": "In AMFI's table of tracking difference for November 2026, Fund D stands at −1.31 regular and −1.04 direct for 3 years, −1.26 and −0.94 for 5 years, and −1.12 and −0.65 for 10 years.",
+   "value": "-1.31; -1.04; -1.26; -0.94; -1.12; -0.65",
+   "unit": "percentage points a year",
+   "source": "td26",
+   "locator": "row Taurus Nifty 50 Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1008",
+   "text": "In AMFI's table of tracking error for 30 November 2026, the same private bank index fund stands at 0.21%.",
+   "value": 0.21,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row ICICI Prudential Nifty Private Bank Index Fund",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1009",
+   "text": "In AMFI's table of tracking error for 30 November 2026, the same infrastructure ETF stands at 0.06%.",
+   "value": 0.06,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row Motilal Oswal BSE India Infrastructure ETF",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1010",
+   "text": "In AMFI's table of tracking difference for November 2025, DSP's silver ETF stands at −2.96 for 1 year.",
+   "value": -2.96,
+   "unit": "percentage points a year",
+   "source": "td25",
+   "locator": "row DSP Silver ETF",
+   "as_of": "2025-11-30"
+  },
+  {
+   "id": "f1011",
+   "text": "In AMFI's table of tracking error for 30 November 2026, the same bond ETF stands at 1.95%.",
+   "value": 1.95,
+   "unit": "% a year",
+   "source": "te26",
+   "locator": "row BHARAT Bond ETF - April 2033",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1012",
+   "text": "Fund A (scheme code 100822, regular plan, growth) had an NAV of ₹52.4401 on 30 November 2016.",
+   "value": 52.4401,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 100822",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1013",
+   "text": "Fund A (scheme code 100822, regular plan, growth) had an NAV of ₹181.3917 on 30 November 2026.",
+   "value": 181.3917,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 100822",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1014",
+   "text": "Fund A (scheme code 120716, direct plan, growth) had an NAV of ₹52.7645 on 30 November 2016.",
+   "value": 52.7645,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 120716",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1015",
+   "text": "Fund A (scheme code 120716, direct plan, growth) had an NAV of ₹184.2353 on 30 November 2026.",
+   "value": 184.2353,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 120716",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1016",
+   "text": "Fund B (scheme code 101525, regular plan, growth) had an NAV of ₹73.2234 on 30 November 2016.",
+   "value": 73.2234,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 101525",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1017",
+   "text": "Fund B (scheme code 101525, regular plan, growth) had an NAV of ₹249.8957 on 30 November 2026.",
+   "value": 249.8957,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 101525",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1018",
+   "text": "Fund B (scheme code 119063, direct plan, growth) had an NAV of ₹73.7162 on 30 November 2016.",
+   "value": 73.7162,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 119063",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1019",
+   "text": "Fund B (scheme code 119063, direct plan, growth) had an NAV of ₹256.0116 on 30 November 2026.",
+   "value": 256.0116,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 119063",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1020",
+   "text": "Fund C (scheme code 100484, regular plan, growth) had an NAV of ₹65.2756 on 30 November 2016.",
+   "value": 65.2756,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 100484",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1021",
+   "text": "Fund C (scheme code 118581, direct plan, growth) had an NAV of ₹66.1728 on 30 November 2016.",
+   "value": 66.1728,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 118581",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1022",
+   "text": "Fund D (scheme code 112948, regular plan, growth) had an NAV of ₹15.2958 on 30 November 2016.",
+   "value": 15.2958,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 112948",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1023",
+   "text": "Fund D (scheme code 112948, regular plan, growth) had an NAV of ₹49.6579 on 30 November 2026.",
+   "value": 49.6579,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 112948",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1024",
+   "text": "Fund D (scheme code 118881, direct plan, growth) had an NAV of ₹15.6799 on 30 November 2016.",
+   "value": 15.6799,
+   "unit": "₹ per unit",
+   "source": "nav2016",
+   "locator": "row 118881",
+   "as_of": "2016-11-30"
+  },
+  {
+   "id": "f1025",
+   "text": "Fund D (scheme code 118881, direct plan, growth) had an NAV of ₹53.0857 on 30 November 2026.",
+   "value": 53.0857,
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "row 118881",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1026",
+   "text": "In PPFAS Mutual Fund's statement of 30 November 2026, ₹10,000 in the Nifty 50 total return index on 30 November 2016 stands at ₹35,851 on 30 November 2026.",
+   "value": 35851.11,
+   "unit": "₹",
+   "source": "ppn",
+   "locator": "table Lumpsum Investment Performance",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1027",
+   "text": "FinLit searched the SEBI (Mutual Funds) Regulations, 2026, as amended to 10 October 2026, on 27 December 2026 for “tracking”, “tracking error” and “tracking difference”. There was no hit.",
+   "value": "0",
+   "unit": "hits",
+   "source": "regs",
+   "locator": "whole text searched",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f1028",
+   "text": "FinLit searched the Common Advertisement Code of 18 December 2026 for “tracking error” and “tracking difference”. There was no hit.",
+   "value": "0",
+   "unit": "hits",
+   "source": "adc",
+   "locator": "whole text searched",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f1029",
+   "text": "FinLit's ETF pages take the yearly difference from closing prices on the exchange and the price index, which leaves dividends out. For index funds they use the NAV. The price index stays the same.",
+   "value": "price; price index",
+   "unit": "basis",
+   "source": "ftool",
+   "locator": "method",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1030",
+   "text": "FinLit's ETF pages work out tracking error from at least 240 daily differences, times the square root of 252.",
+   "value": "240; 252",
+   "unit": "days",
+   "source": "ftool",
+   "locator": "method",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1031",
+   "text": "AMFI's table of tracking difference for November 2026 has 741 rows from 35 fund houses. The table of tracking error for 30 November 2026 has 751 rows from 34.",
+   "value": "741; 35; 751; 34",
+   "unit": "rows; houses",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1032",
+   "text": "FinLit counted the Nifty 50 rows with a 1-year figure in AMFI's November 2026 table: 25 regular plans, 27 direct plans and 21 ETFs. The middle figures are −0.50, −0.20 and −0.05 points.",
+   "value": "25; 27; 21; -0.50; -0.20; -0.05",
+   "unit": "rows; points",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1033",
+   "text": "The 1-year figures of the Nifty 50 rows in AMFI's November 2026 table run from −1.17 to −0.27 for regular plans, −0.89 to +0.04 for direct plans and −0.14 to +0.22 for ETFs, with one house's sign turned round.",
+   "value": "-1.17; -0.27; -0.89; 0.04; -0.14; 0.22",
+   "unit": "points",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1034",
+   "text": "Among 52 one-year figures of Nifty 50 index fund plans, the lag was within 0.10 points of the total expense ratio of 30 November 2026 in 38 cases.",
+   "value": "52; 0.10; 38",
+   "unit": "plans; points",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables of tracking difference and expense ratios",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1035",
+   "text": "FinLit worked out 80 lags of ten Nifty 50 index funds, for two plans and four periods, from NAVs and the total return index. In 77 they are within 0.02 points of AMFI's table. The other three differ by 0.06 to 0.10 points, belong to one fund and to 5 and 10 years, and are unexplained.",
+   "value": "80; 77; 0.02; 0.06; 0.10",
+   "unit": "cases; points",
+   "source": "finlit",
+   "locator": "own sums from AMFI's NAVs and the total return index",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1036",
+   "text": "Middle figures for equity and other schemes in AMFI's tables of November 2026, one figure a scheme: 1-year tracking difference −0.34 points (469 schemes), tracking error 0.09% (569 schemes).",
+   "value": "-0.34; 469; 0.09; 569",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1037",
+   "text": "Middle figures for gold schemes in AMFI's tables of November 2026, one figure a scheme: 1-year tracking difference −0.46 points (23 schemes), tracking error 0.56% (25 schemes).",
+   "value": "-0.46; 23; 0.56; 25",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1038",
+   "text": "Middle figures for silver schemes in AMFI's tables of November 2026, one figure a scheme: 1-year tracking difference −0.20 points (16 schemes), tracking error 0.99% (18 schemes).",
+   "value": "-0.20; 16; 0.99; 18",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1039",
+   "text": "Middle figures for debt schemes in AMFI's tables of November 2026, one figure a scheme: 1-year tracking difference −0.17 points (121 schemes), tracking error 0.35% (136 schemes).",
+   "value": "-0.17; 121; 0.35; 136",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1040",
+   "text": "Middle figures for equity and other schemes in AMFI's tables of November 2025, one figure a scheme: 1-year tracking difference −0.33 points (344 schemes), tracking error 0.09% (452 schemes).",
+   "value": "-0.33; 344; 0.09; 452",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1041",
+   "text": "Middle figures for gold schemes in AMFI's tables of November 2025, one figure a scheme: 1-year tracking difference −2.28 points (18 schemes), tracking error 0.34% (22 schemes).",
+   "value": "-2.28; 18; 0.34; 22",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1042",
+   "text": "Middle figures for silver schemes in AMFI's tables of November 2025, one figure a scheme: 1-year tracking difference −3.21 points (12 schemes), tracking error 0.61% (15 schemes).",
+   "value": "-3.21; 12; 0.61; 15",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1043",
+   "text": "Middle figures for debt schemes in AMFI's tables of November 2025, one figure a scheme: 1-year tracking difference −0.20 points (122 schemes), tracking error 0.39% (142 schemes).",
+   "value": "-0.20; 122; 0.39; 142",
+   "unit": "points; schemes; %; schemes",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables; own sorting by scheme name and benchmark",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1044",
+   "text": "In 26 of the 27 houses where a regular and a direct plan can be compared, the regular plan carries the larger minus in AMFI's November 2026 table. In one house it carries the larger plus. The other eight houses print too little to tell.",
+   "value": "26; 27; 8",
+   "unit": "houses",
+   "source": "finlit",
+   "locator": "own count from AMFI's tables",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1045",
+   "text": "Fund C's two plans have 246 daily returns from 28 November 2025 to 30 November 2026, and 737 from 30 November 2023. The regular plan was behind the direct plan on every one of them.",
+   "value": "246; 737",
+   "unit": "daily returns",
+   "source": "d27",
+   "locator": "rows 100484 and 118581, own count",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1046",
+   "text": "Fund C's direct plan and the direct plan of another house's Nifty 50 index fund, called Fund E, give 246 daily, 53 weekly and 12 monthly differences for one year, and 737, 157 and 36 for three years.",
+   "value": "246; 53; 12; 737; 157; 36",
+   "unit": "differences",
+   "source": "d55",
+   "locator": "rows 147794, with rows 118581 of the files of fund house 27, own count",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1047",
+   "text": "The three-year sums of ten Nifty 50 index funds start from AMFI's NAVs of 30 November 2023.",
+   "value": "30 November 2023",
+   "unit": "start date",
+   "source": "nav2023",
+   "locator": "rows by scheme code",
+   "as_of": "2023-11-30"
+  },
+  {
+   "id": "f1048",
+   "text": "The five-year sums of ten Nifty 50 index funds start from AMFI's NAVs of 30 November 2021.",
+   "value": "30 November 2021",
+   "unit": "start date",
+   "source": "nav2021",
+   "locator": "rows by scheme code",
+   "as_of": "2021-11-30"
+  },
+  {
+   "id": "f1049",
+   "text": "In the eight one-year figures of Funds A to D, the lag and the total expense ratio of 30 November 2026 are at most 0.16 points apart.",
+   "value": "0.16",
+   "unit": "points",
+   "source": "finlit",
+   "locator": "own sum from AMFI's tables",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1050",
+   "text": "Tata's rounded one-year returns of 0.25% and 0.82% are 0.57 points apart.",
+   "value": "0.57",
+   "unit": "points",
+   "source": "finlit",
+   "locator": "own sum",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1051",
+   "text": "This page's invented examples: an index that moves by 1.00%, −0.50%, 0.30%, 0.00% and 0.70% on five days; Fund P, 0.01 points behind each day; Fund Q, with gaps of 0.05, −0.05, 0.04, −0.04 and 0.",
+   "value": "1.00; -0.50; 0.30; 0.00; 0.70; 0.01; 0.05; 0.04; 0.99; -0.51; 0.29; -0.01; 0.69; 1.05; -0.55; 0.34; -0.04; 0.70",
+   "unit": "%; points",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1052",
+   "text": "This page's invented levels: an index from 20,000 to 22,400 in one year and 26,620 in three; an NAV from ₹50 to ₹55.80 and ₹65.64.",
+   "value": "20000; 22400; 26620; 50; 55.80; 65.64",
+   "unit": "levels; ₹",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1053",
+   "text": "This page's invented comparison with a price index: the price index gains 10%, dividends add 1.2 points, and the fund gains 10.9%. Its invented ETF: the NAV goes from ₹100 to ₹101 while the price goes from ₹100.20 to ₹100.90, and the index gains 1%.",
+   "value": "10; 1.2; 10.9; 100; 101; 100.20; 100.90; 1",
+   "unit": "%; ₹",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1054",
+   "text": "The sums on ₹1,00,000 assume that the index gains 10% a year, every year, and that a fund lags by 0.2, 0.5 or 1.0 points a year.",
+   "value": "100000; 10; 0.2; 0.5; 1.0; 9.8; 9.5; 9.0",
+   "unit": "₹; % a year",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1055",
+   "text": "In the walking example both friends start beside the guide and walk for ten minutes. One loses one step a minute. The other is up to three steps ahead or behind on the way and ends beside the guide.",
+   "value": "10; 1; 3",
+   "unit": "minutes; steps",
+   "source": "finlit",
+   "locator": "examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1056",
+   "text": "From 28 November 2025 to 30 November 2026 there are 367 days.",
+   "value": "367",
+   "unit": "days",
+   "source": "finlit",
+   "locator": "own count",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f1201",
+   "text": "The new Nifty 50 index fund had an NAV of ₹11.4850 in its regular plan and ₹11.4941 in its direct plan, growth options, on 30 November 2026.",
+   "value": "11.4850; 11.4941",
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "rows 154816 and 154814",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1202",
+   "text": "The Nifty 50 index fund of the house with the turned sign had an NAV of ₹14.6810 regular and ₹14.7886 direct on 28 November 2025.",
+   "value": "14.6810; 14.7886",
+   "unit": "₹ per unit",
+   "source": "nav2025",
+   "locator": "rows 151164 and 151165",
+   "as_of": "2025-11-28"
+  },
+  {
+   "id": "f1203",
+   "text": "The same fund had an NAV of ₹14.7294 regular and ₹14.8747 direct on 30 November 2026.",
+   "value": "14.7294; 14.8747",
+   "unit": "₹ per unit",
+   "source": "nav2026",
+   "locator": "rows 151164 and 151165",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f1204",
+   "text": "The limits on weights that the circular of 30 October 2025 carries out were set by clause 5.7 of SEBI's circular of 29 May 2025.",
+   "value": "2025-05-29",
+   "unit": "date",
+   "source": "nbi",
+   "locator": "para 1, PDF p. 1",
+   "as_of": "2025-10-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "pte",
+   "fn": "tracking",
+   "args": {
+    "fund": [
+     0.0099,
+     -0.0051,
+     0.0029,
+     -0.0001,
+     0.0069
+    ],
+    "bench": [
+     0.01,
+     -0.005,
+     0.003,
+     0.0,
+     0.007
+    ],
+    "periods": 250
+   },
+   "key": "te",
+   "result": 5.9471123629746865e-18,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.00%"
+  },
+  {
+   "id": "ptd",
+   "fn": "tracking",
+   "args": {
+    "fund": [
+     0.0099,
+     -0.0051,
+     0.0029,
+     -0.0001,
+     0.0069
+    ],
+    "bench": [
+     0.01,
+     -0.005,
+     0.003,
+     0.0,
+     0.007
+    ],
+    "periods": 250
+   },
+   "key": "td",
+   "result": -0.025000000000000012,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−2.50 points"
+  },
+  {
+   "id": "qte",
+   "fn": "tracking",
+   "args": {
+    "fund": [
+     0.0105,
+     -0.0055,
+     0.0034,
+     -0.0004,
+     0.007
+    ],
+    "bench": [
+     0.01,
+     -0.005,
+     0.003,
+     0.0,
+     0.007
+    ],
+    "periods": 250
+   },
+   "key": "te",
+   "result": 0.007158910531638175,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.72%"
+  },
+  {
+   "id": "qsd",
+   "fn": "stdev",
+   "args": {
+    "values": [
+     0.0005,
+     -0.0005,
+     0.0004,
+     -0.0004,
+     0.0
+    ]
+   },
+   "key": null,
+   "result": 0.00045276925690687083,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.045%"
+  },
+  {
+   "id": "ix1",
+   "fn": "cagr",
+   "args": {
+    "start": 20000,
+    "end": 22400,
+    "years": 1
+   },
+   "key": null,
+   "result": 0.1200000000000001,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "12.00%"
+  },
+  {
+   "id": "fn1",
+   "fn": "cagr",
+   "args": {
+    "start": 50,
+    "end": 55.8,
+    "years": 1
+   },
+   "key": null,
+   "result": 0.11599999999999988,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "11.60%"
+  },
+  {
+   "id": "td1",
+   "fn": "less",
+   "args": {
+    "amount": 11.6,
+    "minus": 12.0
+   },
+   "key": null,
+   "result": -0.40000000000000036,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.40 points"
+  },
+  {
+   "id": "ix3",
+   "fn": "cagr",
+   "args": {
+    "start": 20000,
+    "end": 26620,
+    "years": 3
+   },
+   "key": null,
+   "result": 0.10000000000000009,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "10.00%"
+  },
+  {
+   "id": "fn3",
+   "fn": "cagr",
+   "args": {
+    "start": 50,
+    "end": 65.64,
+    "years": 3
+   },
+   "key": null,
+   "result": 0.09496319802920294,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "9.50%"
+  },
+  {
+   "id": "td3",
+   "fn": "less",
+   "args": {
+    "amount": 9.49632,
+    "minus": 10.0
+   },
+   "key": null,
+   "result": -0.5036799999999992,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.50 points"
+  },
+  {
+   "id": "cr",
+   "fn": "cagr",
+   "args": {
+    "start": 211.4943,
+    "end": 212.1429,
+    "years": 1.0054794520547945
+   },
+   "key": null,
+   "result": 0.003050011325552049,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.31%"
+  },
+  {
+   "id": "cd",
+   "fn": "cagr",
+   "args": {
+    "start": 222.4846,
+    "end": 223.9726,
+    "years": 1.0054794520547945
+   },
+   "key": null,
+   "result": 0.006651534979555507,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.67%"
+  },
+  {
+   "id": "tcr",
+   "fn": "less",
+   "args": {
+    "amount": 0.3050011325552049,
+    "minus": 0.8175804871334957
+   },
+   "key": null,
+   "result": -0.5125793545782908,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.51 points"
+  },
+  {
+   "id": "tcd",
+   "fn": "less",
+   "args": {
+    "amount": 0.6651534979555507,
+    "minus": 0.8175804871334957
+   },
+   "key": null,
+   "result": -0.15242698917794506,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.15 points"
+  },
+  {
+   "id": "tcg",
+   "fn": "less",
+   "args": {
+    "amount": 0.3050011325552049,
+    "minus": 0.6651534979555507
+   },
+   "key": null,
+   "result": -0.3601523654003458,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.36 points"
+  },
+  {
+   "id": "tcg3",
+   "fn": "less",
+   "args": {
+    "amount": 9.70699571298248,
+    "minus": 10.113116350894224
+   },
+   "key": null,
+   "result": -0.40612063791174435,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.41 points a year"
+  },
+  {
+   "id": "gte1",
+   "fn": "annualised",
+   "args": {
+    "sd": 8.725528486672356e-06,
+    "periods": 250
+   },
+   "key": null,
+   "result": 0.000137962719032834,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.014%"
+  },
+  {
+   "id": "gte3",
+   "fn": "annualised",
+   "args": {
+    "sd": 9.016255802352107e-06,
+    "periods": 250
+   },
+   "key": null,
+   "result": 0.00014255952151070797,
+   "places": 3,
+   "pct": true,
+   "indian": false,
+   "text": "0.014%"
+  },
+  {
+   "id": "ed1",
+   "fn": "annualised",
+   "args": {
+    "sd": 9.088456770216129e-05,
+    "periods": 250
+   },
+   "key": null,
+   "result": 0.0014370111904930263,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.14%"
+  },
+  {
+   "id": "ew1",
+   "fn": "annualised",
+   "args": {
+    "sd": 0.00017771827089046278,
+    "periods": 52
+   },
+   "key": null,
+   "result": 0.0012815446765647256,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.13%"
+  },
+  {
+   "id": "em1",
+   "fn": "annualised",
+   "args": {
+    "sd": 0.00037029076907461867,
+    "periods": 12
+   },
+   "key": null,
+   "result": 0.0012827248512219877,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.13%"
+  },
+  {
+   "id": "eg1",
+   "fn": "less",
+   "args": {
+    "amount": 0.6651534979555507,
+    "minus": 0.6912648959930934
+   },
+   "key": null,
+   "result": -0.0261113980375427,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.03 points"
+  },
+  {
+   "id": "ed3",
+   "fn": "annualised",
+   "args": {
+    "sd": 9.603901019034582e-05,
+    "periods": 250
+   },
+   "key": null,
+   "result": 0.0015185100821480696,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.15%"
+  },
+  {
+   "id": "ew3",
+   "fn": "annualised",
+   "args": {
+    "sd": 0.00014828208341714148,
+    "periods": 52
+   },
+   "key": null,
+   "result": 0.0010692773099862643,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.11%"
+  },
+  {
+   "id": "em3",
+   "fn": "annualised",
+   "args": {
+    "sd": 0.0003395965076079868,
+    "periods": 12
+   },
+   "key": null,
+   "result": 0.0011763968104999678,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.12%"
+  },
+  {
+   "id": "eg3",
+   "fn": "less",
+   "args": {
+    "amount": 10.113116350894224,
+    "minus": 10.157369873698997
+   },
+   "key": null,
+   "result": -0.04425352280477313,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.04 points"
+  },
+  {
+   "id": "pxf",
+   "fn": "less",
+   "args": {
+    "amount": 10.9,
+    "minus": 10
+   },
+   "key": null,
+   "result": 0.9000000000000004,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.90 points"
+  },
+  {
+   "id": "txf",
+   "fn": "less",
+   "args": {
+    "amount": 10.9,
+    "minus": 11.2
+   },
+   "key": null,
+   "result": -0.29999999999999893,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.30 points"
+  },
+  {
+   "id": "tri",
+   "fn": "total",
+   "args": {
+    "values": [
+     10,
+     1.2
+    ]
+   },
+   "key": null,
+   "result": 11.2,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "11.2%"
+  },
+  {
+   "id": "epx",
+   "fn": "absolute_return",
+   "args": {
+    "start": 100.2,
+    "end": 100.9
+   },
+   "key": null,
+   "result": 0.00698602794411185,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.70%"
+  },
+  {
+   "id": "epg",
+   "fn": "less",
+   "args": {
+    "amount": 0.698602794411185,
+    "minus": 1
+   },
+   "key": null,
+   "result": -0.301397205588815,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−0.30 points"
+  },
+  {
+   "id": "sil",
+   "fn": "less",
+   "args": {
+    "amount": 97.92,
+    "minus": 100.87
+   },
+   "key": null,
+   "result": -2.950000000000003,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "−2.95"
+  },
+  {
+   "id": "sir",
+   "fn": "absolute_return",
+   "args": {
+    "start": 200.87,
+    "end": 197.92
+   },
+   "key": null,
+   "result": -0.014686115398018673,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−1.47%"
+  },
+  {
+   "id": "war",
+   "fn": "amount_for",
+   "args": {
+    "units": 190.69376297909423,
+    "per_unit": 181.3917
+   },
+   "key": null,
+   "result": 34590.26584617497,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹34,590"
+  },
+  {
+   "id": "wad",
+   "fn": "amount_for",
+   "args": {
+    "units": 189.5213637957339,
+    "per_unit": 184.2353
+   },
+   "key": null,
+   "result": 34916.52531531617,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹34,917"
+  },
+  {
+   "id": "wbr",
+   "fn": "amount_for",
+   "args": {
+    "units": 136.56836475771408,
+    "per_unit": 249.8957
+   },
+   "key": null,
+   "result": 34127.84710898429,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹34,128"
+  },
+  {
+   "id": "wbd",
+   "fn": "amount_for",
+   "args": {
+    "units": 135.65539189486165,
+    "per_unit": 256.0116
+   },
+   "key": null,
+   "result": 34729.35392763056,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹34,729"
+  },
+  {
+   "id": "wcr",
+   "fn": "amount_for",
+   "args": {
+    "units": 153.19660026104702,
+    "per_unit": 212.1429
+   },
+   "key": null,
+   "result": 32499.571049519272,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹32,500"
+  },
+  {
+   "id": "wcd",
+   "fn": "amount_for",
+   "args": {
+    "units": 151.1194932056676,
+    "per_unit": 223.9726
+   },
+   "key": null,
+   "result": 33846.62580395571,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹33,847"
+  },
+  {
+   "id": "wdr",
+   "fn": "amount_for",
+   "args": {
+    "units": 653.7742386798991,
+    "per_unit": 49.6579
+   },
+   "key": null,
+   "result": 32465.05576694256,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹32,465"
+  },
+  {
+   "id": "wdd",
+   "fn": "amount_for",
+   "args": {
+    "units": 637.7591693824578,
+    "per_unit": 53.0857
+   },
+   "key": null,
+   "result": 33855.891938086344,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹33,856"
+  },
+  {
+   "id": "sad",
+   "fn": "less",
+   "args": {
+    "amount": 35851.11,
+    "minus": 34916.52531531617
+   },
+   "key": null,
+   "result": 934.5846846838322,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹935"
+  },
+  {
+   "id": "sdr",
+   "fn": "less",
+   "args": {
+    "amount": 35851.11,
+    "minus": 32465.05576694256
+   },
+   "key": null,
+   "result": 3386.054233057439,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,386"
+  },
+  {
+   "id": "l10_0",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 10
+   },
+   "key": null,
+   "result": 259374.24601000024,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,59,374"
+  },
+  {
+   "id": "l10_2",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.098,
+    "years": 10
+   },
+   "key": null,
+   "result": 254696.74874368633,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,54,697"
+  },
+  {
+   "id": "s10_2",
+   "fn": "less",
+   "args": {
+    "amount": 259374.24601000024,
+    "minus": 254696.74874368633
+   },
+   "key": null,
+   "result": 4677.497266313905,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹4,677"
+  },
+  {
+   "id": "l10_5",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.095,
+    "years": 10
+   },
+   "key": null,
+   "result": 247822.76134586456,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,47,823"
+  },
+  {
+   "id": "s10_5",
+   "fn": "less",
+   "args": {
+    "amount": 259374.24601000024,
+    "minus": 247822.76134586456
+   },
+   "key": null,
+   "result": 11551.48466413567,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹11,551"
+  },
+  {
+   "id": "l10_10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.09,
+    "years": 10
+   },
+   "key": null,
+   "result": 236736.3674592119,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,36,736"
+  },
+  {
+   "id": "s10_10",
+   "fn": "less",
+   "args": {
+    "amount": 259374.24601000024,
+    "minus": 236736.3674592119
+   },
+   "key": null,
+   "result": 22637.87855078833,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹22,638"
+  },
+  {
+   "id": "l20_0",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.1,
+    "years": 20
+   },
+   "key": null,
+   "result": 672749.9949325611,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,72,750"
+  },
+  {
+   "id": "l20_2",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.098,
+    "years": 20
+   },
+   "key": null,
+   "result": 648704.3382060449,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,48,704"
+  },
+  {
+   "id": "s20_2",
+   "fn": "less",
+   "args": {
+    "amount": 672749.9949325611,
+    "minus": 648704.3382060449
+   },
+   "key": null,
+   "result": 24045.6567265162,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹24,046"
+  },
+  {
+   "id": "l20_5",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.095,
+    "years": 20
+   },
+   "key": null,
+   "result": 614161.2104108934,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,14,161"
+  },
+  {
+   "id": "s20_5",
+   "fn": "less",
+   "args": {
+    "amount": 672749.9949325611,
+    "minus": 614161.2104108934
+   },
+   "key": null,
+   "result": 58588.784521667636,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹58,589"
+  },
+  {
+   "id": "l20_10",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 100000,
+    "annual_rate": 0.09,
+    "years": 20
+   },
+   "key": null,
+   "result": 560441.07677783,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹5,60,441"
+  },
+  {
+   "id": "s20_10",
+   "fn": "less",
+   "args": {
+    "amount": 672749.9949325611,
+    "minus": 560441.07677783
+   },
+   "key": null,
+   "result": 112308.91815473104,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,12,309"
+  },
+  {
+   "id": "add",
+   "fn": "less",
+   "args": {
+    "amount": 0.31,
+    "minus": 0.23
+   },
+   "key": null,
+   "result": 0.07999999999999999,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.08 points"
+  },
+  {
+   "id": "tgt",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.3,
+     0.5
+    ]
+   },
+   "key": null,
+   "result": 0.8,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.80 points"
+  },
+  {
+   "id": "shn",
+   "fn": "absolute_return",
+   "args": {
+    "start": 11.485,
+    "end": 11.4941
+   },
+   "key": null,
+   "result": 0.0007923378319547592,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.08%"
+  },
+  {
+   "id": "shg",
+   "fn": "less",
+   "args": {
+    "amount": -4.38,
+    "minus": -8.28
+   },
+   "key": null,
+   "result": 3.8999999999999995,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.90 points"
+  },
+  {
+   "id": "srr",
+   "fn": "cagr",
+   "args": {
+    "start": 14.681,
+    "end": 14.7294,
+    "years": 1.0054794520547945
+   },
+   "key": null,
+   "result": 0.0032787826339426562,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.33%"
+  },
+  {
+   "id": "srd",
+   "fn": "cagr",
+   "args": {
+    "start": 14.7886,
+    "end": 14.8747,
+    "years": 1.0054794520547945
+   },
+   "key": null,
+   "result": 0.005790232638329895,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.58%"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Tracking error is worked out on the past one year of rolling data and shall not exceed 2%, debt funds apart. It may do so in unavoidable circumstances in the nature of force majeure. The trustees are then told, with the corrective actions taken, if any.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(V)(A); now Master Circular 2026 para 4.5.4",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "ETFs and index funds, gold and silver ones included, \"other than Debt ETFs/ Index Funds\"; a fund under one year old uses the data it has",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular"
+  },
+  {
+   "id": "r2",
+   "rule": "Tracking error is disclosed daily on the websites of the fund house and of AMFI. Index funds show it for the direct and the regular plan separately.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(V)(A); SEBI letter SEBI/HO/IMD-I DOF2/P/OW/2022/26517/1 of 29 June 2022; now Master Circular 2026 para 4.5.4(b)",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "all ETFs and index funds, debt ones included",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular; 29 June 2022 is the date of the letter that asks for both plans"
+  },
+  {
+   "id": "r3",
+   "rule": "Tracking difference is disclosed monthly on both websites, for 1, 3, 5 and 10 years and since allotment. Index funds show it for the direct and the regular plan separately.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(V)(B)(i); SEBI letter SEBI/HO/IMD-I DOF2/P/OW/2022/26517/1 of 29 June 2022; now Master Circular 2026 para 4.5.4(b)",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "all ETFs and index funds, debt ones included; the separate plans are for index funds",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular; 29 June 2022 is the date of the letter that asks for both plans"
+  },
+  {
+   "id": "r4",
+   "rule": "For debt ETFs and debt index funds, the annualised tracking difference averaged over one year shall not exceed 1.25%. If it does, the trustees are told, with the corrective actions taken, if any.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(V)(B)(ii); SEBI letter SEBI/HO/IMD-I DOF2/P/OW/2022/26517/1 of 29 June 2022; now Master Circular 2026 para 4.5.4(c)",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "debt ETFs and debt index funds, once they complete one year; both plans of an index fund",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular; 29 June 2022 is the date of the letter that says when the limit starts for a new fund"
+  },
+  {
+   "id": "r5",
+   "rule": "Equity oriented passive schemes on permitted indices target a tracking difference of 50 basis points over the total expense ratio actually charged. If they go over it, the trustees are told, with corrective actions, if any.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of 31 December 2024, Section 2 para F and para 9; now Master Circular 2026 para 20.5.6",
+   "effective": "2025-03-16",
+   "source": "lite",
+   "effective_basis": "start",
+   "applies_to": "equity oriented passive schemes on the domestic, overseas or commodity indices the MF Lite framework permits, whichever fund house runs them",
+   "start_read": "para 9: \"shall come into effect from March 16, 2025\"",
+   "other_dates": "31 December 2024 is the date of the circular"
+  },
+  {
+   "id": "r6",
+   "rule": "An equity ETF or index fund rebalances within 7 calendar days when a periodic review changes its index. Its trades for purchases and redemptions keep the portfolio a replica of the index.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(IX); now Master Circular 2026 para 4.5.5",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "equity ETFs and index funds",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular"
+  },
+  {
+   "id": "r7",
+   "rule": "A corporate debt ETF or index fund rebalances within 7 calendar days after a periodic review of its index, and within 30 when a security is downgraded below the rating the index asks for.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DOF2/P/CIR/2022/69 of 23 May 2022, para 2(I)(B)(x); now Master Circular 2026 para 4.4.5(i)",
+   "effective": "2022-07-01",
+   "source": "c2022",
+   "effective_basis": "start",
+   "applies_to": "debt ETFs and debt index funds on an index of corporate debt securities, and that part of a hybrid debt index",
+   "start_read": "para 3: \"shall come into force with effect from July 01, 2022 and shall also be applicable to all existing ETFs/ Index Funds\"",
+   "other_dates": "23 May 2022 is the date of the circular"
+  },
+  {
+   "id": "r15",
+   "rule": "Debt passive schemes disclose the Debt Index Replication Factor with their tracking error and tracking difference.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2024/183 of 31 December 2024, Section 3 para B and para 9; now Master Circular 2026 para 4.5.10",
+   "effective": "2025-03-16",
+   "source": "lite",
+   "effective_basis": "start",
+   "applies_to": "debt oriented passive schemes; debt oriented funds of funds need not",
+   "start_read": "para 9: \"shall come into effect from March 16, 2025\"",
+   "other_dates": "31 December 2024 is the date of the circular"
+  },
+  {
+   "id": "r8",
+   "rule": "An index fund or ETF holds at least 95% of its total assets in securities of the index it tracks.",
+   "instrument": "SEBI Master Circular for Mutual Funds of 20 March 2026, para 3.8.5, table row 1",
+   "effective": "2026-03-20",
+   "source": "mc",
+   "effective_basis": "consolidated",
+   "applies_to": "index funds and ETFs",
+   "start_read": "no start read; dated by the consolidated text",
+   "other_dates": ""
+  },
+  {
+   "id": "r9",
+   "rule": "The base expense ratio may be at most 0.90% of daily net assets. Levies, transaction costs and permitted brokerage come on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 66(7)(b)(i), with reg 1(2)",
+   "effective": "2026-04-01",
+   "source": "regs",
+   "effective_basis": "start",
+   "applies_to": "index funds and exchange traded funds",
+   "start_read": "reg 1(2): in force from April 1, 2026",
+   "other_dates": ""
+  },
+  {
+   "id": "r10",
+   "rule": "Scheme performance is set against the total return form of the benchmark index, which counts dividends and interest.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2018/04 of 4 January 2018; now Master Circular 2026 para 7.23, whose footnote names a circular of 12 April 2021",
+   "effective": "2018-02-01",
+   "source": "c2018j",
+   "effective_basis": "start",
+   "applies_to": "all schemes of mutual funds",
+   "start_read": "para 4: \"applicable to all schemes of Mutual Funds with effect from February 1, 2018\"",
+   "other_dates": "4 January 2018 is the date of the circular; the circular of 12 April 2021 was not opened"
+  },
+  {
+   "id": "r11",
+   "rule": "Physical gold and silver are valued at exchange-polled spot prices.",
+   "instrument": "SEBI circular HO/(68)2026-IMD-POD-2/I/5780/2026 of 26 February 2026; now Master Circular 2026 para 10.9.1",
+   "effective": "2026-04-01",
+   "source": "gold26",
+   "applies_to": "mutual funds, for the physical gold and silver their schemes hold",
+   "effective_basis": "start",
+   "start_read": "para 3: \"with effect from April 01, 2026\"",
+   "other_dates": "26 February 2026 is the date of the circular"
+  },
+  {
+   "id": "r16",
+   "rule": "The closing price of shares with derivative contracts comes from a closing auction; other shares stay on the volume-weighted average of the last 30 minutes.",
+   "instrument": "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026 of 16 January 2026, paras 4.1 and 6.1",
+   "effective": "2026-08-03",
+   "source": "cas",
+   "applies_to": "shares in the cash segment of the stock exchanges: the auction for those on which derivative contracts are available, the 30-minute average for the remaining securities",
+   "effective_basis": "start",
+   "start_read": "para 6.1: \"shall be implemented in the cash segment from August 03, 2026\"",
+   "other_dates": "16 January 2026 is the date of the circular"
+  },
+  {
+   "id": "r13",
+   "rule": "Equity-oriented index funds and ETFs may also borrow, within the same limits, to settle trades when their sell trades on the exchange are not fully executed; SEBI allows this only for taking part in the closing auction session.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, reg 42(1), with reg 1(2); Master Circular 2026 para 5.9.2, which allows it only from the day SEBI's closing auction circular of January 16, 2026 applies",
+   "effective": "2026-04-01",
+   "source": "regs",
+   "applies_to": "equity-oriented index funds and equity-oriented exchange traded funds that take part in the closing auction session",
+   "other_dates": "1 April 2026 is the start of the regulation; the permission can be used from the day SEBI's circular of 16 January 2026 on the closing auction session applies, which the Master Circular does not print",
+   "effective_basis": "start",
+   "start_read": "reg 1(2): in force from April 1, 2026"
+  },
+  {
+   "id": "r17",
+   "rule": "EU: the prospectus of an index-tracking fund states the tracking error expected in normal conditions. Its reports state the size of the tracking error, and the annual report explains the annual tracking difference.",
+   "instrument": "ESMA guidelines ESMA/2012/832 of 18 December 2012, carried unchanged in this part in ESMA/2014/937 of 1 August 2014, paras 9 and 11",
+   "effective": "2013-02-18",
+   "source": "esma",
+   "effective_basis": "start",
+   "applies_to": "index-tracking UCITS and their management companies; guidelines, not a law",
+   "start_read": "para 2: provisions not modified \"continue to apply as of 18 February 2013\"",
+   "other_dates": "18 December 2012 and 1 August 2014 are the dates of the two texts"
+  },
+  {
+   "id": "r18",
+   "rule": "US: index funds report tracking difference and tracking error each year on Form N-CEN, before and after fees. FinLit read the rule as published in 2016, not today's form.",
+   "instrument": "US SEC, Investment Company Reporting Modernization, 81 FR 81870 of 18 November 2016, Item C.3.b of Form N-CEN",
+   "effective": "2018-06-01",
+   "source": "fr16",
+   "effective_basis": "start",
+   "applies_to": "registered index funds, ETFs among them; ETFs use returns on NAV",
+   "start_read": "DATES: the amendments that carry the form are effective June 1, 2018",
+   "other_dates": "18 November 2016 is the date of publication"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Unexecuted iceberg orders in shares go into the closing auction as fully disclosed limit orders, unless the participant opted out. It touches how a closing price is formed, not the NAV formula.",
+   "stage": "circular issued; not yet in force",
+   "announced": "2026-10-15",
+   "expected": "2027-02-08",
+   "source": "cas2"
+  },
+  {
+   "id": "a2",
+   "change": "A Common Advertisement Code will cover fund houses, on top of the advertisement chapter of the Master Circular. Fund houses will report advertisements to AMFI within 3 working days, except those with a celebrity, which need approval first.",
+   "stage": "circular issued; not yet in force",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adc"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the difference between tracking error and tracking difference?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is a tracking difference of minus 0.50 good or bad?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a tracking difference be positive?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a low tracking error mean higher returns?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is tracking error calculated?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why do two Nifty 50 index funds have different returns?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do ETFs track more closely than index funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the limit for tracking error in India?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does tracking error apply to an actively managed fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Where can the tracking difference of a fund be found?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/tools/etf-portfolio",
+   "/learn/tools/mutual-funds-etfs",
+   "/learn/economy/smart-beta-factor-etfs",
+   "/learn/indices/nifty-50"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "Tracking difference = fund return − index return."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "A gap of the same size every day moves the end result, but not the standard deviation, because nothing varies."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The figures in AMFI's tables are measured: they come from past days."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Multiply by the square root of 250, the usual number of trading days, to get a yearly figure."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "It has applied since 1 July 2022, to funds that already existed as well."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "On 8 April 2027 a Common Advertisement Code starts to cover fund houses."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Neither figure has a tax effect of its own."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "These parts have applied since 18 February 2013."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "Among the direct plans, Fund C has the largest error and yet the smallest one-year lag."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "Doubling the time more than doubles the shortfall, because the missing money would have grown too."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A fund can lag by more than 2 points a year and still have an error below 2%."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "The total expense ratio, not only the base ratio."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "For ETFs they use the closing price on the exchange, not the NAV."
+  }
+ },
+ "glossary": {
+  "Tracking difference": "The fund's yearly return less the index's yearly return, in percentage points.",
+  "Tracking error": "The standard deviation of the daily gaps between fund and index, on a yearly scale.",
+  "Lag": "A tracking difference with a minus: the fund ended behind.",
+  "Percentage point": "The step from 10% to 11% is one point.",
+  "Basis point": "One hundredth of a percentage point.",
+  "Total return index": "An index that counts dividends or interest as well as price changes.",
+  "Price index": "An index that counts price changes only.",
+  "Passive fund": "A fund that copies an index, such as an index fund or an ETF.",
+  "Rebalancing": "Buying and selling so that the portfolio matches the index again.",
+  "Debt Index Replication Factor": "A figure that shows how much of a debt index a fund really holds."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 39,
+  "calcs_recomputed": 59,
+  "findings": 6,
+  "fixed": 6,
+  "notes": 5,
+  "notes_open": [
+   "Daily values of the total return index were not available, so FinLit worked out no tracking error against the index itself; the page says so.",
+   "Three figures of one fund differ from AMFI's table by 0.06 to 0.10 points; the reason is not known and the page says so.",
+   "Later changes to the ESMA guidelines and today's US form were not read; the page says so.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so."
+  ]
+ },
+ "refresh": {
+  "rule": "Move every figure to one new month-end together: AMFI's two tables, the expense ratios, the NAVs and the index returns, by the programs mine.py to mine4.py. Read all factsheets of one date. The ten-year sums move with them.",
+  "every": "year",
+  "next_review": "2027-03-31",
+  "watch": [
+   "The next Master Circular for Mutual Funds: paras 4.5.4, 4.5.5 and 20.5.6",
+   "Any SEBI circular that changes the 2% or the 1.25% limit, or the 50 basis points",
+   "The limit AMFI sets for hybrid passive schemes, if it is published",
+   "AMFI's page and the layout of its two tables, the sign used by each house included",
+   "The change to the closing auction from 8 February 2027",
+   "The Common Advertisement Code from 8 April 2027"
+  ]
+ }
+}
