@@ -60,7 +60,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "On sales, it has kept about level with its peers. Alpha Paints' sales grew {alphapnt.g} a year over five years, faster than three of the four listed peers FinLit compares it with; their middle was {mid}.",
+   "text": "Alpha Paints' sales have grown faster than most of its peers. They grew {alphapnt.g} a year over five years, faster than three of the four listed peers FinLit compares it with; their middle was {mid}.",
    "sources": [
     "s1"
    ]
@@ -84,12 +84,6 @@
      "label": "Sales growth a year, up to 5 years",
      "type": "percent",
      "priority": 1
-    },
-    {
-     "key": "cap",
-     "label": "Market value",
-     "type": "money",
-     "priority": 2
     }
    ],
    "rows": [
@@ -101,9 +95,6 @@
       },
       "g": {
        "cell": "betapnt.g"
-      },
-      "cap": {
-       "blank": "not held"
       }
      }
     },
@@ -115,9 +106,6 @@
       },
       "g": {
        "cell": "alphapnt.g"
-      },
-      "cap": {
-       "blank": "not held"
       }
      }
     },
@@ -129,9 +117,6 @@
       },
       "g": {
        "cell": "gammapnt.g"
-      },
-      "cap": {
-       "blank": "not held"
       }
      }
     },
@@ -143,9 +128,6 @@
       },
       "g": {
        "cell": "zetapnt.g"
-      },
-      "cap": {
-       "blank": "not held"
       }
      }
     },
@@ -157,9 +139,6 @@
       },
       "g": {
        "cell": "deltapnt.g"
-      },
-      "cap": {
-       "blank": "not held"
       }
      }
     },
@@ -171,9 +150,6 @@
       },
       "g": {
        "cell": "mid"
-      },
-      "cap": {
-       "blank": "not worked out"
       }
      }
     }
@@ -186,7 +162,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "pct",
-   "title": "Alpha Paints' sales growth is close to the middle of its peers",
+   "title": "Alpha Paints' sales growth is above the middle of its peers",
    "x": [
     "Beta Paints",
     "Alpha Paints",

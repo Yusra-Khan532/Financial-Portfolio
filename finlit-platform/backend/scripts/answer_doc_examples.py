@@ -111,7 +111,7 @@ def files() -> dict:
     import test_answer_peers as beside          # the made-up paint makers of its tests: the shape only
     docs["howto-growth-in-the-price-made-up"], docs["measure-sales-beside-peers-made-up"] = answerpeers.priced(beside.firm()), answerpeers.gaining(beside.who())
     docs["valuation-ratios-named-made-up"] = answervalue.value(beside.named(), beside.BANK["COM-20"])
-    docs["measure-margin-beside-peers"] = beside.margin()
+    docs["measure-margin-beside-peers-made-up"] = beside.margin()
     docs["report-reits-and-invits"] = answertopic.topic("What are REITs and InvITs, and how do they pay investors?", PAID, {})
     import test_answer_series as series          # made-up readings in the routes' own shape (only September 2026's inflation and the RBI's decisions are real)
     for name, q in (("inflation", "ECO-07"), ("inflation-and-repo", "ECO-22"), ("repo-rate", "CBK-01"), ("rupee", "CUR-01"), ("indices", "MKT-01"), ("nifty-returns", "MKT-02")):

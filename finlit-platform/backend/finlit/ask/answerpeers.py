@@ -17,7 +17,7 @@ _PRICED = re.compile(r"\breverse[- ]dcf\b|\bgrowth\b.{0,30}\b(?:built|baked|pric
 _GAIN = re.compile(r"\b(?:gain|los)(?:ing|ed|t|s|e)?\b.{0,25}\bshare\b.{0,25}\b(?:peers?|rivals?|competitors?|competition)\b", re.I)
 WANTED, LATER, YEARS = 12.0, 5.0, 10                       # the calculator's example: the return wanted, the growth after, the years
 MOST = 7
-NEAR = 2.0                                                 # points a year of growth: closer than this to the peers' middle is level with them
+NEAR = 1.0                                                 # points a year of growth: closer than this to the peers' middle is level with them
 
 
 def asked(question: str) -> Optional[str]:
@@ -133,30 +133,32 @@ def gaining(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     when = f"as of {D.day(day)}"
     g = {s: round(float(f["sales_cagr"]), 1) for s, f in [held[0], *peers]}
     rows = []
+    sized = any(_num(f.get("market_cap")) for _, f in [held[0], *peers])          # a column with nothing in it is not drawn
     for s, f in sorted([held[0], *peers], key=lambda t: -g[t[0]]):
         cap = _num(f.get("market_cap"))
         rows.append({"good": "none", "cells": {"name": {"text": names[s]}, "g": {"cell": doc.put(f"{s.lower()}.g", D.cell(g[s], "pct", when, src))},
-                                               "cap": {"cell": doc.put(f"{s.lower()}.cap", D.cell(round(cap, 1), "inr_cr", when, src))} if cap else {"blank": "not held"}}})
+                                               **({"cap": {"cell": doc.put(f"{s.lower()}.cap", D.cell(round(cap, 1), "inr_cr", when, src))} if cap else {"blank": "not held"}} if sized else {})}})
     mid = round(median(g[s] for s, _ in peers), 1)
     doc.put("mid", D.cell(mid, "pct", when, src))
-    rows.append({"good": "none", "cells": {"name": {"text": "Middle of the peers"}, "g": {"cell": "mid"}, "cap": {"blank": "not worked out"}}})
+    rows.append({"good": "none", "cells": {"name": {"text": "Middle of the peers"}, "g": {"cell": "mid"}, **({"cap": {"blank": "not worked out"}} if sized else {})}})
     mine, n = g[sym], len(peers)
     slower = sum(1 for s, _ in peers if g[s] < mine)
     of, k = F.NUMBERS[n], F.NUMBERS[slower]
     rank = f"faster than all {of}" if slower == n else f"slower than all {of}" if not slower and all(g[s] > mine for s, _ in peers) else f"faster than {k} of the {of}" if slower else f"no faster than any of the {of}"
-    way = "it has kept about level with its peers" if abs(mine - mid) < NEAR else "it has gained ground on most of its peers" if mine > mid else "it has lost ground to most of its peers"
-    verdict = f"On sales, {way}. {F.whose(name)} sales grew {{{sym.lower()}.g}} a year over {F.NUMBERS[span]} years, {rank} listed peers FinLit compares it with; their middle was {{mid}}."
+    faster = sum(1 for s, _ in peers if g[s] > mine)
+    way = "at about the same pace as the middle of its peers" if abs(mine - mid) <= NEAR else "faster than most of its peers" if slower * 2 > n else "slower than most of its peers" if faster * 2 > n else f"{'faster' if mine > mid else 'slower'} than the middle of its peers"
+    verdict = f"{F.whose(name)} sales have grown {way}. They grew {{{sym.lower()}.g}} a year over {F.NUMBERS[span]} years, {rank} listed peers FinLit compares it with; their middle was {{mid}}."
     points = [{"claim": "Growing faster than its peers means a larger part of their combined sales.", "meaning": "It says nothing of rivals that are not listed, or of companies outside this list."},
               {"claim": "Sales can grow by buying another company.", "meaning": "Growth that was bought counts here too, so look at how each one grew."}]
     duty = _duty(sym)
     if duty:
         points.append({"claim": f"{F.whose(short)} sales count a duty from {duty}.", "meaning": "It collects the duty and pays it on, so its growth is a little higher on paper."})
     bars = sorted([(names[s], g[s]) for s, _ in [held[0], *peers]] + [("Middle of the peers", mid)], key=lambda t: -t[1])
-    chart = {"kind": "chart", "form": "bar", "unit": "pct", "title": f"{F.whose(short)} sales growth is {'close to' if abs(mine - mid) < NEAR else 'above' if mine > mid else 'below'} the middle of its peers", "x": [a for a, _ in bars], "series": [{"name": "Sales growth a year", "values": [v for _, v in bars]}],
+    chart = {"kind": "chart", "form": "bar", "unit": "pct", "title": f"{F.whose(short)} sales growth is {'level with' if abs(mine - mid) <= NEAR else 'above' if mine > mid else 'below'} the middle of its peers", "x": [a for a, _ in bars], "series": [{"name": "Sales growth a year", "values": [v for _, v in bars]}],
              "marks": [i for i, (a, _) in enumerate(bars) if a in (short, "Middle of the peers")], "source": src}
     out = _finish("measure", sym, name, doc, verdict, f"FinLit answers this as: \u201cHave its sales grown faster than its peers'?\u201d Growth is taken over up to five years, {when}. It is not a market share, which needs the whole market's sales.",
                   [{"kind": "table", "title": f"Sales growth, {short} and its peers", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "g", "label": "Sales growth a year, up to 5 years", "type": "percent", "priority": 1},
-                                                                                                 {"key": "cap", "label": "Market value", "type": "money", "priority": 2}], "rows": rows}, chart, {"kind": "points", "title": "How to read it", "items": points}],
+                                                                                                 *([{"key": "cap", "label": "Market value", "type": "money", "priority": 2}] if sized else [])], "rows": rows}, chart, {"kind": "points", "title": "How to read it", "items": points}],
                   (f"How has {short} changed over the last five years?", f"How were {F.whose(short)} latest results?", f"Compare {short} and {names[peers[0][0]]}"))
     out["links"] = {names[s]: f"/stocks/{s}" for s, _ in [held[0], *peers]}
     return out
@@ -186,7 +188,7 @@ def margins(doc: Any, who: Mapping[str, Any], near: Mapping[str, Tuple[str, Any]
     all_ = "both" if len(theirs) == 2 else f"all {n}"
     place = f"above {all_}" if v > max(theirs) else f"below {all_}" if v < min(theirs) else f"above {F.NUMBERS[sum(1 for t in theirs if t < v)]} of the {n}"
     what = "operating margin" if line == "opm" else "net profit margin"
-    names = f"{{peer.{min(got[1:], key=lambda t: t[2])[0].lower()}}} to {{peer.{max(got[1:], key=lambda t: t[2])[0].lower()}}}"
-    with_ = f"{place} peers FinLit holds it for ({names})" if len(theirs) > 1 else f"against {{peer.{got[1][0].lower()}}} at {got[1][1]}, the one peer FinLit holds it for"
+    span = f"{{peer.{min(got[1:], key=lambda t: t[2])[0].lower()}}} {'and' if len(theirs) == 2 else 'to'} {{peer.{max(got[1:], key=lambda t: t[2])[0].lower()}}}"
+    with_ = f"{place} peers FinLit holds it for: theirs {'were' if len(theirs) == 2 else 'ran from'} {span}" if len(theirs) > 1 else f"against {{peer.{got[1][0].lower()}}} at {got[1][1]}, the one peer FinLit holds it for"
     return ({"kind": "table", "title": f"{what.capitalize()} beside its peers, {year}", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "v", "label": f"{what.capitalize()}, {year}", "type": "percent", "priority": 1}], "rows": rows},
             f"{F.whose(who['name'])} {what} was {{peer.{who['symbol'].lower()}}} in {year}, {with_}.")

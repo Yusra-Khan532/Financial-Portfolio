@@ -1,5 +1,6 @@
 """The growth a price counts on, sales growth and margin beside the peers (ask/answerpeers.py), and the ratios, yield and interest cover asked for by
 name. Every company and figure here is made up."""
+import copy
 import json
 from pathlib import Path
 
@@ -48,12 +49,17 @@ def test_the_sum_that_cannot_be_done_is_said_and_a_lender_has_none():
 
 def test_sales_growth_beside_the_peers_is_never_called_a_market_share():
     doc = P.gaining(who())
-    assert D.validate(doc) == [] and first(doc).startswith("On sales, it has kept about level with its peers.") and "11.0% a year over five years, faster than three of the four listed peers" in first(doc)
+    assert D.validate(doc) == [] and first(doc).startswith("Alpha Paints' sales have grown faster than most of its peers. They grew") and "11.0% a year over five years, faster than three of the four listed peers" in first(doc)
     assert "It is not a market share" in block(doc, "scope")["text"] and "answers this as" in block(doc, "scope")["text"] and doc["links"]["Beta Paints"] == "/stocks/BETAPNT"
     up, down = who(), who()
     up["peers"]["figures"]["ALPHAPNT"]["sales_cagr"], down["peers"]["figures"]["ALPHAPNT"]["sales_cagr"] = 25.0, 2.0
-    assert "gained ground on most" in first(P.gaining(up)) and "faster than all four" in first(P.gaining(up))
-    assert "lost ground to most" in first(P.gaining(down)) and "slower than all four" in first(P.gaining(down))
+    assert "faster than most of its peers" in first(P.gaining(up)) and "faster than all four" in first(P.gaining(up))
+    assert "slower than most of its peers" in first(P.gaining(down)) and "slower than all four" in first(P.gaining(down))
+    assert block(doc, "chart")["title"] == "Alpha Paints' sales growth is above the middle of its peers"
+    assert [c["key"] for c in block(doc, "table")["columns"]] == ["name", "g"]          # no market value is held for any of them: no blank column
+    near = who()
+    near["peers"]["figures"]["ALPHAPNT"].update(sales_cagr=9.6, market_cap=5000.0)
+    assert "at about the same pace as the middle of its peers" in first(P.gaining(near)) and "level with" in block(P.gaining(near), "chart")["title"] and "cap" in [c["key"] for c in block(P.gaining(near), "table")["columns"]]
     assert P.gaining(who(peers=None)) is None
 
 
@@ -64,9 +70,29 @@ def ratios(v, year="FY26"):
 NEAR = {"BETAPNT": ("Beta Paints", ratios(7.0)), "GAMMAPNT": ("Gamma Coatings", ratios(12.0)), "DELTAPNT": ("Delta Colours", ratios(20.0, "FY25")), "EPSPNT": ("Epsilon Paints", None)}
 
 
+def books():
+    """The shape the site serves, every line of it invented: Rs crore, sales and margin growing evenly."""
+    fin = copy.deepcopy(real("TITAN")["fin"])
+    fin["meta"]["symbol"] = "ALPHAPNT"
+    for part in (fin["yearly"], fin["quarterly"]):
+        for name, table in part.items():
+            if not isinstance(table, dict) or "rows" not in table:
+                continue
+            size, n = (1000.0 if part is fin["yearly"] else 400.0), max(len(v) for v in table["rows"].values())
+            for i in range(n) if name == "pl" else ():
+                rev, op = size * (1 + 0.1 * i), 0.095 - 0.003 * (n - 1 - i)          # the margin widens a little every period, to 9.5%
+                line = {"revenue": 1.0, "other_income": 0.01, "total_income": 1.01, "expenses": 1 - op, "operating_profit": op, "finance_costs": 0.005, "depreciation": 0.02, "profit_before_tax": op - 0.015,
+                        "tax": (op - 0.015) / 4, "net_profit": (op - 0.015) * 3 / 4, "eps": op / 10}
+                for k, vals in table["rows"].items():
+                    vals[i] = round(rev * line[k], 2) if k in line else None
+            if name != "pl":
+                table["rows"] = {k: [None] * len(v) for k, v in table["rows"].items()}
+    return fin
+
+
 def margin(near=None):
-    """A real company's lines beside made-up peers."""
-    return answermeasure.measure([{**real("TITAN"), "words": None, "ratios": ratios(9.5), "near": near or NEAR}], "How does Titan's operating margin compare with its peers?")
+    """A made-up company's lines beside made-up peers."""
+    return answermeasure.measure([{"symbol": "ALPHAPNT", "name": "Alpha Paints", "short": "Alpha Paints", "lender": False, "words": None, "fin": books(), "ratios": ratios(9.5), "near": near or NEAR}], "How does Alpha Paints' operating margin compare with its peers?")
 
 
 def named():
@@ -77,8 +103,8 @@ def named():
 
 def test_a_margin_asked_against_the_peers_gives_theirs_on_one_year():
     doc = margin()
-    assert D.validate(doc) == [] and first(doc).startswith("Titan Company's operating margin was 9.5% in FY26, above one of the two peers FinLit holds it for (7.0% to 12.0%).")
-    assert [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]] == ["Gamma Coatings", "Titan Company", "Beta Paints"]          # another year's figure is not set beside these
+    assert D.validate(doc) == [] and first(doc).startswith("Alpha Paints' operating margin was 9.5% in FY26, above one of the two peers FinLit holds it for: theirs were 7.0% and 12.0%.")
+    assert [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]] == ["Gamma Coatings", "Alpha Paints", "Beta Paints"]          # another year's figure is not set beside these
     alone = margin({"BETAPNT": NEAR["BETAPNT"]})
     assert "against 7.0% at Beta Paints, the one peer" in first(alone)
 
