@@ -1,0 +1,4119 @@
+{
+ "schema": 1,
+ "doc_id": "K054",
+ "path": "/learn/knowledge/mutual-funds/hybrid-mutual-funds",
+ "title": "Hybrid Mutual Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "How shares, debt, gold and futures are mixed inside one scheme, how the share level decides the tax, what resetting the mix does, and how each kind of hybrid fell and recovered.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A hybrid mutual fund keeps shares and debt in one scheme, sometimes with gold or futures, in a mix that its SEBI category limits. In 2020 the middle aggressive hybrid fund fell 28.89% from its high and the middle conservative one 11.91%.",
+   "body_html": "<p>One word on the label covers seven kinds of fund that behave very differently. One kind lives mostly from bond interest, another from the small gap between a share and its future. What this document sets out:</p>\n<ul><li><b>The share level comes first.</b> It explains most of how far a hybrid can fall, and the category name gives the range. A large holding in shares can still mean little market risk when futures are sold against it.</li>\n<li><b>Tax follows what the fund owns, on a yearly average.</b> At least 65% in listed shares of domestic companies brings the tax rates of a share fund. More than 65% in debt brings the holder's slab rate, for units bought on or after 1 April 2023. Between the two lies a third treatment.</li>\n<li><b>The mix is reset inside the fund.</b> The holder pays no tax when the manager moves money from shares to bonds. Resetting brings the share part back to its chosen level. It added to the result in one of the three worked paths here and took away from it in two.</li>\n<li><b>The debt side can hurt too.</b> On 5 March 2020 three Nippon India hybrid funds lost between 8.46% and 9.48% in one day, the day their Yes Bank bonds were valued at zero. The middle fund of each category hardly moved. That the bonds caused the falls is FinLit's reading.</li>\n<li><b>Arbitrage funds had few bad months.</b> The middle fund was below zero in 3 of 224 months. Losses are rare in this record, and they are not ruled out.</li></ul><p>AMFI counted 192 open-ended hybrid schemes on 30 November 2026, with ₹12,16,554.64 crore and 2.30 crore folios. The sections below explain the kinds, the arithmetic, the law and the record. They do not rank funds.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A hybrid fund is one mutual fund scheme that invests in more than one kind of asset, most often shares and debt, and gives the holder a single NAV for the whole mix.",
+   "body_html": "<p>The holder owns units, not a slice of shares plus a slice of bonds. Every rise and fall, every interest payment and every cost of both parts ends up in the same NAV. If the shares lose and the bonds gain on the same day, the holder sees only the sum.</p>\n<p>That sum is why such funds exist. Shares and bonds often move by different amounts at different times, and bonds pay interest in the meantime. A fund that has both tends to fall less than its share part alone. It also tends to rise less.</p>\n<h3>What the word \"hybrid\" does and does not say</h3>\n<p>In SEBI's scheme list hybrid is a group beside equity, debt, life cycle and other schemes. The group has seven categories. <a href=\"/learn/economy/mutual-fund-categories\">Mutual fund categories explained</a> lists the limits of each, and <a href=\"/learn/knowledge/mutual-funds/mutual-fund-categories-in-india\">Mutual Fund Categories in India</a> tells how the system was built. The word alone does not say:</p>\n<ul><li>how much is in shares: 10% is enough in one category and 80% is allowed in another;</li>\n<li>how large the companies are: SEBI's hybrid rows set no split between large, mid-size and small ones;</li>\n<li>how good the bonds are: the rows set no minimum rating;</li>\n<li>how the units are taxed.</li></ul><p>The fund's own papers answer those four questions, and the later sections show where to find them.</p>\n<h3>From \"balanced fund\" to seven names</h3>\n<p>The older name in this field is \"balanced fund\". SEBI's circular of 6 October 2017 brought set categories, with \"balanced hybrid\" as one of seven. Since 6 November 2020 a scheme carries the name of its category. FinLit found no list that shows what each fund was before 2018, so older figures in this document are those of today's funds traced back.</p>\n<h3>One fund or two?</h3>\n<p>A person can also build a mix from a share fund and a debt fund. The difference is who does the work and who pays tax on it. Inside a hybrid the manager resets the mix. With two funds the holder does, and each sale may bring a tax bill. How a whole household divides its money is a wider question, told in <a href=\"/learn/knowledge/corporate-finance/portfolio-diversification-and-asset-allocation\">portfolio diversification and asset allocation</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A hybrid fund works by holding a mix inside set limits, letting prices push it out of line, and then trading back towards the target, all within one scheme.",
+   "body_html": "<h3>What each part brings</h3>\n<p>The share part brings growth and most of the swings. The debt part brings interest, smaller swings from interest rates, and the risk that a borrower does not pay. Where futures are sold against shares, the pair earns a spread and adds little market movement. Gold and silver, where allowed, follow their own prices.</p>\n<p>Take ₹1,00,000 with 65% in shares and 35% in debt. If shares lose 30% in a year and debt earns 7%, the shares shrink to ₹45,500 and the debt grows to ₹37,450. The mix is worth ₹82,950. It is no longer 65/35, because shares are now 54.85% of it.</p>\n<h3>Resetting the mix, in three paths</h3>\n<p>To return to 65% the fund moves ₹8,417.50 from debt into shares. Whether that pays depends on what comes next. The table takes the same ₹1,00,000 for two years. Debt earns 7% each year. The returns are assumed, and costs and tax are left out.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Path of shares</th><th>Left alone</th><th>Reset to 65/35 after year one</th><th>Effect of the reset</th></tr></thead><tbody><tr><td>Down 30%, then all the way back</td><td>₹1,05,071.50</td><td>₹1,08,089.77</td><td>+₹3,018.27</td></tr><tr><td>Down 20%, then down 20% again</td><td>₹81,671.50</td><td>₹80,013.02</td><td>−₹1,658.48</td></tr><tr><td>Up 20%, then up 20% again</td><td>₹1,33,671.50</td><td>₹1,33,287.02</td><td>−₹384.48</td></tr></tbody></table></div><p>The reset helped in the first path, because shares were bought before a recovery. In the second it put ₹6,142.50 more into shares just before they fell again. In the third it took ₹2,957.50 out of shares that went on rising. So the reset is no source of extra return by itself. What it does in every path is put the share part back at 65% on the day of the reset. Prices move it again afterwards. In the third path the mix that was left alone ended with 70.02% in shares, more than the reset one. In the first path it was the other way round.</p>\n<p>A study of US data shows how far a mix can drift. In its data from 1927 on, a 60/40 mix that was never reset reached 76% in shares by 1929 and 32% by 1932. The same study found that a mix reset every month lost about 5 percentage points more in the fall of 2007 to 2009 than one left alone. Its authors work for or advise an asset manager. Rules for how often to reset a whole portfolio are in <a href=\"/learn/knowledge/corporate-finance/portfolio-rebalancing\">portfolio rebalancing</a>.</p>\n<h3>Why the reset costs the holder no tax</h3>\n<p>The income of a registered mutual fund is exempt under Schedule VII of the Income-tax Act, 2025. When the fund sells shares at a profit to buy bonds, the holder has sold nothing. Tax comes later, on selling units or on a payout.</p>\n<p>Compare the third path with two separate funds. The person sells ₹2,957.50 of the share fund after a rise of 20%. The gain in that slice is ₹492.92. Held for less than a year, it is taxed at 20%, and with 4% cess the bill is ₹102.53. The sum is small here. It grows with the size of the shift and the gain. Trades inside a fund are not free either: brokerage, taxes on trades and price impact come out of the NAV.</p>\n<h3>How a share holding can carry little market risk</h3>\n<p>An arbitrage trade has two legs. The scheme document of Bandhan's arbitrage fund gives an example: buy a share at ₹430 and sell its future at ₹432. If both are kept until the future expires, the two prices meet, and the fund keeps ₹2 whichever way the market goes. That is 0.47% of the price for the period, before costs.</p>\n<p>The same page shows how it can go wrong. If the fund has to close early, with the share at ₹430 and the future at ₹433, the pair makes a loss. The document adds that large withdrawals may force such early closing, so that a spread already locked in is never earned. <a href=\"/learn/knowledge/financial-instruments/futures-and-forwards\">Futures and forwards</a> covers the contract itself.</p>\n<h3>When the market breaks the limits</h3>\n<p>Prices can push a fund outside the range in its own document without any trade. SEBI calls this a passive breach and gives 30 business days to correct it. The house's investment committee may add up to 60 more. If the breach lasts beyond that, the house may launch no new scheme, and it may charge nothing for leaving the scheme in question until the mix is back in line. If the 30 business days end with more than 10% of the scheme's assets still out of line, holders are told by SMS and by email or letter.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "SEBI's hybrid group has seven categories, and they fall into three families: fixed ranges of shares and debt, free or many-asset mixes, and funds that hedge most of their shares.",
+   "body_html": "<h3>What the circular says of each kind</h3>\n<p>The words in quotation marks are from the Master Circular of 20 March 2026, paragraph 3.8.3. The last column compares them with the circular of October 2017.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Category</th><th>How SEBI describes it</th><th>Changed since 2017?</th></tr></thead><tbody><tr><td>Conservative hybrid</td><td>\"investing predominantly in debt instruments\"</td><td>Limits unchanged</td></tr><tr><td>Balanced hybrid</td><td>\"investing only in equity and debt instruments\", and \"No Arbitrage would be permitted in this scheme\"</td><td>Limits unchanged; the word \"only\" was added in 2026. In 2017 a house could offer this or the aggressive kind</td></tr><tr><td>Aggressive hybrid</td><td>\"investing predominantly in equity and equity related instruments\"</td><td>Limits unchanged</td></tr><tr><td>Dynamic asset allocation or balanced advantage</td><td>\"Investment in equity/ debt that is managed dynamically\"</td><td>No limits then or now. The words \"investing in debt and equity instruments only\" were added in 2026</td></tr><tr><td>Multi asset allocation</td><td>At least three asset classes, each with 10% or more</td><td>Same floor. Foreign securities are not a separate class</td></tr><tr><td>Arbitrage</td><td>\"Scheme following arbitrage strategy\", with 65% in equity and equity related instruments</td><td>A list of permitted debt was added in 2026</td></tr><tr><td>Equity savings</td><td>65% in equity and equity related instruments and 10% in debt</td><td>A range for net equity, 15% to 40%, was added in 2026</td></tr></tbody></table></div><p>The arbitrage row does not say \"hedged\". It asks for an arbitrage strategy and for 65% in equity and equity related instruments, a group that includes equity derivatives. That the shares are matched by futures follows from the strategy.</p>\n<h3>Fixed ranges: conservative, balanced, aggressive</h3>\n<p>These three differ mainly in how much is in shares. Real holdings on 30 November 2026 show how much variety the ranges leave:</p>\n<ul><li>SBI Aggressive Hybrid Fund had 77.34% in shares: 61.64% in large companies, 15.70% in mid-size ones and none in small ones. In the Aditya Birla Sun Life fund of the same category, small companies made up 11.76% of the share part and mid-size ones 19.47%.</li>\n<li>SBI Balanced Hybrid Fund, started on 31 August 2026, had 57.05% in shares, and half of that, 28.52% of assets, was in small companies.</li>\n<li>SBI Conservative Hybrid Fund had 24.68% in shares, 13.25% of assets in small companies. ICICI Prudential's conservative fund had 24.77% net in shares and 71.43% in debt.</li></ul><p>\"Balanced\" and \"conservative\" describe the split between shares and debt. They promise nothing about the size of the companies.</p>\n<h3>Free and many-asset mixes: dynamic and multi asset</h3>\n<p>A dynamic fund has no fixed split. ICICI Prudential's had 58.64% net in shares on 30 November 2026 and Aditya Birla Sun Life's had 79.73%, in the same category on the same day. The models behind such figures are told in <a href=\"/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds\">Balanced Advantage and Dynamic Asset Allocation Funds</a>.</p>\n<p>A multi asset fund adds a third class, in practice often gold and silver. ICICI Prudential's fund had 8.95% in a gold ETF, Aditya Birla Sun Life's 9.01%, SBI's 6.75% and Invesco's 10.81%. The share part ran from 42.83% (Invesco, shares held directly) to 68.76% (Aditya Birla Sun Life, net). <a href=\"/learn/knowledge/mutual-funds/multi-asset-allocation-funds\">Multi-Asset Allocation Funds</a> treats them in full.</p>\n<h3>Hedged funds: arbitrage and equity savings</h3>\n<p>An arbitrage fund sells futures against the shares it owns. ICICI Prudential's fund had 67.82% in equity, 16.63% in debt, 14.84% in other fund units and 0.70% in cash. SBI's had 74.76% in equity.</p>\n<p>An equity savings fund is built in three layers: hedged shares, open shares and debt. The gross figure hides this. ICICI Prudential's fund showed 70.99% in shares, and only 18.13% after the futures. In Invesco's fund, of 70.04% in shares 38.64% was hedged and 31.40% was not. Two funds with the same gross share figure can therefore react very differently to a falling market.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "A few simple formulas show what a hybrid fund really holds, how far it fell, what it costs and whether its yearly average passes the tax test.",
+   "body_html": "<h3>Net equity and the hedged part</h3>\n<p><b>Net equity = shares held − shares covered by futures sold, as a percentage of net assets.</b> For ICICI Prudential Equity Savings Fund on 30 November 2026 the hedged part is 70.99% − 18.13% = 52.86% of assets, which is 74.5% of its shares. In a market fall of 10%, a rough guess of the damage from shares uses the 18.13%, not the 70.99%.</p>\n<h3>The yearly average for tax</h3>\n<p><b>Listed domestic shares for tax = the average, over the year, of twelve monthly averages of the opening and closing figures.</b> A fund with 68% for nine months and 58% for three averages 65.5% and passes. With 66% for nine months and 58% for three, the average is 64% and it does not. These are assumed figures. One factsheet shows one day only and cannot settle the test.</p>\n<h3>Fall and climb back</h3>\n<p><b>Largest fall = (low − earlier high) ÷ earlier high × 100.</b> The rise needed to get back is always larger than the fall in percentage terms. After the 28.89% of the middle aggressive hybrid in 2020, ₹1,00,000 had become ₹71,110, and it took a gain of 40.63% to return to the start. After the 11.91% of the middle conservative hybrid, ₹88,090 needed 13.52%.</p>\n<h3>Turnover</h3>\n<p>Turnover shows how much a fund trades in a year against its size. Shares and derivatives together, it was 12.25 times at ICICI Prudential's arbitrage fund on 30 November 2026, 11.68 at SBI's and 15.71 at Invesco's. For aggressive hybrids it was 1.10 at ICICI Prudential and 0.88 at SBI. Hedges expire and have to be renewed, so an arbitrage fund trades far more. Houses may count turnover in different ways, and <a href=\"/learn/knowledge/mutual-funds/portfolio-turnover-and-concentration\">portfolio turnover and concentration</a> explains the definitions.</p>\n<h3>Base and total expense ratio</h3>\n<p>Since April 2026 the base expense ratio leaves out brokerage up to a cap, transaction costs and levies. In a fund that trades much, the gap to the total can be wide. SBI's regular plans in November 2026:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>SBI scheme</th><th>Base ratio</th><th>Total ratio</th><th>Gap, percentage points</th></tr></thead><tbody><tr><td>Aggressive hybrid</td><td>1.11%</td><td>1.38%</td><td>0.27</td></tr><tr><td>Conservative hybrid</td><td>1.23%</td><td>1.48%</td><td>0.25</td></tr><tr><td>Equity savings</td><td>1.26%</td><td>2.00%</td><td>0.74</td></tr><tr><td>Arbitrage</td><td>0.76%</td><td>1.95%</td><td>1.19</td></tr></tbody></table></div><p>The arbitrage fund has the lowest base ratio in the table and the second highest total. Reading only the base ratio would miss most of its cost. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> explains both figures.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "India's rules for hybrid funds set the ranges, limit derivatives, define when units are taxed like a share fund's, and leave the choice of shares and bonds to the fund house.",
+   "body_html": "<h3>Two tests that share the number 65%</h3>\n<p>SEBI and the tax law both use 65%, and they do not measure the same thing.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>SEBI's test</th><th>The tax law's test</th></tr></thead><tbody><tr><td>What counts</td><td>Equity and equity related instruments. These include equity derivatives and, since 1 January 2026, REIT units</td><td>Equity shares of domestic companies listed on a recognised stock exchange</td></tr><tr><td>Measured on</td><td>Total assets in the scheme's stated mix; net assets in the fee rules</td><td>The fund's total proceeds</td></tr><tr><td>When</td><td>The limits apply to the running portfolio, with time to correct a passive breach</td><td>Annual average of the monthly averages of the opening and closing figures</td></tr><tr><td>What it decides</td><td>The category, and the limit for expenses</td><td>How the holder's gain is taxed</td></tr></tbody></table></div><p>The tax words are in section 198(8) of the Income-tax Act, 2025 (earlier section 112A), which applies from the tax year 2026-27. They name listed domestic shares and nothing else. By FinLit's reading, foreign shares, REITs, InvITs, gold and silver do not count. A fund with 66% in \"equity\" for SEBI, of which 3% is REITs, would have 63% for tax on that reading. The section speaks of shares held and does not mention futures sold on them. FinLit reads this as the reason why funds with most of their shares hedged can aim to be taxed like share funds.</p>\n<p>Can a fund that buys other funds pass? Only under a stricter test where the units it buys are traded on a recognised exchange: 90% of its money in such units, and 90% of that fund's money in listed domestic shares.</p>\n<h3>Which treatment a hybrid gets</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Tax group</th><th>Usual hybrid kinds</th><th>Gain on sale</th></tr></thead><tbody><tr><td>Equity oriented: 65% or more in listed domestic shares</td><td>Aggressive, arbitrage, equity savings; dynamic and multi asset only if the average is there</td><td>Up to 12 months: 20% (section 196, earlier section 111A). Longer: 12.5% on the part above ₹1,25,000 a tax year (section 198)</td></tr><tr><td>In between</td><td>Balanced; many-asset mixes that miss both tests</td><td>Up to 24 months: slab rate. Longer: 12.5% without indexation (section 197, earlier section 112)</td></tr><tr><td>Specified mutual fund: more than 65% in debt and money market instruments</td><td>Conservative</td><td>Slab rate at any holding period for units bought on or after 1 April 2023 (section 76, earlier section 50AA)</td></tr></tbody></table></div><p>The middle column is FinLit's reading of SEBI's ranges beside the Act. No official text sorts the categories this way. A conservative hybrid has 75% to 90% in debt, so its average lies above 65%. A balanced hybrid has 40% to 60% on each side and so meets neither test. For debt the Act uses another average, that of the daily closing figures. The scheme document says which treatment a fund aims for.</p>\n<p>Conservative hybrid units bought before 1 April 2023 are outside section 76. They count as long-term after 24 months and are then taxed at 12.5%. Until the Finance (No. 2) Act, 2024 the law looked at shares and not at debt: a fund with not more than 35% in domestic shares was a specified fund. UTI's document quotes that wording; FinLit did not open the 2023 Act.</p>\n<h3>The same gain, three bills</h3>\n<p>Take a gain of ₹3,00,000 on units bought after 1 April 2023 and sold after more than 24 months, with no other gains, no surcharge and 4% cess:</p>\n<ul><li>equity oriented fund: 12.5% on ₹1,75,000, or ₹22,750 with cess;</li>\n<li>in-between fund: 12.5% on the whole gain, or ₹39,000;</li>\n<li>specified mutual fund, holder in the 30% slab: ₹93,600.</li></ul><p>The tax rules look at the fund's holdings and the holding period. They say nothing about which fund suits anyone. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> covers losses, surcharge and special cases.</p>\n<h3>Payouts</h3>\n<p>Under the income distribution cum capital withdrawal option a payout can come out of the investor's own capital, and the account statement has to show the split. The payout is taxed at the holder's slab rate, and a resident has 10% deducted once it passes ₹10,000 a year. From the tax year 2026-27 no deduction, not even for interest on borrowed money, is allowed against such income. A monthly payout is therefore not a promise of income. <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">Growth and IDCW compared</a> shows how the NAV drops by what is paid.</p>\n<h3>Limits on what goes inside</h3>\n<ul><li>All positions together, derivatives included, may not pass 100% of net assets. Hedges that meet SEBI's conditions are left out of the count.</li>\n<li>The residual part of a hybrid may go into InvITs (not in arbitrage funds), exchange traded commodity derivatives, and gold and silver ETFs. A scheme may put up to 10% of its NAV in InvITs. A hybrid other than a multi asset fund may put up to 10% in commodity derivatives, and a multi asset fund up to 30%.</li>\n<li>The debt part of an arbitrage fund is limited to certificates of deposit, government securities of up to 1 year and units of liquid, money market or other funds with a Macaulay duration under 1 year.</li>\n<li>Conservative hybrids pay 25 basis points of their assets into the Corporate Debt Market Development Fund, a backstop for the bond market.</li></ul><h3>What the holder is shown</h3>\n<p>Each scheme carries one of six risk levels on the Risk-o-meter, reviewed every month. For a hybrid the level is worked out from everything in the portfolio, shares and bonds alike. SEBI's own worked example in the annexure is a multi asset scheme. Two hybrids of one category can therefore carry different levels. Fund houses also publish each month how far their hybrid schemes overlap with one another.</p>\n<h3>What changed in 2026</h3>\n<p>SEBI's paper of 18 July 2025 proposed the range for equity savings funds and a short debt list for arbitrage funds. The circular of 26 February 2026 brought in both. The Master Circular of 20 March 2026 changed the debt list again: certificates of deposit and short fund units came in, and repo of government bonds, named in February, is not in it. It also changed the arbitrage exposure that an equity savings fund states from \"Maximum\" to \"Minimum\". Existing schemes had until 26 August 2026.</p>\n<p>The 2017 line that let a house run \"either an Aggressive Hybrid fund or Balanced fund\" does not appear in the 2026 text. FinLit reads this as leaving a house free to run both, though the circular does not say so in words. SBI and ICICI Prudential each showed both kinds in November 2026.</p>\n<h3>The tax on futures</h3>\n<p>The Finance Act, 2026 raised securities transaction tax on the sale of a future from 0.02% to 0.05%. The section prints no start date, and the list of start dates in section 1(2) does not name it. FinLit reads it as in force from assent, 30 March 2026. For a fund that sells one future a month on its whole hedged part, a simple count gives 0.60% of that part a year instead of 0.24%. Real funds do not all renew monthly, and the count leaves out other costs and any change in the spread.</p>\n<h3>Changes already announced</h3>\n<p>Unfilled limit orders already pass from normal trading into the closing auction, except stop loss orders and those outside its price limits. From 8 February 2027 iceberg orders, large orders that show only a part of their size, will be carried over too if their price is inside those limits, unless the trader has opted out. From 1 April 2027 a person entitled to receive fund income without tax deducted may also give the declaration electronically to the depository where the units are kept, if the section's condition on listing is met. A common advertisement code for fund houses and others starts on 8 April 2027. None of the three alters the ranges of shares and debt.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Other countries sort mixed funds by broader bands or by their name, and a preliminary US study links the resetting of mixes to heavy withdrawals from bond funds.",
+   "body_html": "<h3>United Kingdom: bands by the highest share level</h3>\n<p>The Investment Association, the industry body, sorts mixed funds into sectors. Three of them carry ranges for shares: 0% to 35%, 20% to 60%, and 40% to 85%. The first asks for at least 45% in investment-grade bonds and cash together, and the second for at least 30% in bonds and cash. These are sorting rules of an industry body, not of the regulator. The bands overlap, so a fund with 50% in shares fits two of them. India's ranges for the conservative, balanced and aggressive kinds do not overlap, and they leave gaps, such as 25% to 40%.</p>\n<h3>Euro area: a definition for statistics</h3>\n<p>The European Central Bank's list of funds calls a fund mixed when it invests in both equity and bonds \"with no prevailing policy in favour of one or the other instrument\". On that wording an Indian balanced hybrid is a mixed fund. A conservative hybrid, which invests mainly in debt, may not be.</p>\n<h3>United States: names, and mixes that change with age</h3>\n<p>A US rule asks a fund whose name suggests a focus on a type of investment for a policy to keep at least 80% of its assets in it in normal times. The regulator's paper of 2023 says that a name such as \"balanced\" needs no such policy. Another common form there is the target date fund. Its mix grows more conservative as a chosen year comes near, along a planned glide path. India's hybrid group has no such kind. The life cycle funds that SEBI added in 2026 stand in a group of their own.</p>\n<h3>When many funds reset at once</h3>\n<p>In March 2020 US bond funds saw heavy withdrawals. A Federal Reserve staff working paper, marked preliminary, looked at funds of funds that hold both shares and bonds. Share prices had fallen, so these funds had too little in shares against their fixed mix. They sold bond funds to buy shares. The paper puts them behind a third of the money that left US bond funds that month, although their own investors took out only $16 billion.</p>\n<p>The paper uses US data for 2010 to 2023. It does not measure India, and FinLit found no Indian study of the kind. It points to one thing that a holder of a single fund cannot see: a mix that is reset can add to selling in the asset that has fallen less.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Real cases show what the category limits, the hedges and the debt part of hybrid funds did when rules changed, when money left and when borrowers failed.",
+   "body_html": "<h3>The rules of 2017 and the money that left</h3>\n<p>SEBI's circular of October 2017 sorted hybrids into seven kinds, in six rows, and let a house keep either a balanced or an aggressive fund. The circular gives its aim as schemes that can be compared. AMFI's monthly files, read from April 2019, count the two kinds in one row until July 2026. That row lost ₹21,551.90 crore net in 2019-20 and ₹25,847.01 crore in 2020-21. In 2025-26 it took in ₹15,899.39 crore.</p>\n<p>AMFI gives no reason for the outflows, and this document claims none. The case matters for reading old records. A name on a chart may stay the same while the limits behind it have changed.</p>\n<h3>March 2020: the hedged funds see the largest withdrawals</h3>\n<p>Hybrid schemes lost ₹36,459.58 crore net in March 2020, the largest monthly outflow of the 92 months read. Arbitrage funds were ₹33,767.24 crore of it. Their NAVs did not fall that month: the middle fund gained 0.28%.</p>\n<p>The weak months came later. In June 2020 the middle arbitrage fund lost 0.14% and in July 0.10%, and all 18 funds in the record were below zero in both months. FinLit found no primary paper that proves the cause. Money then came back: ₹26,908.29 crore net over the financial year 2020-21.</p>\n<p>What can be read from this is narrow. Withdrawals from a hedged fund can be large and sudden, and a loss, when it comes, need not come in the same month.</p>\n<h3>Failed bonds inside three hybrids of one house, 2019 to 2026</h3>\n<p>Nippon India Mutual Fund, earlier Reliance Mutual Fund, shows how the debt part can hurt a fund whose name speaks of shares.</p>\n<ul><li><b>April 2019.</b> Reliance Home Finance and Reliance Commercial Finance were cut to C or D on 26 April. The house put the cost on 30 April at 3.34% of NAV in its Equity Hybrid Fund, 0.86% in its Hybrid Bond Fund and 0.47% in its Equity Savings Fund.</li>\n<li><b>September 2019.</b> CARE cut Reliance Capital to D on 20 September. The house proposed to stop purchases in the Equity Hybrid and Equity Savings funds from 23 September and to make segregated portfolios, or side pockets, from 25 September.</li>\n<li><b>March 2020.</b> Yes Bank tier 1 bonds stood at zero in all three funds on 5 March. Side pockets were approved from 6 March, after ICRA cut the bank to D.</li></ul><p>The one-day falls of 5 March 2020 can be measured from AMFI's NAVs. The names below are today's. The papers read do not give the bonds' value the day before. That the bonds caused these falls is FinLit's reading: they stood at zero that day, and the middle funds hardly moved.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund</th><th>NAV before</th><th>NAV on 5 March 2020</th><th>Change</th><th>Middle fund of the category that day</th></tr></thead><tbody><tr><td>Nippon India Aggressive Hybrid</td><td>₹50.3853</td><td>₹45.6095</td><td>−9.48%</td><td>+0.15% (25 funds)</td></tr><tr><td>Nippon India Equity Savings</td><td>₹11.1727</td><td>₹10.2280</td><td>−8.46%</td><td>+0.09% (18 funds)</td></tr><tr><td>Nippon India Conservative Hybrid</td><td>₹40.8786</td><td>₹37.2304</td><td>−8.92%</td><td>−0.01% (16 funds)</td></tr></tbody></table></div><p>The way back differed. From the low of March 2020 the aggressive fund took 318 days to regain its high of that year, the equity savings fund 444 and the conservative fund 651. The middle fund of each category took 231, 176.5 and 119.5. On 30 November 2026 all three stood at their highest NAV so far.</p>\n<p>The pockets lasted longer than the falls. On 15 October 2026 the house still listed them. Two bonds had face values of ₹63.00 crore and ₹815.30 crore in the aggressive fund and ₹30.00 crore and ₹109.30 crore in the conservative one. The equity savings fund had one of ₹73.90 crore. A face value is what the bond promised, not what holders will get. The dispute over those bonds is told in <a href=\"/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds\">Corporate Bond and Banking & PSU Funds</a>, and the bonds themselves in <a href=\"/learn/knowledge/financial-instruments/perpetual-bonds-and-at1-instruments\">perpetual bonds and AT1 instruments</a>.</p>\n<h3>Vodafone Idea reaches two conservative hybrids, February 2020</h3>\n<p>CARE cut Vodafone Idea to BB−, below investment grade, in February 2020. Nippon India Hybrid Bond Fund had 3.15% of its net assets in one of its bonds on 16 February. UTI Regular Savings Fund had 2.59%, or ₹50.88 crore. Both houses made side pockets with effect from 17 February. Holders got equal units in a pocket that they could not redeem and that pays out as money comes in. <a href=\"/learn/knowledge/mutual-funds/credit-risk-funds\">Credit Risk Funds</a> tells what was recovered later.</p>\n<p>Set beside it a smaller holding. Tata Hybrid Equity Fund had 0.66% of its assets in DHFL bonds when these were marked down by 75% on 4 June 2019. Its NAV fell 0.50% that day. That is about what the size of the holding and the mark-down give when multiplied.</p>\n<h3>A net share that moves while the gross one stands still, 2024 to 2026</h3>\n<p>ICICI Prudential Balanced Advantage Fund had 31.8% net in shares on 30 September 2024 and 58.64% on 30 November 2026. On the factsheet dates read, its shares before futures stayed between 66.20% and 67.92% of assets. Someone who looked only at the gross figure would have seen no change. <a href=\"/learn/knowledge/mutual-funds/balanced-advantage-and-dynamic-asset-allocation-funds\">The page on dynamic funds</a> follows such moves in detail.</p>\n<h3>A new closing price, August 2026</h3>\n<p>From 3 August 2026 the closing price of shares with derivatives came from an auction at the end of the day, in place of the average of the last 30 minutes. SEBI names fund NAVs among the uses of the closing price. Two of the ten sharpest single days in the arbitrage record since April 2008 came soon after: 26 August 2026 (−0.26%) and 29 September 2026 (−0.24%).</p>\n<p>That is a matter of timing only. No paper read here says that the auction caused those days, and the sharpest of the ten, 1 June 2020 (−0.43%), came long before it. From 7 December 2026 SEBI changed the session's hours, and expiry-day settlement went back to the average of the last 30 minutes of normal trading.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Hybrid funds change what a holder lives through in a market fall, and their flows move money between shares, bonds and futures on a large scale.",
+   "body_html": "<h3>How far each kind fell</h3>\n<p>The table gives the largest fall from a high inside each period for the middle fund of the category. The number of funds is in brackets. Large cap funds and corporate bond funds are there as yardsticks for shares and bonds. These are FinLit's sums from AMFI's NAVs, and they show the past only.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Category</th><th>2008 and 2009</th><th>2020</th><th>2024 and 2025</th><th>January to November 2026</th></tr></thead><tbody><tr><td>Large cap (equity)</td><td>−56.63% (12)</td><td>−36.57% (24)</td><td>−16.78% (30)</td><td>−14.19% (32)</td></tr><tr><td>Aggressive hybrid</td><td>−51.64% (12)</td><td>−28.89% (25)</td><td>−13.54% (29)</td><td>−10.85% (29)</td></tr><tr><td>Balanced hybrid</td><td>no fund</td><td>no fund</td><td>−7.65% (2)</td><td>−7.75% (2)</td></tr><tr><td>Multi asset</td><td>−8.03% (4)</td><td>−27.33% (6)</td><td>−9.33% (15)</td><td>−10.92% (33)</td></tr><tr><td>Equity savings</td><td>−7.02% (1)</td><td>−17.27% (18)</td><td>−4.65% (21)</td><td>−4.25% (24)</td></tr><tr><td>Conservative hybrid</td><td>−13.50% (11)</td><td>−11.91% (16)</td><td>−2.96% (18)</td><td>−3.61% (18)</td></tr><tr><td>Arbitrage</td><td>−0.54% (7)</td><td>−0.61% (18)</td><td>−0.24% (26)</td><td>−0.45% (34)</td></tr><tr><td>Corporate bond (debt)</td><td>−5.58% (5)</td><td>−2.92% (16)</td><td>−0.54% (21)</td><td>−0.73% (21)</td></tr></tbody></table></div><p>The figures for 2008 and 2009 rest on few funds, and one of them on a single fund. They belong to today's categories traced back, at a time when the limits did not exist. The middle multi asset fund fell 8.03% then, but one of the four, ICICI Prudential's, fell 54.43%. The dynamic category is left out here because its own page measures it with other dates.</p>\n<p>The middle fund hides the spread. In 2020 aggressive hybrids lost between 25.54% and 41.29%, conservative ones between 8.03% and 19.05%, and equity savings funds between 8.48% and 26.40%.</p>\n<h3>How long the way back took</h3>\n<p>After the low of March 2020 the middle aggressive hybrid needed 231 days to regain its high of that year, and the middle conservative hybrid 119.5. After the fall of 2008 the middle aggressive hybrid needed 585 days and the slowest one 2,122. The two waits show that the speed of 2020 is not a rule.</p>\n<p>Another count uses one day, 30 November 2026, and each fund's own highest NAV so far. At that high stood 18 of 30 aggressive hybrids, 11 of 18 conservative ones, all 25 equity savings funds, 37 of 38 arbitrage funds and 3 of 4 balanced ones. Of 37 multi asset funds 3 did, and the middle one was 3.04% below.</p>\n<h3>What a holder might have met in a bad year</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Category</th><th>Worst one-year return of any fund</th><th>Funds counted</th><th>Worst three-year return a year</th><th>Funds counted</th></tr></thead><tbody><tr><td>Aggressive hybrid</td><td>−57.98%</td><td>29</td><td>−10.74%</td><td>29</td></tr><tr><td>Multi asset</td><td>−45.66%</td><td>31</td><td>−2.94%</td><td>15</td></tr><tr><td>Equity savings</td><td>−28.40%</td><td>24</td><td>−7.18%</td><td>21</td></tr><tr><td>Conservative hybrid</td><td>−17.52%</td><td>18</td><td>−2.35%</td><td>18</td></tr><tr><td>Arbitrage</td><td>+1.55%</td><td>33</td><td>+2.46%</td><td>25</td></tr></tbody></table></div><p>These are the single worst readings at any month-end in the whole record, so they describe an extreme and not a usual year. Balanced hybrids are left out because only two have a record that long.</p>\n<h3>Where the money is</h3>\n<p>Hybrid schemes had ₹3,36,206.62 crore in April 2019 and ₹12,16,554.64 crore in November 2026, 3.62 times as much. New money and market gains are both in that figure. <a href=\"/learn/economy/mutual-fund-and-sip-flows\">Mutual fund and SIP flows</a> follows the monthly numbers. By financial year the net flow swings widely:</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Financial year</th><th>All hybrid schemes, net, ₹ crore</th><th>Of which arbitrage, ₹ crore</th></tr></thead><tbody><tr><td>2019-20</td><td>−23,766.43</td><td>+1,683.00</td></tr><tr><td>2020-21</td><td>−2,935.89</td><td>+26,908.29</td></tr><tr><td>2022-23</td><td>−18,813.08</td><td>−35,171.33</td></tr><tr><td>2023-24</td><td>+1,44,953.79</td><td>+90,846.10</td></tr><tr><td>2025-26</td><td>+1,54,817.73</td><td>+50,060.30</td></tr></tbody></table></div><p>The table leaves out 2021-22 and 2024-25, when all hybrids together took in money. In some years arbitrage funds decide the total, as in 2022-23. Their three largest monthly outflows all came in March: ₹33,767.24 crore in 2020, ₹21,113.70 crore in 2026 and ₹12,157.56 crore in 2023. Not every March was like that. AMFI's files give no reason. In November 2026 they took in ₹5,845.29 crore while the other hybrids together lost ₹3,061.86 crore. A headline about \"hybrid inflows\" can therefore be mostly about arbitrage.</p>\n<p>Month-end and average figures also differ. For November 2026 the average was ₹12,84,751.09 crore, well above the month-end figure.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The main risks of a hybrid fund are the size of its share part, the quality of its debt part, hedges that may not pay, and a label that says less than it seems to.",
+   "body_html": "<ul><li><b>Share risk.</b> The middle aggressive hybrid lost more than half its value in 2008 and 2009, 51.64% against 56.63% for the middle large cap fund. A cushion of 20% to 35% in debt softens a crash and does not stop it.</li>\n<li><b>Credit risk.</b> A bond that fails can cost several per cent in a day. FinLit reads the falls of 5 March 2020 that way. An investor who reads only the share column would not see it coming.</li>\n<li><b>Interest rate risk.</b> When rates rise, the prices of bonds already issued fall. A conservative hybrid has up to 90% in debt and carries this risk with its share risk. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds</a> explains it.</li>\n<li><b>Both parts can fall together.</b> All 16 corporate bond funds in the record reached the low of their largest fall of 2020 in March, the same month as the share funds. The mix helps only as far as the parts move differently.</li>\n<li><b>Small companies in a careful-sounding fund.</b> More than half of the share part of SBI's conservative hybrid was in small companies on 30 November 2026.</li>\n<li><b>Hedge risk.</b> A spread can be thin, can widen before expiry, or can be lost if withdrawals force early closing. Scheme documents also name basis risk, the chance that share and future do not move in step.</li>\n<li><b>Tax can change with the holdings.</b> A fund that drops below 65% in listed shares on its yearly average changes group, whatever its name.</li>\n<li><b>One price for the whole mix.</b> Units stand for everything in the fund, so nobody can leave the bond part and stay in the share part.</li></ul>\n<h3>Small losses in arbitrage funds are normal</h3>\n<p>Since January 2019 the middle arbitrage fund fell on 653 of 1,950 days. Its months were nearly always above zero: 3 of 224 were below, in June 2020, July 2020 and July 2022. Single funds did worse. At least one was below zero in 17 of those months, and the weakest month of any fund was −1.04%, in December 2009. The fund also has a debt part of its own, with risks of its own.</p>\n<p>A short stay can cost money for another reason: SBI's and ICICI Prudential's arbitrage funds charged 0.25% on units sold within 15 days in November 2026. <a href=\"/learn/knowledge/mutual-funds/exit-load-redemption-and-settlement\">The page on redemption</a> explains such charges.</p>\n<h3>What this record cannot show</h3>\n<p>Merged and closed schemes are missing from it, so it leans towards funds that survived. It says nothing about the next fall.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "A hybrid fund can be followed with a few figures from its factsheet, its monthly portfolio and its scheme document.",
+   "body_html": "<ul><li><b>Share level, gross and net.</b> Both, with the date. A change in the net figure is a change in risk.</li>\n<li><b>Size of companies.</b> The split between large, mid-size and small ones in the share part.</li>\n<li><b>The debt part.</b> Ratings, average maturity, and the largest single borrower. A borrower at 3% of assets can cost 3% of NAV.</li>\n<li><b>The tax line in the scheme document,</b> and the share of listed domestic shares through the year.</li>\n<li><b>Total expense ratio,</b> not only the base one, above all where turnover is high.</li>\n<li><b>Notices.</b> A passive breach of more than 30 business days is shown on the fund house's website. A change of limits means that the older record describes another fund.</li>\n<li><b>The Risk-o-meter.</b> It is worked out from everything in the portfolio and reviewed each month.</li></ul><h3>FinLit's live pages for this topic</h3>\n<p><a href=\"/learn/tools/mutual-funds-etfs\">Mutual funds & ETFs</a> lists schemes by type with their returns and costs. <a href=\"/learn/tools/mutual-fund-score\">The Mutual Fund Score</a> compares a fund with others of its own category and plan, so an arbitrage fund is not set against an aggressive hybrid. <a href=\"/learn/tools/mf-portfolio\">MF portfolio</a> shows where two funds have the same shares, which is useful when a hybrid stands beside a share fund. A score describes the past and is no forecast.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "These are short answers to common questions about hybrid mutual funds, with the terms of this page explained at the end.",
+   "body_html": "<p>Figures are those of the sections above, with the same dates.</p><details class=\"kd-dd\"><summary>What is a hybrid mutual fund?</summary><div><p>A hybrid mutual fund invests in more than one kind of asset, usually shares and debt, inside one scheme with one NAV. SEBI sorts such funds into seven categories, from mostly debt to mostly shares, and some also use futures or gold.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between balanced and aggressive hybrid funds?</summary><div><p>The balanced kind keeps 40% to 60% in shares and may not use arbitrage. The aggressive kind keeps 65% to 80% in shares and related instruments. By FinLit's reading of the law they also fall in different tax groups.</p></div></details><details class=\"kd-dd\"><summary>Which hybrid funds are taxed like equity funds?</summary><div><p>Those with at least 65% of their proceeds in listed shares of domestic companies, on a yearly average. Aggressive, arbitrage and equity savings funds usually aim for it. Dynamic and multi asset funds may land on either side, and the scheme document says which one is intended.</p></div></details><details class=\"kd-dd\"><summary>Why is a conservative hybrid fund taxed at the slab rate?</summary><div><p>Because more than 65% of it is in debt. Section 76 of the Income-tax Act, 2025 treats gains on such units, if bought on or after 1 April 2023, as short-term at any holding period. That the category falls under it is FinLit's reading of the two texts.</p></div></details><details class=\"kd-dd\"><summary>Is there tax when the fund shifts between shares and bonds?</summary><div><p>No tax falls on the holder at that moment, because the fund's own income is exempt and the holder has sold nothing. Tax comes on selling units or on a payout.</p></div></details><details class=\"kd-dd\"><summary>Kya arbitrage fund mein loss ho sakta hai?</summary><div><p>Haan, ho sakta hai, though it has been rare over full months. FinLit's record has the middle fund below zero in 3 of 224 months. On single days small falls are common, and at least one fund was below zero in 17 of those months.</p></div></details><details class=\"kd-dd\"><summary>Why does an equity savings fund move less than its share figure suggests?</summary><div><p>A large part of its shares is matched by futures sold, so gains and losses on that part cancel out. Of 70.99% in shares, ICICI Prudential's fund had 18.13% open to the market on 30 November 2026.</p></div></details><details class=\"kd-dd\"><summary>How much did hybrid funds fall in 2020?</summary><div><p>The middle aggressive hybrid fell 28.89% from its high, the middle equity savings fund 17.27%, the middle conservative hybrid 11.91% and the middle arbitrage fund 0.61%. Single funds did much worse than the middle one.</p></div></details><details class=\"kd-dd\"><summary>Can a bond default hurt a hybrid fund?</summary><div><p>Yes. Nippon India's aggressive hybrid lost 9.48% on 5 March 2020, the day its Yes Bank bonds were valued at zero. That the bonds caused the fall is FinLit's reading. The damage depends on how much of the fund is in the bond and how far it is marked down.</p></div></details><details class=\"kd-dd\"><summary>Does resetting the mix raise returns?</summary><div><p>Not by itself. It helped in one of the three worked paths on this page, where prices fell and came back, and cost money in the two where prices kept going the same way. What it does each time is bring the share part back to the chosen level.</p></div></details><h3>Glossary</h3><p>The terms are used here in the sense given below.</p><ul><li><b>Hybrid fund:</b> A scheme that puts money into two or more kinds of asset under one NAV.</li>\n<li><b>Equity related instruments:</b> In SEBI's fund rules, a group that includes convertible debentures, equity derivatives and REIT units beside plain shares.</li>\n<li><b>Gross equity:</b> The full value of shares in a fund, with hedged ones counted in.</li>\n<li><b>Net equity:</b> What is left of the share part once the shares matched by sold futures are taken off.</li>\n<li><b>Spread:</b> What an arbitrage trade tries to earn: the future's price less the share's, on the day both legs are opened.</li>\n<li><b>Rebalancing:</b> Trading a mix back to its target after prices have moved it.</li>\n<li><b>Passive breach:</b> A move outside a scheme's stated mix that comes from prices or withdrawals and not from the manager's own trades.</li>\n<li><b>Equity oriented fund:</b> A tax term: a fund that passes the yearly 65% test on listed domestic shares.</li>\n<li><b>Specified mutual fund:</b> A tax term: a fund with over 65% in debt and money market instruments, or a fund that puts 65% or more into units of such a fund.</li>\n<li><b>Segregated portfolio (side pocket):</b> A separate set of units for a bond that has failed, split off from the main fund.</li>\n<li><b>Residual portion:</b> The part of a hybrid scheme left after its main shares and debt limits are met.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "Indian rules here were read in SEBI's circulars, the Acts and the Gazette, apart from the few named below; holdings come from fund houses' papers, and the falls and one-year returns are FinLit's sums from AMFI's NAVs.",
+   "body_html": "<h3>How the 244 schemes were chosen</h3>\n<p>The list is AMFI's NAV file of 24 December 2026: every regular plan, growth row under the seven hybrid headings, with the large cap and corporate bond headings beside them. The rule was fixed before any NAV was looked at, and 244 schemes had a NAV by 30 November 2026. Three newer ones had none. Funds whose plan AMFI does not print were left out: PGIM India Arbitrage, UTI Balanced Hybrid and Motilal Oswal Large Cap. So was UTI's Unit Linked Insurance Plan, which has no growth option.</p>\n<p>For 60 rows FinLit held the house's own factsheet, dated 31 October or 30 November 2026, and all 60 NAVs matched. The other 184 rest on the plan name that AMFI prints. Schemes that merged or closed are missing. No list of mandates before 2018 was found, so the rows for 2008 and 2009 trace back today's categories.</p>\n<h3>How the falls were counted</h3>\n<p>A period is a set of calendar dates, for example 1 January to 31 December 2020. The fall is measured from the highest NAV inside it to the lowest NAV after that high, still inside it. A fund counts only if its NAV was there from the first days. The days back run from that low to the first NAV at or above the period's high, looked for up to 30 November 2026. \"Middle\" means the median. One-year and three-year returns are taken at each month-end.</p>\n<h3>Which portfolios were read</h3>\n<p>Holdings are those of ICICI Prudential, SBI, Aditya Birla Sun Life and Invesco, because their factsheets for 30 November 2026 opened to an ordinary visitor. They were not chosen by result. SBI's page gives shares without a net figure.</p>\n<h3>What was not found or not opened</h3>\n<ul><li>Payouts of balanced funds in 2017 and 2018: only press reports turned up, no paper from SEBI or AMFI, so the subject is left out.</li>\n<li>The cause of the arbitrage losses of June and July 2020 and of the sharp days of 2026.</li>\n<li>A start date in the Finance Act, 2026 for the higher tax on futures. That it applies from assent, 30 March 2026, is FinLit's reading.</li>\n<li>The Finance Act, 2023 and SEBI's circular of 5 October 2020 on payouts. Their content is quoted through a fund house's document or the Master Circular.</li>\n<li>Orders of SEBI or the tribunal about a hybrid fund: one web search limited to sebi.gov.in and sat.gov.in in December 2026 found none, which does not prove that there is none.</li>\n<li>For news of rules FinLit saw SEBI's lists of circulars from 27 October to 23 December 2026, of consultation papers from 11 August to 24 December 2026 and of press releases from 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</li></ul><h3>Assumed figures</h3>\n<p>The two-year paths, the tax examples and the monthly averages use round figures chosen by FinLit to show the arithmetic. They are not forecasts.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "paras 3.8 to 3.11, 6.16, 7.22, 12, 13.13 to 13.18; annexure 10",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "definitions; regulations 44, 66 and 67",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "annexure, hybrid table and note, pages 7 and 8",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "hybrid table and notes, pages 9 and 10; para 3, page 12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cp25",
+   "publisher": "SEBI",
+   "document": "Consultation paper on categorisation of mutual fund schemes",
+   "section": "hybrid table and proposals 10 to 12, pages 13 to 16",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2025/1752835259617.pdf",
+   "published": "2025-07-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reit25",
+   "publisher": "SEBI",
+   "document": "REITs as equity related instruments, HO/24/13/12(1)2025-IMD-POD-2/I/157/2025",
+   "section": "para 1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2025/1764328394148.pdf",
+   "published": "2025-11-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reb22",
+   "publisher": "SEBI",
+   "document": "Timelines for rebalancing of portfolios, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39",
+   "section": "paras 1 and 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reb25",
+   "publisher": "SEBI",
+   "document": "Timelines for rebalancing of portfolios in passive breaches, SEBI/HO/IMD/PoD2/P/CIR/2025/92",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750938257248.pdf",
+   "published": "2025-06-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "risk20",
+   "publisher": "SEBI",
+   "document": "Product labelling: Risk-o-meter, SEBI/HO/IMD/DF3/CIR/P/2020/197",
+   "section": "paras 2 and 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2020/1602580413614.pdf",
+   "published": "2020-10-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "name20",
+   "publisher": "SEBI",
+   "document": "Introduction of Flexi Cap Fund, SEBI/HO/IMD/DF3/CIR/P/2020/228",
+   "section": "para 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604664277439.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "let",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "items 111 and 114, pages 131 and 133",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cas1",
+   "publisher": "SEBI",
+   "document": "Closing auction session in the equity cash segment, HO/47/11/11(3)2025-MRD-POD2/I/2765/2026",
+   "section": "paras 1, 2, 4 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf",
+   "published": "2026-01-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "cas2",
+   "publisher": "SEBI",
+   "document": "Review of the closing auction session, HO/47/11/11(3)2025-MRD-POD2/I/23843/2026",
+   "section": "paras 4 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "start date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ita",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 72, 76, 196, 197, 198, 393; Schedule VII",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa26",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Finance Act, 2026 (No. 4 of 2026)",
+   "section": "sections 1, 2, 44, 84(c), 159; First Schedule",
+   "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf",
+   "published": "2026-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Parliament of India (Gazette)",
+   "document": "The Finance (No. 2) Act, 2024",
+   "section": "sections 21, 30 and 31",
+   "url": "https://egazette.gov.in/WriteReadData/2024/256436.pdf",
+   "published": "2024-08-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utisai",
+   "publisher": "UTI Mutual Fund",
+   "document": "Statement of Additional Information dated 30 June 2026",
+   "section": "taxation, pages 204 and 206",
+   "url": "https://portal.amfiindia.com/spages/sai28.pdf",
+   "published": "2026-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "amfi",
+   "publisher": "AMFI",
+   "document": "Monthly reports, April 2019 to November 2026 (92 files)",
+   "section": "hybrid schemes block of each file; address given is November 2026",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "navall",
+   "publisher": "AMFI",
+   "document": "Latest NAV of all schemes",
+   "section": "hybrid, large cap and corporate bond headings, regular growth rows",
+   "url": "https://portal.amfiindia.com/spages/NAVAll.txt",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "regular growth rows named in the fact, to 30 November 2026",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "hybrid schemes, PDF pages 122 to 141",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic2402",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, February 2024",
+   "section": "Balanced Advantage Fund, page 50",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2023-2024/complete-factsheet-for-february-2024.pdf",
+   "published": "2024-02-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic2409",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, September 2024",
+   "section": "Balanced Advantage Fund, page 51",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2024-2025/Complete%20Factsheet%20September%202024.pdf",
+   "published": "2024-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic2503",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, March 2025",
+   "section": "Balanced Advantage Fund, page 54",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2024-2025/Complete%20Factsheet%20March%202025.pdf",
+   "published": "2025-03-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ic2506",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, June 2025",
+   "section": "Balanced Advantage Fund, page 55",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Historic%20Factsheets/2025-2026/Complete%20Factsheet%20June%202025.pdf",
+   "published": "2025-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icbaf",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Presentation on ICICI Prudential Balanced Advantage Fund",
+   "section": "pages 9, 10 and 12; data to 31 October 2025",
+   "url": "https://www.icicipruamc.com/blob/sebi-repo/Advertisements/2025/November/Filing%20date%2028-11-2025/Release%20date%2025-11-2025/Advertisement/Annexure%204-%20Presentation%20on%20ICICI%20Prudential%20Balanced%20Advantage%20Fund.pdf",
+   "published": "2025",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "hybrid snapshot and scheme pages, PDF pages 60 to 75",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslfs",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "hybrid snapshot, page 105; arbitrage returns, page 108",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "hybrid schemes, pages 60 to 72",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bansid",
+   "publisher": "Bandhan Mutual Fund",
+   "document": "Scheme Information Document, Bandhan Arbitrage Fund",
+   "section": "pages 14, 38 and 39",
+   "url": "https://www.sebi.gov.in/sebi_data/mutualfundfile/jun-2025/1750152195652.pdf",
+   "published": "2025-05-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mirsid",
+   "publisher": "Mirae Asset Mutual Fund",
+   "document": "Scheme Information Document, Mirae Asset Arbitrage Fund",
+   "section": "pages 11 and 22",
+   "url": "https://www.miraeassetmf.co.in/docs/default-source/sid/2-sid-mirae-asset-arbitrage-fund-may2025.pdf",
+   "published": "2025-05-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rhf19",
+   "publisher": "Reliance Mutual Fund (now Nippon India)",
+   "document": "Update on rating actions on Reliance Home Finance and Reliance Commercial Finance",
+   "section": "table of NAV impact",
+   "url": "https://mf.nipponindiaim.com/Documents/Update-on-RHF-and-RCF-rating-actions-and-its-impact.pdf",
+   "published": "2019",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rcl19",
+   "publisher": "Reliance Mutual Fund (now Nippon India)",
+   "document": "Update on Reliance Equity Hybrid Fund and Reliance Equity Savings Fund",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/Documents/UpdateonRelianceEquityHybridFundRelianceEquitySavingsFund.pdf",
+   "published": "2019-09-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipyb",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Yes Bank), after trustee approval",
+   "section": "page 1, table of bonds",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Press-Release-2-Yes-Bank.pdf",
+   "published": "2020-03-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nip26",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Update on issuers rated below investment grade, 15 October 2026",
+   "section": "page 1, table",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Update-on-Issuers-rated-Below-Investment-Grade-15-October-2026.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utivod1",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Vodafone Idea), after trustee approval",
+   "section": "page 1, table of exposures",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Segregation%20of%20Porfolio-%20vodafone-%20180220%28after%20Trustee%20approval%2920200218-07232120220510-124150.pdf?VersionId=HcmZMZest1Ie7njx0LjnMPfa4I14xi0S",
+   "published": "2020-02-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tatad",
+   "publisher": "Tata Mutual Fund",
+   "document": "Exposure of Tata Mutual Fund to DHFL, Update",
+   "section": "whole note",
+   "url": "https://www.tatamutualfund.com/system/files/2023-06/exposure-of-tmf-to-dhfl%20-%20update%20-%20-7-june-19.pdf",
+   "published": "2019-06-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "feds",
+   "publisher": "Federal Reserve Board (staff working paper)",
+   "document": "Funds of Funds' Portfolio Rebalancing during the COVID-19 Crisis, FEDS 2025-106",
+   "section": "full paper; abstract page 2",
+   "url": "https://www.federalreserve.gov/econres/feds/files/2025106pap.pdf",
+   "published": "2025-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "jpm20",
+   "publisher": "Journal of Portfolio Management (copy on an author's university page)",
+   "document": "Strategic Rebalancing, Multi-Asset Special Issue 2020",
+   "section": "full paper",
+   "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P145_Strategic_rebalancing.pdf",
+   "published": "2020",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dol",
+   "publisher": "United States Department of Labor",
+   "document": "Target Date Retirement Funds: Tips for ERISA Plan Fiduciaries",
+   "section": "page 1",
+   "url": "https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/fact-sheets/target-date-retirement-funds.pdf",
+   "published": "2013-02",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "names",
+   "publisher": "United States Securities and Exchange Commission, Federal Register",
+   "document": "Investment Company Names, final rule, 88 FR 70436 (17 CFR 270.35d-1)",
+   "section": "pages 70447 and 70509",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-11/pdf/2023-20793.pdf",
+   "published": "2023-10-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ia",
+   "publisher": "The Investment Association (United Kingdom)",
+   "document": "Fund sector definitions",
+   "section": "Mixed Investment sectors; the page prints no date, so the day of reading is given",
+   "url": "https://www.theia.org/industry-data/fund-sectors/definitions",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecb",
+   "publisher": "European Central Bank",
+   "document": "Definitions of attributes on the investment funds list, October 2018",
+   "section": "investment policy, mixed",
+   "url": "https://www.ecb.europa.eu/stats/pdf/money/definitionsofattributesontheIFslisten201810.pdf",
+   "published": "2018-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipvod2",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Vodafone Idea), after trustee approval",
+   "section": "page 1, table of holdings",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Press-Release-2.pdf",
+   "published": "2020-02-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit calculation from published figures",
+   "document": "FinLit calculations for this document",
+   "section": "worked sums with assumed inputs; method in the Sources section",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "seg18",
+   "publisher": "SEBI",
+   "document": "Creation of segregated portfolio in mutual fund schemes, SEBI/HO/IMD/DF2/CIR/P/2018/160",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2018/1545995832816.pdf",
+   "published": "2018-12-28",
+   "read": "2026-12-27"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "Conservative hybrid fund: 10% to 25% of total assets in equity and equity related instruments, 75% to 90% in debt. Type line: \"An open ended hybrid scheme investing predominantly in debt instruments\".",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 1, page 36",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "Balanced hybrid fund: 40% to 60% in equity and 40% to 60% in debt. \"No Arbitrage would be permitted in this scheme.\" Type line: \"An open ended balanced scheme investing only in equity and debt instruments\".",
+   "value": 40,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 2, pages 36 and 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "Aggressive hybrid fund: 65% to 80% in equity and equity related instruments, 20% to 35% in debt. Type line: \"An open ended hybrid scheme investing predominantly in equity and equity related instruments\".",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 3, page 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "Balanced advantage or dynamic asset allocation fund: \"Investment in equity/ debt that is managed dynamically\". The circular sets no lower or upper limit for either.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3 row 4, page 37",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f005",
+   "text": "Multi asset allocation fund: at least three asset classes with at least 10% in each of the three. Foreign securities are not a separate asset class.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 5, page 37, and note (b), page 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "Arbitrage fund: follows an arbitrage strategy, with at least 65% of total assets in equity and equity related instruments. Debt is limited to certificates of deposit, government securities up to 1 year, and units of liquid, money market or other funds with Macaulay duration under 1 year, \"for meeting liquidity and margin requirements\". No InvITs.",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 6, pages 37 and 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "Equity savings fund: at least 65% in equity and equity related instruments, net long equity 15% to 40%, at least 10% in debt. Minimum arbitrage, hedged and unhedged shares are stated in the scheme document.",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 7, page 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "The residual part of a hybrid fund may go into InvITs (not in arbitrage funds), exchange traded commodity derivatives, gold ETFs and silver ETFs, within the ceilings for each.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3 note (a), page 38",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "The 2017 circular let a fund house offer \"either an Aggressive Hybrid fund or Balanced fund\", not both.",
+   "value": null,
+   "unit": null,
+   "source": "c17",
+   "locator": "annexure, hybrid schemes note, page 8",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f010",
+   "text": "The hybrid table and notes of the 2026 Master Circular carry no such either/or line. FinLit reads this as leaving a house free to run both; the circular does not say so in words.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 3.8.3, pages 36 to 38, read whole",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "SBI Mutual Fund, which runs an aggressive hybrid fund, started SBI Balanced Hybrid Fund on 31 August 2026; ICICI Prudential also shows both kinds in its November 2026 factsheet.",
+   "value": null,
+   "unit": null,
+   "source": "sbifs",
+   "locator": "PDF page 68 (inception date); ICICI pages 122 and 140",
+   "as_of": "2026-11-30",
+   "also": [
+    "icfs"
+   ]
+  },
+  {
+   "id": "f012",
+   "text": "In 2017 the equity savings row had no range for net equity, and the arbitrage row no limits on its debt part. The 2026 text added both.",
+   "value": null,
+   "unit": null,
+   "source": "c17",
+   "locator": "annexure, hybrid table, pages 7 and 8",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f014",
+   "text": "SEBI had proposed the net equity range for equity savings funds and the narrow debt list for arbitrage funds in a consultation paper of 18 July 2025.",
+   "value": null,
+   "unit": null,
+   "source": "cp25",
+   "locator": "hybrid table and proposals 10 and 11, pages 14 and 15",
+   "as_of": "2025-07-18"
+  },
+  {
+   "id": "f015",
+   "text": "Since 1 January 2026 REITs count as equity related instruments for funds; InvITs stay hybrid instruments.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 13.13.1 and 13.13.2, pages 216 and 217",
+   "as_of": "2026-01-01",
+   "also": [
+    "reit25"
+   ]
+  },
+  {
+   "id": "f016",
+   "text": "InvIT limits: a fund house may hold up to 10% of the units of one issuer; a scheme may put up to 10% of its NAV in InvITs and 5% in one issuer.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.13.5, page 217",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f017",
+   "text": "Commodity derivatives: a hybrid fund other than multi asset may put up to 10% of NAV in them, a multi asset fund up to 30%; one commodity up to 10%.",
+   "value": 30,
+   "unit": "% of NAV",
+   "source": "mc26",
+   "locator": "para 13.16, pages 221 and 222",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f018",
+   "text": "All positions of a scheme together, derivatives included, may not pass 100% of net assets. Hedging positions that meet the conditions are left out of the count.",
+   "value": 100,
+   "unit": "% of net assets",
+   "source": "mc26",
+   "locator": "paras 13.18.1 and 13.18.6, pages 226 and 227",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f019",
+   "text": "After a passive breach of its stated mix a scheme has 30 business days to come back. The Investment Committee may add up to 60. After that the house may start no new scheme and charge nothing for leaving that one.",
+   "value": 30,
+   "unit": "business days",
+   "source": "mc26",
+   "locator": "para 3.11, pages 41 to 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f020",
+   "text": "If the part out of line is more than 10% of the scheme's assets when the 30 business days end, investors are told by SMS and by email or letter. Breaches beyond 30 business days are shown on the website.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.11, pages 41 to 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f022",
+   "text": "The Risk-o-meter of a hybrid fund is worked from everything it holds. SEBI's own worked example in the annexure is a multi asset scheme.",
+   "value": null,
+   "unit": null,
+   "source": "mc26",
+   "locator": "para 6.16; annexure 10, example, page 441",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f023",
+   "text": "Conservative hybrid funds are among the schemes that pay into the Corporate Debt Market Development Fund: 25 basis points of assets.",
+   "value": 25,
+   "unit": "basis points",
+   "source": "let",
+   "locator": "item 111, page 131",
+   "as_of": "2023-05-23"
+  },
+  {
+   "id": "f024",
+   "text": "SEBI's fee rules call a scheme equity oriented when at least 65% of net assets is in equity and equity related instruments. The tax law uses a narrower test (listed shares of domestic companies).",
+   "value": 65,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "definitions, page 3",
+   "as_of": "2026-10-10",
+   "also": [
+    "ita"
+   ]
+  },
+  {
+   "id": "f025",
+   "text": "Base expense ratio limits: equity oriented schemes from 2.10% on the first ₹500 crore to 0.95% on the last slab; other schemes from 1.85% to 0.70%. Brokerage, transaction cost and levies come on top.",
+   "value": 2.1,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(7), pages 56 and 57",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f026",
+   "text": "Brokerage charged over the base ratio is capped at 0.06% of a cash trade and 0.02% of a derivatives trade.",
+   "value": 0.02,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 66(9), page 57",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f027",
+   "text": "A payout under the income distribution cum capital withdrawal option can come \"out of investors capital\". The offer document has to say so, and the account statement has to split income from capital. Payment is due within 7 working days of the record date.",
+   "value": 7,
+   "unit": "working days",
+   "source": "mc26",
+   "locator": "paras 12.2 to 12.4, page 194",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f029",
+   "text": "Tax law calls a fund equity oriented when at least 65% of its total proceeds is in equity shares of domestic companies listed on a recognised stock exchange. A fund of funds needs 90% in such funds, which must themselves hold 90%.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 198(8), pages 222 and 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f030",
+   "text": "The 65% is measured as the annual average of the monthly averages of the opening and closing figures. One day below 65% does not decide it.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "section 198(8), pages 222 and 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f031",
+   "text": "The words of that test name listed shares of domestic companies only. By FinLit's reading, foreign shares, REITs, InvITs, gold and silver do not count towards the 65%.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "section 198(8), pages 222 and 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f032",
+   "text": "Units of an equity oriented fund held over 12 months: gains above ₹1,25,000 a tax year are taxed at 12.5%.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101) and 198, pages 20 to 22, 222 and 223",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f033",
+   "text": "Units of an equity oriented fund held up to 12 months: gains are taxed at 20%.",
+   "value": 20,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101) and 196, pages 20 to 22, 220 and 221",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f034",
+   "text": "A hybrid fund that is neither equity oriented nor a specified mutual fund: gains are long-term after 24 months and taxed at 12.5% without indexation; up to 24 months they are taxed at the slab rate.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "sections 2(101), 72 and 197, pages 20 to 22, 221 and 222",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f035",
+   "text": "A specified mutual fund has more than 65% of its total proceeds in debt and money market instruments, or at least 65% in units of such a fund. Units bought on or after 1 April 2023 give short-term gains however long they are held.",
+   "value": 65,
+   "unit": "%",
+   "source": "ita",
+   "locator": "section 76, pages 123 and 124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f036",
+   "text": "That share is the annual average of the daily closing figures, not the monthly method used for equity oriented funds.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "section 76(5), page 124",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f037",
+   "text": "Before the change the law called a fund specified when not more than 35% of its proceeds was in shares of domestic companies. UTI prints that wording; the 2023 Act itself was not opened.",
+   "value": 35,
+   "unit": "%",
+   "source": "utisai",
+   "locator": "page 206, quoting the Finance Act, 2023",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f038",
+   "text": "The Finance (No. 2) Act, 2024 replaced it with the debt test from 1 April 2026 in the text of the section, which is assessment year 2026-27, that is income of 2025-26. UTI words the same start as 1 April 2025.",
+   "value": null,
+   "unit": null,
+   "source": "fa24",
+   "locator": "section 21(b), page 23",
+   "as_of": "2024-08-16",
+   "also": [
+    "utisai"
+   ]
+  },
+  {
+   "id": "f039",
+   "text": "A conservative hybrid fund has 75% to 90% in debt by its category, so its average lies above 65% and it falls in the specified group (FinLit's reading of the two texts together).",
+   "value": 75,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 1, page 36, with section 76 of the Act",
+   "as_of": "2026-03-20",
+   "also": [
+    "ita"
+   ]
+  },
+  {
+   "id": "f040",
+   "text": "A balanced hybrid fund has 40% to 60% in debt and 40% to 60% in equity. It meets neither 65% test, so it is taxed in between (FinLit's reading).",
+   "value": 60,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.3 row 2, pages 36 and 37, with sections 76 and 198",
+   "as_of": "2026-03-20",
+   "also": [
+    "ita"
+   ]
+  },
+  {
+   "id": "f041",
+   "text": "Units of a debt-heavy hybrid bought before 1 April 2023 are outside section 76: long-term after 24 months, 12.5% without indexation.",
+   "value": 24,
+   "unit": "months",
+   "source": "ita",
+   "locator": "sections 2(101), 72, 76 and 197",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f042",
+   "text": "For sales from 23 July 2024 the long-term rate on equity oriented units went from 10% to 12.5%, with a yearly limit of ₹1,25,000.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "fa24",
+   "locator": "section 31, amending section 112A",
+   "as_of": "2024-07-23"
+  },
+  {
+   "id": "f043",
+   "text": "Health and education cess is 4% of the tax and surcharge. The surcharge on gains under sections 196, 197 and 198 stops at 15%.",
+   "value": 4,
+   "unit": "%",
+   "source": "fa26",
+   "locator": "section 2 and First Schedule, pages 9, 29, 86 and 87",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f044",
+   "text": "The income of a registered mutual fund is exempt, so gains the fund makes when it shifts between shares and bonds are not taxed at the fund. The holder is taxed on selling units or on a payout.",
+   "value": null,
+   "unit": null,
+   "source": "ita",
+   "locator": "Schedule VII, serial 20, page 535",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f045",
+   "text": "Income paid out on units is taxed at the holder's slab rate. A resident has 10% deducted when it passes ₹10,000 a year. Nothing is deducted on a resident's capital gain from units.",
+   "value": 10000,
+   "unit": "₹ a year",
+   "source": "ita",
+   "locator": "section 393(1) Table serial 4(i), page 400; 393(4) serial 4, page 411",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f046",
+   "text": "From the tax year 2026-27 no deduction, interest included, is allowed against dividend income or income from fund units.",
+   "value": null,
+   "unit": null,
+   "source": "fa26",
+   "locator": "section 44, page 43",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f049",
+   "text": "The Finance Act, 2026 raised securities transaction tax on the sale of a future from 0.02% to 0.05%, on the sale of an option from 0.1% to 0.15% and on an exercised option from 0.125% to 0.15%. The section prints no start date and section 1(2) does not list it; FinLit reads it as in force from assent, 30 March 2026.",
+   "value": 0.05,
+   "unit": "%",
+   "source": "fa26",
+   "locator": "section 159, page 78; section 1(2), page 1",
+   "as_of": "2026-03-30"
+  },
+  {
+   "id": "f050",
+   "text": "ICICI Prudential Arbitrage Fund: equity 67.82% of net assets, debt 16.63%, fund units 14.84%, cash 0.70%. Assets ₹36,220.42 crore. Charge on units sold within 15 days 0.25%.",
+   "value": 67.82,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "PDF pages 125 and 126",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f051",
+   "text": "ICICI Prudential Equity Savings Fund: shares 70.99% gross, but only 18.13% net of the futures sold against them; debt 12.44%.",
+   "value": 18.13,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "PDF pages 131 and 132",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f052",
+   "text": "Aditya Birla Sun Life Equity Savings Fund: net equity 25.55%, arbitrage 45.57%, debt and cash 24.39%, REITs 3.09%, InvITs 1.40%.",
+   "value": 25.55,
+   "unit": "%",
+   "source": "abslfs",
+   "locator": "page 105",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f053",
+   "text": "Invesco India Equity Savings Fund: shares 70.04%, of which 38.64% is hedged and 31.40% is not.",
+   "value": 31.4,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "pages 67 to 69",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f054",
+   "text": "Invesco India Arbitrage Fund showed hedged shares of 62.99% on 30 November 2026, with 18.12% in fund units and 16.96% in certificates of deposit. That is one day; the tax test is a yearly average. Why the share stood there is not stated.",
+   "value": 62.99,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "page 60",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f055",
+   "text": "SBI Arbitrage Fund: equity 74.76%, money market 9.74%, other assets 15.50%; ₹40,931.17 crore at month end.",
+   "value": 74.76,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 61",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f056",
+   "text": "Total turnover on 30 November 2026, shares and derivatives together: arbitrage funds 12.25 times (ICICI Prudential), 11.68 (SBI), 10.15 (Aditya Birla Sun Life), 15.71 (Invesco); aggressive hybrid 1.10 (ICICI Prudential) and 0.88 (SBI).",
+   "value": 12.25,
+   "unit": "times",
+   "source": "icfs",
+   "locator": "turnover boxes, ICICI PDF pages 122 to 126; SBI pages 62 and 74; ABSL page 105; Invesco page 60",
+   "as_of": "2026-11-30",
+   "also": [
+    "sbifs",
+    "abslfs",
+    "invfs"
+   ]
+  },
+  {
+   "id": "f057",
+   "text": "Base expense ratios, regular plans, ICICI Prudential: aggressive 1.22%, balanced advantage 1.14%, multi asset 1.06%, equity savings 0.83%, arbitrage 0.78%, conservative 1.43%, balanced hybrid 1.50%.",
+   "value": 0.78,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "PDF pages 122 to 141",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f058",
+   "text": "SBI Mutual Fund, regular plans, base ratio and total ratio: aggressive 1.11% and 1.38%; arbitrage 0.76% and 1.95%; equity savings 1.26% and 2.00%; conservative 1.23% and 1.48%; balanced advantage 1.28% and 1.66%. The gap is brokerage, transaction cost and levies.",
+   "value": 1.95,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 61",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f059",
+   "text": "Charge for a quick exit from arbitrage funds: 0.25% within 15 days at SBI and up to 15 days at ICICI Prudential; none at Aditya Birla Sun Life.",
+   "value": 0.25,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "SBI PDF page 62; ICICI PDF page 126; ABSL page 105",
+   "as_of": "2026-11-30",
+   "also": [
+    "icfs",
+    "abslfs"
+   ]
+  },
+  {
+   "id": "f060",
+   "text": "SBI Aggressive Hybrid Fund: shares 77.34% of assets, made of large companies 61.64% and mid-size 15.70%, with no small ones. Assets ₹92,378.48 crore.",
+   "value": 15.7,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 61",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f061",
+   "text": "Aditya Birla Sun Life Aggressive Hybrid Fund: net equity 76.96%, debt 21.12%. Of the shares, 19.47% are mid-size and 11.76% small companies.",
+   "value": 11.76,
+   "unit": "% of the shares",
+   "source": "abslfs",
+   "locator": "page 105",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "SBI Balanced Hybrid Fund: shares 57.05% of assets, of which small companies 28.52, large 21.43 and mid-size 7.10 percentage points. A name with \"balanced\" says nothing about company size.",
+   "value": 28.52,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 61",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f063",
+   "text": "SBI Conservative Hybrid Fund: shares 24.68% of assets, more than half of it (13.25) in small companies; corporate debt 65.21%, bonds below AA 2.71%.",
+   "value": 13.25,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 61",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "ICICI Prudential Conservative Hybrid Fund: net equity 24.77%, debt 71.43%, of which government securities 17.65%.",
+   "value": 24.77,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "PDF pages 134 and 135",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f065",
+   "text": "ICICI Prudential Multi-Asset Fund: net equity 67.19%, gold ETF 8.95%, commodities 4.12% (gold futures 2.64%), debt 13.38%, REITs 0.91%, InvITs 0.38%.",
+   "value": 8.95,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "PDF pages 137 and 138",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f066",
+   "text": "Aditya Birla Sun Life Multi Asset Allocation Fund: net equity 68.76%, gold ETF 9.01%, silver ETF 1.57%, debt 14.30%.",
+   "value": 9.01,
+   "unit": "%",
+   "source": "abslfs",
+   "locator": "page 105",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f067",
+   "text": "SBI Multi Asset Allocation Fund: equity 54.62%, SBI Gold ETF 6.75% and SBI Silver ETF 3.59% among the named holdings.",
+   "value": 6.75,
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "PDF pages 60 and 72",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "Invesco India Multi Asset Allocation Fund: shares 42.83%, gold ETF 10.81%, silver ETFs 2.41%, international 10.97%, InvITs 5.60%.",
+   "value": 10.81,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "page 72",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f069a",
+   "text": "ICICI Prudential Balanced Advantage Fund, shares as a part of net assets: 40.1% net, 66.22% before futures.",
+   "value": null,
+   "unit": "",
+   "source": "ic2402",
+   "locator": "page 50",
+   "as_of": "2024-02-29"
+  },
+  {
+   "id": "f069b",
+   "text": "ICICI Prudential Balanced Advantage Fund, shares as a part of net assets: 31.8% net, 67.92% before futures.",
+   "value": null,
+   "unit": "",
+   "source": "ic2409",
+   "locator": "page 51",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f069c",
+   "text": "ICICI Prudential Balanced Advantage Fund, shares as a part of net assets: 40.9% net, 67.38% before futures.",
+   "value": null,
+   "unit": "",
+   "source": "ic2503",
+   "locator": "page 54",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f069d",
+   "text": "ICICI Prudential Balanced Advantage Fund, shares as a part of net assets: 41.3% net, 66.20% before futures.",
+   "value": null,
+   "unit": "",
+   "source": "ic2506",
+   "locator": "page 55",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f069",
+   "text": "ICICI Prudential Balanced Advantage Fund, net equity: 40.1% on 29 February 2024, 31.8% on 30 September 2024, 40.9% on 31 March 2025, 41.3% on 30 June 2025, 46.3% on 31 October 2025 and 58.64% on 30 November 2026.",
+   "value": 58.64,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "pages 50, 51, 54, 55 of the older factsheets; presentation page 10; November 2026 PDF page 128",
+   "as_of": "2026-11-30",
+   "also": [
+    "ic2402",
+    "ic2409",
+    "ic2503",
+    "ic2506",
+    "icbaf"
+   ]
+  },
+  {
+   "id": "f070",
+   "text": "On the factsheet dates the same fund's shares before hedging stayed between 66% and 68% of assets: 66.22%, 67.92%, 67.38%, 66.20% and 67.48%. Futures sold against them moved the net share.",
+   "value": 67.48,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "same pages as the fact before",
+   "as_of": "2026-11-30",
+   "also": [
+    "ic2402",
+    "ic2409",
+    "ic2503",
+    "ic2506"
+   ]
+  },
+  {
+   "id": "f071",
+   "text": "The fund house's chart of net equity since March 2010 runs from 30.1% (2018) to 77.7% (2015-16), with an average of 50.5% to October 2025.",
+   "value": 50.5,
+   "unit": "%",
+   "source": "icbaf",
+   "locator": "pages 10 and 12",
+   "as_of": "2025-10-31"
+  },
+  {
+   "id": "f072",
+   "text": "Aditya Birla Sun Life Balanced Advantage Fund had net equity of 79.73% on the same day, with arbitrage of 0.43%. Two funds of one category can stand far apart.",
+   "value": 79.73,
+   "unit": "%",
+   "source": "abslfs",
+   "locator": "page 105",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "How the spread is earned: the fund buys a share in the cash market and sells the same number in futures at a higher price; the gap is locked in if both are held to expiry. One fund's example: spot ₹430, future ₹432.",
+   "value": 2,
+   "unit": "₹",
+   "source": "bansid",
+   "locator": "page 14",
+   "as_of": "2025-05-29"
+  },
+  {
+   "id": "f075",
+   "text": "The same document shows a loss: closing early with spot at ₹430 and the future at ₹433 gives a negative return on the pair.",
+   "value": null,
+   "unit": null,
+   "source": "bansid",
+   "locator": "page 14",
+   "as_of": "2025-05-29"
+  },
+  {
+   "id": "f076",
+   "text": "It warns that large redemptions may force the fund to undo positions before expiry at a worse gap, so that locked in profit is not earned.",
+   "value": null,
+   "unit": null,
+   "source": "bansid",
+   "locator": "pages 38 and 39",
+   "as_of": "2025-05-29"
+  },
+  {
+   "id": "f077",
+   "text": "Another fund house names basis risk and high turnover among the risks of its arbitrage fund.",
+   "value": null,
+   "unit": null,
+   "source": "mirsid",
+   "locator": "pages 11 and 22",
+   "as_of": "2025-05-31"
+  },
+  {
+   "id": "f078",
+   "text": "Aditya Birla Sun Life Arbitrage Fund, regular plan, to 30 November 2026: 6.17% over 1 year, 6.72% a year over 3 years, 6.17% over 5 and 5.70% over 10. Its benchmark made 7.43% in 1 year.",
+   "value": 6.17,
+   "unit": "% a year",
+   "source": "abslfs",
+   "locator": "page 108",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "From 3 August 2026 the closing price of shares with derivatives came from an auction at the end of the day, no longer from the average of the last 30 minutes. SEBI lists fund NAVs among the uses of the closing price.",
+   "value": null,
+   "unit": null,
+   "source": "cas1",
+   "locator": "paras 1, 2.2, 4.1 and 6.1",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "f080",
+   "text": "SEBI reviewed it in a paper of 12 September 2026. From 7 December 2026 the auction runs from 3:30 to 3:40 p.m., derivatives trade to 3:45 p.m., and expiry day settlement went back to the average of the last 30 minutes of normal trading.",
+   "value": null,
+   "unit": null,
+   "source": "cas2",
+   "locator": "paras 4 and 6.1",
+   "as_of": "2026-12-07",
+   "also": []
+  },
+  {
+   "id": "f081",
+   "text": "Reliance Home Finance and Reliance Commercial Finance were cut to grade C or D on 26 April 2019. The fund house gave the NAV cost on 30 April 2019: Equity Hybrid Fund 3.34%, Hybrid Bond Fund 0.86%, Equity Savings Fund 0.47%.",
+   "value": 3.34,
+   "unit": "% of NAV",
+   "source": "rhf19",
+   "locator": "table of impact",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f082",
+   "text": "CARE cut Reliance Capital to D on 20 September 2019. The fund house proposed to stop purchases in its Equity Hybrid and Equity Savings Funds from 23 September and to make side pockets from 25 September, once a 30-day window for leaving free of charge had ended.",
+   "value": null,
+   "unit": null,
+   "source": "rcl19",
+   "locator": "page 1",
+   "as_of": "2019-09-23"
+  },
+  {
+   "id": "f083",
+   "text": "Vodafone Idea was cut by CARE to BB- in February 2020. Nippon India Hybrid Bond Fund held 3.15% of its net assets in one of its bonds (face value ₹112.90 crore) on 16 February 2020. The trustees approved a side pocket with effect from 17 February 2020.",
+   "value": 3.15,
+   "unit": "% of net assets",
+   "source": "nipvod2",
+   "locator": "page 1, table",
+   "as_of": "2020-02-17"
+  },
+  {
+   "id": "f084",
+   "text": "The NAV of Nippon India Hybrid Bond Fund (today Conservative Hybrid Fund), regular growth, went from ₹40.8786 to ₹37.2304 on 5 March 2020, a fall of 8.92% in one day, the date on which its Yes Bank bonds stood at zero. That the bonds caused the fall is FinLit's reading.",
+   "value": -8.92,
+   "unit": "%",
+   "source": "nav",
+   "locator": "AMFI scheme code 102172; date of the bond value in the release of 6 March 2020",
+   "as_of": "2020-03-05",
+   "also": [
+    "nipyb"
+   ]
+  },
+  {
+   "id": "f085",
+   "text": "UTI Regular Savings Fund, a conservative hybrid, held ₹50.88 crore of the same bonds, 2.59% of assets, and made a side pocket on 17 February 2020.",
+   "value": 2.59,
+   "unit": "% of assets",
+   "source": "utivod1",
+   "locator": "page 1, table of exposures",
+   "as_of": "2020-02-18"
+  },
+  {
+   "id": "f086",
+   "text": "Yes Bank tier 1 bonds stood at zero in three Nippon India hybrid funds on 5 March 2020: Equity Hybrid, Equity Savings and Hybrid Bond. Side pockets for them were approved from 6 March, after ICRA cut the bank to D. The release does not give the bonds' value the day before or their effect on NAV.",
+   "value": 0,
+   "unit": "₹",
+   "source": "nipyb",
+   "locator": "page 1",
+   "as_of": "2020-03-06"
+  },
+  {
+   "id": "f087",
+   "text": "On 15 October 2026, over six years later, those Yes Bank pockets were still open. Face value of the two bonds: Aggressive Hybrid ₹63.00 crore and ₹815.30 crore, Equity Savings ₹73.90 crore, Conservative Hybrid ₹30.00 crore and ₹109.30 crore.",
+   "value": 815.3,
+   "unit": "₹ crore, face value",
+   "source": "nip26",
+   "locator": "page 1, table",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f088",
+   "text": "Tata Hybrid Equity Fund had 0.66% of its assets in DHFL bonds when they were marked down by 75% on 4 June 2019; its NAV fell 0.50%.",
+   "value": 0.5,
+   "unit": "% of NAV",
+   "source": "tatad",
+   "locator": "exposure table",
+   "as_of": "2019-06-07"
+  },
+  {
+   "id": "f089",
+   "text": "At the end of November 2026 there were 192 open-ended hybrid schemes with 2.30 crore folios and ₹12,16,554.64 crore, the highest month end of the 92 months FinLit read.",
+   "value": 1216554.64,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f090",
+   "text": "The monthly average for November 2026 was higher than the month end: ₹12,84,751.09 crore. Say which one is used.",
+   "value": 1284751.09,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f091",
+   "text": "Month-end assets by category, November 2026, in ₹ crore: dynamic 3,36,360.08; arbitrage 3,07,671.32; aggressive 2,75,239.52; multi asset 2,11,224.68; equity savings 48,734.04; conservative 29,385.78; balanced 7,939.23.",
+   "value": 336360.08,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Dynamic",
+     37,
+     336360.08,
+     -1837.44
+    ],
+    [
+     "Arbitrage",
+     40,
+     307671.32,
+     5845.29
+    ],
+    [
+     "Aggressive",
+     30,
+     275239.52,
+     -348.07
+    ],
+    [
+     "Multi asset",
+     37,
+     211224.68,
+     179.09
+    ],
+    [
+     "Equity savings",
+     25,
+     48734.04,
+     -816.76
+    ],
+    [
+     "Conservative",
+     18,
+     29385.78,
+     -236.58
+    ],
+    [
+     "Balanced",
+     5,
+     7939.23,
+     -2.11
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "schemes",
+    "month-end assets, ₹ crore",
+    "net flow in November 2026, ₹ crore"
+   ]
+  },
+  {
+   "id": "f092",
+   "text": "Without arbitrage funds, hybrid schemes lost ₹3,061.86 crore net in November 2026; arbitrage funds took in ₹5,845.29 crore.",
+   "value": -3061.86,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f093",
+   "text": "In April 2019 there were 126 schemes with ₹3,36,206.62 crore.",
+   "value": 336206.62,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f094",
+   "text": "March 2020 saw the largest net outflow of the 92 months: ₹36,459.58 crore, of which arbitrage funds ₹33,767.24 crore.",
+   "value": -36459.58,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f095",
+   "text": "The three largest monthly outflows from arbitrage funds in the 92 months all came in March: ₹33,767.24 crore in 2020, ₹21,113.70 crore in 2026 and ₹12,157.56 crore in 2023. In March 2021 they took in ₹3,087.94 crore. AMFI's files give no reason.",
+   "value": -21113.7,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f096",
+   "text": "Net flow into hybrid schemes by financial year, in ₹ crore: 2019-20 −23,766.43; 2020-21 −2,935.89; 2021-22 +95,220.25; 2022-23 −18,813.08; 2023-24 +1,44,953.79; 2024-25 +1,19,032.37; 2025-26 +1,54,817.73; April to November 2026 +71,394.95.",
+   "value": 154817.73,
+   "unit": "₹ crore, sum of months by FinLit",
+   "source": "amfi",
+   "locator": "hybrid block, 92 files, added by FinLit",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "2019-20",
+     -23766.43,
+     1683.0
+    ],
+    [
+     "2020-21",
+     -2935.89,
+     26908.29
+    ],
+    [
+     "2021-22",
+     95220.25,
+     22756.02
+    ],
+    [
+     "2022-23",
+     -18813.08,
+     -35171.33
+    ],
+    [
+     "2023-24",
+     144953.79,
+     90846.1
+    ],
+    [
+     "2024-25",
+     119032.37,
+     50800.09
+    ],
+    [
+     "2025-26",
+     154817.73,
+     50060.3
+    ],
+    [
+     "Apr-Nov 2026",
+     71394.95,
+     39984.62
+    ]
+   ],
+   "rows_columns": [
+    "year",
+    "all hybrid, net",
+    "arbitrage, net"
+   ]
+  },
+  {
+   "id": "f097",
+   "text": "Balanced and aggressive hybrid funds, one row in AMFI's files until July 2026, lost ₹21,551.90 crore in 2019-20 and ₹25,847.01 crore in 2020-21.",
+   "value": -25847.01,
+   "unit": "₹ crore, sum of months by FinLit",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2021-03-31"
+  },
+  {
+   "id": "f098",
+   "text": "Multi asset funds took in ₹65,209.26 crore net in 2025-26, their largest year in the files, and grew from ₹12,610.24 crore in April 2019 to ₹2,11,224.68 crore.",
+   "value": 65209.26,
+   "unit": "₹ crore, sum of months by FinLit",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f099",
+   "text": "Dynamic funds drew ₹16,570.97 crore in August 2021 alone; in November 2026 they had their largest monthly outflow of the record, ₹1,837.44 crore.",
+   "value": -1837.44,
+   "unit": "₹ crore",
+   "source": "amfi",
+   "locator": "hybrid schemes block",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f100",
+   "text": "The NAV record covers 244 schemes: every regular growth row under AMFI's seven hybrid headings on 24 December 2026 that had a NAV by 30 November, beside its large cap and corporate bond headings. Three newer schemes had none. Merged and closed schemes are missing, so the record leans towards funds that survived.",
+   "value": 244,
+   "unit": "schemes",
+   "source": "navall",
+   "locator": "headings and rows; rule at the head of falls.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f101",
+   "text": "FinLit held the fund house's own factsheet for 60 of these rows (dated 31 October or 30 November 2026) and all 60 NAVs matched. The other 184 rest on the plan name AMFI prints.",
+   "value": 60,
+   "unit": "rows",
+   "source": "nav",
+   "locator": "AMFI NAV against the factsheets of ICICI Prudential, SBI, Aditya Birla Sun Life, Invesco, LIC and PPFAS (30 November 2026), Nippon India and Franklin Templeton (October 2026)",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f102",
+   "text": "Largest fall from a high inside January 2008 to December 2009, middle fund of each category (number of funds): large cap (equity) −56.63% (12); aggressive −51.64% (12); multi asset −8.03% (4); equity savings −7.02% (1); conservative −13.50% (11); arbitrage −0.54% (7); corporate bond (debt) −5.58% (5). FinLit calculation.",
+   "value": -51.64,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, window A 2008-09",
+   "as_of": "2009-12-31",
+   "rows": [
+    [
+     "Large Cap",
+     12,
+     -56.63,
+     -71.81,
+     "JM Large Cap Fund",
+     "2008-01-02",
+     "2009-03-05",
+     -51.73,
+     686.0,
+     0
+    ],
+    [
+     "Aggressive",
+     12,
+     -51.64,
+     -64.89,
+     "JM Aggressive Hybrid Fund",
+     "2008-01-02",
+     "2009-03-05",
+     -44.02,
+     585.0,
+     0
+    ],
+    [
+     "Dynamic",
+     4,
+     -58.98,
+     -62.62,
+     "Nippon India Balanced Advantage Fund",
+     "2008-01-07",
+     "2009-03-09",
+     -45.06,
+     579.0,
+     0
+    ],
+    [
+     "Multi Asset",
+     4,
+     -8.03,
+     -54.43,
+     "ICICI Prudential Multi Asset Allocation Fund",
+     "2008-01-07",
+     "2008-10-27",
+     -5.71,
+     404.0,
+     0
+    ],
+    [
+     "Equity Savings",
+     1,
+     -7.02,
+     -7.02,
+     "HDFC Equity Savings Fund",
+     "2008-09-08",
+     "2008-10-27",
+     -7.02,
+     184,
+     0
+    ],
+    [
+     "Conservative",
+     11,
+     -13.5,
+     -23.27,
+     "Aditya Birla Sun Life Conservative Hybrid Fund",
+     "2008-01-02",
+     "2008-10-27",
+     -8.24,
+     200,
+     0
+    ],
+    [
+     "Arbitrage",
+     7,
+     -0.54,
+     -2.6,
+     "JM Arbitrage Fund",
+     "2008-09-29",
+     "2008-10-06",
+     -0.31,
+     18,
+     0
+    ],
+    [
+     "Corporate Bond",
+     5,
+     -5.58,
+     -12.51,
+     "Aditya Birla Sun Life Corporate Bond Fund",
+     "2009-01-02",
+     "2009-03-12",
+     -0.08,
+     253,
+     0
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "funds",
+    "median fall %",
+    "deepest fall %",
+    "fund with the deepest fall",
+    "its high",
+    "its low",
+    "mildest fall %",
+    "median days from low to old high (funds that regained)",
+    "funds not back by 30 Nov 2026"
+   ]
+  },
+  {
+   "id": "f103",
+   "text": "Largest fall from a high inside 2020, middle fund of each category (number of funds): large cap (equity) −36.57% (24); aggressive −28.89% (25); multi asset −27.33% (6); equity savings −17.27% (18); conservative −11.91% (16); arbitrage −0.61% (18); corporate bond (debt) −2.92% (16). FinLit calculation.",
+   "value": -28.89,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, window B 2020",
+   "as_of": "2020-12-31",
+   "rows": [
+    [
+     "Large Cap",
+     24,
+     -36.57,
+     -40.39,
+     "DSP Large Cap Fund",
+     "2020-02-12",
+     "2020-03-23",
+     -15.32,
+     231.5,
+     0
+    ],
+    [
+     "Aggressive",
+     25,
+     -28.89,
+     -41.29,
+     "Nippon India Aggressive Hybrid Fund",
+     "2020-01-14",
+     "2020-03-23",
+     -25.54,
+     231,
+     0
+    ],
+    [
+     "Dynamic",
+     16,
+     -22.1,
+     -33.34,
+     "HDFC Balanced Advantage Fund",
+     "2020-01-15",
+     "2020-03-23",
+     -14.84,
+     148.5,
+     0
+    ],
+    [
+     "Multi Asset",
+     6,
+     -27.33,
+     -32.58,
+     "Quant Multi Asset Allocation Fund",
+     "2020-02-20",
+     "2020-03-23",
+     -17.63,
+     127.0,
+     0
+    ],
+    [
+     "Equity Savings",
+     18,
+     -17.27,
+     -26.4,
+     "Nippon India Equity Savings Fund",
+     "2020-01-14",
+     "2020-03-23",
+     -8.48,
+     176.5,
+     0
+    ],
+    [
+     "Conservative",
+     16,
+     -11.91,
+     -19.05,
+     "Nippon India Conservative Hybrid Fund",
+     "2020-01-16",
+     "2020-03-23",
+     -8.03,
+     119.5,
+     0
+    ],
+    [
+     "Arbitrage",
+     18,
+     -0.61,
+     -0.77,
+     "BANDHAN Arbitrage Fund",
+     "2020-03-16",
+     "2020-03-25",
+     -0.53,
+     27.0,
+     0
+    ],
+    [
+     "Corporate Bond",
+     16,
+     -2.92,
+     -3.76,
+     "Franklin India Corporate Bond Fund",
+     "2020-03-06",
+     "2020-03-26",
+     -1.72,
+     24.0,
+     0
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "funds",
+    "median fall %",
+    "deepest fall %",
+    "fund with the deepest fall",
+    "its high",
+    "its low",
+    "mildest fall %",
+    "median days from low to old high (funds that regained)",
+    "funds not back by 30 Nov 2026"
+   ]
+  },
+  {
+   "id": "f104",
+   "text": "Largest fall from a high inside January 2024 to December 2025, middle fund of each category (number of funds): large cap (equity) −16.78% (30); aggressive −13.54% (29); balanced −7.65% (2); multi asset −9.33% (15); equity savings −4.65% (21); conservative −2.96% (18); arbitrage −0.24% (26); corporate bond (debt) −0.54% (21). FinLit calculation.",
+   "value": -13.54,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, window C 2024-25",
+   "as_of": "2025-12-31",
+   "rows": [
+    [
+     "Large Cap",
+     30,
+     -16.78,
+     -21.6,
+     "quant Large Cap Fund",
+     "2024-09-27",
+     "2025-03-04",
+     -13.55,
+     308,
+     7
+    ],
+    [
+     "Aggressive",
+     29,
+     -13.54,
+     -20.22,
+     "Bank Of India Aggressive Hybrid Fund",
+     "2024-12-11",
+     "2025-03-03",
+     -9.1,
+     202.0,
+     5
+    ],
+    [
+     "Balanced",
+     2,
+     -7.65,
+     -8.88,
+     "WhiteOak Capital Balanced Hybrid Fund",
+     "2024-09-26",
+     "2025-02-28",
+     -6.42,
+     87.5,
+     0
+    ],
+    [
+     "Dynamic",
+     30,
+     -9.15,
+     -27.0,
+     "Motilal Oswal Balanced Advantage Fund",
+     "2024-09-05",
+     "2025-02-28",
+     -4.91,
+     96.5,
+     4
+    ],
+    [
+     "Multi Asset",
+     15,
+     -9.33,
+     -16.32,
+     "Shriram Multi Asset Allocation Fund",
+     "2024-07-15",
+     "2025-02-28",
+     -0.52,
+     76,
+     0
+    ],
+    [
+     "Equity Savings",
+     21,
+     -4.65,
+     -11.66,
+     "HSBC Equity Savings Fund",
+     "2025-01-02",
+     "2025-02-28",
+     -1.11,
+     53,
+     0
+    ],
+    [
+     "Conservative",
+     18,
+     -2.96,
+     -6.25,
+     "HSBC Conservative Hybrid Fund",
+     "2024-12-16",
+     "2025-03-03",
+     -0.81,
+     43.5,
+     0
+    ],
+    [
+     "Arbitrage",
+     26,
+     -0.24,
+     -0.3,
+     "Baroda BNP Paribas Arbitrage Fund",
+     "2025-05-08",
+     "2025-05-12",
+     -0.2,
+     7.0,
+     0
+    ],
+    [
+     "Corporate Bond",
+     21,
+     -0.54,
+     -0.77,
+     "Aditya Birla Sun Life Corporate Bond Fund",
+     "2025-08-04",
+     "2025-08-26",
+     -0.25,
+     24,
+     0
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "funds",
+    "median fall %",
+    "deepest fall %",
+    "fund with the deepest fall",
+    "its high",
+    "its low",
+    "mildest fall %",
+    "median days from low to old high (funds that regained)",
+    "funds not back by 30 Nov 2026"
+   ]
+  },
+  {
+   "id": "f105",
+   "text": "Largest fall from a high inside January to November 2026, middle fund of each category (number of funds): large cap (equity) −14.19% (32); aggressive −10.85% (29); balanced −7.75% (2); multi asset −10.92% (33); equity savings −4.25% (24); conservative −3.61% (18); arbitrage −0.45% (34); corporate bond (debt) −0.73% (21). FinLit calculation.",
+   "value": -10.85,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, window D 2026",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Large Cap",
+     32,
+     -14.19,
+     -16.49,
+     "ITI Large Cap Fund",
+     "2026-01-02",
+     "2026-03-31",
+     -11.54,
+     233.5,
+     4
+    ],
+    [
+     "Aggressive",
+     29,
+     -10.85,
+     -14.52,
+     "Invesco India Aggressive Hybrid Fund",
+     "2026-01-02",
+     "2026-03-30",
+     -9.27,
+     126.0,
+     7
+    ],
+    [
+     "Balanced",
+     2,
+     -7.75,
+     -8.55,
+     "WhiteOak Capital Balanced Hybrid Fund",
+     "2026-01-02",
+     "2026-03-23",
+     -6.95,
+     103.5,
+     0
+    ],
+    [
+     "Dynamic",
+     35,
+     -8.98,
+     -13.68,
+     "Motilal Oswal Balanced Advantage Fund",
+     "2026-01-07",
+     "2026-03-31",
+     -0.17,
+     125,
+     4
+    ],
+    [
+     "Multi Asset",
+     33,
+     -10.92,
+     -13.93,
+     "Kotak Multi Asset Allocation Fund",
+     "2026-01-29",
+     "2026-03-23",
+     -1.55,
+     138.0,
+     19
+    ],
+    [
+     "Equity Savings",
+     24,
+     -4.25,
+     -6.53,
+     "Sundaram Equity Savings Fund",
+     "2026-01-02",
+     "2026-03-31",
+     -1.83,
+     86.5,
+     0
+    ],
+    [
+     "Conservative",
+     18,
+     -3.61,
+     -4.59,
+     "UTI Conservative Hybrid Fund",
+     "2026-01-02",
+     "2026-03-30",
+     -1.85,
+     77.5,
+     4
+    ],
+    [
+     "Arbitrage",
+     34,
+     -0.45,
+     -0.74,
+     "Samco Arbitrage Fund",
+     "2026-08-03",
+     "2026-08-17",
+     -0.31,
+     18.0,
+     0
+    ],
+    [
+     "Corporate Bond",
+     21,
+     -0.73,
+     -1.54,
+     "HDFC Corporate Bond Fund",
+     "2026-08-14",
+     "2026-10-28",
+     -0.22,
+     13,
+     4
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "funds",
+    "median fall %",
+    "deepest fall %",
+    "fund with the deepest fall",
+    "its high",
+    "its low",
+    "mildest fall %",
+    "median days from low to old high (funds that regained)",
+    "funds not back by 30 Nov 2026"
+   ]
+  },
+  {
+   "id": "f106",
+   "text": "Worst one-year return at any month end, any fund in the category, whole record: large cap (equity) −62.64%; aggressive −57.98%; balanced −1.64%; dynamic −56.05%; multi asset −45.66%; equity savings −28.40%; conservative −17.52%; arbitrage 1.55%; corporate bond (debt) −6.31%. FinLit calculation.",
+   "value": -57.98,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, rolling returns",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Large Cap",
+     32,
+     -62.64,
+     "Taurus Large Cap Fund",
+     "2008-11",
+     -23.29,
+     5136,
+     22.9,
+     30,
+     -11.35,
+     "JM Large Cap Fund",
+     "2010-12",
+     -2.18,
+     4393,
+     3.1
+    ],
+    [
+     "Aggressive",
+     29,
+     -57.98,
+     "JM Aggressive Hybrid Fund",
+     "2008-11",
+     -22.04,
+     4528,
+     20.8,
+     29,
+     -10.74,
+     "JM Aggressive Hybrid Fund",
+     "2010-12",
+     -2.36,
+     3832,
+     3.4
+    ],
+    [
+     "Balanced",
+     2,
+     -1.64,
+     "WhiteOak Capital Balanced Hybrid Fund",
+     "2026-10",
+     -1.17,
+     50,
+     6.0,
+     2,
+     9.27,
+     "360 ONE Balanced Hybrid Fund",
+     "2026-11",
+     9.6,
+     2,
+     0.0
+    ],
+    [
+     "Dynamic",
+     35,
+     -56.05,
+     "Nippon India Balanced Advantage Fund",
+     "2008-11",
+     -6.6,
+     2965,
+     15.1,
+     29,
+     -4.09,
+     "HDFC Balanced Advantage Fund",
+     "2013-09",
+     6.03,
+     2160,
+     0.9
+    ],
+    [
+     "Multi Asset",
+     31,
+     -45.66,
+     "ICICI Prudential Multi Asset Allocation Fund",
+     "2008-11",
+     -0.2,
+     1880,
+     8.5,
+     15,
+     -2.94,
+     "Quant Multi Asset Allocation Fund",
+     "2020-03",
+     8.13,
+     1301,
+     0.5
+    ],
+    [
+     "Equity Savings",
+     24,
+     -28.4,
+     "Nippon India Equity Savings Fund",
+     "2020-03",
+     -6.09,
+     2282,
+     6.8,
+     21,
+     -7.18,
+     "Nippon India Equity Savings Fund",
+     "2020-03",
+     3.16,
+     1763,
+     1.7
+    ],
+    [
+     "Conservative",
+     18,
+     -17.52,
+     "Aditya Birla Sun Life Conservative Hybrid Fund",
+     "2008-11",
+     -7.7,
+     3619,
+     6.7,
+     18,
+     -2.35,
+     "Nippon India Conservative Hybrid Fund",
+     "2020-05",
+     2.9,
+     3187,
+     0.7
+    ],
+    [
+     "Arbitrage",
+     33,
+     1.55,
+     "JM Arbitrage Fund",
+     "2021-05",
+     2.97,
+     3341,
+     0.0,
+     25,
+     2.46,
+     "ITI Arbitrage Fund",
+     "2023-02",
+     3.94,
+     2658,
+     0.0
+    ],
+    [
+     "Corporate Bond",
+     21,
+     -6.31,
+     "Invesco India Corporate Bond Fund",
+     "2009-12",
+     2.21,
+     2701,
+     1.0,
+     21,
+     2.41,
+     "Aditya Birla Sun Life Corporate Bond Fund",
+     "2011-12",
+     4.39,
+     2198,
+     0.0
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "1y funds",
+    "1y worst %",
+    "1y fund",
+    "1y month end",
+    "1y median of funds' worst %",
+    "1y readings",
+    "1y share below zero %",
+    "3y funds",
+    "3y worst %",
+    "3y fund",
+    "3y month end",
+    "3y median of funds' worst %",
+    "3y readings",
+    "3y share below zero %"
+   ]
+  },
+  {
+   "id": "f107",
+   "text": "Worst three-year return a year at any month end, any fund in the category: large cap (equity) −11.35%; aggressive −10.74%; balanced 9.27%; dynamic −4.09%; multi asset −2.94%; equity savings −7.18%; conservative −2.35%; arbitrage 2.46%; corporate bond (debt) 2.41%. FinLit calculation.",
+   "value": -10.74,
+   "unit": "% a year",
+   "source": "nav",
+   "locator": "falls.py, rolling returns",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Large Cap",
+     32,
+     -62.64,
+     "Taurus Large Cap Fund",
+     "2008-11",
+     -23.29,
+     5136,
+     22.9,
+     30,
+     -11.35,
+     "JM Large Cap Fund",
+     "2010-12",
+     -2.18,
+     4393,
+     3.1
+    ],
+    [
+     "Aggressive",
+     29,
+     -57.98,
+     "JM Aggressive Hybrid Fund",
+     "2008-11",
+     -22.04,
+     4528,
+     20.8,
+     29,
+     -10.74,
+     "JM Aggressive Hybrid Fund",
+     "2010-12",
+     -2.36,
+     3832,
+     3.4
+    ],
+    [
+     "Balanced",
+     2,
+     -1.64,
+     "WhiteOak Capital Balanced Hybrid Fund",
+     "2026-10",
+     -1.17,
+     50,
+     6.0,
+     2,
+     9.27,
+     "360 ONE Balanced Hybrid Fund",
+     "2026-11",
+     9.6,
+     2,
+     0.0
+    ],
+    [
+     "Dynamic",
+     35,
+     -56.05,
+     "Nippon India Balanced Advantage Fund",
+     "2008-11",
+     -6.6,
+     2965,
+     15.1,
+     29,
+     -4.09,
+     "HDFC Balanced Advantage Fund",
+     "2013-09",
+     6.03,
+     2160,
+     0.9
+    ],
+    [
+     "Multi Asset",
+     31,
+     -45.66,
+     "ICICI Prudential Multi Asset Allocation Fund",
+     "2008-11",
+     -0.2,
+     1880,
+     8.5,
+     15,
+     -2.94,
+     "Quant Multi Asset Allocation Fund",
+     "2020-03",
+     8.13,
+     1301,
+     0.5
+    ],
+    [
+     "Equity Savings",
+     24,
+     -28.4,
+     "Nippon India Equity Savings Fund",
+     "2020-03",
+     -6.09,
+     2282,
+     6.8,
+     21,
+     -7.18,
+     "Nippon India Equity Savings Fund",
+     "2020-03",
+     3.16,
+     1763,
+     1.7
+    ],
+    [
+     "Conservative",
+     18,
+     -17.52,
+     "Aditya Birla Sun Life Conservative Hybrid Fund",
+     "2008-11",
+     -7.7,
+     3619,
+     6.7,
+     18,
+     -2.35,
+     "Nippon India Conservative Hybrid Fund",
+     "2020-05",
+     2.9,
+     3187,
+     0.7
+    ],
+    [
+     "Arbitrage",
+     33,
+     1.55,
+     "JM Arbitrage Fund",
+     "2021-05",
+     2.97,
+     3341,
+     0.0,
+     25,
+     2.46,
+     "ITI Arbitrage Fund",
+     "2023-02",
+     3.94,
+     2658,
+     0.0
+    ],
+    [
+     "Corporate Bond",
+     21,
+     -6.31,
+     "Invesco India Corporate Bond Fund",
+     "2009-12",
+     2.21,
+     2701,
+     1.0,
+     21,
+     2.41,
+     "Aditya Birla Sun Life Corporate Bond Fund",
+     "2011-12",
+     4.39,
+     2198,
+     0.0
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "1y funds",
+    "1y worst %",
+    "1y fund",
+    "1y month end",
+    "1y median of funds' worst %",
+    "1y readings",
+    "1y share below zero %",
+    "3y funds",
+    "3y worst %",
+    "3y fund",
+    "3y month end",
+    "3y median of funds' worst %",
+    "3y readings",
+    "3y share below zero %"
+   ]
+  },
+  {
+   "id": "f108",
+   "text": "On 30 November 2026, measured against each fund's own latest high, funds at their high and the middle fund's gap: large cap (equity) 24 of 34, no gap; aggressive 18 of 30, no gap; balanced 3 of 4, no gap; dynamic 27 of 37, no gap; multi asset 3 of 37, 3.04% below; equity savings 25 of 25, no gap; conservative 11 of 18, no gap; arbitrage 37 of 38, no gap; corporate bond (debt) 1 of 21, 0.12% below. FinLit calculation.",
+   "value": 0.0,
+   "unit": "%",
+   "source": "nav",
+   "locator": "falls.py, latest-high test",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     "Large Cap",
+     34,
+     24,
+     0.0,
+     -7.46
+    ],
+    [
+     "Aggressive",
+     30,
+     18,
+     0.0,
+     -3.84
+    ],
+    [
+     "Balanced",
+     4,
+     3,
+     0.0,
+     -0.29
+    ],
+    [
+     "Dynamic",
+     37,
+     27,
+     0.0,
+     -11.82
+    ],
+    [
+     "Multi Asset",
+     37,
+     3,
+     -3.04,
+     -9.1
+    ],
+    [
+     "Equity Savings",
+     25,
+     25,
+     0.0,
+     0.0
+    ],
+    [
+     "Conservative",
+     18,
+     11,
+     0.0,
+     -0.64
+    ],
+    [
+     "Arbitrage",
+     38,
+     37,
+     0.0,
+     -0.09
+    ],
+    [
+     "Corporate Bond",
+     21,
+     1,
+     -0.12,
+     -0.46
+    ]
+   ],
+   "rows_columns": [
+    "category",
+    "funds",
+    "at high",
+    "median gap %",
+    "widest gap %"
+   ]
+  },
+  {
+   "id": "f109",
+   "text": "Arbitrage funds month by month, April 2008 to November 2026, 224 months: the middle fund was below zero in 3 of them: June 2020 (−0.14%), July 2020 (−0.10%), July 2022 (−0.05%). FinLit calculation.",
+   "value": 3,
+   "unit": "months",
+   "source": "nav",
+   "locator": "arb.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f110",
+   "text": "At least one arbitrage fund was below zero in 17 of those months. The weakest single month was December 2009: ICICI Prudential Arbitrage Fund, −1.04%.",
+   "value": 17,
+   "unit": "months",
+   "source": "nav",
+   "locator": "arb.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f111",
+   "text": "Average month of the middle arbitrage fund: 2009 0.37%; 2014 0.67%; 2020 0.33%; 2021 0.30%; 2023 0.57%; 2025 0.51%; 2026 0.50% (2026 to November). FinLit calculation.",
+   "value": 0.5,
+   "unit": "% a month",
+   "source": "nav",
+   "locator": "arb.py",
+   "as_of": "2026-11-30",
+   "rows": [
+    [
+     2009,
+     12,
+     0.37,
+     0.07,
+     0.64
+    ],
+    [
+     2010,
+     12,
+     0.49,
+     0.16,
+     0.89
+    ],
+    [
+     2011,
+     12,
+     0.62,
+     0.24,
+     0.89
+    ],
+    [
+     2012,
+     12,
+     0.73,
+     0.54,
+     1.01
+    ],
+    [
+     2013,
+     12,
+     0.72,
+     0.5,
+     0.92
+    ],
+    [
+     2014,
+     12,
+     0.67,
+     0.42,
+     0.88
+    ],
+    [
+     2015,
+     12,
+     0.61,
+     0.34,
+     0.81
+    ],
+    [
+     2016,
+     12,
+     0.53,
+     0.33,
+     0.76
+    ],
+    [
+     2017,
+     12,
+     0.45,
+     0.28,
+     0.56
+    ],
+    [
+     2018,
+     12,
+     0.49,
+     0.28,
+     0.74
+    ],
+    [
+     2019,
+     12,
+     0.49,
+     0.24,
+     0.78
+    ],
+    [
+     2020,
+     12,
+     0.33,
+     -0.14,
+     0.81
+    ],
+    [
+     2021,
+     12,
+     0.3,
+     0.1,
+     0.41
+    ],
+    [
+     2022,
+     12,
+     0.33,
+     -0.05,
+     0.64
+    ],
+    [
+     2023,
+     12,
+     0.57,
+     0.39,
+     0.73
+    ],
+    [
+     2024,
+     12,
+     0.6,
+     0.49,
+     0.83
+    ],
+    [
+     2025,
+     12,
+     0.51,
+     0.34,
+     0.66
+    ],
+    [
+     2026,
+     11,
+     0.5,
+     0.04,
+     0.86
+    ]
+   ],
+   "rows_columns": [
+    "year",
+    "months",
+    "average month of the middle fund %",
+    "lowest month %",
+    "highest month %"
+   ]
+  },
+  {
+   "id": "f112",
+   "text": "In March 2020, the month of the largest outflow, the middle arbitrage fund still gained 0.28%; the loss came later, in June and July 2020, when all 18 funds in the record were below zero in both months. The cause of those two months is not proved here.",
+   "value": 0.28,
+   "unit": "%",
+   "source": "nav",
+   "locator": "arb.py",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f113",
+   "text": "The ten worst single days of the middle arbitrage fund since April 2008: 1 June 2020 −0.43%; 24 March 2020 −0.29%; 2 July 2008 −0.29%; 1 April 2008 −0.28%; 18 December 2008 −0.27%; 7 April 2020 −0.26%; 26 August 2026 −0.26%; 9 March 2016 −0.24%; 29 September 2026 −0.24%; 28 October 2010 −0.23%. 2 of the ten fall after the closing auction began on 3 August 2026. That is timing only: no paper read here says the auction caused them.",
+   "value": -0.43,
+   "unit": "%",
+   "source": "nav",
+   "locator": "arb.py, days with at least 5 funds",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f114",
+   "text": "Since January 2019 the middle arbitrage fund fell on 653 of 1950 days. Small daily falls are normal in this category.",
+   "value": 653,
+   "unit": "days",
+   "source": "nav",
+   "locator": "arb.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f115",
+   "text": "United Kingdom: the Investment Association sorts mixed funds by their maximum in shares: 0% to 35%, 20% to 60%, and 40% to 85%. The first two also need at least 45% and 30% in bonds and cash.",
+   "value": 35,
+   "unit": "%",
+   "source": "ia",
+   "locator": "Mixed Investment sectors",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f116",
+   "text": "Euro area statistics call a fund mixed when it invests in both equity and bonds \"with no prevailing policy in favour of one or the other instrument\".",
+   "value": null,
+   "unit": null,
+   "source": "ecb",
+   "locator": "investment policy, mixed",
+   "as_of": "2018-10-01"
+  },
+  {
+   "id": "f117",
+   "text": "United States: a target date fund changes its mix on its own and grows more conservative as the date nears; the plan of the shift is called its glide path.",
+   "value": null,
+   "unit": null,
+   "source": "dol",
+   "locator": "page 1",
+   "as_of": "2013-02-01"
+  },
+  {
+   "id": "f118",
+   "text": "United States: a fund whose name suggests a focus on a type of investment needs a policy to keep at least 80% of its assets in it under normal circumstances. The SEC says that a name such as \"balanced\", or one with a retirement target date, needs no such policy.",
+   "value": 80,
+   "unit": "%",
+   "source": "names",
+   "locator": "page 70447; rule text, paragraph (a)(2), page 70509",
+   "as_of": "2023-10-11"
+  },
+  {
+   "id": "f119",
+   "text": "One study found that funds of funds holding shares and bonds made up a third of the money leaving US bond funds in March 2020. They sold bonds to buy shares and return to their fixed mix.",
+   "value": 33,
+   "unit": "% of outflows",
+   "source": "feds",
+   "locator": "abstract, page 2; sample 2010 to 2023",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f120",
+   "text": "That study is a Federal Reserve staff working paper, marked preliminary; it uses US data for 2010 to 2023. Investors in the funds of funds took out only $16 billion.",
+   "value": 16,
+   "unit": "$ billion",
+   "source": "feds",
+   "locator": "pages 1 to 4",
+   "as_of": "2025-11-01"
+  },
+  {
+   "id": "f121",
+   "text": "A 2020 journal study of US data for 1927 to 2017 found that a 60/40 mix left alone drifted to 76% shares by 1929 and 32% by 1932.",
+   "value": 76,
+   "unit": "% shares",
+   "source": "jpm20",
+   "locator": "introduction and first figure",
+   "as_of": "2020-01-01"
+  },
+  {
+   "id": "f122",
+   "text": "The same study found that in the 2007 to 2009 fall a mix rebalanced every month lost about 5 percentage points more than one left alone. Rebalancing helps when prices turn back and hurts when a fall goes on. Its authors work for or advise an asset manager.",
+   "value": 5,
+   "unit": "percentage points",
+   "source": "jpm20",
+   "locator": "drawdown tables",
+   "as_of": "2020-01-01"
+  },
+  {
+   "id": "f123",
+   "text": "Assumed mix of ₹1,00,000: 65% shares and 35% debt; shares −30% then back, −20% twice, +20% twice; debt 7% a year; no cost, no tax. FinLit's assumption for a worked sum, not a forecast.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/make.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f124",
+   "text": "Assumed: a gain of ₹3,00,000 on units bought after 1 April 2023 and sold after more than 24 months, no other gain, no surcharge, 4% cess, 30% slab for the specified fund. FinLit's assumption for a worked sum, not a forecast.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/make.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f125",
+   "text": "Assumed months of listed shares: 68% for nine months and 58% for three; 66% for nine and 58% for three. Assumed fund with 66% in equity and related instruments, 3% of it REITs. Assumed market fall of 10%; assumed borrower of 3% of assets. FinLit's assumption for a worked sum, not a forecast.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/make.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f126",
+   "text": "Assumed: one future sold a month on the whole hedged part, 12 a year. FinLit's assumption for a worked sum, not a forecast.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "scripts/make.py",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f127",
+   "text": "SEBI's regulations define an equity oriented scheme as one with a minimum of 65% of its net assets in equity and equity related instruments, and list among equity related instruments convertible debentures, convertible preference shares, warrants, equity derivatives and units of REITs.",
+   "value": null,
+   "unit": "",
+   "source": "regs26",
+   "locator": "definitions (n) and (o), page 3",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f128",
+   "text": "Falls in 2020, shallowest and deepest fund: aggressive 25.54% and 41.29%; conservative 8.03% and 19.05%; equity savings 8.48% and 26.40%. In 2008-09 the deepest multi asset fall was ICICI Prudential's, 54.43%.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/falls.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f129",
+   "text": "Days from the low to the first NAV at or above the high of the period, middle fund. 2020: aggressive 231 (25 funds), equity savings 176.5 (18), conservative 119.5 (16). 2008-09: aggressive 585 (12), slowest 2,122. All funds counted had regained that high by 30 November 2026.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/falls.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f130",
+   "text": "NAVs, regular growth, before and on 5 March 2020: Nippon India Aggressive Hybrid 50.3853 and 45.6095; Equity Savings 11.1727 and 10.2280; Conservative Hybrid 40.8786 and 37.2304. Middle fund of the category that day: aggressive +0.15% (25 funds), equity savings +0.09% (18), conservative −0.01% (16).",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "AMFI codes 112936, 134593 and 102172; medians by FinLit",
+   "as_of": "2020-03-05"
+  },
+  {
+   "id": "f131",
+   "text": "Nippon India funds, days from the low of March 2020 to the high of that year regained: aggressive 318, equity savings 444, conservative 651. Falls of 2020: 41.29%, 26.40% and 19.05%. All three were at their highest NAV so far on 30 November 2026.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/falls.py",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f132",
+   "text": "Funds counted for the worst one-year return: aggressive 29, balanced 2, multi asset 31, equity savings 24, conservative 18, arbitrage 33. For the worst three-year return: aggressive 29, balanced 2, multi asset 15, equity savings 21, conservative 18, arbitrage 25.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/falls.py, rolling returns",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f133",
+   "text": "All 16 corporate bond funds in the record had the low of their largest fall of 2020 in March 2020, between 19 and 26 March.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/falls.py, window B 2020",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f134",
+   "text": "Balanced and aggressive hybrids together took in ₹15,899.39 crore net in 2025-26. Arbitrage funds, net by financial year, ₹ crore: 2019-20 +1,683.00; 2020-21 +26,908.29; 2022-23 −35,171.33; 2023-24 +90,846.10; 2025-26 +50,060.30.",
+   "value": null,
+   "unit": "",
+   "source": "amfi",
+   "locator": "hybrid schemes block, months added by FinLit",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f135",
+   "text": "ICICI Prudential Balanced Advantage Fund, shares before futures: 66.22% (29 February 2024), 67.92% (30 September 2024), 67.38% (31 March 2025), 66.20% (30 June 2025), 67.48% (30 November 2026).",
+   "value": null,
+   "unit": "",
+   "source": "icfs",
+   "locator": "balanced advantage page; earlier factsheets, pages 50, 51, 54 and 55",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f136",
+   "text": "Between 26 February and 20 March 2026 several lines of the hybrid table changed, among them these. In the debt list of arbitrage funds, certificates of deposit and short fund units came in and repo of government bonds is no longer named; and the arbitrage exposure an equity savings scheme states went from \"Maximum\" to \"Minimum\", and its 15% to 40% range from \"Net equity exposure\" to \"Net Long Equity Exposure\".",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.3 rows 6 and 7, pages 37 and 38, against the circular of 26 February 2026, pages 9 and 10",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f137",
+   "text": "Existing schemes had until 26 August 2026 to match the 2026 category text.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.9, page 40",
+   "as_of": "2026-08-26"
+  },
+  {
+   "id": "f138",
+   "text": "In June and July 2020 the middle arbitrage fund lost 0.14% and 0.10%; all 18 funds were below zero in both months.",
+   "value": null,
+   "unit": "",
+   "source": "nav",
+   "locator": "scripts/arb.py",
+   "as_of": "2020-07-31"
+  },
+  {
+   "id": "f139",
+   "text": "In the 2017 circular the balanced and aggressive kinds share row 2 of the hybrid table; the circular's stated aim is that schemes can be compared.",
+   "value": null,
+   "unit": "",
+   "source": "c17",
+   "locator": "annexure, hybrid table, page 7; opening paragraphs, page 1",
+   "as_of": "2017-10-06"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "share_of",
+   "args": {
+    "amount": 65000,
+    "share": 0.7
+   },
+   "result": 45500.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹45,500"
+  },
+  {
+   "id": "c02",
+   "fn": "share_of",
+   "args": {
+    "amount": 35000,
+    "share": 1.07
+   },
+   "result": 37450.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹37,450"
+  },
+  {
+   "id": "c03",
+   "fn": "total",
+   "args": {
+    "values": [
+     45500,
+     37450
+    ]
+   },
+   "result": 82950.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹82,950"
+  },
+  {
+   "id": "c04",
+   "fn": "ratio",
+   "args": {
+    "part": 45500,
+    "whole": 82950
+   },
+   "result": 0.5485,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "54.85%"
+  },
+  {
+   "id": "c05",
+   "fn": "less",
+   "args": {
+    "amount": 53917.5,
+    "minus": 45500
+   },
+   "result": 8417.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹8,417.50"
+  },
+  {
+   "id": "c06",
+   "fn": "total",
+   "args": {
+    "values": [
+     65000,
+     40071.5
+    ]
+   },
+   "result": 105071.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,05,071.50"
+  },
+  {
+   "id": "c07",
+   "fn": "total",
+   "args": {
+    "values": [
+     77025.0,
+     31064.774999999998
+    ]
+   },
+   "result": 108089.77,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,08,089.77"
+  },
+  {
+   "id": "c08",
+   "fn": "less",
+   "args": {
+    "amount": 108089.775,
+    "minus": 105071.5
+   },
+   "result": 3018.27,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "+₹3,018.27"
+  },
+  {
+   "id": "c09",
+   "fn": "less",
+   "args": {
+    "amount": 58142.5,
+    "minus": 52000
+   },
+   "result": 6142.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹6,142.50"
+  },
+  {
+   "id": "c10",
+   "fn": "total",
+   "args": {
+    "values": [
+     41600.0,
+     40071.5
+    ]
+   },
+   "result": 81671.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹81,671.50"
+  },
+  {
+   "id": "c11",
+   "fn": "total",
+   "args": {
+    "values": [
+     46514.0,
+     33499.025
+    ]
+   },
+   "result": 80013.02,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹80,013.02"
+  },
+  {
+   "id": "c12",
+   "fn": "less",
+   "args": {
+    "amount": 80013.025,
+    "minus": 81671.5
+   },
+   "result": -1658.48,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "−₹1,658.48"
+  },
+  {
+   "id": "c13",
+   "fn": "less",
+   "args": {
+    "amount": 78000,
+    "minus": 75042.5
+   },
+   "result": 2957.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,957.50"
+  },
+  {
+   "id": "c14",
+   "fn": "total",
+   "args": {
+    "values": [
+     93600.0,
+     40071.5
+    ]
+   },
+   "result": 133671.5,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,33,671.50"
+  },
+  {
+   "id": "c15",
+   "fn": "ratio",
+   "args": {
+    "part": 93600.0,
+    "whole": 133671.5
+   },
+   "result": 0.7002,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "70.02%"
+  },
+  {
+   "id": "c16",
+   "fn": "total",
+   "args": {
+    "values": [
+     90051.0,
+     43236.025
+    ]
+   },
+   "result": 133287.02,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,33,287.02"
+  },
+  {
+   "id": "c17",
+   "fn": "less",
+   "args": {
+    "amount": 133287.025,
+    "minus": 133671.5
+   },
+   "result": -384.48,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "−₹384.48"
+  },
+  {
+   "id": "c18",
+   "fn": "less",
+   "args": {
+    "amount": 2957.5,
+    "minus": 2464.5833333333335
+   },
+   "result": 492.92,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹492.92"
+  },
+  {
+   "id": "c19",
+   "fn": "total",
+   "args": {
+    "values": [
+     98.58333333333331,
+     3.9433333333333325
+    ]
+   },
+   "result": 102.53,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "₹102.53"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 2,
+    "whole": 430
+   },
+   "result": 0.0047,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.47%"
+  },
+  {
+   "id": "c21",
+   "fn": "less",
+   "args": {
+    "amount": 70.99,
+    "minus": 18.13
+   },
+   "result": 52.86,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "52.86%"
+  },
+  {
+   "id": "c22",
+   "fn": "ratio",
+   "args": {
+    "part": 52.86,
+    "whole": 70.99
+   },
+   "result": 0.745,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "74.5%"
+  },
+  {
+   "id": "c23",
+   "fn": "mean",
+   "args": {
+    "values": [
+     68,
+     68,
+     68,
+     68,
+     68,
+     68,
+     68,
+     68,
+     68,
+     58,
+     58,
+     58
+    ]
+   },
+   "result": 65.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "65.5%"
+  },
+  {
+   "id": "c24",
+   "fn": "mean",
+   "args": {
+    "values": [
+     66,
+     66,
+     66,
+     66,
+     66,
+     66,
+     66,
+     66,
+     66,
+     58,
+     58,
+     58
+    ]
+   },
+   "result": 64.0,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "64%"
+  },
+  {
+   "id": "c25",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.7111000000000001
+   },
+   "result": 71110.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹71,110"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 28.89,
+    "whole": 71.11
+   },
+   "result": 0.4063,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "40.63%"
+  },
+  {
+   "id": "c27",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.8809
+   },
+   "result": 88090.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹88,090"
+  },
+  {
+   "id": "c28",
+   "fn": "ratio",
+   "args": {
+    "part": 11.91,
+    "whole": 88.09
+   },
+   "result": 0.1352,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "13.52%"
+  },
+  {
+   "id": "c29",
+   "fn": "less",
+   "args": {
+    "amount": 1.38,
+    "minus": 1.11
+   },
+   "result": 0.27,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "0.27"
+  },
+  {
+   "id": "c30",
+   "fn": "less",
+   "args": {
+    "amount": 1.48,
+    "minus": 1.23
+   },
+   "result": 0.25,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "0.25"
+  },
+  {
+   "id": "c31",
+   "fn": "less",
+   "args": {
+    "amount": 2.0,
+    "minus": 1.26
+   },
+   "result": 0.74,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "0.74"
+  },
+  {
+   "id": "c32",
+   "fn": "less",
+   "args": {
+    "amount": 1.95,
+    "minus": 0.76
+   },
+   "result": 1.19,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "1.19"
+  },
+  {
+   "id": "c33",
+   "fn": "less",
+   "args": {
+    "amount": 66,
+    "minus": 3
+   },
+   "result": 63,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "63%"
+  },
+  {
+   "id": "c34",
+   "fn": "less",
+   "args": {
+    "amount": 300000,
+    "minus": 125000
+   },
+   "result": 175000,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,75,000"
+  },
+  {
+   "id": "c35",
+   "fn": "total",
+   "args": {
+    "values": [
+     21875.0,
+     875.0
+    ]
+   },
+   "result": 22750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹22,750"
+  },
+  {
+   "id": "c36",
+   "fn": "total",
+   "args": {
+    "values": [
+     37500.0,
+     1500.0
+    ]
+   },
+   "result": 39000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹39,000"
+  },
+  {
+   "id": "c37",
+   "fn": "total",
+   "args": {
+    "values": [
+     90000.0,
+     3600.0
+    ]
+   },
+   "result": 93600.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹93,600"
+  },
+  {
+   "id": "c38",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 0.05
+   },
+   "result": 0.6,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.60%"
+  },
+  {
+   "id": "c39",
+   "fn": "amount_for",
+   "args": {
+    "units": 12,
+    "per_unit": 0.02
+   },
+   "result": 0.24,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.24%"
+  },
+  {
+   "id": "c40",
+   "fn": "absolute_return",
+   "args": {
+    "start": 50.3853,
+    "end": 45.6095
+   },
+   "result": -0.0948,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−9.48%"
+  },
+  {
+   "id": "c41",
+   "fn": "absolute_return",
+   "args": {
+    "start": 11.1727,
+    "end": 10.228
+   },
+   "result": -0.0846,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−8.46%"
+  },
+  {
+   "id": "c42",
+   "fn": "absolute_return",
+   "args": {
+    "start": 40.8786,
+    "end": 37.2304
+   },
+   "result": -0.0892,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "−8.92%"
+  },
+  {
+   "id": "c43",
+   "fn": "ratio",
+   "args": {
+    "part": 1216554.64,
+    "whole": 336206.62
+   },
+   "result": 3.62,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.62"
+  },
+  {
+   "id": "c44",
+   "fn": "total",
+   "args": {
+    "values": [
+     1529.04,
+     4554.4,
+     3165.59,
+     5809.81,
+     5702.93,
+     4757.65,
+     2643.55,
+     5353.56,
+     612.87,
+     1700.02,
+     -379.18,
+     -33767.24
+    ]
+   },
+   "result": 1683.0,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "+1,683.00"
+  },
+  {
+   "id": "c45",
+   "fn": "total",
+   "args": {
+    "values": [
+     6587.05,
+     10806.16,
+     3537.65,
+     -3732.48,
+     -2544.53,
+     -1732.47,
+     1739.26,
+     -338.7,
+     -769.71,
+     5234.86,
+     5033.26,
+     3087.94
+    ]
+   },
+   "result": 26908.29,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "+26,908.29"
+  },
+  {
+   "id": "c46",
+   "fn": "total",
+   "args": {
+    "values": [
+     4092.8,
+     1007.37,
+     -5593.3,
+     -6407.55,
+     -8548.08,
+     -4022.78,
+     -2470.12,
+     -4074.64,
+     883.29,
+     2054.59,
+     64.65,
+     -12157.56
+    ]
+   },
+   "result": -35171.33,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "−35,171.33"
+  },
+  {
+   "id": "c47",
+   "fn": "total",
+   "args": {
+    "values": [
+     3716.23,
+     6639.64,
+     3365.76,
+     10074.87,
+     9482.65,
+     10175.55,
+     5523.15,
+     9404.23,
+     10645.16,
+     10608.39,
+     11508.15,
+     -297.68
+    ]
+   },
+   "result": 90846.1,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "+90,846.10"
+  },
+  {
+   "id": "c48",
+   "fn": "total",
+   "args": {
+    "values": [
+     11790.37,
+     15701.97,
+     15584.57,
+     7295.7,
+     6666.5,
+     -988.25,
+     6919.77,
+     4191.91,
+     126.31,
+     3293.3,
+     591.85,
+     -21113.7
+    ]
+   },
+   "result": 50060.3,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "+50,060.30"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "A conservative hybrid fund has 10% to 25% in equity and 75% to 90% in debt.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 36)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the conservative hybrid category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "A balanced hybrid fund has 40% to 60% in equity and 40% to 60% in debt, with no arbitrage.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (pages 36 and 37)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the balanced hybrid category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "An aggressive hybrid fund has 65% to 80% in equity and 20% to 35% in debt.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 37)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the aggressive hybrid category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r04",
+   "rule": "A multi asset allocation fund invests in at least three asset classes, with at least 10% in each of the three.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 37)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the multi asset allocation category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r05",
+   "rule": "An arbitrage fund follows an arbitrage strategy with at least 65% in equity and equity related instruments.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 37)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the arbitrage category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r06",
+   "rule": "An arbitrage fund may hold only the kinds of debt that SEBI's table of categories lists for it.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, hybrid table, row 6 (page 10); now Master Circular of 20 March 2026, para 3.8.3 (pages 37 and 38); existing schemes had until 26 August 2026 (para 3.8.9)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "open ended schemes in the arbitrage category",
+   "effective_basis": "issue",
+   "other_dates": "the list itself was changed in substance by the text of 20 March 2026 (r06b); 26 August 2026 is the deadline for existing schemes"
+  },
+  {
+   "id": "r06b",
+   "rule": "The debt that an arbitrage fund may hold is certificates of deposit, government securities up to 1 year and units of liquid, money market or other schemes with Macaulay duration under 1 year, for liquidity and margin.",
+   "instrument": "now Master Circular of 20 March 2026, para 3.8.3, hybrid table, row 6 (pages 37 and 38; the Master Circular came into force on 1 April 2026, para 8), replacing the list of the circular of 26 February 2026 (page 10: government securities under 1 year and repo of government bonds only); existing schemes had until 26 August 2026 (para 3.8.9)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "open ended schemes in the arbitrage category",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r07",
+   "rule": "An equity savings fund has at least 65% in equity and equity related instruments and at least 10% in debt.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.8.3 (page 38)",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open ended schemes in the equity savings category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r08",
+   "rule": "The net long equity exposure of an equity savings fund is 15% to 40% of total assets.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.3 (page 38); existing schemes had until 26 August 2026 (para 3.8.9)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "open ended schemes in the equity savings category",
+   "effective_basis": "issue",
+   "other_dates": "one rule, re-worded: the circular of 26 February 2026 (hybrid table, row 7, page 10) says \"Net equity exposure\", the Master Circular of 20 March 2026 (para 3.8.3, row 7, page 38) \"Net Long Equity Exposure\", both 15% to 40%, and neither defines the term; 26 August 2026 is the deadline for existing schemes, not a second start"
+  },
+  {
+   "id": "r09",
+   "rule": "The residual part of hybrid schemes may go into InvITs (except arbitrage funds), exchange traded commodity derivatives, gold ETFs and silver ETFs, within the ceilings.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.3 note (a) (page 38)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "schemes in the hybrid category",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r10",
+   "rule": "Existing schemes had to comply with the 2026 categorisation provisions by August 26, 2026, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.9 (page 40)",
+   "effective": "2026-08-26",
+   "source": "mc26",
+   "applies_to": "existing schemes; existing sectoral and thematic schemes have longer to meet the portfolio overlap limit",
+   "effective_basis": "start",
+   "start_read": "Master Circular of 20 March 2026, para 3.8.9, page 40: by 26 August 2026"
+  },
+  {
+   "id": "r11",
+   "rule": "After a passive breach of its asset allocation, a scheme has 30 business days to rebalance; the investment committee may add up to 60 business days.",
+   "instrument": "Circular of 30 March 2022 on rebalancing timelines, paras 1(a), 1(b) and 2; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2022-07-01",
+   "source": "reb22",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds",
+   "effective_basis": "start",
+   "start_read": "circular of 30 March 2022, para 2, page 2: \"shall be effective from July 01, 2022\""
+  },
+  {
+   "id": "r12",
+   "rule": "The same rebalancing times apply to passive breaches of prudential limits (issuer, group and sector limits) in actively managed schemes.",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2025-06-26",
+   "source": "reb25",
+   "applies_to": "actively managed mutual fund schemes; overnight funds have no set rebalancing period",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r13",
+   "rule": "REITs count as equity related instruments for mutual fund investment; InvITs stay hybrid instruments.",
+   "instrument": "circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025, para 1(a); now Master Circular of 20 March 2026, para 13.13",
+   "effective": "2026-01-01",
+   "source": "reit25",
+   "applies_to": "investments in REITs and InvITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered",
+   "effective_basis": "start",
+   "start_read": "circular of 28 November 2025, para 1(a): 1 January 2026"
+  },
+  {
+   "id": "r14",
+   "rule": "Each scheme shows one of six risk levels on the Risk-o-meter, computed by SEBI’s method and reviewed monthly.",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/197, paras 2 and 5; now Master Circular of 20 March 2026, para 6.16 and annexure 10",
+   "effective": "2021-01-01",
+   "source": "risk20",
+   "applies_to": "mutual fund schemes, both existing and launched on or after January 1, 2021",
+   "effective_basis": "start",
+   "start_read": "circular of 5 October 2020: 1 January 2021"
+  },
+  {
+   "id": "r15",
+   "rule": "The scheme name is the same as the category name.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2020/228, para 4; now Master Circular of 20 March 2026, para 3.8.7",
+   "effective": "2020-11-06",
+   "source": "name20",
+   "applies_to": "schemes in each of SEBI's scheme categories, across mutual funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r16",
+   "rule": "Only one scheme per category is permitted, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes.",
+   "instrument": "circular SEBI/HO/IMD/DF3/CIR/P/2017/114; now Master Circular of 20 March 2026, para 3.10.1",
+   "effective": "2017-10-06",
+   "source": "c17",
+   "applies_to": "open-ended schemes, except index funds and ETFs on different indices, funds of funds with different underlying schemes, and sectoral or thematic funds in different sectors or themes; Life Cycle Funds, a category added in 2026, have their own limit of six open for subscription at a time",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r17",
+   "rule": "Fund houses disclose category-wise portfolio overlap on their websites every month.",
+   "instrument": "circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026; now Master Circular of 20 March 2026, para 3.8.10; existing schemes had until 26 August 2026 (para 3.8.9)",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
+   "effective_basis": "issue",
+   "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start"
+  },
+  {
+   "id": "r18",
+   "rule": "Base expense ratio limits for open ended equity oriented schemes run from 2.10% on the first ₹500 crore to 0.95% on assets above ₹50,000 crore; for others from 1.85% to 0.70%. Brokerage, transaction cost and statutory levies are on top.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 66(7) (pages 55 to 57)",
+   "effective": "2026-04-01",
+   "source": "regs26",
+   "applies_to": "open ended schemes other than index funds, ETFs and funds of funds",
+   "effective_basis": "start",
+   "start_read": "SEBI (Mutual Funds) Regulations, 2026, regulation 1: in force on 1 April 2026"
+  },
+  {
+   "id": "r20",
+   "rule": "When money is paid out under the income distribution cum capital withdrawal option, the account statement splits it into income and the investor's own capital.",
+   "instrument": "now Master Circular of 20 March 2026, paras 12.2 and 12.3 (page 194)",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "AMCs, whenever distributable surplus is distributed",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r21",
+   "rule": "After a downgrade below investment grade a fund house may split the hit bond into a segregated portfolio (side pocket): holders get equal units in it, cannot redeem them, and are paid as money is recovered.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160; now Master Circular of 20 March 2026, para 5.5 (pages 73 to 78)",
+   "effective": "2018-12-28",
+   "source": "seg18",
+   "applies_to": "AMCs, for debt and money market instruments of a scheme, if the scheme document provides for it",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r22",
+   "rule": "The closing price of shares with derivatives is set in a closing auction session.",
+   "instrument": "circular HO/47/11/11(3)2025-MRD-POD2/I/2765/2026, changed by circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, whose new hours run from 7 December 2026 and whose para 4.8 from 8 February 2027",
+   "effective": "2026-08-03",
+   "source": "cas1",
+   "applies_to": "equity cash segment, securities on which derivatives are available",
+   "effective_basis": "start",
+   "start_read": "circular of 16 January 2026, para 6.1: from August 03, 2026",
+   "other_dates": "session times and expiry settlement changed from 7 December 2026 (r23); para 4.8 from 8 February 2027 (a1)"
+  },
+  {
+   "id": "r23",
+   "rule": "On expiry day, stock and index derivatives settle on the average price of the last 30 minutes of normal trading in the cash market.",
+   "instrument": "circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, paras 4 and 6.1",
+   "effective": "2026-12-07",
+   "source": "cas2",
+   "applies_to": "expiring stock and index derivatives contracts",
+   "effective_basis": "start",
+   "start_read": "circular of 15 October 2026, para 6.1: \"shall come into effect from December 07, 2026\""
+  },
+  {
+   "id": "t1",
+   "rule": "Short-term gains on units of an equity oriented fund, where securities transaction tax is charged, are taxed at 20%.",
+   "instrument": "Income-tax Act, 2025, section 196 (earlier section 111A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with short-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t2",
+   "rule": "Long-term gains on units of an equity oriented fund, where securities transaction tax is paid on transfer, are taxed at 12.5% above ₹1,25,000 a tax year.",
+   "instrument": "Income-tax Act, 2025, section 198 (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "assessees with long-term capital gains on a unit of an equity oriented fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t3",
+   "rule": "An equity oriented fund has at least 65% of its proceeds in listed shares of domestic companies, on the annual average of monthly averages.",
+   "instrument": "Income-tax Act, 2025, section 198(8) (earlier section 112A of the 1961 Act)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "a fund set up under a scheme of a mutual fund",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t4",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "t5",
+   "rule": "Units of a fund that is neither equity oriented nor a specified mutual fund are long-term after 24 months, or after 12 months if listed on an exchange, and then taxed at 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t6",
+   "rule": "Tax is deducted at 10% on income paid out by a mutual fund above ₹10,000 a year. No tax is deducted on a resident's capital gain from fund units.",
+   "instrument": "Income-tax Act, 2025, section 393(1) table and 393(4) (pages 400 and 411; earlier section 194K)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "payments to residents",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026"
+  },
+  {
+   "id": "t7",
+   "rule": "The rate on long-term gains of equity oriented units went from 10% to 12.5% for transfers on or after 23 July 2024, with a single yearly limit of ₹1.25 lakh.",
+   "instrument": "Finance (No. 2) Act, 2024, section 31 (amending section 112A); section 198 of the Income-tax Act, 2025 now carries the 12.5% rate",
+   "effective": "2024-07-23",
+   "source": "fa24",
+   "applies_to": "long-term capital gains taxed under section 112A, by date of transfer",
+   "effective_basis": "start",
+   "start_read": "Finance (No. 2) Act, 2024, section 31: 23 July 2024"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "Unfilled iceberg orders, which show only a part of their size, will be carried over from normal trading into the closing auction as limit orders if their price is inside the auction's price limits, unless the trader has opted out (para 4.8 of the October 2026 circular). Other unfilled limit orders have been carried over since 3 August 2026, except stop loss orders and those outside the auction's price limits.",
+   "stage": "notified, effective later",
+   "announced": "2026-10-15",
+   "expected": "2027-02-08",
+   "source": "cas2"
+  },
+  {
+   "id": "a2",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  },
+  {
+   "id": "a3",
+   "change": "A person who asks for no tax to be deducted from fund income or interest may also give the declaration electronically to the depository, for listed securities or units held there.",
+   "stage": "enacted, effective later",
+   "announced": "2026-03-30",
+   "expected": "2027-04-01",
+   "source": "fa26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a hybrid mutual fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "What is the difference between balanced and aggressive hybrid funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Which hybrid funds are taxed like equity funds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why is a conservative hybrid fund taxed at the slab rate?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is there tax when the fund shifts between shares and bonds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Kya arbitrage fund mein loss ho sakta hai?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does an equity savings fund move less than its share figure suggests?",
+   "bank_ids": []
+  },
+  {
+   "q": "How much did hybrid funds fall in 2020?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a bond default hurt a hybrid fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does resetting the mix raise returns?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/mutual-fund-and-sip-flows",
+   "/learn/tools/mutual-fund-score",
+   "/learn/tools/mf-portfolio",
+   "/learn/tools/mutual-funds-etfs"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The holder owns units, not a slice of shares plus a slice of bonds."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "To return to 65% the fund moves ₹8,417.50 from debt into shares."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "These three differ mainly in how much is in shares."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Net equity = shares held − shares covered by futures sold, as a percentage of net assets."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "SEBI and the tax law both use 65%, and they do not measure the same thing."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "From 8 February 2027 iceberg orders, large orders that show only a part of their size, will be carried over too if their price is inside those limits, unless the trader has opted out."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "No official text sorts the categories this way."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "The Investment Association, the industry body, sorts mixed funds into sectors."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The one-day falls of 5 March 2020 can be measured"
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The table gives the largest fall from a high inside each period for the middle fund of the category."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A bond that fails can cost several per cent in a day"
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Both, with the date."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 46,
+  "calcs_recomputed": 48,
+  "findings": 28,
+  "fixed": 28,
+  "notes": 9
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report and the four houses' factsheets each quarter; redo the falls and the latest-high count twice a year; update the tax and category parts on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any change to the hybrid table in para 3.8.3 of the Master Circular",
+   "Any change to section 76 or section 198(8) of the Income-tax Act, 2025",
+   "Any official statement on when the 0.05% tax on futures sales began under the Finance Act, 2026",
+   "The closing auction rule on unfilled iceberg orders from 8 February 2027",
+   "The state of the Yes Bank side pockets of the Nippon India hybrid funds"
+  ]
+ },
+ "glossary": {
+  "Hybrid fund": "A scheme that puts money into two or more kinds of asset under one NAV.",
+  "Equity related instruments": "In SEBI's fund rules, a group that includes convertible debentures, equity derivatives and REIT units beside plain shares.",
+  "Gross equity": "The full value of shares in a fund, with hedged ones counted in.",
+  "Net equity": "What is left of the share part once the shares matched by sold futures are taken off.",
+  "Spread": "What an arbitrage trade tries to earn: the future's price less the share's, on the day both legs are opened.",
+  "Rebalancing": "Trading a mix back to its target after prices have moved it.",
+  "Passive breach": "A move outside a scheme's stated mix that comes from prices or withdrawals and not from the manager's own trades.",
+  "Equity oriented fund": "A tax term: a fund that passes the yearly 65% test on listed domestic shares.",
+  "Specified mutual fund": "A tax term: a fund with over 65% in debt and money market instruments, or a fund that puts 65% or more into units of such a fund.",
+  "Segregated portfolio (side pocket)": "A separate set of units for a bond that has failed, split off from the main fund.",
+  "Residual portion": "The part of a hybrid scheme left after its main shares and debt limits are met."
+ }
+}
