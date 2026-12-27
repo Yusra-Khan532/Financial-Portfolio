@@ -156,6 +156,10 @@ def strip_retired_score(section: str, data: Dict[str, Any]) -> Dict[str, Any]:
             meta.pop("scoreModel", None)
     elif section == "ratios":
         data.pop("score", None)
+        latest = data.get("latest") if isinstance(data.get("latest"), dict) else {}
+        for g in data.get("groups") or []:   # a stored report built before snapshot.groups_follow_latest: no group lists a ratio without a figure
+            if isinstance(g, dict) and isinstance(g.get("keys"), list):
+                g["keys"] = [k for k in g["keys"] if k in latest]
         meta = data.get("meta")
         if isinstance(meta, dict):
             meta.pop("scoreModel", None)

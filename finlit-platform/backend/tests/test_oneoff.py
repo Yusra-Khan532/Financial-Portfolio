@@ -115,7 +115,8 @@ def test_roce_gain_on_finlits_own_basis_and_a_lender_without_roce():
 
 
 def test_a_plan_that_cannot_see_a_ratio_does_not_get_its_line():
-    data = {"latest": {"pe": {"value": 3.15}, "roce": {"value": 38.0}},
+    # the group's first two ratios carry figures, as in a real report (#2830: a group never lists a ratio without one), so ROCE is the third
+    data = {"latest": {"pe": {"value": 3.15}, "asset_turnover": {"value": 0.6}, "inventory_days": {"value": 40.0}, "roce": {"value": 38.0}},
             "groups": [{"id": "efficiency", "keys": ["asset_turnover", "inventory_days", "roce"]}],
             "history": {"rows": {}}, "valuationHistory": {"rows": {}, "periods": []},
             "oneOff": {"pe": {"kind": "gain"}, "roce": {"kind": "gain"}}}

@@ -155,14 +155,3 @@ describe("the carry-over (27 Dec 2026): ROE and the other profit ratios, each on
     expect(tile.querySelector(".pc54-r")!.textContent).toBe("Not ranked");
   });
 });
-
-describe("a group listing a ratio the report took out (27 Dec 2026, seen on Vodafone Idea's stored report)", () => {
-  it("All ratios today shows the ratios that have a figure and never fails on the missing one", () => {
-    const r = ratios(null as unknown as Ratios["oneOff"]);
-    (r as unknown as { groups: unknown[] }).groups = [{ id: "efficiency", label: "Efficiency", pillar: "x", keys: ["pe", "cash_conversion_cycle"] }];
-    section(r);
-    fireEvent.click(screen.getByRole("tab", { name: /All ratios today/ }));
-    const card = [...document.querySelectorAll(".rg")].find((x) => x.textContent?.includes("Efficiency"))!;
-    expect(card.querySelectorAll(".mrow")).toHaveLength(1);
-  });
-});
