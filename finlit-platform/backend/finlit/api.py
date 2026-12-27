@@ -405,14 +405,19 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
         async def keep_lists_warm():
             """Search list and screener list are built once at start, so the first visitor does not wait for them. Not repeated on a timer: that would keep the free database awake all day."""
+            from .webmem import measure   # 27 Dec 2026: each step that raises the website's memory by 20 MB or more is named (webMemory.jumps)
             try:
-                await app.state.store.search_index()
+                async with measure("warm:search-index"):
+                    await app.state.store.search_index()
                 for level in ("basic", "silver"):
-                    await build_universe(level)
+                    async with measure(f"warm:universe-{level}"):
+                        await build_universe(level)
                 from .screener.data import get_table
-                await get_table(app.state.store)
+                async with measure("warm:screener-table"):
+                    await get_table(app.state.store)
                 if settings.finedge_api_key or settings.finedge_mode == "fixtures":
-                    await indices.warm(app)
+                    async with measure("warm:indices"):
+                        await indices.warm(app)
             except Exception:
                 logging.getLogger("finlit.api").exception("list warm-up failed")
 
@@ -423,13 +428,16 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             if await wake.visitor_active(app.state.store.redis):
                 await keep_lists_warm()
                 if store is None and os.environ.get("WARM_PATHS", "1") == "1":
+                    from .webmem import measure
                     try:
                         today = results_api.today_ist()
                         host = ready_mod.warm_host(settings.allowed_hosts)
                         await ready_mod.warm_paths(app, host)
                         # the calendar's quarters are built first and waited for: asked at once, the address gives up after 12 s (503) and this process
                         # said it was ready with the quarter still being built, so the first visitors got that 503 too (22 on 23 Dec 2026)
-                        if await results_api.warm_calendar(app.state.store, ready_mod.calendar_ranges(today)):
+                        async with measure("warm:results-calendar"):
+                            calendar_ready = await results_api.warm_calendar(app.state.store, ready_mod.calendar_ranges(today))
+                        if calendar_ready:
                             await ready_mod.warm_paths(app, host, ready_mod.calendar_paths(today))
                     except Exception:
                         logging.getLogger("finlit.api").exception("page warm-up failed")

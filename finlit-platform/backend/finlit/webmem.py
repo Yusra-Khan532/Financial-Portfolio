@@ -688,3 +688,23 @@ class MemJump:
                     note_jump(route_of(scope), before, after, running + (_STARTS[0] - started - 1))   # every other request it overlapped
                 except Exception:   # noqa: BLE001  # nosec B110 - never stand in the way of an answer
                     pass
+
+
+class measure:
+    """The same note for the website's own work outside a request (27 Dec 2026): `async with webmem.measure("task:sector-pages"):` around a
+    warm-up step or a keeper's build. The name is a fixed label in the code; others counts the requests that overlapped it."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    async def __aenter__(self) -> "measure":
+        self.before, self.running, self.started = resident_mb(), _INFLIGHT[0], _STARTS[0]
+        return self
+
+    async def __aexit__(self, *exc: Any) -> None:
+        after = resident_mb()
+        if self.before is not None and after is not None and after - self.before >= JUMP_MB:
+            try:
+                note_jump(self.name, self.before, after, self.running + (_STARTS[0] - self.started))
+            except Exception:   # noqa: BLE001  # nosec B110 - a note never stands in the way of the work
+                pass

@@ -150,3 +150,36 @@ def test_the_website_installs_it_inside_the_route_tag():
     app = create_app(make_settings())
     names = [m.cls.__name__ for m in app.user_middleware]
     assert "MemJump" in names and names.index("RequestTag") < names.index("MemJump")   # RequestTag stays outermost
+
+
+def test_measure_names_the_websites_own_work_and_counts_overlapping_requests(monkeypatch):
+    reads = iter([100.0, 190.0])
+    monkeypatch.setattr(W, "resident_mb", lambda *a: next(reads))
+    monkeypatch.setattr(W, "pymalloc", lambda: None)
+
+    async def work():
+        async with W.measure("task:sector-pages"):
+            W._STARTS[0] += 2                     # two requests started while it built
+    asyncio.run(work())
+    [e] = W.jumps()
+    assert e["route"] == "task:sector-pages" and e["mb"] == 90.0 and e["others"] == 2
+
+
+def test_measure_lets_an_error_through_and_keeps_nothing_below_the_threshold(monkeypatch):
+    monkeypatch.setattr(W, "resident_mb", lambda *a: 50.0)
+
+    async def work():
+        async with W.measure("warm:screener-table"):
+            raise KeyError("x")
+    with pytest.raises(KeyError):
+        asyncio.run(work())
+    assert not W.jumps()
+
+
+def test_the_warm_ups_and_the_sector_keeper_are_measured():
+    import inspect
+    from finlit import api, sector_api
+    src = inspect.getsource(api)
+    for name in ("warm:search-index", "warm:universe-", "warm:screener-table", "warm:indices", "warm:results-calendar"):
+        assert f'measure("{name}' in src or f'measure(f"{name}' in src, name
+    assert 'measure("task:sector-pages")' in inspect.getsource(sector_api.pages_keeper)
