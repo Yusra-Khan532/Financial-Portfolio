@@ -4209,7 +4209,7 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
     "closest_question" opens the first FAQ line, when no fact line stands above it (the one that leads), with CLOSEST_QUESTION and that pair's answer, words
     unchanged, its cite kept, and gives a later one only that pair under its own question; "off" takes the line out
     (another line leads, or the honest reply follows). Returns (lines, taken out). Pure: tested."""
-    from .faqlead import CLOSEST_QUESTION, faq_lead
+    from .faqlead import ANSWERED_AS, answer_line, faq_lead, unframed
     out: List[str] = []
     gone: List[str] = []
     seen = False
@@ -4226,17 +4226,56 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
         how, pair = faq_lead(question, piece)
         if how == "closest_question":                     # the coordinator (27 Dec 2026): the pair the line cites, when it speaks of the subject;
             how, pair = closest_on_subject(question, piece, pair)   # never a closest question off the question's subject
+        if how == "closest_question" and pair and asks_a_part(question, pair):
+            how = "straight"                              # the FAQ asks a part of what was asked, in other words: shown straight, no frame
         first = not seen and not facts_before             # the line that leads: no fact line above it
         seen = True
         if how == "off":
             gone.append(line)
-        elif how == "closest_question" and pair and first:      # the FAQ that leads: which question it answers, said once
-            out.append("- " + CLOSEST_QUESTION.format(ask=pair["q"]) + " " + pair["a"] + cite)
-        elif how in ("straight", "closest_question") and pair:  # a later FAQ: only its nearest pair, under its own question
-            out.append("- **" + pair["q"] + "** " + pair["a"] + cite)
+        elif how == "closest_question" and pair and first and answer_line(unframed(pair["a"]), pair["q"]):
+            said = answer_line(unframed(pair["a"]), pair["q"]).rstrip()          # the coordinator (27 Dec 2026): line one is the answer, with its
+            out.append("- " + said + ("" if said.endswith((".", "?", "!")) else ".") + " "    # subject; which question FinLit answers comes after it
+                       + ANSWERED_AS.format(ask=pair["q"]) + cite)
+        elif how in ("straight", "closest_question") and pair:  # a later FAQ, or a leading one whose answer has no readable subject: its pair
+            rest = part_not_held(question, pair) if first else None
+            said = unframed(pair["a"]).rstrip()
+            if rest:                                      # the coordinator (27 Dec 2026): the next words say which part is not held
+                said += ("" if said.endswith((".", "?", "!")) else ".") + f' FinLit does not hold the other part asked ("{rest[:1].upper() + rest[1:]}").'
+            out.append("- **" + pair["q"] + "** " + said + cite)
         else:
             out.append(line)
     return out, gone
+
+
+def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
+    """Whether a FAQ's own question asks a part of the question asked, in other words (the coordinator, 27 Dec 2026: "What is the 10-year bond
+    yield in India?" for "What is India's 10-year government bond yield today?"): every word of the FAQ's question stands in the question
+    asked, and at most one word asked stands in neither the FAQ's question nor its answer (the part FinLit does not hold); or so for the first
+    clause, a later clause being the part not held. Pure: tested."""
+    return part_not_held(question, pair) is not None
+
+
+def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
+    """For a FAQ asking a part of the question (asks_a_part): "" when the pair answers the whole, else the later clause it leaves unanswered
+    ("how reliable are the official figures?"); None when the FAQ asks no part of it. Pure: tested."""
+    from .asksubject import GENERAL, _FIRST_CLAUSE, speaks_of, stem, subject, words
+    def own(text: str) -> set:
+        base = [(w.lower(), re.sub(r"(?<=[a-z]{3})(?:ing|ed)$", "", w.lower())) for w in words(text) if not w.isdigit()]
+        return {stem(b) for w, b in base if w not in GENERAL and b not in GENERAL}            # "growing" is "grow", a general word
+    held, said = own(pair.get("q") or ""), own(pair.get("a") or "")
+    if not held:
+        return None
+    parts = _FIRST_CLAUSE.split(question or "", maxsplit=1)
+    whole = held <= own(question) and len(own(question) - held - said) <= 1
+    first = own(parts[0])
+    if not whole and not (len(parts) == 2 and held <= first and len(first - held - said) <= 1):
+        return None
+    if len(parts) == 2:                                   # a later clause the pair does not speak of is the part not held
+        later = parts[1].strip()
+        subj = subject(later)
+        if subj and not any(speaks_of((pair.get("q") or "") + " " + (pair.get("a") or ""), type(subj)((w,), True)) for w in subj.words):
+            return later                                  # not one of its words stands in the pair (CBK-20's band is its target: answered)
+    return ""
 
 
 WHICH_COMPANY = ("Which company do you mean? FinLit holds this for one company at a time, and the question names none. Name the company in the "
