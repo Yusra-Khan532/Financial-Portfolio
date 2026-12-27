@@ -11,22 +11,39 @@ import pytest
 from finlit.kpireg import deck_more as DM
 from finlit.kpireg import deck_results as DR
 from finlit.kpireg import service as S
-from finlit.kpireg.periods import other_period
+from finlit.kpireg.periods import label_of, other_period
 
 F = date(2026, 11, 20)
 HEAD = "Particulars Q2FY26 Q3FY26 Q4FY26 Q1FY27 Q2FY27\n"
 
 
-@pytest.mark.parametrize("text,kpi,caught", [
-    ("LTM DEAL WINS, $ MILLION", "deal_wins", True), ("H1 FY27 order inflow", "order_inflow", True), ("9M volume", "volume", True),
-    ("Revenue year to date", "us_revenue", True), ("a trailing 12-month average price", "realisation", True), ("Credit cost (H1, annualised)", "credit_cost", True),
-    # near misses: never caught
-    ("in the first half of the quarter revenue", "us_revenue", False), ("H1N1 vaccine sales", "us_revenue", False), ("FY27 guidance order inflow", "order_inflow", False),
-    ("rolling stock orders", "order_inflow", False), ("Return on Assets (annualised)", "roa", False), ("Return on Assets (not annualised)", "roa", False),
-    ("Return on Assets (not annualised for quarters/half year)", "roa", False), ("Attrition (LTM)", "attrition", False), ("Book to bill (TTM revenue)", "book_to_bill", False),
+# whole lines, through label_of (the coordinator's lines, 27 Dec): the label ends at the first FIGURE, names with a digit read past
+@pytest.mark.parametrize("line,kpi", [
+    ("Last 12 months deal wins 4,270", "deal_wins"), ("Trailing 12-month deal wins 4,270", "deal_wins"), ("9M FY27 order inflow 12,300", "order_inflow"),
+    ("H1 FY27 order inflow (₹ cr) 12,300 9,800", "order_inflow"), ("Order inflow H1 FY27 12,300", "order_inflow"), ("Order inflow (6 months) 12,300", "order_inflow"),
+    ("2W volumes, YTD 1,200", "vol_2w"), ("Attrition H1 12.1%", "attrition"), ("LTM DEAL WINS, $ MILLION 3,168 3,518 3,794 4,063 4,270", "deal_wins"),
+    ("Revenue for the full year FY26 1,200", "us_revenue"), ("FY26 order inflow 45,000", "order_inflow"), ("Credit cost (H1, annualised) 1.2%", "credit_cost"),
+    ("a trailing 12-month average price of Rs 5,400", "realisation"), ("FY27 guidance order inflow 50,000", "order_inflow"),
 ])
-def test_the_period_words_and_their_near_misses(text, kpi, caught):
-    assert bool(other_period(text, kpi)) is caught, text
+def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
+    assert other_period(label_of(line), kpi), (line, label_of(line))
+
+
+@pytest.mark.parametrize("line,kpi", [
+    ("NIM (annualised) 3.45", "nim"), ("Attrition (last 12 months) 12.1%", "attrition"), ("2W volumes 1,200", "vol_2w"), ("Q2 FY27 revenue 1,200", "us_revenue"),
+    ("Order book as on 30 Sep 2026 4,10,000", "order_book"), ("Order book FY26 4,10,000", "order_book"), ("Gross Stage 3 % 3.25% 3.29%", "gnpa"),
+    ("CET 1 ratio 13.1", "cet1"), ("in the first half of the quarter revenue 1,200", "us_revenue"), ("H1N1 vaccine sales 300", "us_revenue"),
+    ("rolling stock orders 12,000", "order_inflow"), ("Return on Assets (not annualised for quarters/half year) (0.24%)", "roa"),
+    ("Return on Assets (annualised) 1.02", "roa"), ("Book to bill (TTM revenue) 3.1", "book_to_bill"), ("Total contract value 2,600", "deal_wins"),
+])
+def test_a_quarters_line_and_the_near_misses_are_not_caught(line, kpi):
+    assert not other_period(label_of(line), kpi), (line, label_of(line), other_period(label_of(line), kpi))
+
+
+def test_a_head_of_quarter_and_half_year_columns_is_read_apart():
+    vals, _ = DM.reader_for("capgoods")(["Particulars Q2 FY27 H1 FY27\nOrder inflow (Rs crore) 5,000 12,300\n"], F)
+    got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+    assert got.get(("order_inflow", "Q2 FY27")) == 5000 and len([k for k in got if k[0] == "order_inflow"]) == 1, got
 
 
 def test_a_twelve_months_figure_never_stands_in_a_quarters_cell_where_the_reader_keeps_it():

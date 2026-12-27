@@ -13,19 +13,33 @@ import re
 from typing import Optional
 
 TWELVE_MONTHS = {"attrition", "book_to_bill"}            # defined over the last twelve months (registry definitions)
+POINT_IN_TIME = {"order_book", "gnpa", "nnpa", "car", "cet1", "pcr", "casa", "capacity", "fleet", "rooms", "stores", "screens", "towers",
+                 "vessels", "headcount", "debt_equity", "solvency", "stage1_pct", "stage2_pct", "ecl_pct", "subscribers", "anda_pending"}
 _N = r"(?:twelve|12|four|4)[\s-]*(?:months?|quarters?|m|q)\b"
 PERIOD = re.compile(r"\bLTM\b|\bTTM\b|\blast\s+(?:twelve|12)[\s-]*months?\b|\btrailing\s+" + _N + r"|\brolling\s+" + _N +
                     r"|\bYTD\b|\byear[\s-]+to[\s-]+date\b|\b9M\b|\bnine[\s-]+months?\b|\bH[12](?:\s?FY\s?\d{2,4})?\b|\bhalf[\s-]+year(?:ly)?\b|"
-                    r"\bsix[\s-]+months?\b", re.I)
+                    r"\b(?:six|6)[\s-]*months?\b", re.I)
 TWELVE = re.compile(r"\bLTM\b|\bTTM\b|\blast\s+(?:twelve|12)[\s-]*months?\b|\btrailing\s+" + _N + r"|\brolling\s+" + _N, re.I)
+# a full year named in a quarter's cell ("Revenue for the full year FY26", "FY26 order inflow"): another period too, except a figure held at a
+# date (an order book "as on 30 Sep 2026", a ratio at the end of a period); "Q2 FY27" names a quarter, not a year
+FULL_YEAR = re.compile(r"\bfull[\s-]+year\b|\bfor\s+the\s+year\b|\bannual\b|(?<!Q[1-4] )(?<!Q[1-4])(?<!H[12] )(?<!H[12])\bFY\s?'?\d{2}(?:\d{2})?\b", re.I)
+_AS_ON = re.compile(r"\bas\s+(?:on|at|of)\b", re.I)
 # a basis note that names the half year only to say how the columns are written ("not annualised for quarters/half year"): not a period word
 _BASIS_NOTE = re.compile(r"\(?\s*(?:not\s+)?annuali[sz]ed\s+(?:for\s+)?(?:the\s+)?quarters?\s*(?:/|,|and|or)\s*half[\s-]+years?\s*\)?", re.I)
+# names with a digit in them that are not the figure: periods, dates, "2W", "CET 1", "Stage 3", "Tier 1", "Basel III", "12-month"
+_NAMES = re.compile(r"\b(?:Q[1-4]|H[12])\s?(?:FY\s?'?\d{2,4}|'\d{2})\b|\b[1-4]Q\s?FY\s?\d{2,4}\b|\bFY\s?'?\d{2,4}(?:\s?[-–]\s?\d{2,4})?\b|\b9M\b|\bH[12]\b|\bQ[1-4]\b|"
+                    r"\b\d{1,2}[\s-]*(?:months?|quarters?|years?|yrs?)\b|\b[234]W\b|\bCET\s?-?\s?1\b|\bTier\s?-?\s?(?:1|2|I{1,2})\b|"
+                    r"\bStage\s?-?\s?(?:1|2|3|I{1,3})\b|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+\d{2,4}\b|"
+                    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s'-]+\d{2,4}\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b20\d{2}\b", re.I)
 
 
 def label_of(line: str) -> str:
-    """The figure's own label: its line up to the first figure. Pure."""
-    m = re.search(r"\(?-?\d", line or "")
-    return (line or "")[:m.start()] if m else (line or "")
+    """The figure's own label: its line up to the first FIGURE, reading past names with a digit in them ("Last 12 months", "9M FY27",
+    "H1 FY27", "2W", "CET 1", "Stage 3", a date). Pure: tested."""
+    text = line or ""
+    masked = _NAMES.sub(lambda m: "x" * len(m.group(0)), text)
+    m = re.search(r"\(?-?\d", masked)
+    return text[:m.start()] if m else text
 
 
 def other_period(text: str, kpi: str) -> Optional[str]:
@@ -34,6 +48,9 @@ def other_period(text: str, kpi: str) -> Optional[str]:
     plain = _BASIS_NOTE.sub(" ", text or "")
     m = PERIOD.search(plain)
     if not m:
+        y = FULL_YEAR.search(plain)
+        if y and kpi not in POINT_IN_TIME and not _AS_ON.search(plain):
+            return y.group(0)
         return None
     if kpi in TWELVE_MONTHS and TWELVE.fullmatch(m.group(0)) and not re.search(r"\b(?:YTD|9M|H[12]|half|nine|six)\b", plain, re.I):
         return None
