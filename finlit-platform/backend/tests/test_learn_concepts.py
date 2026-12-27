@@ -279,6 +279,15 @@ def test_no_concept_doc_serves_figures_past_their_next_release():
         assert today <= due + GRACE, f"{doc_id}: its figures were due for an update on {due:%d %b %Y}; refresh the doc and NEXT_RELEASE"
 
 
+def test_a_doc_with_a_next_release_says_so_on_its_page():
+    """The coordinator (27 Dec 2026): B99 was due on 10 Jan 2027 in NEXT_RELEASE while its page said "Next release: A method; no data to refresh".
+    A doc with a date here never tells the reader its figures do not change."""
+    for doc_id in NEXT_RELEASE:
+        line = re.search(r"Next release <b>(.*?)</b>", pack.doc(doc_id, "quick").get("meta") or "")
+        if line:
+            assert not re.search(r"no data to refresh|fixed history|rules change only", line.group(1), re.I), (doc_id, line.group(1))
+
+
 @pytest.mark.parametrize("doc_id", sorted(CALENDARS))
 def test_a_listed_meeting_calendar_is_written_in_the_doc_and_still_has_a_coming_date(doc_id):
     """The 2027 meeting dates are the Fed's and the ECB's published schedules; each decision day here must appear in the doc's calendar, and

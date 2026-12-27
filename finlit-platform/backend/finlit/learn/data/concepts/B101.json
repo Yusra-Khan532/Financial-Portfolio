@@ -6,7 +6,7 @@
  "view": "quick",
  "eb": "Economy · Whole market",
  "sub": "What counts as a small cap in India, and four risks the figures show: deeper falls, thin trading, high valuations and the gap between one share and the index.",
- "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FinLit index closes</b> to 24 Dec 2026; NSE Indices, 30 Nov 2026</span><span>Next release <b>Figures move; the falls are fixed history</b></span><span>Source: SEBI; NSE Indices; FinLit index closes</span>",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FinLit index closes</b> to 24 Dec 2026; NSE Indices, 30 Nov 2026</span><span>Next release <b>NSE Indices, December 2026 figures, about 10 Jan 2027</b></span><span>Source: SEBI; NSE Indices; FinLit index closes</span>",
  "bc": [
   {
    "name": "Learn",
@@ -59,7 +59,7 @@
   },
   {
    "q": "Can a single company's shares do worse than the small-cap index?",
-   "a": "Yes.",
+   "a": "Yes. The Nifty Smallcap 250 keeps 250 companies at a time and reviews them twice a year. A share that shrinks out of the ranks leaves at a review, so whatever it loses after that is not in the index's history; companies that grow out of it leave too. One share you hold has no such replacement: it can fall further than the index and may never recover.",
    "src": "From Small-cap shares › Questions people ask · FinLit"
   }
  ],
