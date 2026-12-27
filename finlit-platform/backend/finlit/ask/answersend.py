@@ -11,22 +11,32 @@ import copy
 import json
 import logging
 import re
-from typing import Any, AsyncIterator, Awaitable, Callable, Dict, List, Optional, Sequence
+from typing import (
+    Any,
+    AsyncIterator,
+    Awaitable,
+    Callable,
+    Dict,
+    List,
+    Optional,
+    Sequence,
+)
 
 from starlette.responses import StreamingResponse
 
 from . import (
     answerabout,
-    answermix,
     answeradvice,
     answercompare,
     answerconcept,
     answerdebt,
     answerdoc,
     answerfill,
+    answerheld,
     answerholders,
     answerlenders,
     answermeasure,
+    answermix,
     answermove,
     answerplan,
     answerrank,
@@ -42,7 +52,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector")
+FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -116,6 +126,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         plan = {"type": "holders", "blocks": (), "sides": ("", "")}
     if plan and plan["type"] == "comparison" and len(named) == 1 and _PEERS.search(question) and answercompare.asked_topics(question) == [answercompare.GROUPS[3]]:
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
+    behind = answerheld.asked(question) if len(named) < 2 and (named or page_symbol) and (plan is None or plan["type"] == "figure") else None
+    if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
+        plan = {"type": "held", "blocks": (), "sides": ("", "")}
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
@@ -136,6 +149,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+    elif plan["type"] == "held":
+        doc = answerheld.make(behind or "", await _company(gw, syms[0], pool, ratios=True, levels=levels), levels) if len(syms) == 1 else None
     elif plan["type"] == "holders":
         doc = None
         if len(syms) == 1:

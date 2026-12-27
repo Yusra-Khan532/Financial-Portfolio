@@ -94,6 +94,12 @@ def measure_asked(question: str) -> Optional[str]:
     return "debt" if debt else "net margin" if _NET.search(q) else "margin"
 
 
+def elsewhere(question: str) -> bool:
+    """The member's own holdings, or something said earlier in the chat: no company's document answers it."""
+    q = " ".join((question or "").split())
+    return bool(_I_HOLD.search(q) or _THAT.search(q) or blueprints.kind_of(q, ["company"], False) in ("greeting", "mine"))
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
