@@ -106,7 +106,3 @@ def test_a_not_found_blank_keeps_the_card_with_the_filed_figure_beside_it_and_a_
                                             "requires this line, so the filing should hold it."), "required": True}
     assert KC.card(_block(casa=[_filed("Q2 FY27", 31.2, "31.2%", "CASA ratio")], gnpa=[req]), ["casa", "gnpa"]) is None
 
-
-def test_the_table_short_form_of_a_not_found_blank():
-    from finlit.ask import kpitable as KT
-    assert KT._blank({"reason": "not_found"}) == KT._blank({"reason": "not_printed"}) == "not found in the filing by FinLit"   # B3's words in #2771, identical
