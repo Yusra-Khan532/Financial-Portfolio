@@ -353,3 +353,18 @@ def test_a_name_with_digits_is_one_cell_and_a_level_or_amount_beside_a_name_stay
     m.question = "What rank is India in the world?"
     m.named("India is 5th.", "s1", "")
     assert [c["value"] for c in m.cells.values()] == ["5th"]                             # the ordinal answering the question: whole
+
+
+def test_a_cause_in_line_one_stands_only_as_the_page_s_own_sentence_quoted_from_the_page():
+    """FIS-10, ESG-03, EDU-24: line one may say why when it is a whole sentence of the page with no figure (ANSWER-FORMAT's rule); the
+    verdict quotes the page's passage, read from the piece, never from the line made from it."""
+    q = "Why do bond prices fall when interest rates rise?"
+    text = "Bond prices fall when rates rise because new bonds pay more. An older bond must get cheaper to match them."
+    p = {"role": "lead", "kind": "faq", "text": text, "source": "FinLit Learn: Bond arithmetic › Questions people ask › " + q,
+         "link": "finlitventures.com/learn/bond-arithmetic#q", "date": "24 Dec 2026"}
+    doc = G.general(q, [p])
+    assert doc is not None and D.validate(doc) == []
+    assert doc["blocks"][0]["quoted"] == {"source": "s1", "text": text}
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "Bond prices fall when rates rise because new bonds pay more."
+    figure = dict(p, text="Bond prices fell 2% because new bonds pay more.")
+    assert G.general(q, [figure]) is None                                  # a cause beside a figure: the check refuses, the text answer stays

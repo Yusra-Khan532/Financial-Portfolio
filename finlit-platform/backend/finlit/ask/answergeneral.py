@@ -366,6 +366,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     made.fresh([line])
     rest = made.fresh(rest)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
+    if D.CAUSAL.search(line):         # a cause in line one: only the page's own sentence, quoted from the page (answerdoc's rule, a5a7f74ac)
+        blocks[0]["quoted"] = {"source": sid, "text": _plain(lead)}
     if worked is not None:
         wsid = made.source(worked[1]) if worked[1] is not None else sid
         blocks.append({"kind": "definition", "term": "How it's worked out", "text": made.named(formula, wsid or sid, str(lead.get("date") or "")),
