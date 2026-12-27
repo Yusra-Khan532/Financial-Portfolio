@@ -217,7 +217,7 @@ def mix(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
             if part and part["basis"] != "consolidated":
                 part["title"] += ", of the company alone, without its subsidiaries"
     else:
-        whose_ = f"{F.whose(short)} largest {kind_word}" + (" of the company alone, without its subsidiaries," if alone else "")
+        whose_ = f"{F.whose(short)} largest {kind_word}" + (" of the company alone, without its subsidiaries," if alone and who.get("subsidiaries") is not False else "")
         verdict = (f"{lead['seg']['text']} was {whose_} in {first['period']}, with {{{lead['share']['cell']}}} of the revenue its {kind_word}s added "
                    f"up to ({{{lead['rev']['cell']}}}).") if "cell" in lead.get("share", {}) else \
             f"{lead['seg']['text']} was {whose_} in {first['period']}, with {{{lead['rev']['cell']}}} of revenue."
@@ -752,7 +752,7 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
 SHARE = re.compile(r"\bmarket share\b|\bshare of (?:the )?market\b|\bmarket leader\b", re.I)
 PAY = re.compile(r"\b(?:ceo|md|managing director|chief executive|chairman|director)'?s? (?:pay|salary|remuneration|compensation)\b|\bmedian (?:employee|remuneration|pay|salary)\b|"
                  r"\bpay ratio\b|\bremuneration ratio\b|\bhow much is (?:the )?(?:ceo|md|chief executive) paid\b", re.I)
-PEERS_MIN = 3
+PEERS_MIN = 4                                 # a share of the listed group only among four companies or more (the coordinator, 27 Dec 2026)
 
 
 def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
@@ -763,12 +763,15 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
     group = who.get("group") if isinstance(who.get("group"), dict) else {}
     doc = F._Doc(sym)
     gname = str(group.get("name") or "listed peers")                                                                    # type: ignore[union-attr]
-    rows = [r for r in group.get("rows") or [] if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period")]  # type: ignore[union-attr]
+    every = list(group.get("rows") or [])                                                                                # type: ignore[union-attr]
+    rows = [r for r in every if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period")]
     year = max((r["period"] for r in rows), default=None, key=lambda p: (len(str(p)), str(p)))
     rows = [r for r in rows if r["period"] == year]
     # one basis for all: the group's (consolidated) where held, else every company's own
     basis = "consolidated" if any(r.get("basis") == "consolidated" for r in rows) else (rows[0].get("basis") if rows else None)
     rows = [r for r in rows if r.get("basis") == basis] if basis else rows
+    if len(rows) != len(every):                            # the whole group on one year and one basis, or no group: a part would be a wrong share
+        rows = []
     mine = next((r for r in rows if r.get("symbol") == sym), None)
     not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs the whole market's figures, unlisted companies' included, and "
                 "FinLit holds only the listed companies'.")
@@ -782,10 +785,10 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
         sid = doc.source(f"FinLit company report, yearly results, {r.get('name') or r['symbol']}", link=r.get("link") or f"/stocks/{r['symbol']}#financials")
         cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid, basis if basis in D.BASES else None))))
     doc.put("r.n", D.cell(len(rows), "count", year, doc.cells[cids[0][1]]["source"]))
-    doc.put("r.total", D.derive("sum", f"the revenue of FinLit's {len(rows)} {gname} added up", [c for _, c in cids], doc.cells, "inr_cr", year))
+    doc.put("r.total", D.derive("sum", "the group's revenue added up", [c for _, c in cids], doc.cells, "inr_cr", year))
     table_rows = []
     for r, c in cids:
-        s = doc.put(f"{c}.share", D.derive("share", f"the company's revenue as a part of the {gname}' revenue added up", [c, "r.total"], doc.cells, "pct", year))
+        s = doc.put(f"{c}.share", D.derive("share", "the company's revenue as a part of the group's revenue added up", [c, "r.total"], doc.cells, "pct", year))
         table_rows.append({"good": "none", "cells": {"co": {"text": r.get("name") or r["symbol"]}, "rev": {"cell": c},
                                                      "share": {"cell": s} if doc.cells[s]["value"] >= UNDER else {"text": LITTLE}}})
         if r is mine:

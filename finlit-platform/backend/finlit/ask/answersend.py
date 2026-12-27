@@ -342,6 +342,44 @@ async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any
     return out
 
 
+GROUP_MOST = 12                                            # a listed group is read only up to twelve companies: one read each
+
+
+async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
+    """The listed companies FinLit's own classification puts in the company's basic industry, each with its revenue from operations for its
+    newest financial year on its consolidated statements, largest first; None (no group, never a part of one) when the group is under four
+    or over GROUP_MOST companies, or any of them has no consolidated revenue for the same year."""
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            got = await conn.fetch("SELECT symbol, basic_industry FROM company_classification WHERE basic_industry = "
+                                   "(SELECT basic_industry FROM company_classification WHERE symbol = $1 AND basic_industry IS NOT NULL LIMIT 1)", sym)
+    except Exception as e:                                 # noqa: BLE001 (the answer then says market share is not held, without a group)
+        log.info("ask: the listed group of %s is not read (%s)", sym, type(e).__name__)
+        return None
+    members = sorted({str(r["symbol"]).upper() for r in got})
+    if not answerfacts.PEERS_MIN <= len(members) <= GROUP_MOST or sym not in members:
+        return None
+    fins = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/financials", "The financial statements") for s in members))
+    rows = []
+    for s, fin in zip(members, fins):
+        meta = (fin or {}).get("meta") or {} if isinstance(fin, dict) else {}
+        pl = (((fin or {}).get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
+        years = [(i, p) for i, p in enumerate(pl.get("periods") or []) if p and str(p).upper() != "TTM"]
+        if meta.get("statement") != "consolidated" or not years:
+            return None
+        i, period = years[-1]
+        rev = answerfill._at(pl.get("rows") or {}, "revenue", i)
+        if rev is None or rev <= 0:
+            return None
+        rows.append({"symbol": s, "name": _name(None, s, await _listed(gw, s)), "revenue_cr": float(rev), "period": str(period), "basis": "consolidated",
+                     "link": f"/stocks/{s}#financials"})
+    if len({r["period"] for r in rows}) != 1:
+        return None
+    return {"name": f"listed companies in {got[0]['basic_industry']}", "rows": sorted(rows, key=lambda r: -r["revenue_cr"])}
+
+
 async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional[str], question: str, fact: str, levels: Sequence[str], tier: str,
                  one: Callable[..., Awaitable[Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
     """The document of answerfacts for one company's question, with the reads it needs and only those, a part the plan leaves out never read;
@@ -355,6 +393,10 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
         return None
     c = await one(gw, sym, pool, more={"institutions": "holders", "dates": "dividends"}.get(fact, ""), levels=levels)
     who: Dict[str, Any] = dict(c)
+    # whether it is a group: the statements FinLit holds for it (the provider's own basis, not the one asked for) are consolidated only when the
+    # company files them, so it has subsidiaries or associates; standalone alone, it has none; unknown otherwise
+    basis = str(((c.get("fin") or {}).get("meta") or {}).get("statement") or "")
+    who["subsidiaries"] = {"consolidated": True, "standalone": False}.get(basis)
     if fact in _STORE_ASKS:
         store = await _facts_store(pool, sym, fact)
         if store is None:
@@ -365,6 +407,8 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
         if who["mix"] is None:
             return None
         who.update({k: v for k, v in ((await _facts_store(pool, sym, fact)) or {}).items() if k in ("results", "call")})
+    elif fact == "share":
+        who["group"] = await _peer_group(gw, pool, sym)
     elif fact == "insiders":
         body = await _read(gw, f"/api/insider/{sym}", "The insider trades")
         if not isinstance(body, dict):

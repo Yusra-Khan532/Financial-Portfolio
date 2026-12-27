@@ -1,3 +1,4 @@
+import pytest
 """The company-facts answers (finlit/ask/answerfacts.py): every document passes the contract, says what is not held, and types no figure."""
 from finlit.ask import answerdoc as D
 from finlit.ask import answerfacts as AF
@@ -306,6 +307,8 @@ def test_a_group_with_only_its_own_split_read_says_so_and_keeps_that_table_in_th
     assert "chart" not in [b["kind"] for b in doc["blocks"]] and "points" not in [b["kind"] for b in doc["blocks"]]
     plain = AF.mix(_two_bases(subs=None, with_cons=False), "What are Reliance's business segments?")
     assert D.validate(plain) == [] and "of the company alone, without its subsidiaries" in plain["blocks"][0]["text"]
+    alone = AF.mix(_two_bases(subs=False, with_cons=False), "What are Reliance's business segments?")        # no group: nothing to be without
+    assert D.validate(alone) == [] and "subsidiaries" not in alone["blocks"][0]["text"]
 
 
 EVENTS = {"actions": [{"date": "2026-07-25", "type": "Final dividend", "title": "Final dividend Rs 22", "amount": 22.0},
@@ -493,6 +496,26 @@ def test_the_send_path_gives_the_facts_document_and_reads_only_what_the_plan_ope
     assert reads == ["/api/stocks/DIXON/stats", "/api/prism/reports/latest"] and "| Beta against the Nifty 50 | 1.12 |" in D.to_text(gold)
 
 
+@pytest.mark.parametrize("basis, flag", [("consolidated", True), ("standalone", False), ("", None)])
+def test_the_send_path_knows_a_group_from_the_statements_finlit_holds(monkeypatch, basis, flag):
+    import asyncio
+
+    from finlit.ask import answersend as S
+    got = {}
+
+    async def company(_gw, sym, *_, **__):
+        return {**_co(), "fin": {"meta": {"statement": basis}}}
+
+    def answer(who, *_):
+        got.update(who)
+        return None
+    _send(monkeypatch, {}, [])
+    monkeypatch.setattr(S, "_company", company)
+    monkeypatch.setattr(S.answerfacts, "answer", answer)
+    asyncio.run(S.build(None, "What are the main risks to Dixon's business?"))
+    assert got["subsidiaries"] is flag
+
+
 def test_the_send_path_leaves_it_to_the_plain_answer_when_the_documents_cant_be_read(monkeypatch):
     build = _send(monkeypatch, None, [])
     doc = build("What are the main risks to Dixon's business?")
@@ -517,3 +540,56 @@ def test_the_end_of_the_period_a_notice_is_about_is_never_the_meetings_day():
                  "results for the period ending on the 31st of December 2026, on 22nd January, 2027"):
         got = AF.meeting_notice("Board Meeting Intimation", "Board Meeting Intimation for Financial Results", said, date(2026, 12, 24))
         assert got and got["on"] == date(2027, 1, 22), said
+
+
+class _Pool:
+    """A store whose classification table holds the rows given."""
+    def __init__(self, rows):
+        self.rows = rows
+
+    def acquire(self):
+        pool = self
+
+        class Conn:
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *_):
+                return False
+
+            async def fetch(self, *_):
+                return pool.rows
+        return Conn()
+
+
+def _fin(rev, basis="consolidated", period="FY26"):
+    return {"meta": {"statement": basis}, "yearly": {"pl": {"periods": ["FY25", period, "TTM"], "rows": {"revenue": [1.0, rev, 9.9]}}}}
+
+
+def test_the_listed_group_is_whole_on_one_year_and_one_basis_or_there_is_none(monkeypatch):
+    import asyncio
+
+    from finlit.ask import answersend as S
+    bi = "Refineries & Marketing"
+    pool = _Pool([{"symbol": s, "basic_industry": bi} for s in ("RELIANCE", "IOC", "BPCL", "HINDPETRO")])
+    fins = {"RELIANCE": _fin(1040000.0), "IOC": _fin(860000.0), "BPCL": _fin(500000.0), "HINDPETRO": _fin(450000.0)}
+
+    async def read(_gw, path, *_):
+        return fins.get(path.split("/")[3])
+
+    async def listed(_gw, s):
+        return s.title()
+    monkeypatch.setattr(S, "_read", read)
+    monkeypatch.setattr(S, "_listed", listed)
+    group = asyncio.run(S._peer_group(None, pool, "RELIANCE"))
+    assert group["name"] == "listed companies in Refineries & Marketing" and [r["symbol"] for r in group["rows"]] == ["RELIANCE", "IOC", "BPCL", "HINDPETRO"]
+    doc = AF.market_share({"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance", "group": group}, "What is Reliance's market share?")
+    assert D.validate(doc) == [] and "Among FinLit's 4 listed companies in Refineries & Marketing, Reliance had 36.5% of their revenue in FY26." in D.to_text(doc)
+    for broken in ({**fins, "BPCL": _fin(500000.0, basis="standalone")}, {**fins, "IOC": _fin(860000.0, period="FY25")}, {**fins, "HINDPETRO": None}):
+        fins.clear()
+        fins.update(broken)
+        assert asyncio.run(S._peer_group(None, pool, "RELIANCE")) is None                     # one company short: no group, never a part of one
+    assert asyncio.run(S._peer_group(None, _Pool(pool.rows[:3]), "RELIANCE")) is None          # under four
+    part = {"symbol": "RELIANCE", "name": "Reliance Industries", "short": "Reliance",
+            "group": {"name": "x", "rows": [*group["rows"][:3], {**group["rows"][3], "period": "FY25"}]}}
+    assert "Among" not in AF.market_share(part)["blocks"][0]["text"]                         # the builder, too, never shares out a part
