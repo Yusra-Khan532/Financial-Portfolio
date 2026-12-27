@@ -1,0 +1,2603 @@
+{
+ "schema": 1,
+ "doc_id": "K026",
+ "path": "/learn/knowledge/global-markets/global-bond-markets",
+ "title": "Global Bond Markets",
+ "category": "Global Economy, Institutions & Financial Markets",
+ "sub": "Who borrows by selling bonds and how much, why price and yield move opposite ways, what the IMF and the BIS say about government debt, how Japan reaches other markets, and how India entered the bond indices",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "The global bond market is where governments and companies borrow by selling bonds that investors then trade. BIS economists put the world's debt securities at more than $150 trillion at the end of 2024, over 135% of world GDP.",
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>A bond is a loan cut into tradable pieces.</b> The borrower promises fixed dates and, in most cases, fixed payments. The holder can wait for them, or pass the bond on to another investor at the day's price.</li><li><b>Price and yield move opposite ways.</b> One US government bond was sold at 99.54 in August 2026, when its yield was 4.683%, and at 94.86 in October, when the yield had reached 5.300%.</li><li><b>Governments are the largest borrowers.</b> By the count of BIS economists their bonds were 52% of all debt securities at the end of March 2025. China is not in that count.</li><li><b>Is government debt a problem for these markets?</b> The IMF wrote in October 2026 that the risk of a sharp rise in yields had worsened, and in the same report that trading had been orderly. Both halves are told on this page, and FinLit adds no verdict.</li><li><b>Japan matters because its investors own bonds in many countries.</b> One IMF paper found that surprise moves by its central bank passed about half of their effect on Japanese yields to other countries.</li><li><b>India is in three index families.</b> J.P. Morgan began in June 2024, Bloomberg in January 2025 and FTSE Russell in September 2025. Foreign portfolio investors held 3.34% of central government securities on 12 May 2026.</li><li><b>US high-yield spreads sent mixed signs in autumn 2026.</b> They rose, yet the Federal Reserve still placed them at the low end of their history.</li></ul><p>The BIS is the Bank for International Settlements, a bank owned by central banks that collects the main statistics on debt securities. The IMF is the International Monetary Fund.</p><p>Yields change every working day. Each one here carries its own date, and none is a forecast or a hint about what comes next. The page describes the markets and leaves the question of owning any bond or fund to the reader.</p>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "Global bond markets are the linked national markets in which governments, banks and companies sell bonds, which are tradable loans with stated interest and a day of repayment.",
+   "body_html": "<h3>The words that come first</h3><p>A <b>bond</b> is a written promise to repay borrowed money. Its <b>face value</b> is the amount that will be repaid. The <b>coupon</b> is the yearly interest, stated as a percentage of the face value. The <b>maturity</b> is the day on which the face value falls due.</p><p>The <b>yield</b> is different from the coupon. It is the yearly return a buyer gets at today's price if every payment arrives on time and the bond is kept to the end. On an ordinary bond the coupon is printed once and stays. The yield moves with the price, each day the bond is traded.</p><p>Small changes in yield are counted in <b>basis points</b>. One hundred basis points make one percentage point, so a move from 4.50% to 4.75% is a rise of 0.25 of a point, or 25 basis points.</p><h3>One name for many markets</h3><p>There is no single exchange where the world's bonds are bought and sold. Each country has its own borrowers, rules, taxes and trading habits. What ties them together is that large investors compare them all the time: a pension fund in Tokyo or London can choose between Japanese, British and American bonds. When yields in one place change, the comparison changes for the rest.</p><p>Most trading happens <b>over the counter</b>, which means directly between two parties, often a bank and an investor, and not on a stock exchange. For the most used government bonds the prices are public every day. For many company bonds a price appears only when somebody trades.</p><h3>How large it is, and what is counted</h3><p>BIS economists measure these markets by debt securities: the paper that governments, banks and companies issue in money and bond markets. So their totals are wider than bonds in the narrow sense, since short paper is counted too. Bank loans and deposits are not. The count goes by where the borrower lives, whatever the currency.</p><p>World debt securities rose from 98% of world GDP in 2000 to over 135% by the end of 2024 and passed $150 trillion. FinLit found no later world total that it could use.</p><p>Issuers and central banks publish their own amounts too. The table lists five of them, and they are not a ranking. Each one counts different paper, on a different day, in its own currency, some at market value and some at the amount owed.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Who publishes it</th><th>What is counted</th><th>Amount</th><th>Day</th></tr></thead><tbody><tr><td>US Treasury</td><td>Marketable federal debt, bills included</td><td>$32,497,893 million</td><td>30 November 2026</td></tr><tr><td>Japan's Ministry of Finance</td><td>Government bonds, those that fund state lending (FILP bonds) included and treasury bills left out; preliminary</td><td>¥993.1 trillion</td><td>September 2026</td></tr><tr><td>UK Debt Management Office</td><td>The government's debt portfolio at market value, with only the bills sold for debt management</td><td>£2,528.44 billion</td><td>30 June 2026</td></tr><tr><td>People's Bank of China</td><td>Bonds in custody, not only those of the government</td><td>RMB213.9 trillion</td><td>end of November 2026</td></tr><tr><td>Government of India</td><td>Central government securities only</td><td>₹112.42 lakh crore</td><td>12 May 2026</td></tr></tbody></table></div><p>The Indian amount leaves out the bonds of the states and of companies. By the BIS economists' count, governments owed 52% of the debt securities in their sample at the end of March 2025, and that sample leaves out China.</p><h3>Where neighbouring pages take over</h3><p>This page is about the markets and how they connect. How much a government owes against its economy is on <a href=\"/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp\">government debt and debt-to-GDP</a>. The difference between short and long yields is on <a href=\"/learn/knowledge/macroeconomics/yield-curve-and-term-structure\">the yield curve</a>. The dollar's own role is on <a href=\"/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar\">global liquidity and the US dollar</a>. Rating agencies are covered on <a href=\"/learn/knowledge/global-markets/sovereign-credit-ratings\">sovereign credit ratings</a>, and India's own ladder of rates on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a>.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "Bond prices and yields move in opposite directions because an ordinary bond's payments are fixed on the day of issue, and much of what happens in global bond markets follows from that one fact.",
+   "body_html": "<h3>How a bond comes into the market</h3><p>New government bonds are mostly sold by auction. This is the <b>primary market</b>. Banks and investors bid, and the government fills its need from the lowest yields upwards. Two methods are common. In a multiple price auction, each winner pays the price it bid. In a uniform price auction, every winner pays the same cut-off price. RBI's general notification describes both for Indian sales.</p><p>In India, primary dealers also bid on the morning of the sale to underwrite part of it, which means they promise to take what others do not. Up to 5% of an issue is set aside for small, non-competitive bidders, who name an amount and accept the average price of the winning bids.</p><p>After the auction the bond trades in the <b>secondary market</b>. The government gets no money from these later trades. They matter to it all the same, since the yield in the market guides the price of the next loan.</p><h3>Why price and yield move opposite ways</h3><p>Take an invented bond that will pay ₹1,070 one year from now: ₹1,000 of face value and ₹70 of interest. Bought at ₹1,000, it yields 7%. If other bonds start to offer more, nobody will pay the full ₹1,000 for this one. At ₹990 the same ₹1,070 is a return of 8.08%. If other bonds offer less, buyers will pay more, and at ₹1,010 the return is 5.94%.</p><p>The payment never changed. Only the price did, and the yield is worked out from the price. That is the whole reason for the opposite movement.</p><p>In general, the longer an ordinary bond has to run, the more years of payments are affected, and the larger the price move for the same change in yield. <a href=\"/learn/economy/bond-arithmetic\">Bond arithmetic</a> explains duration, the measure of that sensitivity, and shows the sums.</p><h3>A real bond that lost value in two months</h3><p>The US Treasury sold a 10-year note, due in August 2036, with a coupon of 4.625%. The buyers on 17 August 2026 paid 99.540696 for each 100 of face value, a yield of 4.683%. The Treasury sold more of the same note for issue on 15 October. By then the yield was 5.300% and the price 94.864261.</p><p>The yield had risen by 0.617 of a percentage point. The price was lower by 4.676, a fall of 4.70%. Nothing had happened to the borrower's promise. A holder who waits until 2036 is still due the full face value, and one who sold at the October price got less than an August buyer had paid. Interest earned in between is not part of the sum.</p><h3>What pushes long yields up or down</h3><ul><li><b>Expected short rates.</b> A long bond competes with a string of short ones. If investors expect central banks to keep rates high, long yields tend to rise. <a href=\"/learn/knowledge/global-markets/global-central-banks\">Global central banks</a> covers the decisions themselves.</li><li><b>The term premium.</b> This is the extra pay investors ask for tying money up for years when they could renew short loans. It is estimated by a model and cannot be read off a screen. A Federal Reserve staff model put it at 0.8779% for 10-year Treasuries on 18 December 2026, against −0.4849% at the end of 2020.</li><li><b>Inflation.</b> Fixed payments buy less when prices rise, so buyers ask for more yield.</li><li><b>Supply and demand.</b> A government that borrows more has to find more buyers. A central bank that buys bonds takes some off the market, and one that lets its holding shrink leaves more for others to buy.</li></ul><h3>How a move in Japan travels</h3><p>For many years Japanese yields were close to zero, and Japanese investors bought bonds abroad. Japanese residents held ¥360,515 billion of foreign long-term debt securities at the end of 2025. If bonds at home pay more, the reason to look abroad is weaker. That is the first channel.</p><p>The second is the <b>carry trade</b>: borrowing in a currency with low interest and investing in one with high interest. BIS economists call the yen and the Swiss franc its two main funding currencies. A dearer yen or a higher Japanese rate can turn such a trade into a loss and force a quick exit.</p><p>How strong is the effect? One IMF working paper of November 2025 studied 151 Bank of Japan meetings between 2010 and 2023. Policy surprises that lowered the 10-year Japanese yield by 10 basis points lowered 10-year yields in 38 other economies by about 5. India was among the 38. The effect of bond buying was stronger where Japanese investors held more, and in the paper's data they held 33.4% of Australia's government bonds on average but only 0.6% of India's. The authors call part of this evidence suggestive.</p><p>The authors add a caution. Their result does not necessarily make the Bank of Japan as important for world yields as the Federal Reserve, because the Japanese surprises were mostly small. The paper measures surprises on policy days. It does not say that every rise in Japanese yields lifts yields elsewhere by half as much.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "Global bond markets sort their paper by who owes the money, how safe the borrower looks, which currency is owed and whether the payments follow consumer prices.",
+   "body_html": "<h3>By borrower</h3><p><b>Government bonds</b> are owed by a state. In its own currency a large government is usually seen as the safest borrower in its market, and other bonds are priced against it. State and local governments also borrow, and in India their share of government bonds was 36% in 2024, against about 20% worldwide by the BIS economists' count.</p><p><b>Financial company bonds</b> come from banks and other lenders. <b>Corporate bonds</b> come from other companies. In the US, company bonds are split by credit rating. <b>Investment grade</b> is the upper group. <b>High yield</b> is the lower group, often called junk, where the chance of not being repaid is larger and the yield is higher for that reason. The Federal Reserve counted $8,615 billion of investment-grade corporate bonds and $1,699 billion of high-yield and unrated ones in the second quarter of 2026.</p><h3>By length and kind of payment</h3><p>The US Treasury's own list shows the usual kinds. The amounts are marketable paper outstanding on 30 November 2026, in US$ million.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>What it is</th><th>US$ million</th></tr></thead><tbody><tr><td>Bills</td><td>Up to one year; no coupon, sold below face value</td><td>7,608,575</td></tr><tr><td>Notes</td><td>2 to 10 years, fixed coupon</td><td>16,420,171</td></tr><tr><td>Bonds</td><td>More than 10 years, fixed coupon</td><td>5,592,216</td></tr><tr><td>TIPS</td><td>Principal follows consumer prices</td><td>2,190,536</td></tr><tr><td>Floating rate notes</td><td>Coupon is reset with short rates</td><td>682,804</td></tr></tbody></table></div><p>A small item owed to the Federal Financing Bank is left out of the table.</p><h3>Inflation-linked bonds</h3><p>An ordinary bond pays fixed sums, whatever happens to prices. An <b>inflation-linked bond</b> raises its payments with a price index. In the US these are called TIPS, short for Treasury Inflation-Protected Securities. They run for 5, 10 or 30 years. The principal goes up with the consumer price index and down when prices fall. The interest rate is fixed at the auction and is paid every six months on the adjusted principal. At maturity the holder gets the adjusted principal or the original one, whichever is greater.</p><p>Other countries made other choices. British index-linked gilts follow the Retail Prices Index and have no such floor: the principal repaid may be less than £100 for each £100 of face value. Germany has issued no new ones since 2024, and €47.05 billion are still outstanding.</p><h3>By currency and place</h3><p>Around 93% of bonds worldwide are in the borrower's own currency. The rest are foreign currency bonds, and of these 63% were in US dollars in June 2025. The euro's share had fallen from 32% to 25% since the end of 2007.</p><p>A foreign currency bond carries an extra danger for the borrower. If its own currency falls, the debt grows when measured at home. For the investor the matter is turned around: a bond in another country's currency brings the ups and downs of that currency with it. <a href=\"/learn/knowledge/financial-instruments/government-and-corporate-bonds\">Government and corporate bonds</a> describes the instruments themselves in more detail.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Bond yields, spreads and breakeven rates are small sums on published numbers, and each is only as clear as the kind of yield and the day it is taken from.",
+   "body_html": "<h3>Yield, and which yield</h3><p>Three kinds of 10-year yield appear in official data, and they are not the same thing.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Kind</th><th>What it means</th><th>Who publishes it that way</th></tr></thead><tbody><tr><td>Par yield</td><td>The coupon at which a new bond would be priced at exactly its face value</td><td>US Treasury; India's FBIL</td></tr><tr><td>Spot yield</td><td>The yield on a single payment ten years away, with nothing in between</td><td>Bank of England; European Central Bank</td></tr><tr><td>Market yield of listed bonds</td><td>The yield on bonds that exist and trade</td><td>Germany's Bundesbank</td></tr></tbody></table></div><p>The gaps between the kinds are often small, but they can be larger than a day's movement. A difference of a few basis points between two countries can come from the method alone.</p><h3>Spread</h3><p>A <b>spread</b> is the yield of one bond less the yield of a safer one of similar length. If a company bond yields 8.0% and a government bond 5.0%, the spread is 3.0 percentage points, or 300 basis points. <a href=\"/learn/knowledge/market-concepts/credit-spread-and-risk-premium\">Credit spread and risk premium</a> explains what is inside a spread and how it is priced.</p><h3>Index ratio of an inflation-linked bond</h3><p>The index ratio shows how far prices have moved since the bond began. Adjusted principal is the original principal times that ratio.</p><p>The 1.875% TIPS due in January 2036 had a ratio of 1.03675 on 30 November 2026. An original $1,000 had grown to $1,036.75. Half a year's interest worked on that sum is $9.72, against $9.38 on the original. The ratio can also fall. On 1 March 2026 it stood at 0.99729, so the same $1,000 counted as $997.29 that day.</p><h3>Breakeven inflation rate</h3><p>The <b>breakeven inflation rate</b> is the yield on an ordinary bond less the yield on an inflation-linked bond of the same length. On 17 December 2026 the 10-year Treasury yielded 4.99% and the 10-year TIPS 2.86%. The breakeven was 2.13%. A week later, on 24 December, it was 2.17%.</p><p>The name comes from a comparison. If inflation averages that rate over the ten years, both bonds end up with about the same return. If it averages more, the inflation-linked one does better, and if less, the ordinary one does.</p><p>The breakeven is often read as the market's inflation forecast. Federal Reserve staff take it apart with more care: expected inflation, plus a premium for the risk of being wrong about inflation, minus a premium for the lower liquidity of TIPS, meaning that they are harder to trade. When that last part grows, the breakeven falls, whatever people expect of prices. The lowest reading since 2003 came on 20 November 2008, at 0.04%, and the highest on 21 April 2022, at 3.02%.</p><h3>Interest burden</h3><p>For a government, one plain measure is interest paid as a share of income. US net interest was $1,051.8 billion in the year to September 2026, on receipts of $5,403.3 billion. That is 19.5%. The average rate on marketable US debt was 3.625% on 30 November 2026. It moves slowly, since old debt keeps its old coupon until it is replaced.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "Indian government bonds are open to foreign money through routes that RBI rewrote in December 2026, and three index families have taken some of them in since June 2024.",
+   "body_html": "<h3>Two routes for foreign money</h3><p>Foreign portfolio investors are funds and institutions registered with SEBI to buy Indian securities. For central government bonds they have two routes.</p><p>The <b>General Route</b> has a ceiling. All of them together may hold up to 6% of the central government securities outside the open list, and up to 2% of state government securities. The <b>Fully Accessible Route</b>, or FAR, has none. It covers named bonds, plus new central government issues of 5, 7, 10, 15, 30 and 40 years. A bond once named stays open until it matures.</p><p>On 12 May 2026 foreign portfolio investors held ₹3,75,171 crore of central government securities, 3.34% of the stock. Of that, ₹3,21,080 crore was in FAR bonds, or 85.6% of what they held. It came to 6.74% of the bonds open under the route.</p><h3>What changed in 2026</h3><p>The FAR began on 1 April 2020 with 5-, 10- and 30-year issues. In July 2022 new 7- and 14-year bonds were added. On 29 July 2024 RBI took new 14- and 30-year bonds out again, while those already in the route stayed. In June 2026 new 30-year bonds came back in, new 15- and 40-year bonds joined them, and green bonds of the tenors covered were let in as well. It also removed three smaller limits under the General Route: on short-term paper, on concentration and on single securities.</p><p>RBI then put the rules in one text on 4 December 2026, with immediate effect. The new directions repeal a long list of circulars that goes back to 2003, the FAR ones included. New 14-year bonds have stayed outside since 2024. The Voluntary Retention Route, which let foreign investors in outside the usual limits if they promised to stay for a minimum period, takes no new money. What was invested there earlier runs on under its old terms. For company bonds the new text dropped the old ceiling of 15% of the bonds outstanding, though money market paper stays outside.</p><p>On 21 December 2026 a second set of directions rewrote the rules for trading government bonds after issue. It replaced circulars of 2000 to 2025.</p><h3>India in the bond indices</h3><p>A bond index is a list of bonds with weights, and funds that follow it buy in proportion. So the entry of a country can bring in money from those funds. The three providers have said the following.</p><ul><li><b>J.P. Morgan.</b> Its emerging market index, the GBI-EM, took in Indian government bonds from June 2024. A podcast of the bank recorded on 22 January 2025 named 10% as the final weight, due in March 2025. A note of 9 June 2026 on a related index gives 10% as the most any one country can have there. Such limits can be changed, and FinLit did not find J.P. Morgan's present limit for the main index or a published weight for India today.</li><li><b>Bloomberg.</b> An article in RBI's Bulletin records that Bloomberg took Indian government bonds into its emerging market local currency index on 31 January 2025. Bloomberg's own site did not open to FinLit, so this page gives no Bloomberg weight for India.</li><li><b>FTSE Russell.</b> Three of its emerging and Asian government bond indices took in FAR bonds from September 2025. Its estimate of September 2024 was a weight of 9.35% in the emerging market one. Its review of 6 October 2026 made no change to its watch list.</li></ul><h3>What money came with it</h3><p>An article in RBI's Bulletin counted $9.4 billion of foreign debt money into government bonds through the FAR in 2024-25, the year of the J.P. Morgan entry. It did not say how much came because of the index. An article of February 2025 did tie one amount to one step: it wrote that Bloomberg's inclusion of 31 January 2025 brought in more than $1.0 billion. Both articles give their authors' views, not RBI's. J.P. Morgan's podcast said that the foreign share of FAR bonds had grown from around 2% to around 6%.</p><p>Foreign flows into shares and bonds together are on <a href=\"/learn/economy/fpi-and-dii-flows\">FPI and DII flows</a>.</p><h3>Tax on foreign holders</h3><p>Interest and capital gains of a Foreign Institutional Investor on Indian government securities are exempt from income tax. Act 21 of 2026, which got assent on 17 August 2026, says so and counts as in force from 1 April 2026. An Ordinance had come before it and was repealed. The government's note of June 2026 says the earlier tax was 20% on interest, 30% on short-term gains and 12.5% on long-term gains. The exemption is for these investors and, in a separate entry, for the Bank for International Settlements. It is not for residents, whose tax is on <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p><h3>From India to bonds abroad</h3><p>A resident individual may send up to $2,50,000 abroad in a financial year under the <a href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>. RBI sets no rating or quality limit on what is bought, and expects due diligence. Its 2022 directions keep unlisted debt out of portfolio investment abroad. Indian mutual funds may buy foreign government bonds and other debt within a ceiling of $7 billion for the industry. <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">Investing outside India</a> covers the ways in and their limits.</p><h3>India's own inflation bonds</h3><p>In 2013 the government sold inflation indexed bonds that followed wholesale prices. They protected both interest and principal, and promised at least the face value at the end. The 1.44% bond of June 2013 had a maturity date of 5 June 2023, and the government had offered in March 2016 to buy back ₹3,298.72 crore of it. In December 2013 came a version for individuals that paid 1.5% a year plus consumer price inflation, for ten years from issue.</p><p>By their printed terms these have run their course. FinLit found no official text that says none is outstanding. The Finance Ministry's debt paper records no new inflation indexed bonds in 2024-25.</p><p>Individuals can buy ordinary central and state bonds directly, as <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">state development loans and RBI Retail Direct</a> explains.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Ten-year bond yields stood far apart in the large markets in December 2026, and in the US, the UK, Germany and Japan they were well above their level at the end of 2020.",
+   "body_html": "<h3>Ten-year yields in December 2026</h3><p>The table sets the published figures side by side with their kind and day. Because the kinds differ, small gaps between rows mean little.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Market</th><th>10-year yield</th><th>Kind</th><th>Day</th></tr></thead><tbody><tr><td>United States</td><td>4.99%</td><td>Par</td><td>17 December 2026</td></tr><tr><td>United Kingdom</td><td>5.04%</td><td>Fitted spot</td><td>17 December 2026</td></tr><tr><td>Germany</td><td>3.21%</td><td>Listed federal paper</td><td>17 December 2026</td></tr><tr><td>Euro area, AAA-rated governments</td><td>3.2139%</td><td>Spot</td><td>17 December 2026</td></tr><tr><td>Euro area, all governments</td><td>3.7946%</td><td>Spot</td><td>17 December 2026</td></tr><tr><td>Japan</td><td>2.701%</td><td>Ministry of Finance daily rate</td><td>17 December 2026</td></tr><tr><td>India</td><td>7.21%</td><td>FBIL par, weekly</td><td>week ended 18 December 2026</td></tr></tbody></table></div><p>By 24 December the US yield was 5.04% and the Japanese one 2.774%. In China, whose central bank gives a month-end figure, the 10-year yield was 1.58% at the end of November 2026.</p><h3>How they got there</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Last trading day of</th><th>United States</th><th>United Kingdom</th><th>Germany</th><th>Japan</th></tr></thead><tbody><tr><td>2020</td><td>0.93%</td><td>0.23%</td><td>−0.57%</td><td>0.035%</td></tr><tr><td>2021</td><td>1.52%</td><td>0.98%</td><td>−0.24%</td><td>0.089%</td></tr><tr><td>2022</td><td>3.88%</td><td>3.73%</td><td>2.53%</td><td>0.454%</td></tr><tr><td>2023</td><td>3.88%</td><td>3.58%</td><td>2.06%</td><td>0.647%</td></tr><tr><td>2024</td><td>4.58%</td><td>4.57%</td><td>2.43%</td><td>1.111%</td></tr><tr><td>2025</td><td>4.18%</td><td>4.57%</td><td>2.94%</td><td>2.066%</td></tr></tbody></table></div><p>Each column keeps its own method, as in the table above. Germany's figures are for 29 or 30 December. The Japanese yield reached 3.111% on 7 October 2026, the highest daily figure in the ministry's file since August 1996.</p><h3>Is government debt becoming the problem?</h3><p><b>What worries the official bodies.</b> The IMF's Fiscal Monitor of April 2026 put world government debt at 93.9% of GDP in 2025 and projected 100% in 2029. It said governments' interest spending had climbed from 2% to nearly 3% of world GDP in four years. In October 2026 the IMF judged that the risk of a sharp rise in yields had worsened since April, and called historically high debt the root cause of a more fragile bond market. It also tied the rise in term premiums to several risks, most of all to worries about deficits and debt. Two BIS economists wrote in December 2026 that yields had tended to rise more in advanced economies with larger debt, and that the cost of servicing it in those economies was set to reach its highest in more than three decades.</p><p><b>What speaks on the other side.</b> The same IMF report of October said trading had been orderly, and that conditions had improved in the euro area and the UK, though they went on worsening in Japan. The April report said that interest rates remained below growth, which helps debtors, but by a narrow margin. The BIS wrote that the fall in term premiums since early October 2026 showed that government bonds had kept their status as safe assets. Its economists saw no such pattern between debt and the rise in yields among emerging economies. The Bank of England's committee put the rise in UK yields mainly down to higher expected policy rates, while doubt about budgets and politics weighed more elsewhere, France above all.</p><p>Higher debt and higher yields seen together do not prove that one caused the other. The projections are the IMF's, made in April 2026, and FinLit makes none of its own. India's own deficit and debt are on <a href=\"/learn/economy/fiscal-deficit-and-sovereign-ratings\">fiscal deficit and sovereign ratings</a>.</p><h3>Who holds the bonds</h3><p>Japan's bonds are mostly held at home. Its central bank had 45.2% of them in September 2026 and foreigners 7.5%. US Treasuries are held far more widely: foreign holders had $9,326.0 billion in October 2026, of which $1,094.0 billion in Japan and $222.6 billion in India. The US Treasury warns that this list follows custodians, so paper kept in an account in a third country may not be credited to its true owner. <a href=\"/learn/knowledge/global-markets/global-foreign-exchange-markets\">Global foreign exchange markets</a> explains the currency side of such holdings.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Bond markets have had several rough stretches since 2020, and five dated episodes show how quickly yields can move, who was forced to sell and who stepped in.",
+   "body_html": "<h3>March 2020: US government bonds are sold for cash</h3><p>When the pandemic hit markets, money first ran into US government bonds. The 10-year yield fell to 0.54% on 9 March 2020. Then the direction turned. By 18 March the yield was 1.18%, which means that prices had fallen. The Bank of England's committee later called the episode the dash for cash. British yields rose by about 25 to 85 basis points in seven days.</p><p>On 15 March the Federal Reserve announced purchases of at least $500 billion of Treasuries. On 23 March it dropped the number and promised whatever amounts were needed for smooth markets. The case shows that a bond with little doubt about repayment can still fall in price within days, when many holders need cash at once.</p><h3>September 2022: British long bonds and pension money</h3><p>On 23 September 2022 British yields began to rise at a speed the Bank of England's committee called unprecedented: about 100 to 120 basis points in three days. The Bank's fitted 30-year yield went from 3.54% on 21 September to 4.85% on 27 September, a rise of 1.31 percentage points.</p><p>The weak spot was a group of funds that ran pension money with borrowing, known as liability-driven funds. As prices fell they had to find cash, and some planned forced sales of gilts far above a normal day's trading. The Bank judged that the market could not have taken them without pushing yields higher still. From 28 September to 14 October it bought long bonds for a limited time. The 30-year yield was back at 3.72% on 28 September. A bond market can feed on itself when the holders have borrowed.</p><h3>August 2024: a Japanese rate rise and a bad Monday</h3><p>On 31 July 2024 the Bank of Japan raised its short rate to around 0.25%. It was a small step, taken a few months after the end of negative rates. On 5 August Japan's TOPIX share index fell 12% in a day as carry trades were closed. By 9 August it had made up most of the loss.</p><p>BIS economists listed several things that came together: the Japanese step read as a sign of more to come, a cautious Federal Reserve, weak US job data on 2 August, thin summer trading and positions run on borrowed money. They put currency carry trades at a rough ¥40 trillion before the fall and said that figure is too low if anything. So the rate rise was one cause among several. The rate has gone up since, to around 1.5% on 18 December 2026. <a href=\"/learn/economy/japan-prices-boj-and-market-reforms\">Japan's prices and the Bank of Japan</a> follows that path.</p><h3>February to December 2026: war, energy and long yields</h3><p>Government bond yields rose around the world from 27 February 2026, on the eve of the war in the Middle East, to 30 September. The British 10-year yield, by the Bank of England's curve, went from 4.35% on that day in February to 4.87% on 1 April. The IMF traced the rise to dearer energy. In most advanced economies the main driver was the expectation of higher short rates, with higher term premiums on top. Elsewhere, emerging markets included, term premiums played a larger part.</p><p>Autumn brought swings rather than a straight line. Between 4 September and 27 November long yields ended 15 basis points higher in the US and 5 in the UK, and lower by 7 in Germany and 28 in Japan. On 24 December the 10-year US yield stood at 5.04%, against 4.18% at the end of 2025.</p><h3>June 2024 to September 2025: India joins the indices</h3><p>The FAR of 2020 took away the ceiling for named bonds, and J.P. Morgan's index took them in from June 2024, followed by Bloomberg's in January 2025 and FTSE Russell's in September 2025. The full weight in the J.P. Morgan index was due in March 2025, by the bank's podcast of that January.</p><p>By 12 May 2026 foreigners held 6.74% of the FAR bonds and 0.83% of the rest. Taken together that was 3.34% of all central government securities. Two things went on in the same months, the entry into the indices and changes in interest rates at home and abroad, and the sources do not separate their effects, apart from the one flow of January 2025 named above.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "Moves in global bond yields reach Indian savers through the rupee, through foreign holdings of Indian bonds and through funds that invest at home or abroad.",
+   "body_html": "<h3>In rupees, the currency decides a large part</h3><p>A worked example shows why a foreign bond is two investments in one. Take $1,000 put into a one-year US Treasury on 19 December 2025, when the yield was 3.51%. A dollar cost ₹90.20 in that week, so the outlay was ₹90,200. A year later the bond had paid $1,035.41, with interest counted twice a year at that yield. A dollar was worth ₹92.37 in the week ended 18 December 2026, and the sum came to ₹95,641. The return was 6.03% in rupees, before tax and costs, more than the bond itself paid.</p><p>Now change only the exchange rate. Had the dollar stood at ₹86, the same bond would have come back as ₹89,045, a loss of ₹1,155, or 1.28%. The US government would have kept its promise in full in both cases. An Indian 364-day treasury bill yielded 5.50% at the start, with no currency in it at all. One past year says nothing about the next.</p><p>The rupee's own story is on <a href=\"/learn/economy/rupee-and-forex-reserves\">the rupee and forex reserves</a>.</p><h3>For Indian borrowers and markets</h3><p>US yields are the yardstick against which many investors set other bonds, Indian ones included. <a href=\"/learn/economy/us-fed-and-global-markets\">The US Fed and global markets</a> describes how that reaches India. The IMF's April 2026 report gives a sense of size: when more US Treasury debt came to market than investors expected and the US yield rose by 1 basis point, foreign 10-year yields rose by 0.8 to 0.9 basis point, on data from 1998 to 2020 for a wide group of economies. That is an average for one kind of shock. It is not a rule for India on a given day.</p><p>Foreign holders own a small part of India's government bonds, so there is less for them to sell than in a country where they own a large part. Shares are weighed against bond yields as well, which is the subject of <a href=\"/learn/economy/equity-risk-premium\">the equity risk premium</a>.</p><h3>For people who hold funds</h3><p>A debt fund that owns long bonds shows the opposite movement of price and yield in its daily value: when yields jump, its NAV can fall, although no borrower has failed to pay. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt mutual funds</a> explains the categories. A fund that invests in bonds abroad adds the currency to that, and its room to take new money depends on the industry's ceiling for overseas securities.</p><h3>For companies</h3><p>A company that borrows abroad pays, roughly, the government yield of that currency plus its own spread. Either part can move. In November 2026 the Federal Reserve wrote that yields on riskier US bonds had gone up largely because Treasury yields had, so the spread was the smaller part of the change.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "Bonds of strong governments can still lose money for their holders, through rising yields, inflation, currencies and thin trading, and the figures used to judge them have limits too.",
+   "body_html": "<h3>What can go wrong for a holder</h3><ul><li><b>Rising yields.</b> The price of a bond with fixed payments falls when market yields rise. In general, the longer the bond, the larger the fall.</li><li><b>Inflation.</b> If a bond pays 5% and prices rise by 6% in a year, ₹100 grows to ₹105, which then buys only what ₹99.06 bought at the start. Inflation-linked bonds lessen this risk, but their prices fall too when their own yields rise, and they protect only against the index they follow. A price index of the US or the UK is not the cost of living in India.</li><li><b>Currency.</b> For a holder in India, a foreign bond moves with the exchange rate, as the example above shows.</li><li><b>Not being repaid.</b> Governments and companies can fail to pay. The risk is larger in high-yield bonds and in debt owed in a currency the borrower cannot print.</li><li><b>No buyer at a fair price.</b> Many company bonds trade rarely. Even government bonds had weeks in 2020 and 2022 when selling was hard.</li><li><b>Borrowed money in the market.</b> Investors who hold bonds with loans may be forced out at the worst time. The British case shows how that spreads.</li></ul><h3>Are US high-yield spreads a warning?</h3><p>The signs in autumn 2026 did not all point the same way, and the sources looked at different months. The Federal Reserve's report of 13 November said that high-yield spreads had risen moderately in six months and still stood at the low end of their history. Its description of its own chart gives rounded levels: about 3 percentage points in October 2026, against about 20 in 2008 and 2009. It added that the 12-month default rate on corporate bonds was below the median of the years since the financial crisis.</p><p>The BIS, looking at September to November, wrote that high-yield spreads had risen sharply, and citing Standard & Poor's that defaults and downgrades in the US and the euro area were about 40% above the year before. The Bank of England's committee saw spreads widen sharply for the weakest US group, rated CCC, and much less for stronger borrowers.</p><p>Federal Reserve staff also keep a monthly series on spreads. It covers the bonds of US non-financial companies of all grades, not high yield alone. It stood at 1.08 percentage points in November 2026, against 7.84 in November 2008 and 3.82 in March 2020. The part that default risk does not explain, called the excess bond premium, was −0.07. The staff can revise the whole history each month.</p><p>A low spread means lenders ask little for the risk. It does not mean the risk is small. A spread is the price of a day, and it can change before the news on a borrower does or after it.</p><h3>Limits of the numbers on this page</h3><p>World totals leave out some countries, and the group of countries counted has changed over the years. Yields from two countries may be of different kinds. A term premium comes out of a model, and another model gives another number. Studies of spillovers measure averages of the past. The Fed's figure for high-yield spreads is a rounded reading of a chart. And a list of who owns Treasuries shows where they are kept, which is not always where the owner lives.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "Global bond markets can be followed through a handful of free official releases, each with its own calendar.",
+   "body_html": "<h3>Official releases, free to read</h3><ul><li><b>Every working day:</b> the US Treasury's par yields and its real yields on inflation-linked bonds, the Bank of England's curves, the ECB's euro area curves and Japan's Ministry of Finance table. RBI's data page gives India's 10-year yield each week.</li><li><b>Each month:</b> foreign holdings of US Treasuries, the US statement of public debt, the Fed staff's series on company bond spreads and the People's Bank of China's market report.</li><li><b>Each quarter:</b> the BIS Quarterly Review.</li><li><b>Twice a year:</b> the IMF's Global Financial Stability Report and Fiscal Monitor, and the Federal Reserve's Financial Stability Report.</li><li><b>By announcement:</b> index reviews. FTSE Russell's next one is due on 6 April 2027.</li></ul><h3>What to look at in a headline</h3><p>Four checks help with a sentence such as \"yields jump\". Which bond and how many years? Which day, and against which earlier day? Is the change in basis points or in percent? And is the reason given by an official source, or only by the fact that two things happened on one day?</p><p>For Japan, two dated items are on the calendar. Under its plan of June 2026 the central bank buys about ¥2.3 trillion of government bonds a month in October to December 2026, then ¥2.1 trillion in January to March 2027 and ¥2 trillion from April 2027. It expects to hold about ¥480 trillion at the end of March 2027, some 17% less than in June 2024. Plans can change, and the Bank says so.</p><p>For India, the numbers to follow are the foreign holding under each route and the wording of RBI's directions, which were new in December 2026.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "Common questions on global bond markets are answered here in a few sentences each, followed by a list of the terms used on the page.",
+   "body_html": "<details class=\"kd-dd\"><summary>What is the global bond market, in simple words?</summary><div><p>The global bond market is the sum of all the places where governments and companies borrow by selling bonds and where those bonds are traded later. It has no single building or exchange. Large investors compare bonds across countries, and that comparison links the markets to each other.</p></div></details><details class=\"kd-dd\"><summary>Why does the price of a bond fall when its yield rises?</summary><div><p>An ordinary bond's payments are fixed, so the only way for a new buyer to earn a higher yield is to pay less for it. Fixed money coming in and a lower price going out give a higher return. The opposite holds when yields fall: buyers pay more for the same payments.</p></div></details><details class=\"kd-dd\"><summary>How big is the world bond market, and who borrows most?</summary><div><p>World debt securities, which include bonds and shorter paper, passed $150 trillion by the end of 2024, according to BIS economists. That was more than 135% of world GDP. Governments were the largest group, with 52% of the debt securities in a count of March 2025 that leaves out China. FinLit found no later world total that it could use.</p></div></details><details class=\"kd-dd\"><summary>Is the world's public debt putting bond markets at risk?</summary><div><p>Bond markets kept trading in an orderly way, the IMF said in October 2026. It also said that the risk of a sharp rise in government yields had worsened since April, and that high debt was the root cause of a more fragile market. BIS economists found larger rises in advanced economies with more debt, but no such pattern in emerging ones. These are the official readings with their dates. FinLit does not add a verdict.</p></div></details><details class=\"kd-dd\"><summary>Why do Japanese bond yields matter outside Japan?</summary><div><p>Japanese investors own large amounts of foreign bonds, and the yen is widely borrowed to invest elsewhere, so a change in Japanese yields can change demand for bonds abroad. One IMF paper covering 2010 to 2023 found that about half of a surprise move in the 10-year Japanese yield showed up in other countries. Its authors said that this need not make the Bank of Japan as important as the Federal Reserve.</p></div></details><details class=\"kd-dd\"><summary>What do J.P. Morgan and Bloomberg say about India's share of their bond indices?</summary><div><p>Indian government bonds were to reach a final weight of 10% in J.P. Morgan's GBI-EM index in March 2025, according to a podcast of the bank from January 2025. FinLit found no published weight for today. For Bloomberg, RBI's Bulletin records the entry into the emerging market local currency index on 31 January 2025. Bloomberg's own pages did not open to FinLit, so no weight is given.</p></div></details><details class=\"kd-dd\"><summary>How much foreign money did the index entry bring to India?</summary><div><p>Foreign money into Indian government bonds through the Fully Accessible Route came to $9.4 billion in 2024-25, by an article in RBI's Bulletin. The article did not say how much of it was due to the indices. Only one amount was tied to an index step in the texts FinLit read: more than $1.0 billion with Bloomberg's inclusion of 31 January 2025, in an article of February 2025.</p></div></details><details class=\"kd-dd\"><summary>Do high-yield bond spreads in the US point to trouble?</summary><div><p>High-yield bond spreads in the US rose in autumn 2026, and defaults and downgrades were above the year before by the BIS's account. The Federal Reserve still placed the spreads at the low end of their history, at about 3 percentage points in October 2026 against about 20 in 2008 and 2009. The weakest borrowers saw the sharpest widening. A spread shows what lenders ask that day and does not settle what defaults will be.</p></div></details><details class=\"kd-dd\"><summary>How do TIPS work, and what does the breakeven rate tell?</summary><div><p>TIPS are US government bonds whose principal follows consumer prices, with interest paid on the adjusted principal. The breakeven inflation rate is the yield of an ordinary bond less the yield of a TIPS of the same length. It was 2.17% for ten years on 24 December 2026. It mixes expected inflation with premiums for risk and for ease of trading, so it is not a pure forecast.</p></div></details><details class=\"kd-dd\"><summary>Can a person living in India invest in foreign bonds?</summary><div><p>Foreign bonds are open to a resident individual within the Liberalised Remittance Scheme, up to $2,50,000 in a financial year. RBI's directions keep unlisted debt out of such portfolio investment. Mutual funds that invest abroad are another way, within the industry's ceiling. Exchange rates and tax affect the result either way.</p></div></details><details class=\"kd-dd\"><summary>Does India still sell inflation-linked bonds?</summary><div><p>Inflation-linked bonds were sold by the Indian government in the series of 2013 described on this page, and the Finance Ministry records no new ones in 2024-25. The printed terms of the June 2013 bond ended on 5 June 2023. FinLit found no official text saying that none is left.</p></div></details><h3>Terms used on this page</h3><ul><li><b>Face value:</b> The amount a bond promises to repay at the end, on which the coupon is worked out.</li><li><b>Coupon:</b> The yearly interest on a bond, as a percentage of its face value.</li><li><b>Basis point:</b> One hundredth of a percentage point, used for small changes in yields and spreads.</li><li><b>Primary market:</b> The place where a bond is sold for the first time, usually by auction.</li><li><b>Secondary market:</b> All later trading in a bond between investors, from which the borrower gets no new money.</li><li><b>Inflation-linked bond:</b> A bond whose payments rise with a named price index.</li><li><b>Index ratio:</b> The price index now divided by the index when an inflation-linked bond began; it scales the principal.</li><li><b>Breakeven inflation rate:</b> The yield of an ordinary bond less the yield of an inflation-linked bond of the same length.</li><li><b>High-yield bond:</b> A company bond rated below investment grade, with a higher yield for a larger chance of not being repaid.</li><li><b>Fully Accessible Route:</b> The route that opens named Indian government bonds to foreign portfolio investors without an investment limit.</li><li><b>Country cap:</b> The largest weight an index allows any one country, whatever the size of its bond market.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The figures on global bond markets come from central banks, finance ministries, the BIS, the IMF and index providers, each read on the day shown.",
+   "body_html": "<h3>How the page was built</h3><p>Market yields were taken from the files of the institutions that publish them, for the day printed beside each number. The Japanese yields are the Ministry of Finance's. An IMF report gives slightly different ones, and they are not used here.</p><p>The findings of studies are told only where the full text was read, or the whole chapter of a longer report. That was done for the BIS article on bond statistics, BIS Bulletins 90 and 124, the opening chapter of the BIS Quarterly Review of December 2026, the IMF working paper on Japan, chapter 1 of the IMF's Global Financial Stability Report of October 2026 and of its Fiscal Monitor of April 2026, two Federal Reserve staff notes, two sections of the Fed's Financial Stability Report and two articles in RBI's Bulletin. The views in the BIS article and bulletins, the staff notes, the working paper and the Bulletin articles are their authors' own.</p><p>The two RBI directions of December 2026 and Act 21 of 2026 were read whole, as was the circular of 29 July 2024 on the Fully Accessible Route. The limits for mutual funds rest on SEBI's Master Circular of 20 March 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>FinLit's own sums</h3><p>The change in the price of the US note, the breakeven of 17 December, the TIPS example, the interest burden, the share of foreign holdings in the open list and the rupee example are FinLit's arithmetic on the published figures. The one-year bond, the 8% company bond, the dollar at ₹86 and the 5% bond with 6% inflation are invented to show a sum. The rupee example starts one year before the latest weekly exchange rate, a date fixed by the data and not by the result.</p><h3>What could not be checked</h3><p>FinLit has not verified India's weight today in the J.P. Morgan or the Bloomberg index. The page does not tell the start dates for central clearing of US Treasury trades, because the rule itself could not be read. No daily level of US high-yield spreads is quoted, since the terms of that series do not allow it. The BIS statistics page and its data were not open to FinLit, so amounts by country come from each issuer and cannot be compared. No amount is given for the euro area.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "bis_bondstats25",
+   "publisher": "Bank for International Settlements",
+   "document": "International finance through the lens of BIS statistics: bond markets",
+   "section": "whole text; Graphs 1, 2, 5, 6; Table 1",
+   "url": "https://www.bis.org/publications/international-finance-through-lens-bis-statistics-bond-markets-domestic-and-international_1.pdf",
+   "published": "2025-09-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fd_mspd1",
+   "publisher": "US Treasury, Bureau of the Fiscal Service",
+   "document": "Monthly Statement of the Public Debt",
+   "section": "Table 1",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_1?sort=-record_date&page[size]=30",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pbc_nov26pdf",
+   "publisher": "People's Bank of China",
+   "document": "Financial Market Report, November 2026",
+   "section": "2. Bond Market",
+   "url": "https://www.pbc.gov.cn/en/3688247/3688978/3709134/2026122516471297961/2026122516464245252.pdf",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mof_hold",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Breakdown by JGB and T-Bill Holders",
+   "section": "September 2026, preliminary",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/Others/holdings01.pdf",
+   "published": "2026-12-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dmo_q2",
+   "publisher": "UK Debt Management Office",
+   "document": "Quarterly Review, April to June 2026",
+   "section": "debt portfolio",
+   "url": "https://www.dmo.gov.uk/media/r2ejghpr/apr-jun-2026a.pdf",
+   "published": "2026-08-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib_far",
+   "publisher": "Press Information Bureau, India",
+   "document": "Explainer on foreign investment in government securities",
+   "section": "table; FAR; tax",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202666885601.pdf",
+   "published": "2026-06-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr_pdf",
+   "publisher": "Federal Reserve Board",
+   "document": "Financial Stability Report, November 2026",
+   "section": "sections 1 and 2, read whole; Table 1.1",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+   "published": "2026-11-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "auc",
+   "publisher": "US Treasury, Bureau of the Fiscal Service",
+   "document": "Treasury Securities Auctions Data",
+   "section": "CUSIP 91282CRF0, 91282CRE3",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=issue_date:gte:2026-07-01,security_type:in:(Note,Bond)&sort=-issue_date&page[size]=200",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_pr63681",
+   "publisher": "Reserve Bank of India",
+   "document": "Auction of government securities, general notification",
+   "section": "paras 1 to 7",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63681",
+   "published": "2026-09-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fred_THREEFYTP10",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "FRED, THREEFYTP10 (10-year term premium, Kim and Wright)",
+   "section": "daily",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=THREEFYTP10",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ust_par",
+   "publisher": "US Treasury",
+   "document": "Daily Treasury Par Yield Curve Rates, 2026",
+   "section": "17 and 24 December",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bbk_10y",
+   "publisher": "Deutsche Bundesbank",
+   "document": "Daily yields of listed federal securities, 10 years",
+   "section": "series BBSIS R10XX",
+   "url": "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lang=en",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecb_aaa",
+   "publisher": "European Central Bank",
+   "document": "Euro area yield curves, AAA-rated governments",
+   "section": "spot rate, 10 years",
+   "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?startPeriod=2004-09-06&format=csvdata",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecb_all",
+   "publisher": "European Central Bank",
+   "document": "Euro area yield curves, all governments",
+   "section": "spot rate, 10 years",
+   "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y?startPeriod=2004-09-06&format=csvdata",
+   "published": "2026-12-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boe_x",
+   "publisher": "Bank of England",
+   "document": "UK government liability curve, nominal daily data",
+   "section": "4. spot curve",
+   "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+   "published": "2026-12-17",
+   "read": "2026-12-27",
+   "date_note": "last day of data used; values taken from the Bank's daily spreadsheets"
+  },
+  {
+   "id": "mof_jgb",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Interest Rate, current month",
+   "section": "daily",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_nsdp",
+   "publisher": "Reserve Bank of India",
+   "document": "National Summary Data Page",
+   "section": "interest rates; reference rate",
+   "url": "https://www.rbi.org.in/Scripts/BS_NSDPDisplay.aspx?param=4",
+   "published": "2026-12-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fred_DGS10",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "FRED, DGS10 (10-year Treasury yield, Fed H.15)",
+   "section": "daily",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mof_jgb_all",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "Interest Rate, historical data",
+   "section": "daily",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bis_qr2612",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Quarterly Review, December 2026",
+   "section": "opening chapter with Boxes A and B, read whole",
+   "url": "https://www.bis.org/publications/qr-202612.pdf",
+   "published": "2026-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boj_mar24",
+   "publisher": "Bank of Japan",
+   "document": "Changes in the Monetary Policy Framework, March 2024",
+   "section": "one-page summary",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2024/k240319b.pdf",
+   "published": "2024-03-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boj_jul24",
+   "publisher": "Bank of Japan",
+   "document": "Change in the Guideline for Money Market Operations",
+   "section": "para 1",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2024/k240731a.pdf",
+   "published": "2024-07-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boj_dec26",
+   "publisher": "Bank of Japan",
+   "document": "Change in the Guideline for Money Market Operations",
+   "section": "para 1",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boj_jgbplan26",
+   "publisher": "Bank of Japan",
+   "document": "Plan for the Outright Purchases of Japanese Government Bonds",
+   "section": "attachment",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616b.pdf",
+   "published": "2026-06-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mof_iip25",
+   "publisher": "Ministry of Finance, Japan",
+   "document": "International Investment Position of Japan, end of 2025",
+   "section": "portfolio investment",
+   "url": "https://www.mof.go.jp/english/policy/international_policy/reference/iip/e2025.htm",
+   "published": "2026",
+   "read": "2026-12-27",
+   "date_note": "the year is the only date the text prints"
+  },
+  {
+   "id": "tic_mfh",
+   "publisher": "US Treasury",
+   "document": "TIC Table 5, major foreign holders of Treasury securities",
+   "section": "October 2026",
+   "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
+   "published": "2026-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bis_bull124",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Bulletin 124, monetary policy, exchange rates and carry trades",
+   "section": "whole text",
+   "url": "https://www.bis.org/publications/bulletin-124-monetary-policy-transmission-exchange-rates-role-currency-carry-trades.pdf",
+   "published": "2026-05-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bis_b90",
+   "publisher": "Bank for International Settlements",
+   "document": "BIS Bulletin 90, market turbulence and the carry trade unwind of August 2024",
+   "section": "whole text",
+   "url": "https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024.pdf",
+   "published": "2024-08-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "imf_wp25227",
+   "publisher": "International Monetary Fund",
+   "document": "WP/25/227, Carrière-Swallow, Kindberg-Hanlon and Smirnov",
+   "section": "whole text with appendix; conclusion; Table A.2",
+   "url": "https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025227-source-pdf.pdf",
+   "published": "2025-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fm_apr26",
+   "publisher": "International Monetary Fund",
+   "document": "Fiscal Monitor, April 2026",
+   "section": "chapter 1 with boxes, read whole; Tables 1.1 and 1.2; Figure 1.31",
+   "url": "https://www.imf.org/-/media/files/publications/fiscal-monitor/2026/april/english/ch1.pdf",
+   "published": "2026-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "gfsr_oct26",
+   "publisher": "International Monetary Fund",
+   "document": "Global Financial Stability Report, October 2026",
+   "section": "chapter 1 with boxes, read whole",
+   "url": "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/text.pdf",
+   "published": "2026-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fpc_nov26",
+   "publisher": "Bank of England",
+   "document": "Financial Policy Committee Record, November 2026",
+   "section": "summary",
+   "url": "https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026",
+   "published": "2026-11-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "mts9",
+   "publisher": "US Treasury, Bureau of the Fiscal Service",
+   "document": "Monthly Treasury Statement, Table 9",
+   "section": "September 2026",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=record_date:in:(2026-09-30,2025-09-30,2026-11-30)&page[size]=300",
+   "published": "2026-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fd_avg",
+   "publisher": "US Treasury, Bureau of the Fiscal Service",
+   "document": "Average Interest Rates on US Treasury Securities",
+   "section": "Total Marketable",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=60",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "tips_td",
+   "publisher": "US Treasury, TreasuryDirect",
+   "document": "Treasury Inflation-Protected Securities (TIPS)",
+   "section": "terms; taxes; auctions",
+   "url": "https://www.treasurydirect.gov/marketable-securities/tips/",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; day it was read"
+  },
+  {
+   "id": "tips_old",
+   "publisher": "US Treasury, Bureau of the Fiscal Service",
+   "document": "TIPS and CPI Data, 91282CPU9",
+   "section": "daily index ratios",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/tips_cpi_data_detail?filter=cusip:eq:91282CPU9&sort=-index_date&page[size]=400",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fred_T10YIE",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "FRED, T10YIE (10-year breakeven inflation rate)",
+   "section": "daily",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fred_DFII10",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "document": "FRED, DFII10 (10-year TIPS yield, Fed H.15)",
+   "section": "daily",
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+   "published": "2026-12-24",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dkw2019",
+   "publisher": "Federal Reserve Board",
+   "document": "FEDS Notes: TIPS from TIPS, Update and Discussions",
+   "section": "whole text; equation (4)",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html",
+   "published": "2019-05-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dmo_il",
+   "publisher": "UK Debt Management Office",
+   "document": "About Gilts",
+   "section": "index-linked gilts; how gilts are priced",
+   "url": "https://www.dmo.gov.uk/responsibilities/gilt-market/about-gilts/",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; day it was read"
+  },
+  {
+   "id": "de_ilb",
+   "publisher": "German Finance Agency",
+   "document": "Inflation-linked Federal securities",
+   "section": "outstanding volumes; indexation",
+   "url": "https://www.deutsche-finanzagentur.de/en/federal-securities/types-of-federal-securities/inflation-linked-federal-securities",
+   "published": "2026-12-27",
+   "read": "2026-12-27",
+   "date_note": "page prints no date; day it was read"
+  },
+  {
+   "id": "rbi_faq1165",
+   "publisher": "Reserve Bank of India",
+   "document": "FAQ on Inflation Indexed Bonds",
+   "section": "questions 4, 6, 8",
+   "url": "https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=1165",
+   "published": "2013",
+   "read": "2026-12-27",
+   "date_note": "the year is the only date the text prints"
+  },
+  {
+   "id": "rbi_iinss",
+   "publisher": "Reserve Bank of India",
+   "document": "Inflation Indexed National Saving Securities-Cumulative, 2013",
+   "section": "paras 1, 13, 15",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=8637&Mode=0",
+   "published": "2013-12-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "pib_buyback",
+   "publisher": "Press Information Bureau, India",
+   "document": "Buyback of 1.44% Inflation Indexed Government Stock-2023",
+   "section": "press release",
+   "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=138263&reg=48&lang=2",
+   "published": "2016-03-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dea_sp25",
+   "publisher": "Ministry of Finance, India",
+   "document": "Status Paper on Government Debt for 2024-25",
+   "section": "para 5.9; Table 2.2; annex list of securities",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/StatusPaperonGovernmentDebtfor2024-25.pdf",
+   "published": "2025",
+   "read": "2026-12-27",
+   "date_note": "the year is the only date the text prints"
+  },
+  {
+   "id": "fsr_acc",
+   "publisher": "Federal Reserve Board",
+   "document": "Financial Stability Report, November 2026, accessible figures",
+   "section": "Figure 1.8",
+   "url": "https://www.federalreserve.gov/publications/2026-november-financial-stability-report-accessibility-tables.htm",
+   "published": "2026-11-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fed_ebp",
+   "publisher": "Federal Reserve Board",
+   "document": "Excess bond premium and corporate bond spread, monthly file",
+   "section": "columns gz_spread, ebp",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv",
+   "published": "2026-12-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ebp_note",
+   "publisher": "Federal Reserve Board",
+   "document": "FEDS Notes: Updating the Recession Risk and the Excess Bond Premium",
+   "section": "whole text",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html",
+   "published": "2016-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_ar1410",
+   "publisher": "Reserve Bank of India",
+   "document": "Annual Report 2023-24, chapter X",
+   "section": "para X.48",
+   "url": "https://rbi.org.in/scripts/AnnualReportPublications.aspx?Id=1410",
+   "published": "2024-05-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "jpm_podcast",
+   "publisher": "J.P. Morgan",
+   "document": "Making Sense podcast, Asia bond and equity markets, transcript",
+   "section": "part on index inclusion",
+   "url": "https://www.jpmorgan.com/insights/podcast-hub/making-sense/asia-bond-equity-markets",
+   "published": "2025-01-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "jpm_jun26",
+   "publisher": "J.P. Morgan",
+   "document": "Index note, ESG GBI-EM Global Diversified Short-term Custom Maturity Index",
+   "section": "index description",
+   "url": "https://www.jpmorgan.com/content/dam/jpm/cib/complex/content/markets/composition-docs/jpm-esg-gbi-em-global-diversified-short-term-custom-maturity-index-correction.pdf",
+   "published": "2026-06-09",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftse_resil",
+   "publisher": "FTSE Russell",
+   "document": "A resilient Indian fixed income market",
+   "section": "index inclusion",
+   "url": "https://www.lseg.com/en/insights/ftse-russell/a-resilient-indian-fixed-income-market",
+   "published": "2025-06-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ftse_cc_oct26",
+   "publisher": "FTSE Russell",
+   "document": "Fixed Income Country Classification, October 2026 results",
+   "section": "sections 1 and closing part",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/country-classification/fixed-income-country-classification-october-2026-results.pdf",
+   "published": "2026-10-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_bul23326",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI Bulletin, April 2025, article: State of the Economy",
+   "section": "State of the Economy, read whole; part on FPI flows",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23326",
+   "published": "2025-04-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_bul23195",
+   "publisher": "Reserve Bank of India",
+   "document": "RBI Bulletin, February 2025, article: State of the Economy",
+   "section": "State of the Economy, read whole; part on FPI flows",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23195",
+   "published": "2025-02-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_far20b",
+   "publisher": "Reserve Bank of India",
+   "document": "Fully Accessible Route: specified securities",
+   "section": "paras 3 and 5",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11850&Mode=0",
+   "published": "2020-03-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_far2207",
+   "publisher": "Reserve Bank of India",
+   "document": "Fully Accessible Route: additional specified securities",
+   "section": "para 3",
+   "url": "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12354&Mode=0",
+   "published": "2022-07-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_md10192",
+   "publisher": "Reserve Bank of India",
+   "document": "Master Direction on the Liberalised Remittance Scheme",
+   "section": "part A",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=10192",
+   "published": "2024-09-06",
+   "read": "2026-12-27",
+   "date_note": "date to which the text is updated"
+  },
+  {
+   "id": "rbi_lrsfaq",
+   "publisher": "Reserve Bank of India",
+   "document": "FAQ on the Liberalised Remittance Scheme",
+   "section": "question 15",
+   "url": "https://www.rbi.org.in/commonman/english/Scripts/FAQs.aspx?Id=1834",
+   "published": "2023-04-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_oi12381",
+   "publisher": "Reserve Bank of India",
+   "document": "Overseas Investment Directions, 2022",
+   "section": "para 1(ix)",
+   "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12381",
+   "published": "2022-08-22",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "held_mc2026",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds",
+   "section": "paras 13.11.1, 13.11.2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27",
+   "date_note": "in force from 1 April 2026 (para 8 of the covering letter)"
+  },
+  {
+   "id": "act21",
+   "publisher": "Government of India",
+   "document": "Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026)",
+   "section": "whole text; sections 1, 4, 7; Schedule IV serial 13D",
+   "url": "https://egazette.gov.in/WriteReadData/2026/275521.pdf",
+   "published": "2026-08-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ust_par_2025",
+   "publisher": "US Treasury",
+   "document": "Daily Treasury Par Yield Curve Rates, 2025",
+   "section": "19 December",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+   "published": "2025-12-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "esma_t1",
+   "publisher": "European Securities and Markets Authority",
+   "document": "Press release: one year to go for T+1",
+   "section": "body",
+   "url": "https://www.esma.europa.eu/sites/default/files/2026-10/ESMA71-545613100-2889_One_year_to_go_for_T_1_settlement_the_regulatory_framework_is_complete__now_let_s_make_it_happen_-_Press_release.pdf",
+   "published": "2026-10-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fomc_mar15",
+   "publisher": "Federal Reserve Board",
+   "document": "FOMC statement",
+   "section": "body",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+   "published": "2020-03-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fomc_mar23",
+   "publisher": "Federal Reserve Board",
+   "document": "FOMC statement",
+   "section": "body",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm",
+   "published": "2020-03-23",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fpc_oct22",
+   "publisher": "Bank of England",
+   "document": "Financial Policy Summary and Record, October 2022",
+   "section": "paras 17 to 22",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/financial-policy-summary-and-record/2022/fpc-summary-and-record-october-2022.pdf",
+   "published": "2022-10-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_n13779",
+   "publisher": "Reserve Bank of India",
+   "document": "Non-resident Investment in Debt Instruments Directions, 2026",
+   "section": "whole text; paras 2 to 42, Annexes II and IV",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13779&Mode=0",
+   "published": "2026-12-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_n13794",
+   "publisher": "Reserve Bank of India",
+   "document": "Secondary Market Transactions in Government Securities Directions, 2026",
+   "section": "whole text; paras 2 to 16 and 59",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794",
+   "published": "2026-12-21",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_far2407",
+   "publisher": "Reserve Bank of India",
+   "document": "Fully Accessible Route: exclusion of new 14-year and 30-year securities",
+   "section": "paras 3 and 6",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=12712&Mode=0",
+   "published": "2024-07-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_far2606",
+   "publisher": "Reserve Bank of India",
+   "document": "Investments by Foreign Portfolio Investors in Government Securities: amendments to the regulatory framework",
+   "section": "A.P. (DIR Series) Circular No. 11, paras 4 and 5",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13464&Mode=0",
+   "published": "2026-06-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbi_md12765",
+   "publisher": "Reserve Bank of India",
+   "document": "Master Direction on non-resident investment in debt instruments, 2025, replaced by the 2026 directions",
+   "section": "paras on investment limits and settlement",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12765",
+   "published": "2025-01-07",
+   "read": "2026-12-27",
+   "date_note": "text as updated on 5 June 2026; now replaced"
+  },
+  {
+   "id": "ftse_igb",
+   "publisher": "FTSE Russell",
+   "document": "FTSE Indian government bond market",
+   "section": "part on index inclusion",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/research/ftse-indian-government-bond-market.pdf",
+   "published": "2025-12-01",
+   "read": "2026-12-27",
+   "date_note": "the paper prints only December 2025"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f3",
+   "text": "World debt securities rose from 98% of world GDP in 2000 to over 135% by the end of 2024 and passed $150 trillion.",
+   "value": "150",
+   "unit": "US$ trillion, more than",
+   "source": "bis_bondstats25",
+   "locator": "section on size, Graph 1.A",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f4",
+   "text": "Governments were the largest group of borrowers: government bonds rose from about 65% of world GDP in 2009 to over 80% by the end of March 2025, which was 52% of all debt securities in a count that leaves out 11 economies with incomplete data, China among them.",
+   "value": "52",
+   "unit": "% of world debt securities",
+   "source": "bis_bondstats25",
+   "locator": "section on government bonds, Graph 2",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f5",
+   "text": "Around 93% of bonds worldwide are in the borrower's own currency.",
+   "value": "93",
+   "unit": "%",
+   "source": "bis_bondstats25",
+   "locator": "Currency choice across sectors, Graph 5",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f6",
+   "text": "Among bonds in a currency foreign to the borrower, 63% were in US dollars in June 2025. The euro's share had fallen from 32% to 25% since the end of 2007.",
+   "value": "63",
+   "unit": "% of foreign currency bonds",
+   "source": "bis_bondstats25",
+   "locator": "Table 1, Graph 6.B",
+   "as_of": "2025-06-30"
+  },
+  {
+   "id": "f8",
+   "text": "State and local governments owed about 20% of the world's government bonds in 2024. In India their share was 36%.",
+   "value": "36",
+   "unit": "% of India's government bonds",
+   "source": "bis_bondstats25",
+   "locator": "section on government bonds",
+   "as_of": "2024-12-31"
+  },
+  {
+   "id": "f16",
+   "text": "Marketable US Treasury paper stood at $32,497,893 million on 30 November 2026: bills 7,608,575, notes 16,420,171, bonds 5,592,216, TIPS 2,190,536 and floating rate notes 682,804.",
+   "value": "32497893",
+   "unit": "US$ million",
+   "source": "fd_mspd1",
+   "locator": "Monthly Statement of the Public Debt, Table 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f17",
+   "text": "China's central bank counted RMB213.9 trillion of bonds in custody at the end of November 2026. The 10-year government bond yielded 1.58%.",
+   "value": "213.9",
+   "unit": "RMB trillion",
+   "source": "pbc_nov26pdf",
+   "locator": "2. Bond Market",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f18",
+   "text": "Japan's government bonds stood at ¥993.1 trillion and its treasury bills at ¥105.1 trillion in September 2026 (preliminary).",
+   "value": "993.1",
+   "unit": "yen trillion",
+   "source": "mof_hold",
+   "locator": "chart, JGB holders",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f19",
+   "text": "The UK government's debt portfolio had a market value of £2,528.44 billion on 30 June 2026, of which index-linked gilts made up £555.16 billion.",
+   "value": "2528.44",
+   "unit": "GBP billion, market value",
+   "source": "dmo_q2",
+   "locator": "Debt Portfolio, Market Value Statistics",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f20",
+   "text": "India's central government securities outstanding were ₹112.42 lakh crore on 12 May 2026.",
+   "value": "112.42",
+   "unit": "₹ lakh crore",
+   "source": "pib_far",
+   "locator": "table, FPI Investments in Government Securities",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "f21",
+   "text": "The Federal Reserve's table puts investment-grade US corporate bonds at $8,615 billion and high-yield and unrated ones at $1,699 billion in the second quarter of 2026.",
+   "value": "1699",
+   "unit": "US$ billion",
+   "source": "fsr_pdf",
+   "locator": "Table 1.1",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f22",
+   "text": "A 10-year US note with a 4.625% coupon, due 15 August 2036, was sold at a yield of 4.683% and a price of 99.540696 for issue on 17 August 2026.",
+   "value": "4.683",
+   "unit": "% yield",
+   "source": "auc",
+   "locator": "CUSIP 91282CRF0, issue date 2026-08-17",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f23",
+   "text": "The same note was sold again for issue on 15 October 2026 at a yield of 5.300% and a price of 94.864261. Bids came to 2.77 times the amount sold.",
+   "value": "5.3",
+   "unit": "% yield",
+   "source": "auc",
+   "locator": "CUSIP 91282CRF0, issue date 2026-10-15",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f24",
+   "text": "In a multiple price auction in India each winner pays the price bid. In a uniform price auction all winners get the cut-off price.",
+   "value": "",
+   "unit": "",
+   "source": "rbi_pr63681",
+   "locator": "General notification, para 1",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f25",
+   "text": "Government bonds are sold in India for at least ₹10,000 nominal and in multiples of it. Up to 5% of an issue goes to non-competitive bidders at the weighted average price of the winning bids.",
+   "value": "10000",
+   "unit": "₹",
+   "source": "rbi_pr63681",
+   "locator": "General notification, paras 4, 5, 7",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f26",
+   "text": "Primary dealers bid to underwrite part of each government bond auction in India on the morning of the sale.",
+   "value": "",
+   "unit": "",
+   "source": "rbi_pr63681",
+   "locator": "para 5",
+   "as_of": "2026-09-28"
+  },
+  {
+   "id": "f28",
+   "text": "A term premium is the extra pay investors want for holding a long bond in place of a run of short ones. It is estimated by a model and cannot be read off a screen.",
+   "value": "",
+   "unit": "",
+   "source": "fsr_pdf",
+   "locator": "1 Asset Valuations, Treasury yields",
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "f29",
+   "text": "The Federal Reserve staff model put the 10-year term premium at 0.8779% on 18 December 2026. It was −0.4849% on 31 December 2020.",
+   "value": "0.8779",
+   "unit": "% a year",
+   "source": "fred_THREEFYTP10",
+   "locator": "series THREEFYTP10",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f31",
+   "text": "On 17 December 2026 the 10-year US Treasury yield was 4.99% and the 30-year 5.38%.",
+   "value": "4.99",
+   "unit": "%",
+   "source": "ust_par",
+   "locator": "row 12/17/2026",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f32",
+   "text": "On 24 December 2026 the 10-year US Treasury yield was 5.04% and the 30-year 5.43%.",
+   "value": "5.04",
+   "unit": "%",
+   "source": "ust_par",
+   "locator": "row 12/24/2026",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f33",
+   "text": "The Bundesbank put the yield on 10-year German federal paper at 3.21% on 17 December and 3.32% on 23 December 2026.",
+   "value": "3.21",
+   "unit": "%",
+   "source": "bbk_10y",
+   "locator": "series BBSIS R10XX",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f34",
+   "text": "For AAA-rated euro area governments the ECB's 10-year spot yield was 3.2139% on 17 December 2026.",
+   "value": "3.2139",
+   "unit": "%",
+   "source": "ecb_aaa",
+   "locator": "YC G_N_A, SR_10Y",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f35",
+   "text": "For all euro area governments together the ECB's 10-year spot yield was 3.7946% on 17 December 2026.",
+   "value": "3.7946",
+   "unit": "%",
+   "source": "ecb_all",
+   "locator": "YC G_N_C, SR_10Y",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f36",
+   "text": "The Bank of England's fitted 10-year gilt spot yield was 5.04% on 17 December 2026 and the 30-year 5.65%.",
+   "value": "5.04",
+   "unit": "%",
+   "source": "boe_x",
+   "locator": "GLC Nominal daily data current month, 4. spot curve",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f37",
+   "text": "Japan's Ministry of Finance put the 10-year yield at 2.701% and the 30-year at 3.939% on 17 December 2026. On 24 December they were 2.774% and 4.023%.",
+   "value": "2.701",
+   "unit": "%",
+   "source": "mof_jgb",
+   "locator": "rows 2026/12/17 and 2026/12/24",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f38",
+   "text": "India's 10-year government par yield (FBIL) was 7.21% in the week ended 18 December 2026, against 6.67% a year before. The policy repo rate was 6.00%, against 5.25%.",
+   "value": "7.21",
+   "unit": "%",
+   "source": "rbi_nsdp",
+   "locator": "Cash Reserve Ratio and Interest Rates, data page of 25 December 2026",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f39",
+   "text": "The 10-year US yield closed 2020 at 0.93%, 2021 at 1.52%, 2022 and 2023 at 3.88%, 2024 at 4.58% and 2025 at 4.18%.",
+   "value": "0.93",
+   "unit": "%",
+   "source": "fred_DGS10",
+   "locator": "series DGS10, last trading day of each year",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f40",
+   "text": "The 10-year Japanese yield closed 2020 at 0.035%, 2021 at 0.089%, 2022 at 0.454%, 2023 at 0.647%, 2024 at 1.111% and 2025 at 2.066%.",
+   "value": "0.035",
+   "unit": "%",
+   "source": "mof_jgb_all",
+   "locator": "last trading day of each year",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f41",
+   "text": "The 10-year Japanese yield reached 3.111% on 7 October 2026, the highest daily figure in the ministry's file since August 1996.",
+   "value": "3.111",
+   "unit": "%",
+   "source": "mof_jgb_all",
+   "locator": "row 2026/10/7",
+   "as_of": "2026-10-07"
+  },
+  {
+   "id": "f43",
+   "text": "The 10-year German yield was −0.57% on 30 December 2020, −0.24% on 30 December 2021, 2.53% on 30 December 2022, 2.06% on 29 December 2023, 2.43% on 30 December 2024 and 2.94% on 30 December 2025.",
+   "value": "-0.57",
+   "unit": "%",
+   "source": "bbk_10y",
+   "locator": "series BBSIS R10XX",
+   "as_of": "2025-12-30"
+  },
+  {
+   "id": "f44",
+   "text": "The Bank of England's 10-year gilt spot yield closed 2020 at 0.23%, 2021 at 0.98%, 2022 at 3.73%, 2023 at 3.58%, 2024 at 4.57% and 2025 at 4.57%.",
+   "value": "0.23",
+   "unit": "%",
+   "source": "boe_x",
+   "locator": "GLC Nominal daily data, 4. spot curve",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f45",
+   "text": "Between 4 September and 27 November 2026 long yields swung widely. They ended the period 15 basis points higher in the US and 5 in the UK, and lower in Germany (7) and Japan (28).",
+   "value": "15, 5, -7 and -28",
+   "unit": "basis points",
+   "source": "bis_qr2612",
+   "locator": "part on bond markets, Graph 3",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f47",
+   "text": "In December 2026 two BIS economists found that yields had tended to rise more in advanced economies with larger government debt, and saw no such pattern in emerging economies. They measured the change since the end of 2025.",
+   "value": "0.67",
+   "unit": "R-squared, advanced economies",
+   "source": "bis_qr2612",
+   "locator": "Box A, Hördahl and Takáts, Graph A1.B",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "f48",
+   "text": "Japan's central bank ended negative rates and yield curve control on 19 March 2024 and set its short rate at around 0 to 0.1%.",
+   "value": "0 to 0.1",
+   "unit": "%",
+   "source": "boj_mar24",
+   "locator": "one-page summary, March 2024",
+   "as_of": "2024-03-19"
+  },
+  {
+   "id": "f50",
+   "text": "The Bank of Japan raised its rate to around 0.25% on 31 July 2024.",
+   "value": "0.25",
+   "unit": "%",
+   "source": "boj_jul24",
+   "locator": "para 1",
+   "as_of": "2024-07-31"
+  },
+  {
+   "id": "f55",
+   "text": "On 18 December 2026 the Bank raised the rate to around 1.5% by a 7-2 vote.",
+   "value": "1.5",
+   "unit": "%",
+   "source": "boj_dec26",
+   "locator": "para 1",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f56",
+   "text": "Under the plan of 16 June 2026 the Bank buys about ¥2.3 trillion of government bonds a month in October to December 2026, ¥2.1 trillion in January to March 2027 and ¥2 trillion from April 2027.",
+   "value": "2.3",
+   "unit": "yen trillion a month",
+   "source": "boj_jgbplan26",
+   "locator": "Attachment",
+   "as_of": "2026-06-16"
+  },
+  {
+   "id": "f57",
+   "text": "The Bank expects to hold about ¥480 trillion of government bonds at the end of March 2027, about 17% less than in June 2024.",
+   "value": "480",
+   "unit": "yen trillion",
+   "source": "boj_jgbplan26",
+   "locator": "Attachment, estimates",
+   "as_of": "2026-06-16"
+  },
+  {
+   "id": "f58",
+   "text": "The Bank of Japan held 45.2% of Japan's government bonds in September 2026, insurers 14.9%, banks 17.2% and foreigners 7.5%.",
+   "value": "45.2",
+   "unit": "% of JGBs",
+   "source": "mof_hold",
+   "locator": "chart, JGB holders",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f59",
+   "text": "Japanese residents held ¥360,515 billion of foreign long-term debt securities at the end of 2025.",
+   "value": "360515",
+   "unit": "yen billion",
+   "source": "mof_iip25",
+   "locator": "2. Portfolio investment, Debt securities, Long-term, Assets",
+   "as_of": "2025-12-31"
+  },
+  {
+   "id": "f60",
+   "text": "Holders in Japan had $1,094.0 billion of US Treasuries in October 2026, those in the UK $944.9 billion, in mainland China $558.7 billion and in India $222.6 billion. All foreign holders together had $9,326.0 billion.",
+   "value": "1094.0",
+   "unit": "US$ billion",
+   "source": "tic_mfh",
+   "locator": "Table 5, column 2026-10",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f62",
+   "text": "The Treasury warns that this table follows custodians. Paper held in an overseas custody account may not be credited to its true owner.",
+   "value": "",
+   "unit": "",
+   "source": "tic_mfh",
+   "locator": "Notes",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f63",
+   "text": "A carry trade is borrowing in a low-rate currency to invest in a high-rate one. BIS economists call the yen and the Swiss franc its two main funding currencies.",
+   "value": "",
+   "unit": "",
+   "source": "bis_bull124",
+   "locator": "introduction",
+   "as_of": "2026-05-06"
+  },
+  {
+   "id": "f64",
+   "text": "BIS economists put currency carry trades at a rough middle estimate of ¥40 trillion ($250 billion) before August 2024 and said gaps in the data make that figure too low if anything.",
+   "value": "40",
+   "unit": "yen trillion",
+   "source": "bis_b90",
+   "locator": "Key takeaways",
+   "as_of": "2024-08-27"
+  },
+  {
+   "id": "f65",
+   "text": "On 5 August 2024 Japan's TOPIX share index fell 12% in a day as such trades were closed. By 9 August it had made up most of the loss.",
+   "value": "12",
+   "unit": "% fall in a day",
+   "source": "bis_b90",
+   "locator": "introduction; first section",
+   "as_of": "2024-08-05"
+  },
+  {
+   "id": "f66",
+   "text": "One IMF working paper of November 2025 studied 151 Bank of Japan meetings between January 2010 and December 2023. It found that policy surprises that lowered the 10-year Japanese yield by 10 basis points lowered 10-year yields in 38 other economies by about 5.",
+   "value": "5",
+   "unit": "basis points per 10",
+   "source": "imf_wp25227",
+   "locator": "Conclusion; sample from 2010",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f67",
+   "text": "Its authors add that this does not necessarily make the Bank as important for world yields as the Federal Reserve, since the surprises were mostly small. The effect of bond buying was stronger where Japanese investors held more. They call part of that evidence suggestive.",
+   "value": "",
+   "unit": "",
+   "source": "imf_wp25227",
+   "locator": "Conclusion",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "f71",
+   "text": "The IMF's Fiscal Monitor of April 2026 says that governments' interest spending worldwide climbed from 2% to nearly 3% of GDP in four years.",
+   "value": "3",
+   "unit": "% of GDP, nearly",
+   "source": "fm_apr26",
+   "locator": "ch. 1, Introduction",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f72",
+   "text": "The same report says the gap between interest rates and growth remains favourable, but its margin is narrow, and that lasting primary deficits offset it.",
+   "value": "",
+   "unit": "",
+   "source": "fm_apr26",
+   "locator": "ch. 1, fiscal outlook",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "f74",
+   "text": "Two BIS economists wrote in December 2026 that the rise in yields is set to push the cost of servicing government debt in advanced economies to its highest in more than three decades.",
+   "value": "",
+   "unit": "",
+   "source": "bis_qr2612",
+   "locator": "Box A",
+   "as_of": "2026-12-07"
+  },
+  {
+   "id": "f75",
+   "text": "The BIS also wrote that the fall in term premiums since early October shows that government bonds overall kept their status as safe assets.",
+   "value": "",
+   "unit": "",
+   "source": "bis_qr2612",
+   "locator": "part on bond markets",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f76",
+   "text": "The IMF judged in October 2026 that the risk of a sharp rise in government yields had worsened since April. It called historically high government debt the root cause of a more fragile bond market and said trading had been orderly.",
+   "value": "",
+   "unit": "",
+   "source": "gfsr_oct26",
+   "locator": "ch. 1, Table 1.1 and section on sovereign yields",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f77",
+   "text": "The IMF found that trading conditions had improved in the euro area and the UK and were favourable in US Treasuries, but went on worsening in Japanese government bonds.",
+   "value": "",
+   "unit": "",
+   "source": "gfsr_oct26",
+   "locator": "ch. 1, Figure 1.5",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f78",
+   "text": "The Bank of England's committee wrote in November 2026 that higher UK yields came mainly from higher expected policy rates, while fiscal and political doubt weighed more elsewhere, France above all.",
+   "value": "",
+   "unit": "",
+   "source": "fpc_nov26",
+   "locator": "summary",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "f79",
+   "text": "US net interest came to $1,051.8 billion in the fiscal year to September 2026, against $970.4 billion the year before.",
+   "value": "1051.8",
+   "unit": "US$ billion",
+   "source": "mts9",
+   "locator": "Monthly Treasury Statement, Table 9, Net Interest",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f80",
+   "text": "US receipts in that year were $5,403.3 billion and outlays $7,395.8 billion.",
+   "value": "5403.3",
+   "unit": "US$ billion",
+   "source": "mts9",
+   "locator": "Monthly Treasury Statement, Table 9, totals",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f81",
+   "text": "The average rate on marketable US Treasury debt was 3.625% on 30 November 2026, still below the 10-year market yield.",
+   "value": "3.625",
+   "unit": "%",
+   "source": "fd_avg",
+   "locator": "Average Interest Rates, Total Marketable",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f82",
+   "text": "TIPS are US Treasury bonds of 5, 10 or 30 years whose principal rises with the consumer price index and falls with it. The rate is fixed at auction and is paid every six months on the adjusted principal.",
+   "value": "5, 10, 30",
+   "unit": "years",
+   "source": "tips_td",
+   "locator": "TIPS at a Glance",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f83",
+   "text": "At maturity a TIPS pays the adjusted principal or the original one, whichever is greater.",
+   "value": "",
+   "unit": "",
+   "source": "tips_td",
+   "locator": "How TIPS protects you against inflation",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f87",
+   "text": "The 1.875% TIPS due January 2036 had an index ratio of 1.03675 on 30 November 2026.",
+   "value": "1.03675",
+   "unit": "index ratio",
+   "source": "tips_old",
+   "locator": "CUSIP 91282CPU9, index date 2026-11-30",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f88",
+   "text": "On 1 March 2026 the same bond's index ratio was 0.99729, below one, after prices had slipped.",
+   "value": "0.99729",
+   "unit": "index ratio",
+   "source": "tips_old",
+   "locator": "CUSIP 91282CPU9, index date 2026-03-01",
+   "as_of": "2026-03-01"
+  },
+  {
+   "id": "f90",
+   "text": "The 10-year US breakeven inflation rate was 2.13% on 17 December and 2.17% on 24 December 2026.",
+   "value": "2.17",
+   "unit": "%",
+   "source": "fred_T10YIE",
+   "locator": "series T10YIE",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f91",
+   "text": "The 10-year TIPS yield was 2.86% on 17 December 2026.",
+   "value": "2.86",
+   "unit": "% real yield",
+   "source": "fred_DFII10",
+   "locator": "series DFII10",
+   "as_of": "2026-12-17"
+  },
+  {
+   "id": "f92",
+   "text": "The 10-year breakeven rate since 2003 has been as low as 0.04% (20 November 2008) and as high as 3.02% (21 April 2022).",
+   "value": "0.04 to 3.02",
+   "unit": "%",
+   "source": "fred_T10YIE",
+   "locator": "series T10YIE, lowest and highest day",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "f93",
+   "text": "Federal Reserve staff split the gap between nominal and TIPS yields into expected inflation, plus an inflation risk premium, minus a premium for the lower liquidity of TIPS.",
+   "value": "",
+   "unit": "",
+   "source": "dkw2019",
+   "locator": "equation (4)",
+   "as_of": "2019-05-21"
+  },
+  {
+   "id": "f94",
+   "text": "In that study the liquidity premium jumped in the crisis of 2008 and 2009, when investors fled to ordinary Treasuries. By that equation such a jump pushes the breakeven rate down, whatever inflation people expect.",
+   "value": "",
+   "unit": "",
+   "source": "dkw2019",
+   "locator": "after equation (4); weekly data 1983 to May 2018",
+   "as_of": "2018-12-31"
+  },
+  {
+   "id": "f95",
+   "text": "UK index-linked gilts follow the Retail Prices Index, and those issued since July 2005 work with a three-month lag. There is no floor: the principal repaid may be less than £100 per £100 nominal.",
+   "value": "",
+   "unit": "",
+   "source": "dmo_il",
+   "locator": "Index-linked gilts",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f96",
+   "text": "Germany has issued no inflation-linked federal bonds since 2024. €47.05 billion are still outstanding, tied to euro area consumer prices without tobacco.",
+   "value": "47.05",
+   "unit": "EUR billion",
+   "source": "de_ilb",
+   "locator": "Outstanding volumes; Indexation",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "f97",
+   "text": "India's inflation indexed bonds of 2013 followed the wholesale price index with a four-month lag. They protected both interest and principal, and repaid at least the face value.",
+   "value": "",
+   "unit": "",
+   "source": "rbi_faq1165",
+   "locator": "questions 4, 6 and 8",
+   "as_of": "2013-12-31"
+  },
+  {
+   "id": "f98",
+   "text": "In December 2013 a savings version for individuals paid 1.5% a year plus consumer price inflation, for ten years from issue.",
+   "value": "1.5",
+   "unit": "% a year over inflation",
+   "source": "rbi_iinss",
+   "locator": "paras 1, 13, 15",
+   "as_of": "2013-12-19"
+  },
+  {
+   "id": "f99",
+   "text": "In March 2016 the government offered to buy back ₹3,298.72 crore of its 1.44% inflation indexed bond of 2023.",
+   "value": "3298.72",
+   "unit": "₹ crore",
+   "source": "pib_buyback",
+   "locator": "press release",
+   "as_of": "2016-03-22"
+  },
+  {
+   "id": "f100",
+   "text": "The Finance Ministry's debt paper records no new inflation indexed bonds in 2024-25.",
+   "value": "",
+   "unit": "",
+   "source": "dea_sp25",
+   "locator": "para 21; Table 2.2",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f101",
+   "text": "The Federal Reserve wrote in November 2026 that spreads on investment-grade bonds had hardly moved in six months and those on high-yield bonds had risen moderately. Both stood at the low end of their historical range.",
+   "value": "",
+   "unit": "",
+   "source": "fsr_pdf",
+   "locator": "1 Asset Valuations, corporate bond spreads",
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "f102",
+   "text": "The Federal Reserve's description of its own chart puts US high-yield spreads at about 3 percentage points in October 2026 and at about 20 in 2008 and 2009.",
+   "value": "3",
+   "unit": "percentage points, about",
+   "source": "fsr_acc",
+   "locator": "Figure 1.8, text description",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "f103",
+   "text": "The average spread on US non-financial corporate bonds in the Federal Reserve staff series was 1.08 percentage points in November 2026. It was 7.84 in November 2008, 3.82 in March 2020 and 1.94 in June 2022.",
+   "value": "1.08",
+   "unit": "percentage points",
+   "source": "fed_ebp",
+   "locator": "column gz_spread",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f104",
+   "text": "The excess bond premium, the part of that spread not explained by default risk, was −0.07 in November 2026. It was 3.42 in October 2008 and 1.19 in March 2020.",
+   "value": "-0.07",
+   "unit": "percentage points",
+   "source": "fed_ebp",
+   "locator": "column ebp",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f105",
+   "text": "The Federal Reserve calls that series a staff product, not an official statistical release. Its whole history can be revised each month.",
+   "value": "",
+   "unit": "",
+   "source": "ebp_note",
+   "locator": "body",
+   "as_of": "2016-10-06"
+  },
+  {
+   "id": "f109",
+   "text": "The BIS reported that high-yield spreads rose sharply between September and November 2026. Citing Standard & Poor's, it said defaults and downgrades of such borrowers in the US and the euro area were about 40% above the year before.",
+   "value": "40",
+   "unit": "% rise",
+   "source": "bis_qr2612",
+   "locator": "part on credit, Graphs 7 and 8",
+   "as_of": "2026-11-27"
+  },
+  {
+   "id": "f111",
+   "text": "The Federal Reserve wrote that the 12-month corporate bond default rate was still below the median of the years since the financial crisis.",
+   "value": "",
+   "unit": "",
+   "source": "fsr_pdf",
+   "locator": "2 Borrowing by Businesses and Households",
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "f112",
+   "text": "The Bank of England's committee saw US spreads widen sharply for the weakest (CCC) borrowers in autumn 2026 and much less for stronger ones.",
+   "value": "",
+   "unit": "",
+   "source": "fpc_nov26",
+   "locator": "summary",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "f113",
+   "text": "RBI's annual report for 2023-24 records that Indian government bonds go into the JP Morgan GBI-EM Global Index from June 2024.",
+   "value": "2024-06",
+   "unit": "",
+   "source": "rbi_ar1410",
+   "locator": "para X.48",
+   "as_of": "2024-05-30"
+  },
+  {
+   "id": "f114",
+   "text": "A J.P. Morgan podcast recorded on 22 January 2025 said Indian bonds were approaching a final weight of 10% in the GBI-EM index in March 2025. Foreign holders' share of FAR bonds had grown from around 2% to around 6%.",
+   "value": "10",
+   "unit": "% weight",
+   "source": "jpm_podcast",
+   "locator": "podcast recorded January 22, 2025",
+   "as_of": "2025-01-22"
+  },
+  {
+   "id": "f115",
+   "text": "A J.P. Morgan index note of 9 June 2026, for an index built on the flagship GBI-EM Global Diversified and following the same country rules, gives a limit of 10% per country.",
+   "value": "10",
+   "unit": "% country cap",
+   "source": "jpm_jun26",
+   "locator": "index description",
+   "as_of": "2026-06-09"
+  },
+  {
+   "id": "f119",
+   "text": "FTSE Russell took fixed-rate FAR bonds into three emerging and Asian government bond indices from September 2025. It put India's likely weight at 9.35% of the EMGBI, as estimated in September 2024.",
+   "value": "9.35",
+   "unit": "% of FTSE EMGBI, estimate",
+   "source": "ftse_resil",
+   "locator": "part on index inclusion",
+   "as_of": "2024-09-30"
+  },
+  {
+   "id": "f120",
+   "text": "FTSE Russell's review published on 6 October 2026 changed nothing on its watch list. The next one is due on 6 April 2027.",
+   "value": "2027-04-06",
+   "unit": "",
+   "source": "ftse_cc_oct26",
+   "locator": "sections 1 and closing part",
+   "as_of": "2026-10-06"
+  },
+  {
+   "id": "f121",
+   "text": "Foreign portfolio investors held ₹3,75,171 crore of central government securities on 12 May 2026, 3.34% of the stock.",
+   "value": "375171",
+   "unit": "₹ crore",
+   "source": "pib_far",
+   "locator": "table, as on 12 May 2026",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "f122",
+   "text": "Of that, ₹3,21,080 crore was in bonds under the Fully Accessible Route, 6.74% of the ₹47.63 lakh crore open to it. The General Route held ₹54,091 crore, 0.83% of the bonds under it.",
+   "value": "321080",
+   "unit": "₹ crore",
+   "source": "pib_far",
+   "locator": "table, as on 12 May 2026",
+   "as_of": "2026-05-12"
+  },
+  {
+   "id": "f123",
+   "text": "An article in RBI's Bulletin of April 2025 counted $9.4 billion of foreign debt money into government securities through the Fully Accessible Route in 2024-25, on depository data. The views are the authors' own.",
+   "value": "9.4",
+   "unit": "US$ billion",
+   "source": "rbi_bul23326",
+   "locator": "State of the Economy, part on FPI flows",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f124",
+   "text": "An article in RBI's Bulletin of February 2025 wrote that Bloomberg took Indian government bonds into its emerging market local currency index on 31 January 2025 and that this brought in more than $1.0 billion. The views are the authors' own.",
+   "value": "1.0",
+   "unit": "US$ billion, more than",
+   "source": "rbi_bul23195",
+   "locator": "State of the Economy, part on FPI flows",
+   "as_of": "2025-01-31"
+  },
+  {
+   "id": "f126",
+   "text": "The Fully Accessible Route began on 1 April 2020 for named bonds and all new 5-, 10- and 30-year central government bonds.",
+   "value": "2020-04-01",
+   "unit": "",
+   "source": "rbi_far20b",
+   "locator": "paras 3 and 5",
+   "as_of": "2020-04-01"
+  },
+  {
+   "id": "f127",
+   "text": "In July 2022 RBI added all new 7- and 14-year bonds to the route.",
+   "value": "2022-07",
+   "unit": "",
+   "source": "rbi_far2207",
+   "locator": "para 3",
+   "as_of": "2022-07-07"
+  },
+  {
+   "id": "f128",
+   "text": "In June 2026 the route was widened to new 15-, 30- and 40-year bonds, and to green bonds issued in the tenors it covers. New 30-year bonds had been outside since July 2024.",
+   "value": "2026-06-05",
+   "unit": "",
+   "source": "pib_far",
+   "locator": "Expansion of the Fully Accessible Route",
+   "as_of": "2026-06-06"
+  },
+  {
+   "id": "f129",
+   "text": "A resident individual, minors included, may send abroad up to $2,50,000 in a financial year under the Liberalised Remittance Scheme. The amount has stood at that level since 26 May 2015.",
+   "value": "250000",
+   "unit": "US$ a financial year",
+   "source": "rbi_md10192",
+   "locator": "part A, Liberalised Remittance Scheme",
+   "as_of": "2024-09-06"
+  },
+  {
+   "id": "f130",
+   "text": "RBI sets no rating or quality limit on what an individual buys abroad under the scheme, and expects due diligence.",
+   "value": "",
+   "unit": "",
+   "source": "rbi_lrsfaq",
+   "locator": "question 15",
+   "as_of": "2023-04-06"
+  },
+  {
+   "id": "f131",
+   "text": "RBI's 2022 directions bar portfolio investment abroad in unlisted debt, and in a security issued by a person resident in India who is not in an IFSC.",
+   "value": "",
+   "unit": "",
+   "source": "rbi_oi12381",
+   "locator": "para on Overseas Portfolio Investment",
+   "as_of": "2022-08-22"
+  },
+  {
+   "id": "f132",
+   "text": "Indian mutual funds may buy debt securities of countries with fully convertible currencies, money market paper and foreign government bonds, where the paper or country is rated not below investment grade.",
+   "value": "",
+   "unit": "",
+   "source": "held_mc2026",
+   "locator": "para 13.11.1 (d), (e), (g)",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f133",
+   "text": "Funds together may hold $7 billion of overseas securities and $1 billion of overseas exchange traded funds. One fund house may hold $1 billion and $300 million.",
+   "value": "7",
+   "unit": "US$ billion",
+   "source": "held_mc2026",
+   "locator": "para 13.11.2",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f135",
+   "text": "Interest and capital gains of Foreign Institutional Investors on Indian government securities are exempt under an Act that got assent on 17 August 2026. It counts as in force from 1 April 2026.",
+   "value": "2026-04-01",
+   "unit": "",
+   "source": "act21",
+   "locator": "ss. 1(2), 4(c): Schedule IV, serial 13D; s. 7",
+   "as_of": "2026-08-17"
+  },
+  {
+   "id": "f136",
+   "text": "Before that change the government's note gives a tax of 20% on interest, 30% on short-term gains and 12.5% on long-term gains for such investors.",
+   "value": "20, 30, 12.5",
+   "unit": "%",
+   "source": "pib_far",
+   "locator": "part on taxation",
+   "as_of": "2026-06-06"
+  },
+  {
+   "id": "f137",
+   "text": "One US dollar cost ₹90.20 in the week ended 19 December 2025 and ₹92.37 in the week ended 18 December 2026.",
+   "value": "92.37",
+   "unit": "₹ per US$",
+   "source": "rbi_nsdp",
+   "locator": "Reference Rate and Forward Premia",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "f138",
+   "text": "The yield on 364-day Indian treasury bills was 5.50% in the week ended 19 December 2025.",
+   "value": "5.5",
+   "unit": "%",
+   "source": "rbi_nsdp",
+   "locator": "364-Day Treasury Bill (Primary) Yield",
+   "as_of": "2025-12-19"
+  },
+  {
+   "id": "f139",
+   "text": "The one-year US Treasury yield was 3.51% on 19 December 2025.",
+   "value": "3.51",
+   "unit": "%",
+   "source": "ust_par_2025",
+   "locator": "row 12/19/2025",
+   "as_of": "2025-12-19"
+  },
+  {
+   "id": "f141",
+   "text": "The European Union moves to settlement one day after the trade on 11 October 2027.",
+   "value": "2027-10-11",
+   "unit": "",
+   "source": "esma_t1",
+   "locator": "press release",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "f145",
+   "text": "The 10-year US yield was 0.54% on 9 March 2020 and 1.18% on 18 March, on the Federal Reserve's daily series.",
+   "value": "1.18",
+   "unit": "%",
+   "source": "fred_DGS10",
+   "locator": "series DGS10",
+   "as_of": "2020-03-18"
+  },
+  {
+   "id": "f147",
+   "text": "On 15 March 2020 the Federal Reserve said it would buy at least $500 billion of Treasuries.",
+   "value": "500",
+   "unit": "US$ billion, at least",
+   "source": "fomc_mar15",
+   "locator": "statement",
+   "as_of": "2020-03-15"
+  },
+  {
+   "id": "f148",
+   "text": "The statement of 23 March 2020 promised purchases in the amounts needed for smooth markets.",
+   "value": "",
+   "unit": "",
+   "source": "fomc_mar23",
+   "locator": "statement",
+   "as_of": "2020-03-23"
+  },
+  {
+   "id": "f149",
+   "text": "UK gilt yields rose about 100 to 120 basis points in three days from 23 September 2022.",
+   "value": "100 to 120",
+   "unit": "basis points",
+   "source": "fpc_oct22",
+   "locator": "para 17",
+   "as_of": "2022-09-23"
+  },
+  {
+   "id": "f150",
+   "text": "Some liability-driven funds, which run pension money with leverage, planned forced sales of gilts far above a normal day's trading. The Bank judged that the market could not have absorbed them without pushing yields higher.",
+   "value": "",
+   "unit": "",
+   "source": "fpc_oct22",
+   "locator": "paras 19 and 20",
+   "as_of": "2022-09-28"
+  },
+  {
+   "id": "f151",
+   "text": "The Bank of England bought long gilts from 28 September to 14 October 2022. The 30-year yield fell by around 115 basis points on the day of the news.",
+   "value": "115",
+   "unit": "basis points",
+   "source": "fpc_oct22",
+   "locator": "paras 21 and 22",
+   "as_of": "2022-10-14"
+  },
+  {
+   "id": "f152",
+   "text": "The Bank of England's fitted 30-year gilt yield was 3.54% on 21 September 2022, 4.85% on 27 September and 3.72% on 28 September.",
+   "value": "4.85",
+   "unit": "%",
+   "source": "boe_x",
+   "locator": "GLC Nominal daily data_2016 to 2024, 4. spot curve",
+   "as_of": "2022-09-27"
+  },
+  {
+   "id": "f153",
+   "text": "From 27 February 2026, on the eve of the war in the Middle East, to 30 September government bond yields rose around the world on higher energy prices. The IMF named higher expected short-term rates as the main driver in most advanced economies and higher term premiums as a larger one elsewhere. It tied the rise in term premiums to several risks, most notably concern about deficits and high debt.",
+   "value": "",
+   "unit": "",
+   "source": "gfsr_oct26",
+   "locator": "ch. 1, Figure 1.4",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "n2",
+   "text": "The IMF's Fiscal Monitor of April 2026 put world government debt at 93.9% of GDP in 2025 and projected that it would reach 100% in 2029.",
+   "value": "93.9",
+   "unit": "% of world GDP",
+   "source": "fm_apr26",
+   "locator": "ch. 1, Tables 1.2; fiscal outlook",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "n3",
+   "text": "In the IMF paper's data Japanese investors held on average 33.4% of Australia's government bonds and 0.6% of India's between 2010 and 2023.",
+   "value": "0.6",
+   "unit": "% of India's government bonds",
+   "source": "imf_wp25227",
+   "locator": "Table A.2",
+   "as_of": "2023-12-31"
+  },
+  {
+   "id": "n4",
+   "text": "The 1.44% inflation indexed stock 2023 was issued on 5 June 2013 with a maturity date of 5 June 2023.",
+   "value": "2023-06-05",
+   "unit": "",
+   "source": "dea_sp25",
+   "locator": "annex, list of securities by maturity",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "n5",
+   "text": "The Fed's report said both kinds of spread stood at the low end of their range, a sign that investors asked relatively modest pay for holding corporate debt. The rise in yields on riskier bonds came largely from higher Treasury yields.",
+   "value": "",
+   "unit": "",
+   "source": "fsr_pdf",
+   "locator": "1 Asset Valuations, corporate bond spreads",
+   "as_of": "2026-11-13"
+  },
+  {
+   "id": "n6",
+   "text": "The IMF's April 2026 report found that surprise Treasury supply that raises the US yield by 1 basis point raises foreign 10-year yields by 0.8 to 0.9 basis point, on data from 1998 to 2020.",
+   "value": "0.8 to 0.9",
+   "unit": "basis point",
+   "source": "fm_apr26",
+   "locator": "ch. 1, Figure 1.31 and text",
+   "as_of": "2020-01-23"
+  },
+  {
+   "id": "n7",
+   "text": "In June 2026 the government also removed the short-term, concentration and security-wise limits under the General Route. The overall limits stayed at 6% of central government securities and 2% of state government securities.",
+   "value": "6 and 2",
+   "unit": "%",
+   "source": "pib_far",
+   "locator": "Relaxation of Investment Restrictions under the General Route",
+   "as_of": "2026-06-06"
+  },
+  {
+   "id": "n9",
+   "text": "The Bank of England's committee calls March 2020 the dash for cash. Gilt yields then rose by about 25 to 85 basis points over seven days.",
+   "value": "25 to 85",
+   "unit": "basis points",
+   "source": "fpc_oct22",
+   "locator": "para 17",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "n10",
+   "text": "The Bank of England's fitted 10-year gilt spot yield went from 4.35% on 27 February 2026 to 4.87% on 1 April.",
+   "value": "4.87",
+   "unit": "%",
+   "source": "boe_x",
+   "locator": "GLC Nominal daily data, 4. spot curve",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "n11",
+   "text": "BIS economists listed what came together on 5 August 2024: a Japanese rate rise read as a sign of more to come, a cautious Federal Reserve, weak US job data of 2 August, thin August trading and positions run on borrowed money. Other markets kept working in an orderly way.",
+   "value": "",
+   "unit": "",
+   "source": "bis_b90",
+   "locator": "Key takeaways; first section",
+   "as_of": "2024-08-05"
+  },
+  {
+   "id": "n12",
+   "text": "BIS debt securities statistics cover paper issued in money and bond markets by the residents of an economy, whatever the currency. Loans, currency and deposits are outside them.",
+   "value": "",
+   "unit": "",
+   "source": "bis_bondstats25",
+   "locator": "Concepts underpinning the BIS debt securities statistics",
+   "as_of": "2025-09-15"
+  },
+  {
+   "id": "k1",
+   "text": "On 29 July 2024 RBI took new 14- and 30-year bonds out of the Fully Accessible Route with immediate effect. Those already in it stayed.",
+   "value": "2024-07-29",
+   "unit": "",
+   "source": "rbi_far2407",
+   "locator": "paras 3 and 6",
+   "as_of": "2024-07-29"
+  },
+  {
+   "id": "k2",
+   "text": "RBI added new 15-, 30- and 40-year bonds to the Fully Accessible Route on 5 June 2026, with immediate effect.",
+   "value": "2026-06-05",
+   "unit": "",
+   "source": "rbi_far2606",
+   "locator": "paras 4 and 5",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "k3",
+   "text": "The Master Direction of 7 January 2025, now replaced, already had the limits of 6% for central and 2% for state government securities, and settlement after one or two days for foreign portfolio investors.",
+   "value": "6 and 2",
+   "unit": "%",
+   "source": "rbi_md12765",
+   "locator": "paras 4.2 and on settlement",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "k4",
+   "text": "Until the directions of December 2026, foreign portfolio investors together could hold up to 15% of outstanding corporate bonds.",
+   "value": "15",
+   "unit": "% of outstanding corporate bonds",
+   "source": "rbi_md12765",
+   "locator": "para 4.2(iii)",
+   "as_of": "2026-06-05"
+  },
+  {
+   "id": "k5",
+   "text": "A FTSE Russell paper of December 2025 names India's inclusion in the EMGBI from September 2025.",
+   "value": "2025-09",
+   "unit": "",
+   "source": "ftse_igb",
+   "locator": "part on index inclusion",
+   "as_of": "2025-12-01"
+  },
+  {
+   "id": "k6",
+   "text": "The same Treasury table has one more marketable item, $3,591 million owed to the Federal Financing Bank.",
+   "value": "3591",
+   "unit": "US$ million",
+   "source": "fd_mspd1",
+   "locator": "marketable, Federal Financing Bank",
+   "as_of": "2026-11-30"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c1",
+   "fn": "absolute_return",
+   "args": {
+    "start": 990,
+    "end": 1070
+   },
+   "key": null,
+   "result": 0.08080808080808088,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "8.08"
+  },
+  {
+   "id": "c2",
+   "fn": "absolute_return",
+   "args": {
+    "start": 1010,
+    "end": 1070
+   },
+   "key": null,
+   "result": 0.05940594059405946,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.94"
+  },
+  {
+   "id": "c3a",
+   "fn": "less",
+   "args": {
+    "amount": 99.540696,
+    "minus": 94.864261
+   },
+   "key": null,
+   "result": 4.676434999999998,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "4.676"
+  },
+  {
+   "id": "c3",
+   "fn": "ratio",
+   "args": {
+    "part": 4.676435,
+    "whole": 99.540696
+   },
+   "key": null,
+   "result": 0.04698013162375316,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "4.70"
+  },
+  {
+   "id": "c4",
+   "fn": "less",
+   "args": {
+    "amount": 5.3,
+    "minus": 4.683
+   },
+   "key": null,
+   "result": 0.617,
+   "places": 3,
+   "pct": false,
+   "indian": false,
+   "text": "0.617"
+  },
+  {
+   "id": "c5",
+   "fn": "less",
+   "args": {
+    "amount": 4.99,
+    "minus": 2.86
+   },
+   "key": null,
+   "result": 2.1300000000000003,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.13"
+  },
+  {
+   "id": "c6",
+   "fn": "less",
+   "args": {
+    "amount": 5.04,
+    "minus": 2.87
+   },
+   "key": null,
+   "result": 2.17,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "2.17"
+  },
+  {
+   "id": "c7",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000,
+    "share": 1.03675
+   },
+   "key": null,
+   "result": 1036.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1,036.75"
+  },
+  {
+   "id": "c8",
+   "fn": "share_of",
+   "args": {
+    "amount": 1000,
+    "share": 0.99729
+   },
+   "key": null,
+   "result": 997.29,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "997.29"
+  },
+  {
+   "id": "c9",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1036.75,
+    "rate": 0.009375
+   },
+   "key": null,
+   "result": 9.71953125,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.72"
+  },
+  {
+   "id": "c10",
+   "fn": "charge_at",
+   "args": {
+    "amount": 1000,
+    "rate": 0.009375
+   },
+   "key": null,
+   "result": 9.375,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.38"
+  },
+  {
+   "id": "c11",
+   "fn": "amount_for",
+   "args": {
+    "units": 1000,
+    "per_unit": 90.2
+   },
+   "key": null,
+   "result": 90200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "90,200"
+  },
+  {
+   "id": "c12",
+   "fn": "lumpsum_fv",
+   "args": {
+    "amount": 1000,
+    "annual_rate": 0.01755,
+    "years": 2
+   },
+   "key": null,
+   "result": 1035.4080024999998,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1,035.41"
+  },
+  {
+   "id": "c13",
+   "fn": "amount_for",
+   "args": {
+    "units": 1035.4080024999998,
+    "per_unit": 92.37
+   },
+   "key": null,
+   "result": 95640.63719092499,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "95,641"
+  },
+  {
+   "id": "c14",
+   "fn": "absolute_return",
+   "args": {
+    "start": 90200,
+    "end": 95640.63719092499
+   },
+   "key": null,
+   "result": 0.060317485486973244,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "6.03"
+  },
+  {
+   "id": "c15",
+   "fn": "amount_for",
+   "args": {
+    "units": 1035.4080024999998,
+    "per_unit": 86
+   },
+   "key": null,
+   "result": 89045.08821499998,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "89,045"
+  },
+  {
+   "id": "c16a",
+   "fn": "less",
+   "args": {
+    "amount": 90200,
+    "minus": 89045.08821499998
+   },
+   "key": null,
+   "result": 1154.9117850000184,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,155"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 1154.9117850000184,
+    "whole": 90200
+   },
+   "key": null,
+   "result": 0.012803900055432577,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.28"
+  },
+  {
+   "id": "c17",
+   "fn": "ratio",
+   "args": {
+    "part": 1051.8,
+    "whole": 5403.3
+   },
+   "key": null,
+   "result": 0.19465881961023818,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "19.5"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 321080,
+    "whole": 375171
+   },
+   "key": null,
+   "result": 0.8558230780097609,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "85.6"
+  },
+  {
+   "id": "c26",
+   "fn": "less",
+   "args": {
+    "amount": 8.0,
+    "minus": 5.0
+   },
+   "key": null,
+   "result": 3.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.0"
+  },
+  {
+   "id": "c29",
+   "fn": "less",
+   "args": {
+    "amount": 4.85,
+    "minus": 3.54
+   },
+   "key": null,
+   "result": 1.3099999999999996,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "1.31"
+  },
+  {
+   "id": "c31",
+   "fn": "ratio",
+   "args": {
+    "part": 105,
+    "whole": 1.06
+   },
+   "key": null,
+   "result": 99.0566037735849,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "99.06"
+  },
+  {
+   "id": "c32",
+   "fn": "less",
+   "args": {
+    "amount": 4.75,
+    "minus": 4.5
+   },
+   "key": null,
+   "result": 0.25,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.25"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "Bonds under the Fully Accessible Route are open to foreign portfolio investors without an investment limit. New central government issues of 5, 7, 10, 15, 30 and 40 years qualify, green ones included; those of 15, 30 and 40 years count since 5 June 2026. A bond once named stays open until it matures. The route itself began on 1 April 2020.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, paras 13 to 15",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors, and other non-residents RBI may notify",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions",
+   "other_dates": "1 April 2020 is the start of the route; 5 June 2026 is the day new 15-, 30- and 40-year issues were let in"
+  },
+  {
+   "id": "r2",
+   "rule": "Under the General Route foreign portfolio investors together may hold up to 6% of central government securities outside the open list, and up to 2% of state government securities. The same limits already stood in the Master Direction of 7 January 2025 that these directions replaced.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, para 9",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions",
+   "other_dates": "7 January 2025 is the date of the replaced Master Direction that carried the same rule"
+  },
+  {
+   "id": "r3",
+   "rule": "No new money may enter through the Voluntary Retention Route. Earlier investments run on under their old terms until the retention period ends.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, para 7",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r4",
+   "rule": "Corporate debt is open to foreign portfolio investors without an investment limit. Money market instruments, partly paid paper and some short-dated paper named in the text are outside.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, paras 17 to 20",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r5",
+   "rule": "Non-resident Indians, overseas citizens of India and other individuals living abroad may invest in the debt instruments the 2019 regulations list for them, without an investment limit under these directions.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, paras 30 and 31",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "NRIs, OCIs and other non-resident individuals",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r6",
+   "rule": "Over-the-counter trades of foreign portfolio investors in government bonds settle one or two days after the trade. Trades on the web module of the NDS-OM trading system settle after one day only. The same timing already stood in the Master Direction of 7 January 2025 that these directions replaced.",
+   "instrument": "RBI (Non-resident Investment in Debt Instruments) Directions, 2026, para 33(5)",
+   "effective": "2026-12-04",
+   "source": "rbi_n13779",
+   "effective_basis": "issue",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions",
+   "other_dates": "7 January 2025 is the date of the replaced Master Direction that carried the same rule"
+  },
+  {
+   "id": "r7",
+   "rule": "Over-the-counter trades in government bonds are for at least ₹10,000 of face value and multiples of it, unless RBI names another amount.",
+   "instrument": "RBI (Secondary Market Transactions in Government Securities) Directions, 2026, para 10",
+   "effective": "2026-12-21",
+   "source": "rbi_n13794",
+   "effective_basis": "issue",
+   "applies_to": "over-the-counter trades in India; exchange trades follow SEBI and exchange rules",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r8",
+   "rule": "Over-the-counter trades in government bonds made outside the NDS-OM trading system are reported to it by both sides within 15 minutes. Trades of foreign portfolio investors have their own timing.",
+   "instrument": "RBI (Secondary Market Transactions in Government Securities) Directions, 2026, para 14",
+   "effective": "2026-12-21",
+   "source": "rbi_n13794",
+   "effective_basis": "issue",
+   "applies_to": "over-the-counter trades in India outside NDS-OM",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r9",
+   "rule": "Over-the-counter trades in government bonds settle one day after the trade, with money and bond changing hands together. RBI can permit exceptions, and foreign portfolio investors may also settle after two days.",
+   "instrument": "RBI (Secondary Market Transactions in Government Securities) Directions, 2026, para 16",
+   "effective": "2026-12-21",
+   "source": "rbi_n13794",
+   "effective_basis": "issue",
+   "applies_to": "over-the-counter trades in India; exchange trades follow SEBI",
+   "start_read": "para 2: \"immediate effect\"; dated by the directions"
+  },
+  {
+   "id": "r10",
+   "rule": "Interest and capital gains of a Foreign Institutional Investor on Indian government securities are exempt from income tax, subject to the information the rules ask for. An Ordinance of 2026 had come before the Act, which got assent on 17 August 2026.",
+   "instrument": "Taxation and Other Laws (Amendment) Act, 2026 (No. 21 of 2026), section 4: Schedule IV to the Income-tax Act, 2025, serial 13D",
+   "effective": "2026-04-01",
+   "source": "act21",
+   "effective_basis": "start",
+   "applies_to": "Foreign Institutional Investors",
+   "start_read": "section 1(2): deemed in force on 1 April 2026",
+   "other_dates": "17 August 2026 is the date of assent"
+  },
+  {
+   "id": "r11",
+   "rule": "A resident individual, minors included, may send up to $2,50,000 abroad in a financial year through an authorised bank. The amount has stood at that level since 26 May 2015.",
+   "instrument": "RBI Master Direction, Liberalised Remittance Scheme, part A",
+   "effective": "2024-09-06",
+   "source": "rbi_md10192",
+   "effective_basis": "consolidated",
+   "applies_to": "resident individuals",
+   "start_read": "text as updated on 6 September 2024; table of limits",
+   "other_dates": "26 May 2015 is the start of the present amount"
+  },
+  {
+   "id": "r12",
+   "rule": "Portfolio investment abroad may not go into unlisted debt, nor into a security issued by a person resident in India who is not in an International Financial Services Centre.",
+   "instrument": "RBI Overseas Investment Directions, 2022, para 1(ix)",
+   "effective": "2022-08-22",
+   "source": "rbi_oi12381",
+   "effective_basis": "issue",
+   "applies_to": "persons resident in India",
+   "start_read": "dated by the directions"
+  },
+  {
+   "id": "r13",
+   "rule": "One mutual fund house may hold up to $1 billion of overseas securities, and the industry $7 billion. For overseas exchange traded funds the limits are $300 million and $1 billion.",
+   "instrument": "SEBI Master Circular for Mutual Funds, para 13.11.2",
+   "effective": "2026-03-20",
+   "source": "held_mc2026",
+   "effective_basis": "consolidated",
+   "applies_to": "mutual funds in India",
+   "start_read": "date of the Master Circular; the limits are older"
+  },
+  {
+   "id": "r14",
+   "rule": "Mutual funds may buy debt securities of countries with fully convertible currencies, money market paper and government bonds abroad, where the paper or country is rated not below investment grade.",
+   "instrument": "SEBI Master Circular for Mutual Funds, para 13.11.1(d), (e), (g)",
+   "effective": "2026-03-20",
+   "source": "held_mc2026",
+   "effective_basis": "consolidated",
+   "applies_to": "mutual funds in India",
+   "start_read": "date of the Master Circular; the permission is older"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a2",
+   "change": "The European Union moves the settlement of securities trades, bonds included, to one day after the trade. The date shown as announced is that of the EU markets regulator's latest notice, not of the first decision.",
+   "stage": "date fixed; preparations under way",
+   "announced": "2026-10-16",
+   "expected": "2027-10-11",
+   "source": "esma_t1"
+  },
+  {
+   "id": "a3",
+   "change": "The Bank of Japan will cut its monthly purchases of government bonds to about ¥2.1 trillion in January to March 2027 and to about ¥2 trillion from April 2027. It may change the plan if conditions require.",
+   "stage": "plan decided",
+   "announced": "2026-06-16",
+   "expected": "2027-01-01",
+   "source": "boj_jgbplan26"
+  },
+  {
+   "id": "a4",
+   "change": "FTSE Russell will publish its next fixed income country review.",
+   "stage": "date given",
+   "announced": "2026-10-06",
+   "expected": "2027-04-06",
+   "source": "ftse_cc_oct26"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is the global bond market, in simple words?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does the price of a bond fall when its yield rises?",
+   "bank_ids": []
+  },
+  {
+   "q": "How big is the world bond market, and who borrows most?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is the world's public debt putting bond markets at risk?",
+   "bank_ids": [
+    "MAC-23"
+   ]
+  },
+  {
+   "q": "Why do Japanese bond yields matter outside Japan?",
+   "bank_ids": [
+    "BND-06"
+   ]
+  },
+  {
+   "q": "What do J.P. Morgan and Bloomberg say about India's share of their bond indices?",
+   "bank_ids": [
+    "BND-09"
+   ]
+  },
+  {
+   "q": "How much foreign money did the index entry bring to India?",
+   "bank_ids": []
+  },
+  {
+   "q": "Do high-yield bond spreads in the US point to trouble?",
+   "bank_ids": [
+    "BND-14"
+   ]
+  },
+  {
+   "q": "How do TIPS work, and what does the breakeven rate tell?",
+   "bank_ids": [
+    "BND-11"
+   ]
+  },
+  {
+   "q": "Can a person living in India invest in foreign bonds?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does India still sell inflation-linked bonds?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/economy/state-development-loans-and-rbi-retail-direct",
+   "/learn/economy/fiscal-deficit-and-sovereign-ratings",
+   "/learn/economy/us-fed-and-global-markets",
+   "/learn/economy/equity-risk-premium"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "It is the yearly return a buyer gets at today's price if every payment arrives on time and the bond is kept to the end."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "Only the price did, and the yield is worked out from the price."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The principal goes up with the consumer price index and down when prices fall."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Adjusted principal is the original principal times that ratio."
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "RBI then put the rules in one text on 4 December 2026, with immediate effect."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "It expects to hold about ¥480 trillion at the end of March 2027, some 17% less than in June 2024."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "Interest and capital gains of a Foreign Institutional Investor on Indian government securities are exempt from income tax."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "A bond market can feed on itself when the holders have borrowed."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The return was 6.03% in rupees, before tax and costs, more than the bond itself paid."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "A low spread means lenders ask little for the risk."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "Which bond and how many years?"
+  },
+  "live": {
+   "status": "covered",
+   "section": "summary",
+   "evidence": "Yields change every working day."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Higher debt and higher yields seen together do not prove that one caused the other."
+  }
+ },
+ "glossary": {
+  "Face value": "The amount a bond promises to repay at the end, on which the coupon is worked out.",
+  "Coupon": "The yearly interest on a bond, as a percentage of its face value.",
+  "Basis point": "One hundredth of a percentage point, used for small changes in yields and spreads.",
+  "Primary market": "The place where a bond is sold for the first time, usually by auction.",
+  "Secondary market": "All later trading in a bond between investors, from which the borrower gets no new money.",
+  "Inflation-linked bond": "A bond whose payments rise with a named price index.",
+  "Index ratio": "The price index now divided by the index when an inflation-linked bond began; it scales the principal.",
+  "Breakeven inflation rate": "The yield of an ordinary bond less the yield of an inflation-linked bond of the same length.",
+  "High-yield bond": "A company bond rated below investment grade, with a higher yield for a larger chance of not being repaid.",
+  "Fully Accessible Route": "The route that opens named Indian government bonds to foreign portfolio investors without an investment limit.",
+  "Country cap": "The largest weight an index allows any one country, whatever the size of its bond market."
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 73,
+  "calcs_recomputed": 24,
+  "findings": 11,
+  "fixed": 11,
+  "notes": 5,
+  "notes_open": [
+   "J.P. Morgan's present country limit and India's present weight in its main index were not found in a paper FinLit could read; the page says so.",
+   "The first decision date for the European Union's move to one-day settlement was not read; the page gives the regulator's latest notice and says so.",
+   "No official text says that none of India's inflation indexed bonds is outstanding; the page says so.",
+   "SEBI's circulars of 21 March to 26 October 2026 were not all read; the page says so.",
+   "The statement that many holders needed cash in March 2020 rests on the name the Bank of England's committee gave the episode."
+  ]
+ },
+ "refresh": {
+  "rule": "Move the December 2026 yields, the breakeven and the exchange rates together to one new day, from the same official files. Keep the cases at their dates. Replace the issuers' own amounts with their next ones, and the IMF and Fed readings with their next reports, each read whole.",
+  "every": "quarter",
+  "next_review": "2027-04-20",
+  "watch": [
+   "FTSE Russell's fixed income country review of 6 April 2027",
+   "The IMF's Global Financial Stability Report and Fiscal Monitor of April 2027",
+   "RBI amendments to the two directions of December 2026 and any new tenors under the Fully Accessible Route",
+   "A J.P. Morgan note that prints India's weight, and any newer world total in a BIS paper",
+   "The state of the US rule on central clearing of Treasury trades, once the rule itself can be read",
+   "The Bank of Japan's plan for bond purchases"
+  ]
+ }
+}
