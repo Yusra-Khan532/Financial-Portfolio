@@ -4123,7 +4123,7 @@ def closest_on_subject(question: str, piece: Dict[str, Any], pair: Optional[Dict
     """For a closest question (faqlead): the pair the line cites (its heading's own) when it speaks of the question's subject, else faqlead's
     own pick when that does, else any pair that does; ("off", None) when none speaks of it (MKT-23: the put-call ratio is never answered with
     what factor ETFs cost). The subject: asksubject.subject (the Glossary term, a name, or the rarest word). Pure: tested."""
-    from .asksubject import speaks_of, subject
+    from .asksubject import speaks_of_question, subject
     from .faqlead import _pairs
     subj = subject(question)
     if not subj:                                         # no subject to share (NEW-04 "this week, in five points"): nothing is close
@@ -4134,7 +4134,7 @@ def closest_on_subject(question: str, piece: Dict[str, Any], pair: Optional[Dict
     defining = asks_what_it_is(question)                 # "What is inflation?": only a pair saying what it is, never a figure of it
     from .asksubject import a_part_for_the_whole, place_clash
     for cand in [cited, pair, *pairs]:
-        if cand and speaks_of(cand["q"] + " " + cand["a"], subj) and (not defining or _defines(cand["q"], subj)) \
+        if cand and speaks_of_question(cand["q"] + " " + cand["a"], question, subj) and (not defining or _defines(cand["q"], subj)) \
                 and not place_clash(question, cand["q"] + " " + cand["a"]) and not a_part_for_the_whole(question, cand["q"]):
             return "closest_question", cand
     return "off", None
@@ -4186,7 +4186,7 @@ _DEFINE_ASK = re.compile(r"\s{0,3}(?:what|who) (?:is|are) (?:an? |the )?[^,?]{2,
 def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """After a FAQ went off the subject, the Learn lines that do not speak of the question's subject go too (the coordinator, 27 Dec 2026:
     no answer made of something else; MFD-17's exit load is never led by REITs' tenant exits). Returns (lines, taken out). Pure: tested."""
-    from .asksubject import place_clash, speaks_of, subject
+    from .asksubject import place_clash, speaks_of_question, subject
     subj = subject(question)
     if not subj:
         return list(lines), []
@@ -4196,7 +4196,7 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
     for x in lines:
         learn = x.startswith("- ") and "(FinLit Learn:" in x and not x.rstrip().endswith(":") and faq_question_of(x) is None   # a FAQ was judged
         said = x[:_cite_at(x)]
-        if learn and (not speaks_of(said, subj) or (defining and not _says_what(said, subj)) or place_clash(question, said)):
+        if learn and (not speaks_of_question(said, question, subj) or (defining and not _says_what(said, subj)) or place_clash(question, said)):
             gone.append(x)
         else:
             out.append(x)
@@ -4270,7 +4270,7 @@ async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until:
     gone: List[str] = []
     if gw is None:
         return out, gone
-    from .asksubject import speaks_of, subject
+    from .asksubject import speaks_of_question, subject
     subj = subject(question)
     if not subj:
         return out, gone
@@ -4287,7 +4287,7 @@ async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until:
             if not syms:
                 break
             names, _ = await load(gw)
-            if speaks_of(without_names(said, [k for k, s, _ in names if s in syms] + list(syms)), subj):
+            if speaks_of_question(without_names(said, [k for k, s, _ in names if s in syms] + list(syms)), question, subj):
                 break
             out.remove(lead)
             gone.append(lead)

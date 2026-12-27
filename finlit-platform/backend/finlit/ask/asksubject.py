@@ -34,7 +34,8 @@ _GENERIC_TERMS = {"peers", "trend", "account", "return", "returns", "growth", "m
 _STOP = set("what which when where does about with from that this have will there their much many most more than into over under the and for "
             "are how why who is it its of to in on a an do did can could would should my me i you your our between explain explained example "
             "simple tell give list compare some top item items way ways kind kinds use uses used or nor according sudden suddenly often usually really "
-            "actually currently recently mostly typically generally exactly also still ever just even so".split())
+            "actually currently recently mostly typically generally exactly also still ever just even so affect affects affected work works get gets "
+            "getting got make makes mean means matter matters drive drives drove driven driving".split())
 _WORD = re.compile(r"[A-Za-z][A-Za-z0-9&'/-]{1,}")
 
 
@@ -159,6 +160,18 @@ PLACES = {"india": "india", "indian": "india", "us": "us", "usa": "us", "america
           "chinese": "china", "japan": "japan", "japanese": "japan", "euro": "euro area", "europe": "euro area", "european": "euro area",
           "uk": "uk", "britain": "uk", "british": "uk", "germany": "germany", "german": "germany", "taiwan": "taiwan", "korea": "korea",
           "world": "world", "global": "world", "worldwide": "world"}
+
+
+def clause_subjects(question: str) -> List["Subject"]:
+    """The subject of each clause after the first ("..., and what drove food inflation?"), none empty: a line answering a later part speaks of
+    what was asked too."""
+    parts = _FIRST_CLAUSE.split(question or "")
+    return [x for x in (subject(c) for c in parts[1:] if c.strip()) if x]
+
+
+def speaks_of_question(text: str, question: str, subj: "Subject") -> bool:
+    """Whether a text speaks of the question's subject, or of the subject of one of its later clauses."""
+    return speaks_of(text, subj) or any(speaks_of(text, x) for x in clause_subjects(question))
 
 
 def places(text: str) -> set:
