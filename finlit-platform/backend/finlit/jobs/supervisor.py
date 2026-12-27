@@ -237,6 +237,8 @@ class Plan:
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     first_before: List[str] = field(default_factory=list)  # due light jobs that start before a job that steps aside for them (R1, #899)
+    weekly: List[str] = field(default_factory=list)       # due jobs inside the only start window of their week (TimeRule.weekly_chance: deep-auto)
+    weekly_ahead: List[str] = field(default_factory=list)  # late or deadline-hours jobs that could start now: they keep the turn ahead of `weekly`
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
     starved_first: List[str] = field(default_factory=list)   # jobs starved past the bound (STARVED_FIRST_EXTRA_H): the short jobs never hold them back
     short_first: List[str] = field(default_factory=list)   # due short light jobs that get their one run before the next long job (_short_first)
@@ -498,6 +500,15 @@ class Supervisor:
             raised = raised or job.name in plan.deadline
             # R1 (#899): a due light job that would cut a stepping-aside job's run short takes the turn itself, so it goes first
             raised = raised or job.name in plan.first_before
+            # 27 Dec 2026 (#899): its one weekly chance (TimeRule.weekly_chance), never ahead of a late job or one in its deadline hours
+            weekly = job.name in plan.weekly and not raised
+            if weekly:
+                ahead = [n for n in plan.weekly_ahead if n != job.name and n not in self.running and self._only_memory_stops(n, plan)]
+                if ahead:
+                    self._alone_since.pop(job.name, None)
+                    return (f"waiting for memory: {int(avail)} MB free, needs about {need} MB; its weekly window is open, but {', '.join(ahead)} "
+                            "(late or in its deadline hours) keeps the turn")
+                raised = True
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
@@ -759,6 +770,27 @@ class Supervisor:
                 return name
         return None
 
+    def _only_memory_stops(self, name: str, plan: Plan) -> bool:
+        """For deep-auto's weekly turn (#899, the coordinator): True when the job `name` could start now but for memory. Looked at this tick: its
+        reason is "waiting for memory" (as _late_waiting tests). Not looked at yet: its lane (bulk, audit, light places, its group) is free; a
+        prerequisite is already left out (plan.weekly_ahead), and a window, retry time, hold or switch makes its verdict not due. A late job
+        waiting for a lane loses nothing when a light job takes the memory turn, so it does not keep it."""
+        if name in self.running or any(j.name == name for j in plan.start):
+            return False
+        if name in plan.blocked:
+            return plan.blocked[name].startswith("waiting for memory")
+        job = self.jobs[name]
+        busy = [r.job for r in self.running.values()] + list(plan.start)
+        if job.cls == "bulk" and sum(1 for j in busy if j.cls == "bulk") >= self.cfg.bulk_concurrency:
+            return False
+        if job.cls == "audit" and sum(1 for j in busy if j.cls == "audit") >= self.cfg.audit_cap:
+            return False
+        if job.cls == "light" and sum(1 for j in busy if j.cls == "light") >= self.cfg.light_cap:
+            return False
+        if job.group and any(j.group == job.group and j.name != name for j in busy):
+            return False
+        return True
+
     def _late_memory_wait(self, plan: Plan, now: datetime) -> Optional[str]:
         """The first job with a time promise, past it, that is waiting for memory now (None if there is none)."""
         for name, why in plan.blocked.items():
@@ -961,6 +993,16 @@ class Supervisor:
         # deadline hours by the end of max_runtime_min: due.urgent_waiting, the rule dochistory reads) starts first, early rather than late, and may take the run-alone turn
         # itself. Only the order changes: no promise, limit, window, weight or schedule; both get more, not less.
         plan.first_before = self._first_before(verdicts, states, now, held_by_prereq)
+        # 27 Dec 2026 (for #899, the coordinator): deep-auto's only start of the week (Saturday 23:00 to 01:00 IST) passed on 26 Dec with no attempt:
+        # it was due, but waited for 150 MB to be free, which on the 2 GB server rarely happens at night, and none of the rules that take the turn
+        # applied to it (not late, not starved, not raised). Inside such a window it takes the run-alone turn itself, unless a job past its
+        # promise or one inside its own deadline hours is due and waiting: those keep their turn (TimeRule.weekly_chance).
+        plan.weekly = sorted(n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.time_rule is not None
+                             and j.time_rule.weekly_chance and j.time_rule.ok(ist(now)))
+        # the jobs that keep the turn ahead of it: late or in deadline hours AND able to start now if the memory were there. A late job waiting for a
+        # quiet moment, its own window, a retry time, a hold or a switch has a verdict that is not due, so it is not in late_due at all; one held by a
+        # prerequisite is left out here (the same rule as first_before, R1)
+        plan.weekly_ahead = [n for n in plan.late_due + plan.deadline if not held_by_prereq(self.jobs[n])] if plan.weekly else []
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
             market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}
