@@ -161,8 +161,30 @@ _SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read":
           "not_applicable": "not reported by this kind of company"}
 
 
+# The registry's "not_printed" also covers a line the filing's format requires that FinLit's rules could not read ("… the figure is in the
+# filing."): that is FinLit's gap, never the company's (the live registry for HDFC Bank's gross NPA, read 27 Dec 2026), so it is said so.
+_IN_FILING = re.compile(r"\bthe figure is in the filing\b|\bcould not read the line\b", re.I)
+
+
+def _in_filing(cell: Dict[str, Any]) -> bool:
+    return str(cell.get("reason") or "") == "not_printed" and bool(_IN_FILING.search(str(cell.get("why") or "")))
+
+
 def _blank(cell: Dict[str, Any]) -> str:
+    if _in_filing(cell):
+        d = cell.get("document") or {}
+        when = KC._when(d.get("filed"))
+        return f"in the {str(d.get('kind') or 'filing').lower()}" + (f" of {when}" if when else "") + ", not read by FinLit yet"
     return _SHORT.get(str(cell.get("reason") or ""), "not in FinLit's filings")
+
+
+def kept_in(cell: Optional[Dict[str, Any]]) -> Optional[str]:
+    """For a blank cell: the filing FinLit keeps and looked in, for the "filed in" column ("Results filing, filed 17 Oct 2026 (not read yet)";
+    with no note when the company does not print the figure there), or None when it keeps none. Pure: tested."""
+    if not cell or _filed(cell) or not (cell.get("document") or {}).get("kind"):
+        return None
+    where = KC.cite({"document": {k: v for k, v in (cell.get("document") or {}).items() if k != "page"}})
+    return where + (" (not read yet)" if _in_filing(cell) or str(cell.get("reason") or "") == "not_read" else "")
 
 
 def _newest(row: Dict[str, Any], kpi: str) -> Optional[float]:
@@ -280,8 +302,9 @@ def grid(rows: Sequence[Dict[str, Any]], kpis: Sequence[str], defs: Dict[str, Di
                 new = got[0] if got else None
                 old = got[1] if len(got) > 1 else None
                 cells += [cell(new), _change(new, old) if _filed(new) and _filed(old) else "not worked out (one quarter not filed)"]
-                if _filed(new):
-                    cites.append(KC.cite(new) if len(kpis) == 1 else f"{name(k)}: {KC.cite(new)}")
+                where = KC.cite(new) if _filed(new) else kept_in(new)
+                if where:
+                    cites.append(where if len(kpis) == 1 else f"{name(k)}: {where}")
             m = (measures or {}).get(r["symbol"]) or {}
             for mid in mids:
                 if mid == "net_profit":

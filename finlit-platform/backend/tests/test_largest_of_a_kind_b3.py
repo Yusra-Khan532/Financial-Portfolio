@@ -39,3 +39,26 @@ def test_without_the_company_measures_the_old_rule_holds():
 
 def test_companies_chosen_by_their_kpi_still_need_two_filed():
     assert _card({"KOTAKBANK"}, order=("high", None)) is None             # "highest gross NPA" with one filed figure is no ranking
+
+
+# The live registry's blank for HDFC Bank's gross NPA (read 27 Dec 2026): the line IS in the results filing, FinLit could not read it by rules.
+# The table said "not printed in the filing" and "no filing kept": both wrong. The cell says the figure is in the filing, and names it.
+UNREAD = {"quarter": "Q2 FY27", "periodEnd": "2026-09-30", "kpi": "gnpa", "label": "Gross NPA", "value": None, "status": "not_filed",
+          "reason": "not_printed", "why": "Not read from the results filing of 17 Oct 2026: its format requires Gross NPA, so FinLit could not read the "
+                                          "line by rules; the figure is in the filing.",
+          "document": {"kind": "Results filing", "filed": "2026-10-17", "link": "https://nsearchives.nseindia.com/x.pdf", "title": "t"}}
+NOT_PRINTED = {"quarter": "Q2 FY27", "kpi": "casa", "value": None, "status": "not_filed", "reason": "not_printed",
+               "why": "The investor presentation of 24 Oct 2026 does not print a CASA ratio.",
+               "document": {"kind": "Investor presentation", "filed": "2026-10-24", "link": "https://nsearchives.nseindia.com/y.pdf"}}
+
+
+def test_a_line_in_the_filing_that_finlit_could_not_read_is_never_called_not_printed():
+    assert KT._blank(UNREAD) == "in the results filing of 17 Oct 2026, not read by FinLit yet"
+    assert KT._blank(NOT_PRINTED) == "not printed in the filing"                        # a figure the company really leaves out keeps its words
+    assert KT._blank({"reason": "no_document"}) == "no filing kept yet"
+
+
+def test_the_filed_in_column_names_the_filing_a_blank_cell_was_looked_for_in():
+    assert KT.kept_in(UNREAD) == "Results filing, filed 17 Oct 2026 (not read yet)"
+    assert KT.kept_in(NOT_PRINTED) == "Investor presentation, filed 24 Oct 2026"           # looked in, and the company does not print it
+    assert KT.kept_in({"reason": "no_document"}) is None
