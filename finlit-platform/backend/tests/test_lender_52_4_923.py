@@ -329,3 +329,18 @@ def test_a_letter_naming_the_regulation_is_no_table_and_a_scanned_head_basis_cou
     from finlit.kpireg import lender_ratios as LR
     assert LR.unnamed_52_4([COVER, NOBASIS]) == [2]
     assert LR.unnamed_52_4([NOBASIS.replace("Particulars Audited", "Pa hien la rs Consolidated\nAudited")]) == []
+
+
+def test_a_row_with_figures_inside_its_label_is_never_read():
+    assert N.figure_in_label("Capital Adequacy ratio (as per RBI 19.21% 19.16% guidelines) 19.75% 19.21% 19.75%")
+    assert not N.figure_in_label("1 Debt-equity ratio (times) I 2.12 2.14 3.87 2.12 3.87 3.80")
+    assert not N.figure_in_label("Liquidity Coverage Ratio (as per RBI guidelines) (refer note x) 287% 281% 346% 267% 346% 224% Notes :")
+    assert not N.figure_in_label("Gross Stage 3 % 3.25% 3.29% 3.35% 3.25% 3.35% 3.05%")
+    named = NOBASIS.replace("Requirements) Regulations 2015.", "Requirements) Regulations 2015 for Standalone financial results.")
+    vals, checks = N.read([named], filed=date(2026, 4, 30))
+    assert not [v for v in vals if v["kpi"] == "car"] and checks.get("car: figures inside its label") == 1
+    assert {v["value"] for v in vals if v["kpi"] == "gnpa"} == {3.05, 3.36, 2.81}
+
+
+def test_a_row_whose_figures_are_all_inside_a_wrapped_formula_is_not_a_figure_in_its_label():
+    assert not N.figure_in_label("1. Debt-Equity ratio {Debt securities+Borrowings (other than debt 3.34 3.18 securities)+ Deposits}/ Total Equity")

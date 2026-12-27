@@ -658,6 +658,8 @@ def _figures(line: str, m: Any) -> Tuple[str, List[Tuple[Optional[float], bool]]
     return rest, figs
 
 
+# a bracket holding both words and a figure with decimals: the PDF put some of the row's figures inside its label
+_IN_LABEL = re.compile(r"\([^()]*(?:[A-Za-z]{2,}[^()]*\d\.\d|\d\.\d[^()]*[A-Za-z]{2,})[^()]*\)")
 _PROOF = re.compile(r"(?:net\s*)?profit\s*after\s*tax|net\s*worth|total\s*income", re.I)
 _NUM = re.compile(r"\d[\d,.]*\d|\d")
 
@@ -797,6 +799,11 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             kpi, hit, lo, hi = h
             seen.add(kpi)
             raw_rest = ln[hit.end():]
+            if _IN_LABEL.search(raw_rest) and re.search(r"\d\.\d", _IN_LABEL.sub(" ", raw_rest)):
+                # figures both inside a bracket of words and after it ("(as per RBI 19.21% 19.16% guidelines) 19.75% ..."): which figure is
+                # which column is a guess. A row whose figures are all inside a wrapped formula (Bajaj's debt-equity) is read as before.
+                drop(f"{kpi}: figures inside its label")
+                continue
             if BR._GARBLED.search(BR._wordless(raw_rest)):
                 drop(f"{kpi}: a garbled figure")
                 continue
@@ -1171,6 +1178,14 @@ def read_52_4(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[
     return LR.read(pages, filed, LABELS, AT_DATE, UNIT, skip=_skip, loose=LOOSE)
 
 
+def figure_in_label(quote: str) -> bool:
+    """Whether a row's figures are both inside a bracket of words and after it ("Capital Adequacy ratio (as per RBI 19.21% 19.16%
+    guidelines) 19.75% 19.21% 19.75%", Cholamandalam's filing of 30 Apr 2026): the PDF put some of the row's figures inside its label, so
+    which figure is which column is a guess. A row whose figures are all inside a wrapped formula, or an item number or a footnote mark
+    ("1 Debt-equity ratio (times) I 2.12 ..."), is no such row. The same test as the 52(4) reader's (lender_ratios._IN_LABEL). Pure: tested."""
+    return bool(LR._IN_LABEL.search(quote) and re.search(r"\d\.\d", LR._IN_LABEL.sub(" ", quote)))
+
+
 def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The ratios of one NBFC or HFC results filing: (values, checks). The debt-equity ratio in times, the rest in %. The Regulation 52(4)
     table's own reading first (read_52_4); the shared reader only for a measure and date it leaves. Pure: tested."""
@@ -1180,6 +1195,13 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
     if unnamed:
         checks52["52(4) table: basis not printed, its page not read"] = len(unnamed)
     vals, checks = read_table(["" if n in unnamed else p for n, p in enumerate(pages, 1)], filed, LABELS, pairs=(("nnpa", "gnpa"),), skip=_skip)
+    kept = []
+    for v in vals:                     # a row with figures inside its label: which figure is which column is a guess, so none is read
+        if figure_in_label(v.get("quote") or ""):
+            checks[f"{v['kpi']}: figures inside its label"] = checks.get(f"{v['kpi']}: figures inside its label", 0) + 1
+        else:
+            kept.append(v)
+    vals = kept
     for v in vals:
         v["unit"] = UNIT.get(v["kpi"], "%")
     have = {(v["kpi"], v["period_end"]) for v in first}     # the shared reader's value for a date the table gave in either basis: left out

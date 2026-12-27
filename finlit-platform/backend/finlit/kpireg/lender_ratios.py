@@ -104,6 +104,8 @@ def _figures(line: str, m: Any) -> Tuple[str, List[Tuple[Optional[float], bool]]
     return rest, figs
 
 
+# a bracket holding both words and a figure with decimals: the PDF put some of the row's figures inside its label
+_IN_LABEL = re.compile(r"\([^()]*(?:[A-Za-z]{2,}[^()]*\d\.\d|\d\.\d[^()]*[A-Za-z]{2,})[^()]*\)")
 _PROOF = re.compile(r"(?:net\s*)?profit\s*after\s*tax|net\s*worth|total\s*income", re.I)
 _NUM = re.compile(r"\d[\d,.]*\d|\d")
 
@@ -243,6 +245,11 @@ def read(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Label], a
             kpi, hit, lo, hi = h
             seen.add(kpi)
             raw_rest = ln[hit.end():]
+            if _IN_LABEL.search(raw_rest) and re.search(r"\d\.\d", _IN_LABEL.sub(" ", raw_rest)):
+                # figures both inside a bracket of words and after it ("(as per RBI 19.21% 19.16% guidelines) 19.75% ..."): which figure is
+                # which column is a guess. A row whose figures are all inside a wrapped formula (Bajaj's debt-equity) is read as before.
+                drop(f"{kpi}: figures inside its label")
+                continue
             if BR._GARBLED.search(BR._wordless(raw_rest)):
                 drop(f"{kpi}: a garbled figure")
                 continue
