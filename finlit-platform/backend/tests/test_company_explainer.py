@@ -74,9 +74,9 @@ def test_the_evidence_pack_is_one_list_for_the_composer_and_the_writer():
     p = X.pack(Q2, "HDFC Bank", "HDFCBANK", HDFC, lender=True, metrics=metrics, about="HDFC Bank is a private-sector bank. (synthetic)",
                risk="Asset quality is the main risk for a lender. (synthetic)", watch="Next results: 18 Jan 2027. (synthetic)", as_of="2026-12-24")
     parts = [i["part"] for i in p["items"]]
-    # the table holds a year earlier and its change, so a went-well point that only says a row again is left out; the quarter-before point
-    # the table does not hold stays (the coordinator, 27 Dec 2026)
-    assert parts[:3] == ["about", "quarter", "table"] and "well" not in parts and "not" in parts and parts[-3:] == ["growth", "risk", "watch"]
+    # the table holds a year earlier and its change: each asked part stays, as one short line naming the rows, then the quarter-before
+    # point the table does not hold (the coordinator, 27 Dec 2026)
+    assert parts[:3] == ["about", "quarter", "table"] and "well" in parts and "not" in parts and parts[-3:] == ["growth", "risk", "watch"]
     assert p["asOf"] == "2026-12-24" and p["symbol"] == "HDFCBANK"
     assert all(set(i) == {"part", "text", "source", "date"} for i in p["items"])
     assert next(i for i in p["items"] if i["part"] == "quarter")["date"] == "2026-09-30"
@@ -93,7 +93,8 @@ def test_the_pack_renders_in_the_house_shape_the_graders_read():
     text = got["text"]
     assert text.startswith("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr")      # the answer first (D1)
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in text                              # the table under it (D8)
-    assert "on a year earlier" not in text.split("| Change |")[1].split("Source:")[1]      # no point that only says a table row again (27 Dec 2026)
+    assert "- What went well: Revenue, net profit and EPS rose on a year earlier, as the table shows." in text      # named, not repeated
+    assert "- What did not: Nothing in this table fell on a year earlier." in text
     assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026). [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in text
     parsed = answershape.parse(text, got["followups"])
     assert parsed.lead == text.split("\n")[0]
@@ -168,7 +169,7 @@ async def test_the_card_composes_the_runs_q2_from_held_figures(one_company):
     card = await X.company_card(gw, None, Q2)
     assert card["kind"] == "company" and card["subject"] == {"kind": "company", "id": "HDFCBANK"}
     assert card["text"].startswith("In the Sep 2026 quarter, HDFC Bank Ltd's net profit was ₹17,000 Cr, up 6.2%")
-    assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in card["text"] and "- What went well:" not in card["text"]
+    assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in card["text"] and "- What went well:" in card["text"]
     assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026)." in card["text"]        # what the table does not hold
     assert "Profit grew 18.0% a year, compounded, over the last 5 years. [FinLit's HDFCBANK company page, 24 Dec 2026]" in "\n".join(card["parts"]["context"])
     assert len(card["followups"]) == 3 and card["shared"] is False and card["level"] == "standard"
@@ -262,5 +263,6 @@ def test_a_narrow_question_keeps_its_short_answer(question):
 
 def test_without_a_table_the_year_on_year_points_stay():
     rows = X.quarter_rows(HDFC, lender=True)
-    assert X.well_and_not(rows)["well"] and not X.well_and_not(rows, table_shown=True)["well"]
-    assert X.well_and_not(rows, table_shown=True)["not"] == X.well_and_not(rows)["not"][-1:]      # the quarter-before point stays
+    shown = X.well_and_not(rows, table_shown=True)
+    assert shown["well"][0].endswith("rose on a year earlier, as the table shows.") and "%" not in shown["well"][0]
+    assert shown["not"][0] == "Nothing in this table fell on a year earlier." and shown["not"][1:] == X.well_and_not(rows)["not"][-1:]

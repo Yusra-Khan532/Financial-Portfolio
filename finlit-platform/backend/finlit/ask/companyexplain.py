@@ -147,6 +147,18 @@ def well_and_not(rows: Sequence[Dict[str, Any]], table_shown: bool = False) -> D
     27 Dec 2026). Pure: tested."""
     up: List[str] = []
     down: List[str] = []
+    if table_shown:
+        # a part the question asks for by name is never dropped (the coordinator, 27 Dec 2026): one short line names the table's rows that
+        # rose (or fell) on a year earlier without saying each again, or says that none did
+        def names(rs: Sequence[Dict[str, Any]]) -> str:
+            n = [str(r["short"]) if str(r["short"]).isupper() else str(r["short"]).lower() for r in rs]
+            return (", ".join(n[:-1]) + " and " + n[-1]) if len(n) > 1 else n[0]
+        rose = [r for r in rows if r["yoy"] is not None and r["yoy"] > 0]
+        fell = [r for r in rows if r["yoy"] is not None and r["yoy"] < 0]
+        said = names(rose) if rose else ""
+        up.append(f"{said[:1].upper()}{said[1:]} rose on a year earlier, as the table shows." if rose else "Nothing in this table rose on a year earlier.")
+        said = names(fell) if fell else ""
+        down.append(f"{said[:1].upper()}{said[1:]} fell on a year earlier, as the table shows." if fell else "Nothing in this table fell on a year earlier.")
     for r in rows:
         if r["yoy"] is not None and not table_shown:
             (up if r["yoy"] >= 0 else down).append(
