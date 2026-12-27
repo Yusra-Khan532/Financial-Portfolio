@@ -7,9 +7,11 @@ transcript the speaker.
 Topics: "sales", "costs", "operating profit", "other income", "bad loans".
 - scope: "company", or the segment's or subsidiary's name as printed when the sentence is about that part only (never told as the whole
   company's reason); a sentence whose part can't be told is never returned;
-- direction: which way the sentence says the measure moved, "up" or "down"; absent when not told;
-- against: what it was compared with, "year" or "quarter"; absent when not told. A quote without both may be shown as "the company also
-  said", never as the reason for a move (the coordinator's rule 6).
+- direction: which way the sentence says the measure moved, "up" or "down" (the figures decide when both are given; for costs and bad loans
+  "improved" is down);
+- against: what it was compared with, "year" or "quarter". A sentence that tells neither one is never returned (the coordinator's fourth
+  review: a reason is of use only when its comparison matches the finding);
+- before a reason is shown as THE reason, the caller checks it with agrees() against FinLit's own figure: a mismatch is dropped and logged.
 
 It FAILS CLOSED (the coordinator, 27 Dec 2026: this is the "why" of every results answer, so a wrong one is worse than none). A sentence comes
 out only when every rule holds:
@@ -192,7 +194,8 @@ _ENDED = re.compile(r"\bquarter ended (?:on )?([^.;]{4,24})", re.I)
 _MQ = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[ ,'-]{1,3}(20\d{2}|\d{2}))? quarter\b"
                  r"|\bquarter ended (?:on )?(?:(\d{1,2})(?:st|nd|rd|th)?[ ./-]{1,3})?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2})[a-z]*"
                  r"\.?(?:[ ./-]{1,3}(\d{1,2}))?,?[ ./-]{1,3}(20\d{2})\b", re.I)
-_CMP_BEFORE = re.compile(r"\b(?:over|against|from|compared (?:to|with)|versus|vs\.?|than)\b(?:[^.;]|\.(?=\d)){0,45}$", re.I)
+_CMP_BEFORE = re.compile(r"\b(?:over|against|from|compared (?:to|with)|versus|vs\.?|than) (?:the )?(?:(?:rs\.? ?|₹ ?|inr ?)?\d[\d,]*(?:\.\d+)? ?"
+                         r"(?:%|per cent|crore|cr|lakh|bps|tonnes)? )?(?:(?:in|of|during|for|at) )?(?:the )?$", re.I)     # straight after, an amount at most
 
 
 def month_quarters(sentence: str, quarter_end: date) -> List[Tuple[bool, bool, Optional[str]]]:
@@ -241,15 +244,37 @@ def names_this_quarter(sentence: str, quarter_end: date) -> bool:
     return False
 
 
-def direction(sentence: str, topic_rx: "re.Pattern[str]", quarter_end: Optional[date] = None) -> Tuple[str, str]:
+LOWER_BETTER = ("costs", "bad loans")
+_QUALITY_UP = re.compile(r"\b(?:improved?|improvement|improving|better|stronger|strengthened)\b", re.I)
+_QUALITY_DOWN = re.compile(r"\b(?:worsened|worsening|deteriorat\w*|weaker|weakened)\b", re.I)
+_TO_FROM = re.compile(r"\bto (?:rs\.? ?|₹ ?|inr ?)?(\d[\d,]*(?:\.\d+)?)\s?(%|per cent|crore|cr|lakh|bps)?[^.;]{0,50}?\bfrom (?:rs\.? ?|₹ ?|inr ?)?"
+                      r"(\d[\d,]*(?:\.\d+)?)|\bfrom (?:rs\.? ?|₹ ?|inr ?)?(\d[\d,]*(?:\.\d+)?)\s?(?:%|per cent|crore|cr|lakh|bps)?[^.;]{0,50}?\bto "
+                      r"(?:rs\.? ?|₹ ?|inr ?)?(\d[\d,]*(?:\.\d+)?)", re.I)
+
+
+def _num(x: str) -> float:
+    return float(x.replace(",", ""))
+
+
+def direction(sentence: str, topic_rx: "re.Pattern[str]", quarter_end: Optional[date] = None, topic: str = "") -> Tuple[str, str]:
     """(which way the measure moved: "up" | "down" | "not told", against what: "year" | "quarter" | "not told"), read from the words between
     the measure and the cause (the words after the cause are the cause's: "higher steel prices" is not the measure going up). Pure: tested."""
     cause = CAUSE.search(sentence)
     head = sentence[:cause.start()] if cause else sentence
     t = topic_rx.search(head)
     span = head[t.start():] if t else head
-    up, down = bool(_UP.search(span)), bool(_DOWN.search(span))
-    way = "up" if up and not down else "down" if down and not up else NOT_TOLD
+    fig = _TO_FROM.search(span)
+    if fig and (fig.group(1) or fig.group(4)):
+        new, old = (_num(fig.group(1)), _num(fig.group(3))) if fig.group(1) else (_num(fig.group(5)), _num(fig.group(4)))
+        way = "up" if new > old else "down" if new < old else NOT_TOLD      # the figures decide ("improved to 2.1% from 2.6%": down)
+    else:
+        quality_up, quality_down = bool(_QUALITY_UP.search(span)), bool(_QUALITY_DOWN.search(span))
+        bare = _QUALITY_UP.sub(" ", _QUALITY_DOWN.sub(" ", span))
+        up, down = bool(_UP.search(bare)), bool(_DOWN.search(bare))
+        if topic in LOWER_BETTER:                   # a cost or bad loans "improved": went down
+            quality_up, quality_down = quality_down, quality_up
+        up, down = up or quality_up, down or quality_down
+        way = "up" if up and not down else "down" if down and not up else NOT_TOLD
     yoy, qoq = bool(_YOY.search(sentence)), bool(_QOQ.search(sentence))
     vs = [m.group(0) for m in _VS_AMOUNT.finditer(sentence)] + [m.group(0) for m in _VS.finditer(_VS_AMOUNT.sub(" ", sentence))]
     for v in vs:
@@ -281,6 +306,7 @@ def direction(sentence: str, topic_rx: "re.Pattern[str]", quarter_end: Optional[
 
 
 _NOT_SUBJ = re.compile(r"\b(?:order (?:book|inflows?|intake|backlog)|orders|backlog|tax(?:es)?|deferred|cash|debt|borrowings|share price|dividend"
+                       r"|capital expenditure|capex|investment outlay|investments?|capital spending|capital outlay"
                        r"|(?:customers?|clients?|dealers?|distributors?|suppliers?|vendors?|retailers?|partners?)(?:'s?|’s?)?)(?![\w])", re.I)
 _MEASURE_CAPS = {"ebitda", "ebit", "pbit", "pbt", "pat", "npa", "npas", "gnpa", "nnpa", "gst", "fy", "q", "our", "the", "its", "consolidated",
                   "standalone", "net", "gross", "total", "operating", "other", "revenue", "sales", "rs", "inr", "crore", "lakh", "mn", "bn", "bps",
@@ -291,11 +317,46 @@ _MEASURE_CAPS = {"ebitda", "ebit", "pbit", "pbt", "pat", "npa", "npas", "gnpa", 
 _LEAD = re.compile(r"^(?:in|for|during|over|on|at) [^,]{2,50}, ?", re.I)
 
 
+_LEAD_PART = re.compile(r"\b(?:our|the|its)\s+(?:[\w&-]+\s+){0,3}?(?:arm|unit|subsidiary|subsidiaries|plant|plants|factory|brand|brands|region|regions"
+                        r"|division|business|segment|vertical|market|markets|geography|state|states|operations|entity|portfolio)\b", re.I)
+_LEAD_OK = re.compile(r"^(?:in|for|during|over|on|at) (?:the )?(?:current |reported |september |latest )?(?:quarter|period|second quarter"
+                      r"|(?:q[1-4]|[1-4]q) ?(?:fy ?'?\d{2,4})?|(?:jul|july)[- ](?:to[- ])?(?:sep|september)[\w -]*|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"
+                      r"[a-z]* (?:20\d{2} )?quarter|quarter ended [^,]{4,24}|this quarter|the quarter under review|the period under review)\b", re.I)
+
+
+def lead_in(sentence: str, company_words: Sequence[str]) -> Optional[str]:
+    """The sentence's lead-in clause ("In the quarter, ...", "At our overseas arm Kestrel Exports, ..."): "" when there is none or it names only
+    this period; the segment's name when it names a segment by its name ("In the Pipes segment, ..."); None when it names any other part or
+    place, a plant, a brand, a region, a subsidiary or a capitalised name that isn't the company's (the coordinator's fourth review, 3).
+    Pure: tested."""
+    if re.match(r"^(?:compared (?:to|with)|versus|vs\.?|against|relative to|unlike|as against) [^,]{2,60},", sentence, re.I):
+        return None                         # "Compared with this quarter, revenue in the April to June quarter ...": another period's
+    m = _LEAD.match(sentence)
+    if not m:
+        return ""
+    lead = m.group(0).rstrip(", ").strip()
+    if _LEAD_OK.match(lead):
+        return ""
+    seg = re.search(r"\b((?:[A-Z][A-Za-z&-]*\s){1,4})(segment|division|vertical)\b", lead)
+    if seg:
+        name = [w for w in seg.group(1).split() if w.lower() not in _NAME_DROP]
+        rest = set(lead.replace(seg.group(0), " ").lower().split())
+        if name and name[0].lower() not in {"in", "at", "for", "during", "within", "across"} and rest <= {"in", "at", "for", "the", "our", "its",
+                                                                                                         "during", "within", "across"}:
+            return " ".join(name + [seg.group(2).lower()])      # "In the Pipes segment, ...": that segment, by its name
+        return None
+    caps = [w for w in re.findall(r"(?<!^)\b[A-Z][A-Za-z]+\b", lead) if w.lower() not in _MEASURE_CAPS
+            and w.lower() not in {c.lower() for c in company_words}]
+    if _LEAD_PART.search(lead) or caps:
+        return None
+    return None if re.search(r"\b(?:our|its)\b", lead, re.I) else ""
+
+
 def subject(sentence: str) -> str:
     """The noun phrase before the sentence's first word of change ("Revenue from operations" in "Revenue from operations rose 14% ..."), a
     leading period clause ("In the quarter, ...") left out; "" when the sentence has no word of change. Pure: tested."""
     s = _LEAD.sub("", sentence)
-    m = re.search(_UP.pattern + "|" + _DOWN.pattern, s, re.I)
+    m = re.search("|".join(x.pattern for x in (_UP, _DOWN, _QUALITY_UP, _QUALITY_DOWN)), s, re.I)
     return s[:m.start()].strip() if m else ""
 
 
@@ -483,11 +544,14 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
                         or (cause and _WHOLE_PRODUCT.search(s[:cause.start()])):
                     continue
                 own = whose(s, company_words, subj)
-                if own is None:
+                lead = lead_in(s, company_words)
+                if own is None or lead is None:
                     continue
-                way, against = direction(s, dict(want)[topic], quarter_end)
-                if way == NOT_TOLD:
-                    continue                        # the positive rule: a reason comes out only with the way the measure moved
+                if lead:
+                    own = (True, lead)              # "In the Pipes segment, ...": that segment's
+                way, against = direction(s, dict(want)[topic], quarter_end, topic)
+                if way == NOT_TOLD or against == NOT_TOLD:
+                    continue                        # the positive rule: only with the way the measure moved and what against (4th review, 1)
                 seen.add(s)
                 figures = bool(re.search(r"\d", s))
                 score = (way == NOT_TOLD, own[1] is not None, -sum(1 for _, rx in want if rx.search(s)), not figures, KIND_RANK.get(kind, 3),
@@ -505,6 +569,17 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
         if item not in out:
             out.append(item)
     return out[:MOST]
+
+
+def agrees(item: Dict[str, Any], direction: Optional[str], against: Optional[str], symbol: str = "") -> bool:
+    """The caller's rule (the coordinator's fourth review, 5): a stated reason is shown as THE reason only when its direction and its comparison
+    are those of FinLit's own figure for that measure, quarter and comparison ("up"/"down", "year"/"quarter"); otherwise it is dropped and the
+    drop logged (the symbol, topic and the two directions; never any member's words). Pure apart from the log: tested."""
+    ok = bool(direction) and bool(against) and item.get("direction") == direction and item.get("against") == against
+    if not ok:
+        log.info("ask reasons: a stated reason dropped for %s (%s): it says %s against %s, FinLit's figure %s against %s", symbol or "?",
+                 item.get("topic"), item.get("direction"), item.get("against"), direction, against)
+    return ok
 
 
 SQL = ("SELECT link, kind, filed, page, part, text FROM doc_passages WHERE symbol = $1 AND filed > $2 AND filed <= $3 AND kind = ANY($4) "
