@@ -196,3 +196,9 @@ def test_every_idea_in_the_question_bank_that_is_answered_is_a_sound_document():
     bank = json.loads((Path(C.__file__).parent / "qbank.json").read_text())["questions"]
     made = {x["id"]: doc for x in bank if (doc := C.about(x["question"]))}
     assert {"MFD-05", "MFD-13", "CMD-22", "PEQ-01", "PFT-21", "EDU-06"} <= set(made) and {i: f for i, doc in made.items() if (f := D.validate(D.with_sources(doc)))} == {}
+
+
+def test_a_cause_in_line_one_is_the_glossary_s_sentence_word_for_word():
+    line = C.about("What is the time value of money?")["blocks"][0]
+    held = next(t for t in glossary_terms() if t["id"] == "time-value-of-money")["meaning"]
+    assert D.CAUSAL.search(line["text"]) and line["text"] in held and line["quoted"]["text"] == " ".join(held.split())

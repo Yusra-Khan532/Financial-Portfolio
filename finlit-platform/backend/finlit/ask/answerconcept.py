@@ -224,11 +224,14 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
         lead = _sentences(lead)[0]
     if D.words_in(lead, {}) > F.VERDICT_WORDS:
         return None
+    quoted = None
+    if D.CAUSAL.search(lead):                              # a cause stands in line one only as the page's own sentence
+        lead, quoted = _sentences(meaning)[0], {"source": src, "text": " ".join(str(t.get("meaning")).split())}
     # the entry's own meaning where the opening line is ours; else why it matters, as the meaning is already said
     given = _definition(t, src, meaning if held else why or how)
     read = " ".join(x for x in ((why, how) if held else (how,)) if x and x != (given or {}).get("text"))
     case = _real(doc, real) if real and t.get("id") == "price-to-earnings-ratio-p-e" else None
-    return _close(doc, str(t["id"]), str(t["term"]), [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": "The real companies' figures are for the last 12 months, at the latest price."} if case else None, given, table, case, both, {"kind": "howtoread", "text": read} if read else None],
+    return _close(doc, str(t["id"]), str(t["term"]), [{"kind": "verdict", "text": lead, **({"quoted": quoted} if quoted else {})}, {"kind": "scope", "text": "The real companies' figures are for the last 12 months, at the latest price."} if case else None, given, table, case, both, {"kind": "howtoread", "text": read} if read else None],
                   [f"Show {short} over five years for a company", f"Which other measures are read with {short}?"] if held else [f"Show me an example of {short} from a listed company", f"Why does {short} matter to an investor?"])
 
 

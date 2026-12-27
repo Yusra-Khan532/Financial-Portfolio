@@ -209,6 +209,24 @@
        "text": {
         "type": "string",
         "minLength": 1
+       },
+       "quoted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "source",
+         "text"
+        ],
+        "properties": {
+         "source": {
+          "type": "string",
+          "minLength": 1
+         },
+         "text": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
        }
       }
      },

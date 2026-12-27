@@ -584,13 +584,16 @@ def validate(doc: Any) -> List[str]:
 
 
 def _taught(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> bool:
-    """Line one of an idea or a how-to may say why something is so when that is a Learn page's own sentence: each of its sources is such a page, the
-    subject is no company or market, and no figure stands in a sentence that gives a cause."""
-    held = {s.get("id"): s for x in doc.get("blocks") or [] if x.get("kind") == "sources" for s in x.get("items") or []}
-    pages = [held.get(i) or {} for i in b.get("sources") or held]          # with none named, every source the document lists
-    return (doc.get("type") in ("concept", "howto") and (doc.get("subject") or {}).get("kind") == "concept" and bool(pages)
-            and all(re.match(r"/(?:learn|glossary)\b", str(s.get("link") or "")) for s in pages)
-            and not any(CAUSAL.search(s) and refs(s) for s in re.split(r"(?<=[.!?])\s+", text)))
+    """Line one of an idea or a how-to may say why something is so only in a FinLit page's own words. The block's `quoted` names the page (a Learn or
+    Glossary source of this document) and gives its passage as it stands there: each sentence with a cause must be a whole sentence of it, word for
+    word, and line one holds no figure. Whoever fills `quoted` reads it from the page, never from the line it wrote."""
+    q = b.get("quoted") or {}
+    page: Dict[str, Any] = next((s for x in doc.get("blocks") or [] if x.get("kind") == "sources" for s in x.get("items") or [] if s.get("id") == q.get("source")), {})
+    if doc.get("type") not in ("concept", "howto") or not re.match(r"/(?:learn|glossary)\b", str(page.get("link") or "")) or re.search(r"\d", str(text)) or refs(text):
+        return False
+    parts = lambda t: [" ".join(s.split()) for s in re.split(r"(?<=[.!?])\s+", str(t or ""))]          # noqa: E731
+    held = parts(q.get("text"))
+    return all(s in held for s in parts(text) if CAUSAL.search(s))
 
 
 # ------------------------------------------------------------------------------------------------ as plain text
@@ -674,7 +677,7 @@ def schema() -> Dict[str, Any]:
                  priority={"type": "integer", "minimum": 1})
     series = obj(["name", "values"], name=text, values={"type": "array", "items": {"type": ["number", "null"]}}, loss={"type": "boolean"})
     blocks = [
-        block("verdict", ["text"], text=text), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
+        block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
         block("howtoread", ["text"], text=text, title=text, source=text),
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
         block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
