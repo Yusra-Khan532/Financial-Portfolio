@@ -18,9 +18,10 @@ export function logoFirst(html: string, logoCss: string, bg: { light: string; da
   if (sheets.length !== 1 || !html.includes("</head>") || html.indexOf('<div id="ll-boot">') < 0 || html.indexOf('<div id="ll-boot">') > html.indexOf('<div id="root">')) throw new Error("the page is not as logoFirst knows it");
   const [sheet] = sheets, ahead = sheet.replace('rel="stylesheet"', 'rel="preload" as="style"');
   const own = squeeze(logoCss).replace("background:var(--bg)}", `background:var(--bg,${bg.light})}html[data-theme="dark"] .ll-splash{background:var(--bg,${bg.dark})}`)
-    // the page behind the logo is not laid out until the style sheet is here (finlit.css shows it) or has failed (theme-init.js data-no-sheet): a session that
-    // has seen the logo goes straight in and would see the page without its style, and under the logo the text's re-arranging counted as a jump of 0.26
-    + "html:not([data-no-sheet]) #root{display:none}";
+    // The page behind the logo is not laid out until the style sheet is here: a session that has seen the logo goes straight in and would see the page without
+    // its style, and under the logo the text's re-arranging counted as a jump of 0.26. Only a running script asks for this (theme-init.js data-sheet-wait):
+    // a reader without scripts, or without style sheets, holds a page that hides nothing. Lifted by the style sheet (finlit.css), its error, or 10 s.
+    + "html[data-sheet-wait] #root{display:none}";
   // without scripts there is no logo, so the style sheet holds the first paint as always: the page's text is never seen without it
   return html.replace(sheet, `${ahead}\n<style>${own}</style>\n<noscript>${sheet}</noscript>`).replace("</body>", `${sheet}\n</body>`);
 }
