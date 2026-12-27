@@ -21,6 +21,7 @@ from . import (
     answeradvice,
     answercompare,
     answerconcept,
+    answerdebt,
     answerdoc,
     answerfill,
     answerholders,
@@ -103,6 +104,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the sector document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
+    if not named and answerdebt.asked(question):           # "which Nifty 50 companies cut their debt the most over three years?"
+        return await _debts(gw, pool, question)
     if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
         return await _ranked(gw, pool, question)
     held = answerholders.asked(question) if len(named) < 2 else None
@@ -169,6 +172,19 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
 
 
 _PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
+
+
+async def _debts(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
+    ask = answerdebt.asked(question) or {}
+    try:
+        doc = answerdebt.ranked(ask, *await answerdebt.read(gw, pool, ask))
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the ranking by borrowings is not made (%s)", type(e).__name__)
+        return None
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the ranking by borrowings is not sent: %s", "; ".join(faults[:3]))
+    return doc if doc and not faults else None
 
 
 async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:

@@ -90,6 +90,13 @@ _LOSS = re.compile(r"\bloss\b", re.I)
 _REASON = re.compile(r"([A-Z][^.;:]{10,90}?\b(?:earn|keep|make)s? (?:only )?(?:a few|little|a small|thin)\b[^.;:,]*)")          # "Contract makers earn a few paise in the rupee"
 
 
+def _fell(one: Any, line: str) -> bool:
+    """Whether the measure is lower than a year earlier in the newest quarter."""
+    a, b = (one.quarter(w, line) for w in ("now", "then"))
+    v = [one.side.own.cells[c["cell"].split(".", 1)[1]]["value"] for c in (a, b) if "cell" in c]
+    return len(v) == 2 and v[0] < v[1]
+
+
 def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: bool) -> List[Dict[str, Any]]:
     """What the industry reports say of this measure at these companies: sentences that go beyond the figure itself, none of an older quarter."""
     now = {W.quarter_name(e) for e in ends}
@@ -252,6 +259,21 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
         low = "A thin margin comes with the work. " if line == "opm" and re.search(r"\b(?:low|thin|small|poor)\b", question, re.I) else ""
         behind = [s for s in behind if re.search(r"\d", s["text"])] or behind          # the kind of business is told: only what adds a figure to it stays
         lead = next((t for t in (*((low + whole, low + short) if low else ()), whole, short) if D.words_in(t, {}) <= F.VERDICT_WORDS), lead)
+    first = set()                                          # the reports the first line rests on
+    if reason and reason in lead:                          # told there: the sentence it came from keeps only what it adds
+        for n, s in enumerate(behind):
+            if s["text"].startswith(reason) and (m := re.match(r",? so (a [^:]{10,80}: .+)", s["text"][len(reason):])):
+                first.add(W.sourced(doc, s))
+                behind[n] = {**s, "text": m[1][0].upper() + m[1][1:]}
+    ended = next(((s, m[1]) for s in behind for m in [re.search(rf"\b{re.escape(one.short.split()[0])}'s ([a-z][\w -]{{2,30}}\bincentive) has ended\b", s["text"])] if m), None) if not two and key == "margin" else None
+    if ended and " quarter, against " in lead and _fell(one, line):
+        told_ = f"after its {ended[1]} ended"              # when it happened, not why the margin fell
+        if D.words_in(f"{lead} {told_}", {}) > F.VERDICT_WORDS:
+            lead = lead.replace("A thin margin comes with the work.", "Thin margins come with the work.")
+        if D.words_in(f"{lead} {told_}", {}) <= F.VERDICT_WORDS:
+            lead = lead.replace(" quarter, against ", f" quarter, {told_}, against ", 1)
+            first.add(W.sourced(doc, {**ended[0], "text": told_}))
+            behind = [s for s in behind if s is not ended[0]] or behind
     if _WHY.search(question) and not behind:
         lead += " FinLit holds no stated reason for it."
     # what lies in the figures themselves
@@ -297,7 +319,7 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
     cells = {k: v for k, v in doc.cells.items() if k in used}
     texts = {s["text"] for s in behind}
     told = {c["source"] for c in cells.values()} | {b.get("source") for b in blocks} | {i.get("source") for b in blocks for i in b.get("items") or [] if isinstance(i, dict)}
-    told |= {W.sourced(doc, d) for o in ones for d in [(o.who.get("words") or {}).get("does")] if d and (d["text"] in lead or any(d["text"] in (p["claim"], p.get("meaning")) or d["text"].startswith(p["claim"].rstrip(".")) for p in points)) and d["text"] not in texts}
+    told |= {W.sourced(doc, d) for o in ones for d in [(o.who.get("words") or {}).get("does")] if d and (d["text"] in lead or any(d["text"] in (p["claim"], p.get("meaning")) or d["text"].startswith(p["claim"].rstrip(".")) for p in points)) and d["text"] not in texts} | first
     ask = [f"What went well and what did not in {F.whose(one.name)} latest results?", f"How has {one.name} changed over the last five years?", "What is operating margin?" if key == "margin" else "What is debt to equity?"]
     return {"v": D.VERSION, "type": "measure", "subject": {"kind": "company", "id": one.who["symbol"], "name": one.name}, "private": False, "cells": cells,
             "blocks": [*blocks, {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": t} for t in ask]}]}

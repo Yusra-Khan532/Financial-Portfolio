@@ -233,6 +233,10 @@ _GROWTH = tuple(re.compile(rx) for rx in (
 _MARGIN = re.compile(r"\b(?:combined )?operating margin (?:was|of) ([\d.]+%)(?:(?= in (" + _Q + r"))|(?=,? against [\d.]+% (?:a year earlier|in )))")
 
 
+SHOWN = 6
+_WORDS = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+
+
 def _ends(quarter: str) -> str:
     """"Jul-Sep 2026" -> "2026-09-28": near enough to its last day to set two quarters, or a quarter and a date, in order."""
     return f"{quarter[-4:]}-{ {'Mar': '03', 'Jun': '06', 'Sep': '09', 'Dec': '12'}[quarter[4:7]]}-28"
@@ -288,7 +292,7 @@ def _short_sentences(text: str) -> str:
             out += [parts[0] + ".", parts[1][0].upper() + parts[1][1:]]
         elif len(parts) >= 4 and m:
             half = len(parts) // 2
-            out += ["; ".join(parts[:half - 1] + [f"and {parts[half - 1]}"]) + ".", f"They also {m[2]} " + "; ".join(parts[half:])]
+            out += ["; ".join(parts[:half - 1] + [f"and {parts[half - 1]}"]) + ".", f"They also {'make' if m[2] == 'build' else m[2]} " + "; ".join(parts[half:])]
         else:
             out.append(s)
     return " ".join(out)
@@ -387,15 +391,17 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
         columns = [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "does", "label": "What it does", "type": "text", "priority": 1}]
         title = "The listed companies its report names first"
         if re.search(r"\blargest (?:listed (?:\w+ )?companies )?by (?:market )?value\b", _text(r.body("cos"))[:400]):
-            title = "Large listed companies, by market value"
+            title = "Large listed companies its report covers"
         if all("value" in g for g in got):
             order = sorted(range(len(rows)), key=lambda i: -float(got[i]["_"]))
-            rows, got, title = [rows[i] for i in order], [got[i] for i in order], "Large listed companies, by market value"
+            rows, got, title = [rows[i] for i in order], [got[i] for i in order], f"{_WORDS.get(len(rows), str(len(rows)))} of its listed companies, by market value"
         for key, label, priority in (("value", "Market value", 2), ("growth", f"Sales growth, {size['quarter']}", 1), ("margin", f"Operating margin, {size['quarter']}", 3)):
             if sum(key in g for g in got) * 4 >= len(rows) * 3 and not (key == "margin" and hit[0].endswith(("--banks", "--finance", "--insurance"))):
                 columns.append({"key": key, "label": label, "type": "number", "priority": priority})
                 for x, g in zip(rows, got):
                     x["cells"][key] = {"cell": g[key]} if key in g else {"blank": "not held"}
+        for x in rows[SHOWN:]:                             # six at first sight, the rest one press away
+            x["detail"] = True
         blocks.append({"kind": "table", "title": title, "columns": columns,
                        "rows": rows, "source": r.source("overview")})
     if len(drivers) >= 2 and len(risks) >= 2:

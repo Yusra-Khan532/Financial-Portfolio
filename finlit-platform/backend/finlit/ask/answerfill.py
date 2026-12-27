@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import companyblock as B
@@ -778,7 +778,18 @@ def went(x: _Lines) -> str:
     return "loss" if (x.v("np") or 0) < 0 else "up" if (x.pct("np") or 0) > 0 else "down"
 
 
-def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "") -> str:
+def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str) -> Tuple[str, bool]:
+    """(words that follow the result: "on sales up 77.6%: Blinkit's net order value rose 79%", whether they are about its sales), or ('', False)."""
+    np = x.v("np")
+    if np is None or x.main != "then":
+        return "", False
+    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")))
+    if kind == "sales":
+        return (f"on {x.low('rev')} up {mark(x.by('rev'))}: {told}", True) if (x.pct("rev") or 0) > 0 else ("", False)
+    return told, False
+
+
+def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False) -> str:
     """The result, then its main finding with the other side in the same breath."""
     period, now = x.period("now"), x.v("np")
     if now is None:
@@ -803,7 +814,8 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
     if cause and D.words_in(f"{lead}, {cause}", x.d.cells) <= VERDICT_WORDS:               # the reason a report holds stands with the result; the parts of the change after it, where they fit
         head, vs, rest = lead.partition(", against ")
         lead = f"{head}, {cause}{vs}{rest}"
-        return f"{lead}. {moved}." if moved and D.words_in(f"{lead}. {moved}.", x.d.cells) <= VERDICT_WORDS else f"{lead}."
+        shorter = re.sub(r" but higher other costs took away (\{[\w.]+\})\. Those are .*", r" but running costs, bad loans and insurance payouts took \1 more" if x.insures else r" but running costs and money set aside for bad loans took \1 more", moved)
+        return next((f"{lead}. {t}." for t in ((moved, shorter, shorter.split(", more than the whole ")[0]) if beside else (moved,)) if t and D.words_in(f"{lead}. {t}.", x.d.cells) <= VERDICT_WORDS), f"{lead}.")
     good, bad = next((f for f in found if f.good), None), next((f for f in found if not f.good), None)
     up = was is None or now >= was
     a, b = (good, bad) if up else (bad, good)
@@ -1042,8 +1054,13 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
     without = _without(d, words, q["ends"][q["i"]]) if main == "then" else ""
+    beside = main == "then" and not cause and not without          # no report gives the reason itself: what stands beside it, and still what moved the profit
+    if beside:
+        cause, sales = lies(d, words, q["ends"][q["i"]], x)
+        for f in found if sales else ():                   # what grew with the sales is held; why the profit grew faster is not
+            f.text = f.text.replace(UNKNOWN, "FinLit's reports on its industry don't say why")
     verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
-                       cause, without)
+                       cause, without, beside)
     # what line one already gives is not told again under the bars
     given = [D.said(t, d.cells).rstrip(".") for t in (cause, without) if t and t.rstrip(".") in verdict]
     rest = [w for w in behind if not any(g in re.sub(r"\bCr\b", "crore", w["text"]) for g in given)]

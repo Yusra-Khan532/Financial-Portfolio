@@ -415,9 +415,18 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
         chg = m.doc.cells[m.doc.put("ix.chg", D.derive("growth", "the change in percent", ["ix.now", "ix.then"], m.doc.cells, "pct", days, signed=True))]
         m.doc.put("ix.by", D.derive("size", "the size of the change", ["ix.chg"], m.doc.cells, "pct", days))
         moved_by = f"The Nifty IT index {'rose' if chg['value'] > 0 else 'fell'} {{ix.by}} from {D.day(index[at][0])} to {D.day(index[-1][0])}. "
+        ago = M._start(index, "months", 12)
+        first = date.fromisoformat(index[ago][0]) if ago is not None else None
+        if first and abs((date.fromisoformat(index[-1][0]) - first).days - 365) <= 7:          # a rise of three months inside a year that is still down, or the other way round
+            m.doc.put("ix.year", D.cell(index[ago][1], "count", D.day(index[ago][0]), src))
+            whole_ = m.doc.cells[m.doc.put("ix.ychg", D.derive("growth", "the change in percent", ["ix.now", "ix.year"], m.doc.cells, "pct", f"{D.day(index[ago][0])} to {D.day(index[-1][0])}", signed=True))]
+            m.doc.put("ix.yby", D.derive("size", "the size of the change", ["ix.ychg"], m.doc.cells, "pct", whole_["period"]))
+            way = "below" if whole_["value"] < 0 else "above"
+            same = (whole_["value"] < 0) == (chg["value"] < 0)
+            moved_by = moved_by.rstrip(". ") + (f", and is {{ix.yby}} {way} a year earlier. " if same else f", but is still {{ix.yby}} {way} a year earlier. ")
     gap = "no move for the last " + span[1].lower() if span and "year" not in span[1] else "no move for a shorter time"
     return m.close("it-shares", "IT shares", [
-        {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. Growth at the largest companies was slow; FinLit's reports don't say what moved the shares." if moved_by else
+        {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. {'Growth at the largest companies was slow; ' if 'a year earlier' not in moved_by else ''}FinLit's reports don't say what moved the shares." if moved_by else
          f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
         _four(m, p, year),
@@ -555,6 +564,13 @@ LARGE_BANKS = (("HDFCBANK", "HDFC Bank"), ("ICICIBANK", "ICICI Bank"), ("KOTAKBA
 MOVED_HEADS = 5.0                  # points: a kind of holder that leaps this much in one quarter and goes back in the next was filed under another head
 
 
+def leapt(own: Any) -> Optional[float]:
+    """How far a kind of holder moved in the newest quarter alone, in points, when that is so much that a sale can't yet be told from a change of heads."""
+    periods, series = (own or {}).get("periods") or [], (own or {}).get("series") or {}
+    moves = [abs(b - a) for v in series.values() if isinstance(v, list) and len(v) == len(periods) >= 2 for a, b in [(F.B._num(v[-2]), F.B._num(v[-1]))] if a is not None and b is not None]
+    return round(max(moves), 2) if moves and round(max(moves), 2) >= MOVED_HEADS else None
+
+
 def refiled(own: Any) -> str:
     """The quarter, in the last year, whose filing put holders under another head (they leapt, and went back in the next filing); '' when none did."""
     periods, series = (own or {}).get("periods") or [], (own or {}).get("series") or {}
@@ -578,12 +594,13 @@ def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]],
         if len(got) < 2 or any(x is None for v in got.values() for x in v):
             continue
         src, k, moved = m.doc.source(f"FinLit company report, ownership, {name}, {now}", link=f"/stocks/{sym}#ownership"), sym.lower(), refiled(own)
+        jump = None if moved else leapt(own)
         m.links[name] = f"/stocks/{sym}"
         row = [name]
         for head, (a, b) in got.items():
             m.doc.put(f"{k}.{head}", D.cell(round(float(a), 2), "pct2", day, src))                                  # type: ignore[arg-type]
             row.append(f"{{{k}.{head}}}")
-            if moved:
+            if moved or jump:
                 row.append("not like for like")
             else:
                 m.doc.put(f"{k}.{head}.then", D.cell(round(float(b), 2), "pct2", periods[-5], src))                  # type: ignore[arg-type]
@@ -591,12 +608,15 @@ def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]],
                 row.append(f"{{{k}.{head}.chg}}")
         rows.append(row)
         if moved:
-            odd.append((name, moved))
+            odd.append(f"{F.whose(name)} {moved} filing put some holders under other heads, so its year is not compared.")
+        elif jump:
+            m.doc.put(f"{k}.leap", D.cell(jump, "pts2", f"the quarter to {day}", src))
+            odd.append(f"{F.whose(name)} holders moved by {{{k}.leap}} points in one quarter. FinLit can't yet tell a sale from a change of heads, so its year is not compared.")
         else:
             same.append((name, k, float(got["fii"][0]) - float(got["fii"][1]), float(got["dii"][0]) - float(got["dii"][1])))          # type: ignore[arg-type]
     if len(rows) < 2:
         return None, [], ""
-    note = " ".join(f"{F.whose(n)} {q} filing put some holders under other heads, so its year is not compared." for n, q in odd)
+    note = " ".join(odd)
     table = _table("Five large private banks, one by one" if len(rows) == len(LARGE_BANKS) else "Large private banks, one by one",
                    (("name", "Bank"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows, note)
     points: List[Dict[str, Any]] = []
@@ -605,7 +625,7 @@ def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]],
         points.append({"claim": f"Foreign investors hold less and Indian institutions more in {count} {'large banks' if not odd else 'that can be compared'}.",
                        "meaning": f"They are {', '.join(n for n, *_ in same[:-1])} and {same[-1][0]}. The filings show who held the shares, not why."})
     low = min(same, key=lambda s: s[2]) if same else None
-    return table, points, f"{F.whose(low[0])} went from {{{low[1]}.fii.then}} to {{{low[1]}.fii}}." if low and low[2] < 0 else ""
+    return table, points, f"the largest of those shown at {low[0]}: from {{{low[1]}.fii.then}} to {{{low[1]}.fii}}." if low and low[2] < 0 else ""
 
 
 def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
@@ -621,7 +641,7 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
     for n, (name, p, hit, f, d) in enumerate((("All listed banks", a, one, D.MINUS, "+"), ("Private banks", b, two, D.MINUS, "+"), ("State-owned banks", c, six, "+", D.MINUS))):
         rows.append((name, m.cell(p, f"f{n}", hit[1], day), m.cell(p, f"f{n}.chg", f + hit[3], f"the year to {day}"), m.cell(p, f"d{n}", hit[4], day), m.cell(p, f"d{n}.chg", d + hit[5], f"the year to {day}")))
     each, more, fell = _each_bank(m, series.get("banks"), day)
-    fall = f"The fall was in private banks: {fell}" if fell else "The fall was in private banks; in state-owned banks foreign investors' share rose."
+    fall = f"The fall was in private banks, {fell}" if fell else "The fall was in private banks; in state-owned banks foreign investors' share rose."
     return m.close("bank-owners", "Who owns the banks", [
         {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. " + fall},
         {"kind": "scope", "text": f"Shares held at {day}, weighted by each bank's value, against a year earlier."},

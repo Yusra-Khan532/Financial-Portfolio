@@ -190,3 +190,17 @@ def test_what_the_company_said_of_its_own_growth_lies_behind_the_sales():
     d = F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=w)
     assert D.validate(d) == [] and "Blinkit's net order value rose 79% to \u20b920,940 crore in Jul\u2013Sep 2026 and it added 308 dark stores to reach 2,751, Eternal said on 21 Oct 2026" in D.to_text(d)
     assert "Blinkit" not in D.to_text(F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=W.company_words("ETERNAL", ("free",))))
+
+
+def test_line_one_carries_what_the_reports_set_beside_the_quarter():
+    def line(s, name, words=None):
+        d = F.results(s, name, who(s)["fin"], words=words if words is not None else W.company_words(s, ALL))
+        assert D.validate(d) == [], D.validate(d)
+        return D.said(d["blocks"][0]["text"], d["cells"])
+    assert "on revenue up 77.6%: Blinkit's net order value rose 79%" in line("ETERNAL", "Eternal")
+    assert "while the bank reported lower treasury income" in line("HDFCBANK", "HDFC Bank")
+    assert "treasury" not in line("HDFCBANK", "HDFC Bank", {})
+    # another quarter's profit in the sentence, or a fall: nothing is carried
+    w = {"facts": [{"text": "HDFC Bank's net profit was \u20b99,999 Cr; the bank reported lower treasury income.", "section": "faq", "title": "", "quarters": [], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": {"text": "x", "name": "HDFC Bank"}}
+    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "20,700") == ("", "") and W.lies(F._Doc("X"), w, "2026-09-30", "down", "9,999") == ("", "")
+    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "9,999")[0] == "up"

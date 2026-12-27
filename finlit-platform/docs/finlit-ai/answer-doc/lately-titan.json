@@ -8,6 +8,14 @@
  },
  "private": false,
  "cells": {
+  "apart.0": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
+  },
   "q.rev.now": {
    "value": 20614.0,
    "unit": "inr_cr",
@@ -234,40 +242,6 @@
     ]
    }
   },
-  "q.op.eff": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+₹1,109 crore",
-   "short": "+1,109",
-   "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
-    "inputs": [
-     "q.op.now",
-     "q.op.then"
-    ]
-   }
-  },
-  "q.op.effby": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹1,109 crore",
-   "short": "1,109",
-   "derived": {
-    "formula": "the size of the amount",
-    "op": "size",
-    "inputs": [
-     "q.op.eff"
-    ]
-   }
-  },
   "q.pbt.chg": {
    "value": 97.3,
    "unit": "pct",
@@ -289,8 +263,9 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, or {apart.0} without a one-time gain. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
    "sources": [
+    "s2",
     "s3"
    ]
   },
@@ -449,6 +424,12 @@
   {
    "kind": "sources",
    "items": [
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Gems, Jewellery And Watches, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full"
+    },
     {
      "id": "s3",
      "name": "FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026",

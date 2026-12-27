@@ -105,7 +105,7 @@ def test_line_one_names_the_filing_that_matters_most_and_a_figure_in_it_keeps_it
             {"date": "2026-12-23", "category": "Updates", "description": "Radisys Shanghai, a step-down subsidiary, is wound up.", "link": link},
             {"date": "2026-12-20", "category": "Order", "description": "", "text": "The company won an order worth \u20b9450 crore.", "words": "exchange", "link": link}]
     doc = A.lately(who("DIXON", events={"announcements": rows}), TODAY)
-    assert D.validate(doc) == [] and "below" not in first(doc) and first(doc).startswith("Dixon Technologies told the exchange on 23 Dec 2026: Radisys")
+    assert D.validate(doc) == [] and "below" not in first(doc) and first(doc).startswith("Dixon Technologies told the exchange on 23 Dec 2026: \u201cRadisys")          # the filing's own words, in quotation marks (the coordinator, 27 Dec)
     items = block(doc, "timeline")["items"]
     cell = next(c for c in doc["cells"].values() if c["display"] == "\u20b9450 crore")
     assert D.said(items[1]["what"], doc["cells"]) == "The filing says: The company won an order worth \u20b9450 crore." and cell["period"] == "20 Dec 2026"

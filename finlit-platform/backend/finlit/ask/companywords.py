@@ -353,6 +353,46 @@ def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str) -> str:
     return ""
 
 
+# what a report sets beside a quarter's sales or its result, where no report gives the reason for the profit itself: (how it is told, what is read)
+_LIES = (("sales", re.compile(r"\b([A-Z][a-z]+(?:'s|\u2019s) net order value) rose (\d[\d.]*%)"), "{1} rose {2}"),
+         ("sales", re.compile(r"\bAUM (?:grew|rose) (\d[\d.]*%)"), "the loans it manages (AUM) grew {1}"),
+         ("up", re.compile(r"\bthe bank reported (lower treasury income)\b"), "while the bank reported {1}"),
+         ("loss", re.compile(r"\blost \u20b9[\d,]+ Cr (after depreciation and interest)\b"), "{1}"))
+
+
+def lies(doc: Any, words: Any, end: Any, went: str, shown: str, stem: str = "lies") -> Tuple[str, str]:
+    """(kind, words) of what lies beside the quarter: "sales" (what grew with them), "up" or "loss" (said of the result). A sentence with no
+    quarter of its own counts only when it prints this quarter's own net profit (`shown`, "20,700"); ('', '') when no report says one."""
+    quarter, last = quarter_name(end), D.day(str(end)[:10])
+    name = str(((words or {}).get("does") or {}).get("name") or "")
+    own = [*((words or {}).get("said") or []), *((words or {}).get("beside") or []), *((words or {}).get("facts") or [])]
+    for kind, rx, told in _LIES:
+        if went != ("loss" if kind == "loss" else "up"):
+            continue
+        for w in sorted(own, key=lambda w: (len(w["text"]), w["date"])):
+            m = rx.search(w["text"])
+            mine = w in ((words or {}).get("said") or []) or bool(name) and re.search(rf"\b{re.escape(name.split(' ')[0])}\b", w["text"])
+            dated = bool(shown) and re.search(rf"(?<![\d,]){re.escape(shown)}(?![\d,]|\.\d)", w["text"]) if kind != "sales" else w["quarters"] == [quarter] or bool(last) and str(last) in w["text"]
+            if not (m and mine and dated):
+                continue
+            out = carried(doc, {**w, "text": re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told), "quarters": [quarter]}, f"{stem}.")          # type: ignore[index]
+            if out:
+                return kind, out
+    return "", ""
+
+
+_APART = re.compile(r"\bprofit (?:excluding|without) a (?:non-operating )?(?:fair-value |one-time |one-off )gain (rose|fell) (\d[\d.]*%)")
+
+
+def apart(doc: Any, words: Any, end: Any, went: str) -> str:
+    """", or 54% without a one-time gain": what the company said its profit did without a gain that does not come back, for the same sentence as the result."""
+    for w in behind(words, end, ("profit",), 3):
+        m = _APART.search(w["text"])
+        if m and m[1] == {"up": "rose", "down": "fell"}.get(went):
+            return carried(doc, {**w, "text": f"or {m[2]} without a one-time gain"}, "apart.")
+    return ""
+
+
 def risks(words: Any, most: int = 2) -> List[Dict[str, Any]]:
     """What the report's risk section says of this company by name, newest quarter's first."""
     held = [w for w in (words or {}).get("said") or [] if w["section"] == "risk" and not D.CAUSAL.search(w["text"]) and not re.search(r"\bmost exposed\b|\bnot exposed\b|\bless so\b|\bmoved less\b", w["text"]) and len(w["text"].split()) <= 34]

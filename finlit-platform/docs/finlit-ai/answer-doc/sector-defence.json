@@ -297,7 +297,7 @@
   {
    "kind": "definition",
    "term": "What these companies do",
-   "text": "Its listed companies build fighter jets, helicopters and aircraft engines; radars, communication and electronic warfare systems; and missiles. They also build warships; special alloys; drones, simulators and thermal cameras; and the circuit boards, cables, structures and machined parts that go into all of them. A smaller part of the industry serves civil aerospace, making parts for the world's aircraft makers. The main customer is the Ministry of Defence, which buys for the Army, Navy and Air Force on long contracts. The paramilitary forces, foreign governments and the defence PSUs themselves, which buy parts from private suppliers, are the others.",
+   "text": "Its listed companies build fighter jets, helicopters and aircraft engines; radars, communication and electronic warfare systems; and missiles. They also make warships; special alloys; drones, simulators and thermal cameras; and the circuit boards, cables, structures and machined parts that go into all of them. A smaller part of the industry serves civil aerospace, making parts for the world's aircraft makers. The main customer is the Ministry of Defence, which buys for the Army, Navy and Air Force on long contracts. The paramilitary forces, foreign governments and the defence PSUs themselves, which buy parts from private suppliers, are the others.",
    "source": "s1",
    "sources": [
     "s1",
@@ -315,7 +315,7 @@
   },
   {
    "kind": "table",
-   "title": "Large listed companies, by market value",
+   "title": "Seven of its listed companies, by market value",
    "columns": [
     {
      "key": "name",
@@ -487,7 +487,8 @@
        "cell": "nzentec.m"
       }
      },
-     "good": "none"
+     "good": "none",
+     "detail": true
     }
    ],
    "sources": [

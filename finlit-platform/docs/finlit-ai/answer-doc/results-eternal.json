@@ -922,14 +922,24 @@
    "loss": true,
    "display": "₹174 crore",
    "short": "174"
+  },
+  "lies.0": {
+   "value": "79%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "79%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax.",
+   "text": "Eternal's net profit rose {np.by} to {np.now} in the Sep 2026 quarter, on revenue up {rev.by}: Blinkit's net order value rose {lies.0}. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax.",
    "sources": [
-    "s1"
+    "s1",
+    "s2",
+    "s4"
    ]
   },
   {
@@ -1162,7 +1172,8 @@
    "text": "Blinkit's net order value rose {say0.0} to {say0.1} in Jul–Sep 2026 and it added {say0.2} dark stores to reach {say0.3} Eternal said on 21 Oct 2026; Eternal's revenue rose {say0.4} to {say0.5}.",
    "source": "s2",
    "sources": [
-    "s2"
+    "s2",
+    "s4"
    ]
   },
   {
@@ -1274,6 +1285,12 @@
      "id": "s3",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Retailing, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-services/retailing?view=full"
     }
    ]
   },

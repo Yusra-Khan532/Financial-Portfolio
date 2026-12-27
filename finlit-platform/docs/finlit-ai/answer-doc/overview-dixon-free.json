@@ -145,16 +145,6 @@
     ]
    }
   },
-  "q.pbt.then": {
-   "value": 922.44,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "loss": true,
-   "display": "₹922 crore",
-   "short": "922"
-  },
   "q.oi.now": {
    "value": 68.73,
    "unit": "inr_cr",
@@ -172,6 +162,38 @@
    "source": "s1",
    "display": "₹496 crore",
    "short": "496"
+  },
+  "q.oi.chg": {
+   "value": -86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−86.1%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.oi.now",
+     "q.oi.then"
+    ]
+   }
+  },
+  "q.oi.by": {
+   "value": 86.1,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "86.1%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.oi.chg"
+    ]
+   }
   },
   "q.opm.now": {
    "value": 2.7,
@@ -304,40 +326,6 @@
     "op": "size",
     "inputs": [
      "q.oi.eff"
-    ]
-   }
-  },
-  "q.pbt.eff": {
-   "value": -392.9,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "−₹392 crore",
-   "short": "−392",
-   "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
-    "inputs": [
-     "q.pbt.now",
-     "q.pbt.then"
-    ]
-   }
-  },
-  "q.pbt.effby": {
-   "value": 392.9,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "₹392 crore",
-   "short": "392",
-   "derived": {
-    "formula": "the size of the amount",
-    "op": "size",
-    "inputs": [
-     "q.pbt.eff"
     ]
    }
   },
@@ -582,7 +570,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier.",
+   "text": "Dixon Technologies had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier: lower other income took away {q.oi.effby}.",
    "sources": [
     "s1",
     "s3"
@@ -602,9 +590,9 @@
      "about": "years"
     },
     {
-     "claim": "In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier.",
-     "meaning": "Lower other income took away the most: {q.oi.effby}, more than the whole {q.pbt.effby} fall in profit before tax.",
-     "about": "quarter"
+     "claim": "In the latest quarter, less came from other income.",
+     "meaning": "It was {q.oi.now}, {q.oi.by} less than a year earlier.",
+     "about": "finding"
     }
    ],
    "sources": [

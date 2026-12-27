@@ -1,4 +1,6 @@
 """Questions about the market that name no company (ask/answertopic.py): answered from FinLit's own Learn pages, at the member's level, or not at all."""
+import re
+
 import pytest
 from test_answer_fill import block
 
@@ -220,7 +222,7 @@ def test_the_large_banks_stand_one_by_one_and_a_year_with_holders_put_under_othe
     doc = T.topic(OWNERS, PAID, {"banks": MADE_BANKS})
     text = D.to_text(doc)
     assert D.validate(doc) == [], D.validate(doc)
-    assert first(doc).endswith("The fall was in private banks: HDFC Bank's went from 50.00% to 41.50%.")
+    assert first(doc).endswith("The fall was in private banks, the largest of those shown at HDFC Bank: from 50.00% to 41.50%.")
     table = [b for b in doc["blocks"] if b["kind"] == "table"][1]
     assert [r["cells"]["name"]["text"] for r in table["rows"]] == ["HDFC Bank", "ICICI Bank", "Kotak Mahindra Bank"]          # Axis Bank's newest filing is of another quarter: left out
     assert "| ICICI Bank | 50.00% | not like for like | 41.00% | not like for like |" in text and "ICICI Bank's Mar 2026 filing put some holders under other heads" in text
@@ -262,3 +264,22 @@ def test_a_pledge_answer_says_which_cases_it_does_not_hold():
 @pytest.mark.parametrize("q,key", [(PLEDGE, "pledge"), ("What do pledges by promoters mean? Show me recent cases", "pledge"), ("What is a promoter pledge?", None), ("How much of my company's shares are pledged, with examples?", None)])
 def test_which_pledge_questions_the_filings_answer(q, key):
     assert T.asked(q) == key
+
+
+def test_a_leap_in_the_newest_quarter_is_not_compared_and_the_note_says_why():
+    banks = {**MADE_BANKS, "INDUSINDBK": _held((30.0, 30.0, 30.0, 30.0, 24.0), (40.0, 40.0, 40.0, 40.0, 46.0))}
+    assert T.leapt(banks["INDUSINDBK"]) == 6.0 and T.leapt(banks["HDFCBANK"]) is None and T.leapt(None) is None
+    doc = T.topic(OWNERS, PAID, {"banks": banks})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "| IndusInd Bank | 24.00% | not like for like | 46.00% | not like for like |" in text
+    assert "IndusInd Bank's holders moved by 6.00 points in one quarter. FinLit can't yet tell a sale from a change of heads" in text and "HDFC Bank: from 50.00%" in text
+
+
+def test_a_rise_of_three_months_inside_a_year_that_is_down_is_told_with_both():
+    from datetime import date, timedelta
+    end = date(2026, 12, 24)
+    rows = [{"d": (end - timedelta(days=n)).isoformat(), "c": 39000.0 - (400 - n) * 30 if n > 92 else 28000.0 + (92 - n) * 40} for n in range(400, -1, -1)]
+    doc = T.topic("Why have Indian IT stocks moved the way they have over the last three months?", PAID, {"it": rows})
+    line = first(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert re.match(r"The Nifty IT index rose [\d.]+% from \d+ Sep 2026 to 24 Dec 2026, but is still [\d.]+% below a year earlier\. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell\.", line), line

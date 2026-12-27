@@ -86,7 +86,7 @@ def files() -> dict:
                     ("report-gst-vehicles", "What GST changes in the last year affected car and two-wheeler makers, and how?"), ("report-bank-owners", "How are mutual funds and foreign investors positioned in Indian banks this year?"),
                     ("report-it-shares", "Why have Indian IT stocks moved the way they have over the last three months?"),
                     ("report-reit", "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?")):
-        docs[name] = answertopic.topic(q, PAID, {"brent": brent})
+        docs[name] = answertopic.topic(q, PAID, {"brent": brent, "banks": json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "bank_owners.json").read_text())})
     held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "holders.json").read_text())                    # the same demo company
     demo_who = {"symbol": "RELIANCE", "name": "Reliance Industries", **held}
     docs["measure-reliance-dividends"], docs["measure-reliance-owners"] = answerholders.dividends(demo_who), answerholders.holders(demo_who, "How much of it is pledged?")

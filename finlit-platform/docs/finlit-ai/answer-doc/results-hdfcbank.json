@@ -867,9 +867,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added {nii.effby}, but higher other costs took away {oth.effby}. Those are running costs, money set aside for bad loans and insurance payouts.",
+   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter, while the bank reported lower treasury income. Higher net interest income added {nii.effby}, but running costs, bad loans and insurance payouts took {oth.effby} more.",
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {
@@ -1217,6 +1218,12 @@
      "id": "s2",
      "name": "FinLit Glossary: Net interest income",
      "link": "/glossary/net-interest-income-and-nim"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Private Sector Bank, questions people ask",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/banks/private-sector-bank?view=full"
     }
    ]
   },

@@ -908,7 +908,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}, more than the whole {pbt.effby} rise in the loss before tax.",
+   "text": "Vodafone Idea made a {np.now} in the Sep 2026 quarter, after depreciation and interest, against a {np.then} a year earlier. Higher interest cost took away the most: {fin.effby}.",
    "sources": [
     "s1"
    ]

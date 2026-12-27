@@ -406,7 +406,7 @@ class _Base:
         s = self.s
         if s.q is None or s.x.v("np") is None or s.x.main != "then":
             return ""
-        told = W.cause(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x))
+        told = W.cause(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x)) or W.apart(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x)) or F.lies(self.doc, self.words, s.q["ends"][s.q["i"]], s.x, s.words)[0]
         return f", {told}" if told else ""
 
     def watch(self, next_results: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -565,7 +565,7 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
     cut = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", most)            # "lower other income took away ₹427 crore", without what it is a part of
     short = f". {now}: {_low(cut[1], b.name)} {cut[2]}" if cut and now and not cause else tail
     tries = ([f"{does} It {size}{tail}.", f"{does} It {less}{tail}.", f"{does} It {size}{short}.", f"{does} It {less}{short}.", f"{does} It {size}. {now}.", f"{does} It {less}. {now}.", f"{does} It {less}."] if does and now else [f"{does} It {size}."] if does else []) + \
-        ([f"{lead} {size}{tail}.", f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
+        ([f"{lead} {size}{tail}.", *([f"{b.name} {size}{short}.", f"{b.name} {less}{short}."] if short != tail and lead == b.name else []), f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
     if cause:                                              # the reason is worth more than the year's size
         tries = [t for t in tries if cause in t and does in t] + ([f"{does} {now}{cause}."] if does else [t for t in tries if cause in t]) + [f"{b.name} {less}. {now}{cause}.", f"{b.name}: {now[0].lower()}{now[1:]}{cause}."] + tries
     verdict = next((t for t in tries if D.words_in(t, room) <= F.VERDICT_WORDS), f"{b.name} {less}.")
@@ -694,6 +694,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     ended = D.day(b.s.q["ends"][b.s.q["i"]])
     why = b.cause()                                        # a move is told with what lies behind it: the reason held, else the part that moved it most
     part = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", b.most()) if not why and parts[0] else None
+    moved = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", b.most()) if parts[0] else None
     bare = f"{F.whose(b.name)} latest results are for the {x.period('now')} quarter: {parts[0].split(' quarter ', 1)[1]}"
     parts[0] = bare + (why or (f", and {_low(part[1], b.name)} {part[2]}" if part else ""))
     full = parts[0]
@@ -703,6 +704,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         i.pop("lead", None)
     if top:                                                    # what happened comes first: the filing that says most, then the quarter
         said = top["what"].removeprefix("The filing says: ").rstrip(".")
+        said = f"\u201c{said}\u201d"                          # the filing's own words, marked as such
         parts.insert(0, f"{b.name} told the exchange on {D.day(top['date'])}: {said}")
     elif titles:
         heads = ", ".join(dict.fromkeys(_head(c) for c, _ in titles[:3]))
@@ -726,7 +728,8 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     blocks["nothold"] = {"kind": "nothold", "text": (f"Also filed, with only a heading to show, newest of each kind: {also}. " if also else "") + "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
     room |= {f"q.{k}": c for k, c in b.s.own.cells.items()}
     tail = full.removeprefix(bare)
-    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []), bare):            # the shorter way to say it, and only then without what moved it
+    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []),
+                 *([b.quarter() + f", and {_low(moved[1], b.name)} {moved[2]}"] if moved else []), bare):            # the shorter way to say it, and only then without what moved it
         if D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS:
             parts = [told if p == full else p for p in parts]
             full = told
