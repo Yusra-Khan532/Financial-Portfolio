@@ -389,6 +389,18 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     ("GESHIP", "vessels", "2026-06-30", 2.0): "the note number \"2)\" opening the line",
     ("GESHIP", "vessels", "2025-12-31", 69.2): "\"Impairment on certain ships ... 69.20\": an amount, not a vessel count",
     ("SHREEJISPG", "vessels", "2026-06-30", 5.0): "the note number \"5.\" opening the line",
+    # the table-row audit (27 Dec 2026): all 380 bank, NBFC and insurer table-row values of the live read, read by eye
+    ("HDFCLIFE", "conservation", "2026-09-30", 81.4): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2026-06-30", 85.5): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2026-03-31", 83.3): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2025-12-31", 85.0): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2025-09-30", 85.9): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("BANDHANBNK", "gnpa", "2026-06-30", 5.0): "\"3.1% 5.0% NA 3.1% 5.0% NA\": the half-year columns show 5.0 is the year-earlier quarter's, not Q1 FY27's",
+    ("BANDHANBNK", "nnpa", "2026-06-30", 1.4): "\"0.9% 1.4% NA 0.9% 1.4% NA\": the half-year columns show 1.4 is the year-earlier quarter's, not Q1 FY27's",
+    ("UTKARSHBNK", "car", "2026-09-30", 17.0): "a garbled scan (\"17.0SU/u\"): the filing prints 17.05%",
+    ("UTKARSHBNK", "car", "2026-06-30", 17.4411): "a garbled scan (\"17.4411/\"): the filing prints 17.44%",
+    ("NIVABUPA", "ronw", "2025-12-31", 3.05): "printed in brackets \"(3.05%)\": negative, shown positive",
+    ("NIVABUPA", "ronw", "2025-09-30", 1.19): "printed in brackets \"(1.19%)\": negative, shown positive",
 }
 
 

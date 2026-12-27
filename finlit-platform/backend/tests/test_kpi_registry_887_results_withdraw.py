@@ -1,5 +1,5 @@
 """Task #887 (27 Dec 2026, the results-filing audit of the live values of 26 Dec 16:07Z): 28 figures read from results filings are wrong and
-1 is not proven. Each is named here and is hidden at read time on both paths (kpireg/service and ask/kpis), nothing deleted; a right figure
+1 is not proven; the table-row audit adds 11 wrong (39 in all). Each is named here and is hidden at read time on both paths (kpireg/service and ask/kpis), nothing deleted; a right figure
 on the same line, and the same company's other quarters, still show."""
 from __future__ import annotations
 
@@ -40,6 +40,19 @@ WRONG = [
     ("GESHIP", "vessels", "2025-12-31", 69.2),
     ("SHREEJISPG", "vessels", "2026-06-30", 5.0),
 ]
+TABLE_ROWS = [
+    ("HDFCLIFE", "conservation", "2026-09-30", 81.4),
+    ("HDFCLIFE", "conservation", "2026-06-30", 85.5),
+    ("HDFCLIFE", "conservation", "2026-03-31", 83.3),
+    ("HDFCLIFE", "conservation", "2025-12-31", 85.0),
+    ("HDFCLIFE", "conservation", "2025-09-30", 85.9),
+    ("BANDHANBNK", "gnpa", "2026-06-30", 5.0),
+    ("BANDHANBNK", "nnpa", "2026-06-30", 1.4),
+    ("UTKARSHBNK", "car", "2026-09-30", 17.0),
+    ("UTKARSHBNK", "car", "2026-06-30", 17.4411),
+    ("NIVABUPA", "ronw", "2025-12-31", 3.05),
+    ("NIVABUPA", "ronw", "2025-09-30", 1.19),
+]
 UNPROVEN = [("ROHLTD", "rooms", "2026-09-30", 11000.0)]
 
 
@@ -48,14 +61,14 @@ def _row(sym, kpi, end, value):
 
 
 def test_the_lists_hold_the_28_and_the_1_each_with_its_reason():
-    assert len(WRONG) == 28 and len(set(WRONG)) == 28
-    for k in WRONG:
+    assert len(WRONG) == 28 and len(set(WRONG)) == 28 and len(TABLE_ROWS) == 11
+    for k in WRONG + TABLE_ROWS:
         assert S.WITHDRAWN_FIGURES.get(k), k
     for k in UNPROVEN:
         assert "does not show which measure or quarter" in S.WITHHELD_FIGURES[k]
 
 
-@pytest.mark.parametrize("sym,kpi,end,value", WRONG + UNPROVEN)
+@pytest.mark.parametrize("sym,kpi,end,value", WRONG + TABLE_ROWS + UNPROVEN)
 def test_each_is_hidden_on_the_registry_path(sym, kpi, end, value):
     keep, gone = S.withdraw([_row(sym, kpi, end, value)])
     assert keep == [] and gone == [(kpi, f"https://x/{sym}.pdf")]
@@ -64,7 +77,9 @@ def test_each_is_hidden_on_the_registry_path(sym, kpi, end, value):
 def test_the_right_figure_on_the_same_line_and_other_values_still_show():
     right = [_row("SHRIRAMFIN", "lcr", "2026-09-30", 303.84), _row("CHOLAFIN", "car", "2026-09-30", 20.62),
              _row("LICI", "persistency_13m", "2026-09-30", 67.58), _row("BHARATCOAL", "coal_mt", "2026-09-30", 3.5),
-             _row("JUBLFOOD", "stores", "2026-09-30", 400.0)]
+             _row("JUBLFOOD", "stores", "2026-09-30", 400.0), _row("BANDHANBNK", "gnpa", "2026-09-30", 3.1),
+             _row("BANDHANBNK", "nnpa", "2026-09-30", 0.9), _row("BANDHANBNK", "gnpa", "2025-09-30", 5.0), _row("UTKARSHBNK", "car", "2025-09-30", 17.21),
+             _row("NIVABUPA", "ronw", "2025-12-31", -3.05), _row("SBILIFE", "conservation", "2026-09-30", 81.71)]
     keep, gone = S.withdraw(right)
     assert keep == right and gone == []
 
