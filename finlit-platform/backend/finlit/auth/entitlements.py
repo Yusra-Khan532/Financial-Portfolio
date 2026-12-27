@@ -148,9 +148,14 @@ def strip_retired_score(section: str, data: Dict[str, Any]) -> Dict[str, Any]:
     peers: no peer's `overall` or IQ `band`."""
     if not isinstance(data, dict):
         return data
+    if section in ("summary", "ratios"):   # the ROCE change-over: once its switch is on, FinLit's figure is swapped in here for every plan
+        from .. import roce_switch
+        if roce_switch.served():
+            roce_switch.swap(section, data)
     if section == "summary":
         for k in RETIRED_SUMMARY_KEYS:
             data.pop(k, None)
+        data.pop("roceKeep", None)     # the ROCE kept beside the served one (snapshot.build): never served
         meta = data.get("meta")
         if isinstance(meta, dict):
             meta.pop("scoreModel", None)

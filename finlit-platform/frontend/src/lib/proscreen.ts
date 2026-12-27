@@ -207,7 +207,7 @@ export const READY: Ready[] = [
   { id: "lowdebt", label: "Low debt", says: "Debt to equity below 0.5×", tier: "basic", state: r({ debt_to_equity: { max: 0.5 } }) },
   { id: "div", label: "Dividend payers", says: "Dividend yield above 2%", tier: "basic", state: r({ dividend_yield: { min: 2 } }) },
   { id: "value", label: "Value picks", says: "P/E under 15× and P/B under 2×", tier: "silver", state: r({ pe: { min: 0.1, max: 15 }, pb: { min: 0.1, max: 2 } }) },
-  { id: "roe", label: "High return on equity", says: "ROE above 15% and ROCE above 15%", tier: "basic", state: r({ roe: { min: 15 }, roce: { min: 15 } }) },
+  { id: "roe", label: "High return on equity", says: "Return on equity above 15%.", tier: "basic", state: r({ roe: { min: 15 } }) },   // ROE alone (27 Dec 2026)
   { id: "garp", label: "Growth at a fair price", says: "PEG under 1.5, profit growth 5Y above 15%, ROE above 15%", tier: "silver", state: r({ peg: { min: 0.01, max: 1.5 }, profit_cagr_5y: { min: 15 }, roe: { min: 15 } }) },
   { id: "cheap_own", label: "Cheap against its own history", says: "P/E at least 15% below its own average, profit still growing", tier: "silver", state: r({ pe_vs_median_5y: { max: -15 }, profit_growth: { min: 0 }, pe: { min: 0.1 } }) },
   { id: "cheap_sector", label: "Cheaper than its sector", says: "P/E 20% below the sector median with ROE above 12%", tier: "silver", state: r({ pe_vs_sector: { max: -20 }, roe: { min: 12 } }) },

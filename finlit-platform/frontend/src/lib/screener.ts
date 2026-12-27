@@ -109,7 +109,7 @@ export const QUICK: Quick[] = [
   { id: "lowdebt", label: "Low debt", says: "Debt to equity below 0.5×", state: q({ debt_to_equity: { max: 0.5 } }) },
   { id: "div", label: "Dividend payers", says: "Dividend yield above 2%", state: q({ dividend_yield: { min: 2 } }) },
   { id: "value", label: "Value picks", says: "P/E under 15× and P/B under 2×", state: q({ pe: { max: 15 }, pb: { max: 2 } }) },
-  { id: "roe", label: "High return on equity", says: "ROE above 15%", state: q({ roe: { min: 15 } }) },
+  { id: "roe", label: "High return on equity", says: "Return on equity above 15%.", state: q({ roe: { min: 15 } }) },
 ];
 
 /* ---------------- distribution helpers (how a company sits against every other company) ---------------- */

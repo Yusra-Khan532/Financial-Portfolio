@@ -314,6 +314,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "dataQuality": quality,
     }
 
+    if "roceFinlit" in ratio_view:   # the ROCE change-over (finlit/roce_switch.py): which ROCE the key metrics hold, and the other one, kept
+        summary["roceKeep"] = ({"served": "finlit", "provider": (ratio_view.get("roceProvider") or {}).get("value")} if "roceProvider" in ratio_view
+                               else {"served": "provider", "finlit": (ratio_view["roceFinlit"] or {}).get("latest")})   # never served (entitlements)
     financials = {"meta": meta, "unit": "Cr", "yearly": {"pl": pl, "bs": bs, "cf": cf}, "quarterly": {"pl": pl_q}}
 
     ratio_section = {
@@ -506,29 +509,9 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
     _finlit_roce_work(work, pl, pl_q, bs, lender, symbol, today, newest_sheet)
     mine = {"latest": work["latest"].get("roce"), "blank": work["blanks"].get("roce"), "history": work["history"]["rows"].get("roce")}
     ratio_view["roceFinlit"] = mine
-    if not serve:
-        return
-    latest, hrows = ratio_view.setdefault("latest", {}), ratio_view.setdefault("history", {}).setdefault("rows", {})
-    blanks = ratio_view.setdefault("blanks", {})
-    ratio_view["roceProvider"] = {"value": (old or {}).get("value"), "period": (old or {}).get("period"), "history": list(old_row or [])}
-    if mine["latest"]:
-        latest["roce"] = mine["latest"]
-        blanks.pop("roce", None)
-    else:
-        latest.pop("roce", None)
-        if mine["blank"]:
-            blanks["roce"] = mine["blank"]
-    if mine["history"]:
-        hrows["roce"] = mine["history"]
-    else:
-        hrows.pop("roce", None)
-    groups = ratio_view.setdefault("groups", [])
-    for g in groups:   # a group never lists a ratio the page has no figure for
-        g["keys"] = [k for k in g.get("keys") or [] if k != "roce" or mine["latest"]]
-    if mine["latest"] and not any("roce" in (g.get("keys") or []) for g in groups):
-        g = next((g for g in groups if g.get("id") == "returns"), None)
-        if g is not None:
-            g.setdefault("keys", []).append("roce")
+    if serve:   # the same swap as the read-time flip of a report stored while the switch was off (finlit/roce_switch.py)
+        from . import roce_switch
+        roce_switch.serve_ratios(ratio_view, mine)
 
 
 def _finlit_roce_work(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date,

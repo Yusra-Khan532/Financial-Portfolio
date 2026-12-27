@@ -293,6 +293,8 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
     when no report is stored, a third for the score row when neither is; the parsed facts are small (about 2 KB)."""
     from .auth.entitlements import redact_section
     from .auth.service import ANON
+    from . import roce_switch
+    await roce_switch.is_on(conn)   # the ROCE change-over: the summary's ROCE follows its switch (redact_section swaps it in)
     rows = await conn.fetch("SELECT statement, section, body FROM snapshots WHERE symbol = $1 AND section = ANY($2::text[])", sym, list(SECTIONS))
     statement = pick({r["statement"] for r in rows if r["section"] == "summary"}, consolidated)
     if statement is None:

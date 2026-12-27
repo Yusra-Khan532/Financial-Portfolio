@@ -295,6 +295,11 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
                        "note": "runs that failed, were killed or ran out of time in the last 24 hours, by cause; 'system' counts those the job did not cause "
                                "(out of memory, a supervisor restart or stop, a move of the jobs container to new code)"}
     out["offloaded"] = [r["name"] for r in rows if r.get("offloaded")]
+    try:   # FinLit's own ROCE (migration 350): on or off, and how far the rows are (from the screener table this process holds; never loads it)
+        from .. import roce_switch
+        out["roceSwitch"] = await roce_switch.status(store)
+    except Exception:   # nosec B110 - the status is served without it
+        pass
     overdue = [r["name"] for r in rows if r["overdue"]]
     failing = [r["name"] for r in rows if r["consecutiveFailures"] >= 3]
     out["overdue"] = overdue
