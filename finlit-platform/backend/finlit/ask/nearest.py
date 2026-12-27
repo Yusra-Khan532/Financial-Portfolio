@@ -167,6 +167,20 @@ def _whole_name(phrase: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def _settle(q: str, t: Dict[str, Any], at: int, written: str) -> Optional[Tuple[Dict[str, Any], int]]:
+    """An acronym with two meanings is decided by the words beside it (ask/senses): the cued meaning, or nothing when both or neither are
+    cued, or when the cued one is not held yet ("What is LTV in a gold loan?": Loan-to-value, never Lifetime value by index order)."""
+    from . import senses
+    from .pages import glossary_terms
+    got = senses.pick(written.strip(" '\""), q) or senses.pick(written.strip(" '\"").upper(), q)
+    if got is None:
+        return t, at
+    if got[0] != "term":
+        return None
+    named = senses.term_named(got[1], glossary_terms())
+    return (named, at) if named else None
+
+
 def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
     """The term the question names and where (the coordinator, 27 Dec 2026):
     - the term straight after its asking words wins over a longer one later ("What is a REIT ..., compared with a bank fixed deposit?"), but
@@ -189,7 +203,7 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
         phrase = q[w.end():stop.start() if stop else len(q)]
         whole = _whole_name(phrase) if 0 < len(phrase.split()) <= 4 else None
         if whole is not None:
-            return whole, w.end()                                     # the whole asked phrase is a held name ("debt to equity ratio")
+            return _settle(q, whole, w.end(), phrase)                 # the whole asked phrase is a held name ("debt to equity ratio")
     for i in range(len(found)):
         if not _MEANING.search(q[:found[i][0]]):
             continue
@@ -201,23 +215,29 @@ def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
             elif owner:
                 return None                                           # "SEBI's ..." with nothing held after it
             else:
-                return found[i][2], found[i][0]
+                return _settle(q, found[i][2], found[i][0], q[found[i][0]:found[i][3]])
     w = _WHAT.search(q)
     if w and not re.match(r"differences?\b", q[w.end():], re.I):
         stop = _STOP.search(q, w.end())
         end = stop.start() if stop else len(q)
         phrase = q[w.end():end]
         inside = [f for f in found if w.end() <= f[0] and f[3] <= end]
+        if not inside:
+            from . import senses
+            for pat, t, _ in _asked_index():
+                m = pat.search(phrase)
+                if m and m.group(0) in senses.SENSES:
+                    return _settle(q, t, w.end() + m.start(), m.group(0))   # "What is an ATM option?": an alias only the table may decide
         if inside:
             last = [f for f in inside if not q[f[3]:end].strip(" '\"")]
             if last:
-                return last[0][2], last[0][0]                         # "What is Bajaj Finance's ROE, ...": the phrase ends with it
+                return _settle(q, last[0][2], last[0][0], q[last[0][0]:last[0][3]])   # "What is Bajaj Finance's ROE, ...": the phrase ends with it
         elif (stop and 0 < len(phrase.split()) <= 2 and re.fullmatch(r"[A-Za-z][A-Za-z -]*", phrase.strip())
               and (re.match(r"\s(?:in|for)\b", stop.group(0))
                    or _asks_on(q[end:]))):
             return None                                               # "What is a debenture, and how does it compare to ...": not held
     best = max(found, key=lambda f: (f[1], -f[0]), default=None)
-    return (best[2], best[0]) if best else None
+    return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
 
 
 _ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})
