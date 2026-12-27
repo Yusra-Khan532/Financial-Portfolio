@@ -160,3 +160,13 @@ def test_the_subject_is_the_glossary_term_or_the_rarest_word():
     assert asksubject.subject("Is there an exit load, and when does it end?").words == ("exit", "load")
     assert asksubject.speaks_of("Foreign investors bought a net ₹1,000 Cr.", asksubject.Subject(("fii",), False, asksubject.SAME_AS["fii"]))
     assert not asksubject.speaks_of("The median expense ratio was 0.70%.", asksubject.Subject(("put-c", "ratio")))
+
+
+def test_the_rarest_word_must_stand_and_a_place_or_a_part_must_match():
+    s = asksubject.Subject(("crude", "bill", "fisca"), True)
+    assert not asksubject.speaks_of("Fiscal policy affects inflation through the deficit.", s)        # the thing asked about is crude
+    assert asksubject.speaks_of("A rise in crude lifts the import bill.", s)
+    assert asksubject.place_clash("How large are India's reserves?", "The world's reserves are 57% in dollars.")
+    assert not asksubject.place_clash("What is India's fiscal deficit target?", "What is the fiscal deficit so far this year?")
+    assert asksubject.a_part_for_the_whole("How did Vegaland's services exports grow?", "Are Vegaland's IT exports still growing?")
+    assert not asksubject.a_part_for_the_whole("What is the VCB policy rate?", "What is the Vega policy rate now?")

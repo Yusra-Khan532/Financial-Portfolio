@@ -78,3 +78,12 @@ async def test_an_unreadable_company_list_keeps_the_answer(monkeypatch):
 ])
 def test_the_faqs_own_question_is_read_off_its_cite(line, asked):
     assert ladder.faq_question_of(line) == asked
+
+
+async def test_a_company_s_line_never_leads_a_question_that_names_no_company(switch):
+    line = "- Vega Glass runs four plants and is worth ₹3,048 Cr. (FinLit Learn: Glass › Company snapshots · 18 Dec 2026, finlitventures.com/learn/x#cos)"
+    other = "- Glass makers' costs follow soda ash prices. (FinLit Learn: Glass › Costs · 18 Dec 2026, finlitventures.com/learn/x#cost)"
+    got, gone = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", line, other], "Is the glass market open on this holiday?", 0.0)
+    assert gone == [line] and got == ["From FinLit Learn:", other]
+    kept, none = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", line], "How did Vega Glass do?", 0.0)
+    assert none == [] and kept == ["From FinLit Learn:", line]                          # the question names that company: it stands

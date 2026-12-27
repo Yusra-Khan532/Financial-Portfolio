@@ -4132,8 +4132,10 @@ def closest_on_subject(question: str, piece: Dict[str, Any], pair: Optional[Dict
     heading = str(piece.get("source") or "").rsplit(" › ", 1)[-1].strip()
     cited = next((x for x in pairs if x["q"] == heading), pairs[0] if pairs else None)
     defining = asks_what_it_is(question)                 # "What is inflation?": only a pair saying what it is, never a figure of it
+    from .asksubject import a_part_for_the_whole, place_clash
     for cand in [cited, pair, *pairs]:
-        if cand and speaks_of(cand["q"] + " " + cand["a"], subj) and (not defining or _defines(cand["q"], subj)):
+        if cand and speaks_of(cand["q"] + " " + cand["a"], subj) and (not defining or _defines(cand["q"], subj)) \
+                and not place_clash(question, cand["q"] + " " + cand["a"]) and not a_part_for_the_whole(question, cand["q"]):
             return "closest_question", cand
     return "off", None
 
@@ -4184,7 +4186,7 @@ _DEFINE_ASK = re.compile(r"\s{0,3}(?:what|who) (?:is|are) (?:an? |the )?[^,?]{2,
 def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """After a FAQ went off the subject, the Learn lines that do not speak of the question's subject go too (the coordinator, 27 Dec 2026:
     no answer made of something else; MFD-17's exit load is never led by REITs' tenant exits). Returns (lines, taken out). Pure: tested."""
-    from .asksubject import speaks_of, subject
+    from .asksubject import place_clash, speaks_of, subject
     subj = subject(question)
     if not subj:
         return list(lines), []
@@ -4194,7 +4196,7 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
     for x in lines:
         learn = x.startswith("- ") and "(FinLit Learn:" in x and not x.rstrip().endswith(":") and faq_question_of(x) is None   # a FAQ was judged
         said = x[:_cite_at(x)]
-        if learn and (not speaks_of(said, subj) or (defining and not _says_what(said, subj))):
+        if learn and (not speaks_of(said, subj) or (defining and not _says_what(said, subj)) or place_clash(question, said)):
             gone.append(x)
         else:
             out.append(x)
@@ -4256,6 +4258,30 @@ async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: 
         log.warning("ask ladder: the companies a FAQ names could not be read", exc_info=True)
         return False
     return bool(theirs) and not ours
+
+
+async def company_line_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> Tuple[List[str], List[str]]:
+    """A line about a company never leads a question that names none (the coordinator, 27 Dec 2026: "holiday" is not Wonderla Holidays): the
+    line that would lead goes while it names a listed company (companies.named_in, the finder's own rule: the full name or the symbol), up to
+    three times. An unreadable company list keeps the lines. Returns (lines, taken out)."""
+    out = list(lines)
+    gone: List[str] = []
+    if gw is None:
+        return out, gone
+    from .companies import named_in
+    try:
+        if await asyncio.wait_for(named_in(gw, question), timeout=max(0.5, until - time.monotonic())):
+            return out, gone
+        for _ in range(3):
+            lead = next((x for x in out if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+            if lead is None or not await asyncio.wait_for(named_in(gw, lead[2:_cite_at(lead)]), timeout=max(0.5, until - time.monotonic())):
+                break
+            out.remove(lead)
+            gone.append(lead)
+    except Exception:
+        log.warning("ask ladder: the companies a line names could not be read; the lines stand", exc_info=True)
+        return list(lines), []
+    return out, gone
 
 
 class _Unnamed(Exception):
@@ -4368,6 +4394,9 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines, off_subject = on_subject_lines(lines, question)
             faq_off = faq_off + off_subject
         not_asked = not_asked + faq_off
+        if not who:                                                           # a company's line never leads a question naming none (NEW-14)
+            lines, company_lines = await company_line_lead(gw, lines, question, until)
+            not_asked = not_asked + company_lines
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
