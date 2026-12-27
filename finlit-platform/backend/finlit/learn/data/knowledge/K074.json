@@ -68,7 +68,7 @@
    "title": "Impact on investors and markets",
    "access": "paid",
    "lead": "A change of fund manager alters what an investor's old figures describe, and by itself does not change the scheme's objective, limits or tax treatment.",
-   "body_html": "<h3>For someone who holds the units</h3><p>The two notices read here ask nothing of unit holders. The units, the NAV and the objective are not altered by the notice. What has changed is the evidence. A record of five years under one person is now a record of the scheme under somebody else, and a newcomer's own record in this scheme starts at zero.</p><p>That makes some questions fresh. Did the one who left run the whole portfolio, or a part? Was the successor already on the team? Does the approach in the SID still match the portfolio files three and six months later? Has the turnover jumped, which may bring trading costs? None of these can be answered on the first day; later scheme documents and portfolio files may help with some of them.</p><p>Leaving has a price that can be worked out beforehand. Assume units of an equity-oriented fund worth ₹2,00,000 and held for less than 12 months, a gain of ₹40,000, and an exit load of 1%. The load is ₹2,000. Tax at 20% on the gain is ₹8,000, before surcharge and cess, and leaving aside the small effect of the load on the gain. Together that is ₹10,000. The load is taken when the units are sold, and the tax is part of that year's income tax. Whether that price is worth paying is a personal question, and a SEBI-registered investment adviser is the person who may advise on it.</p><h3>For someone who is comparing schemes</h3><p>A return table can put a scheme whose people have been there throughout beside one whose people arrived this spring, without a word about it. Adding one column, months in charge, changes how the table reads. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> has a page that explains how the score is made up and what it leaves open; a manager's starting date is worth noting beside any score built on past figures. The <a href=\"/learn/tools/mf-portfolio\">mutual fund portfolio tool</a> helps in a different way: two schemes run by one person may own many of the same shares, and the tool shows how much several funds have in common.</p><h3>For fund houses</h3><p>Houses choose how much weight to put on names. A house that builds its message around one person has more to explain when that person leaves. One that describes a process has to show that the process exists. The rules ask for parts of such a process: a committee, written reasons, named duties for each post since 1 January 2022, and an order trail that can be checked afterwards.</p><p>SEBI also asked houses to offer “Change in Fund Manager” among the reasons an investor can tick on cancelling a systematic investment plan online. No count of how often it is ticked was looked for.</p><h3>For the market</h3><p>Large orders move prices, so knowledge of them has value, and that is why so many rules on managers and dealers are about information. SEBI took up 49 front running cases in 2025-26, against 44 the year before, and completed 51 in each year. These figures cover the whole securities market and not only fund houses. They count cases, and cannot show how much goes undetected.</p>"
+   "body_html": "<h3>For someone who holds the units</h3><p>The two notices read here ask nothing of unit holders. The units, the NAV and the objective are not altered by the notice. What has changed is the evidence. A record of five years under one person is now a record of the scheme under somebody else, and a newcomer's own record in this scheme starts at zero.</p><p>That makes some questions fresh. Did the one who left run the whole portfolio, or a part? Was the successor already on the team? Does the approach in the SID still match the portfolio files three and six months later? Has the turnover jumped, which may bring trading costs? None of these can be answered on the first day; later scheme documents and portfolio files may help with some of them.</p><p>Leaving has a price that can be worked out beforehand. Assume units of an equity-oriented fund worth ₹2,00,000 and held for less than 12 months, a gain of ₹40,000, and an exit load of 1%. The load is ₹2,000. Tax at 20% on the gain is ₹8,000, before surcharge and cess, and leaving aside the small effect of the load on the gain. Together that is ₹10,000. The load is taken when the units are sold, and the tax is part of that year's income tax. Whether that price is worth paying is a personal question, and a SEBI-registered investment adviser is the person who may advise on it.</p><h3>For someone who is comparing schemes</h3><p>A return table can put a scheme whose people have been there throughout beside one whose people arrived this spring, without a word about it. Adding one column, months in charge, changes how the table reads. FinLit's <a href=\"/learn/tools/mutual-fund-score\">Mutual Fund Score</a> has a page that explains how the score is made up and what it leaves open; a manager's starting date is worth noting beside any score built on past figures. The <a href=\"/learn/tools/mf-portfolio\">mutual fund portfolio tool</a> helps in a different way: two schemes run by one person may own many of the same shares, and the tool shows how much several funds have in common.</p><h3>For fund houses</h3><p>Houses choose how much weight to put on names. A house that builds its message around one person has more to explain when that person leaves. One that describes a process has to show that the process exists. The rules ask for parts of such a process: a committee, written reasons, named duties for each post since 1 April 2022, and an order trail that can be checked afterwards.</p><p>SEBI also asked houses to offer “Change in Fund Manager” among the reasons an investor can tick on cancelling a systematic investment plan online. No count of how often it is ticked was looked for.</p><h3>For the market</h3><p>Large orders move prices, so knowledge of them has value, and that is why so many rules on managers and dealers are about information. SEBI took up 49 front running cases in 2025-26, against 44 the year before, and completed 51 in each year. These figures cover the whole securities market and not only fund houses. They count cases, and cannot show how much goes undetected.</p>"
   },
   {
    "key": "risks",
@@ -140,7 +140,7 @@
    "id": "mc24",
    "publisher": "SEBI",
    "document": "Master Circular for Mutual Funds, June 2024 edition (page heads print \"as on March 31, 2024\")",
-   "section": "para 6.10 and footnotes 237, 238",
+   "section": "para 6.10 and footnotes 237, 238; footnote 116",
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2024/1719488538007.pdf",
    "published": "2024-06-27",
    "read": "2026-12-26"
@@ -1618,12 +1618,12 @@
   },
   {
    "id": "f139",
-   "text": "The risk framework with named duties for each post applied from 1 January 2022 and replaced a SEBI circular of 2002.",
+   "text": "The risk framework with named duties for each post applied from 1 April 2022 and replaced a SEBI circular of 2002. The circular of 27 September 2021 had first set 1 January 2022.",
    "value": null,
    "unit": "",
-   "source": "c2021r",
-   "locator": "para 6",
-   "as_of": "2021-09-27"
+   "source": "mc24",
+   "locator": "footnote 116",
+   "as_of": "2022-04-01"
   },
   {
    "id": "f140",
@@ -2167,14 +2167,14 @@
   },
   {
    "id": "r37",
-   "rule": "Chief executive, chief risk officer, chief investment officer and fund manager each have named duties for risk.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, which replaced one of 30 September 2002; now the annexure on the risk management framework in the Master Circular 2026",
-   "effective": "2022-01-01",
+   "rule": "Chief executive, chief risk officer, chief investment officer and fund manager each have named duties for risk. The start first set, 1 January 2022, was put off by three months.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, which replaced one of 30 September 2002; now Master Circular 2026, Annexure 4, paras 1.1.2.2.1 to 1.1.2.2.5",
+   "effective": "2022-04-01",
    "effective_basis": "start",
    "source": "c2021r",
    "applies_to": "fund houses; the framework has \"mandatory elements\" and \"recommendatory elements\"",
-   "start_read": "para 6: \"with effect from January 01, 2022\"",
-   "other_dates": "27 September 2021 is the date of the circular; it replaced one of 30 September 2002"
+   "start_read": "Master Circular of June 2024, footnote 116: \"with effect from April 1, 2022\"; para 6 of the circular had set January 01, 2022, and SEBI put it off in December 2021",
+   "other_dates": "1 January 2022 is the start first set, in para 6 of the circular; 27 September 2021 is the date of the circular; it replaced one of 30 September 2002"
   },
   {
    "id": "r36",
@@ -2201,7 +2201,7 @@
   {
    "id": "r39",
    "rule": "A dedicated fund manager for commodities or overseas securities is optional, not compulsory.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/30 of 30 April 2024; now in the Master Circular 2026",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-2/P/CIR/2024/30 of 30 April 2024; now Master Circular 2026 paras 4.2.11 and 13.11.5(a)",
    "effective": "2024-04-30",
    "effective_basis": "issue",
    "source": "c2024f",
@@ -2276,7 +2276,7 @@
   {
    "id": "r22",
    "rule": "The minimum share of pay to be invested depends on the pay band and the role: nil to 18%, or nil to 22.5% if stock options are left out of the count. Staff who work only on liquid funds stay at the 10% step. Before this it was at least 20%.",
-   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36 of 21 March 2025, para 2; SEBI (Mutual Funds) Regulations, 1996, reg 25(16B); now Master Circular 2026 para 7.14.2",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-PoD-1/P/CIR/2025/36 of 21 March 2025, para 2; SEBI (Mutual Funds) Regulations, 1996, reg 25(16B); now reg 22(3)(b) of the SEBI (Mutual Funds) Regulations, 2026, and Master Circular 2026 para 7.14.2",
    "effective": "2025-04-01",
    "effective_basis": "start",
    "source": "c2025",
@@ -2616,8 +2616,8 @@
   "date": "2026-12-26",
   "sources_reread": 42,
   "calcs_recomputed": 31,
-  "findings": 40,
-  "fixed": 40,
+  "findings": 41,
+  "fixed": 41,
   "notes": 12,
   "notes_open": [
    "SEBI's final order of 24 July 2026 in the Axis Mutual Fund matter: on SEBI's list, not read; the page tells nothing of what it decided",
