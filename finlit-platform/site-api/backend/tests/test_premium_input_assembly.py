@@ -291,7 +291,7 @@ def test_the_nightly_job_gives_way_to_a_member_and_the_cache_block_is_only_sent_
     from backend.tests.test_premium_reports import asgi_request, auth, sample_report, example  # noqa: F401
     seen = {}
 
-    def fake_generate(get, symbol, name, statement, report_id, created, loader, observations, fallback_benchmarks=None):
+    def fake_generate(get, symbol, name, statement, report_id, created, loader, observations, fallback_benchmarks=None, share_basis=None):
         seen["observations"] = observations
         seen["fallback"] = fallback_benchmarks
         return report_for_route

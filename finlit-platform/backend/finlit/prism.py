@@ -57,7 +57,7 @@ from .prism_candles import mark_down, supplied_candles
 from .prism_public import public_report, public_summary
 from .prism_view import card_view, freshness_view, page_view
 from . import prism_screen
-from . import prism_benchmarks
+from . import prism_benchmarks, settled_shares
 
 log = logging.getLogger("finlit.prism")
 router = APIRouter(prefix="/api/prism")
@@ -407,9 +407,21 @@ def stale_model(report: Any) -> bool:
     return not isinstance(rating, dict) or rating.get("modelVersion") != REQUIRED_MODEL_VERSION
 
 
-def _fresh(row) -> bool:
+def stale_shares(report: Any, symbol: Any) -> bool:
+    """Task #935: a report calculated before this company's share count was settled (or on a count since replaced): today's price beside old shares."""
+    if isinstance(report, (str, bytes)):
+        try:
+            report = json.loads(report)
+        except ValueError:
+            return False
+    mark = str(((report if isinstance(report, dict) else {}).get("inputMeta") or {}).get("shareBasis") or "")
+    return mark not in settled_shares.marks(symbol)
+
+
+def _fresh(row, symbol: Any = None) -> bool:
     return (row is not None and (datetime.now(timezone.utc) - row["generated_at"]).total_seconds() < REUSE_SECONDS
-            and not stale_model(row["report"]) and not stale_classification(row["report"]) and not stale_revenue(row["report"]))
+            and not stale_model(row["report"]) and not stale_classification(row["report"]) and not stale_revenue(row["report"])
+            and not (symbol and stale_shares(row["report"], symbol)))
 
 
 def card_counts(part: Dict[str, Any]) -> bool:
@@ -869,7 +881,7 @@ async def create(request: Request) -> JSONResponse:
         return _reply({"status": "plan_required", "detail": f"Recalculating is part of the Gold plan. {PRISM_NAME} reports are refreshed automatically.", "plan": "gold"}, 403)
     background = body.get("background") is True     # answer at once (202) and calculate behind the page; it polls GET /api/prism/jobs
     row = await _stored(store, symbol, statement)
-    if not refresh and _fresh(row):
+    if not refresh and _fresh(row, symbol):
         return _reply(_shape(row, cached=True))
     lock, token = f"prism:lock:{symbol}:{statement}", secrets.token_hex(8)
     if not await store.redis.set(lock, token, nx=True, ex=LOCK_SECONDS):
@@ -880,7 +892,7 @@ async def create(request: Request) -> JSONResponse:
     try:
         if not refresh:                    # finished by another request between our read and the lock
             row = await _stored(store, symbol, statement)
-            if _fresh(row):
+            if _fresh(row, symbol):
                 return _reply(_shape(row, cached=True))
         if background:
             counter, renew = await _count(request, ctx)
@@ -937,7 +949,26 @@ async def _report_body(app, symbol: str, statement: str) -> Dict[str, Any]:
     medians = await prism_benchmarks.for_report(getattr(app.state, "store", None), symbol)    # used by the model only where FinEdge/Upstox give none (task #160)
     if medians:
         body["sectorBenchmarks"] = medians
+    if settled_shares.covers(symbol):      # task #935: the share count behind two inputs, settled from the company's own filing
+        prices = await _list_prices(getattr(app.state, "store", None), [symbol.upper()])
+        body["shareBasis"] = settled_shares.share_basis(symbol, prices.get(symbol.upper()))
     return body
+
+
+async def _list_prices(store, symbols: List[str]) -> Dict[str, float]:
+    """The list prices of these companies; {} when they cannot be read (settled_shares.share_basis then uses the price of the row)."""
+    try:
+        rows = await store.pool.fetch("SELECT symbol, price::float8 AS price FROM listing_quotes WHERE symbol = ANY($1::text[]) AND price > 0", symbols)
+        return {r["symbol"]: r["price"] for r in rows}
+    except Exception as exc:
+        log.warning("prism: list prices of the settled share counts not read: %s", type(exc).__name__)
+        return {}
+
+
+async def _share_marks(store) -> Dict[str, str]:
+    """{symbol: the mark its report must carry} for every company with a settled share count (or one being checked)."""
+    prices = await _list_prices(store, list(settled_shares.ROWS))
+    return {s: settled_shares.share_basis(s, prices.get(s))["mark"] for s in settled_shares.ROWS}      # type: ignore[index]
 
 
 async def _calculate(request: Request, ctx: Ctx, symbol: str, statement: str, refresh: bool = False) -> JSONResponse:
@@ -1338,6 +1369,9 @@ STALE_MODEL_SQL = "p.model_version IS DISTINCT FROM $6::text"
 # calculated before revenue names version 2.
 STALE_REVENUE_SQL = ("(COALESCE(NULLIF(regexp_replace(COALESCE(p.report->'inputMeta'->>'revenueVersion', ''), '[^0-9]', '', 'g'), '')::int, 0) < " + str(int(REVENUE_VERSION))
                      + " AND (p.report->'rating'->>'group' = 'INSURANCE' OR (p.status = 'NOT RATED' AND COALESCE(p.report->>'statementType', p.report->'inputMeta'->>'statementType') = 'consolidated')))")
+# task #935: a stored report whose share count is not the one settled now (the mark settled_shares.share_basis gives), or one made on a row since removed
+STALE_SHARES_SQL = ("(COALESCE(p.report->'inputMeta'->>'shareBasis', '') <> "
+                    "COALESCE((SELECT w.mark FROM unnest($7::text[], $8::text[]) AS w(symbol, mark) WHERE w.symbol = p.symbol), '') AND p.symbol IS NOT NULL)")
 STALE_MAX = 300                    # --stale-not-rated recalculates at most this many companies per run (run it again for more)
 STALE_PAUSE = 1.0                  # seconds between two companies of that run, so the data provider is never hammered
 
@@ -1358,14 +1392,15 @@ async def failed_skip(redis, statement: str) -> list:
 async def _pending(store, statement: str, days: int, limit: int, skip: list, stale_only: bool = False) -> list:
     """Companies we hold a full report for (the stored summary) that have no rating or an old one, never-rated first and then the biggest.
     Fresh ones are not listed, so a run that was stopped simply continues where it stopped, and `skip` leaves out what failed tonight."""
+    marks = await _share_marks(store)
     async with store.pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT s.symbol FROM (SELECT DISTINCT symbol FROM snapshots WHERE section = 'summary') s "  # nosec B608 (only module constants are interpolated; values are bound)
             "LEFT JOIN listing_quotes q ON q.symbol = s.symbol LEFT JOIN prism_reports p ON p.symbol = s.symbol AND p.statement = $1 "
-            f"WHERE {'(' + STALE_SQL + ' OR ' + STALE_REVENUE_SQL + ') AND $2::int IS NOT NULL' if stale_only else '(p.symbol IS NULL OR p.generated_at < now() - make_interval(days => $2) OR ' + STALE_MODEL_SQL + ' OR ' + STALE_SQL + ' OR ' + STALE_REVENUE_SQL + ')'} AND NOT (s.symbol = ANY($4::text[])) "
-            f"ORDER BY ({STALE_SQL}) DESC, ({STALE_REVENUE_SQL}) DESC, ({STALE_MODEL_SQL}) DESC, (p.status = 'NOT RATED') IS TRUE DESC, (p.symbol IS NULL) DESC, "
+            f"WHERE {'(' + STALE_SQL + ' OR ' + STALE_REVENUE_SQL + ' OR ' + STALE_SHARES_SQL + ') AND $2::int IS NOT NULL' if stale_only else '(p.symbol IS NULL OR p.generated_at < now() - make_interval(days => $2) OR ' + STALE_MODEL_SQL + ' OR ' + STALE_SQL + ' OR ' + STALE_REVENUE_SQL + ' OR ' + STALE_SHARES_SQL + ')'} AND NOT (s.symbol = ANY($4::text[])) "
+            f"ORDER BY ({STALE_SHARES_SQL}) DESC, ({STALE_SQL}) DESC, ({STALE_REVENUE_SQL}) DESC, ({STALE_MODEL_SQL}) DESC, (p.status = 'NOT RATED') IS TRUE DESC, (p.symbol IS NULL) DESC, "
             "q.market_cap DESC NULLS LAST, s.symbol LIMIT $3",
-            statement, days, limit, skip, CLASSIFICATION_VERSION, REQUIRED_MODEL_VERSION)
+            statement, days, limit, skip, CLASSIFICATION_VERSION, REQUIRED_MODEL_VERSION, list(marks), list(marks.values()))
     return [r["symbol"] for r in rows]
 
 

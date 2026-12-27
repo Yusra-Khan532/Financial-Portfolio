@@ -84,6 +84,10 @@ ROWS: Dict[str, Settled] = {
 }
 
 
+# new shares for each old one, of a company whose accounts are still per share of before its bonus or split (the filings above); every other row: 1
+NEW_PER_OLD: Dict[str, float] = {"BOSCHLTD": 20, "CHOICEIN": 2, "SBCL": 3, "KAPSTON": 5, "VGL": 2.5, "CKKRETAIL": 6, "512014": 11}
+
+
 def _lakh(n: int) -> str:
     s = str(n)
     head, tail = s[:-3], s[-3:]
@@ -117,6 +121,25 @@ def count(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
         return None
     r = ROWS[str(symbol).upper()]
     return (r.full / 1e7 if got[1] == "filing" and r.full else None), got[2]
+
+
+def share_basis(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """What the Prism calculation is told (prism._report_body): the settled count in crore and the new shares per old one, or why there is none; None for
+    every other company. `mark` is kept in the report, so a stored one made on another count is found (prism._pending). `price` None: not known now, the
+    row's own price stands in, so a missing list price never turns a settled count into "checking". Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    if r is None:
+        return None
+    got = count(symbol, r.price if price is None else price, today)
+    if got is None or got[0] is None:
+        return {"checking": CHECKING, "mark": "checking"}
+    return {"sharesCr": got[0], "newPerOld": float(NEW_PER_OLD.get(str(symbol).upper(), 1)), "mark": str(r.full)}
+
+
+def marks(symbol: Any) -> Tuple[str, ...]:
+    """The marks a stored Prism report of this company may carry (share_basis): "" for a company without a row. Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    return ("",) if r is None else (("checking",) if r.full is None else (str(r.full), "checking"))
 
 
 def built(profile: Any, symbol: Any) -> bool:

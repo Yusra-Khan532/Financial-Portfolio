@@ -13,13 +13,14 @@ try:
     from .premium_classification import resolve_group, profile_from, label_text, unmapped_reason, CLASSIFICATION_VERSION
     from .financial_fields import INTEREST_COST_FIELDS
     from .premium_model_config import QUARTERS_STORED, CAGR_MAX_YEARS, REVENUE_VERSION, SHORT_FALL_MIN_SESSIONS
-    from . import premium_history
+    from . import premium_history, premium_share_basis
 except ImportError:
     from financial_records import CR, num, items, first, field_date
     from premium_classification import resolve_group, profile_from, label_text, unmapped_reason, CLASSIFICATION_VERSION
     from financial_fields import INTEREST_COST_FIELDS
     from premium_model_config import QUARTERS_STORED, CAGR_MAX_YEARS, REVENUE_VERSION, SHORT_FALL_MIN_SESSIONS
     import premium_history
+    import premium_share_basis
 
 
 PROFIT_FIELDS = ("profitAttributableToOwnersOfParent", "profitOrLossAttributableToOwners", "profitLossAttributableToOwnersOfParent", "profitOrLossAttributableToOwnersOfParent",
@@ -66,7 +67,7 @@ def recent_annual_run(rows, as_of=None, fields=None):
     return n, ends[-1]
 
 
-def adapt_inputs(raw, symbol, as_of, statement_type):
+def adapt_inputs(raw, symbol, as_of, statement_type, share_basis=None):
     profile = profile_from(raw)
     group, defaulted = resolve_group(profile)
     warnings = []
@@ -343,6 +344,11 @@ def adapt_inputs(raw, symbol, as_of, statement_type):
     if reconciled_shares:
         d["shares"] = filing_total / CR
         provenance["shares"] = {"ownership summary: totalShares including depository receipts; reconciled to price and market cap"}
+    if share_basis:      # task #935: a count settled from the company's own filing goes before every count above, which are those of the old shares
+        reconciled_shares = True
+        d["eps_fy_profit"] = profit(current_a)
+        premium_share_basis.put_on(d, share_basis)
+        provenance["shares"] = {"the company's own filing, read by hand"}
     quoted_shares = shares / CR if shares is not None and shares > 0 else None
     inconsistent_quote = quoted_shares is not None and market_cap is not None and market_cap > 0 and d["price"] is not None and abs(d["price"] * quoted_shares - market_cap) / market_cap > .02
     inconsistent_filing = quoted_shares is not None and d["shares"] is not None and d["shares"] > 0 and abs(quoted_shares / d["shares"] - 1) > .02
@@ -431,7 +437,7 @@ def adapt_inputs(raw, symbol, as_of, statement_type):
     computed_pe = d["price"] / sum(eps4) if d["price"] is not None and len(eps4) == 4 and all(v is not None for v in eps4) and sum(eps4) > 0 else None
     computed_pb = d["price"] * d["shares"] / d["net_worth"] if all(d[k] is not None and d[k] > 0 for k in ("price", "shares", "net_worth")) else None
     for key, computed in (("pe", computed_pe), ("pb", computed_pb)):
-        reported = first(reported_ratio, key)
+        reported = first(reported_ratio, key) if not share_basis else None      # the provider's ratio rests on the old shares: nothing to compare with
         error = abs(computed / reported - 1) if computed is not None and reported is not None and reported > 0 else None
         valuation_checks[key] = {"computed": computed, "reported": reported, "relativeError": error, "asOf": quote_date if reported_ratio else None}
     d["valuation_unverified"] = [key for key, check in valuation_checks.items() if check["relativeError"] is not None and check["relativeError"] > .05]
@@ -458,10 +464,12 @@ def adapt_inputs(raw, symbol, as_of, statement_type):
     d["rating_blockers"], d["rating_cautions"] = blockers, cautions
     warnings.extend(blockers + cautions)
     chronology = {"quarterly": [f"{key // 4}-{(key % 4) * 3 + 3:02d}" for key in qkeys], "annual": [str(year) for year in ykeys]}
-    meta = {"groupDefaulted": defaulted, "classificationVersion": CLASSIFICATION_VERSION, "revenueVersion": REVENUE_VERSION, "groupLabel": label_text(profile), "statementType": statement_type, "quarterlyAsOf": end_q.isoformat() if end_q else None,
+    if share_basis:
+        warnings.append(share_basis.get("checking") or "The share count is the one in the company's own filing; earnings per share are put on the same shares.")
+    meta = {**({"shareBasis": share_basis["mark"]} if share_basis else {}), "groupDefaulted": defaulted, "classificationVersion": CLASSIFICATION_VERSION, "revenueVersion": REVENUE_VERSION, "groupLabel": label_text(profile), "statementType": statement_type, "quarterlyAsOf": end_q.isoformat() if end_q else None,
             "annualAsOf": max(a).isoformat() if a else None, "balanceAsOf": max(b).isoformat() if b else None,
             "ownershipAsOf": own_date.isoformat() if own_date else None, "priceAsOf": quote_date,
             "assetQualityStatementType": raw.get("asset_quality_basis", statement_type),
             "provenance": {key: sorted(value) for key, value in provenance.items()}, "chronology": chronology, "valuationChecks": valuation_checks}
-    trends = [{"period": period, "revenue": d["sales_y"][i], "profit": d["net_profit_y"][i], "eps": eps(amap.get(ykeys[i], {}))} for i, period in enumerate(chronology["annual"])]
+    trends = [{"period": period, "revenue": d["sales_y"][i], "profit": d["net_profit_y"][i], "eps": d["eps_y"][i] if share_basis else eps(amap.get(ykeys[i], {}))} for i, period in enumerate(chronology["annual"])]
     return d, group, profile, meta, list(dict.fromkeys(warnings)), trends
