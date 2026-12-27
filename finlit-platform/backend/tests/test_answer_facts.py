@@ -750,7 +750,8 @@ def _kcell(kpi, end, v, text, kind="Investor presentation", filed="2026-10-18", 
 
 def _kblock(kpis, basic="Private Sector Bank", industry="Banks"):
     from finlit.kpireg import registry as R
-    return {"symbol": "HDFCBANK", "industry": industry, "basicIndustry": basic, "kpis": R.public(R.find("banks")[0])["kpis"],
+    key = "nbfc" if industry.startswith("Finance") else "banks"
+    return {"symbol": "HDFCBANK", "industry": industry, "basicIndustry": basic, "kpis": R.public(next(i for i in R.INDUSTRIES if i.key == key))["kpis"],
             "company": {"symbol": "HDFCBANK", "name": "HDFC Bank Ltd", "kpis": kpis}}
 
 
@@ -888,3 +889,75 @@ def test_bnk06_gross_and_net_npa_and_the_provision_coverage():
     assert D.to_text(none).startswith("FinLit hasn't read HDFC Bank's gross NPA from its filings yet.")
     for q in ("What is an NPA?", "Which bank has the lowest NPA?", "What is the put-call ratio (PCR) of Nifty?"):
         assert AF.asked(q) != "npa", q
+
+
+
+def _fcell(k, end, v, page=6, filed="2026-10-21", basis="consolidated"):
+    c = _kcell(k, end, v, f"{v}%", kind="Results filing", filed=filed, page=page)
+    c["basis"] = basis
+    return c
+
+
+ENDS = ["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31", "2025-09-30"]
+
+
+def _bajaj(kpis):
+    return {"symbol": "BAJFINANCE", "name": "Bajaj Finance", "short": "Bajaj Finance",
+            "kpi": _kblock(kpis, basic="Non Banking Financial Company (NBFC)", industry=AF.FINANCE)}
+
+
+def test_own16_a_finance_company_asset_quality_over_five_quarters():
+    """OWN-16 (ANSWER-FORMAT, 27 Dec): a finance company's gross and net stage three and its coverage, five quarters, one basis named,
+    each cell with its filing page; "Stage 3" is spelled out in words (no figure typed), the columns keep the registry's names."""
+    q = "Explain Bajaj Finance's asset quality over the last five quarters in plain language."
+    assert AF.asked(q) == "npa"
+    kpis = {"gnpa": [_fcell("gnpa", e, v) for e, v in zip(ENDS, (1.24, 1.31, 1.17, 1.12, 1.06))] + [_fcell("gnpa", ENDS[0], 1.30, basis="standalone")],
+            "nnpa": [_fcell("nnpa", e, v) for e, v in zip(ENDS, (0.60, 0.62, 0.57, 0.48, 0.46))],
+            "pcr": [_fcell("pcr", ENDS[0], 52.0, page=7)]}
+    doc = AF.answer(_bajaj(kpis), "npa", q, "basic", date(2026, 12, 27))
+    assert D.validate(doc) == []
+    text = D.to_text(doc)
+    assert text.startswith("Bajaj Finance's gross stage three loans (its gross NPA) were 1.24% of its loans and its net stage three 0.60% at the end of "
+                           "Sep 2026, against 1.06% at the end of Sep 2025; its provisions covered 52.0% of its bad loans (provision coverage ratio).")
+    assert "| Quarter to Sep 2026 | 1.24% | 0.60% | 52.0% |" in text                               # one precision per measure: 0.60 kept as filed
+    assert "Consolidated figures throughout." in text and "1.30%" not in text                     # the standalone figure is never mixed in
+    assert "as the lender states it" in text and "| Gross Stage 3 (gross NPA) | Net Stage 3 (net NPA) | Provision coverage ratio |" in text
+    assert text.count("| Quarter to ") == 5 and "Asset quality: For banks and lenders" in text and "price cycle" not in text
+    assert "gross stage three (gross NPA), net stage three (net NPA) and stage three provision coverage, quarter by quarter" in text
+    no_pcr = D.to_text(AF.answer(_bajaj({k: v for k, v in kpis.items() if k != "pcr"}), "npa", q, "basic", date(2026, 12, 27)))
+    assert "lenders print it with their results or in their investor presentation." in no_pcr
+    assert AF.bank_kpis(_bajaj({}), "npa", q) is None                                           # nothing filed: the other answer's fallback stays
+    assert AF.bank_kpis(_bajaj(kpis), "capital") is None and AF.bank_kpis(_bajaj(kpis), "casa") is None    # its capital and deposits: the plain way
+
+
+
+def test_own16_through_the_send_path_with_and_without_stage_three(monkeypatch):
+    """ANSWER-FORMAT, 27 Dec: OWN-16 through answersend.build twice: with stage three cells filed this document answers; without them it
+    gives way, and the plan's report answers with its own fallback ("FinLit hasn't read Bajaj Finance's bad-loan figures ...")."""
+    import asyncio
+
+    from test_answer_fill import FIVE
+
+    from finlit.ask import answersend as S
+    from finlit.ask import companywords as W
+    from finlit.kpireg import service as KS
+    q = "Explain Bajaj Finance's asset quality over the last five quarters in plain language."
+    kpis = {"gnpa": [_fcell("gnpa", e, v) for e, v in zip(ENDS, (1.24, 1.31, 1.17, 1.12, 1.06))], "nnpa": [_fcell("nnpa", e, v) for e, v in zip(ENDS, (0.60, 0.62, 0.57, 0.48, 0.46))]}
+    held = {"kpis": kpis}
+
+    async def table(conn, sym, today=None):
+        return _bajaj(held["kpis"])["kpi"]
+
+    async def named(_gw, question, most):
+        return ["BAJFINANCE"]
+
+    async def company(_gw, sym, *_, levels=("free",), **__):
+        return {"symbol": sym, "name": "Bajaj Finance", "short": "Bajaj Finance", "lender": "nbfc", "fin": FIVE["BAJFINANCE"], "words": W.company_words(sym, levels)}
+    monkeypatch.setattr(KS, "company_table", table)
+    monkeypatch.setattr(S.companies, "named_in", named)
+    monkeypatch.setattr(S, "_company", company)
+    doc = asyncio.run(S.build(None, q, pool=_Pool([]), levels=("free", "paid")))
+    assert D.validate(doc) == [] and D.to_text(doc).startswith("Bajaj Finance's gross stage three loans (its gross NPA) were 1.24% of its loans")
+    held["kpis"] = {}
+    doc = asyncio.run(S.build(None, q, pool=_Pool([]), levels=("free", "paid")))
+    assert doc is not None and D.validate(doc) == [] and D.to_text(doc).startswith("FinLit hasn't read Bajaj Finance's bad-loan figures for the last five quarters yet")

@@ -1163,6 +1163,9 @@ BANK_KPIS = {"casa": ("casa",), "capital": ("car", "cet1"), "npa": ("gnpa", "nnp
 KPI_QUARTERS = 5
 GLOSSARY_TERM = {"casa": "CASA ratio", "car": "Capital adequacy ratio", "cet1": "CET1", "gnpa": "Net NPA", "nnpa": "Net NPA", "pcr": "Provision coverage ratio"}
 WORDS_FOR = {"cet1": "common equity tier one ratio"}
+FINANCE = "Finance (NBFC and housing finance)"        # the registry's finance companies: stage three is their NPA (OWN-16)
+FINANCE_WORDS = {"gnpa": "gross stage three (gross NPA)", "nnpa": "net stage three (net NPA)", "pcr": "stage three provision coverage"}
+FINANCE_ASKS = ("npa",)                                # their capital minimum and deposits are other rules: not answered here
 
 
 def spelled(text: str) -> str:
@@ -1195,32 +1198,40 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     from .kpicards import _filed
     block = who.get("kpi") or {}
     row = block.get("company") or {}
-    if block.get("industry") != "Banks" or not row:
+    finance = block.get("industry") == FINANCE
+    if not (block.get("industry") == "Banks" or (finance and ask in FINANCE_ASKS)) or not row:
         return None
     sym, name = who["symbol"], who["name"]
     short = who.get("short") or name
     defs = {k["id"]: k for k in block.get("kpis") or []}
     ids = BANK_KPIS[ask]
     doc = F._Doc(sym)
-    filed = {k: _filed(row, k)[:KPI_QUARTERS] for k in ids}
+    filed = {k: _filed(row, k) for k in ids}
+    newest = max((c for k in ids for c in filed[k]), key=lambda c: str(c.get("periodEnd") or ""), default=None)
+    basis = str((newest or {}).get("basis") or "").split(";")[0].strip().lower()
+    if basis in ("standalone", "consolidated"):           # one basis throughout, the newest figure's: never two mixed in one table
+        filed = {k: [c for c in v if str(c.get("basis") or "").split(";")[0].strip().lower() == basis] for k, v in filed.items()}
+    filed = {k: v[:KPI_QUARTERS] for k, v in filed.items()}
     ends = sorted({c["periodEnd"] for k in ids for c in filed[k] if c.get("periodEnd")}, reverse=True)[:KPI_QUARTERS]
+
+    # one precision for each measure: the registry's text drops a trailing zero ("0.60" is "0.6%"), so the most places any of its figures shows
+    places = {k: max((len(re.sub(r"[^\d.]", "", str(c.get("valueText") or "")).partition(".")[2]) for c in filed[k] if c.get("periodEnd") in ends), default=1) for k in ids}
 
     def put(k: str, c: Mapping[str, Any]) -> str:
         d = c.get("document") or {}
         link = f"/filing/{filing_id(d['link'])}/{int(d['page'])}" if d.get("link") and d.get("page") else f"/stocks/{sym}"
         src = doc.source(f"{name}, {d.get('kind') or 'company filing'}", link=link, date=d.get("filed"), page=int(d["page"]) if d.get("page") else None)
-        places = len(re.sub(r"[^\d.]", "", str(c.get("valueText") or "")).partition(".")[2])
         cid = f"{k}.{ends.index(c['periodEnd'])}"
-        return doc.put(cid, D.cell(float(c["value"]), "pct2" if places >= 2 else "pct", f"end of the quarter to {_month_end(c['periodEnd'])}", src))  # type: ignore[return-value]
+        return doc.put(cid, D.cell(float(c["value"]), "pct2" if places[k] >= 2 else "pct", f"end of the quarter to {_month_end(c['periodEnd'])}", src))  # type: ignore[return-value]
     for k in ids:
         for c in filed[k]:
             if c.get("periodEnd") in ends:
                 put(k, c)
     label = {k: (defs.get(k) or {}).get("name") or k for k in ids}
+    head = dict(label)                                     # the table's column keeps the registry's name as written ("CET1 ratio", "Gross Stage 3 (gross NPA)")
     label = {k: (v[0].lower() + v[1:] if v[1:2].islower() else v) for k, v in label.items()}     # "capital adequacy ratio (CRAR)", "CASA ratio"
-    head = dict(label)                                     # the table's column keeps the registry's name ("CET1 ratio")
-    label = {k: WORDS_FOR.get(k, v) for k, v in label.items()}                                  # words name no figure: "CET1" reads as one
-    gloss = list({t["id"]: t for t in (term_of(GLOSSARY_TERM[k]) for k in ids) if t}.values())        # "Gross and net NPA" is one term for two
+    label = {k: (FINANCE_WORDS if finance else WORDS_FOR).get(k, v) for k, v in label.items()}  # words name no figure: "CET1", "Stage 3" read as one
+    gloss = list({t["id"]: t for t in (term_of(w) for w in (("Asset quality",) if finance else ()) + tuple(GLOSSARY_TERM[k] for k in ids)) if t}.values())   # "Gross and net NPA" is one term for two
     how = None
     if gloss:
         src = doc.source(spelled("FinLit Glossary: " + " and ".join(t["term"] for t in gloss)), link=f"/glossary#{gloss[0]['id']}")   # every term quoted is named
@@ -1229,7 +1240,10 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     others = {"capital": f"How much capital does {short} hold above the minimum?", "casa": f"What is {F.whose(short)} CASA ratio?",
               "npa": f"What are {F.whose(short)} gross and net NPAs?"}
     follow = [t for k, t in others.items() if k != ask][:2]
-    scope = f"{F.whose(name)} own figures as printed in its filings, quarter by quarter, at each quarter's end; each figure links to its page."
+    scope = f"{F.whose(name)} own figures as printed in its filings, quarter by quarter, at each quarter's end; each figure links to its page." + \
+        (f" {basis.capitalize()} figures throughout." if basis in ("standalone", "consolidated") else "")
+    if f"{first}.0" not in doc.cells and finance:          # nothing filed for a finance company: ANSWER-FORMAT's fallback (its profit after provisions) answers
+        return None
     if f"{first}.0" not in doc.cells:
         where = " and ".join(str(x).lower() for x in (defs.get(first) or {}).get("filedIn") or []) or "its filings"
         v = f"FinLit hasn't read {F.whose(short)} {label[first]} from its filings yet."
@@ -1241,7 +1255,8 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     for i, e in enumerate(ends):
         doc.put(f"q.{i}", D.cell(f"Quarter to {_month_end(e)}", "text", "quarter", doc.cells[next(f"{k}.{i}" for k in ids if f"{k}.{i}" in doc.cells)]["source"]))
         rows.append({"cells": {"q": {"cell": f"q.{i}"}, **{k: ({"cell": f"{k}.{i}"} if f"{k}.{i}" in doc.cells else {"blank": "not read"}) for k in ids}}})
-    table = {"kind": "table", "title": f"{F.whose(short)} {' and '.join(label[k] for k in ids)}, quarter by quarter", "rows": rows,
+    names = [label[k] for k in ids]
+    table = {"kind": "table", "title": f"{F.whose(short)} {', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else names[0]}, quarter by quarter", "rows": rows,
              "columns": [{"key": "q", "label": "Quarter", "type": "text", "priority": 1},
                          *[{"key": k, "label": head[k], "type": "percent", "priority": 1} for k in ids]]}
     blocks: List[Optional[Dict[str, Any]]] = [table]
@@ -1249,15 +1264,24 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
         v = f"{F.whose(short)} CASA ratio was {{casa.0}} at the end of {when}" + (f", against {{casa.{year_ago}}} a year earlier." if year_ago is not None else ".")
         blocks.append(how)
     elif ask == "npa":                                     # BNK-06: gross and net NPA from the results filing, the PCR as the bank states it
-        v = f"{F.whose(short)} gross NPA was {{gnpa.0}}" + (" and its net NPA {nnpa.0}" if "nnpa.0" in doc.cells else "") + f" at the end of {when}" + \
-            ("; its provisions covered {pcr.0} of its bad loans (provision coverage ratio)." if "pcr.0" in doc.cells else ".")
-        if "pcr.0" in doc.cells:
-            scope += " The provision coverage ratio is as the bank states it, with or without technical write-offs."
+        has_net = "nnpa.0" in doc.cells
+        if finance:
+            v = f"{F.whose(short)} gross stage three loans (its gross NPA) were {{gnpa.0}} of its loans" + (" and its net stage three {nnpa.0}" if has_net else "")
         else:
-            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} provision coverage ratio for {when} from its filings; banks print it in "
-                                                      "their investor presentation, not in the results filing."})
+            v = f"{F.whose(short)} gross NPA was {{gnpa.0}}" + (" and its net NPA {nnpa.0}" if has_net else "")
+        v += f" at the end of {when}"
+        last = max((i for i in range(len(ends)) if f"gnpa.{i}" in doc.cells), default=0)
+        if finance and last > 0:                           # OWN-16 asks how it moved over the quarters: the first of them, in words
+            v += f", against {{gnpa.{last}}} at the end of {_month_end(ends[last])}"
+        v += "; its provisions covered {pcr.0} of its bad loans (provision coverage ratio)." if "pcr.0" in doc.cells else "."
+        if "pcr.0" in doc.cells:
+            scope += f" The provision coverage ratio is as the {'lender' if finance else 'bank'} states it, with or without technical write-offs."
+        else:
+            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} provision coverage ratio for {when} from its filings; " +
+                                                      ("lenders print it with their results or in their investor presentation." if finance else
+                                                       "banks print it in their investor presentation, not in the results filing.")})
         if "nnpa.0" not in doc.cells:
-            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} net NPA for {when} from its filings yet."})
+            blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} {'net stage three' if finance else 'net NPA'} for {when} from its filings yet."})
         blocks.append(how)
     else:
         v = f"{F.whose(short)} capital adequacy ratio (CRAR) was {{car.0}} at the end of {when}" + (", and its common equity tier one ratio {cet1.0}." if "cet1.0" in doc.cells else ".")
