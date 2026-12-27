@@ -4518,6 +4518,34 @@ def _framed_first(text: str) -> str:
     return _ANSWERED_AT.sub(lambda m: f'{m.group(1)}The closest question FinLit answers is: "{m.group(3)}" {m.group(2)}{m.group(4) or ""}', text or "")
 
 
+def _meaning_once(gap: Optional[str], lines: Sequence[str]) -> List[str]:
+    """The composed lines without a "What it means" part that only repeats the Glossary meaning the gap line already gives (the coordinator,
+    27 Dec 2026, EDU-05: the definition once, not before the gap and again under it); the later parts are numbered again. Pure: tested."""
+    m = re.match(r"^(.{2,80}?), as FinLit's Glossary defines it: ", gap or "")
+    out = list(lines)
+    if not m:
+        return out
+    from .explain import HEADINGS
+    head = HEADINGS[0].split(". ", 1)[1]
+    at = next((k for k, x in enumerate(out) if re.fullmatch(r"\d{1,2}\. " + re.escape(head), x.strip())), None)
+    if at is None:
+        return out
+    end = next((k for k in range(at + 1, len(out)) if re.fullmatch(r"\d{1,2}\. .{2,60}", out[k].strip())), len(out))
+    body = [x for x in out[at + 1:end] if x.strip()]
+    if not body or not all(x.startswith(f"- {m.group(1)}:") for x in body):
+        return out
+    out = out[:at] + out[end:]
+    while out and not out[-1].strip():
+        out.pop()
+    n = 0
+    for k, x in enumerate(out):                                  # the parts left numbered from 1 again
+        h = re.fullmatch(r"(\d{1,2})\. (.{2,60})", x.strip())
+        if h:
+            n += 1
+            out[k] = f"{n}. {h.group(2)}"
+    return [x for k, x in enumerate(out) if not (k > 0 and not x.strip() and not out[k - 1].strip())]
+
+
 def subject_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """The line that leads speaks of what was asked (the coordinator, 27 Dec 2026: no answer made of something else): while the first point is
     a Learn line that is no FAQ and carries no word of the question's subject (asksubject, a later clause counting), it goes, up to three
@@ -4829,7 +4857,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             shaped = explain.compose(question, lines)
             plain = "\n".join(head + lines).strip()
             # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
-            text = "\n".join(([gap, ""] if gap else []) + shaped["lines"]).strip() if shaped else plain
+            text = "\n".join(([gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
             # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
             # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
             # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")

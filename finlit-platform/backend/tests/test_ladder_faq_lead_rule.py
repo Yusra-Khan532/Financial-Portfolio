@@ -272,3 +272,23 @@ def test_a_learn_line_with_no_word_of_the_subject_never_leads_and_a_source_list_
     piece = {"doc": "IT Enabled Services", "heading": "Services exports", "text": "Services exports were $37.5 bn in October; one firm grew 4.8% in "
              "constant currency. Sources: RBI, services trade for October 2026."}
     assert ladder.relevant([piece], "Does the RBI intervene in the currency market, and how can you tell?") == []   # CUR-08
+
+
+def test_the_glossary_meaning_is_said_once():
+    gap = "Vegaflation, as FinLit's Glossary defines it: The rate at which Vega prices rise. [FinLit Glossary: Vegaflation] The nearest facts FinLit has follow."
+    lines = ["- Prices rose 5% in Vegaland.", "", "1. What it means", "- Vegaflation: The rate at which Vega prices rise. (FinLit Glossary: Vegaflation, x)",
+             "", "2. Context", "- Food drove it."]
+    assert ladder._meaning_once(gap, lines) == ["- Prices rose 5% in Vegaland.", "", "1. Context", "- Food drove it."]
+    other = ["- Prices rose.", "", "1. What it means", "- A rise in food prices is most of it.", "", "2. Context", "- Food drove it."]
+    assert ladder._meaning_once(gap, other) == other                              # a meaning of its own stays
+    assert ladder._meaning_once(None, lines) == lines
+
+
+def test_a_fund_s_own_term_asked_of_no_fund_is_asked_back_with_its_meaning():
+    from finlit.ask import clarify
+    assert clarify.unanchored("Is there an exit load, and when does it end?", [], None) == "exit load"
+    assert clarify.unanchored("What is an exit load?", [], None) is None                     # what the term means: answered
+    assert clarify.unanchored("Is there an exit load on liquid funds?", [], None) is None     # a kind of fund named
+    assert clarify.unanchored("Is there an exit load, and when does it end?", [], "VEGAFUND") is None   # asked from the fund's page
+    got = clarify.which_one("exit load")["text"]
+    assert got.startswith("Which fund do you mean? Each fund sets its own exit load") and "Exit load:" in got
