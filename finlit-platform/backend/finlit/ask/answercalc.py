@@ -30,7 +30,8 @@ class Sum(NamedTuple):
     result_id: str = "v"                   # the step that is the result
     source: str = "FinLit tools and calculators"
     listed: str = ""                       # the last table's head, where its rows are outcomes in their own order and no inputs moved
-    more: Tuple[Tuple[str, float, str], ...] = ()          # inputs named only in the last table's rows
+    listed_detail: bool = False            # the picture shows those rows already: they stand in the detailed answer only
+    more: Tuple[Tuple[str, float, str], ...] = ()          # figures named only in the last table's rows or the picture's title
     drawn: Optional[Dict[str, Any]] = None          # the picture: a chart block without its source
 
 
@@ -59,7 +60,7 @@ def fv(p: float, years: float, rate: float) -> float:
 
 
 def solve(f: Callable[[float], float], lo: float, hi: float) -> float:
-    """The rate at which a falling function crosses nought."""
+    """The rate at which a falling function crosses zero."""
     for _ in range(200):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
@@ -95,8 +96,8 @@ def _saved(p: float, y: float, r: float) -> Optional[Dict[str, Any]]:
     return _chart("The gap between what is paid in and its worth widens every year" if r > 0 else "Paid in, and what it would be worth, at the end of each year", [f"Year {n}" for n in at], [("Paid in", [p * 12 * n for n in at]), ("Worth", [sip(p, n, r) for n in at])])
 
 
-def _owed(p: float, y: float, r: float) -> Optional[Dict[str, Any]]:
-    """How much of each year's payments is interest and how much clears the loan."""
+def _owed(p: float, y: float, r: float) -> Dict[str, Any]:
+    """How much of each year's payments is interest and how much repays the loan, as `drawn` and the year in its title as `more`."""
     e, left, interest, loan = emi(p, y, r), p, [], []
     for _ in _years(y, 1):
         paid = 0.0
@@ -105,7 +106,9 @@ def _owed(p: float, y: float, r: float) -> Optional[Dict[str, Any]]:
             paid, left = paid + due, left + due - e
         interest.append(paid)
         loan.append(12 * e - paid)
-    return _chart("What each year's payments go to" if r <= 0 else "Interest takes less, and the loan more, of each year's payments", [f"Year {n}" for n in _years(y, 1)], [("Interest", interest), ("Clears the loan", loan)], form="bar", stacked=True)
+    turn = next((n for n, (a, b) in enumerate(zip(interest, loan, strict=True), 1) if b > a), 0)
+    title = "Every payment repays the loan, for no interest is charged" if r <= 0 else "From year {turn}, more of each payment repays the loan than pays interest" if turn > 1 else "More of each payment repays the loan than pays interest from the start"
+    return {"drawn": _chart(title, [f"Year {n}" for n in _years(y, 1)], [("Interest", interest), ("Repays the loan", loan)]), "more": (("turn", turn, "count"),) if turn > 1 and r > 0 and y >= 3 else ()}
 
 
 def _sip_link(p: float, years: float, rate: float) -> str:
@@ -136,7 +139,7 @@ def _of_emi(i: Mapping[str, float]) -> Sum:
                [("Five more years", emi(p, y + 5, r)), *([("Five fewer years", emi(p, y - 5, r))] if y > 5 else []), ("One point more interest", emi(p, y, r + 1)), ("One point less interest", emi(p, y, max(r - 1, 0)))], ("EMI", "money"),
                [("A longer loan has a lower EMI and costs more.", "The payments are smaller, but interest runs for more months."), ("Early payments are mostly interest.", "Interest is charged on what is still owed, and that is largest at the start."),
                 ("Most home loans here have a rate that can change.", "When it does, the bank changes the EMI, the number of months, or both.")],
-               ("What is a floating rate loan?", "What is the repo rate?"), note="The rate stays the same for the whole term, with no fees and no early payments.", result_id="e", drawn=_owed(p, y, r))
+               ("What is a floating rate loan?", "What is the repo rate?"), note="The rate stays the same for the whole term, with no fees and no early payments.", result_id="e", **_owed(p, y, r))
 
 
 def _of_growth(i: Mapping[str, float], deal: bool) -> Sum:
@@ -213,7 +216,7 @@ def _of_ytm(i: Mapping[str, float]) -> Sum:
                [("Price two rupees lower", ytm(p - 2, c, y)), ("Price two rupees higher", ytm(p + 2, c, y)), ("Coupon one point higher", ytm(p, c + 1, y))], ("Yield to maturity", "pct2"),
                [(f"The price is {side} the face value.", {"below": "So the yield is higher than the coupon: the buyer also gains the difference at the end.", "above": "So the yield is lower than the coupon: the buyer loses the difference at the end.", "at": "So the yield and the coupon are the same."}[side]),
                 ("It holds only if the bond is kept to the end.", "Sold earlier, the return depends on the price that day. It also assumes that the issuer pays in full, and that coupons earn the same rate.")], ("What is a bond's duration?", "What is a credit rating?"), note="Coupons are taken as paid once a year.",
-               drawn=_chart("What the buyer pays and gets, year by year", ["Today", *(f"Year {n}" for n in _years(y, 1))], [("Paid or received", [-p, *([c] * (y - 1)), c + 100])], "inr", "bar", note="The price is paid today, so it stands below nought. The last year brings the coupon and the face value."))
+               drawn=_chart("What the buyer pays and gets, year by year", ["Today", *(f"Year {n}" for n in _years(y, 1))], [("Paid or received", [-p, *([c] * (y - 1)), c + 100])], "inr", "bar", note="The price is paid today, so it stands below zero. The last year brings the coupon and the face value."))
 
 
 def _of_duration(i: Mapping[str, float]) -> Sum:
@@ -320,7 +323,7 @@ def _cover() -> Sum:
                [("spend", "Spending over those years", inc * years, "money"), ("need", "All that must be paid", inc * years + loan + goals, "money"), ("v", "Cover: that, less what is already held", v(), "money")], "Yearly spending times the years, plus loans and goals, less what is already saved.",
                [("Five more years of spending", v(n=years + 5)), ("A tenth more spending a year", v(a=inc * 1.1)), ("The loan already repaid", v(ln=0.0))], ("Cover", "money"),
                [("This is one simple way.", "It takes prices and the money's own growth as cancelling out, so it is a rough figure."), ("The need changes with time.", "It falls as loans are repaid and children grow up, and rises with a new loan."), ("Term cover pays only on death in the term.", "It has no value at the end, which is why it costs less than plans that also save.")], ("What is term insurance?", "What is a claim settlement ratio?"),
-               drawn=_chart("What the cover is made of", ["Spending over those years", "Loans still to repay", "Other goals", "Already held", "Cover"], [("Amount", [inc * years, loan, goals, -have, v()])], form="bar", note="What is already held comes off, so it stands below nought."))
+               drawn=_chart("What the cover is made of", ["Spending over those years", "Loans still to repay", "Other goals", "Already held", "Cover"], [("Amount", [inc * years, loan, goals, -have, v()])], form="bar", note="What is already held comes off, so it stands below zero."))
 
 
 def _dilution() -> Sum:
@@ -374,7 +377,7 @@ def _implied() -> Sum:
 
 
 def flows_rate(flows: List[Tuple[float, float]]) -> float:
-    """XIRR for dated amounts: (years from the first, rupees; money put in is below nought)."""
+    """XIRR for dated amounts: (years from the first, rupees; money put in is below zero)."""
     return -solve(lambda i: -sum(a / (1 - i) ** t for t, a in flows), -10.0, 0.99) * 100
 
 
@@ -426,8 +429,8 @@ def _prepay() -> Sum:
                "The spare money grown at the loan's rate, month by month, against the same money grown at the assumed return.",
                [(f"The investment earns {{at{n}}} a year", gap(n)) for n in (6, 8, 10, 12)], ("Investing less prepaying", "money"),
                [("Prepaying has no market risk.", "The interest saved is certain while the rate stays the same."), ("Investing keeps the money within reach.", "Money paid into a loan can't usually be taken back out."), ("Tax changes both sides.", "Some home loan interest lowers tax under the old rules, and gains on investments are taxed. Neither is counted here.")],
-               ("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "What is the real return after inflation?"), result_id="be", listed="Investing less prepaying: a minus means prepaying ends ahead", more=tuple((f"at{n}", n, "pctn") for n in (6, 8, 10, 12)),
-               drawn=_chart("Investing ends ahead only where it earns more a year than the loan costs", [f"{n}%" for n in range(5, 13)], [("Investing less prepaying", [gap(n) for n in range(5, 13)])], form="bar"))
+               ("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "What is the real return after inflation?"), result_id="be", listed="How far ahead investing ends at each return (a minus: prepaying ends ahead)", listed_detail=True, more=tuple((f"at{n}", n, "pctn") for n in (6, 8, 10, 12)),
+               drawn=_chart("Investing ends ahead only if it earns more than about {be} a year", [f"{n}%" for n in range(5, 13)], [("Investing less prepaying", [gap(n) for n in range(5, 13)])], form="bar"))
 
 
 def dcf_value(cash: float, growth: float, rate: float, last: float, years: int = 10) -> float:
@@ -444,7 +447,7 @@ def _reverse() -> Sum:
                [("mult", "Price over cash flow", price / cash, "x"), ("flat", "Worth of a share if cash flow grew only at the later rate", dcf_value(cash, last, r, last), "inr0"), ("v", "Growth a year in the price", g(), "pct")],
                "The yearly growth at which all the cash flow still to come, brought back to today at the return wanted, adds up to the price.",
                [("Return wanted one point higher", g(rr=r + 1)), ("Later growth one point lower", g(ll=last - 1)), ("Price a fifth lower", g(p=price * 0.8))], ("Growth in the price", "pct"),
-               [("It says what the price assumes, not what will happen.", "Set it beside how fast the company has really grown."), ("The return wanted is a choice.", "A small change in it moves the answer a lot."), ("It fits steady cash makers best.", "For banks, and for companies whose cash flow is below nought, the sum doesn't work.")],
+               [("It says what the price assumes, not what will happen.", "Set it beside how fast the company has really grown."), ("The return wanted is a choice.", "A small change in it moves the answer a lot."), ("It fits steady cash makers best.", "For banks, and for companies whose cash flow is below zero, the sum doesn't work.")],
                ("What is a DCF?", "What is free cash flow?"), "/dcf-calculator", source="FinLit DCF and reverse valuation calculator")
 
 
@@ -543,7 +546,7 @@ def document(question: str) -> Optional[Dict[str, Any]]:
         doc.put(f"if.{n}", _cell(v, s.result[1], src, period, made_up))
         rows.append(row(name, f"if.{n}"))
     if len(rows) >= 2:
-        blocks.append({"kind": "table", "title": s.listed or "What changes it most, one change at a time, largest first", "columns": cols("If", s.result[0]), "rows": rows})
+        blocks.append({"kind": "table", "title": s.listed or "What changes it most, one change at a time, largest first", "columns": cols("If", s.result[0]), "rows": [{**r, "detail": True} for r in rows] if s.listed_detail else rows})
     blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": c, "meaning": m} for c, m in s.points]})
     blocks += [{"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": t} for t in s.follow]}]
     # the figures are the member's own words, so the document is theirs; an example holds nothing of theirs

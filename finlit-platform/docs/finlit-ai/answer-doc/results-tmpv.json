@@ -1113,6 +1113,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -1133,6 +1134,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -1213,7 +1215,6 @@
     },
     {
      "good": "up",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before tax, without one-off items"
@@ -1255,7 +1256,6 @@
     },
     {
      "good": "none",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Discontinued operations, after tax"
@@ -1276,6 +1276,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"
@@ -1296,7 +1297,6 @@
     },
     {
      "good": "down",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Net loss without discontinued operations"
@@ -1329,7 +1329,7 @@
      "cell": "op.eff"
     },
     {
-     "name": "One-off (exceptional) items",
+     "name": "One-off items: worse than a year earlier",
      "cell": "exc.eff"
     },
     {

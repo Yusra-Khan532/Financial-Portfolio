@@ -574,13 +574,13 @@
        "cell": "icicibank.fii"
       },
       "fc": {
-       "text": "not like for like"
+       "blank": "not like for like"
       },
       "d": {
        "cell": "icicibank.dii"
       },
       "dc": {
-       "text": "not like for like"
+       "blank": "not like for like"
       }
      }
     },

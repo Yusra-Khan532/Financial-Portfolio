@@ -131,7 +131,9 @@ class _Made:
 
 def _table(title: str, columns: Sequence[Tuple[str, str]], rows: Sequence[Sequence[Any]], note: str = "") -> Dict[str, Any]:
     """Rows of words, and of figures given as "{cell}"."""
-    def one(v: str) -> Dict[str, str]:
+    def one(v: Any) -> Dict[str, str]:
+        if isinstance(v, dict):                            # an empty cell with its reason
+            return v
         m = re.fullmatch(r"\{([a-z0-9_.]+)\}", v)
         return {"cell": m[1]} if m else {"text": v}
     return {"kind": "table", "title": title, **({"note": note} if note else {}),
@@ -671,7 +673,7 @@ def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]],
             m.doc.put(f"{k}.{head}", D.cell(round(float(a), 2), "pct2", day, src))                                  # type: ignore[arg-type]
             row.append(f"{{{k}.{head}}}")
             if moved or jump:
-                row.append("not like for like")
+                row.append({"blank": "not like for like"})
             else:
                 m.doc.put(f"{k}.{head}.then", D.cell(round(float(b), 2), "pct2", periods[-5], src))                  # type: ignore[arg-type]
                 m.doc.put(f"{k}.{head}.chg", D.derive("difference", "the share now less the share a year earlier", [f"{k}.{head}", f"{k}.{head}.then"], m.doc.cells, "pts2", f"the year to {day}", signed=True))

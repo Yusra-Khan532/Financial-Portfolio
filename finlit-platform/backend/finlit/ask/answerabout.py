@@ -683,7 +683,7 @@ def _said(key: str, v: float) -> Dict[str, str]:
 
 
 def in_words(b: "_Base", ref: str) -> None:
-    """Debt that rounds to nought beside the owners' money is told as "no debt" (none on its balance sheet) or "almost no debt", never as "0.0 times"."""
+    """Debt that rounds to zero beside the owners' money is told as "no debt" (none on its balance sheet) or "almost no debt", never as "0.0 times"."""
     c = b.s.own.cells.get(ref.partition(".")[2])
     if ref.endswith("debt_to_equity.now") and c and isinstance(c["value"], (int, float)) and abs(c["value"]) < 0.05:
         owes = b.y.x.v("debt") if b.y.x is not None else None

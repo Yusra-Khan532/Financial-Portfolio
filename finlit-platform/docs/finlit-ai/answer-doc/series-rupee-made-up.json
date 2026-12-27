@@ -40,14 +40,6 @@
    "source": "s1",
    "display": "2.8%"
   },
-  "hi": {
-   "value": 94.5,
-   "unit": "inr",
-   "period": "24 Dec 2026",
-   "basis": null,
-   "source": "s1",
-   "display": "₹94.50"
-  },
   "lo": {
    "value": 91.89,
    "unit": "inr",
@@ -76,7 +68,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "One US dollar cost {now} on 24 Dec 2026, up from {prev} on 23 Dec 2026. A year earlier it was {year}, so a dollar costs {chg} more.",
+   "text": "One US dollar cost {now} on 24 Dec 2026, up from {prev} on 23 Dec 2026. A year earlier it was {year}, so a dollar costs {chg} more. The latest is the highest in a year.",
    "sources": [
     "s1"
    ]
@@ -155,20 +147,6 @@
      "good": "none",
      "cells": {
       "c0": {
-       "text": "Highest in a year"
-      },
-      "c1": {
-       "cell": "hi"
-      },
-      "c2": {
-       "text": "24 Dec 2026"
-      }
-     }
-    },
-    {
-     "good": "none",
-     "cells": {
-      "c0": {
        "text": "Lowest in a year"
       },
       "c1": {
@@ -188,7 +166,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "inr",
-   "title": "A US dollar went up from {ch.first} to {ch.last}, Dec 2024 to Dec 2026",
+   "title": "The rupee weakened from {ch.first} to {ch.last} a dollar, Dec 2024 to Dec 2026",
    "x": [
     "Dec 2024",
     "Jan 2025",

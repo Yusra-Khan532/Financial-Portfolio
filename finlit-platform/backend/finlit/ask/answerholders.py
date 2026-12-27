@@ -16,7 +16,7 @@ HOLDERS = re.compile(r"\bpromoters?(?:'s?)? (?:holding|stake|shareholding|share|
 _PLEDGE = re.compile(r"\bpledg", re.I)
 _OTHER = re.compile(r"\b(?:results?|margins?|profits?|sales|revenue|debt|valu\w+|p/?e|growth|compare\w*|versus|vs|peers?|tax\w*|why|when|date|next|will|forecast|policy|strengths?|risks?|segments?|cash flows?|business)\b", re.I)
 YEARS = 6
-FEW = 0.05                         # a holding below this shows as nought: the row is left out
+FEW = 0.05                         # a holding below this shows as zero: the row is left out
 
 
 def asked(question: str) -> Optional[str]:

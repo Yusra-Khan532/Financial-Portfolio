@@ -159,3 +159,65 @@ def test_debt_that_rounds_to_nought_is_told_in_words(sym):
     w = told(sym)
     for doc in (A.overview(w), V.advice(w, "Should I buy it now?")):
         assert D.validate(doc) == [] and not re.search(r"(?<![\d.])0\.0 times", D.to_text(doc))
+
+
+# ------------------------------------------------------------------------------------------------ the second round of 27 Dec 2026: sums and series
+async def _series_doc(q, **changed):
+    import test_answer_series as T
+    ask = T.A.asked(T.BANK.get(q, q))
+    got = {**T.ANSWERS, **changed}
+    return T.A.document(ask, {n: got.get(path) for n, path, _ in T.A.reads(ask, T.TODAY)}, T.TODAY)
+
+
+def _chart(doc):
+    return next(b for b in doc["blocks"] if b["kind"] == "chart")
+
+
+@pytest.mark.parametrize("q", ["CBK-01", "ECO-07", "ECO-01", "ECO-05", "CUR-07", "CUR-01", "CMD-08", "MKT-02"])
+async def test_a_series_picture_ends_at_the_figure_line_one_gives(q):
+    doc = await _series_doc(q)
+    assert _chart(doc)["series"][0]["values"][-1] == pytest.approx(doc["cells"]["now"]["value"], abs=0.005)
+
+
+async def test_the_repo_rate_is_drawn_from_its_changes_and_flat_between_them():
+    doc = await _series_doc("CBK-01")
+    c = _chart(doc)
+    at = dict(zip(c["x"], c["series"][0]["values"], strict=True))
+    assert (at["Sep 2026"], at["Oct 2026"], at["Nov 2026"], at["Dec 2026"]) == (5.25, 5.5, 5.5, 6.0) and at["Dec 2025"] == at["Aug 2026"] == 5.25
+
+
+async def test_the_indices_picture_and_table_count_from_the_same_day():
+    doc = await _series_doc("MKT-01")
+    for n, line in enumerate(_chart(doc)["series"]):
+        assert line["values"][0] == 100 and line["values"][-1] - 100 == pytest.approx(doc["cells"][f"yr{n}"]["value"], abs=0.01)
+
+
+async def test_a_latest_reading_that_is_the_highest_has_no_second_row():
+    doc = await _series_doc("CUR-01")
+    names = [r["cells"]["c0"]["text"] for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"]]
+    assert "Highest in a year" not in names and "Lowest in a year" in names
+    assert D.said(_chart(doc)["title"], doc["cells"]).startswith("The rupee weakened from \u20b989.33 to \u20b994.50 a dollar")
+
+
+@pytest.mark.parametrize("q,title", [("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "From year 13, more of each payment repays the loan than pays interest"),
+                                     ("What is the EMI on a \u20b95 lakh loan at 9% for 5 years?", "More of each payment repays the loan than pays interest from the start")])
+def test_the_loan_s_picture_names_the_year_in_which_more_is_repaid(q, title):
+    from finlit.ask import answercalc
+    doc = answercalc.document(q)
+    c = _chart(doc)
+    assert D.validate(doc) == [] and D.said(c["title"], doc["cells"]) == title
+    turn = next(n for n, (a, b) in enumerate(zip(*(s["values"] for s in c["series"]), strict=True), 1) if b > a)
+    assert doc["cells"].get("turn", {"value": 1})["value"] == turn
+
+
+def test_no_answer_says_nought():
+    from pathlib import Path
+    ask = Path(D.__file__).parent
+    assert not [p.name for p in ask.glob("answer*.py") if re.search(r"\bnought\b", re.sub(r'"""Debt that rounds.*', "", p.read_text()))]
+
+
+@pytest.mark.parametrize("q", ["How do commodity futures on MCX work, and what are the margins?", "How do aluminium prices on the LME feed through to Hindalco's margins?"])
+def test_a_market_question_never_gets_the_named_company_s_margin(q):
+    from finlit.ask import answerplan
+    assert answerplan.plan(q, ["company"], named=1) is None
+    assert answerplan.plan("How has Hindalco's operating margin moved?", ["company"], named=1)["type"] == "measure"

@@ -166,10 +166,11 @@ def test_prepaying_or_investing_leads_with_the_rate_at_which_both_are_equal():
     assert min(bars) < 0 < max(bars)                                        # both ways it can end
 
 
+# two lines, where twenty stacked bars ran down a phone: the coordinator's ruling of 27 Dec 2026
 def test_each_year_s_payments_split_into_interest_and_loan_and_clear_the_loan():
     c = picture("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?")
     interest, loan = (s["values"] for s in c["series"])
-    assert c["stacked"] is True and len(c["x"]) == 20 and sum(loan) == pytest.approx(5e6, abs=20) and interest[0] > loan[0] and interest[-1] < loan[-1]
+    assert c["form"] == "line" and not c.get("stacked") and len(c["x"]) == 20 and sum(loan) == pytest.approx(5e6, abs=20) and interest[0] > loan[0] and interest[-1] < loan[-1]
     assert all(a + b == pytest.approx(interest[0] + loan[0], abs=2) for a, b in zip(interest, loan))
     assert "worked out before the EMI is rounded" in D.to_text(C.document("What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?"))
 

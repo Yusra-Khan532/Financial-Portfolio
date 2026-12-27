@@ -902,6 +902,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -942,6 +943,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue less interest paid"
@@ -1023,6 +1025,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"

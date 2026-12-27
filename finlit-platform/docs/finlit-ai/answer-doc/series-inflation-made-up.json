@@ -33,28 +33,28 @@
    "display": "2.05%"
   },
   "hi": {
-   "value": 7.5,
-   "unit": "pct2",
-   "period": "Oct 2025",
-   "basis": null,
-   "source": "s1",
-   "display": "7.50%"
-  },
-  "lo": {
-   "value": 1.5,
-   "unit": "pct2",
-   "period": "Nov 2024",
-   "basis": null,
-   "source": "s1",
-   "display": "1.50%"
-  },
-  "ch.first": {
-   "value": 4.5,
+   "value": 6.12,
    "unit": "pct2",
    "period": "Oct 2024",
    "basis": null,
    "source": "s1",
-   "display": "4.50%"
+   "display": "6.12%"
+  },
+  "lo": {
+   "value": 2.05,
+   "unit": "pct2",
+   "period": "Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "2.05%"
+  },
+  "ch.first": {
+   "value": 6.12,
+   "unit": "pct2",
+   "period": "Oct 2024",
+   "basis": null,
+   "source": "s1",
+   "display": "6.12%"
   },
   "ch.last": {
    "value": 5.54,
@@ -177,7 +177,7 @@
        "cell": "hi"
       },
       "c2": {
-       "text": "Oct 2025"
+       "text": "Oct 2024"
       }
      }
     },
@@ -191,7 +191,7 @@
        "cell": "lo"
       },
       "c2": {
-       "text": "Nov 2024"
+       "text": "Sep 2025"
       }
      }
     }
@@ -204,7 +204,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct2",
-   "title": "CPI inflation went up from {ch.first} to {ch.last}, Oct 2024 to Sep 2026",
+   "title": "CPI inflation went down from {ch.first} to {ch.last}, Oct 2024 to Sep 2026",
    "x": [
     "Oct 2024",
     "Nov 2024",
@@ -235,28 +235,28 @@
     {
      "name": "CPI inflation",
      "values": [
-      4.5,
-      1.5,
-      5.0,
-      2.0,
-      5.5,
-      2.5,
-      6.0,
-      3.0,
-      6.5,
-      3.5,
-      7.0,
+      6.12,
+      5.75,
+      5.38,
+      5.01,
+      4.64,
+      4.27,
+      3.9,
+      3.53,
+      3.16,
+      2.79,
+      2.42,
       2.05,
-      7.5,
-      4.5,
-      1.5,
-      5.0,
-      2.0,
-      5.5,
-      2.5,
-      6.0,
-      3.0,
-      6.5,
+      2.33,
+      2.6,
+      2.88,
+      3.16,
+      3.44,
+      3.71,
+      3.99,
+      4.27,
+      4.55,
+      4.82,
       5.1,
       5.54
      ]

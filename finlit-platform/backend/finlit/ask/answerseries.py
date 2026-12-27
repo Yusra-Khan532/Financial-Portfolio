@@ -167,6 +167,11 @@ ABOUT: Dict[str, Dict[str, Any]] = {
 PARTS = {"iip": (("iip_mining", "Mining"), ("iip_mfg", "Factories"), ("iip_elec", "Electricity")), "wpi": (("wpi_primary", "Raw goods, such as crops and minerals"), ("wpi_fuel", "Fuel and power"), ("wpi_mfg", "Factory goods"))}
 
 
+def _extreme(v: float, hi: float, lo: float) -> str:
+    """The newest reading itself is the highest or the lowest shown: said in words, never as a second row with the same figure."""
+    return "" if hi == lo else "highest" if v == hi else "lowest" if v == lo else ""
+
+
 def _next(s: _Series, got: Any) -> Optional[Dict[str, str]]:
     """When the next reading is due, from FinLit's economic calendar; said as not held when the calendar has no date."""
     code, what = DUE.get(s.ask["key"], ("", ""))
@@ -205,13 +210,14 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     else:
         text = f"{a['say']} was {{now}} in {label(d, freq)}, {was}."
     s.blocks.append({"kind": "verdict", "text": text})
-    s.blocks.append({"kind": "scope", "text": f"{a['what']} The figures are the official ones."})
     seen = pts[-a["n"]:]
     hi, lo = max(seen, key=lambda p: p[1]), min(seen, key=lambda p: p[1])
+    top = _extreme(v, hi[1], lo[1])
+    s.blocks.append({"kind": "scope", "text": f"{a['what']} The figures are the official ones." + (f" The latest is the {top} since {label(seen[0][0], freq)}." if top else "")})
     rows: List[List[str]] = [["Latest", "now", label(d, freq)], ["The one before", "prev", label(pd, freq)], *([["A year earlier", "year", label(year[0], freq)]] if year else []),
-                             [f"Highest since {label(seen[0][0], freq)}", s.put("hi", hi[1], unit, label(hi[0], freq)), label(hi[0], freq)], [f"Lowest since {label(seen[0][0], freq)}", s.put("lo", lo[1], unit, label(lo[0], freq)), label(lo[0], freq)]]
+                             *[[f"{w} since {label(seen[0][0], freq)}", s.put(k, p[1], unit, label(p[0], freq)), label(p[0], freq)] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or hi[1] == lo[1]]]
     s.table("The latest beside earlier readings", ("Reading", "US$ billion" if key == "fx_reserves" else a["name"].split(",")[0], "When"), rows)
-    s.line(a["head"], unit, freq, [(a["name"].split(",")[0], seen)], "The line starts away from nought, so small changes look larger." if key == "fx_reserves" else "", ran=a["name"].split(",")[0], around=("US$", " billion") if key == "fx_reserves" else ("", ""))
+    s.line(a["head"], unit, freq, [(a["name"].split(",")[0], seen)], "The line starts away from zero, so small changes look larger." if key == "fx_reserves" else "", ran=a["name"].split(",")[0], around=("US$", " billion") if key == "fx_reserves" else ("", ""))
     parts = []
     for k, name in PARTS.get(key, ()):
         got = dict(points(((page.get("series") or {}).get(k) or {}).get("points"))).get(d)
@@ -252,6 +258,19 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return s.out(a["name"], a["follow"])
 
 
+def _steps(dec: Sequence[Dict[str, Any]], today: dt.date, months: int = 60) -> Points:
+    """The rate at each month's end, from its changes: flat between them, so the line ends at the rate line one gives. Never before the first change held."""
+    out: Points = []
+    d = today
+    for _ in range(months):
+        rate = next((float(x["rate"]) for x in reversed(dec) if x["date"] <= d.isoformat()), None)
+        if rate is None:
+            break
+        out.append((d, rate))
+        d = d.replace(day=1) - dt.timedelta(days=1)
+    return out[::-1]
+
+
 def _repo(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     page = data.get("macro") or {}
     dec = sorted((x for x in page.get("decisions") or [] if x.get("date") and isinstance(x.get("rate"), (int, float)) and x.get("bp")), key=lambda x: x["date"])
@@ -268,8 +287,7 @@ def _repo(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         d = dt.date.fromisoformat(x["date"])
         rows.append([day(d), s.put(f"r{n}", x["rate"], "pct2", f"from {day(d)}"), s.put(f"c{n}", abs(x["bp"]) / 100, "pp2", day(d)), "Rise" if x["bp"] > 0 else "Cut"])
     s.table("The latest changes, newest first", ("Date", "Rate after it", "Size", "Which way"), rows, "Meetings at which the rate stayed the same are not listed.")
-    pts = points(((page.get("series") or {}).get("repo") or {}).get("points"))[-60:]
-    s.line("Repo rate at each month's end", "pct2", "M", [("Repo rate", pts)], "Each point is the rate at the month's end.", ran="The repo rate")
+    s.line("Repo rate at each month's end", "pct2", "M", [("Repo rate", _steps(dec, s.today))], "Each point is the rate at the month's end; the last is today's.", ran="The repo rate")
     items = [{"claim": "A higher repo rate makes loans dearer.", "meaning": "Banks pass it on to borrowers over the following months, and pay savers more on new deposits.", "source": s.src}]
     cpi = points(((page.get("series") or {}).get("cpi") or {}).get("points"))
     if cpi:
@@ -325,12 +343,13 @@ def _daily(s: _Series, pts: Points, unit: str, name: str, lead: str, scope: str,
     if year:
         s.put("year", year[1], unit, day(year[0]))
         s.put("chg", abs(v / year[1] - 1) * 100, "pct", f"{day(year[0])} to {day(d)}")
-    s.blocks.append({"kind": "verdict", "text": lead.format(day=day(d), was=f"{moved(v, pv)} {{prev}} on {day(pd)}" + (f". A year earlier it was {{year}}, so {costs} {{chg}} {'more' if v >= year[1] else 'less'}" if year else ""))})
-    s.blocks.append({"kind": "scope", "text": scope})
     last = [p for p in pts if p[0] >= (year[0] if year else back(d, 1))]          # the year's own first day is in it: nothing is lower than the lowest
     hi, lo = max(last, key=lambda p: p[1]), min(last, key=lambda p: p[1])
+    top = _extreme(v, hi[1], lo[1]) if year else ""
+    s.blocks.append({"kind": "verdict", "text": lead.format(day=day(d), was=f"{moved(v, pv)} {{prev}} on {day(pd)}" + (f". A year earlier it was {{year}}, so {costs} {{chg}} {'more' if v >= year[1] else 'less'}" if year else "") + (f". The latest is the {top} in a year" if top else ""))})
+    s.blocks.append({"kind": "scope", "text": scope})
     s.table("The latest beside earlier readings", ("Reading", col, "When"), [["Latest", "now", day(d)], ["The day before", "prev", day(pd)], *([["A year earlier", "year", day(year[0])]] if year else []),
-            ["Highest in a year", s.put("hi", hi[1], unit, day(hi[0])), day(hi[0])], ["Lowest in a year", s.put("lo", lo[1], unit, day(lo[0])), day(lo[0])]])
+            *[[f"{w} in a year", s.put(k, p[1], unit, day(p[0])), day(p[0])] for w, k, p in (("Highest", "hi", hi), ("Lowest", "lo", lo)) if p[1] != v or not top]])
     s.line(title, unit, "M", [(name, thinned(pts)[-months - 1:])], ("Each point is the month's last reading." + (f" {note}" if note else "")), ran=title)
     s.blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": c, "meaning": m, "source": s.src} for c, m in items]})
     return s.out(name, follow)
@@ -339,10 +358,14 @@ def _daily(s: _Series, pts: Points, unit: str, name: str, lead: str, scope: str,
 def _rupee(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     got = data.get("usdinr") or {}
     s.src = s.doc.source("FBIL reference rate, published by the RBI, on FinLit's India economy page", link="/macro")
-    return _daily(s, points(got.get("rows")), "inr", "Rupees for one US dollar", "One US dollar cost {{now}} on {day}, {was}.",
+    doc = _daily(s, points(got.get("rows")), "inr", "Rupees for one US dollar", "One US dollar cost {{now}} on {day}, {was}.",
                   "This is the official reference rate, set once each working day. A bank or card charges more than this when you buy dollars.", "Rupees for a dollar", "A US dollar",
                   [("A higher figure means a weaker rupee.", "It takes more rupees to buy the same dollar."), ("A weaker rupee cuts both ways.", "Oil, foreign travel and study cost more, and companies that earn in dollars get more rupees for them.")],
                   ("How large are India's foreign exchange reserves now?", "How much will rupee depreciation add to my US education or travel costs?"), costs="a dollar costs")
+    for b in (doc or {}).get("blocks") or []:              # a dollar that costs more is a weaker rupee, and the rupee is what was asked about
+        if b["kind"] == "chart":
+            b["title"] = re.sub(r"^A US dollar went (up|down) from (\S+) to ([^,]+),", lambda m: f"The rupee {'weakened' if m[1] == 'up' else 'strengthened'} from {m[2]} to {m[3]} a dollar,", b["title"])
+    return doc
 
 
 def _gold(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -382,9 +405,8 @@ def _levels(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             yid = f"yr{n}"
         s.doc.put(f"chg{n}", D.cell(x["changePct"], "pct2", day(d), s.src, signed=True))
         rows.append([name, f"now{n}", f"chg{n}", yid])
-        kept = [p for p in pts if p[0] >= back(d, 1)]
-        if kept:
-            drawn = thinned(kept)
+        if year:                                           # from the very close the table's change is counted from, to the very level line one gives
+            drawn = [year, *(p for p in thinned([p for p in pts if year[0] < p[0] < d]) if (p[0].year, p[0].month) not in ((year[0].year, year[0].month), (d.year, d.month))), (d, float(x["close"]))]
             charts.append((name, [(m, round(v / drawn[0][1] * 100, 2)) for m, v in drawn]))          # the first point drawn is the hundred
     same = len(set(dates)) == 1
     s.blocks.append({"kind": "verdict", "text": (f"In trading now on {day(dates[0])}, {said[0][0].lower() + said[0][1:].replace(f' on {day(dates[0])}', '')}" if live else said[0]) + "".join(f", and {t}" for t in said[1:]) + ("" if same else f" (the second on {day(dates[-1])})") + "."})
@@ -399,7 +421,7 @@ def _levels(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             s.table("Beside the past year", ("Reading", "Level", "When"), [["Latest", "now0", day(d)], ["Highest close in a year", s.put("hi", hi[1], "pts2", day(hi[0])), day(hi[0])], ["Lowest close in a year", s.put("lo", lo[1], "pts2", day(lo[0])), day(lo[0])]])
     if charts and all(len(p) >= 3 for _, p in charts):
         ways = [(name, p[-1][1] - p[0][1]) for name, p in charts]
-        s.line(F.both_ran(f"The {ways[0][0]}", ways[0][1], f"the {ways[1][0]}", ways[1][1], "over the past year") if len(ways) == 2 else f"The {ways[0][0]} {'rose' if ways[0][1] > 0 else 'fell' if ways[0][1] < 0 else 'held steady'} over the past year", "num", "M", charts, "Each line starts at a hundred, so different levels can be compared. Each point is the month's last close.")
+        s.line(F.both_ran(f"The {ways[0][0]}", ways[0][1], f"the {ways[1][0]}", ways[1][1], "over the past year") if len(ways) == 2 else f"The {ways[0][0]} {'rose' if ways[0][1] > 0 else 'fell' if ways[0][1] < 0 else 'held steady'} over the past year", "pts2", "M", charts, "Each line starts at a hundred a year ago, so different levels can be compared. The points between are each month's last close.")
     s.blocks.append({"kind": "points", "title": "What to know", "items": [{"claim": "The level itself says little.", "meaning": "What tells you something is how much it has changed, in percent.", "source": s.src},
                      {"claim": "The two usually move together.", "meaning": "The Nifty 50 holds fifty large companies and the Sensex thirty, and most of the thirty are in both.", "source": s.src}]})
     return s.out(" and ".join(INDEX[c][0] for c in s.ask["codes"][:2]), ("How much has the Nifty returned this year, and over 3, 5 and 10 years?", "Is the Nifty 50 expensive now compared with its own history?"))
@@ -427,6 +449,9 @@ def _returns(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             s.doc.put(cid + "a", D.cell(round(((1 + tot) ** (1 / n) - 1) * 100, 4), "pct", f"{day(base[0])} to {day(d)}, a year", s.src, signed=True))
             s.put(cid + "s", abs(((1 + tot) ** (1 / n) - 1) * 100), "pct", f"{day(base[0])} to {day(d)}, a year")
             rate = cid + "a"
+        elif n == 1:                                       # over one year the two are the same
+            rate = cid
+        if n > 1:
             lead.append((n, f"{{{cid}s}} a year over {n} years", tot >= 0))
         elif not n:
             s.put("ytds", abs(tot * 100), "pct", f"{day(base[0])} to {day(d)}")
@@ -439,7 +464,7 @@ def _returns(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     bits = ([year[0][1]] if year else []) + ([f"risen {', '.join(long_up[:-1]) + ' and ' + long_up[-1] if len(long_up) > 1 else long_up[0]}"] if long_up else []) + ([f"fallen {' and '.join(long_down)}"] if long_down else [])
     s.blocks.append({"kind": "verdict", "text": f"The {name} has " + (", and ".join(bits) if bits else "a level of {now}") + (f"; FinLit's daily closes for the {name} start on {day(pts[0][0])}, so {' and '.join(LONG.get(n) or F.NUMBERS[n] for n in short if n in LONG or n < len(F.NUMBERS)) or 'the longest'} years {'is' if len(short) == 1 else 'are'}n't held" if short else "") + "."})
     s.blocks.append({"kind": "scope", "text": f"These are changes in the index's level to its close on {day(d)}, without dividends, so a fund that follows it would have earned a little more before its costs."})
-    s.table(f"The {name}'s price return to {day(d)}", ("Period", "In all", "A year", "From"), rows, blank="A year or less")
+    s.table(f"The {name}'s price return to {day(d)}", ("Period", "In all", "A year", "From"), rows, blank="Under a year")
     longest = back(d, max([1, *[n for n in s.ask["years"] if n not in short]]))
     shown = [p for p in pts if p[0] >= longest]
     s.line(f"The {name} at each month's end", "pts2", "M", [(name, thinned(shown))], "Each point is the month's last close.", ran=f"The {name}")

@@ -3,6 +3,7 @@ is due, its source. The payloads have the real routes' shape (macro.build, macro
 the September 2026 inflation figures and the RBI's decisions are the real ones, the other readings are made up for these tests."""
 import datetime as dt
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -32,7 +33,11 @@ def line(key, days, values):
 
 def page():
     months = ends((2014, 1), 153)                                     # January 2014 to September 2026
-    cpi = [round(4.5 + 3 * ((i * 7) % 13 - 6) / 6, 2) for i in range(153)]
+    # a calm made-up path, as inflation moves: slow swings between 3.5% and 6.5%, a slide to 2.05% and the way back (the coordinator, 27 Dec 2026: the old one jumped each month and drew as a band)
+    cpi = [round(5 + 1.5 * math.sin(i / 9), 2) for i in range(153)]
+    for i in range(12):
+        cpi[128 + i] = round(cpi[128] + (2.05 - cpi[128]) * i / 12, 2)
+        cpi[140 + i] = round(2.05 + (5.10 - 2.05) * i / 11, 2)
     cpi[-1], cpi[-2], cpi[-13] = 5.54, 5.10, 2.05
     dec = [{"date": x.date.isoformat(), "rate": x.rate, "bp": x.change_bp, "url": x.source} for x in macro.load_decisions()]
     repo = [next((x["rate"] for x in reversed(dec) if x["date"] <= d.isoformat()), 6.75) for d in months]
@@ -170,7 +175,7 @@ async def test_a_line_that_starts_later_than_asked_says_so():
 
 async def test_the_rupee_gives_the_day_before_and_the_year():
     doc = await made("CUR-01")
-    assert lead(doc) == "One US dollar cost \u20b994.50 on 24 Dec 2026, up from \u20b994.49 on 23 Dec 2026. A year earlier it was \u20b991.89, so a dollar costs 2.8% more."          # the coordinator's ruling of 27 Dec 2026
+    assert lead(doc) == "One US dollar cost \u20b994.50 on 24 Dec 2026, up from \u20b994.49 on 23 Dec 2026. A year earlier it was \u20b991.89, so a dollar costs 2.8% more. The latest is the highest in a year."          # the coordinator's rulings of 27 Dec 2026: the highest is told once, here
     assert "A higher figure means a weaker rupee." in D.to_text(doc)
 
 

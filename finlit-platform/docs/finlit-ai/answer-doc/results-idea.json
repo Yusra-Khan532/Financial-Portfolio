@@ -984,6 +984,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -1004,6 +1005,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -1024,7 +1026,6 @@
     },
     {
      "good": "up",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -1126,6 +1127,7 @@
     },
     {
      "good": "down",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net loss"
@@ -1158,7 +1160,7 @@
      "cell": "fin.eff"
     },
     {
-     "name": "One-off (exceptional) items",
+     "name": "One-off items: worse than a year earlier",
      "cell": "exc.eff"
     },
     {

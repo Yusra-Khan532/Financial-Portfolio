@@ -123,18 +123,18 @@
   "ch.first": {
    "value": 4.0,
    "unit": "pct2",
-   "period": "Oct 2021",
+   "period": "Jan 2022",
    "basis": null,
    "source": "s1",
    "display": "4.00%"
   },
   "ch.last": {
-   "value": 5.25,
+   "value": 6.0,
    "unit": "pct2",
-   "period": "Sep 2026",
+   "period": "Dec 2026",
    "basis": null,
    "source": "s1",
-   "display": "5.25%"
+   "display": "6.00%"
   },
   "cpi": {
    "value": 5.54,
@@ -299,11 +299,8 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct2",
-   "title": "The repo rate went up from {ch.first} to {ch.last}, Oct 2021 to Sep 2026",
+   "title": "The repo rate went up from {ch.first} to {ch.last}, Jan 2022 to Dec 2026",
    "x": [
-    "Oct 2021",
-    "Nov 2021",
-    "Dec 2021",
     "Jan 2022",
     "Feb 2022",
     "Mar 2022",
@@ -360,15 +357,15 @@
     "Jun 2026",
     "Jul 2026",
     "Aug 2026",
-    "Sep 2026"
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
    ],
    "series": [
     {
      "name": "Repo rate",
      "values": [
-      4.0,
-      4.0,
-      4.0,
       4.0,
       4.0,
       4.0,
@@ -425,12 +422,15 @@
       5.25,
       5.25,
       5.25,
-      5.25
+      5.25,
+      5.5,
+      5.5,
+      6.0
      ]
     }
    ],
    "source": "s1",
-   "note": "Each point is the rate at the month's end.",
+   "note": "Each point is the rate at the month's end; the last is today's.",
    "sources": [
     "s1"
    ]

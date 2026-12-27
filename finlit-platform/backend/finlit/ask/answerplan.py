@@ -22,6 +22,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "ranking": ("table", "points"),
     "measure": ("table", "chart", "quote", "points"),
     "management": ("quote", "table", "points"),
+    "fund": ("keyfigures", "table", "points"),               # one mutual fund, two compared, or who holds a share: its own builder makes it
     "advice": ("twosides", "table", "points", "watch"),
     "howto": ("points",),
     "report": ("points", "watch"),
@@ -110,10 +111,16 @@ def elsewhere(question: str) -> bool:
     return bool(_I_HOLD.search(q) or _THAT.search(q) or blueprints.kind_of(q, ["company"], False) in ("greeting", "mine"))
 
 
+# what a market does, with a company's or an exchange's name in the sentence: that company's own margin would answer another question
+_MARKET = re.compile(r"\b(?:futures|options?|contracts?)\b.{0,20}\bon (?:the )?(?:MCX|NSE|BSE|NCDEX)\b|\b(?:feed|feeds|flow|flows|pass|passes) (?:through|on) to\b", re.I)
+
+
 def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: int = 0) -> Optional[Dict[str, Any]]:
     """{type, blocks, sides} for a question, or None when no kind fits it: it then keeps its plain answer. `kinds` holds "company" when one is
     named or is the page's; `named` is how many the question names. A one-figure question keeps its one line."""
     q = " ".join((question or "").split())
+    if _MARKET.search(q):
+        return None
     kind = blueprints.kind_of(q, kinds, bank)
     if kind == "move" and _LINE.search(q) and not re.search(r"\b(?:share|stock) ?price\b|\bshares?\b|\bstocks?\b", q, re.I):
         kind = "results"

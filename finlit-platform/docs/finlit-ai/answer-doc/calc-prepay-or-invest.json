@@ -229,7 +229,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "inr0",
-   "title": "Investing ends ahead only where it earns more a year than the loan costs",
+   "title": "Investing ends ahead only if it earns more than about {be} a year",
    "x": [
     "5%",
     "6%",
@@ -329,7 +329,7 @@
   },
   {
    "kind": "table",
-   "title": "Investing less prepaying: a minus means prepaying ends ahead",
+   "title": "How far ahead investing ends at each return (a minus: prepaying ends ahead)",
    "columns": [
     {
      "key": "name",
@@ -354,7 +354,8 @@
       "v": {
        "cell": "if.0"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",
@@ -365,7 +366,8 @@
       "v": {
        "cell": "if.1"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",
@@ -376,7 +378,8 @@
       "v": {
        "cell": "if.2"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",
@@ -387,7 +390,8 @@
       "v": {
        "cell": "if.3"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "sources": [

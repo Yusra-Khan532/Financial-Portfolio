@@ -22,7 +22,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 VERSION = 1
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
-         "management", "advice", "howto", "figure", "report")
+         "management", "advice", "howto", "figure", "report", "fund")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
 UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "x2", "count", "days", "text")

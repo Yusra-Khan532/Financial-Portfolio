@@ -428,7 +428,7 @@ def test_a_loss_is_named_as_one_and_what_to_watch_says_why_it_matters():
     names = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
     assert "Net loss" in names and "Net profit" not in names and doc["cells"]["np.sizenow"]["display"] == "\u20b95,975 crore"
     assert block(doc, "keyfigures")["items"][0]["name"].startswith("Net loss")
-    assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off (exceptional) items", "Higher operating profit", "Higher other income", "Lower depreciation"]
+    assert [i["name"] for i in block(doc, "bridge")["items"]] == ["Higher interest cost", "One-off items: worse than a year earlier", "Higher operating profit", "Higher other income", "Lower depreciation"]          # the item's name says it is the change: the coordinator's ruling of 27 Dec 2026
     assert block(doc, "keyfigures")["items"][0]["good"] == "down" and all(r["good"] == "down" for r in block(doc, "table")["rows"] if "oss" in r["cells"]["name"]["text"].split(",")[0])
     first = block(doc, "watch")["items"][0]
     assert D.said(first["why"], doc["cells"]) == "It covered 45.9% of them this quarter." and all(i["date"] == "2027-02-10" for i in block(doc, "watch")["items"])
@@ -502,7 +502,11 @@ def test_the_short_table_has_six_rows_at_most_and_the_why_stands_before_the_two_
         doc = results(sym)
         rows = block(doc, "table")["rows"]
         assert sum(not r.get("detail") for r in rows) <= F.SHORT_ROWS, sym
-        assert all(r.get("detail") for r in rows if r["cells"]["name"].get("text") == "Tax") and not any(r.get("detail") for r in rows if r["cells"]["name"].get("text") in ("Net profit", "Net loss", "Operating profit")), sym
+        assert all(r.get("detail") for r in rows if r["cells"]["name"].get("text") == "Tax"), sym
+        # what the three cards show stands in the detailed table only: the coordinator's ruling of 27 Dec 2026
+        cards = {i["cell"].split(".")[0] for i in block(doc, "keyfigures")["items"]}
+        assert not any(r["cells"]["now"].get("cell", "").split(".")[0] in cards for r in rows if not r.get("detail")), sym
+        assert sum(not r.get("detail") for r in rows) >= 2, sym
     kinds = [b.get("title") or b["kind"] for b in _fresh("TITAN", "Titan Company")["blocks"]]
     assert kinds.index("What lies behind the quarter") < kinds.index("twosides")
 

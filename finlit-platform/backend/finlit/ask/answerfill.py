@@ -552,8 +552,8 @@ def bridge(x: _Lines) -> Optional[Tuple[Dict[str, Any], str]]:
         return f"{k}.eff"
     def named(k: str, higher: bool) -> str:
         """The part's name with its direction, "Higher interest cost": the sign beside it is its effect on profit."""
-        if k == "exc":
-            return "One-off (exceptional) items"
+        if k == "exc":                                    # the change, not this quarter's own item, which the table gives
+            return f"One-off items: {'better' if higher else 'worse'} than {'a year earlier' if main == 'then' else 'the quarter before'}"
         what = {"fin": "interest cost", "oth": "other costs", "nii": "net interest income" if x.kind == "bank" else "income after interest"}.get(k, x.low(k))
         return f"{'Higher' if higher else 'Lower'} {what}"
     items = [{"name": named(k, p * sign > 0), "cell": cell(k, sign)} for k, sign, p in parts]
@@ -632,12 +632,14 @@ _LAST = ("npc", "rev", "tax", "fin", "oi", "disc", "exc", "pbx")          # the 
 _LAST_COMPANY = ("npc", "tax", "opm", "pbx", "disc", "pbt")
 
 
-def _more(x: _Lines, keys: Sequence[str]) -> set:
-    """The rows for the detailed answer only: tax always, then the least telling ones until six are left; a margin goes only when it stood still."""
+def _more(x: _Lines, keys: Sequence[str], carded: Sequence[str] = ()) -> set:
+    """The rows for the detailed answer only: tax always, those whose figure stands in the three cards above, then the least telling ones until six
+    are left; a margin goes only when it stood still. A short table keeps two rows at least, or it would be no table."""
     still = x.v("opm") is not None and x.main and x.v("opm", x.main) is not None and abs((x.v("opm") or 0) - (x.v("opm", x.main) or 0)) < 0.3
-    if len(keys) < 6:
-        return set()
-    out = {"tax"} & set(keys)
+    out = ({"tax"} | set(carded)) & set(keys)
+    for k in ("tax", *carded[::-1]):
+        if len(keys) - len(out) < 2:
+            out.discard(k)
     for k in _LAST if x.kind != "company" else _LAST_COMPANY:
         if len(keys) - len(out) <= SHORT_ROWS:
             break
@@ -1096,7 +1098,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
             columns += [{"key": "then", "label": x.period(main), "type": "number", "priority": 4, "unit": "\u20b9 crore"}, {"key": "chg", "label": "Change", "type": "number", "priority": 2}]
         columns.append({"key": "means", "label": "What it means", "type": "text", "priority": 3})
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
-        more = _more(x, [r["key"] for r in rows])
+        shown = {i["cell"].split(".")[0] for i in (blocks.get("keyfigures") or {}).get("items") or []}
+        more = _more(x, [r["key"] for r in rows], [r["key"] for r in rows if r["key"] in shown])
         blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), **({"detail": True} if r["key"] in more else {}), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
     moved = bridge(x)
     if moved and "other costs" in moved[1]:                # the main part of the change is never left as a riddle
