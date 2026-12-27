@@ -48,6 +48,11 @@ def test_a_shared_noun_and_one_term_are_not_lists_of_missing_terms():
     one = nearest.have_opener("What are large cap, mid cap and small cap funds?")
     assert one.count("\n") == 0 and one.startswith("- Large cap, mid cap, small cap and micro cap:")   # "small cap funds": the same entry
     assert nearest.asked_list("What is beta and how is it measured?") == []
+    for q in ("What is the difference between price-return and total-return indices?", "What are Zomato's P/E, EV/EBITDA and price-to-sales ratios now?",
+              "What are ICICI Bank's gross and net NPAs, and its provision coverage?", "What is opportunity cost, with an investing example?",
+              "What are typical seed and Series A round sizes and valuations in India now?", "What is in this sector or thematic ETF, and how concentrated is it?",
+              "What are small and medium REITs and fractional ownership platforms, and how are they regulated?"):
+        assert nearest.asked_list(q) == [], q                     # phrases, a company's figures, a noun two words share: never a list
     assert nearest.asked_list("What is the bank's CASA ratio, and why does it matter?") == []
     assert nearest.have_opener("What is the bank's CASA ratio, and why does it matter?").startswith("- CASA ratio:")
 

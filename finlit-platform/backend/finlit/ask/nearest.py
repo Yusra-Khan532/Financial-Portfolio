@@ -307,7 +307,23 @@ def asked_list(question: str) -> List[str]:
     part = q[w.end():end.start() if end else len(q)]
     items = [x.strip(" '\"") for x in re.split(r",\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+", part)]
     items = [re.sub(r"^(?:an?|the)\s+", "", x, flags=re.I) for x in items if x]
-    return items if len(items) >= 2 and all(0 < len(x.split()) <= 5 for x in items) else []
+    # names, never a phrase: no possessive ("Zomato's P/E" is a company's figure), no joining or time word ("difference between ...", "in this
+    # sector", "with an investing example", "valuations in India now"); three or more with commas, or two that are both held entries (a shared
+    # noun makes "gross and net NPAs", "seed and Series A round sizes" one thing)
+    if len(items) < 2 or any(not 0 < len(x.split()) <= 4 or _NOT_A_NAME.search(x) for x in items):
+        return []
+    if len(items) == 2 or "," not in part:
+        return items if all(_listed(x) for x in items) else []
+    return items
+
+
+_NOT_A_NAME = re.compile(r"['\u2019]s\b|\b(?:in|on|of|for|with|this|that|these|those|between|now|today|current|currently|typical|latest|"
+                         r"difference|my|our|your|their|its)\b", re.I)
+
+
+def _listed(item: str) -> Optional[Dict[str, Any]]:
+    """The Glossary entry an item of a list names: its whole name, or its name without a noun the list shares ("small cap funds")."""
+    return _whole_name(item) or (_whole_name(item.rsplit(" ", 1)[0]) if " " in item else None)
 
 
 def _meaning_line(t: Dict[str, Any]) -> str:
@@ -322,8 +338,7 @@ def have_opener(question: str) -> Optional[str]:
     if items:
         held, missing = [], []
         for x in items[:LIST_TERMS]:
-            # a noun the list shares rides on its last item ("large cap, mid cap and small cap funds"): the item without it is tried too
-            t = _whole_name(x) or (_whole_name(x.rsplit(" ", 1)[0]) if " " in x else None)
+            t = _listed(x)
             if t and str(t.get("meaning") or "").strip() and not _feature_elsewhere(t, question) and t not in held:
                 held.append(t)
             elif not t:
