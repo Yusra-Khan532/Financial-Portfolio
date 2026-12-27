@@ -159,8 +159,13 @@ def periods_in(text: str) -> Set[Tuple[str, int, int]]:
     return out
 
 
-def _cell_period(f: Dict[str, Any]) -> Set[Tuple[str, int, int]]:
-    return periods_in(str(f.get("period") or ""))
+def _cell_period(f: Dict[str, Any], facts: Optional[Dict[str, Dict[str, Any]]] = None) -> Set[Tuple[str, int, int]]:
+    """A cell's period; for a worked-out cell, also the periods of the cells it was worked out from ("4 times the revenue of FY26")."""
+    out = periods_in(str(f.get("period") or ""))
+    for i in ((f.get("derived") or {}).get("inputs") or []) if facts else []:
+        if i in facts:
+            out |= _cell_period(facts[i], facts)
+    return out
 
 
 def _period_fits(stated: Set[Tuple[str, int, int]], held: Set[Tuple[str, int, int]]) -> bool:
@@ -267,6 +272,12 @@ class Checker:
         self.doc = doc
         self.facts = W.facts(doc)
         self.evidence = {e["id"]: e for e in W.evidence(doc)}
+        cells = doc.get("cells") or {}
+        speakers = {D.said(x.get("text"), cells): str(x.get("speaker") or "") for b in doc.get("blocks") or [] if b.get("kind") == "quote"
+                    for x in b.get("items") or [] if isinstance(x, dict) and x.get("speaker")}
+        for e in self.evidence.values():           # who said it: their name and title stand in the sentence as its speaker
+            if speakers.get(e["text"]):
+                e["speaker"] = speakers[e["text"]]
         self.names = {str(s).upper(): [n for n in ns if n] for s, ns in (names or {}).items()}
         subj = (doc.get("subject") or {})
         if subj.get("kind") == "company" and subj.get("id"):
@@ -340,7 +351,10 @@ class Checker:
     def _fits_span(self, cid: str, span: str) -> bool:
         f = self.facts[cid]
         named = [k for _, _, k in _measure_named(span) if k]
-        if named and measure_of(cid, f, self.facts) not in named:
+        mine = measure_of(cid, f, self.facts)
+        if named and mine and mine not in named:
+            return False
+        if self._names_another(cid, span):
             return False
         who = self.companies_named(span)
         if who and self.company_of(cid) and self.company_of(cid) not in who:
@@ -370,6 +384,9 @@ class Checker:
                 nxt = refs[i + 1][0] if i + 1 < len(refs) else len(clause)
                 trail = clause[re_:nxt]
                 self._measure_check(line, cid, f, lead, clause[:rs])
+                other = self._names_another(cid, lead)
+                if other:
+                    line.faults.append(f"{{{cid}}}: the words name another held figure, {{{other}}}")
                 self._company_check(line, cid, lead, clause)
                 self._period_check(line, cid, f, clause, [r[2] for r in refs])
                 self._basis_check(line, cid, f, clause)
@@ -386,11 +403,35 @@ class Checker:
         k = named[-1][2]                                            # the name nearest before the figure
         if not k or not mine or k == mine:
             return
+        d = f.get("derived") or {}
+        if d.get("op") == "share" and k in {measure_of(i, self.facts.get(i) or {}, self.facts) for i in d.get("inputs") or []}:
+            return                                                  # "operating profit was a fifth of revenue ({opm})": its part or its whole
         if {k, mine} <= {"op", "opm"} and f.get("unit") in ("pct", "pct2"):
             return
         if mine in ("opm", "npm") and k in ("op", "np") and re.search(r"margin", lead, re.I):
             return
         line.faults.append(f"{{{cid}}}: named as {MEASURE_WORDS[k][0]}, but it is {MEASURE_WORDS[mine][0]}")
+
+    def _names_another(self, cid: str, lead: str) -> Optional[str]:
+        """Another held figure of the same company and period whose own id the words before this one name ("subscription revenue" is
+        "subrev", not "adrev"), when this one's id does not: the words name a different figure. None otherwise."""
+        m = re.search(r"([A-Za-z][A-Za-z&-]{2,}) (revenue|revenues|sales|income|profit|cost|costs|volume|volumes|margin|orders?)\b[^{}]{0,25}$", lead, re.I)
+        if not m:
+            return None
+        mod, noun = m.group(1).lower(), m.group(2).lower()
+        if mod in STOP or mod in ("net", "total", "operating", "gross", "its", "their", "quarterly", "annual"):
+            return None
+        short = {"revenue": "rev", "revenues": "rev", "sales": "sales", "income": "inc", "profit": "profit", "cost": "cost", "costs": "cost",
+                 "volume": "vol", "volumes": "vol", "margin": "margin", "order": "order", "orders": "order"}[noun]
+        keys = {mod[:3] + short, mod[:4] + short, mod + short, mod[:3] + noun[:3]}
+        toks = lambda c: set(re.split(r"[._]", c.lower()))                       # noqa: E731
+        if keys & toks(cid) or any(t.startswith(mod[:3]) for t in toks(cid)):
+            return None
+        per, who = _cell_period(self.facts.get(cid) or {}), self.company_of(cid)
+        for o, g in self.facts.items():
+            if o != cid and keys & toks(o) and self.company_of(o) == who and _period_fits(per, _cell_period(g)):
+                return o
+        return None
 
     def _company_check(self, line: Line, cid: str, lead: str, clause: str) -> None:
         mine = self.company_of(cid)
@@ -399,7 +440,7 @@ class Checker:
             line.faults.append(f"{{{cid}}}: said of {', '.join(sorted(who))}, but it is {mine}'s figure")
 
     def _period_check(self, line: Line, cid: str, f: Dict[str, Any], clause: str, refs: List[str]) -> None:
-        held = _cell_period(f)
+        held = _cell_period(f, self.facts)
         stated = periods_in(D.REF.sub(" ", clause))
         if not stated or not held:
             return
@@ -537,7 +578,7 @@ class Checker:
                 line.faults.append("a cause the cited sentence does not state as a cause")
         if cited:
             mine = [w for w in words(plain) if w not in SOFT_STEMS and w not in self._name_stems()]
-            theirs = set(w for c in cited for w in words(c["text"])) | self._cell_word_stems(line.refs) | self._name_stems()
+            theirs = set(w for c in cited for w in words(c["text"] + " " + c.get("speaker", ""))) | self._cell_word_stems(line.refs) | self._name_stems()
             missing = [w for w in dict.fromkeys(mine) if w not in theirs and not any(_near_stem(w, t) for t in theirs)]
             if len(mine) and len(missing) > max(1, len(set(mine)) // 4):
                 line.faults.append(f"the cited sentence does not say this ({', '.join(missing[:4])})")
