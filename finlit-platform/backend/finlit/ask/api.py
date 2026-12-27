@@ -28,6 +28,7 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+import functools
 import asyncio
 import copy
 import hashlib
@@ -337,24 +338,28 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
                          "recent": [{**dict(r), "asked_at": r["asked_at"].isoformat()} for r in rows]}, headers=NO_STORE)
 
 
+def with_document(handler):
+    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
+    @functools.wraps(handler)
+    async def answered(request: Request, body: AskIn, ctx: Ctx):
+        resp = await handler(request, body, ctx)
+
+        async def make() -> Optional[Dict[str, Any]]:
+            if body.kind != "question":
+                return None
+            gw = gateway_of(request, request.app.state.settings, ctx)
+            try:
+                asked, back = await carried(request, gw, body.question.strip(), body)
+                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool)
+            finally:
+                await gw.aclose()
+        return answersend.with_doc(resp, make)
+    return answered
+
+
 @router.post("")
-async def ask_with_doc(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
-    """The answer, with its answer document beside the text when the new answers are on (ask/answersend.py); off, ask()'s own response."""
-    resp = await ask(request, body, ctx)
-
-    async def make() -> Optional[Dict[str, Any]]:
-        if body.kind != "question":
-            return None
-        gw = gateway_of(request, request.app.state.settings, ctx)
-        try:
-            asked, back = await carried(request, gw, body.question.strip(), body)
-            return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool)
-        finally:
-            await gw.aclose()
-    return answersend.with_doc(resp, make)
-
-
-async def ask(request: Request, body: AskIn, ctx: Ctx):
+@with_document
+async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
     no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store

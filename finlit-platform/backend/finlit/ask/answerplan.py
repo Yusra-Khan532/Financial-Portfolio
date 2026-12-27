@@ -10,7 +10,7 @@ from .advice import advice_intent
 
 _CLOSE = ("nothold", "sources", "followups")
 BLOCKS: Dict[str, Tuple[str, ...]] = {
-    "results": ("keyfigures", "table", "twosides", "chart", "howtoread", "watch"),
+    "results": ("keyfigures", "table", "bridge", "twosides", "quote", "chart", "howtoread", "watch"),
     "overview": ("points", "keyfigures", "table", "twosides", "watch"),
     "change": ("table", "chart", "points", "twosides"),
     "comparison": ("table", "points", "howtoread", "watch"),

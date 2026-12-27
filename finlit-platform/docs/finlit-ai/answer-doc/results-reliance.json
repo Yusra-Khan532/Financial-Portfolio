@@ -539,12 +539,222 @@
      "op.prev"
     ]
    }
+  },
+  "op.eff": {
+   "value": 10731.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹10,731 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "op.now",
+     "op.then"
+    ]
+   }
+  },
+  "op.effby": {
+   "value": 10731.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹10,731 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "op.eff"
+    ]
+   }
+  },
+  "fin.then": {
+   "value": 6827.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹6,827 crore"
+  },
+  "fin.eff": {
+   "value": -1654.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹1,654 crore",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "fin.then",
+     "fin.now"
+    ]
+   }
+  },
+  "fin.effby": {
+   "value": 1654.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1,654 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "fin.eff"
+    ]
+   }
+  },
+  "oi.then": {
+   "value": 4482.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹4,482 crore"
+  },
+  "oi.eff": {
+   "value": 1311.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹1,311 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "oi.now",
+     "oi.then"
+    ]
+   }
+  },
+  "oi.effby": {
+   "value": 1311.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1,311 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "oi.eff"
+    ]
+   }
+  },
+  "dep.now": {
+   "value": 15315.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹15,315 crore"
+  },
+  "dep.then": {
+   "value": 14416.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹14,416 crore"
+  },
+  "dep.eff": {
+   "value": -899.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹899 crore",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "dep.then",
+     "dep.now"
+    ]
+   }
+  },
+  "dep.effby": {
+   "value": 899.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹899 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "dep.eff"
+    ]
+   }
+  },
+  "pbt.eff": {
+   "value": 9489.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹9,489 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "pbt.now",
+     "pbt.then"
+    ]
+   }
+  },
+  "pbt.effby": {
+   "value": 9489.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹9,489 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.eff"
+    ]
+   }
+  },
+  "np.low": {
+   "value": 16971.0,
+   "unit": "inr_cr",
+   "period": "Mar 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹16,971 crore"
+  },
+  "np.high": {
+   "value": 26994.0,
+   "unit": "inr_cr",
+   "period": "Jun 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹26,994 crore"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Profit rose on both counts, but less of each rupee of sales was kept."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. But less of each rupee of sales was kept."
   },
   {
    "kind": "scope",
@@ -556,16 +766,19 @@
     {
      "name": "Net profit, Sep 2026",
      "cell": "np.now",
+     "good": "up",
      "change": "np.chg"
     },
     {
      "name": "Revenue, Sep 2026",
      "cell": "rev.now",
+     "good": "none",
      "change": "rev.chg"
     },
     {
      "name": "Operating profit, Sep 2026",
      "cell": "op.now",
+     "good": "up",
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
@@ -608,6 +821,7 @@
    ],
    "rows": [
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Revenue"
@@ -627,6 +841,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -646,6 +861,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -665,6 +881,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Profit before tax"
@@ -684,6 +901,7 @@
      }
     },
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Tax"
@@ -703,6 +921,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net profit"
@@ -724,6 +943,32 @@
    ]
   },
   {
+   "kind": "bridge",
+   "title": "What moved the profit before tax",
+   "items": [
+    {
+     "name": "Operating profit",
+     "cell": "op.eff"
+    },
+    {
+     "name": "Interest paid",
+     "cell": "fin.eff"
+    },
+    {
+     "name": "Other income",
+     "cell": "oi.eff"
+    },
+    {
+     "name": "Depreciation",
+     "cell": "dep.eff"
+    }
+   ],
+   "total": {
+    "name": "Change in profit before tax",
+    "cell": "pbt.eff"
+   }
+  },
+  {
    "kind": "twosides",
    "left": {
     "title": "What went well",
@@ -743,7 +988,7 @@
   },
   {
    "kind": "chart",
-   "title": "Net profit was higher in one of the eight quarters shown than in the latest",
+   "title": "Net profit has ranged from {np.low} to {np.high} over eight quarters",
    "form": "bar",
    "unit": "inr_cr",
    "x": [

@@ -42,7 +42,8 @@ def test_every_real_company_fills_a_sound_document_in_the_type_s_order(sym):
     doc = results(sym)
     assert D.validate(doc) == []
     kinds = [b["kind"] for b in doc["blocks"]]
-    assert kinds == ["verdict", "scope", "keyfigures", "table", "twosides", "chart", "howtoread", "watch", "sources", "followups"]
+    bridge = [] if sym == "HDFCBANK" else ["bridge"]
+    assert kinds == ["verdict", "scope", "keyfigures", "table", *bridge, "twosides", "chart", "howtoread", "watch", "sources", "followups"]
     jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
@@ -233,9 +234,9 @@ def test_the_verdict_never_says_two_opposite_things_and_no_comparison_is_told_tw
 def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
     for sym in ("ITC", "MARUTI"):
         doc = results(sym)
-        assert points(doc, "right")[0].startswith("Sales moved far ahead of profit") and "don't show why" in points(doc, "right")[0]
-        assert sum("evenue rose" in p for p in points(doc, "right")) == 1
-        assert "results filing" in block(doc, "watch")["items"][0]["measure"]
+        jump = [p for p in points(doc, "right") if p.startswith("Sales moved far ahead of profit")]
+        assert len(jump) == 1 and "don't show why" in jump[0] and not any("kept" in p or "outran" in p for p in points(doc, "right"))
+        assert any("results filing" in i["measure"] for i in block(doc, "watch")["items"])
 
 
 def test_a_fall_in_other_income_is_never_told_as_good():
@@ -247,7 +248,7 @@ def test_a_one_off_is_taken_out_before_tax_and_the_result_said_both_ways():
     doc = results("TMPV")
     c = doc["cells"]["pbx.now"]
     assert c["value"] == round(doc["cells"]["pbt.now"]["value"] - doc["cells"]["exc.now"]["value"], 2) and c["display"] == "\u20b9374 crore"
-    assert any("loss of \u20b96,364 crore; without them it is a profit of \u20b9374 crore" in p for p in points(doc, "left"))
+    assert any("a profit of \u20b9374 crore" in p and "with them it was a loss of \u20b96,364 crore" in p for p in points(doc, "left"))
     assert "\u20b982,616 crore from discontinued operations" in verdict(doc)                    # the year-earlier profit was not like for like
     both = next(p for p in points(doc, "right") if "Jun 2026 quarter" in p)
     assert "Without discontinued operations" in both and "loss of \u20b96,446 crore a year earlier" in both
@@ -304,3 +305,110 @@ def test_the_verdict_s_request_carries_the_question():
     asks = W.requests(results("ITC"), "What about ITC's margin?")
     assert asks[0]["question"] == "What about ITC's margin?" and not any("question" in a for a in asks[1:])
     assert not any("question" in a for a in W.requests(results("ITC")))
+
+
+# ------------------------------------------------------------------------------------------------ what moved the profit
+@pytest.mark.parametrize("sym", NAMES)
+def test_the_parts_add_up_to_the_change_or_there_is_no_bridge(sym):
+    doc = results(sym)
+    b = block(doc, "bridge")
+    if sym == "HDFCBANK":                       # the filed lines miss its profit before tax by Rs 84 crore over the two quarters
+        assert b is None and "the most" not in verdict(doc)
+        return
+    c = doc["cells"]
+    assert abs(sum(c[i["cell"]]["value"] for i in b["items"]) - c[b["total"]["cell"]]["value"]) <= D.BRIDGE_GAP
+    assert c[b["total"]["cell"]]["value"] == pytest.approx(c["pbt.now"]["value"] - c["pbt.then"]["value"], abs=0.01)
+    sizes = [abs(c[i["cell"]]["value"]) for i in b["items"]]
+    assert sizes == sorted(sizes, reverse=True)
+
+
+def test_the_largest_part_leads_the_verdict():
+    m = verdict(results("MARUTI"))
+    assert "Lower other income took away the most: \u20b9533 crore of the \u20b91,122 crore fall in profit before tax." in m
+    assert "Sales rose 26.0% but operating profit fell 6.3%." in m and "did not follow" not in m
+    assert points(results("MARUTI"), "right")[0].startswith("Less came from other income")
+    assert "more than the whole \u20b9434 crore rise in the loss before tax" in verdict(results("IDEA"))
+
+
+def test_a_bridge_that_does_not_add_up_is_refused():
+    doc = results("MARUTI")
+    block(doc, "bridge")["items"].pop()
+    assert any("miss the total by \u20b910.5 crore" in p for p in D.validate(doc))
+    doc = results("MARUTI")
+    block(doc, "bridge")["items"][0]["cell"] = "oi.now"
+    assert any("signed amounts" in p for p in D.validate(doc))
+    fin = copy.deepcopy(FIVE["MARUTI"])
+    fin["quarterly"]["pl"]["rows"]["other_income"][-1] += 50                # a figure that does not fit the rest
+    assert block(results("MARUTI", fin), "bridge") is None and D.validate(results("MARUTI", fin)) == []
+
+
+def test_a_one_off_is_told_once_and_never_as_what_went_well():
+    for sym in ("IDEA", "ITC", "TMPV"):
+        both = points(results(sym), "left") + points(results(sym), "right")
+        assert sum("one-off items" in p.split(". ")[0] for p in both) == 1 and not any(p.startswith("One-off") for p in both)
+    assert points(results("IDEA"), "left")[0].startswith("Before one-off items, the loss narrowed.")
+    assert points(results("ITC"), "left")[0].startswith("Before one-off items, profit before tax rose on the quarter before.")
+
+
+def test_an_earlier_quarter_bent_by_a_one_off_says_so():
+    said = " ".join(points(results("IDEA"), "right"))
+    assert "in the Jun 2026 quarter, which held a one-off gain of \u20b91,611 crore" in said
+
+
+def test_a_chart_s_title_gives_the_range_when_the_latest_is_no_extreme():
+    doc = results("IDEA")
+    assert D.said(block(doc, "chart")["title"], doc["cells"]) == "Operating profit has stayed between \u20b94,612 crore and \u20b95,034 crore over eight quarters"
+    doc = results("RELIANCE")
+    assert "ranged from \u20b916,971 crore to \u20b926,994 crore" in D.said(block(doc, "chart")["title"], doc["cells"])
+
+
+# ------------------------------------------------------------------------------------------------ the company's own words
+WORDS = "Our margins were lower this quarter due to higher steel prices and launch costs"
+
+
+def a_call(quote=WORDS, page=2, filed="2026-10-30", section="margins", on_page=None, link="https://example.com/call.pdf"):
+    return {"link": link, "filed": filed, "pages": ["Opening remarks.", f"Thank you. {on_page or quote}. Next."],
+            "article": {"sections": {section: [{"point": "p", "page": page, "quote": quote}]}}}
+
+
+def test_the_company_s_own_reason_is_quoted_with_its_page_and_replaces_the_line_that_none_is_shown():
+    doc = results("MARUTI", call=a_call())
+    q = block(doc, "quote")["items"][0]
+    src = next(s for s in block(doc, "sources")["items"] if s["id"] == q["source"])
+    assert D.validate(doc) == [] and q["text"] == WORDS and (src["date"], src["page"], src["link"]) == ("2026-10-30", 2, "https://example.com/call.pdf")
+    assert "own words are below" in D.to_text(doc) and "don't show why" not in D.to_text(doc)
+
+
+@pytest.mark.parametrize("call", [
+    None, {}, a_call(filed="2026-07-30"), a_call(filed="2027-02-01"), a_call(page=1), a_call(on_page="Something else was said here"), a_call(section="questions"),
+    a_call(quote="Our margins were lower this quarter than in the last one"), a_call(quote="Was the margin lower due to steel prices this quarter?"),
+    a_call(quote="This is a strong buy because margins are going to rise from here"), a_call(link="/x")])
+def test_words_that_are_not_this_quarter_s_checked_reason_are_never_quoted(call):
+    doc = results("MARUTI", call=call)
+    assert block(doc, "quote") is None and "don't show why" in D.to_text(doc)
+
+
+def test_a_lender_s_bad_loans_come_first_among_its_ratios_and_are_a_point():
+    reg = copy.deepcopy(BANK_REG)
+    paper = {"kind": "Results filing", "filed": "2026-10-24", "page": 2, "link": "https://example.com/r.pdf"}
+    have = {"casa": (38.0, 39.1), "nim": (3.1, 3.4), "nnpa": (0.42, 0.39), "gnpa": (1.4, 1.3)}
+    reg["kpis"] = [{"id": f"other{i}", "name": f"Other {i}", "unit": "%"} for i in range(6)] + [{"id": k, "name": k.upper(), "unit": "%"} for k in have]
+    reg["company"]["kpis"] = {k: [{"quarter": q, "periodEnd": e, "value": v, "valueText": f"{v}%", "status": "filed", "document": paper}
+                                  for q, e, v in (("Q2 FY27", "2026-09-30", a), ("Q2 FY26", "2025-09-30", b))] for k, (a, b) in have.items()}
+    doc = results("HDFCBANK", registry=reg)
+    rows = [r["cells"]["name"]["text"] for r in block(doc, "table")["rows"]]
+    assert D.validate(doc) == [] and rows[-4:] == ["GNPA", "NNPA", "NIM", "CASA"] and len(rows) <= 10
+    assert points(doc, "right")[0].startswith("GNPA weakened") and next(r for r in block(doc, "table")["rows"] if r["cells"]["name"]["text"] == "GNPA")["good"] == "down"
+
+
+def test_a_ratio_of_the_bank_alone_says_so_and_is_never_set_against_the_group_s():
+    reg = copy.deepcopy(BANK_REG)
+    paper = {"kind": "Results filing", "filed": "2026-10-24", "page": 2, "link": "https://example.com/r.pdf"}
+
+    def doc_with(before):
+        reg["company"]["kpis"] = {"nim": [{"quarter": q, "periodEnd": e, "value": v, "valueText": f"{v}%", "status": "filed", "document": paper, "basis": b}
+                                          for q, e, v, b in (("Q2 FY27", "2026-09-30", 3.1, "standalone; annualised"), ("Q2 FY26", "2025-09-30", 3.4, before))]}
+        return results("HDFCBANK", registry=reg)
+    same, mixed = doc_with("standalone"), doc_with("consolidated")
+    assert same["cells"]["nim.now"]["basis"] == "standalone" and "nim.chg" in same["cells"] and "nim.chg" not in mixed["cells"]
+    assert any(r["cells"]["name"]["text"].endswith(", standalone") for r in block(same, "table")["rows"]) and D.validate(same) == D.validate(mixed) == []

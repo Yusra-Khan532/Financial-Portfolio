@@ -610,12 +610,188 @@
      "rev.now"
     ]
    }
+  },
+  "nii.eff": {
+   "value": 2777.02,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹2,777 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "nii.now",
+     "nii.then"
+    ]
+   }
+  },
+  "nii.effby": {
+   "value": 2777.02,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹2,777 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "nii.eff"
+    ]
+   }
+  },
+  "oth.now": {
+   "value": 7440.62,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹7,441 crore",
+   "derived": {
+    "formula": "total expenses less interest paid",
+    "op": "difference",
+    "inputs": [
+     "exp.now",
+     "fin.now"
+    ]
+   }
+  },
+  "oth.then": {
+   "value": 6564.65,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹6,565 crore",
+   "derived": {
+    "formula": "total expenses less interest paid",
+    "op": "difference",
+    "inputs": [
+     "exp.then",
+     "fin.then"
+    ]
+   }
+  },
+  "oth.eff": {
+   "value": -875.97,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹876 crore",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "oth.then",
+     "oth.now"
+    ]
+   }
+  },
+  "oth.effby": {
+   "value": 875.97,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹876 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "oth.eff"
+    ]
+   }
+  },
+  "oi.now": {
+   "value": 29.45,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹29.4 crore"
+  },
+  "oi.then": {
+   "value": 1.86,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1.9 crore"
+  },
+  "oi.eff": {
+   "value": 27.59,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹27.6 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "oi.now",
+     "oi.then"
+    ]
+   }
+  },
+  "oi.effby": {
+   "value": 27.59,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹27.6 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "oi.eff"
+    ]
+   }
+  },
+  "pbt.eff": {
+   "value": 1928.64,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹1,929 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "pbt.now",
+     "pbt.then"
+    ]
+   }
+  },
+  "pbt.effby": {
+   "value": 1928.64,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹1,929 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.eff"
+    ]
+   }
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Income grew faster than costs, but the interest paid grew faster than revenue."
+   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income from lending, after interest paid, added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax. But the interest paid grew faster than revenue."
   },
   {
    "kind": "scope",
@@ -627,17 +803,20 @@
     {
      "name": "Net profit, Sep 2026",
      "cell": "np.now",
+     "good": "up",
      "change": "np.chg",
      "says": "the highest in eight quarters"
     },
     {
      "name": "Revenue less interest paid, Sep 2026",
      "cell": "nii.now",
+     "good": "up",
      "change": "nii.chg"
     },
     {
      "name": "Revenue, Sep 2026",
      "cell": "rev.now",
+     "good": "none",
      "change": "rev.chg"
     }
    ]
@@ -679,6 +858,7 @@
    ],
    "rows": [
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Revenue"
@@ -698,6 +878,7 @@
      }
     },
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Interest paid"
@@ -717,6 +898,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Revenue less interest paid"
@@ -736,6 +918,7 @@
      }
     },
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Total expenses"
@@ -755,6 +938,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Profit before tax"
@@ -774,6 +958,7 @@
      }
     },
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Tax"
@@ -793,6 +978,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net profit"
@@ -812,6 +998,28 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bridge",
+   "title": "What moved the profit before tax",
+   "items": [
+    {
+     "name": "Revenue less interest paid",
+     "cell": "nii.eff"
+    },
+    {
+     "name": "All other costs",
+     "cell": "oth.eff"
+    },
+    {
+     "name": "Other income",
+     "cell": "oi.eff"
+    }
+   ],
+   "total": {
+    "name": "Change in profit before tax",
+    "cell": "pbt.eff"
+   }
   },
   {
    "kind": "twosides",

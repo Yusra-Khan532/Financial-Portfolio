@@ -76,14 +76,6 @@
     ]
    }
   },
-  "casa.now": {
-   "value": 38.0,
-   "unit": "pct2",
-   "period": "Sep 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "38.00%"
-  },
   "nim.now": {
    "value": 3.1,
    "unit": "pct2",
@@ -116,6 +108,14 @@
      "nim.then"
     ]
    }
+  },
+  "casa.now": {
+   "value": 38.0,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "38.00%"
   },
   "np.by": {
    "value": 18.0,
@@ -207,7 +207,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Profit fell on both counts."
+   "text": "Sahyadri Bank's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Net interest margin weakened."
   },
   {
    "kind": "scope",
@@ -250,6 +250,7 @@
    ],
    "rows": [
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Interest earned"
@@ -269,6 +270,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net profit"
@@ -288,25 +290,7 @@
      }
     },
     {
-     "cells": {
-      "name": {
-       "text": "CASA ratio"
-      },
-      "now": {
-       "cell": "casa.now"
-      },
-      "then": {
-       "blank": "not held"
-      },
-      "chg": {
-       "blank": "not held"
-      },
-      "means": {
-       "text": "Current and savings account deposits as a share of total deposits."
-      }
-     }
-    },
-    {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net interest margin"
@@ -324,6 +308,26 @@
        "text": "Net interest income as a share of average interest-earning assets."
       }
      }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "CASA ratio"
+      },
+      "now": {
+       "cell": "casa.now"
+      },
+      "then": {
+       "blank": "not held"
+      },
+      "chg": {
+       "blank": "not held"
+      },
+      "means": {
+       "text": "Current and savings account deposits as a share of total deposits."
+      }
+     }
     }
    ]
   },
@@ -337,8 +341,8 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter.",
-     "Net interest margin weakened. It moved down by {nim.by}, while interest earned fell {rev.by}."
+     "Net interest margin weakened. It moved down by {nim.by}, while interest earned fell {rev.by}.",
+     "Profit fell on both counts. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter."
     ]
    }
   },

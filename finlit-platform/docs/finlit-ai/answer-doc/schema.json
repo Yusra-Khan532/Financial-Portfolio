@@ -281,7 +281,78 @@
           "says": {
            "type": "string",
            "minLength": 1
+          },
+          "good": {
+           "enum": [
+            "up",
+            "down",
+            "none"
+           ]
           }
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "title",
+       "items",
+       "total"
+      ],
+      "properties": {
+       "kind": {
+        "const": "bridge"
+       },
+       "title": {
+        "type": "string",
+        "minLength": 1
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       },
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "name",
+          "cell"
+         ],
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "cell": {
+           "type": "string",
+           "pattern": "^[a-z][a-z0-9_.]*$"
+          }
+         }
+        }
+       },
+       "total": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "cell"
+        ],
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1
+         },
+         "cell": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.]*$"
          }
         }
        }
@@ -361,6 +432,13 @@
           "cells"
          ],
          "properties": {
+          "good": {
+           "enum": [
+            "up",
+            "down",
+            "none"
+           ]
+          },
           "cells": {
            "type": "object",
            "additionalProperties": {

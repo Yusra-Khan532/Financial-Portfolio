@@ -386,6 +386,182 @@
     ]
    }
   },
+  "op.eff": {
+   "value": 9099.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹9,099 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "op.now",
+     "op.prev"
+    ]
+   }
+  },
+  "op.effby": {
+   "value": 9099.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹9,099 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "op.eff"
+    ]
+   }
+  },
+  "oi.eff": {
+   "value": -757.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹757 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "oi.now",
+     "oi.prev"
+    ]
+   }
+  },
+  "oi.effby": {
+   "value": 757.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹757 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "oi.eff"
+    ]
+   }
+  },
+  "dep.now": {
+   "value": 15315.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹15,315 crore"
+  },
+  "dep.prev": {
+   "value": 15100.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹15,100 crore"
+  },
+  "dep.eff": {
+   "value": -215.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹215 crore",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "dep.prev",
+     "dep.now"
+    ]
+   }
+  },
+  "dep.effby": {
+   "value": 215.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹215 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "dep.eff"
+    ]
+   }
+  },
+  "fin.eff": {
+   "value": -144.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "−₹144 crore",
+   "derived": {
+    "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
+    "op": "difference",
+    "inputs": [
+     "fin.prev",
+     "fin.now"
+    ]
+   }
+  },
+  "fin.effby": {
+   "value": 144.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹144 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "fin.eff"
+    ]
+   }
+  },
+  "pbt.eff": {
+   "value": 7983.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "signed": true,
+   "display": "+₹7,983 crore",
+   "derived": {
+    "formula": "this quarter less the other quarter",
+    "op": "difference",
+    "inputs": [
+     "pbt.now",
+     "pbt.prev"
+    ]
+   }
+  },
+  "pbt.effby": {
+   "value": 7983.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹7,983 crore",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "pbt.eff"
+    ]
+   }
+  },
   "np.by": {
    "value": 22.0,
    "unit": "pct",
@@ -405,7 +581,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. More of each rupee of sales was kept."
+   "text": "Reliance Industries' net profit rose {np.by} to {np.now} in the Sep 2026 quarter, against the quarter before. Higher operating profit added the most: {op.effby}, more than the whole {pbt.effby} rise in profit before tax. More of each rupee of sales was kept."
   },
   {
    "kind": "scope",
@@ -417,16 +593,19 @@
     {
      "name": "Net profit, Sep 2026",
      "cell": "np.now",
+     "good": "up",
      "change": "np.chg"
     },
     {
      "name": "Revenue, Sep 2026",
      "cell": "rev.now",
+     "good": "none",
      "change": "rev.chg"
     },
     {
      "name": "Operating profit, Sep 2026",
      "cell": "op.now",
+     "good": "up",
      "change": "op.chg",
      "says": "{opm.now} of sales"
     }
@@ -469,6 +648,7 @@
    ],
    "rows": [
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Revenue"
@@ -488,6 +668,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -507,6 +688,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Operating margin"
@@ -526,6 +708,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Profit before tax"
@@ -545,6 +728,7 @@
      }
     },
     {
+     "good": "none",
      "cells": {
       "name": {
        "text": "Tax"
@@ -564,6 +748,7 @@
      }
     },
     {
+     "good": "up",
      "cells": {
       "name": {
        "text": "Net profit"
@@ -583,6 +768,32 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bridge",
+   "title": "What moved the profit before tax",
+   "items": [
+    {
+     "name": "Operating profit",
+     "cell": "op.eff"
+    },
+    {
+     "name": "Other income",
+     "cell": "oi.eff"
+    },
+    {
+     "name": "Depreciation",
+     "cell": "dep.eff"
+    },
+    {
+     "name": "Interest paid",
+     "cell": "fin.eff"
+    }
+   ],
+   "total": {
+    "name": "Change in profit before tax",
+    "cell": "pbt.eff"
+   }
   },
   {
    "kind": "twosides",

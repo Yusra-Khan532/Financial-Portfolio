@@ -101,12 +101,17 @@ class GW:
 async def test_a_results_question_about_one_company_is_filled(monkeypatch):
     async def named(gw, q, limit=2):
         return [s for s in ("ITC", "HDFCBANK") if s in q]
+    async def listed(gw):
+        return [], {"ITC", "HDFCBANK"}
     monkeypatch.setattr(S.companies, "named_in", named)
+    monkeypatch.setattr(S.companies, "load", listed)
     doc = await S.build(GW(), "How were ITC results this quarter?")
     assert D.validate(doc) == [] and doc["subject"]["name"] == "ITC Ltd"
     assert (await S.build(GW(fail=("kpi-registry",)), "ITC results this quarter?"))["type"] == "results"
     assert await S.build(GW(fail=("financials",)), "ITC results this quarter?") is None
     assert (await S.build(GW(), "How were its latest results?", "ITC"))["subject"]["id"] == "ITC"
+    for sent in ("ITC/../../admin", "itc?x=1", "NOTLISTED", " "):          # only a company on FinLit's own list, never what the browser sent
+        assert await S.build(GW(), "How were its latest results?", sent) is None, sent
     for q in ("ITC and HDFCBANK results", "Should I buy ITC?", "How were the latest results?"):
         assert await S.build(GW(), q) is None, q
 

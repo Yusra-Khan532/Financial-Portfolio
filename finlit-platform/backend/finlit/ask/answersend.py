@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from types import SimpleNamespace
 from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
@@ -40,12 +41,31 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
         return None
 
 
+async def last_call(pool: Any, sym: str) -> Any:
+    """The newest call transcript FinLit has a checked article of, with its pages' text (ask/pagecards.last_call), or None."""
+    from .pagecards import last_call as read
+    if pool is None:
+        return None
+    try:
+        return await read(SimpleNamespace(pool=pool), sym)
+    except Exception as e:                                 # noqa: BLE001 (a quote is an extra: the document stands without it)
+        log.info("ask: no call transcript for %s (%s)", sym, type(e).__name__)
+        return None
+
+
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it is not about one company, or a read failed."""
     named = list(await companies.named_in(gw, question, 2))
     if len(named) > 1 or not (named or (page_symbol and not routing.off_company(question))):
         return None
-    sym = (named[0] if named else str(page_symbol)).upper()
+    if named:
+        sym = named[0].upper()
+    else:                       # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
+        _, known = await companies.load(gw)
+        page = str(page_symbol).upper()
+        sym = next((s for s in known if s.upper() == page), "")
+        if not sym:
+            return None
     plan = answerplan.plan(question, ["company"])
     if plan is None or plan["type"] != "results":
         return None
@@ -55,12 +75,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             return await gw.json(path, subject=subject)
         except Exception:                                  # a part not read is left out; the quarter itself is needed below
             return None
-    fin, registry, stock, sector, nxt = await asyncio.gather(
+    fin, registry, stock, sector, nxt, call = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
-        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym))
+        read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym), last_call(pool, sym))
     lender = KIND_OF.get(str((sector or {}).get("industry") or ""), False)
     name = str(((stock or {}).get("profile") or {}).get("name") or sym)
-    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"], nxt)
+    doc = answerfill.results(sym, name, fin, registry, question, lender, plan["sides"], nxt, call)
     faults = answerdoc.validate(doc) if doc else []
     if faults:
         log.warning("ask: the %s document for %s is not sent: %s", plan["type"], sym, "; ".join(faults[:3]))

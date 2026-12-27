@@ -20,12 +20,14 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 VERSION = 1
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
          "management", "advice", "howto", "figure")
-BLOCKS = ("verdict", "scope", "keyfigures", "table", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
+BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
 UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "x", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
+GOOD = ("up", "down", "none")                 # which way is good for a measure; the page colours a change only for up or down
 REF = re.compile(r"\{([a-z][a-z0-9_.]*)\}")
+BRIDGE_GAP = 1.0                                # Rs crore: the rounding of the figures as filed
 CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 MINUS = "\u2212"
@@ -186,6 +188,8 @@ def _cell_ids(b: Dict[str, Any]) -> List[str]:
             out += [x[f] for f in ("cell", "change") if isinstance(x.get(f), str)]
     for r in b.get("rows") or []:
         out += [v["cell"] for v in (r.get("cells") or {}).values() if isinstance(v, dict) and isinstance(v.get("cell"), str)]
+    if isinstance(b.get("total"), dict) and isinstance(b["total"].get("cell"), str):
+        out.append(b["total"]["cell"])
     return out
 
 
@@ -213,6 +217,19 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
             if not isinstance(v, dict) or not (v.get("cell") or v.get("text") or v.get("blank")):
                 p.append(f"table row {i + 1}, {k}: empty with no reason")
     return p
+
+
+def _check_bridge(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    """What each line added to a total or took from it: signed amounts in Rs crore that add up to it, give or take the last printed decimal."""
+    p = _items(2, 6, ("name", "cell"))(b, cells, src)
+    total = b.get("total") if isinstance(b.get("total"), dict) else {}
+    held = [cells.get(str(x.get("cell"))) for x in [*(b.get("items") or []), total] if isinstance(x, dict)]
+    if not b.get("title") or not total.get("name"):
+        p.append("bridge: no title or no name for its total")
+    if any(c is None or c["unit"] != "inr_cr" or not c.get("signed") for c in held):
+        return p + ["bridge: every part and the total are signed amounts in Rs crore"]
+    gap = sum(c["value"] for c in held[:-1]) - held[-1]["value"]                 # type: ignore[index]
+    return p + ([f"bridge: its parts miss the total by {show(abs(gap), 'inr_cr')}"] if abs(gap) > BRIDGE_GAP else [])
 
 
 def _check_chart(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
@@ -281,7 +298,7 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
 CHECKS: Dict[str, Callable[..., List[str]]] = {
     "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
     "definition": _text_block(120, ("text", "formula", "example")),
-    "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "chart": _check_chart, "points": _check_points,
+    "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,
     "twosides": _check_sides, "timeline": _items(2, 6, ("date", "what", "source")), "quote": _items(1, 3, ("text", "speaker", "source")),
     "watch": _items(1, 3, ("measure",)), "sources": _items(1, 30, ("id", "name")), "followups": _items(2, 3, ("text",)),
 }
@@ -372,7 +389,7 @@ def validate(doc: Any) -> List[str]:
                 p.append(f"{b['kind']} {where}: a web address or cut-off text")
             if re.search(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b", text):
                 p.append(f"{b['kind']} {where}: a raw date")
-            if b["kind"] in ("verdict", "twosides", "table", "keyfigures"):
+            if b["kind"] in ("verdict", "twosides", "table", "keyfigures", "bridge"):
                 if CAUSAL.search(text):
                     p.append(f"{b['kind']} {where}: a cause, which figures alone do not show")
                 if where not in ("title",) and any((cells.get(r) or {}).get("signed") for r in refs(text)):
@@ -398,6 +415,8 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     if k == "keyfigures":
         return head + ["- " + x["name"] + ": " + s("{" + x["cell"] + "}") + (f" ({s('{' + x['change'] + '}')})" if x.get("change") else "")
                        + (f", {s(x['says'])}" if x.get("says") else "") for x in b["items"]]
+    if k == "bridge":
+        return head + [f"- {x['name']}: " + s("{" + x["cell"] + "}") for x in [*b["items"], b["total"]]]
     if k == "table":
         return head + _table_text(b, cells) + ([s(b["note"])] if b.get("note") else [])
     if k == "chart":       # the drawing has no plain form: its finding, then its first and last points
@@ -458,9 +477,10 @@ def schema() -> Dict[str, Any]:
     blocks = [
         block("verdict", ["text"], text=text), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
         block("howtoread", ["text"], text=text, title=text, source=text),
-        block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text), 2, 4)),
+        block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
+        block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
-              rows=arr(obj(["cells"], cells={"type": "object", "additionalProperties": value}), 2, 10)),
+              rows=arr(obj(["cells"], good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text), 2, 5)),
