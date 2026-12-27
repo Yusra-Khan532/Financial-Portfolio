@@ -1450,11 +1450,11 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     lead = " ".join(str(p.get("text") or "") for p in pieces if p.get("role") == "lead" or p.get("kind") in ("faq", "definition")
                     and p.get("role") == "lead")
     said = _stems(lead)
-    for t in terms:
-        name = _stems(re.sub(r"\([^)]{0,300}\)", " ", t)) - _GENERAL
-        if name and name <= said:
-            return None                                             # the lead speaks of the term: the reply stands
-    return doc
+    names = [n for n in (_stems(re.sub(r"\([^)]{0,300}\)", " ", t)) - _GENERAL for t in dict.fromkeys(terms)) if n]
+    named = [n for n in names if n <= said]
+    if named and (len(names) < 2 or len(named) == len(names)):
+        return None                                                 # the lead speaks of the term (of every term compared): the reply stands
+    return doc                                                      # EDU-02: one of four terms named in another sector's line is no comparison
 
 
 _CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^.]{0,80}:|\(FinLit Learn, Full report\)\s{0,2}$|"

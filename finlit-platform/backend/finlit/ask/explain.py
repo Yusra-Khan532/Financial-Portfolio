@@ -73,11 +73,15 @@ def answer_line(lines: Sequence[str]) -> Optional[str]:
     and one that carries a figure or is a Learn FAQ written for a question. None: no line answers. Pure: tested."""
     for line in _facts(lines):
         body = line[2:].strip()
-        if body.rstrip().endswith(":") or (_NOT_HELD.search(body) and not _faq_holds(body)):
-            continue
-        if figures_in(body) or _WRITTEN_FAQ.match(body):
-            return line
+        if body.rstrip().endswith(":") or (_NOT_HELD.search(body) and not _faq_holds(body)) or _SOURCES_CITE.search(body):
+            continue                            # EDU-26: a doc's list of sources and dates answers nothing (the coordinator, 17:48)
+        if figures_in(body) or _WRITTEN_FAQ.match(body) or _FAQ_CITE.search(body):
+            return line                         # a Learn FAQ's answer, read off its cite ("› Questions people ask ›"), with or without its question
     return None
+
+
+_SOURCES_CITE = re.compile(r"\(FinLit Learn: [^()]{0,300}? › Sources(?: and dates)?(?: ·| ›|\))")
+_FAQ_CITE = re.compile(r"\(FinLit Learn: [^()]{0,300}? › Questions people ask › ")
 
 
 def _key(f: Dict[str, Any]) -> Tuple[float, str]:
@@ -798,7 +802,7 @@ def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     rest = [y for b in blocks for y in b if not any(y is z for z in lead_block)]
     lead_doc = (_DOC.search(answer).group(1).strip() if _DOC.search(answer) else "")
     dropped = {y for y in rest if y.startswith("- ") and (_NOT_YET.search(y) or off_subject(y, question, lead_doc)
-                                                        or repeats_lead(y, answer))}
+                                                        or repeats_lead(y, answer) or _SOURCES_CITE.search(y))}   # EDU-26: no sources list
     # a block whose every point is in the lead or left out keeps no header of its own ("Where it stands, from FinLit's world market
     # screen ...:" over a dropped not-yet line must not stand over the next block's Learn piece)
     for b in blocks:

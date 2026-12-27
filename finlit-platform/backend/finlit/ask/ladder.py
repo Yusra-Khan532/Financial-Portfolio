@@ -3246,7 +3246,7 @@ def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Opti
         m = _VALUE_SRC.search(learn[0])
         if m:
             out.append(f"- The Nifty 50's P/E was {m.group(2)} on {m.group(5)}, with a P/B of {m.group(3)} and a dividend yield of {m.group(4)}%, "
-                       f"from FinLit's index feed as FinLit Learn records it (FinLit Learn: The equity risk premium › Sources · "
+                       f"from FinLit's index feed as FinLit Learn records it (FinLit Learn: The equity risk premium · "
                        f"finlitventures.com{learn[1]}).")
     if not out:
         return [f"- FinLit could not read the {ask['name']}'s valuation right now, so no P/E is given; nothing is guessed. Ask again in a few minutes."]
@@ -4456,6 +4456,9 @@ def attribute_unheld(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], q
     points = [x for x in lines if x.startswith("- ") and not _NOT_HELD_LINE.match(x)]
     if not points or any(speaks.search(x.partition(_LEARN_LINE)[0]) for x in points):
         return list(lines), []
+    from ..learn.search import is_asked
+    if any((faq_question_of(x) or "") and is_asked(question, faq_question_of(x) or "") for x in points):
+        return list(lines), []                  # REG-14: the FAQ written for this very question answers it, in whatever words (the coordinator, 17:48)
     return [x for x in lines if not x.startswith("- ") or _NOT_HELD_LINE.match(x)], points
 
 
@@ -4889,6 +4892,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         from .answergeneral import member_words
         got["text"] = member_words(got["text"])
     return got
+
 
 
 async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,

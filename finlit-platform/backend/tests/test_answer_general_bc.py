@@ -332,3 +332,39 @@ def test_the_reported_line_is_clean_english_or_the_old_sentence(q, line):
     # the coordinator (27 Dec 2026, 17:48, point 2): verb agreement, or the old sentence when it can't be built cleanly; "What is X" unheld
     # is "an explanation of X"
     assert D.to_text(G.honest(q, [])).split("\n")[0] == line
+
+
+def test_one_term_of_several_named_in_a_lead_is_no_comparison():
+    # the coordinator (27 Dec 2026, 17:48, point 5): EDU-02's Arka Group line names EBITDA only; the four meanings side by side, as FIS-04
+    q = "What is the difference between revenue, EBITDA, operating profit and net profit?"
+    arka = [{"kind": "fact", "role": "lead", "doc": "Education",
+             "text": "The unlisted Arka Group shows a school and college model: its combined EBITDA was ₹79.26 crore."}]
+    doc = G.meanings_instead(q, arka)
+    assert doc is not None and D.to_text(doc).startswith("Revenue (sales): ")
+    assert "FinLit holds no text comparing them." in D.to_text(doc)
+
+
+
+def test_the_faq_written_for_the_question_is_never_dropped_for_an_attribute():
+    # REG-14 (the coordinator, 27 Dec 2026, 17:48, point 6): "can a company" reads as eligibility; the FAQ written for the question stays
+    from finlit.ask import ladder
+    q = "What can a company do at GIFT City that it cannot do onshore?"
+    faq = ("- **What can a company do at GIFT City that it cannot do onshore?** A company in GIFT City's IFSC is treated as a non-resident. "
+           "(FinLit Learn: Investing outside India › Questions people ask › What can a company do at GIFT City that it cannot do onshore? · "
+           "27 Dec 2026, finlitventures.com/learn/economy/investing-outside-india#faq)")
+    lines = ["From FinLit Learn:", faq]
+    assert ladder.attribute_unheld(lines, [("search_documents", {})], q) == (lines, [])
+
+
+def test_a_sources_list_never_answers_and_a_faq_answer_does(monkeypatch):
+    # EDU-26 (the coordinator, 27 Dec 2026, 17:48, point 6): the NISM FAQ's answer leads, never the doc's list of sources and dates
+    from finlit.ask import explain
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    nism = ("- NISM's Series VIII equity derivatives exam has ten units: what derivatives are and how they trade. (FinLit Learn: Options "
+            "arithmetic › Questions people ask › Explain the NISM Series VIII equity derivatives syllabus in simple terms. · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/options#faq)")
+    src = ("- SEBI: circular of 1 Oct 2024; sebi.gov.in, read 24 Dec 2026. (FinLit Learn: Options arithmetic › Sources and dates · 27 Dec 2026, "
+           "finlitventures.com/learn/economy/options#src)")
+    assert explain.answer_line(["From FinLit Learn:", src, nism]) == nism
+    got = explain.compose("Explain the NISM Series VIII equity derivatives syllabus in simple terms.", ["From FinLit Learn:", nism, src])
+    assert got is not None and got["lines"][0] == nism and not any("Sources and dates" in x for x in got["lines"])
