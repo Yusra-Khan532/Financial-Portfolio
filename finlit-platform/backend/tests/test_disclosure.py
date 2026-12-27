@@ -159,6 +159,7 @@ async def test_an_etf_is_read_by_isin_with_its_one_plan(funds):
     assert f["ter"]["value"] == "0.44% a year"                                                 # filed under Direct by AMFI: still found
     assert f["aum"]["value"] == "₹40.56 crore" and f["minInvestment"]["value"].startswith("1 unit") and f["exitLoad"]["value"].startswith("None")
     assert "terRegular" not in f and f["trackingError"]["unavailable"]
+    assert f["trackingError"]["unavailable"] == "The fund house publishes it in the scheme's monthly factsheet."   # where to find it, in plain words
     assert await d.get_facts(funds.pool, "INF000000000") is None
 
 
