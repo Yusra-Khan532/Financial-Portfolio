@@ -96,9 +96,9 @@ def repeats(text: str, earlier: Sequence[str]) -> bool:
 
 
 def nothing_new(text: str) -> str:
-    """The reply when FinLit holds nothing beyond an earlier answer: the reply's own gap line, if it has one, then one plain line."""
+    """The reply when FinLit's search found only what an earlier answer said: the reply's own gap line, if it has one, then one plain line."""
     gap = next((l for l in str(text or "").split("\n") if _GAPLINE.search(l.strip())), "")
-    note = "FinLit holds nothing on this beyond its earlier answer above."
+    note = "FinLit found nothing to add to its earlier answer above."
     return (gap.strip() + "\n\n" + note) if gap else note
 
 
@@ -142,3 +142,21 @@ def tidy(text: str, intros: Iterable[str] = ()) -> str:
         out.append(line)
     tidied = "\n".join(out).strip()
     return tidied or str(text or "").strip()
+
+
+_REWORD = re.compile(r"\b(?:simpl(?:e|er|y|ify)|plain(?:er)?\s+(?:words|english|language)|easier|eli5|like i'?m|short(?:er)?|brief(?:ly)?|"
+                     r"in\s+short|summar(?:y|i[sz]e)|tl;?dr|longer|more\s+detail|in\s+detail|elaborate|expand|explain\s+(?:that|this|it)|"
+                     r"again|rephrase|reword|another\s+way|in\s+hindi|hinglish)\b", re.I)
+
+
+def asks_reword(question: str) -> bool:
+    """True when the question asks for the answer in another form (simpler, shorter, longer, "explain that"): "nothing to add" is no answer
+    to that, so the repeat check is not run (the coordinator, 27 Dec 2026). Pure: tested."""
+    return bool(_REWORD.search(question or ""))
+
+
+def same_question(a: str, b: str) -> bool:
+    """The same question asked again (case, spacing and end marks aside): it is answered again, never "nothing to add". Pure: tested."""
+    def norm(x: str) -> str:
+        return " ".join(re.sub(r"[^\w\s]", " ", (x or "").lower()).split())
+    return bool(norm(a)) and norm(a) == norm(b)

@@ -4,6 +4,7 @@ one way ("26 Dec 2026") and never ends a line at "…". Switch off, the reply is
 from __future__ import annotations
 
 import asyncio
+import types
 
 from finlit.ask import explain, ladder, present
 
@@ -86,7 +87,7 @@ def test_f8_a_reply_that_is_an_earlier_answer_again_is_found():
     gap3 = gap1.replace("What is happening with crude oil prices?", "Explain that to me like I am a beginner. (about crude oil)")
     assert present.repeats(gap3, ["Listed companies most exposed: …", gap1])
     assert not present.repeats("- Repo rate: 5.50%, as of 5 Dec 2026", [CARD])
-    assert present.nothing_new(gap3).endswith("FinLit holds nothing on this beyond its earlier answer above.")
+    assert present.nothing_new(gap3).endswith("FinLit found nothing to add to its earlier answer above.")
     assert present.nothing_new(gap3).startswith('FinLit does not hold a figure that answers this directly on "Explain that')
 
 
@@ -100,17 +101,17 @@ def test_f8_no_model_answers_again_without_the_card_then_says_nothing_new_is_hel
 
     monkeypatch.setattr(ladder, "_no_model", inner)
     monkeypatch.setattr(explain, "on", lambda: True)
-    got = asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[CARD]))
+    got = asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[("Which sectors do I hold?", CARD)]))
     assert seen == [True, False] and got["text"] == "- Megh Infosoft and Sindhu Bank sit in two sectors: IT and banks."
 
     async def same(gw, q, cards=True, **k):
         return {"rung": "data", "text": CARD, "calls": [], "tools": [], "pages": [], "followups": ["What is P/E?", "Who owns MEGH?"]}
 
     monkeypatch.setattr(ladder, "_no_model", same)
-    got = asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[CARD]))
-    assert got["text"] == "FinLit holds nothing on this beyond its earlier answer above." and "followups" not in got
+    got = asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[("Which sectors do I hold?", CARD)]))
+    assert got["text"] == "FinLit found nothing to add to its earlier answer above." and "followups" not in got
     monkeypatch.setattr(explain, "on", lambda: False)
-    assert asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[CARD]))["text"] == CARD
+    assert asyncio.run(ladder.no_model(None, "Which sectors am I missing?", earlier=[("Which sectors do I hold?", CARD)]))["text"] == CARD
 
 
 def test_f16_a_chip_the_reply_already_answers_is_dropped():
@@ -122,8 +123,48 @@ def test_f16_a_chip_the_reply_already_answers_is_dropped():
     assert present.chips(["What is ROE?"], "- ROE of 14% is above the sector's 12%.") == ["What is ROE?"]   # used, not explained
 
 
-def test_earlier_answers_are_the_assistant_turns_newest_first():
+def test_earlier_answers_are_the_assistant_turns_newest_first_each_with_its_question():
     from finlit.ask import carryover
     hist = [{"role": "user", "content": "a"}, {"role": "assistant", "content": "one"}, {"role": "user", "content": "b"},
             {"role": "assistant", "content": "two"}]
-    assert carryover.earlier_answers(hist) == ["two", "one"] and carryover.earlier_answers([]) == []
+    assert carryover.earlier_answers(hist) == [("b", "two"), ("a", "one")] and carryover.earlier_answers([]) == []
+
+
+def test_f8_the_same_question_again_or_a_request_to_reword_is_answered_again(monkeypatch):
+    # the coordinator's review of #2774: a re-ask ("What is Titan's price?" twice, a chip pressed twice) is answered again; "explain that
+    # simply" asks for another form, and "nothing to add" is no answer to it
+    seen = []
+
+    async def same(gw, q, cards=True, **k):
+        seen.append(cards)
+        return {"rung": "data", "text": CARD, "calls": [], "tools": [], "pages": []}
+
+    monkeypatch.setattr(ladder, "_no_model", same)
+    monkeypatch.setattr(explain, "on", lambda: True)
+    got = asyncio.run(ladder.no_model(None, "which sectors am I missing", earlier=[("Which sectors am I missing?", CARD)]))
+    assert got["text"] == present.tidy(CARD, (ladder.DATA_INTRO_NO_MODEL,)) and seen == [True]
+    for q in ("Explain that simply", "Can you make it shorter?", "Say it in more detail"):
+        seen.clear()
+        got = asyncio.run(ladder.no_model(None, q, earlier=[("Which sectors am I missing?", CARD)]))
+        assert "nothing to add" not in got["text"] and seen == [True], q
+    assert not present.asks_reword("Which sectors am I missing?")
+
+
+def test_f8_both_passes_share_one_deadline(monkeypatch):
+    calls = []
+
+    async def slow(gw, q, cards=True, seconds=12.0, **k):
+        calls.append((cards, seconds))
+        return {"rung": "data", "text": CARD, "calls": [], "tools": [], "pages": []}
+
+    monkeypatch.setattr(ladder, "_no_model", slow)
+    monkeypatch.setattr(explain, "on", lambda: True)
+    clock = iter([100.0, 104.0])                                    # the first pass took 4 s of 12: the second gets what is left
+    monkeypatch.setattr(ladder, "time", types.SimpleNamespace(monotonic=lambda: next(clock)))
+    asyncio.run(ladder.no_model(None, "Which sectors am I missing?", seconds=12.0, earlier=[("Which sectors do I hold?", CARD)]))
+    assert calls[0] == (True, 12.0) and calls[1][0] is False and abs(calls[1][1] - 8.0) < 1e-9
+    calls.clear()
+    clock = iter([100.0, 110.5])                                    # 1.5 s left: the second pass is not tried
+    monkeypatch.setattr(ladder, "time", types.SimpleNamespace(monotonic=lambda: next(clock)))
+    got = asyncio.run(ladder.no_model(None, "Which sectors am I missing?", seconds=12.0, earlier=[("Which sectors do I hold?", CARD)]))
+    assert calls == [(True, 12.0)] and got["text"] == "FinLit found nothing to add to its earlier answer above."
