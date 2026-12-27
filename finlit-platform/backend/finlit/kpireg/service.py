@@ -360,6 +360,35 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     ("AKUMS", "rnd_spend", "2026-09-30", 5.0): "the 5 of \"the last 5 years\", not an R&D spend",
     ("PIRAMALFIN", "gnpa", "2025-09-30", 29.4): "a \"Stage 3\" row of about 30% (not the lender's gross NPA), and its third column put on Q2 FY26",
     ("INDIGO", "passengers", "2026-06-30", 10000000.0): "\"over 10 million domestic passengers\": domestic only and not an exact figure",
+    # the results-filing audit (27 Dec 2026, from the live read of 26 Dec 16:07Z): every sentence-type quote and every industry reader's value
+    ("BAJAJ-AUTO", "vol_cv", "2026-09-30", 100.0): "\">100k units\": a bound, and 100 for 100,000",
+    ("LICI", "persistency_13m", "2026-09-30", 61.0): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("LICI", "persistency_13m", "2026-06-30", 67.58): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("LICI", "persistency_13m", "2025-09-30", 48.33): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("CHOLAFIN", "car", "2026-09-30", 30.0): "from \"as of 30th September 2026, was at 20.62%\": the date's 30 read as a figure and 20.62 put on the year-earlier quarter",
+    ("CHOLAFIN", "car", "2025-09-30", 20.62): "from \"as of 30th September 2026, was at 20.62%\": the date's 30 read as a figure and 20.62 put on the year-earlier quarter",
+    ("SAMMAANCAP", "lcr", "2026-09-30", 30.0): "the 30 of \"September 30, 2026\" in a note, not a coverage ratio",
+    ("SAMMAANCAP", "lcr", "2025-09-30", 30.0): "the 30 of \"September 30, 2026\" in a note, not a coverage ratio",
+    ("SHRIRAMFIN", "lcr", "2026-06-30", 30.0): "the 30 of \"September 30, 2026\" in the sentence that gives 303.84% for Q2 FY27",
+    ("SARTELE", "towers", "2026-09-30", 1800.0): "\"crossed 1,800+ towers\": a bound, not the count",
+    ("ISFT", "stores", "2026-09-30", 123.0): "\"123 Stores, Inc.\": a company's name",
+    ("BHARATCOAL", "coal_mt", "2026-09-30", 3.0): "the note number \"3.\" opening the line",
+    ("BHARATCOAL", "coal_mt", "2026-06-30", 3.0): "the note number \"3.\" opening the line",
+    ("BHARATCOAL", "coal_mt", "2026-03-31", 3.0): "the note number \"3.\" opening the line",
+    ("COALINDIA", "coal_offtake_mt", "2025-12-31", 546.0): "\"(546 Mill Te)\": a nine-month figure, not the quarter's",
+    ("ADANIPORTS", "cargo_mt", "2026-09-30", 47.0): "the list number 47 before a subsidiary's name",
+    ("JUBLFOOD", "stores", "2026-06-30", 400.0): "\"upgrading approximately 400 ... stores\": a plan and a bound, not the store count",
+    ("RBA", "stores", "2026-09-30", 137.0): "\"PT SBI operates 137 outlets in Indonesia as on March\": a subsidiary, at another date",
+    ("SAPPHIRE", "stores", "2026-09-30", 5.0): "the note number \"5.\" opening the line",
+    ("SPECIALITY", "stores", "2026-09-30", 2.0): "the note number 2 opening the line",
+    ("TRAVELFOOD", "ssg", "2026-09-30", 4.0): "the note number \"4.\" opening the line",
+    ("WESTLIFE", "stores", "2026-09-30", 2.0): "the list number 2 before a subsidiary's name",
+    ("NMDC", "ore_production_mt", "2026-09-30", 9.0): "\"within 9 months\": a duration",
+    ("NMDC", "ore_production_mt", "2026-06-30", 9.0): "\"within 9 months\": a duration",
+    ("GESHIP", "vessels", "2026-09-30", 2.0): "the note number \"2)\" opening the line",
+    ("GESHIP", "vessels", "2026-06-30", 2.0): "the note number \"2)\" opening the line",
+    ("GESHIP", "vessels", "2025-12-31", 69.2): "\"Impairment on certain ships ... 69.20\": an amount, not a vessel count",
+    ("SHREEJISPG", "vessels", "2026-06-30", 5.0): "the note number \"5.\" opening the line",
 }
 
 
@@ -381,6 +410,7 @@ WITHHELD_FIGURES: Dict[Tuple[str, str, str, float], str] = {
        for e, v in (("2026-09-30", 22.0), ("2026-06-30", 17.0), ("2025-09-30", 21.0))},
     ("SUNPHARMA", "rnd_pct", "2026-09-30", 4.8): _UNPROVEN + " (four figures, none named as the quarter's)",
     ("UFO", "screens", "2026-09-30", 3946.0): _UNPROVEN + " (the advertising footprint, which may include partners' screens)",
+    ("ROHLTD", "rooms", "2026-09-30", 11000.0): _UNPROVEN + " (\"11,000 rooms.\" with nothing else on the line)",
 }
 # a model row (company_kpis) names its measure; the registry's KPI id it feeds (Kpi.sources) is what the lists above are keyed by
 _KPI_OF_MEASURE: Dict[str, str] = {}
