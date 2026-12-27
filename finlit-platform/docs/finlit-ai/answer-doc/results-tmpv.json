@@ -1037,7 +1037,8 @@
    "text": "Tata Motors Passenger Vehicles made a {np.now} in the Sep 2026 quarter, after {why.0} of exceptional charges at JLR, against a profit of {np.then} a year earlier, which held {disc.then} from discontinued operations.",
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s3"
    ]
   },
   {
@@ -1358,6 +1359,7 @@
    "text": "Jul–Sep 2026 revenue rose {say0.0} to {say0.1}, but it reported a loss of {say0.2} after {say0.3} of exceptional charges for JLR job cuts and write-downs.",
    "source": "s3",
    "sources": [
+    "s2",
     "s3"
    ]
   },
@@ -1378,7 +1380,8 @@
     ]
    },
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {

@@ -140,7 +140,7 @@ def evidence(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
             add(x["text"] if b["kind"] == "quote" else x["what"], x["source"], "filing", x.get("about"))
     for b in doc["blocks"]:
         for x in b["items"] if b["kind"] == "points" else [b] if b["kind"] in ("howtoread", "definition") else []:
-            if str((sources.get(x.get("source")) or {}).get("link") or "").startswith("/learn/"):
+            if str((sources.get(x.get("source")) or {}).get("link") or "").startswith(("/learn/", "/glossary")):
                 add(" ".join(str(x[k]) for k in ("claim", "text", "meaning") if x.get(k)), x["source"], "finlit")
     return out
 

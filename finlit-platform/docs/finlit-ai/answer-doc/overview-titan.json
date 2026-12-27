@@ -8,21 +8,13 @@
  },
  "private": false,
  "cells": {
-  "b.0": {
+  "apart.0": {
    "value": "54%",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s2",
    "display": "54%"
-  },
-  "b.1": {
-   "value": "₹1,722 crore",
-   "unit": "text",
-   "period": "Jul–Sep 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "₹1,722 crore"
   },
   "q.rev.now": {
    "value": 20614.0,
@@ -295,40 +287,6 @@
     ]
    }
   },
-  "q.op.eff": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+₹1,109 crore",
-   "short": "+1,109",
-   "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
-    "inputs": [
-     "q.op.now",
-     "q.op.then"
-    ]
-   }
-  },
-  "q.op.effby": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "₹1,109 crore",
-   "short": "1,109",
-   "derived": {
-    "formula": "the size of the amount",
-    "op": "size",
-    "inputs": [
-     "q.op.eff"
-    ]
-   }
-  },
   "q.roce.now": {
    "value": 47.0,
    "unit": "pct",
@@ -589,8 +547,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. It had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: higher operating profit added {q.op.effby}.",
+   "text": "Titan Company sells Tanishq jewellery, watches and eyewear. It had sales of {y.rev.now} in FY26, and a net profit of {y.np.sizenow}. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, or {apart.0} without a one-time gain.",
    "sources": [
+    "s1",
+    "s2",
     "s3",
     "s5"
    ]
@@ -609,13 +569,12 @@
      "about": "years"
     },
     {
-     "claim": "Titan said profit excluding a non-operating fair-value gain rose {b.0} to {b.1}.",
-     "about": "quarter",
-     "meaning": "The reported change was a rise of {q.np.by}; other income was {q.ois.now} of the quarter's profit before tax."
+     "claim": "In the latest quarter, operating profit grew far faster than sales.",
+     "meaning": "Sales were {q.rev.by} higher and operating profit {q.op.by} higher; FinLit's figures don't show why.",
+     "about": "finding"
     }
    ],
    "sources": [
-    "s2",
     "s3",
     "s5"
    ]
@@ -813,7 +772,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "How much of the profit comes from other income.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {

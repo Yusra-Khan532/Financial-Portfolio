@@ -21,6 +21,6 @@ def checked(sym: str, registry: Any) -> Any:
     kpis = (company or {}).get("kpis") if isinstance(company, dict) else None
     if not allowed or not isinstance(kpis, dict):
         return None
-    kept = {k: [c for c in cells or [] if isinstance(c, dict) and c.get("quarter") in allowed[k]] for k, cells in kpis.items() if k in allowed}
-    kept = {k: v for k, v in kept.items() if v}
+    kept = {k: [c for c in cells or [] if isinstance(c, dict) and (c.get("quarter") in allowed[k] or (c.get("value") is None and c.get("status") != "filed"))] for k, cells in kpis.items() if k in allowed}
+    kept = {k: v for k, v in kept.items() if any(c.get("value") is not None for c in v)}          # a blank shows no figure: it stays, to say what is missing
     return {**registry, "company": {**company, "kpis": kept}} if kept else None        # type: ignore[dict-item]

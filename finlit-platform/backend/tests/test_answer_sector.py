@@ -65,3 +65,59 @@ def test_it_is_sent_through_the_one_door(monkeypatch):
     monkeypatch.setattr(S.companies, "named_in", none)
     doc = asyncio.run(S.build(None, DEFENCE, levels=ALL))
     assert doc["type"] == "sector" and D.validate(doc) == [] and all(b.get("sources") for b in doc["blocks"] if b["kind"] in ("verdict", "table", "twosides", "watch"))
+
+
+def test_line_one_gives_the_size_the_growth_and_a_risk_and_the_table_the_largest_with_their_figures():
+    doc = X.sector(DEFENCE, ALL)
+    assert D.said(block(doc, "verdict")["text"], doc["cells"]) == (
+        "The aerospace and defence industry makes what India's armed forces fly, sail, fire and see with. The sector's 33 listed companies are worth \u20b99,51,752 crore; sales grew 23.3% in "
+        "Jul\u2013Sep 2026, at a 22.0% operating margin. A main risk is order timing and one buyer.")
+    t = block(doc, "table")
+    rows = {r["cells"]["name"]["text"]: {k: D.said("{" + c["cell"] + "}", doc["cells"]) if "cell" in c else c.get("text") for k, c in r["cells"].items()} for r in t["rows"]}
+    assert rows["Bharat Electronics"] == {"name": "Bharat Electronics", "does": "State-owned, makes radars, missile systems and other defence electronics.", "value": "\u20b93,09,204 crore", "growth": "26.5%", "margin": "27.9%"}
+    assert "Astra Microwave Products" in rows and "Zen Technologies" in rows and not any("company report" in n for n in rows)
+    worth = [float(re.sub(r"[^\d.]", "", r["value"])) for r in rows.values()]
+    assert worth == sorted(worth, reverse=True)
+    assert all(len(s.split()) <= 34 for s in re.split(r"(?<=[.])\s", block(doc, "definition")["text"]))
+    c = block(doc, "chart")
+    assert c["x"] == ["FY19", "FY25", "FY26"] and c["series"][0]["values"] == [10746.0, 23622.0, 38424.0] and c["note"] == "FY20 to FY24 are not held."
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_growth_and_margin_are_of_the_newest_quarter_over_when_the_report_was_written(name):
+    doc = X.sector(f"Explain the {name} sector in India", ALL)
+    when = {c["period"][:12] for k, c in doc["cells"].items() if k in ("size.growth", "size.margin") or k.endswith((".g", ".m")) and k.startswith("n")}
+    assert when <= {"Jul\u2013Sep 2026"}, when
+
+
+def test_the_companies_table_leaves_no_larger_one_out_and_says_why_sales_swung():
+    doc = X.sector("Explain the aerospace and defence sector in India and the companies in it", ("free", "paid"))
+    t = next(b for b in doc["blocks"] if b["kind"] == "table")
+    assert t["title"] == "Its eight largest listed companies, by market value" and [bool(r.get("detail")) for r in t["rows"]] == [False] * 6 + [True] * 2
+    sigma = next(r for r in t["rows"] if r["cells"]["name"]["text"] == "Sigma Advanced Systems")
+    assert sigma["cells"]["does"] == {"blank": "not in FinLit's reports"} and "cell" in sigma["cells"]["value"]
+    assert "Data Patterns (India)'s quarter was weak after a strong year." in t["note"] and "Zen Technologies' revenue swings with orders." in t["note"]
+
+
+def test_largest_is_claimed_only_when_the_report_proves_it():
+    def snap(sym, name, worth):
+        return f'<h3><a href="/stocks/{sym}">{name}</a></h3><p>{name} makes parts. Worth \u20b9{worth} Cr on 20 Dec 2026.</p>'
+
+    class R:
+        def __init__(self, lead, *held):
+            self.text = f"<p>{lead}</p>" + "".join(snap(*h) for h in held)
+
+        def body(self, key):
+            return self.text
+    rows, got = [{"cells": {"name": {"text": "Alpha"}}}, {"cells": {"name": {"text": "Beta"}}}], [{"_": "900"}, {"_": "500"}]
+    says = "The 3 largest listed companies by value."
+    held = [("AAA", "Alpha", "900"), ("BBB", "Beta", "500")]
+    assert X._largest(R(says, *held, ("CCC", "Gamma", "400")), rows, got) is True
+    assert X._largest(R(says, *held, ("CCC", "Gamma", "600")), rows, got) is False and X._largest(R("Some of its companies.", *held), rows, got) is False
+
+
+@pytest.mark.parametrize("q, note", [("Explain the IT sector in India and the companies in it", "Coforge bought Encora in 2026, so its sales are not like for like."),
+                                     ("Explain the pharma sector in India and its companies", "Torrent Pharma merged JB Chemicals from 8 Jul 2026, so its sales are not like for like.")])
+def test_sales_that_jumped_with_a_business_bought_say_so(q, note):
+    doc = X.sector(q, ("free", "paid"))
+    assert D.validate(doc) == [] and note in next(b for b in doc["blocks"] if b["kind"] == "table")["note"]

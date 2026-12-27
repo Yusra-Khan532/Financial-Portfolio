@@ -138,7 +138,8 @@ def test_every_sentence_given_to_a_free_member_stands_in_a_free_section(sym):
 
 @pytest.mark.parametrize("sym, went, said", [
     ("DIXON", "down", "after a smaller fair-value gain on its Aditya Infotech stake than a year earlier"), ("DIXON", "up", ""), ("TMPV", "loss", "after {why.0} of exceptional charges at JLR"),
-    ("SUNPHARMA", "down", "after a {why.0} one-time loss"), ("MARUTI", "down", "")])
+    ("SUNPHARMA", "down", "after a {why.0} one-time loss"), ("MARUTI", "down", "and the company named commodity costs linked to the West Asia conflict and losses on its investments"),          # stated by the company: told in line one (the coordinator, 27 Dec)
+    ("ITC", "down", "as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026"), ("ITC", "up", ""), ("HDFCBANK", "up", "")])
 def test_the_reason_a_report_gives_for_the_quarter_follows_the_result(sym, went, said):
     from finlit.ask import answerfill, companywords
     doc = answerfill._Doc(sym)
@@ -157,3 +158,62 @@ def test_a_figure_carried_from_a_report_keeps_its_own_period_and_a_year_is_never
     doc = F._Doc("X")
     said = W.as_cells(doc, words, "Q", doc.source("FinLit Learn"), "t.")
     assert said and {c["display"]: c["period"] for c in doc.cells.values()} == want
+
+
+def test_the_reason_the_company_gave_stands_in_line_one_no_stronger_than_the_report_tells_it():
+    import json
+    from pathlib import Path
+    root = Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc"
+    line = lambda n: D.to_text(json.loads((root / f"{n}.json").read_text())).split("\n\n")[0]          # noqa: E731
+    assert "in the Sep 2026 quarter, as its cigarette segment profit fell 27% after the excise of 1 Feb 2026" in line("results-itc")
+    assert "and the company said its oil-to-chemicals earnings rose 68% on refining margins" in line("results-reliance") and "68% on refining margins" in line("lately-reliance")
+    assert "and the company named commodity costs linked to the West Asia conflict and losses on its investments" in line("results-maruti")
+    assert "excise" not in line("results-itc-free")                      # the sentence stands in a section that plan does not open
+
+
+def test_a_stated_reason_is_used_only_for_its_own_quarter_and_the_way_profit_went():
+    w = {"does": {"name": "Acme"}, "beside": [], "said": [{"text": "Acme said its paint earnings rose 12% on higher volumes.", "quarters": ["Jul\u2013Sep 2026"], "section": "cos", "title": "", "report": "R", "date": "2026-12-20", "link": "/learn/x"}]}
+    assert W.cause(F._Doc(), w, "2026-09-30", "up") == "and the company said its paint earnings rose {why.0} on higher volumes"
+    assert W.cause(F._Doc(), w, "2026-09-30", "down") == "" and W.cause(F._Doc(), w, "2026-06-30", "up") == ""
+
+
+def test_a_gain_inside_other_income_is_named_beside_its_quarter_and_on_the_bars():
+    d = F.results("DIXON", "Dixon Technologies", who("DIXON")["fin"], words=W.company_words("DIXON", ("free", "paid")))
+    assert "Not like for like: a large one-off gain is inside Mar 2025; a fair-value gain is inside Sep 2025. Other income was also far above its usual size in Jun 2026; FinLit doesn't hold what it was." == block(d, "chart")["note"]
+    assert "How much other income is left without fair-value gains." in D.to_text(d) and "recovers. It made" not in D.to_text(d)
+    plain = F.results("DIXON", "Dixon Technologies", who("DIXON")["fin"])
+    assert "How much of the profit comes from other income." in D.to_text(plain) and "Whether other income recovers" not in D.to_text(plain)
+
+
+def test_what_the_company_said_of_its_own_growth_lies_behind_the_sales():
+    w = W.company_words("ETERNAL", ALL)
+    d = F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=w)
+    assert D.validate(d) == [] and "Blinkit's net order value rose 79% to \u20b920,940 crore in Jul\u2013Sep 2026 and it added 308 dark stores to reach 2,751, Eternal said on 21 Oct 2026" in D.to_text(d)
+    assert "Blinkit" not in D.to_text(F.results("ETERNAL", "Eternal", who("ETERNAL")["fin"], words=W.company_words("ETERNAL", ("free",))))
+
+
+def test_line_one_carries_what_the_reports_set_beside_the_quarter():
+    def line(s, name, words=None):
+        d = F.results(s, name, who(s)["fin"], words=words if words is not None else W.company_words(s, ALL))
+        assert D.validate(d) == [], D.validate(d)
+        return D.said(d["blocks"][0]["text"], d["cells"])
+    assert "on revenue up 77.6%: Blinkit's net order value rose 79%" in line("ETERNAL", "Eternal")
+    # a fall is no companion of a rise: what added and what took come first, and only then what points the other way
+    bank = F.results("HDFCBANK", "HDFC Bank", who("HDFCBANK")["fin"], lender="bank", words=W.company_words("HDFCBANK", ALL))
+    said = D.said(bank["blocks"][0]["text"], bank["cells"])
+    assert said.index("added \u20b94,211 crore") < said.index("took \u20b94,868 crore") < said.index("It also reported lower treasury income.") and "while" not in said
+    # another quarter's profit in the sentence, or a fall: nothing is carried
+    w = {"facts": [{"text": "HDFC Bank's net profit was \u20b99,999 Cr; the bank reported lower treasury income.", "section": "faq", "title": "", "quarters": [], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": {"text": "x", "name": "HDFC Bank"}}
+    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "20,700") == ("", "") and W.lies(F._Doc("X"), w, "2026-09-30", "down", "9,999") == ("", "")
+    assert W.lies(F._Doc("X"), w, "2026-09-30", "up", "9,999") == ("against", "it also reported lower treasury income")
+
+
+@pytest.mark.parametrize("text, went, no", [("after lower treasury income", "up", True), ("on refining margins", "up", False), ("after lower costs", "up", False), ("after higher sales", "down", True),
+                                            ("after a smaller fair-value gain on its stake than a year earlier", "down", False), ("after higher interest cost", "loss", False),
+                                            ("after higher sales and lower margins", "down", False)])
+def test_a_reason_that_points_against_the_move_never_stands_as_its_reason(text, went, no):
+    assert W.against(text, went) is no
+    said = {"up": "rose", "down": "fell", "loss": "fell"}[went]
+    w = {"said": [{"text": f"Its net profit {said} 5.0% in Jul\u2013Sep 2026 {text}.", "section": "quarter", "title": "", "quarters": ["Jul\u2013Sep 2026"], "report": "Banks", "date": "2026-12-18", "link": "/learn/x"}], "does": None}
+    if no:
+        assert W.cause(F._Doc("X"), w, "2026-09-30", went) == ""

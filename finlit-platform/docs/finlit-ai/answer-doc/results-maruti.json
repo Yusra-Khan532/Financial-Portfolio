@@ -856,9 +856,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Maruti Suzuki's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower other income took away the most: {oi.effby} of the {pbt.effby} fall in profit before tax.",
+   "text": "Maruti Suzuki's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, and the company named commodity costs linked to the West Asia conflict and losses on its investments.",
    "sources": [
-    "s1"
+    "s1",
+    "s2",
+    "s4"
    ]
   },
   {
@@ -1092,7 +1094,8 @@
    "text": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
    "source": "s2",
    "sources": [
-    "s2"
+    "s2",
+    "s4"
    ]
   },
   {
@@ -1169,7 +1172,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether other income recovers.",
+     "measure": "How much of the profit comes from other income.",
      "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {
@@ -1203,6 +1206,12 @@
      "id": "s3",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Automobiles, company snapshots",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles?view=full"
     }
    ]
   },

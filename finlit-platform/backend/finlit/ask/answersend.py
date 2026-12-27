@@ -21,6 +21,7 @@ from . import (
     answeradvice,
     answercompare,
     answerconcept,
+    answerdebt,
     answerdoc,
     answerfill,
     answerholders,
@@ -88,7 +89,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the mix document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
-    if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
+    # the one company named may be a REIT itself, on the list like any other: "what is a REIT, and how do Embassy's payouts compare?"
+    trust = len(named) == 1 and answertopic.asked(question) == "reit" and re.search(r"\bREIT\b|\btrust\b", str(await _listed(gw, named[0]) or ""), re.I)
+    if answertopic.asked(question) and (not named or trust):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
         if answertopic.asked(question) == "rural":
             doc = answertopic.rural(await _calls(pool, [s for s, _ in answertopic.RURAL]), tuple(levels))
         else:
@@ -103,6 +106,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         if faults:
             log.warning("ask: the sector document is not sent: %s", "; ".join(faults[:3]))
         return answerdoc.with_sources(doc) if doc and not faults else None
+    if not named and answerdebt.asked(question):           # "which Nifty 50 companies cut their debt the most over three years?"
+        return await _debts(gw, pool, question)
     if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
         return await _ranked(gw, pool, question)
     held = answerholders.asked(question) if len(named) < 2 else None
@@ -159,7 +164,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":
         c = await _company(gw, syms[0], pool, quote=question, levels=levels)
-        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"], c["words"])
+        doc = answerfill.results(c["symbol"], c["name"], c["fin"], c["registry"], question, c["lender"], plan["sides"], c["next"], c["said"], c["words"], inside=True)
     else:
         return None
     faults = answerdoc.validate(doc) if doc else []
@@ -169,6 +174,19 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
 
 
 _PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
+
+
+async def _debts(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
+    ask = answerdebt.asked(question) or {}
+    try:
+        doc = answerdebt.ranked(ask, *await answerdebt.read(gw, pool, ask))
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the ranking by borrowings is not made (%s)", type(e).__name__)
+        return None
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the ranking by borrowings is not sent: %s", "; ".join(faults[:3]))
+    return doc if doc and not faults else None
 
 
 async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -261,6 +279,11 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     if key == "it":
         got = await _read(gw, "/api/indices/NIFIT/history", "FinLit's index history", {"years": 2})
         return {"it": (got or {}).get("rows")}
+    if key == "pledge":                                    # the newest promoter filings across companies, as filed
+        return {"filed": (await _read(gw, "/api/insider", "The insider trades", {"limit": "200"}) or {}).get("rows")}
+    if key == "owners":                                    # the large banks one by one, from each one's own filings
+        got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ownership", "The shareholding") for s, _ in answertopic.LARGE_BANKS))
+        return {"banks": {s: b for (s, _), b in zip(answertopic.LARGE_BANKS, got, strict=True)}}
     return {}
 
 
@@ -365,7 +388,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
         read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(),
-        read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change") else nothing(),
+        read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change", "holders") else nothing(),
         read(f"/api/stocks/{sym}/events", "The filings") if more in ("lately", "dividends") else nothing(),
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
         read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation") else nothing(),
@@ -383,6 +406,9 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
             "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers, "insights": insights}
 
 
+INTERNAL = frozenset({"reason"})          # kept on a document for the word writer (answerfill.results), never sent to the page
+
+
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:
     """The answer's stream with its document before `done`, and the document's own words as its text: one answer, never two. The text the old
     path writes is held back until it is known whether a document comes; without one it goes out as it was written. Any response that is no
@@ -393,7 +419,8 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
 
     async def stream() -> AsyncIterator[Any]:
         async def filled() -> Optional[Dict[str, Any]]:
-            return await asyncio.wait_for(make(), READ_SECONDS)
+            doc = await asyncio.wait_for(make(), READ_SECONDS)
+            return {k: v for k, v in doc.items() if k not in INTERNAL} if isinstance(doc, dict) else doc
         task = asyncio.ensure_future(filled())
         held: List[Any] = []
         sent = False                                       # the document went out while the old path was still writing

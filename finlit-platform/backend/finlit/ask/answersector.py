@@ -91,6 +91,7 @@ def _text(raw: str) -> str:
 class _Report:
     def __init__(self, doc_id: str, levels: Sequence[str]) -> None:
         d = pack.doc(doc_id, "full") or {}
+        self.id = doc_id
         self.title, self.path, self.as_of = d.get("title") or "", d.get("path") or "", str(d.get("as_of"))[:10]
         self.open = {s["key"]: s for s in d.get("sections") or [] if s.get("access") in levels}
         self.doc = F._Doc("")
@@ -159,22 +160,50 @@ def _point(head: str, told: str) -> str:
     return f"{head.replace(': ', ', ')}: {told}" if head else told
 
 
+def _bare(text: str, name: str) -> str:
+    """What a company does, without its name again: the row starts with it."""
+    left = re.sub(r"^\([A-Z&]{2,10}\) ", "", text.removeprefix(name).lstrip(" ,"))
+    left = re.sub(r"^is state-owned and ", "state-owned; ", left)
+    left = re.sub(r"^is (?=an? |the |one |[A-Z])", "", left)
+    left = re.sub(r"^(of the [^,]{3,40}), is (?=an? |the )", r"\1, ", left)
+    return left[:1].upper() + left[1:] if left != text and left else text
+
+
 def _kept(does: Any) -> Optional[Dict[str, Any]]:
     return {"quarters": [], "title": "company snapshots", **does} if does else None
+
+
+def _snapshot_line(r: _Report, name: str, body: str) -> Optional[Dict[str, Any]]:
+    """What the report's snapshot opens with, up to its first figure: "The largest bank by interest earned and loans, majority-owned by the government"."""
+    first = re.sub(r"\s*\([^)]*\)", "", _text(body)).split(". ")[0]
+    line = re.split(r",? (?:and )?(?:about )?worth \u20b9|,? with \d|; |: |,? \d", first)[0].rstrip(" ,.")
+    line = re.sub(r",? about$", "", line)
+    named = body.lstrip().startswith(("<b>", "<p><b>")) or re.match(r"(?:The|An?|India's|Makes|Sells|Runs|Builds) ", line)          # its bold opening, or a sentence that says what it is
+    if not named or not 3 <= len(line.split()) <= 24 or re.search(r"\d", line) or D.CAUSAL.search(line) or re.search(r" (?:and|with|of|in|at|by|the|a|to|about)$", line):
+        return None
+    sec = r.open["cos"]
+    return {"text": line + ".", "name": name, "quarters": [], "title": str(sec.get("title") or "company snapshots"), "report": r.title, "date": r.as_of, "link": f"{r.path}?view=full"}
 
 
 def _companies(r: _Report, levels: Sequence[str]) -> Tuple[List[Tuple[str, str, Optional[Dict[str, Any]]]], Dict[str, str]]:
     """The listed companies the open parts of the report name, in its order, each with what it does where a report says it."""
     seen: Dict[str, str] = {}
+    snaps = W._snapshots(r.body("cos"))                    # the report's own snapshots, which it sets in order of value; else the companies its open parts name
+    for sym, name, _ in snaps if len(snaps) >= 5 else ():
+        seen.setdefault(sym, name)
     for key in ("key", "overview", "cos"):
         for sym, name in re.findall(r'<a [^>]*href="/stocks/([A-Z0-9&_-]+)"[^>]*>(.*?)</a>', html.unescape(r.body(key))):
-            seen.setdefault(sym, re.sub(r"^Open the (.+) company report$", r"\1", _text(name)))
+            said = re.sub(r"^Open the (.+) company report$", r"\1", _text(name))
+            if not re.search(r"\b(?:open|report)\b", said, re.I):          # a link's own words ("Open the company report") are no company's name
+                seen.setdefault(sym, said)
     out: List[Tuple[str, str, Optional[Dict[str, Any]]]] = []
     for sym, name in list(seen.items())[:MOST_NAMES]:
         try:
             out.append((sym, name, _kept(W.company_words(sym, levels).get("does"))))
         except Exception:                                  # noqa: BLE001 (one report that cannot be read leaves that company's line out)
             out.append((sym, name, None))
+    bodies = {s: (n, b) for s, n, b in snaps}
+    out = [(s, n, d or (_snapshot_line(r, *bodies[s]) if s in bodies else None)) for s, n, d in out]
     return out, {name: f"/stocks/{sym}" for sym, name in list(seen.items())[:MOST_NAMES]}
 
 
@@ -194,6 +223,165 @@ def _watch(r: _Report) -> List[Dict[str, Any]]:
     return out
 
 
+_Q = r"(?:Jan|Apr|Jul|Oct)\u2013(?:Mar|Jun|Sep|Dec) \d{4}"
+_SIZE = re.compile(r"\b(\d+) listed (?!compan(?:y|ies) in five)[^.]{0,130}?worth \u20b9 ?([\d,]+) Cr(?: together)?(?: on (\d{1,2} \w{3} \d{4})| \( (\d{1,2} \w{3} \d{4}) ?\))")
+_NO_PROFIT = r"(?:(?!profit|loss|deposits|credit)[^;])"
+_GROWTH = tuple(re.compile(rx) for rx in (
+    rf"\b(?:[Rr]evenue|sold|took in|interest earned)\b{_NO_PROFIT}{{0,90}}?\u20b9[\d,]+ Cr{_NO_PROFIT}{{0,60}}?\b(?:(up) ([\d.]+%) on a year earlier|()([\d.]+%) more than a year earlier)",
+    r"\u20b9[\d,]+ Cr of revenue in " + _Q + r", (up) ([\d.]+%) on a year earlier",
+    r"\b[Rr]evenue of the \d+ [^.;]{0,70}?\b(rose) ([\d.]+%) to \u20b9"))
+_MARGIN = re.compile(r"\b(?:combined )?operating margin (?:was|of) ([\d.]+%)(?:(?= in (" + _Q + r"))|(?=,? against [\d.]+% (?:a year earlier|in )))")
+
+
+SHOWN = 6
+_WORDS = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+
+
+def _ends(quarter: str) -> str:
+    """"Jul-Sep 2026" -> "2026-09-28": near enough to its last day to set two quarters, or a quarter and a date, in order."""
+    return f"{quarter[-4:]}-{ {'Mar': '03', 'Jun': '06', 'Sep': '09', 'Dec': '12'}[quarter[4:7]]}-28"
+
+
+def _figures(r: _Report) -> Dict[str, str]:
+    """How large the sector is, how fast its companies' sales grew and what they kept, each a cell with its date, from the report's highlights."""
+    text, out = _text(r.body("key")), {}
+    quarters = re.findall(_Q, text)
+    over = [x for x in quarters if _ends(x) <= r.as_of]        # the newest quarter that was over when the report was written
+    q = max(over, key=_ends) if over else ""
+    m = _SIZE.search(text)
+    if m:
+        src, day = r.source("key"), m[3] or m[4]
+        r.doc.cells["size.n"] = D.cell(m[1], "text", f"on {day}", src)
+        r.doc.cells["size.value"] = D.cell(f"\u20b9{m[2]} crore", "text", f"on {day}", src)
+        out["size"] = "{size.n} listed companies are worth {size.value}"
+    for s in W._split(text):
+        if q not in s:
+            continue
+        g = next((g for g in (rx.search(s) for rx in _GROWTH) if g), None)
+        if g and "growth" not in out:
+            r.doc.cells["size.growth"] = D.cell(next(x for x in g.groups() if x and x.endswith("%")), "text", f"{q} against a year earlier", r.source("key"))
+            out["growth"] = "{size.growth}"
+        k = _MARGIN.search(s)
+        if k and "margin" not in out and k[2] in (None, q):
+            r.doc.cells["size.margin"] = D.cell(k[1], "text", q, r.source("key"))
+            out["margin"] = "{size.margin}"
+    return {**out, "quarter": q, "what": "revenue" if "financial-services" in r.id else "sales"}
+
+
+def _sized(f: Dict[str, str], cells: Dict[str, Any]) -> List[str]:
+    """The figures in a sentence, longest first."""
+    grew = f"{f['what']} grew {f['growth']} in {f['quarter']}" if "growth" in f else ""
+    kept = f"the operating margin was {f['margin']}" if "margin" in f else ""
+    out = []
+    if "size" in f:
+        out += [f"The sector's {f['size']}; {grew}{', at ' + ('an ' if D.said(f['margin'], cells).startswith(('8', '11.', '18')) else 'a ') + f['margin'] + ' operating margin' if kept else ''}." if grew else "", f"The sector's {f['size']}; {grew}." if grew else "", f"The sector's {f['size']}."]
+    elif grew:
+        out += [f"The sector's {grew}{', at ' + ('an ' if D.said(f['margin'], cells).startswith(('8', '11.', '18')) else 'a ') + f['margin'] + ' operating margin' if kept else ''}.", f"The sector's {grew}."]
+    return [t for t in out if t]
+
+
+def _short_sentences(text: str) -> str:
+    """A long list of the report's, told in shorter sentences: the same words, cut where it has a semicolon."""
+    out = []
+    for s in W._split(text):
+        parts = s.split("; ")
+        m = re.match(r"((?:Its|The) [\w ]{0,20}companies) (build|make|sell|run|provide|produce) ", s)
+        if len(s.split()) <= 34 or len(parts) < 2:
+            out.append(s)
+        elif len(parts) == 2 and not parts[1].startswith(("and ", "or ")):
+            out += [parts[0] + ".", parts[1][0].upper() + parts[1][1:]]
+        elif len(parts) >= 4 and m:
+            half = len(parts) // 2
+            out += ["; ".join(parts[:half - 1] + [f"and {parts[half - 1]}"]) + ".", f"They also {'make' if m[2] == 'build' else m[2]} " + "; ".join(parts[half:])]
+        else:
+            out.append(s)
+    return " ".join(out)
+
+
+_WORTH = re.compile(r"\b[Ww]orth \u20b9 ?([\d,]+) Cr\b|\bAt \u20b9 ?([\d,]+) Cr it is the\b")
+_ROW_GROWTH = re.compile(r"\b[Rr]evenue (?:was |of )?\u20b9[\d,]+ Cr \(([+\u2212][\d.]+%)|\b[Rr]evenue (rose|fell) ([\d.]+%) to|\b[Rr]evenue was \u20b9[\d,]+ Cr, (up|down) ([\d.]+%)")
+_ROW_MARGIN = re.compile(r"\boperating margin (?:of |was )?([\d.]+%)|\b(?:an?|at an?) ([\d.]+%) (?:operating )?margin")
+
+
+def _numbers(r: _Report, text: str, sym: str, quarter: str) -> Dict[str, str]:
+    """One company's market value, sales growth and margin from its snapshot, each only where the snapshot gives it for this very quarter."""
+    out, k = {}, "n" + re.sub(r"[^a-z0-9]", "", sym.lower())
+    day = re.search(r"\d{1,2} \w{3} \d{4}", text)
+    m = _WORTH.search(text)
+    if m:
+        r.doc.cells[f"{k}.v"] = D.cell(f"\u20b9{m[1] or m[2]} crore", "text", f"on {day[0]}" if day else f"report of {D.day(r.as_of)}", r.source("cos"))
+        out["value"], out["_"] = f"{k}.v", (m[1] or m[2]).replace(",", "")
+    if quarter and re.search(rf"\bQuarters are {re.escape(quarter)} unless stated", _text(r.body("cos"))) and quarter not in text:
+        text = f"{quarter} {text}"
+    at = text.find(quarter) if quarter else -1
+    if at < 0:
+        return out
+    later = re.search(rf"\b(?:{_Q}|FY\d\d)\b", text[at + len(quarter):])
+    part = text[at:at + len(quarter) + (later.start() if later else len(text))]
+    g, o = _ROW_GROWTH.search(part), _ROW_MARGIN.search(part)
+    if g:
+        r.doc.cells[f"{k}.g"] = D.cell((g[1] or (g[3] or g[5] if (g[2] or g[4]) in ("rose", "up") else f"{g[2] or g[4]} {g[3] or g[5]}")).lstrip("+"), "text", f"{quarter} against a year earlier", r.source("cos"))
+        out["growth"] = f"{k}.g"
+    if o:
+        r.doc.cells[f"{k}.m"] = D.cell(o[1] or o[2], "text", quarter, r.source("cos"))
+        out["margin"] = f"{k}.m"
+    return out
+
+
+def _largest(r: _Report, rows: Sequence[Dict[str, Any]], got: Sequence[Dict[str, str]]) -> bool:
+    """Whether the report proves that no listed company outside these rows is worth more than the smallest of them: it says its snapshots are the
+    largest by value, and none of the snapshots left out is worth more."""
+    body = r.body("cos")
+    if not re.search(r"\blargest listed companies by (?:market )?value\b", _text(body)[:400]):
+        return False
+    shown, least = {x["cells"]["name"]["text"] for x in rows}, min(float(g["_"]) for g in got)
+    for _, name, text in W._snapshots(body):
+        m = _WORTH.search(_text(text))
+        if name not in shown and (not m or float((m[1] or m[2]).replace(",", "")) > least):
+            return False
+    return True
+
+
+_SWINGS = re.compile(r"\b(?:revenue swings with (?:orders|deliveries)|quarter was weak after a strong year)\b")
+_JOINED = re.compile(r"\b(bought|merged) ([A-Z][\w&'-]*(?: [A-Z][\w&'-]*){0,3}) (?:in ((?:\w{3} )?20\d\d)|from (\d{1,2} \w{3} 20\d\d))")
+SWING = 50.0
+
+
+def _swung(r: _Report, rows: Sequence[Dict[str, Any]], snaps: Dict[str, str], companies: Sequence[Tuple[str, str, Any]]) -> str:
+    """Under the table, for each company whose sales moved by more than half in the quarter: what its snapshot says of it, else that nothing is held."""
+    said, none = [], []
+    for x in rows:
+        c = r.doc.cells.get((x["cells"].get("growth") or {}).get("cell") or "")
+        v = re.search(r"[\d.]+", str((c or {}).get("value") or ""))
+        if not v or float(v[0]) <= SWING:
+            continue
+        name = x["cells"]["name"]["text"]
+        text = snaps.get(next((s for s, w, _ in companies if w == name), ""), "")
+        m, j = _SWINGS.search(text), _JOINED.search(text)
+        if j:                                              # a business joined in the year: its sales are in the newer quarter only
+            said.append(f"{name} {j[1]} {j[2]} {'in ' + j[3] if j[3] else 'from ' + j[4]}, so its sales are not like for like.")
+        else:
+            (said if m else none).append(f"{F.whose(name)} {m[0]}." if m else name)
+    if none:
+        said.append(f"One quarter's sales can swing a lot, as at {none[0] if len(none) == 1 else ', '.join(none[:-1]) + ' and ' + none[-1]}.")
+    return " ".join(said)
+
+
+def _years(r: _Report) -> Optional[Dict[str, Any]]:
+    """A driver the report gives three years or more of, as bars; the years between that it doesn't give are named, never filled."""
+    for head, sents in _paras(r.body("drivers")):
+        for s in sents:
+            m = re.search(r"from \u20b9([\d,]+) Cr in FY(\d\d) to \u20b9([\d,]+) Cr in FY(\d\d) and (?:a record )?\u20b9([\d,]+) Cr in FY(\d\d)", s)
+            if m and head and len(head.split()) <= 3 and int(m[2]) < int(m[4]) < int(m[6]):
+                ys = [int(m[i]) for i in (2, 4, 6)]
+                gap = [f"FY{a + 1} to FY{b - 1}" if b - a > 2 else f"FY{a + 1}" for a, b in zip(ys, ys[1:]) if b - a > 1]
+                src = r.source("drivers")
+                return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"{head}, in the years FinLit holds", "x": [f"FY{y}" for y in ys],
+                        "series": [{"name": head, "values": [float(m[i].replace(",", "")) for i in (1, 3, 5)]}], "source": src, "sources": [src],
+                        **({"note": f"{' and '.join(gap)} {'are' if 'to' in gap[0] or len(gap) > 1 else 'is'} not held."} if gap else {})}
+    return None
+
+
 @D.finished
 def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
     """The document, or None: no sector is asked for as a whole, or its report's opening can't be told."""
@@ -209,30 +397,62 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
         return None
     risks, drivers = r.headed("risk"), r.headed("drivers")
     heads = [_low(h) for h, _ in risks if h and ": " not in h and " and " not in h and not re.match(r"(?:One|Two)\b", h)] or [_low(h) for h, _ in risks if h]
-    tries = [f"{first} Among its main risks are {heads[0]} and {heads[1]}."] if len(heads) > 1 else []
+    size = _figures(r)
+    chief = next((_low(h) for h, _ in risks if h and ": " not in h and not re.match(r"(?:One|Two)\b", h) and not re.search(r"\b(?:slow|fall|rise|fail|drop)$", h)), heads[0] if heads else "")          # one risk alone may hold an "and"
+    tries = [f"{first} {t} One of the main risks is {chief}." for t in _sized(size, r.doc.cells)[:1]] if heads else []
+    tries += [f"{first} {t} A main risk is {chief}." for t in _sized(size, r.doc.cells)] if heads else []
+    tries += [f"{first} {t}" for t in _sized(size, r.doc.cells)]
+    tries += [f"{first} Among its main risks are {heads[0]} and {heads[1]}."] if len(heads) > 1 else []
     tries += [f"{first} One of its main risks is {heads[0]}."] if heads else []
     verdict = next((t for t in tries if D.words_in(t, r.doc.cells) <= F.VERDICT_WORDS), first)
     rest = r.short("overview", paras[0][1][taken:], 110)
-    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict, "source": r.source("overview")}, {"kind": "scope", "text": f"From FinLit's report on {name}, {D.day(r.as_of)}."}]
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict, "source": r.source("overview")}, {"kind": "scope", "text": f"From FinLit's report on {name}, {D.day(r.as_of)}." + (" Growth and margin are of the companies whose results it adds up." if "{size.growth}" in verdict else "")}]
     if rest:
-        blocks.append({"kind": "definition", "term": "What these companies do", "text": rest, "source": r.source("overview")})
+        blocks.append({"kind": "definition", "term": "What these companies do", "text": _short_sentences(rest), "source": r.source("overview")})
     chain = next(((h, s) for h, s in paras[1:] if re.search(r"\bchain\b|\bhow (?:it|the)\b|\bwho\b|\bparts?\b|\bkinds?\b", h, re.I)), None)
     if chain:
         told = r.short("overview", chain[1], 105)
         if told:
             blocks.append({"kind": "howtoread", "title": chain[0], "text": told, "source": r.source("overview")})
     companies, links = _companies(r, levels)
-    rows = []
+    if not any(t in verdict for t in ("{size.growth}", "{size.value}")) and size.get("size"):       # line one had no room for them: they are told straight after it
+        blocks[1]["text"] += f" The sector's {size['size']}."
+    snaps = {s: _text(t) for s, _, t in W._snapshots(r.body("cos"))}
+    held = {sym: _numbers(r, snaps[sym], sym, size["quarter"]) for sym, _, _ in companies if sym in snaps}
+    rows: List[Dict[str, Any]] = []
     for sym, who, does in companies:
         text = W.carried(r.doc, does, f"c{re.sub(r'[^a-z0-9]', '', sym.lower())}.") if does else ""
-        if text and "{" not in text:
-            rows.append({"cells": {"name": {"text": who}, "does": {"text": text}}, "good": "none"})
+        if not text and (held.get(sym) or {}).get("value"):          # large enough to be named here, though no report says what it makes: never left out in silence
+            rows.append({"cells": {"name": {"text": who}, "does": {"blank": "not in FinLit's reports"}}, "good": "none", "_": held[sym]})
+        elif text and "{" not in text:
+            rows.append({"cells": {"name": {"text": who}, "does": {"text": _bare(text, does["name"])}}, "good": "none", "_": held.get(sym) or {}})
             W.sourced(r.doc, does)
+    got = [x.pop("_") for x in rows]
     if len(rows) >= 3:
-        blocks.append({"kind": "table", "title": "The listed companies its report names first", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "does", "label": "What it does", "type": "text", "priority": 1}],
+        columns = [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "does", "label": "What it does", "type": "text", "priority": 1}]
+        title = "The listed companies its report names first"
+        if re.search(r"\blargest (?:listed (?:\w+ )?companies )?by (?:market )?value\b", _text(r.body("cos"))[:400]):
+            title = "Large listed companies its report covers"
+        if all("value" in g for g in got):
+            order = sorted(range(len(rows)), key=lambda i: -float(got[i]["_"]))
+            rows, got = [rows[i] for i in order], [got[i] for i in order]
+            count = _WORDS.get(len(rows), str(len(rows)))
+            title = f"Its {count.lower()} largest listed companies, by market value" if _largest(r, rows, got) else f"{count} of its listed companies, largest first"
+        for key, label, priority in (("value", "Market value", 2), ("growth", f"Sales growth, {size['quarter']}", 1), ("margin", f"Operating margin, {size['quarter']}", 3)):
+            if sum(key in g for g in got) * 4 >= len(rows) * 3 and not (key == "margin" and hit[0].endswith(("--banks", "--finance", "--insurance"))):
+                columns.append({"key": key, "label": label, "type": "number", "priority": priority})
+                for x, g in zip(rows, got):
+                    x["cells"][key] = {"cell": g[key]} if key in g else {"blank": "not held"}
+        for x in rows[SHOWN:]:                             # six at first sight, the rest one press away
+            x["detail"] = True
+        swung = _swung(r, rows, snaps, companies) if any(c["key"] == "growth" for c in columns) else ""
+        blocks.append({"kind": "table", "title": title, "columns": columns, **({"note": swung} if swung else {}),
                        "rows": rows, "source": r.source("overview")})
     if len(drivers) >= 2 and len(risks) >= 2:
         blocks.append({"kind": "twosides", "left": {"title": "What drives it", "points": [_point(*d) for d in drivers]}, "right": {"title": "The main risks", "points": [_point(*x) for x in risks]}, "source": r.source("risk")})
+    chart = _years(r) if "drivers" in r.open else None
+    if chart:
+        blocks.append(chart)
     watch = _watch(r)
     if watch:
         blocks.append({"kind": "watch", "items": watch})

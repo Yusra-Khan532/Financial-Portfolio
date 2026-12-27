@@ -113,7 +113,10 @@
   },
   {
    "kind": "scope",
-   "text": "Larsen & Toubro: its order book at 30 Sep 2026."
+   "text": "Larsen & Toubro: its order book at 30 Sep 2026.",
+   "sources": [
+    "s5"
+   ]
   },
   {
    "kind": "keyfigures",

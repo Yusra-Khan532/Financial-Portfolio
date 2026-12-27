@@ -1037,14 +1037,24 @@
    "basis": null,
    "source": "s3",
    "display": "18.5%"
+  },
+  "why.0": {
+   "value": "27%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "27%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+   "text": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
    "sources": [
-    "s1"
+    "s1",
+    "s2",
+    "s5"
    ]
   },
   {
@@ -1336,7 +1346,8 @@
    ],
    "sources": [
     "s2",
-    "s3"
+    "s3",
+    "s5"
    ]
   },
   {
@@ -1446,6 +1457,12 @@
      "id": "s4",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Fast Moving Consumer Goods, risks and who is most exposed",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/map/fast-moving-consumer-goods?view=full"
     }
    ]
   },

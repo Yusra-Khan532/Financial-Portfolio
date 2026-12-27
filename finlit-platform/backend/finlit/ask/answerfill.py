@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import companyblock as B
@@ -101,13 +101,17 @@ class _Doc:
         self.symbol = symbol
         self.cells: Dict[str, Any] = {}
         self.sources: List[Dict[str, Any]] = []
+        self.told = ""                                     # the source of the report's sentence carried last
 
-    def source(self, name: str, **more: Any) -> str:
+    def source(self, name: str, words: str = "", **more: Any) -> str:
+        """The source's id. `words`: what was read there, so that a block that tells it is given this source though it holds none of its figures."""
         item = {"name": name, **{k: v for k, v in more.items() if v}}
         for s in self.sources:
             if {k: v for k, v in s.items() if k != "id"} == item:
+                s.words += (words,) if words and words not in s.words else ()                                        # type: ignore[attr-defined]
                 return s["id"]
-        self.sources.append({"id": f"s{len(self.sources) + 1}", **item})
+        self.sources.append(D.Source({"id": f"s{len(self.sources) + 1}", **item}))
+        self.sources[-1].words = (words,) if words else ()                                                          # type: ignore[attr-defined]
         return self.sources[-1]["id"]
 
     def put(self, cid: str, c: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -246,6 +250,19 @@ class _Lines:
             return ""
         return f", which held a one-off {'gain' if v > 0 else 'charge'} of {self.size('exc', when)}"
 
+    def know(self, doc: "_Doc", words: Any) -> None:
+        """What FinLit's reports say was inside other income in a quarter: a gain on an investment, which the results lines do not name."""
+        self.reports, self.gains = doc, companywords.gains(words)
+
+    def gain(self, when: str) -> str:
+        """"a fair-value gain", held in that quarter's other income by a report of FinLit's, or ''."""
+        i = self.at.get(when)
+        got = getattr(self, "gains", {}).get(companywords.quarter_name(self.q["ends"][i])) if i is not None and self.span == "quarter" else None
+        if not got:
+            return ""
+        companywords.sourced(self.reports, {**got[1], "text": f"which held {got[0]}"})
+        return got[0]
+
     def low(self, key: str) -> str:
         """The line's name inside a sentence."""
         n = self.names[key].split(" (")[0].split(",")[0]
@@ -343,12 +360,14 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     drop = (then("oi") or 0) - (v("oi") or 0)
     fell = (then("pbt") or 0) - (pbt or 0)
     if not lender and oi is not None and op is not None and drop > 0 and fell > 0 and drop >= 0.2 * fell and oi < op:
-        out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}.", "other income fell", "Whether other income recovers.", "What is other income?", about="other income"))
+        out.append(Finding(False, drop, f"Less came from other income. It was {x.c('oi')}, {x.by('oi', when)} less than {'a year earlier' if when == 'then' else 'the quarter before'}{f', which held {x.gain(when)}' if x.gain(when) else ''}.", "other income fell",
+                           f"How much other income is left without {x.gain(when).split(' ', 1)[1]}s." if x.gain(when) else "How much of the profit comes from other income.", "What is other income?", about="other income"))
     elif not lender and a is not None and b is not None and max(a, b) >= 20 and abs(a - b) >= 3 and pbt:
         out.append(Finding(False, abs(a - b) / 100 * pbt, f"Without other income it would have made a loss before tax. That income was {x.c('oi')}, more than the whole {x.c('pbt')} of profit before tax{x.held(when)}.",
                            "without other income it would have made a loss", "How much of the profit comes from other income.", "What is other income?", about="other income") if a > 100 else
                    Finding(a < b, abs(a - b) / 100 * pbt, f"Profit leaned {'less' if a < b else 'more'} on other income. That income was {x.c('ois')} of profit before tax, "
-                           f"against {x.c('ois', when)}{tail}{x.held(when)}.", f"profit leaned {'less' if a < b else 'more'} on other income", "How much of the profit comes from other income.",
+                           f"against {x.c('ois', when)}{tail}{x.held(when)}{f'. It includes {x.gain(chr(110) + "ow")}' if x.gain('now') else ''}.", f"profit leaned {'less' if a < b else 'more'} on other income",
+                           f"How much other income is left without {x.gain('now').split(' ', 1)[1]}s." if x.gain("now") else "How much of the profit comes from other income.",
                            "What is other income?", about="other income"))
     opn, below = v("op"), (v("fin") or 0) + (v("dep") or 0)
     if not lender and opn is not None and 0 < opn < below and v("fin") is not None and v("dep") is not None:
@@ -755,12 +774,60 @@ def _without(d: _Doc, words: Any, end: Any) -> str:
     return ""
 
 
+def _reason(d: _Doc, kind: str, text: str) -> Optional[Dict[str, Any]]:
+    """What line one gives beside the result, kept apart for the word writer (never sent to the page): "cause" (what a report says it came after),
+    "beside" (what grew with it, no cause) or "without" (the company's own figure with no one-time gain in it). None when no report holds one."""
+    return {"kind": kind, "text": text, "measure": "np", "source": d.told} if text and d.told else None
+
+
+def plain(table: Optional[Dict[str, Any]], apart: str) -> None:
+    """The net profit row says what it did without a one-time gain, as line one does."""
+    for r in (table or {}).get("rows") or []:
+        if r["cells"]["name"].get("text") == "Net profit" and "means" in r["cells"]:
+            r["cells"]["means"] = {"text": f"What is left for shareholders. The change is {apart[3:]}."}
+
+
 def went(x: _Lines) -> str:
     """How the quarter's net profit stands: "loss", "up" or "down"."""
     return "loss" if (x.v("np") or 0) < 0 else "up" if (x.pct("np") or 0) > 0 else "down"
 
 
-def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "") -> str:
+def lies(d: Any, words: Any, end: Any, x: _Lines, mark: Callable[[str], str] = str) -> Tuple[str, bool]:
+    """(words that follow the result: "on sales up 77.6%: Blinkit's net order value rose 79%", whether they are about its sales), or ('', False)."""
+    np = x.v("np")
+    if np is None or x.main != "then":
+        return "", False
+    kind, told = companywords.lies(d, words, end, went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")))
+    if kind == "sales":
+        return (f"on {x.low('rev')} up {mark(x.by('rev'))}: {told}", True) if (x.pct("rev") or 0) > 0 else ("", False)
+    return (told, False) if kind != "against" else ("", False)
+
+
+def also(d: Any, words: Any, x: _Lines) -> str:
+    """"It also reported lower treasury income": what a report says of the quarter that points the other way from its result; '' without one."""
+    np = x.v("np")
+    if np is None or x.main != "then":
+        return ""
+    kind, told = companywords.lies(d, words, x.q["ends"][x.q["i"]], went(x), re.sub(r"[^\d,]", "", D.show(round(abs(np)), "inr_cr")), "also")
+    return told[0].upper() + told[1:] if kind == "against" and told else ""
+
+
+def turned(x: _Lines) -> str:
+    """"without one-off items, the loss before tax narrowed to Rs 5,499 crore, from Rs 5,565 crore": said wherever the result is, when leaving the
+    one-off items out turns the way it went; '' when it goes the same way, or no one-off item is held."""
+    if x.main is None or not (x.v("exc") or x.v("exc", x.main)):
+        return ""
+    a, b, p, q = x.v("pbx"), x.v("pbx", x.main), x.v("pbt"), x.v("pbt", x.main)
+    if a is None or b is None or p is None or q is None or a == b or p == q or (a > b) == (p > q) or abs(a - b) < 0.001 * abs(b):
+        return ""
+    if a < 0 and b < 0:
+        return f"without one-off items, the loss before tax {'narrowed' if a > b else 'widened'} to {x.size('pbx')}, from {x.size('pbx', x.main)}"
+    if a >= 0 and b > 0:
+        return f"without one-off items, profit before tax {_moved(x.pct('pbx') or 0)} {x.by('pbx')}"
+    return f"without one-off items, the result before tax was {x.c('pbx')}, against {x.c('pbx', x.main)}"
+
+
+def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False, turn: str = "", more: str = "") -> str:
     """The result, then its main finding with the other side in the same breath."""
     period, now = x.period("now"), x.v("np")
     if now is None:
@@ -780,12 +847,23 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter"
     if x.main is None:
         return lead + ". FinLit holds no earlier quarter to compare it with."
+    if turn:                                               # leaving the one-offs out turns the story: that is said before anything else
+        one = x.v("exc") or 0
+        with_ = f"{lead}, with a one-off {'gain' if one > 0 else 'charge'} of {x.size('exc')} in it" if one else lead
+        whole = turn[0].upper() + turn[1:]
+        rest = "" if re.match(r"One-off", moved) else moved.split(", but ")[0]
+        return next(t for t in (f"{with_}. {whole}. {rest}.", f"{with_}. {whole}.", f"{lead}. {whole}.", f"{lead}.") if ". ." not in t and D.words_in(t, x.d.cells) <= VERDICT_WORDS)
     if without and D.words_in(f"{lead}. {without}", x.d.cells) <= VERDICT_WORDS:          # the result with a one-time gain in it is never left standing alone
         return f"{lead}. {without}"
+    shorter = re.sub(r" but higher other costs took away (\{[\w.]+\})\. Those are .*", r" but running costs, bad loans and insurance payouts took \1 more" if x.insures else r" but running costs and money set aside for bad loans took \1 more", moved)
+    if more and moved and not cause:                       # what moved it, both ways, and only then what a report adds that points the other way
+        for t in (f"{lead}. {shorter}. {more}.", f"{lead}. {shorter}."):
+            if D.words_in(t, x.d.cells) <= VERDICT_WORDS:
+                return t
     if cause and D.words_in(f"{lead}, {cause}", x.d.cells) <= VERDICT_WORDS:               # the reason a report holds stands with the result; the parts of the change after it, where they fit
         head, vs, rest = lead.partition(", against ")
         lead = f"{head}, {cause}{vs}{rest}"
-        return f"{lead}. {moved}." if moved and D.words_in(f"{lead}. {moved}.", x.d.cells) <= VERDICT_WORDS else f"{lead}."
+        return next((f"{lead}. {t}." for t in ((moved, shorter, shorter.split(", more than the whole ")[0]) if beside else (moved,)) if t and D.words_in(f"{lead}. {t}.", x.d.cells) <= VERDICT_WORDS), f"{lead}.")
     good, bad = next((f for f in found if f.good), None), next((f for f in found if not f.good), None)
     up = was is None or now >= was
     a, b = (good, bad) if up else (bad, good)
@@ -864,6 +942,7 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
     else:
         low, high = min(held), max(held)
         title = f"{name} has {'stayed between' if high <= 1.25 * low else 'ranged from'} {at_end('low', low)} {'and' if high <= 1.25 * low else 'to'} {at_end('high', high)} over {n} quarters"
+    more: List[str] = []
     if not note:
         ones: Dict[str, List[str]] = {}
         for k, v in zip(idx, vals):
@@ -871,9 +950,20 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
                 o = _at(q["rows"], f, k)
                 if o and k is not None and v is not None and abs(o) >= MATERIAL * abs(v):
                     ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])
-        note = "Not like for like: " + "; ".join(f"a large {what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "." if ones else ""
+        for k, v in zip(idx, vals):                       # a gain inside other income, which a report of FinLit's names
+            got = getattr(x, "gains", {}).get(companywords.quarter_name(q["ends"][k])) if k is not None and v is not None else None
+            if got:
+                ones.setdefault(got[0].removeprefix("a "), []).append(q["periods"][k])
+                more.append(companywords.sourced(x.reports, got[1]))
+        note = "Not like for like: " + "; ".join(f"a {'' if what.endswith('value gain') else 'large '}{what} is inside {' and '.join(', '.join(ps).rsplit(', ', 1))}" for what, ps in ones.items()) + "." if ones else ""
+        told_ = {p for ps in ones.values() for p in ps}
+        oi = {k: _at(q["rows"], "other_income", k) or 0 for k in idx if k is not None}
+        usual = sorted(abs(v) for v in oi.values())[len(oi) // 2] if oi else 0
+        far = [q["periods"][k] for k, v in oi.items() if x.kind == "company" and v >= 3 * usual > 0 and v >= 0.25 * abs(_at(q["rows"], "profit_before_tax", k) or 0) and q["periods"][k] not in told_]
+        if far:
+            note = f"{note} Other income was also far above its usual size in {' and '.join(', '.join(far).rsplit(', ', 1))}; FinLit doesn't hold what it was.".strip().replace(" also", " also" if ones else "")
     return {"kind": "chart", "title": title, "form": "bar", "unit": "inr_cr", "x": [q["periods"][k] if k is not None else _back(q["ends"][q["i"]], b) for k, b in zip(idx, back)],
-            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, "marks": [i for i, b in enumerate(back) if b in (0, 12) and vals[i] is not None], **({"note": note} if note else {})}
+            "series": [{"name": name, "values": vals, "loss": True}], "source": x.src, **({"sources": list(dict.fromkeys([x.src, *more]))} if more else {}), "marks": [i for i, b in enumerate(back) if b in (0, 12) and vals[i] is not None], **({"note": note} if note else {})}
 
 
 # how to read a quarter of this kind of company: the method in plain words, with the Glossary entry it rests on
@@ -897,8 +987,9 @@ _INSURES = re.compile(r"\binsurance\b[^.;]{0,60}\b(?:arms?|subsidiar\w+)\b|\bsub
 
 
 def results(sym: str, name: str, fin: Any, registry: Any = None, question: str = "", lender: Any = False,
-            sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None, reasons: Any = None, words: Any = None) -> Optional[Dict[str, Any]]:
-    """The document for a quarter's results, whole; None when the quarter is not held (the answer then takes another road). `lender`: "bank",
+            sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None, reasons: Any = None, words: Any = None, inside: bool = False) -> Optional[Dict[str, Any]]:
+    """`inside`: with `reason`, what line one gives beside the result, for the word writer (answersend takes it off before the page gets the document).
+    The document for a quarter's results, whole; None when the quarter is not held (the answer then takes another road). `lender`: "bank",
     "nbfc" or False."""
     q = quarter_of(fin, asked_quarter(question))
     if q is None:
@@ -908,6 +999,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     ended = D.day(q["ends"][q["i"]])
     x = _Lines(d, q, kind, d.source(f"{RESULTS_SRC}, quarter ended {ended}", link=f"/stocks/{sym}#financials"))
     x.insures = kind == "bank" and any(_INSURES.search(w["text"]) for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])])
+    x.know(d, words)
     rows = _rows(x)
     measures = _measure_rows(x, registry, question, 4 if kind != "company" else max(0, min(3, MOST_ROWS - len(rows))))
     if len(rows) + len(measures) > MOST_ROWS:
@@ -1010,9 +1102,20 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
     cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
+    reason = _reason(d, "cause", cause)
     without = _without(d, words, q["ends"][q["i"]]) if main == "then" else ""
+    beside = main == "then" and not cause and not without          # no report gives the reason itself: what stands beside it, and still what moved the profit
+    if beside:
+        cause, sales = lies(d, words, q["ends"][q["i"]], x)
+        for f in found if sales else ():                   # what grew with the sales is held; why the profit grew faster is not
+            f.text = f.text.replace(UNKNOWN, "FinLit's reports on its industry don't say why")
+        reason = _reason(d, "beside", cause)
+    apart = companywords.apart(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
+    if apart:
+        reason = _reason(d, "without", apart)
+        plain(blocks.get("table"), apart)
     verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
-                       cause, without)
+                       cause, without, beside, turned(x), also(d, words, x) if beside else "")
     # what line one already gives is not told again under the bars
     given = [D.said(t, d.cells).rstrip(".") for t in (cause, without) if t and t.rstrip(".") in verdict]
     rest = [w for w in behind if not any(g in re.sub(r"\bCr\b", "crore", w["text"]) for g in given)]
@@ -1020,6 +1123,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["told"] = companywords.told(d, "What lies behind the quarter", [("", w) for w in rest]) if rest else None
     body = [blocks[k] for kind_ in BLOCKS["results"] for k in (("told", "quote", kind_) if kind_ == "twosides" else () if kind_ == "quote" else (kind_,)) if blocks.get(k)]          # the why stands straight after the bars
     return {"v": D.VERSION, "type": "results", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": d.cells,
+            **({"reason": reason} if inside else {}),
             "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": text + "."}, *body, {"kind": "sources", "items": d.sources},
                        {"kind": "followups", "items": [{"text": t} for t in follow[:3]]}]}
 

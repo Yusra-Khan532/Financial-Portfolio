@@ -166,7 +166,7 @@ def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None
     if len(items) >= 2:
         blocks["timeline"] = {"kind": "timeline", "title": "What the company filed in that time", "items": items}
     elif items:
-        points.append({"claim": f"One filing that can bear on a price came in that time: {items[0]['what'].lower()}, on {D.day(items[0]['date'])}.", "meaning": items[0]["why"]})
+        points.append({"claim": f"One filing that can bear on a price came in that time: {items[0]['what'].lower()}, on {D.day(items[0]['date'])}.", "meaning": items[0]["why"], "source": items[0]["source"]})
     if len(points) >= 2:
         blocks["points"] = {"kind": "points", "title": "What the prices show", "items": points[:5]}
     tiles = [{"name": f"Share price, {D.day(rows[b][0])}", "cell": "px.now", "change": "px.chg", "good": "up"}]

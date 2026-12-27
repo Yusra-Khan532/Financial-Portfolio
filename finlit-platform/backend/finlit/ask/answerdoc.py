@@ -416,6 +416,25 @@ def _strings(x: Any) -> List[str]:
     return [w for v in inner for w in _strings(v)]
 
 
+class Source(dict):                                       # type: ignore[type-arg]
+    """One item of a document's source list, with the words it was read from: a report's line often holds no figure, so no cell says which block
+    rests on it. The words stay with the server; they are no part of the document."""
+    words: Tuple[str, ...] = ()
+
+
+def _runs(text: Any, n: int = 5) -> set:
+    """Every run of n words in a text, as a reader sees them."""
+    w = re.findall(r"[\w\u20b9%.,&'-]*\w%?", re.sub(r"\bCr\b", "crore", str(text or "")).lower())
+    w = [x.strip(".,'") for x in w]
+    return {tuple(w[i:i + n]) for i in range(max(1, len(w) - n + 1))} if w else set()
+
+
+def _told_words(b: Any) -> List[str]:
+    if isinstance(b, dict):
+        return [t for k, v in b.items() if k not in ("kind", "source", "sources", "cell", "id", "link") for t in _told_words(v)]
+    return [t for v in b for t in _told_words(v)] if isinstance(b, list) else [b] if isinstance(b, str) else []
+
+
 def _block_sources(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     """Every source a block rests on: its cells', those of the figures a cell was worked out from, and those its items name."""
     out: List[str] = []
@@ -439,16 +458,24 @@ def with_sources(doc: Any) -> Any:
     if not isinstance(doc, dict):
         return doc
     short_claims(doc.get("blocks") or [], doc.get("cells") or {})
-    order = [x["id"] for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or []]
+    listed = [x for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or []]
+    order, cited = [x["id"] for x in listed], set()
+    known = {x["id"]: [_runs(w) for w in x.words] for x in listed if isinstance(x, Source) and x.words}
     for b in doc.get("blocks") or []:
         if b.get("kind") not in ("sources", "followups"):
             held = {*_block_sources(b, doc.get("cells") or {}), *(b.get("sources") or [])}
+            runs = set().union(*(_runs(said(t, doc.get("cells") or {})) for t in _told_words(b))) if known else set()
+            held |= {i for i, told in known.items() if any(w & runs for w in told)}
+            cited |= held
             if held:
                 b["sources"] = [i for i in order if i in held]
             if b.get("kind") not in ("howtoread", "definition", "chart"):          # one place for a block's sources
                 b.pop("source", None)
             for x in b.get("items") or [] if b.get("kind") == "watch" else []:
                 x.pop("source", None)
+    for b in doc.get("blocks") or []:                      # a report whose line was left out in the end is no source of this document
+        if b.get("kind") == "sources":
+            b["items"] = [x for x in b["items"] if x["id"] in cited or x["id"] not in known]
     return doc
 
 

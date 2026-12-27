@@ -96,6 +96,22 @@
    "source": "s1",
    "display": "12.0%"
   },
+  "mahindra.now": {
+   "value": "17.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "17.8%"
+  },
+  "mahindra.then": {
+   "value": "19.4%",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "19.4%"
+  },
   "engine": {
    "value": "350cc",
    "unit": "text",
@@ -117,7 +133,7 @@
    "unit": "text",
    "period": "before 22 Sep 2025",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "28%"
   }
  },
@@ -186,12 +202,12 @@
    ],
    "sources": [
     "s1",
-    "s3"
+    "s4"
    ]
   },
   {
    "kind": "table",
-   "title": "How much of each rupee of sales the largest carmakers kept",
+   "title": "How much of each rupee of sales these carmakers kept",
    "columns": [
     {
      "key": "name",
@@ -238,10 +254,24 @@
        "cell": "hyundai.then"
       }
      }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Mahindra & Mahindra"
+      },
+      "now": {
+       "cell": "mahindra.now"
+      },
+      "then": {
+       "cell": "mahindra.then"
+      }
+     }
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {
@@ -262,7 +292,7 @@
     },
     {
      "claim": "Carmakers kept less of what they sold.",
-     "meaning": "In Jul–Sep 2026 the margin was lower than a year earlier at both of the largest listed carmakers."
+     "meaning": "In Jul–Sep 2026 the margin was lower than a year earlier at Maruti Suzuki, Hyundai Motor India and Mahindra & Mahindra."
     },
     {
      "claim": "How much of this is the tax cut is not held.",
@@ -305,6 +335,12 @@
     },
     {
      "id": "s3",
+     "name": "FinLit Learn: Automobile and Auto Components, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/automobile-and-auto-components?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Learn: Automobile and Auto Components",
      "date": "2026-12-18",
      "link": "/learn/sectors/automobile-and-auto-components"

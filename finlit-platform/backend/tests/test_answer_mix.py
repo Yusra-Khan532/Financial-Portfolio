@@ -135,7 +135,7 @@ def test_no_sector_reads_not_held_while_one_company_is_not_classified():
     for q in (C32, C33):
         text = D.to_text(M.mix(M.carried(q, [C31]), _unclassified("ITC"), GOLD))
         assert "not held" not in text and "they're not in" not in text and "none of these companies is in" not in text
-    assert "| Fast Moving Consumer Goods | 5.3% | not known for ITC |" in text and "FinLit can't say which sectors are missing" in text.splitlines()[0]
+    assert "| Fast Moving Consumer Goods | 5.3% | not by HDFC Bank or Infosys |" in text and "FinLit can't say which sectors this mix is missing" in text.splitlines()[0]
     assert "main risks are each industry's own" not in D.to_text(M.mix(C31, _unclassified("ITC"), GOLD))          # the risks of two are not the mix's
 
 
@@ -143,3 +143,21 @@ def test_a_company_is_named_as_it_writes_itself():
     from finlit.ask.answersend import _name
     assert _name(None, "ETERNAL", "ETERNAL Ltd") == "Eternal" and _name(None, "TATASTEEL", "Tata Steel Ltd") == "Tata Steel"
     assert [_name(None, s, n) for s, n in (("ITC", "ITC Ltd"), ("IRCTC", "IRCTC"), ("MRF", "MRF Ltd"))] == ["ITC", "IRCTC", "MRF"]
+
+
+# The coordinator's read of C3.3 and C3.1 (27 Dec 2026): "your mix facts must never let a sector read 'not held' while one of the holdings has
+# no classification"; with ITC unclassified the run said FMCG was "not held" and that these companies are "not in" the largest other sectors.
+# A sector not held by the classified companies is said as such, by name; and FinLit says it can't tell which sectors the mix is missing.
+def test_with_a_holding_unclassified_no_sector_reads_not_held():
+    d = M.mix(C33, _unclassified("ITC"), GOLD)
+    text = D.to_text(d)
+    assert "not held" not in text and "they're not in" not in text
+    assert text.splitlines()[0] == ("HDFC Bank and Infosys are in Financial Services and Information Technology, which together weigh 38.7% of the "
+                                    "Nifty 500. ITC isn't in FinLit's classification yet, so FinLit can't say which sectors this mix is missing.")
+    table = next(b for b in d["blocks"] if b["kind"] == "table")
+    cells = {r["cells"]["s"]["text"]: r["cells"]["h"]["text"] for r in table["rows"]}
+    assert cells["Financial Services"] == "held" and cells["Fast Moving Consumer Goods"] == "not by HDFC Bank or Infosys"
+    d2 = M.mix(M.carried(C32, [C31]), _unclassified("ITC"), GOLD)
+    t2 = D.to_text(d2)
+    assert "none of these companies is in" not in t2
+    assert "that neither HDFC Bank nor Infosys is in:" in t2 and "ITC isn't in FinLit's classification yet, so it may be in one of them." in t2

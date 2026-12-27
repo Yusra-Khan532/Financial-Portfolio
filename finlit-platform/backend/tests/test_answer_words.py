@@ -46,7 +46,8 @@ def test_a_place_is_given_only_its_own_measures_and_every_code_line_passes(make)
 def test_the_evidence_is_the_sentences_the_document_holds_and_a_line_may_name_only_those():
     doc = results("MARUTI", reasons=[reason()])
     got = W.evidence(doc)
-    assert [(e["id"], e["company"]) for e in got] == [("e1", "MARUTI")] and got[0]["text"].startswith("Our margins were lower")
+    assert [(e["id"], e["company"]) for e in got] == [("e1", "MARUTI"), ("e2", "")] and got[0]["text"].startswith("Our margins were lower")
+    assert got[1]["kind"] == "finlit" and str(W._sources(doc)[got[1]["source"]]["link"]).startswith("/glossary")          # a Glossary meaning can be cited, as a Learn page can
     slot = W.requests(doc)[0]["slot"]
     out, refused = W.fill(doc, [{"slot": slot, "text": "Net profit fell {np.by} [e1]."}])
     assert refused == [] and out["blocks"][0]["text"] == "Net profit fell {np.by}."

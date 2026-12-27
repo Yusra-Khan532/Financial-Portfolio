@@ -868,6 +868,14 @@
    "basis": null,
    "source": "s2",
    "display": "₹1,722 crore"
+  },
+  "apart.0": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
   }
  },
  "blocks": [
@@ -1066,13 +1074,14 @@
        "cell": "np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. The change is {apart.0} without a one-time gain."
       }
      }
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {
@@ -1126,7 +1135,7 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Profit leaned more on other income. That income was {ois.now} of profit before tax, against {ois.then} a year earlier.",
+     "Profit leaned more on other income. That income was {ois.now} of profit before tax, against {ois.then} a year earlier. It includes a fair-value gain.",
      "Interest took more of operating profit. It was {fins.now}, against {fins.then} a year earlier."
     ]
    },
@@ -1166,13 +1175,15 @@
     }
    ],
    "source": "s1",
+   "sources": [
+    "s1",
+    "s2"
+   ],
    "marks": [
     3,
     7
    ],
-   "sources": [
-    "s1"
-   ]
+   "note": "Not like for like: a fair-value gain is inside Sep 2026."
   },
   {
    "kind": "howtoread",
@@ -1188,7 +1199,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "How much of the profit comes from other income.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {

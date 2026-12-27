@@ -160,10 +160,21 @@ class _Years:
         now, was, a, b = self.x.v("debt"), self.x.v("debt", "then"), self.x.v("rev"), self.x.v("rev", "then")
         return self.x.kind == "company" and not self.split and None not in (now, was, a, b) and now > was and now >= 0.01 * a and (was <= 0 or b <= 0 or now / was > a / b)
 
+    def leapt(self) -> str:
+        """The year that alone made three quarters of the rise in borrowings, at four times the year before: what is counted may have changed then, so
+        only what is owed now is told. '' when they grew over several years."""
+        x, at = self.x, list(range(self.x.q["j"], self.x.q["i"] + 1))
+        held = [F._at(x.q["rows"], "borrowings", i) for i in at]
+        if len(held) < 4 or any(v is None for v in held):
+            return ""
+        steps = [float(b) - float(a) for a, b in zip(held, held[1:])]          # type: ignore[arg-type]
+        big = max(range(len(steps)), key=lambda n: steps[n])
+        return str(x.q["periods"][at[big + 1]]) if steps[big] >= 0.75 * sum(steps) and float(held[big + 1]) >= 4 * max(float(held[big]), 1.0) else ""          # type: ignore[arg-type]
+
     def close(self, doc: F._Doc) -> None:
         if (self.joined or self.since) and self.who["symbol"] in JOINED_SRC:
             name, day, link = JOINED_SRC[self.who["symbol"]]
-            self.joined_src = doc.source(name, date=day, link=link)
+            self.joined_src = doc.source(name, words=self.joined or self.since or "", date=day, link=link)
         ids = {s["id"]: doc.source(s["name"], **{k: v for k, v in s.items() if k not in ("id", "name")}) for s in self.own.sources}
         for cid, c in self.own.cells.items():
             c = {**c, "source": ids[c["source"]]}
@@ -254,7 +265,9 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
         out.append((up > 0, 4.5, f"Its operating margin is {'higher' if up > 0 else 'lower'}. It was {x.c('opm')} in {y.last}, against {x.c('opm', 'then')} in {y.first}."))
     faster = y.owes_faster()
     if faster:                                             # always told, with both amounts, and nothing concluded from them
-        out.append((False, 5.2, f"Borrowings grew faster than sales. They went from {x.c('debt', 'then')} to {x.c('debt')}" + ("." if y.times("rev") and not table else f", while sales {y.moved('rev', True)}.")))
+        leap = y.leapt()
+        out.append((False, 5.2, f"It owes more than it did. Borrowings were {x.c('debt')} in {y.last}; most of the rise came in one year, {leap}, and FinLit's figures don't say why." if leap else
+                    f"Borrowings grew faster than sales. They went from {x.c('debt', 'then')} to {x.c('debt')}" + ("." if y.times("rev") and not table else f", while sales {y.moved('rev', True)}.")))
     debt, was, eq = x.v("debt"), x.v("debt", "then"), x.v("op")
     if not faster and debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
         out.append((debt < was, 5.5 if debt >= MANY * max(was, 1) else 3, f"It {'owes less' if debt < was else 'owes more'}. Borrowings were {x.c('debt')} in {y.last} and {x.c('debt', 'then')} in {y.first}, against an operating profit of {x.c('op')} in {y.last}."))
@@ -372,7 +385,7 @@ class _Base:
 
     def _does(self) -> str:
         """What the company does: FinLit's own report's line, else its description's first sentence."""
-        held = self.words.get("does")
+        held = self.words.get("does") or self.words.get("makes")
         if not held:
             return what_it_does(self.who.get("stock"), self.name)
         self.does_src = W.sourced(self.doc, held)
@@ -406,7 +419,10 @@ class _Base:
         s = self.s
         if s.q is None or s.x.v("np") is None or s.x.main != "then":
             return ""
-        told = W.cause(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x))
+        turn = F.turned(s.x)
+        if turn:                                           # leaving the one-offs out turns the story: never the result alone
+            return f", but {s.words(turn)}"
+        told = W.cause(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x)) or W.apart(self.doc, self.words, s.q["ends"][s.q["i"]], F.went(s.x)) or F.lies(self.doc, self.words, s.q["ends"][s.q["i"]], s.x, s.words)[0]
         return f", {told}" if told else ""
 
     def watch(self, next_results: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -447,7 +463,7 @@ class _Base:
                 used.update(new)
                 todo += new
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
-        told = ({self.y.joined_src} if self.y.joined_src and (self.y.joined or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and self.words.get("does") else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
+        told = ({self.y.joined_src} if self.y.joined_src and (self.y.joined or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and (self.words.get("does") or self.words.get("makes")) else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
         D.short_claims(body, cells)
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
@@ -560,12 +576,14 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
     room = {**b.doc.cells, **{f"y.{k}": c for k, c in y.own.cells.items()}, **{f"q.{k}": c for k, c in b.s.own.cells.items()}}
     if does and cause and D.words_in(f"{does} {now}{cause}.", room) > F.VERDICT_WORDS:
         cause = ""                                         # what the company does is never dropped for it: the reason stands in the points
+    if cause.startswith(", but without one-off") and D.words_in(f"{b.name} {size}. {now}{cause}.", room) > F.VERDICT_WORDS:
+        cause = most = ""                                  # the year's own one-off comes first; the loss alone then stands with no word on which way it went
     tail = f". {now}" + (cause or (f": {_low(most, b.name).rstrip('.')}" if most and now else ""))
     lead = f"{b.name}" + (f", listed under {who['industry']}," if who.get("industry") else "")
     cut = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", most)            # "lower other income took away ₹427 crore", without what it is a part of
     short = f". {now}: {_low(cut[1], b.name)} {cut[2]}" if cut and now and not cause else tail
     tries = ([f"{does} It {size}{tail}.", f"{does} It {less}{tail}.", f"{does} It {size}{short}.", f"{does} It {less}{short}.", f"{does} It {size}. {now}.", f"{does} It {less}. {now}.", f"{does} It {less}."] if does and now else [f"{does} It {size}."] if does else []) + \
-        ([f"{lead} {size}{tail}.", f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
+        ([f"{lead} {size}{tail}.", *([f"{b.name} {size}{short}.", f"{b.name} {less}{short}."] if short != tail and lead == b.name else []), f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
     if cause:                                              # the reason is worth more than the year's size
         tries = [t for t in tries if cause in t and does in t] + ([f"{does} {now}{cause}."] if does else [t for t in tries if cause in t]) + [f"{b.name} {less}. {now}{cause}.", f"{b.name}: {now[0].lower()}{now[1:]}{cause}."] + tries
     verdict = next((t for t in tries if D.words_in(t, room) <= F.VERDICT_WORDS), f"{b.name} {less}.")
@@ -673,7 +691,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
         src = b.doc.source(f"{cat or 'Filing'}, filed with the exchange", date=day, link=f["link"])
         told = W.as_cells(b.doc, what, D.day(day), src, f"f{len(items)}.")
         if told:
-            items.append({"date": day, "what": f"The filing says: {told}" if says else told, "source": src, "lead": bool(_LEADS.search(what))})
+            items.append({"date": day, "what": f"The filing says: {told}" if says else f"\u201c{told.rstrip('.')}\u201d", "source": src, "lead": bool(_LEADS.search(what))})
     if b.s.q is None or x.v("np") is None:
         return None
     parts = [b.quarter()]
@@ -694,6 +712,7 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     ended = D.day(b.s.q["ends"][b.s.q["i"]])
     why = b.cause()                                        # a move is told with what lies behind it: the reason held, else the part that moved it most
     part = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", b.most()) if not why and parts[0] else None
+    moved = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", b.most()) if parts[0] else None
     bare = f"{F.whose(b.name)} latest results are for the {x.period('now')} quarter: {parts[0].split(' quarter ', 1)[1]}"
     parts[0] = bare + (why or (f", and {_low(part[1], b.name)} {part[2]}" if part else ""))
     full = parts[0]
@@ -702,7 +721,8 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
     for i in items:
         i.pop("lead", None)
     if top:                                                    # what happened comes first: the filing that says most, then the quarter
-        said = top["what"].removeprefix("The filing says: ").rstrip(".")
+        said = top["what"].removeprefix("The filing says: ").strip("\u201c\u201d").rstrip(".")
+        said = f"\u201c{said}\u201d"                          # the filing's own words, marked as such
         parts.insert(0, f"{b.name} told the exchange on {D.day(top['date'])}: {said}")
     elif titles:
         heads = ", ".join(dict.fromkeys(_head(c) for c, _ in titles[:3]))
@@ -722,17 +742,22 @@ def lately(who: Dict[str, Any], today: str, question: str = "", prices: Any = No
             blocks["table"] = {"kind": "table", "title": f"The {x.period('now')} quarter against {'a year earlier' if x.main == 'then' else 'the quarter before'}",
                                "columns": [{"key": k, "label": w, "type": t, "priority": p, **({"unit": "\u20b9 crore"} if u else {})} for k, w, t, p, u in cols],
                                "rows": [{"good": "down" if r["cells"]["name"].get("text") in F.LOSSES.values() else F._good(r["key"]), "cells": {k: own(r["cells"][k]) for k, *_ in cols}} for r in got]}
+    if F.went(x) != "loss" and x.main == "then" and x.pct("np") is not None:
+        apart = W.apart(b.doc, b.words, b.s.q["ends"][b.s.q["i"]], F.went(x))
+        if apart:
+            F.plain(blocks.get("table"), apart)
     also = ", ".join(f"{_head(c)} ({D.day(d)})" for c, d in titles[:5])
     blocks["nothold"] = {"kind": "nothold", "text": (f"Also filed, with only a heading to show, newest of each kind: {also}. " if also else "") + "This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."}
     room |= {f"q.{k}": c for k, c in b.s.own.cells.items()}
     tail = full.removeprefix(bare)
-    for told in (f"{b.quarter()}{tail}", bare):            # the shorter way to say it, and only then without what moved it
+    for told in (f"{b.quarter()}{tail}", *([b.quarter() + tail.replace(", and the company said ", ": ")] if ", and the company said " in tail else []),
+                 *([b.quarter() + f", and {_low(moved[1], b.name)} {moved[2]}"] if moved else []), bare):            # the shorter way to say it, and only then without what moved it
         if D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS:
             parts = [told if p == full else p for p in parts]
             full = told
     while D.words_in(". ".join(p for p in parts if p), room) > F.VERDICT_WORDS and len(parts) > 1:
         parts.pop()                                          # the results stand in the table right below
     if top and D.words_in(parts[0], room) > F.VERDICT_WORDS:
-        parts[0] = f"{b.name} filed {top['what'].split(',')[0][0].lower()}{top['what'].split(',')[0][1:]}"
+        parts[0] = f"{b.name} filed \u201c{top['what'].strip(chr(0x201c) + chr(0x201d)).split(',')[0]}\u201d"
     follow = [f"What went well and what did not in {F.whose(b.name)} latest results?", f"Why did {b.name} move this month?", f"Tell me about {b.name}"]
     return b.finish("lately", ". ".join(p for p in parts if p) + ".", f"{b.name}, filings from {D.day(since)} to {D.day(today)}; results for the quarter ended {ended}, {b.s.q['basis']}.", blocks, follow)

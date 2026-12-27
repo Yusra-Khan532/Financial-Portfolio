@@ -214,6 +214,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     said: List[Dict[str, Any]] = []
     beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
     facts: List[Dict[str, Any]] = []                  # what the report's opening says of it by name: read for its figures, never told as a sentence
+    makes: Optional[Dict[str, Any]] = None
     seen: set = set()
     for doc_id in reports_of(symbol):
         d = pack.doc(doc_id, "full")
@@ -230,6 +231,12 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
             for x in _split(_flat(str(s.get("body_html") or ""))):
                 if whole.search(x) and "\u27e6" not in x and not (others and others.search(x)):
                     facts.append({"text": x, "section": s["key"], "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+        for s in [s for s in d.get("sections") or [] if s.get("key") in ("overview", "faq") and not s.get("held") and s.get("access") in levels] if not makes else ():               # its line stands in a section this plan doesn't open: what an open one says it makes
+            for name in sorted(names, key=len, reverse=True):
+                m = re.search(rf"(?:^|[.:;] ){re.escape(name)}(?: \(India\))? ((?:makes|sells|runs|builds) [a-z][^.;:\u20b9\d\u27e6]{{12,120}}?)(?=, and [A-Z]|[.;])", _flat(str(s.get("body_html") or "")))
+                if m:
+                    makes = {"text": f"{name} {m[1]}.", "section": s["key"], "title": str(s.get("title") or ""), "name": name, **base}
+                    break
         for s in parts:
             key = s["key"]
             if key == "cos":
@@ -258,7 +265,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
         for s in said + beside + facts:
             s["text"] = re.sub(rf"\b{pair[1]}&{pair[2]}\b(?! [A-Z])", does["name"], s["text"])
-    return {"does": does, "said": said, "beside": beside, "facts": facts}
+    return {"does": does, "said": said, "beside": beside, "facts": facts, **({"makes": makes} if makes and does is None else {})}
 
 
 # ------------------------------------------------------------------------------------------------ into an answer document
@@ -281,6 +288,8 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
     q = quarter_name(end)
     out: List[Dict[str, Any]] = []
     held = [w for w in (words or {}).get("said") or [] if q and w["quarters"] and w["quarters"][0] == q and w["section"] in ("cos", "quarter", "profit", "money", "risk") and _CUE.search(w["text"])]
+    name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]          # what the company said of its own business, told in a sector's drivers
+    held += [w for w in (words or {}).get("beside") or [] if q and name and w["quarters"][:1] == [q] and w["section"] == "drivers" and re.search(rf", {re.escape(name)} said on \d", w["text"])]
 
     def rank(w: Dict[str, Any]) -> Tuple[int, bool, int, int]:
         t = next((i for i, k in enumerate(topics) if _TOPIC[k].search(w["text"])), len(topics))
@@ -295,7 +304,33 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
     return out[:most]
 
 
+_GAIN = re.compile(r"\b(?:included|includes|excluding|without) an? (?:non-operating |larger |smaller )?((?:fair-value |investment )?gain)\b", re.I)
+
+
+def gains(words: Any) -> Dict[str, Tuple[str, Dict[str, Any]]]:
+    """{"Jul-Sep 2025": ("a fair-value gain", the sentence)}: the quarters whose profit a report says held a gain on an investment."""
+    out: Dict[str, Tuple[str, Dict[str, Any]]] = {}
+    for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])]:
+        m = _GAIN.search(w["text"])
+        if m and len(w["quarters"]) == 1 and re.search(r"\bprofit\b", w["text"], re.I) and ("fair-value" in m[1] or w["quarters"][0] not in out):
+            if w["quarters"][0] not in out or "fair-value" not in out[w["quarters"][0]][0]:
+                out[w["quarters"][0]] = (f"a{'n' if m[1][0] in 'iI' else ''} {m[1].lower()}", w)
+    return out
+
+
 _AFTER = (re.compile(r"\bnet profit\b(?:[^.;]|\.(?=\d))*?\b(rose|grew|jumped|fell|dropped|declined)\b(?:[^.;]|\.(?=\d))*?\b(after (?:[^.;,]|[.,](?=\d))+)", re.I), re.compile(r"\bmade a (loss) (after (?:[^.;,]|[.,](?=\d))+)", re.I))
+
+
+_GOOD_FOR_PROFIT = r"\b(?:[\w-]+ ){0,3}?(?:incomes?|sales|demand|margins?|volumes?|revenue|gains?|profits?|orders|prices realised)\b"
+_LESS = re.compile(r"\b(?:lower|weaker|smaller|slower|falling|fewer|reduced)\b " + _GOOD_FOR_PROFIT, re.I)
+_MORE = re.compile(r"\b(?:higher|stronger|larger|better|faster|record|rising)\b " + _GOOD_FOR_PROFIT, re.I)
+
+
+def against(text: str, went: str) -> bool:
+    """Whether words point the other way from the result they would stand beside: "lower treasury income" beside a profit that rose, "higher sales"
+    beside one that fell. Such words are never given as its reason."""
+    less, more = bool(_LESS.search(text or "")), bool(_MORE.search(text or ""))
+    return less and not more if went == "up" else more and not less
 
 
 def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
@@ -304,10 +339,76 @@ def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
     for w in behind(words, end, ("profit",), 3):
         for rx in _AFTER:
             m = rx.search(w["text"])
-            if m and {"rose": "up", "grew": "up", "jumped": "up", "loss": "loss"}.get(m[1].lower(), "down") == went and len(m[2].split()) <= 20:
+            if m and {"rose": "up", "grew": "up", "jumped": "up", "loss": "loss"}.get(m[1].lower(), "down") == went and len(m[2].split()) <= 20 and not against(m[2], went):
                 told = carried(doc, {**w, "text": m[2]}, f"{stem}.")
                 if told:
                     return told
+    return _stated(doc, words, quarter_name(end), went, stem)
+
+
+# what a company said lies behind its quarter, where no report puts it as "net profit fell after ...": (the way profit went, what is read, how it is told)
+_STATED = (("down", re.compile(r"\bAfter (the [^,.;]{3,50}), (?:[A-Z][\w&.-]*(?: [A-Z][\w&.-]*)*)(?:'s|\u2019s|') ([a-z][\w -]{2,40} profit) fell (\d[\d.]*%)"), "as its {2} fell {3} after {1}"),
+           ("up", re.compile(r"\bsaid (?:its )?([a-z][\w -]{2,40} (?:earnings|profit|EBITDA)) rose (\d[\d.]*%)(?: to [^,.;]*?Cr)? (on [a-z][\w -]{3,40}?)(?=[,.;])"), "and the company said its {1} rose {2} {3}"),
+           ("down", re.compile(r"\b(?:cited|named) ((?:higher |lower )?[a-z][^.;,\d]{5,110}?)(?=[.;]|, and )"), "and the company named {1}"))
+
+
+def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str) -> str:
+    """The reason the company gave for this very quarter, told only as strongly as the report tells it; '' when none is held."""
+    name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]
+    own = [w for w in (words or {}).get("said") or [] if w["quarters"][:1] == [quarter]]
+    named = [w for w in (words or {}).get("beside") or [] if w["quarters"][:1] == [quarter] and name and re.search(rf", {re.escape(name)}\b", w["text"])]
+    for way, rx, told in _STATED:
+        if way != ("down" if went == "loss" else went):
+            continue
+        hits = [(w, m) for w in (own if "named" in told else own + named) for m in [rx.search(w["text"])] if m]
+        for w, m in sorted(hits, key=lambda h: (len(h[1][0]), h[0]["date"])):
+            if "{2}" in told and way == "down" and name not in m[0]:
+                continue
+            text = re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told)
+            if len(text.split()) <= 24 and not D.CAUSAL.search(text) and not against(text, went):
+                out = carried(doc, {**w, "text": text}, f"{stem}.")
+                if out:
+                    return out
+    return ""
+
+
+# what a report sets beside a quarter's sales or its result, where no report gives the reason for the profit itself: (how it is told, what is read)
+_LIES = (("sales", re.compile(r"\b([A-Z][a-z]+(?:'s|\u2019s) net order value) rose (\d[\d.]*%)"), "{1} rose {2}"),
+         ("sales", re.compile(r"\bAUM (?:grew|rose) (\d[\d.]*%)"), "the loans it manages (AUM) grew {1}"),
+         ("against", re.compile(r"\bthe bank reported (lower treasury income)\b"), "it also reported {1}"),          # against a profit that rose: told after what moved it, never as its reason
+         ("loss", re.compile(r"\blost \u20b9[\d,]+ Cr (after depreciation and interest)\b"), "{1}"))
+
+
+def lies(doc: Any, words: Any, end: Any, went: str, shown: str, stem: str = "lies") -> Tuple[str, str]:
+    """(kind, words) of what lies beside the quarter: "sales" (what grew with them), "against" or "loss" (said of the result). A sentence with no
+    quarter of its own counts only when it prints this quarter's own net profit (`shown`, "20,700"); ('', '') when no report says one."""
+    quarter, last = quarter_name(end), D.day(str(end)[:10])
+    name = str(((words or {}).get("does") or {}).get("name") or "")
+    own = [*((words or {}).get("said") or []), *((words or {}).get("beside") or []), *((words or {}).get("facts") or [])]
+    for kind, rx, told in _LIES:
+        if went != ("loss" if kind == "loss" else "up"):
+            continue
+        for w in sorted(own, key=lambda w: (len(w["text"]), w["date"])):
+            m = rx.search(w["text"])
+            mine = w in ((words or {}).get("said") or []) or bool(name) and re.search(rf"\b{re.escape(name.split(' ')[0])}\b", w["text"])
+            dated = bool(shown) and re.search(rf"(?<![\d,]){re.escape(shown)}(?![\d,]|\.\d)", w["text"]) if kind != "sales" else w["quarters"] == [quarter] or bool(last) and str(last) in w["text"]
+            if not (m and mine and dated):
+                continue
+            out = carried(doc, {**w, "text": re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told), "quarters": [quarter]}, f"{stem}.")          # type: ignore[index]
+            if out:
+                return kind, out
+    return "", ""
+
+
+_APART = re.compile(r"\bprofit (?:excluding|without) a (?:non-operating )?(?:fair-value |one-time |one-off )gain (rose|fell) (\d[\d.]*%)")
+
+
+def apart(doc: Any, words: Any, end: Any, went: str) -> str:
+    """", or 54% without a one-time gain": what the company said its profit did without a gain that does not come back, for the same sentence as the result."""
+    for w in behind(words, end, ("profit",), 3):
+        m = _APART.search(w["text"])
+        if m and m[1] == {"up": "rose", "down": "fell"}.get(went):
+            return carried(doc, {**w, "text": f"or {m[2]} without a one-time gain"}, "apart.")
     return ""
 
 
@@ -328,13 +429,14 @@ def topics_of(w: Dict[str, Any]) -> List[str]:
 
 def sourced(doc: Any, w: Dict[str, Any]) -> str:
     """The report's section as a source of an answer document."""
-    return doc.source(f"FinLit Learn: {w['report']}, {w['title'][0].lower() + w['title'][1:]}" if w["title"] else f"FinLit Learn: {w['report']}", date=w["date"], link=w["link"])
+    return doc.source(f"FinLit Learn: {w['report']}, {w['title'][0].lower() + w['title'][1:]}" if w["title"] else f"FinLit Learn: {w['report']}", words=w.get("text") or "", date=w["date"], link=w["link"])
 
 
 def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
     """A report's sentence for a place where figures are cells: each of its figures becomes one, as printed, with its period and the report as its
     source. '' when one of them cannot be told apart from the words."""
-    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], sourced(doc, w), stem)
+    doc.told = sourced(doc, w)
+    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], doc.told, stem)
 
 
 def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem: str = "say") -> Optional[Dict[str, Any]]:

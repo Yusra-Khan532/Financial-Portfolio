@@ -471,3 +471,12 @@ async def test_valuation_dividends_and_owners_go_out_by_the_one_door(q, typ, sta
     doc = await S.build(Whole(), q)
     S.companies._cache.update(at=0.0, names=[], symbols=set())
     assert doc is not None and doc["type"] == typ and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith(start)
+
+
+async def test_what_is_kept_for_the_word_writer_is_never_sent(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+    async def make():
+        return {"v": 1, "reason": {"kind": "cause", "text": "after a gain", "measure": "np", "source": "s1"}}
+    got = b"".join(await read(S.with_doc(resp(), make)))
+    assert b'event: doc\ndata: {"v": 1}\n\n' in got and b"reason" not in got

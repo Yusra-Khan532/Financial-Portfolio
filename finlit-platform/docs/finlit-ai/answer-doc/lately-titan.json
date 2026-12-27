@@ -8,12 +8,20 @@
  },
  "private": false,
  "cells": {
+  "apart.0": {
+   "value": "54%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "54%"
+  },
   "q.rev.now": {
    "value": 20614.0,
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "₹20,614 crore",
    "short": "20,614"
   },
@@ -22,7 +30,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "₹18,725 crore",
    "short": "18,725"
   },
@@ -31,7 +39,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "signed": true,
    "display": "+10.1%",
    "derived": {
@@ -48,7 +56,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹2,984 crore",
    "short": "2,984"
@@ -58,7 +66,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹1,875 crore",
    "short": "1,875"
@@ -68,7 +76,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "signed": true,
    "display": "+59.1%",
    "derived": {
@@ -85,7 +93,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "14.5%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -101,7 +109,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹3,001 crore",
    "short": "3,001"
@@ -111,7 +119,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹1,521 crore",
    "short": "1,521"
@@ -121,7 +129,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "₹816 crore",
    "short": "816"
   },
@@ -130,7 +138,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "27.2%",
    "derived": {
     "formula": "other income as a share of profit before tax",
@@ -146,7 +154,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "₹536 crore",
    "short": "536"
   },
@@ -155,7 +163,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "18.0%",
    "derived": {
     "formula": "interest as a share of operating profit",
@@ -171,7 +179,7 @@
    "unit": "pct",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "10.0%",
    "derived": {
     "formula": "operating profit as a share of revenue",
@@ -187,7 +195,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹2,393 crore",
    "short": "2,393"
@@ -197,7 +205,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "loss": true,
    "display": "₹1,120 crore",
    "short": "1,120"
@@ -207,7 +215,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "signed": true,
    "display": "+113.7%",
    "derived": {
@@ -224,7 +232,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "display": "113.7%",
    "derived": {
     "formula": "the size of the change",
@@ -234,46 +242,12 @@
     ]
    }
   },
-  "q.op.eff": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "signed": true,
-   "display": "+₹1,109 crore",
-   "short": "+1,109",
-   "derived": {
-    "formula": "this quarter less the other quarter",
-    "op": "difference",
-    "inputs": [
-     "q.op.now",
-     "q.op.then"
-    ]
-   }
-  },
-  "q.op.effby": {
-   "value": 1109.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹1,109 crore",
-   "short": "1,109",
-   "derived": {
-    "formula": "the size of the amount",
-    "op": "size",
-    "inputs": [
-     "q.op.eff"
-    ]
-   }
-  },
   "q.pbt.chg": {
    "value": 97.3,
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s2",
+   "source": "s3",
    "signed": true,
    "display": "+97.3%",
    "derived": {
@@ -289,9 +263,10 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "text": "Titan Company's latest results are for the Sep 2026 quarter: its net profit rose {q.np.by} on a year earlier, or {apart.0} without a one-time gain. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
    "sources": [
-    "s2"
+    "s2",
+    "s3"
    ]
   },
   {
@@ -412,13 +387,14 @@
        "cell": "q.np.chg"
       },
       "means": {
-       "text": "What is left for shareholders."
+       "text": "What is left for shareholders. The change is {apart.0} without a one-time gain."
       }
      }
     }
    ],
    "sources": [
-    "s2"
+    "s2",
+    "s3"
    ]
   },
   {
@@ -426,7 +402,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "How much of the profit comes from other income.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {
@@ -439,7 +415,7 @@
     }
    ],
    "sources": [
-    "s2"
+    "s3"
    ]
   },
   {
@@ -450,13 +426,13 @@
    "kind": "sources",
    "items": [
     {
-     "id": "s1",
-     "name": "FinLit Learn: Consumer Durables, company snapshots",
-     "date": "2026-12-18",
-     "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
+     "id": "s2",
+     "name": "FinLit Learn: Gems, Jewellery And Watches, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "name": "FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026",
      "link": "/stocks/TITAN#financials"
     }

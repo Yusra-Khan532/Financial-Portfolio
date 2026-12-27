@@ -86,7 +86,7 @@ def files() -> dict:
                     ("report-gst-vehicles", "What GST changes in the last year affected car and two-wheeler makers, and how?"), ("report-bank-owners", "How are mutual funds and foreign investors positioned in Indian banks this year?"),
                     ("report-it-shares", "Why have Indian IT stocks moved the way they have over the last three months?"),
                     ("report-reit", "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?")):
-        docs[name] = answertopic.topic(q, PAID, {"brent": brent})
+        docs[name] = answertopic.topic(q, PAID, {"brent": brent, "banks": json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "bank_owners.json").read_text())})
     held = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "holders.json").read_text())                    # the same demo company
     demo_who = {"symbol": "RELIANCE", "name": "Reliance Industries", **held}
     docs["measure-reliance-dividends"], docs["measure-reliance-owners"] = answerholders.dividends(demo_who), answerholders.holders(demo_who, "How much of it is pledged?")
@@ -96,7 +96,7 @@ def files() -> dict:
     docs["ranking-made-up"] = answerrank.rank({"level": "basic_industry", "nse": "Private Sector Bank", "label": "private sector banks", "n": 4, "by": "marketCap"}, [
         {"symbol": k, "name": v[0], "marketCap": 1000 * v[1], "netProfit": None if k == "DELTA" else 100 * v[2], "profitYoY": None if k == "DELTA" else v[3], "periodEnd": "2026-09-30"} for k, v in made.items()], "2026-09-30")
     docs["sector-defence"] = answersector.sector("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.", PAID)
-    docs = {k: answerdoc.with_sources(d) for k, d in docs.items()}
+    docs = {k: {n: v for n, v in answerdoc.with_sources(d).items() if n != "reason"} for k, d in docs.items()}          # as the page gets it
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

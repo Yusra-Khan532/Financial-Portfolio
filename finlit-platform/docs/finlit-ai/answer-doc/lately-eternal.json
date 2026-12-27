@@ -13,7 +13,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹24,138 crore",
    "short": "24,138"
   },
@@ -22,7 +22,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹13,590 crore",
    "short": "13,590"
   },
@@ -31,7 +31,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+77.6%",
    "derived": {
@@ -48,7 +48,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹752 crore",
    "short": "752"
@@ -58,7 +58,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹239 crore",
    "short": "239"
@@ -68,7 +68,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+214.6%",
    "derived": {
@@ -85,7 +85,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹198 crore",
    "short": "198"
   },
@@ -94,7 +94,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹323 crore",
    "short": "323"
@@ -104,7 +104,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "61.3%",
    "derived": {
     "formula": "tax as a share of profit before tax",
@@ -120,7 +120,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹129 crore",
    "short": "129"
@@ -130,7 +130,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹351 crore",
    "short": "351"
   },
@@ -139,7 +139,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹155 crore",
    "short": "155"
   },
@@ -148,7 +148,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹625 crore",
    "short": "625"
   },
@@ -157,7 +157,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹125 crore",
    "short": "125"
@@ -167,7 +167,7 @@
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "loss": true,
    "display": "₹65 crore",
    "short": "65"
@@ -177,7 +177,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+92.3%",
    "derived": {
@@ -194,7 +194,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "92.3%",
    "derived": {
     "formula": "the size of the change",
@@ -209,7 +209,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "108.7%",
    "derived": {
     "formula": "other income as a share of profit before tax",
@@ -225,7 +225,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹780 crore",
    "short": "780",
    "derived": {
@@ -242,7 +242,7 @@
    "unit": "pct",
    "period": "Sep 2026",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "96.4%",
    "derived": {
     "formula": "operating profit as a share of interest plus depreciation",
@@ -258,7 +258,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+₹513 crore",
    "short": "+513",
@@ -276,7 +276,7 @@
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "display": "₹513 crore",
    "short": "513",
    "derived": {
@@ -292,7 +292,7 @@
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
-   "source": "s4",
+   "source": "s5",
    "signed": true,
    "display": "+150.4%",
    "derived": {
@@ -308,9 +308,9 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Eternal told the exchange on 4 Dec 2026: Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}.",
+   "text": "Eternal told the exchange on 4 Dec 2026: “Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited”. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier, and higher operating profit added {q.op.effby}.",
    "sources": [
-    "s4"
+    "s5"
    ]
   },
   {
@@ -323,12 +323,12 @@
    "items": [
     {
      "date": "2026-12-25",
-     "what": "The order received from Deputy Commissioner of State Tax, Pune, Maharashtra",
+     "what": "“The order received from Deputy Commissioner of State Tax, Pune, Maharashtra”",
      "source": "s2"
     },
     {
      "date": "2026-12-04",
-     "what": "Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited",
+     "what": "“Acquisition of shares of Vivish Technologies Private Limited and sale of shares of Adonmo Private Limited”",
      "source": "s3"
     }
    ],
@@ -457,7 +457,7 @@
     }
    ],
    "sources": [
-    "s4"
+    "s5"
    ]
   },
   {
@@ -478,7 +478,7 @@
     }
    ],
    "sources": [
-    "s4"
+    "s5"
    ]
   },
   {
@@ -488,12 +488,6 @@
   {
    "kind": "sources",
    "items": [
-    {
-     "id": "s1",
-     "name": "FinLit Learn: E-Retail/ E-Commerce, company snapshots",
-     "date": "2026-12-21",
-     "link": "/learn/sectors/consumer-services/retailing/e-retail-e-commerce?view=full"
-    },
     {
      "id": "s2",
      "name": "General Updates, filed with the exchange",
@@ -507,7 +501,7 @@
      "link": "https://nsearchives.nseindia.com/corporate/ZOMATO_04122026120709_signedUpdateonAcquisitionandSale.pdf"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "name": "FinLit company report, quarterly results, Eternal, quarter ended 30 Sep 2026",
      "link": "/stocks/ETERNAL#financials"
     }

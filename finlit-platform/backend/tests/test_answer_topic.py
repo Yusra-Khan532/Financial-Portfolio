@@ -1,4 +1,6 @@
 """Questions about the market that name no company (ask/answertopic.py): answered from FinLit's own Learn pages, at the member's level, or not at all."""
+import re
+
 import pytest
 from test_answer_fill import block
 
@@ -200,3 +202,99 @@ def test_the_it_index_s_own_move_over_the_months_asked_leads_with_both_dates():
     assert D.validate(doc) == [] and line.startswith("The Nifty IT index fell 13.2% from 24 Sep 2026 to 24 Dec 2026. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell.")
     assert doc["cells"]["ix.then"]["period"] == "24 Sep 2026" and "holds no move" not in D.to_text(doc)
     assert not first(T.topic(q, ("free", "paid"), {"it": rows[:100]})).startswith("The Nifty IT index")          # an old series is not today's
+
+
+QUARTERS = ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
+
+
+def _held(fii, dii, public=(9.0, 9.0, 9.0, 9.0, 9.0), periods=QUARTERS):
+    return {"periods": list(periods), "series": {"fii": list(fii), "dii": list(dii), "public": list(public)}}
+
+
+MADE_BANKS = {          # made-up holdings: the shape only
+    "HDFCBANK": _held((50.0, 48.0, 46.0, 44.0, 41.5), (30.0, 32.0, 34.0, 36.0, 38.5)),
+    "ICICIBANK": _held((45.0, 44.0, 34.0, 49.0, 50.0), (45.0, 46.0, 40.0, 42.0, 41.0), (9.0, 9.0, 25.0, 8.0, 8.0)),
+    "KOTAKBANK": _held((30.0, 29.0, 28.0, 27.0, 26.0), (31.0, 32.0, 33.0, 34.0, 35.0)),
+    "AXISBANK": _held((42.0, 42.0, 42.0, 41.0, 41.0), (42.0, 42.0, 43.0, 43.0, 44.0), periods=["Jun 2025", *QUARTERS[1:4], "Jun 2026"])}
+
+
+def test_the_large_banks_stand_one_by_one_and_a_year_with_holders_put_under_other_heads_is_not_compared():
+    doc = T.topic(OWNERS, PAID, {"banks": MADE_BANKS})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc).endswith("The fall was in private banks, the largest of those shown at HDFC Bank: from 50.00% to 41.50%.")
+    table = [b for b in doc["blocks"] if b["kind"] == "table"][1]
+    assert [r["cells"]["name"]["text"] for r in table["rows"]] == ["HDFC Bank", "ICICI Bank", "Kotak Mahindra Bank"]          # Axis Bank's newest filing is of another quarter: left out
+    assert "| ICICI Bank | 50.00% | not like for like | 41.00% | not like for like |" in text and "ICICI Bank's Mar 2026 filing put some holders under other heads" in text
+    assert "Foreign investors hold less and Indian institutions more in both that can be compared. They are HDFC Bank and Kotak Mahindra Bank." in text and "\u22128.50" in text
+    assert {"FinLit company report, ownership, HDFC Bank, Sep 2026"} <= {s["name"] for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
+    assert "one by one" not in D.to_text(T.topic(OWNERS, PAID, {})) and T.topic(OWNERS, ("free",), {"banks": MADE_BANKS}) is None
+
+
+def test_a_leap_that_goes_back_is_a_filing_under_another_head_and_a_steady_fall_is_not():
+    assert T.refiled(MADE_BANKS["ICICIBANK"]) == "Mar 2026" and T.refiled(MADE_BANKS["HDFCBANK"]) == "" and T.refiled(None) == "" and T.refiled({"periods": QUARTERS, "series": {"fii": [1, None]}}) == ""
+
+
+PLEDGE = "What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates."
+
+
+def _filed(sym, how, part, day, **more):
+    return {"symbol": sym, "company": f"{sym.title()} Limited", "promoter": True, "how": how, "direction": "disposed" if how == "sale" else None, "changePct": part, "tradeTo": day, "filed": day, "link": None, **more}
+
+
+def test_pledging_and_selling_are_told_apart_and_the_recent_cases_are_dated_from_filings():
+    rows = [_filed("ALPHA", "sale", 2.5, "2026-12-20", afterPct=48.0), _filed("ALPHA", "sale", 0.1, "2026-12-22", afterPct=47.9), _filed("BETA", "pledge", 1.25, "2026-12-18", link="https://nsearchives.nseindia.com/corporate/beta.pdf"),
+            _filed("GAMMA", "sale", 9.0, "2026-12-19", promoter=False), _filed("DELTA", "invocation", 0.75, "2026-12-01"), _filed("OLD", "pledge", 5.0, "2025-01-01"), _filed("NONE", "pledge", None, "2026-12-19")]
+    doc = T.topic(PLEDGE, ("free",), {"filed": rows})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc).startswith("A pledge tells you the promoters have borrowed against their own shares. A sale tells you they own less")
+    assert "| 20 Dec 2026 | Alpha | Sold shares | 2.50% | 48.00% |" in text and "| 18 Dec 2026 | Beta | Pledged shares for a loan | 1.25% |" in text and "| 1 Dec 2026 | Delta | The lender took pledged shares | 0.75% |" in text
+    assert not any(n in text for n in ("Gamma", "Old", "None |")) and doc["links"]["Alpha"] == "/stocks/ALPHA"
+    assert "They don't give the reason." in text
+
+
+def test_a_pledge_answer_says_which_cases_it_does_not_hold():
+    assert "the cases are sales" in D.to_text(T.topic(PLEDGE, ("free",), {"filed": [_filed("ALPHA", "sale", 2.5, "2026-12-20", afterPct=48.0)]}))
+    for got, words in (({}, "could not read the promoters' filings"), ({"filed": []}, "has read no recent promoter pledge or sale")):
+        doc = T.topic(PLEDGE, ("free",), got)
+        assert D.validate(doc) == [] and words in D.to_text(doc) and not any(b["kind"] == "table" for b in doc["blocks"])
+
+
+@pytest.mark.parametrize("q,key", [(PLEDGE, "pledge"), ("What do pledges by promoters mean? Show me recent cases", "pledge"), ("What is a promoter pledge?", None), ("How much of my company's shares are pledged, with examples?", None)])
+def test_which_pledge_questions_the_filings_answer(q, key):
+    assert T.asked(q) == key
+
+
+def test_a_leap_in_the_newest_quarter_is_not_compared_and_the_note_says_why():
+    banks = {**MADE_BANKS, "INDUSINDBK": _held((30.0, 30.0, 30.0, 30.0, 24.0), (40.0, 40.0, 40.0, 40.0, 46.0))}
+    assert T.leapt(banks["INDUSINDBK"]) == 6.0 and T.leapt(banks["HDFCBANK"]) is None and T.leapt(None) is None
+    doc = T.topic(OWNERS, PAID, {"banks": banks})
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "| IndusInd Bank | 24.00% | not like for like | 46.00% | not like for like |" in text
+    assert "IndusInd Bank's holders moved by 6.00 points in one quarter. FinLit can't yet tell a sale from a change of heads" in text and "HDFC Bank: from 50.00%" in text
+
+
+def test_a_rise_of_three_months_inside_a_year_that_is_down_is_told_with_both():
+    from datetime import date, timedelta
+    end = date(2026, 12, 24)
+    rows = [{"d": (end - timedelta(days=n)).isoformat(), "c": 39000.0 - (400 - n) * 30 if n > 92 else 28000.0 + (92 - n) * 40} for n in range(400, -1, -1)]
+    doc = T.topic("Why have Indian IT stocks moved the way they have over the last three months?", PAID, {"it": rows})
+    line = first(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert re.match(r"The Nifty IT index rose [\d.]+% from \d+ Sep 2026 to 24 Dec 2026, but is still [\d.]+% below a year earlier\. Over the year to 20 Dec 2026, 41 of 62 Indian IT shares fell\.", line), line
+
+
+async def test_a_reit_named_in_the_question_still_gets_the_reit_page():
+    """The trust is itself on FinLit's company list, so the question names one "company": the topic is answered all the same."""
+    from finlit.ask import answersend as S
+
+    class GW:
+        async def json(self, path, params=None, **k):
+            return {"rows": [["EMBASSY", "Embassy Office Parks REIT", None, True]]} if path.endswith("search-index") else None
+    S.companies._cache.update(at=0.0, names=[], symbols=set())
+    try:
+        doc = await S.build(GW(), "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?", levels=PAID)
+        assert doc and doc["subject"]["id"] == "reit"
+    finally:
+        S.companies._cache.update(at=0.0, names=[], symbols=set())

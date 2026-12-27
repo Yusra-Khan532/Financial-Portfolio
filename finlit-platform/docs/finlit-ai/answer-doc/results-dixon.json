@@ -841,7 +841,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "46.7%"
   },
   "say0.1": {
@@ -849,7 +849,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹21,794 crore"
   },
   "say0.2": {
@@ -857,7 +857,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹597 crore"
   },
   "say0.3": {
@@ -865,7 +865,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "2.7%"
   },
   "say0.4": {
@@ -873,7 +873,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "48.7%"
   },
   "say0.5": {
@@ -881,7 +881,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹344 crore"
   },
   "np.low": {
@@ -910,7 +910,8 @@
    "kind": "verdict",
    "text": "Dixon Technologies' net profit fell {np.by} to {np.now} in the Sep 2026 quarter, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {
@@ -1148,13 +1149,14 @@
    "right": {
     "title": "What did not",
     "points": [
-     "Less came from other income. It was {oi.now}, {oi.by} less than a year earlier.",
+     "Less came from other income. It was {oi.now}, {oi.by} less than a year earlier, which held a fair-value gain.",
      "Operating profit grew far more slowly than sales. Sales were {rev.by} higher and operating profit {op.by} higher.",
      "Tax took more. It was {taxs.now} of profit before tax, against {taxs.then} a year earlier."
     ]
    },
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {
@@ -1189,22 +1191,23 @@
     }
    ],
    "source": "s1",
+   "sources": [
+    "s1",
+    "s2"
+   ],
    "marks": [
     3,
     7
    ],
-   "note": "Not like for like: a large one-off gain is inside Mar 2025.",
-   "sources": [
-    "s1"
-   ]
+   "note": "Not like for like: a large one-off gain is inside Mar 2025; a fair-value gain is inside Sep 2025. Other income was also far above its usual size in Jun 2026; FinLit doesn't hold what it was."
   },
   {
    "kind": "howtoread",
    "title": "How to read a quarter",
    "text": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
-   "source": "s3",
+   "source": "s4",
    "sources": [
-    "s3"
+    "s4"
    ]
   },
   {
@@ -1212,7 +1215,7 @@
    "title": "What to watch next",
    "items": [
     {
-     "measure": "Whether other income recovers.",
+     "measure": "How much other income is left without fair-value gains.",
      "why": "It made up {ois.now} of profit before tax this quarter."
     },
     {
@@ -1238,12 +1241,18 @@
     },
     {
      "id": "s2",
-     "name": "FinLit Learn: Consumer Electronics, company snapshots",
+     "name": "FinLit Learn: Consumer Electronics, growth drivers",
      "date": "2026-12-21",
      "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"
     },
     {
      "id": "s3",
+     "name": "FinLit Learn: Consumer Electronics, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"
+    },
+    {
+     "id": "s4",
      "name": "FinLit Glossary: Operating profit",
      "link": "/glossary/operating-profit"
     }

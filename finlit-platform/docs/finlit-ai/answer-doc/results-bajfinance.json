@@ -804,14 +804,31 @@
      "pbt.eff"
     ]
    }
+  },
+  "lies.0": {
+   "value": "26.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "26.5%"
+  },
+  "also.0": {
+   "value": "26.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "26.5%"
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax.",
+   "text": "Bajaj Finance's net profit rose {np.by} to {np.now} in the Sep 2026 quarter, on revenue up {rev.by}: the loans it manages (AUM) grew {lies.0}. Higher income after interest added the most: {nii.effby}, more than the whole {pbt.effby} rise in profit before tax.",
    "sources": [
-    "s1"
+    "s1",
+    "s3"
    ]
   },
   {
@@ -1155,6 +1172,12 @@
      "id": "s2",
      "name": "FinLit Glossary: Net interest income",
      "link": "/glossary/net-interest-income-and-nim"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Finance, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/financial-services/finance?view=full"
     }
    ]
   },

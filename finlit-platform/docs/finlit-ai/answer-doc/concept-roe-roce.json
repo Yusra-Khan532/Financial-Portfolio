@@ -11,7 +11,11 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ROE asks how much profit the owners' own money makes; ROCE asks how much all the money in the business makes, borrowed money too."
+   "text": "ROE asks how much profit the owners' own money makes; ROCE asks how much all the money in the business makes, borrowed money too.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
   },
   {
    "kind": "table",

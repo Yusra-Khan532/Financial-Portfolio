@@ -13,6 +13,7 @@ from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
 from . import answermove as M
+from . import companywords as W
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
 AUTO = "A-I-automobile-and-auto-components--automobiles"
@@ -31,6 +32,7 @@ _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("gst", re.compile(r"\bGST\b.*\b(?:cars?|two-?\s?wheelers?|bikes?|motorcycles?|vehicles?|autos?|automobiles?)\b", re.I), re.compile(r"\b(?:chang\w*|cuts?|affect\w*|impact\w*|effect)\b", re.I)),
     ("rural", re.compile(r"\brural\b", re.I), re.compile(r"\b(?:fmcg|household[- ]goods|consumer (?:goods )?companies)\b", re.I)),
     ("owners", re.compile(r"\bbanks\b|\bbank (?:stocks|shares)\b", re.I), re.compile(r"\b(?:foreign|fiis?|fpis?|mutual funds?)\b.*\b(?:position\w*|own\w*|hold\w*|stakes?)\b|\b(?:own\w*|hold\w*|stakes?)\b.*\b(?:foreign|fiis?|fpis?|mutual funds?)\b", re.I)),
+    ("pledge", re.compile(r"\bpledg\w*", re.I), re.compile(r"\bpromoters?\b.*\b(?:sell\w*|sale|sales|sold)\b|\b(?:recent|latest|examples?|cases?)\b", re.I)),
     ("reit", re.compile(r"\bREITs?\b", re.I), re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bdeposits?\b|\bfds?\b|\bhow do\b", re.I)),
 )
 
@@ -413,9 +415,18 @@ def _it(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[st
         chg = m.doc.cells[m.doc.put("ix.chg", D.derive("growth", "the change in percent", ["ix.now", "ix.then"], m.doc.cells, "pct", days, signed=True))]
         m.doc.put("ix.by", D.derive("size", "the size of the change", ["ix.chg"], m.doc.cells, "pct", days))
         moved_by = f"The Nifty IT index {'rose' if chg['value'] > 0 else 'fell'} {{ix.by}} from {D.day(index[at][0])} to {D.day(index[-1][0])}. "
+        ago = M._start(index, "months", 12)
+        first = date.fromisoformat(index[ago][0]) if ago is not None else None
+        if first and abs((date.fromisoformat(index[-1][0]) - first).days - 365) <= 7:          # a rise of three months inside a year that is still down, or the other way round
+            m.doc.put("ix.year", D.cell(index[ago][1], "count", D.day(index[ago][0]), src))
+            whole_ = m.doc.cells[m.doc.put("ix.ychg", D.derive("growth", "the change in percent", ["ix.now", "ix.year"], m.doc.cells, "pct", f"{D.day(index[ago][0])} to {D.day(index[-1][0])}", signed=True))]
+            m.doc.put("ix.yby", D.derive("size", "the size of the change", ["ix.ychg"], m.doc.cells, "pct", whole_["period"]))
+            way = "below" if whole_["value"] < 0 else "above"
+            same = (whole_["value"] < 0) == (chg["value"] < 0)
+            moved_by = moved_by.rstrip(". ") + (f", and is {{ix.yby}} {way} a year earlier. " if same else f", but is still {{ix.yby}} {way} a year earlier. ")
     gap = "no move for the last " + span[1].lower() if span and "year" not in span[1] else "no move for a shorter time"
     return m.close("it-shares", "IT shares", [
-        {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. Growth at the largest companies was slow; FinLit's reports don't say what moved the shares." if moved_by else
+        {"kind": "verdict", "text": f"{moved_by}Over {year}, {many} of {of} Indian IT shares fell. {'Growth at the largest companies was slow; ' if 'a year earlier' not in moved_by else ''}FinLit's reports don't say what moved the shares." if moved_by else
          f"Most Indian IT shares fell over {year}: {many} of {of}, the middle one by {by}. Growth at the largest companies was slow and margins were slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'}; FinLit's reports don't say which of these moved the shares."},
         {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
         _four(m, p, year),
@@ -463,10 +474,18 @@ def _gst(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
     hy, hy0, ma, ma0 = m.cell(p, "hyundai.now", thin[1], thin[2]), m.cell(p, "hyundai.then", thin[3], ago), m.cell(p, "maruti.now", thin[4], thin[2]), m.cell(p, "maruti.then", thin[5], ago)
     if _number(thin[1]) >= _number(thin[3]) or _number(thin[4]) >= _number(thin[5]):
         raise _Gone("carmakers' margins no longer fell")
+    mm = next((x for x in (W.company_words("M&M", levels).get("said") or []) if x["quarters"] == [thin[2]] and re.search(r"margin of ([\d.]+%).*against ([\d.]+%) a year earlier", x["text"])), None)
+    third = re.search(r"margin of ([\d.]+%).*against ([\d.]+%) a year earlier", mm["text"]) if mm else None
+    makers = [("Maruti Suzuki", ma, ma0), ("Hyundai Motor India", hy, hy0)]
+    if mm and third and _number(third[1]) < _number(third[2]):
+        src = W.sourced(m.doc, mm)
+        for cid, v, when in (("mahindra.now", third[1], thin[2]), ("mahindra.then", third[2], ago)):
+            m.doc.cells[cid] = D.cell(v, "text", when, src)
+        makers.append(("Mahindra & Mahindra", "{mahindra.now}", "{mahindra.then}"))
     engine = m.cell(p, "engine", "350cc", f"since {cut[2]}")
     points = [{"claim": "Registrations have set records since.", "meaning": f"{bikes} two-wheelers were registered in {sold[2]}, {up2} more than a year earlier, and {cars} cars and SUVs, {up4} more."},
               {"claim": "Makers of two-wheelers sold and earned more.", "meaning": f"In {part[1]} their sales rose {rev2} and their profit {np2}, with three-wheeler makers counted in."},
-              {"claim": "Carmakers kept less of what they sold.", "meaning": f"In {thin[2]} the margin was lower than a year earlier at both of the largest listed carmakers."},
+              {"claim": "Carmakers kept less of what they sold.", "meaning": f"In {thin[2]} the margin was lower than a year earlier at {" and ".join(", ".join(x[0] for x in makers).rsplit(", ", 1))}."},
               {"claim": "How much of this is the tax cut is not held.", "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."}]
     if big:
         points.insert(0, {"claim": "Larger models pay a higher rate.", "meaning": f"Bigger cars and bikes pay {m.cell(p, 'gst.big', big[1], f'since {cut[2]}')}, so the cut reaches makers of small cars and commuter bikes most."})
@@ -474,7 +493,7 @@ def _gst(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
         {"kind": "verdict", "text": f"The last change FinLit holds is the cut of {cut[2]}: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {rate}. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."},
         {"kind": "scope", "text": f"FinLit's reports on automobiles, {D.day(p.as_of)} and {D.day(two.as_of)}."},
         *_rates(m, levels, rate, cut[2], big),
-        _table("How much of each rupee of sales the largest carmakers kept", (("name", "Company"), ("now", f"Operating margin, {thin[2]}"), ("then", "A year earlier")), [("Maruti Suzuki", ma, ma0), ("Hyundai Motor India", hy, hy0)]),
+        _table("How much of each rupee of sales these carmakers kept", (("name", "Company"), ("now", f"Operating margin, {thin[2]}"), ("then", "A year earlier")), makers),
         {"kind": "points", "title": "What has happened since", "items": points},
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Monthly registrations against months that already had the lower rate.", "why": "The first year's comparison was with dearer months."},
                                                                    {"measure": "Carmakers' operating margins.", "why": "They show whether higher sales turn into profit."}]}],
@@ -541,6 +560,74 @@ def rural(calls: Dict[str, Any], levels: Sequence[str]) -> Optional[Dict[str, An
 
 
 # ------------------------------------------------------------------------------------------------ who owns the banks
+LARGE_BANKS = (("HDFCBANK", "HDFC Bank"), ("ICICIBANK", "ICICI Bank"), ("KOTAKBANK", "Kotak Mahindra Bank"), ("AXISBANK", "Axis Bank"), ("INDUSINDBK", "IndusInd Bank"))
+MOVED_HEADS = 5.0                  # points: a kind of holder that leaps this much in one quarter and goes back in the next was filed under another head
+
+
+def leapt(own: Any) -> Optional[float]:
+    """How far a kind of holder moved in the newest quarter alone, in points, when that is so much that a sale can't yet be told from a change of heads."""
+    periods, series = (own or {}).get("periods") or [], (own or {}).get("series") or {}
+    moves = [abs(b - a) for v in series.values() if isinstance(v, list) and len(v) == len(periods) >= 2 for a, b in [(F.B._num(v[-2]), F.B._num(v[-1]))] if a is not None and b is not None]
+    return round(max(moves), 2) if moves and round(max(moves), 2) >= MOVED_HEADS else None
+
+
+def refiled(own: Any) -> str:
+    """The quarter, in the last year, whose filing put holders under another head (they leapt, and went back in the next filing); '' when none did."""
+    periods, series = (own or {}).get("periods") or [], (own or {}).get("series") or {}
+    for i in range(max(1, len(periods) - 4), len(periods) - 1):
+        for v in series.values():
+            a, b, c = (F.B._num(x) for x in v[i - 1:i + 2]) if isinstance(v, list) and len(v) == len(periods) else (None, None, None)
+            if a is not None and b is not None and c is not None and abs(b - a) >= MOVED_HEADS and abs(c - b) >= MOVED_HEADS and (b - a) * (c - b) < 0:
+                return str(periods[i])
+    return ""
+
+
+def _each_bank(m: _Made, held: Any, day: str) -> Tuple[Optional[Dict[str, Any]], List[Dict[str, Any]], str]:
+    """The large banks one by one from their own shareholding filings of the same quarter: the table, its points and the opening's sentence on the largest fall."""
+    now, rows, same, odd = " ".join(day.split()[1:]), [], [], []          # type: ignore[var-annotated]
+    for sym, name in LARGE_BANKS:
+        own = (held or {}).get(sym) or {}
+        periods, series = own.get("periods") or [], own.get("series") or {}
+        if len(periods) < 5 or periods[-1] != now or periods[-5] != f"{now[:3]} {int(now[-4:]) - 1}":
+            continue
+        got = {k: (F.B._num(v[-1]), F.B._num(v[-5])) for k in ("fii", "dii") for v in [series.get(k)] if isinstance(v, list) and len(v) == len(periods)}
+        if len(got) < 2 or any(x is None for v in got.values() for x in v):
+            continue
+        src, k, moved = m.doc.source(f"FinLit company report, ownership, {name}, {now}", link=f"/stocks/{sym}#ownership"), sym.lower(), refiled(own)
+        jump = None if moved else leapt(own)
+        m.links[name] = f"/stocks/{sym}"
+        row = [name]
+        for head, (a, b) in got.items():
+            m.doc.put(f"{k}.{head}", D.cell(round(float(a), 2), "pct2", day, src))                                  # type: ignore[arg-type]
+            row.append(f"{{{k}.{head}}}")
+            if moved or jump:
+                row.append("not like for like")
+            else:
+                m.doc.put(f"{k}.{head}.then", D.cell(round(float(b), 2), "pct2", periods[-5], src))                  # type: ignore[arg-type]
+                m.doc.put(f"{k}.{head}.chg", D.derive("difference", "the share now less the share a year earlier", [f"{k}.{head}", f"{k}.{head}.then"], m.doc.cells, "pts2", f"the year to {day}", signed=True))
+                row.append(f"{{{k}.{head}.chg}}")
+        rows.append(row)
+        if moved:
+            odd.append(f"{F.whose(name)} {moved} filing put some holders under other heads, so its year is not compared.")
+        elif jump:
+            m.doc.put(f"{k}.leap", D.cell(jump, "pts2", f"the quarter to {day}", src))
+            odd.append(f"{F.whose(name)} holders moved by {{{k}.leap}} points in one quarter. FinLit can't yet tell a sale from a change of heads, so its year is not compared.")
+        else:
+            same.append((name, k, float(got["fii"][0]) - float(got["fii"][1]), float(got["dii"][0]) - float(got["dii"][1])))          # type: ignore[arg-type]
+    if len(rows) < 2:
+        return None, [], ""
+    note = " ".join(odd)
+    table = _table("Five large private banks, one by one" if len(rows) == len(LARGE_BANKS) else "Large private banks, one by one",
+                   (("name", "Bank"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows, note)
+    points: List[Dict[str, Any]] = []
+    if len(same) >= 2 and all(f < 0 < d for _, _, f, d in same):
+        count = {2: "both", 3: "all three", 4: "all four", 5: "all five"}[len(same)]
+        points.append({"claim": f"Foreign investors hold less and Indian institutions more in {count} {'large banks' if not odd else 'that can be compared'}.",
+                       "meaning": f"They are {', '.join(n for n, *_ in same[:-1])} and {same[-1][0]}. The filings show who held the shares, not why."})
+    low = min(same, key=lambda s: s[2]) if same else None
+    return table, points, f"the largest of those shown at {low[0]}: from {{{low[1]}.fii.then}} to {{{low[1]}.fii}}." if low and low[2] < 0 else ""
+
+
 def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
     """The stakes stand in the reports' paid part: without it there is no document."""
     m, rows = _Made(), []                                  # type: ignore[var-annotated]
@@ -553,11 +640,15 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
     day = one[2]
     for n, (name, p, hit, f, d) in enumerate((("All listed banks", a, one, D.MINUS, "+"), ("Private banks", b, two, D.MINUS, "+"), ("State-owned banks", c, six, "+", D.MINUS))):
         rows.append((name, m.cell(p, f"f{n}", hit[1], day), m.cell(p, f"f{n}.chg", f + hit[3], f"the year to {day}"), m.cell(p, f"d{n}", hit[4], day), m.cell(p, f"d{n}.chg", d + hit[5], f"the year to {day}")))
+    each, more, fell = _each_bank(m, series.get("banks"), day)
+    fall = f"The fall was in private banks, {fell}" if fell else "The fall was in private banks; in state-owned banks foreign investors' share rose."
     return m.close("bank-owners", "Who owns the banks", [
-        {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose."},
+        {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. " + fall},
         {"kind": "scope", "text": f"Shares held at {day}, weighted by each bank's value, against a year earlier."},
         _table("Who holds the banks", (("name", "Banks"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows),
+        each,
         {"kind": "points", "title": "How to read it", "items": [
+            *more,
             {"claim": "A share can fall without selling.", "meaning": "These are parts of the whole, so a price move or new shares can shift them too."},
             {"claim": "In state-owned banks the government holds most.", "meaning": "That leaves less for either group, so small changes there matter more than they look."},
             {"claim": "Mutual funds are not shown apart.", "meaning": "They are counted with insurers and other Indian institutions here."}]},
@@ -565,7 +656,75 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         ["Who owns HDFC Bank?", "What is a foreign institutional investor?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners}
+# ------------------------------------------------------------------------------------------------ promoters pledging and selling
+_DEEDS = {"pledge": "Pledged shares for a loan", "invocation": "The lender took pledged shares", "pledge_release": "Got pledged shares back", "sale": "Sold shares"}
+CASES = (("invocation", 2), ("pledge", 2), ("pledge_release", 1), ("sale", 3))          # how many of each a table shows, the largest first
+RECENT_DAYS = 180
+
+
+def _cases(rows: Any) -> List[Dict[str, Any]]:
+    """The promoters' largest pledges, releases, takings and sales among the newest filings, one a company and kind, newest first."""
+    seen: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    last = max((str(r.get("filed") or "") for r in rows or [] if isinstance(r, dict)), default="")
+    for r in rows or []:
+        if not isinstance(r, dict) or not r.get("promoter") or r.get("how") not in _DEEDS or not (r.get("company") and r.get("symbol")) or r["how"] == "sale" and r.get("direction") != "disposed":
+            continue
+        day = str(r.get("tradeTo") or r.get("tradeFrom") or r.get("filed") or "")[:10]
+        before, after = F.B._num(r.get("beforePct")), F.B._num(r.get("afterPct"))
+        part = F.B._num(r.get("changePct")) or (abs(before - after) if before is not None and after is not None else None)
+        try:
+            old = (date.fromisoformat(last[:10]) - date.fromisoformat(day)).days
+        except ValueError:
+            continue
+        if not part or round(part, 2) <= 0 or part > 100 or not 0 <= old <= RECENT_DAYS:
+            continue
+        one = {"sym": str(r["symbol"]), "name": str(r["company"]), "how": r["how"], "day": day, "part": round(part, 2), "left": after if r["how"] == "sale" else None, "filed": str(r.get("filed") or day)[:10], "link": r.get("link")}
+        k = (one["sym"], one["how"])
+        if k not in seen or seen[k]["part"] < one["part"]:
+            seen[k] = one
+    out = [c for how, n in CASES for c in sorted((c for c in seen.values() if c["how"] == how), key=lambda c: -c["part"])[:n]]
+    return sorted(out, key=lambda c: c["day"], reverse=True)
+
+
+def _short_company(name: str) -> str:
+    return re.sub(r",? (?:Limited|Ltd\.?)$", "", " ".join(name.split()), flags=re.I)
+
+
+def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    """What each tells an investor, in FinLit's Glossary's sense, and the newest cases from the filings FinLit has read."""
+    m, filed = _Made(), series.get("filed")
+    m.doc.source("FinLit Glossary: Promoter holding and promoter pledge", link="/glossary#promoter-holding-and-promoter-pledge")
+    cases, rows = _cases(filed), []
+    for n, c in enumerate(cases):
+        name = _short_company(c["name"])
+        src = m.doc.source(f"{name}: promoter filing with the exchange", date=c["filed"], link=c["link"] or f"/stocks/{c['sym']}")
+        m.links[name] = f"/stocks/{c['sym']}"
+        m.doc.put(f"c{n}.part", D.cell(c["part"], "pct2", D.day(c["day"]), src))
+        if c["left"] is not None:
+            m.doc.put(f"c{n}.left", D.cell(round(c["left"], 2), "pct2", D.day(c["day"]), src))
+        rows.append((D.day(c["day"]), name, _DEEDS[c["how"]], f"{{c{n}.part}}", f"{{c{n}.left}}" if c["left"] is not None else "\u2014"))
+    table = _table("Recent cases, from the filings", (("day", "Date"), ("name", "Company"), ("what", "What the promoter did"), ("part", "Part of the company"), ("left", "That holder's share after a sale")), rows,
+                   "The largest of each kind among the newest insider filings FinLit has read.") if rows else None
+    kinds = {c["how"] for c in cases}
+    missing = "FinLit could not read the promoters' filings just now, so no recent case is shown." if not isinstance(filed, list) else \
+        "FinLit has read no recent promoter pledge or sale whose size the filing gives." if not kinds else \
+        "None of the newest filings FinLit has read is a promoter's pledge, so the cases are sales." if kinds == {"sale"} else \
+        "FinLit has read no recent promoter sale whose size the filing gives." if "sale" not in kinds else \
+        "The filings give who, how much and when. They don't give the reason."
+    return m.close("promoter-pledges", "Promoter pledging and selling", [
+        {"kind": "verdict", "text": "A pledge tells you the promoters have borrowed against their own shares. A sale tells you they own less of the company than before. Neither tells you the reason: the size, and whether it keeps happening, say more."},
+        {"kind": "scope", "text": "The dates and sizes are as the promoters filed them with the exchange."} if rows else None,
+        {"kind": "points", "title": "What each one tells you", "items": [
+            {"claim": "A pledge adds a risk to the share price.", "meaning": "The promoters still own the shares. If the price falls far, the lender can sell them, which can push it down further."},
+            {"claim": "When a lender takes the shares, the loan has gone wrong.", "meaning": "This is called invocation. It usually follows a missed payment, and the promoters' share of the company falls."},
+            {"claim": "A sale cuts the promoters' own stake in the business.", "meaning": "A small sale by a promoter who still holds half the company is not the same as one who sells most of it."}]},
+        table,
+        {"kind": "howtoread", "title": "What to check in a company", "text": "Look at how much of the promoters' own shares is pledged, whether that part is rising or falling over the quarters, and how much of the company they still hold."},
+        {"kind": "nothold", "text": missing}],
+        ["What is promoter holding?", "What is a block deal?"])
+
+
+MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
 
 
 def asked(question: str) -> Optional[str]:

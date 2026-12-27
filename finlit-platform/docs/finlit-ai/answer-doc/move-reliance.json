@@ -326,11 +326,13 @@
     },
     {
      "claim": "One filing that can bear on a price came in that time: credit rating, on 25 Sep 2026.",
-     "meaning": "The share fell {f1.by} on 28 Sep 2026, the first session after it was filed."
+     "meaning": "The share fell {f1.by} on 28 Sep 2026, the first session after it was filed.",
+     "source": "s2"
     }
    ],
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {
