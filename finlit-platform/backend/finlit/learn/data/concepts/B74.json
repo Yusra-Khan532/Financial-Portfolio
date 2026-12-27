@@ -30,13 +30,19 @@
   "Return contribution": "A member's weight at the start of a period times its return over the period: its part of the index's return."
  },
  "questions": [
-  "What are the Magnificent Seven, and how much of the index's return came from them?"
+  "What are the Magnificent Seven, and how much of the index's return came from them?",
+  "Is the rally broad, or driven by a few heavyweight stocks?"
  ],
  "ai_answers": [
   {
    "q": "What are the Magnificent Seven, and how much of the index's return came from them?",
    "a": "A nickname for Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia, Tesla. Their share of an index's return is weight × return, summed, over the index return; FinLit's example gives 57%. FinLit holds no S&P 500 weights.",
    "src": "From The Magnificent Seven › How the share is worked out · FinLit; ECB"
+  },
+  {
+   "q": "Is the rally broad, or driven by a few heavyweight stocks?",
+   "a": "Whether a rally is broad shows in how many shares are rising, not only in the index: when a few large companies drive it, a market-value-weighted index rises much more than an equal-weighted one, and fewer shares rise than fall.",
+   "src": "From The Magnificent Seven › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the Magnificent Seven.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What are the Magnificent Seven, and how much of the index's return came from them?</summary><div><p>The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return: in FinLit's example, a 30% weight returning 25% gives 57% of a 13.1% index return. FinLit holds no S&P 500 weights, so it does not give the actual share.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are the Magnificent Seven, and how much of the index's return came from them?</summary><div><p>The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return: in FinLit's example, a 30% weight returning 25% gives 57% of a 13.1% index return. FinLit holds no S&P 500 weights, so it does not give the actual share.</p></div></details><details class=\"kd-dd\"><summary>Is the rally broad, or driven by a few heavyweight stocks?</summary><div><p>Whether a rally is broad shows in how many shares are rising, not only in the index: when a few large companies drive it, a market-value-weighted index rises much more than an equal-weighted one, and fewer shares rise than fall. As a worked example on assumed figures, in an index of 50 shares where the five largest make up 40% of its value and rise 20% while the other 45 are flat, the index gains 8% but the equal-weighted average only 2%. The usual measures are the gap between market-value-weighted and equal-weighted returns, how many shares rise against how many fall, and the share of the index's return from its largest members, as this page works out for the Magnificent Seven. FinLit doesn't show these breadth measures for the Nifty here. What to watch: the equal-weighted return beside the index's own.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 111
+   "words": 263
   },
   {
    "no": 6,
