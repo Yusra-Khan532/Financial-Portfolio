@@ -1147,6 +1147,16 @@ CAPITAL = re.compile(r"\bcrar\b|\bcet ?1\b|\bcapital adequacy\b|\bcommon equity 
 BANK_KPIS = {"casa": ("casa",), "capital": ("car", "cet1")}
 KPI_QUARTERS = 5
 GLOSSARY_TERM = {"casa": "CASA ratio", "car": "Capital adequacy ratio", "cet1": "CET1"}
+WORDS_FOR = {"cet1": "common equity tier one ratio"}
+
+
+def spelled(text: str) -> str:
+    """The Glossary's words with the capital tier spelled out, since words name no figure: "Common equity tier 1 (CET1)" -> "Common equity
+    tier one", "CET1 is" -> "It is"; nothing else changes. Pure."""
+    t = re.sub(r"\btier 1\b", "tier one", text, flags=re.I)
+    t = re.sub(r"\s*\(CET1\)", "", t)
+    t = re.sub(r"(^|[.:] )CET1\b", lambda m: m.group(1) + "Common equity tier one", t)
+    return re.sub(r"\bCET1\b", "common equity tier one", t)
 GLOSSARY_MIN = re.compile(r"RBI requires most banks to hold at least about (\d+(?:\.\d+)?)% including buffers")    # the Glossary's words, as pagecards reads them
 _RANKS = re.compile(r"\b(?:highest|lowest|best|worst|top|rank\w*|most|least|largest|smallest|compar\w+|versus|vs|peers?|rivals?|which banks?|other banks|banks)\b", re.I)
 MIN_BANKS = ("Private Sector Bank", "Public Sector Bank")  # "most banks": a small finance or payments bank has a minimum of its own
@@ -1193,11 +1203,13 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
                 put(k, c)
     label = {k: (defs.get(k) or {}).get("name") or k for k in ids}
     label = {k: (v[0].lower() + v[1:] if v[1:2].islower() else v) for k, v in label.items()}     # "capital adequacy ratio (CRAR)", "CASA ratio"
+    head = dict(label)                                     # the table's column keeps the registry's name ("CET1 ratio")
+    label = {k: WORDS_FOR.get(k, v) for k, v in label.items()}                                  # words name no figure: "CET1" reads as one
     gloss = [t for t in (term_of(GLOSSARY_TERM[k]) for k in ids) if t]
     how = None
     if gloss:
-        src = doc.source(f"FinLit Glossary: {gloss[0]['term']}", link=f"/glossary#{gloss[0]['id']}")
-        how = {"kind": "howtoread", "text": " ".join(f"{t['term']}: {t['meaning']} {t['why']}" for t in gloss), "source": src}
+        src = doc.source(spelled("FinLit Glossary: " + " and ".join(t["term"] for t in gloss)), link=f"/glossary#{gloss[0]['id']}")   # every term quoted is named
+        how = {"kind": "howtoread", "text": spelled(" ".join(f"{t['term']}: {t['meaning']} {t['why']}" for t in gloss)), "source": src}
     first = ids[0]
     follow = [f"How much capital does {short} hold above the minimum?" if ask == "casa" else f"What is {F.whose(short)} CASA ratio?",
               f"What are {F.whose(short)} business segments?"]
@@ -1215,13 +1227,13 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
         rows.append({"cells": {"q": {"cell": f"q.{i}"}, **{k: ({"cell": f"{k}.{i}"} if f"{k}.{i}" in doc.cells else {"blank": "not read"}) for k in ids}}})
     table = {"kind": "table", "title": f"{F.whose(short)} {' and '.join(label[k] for k in ids)}, quarter by quarter", "rows": rows,
              "columns": [{"key": "q", "label": "Quarter", "type": "text", "priority": 1},
-                         *[{"key": k, "label": label[k], "type": "percent", "priority": 1} for k in ids]]}
+                         *[{"key": k, "label": head[k], "type": "percent", "priority": 1} for k in ids]]}
     blocks: List[Optional[Dict[str, Any]]] = [table]
     if ask == "casa":
         v = f"{F.whose(short)} CASA ratio was {{casa.0}} at the end of {when}" + (f", against {{casa.{year_ago}}} a year earlier." if year_ago is not None else ".")
         blocks.append(how)
     else:
-        v = f"{F.whose(short)} capital adequacy ratio (CRAR) was {{car.0}} at the end of {when}" + (", and its CET1 ratio {cet1.0}." if "cet1.0" in doc.cells else ".")
+        v = f"{F.whose(short)} capital adequacy ratio (CRAR) was {{car.0}} at the end of {when}" + (", and its common equity tier one ratio {cet1.0}." if "cet1.0" in doc.cells else ".")
         m = GLOSSARY_MIN.search(str((term_of(GLOSSARY_TERM["car"]) or {}).get("how") or ""))
         if m and "car.0" in doc.cells and block.get("basicIndustry") in MIN_BANKS:
             t = term_of(GLOSSARY_TERM["car"]) or {}
@@ -1232,10 +1244,10 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
             items = [{"claim": "CRAR {car.0}: about {gap.car} above the minimum of about {min.car}.",
                       "meaning": "RBI's minimum for most banks, buffers included, as the FinLit Glossary gives it; a plain subtraction."}]
             if "cet1.0" in doc.cells:
-                items.append({"claim": "CET1 {cet1.0}: FinLit's Glossary holds no CET1 minimum.", "meaning": "So how far it is above its minimum is not worked out here."})
+                items.append({"claim": "Common equity tier one {cet1.0}: FinLit's Glossary holds no minimum for it.", "meaning": "So how far it is above its minimum is not worked out here."})
                 blocks.append({"kind": "points", "title": "Against the minimum", "items": items})
             else:
-                blocks.append({"kind": "points", "title": "Against the minimum", "items": items + [{"claim": "CET1: not read from its filings for this quarter."}]})
+                blocks.append({"kind": "points", "title": "Against the minimum", "items": items + [{"claim": "Common equity tier one: not read from its filings for this quarter."}]})
         else:
             why = ("a small finance or payments bank has a minimum of its own, which FinLit doesn't hold" if block.get("basicIndustry") not in MIN_BANKS
                    else "FinLit's Glossary doesn't hold it")

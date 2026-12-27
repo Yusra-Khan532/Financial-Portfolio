@@ -771,12 +771,13 @@ def test_bnk09_capital_against_the_minimum_the_glossary_gives():
     doc = AF.answer(_bank(CAP), "capital", "How much capital does the bank hold above the minimum (CRAR, CET1)?", "basic", date(2026, 12, 27))
     assert D.validate(doc) == []
     text = D.to_text(doc)
-    assert text.startswith("HDFC Bank's capital adequacy ratio (CRAR) was 19.62% at the end of Sep 2026, and its CET1 ratio 17.37%.")
+    assert text.startswith("HDFC Bank's capital adequacy ratio (CRAR) was 19.62% at the end of Sep 2026, and its common equity tier one ratio 17.37%.")
     assert "CRAR 19.62%: about 8.1 percentage points above the minimum of about 11.5%." in text           # never more exact than the Glossary
-    assert "CET1 17.37%: FinLit's Glossary holds no CET1 minimum." in text
+    assert "Common equity tier one 17.37%: FinLit's Glossary holds no minimum for it." in text
+    assert "FinLit Glossary: Capital adequacy ratio (CAR) and Common equity tier one" in text                       # both terms quoted are named
     assert doc["cells"]["gap.car"]["derived"]["inputs"] == ["car.0", "min.car"]
     assert doc["cells"]["car.0"]["source"] == doc["cells"]["cet1.0"]["source"]                           # one filing, one source
-    assert "HDFC Bank's capital adequacy ratio (CRAR) and CET1 ratio, quarter by quarter" in text
+    assert "HDFC Bank's capital adequacy ratio (CRAR) and common equity tier one ratio, quarter by quarter" in text
 
 
 def test_bnk09_a_small_finance_bank_gets_no_borrowed_minimum():
