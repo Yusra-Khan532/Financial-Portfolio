@@ -634,3 +634,54 @@ def test_a_pronoun_subject_reaches_past_against():
             "source": f"FinLit Learn: The rupee › Questions people ask › {q}", "link": "finlitventures.com/learn/rupee#q", "date": "27 Dec 2026"}
     doc = G.general(q, [lead], [])
     assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("The rupee weakened against all three.")
+
+
+# The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held by its subject, the
+# Glossary's meaning where it holds the term, the pages on the subject only, else none.
+def _hon(q, links=()):
+    doc = G.honest(q, list(links))
+    assert doc is not None and D.validate(doc) == []
+    return doc
+
+
+def test_the_honest_document_names_what_is_not_held_by_its_subject_then_the_glossary_meaning():
+    doc = _hon("What is the put-call ratio telling us about the Nifty?")                                        # MKT-23
+    assert _kinds(doc) == ["verdict", "definition", "sources"]
+    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly on the put-call ratio (PCR); nothing is guessed."
+    assert doc["blocks"][1]["term"] == "Put-call ratio (PCR)" and doc["blocks"][2]["items"][0]["link"].startswith("/glossary#")
+    assert "Nifty" not in doc["blocks"][0]["text"]                                     # never the question quoted back
+
+
+def test_the_honest_document_with_no_subject_and_no_page_is_one_line():
+    doc = _hon("Is the market closed on Monday for a holiday?",                                                # NEW-14
+               [{"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"}])
+    assert _kinds(doc) == ["verdict"] and doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+
+
+def test_the_honest_document_keeps_the_pages_the_honest_reply_chose_and_never_a_bare_index():
+    doc = _hon("What are the top exports of India?", [{"to": "/learn/economy/india-trade", "label": "India's trade"},
+                                                      {"to": "/learn", "label": "FinLit Learn"}, {"to": "/glossary", "label": "Glossary"}])
+    assert [x["link"] for x in doc["blocks"][-1]["items"]] == ["/learn/economy/india-trade"]
+    assert doc["blocks"][0]["text"].endswith("on the top exports of India; nothing is guessed.")
+
+
+def test_a_difference_asked_is_the_subject_and_each_term_it_names_has_its_meaning():
+    doc = _hon("What is the difference between fiscal deficit, revenue deficit and primary deficit?")          # FIS-04
+    assert doc["blocks"][0]["text"] == ("FinLit does not hold a figure that answers this directly on the difference between fiscal deficit, "
+                                        "revenue deficit and primary deficit; nothing is guessed.")
+    assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"] == ["Fiscal deficit", "Primary deficit"]
+    doc = _hon("What is the difference between GDP and GVA, and why do they diverge?")                          # ECO-02: never "on GDP"
+    assert doc["blocks"][0]["text"].endswith("on the difference between GDP and GVA; nothing is guessed.")
+
+
+def test_several_terms_asked_have_no_one_term_as_subject():
+    doc = _hon("What are IRR, TVPI, DPI and PME, and why can IRR mislead?")                                     # PEQ-12
+    assert doc["blocks"][0]["text"] == "FinLit does not hold a figure that answers this directly; nothing is guessed."
+    assert len([b for b in doc["blocks"] if b["kind"] == "definition"]) == 3
+
+
+def test_a_glossary_name_is_written_as_the_member_wrote_it_and_anti_dilution_is_not_dilution():
+    assert _hon("What are the Basel III capital rules in plain words?")["blocks"][0]["text"].endswith("on Basel III; nothing is guessed.")
+    terms = [b["term"] for b in _hon("What do liquidation preference, anti-dilution and pro-rata rights mean in a term sheet?")["blocks"]
+             if b["kind"] == "definition"]
+    assert "Dilution" not in terms and terms[:2] == ["Liquidation preference", "Pro-rata rights"]

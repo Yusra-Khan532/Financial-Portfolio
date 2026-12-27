@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import answerdoc as D
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _plain, _sentences, _stems, asks_same,  # noqa: F401
                       faq_lead, strict_match)
+from .asksubject import _FIRST_CLAUSE
 from .faqlead import ANSWERED_AS, answer_line, shares_subject, unframed
 from .faqlead import straight as _straight
 
@@ -751,3 +752,77 @@ def neighbour(question: str, lead: Optional[Dict[str, Any]]) -> Optional[Dict[st
 
 def _slug(text: str) -> str:
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", str(text).lower())).strip("-")[:80] or "general"
+
+
+def _terms_named(question: str) -> List[Tuple[int, Dict[str, Any], str]]:
+    """Every Glossary term the question names, in its order: (where, term, the words as the member wrote them); a longer name before a
+    shorter one inside it, one entry per term."""
+    from .nearest import _index
+    got: List[Tuple[int, int, Dict[str, Any]]] = []
+    for pat, t, _n in _index():
+        m = pat.search(question)
+        if m and question[max(0, m.start() - 1):m.start()] == "-":
+            continue                                                # "anti-dilution" is not dilution
+        if m and not any(a < m.end() and m.start() < b for a, b, _ in got) and not any(t is x for _, _, x in got):
+            got.append((m.start(), m.end(), t))
+    return [(a, t, question[a:b]) for a, b, t in sorted(got, key=lambda x: x[0])]
+
+
+def _term_phrase(term: Dict[str, Any], written: str, at: int) -> str:
+    """A Glossary name as it stands mid-sentence: lower case when the member wrote it so ("the put-call ratio (PCR)"), as written in capitals
+    otherwise ("Basel III", "India VIX"), its long name in lower case when only the acronym was written ("GDP"); a bracket that lists several names is left out."""
+    name = re.sub(r"\s*\([^()]*,[^()]*\)", "", str(term.get("term") or "")).strip()
+    first = name.split()[0] if name.split() else ""
+    if (at > 0 and written[:1].islower() or written.isupper()) and first[:1].isupper() and first[1:2].islower():
+        name = first[:1].lower() + name[1:]
+    return ("the " if name[:1].islower() and len(name.split()) > 1 else "") + name
+
+
+def honest(question: str, links: Sequence[Dict[str, Any]] = ()) -> Optional[Dict[str, Any]]:
+    """The honest document for what FinLit doesn't hold (the coordinator, 27 Dec 2026): line one says what is not held, by its subject
+    (ladder's own line: the Glossary term the question asks about, or the X of a clean "What is X?", else no subject); the Glossary's
+    meaning of that term follows where the Glossary holds it; then the pages on the question's subject only, as the honest reply already
+    chose them (ladder.have_text), else none. Nothing else is said. None for an empty question or a document the check refuses."""
+    from . import ladder
+    from .nearest import glossary_term
+    q = " ".join(str(question or "").split())
+    if not q:
+        return None
+    made = _Made()
+    made.question = q
+    subject = ladder.asked_subject(q)
+    named = _terms_named(_FIRST_CLAUSE.split(q, maxsplit=1)[0])
+    several = len(named) >= 2                                       # "What are IRR, TVPI, DPI and PME": each meaning, no one term as subject
+    terms: List[Dict[str, Any]] = []
+    phrase = subject
+    m = re.search(r"\bdifference between ([^?;]{3,160}?)(?:,? and (?=why|how|what|which|when|who|where|is|are|do|does)|,\s{0,2}(?=why|how|what|which)|\?|$)",
+                  q, re.I)
+    between = f"the difference between {m.group(1).strip()}" if m and len(m.group(1).split()) <= 12 else ""
+    if several or between:                                          # a difference asked is the subject, never one of its terms (GDP / GVA)
+        terms = [t for _, t, _ in named[:3]]
+        phrase = between
+    else:
+        term = glossary_term(q) if subject else None
+        if term and subject == str(term.get("term") or "").strip():
+            terms = [term]
+            at = next((a for a, t, _ in named if t is term), -1)
+            written = next((w for a, t, w in named if t is term), "")
+            phrase = _term_phrase(term, written, at)
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": f"{ladder.HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."}]
+    kind, name = "concept", subject
+    for term in terms:
+        if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
+            continue
+        sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
+        meaning = " ".join(str(term["meaning"]).split())
+        if sid and D.words_in(meaning, {}) <= 120 and not D.typed_figure(meaning):
+            blocks.append({"kind": "definition", "term": str(term["term"]), "text": meaning, "source": sid})
+    for x in links or []:
+        to, label = str((x or {}).get("to") or ""), str((x or {}).get("label") or "").strip()
+        if to.startswith("/") and to.rstrip("/") not in ("/glossary", "/learn", "/stocks") and label:
+            made.source({"source": label, "link": to})
+    if made.sources:
+        blocks.append({"kind": "sources", "items": made.sources})
+    doc = {"v": D.VERSION, "type": kind, "subject": {"kind": "concept", "id": _slug(name or "not-held"), "name": name or q[:80]},
+           "private": False, "cells": made.cells, "blocks": blocks}
+    return None if D.validate(doc) else doc
