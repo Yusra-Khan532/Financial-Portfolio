@@ -8,7 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Ratios } from "../lib/api";
 import { METERS, Meter, RatiosSection, sayOf } from "./Sections3";
 import { PeerBoxes } from "./pack/PeerBoxes";
-import { peNotCompared } from "./oneOffMark";
+import { peNotCompared, peNotComparedWithPast } from "./oneOffMark";
 
 vi.mock("../lib/auth", async (orig) => {
   const real = await orig<typeof import("../lib/auth")>();
@@ -95,6 +95,29 @@ describe("(e, f) the peers boxes: the P/E is marked and not ranked", () => {
   it("some: ranked as before, with the mark", () => {
     const { container } = box(ratios(SOME));
     const tile = [...container.querySelectorAll(".pc54-t")].find((x) => x.textContent?.startsWith("P/E"))!;
+    expect(tile.querySelector(".pc54-r")!.textContent).not.toBe("Not ranked");
+  });
+});
+
+describe("#2786: a P/E on the continuing basis (a sold business left out)", () => {
+  const LEFT = { pe: null, roce: null, peLeftOut: { kind: "profit" as const, amountCr: 1435.2, period: "the four quarters to Sep 2026",
+    line: "Profit from a business it has sold or closed (₹1,435 crore in the four quarters to Sep 2026) is left out of this figure." } };
+  it("is rated and compared with its peers, but not with its own past", () => {
+    expect(peNotCompared(ratios(LEFT))).toBeNull();
+    expect(peNotComparedWithPast(ratios(LEFT))).toBe("Not compared with its own past: a sold business is left out of today's figure.");
+    const { container } = render(<Meter m={meter("pe")} r={ratios(LEFT)} on={false} onSel={() => {}} />);
+    expect(container.querySelector(".mtr-pill")!.textContent).toBe("Low");
+    expect(container.querySelector(".oneoff-mark")!.textContent).toBe("Sold business left out ↓");
+    section(ratios(LEFT));
+    expect(document.body.textContent).toContain("Not compared with its own past: a sold business is left out of today's figure.");
+  });
+  it("in the peers boxes: marked, and ranked", () => {
+    const { container } = render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
+      <PeerBoxes self="ABB" selfName="ABB India Ltd" short="ABB" me={{ market_cap: 160457, pe: 100.5, roe: 30 }} ratios={ratios(LEFT)}
+        peers={[{ symbol: "SIEMENS", name: "Siemens", market_cap: 131412, pe: 89.39, roe: 20 }, { symbol: "BHEL", name: "BHEL", market_cap: 157041, pe: 54.56, roe: 10 }]} showScores={false} />
+    </MemoryRouter></QueryClientProvider>);
+    const tile = [...container.querySelectorAll(".pc54-t")].find((x) => x.textContent?.startsWith("P/E"))!;
+    expect(tile.querySelector(".oneoff-mark")!.textContent).toBe("Sold business left out ↓");
     expect(tile.querySelector(".pc54-r")!.textContent).not.toBe("Not ranked");
   });
 });

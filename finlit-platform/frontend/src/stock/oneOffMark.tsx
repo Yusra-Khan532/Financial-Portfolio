@@ -31,3 +31,10 @@ export function peNotCompared(r: Ratios | undefined): string | null {
   return why === "most" ? "Not compared: this P/E is mostly one-off items (see the line under Ratios)."
     : why === "unproven" ? "Not compared: this P/E can't be checked against our statements." : null;
 }
+
+/** The sentence in place of the P/E's comparison with the company's own past: as peNotCompared, and also for a P/E on the continuing basis
+ *  (#2786): today's figure leaves a sold business out, and whether the past years do is not known, so the two are not set side by side.
+ *  Such a P/E may still be compared with its peers. */
+export function peNotComparedWithPast(r: Ratios | undefined): string | null {
+  return peNotCompared(r) ?? (r?.latest.pe && r.oneOff?.peLeftOut?.line ? "Not compared with its own past: a sold business is left out of today's figure." : null);
+}
