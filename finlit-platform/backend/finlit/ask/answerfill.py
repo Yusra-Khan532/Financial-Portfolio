@@ -1231,8 +1231,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         blocks["watch"] = {"kind": "watch", "title": "What to watch next", "items": [{"measure": w, **({"why": look[w]} if look.get(w) else {}), **when} for w in order[:3]]}
     text = f"{name}, quarter ended {ended}" + (f", against the quarter ended {D.day(q['ends'][x.at[main]])} ({'a year earlier' if main == 'then' else 'the quarter before'})" if main else "") + f"; {q['basis']}"
     if main == "prev":
-        said = answersplit.SPLITS[sym].says.rstrip(".") if q.get("cut") and sym in answersplit.SPLITS else ""
-        text += f". {said}; quarters before {q['periods'][0]} still hold them" if said else ". FinLit does not hold the same quarter a year earlier"
+        said = answersplit.scope_line(sym, q["periods"][0]) if q.get("cut") else ""
+        text += f". {said}" if said else ". FinLit does not hold the same quarter a year earlier"
     left = answersplit.left_between(q["ends"], q["rows"], x.at[main], q["i"], MATERIAL) if main else None
     if left is not None and not q.get("cut"):
         text += f". A business was sold or separated in the {q['periods'][left]} quarter, so the two may not be fully like for like"
