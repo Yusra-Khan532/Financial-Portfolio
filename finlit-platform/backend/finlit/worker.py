@@ -1793,7 +1793,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_ld.add_argument("--if-stale", action="store_true", help="skip when the latest Friday is already done (a redeploy must not repeat the weekly run)")
     sub.add_parser("backfill-watchlist-prices", help="task #408: fill the added price of watchlist entries saved without one, from the stored daily closes (idempotent)")
     sub.add_parser("rebuild-peer-labels", help="one time (task #409): build the weekly peer-label record from the stored weekly readings with the two-run rule; does nothing once it has rows")
-    sub.add_parser("prism-quarters", help="by hand, looks only (task #945; finlit/prism_quarters.py): the FinLit Prism ratings that read a quarter of the second source, and how far each score moves without it")
     p_sl = sub.add_parser("refresh-scores-live", help="within minutes of a company's results being stored: recalculate its FinLit Prism rating (queued by refresh-results), one at a time, bounded (docs/REALTIME-SCORES.md)")
     p_sl.add_argument("--limit", type=int, default=0, help="companies per run (default RT_PRISM_PER_RUN, 20)")
     p_sl.add_argument("--max-minutes", type=float, default=12.0)
@@ -1824,6 +1823,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
     p_rs.add_argument("--force", action="store_true", help="work the rows out again even when the board's session is already stored")
+    sub.add_parser("prism-quarters", help="by hand, looks only (task #945; finlit/prism_quarters.py): the FinLit Prism ratings that read a quarter of the second source, and how far each score moves without it")
     p_ap = sub.add_parser("audit-prism", help="why are companies NOT RATED or PROVISIONAL? Buckets by reason (classification label, low confidence, thin history), one database query, no provider calls; stores the summary in mf_meta ('prism-audit:last')")
     p_ap.add_argument("--statement", default="consolidated", choices=("consolidated", "standalone"))
     p_fr = sub.add_parser("fill-mf-returns", help="fill the 1, 3 and 5 year returns of every fund that has none, from the public mirror of AMFI's data (held funds first; each fund's newest NAV is checked against AMFI's)")
@@ -2903,6 +2903,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                    symbols=[s.upper() for s in args.symbols] if args.symbols else None, force=args.force)
             print(json.dumps(result, default=str)[:3000])
             return 0 if result.get("status") in ("ok", "skipped", "partial") else 1
+        if args.cmd == "prism-quarters":
+            from . import prism_quarters
+            print(json.dumps(await prism_quarters.run(store), indent=1))
+            return 0
         if args.cmd == "audit-prism":
             from . import prism_audit
             res = await prism_audit.audit(store, args.statement)
@@ -2931,10 +2935,6 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "rebuild-peer-labels":
             from . import peerlabels
             print(json.dumps(await peerlabels.rebuild(store), default=str))
-            return 0
-        if args.cmd == "prism-quarters":
-            from . import prism_quarters
-            print(json.dumps(await prism_quarters.run(store), indent=1))
             return 0
         if args.cmd in ("refresh-leadership", "backtest-leadership"):
             from datetime import date as _date
