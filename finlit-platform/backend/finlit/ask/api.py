@@ -1231,6 +1231,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         # figure check, which measures the writer's own figures before anything is cut
         if result.get("text") and result.get("stop") not in ("withdrawn", "withheld", "refusal"):
             before = result["text"]
+            # WRITER #2724 (the coordinator, 27 Dec 2026): the check's company list is loaded, never taken from whatever the cache holds, so
+            # a cold or expired cache never changes the check's path; when it cannot be loaded, the answer is not sent as written
+            try:
+                done_["companyNames"] = await asyncio.wait_for(check_names(gw), 5.0)
+            except Exception:
+                log.warning("ask: the company list could not be loaded for the writer check; FinLit's own composer answers", exc_info=True)
+                done_["companyNames"] = None
             changed = writer_checked(result, done_, question, kind, checking)
             if held:
                 pass                                           # sent below, once, if the screen differs from the checked answer
@@ -1782,10 +1789,17 @@ def summary_kept(result: Optional[Dict[str, Any]], messages: List[Any], cards: L
 
 def general_line_check(kind: str, named: List[str], reads: List[Any], text: str) -> Optional[bool]:
     """For the line gate: None when the answer is not on writer_checked's general path, else whether `text` passes writercheck.general."""
-    names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
-    if kind != "question" or not names or not writercheck.is_general(named, [n for n, _, _ in reads]):
+    if kind != "question" or not writercheck.is_general(named, [n for n, _, _ in reads]):
         return None
+    names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
+    if not names:          # WRITER #2724: no company list in hand: the line is held (never passed unchecked); writer_checked settles it at the end
+        return False if text else True
     return bool(writercheck.general(text, bool(companies.find(text, names, symbols, 1)))["ok"]) if text else True
+
+
+async def check_names(gw: Any) -> Tuple[List[Any], set]:
+    """The company list for the writer check (WRITER #2724): loaded through companies.load, so a cold or expired cache is read afresh."""
+    return await companies.load(gw)
 
 
 def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str, kind: str, checking: bool = False) -> bool:
@@ -1821,9 +1835,12 @@ def writer_checked(result: Dict[str, Any], done_: Dict[str, Any], question: str,
         msgs = done_.get("messages") or []
         evidence = reads + writercheck.conversation(msgs, typed=[question])   # FinLit's notes and carried figures; never what the member typed
         named = list(done_.get("want") or done_.get("named") or [])
-        names, symbols = companies._cache.get("names") or [], companies._cache.get("symbols") or set()
-        if kind == "question" and names and writercheck.is_general(named, [n for n, _, _ in reads]):
-            g = writercheck.general(result["text"], bool(companies.find(result["text"], names, symbols, 1)))
+        loaded = done_.get("companyNames", ())
+        if loaded is None or (loaded == () and not companies._cache.get("names")):
+            raise RuntimeError("no company list for the writer check")      # fails closed below: never the unchecked text
+        names, symbols = loaded if loaded else (companies._cache.get("names") or [], companies._cache.get("symbols") or set())
+        if kind == "question" and writercheck.is_general(named, [n for n, _, _ in reads]):
+            g = writercheck.general(result["text"], bool(companies.find(result["text"], names, symbols, 1)), held=reads)
             if g["ok"]:
                 text = g["text"]
             else:

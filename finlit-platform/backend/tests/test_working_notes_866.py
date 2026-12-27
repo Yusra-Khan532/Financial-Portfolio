@@ -6,6 +6,8 @@ web search ..."). A reply that is only a note, a plan or a timeout message is a 
 FinLit's own data, then "what FinLit has on this"); a plan left in a whole answer is cut; the drill and the Answer check count any that remain
 (target 0) and the scorecard shows them.
 """
+import json
+
 import pytest
 
 from finlit.ask import check, drill, ladder, notes, scorecard as SC, service
@@ -18,12 +20,26 @@ from test_integration import ingested, store  # noqa: F401
 
 pg = pytest.mark.integration
 
+
+def _reads(monkeypatch, name, data):
+    """WRITER #2724 (the coordinator, 27 Dec 2026): the writer check passes no figure the evidence does not hold, so a scripted writer first
+    reads what holds its words, as a real answer would; the tool gives back only that."""
+    real = ask_api.tools.run
+
+    async def run(gw, tool, args):
+        if tool != name:
+            return await real(gw, tool, args)
+        return {"text": json.dumps({"tool": tool, "data": data}), "error": False}
+    monkeypatch.setattr(ask_api.tools, "run", run)
+
 Q6 = "SBI's presentation search timed out."
 Q5 = ("I found ICICI Bank's CASA ratio at 38.1% in its Q2 FY27 presentation. Let me search for Kotak's and Axis Bank's presentations next. "
       "Kotak's presentation search timed out.")
+# WRITER #2724 (the coordinator, 27 Dec 2026): the writer check holds every figure to what FinLit read; FinLit's own Banks page says the
+# 4 Dec 2026 rise was 0.5 percentage points to 6.00%, so the scripted answer states that (it said 25 basis points to 5.75%)
 Q3 = ("One last web search for the latest repo rate decision.\n\n"
       "**Repo rate and bank margins**\n\n"
-      "- The RBI raised the repo rate by 25 basis points to 5.75% on 4 Dec 2026 (RBI monetary policy statement).\n"
+      "- The RBI raised the repo rate by 0.5 percentage points to 6.00% on 4 Dec 2026 (RBI monetary policy statement).\n"
       "- Banks with more floating-rate loans reprice their loans faster than their deposits, so their net interest margins tend to widen first.\n\n"
       "Sources: https://www.rbi.org.in")
 
@@ -43,7 +59,7 @@ def test_a_plan_left_in_a_whole_answer_is_cut_and_the_answer_kept():
     out, n = notes.cut(Q3)
     assert n == 1 and not notes.only_note(Q3)
     assert out.startswith("**Repo rate and bank margins**") and "One last web search" not in out
-    assert "5.75% on 4 Dec 2026" in out and out.endswith("Sources: https://www.rbi.org.in")
+    assert "6.00% on 4 Dec 2026" in out and out.endswith("Sources: https://www.rbi.org.in")      # Q3's figures as the Banks page holds them (#2724)
     mid, n = notes.cut("- SBI: GNPA 1.8% (Q2 FY27 results). Let me check PNB next.\n- PNB: GNPA 3.2%.")
     assert n == 1 and mid == "- SBI: GNPA 1.8% (Q2 FY27 results).\n- PNB: GNPA 3.2%."
 
@@ -115,6 +131,7 @@ async def test_a_reply_that_is_only_a_working_note_falls_to_finlits_own_data(app
 @pg
 async def test_the_stand_in_engine_answers_after_a_working_note(app):
     from test_ask_engine import OAClient
+    from finlit.ask import writercheck
     app.state.settings = __import__("dataclasses").replace(app.state.settings, anthropic_api_key="sk-test", openai_api_key="sk-oa")
     ask_api._clients["sk-test"] = FakeClient([{"text": [Q5]}])
     engines._openai_clients["sk-oa"] = OAClient([{"text": ["P/E is the share price divided by the earnings per share over the last four quarters."]}])
@@ -124,19 +141,24 @@ async def test_the_stand_in_engine_answers_after_a_working_note(app):
         _, ev = await ask(m, "What is P/E?")
         done = ev[-1][1]
         assert done["engine"] == "openai" and done["fallback"] == "standin" and done["reason"] == "working_note"
-        assert texts(ev) == "P/E is the share price divided by the earnings per share over the last four quarters."
+        # WRITER #2724 (the coordinator, 27 Dec 2026): nothing FinLit holds was read, so the writer check's general path labels the
+        # explanation as general, not FinLit's
+        assert texts(ev) == "P/E is the share price divided by the earnings per share over the last four quarters.\n\n" + writercheck.GENERAL_LABEL
         assert (await failed_today(app))["reason:working_note"] == 1
     finally:
         engines._cfg.update(at=0.0)
 
 
 @pg
-async def test_planning_text_in_a_whole_answer_is_cut_and_counted_apart(app):
-    enable(app, FakeClient([{"text": [Q3]}]))
+async def test_planning_text_in_a_whole_answer_is_cut_and_counted_apart(app, monkeypatch):
+    # WRITER #2724: the writer reads the repo rate it states (6.00% on 4 Dec 2026) from FinLit's economy data first
+    _reads(monkeypatch, "get_india_economy", {"text": "The RBI raised the repo rate by 0.5 percentage points to 6.00% on 4 Dec 2026 "
+                                                      "(monetary policy statement)."})
+    enable(app, FakeClient([{"tools": [("get_india_economy", {"topic": "repo rate"})]}, {"text": [Q3]}]))
     m = await signed_in(app, "wn3-866@example.com", plan="gold")
     _, ev = await ask(m, "How does a repo rate rise affect bank margins?")
     shown = texts(ev)
-    assert "One last web search" not in shown and "5.75% on 4 Dec 2026" in shown and not notes.found(shown)
+    assert "One last web search" not in shown and "6.00% on 4 Dec 2026" in shown and not notes.found(shown)   # the held figure (#2724)
     assert ev[-1][0] == "done" and not ev[-1][1].get("fallback")
     got = await failed_today(app)
     assert got.get("notes_cut") == 1 and got.get("notes_cut_answers") == 1 and "total" not in got
@@ -171,8 +193,11 @@ def test_every_rewrite_request_says_the_member_never_saw_the_first_answer():
 
 
 @pg
-async def test_a_correction_never_reaches_the_member(app):
-    enable(app, FakeClient([{"text": [ULTRATECH]}]))
+async def test_a_correction_never_reaches_the_member(app, monkeypatch):
+    # WRITER #2724: the writer reads the filing page that holds the 12 MTPA (p.6) first (every assertion as it was)
+    _reads(monkeypatch, "read_company_document", {"symbol": "ULTRACEMCO", "document": "Investor presentation, 24 Oct 2026", "page": 6,
+                                                  "text": "UltraTech added 12 MTPA of grey cement capacity in FY26 (investor presentation, 24 Oct 2026, p.6)."})
+    enable(app, FakeClient([{"tools": [("read_company_document", {"symbol": "ULTRACEMCO", "page": 6})]}, {"text": [ULTRATECH]}]))
     m = await signed_in(app, "wn4-866@example.com", plan="gold")
     _, ev = await ask(m, "What did UltraTech say about its capacity additions?")
     shown = texts(ev)

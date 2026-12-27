@@ -29,6 +29,8 @@ from typing import Any, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, S
 from . import figcheck, shape
 
 GENERAL_LABEL = "General explanation, not from a FinLit source."
+GLOSSARY_LABEL = "From FinLit's Glossary."              # the coordinator (27 Dec 2026): an answer the Glossary holds names the Glossary
+LEARN_LABEL = "From FinLit's Learn pages."
 LEFT_OUT = "{n} sentence{s} left out: FinLit could not find {it} in its own data, filings or reports for this answer."
 COMPOSED = "FinLit could not confirm the written answer's opening from its own data, so here is what FinLit read for this question:"
 HONEST = ("FinLit could not confirm a written answer to this from its own data, filings or reports, so it is not shown. FinLit's Glossary "
@@ -754,14 +756,25 @@ def factor_words(sentence: str) -> List[Tuple[float, str]]:
 RUPEES = {"crore": 1e7, "lakh": 1e5, "lakh crore": 1e12, "billion": 1e9, "million": 1e6, "trillion": 1e12, "k": 1e3, "money": 1.0}
 
 
+def _said_in_line(said: Set[str], held: Set[str], line: str) -> bool:
+    """A stated label with more words than the held one, every extra word standing in the held figure's own line ("the RBI repo rate" against
+    "The RBI raised the repo rate by 0.5 percentage points"): the same measure. Never when the held line does not say them ("underlying volume" is
+    not a segment's "volume")."""
+    words = set(re.findall(r"[a-z0-9]+", str(line or "").lower()))
+    return bool(words) and any(set(b[2:].split()) <= set(a[2:].split()) and set(a[2:].split()) - set(b[2:].split()) <= words
+                               for a in said for b in held)
+
+
 def _values_match(m: Mention, f: Fact) -> bool:
     """Whether a stated figure is the held one, in its unit and to the rounding written."""
     v, c = abs(m.value), abs(f.value)
     if m.tol:
         return f.unit in ("%", "") and abs(c - v) <= m.tol
     mu, fu = m.unit, f.unit
-    if mu in ("%", "pp"):
-        return fu in ("%", "") and figcheck._same(c, v, m.decimals) if mu == "%" else False
+    if mu == "pp":                                         # a change in percentage points is only ever a held change in percentage points
+        return fu == "pp" and figcheck._same(c, v, m.decimals)
+    if mu == "%":
+        return fu in ("%", "") and figcheck._same(c, v, m.decimals)
     if mu == "bps":
         return fu in ("bps",) and figcheck._same(c, v, m.decimals)
     if mu == "x":
@@ -1180,6 +1193,16 @@ def label_key(name: str) -> str:
     return " ".join(sorted(set(ws))) if 0 < len(set(ws)) <= 5 else ""
 
 
+def _a_name(key: str, names: Sequence[str]) -> bool:
+    """Whether a label key is only a company's name ("tech ultra" of UltraTech): its words, joined in some order, open a name. Pure."""
+    ws = key.split()
+    if not ws or len(ws) > 3:
+        return False
+    from itertools import permutations
+    joined = {"".join(p) for p in permutations(ws)}
+    return any(n.startswith(j) for n in names for j in joined)
+
+
 def name_keys(name: str) -> List[str]:
     """A label's keys: the label without its brackets, and what a bracket holds ("Thermal plant load factor (PLF)": both; "Pre-sales
     (bookings)": both). Pure."""
@@ -1361,8 +1384,11 @@ class Checker:
         # each held figure's own label is a measure of its own (the coordinator, 27 Dec 2026): "L:<its stems>"
         self.labels: Dict[str, List[str]] = {}
         named_facts: List[Fact] = []
+        whose = [re.sub(r"[^a-z0-9]", "", x) for al in self.aliases.values() for x in al if len(re.sub(r"[^a-z0-9]", "", x)) >= 4]
         for f in self.facts:
-            ks = name_keys(f.name)
+            # a company's own name is never a measure: "UltraTech is at 40.4x" does not make "ultra tech" a label that "UltraTech added 12
+            # MTPA" binds its 12 to (a label of at most three words that, joined in some order, open one of the read companies' names)
+            ks = [k for k in name_keys(f.name) if not _a_name(k, whose)]
             for k in ks:
                 self.labels.setdefault(k, k.split())
             if ks:
@@ -1416,9 +1442,14 @@ class Checker:
             m = m._replace(value=-m.value)                 # "a net loss of Rs 64 crore" is a profit of -64
         cands = self._facts(owners, measure, you)
         said = {x for x in measure if x.startswith("L:")}
+        if said:                                           # "the RBI repo rate" against a held line "The RBI raised the repo rate by ...": the same
+            pool = self.facts + (self.member_facts if you else [])
+            cands = cands + [f for f in pool if f not in cands and (not owners or f.owner in owners or f.owner in ("#notes", "#member", ""))
+                             and _said_in_line(said, {x for x in f.measure if x.startswith("L:")}, f.text)]
         for f in cands:
             held = {x for x in f.measure if x.startswith("L:")}
-            if said and held and not (said & held) and not any(set(a[2:].split()) <= set(b[2:].split()) for a in said for b in held):
+            if said and held and not (said & held) and not any(set(a[2:].split()) <= set(b[2:].split()) for a in said for b in held) \
+                    and not _said_in_line(said, held, f.text):
                 continue                                   # the evidence names it otherwise ("US sales", not revenue); "fleet" is "fleet size",
             #                                                but "underlying volume" is not a segment's "volume"
             if not self.forecasting and (EXPECTING.search(f.name) or (f.text and is_forecast(f.text))):
@@ -2167,9 +2198,11 @@ def is_general(named: Sequence[str], read_names: Iterable[str]) -> bool:
     return not named and not [n for n in read_names if n not in DATA_READS]
 
 
-def general(text: str, names_a_company: bool) -> Dict[str, Any]:
-    """The general path's deterministic check. Passed: {text with GENERAL_LABEL, ok: True}. Refused: {ok: False, why}. A figure is allowed only
-    inside a worked example; no company, date, rule, person, forecast or advice at all. Pure: tested."""
+def general(text: str, names_a_company: bool, held: Sequence[Tuple[str, Dict[str, Any], Any]] = ()) -> Dict[str, Any]:
+    """The general path's deterministic check. Passed: {text with its label, ok: True}. Refused: {ok: False, why}. A figure is allowed only
+    inside a worked example; no company, date, rule, person, forecast or advice at all. The label (the coordinator, 27 Dec 2026): when the
+    Glossary or a Learn page read for the answer (`held`) holds every sentence, it names that page (GLOSSARY_LABEL, LEARN_LABEL); only an
+    answer no FinLit text holds says "not from a FinLit source" (GENERAL_LABEL). Pure: tested."""
     if names_a_company:
         return {"ok": False, "why": "names a company"}
     for raw in (text or "").split("\n"):
@@ -2188,7 +2221,23 @@ def general(text: str, names_a_company: bool) -> Dict[str, Any]:
             if figcheck.figures_in(sen) and not EXAMPLE.search(sen):
                 return {"ok": False, "why": "figure outside an example"}
     t = (text or "").rstrip()
-    return {"ok": True, "text": t if t.endswith(GENERAL_LABEL) else f"{t}\n\n{GENERAL_LABEL}"}
+    label = _held_by(t, held) or GENERAL_LABEL
+    return {"ok": True, "text": t if t.endswith(label) else f"{t}\n\n{label}"}
+
+
+def _held_by(text: str, held: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Optional[str]:
+    """GLOSSARY_LABEL or LEARN_LABEL when the Glossary's (else the Learn pages') reads hold four in five of the content words of every sentence
+    of the answer, else None."""
+    said = [sen for raw in (text or "").split("\n") for sen in sentences(_mark(raw.strip())[1]) if len(_content(sen)) >= 2]
+    if not said:
+        return None
+    for names, label in (({"lookup_glossary"}, GLOSSARY_LABEL), ({"read_finlit_page", "search_learn", "get_learn_doc"}, LEARN_LABEL)):
+        reads = [r for r in held or [] if r[0] in names]
+        if reads:
+            ev = Evidence(reads)
+            if all(ev.supports(sen, need=0.8) for sen in said):
+                return label
+    return None
 
 
 def refused_reply(term: Optional[Dict[str, Any]]) -> str:

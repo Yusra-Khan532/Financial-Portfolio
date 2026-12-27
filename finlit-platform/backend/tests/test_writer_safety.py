@@ -243,3 +243,103 @@ async def test_through_the_app_a_reply_whose_lead_is_unsourced_is_answered_by_fi
 
 from test_auth import app, signed_in  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
+
+
+def test_a_company_s_own_name_is_never_a_measure_its_figures_bind_to():
+    """WRITER #2724 (27 Dec 2026, test_working_notes_866): a Learn page saying "UltraTech is at 40.4x" made "ultra tech" a label, and the
+    filing's own "UltraTech added 12 MTPA" was then cut as a 12 of "UltraTech". A company's name is never a label; the figure binds as held."""
+    doc = ("read_company_document", {"symbol": "ULTRACEMCO"}, json.dumps({"tool": "read_company_document", "data": {
+        "symbol": "ULTRACEMCO", "text": "UltraTech added 12 MTPA of grey cement capacity in FY26 (investor presentation, 24 Oct 2026, p.6)."}}))
+    page = ("read_finlit_page", {"page": "learn_docs"}, json.dumps({"tool": "read_finlit_page", "data": {
+        "text": "Median P/E is 24.5x (17 Dec 2026); UltraTech is at 40.4x with a 12.0% ROE."}}))
+    said = "UltraTech added 12 MTPA of grey cement capacity in FY26, according to its investor presentation (p.6, 24 Oct 2026)."
+    assert W.check(said, [doc, page], names={"ULTRACEMCO": ["ultratech cement"]})["cut"] == []
+    assert W.check("UltraTech added 15 MTPA of grey cement capacity in FY26.", [doc, page],
+                             names={"ULTRACEMCO": ["ultratech cement"]})["cut"]                     # a figure not held is still cut
+    assert W._a_name("tech ultra", ["ultratechcement"]) and not W._a_name("cement", ["ultratechcement"])
+
+
+def test_a_general_answer_the_glossary_holds_names_the_glossary_and_only_one_no_finlit_text_holds_says_not_from_finlit():
+    """The coordinator (27 Dec 2026): "not from a FinLit source" would be false for a sentence taken from the Glossary just read."""
+    pe = "P/E is the share price divided by the earnings per share over the last four quarters."
+    glossary = [("lookup_glossary", {"term": "P/E"}, json.dumps({"tool": "lookup_glossary", "data": {"term": "P/E", "text": pe}}))]
+    assert W.general(pe, False, held=glossary)["text"] == pe + "\n\n" + W.GLOSSARY_LABEL
+    assert W.general(pe, False)["text"] == pe + "\n\n" + W.GENERAL_LABEL
+    other = "A low P/E can mean the market expects slow growth or sees more risk in the business."
+    assert W.general(other, False, held=glossary)["text"] == other + "\n\n" + W.GENERAL_LABEL      # the Glossary does not hold it
+
+
+FAULTY = "FinLit read Reliance Industries' company card for this answer.\n- Its share price will rise 40% by June 2027.\n- Mr. Arjun Bhatt said so."
+
+
+async def _faulty_reply(the_app, email):
+    from test_ask import FakeClient, FakeStream, ask, enable
+
+    class Recorder(FakeClient):
+        def __init__(self):
+            super().__init__([])
+
+        def stream(self, **params):
+            self.calls.append(params)
+            return FakeStream({"text": [FAULTY]})
+    m = await signed_in(the_app, email, plan="gold")
+    enable(the_app, Recorder())
+    _, ev = await ask(m, "How is Reliance Industries doing?")
+    shown = [d["text"] for e, d in ev if e == "replace"]
+    return shown[-1] if shown else "".join(d.get("text", "") for e, d in ev if e == "text")
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("state", ["cold", "stale"])
+async def test_a_cold_or_stale_company_list_gives_the_writer_check_the_same_result_as_a_warm_one(app, ingested, monkeypatch, state):  # noqa: F811
+    """The coordinator (27 Dec 2026, #2724): the check never skips or changes its path because of what the company cache holds; it loads
+    the list (a cold cache, or one past its hour holding another list, is loaded afresh)."""
+    import time
+    from finlit.ask import companies
+    for k in ("at", "names", "symbols", "codes"):
+        monkeypatch.setitem(companies._cache, k, companies._cache.get(k))
+    if state == "cold":
+        companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+    else:
+        companies._cache.update(at=time.monotonic() - companies.TTL - 1, names=[("tata consultancy services", "TCS", False)], symbols={"TCS"},
+                                codes={})
+    final = await _faulty_reply(app, f"safety-{state}@example.com")
+    assert "40%" not in final and "Arjun Bhatt" not in final
+    assert "left out: FinLit could not find" in final                         # as with a warm list
+
+
+@pytest.mark.integration
+async def test_when_the_company_list_cannot_be_loaded_the_written_answer_is_not_sent(app, ingested, monkeypatch):  # noqa: F811
+    from finlit.ask import api as ask_api
+
+    async def down(gw):
+        raise RuntimeError("the company list is down")
+    monkeypatch.setattr(ask_api, "check_names", down)
+    final = await _faulty_reply(app, "safety-noload@example.com")
+    assert "40%" not in final and "Arjun Bhatt" not in final and FAULTY.splitlines()[0] not in final
+    assert final.startswith(W.COMPOSED) or final == W.HONEST
+
+
+def test_a_change_in_percentage_points_binds_to_the_same_held_change_and_to_nothing_else():
+    """WRITER #2724 (27 Dec 2026, test_working_notes_866): "raised the repo rate by 0.5 percentage points", read word for word, was cut: a figure
+    in percentage points matched no held figure at all. It is the held change in percentage points, and only that."""
+    read = ("get_india_economy", {"topic": "repo rate"}, json.dumps({"text": "The RBI raised the repo rate by 0.5 percentage points to 6.00% on "
+                                                                             "4 Dec 2026 (monetary policy statement)."}))
+    said = "The RBI raised the repo rate by 0.5 percentage points to 6.00% on 4 Dec 2026 (RBI monetary policy statement)."
+    assert W.check(said, [read], names={})["cut"] == []
+    assert W.check(said.replace("0.5 percentage", "0.75 percentage"), [read], names={})["cut"]       # another change is still cut
+    assert W.check(said.replace("0.5 percentage points", "0.5%"), [read], names={})["cut"]             # a level is never the change
+
+
+def test_a_longer_label_binds_to_a_held_figure_whose_own_line_says_the_extra_word():
+    """WRITER #2724: a Learn page teaching "the RBI repo rate" made the answer's 0.5 a figure of "rbi repo rate", and the held "The RBI raised the
+    repo rate by 0.5 percentage points" (label "repo rate") was no candidate. A held line that says every extra word is the same measure; a
+    figure it does not hold is still cut."""
+    page = ("read_finlit_page", {"page": "learn_docs"}, json.dumps({"text": "FinLit's macro series put the RBI repo rate at 6.25% on 31 Dec 2025."}))
+    econ = ("get_india_economy", {"topic": "repo rate"}, json.dumps({"text": "The RBI raised the repo rate by 0.5 percentage points to 6.00% on "
+                                                                             "4 Dec 2026 (monetary policy statement)."}))
+    said = "The RBI raised the repo rate by 0.5 percentage points to 6.00% on 4 Dec 2026 (RBI monetary policy statement)."
+    assert W.check(said, [page, econ], names={})["cut"] == []
+    assert W.check(said.replace("0.5 percentage", "0.4 percentage"), [page, econ], names={})["cut"]      # (0.25 is worked out: 6.25 less 6.00)
+    assert W._said_in_line({"L:rate rbi repo"}, {"L:rate repo"}, "The RBI raised the repo rate by 0.5 percentage points")
+    assert not W._said_in_line({"L:volume underlying"}, {"L:volume"}, "Segment volume rose 4% in the quarter")

@@ -17,6 +17,15 @@ def _explain_off(monkeypatch):
     monkeypatch.setenv("ASK_EXPLAIN", "off")
 
 
+@pytest.fixture(autouse=True)
+def _own_company_list(monkeypatch):
+    """WRITER #2724 (27 Dec 2026): these tests load their fake gateway's three companies into the company list kept in memory for an hour; each
+    test gets its own copy, put back after it, so no later test reads a fresh-looking list without the rest of the market (the CI failure of
+    test_writer_safety on shard 3 read this list)."""
+    from finlit.ask import companies
+    monkeypatch.setattr(companies, "_cache", dict(companies._cache))
+
+
 @pytest.mark.parametrize("q", ["What were the highlights of Tata Motors' latest quarterly results?", "How were its latest results?",
                                "Show me Reliance's Q2 results", "What were the company's quarterly results?"])
 def test_latest_results_questions_are_read(q):
