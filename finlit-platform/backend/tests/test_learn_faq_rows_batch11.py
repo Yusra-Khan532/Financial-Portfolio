@@ -41,6 +41,7 @@ ROWS = [
     ("CTY-EM-04", "B58", "How do Gulf economies' sovereign wealth funds invest in India and abroad?", "Gulf sovereign wealth funds invest in India as direct investors"),
     ("TRD-22", "B93", "What is the short-selling and pledge-margin framework in India?", "naked short selling is banned"),
     ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 to 15:30 IST"),
+    ("CMD-20", "B85", "Why did India restrict sugar and rice exports?", "8 lakh tonnes in 2025-26"),
 ]
 FACTS = {
     "XIM-07": ["$55.87 billion", "$53.98 billion", "$36.63 billion", "$87.31 billion", "$37.36 billion", "$19.47 billion",
@@ -74,6 +75,8 @@ FACTS = {
                "FinLit holds no SEBI text on the pledge-margin framework"],
     "TRD-23": ["index contracts settled in cash", "by delivery of the shares", "FinLit holds no official text on US trading hours",
                "last Tuesday of the month from 1 Sep 2025", "26 May 2025"],
+    "CMD-20": ["13 May 2026", "30 Sep 2026", "9 Nov 2026", "FinLit holds no text on the rice curbs' terms",
+               "whether the ban was extended is not confirmed"],
 }
 SOURCES = {
     "B66": ["tradestat, Export, Commodity-wise (two-digit HS chapters), 2025-26", "tradestat, Export, Country-wise, 2025-26"],
@@ -89,10 +92,11 @@ LINKS = {
     "B91": ["feb-2026/1772079826878.pdf", "mar-2026/1774024028162.pdf"],
     "B57": ["eidb/commodity_wise_all_countries_import"],
     "B93": ["dec-2024/RE_Chapter%201%20-%20Trading%20-%20NEW_p.pdf"],
+    "B85": ["www.dgft.gov.in/CP/?opt=notification"],
 }
 # Answered already, named for WRITER's routing (no second row, which would only compete with the first in the Learn search).
-HELD = {"MKT-27": ("B59", "What is the difference between price-return and total-return indices?"),
-        "CTY-JP-03": ("B55", "What happens to global markets if the yen carry trade unwinds?"),
+# MKT-27 left batch 11 (the coordinator, 27 Dec 2026): the Glossary's two meanings answer it.
+HELD = {"CTY-JP-03": ("B55", "What happens to global markets if the yen carry trade unwinds?"),
         "CTY-TW-04": ("B57", "How would a conflict over Taiwan affect chip supply and markets?")}
 # Answered on pack pages (B01-B41), whose text the pack step owns: named for routing.
 HELD_PACK = {"FIS-14": ("B37", ["Who decides GST rates?", "57th Council meeting on 8 Oct 2026"]),
