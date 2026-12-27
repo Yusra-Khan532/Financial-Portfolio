@@ -38,6 +38,9 @@ def test_smartphones_to_the_us_are_the_hs_851713_line_with_units_and_hs_8517_is_
     body = _text(_sec("phones")["body_html"])
     assert "HS 8517 to the US US$10.86 bn US$20.01 bn +84.2%" in body
     assert "Smartphones (HS 851713) to the US US$10.56 bn US$19.68 bn +86.3%" in body and "23.74 million 47.09 million" in body
+    # the coordinator, 27 Dec 2026: the share line was once left as an unfilled template; 19.68 / 29.36 = 67%, from the two held figures
+    faq = _text(_sec("faq")["body_html"])
+    assert "The US took 67% of India's smartphone exports, which were US$29.36 bn in all." in faq and "{" not in faq
     ans = next(x["a"] for x in DOC["ai_answers"] if x["q"].startswith("How much did India export of HS 8517"))
     assert "also covers other telephone apparatus" in ans and "smartphones alone (HS 851713)" in ans
     # the coordinator's review: the measure in line one, and "by value" beside the change, with the units of both years
