@@ -12,14 +12,14 @@
    "title": "Executive summary",
    "access": "free",
    "lead": "The global bond market is where governments and companies borrow by selling bonds that investors then trade. BIS economists put the world's debt securities at more than $150 trillion at the end of 2024, over 135% of world GDP.",
-   "body_html": "<h3>What the page says in short</h3><ul><li><b>A bond is a loan cut into tradable pieces.</b> The borrower promises fixed dates and, in most cases, fixed payments. The holder can wait for them, or pass the bond on to another investor at the day's price.</li><li><b>Price and yield move opposite ways.</b> One US government bond was sold at 99.54 in August 2026, when its yield was 4.683%, and at 94.86 in October, when the yield had reached 5.300%.</li><li><b>Governments are the largest borrowers.</b> By the count of BIS economists their bonds were 52% of all debt securities at the end of March 2025. China is not in that count.</li><li><b>Is government debt a problem for these markets?</b> The IMF wrote in October 2026 that the risk of a sharp rise in yields had worsened, and in the same report that trading had been orderly. Both halves are told on this page, and FinLit adds no verdict.</li><li><b>Japan matters because its investors own bonds in many countries.</b> One IMF paper found that surprise moves by its central bank passed about half of their effect on Japanese yields to other countries.</li><li><b>India is in three index families.</b> J.P. Morgan began in June 2024, Bloomberg in January 2025 and FTSE Russell in September 2025. Foreign portfolio investors held 3.34% of central government securities on 12 May 2026.</li><li><b>US high-yield spreads sent mixed signs in autumn 2026.</b> They rose, yet the Federal Reserve still placed them at the low end of their history.</li></ul><p>The BIS is the Bank for International Settlements, a bank owned by central banks that collects the main statistics on debt securities. The IMF is the International Monetary Fund.</p><p>Yields change every working day. Each one here carries its own date, and none is a forecast or a hint about what comes next. The page describes the markets and leaves the question of owning any bond or fund to the reader.</p>"
+   "body_html": "<h3>What the page says in short</h3><ul><li><b>A bond is a loan cut into tradable pieces.</b> The borrower promises fixed dates and, in most cases, fixed payments. The holder can wait for them, or pass the bond on to another investor at the day's price.</li><li><b>Price and yield move opposite ways.</b> One US government bond was sold at 99.54 in August 2026, when its yield was 4.683%, and at 94.86 in October, when the yield had reached 5.300%.</li><li><b>Governments are the largest borrowers.</b> By the count of BIS economists their bonds were 52% of all debt securities at the end of March 2025. China is not in that count.</li><li><b>Is government debt a problem for these markets?</b> The IMF wrote in October 2026 that the risk of a sharp rise in yields had worsened, and in the same report that trading had been orderly. Both halves are told on this page, and FinLit adds no verdict.</li><li><b>Japan matters because its investors own bonds in many countries.</b> One IMF paper found that surprise moves by its central bank passed about half of their effect on Japanese yields to other countries.</li><li><b>India is in three index families.</b> J.P. Morgan began in June 2024, Bloomberg in January 2025 and FTSE Russell in September 2025. Foreign portfolio investors held 3.24% of the central government's dated securities at the end of June 2026.</li><li><b>US high-yield spreads sent mixed signs in autumn 2026.</b> They rose, yet the Federal Reserve still placed them at the low end of their history.</li></ul><p>The BIS is the Bank for International Settlements, a bank owned by central banks that collects the main statistics on debt securities. The IMF is the International Monetary Fund.</p><p>Yields change every working day. Each one here carries its own date, and none is a forecast or a hint about what comes next. The page describes the markets and leaves the question of owning any bond or fund to the reader.</p>"
   },
   {
    "key": "definition",
    "title": "Definition and context",
    "access": "free",
    "lead": "Global bond markets are the linked national markets in which governments, banks and companies sell bonds, which are tradable loans with stated interest and a day of repayment.",
-   "body_html": "<h3>The words that come first</h3><p>A <b>bond</b> is a written promise to repay borrowed money. Its <b>face value</b> is the amount that will be repaid. The <b>coupon</b> is the yearly interest, stated as a percentage of the face value. The <b>maturity</b> is the day on which the face value falls due.</p><p>The <b>yield</b> is different from the coupon. It is the yearly return a buyer gets at today's price if every payment arrives on time and the bond is kept to the end. On an ordinary bond the coupon is printed once and stays. The yield moves with the price, each day the bond is traded.</p><p>Small changes in yield are counted in <b>basis points</b>. One hundred basis points make one percentage point, so a move from 4.50% to 4.75% is a rise of 0.25 of a point, or 25 basis points.</p><h3>One name for many markets</h3><p>There is no single exchange where the world's bonds are bought and sold. Each country has its own borrowers, rules, taxes and trading habits. What ties them together is that large investors compare them all the time: a pension fund in Tokyo or London can choose between Japanese, British and American bonds. When yields in one place change, the comparison changes for the rest.</p><p>Most trading happens <b>over the counter</b>, which means directly between two parties, often a bank and an investor, and not on a stock exchange. For the most used government bonds the prices are public every day. For many company bonds a price appears only when somebody trades.</p><h3>How large it is, and what is counted</h3><p>BIS economists measure these markets by debt securities: the paper that governments, banks and companies issue in money and bond markets. So their totals are wider than bonds in the narrow sense, since short paper is counted too. Bank loans and deposits are not. The count goes by where the borrower lives, whatever the currency.</p><p>World debt securities rose from 98% of world GDP in 2000 to over 135% by the end of 2024 and passed $150 trillion. FinLit found no later world total that it could use.</p><p>Issuers and central banks publish their own amounts too. The table lists five of them, and they are not a ranking. Each one counts different paper, on a different day, in its own currency, some at market value and some at the amount owed.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Who publishes it</th><th>What is counted</th><th>Amount</th><th>Day</th></tr></thead><tbody><tr><td>US Treasury</td><td>Marketable federal debt, bills included</td><td>$32,497,893 million</td><td>30 November 2026</td></tr><tr><td>Japan's Ministry of Finance</td><td>Government bonds, those that fund state lending (FILP bonds) included and treasury bills left out; preliminary</td><td>¥993.1 trillion</td><td>September 2026</td></tr><tr><td>UK Debt Management Office</td><td>The government's debt portfolio at market value, with only the bills sold for debt management</td><td>£2,528.44 billion</td><td>30 June 2026</td></tr><tr><td>People's Bank of China</td><td>Bonds in custody, not only those of the government</td><td>RMB213.9 trillion</td><td>end of November 2026</td></tr><tr><td>Government of India</td><td>Central government securities only</td><td>₹112.42 lakh crore</td><td>12 May 2026</td></tr></tbody></table></div><p>The Indian amount leaves out the bonds of the states and of companies. By the BIS economists' count, governments owed 52% of the debt securities in their sample at the end of March 2025, and that sample leaves out China.</p><h3>Where neighbouring pages take over</h3><p>This page is about the markets and how they connect. How much a government owes against its economy is on <a href=\"/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp\">government debt and debt-to-GDP</a>. The difference between short and long yields is on <a href=\"/learn/knowledge/macroeconomics/yield-curve-and-term-structure\">the yield curve</a>. The dollar's own role is on <a href=\"/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar\">global liquidity and the US dollar</a>. Rating agencies are covered on <a href=\"/learn/knowledge/global-markets/sovereign-credit-ratings\">sovereign credit ratings</a>, and India's own ladder of rates on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a>.</p>"
+   "body_html": "<h3>The words that come first</h3><p>A <b>bond</b> is a written promise to repay borrowed money. Its <b>face value</b> is the amount that will be repaid. The <b>coupon</b> is the yearly interest, stated as a percentage of the face value. The <b>maturity</b> is the day on which the face value falls due.</p><p>The <b>yield</b> is different from the coupon. It is the yearly return a buyer gets at today's price if every payment arrives on time and the bond is kept to the end. On an ordinary bond the coupon is printed once and stays. The yield moves with the price, each day the bond is traded.</p><p>Small changes in yield are counted in <b>basis points</b>. One hundred basis points make one percentage point, so a move from 4.50% to 4.75% is a rise of 0.25 of a point, or 25 basis points.</p><h3>One name for many markets</h3><p>There is no single exchange where the world's bonds are bought and sold. Each country has its own borrowers, rules, taxes and trading habits. What ties them together is that large investors compare them all the time: a pension fund in Tokyo or London can choose between Japanese, British and American bonds. When yields in one place change, the comparison changes for the rest.</p><p>Most trading happens <b>over the counter</b>, which means directly between two parties, often a bank and an investor, and not on a stock exchange. For the most used government bonds the prices are public every day. For many company bonds a price appears only when somebody trades.</p><h3>How large it is, and what is counted</h3><p>BIS economists measure these markets by debt securities: the paper that governments, banks and companies issue in money and bond markets. So their totals are wider than bonds in the narrow sense, since short paper is counted too. Bank loans and deposits are not. The count goes by where the borrower lives, whatever the currency.</p><p>World debt securities rose from 98% of world GDP in 2000 to over 135% by the end of 2024 and passed $150 trillion. FinLit found no later world total that it could use.</p><p>Issuers and central banks publish their own amounts too. The table lists five of them, and they are not a ranking. Each one counts different paper, on a different day, in its own currency, some at market value and some at the amount owed.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Who publishes it</th><th>What is counted</th><th>Amount</th><th>Day</th></tr></thead><tbody><tr><td>US Treasury</td><td>Marketable federal debt, bills included</td><td>$32,497,893 million</td><td>30 November 2026</td></tr><tr><td>Japan's Ministry of Finance</td><td>Government bonds, those that fund state lending (FILP bonds) included and treasury bills left out; preliminary</td><td>¥993.1 trillion</td><td>September 2026</td></tr><tr><td>UK Debt Management Office</td><td>The government's debt portfolio at market value, with only the bills sold for debt management</td><td>£2,528.44 billion</td><td>30 June 2026</td></tr><tr><td>People's Bank of China</td><td>Bonds in custody, not only those of the government</td><td>RMB213.9 trillion</td><td>end of November 2026</td></tr><tr><td>Government of India</td><td>Dated securities of the central government, without Treasury bills</td><td>₹124.33 lakh crore</td><td>end of June 2026</td></tr></tbody></table></div><p>The Indian amount leaves out the bonds of the states and of companies. By the BIS economists' count, governments owed 52% of the debt securities in their sample at the end of March 2025, and that sample leaves out China.</p><h3>Where neighbouring pages take over</h3><p>This page is about the markets and how they connect. How much a government owes against its economy is on <a href=\"/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp\">government debt and debt-to-GDP</a>. The difference between short and long yields is on <a href=\"/learn/knowledge/macroeconomics/yield-curve-and-term-structure\">the yield curve</a>. The dollar's own role is on <a href=\"/learn/knowledge/global-markets/global-liquidity-and-the-us-dollar\">global liquidity and the US dollar</a>. Rating agencies are covered on <a href=\"/learn/knowledge/global-markets/sovereign-credit-ratings\">sovereign credit ratings</a>, and India's own ladder of rates on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a>.</p>"
   },
   {
    "key": "how",
@@ -47,7 +47,7 @@
    "title": "India-specific framework",
    "access": "paid",
    "lead": "Indian government bonds are open to foreign money through routes that RBI rewrote in December 2026, and three index families have taken some of them in since June 2024.",
-   "body_html": "<h3>Two routes for foreign money</h3><p>Foreign portfolio investors are funds and institutions registered with SEBI to buy Indian securities. For central government bonds they have two routes.</p><p>The <b>General Route</b> has a ceiling. All of them together may hold up to 6% of the central government securities outside the open list, and up to 2% of state government securities. The <b>Fully Accessible Route</b>, or FAR, has none. It covers named bonds, plus new central government issues of 5, 7, 10, 15, 30 and 40 years. A bond once named stays open until it matures.</p><p>On 12 May 2026 foreign portfolio investors held ₹3,75,171 crore of central government securities, 3.34% of the stock. Of that, ₹3,21,080 crore was in FAR bonds, or 85.6% of what they held. It came to 6.74% of the bonds open under the route.</p><h3>What changed in 2026</h3><p>The FAR began on 1 April 2020 with 5-, 10- and 30-year issues. In July 2022 new 7- and 14-year bonds were added. On 29 July 2024 RBI took new 14- and 30-year bonds out again, while those already in the route stayed. In June 2026 new 30-year bonds came back in, new 15- and 40-year bonds joined them, and green bonds of the tenors covered were let in as well. It also removed three smaller limits under the General Route: on short-term paper, on concentration and on single securities.</p><p>RBI then put the rules in one text on 4 December 2026, with immediate effect. The new directions repeal a long list of circulars that goes back to 2003, the FAR ones included. New 14-year bonds have stayed outside since 2024. The Voluntary Retention Route, which let foreign investors in outside the usual limits if they promised to stay for a minimum period, takes no new money. What was invested there earlier runs on under its old terms. For company bonds the new text dropped the old ceiling of 15% of the bonds outstanding, though money market paper stays outside.</p><p>On 21 December 2026 a second set of directions rewrote the rules for trading government bonds after issue. It replaced circulars of 2000 to 2025.</p><h3>India in the bond indices</h3><p>A bond index is a list of bonds with weights, and funds that follow it buy in proportion. So the entry of a country can bring in money from those funds. The three providers have said the following.</p><ul><li><b>J.P. Morgan.</b> Its emerging market index, the GBI-EM, took in Indian government bonds from June 2024. A podcast of the bank recorded on 22 January 2025 named 10% as the final weight, due in March 2025. A note of 9 June 2026 on a related index gives 10% as the most any one country can have there. Such limits can be changed, and FinLit did not find J.P. Morgan's present limit for the main index or a published weight for India today.</li><li><b>Bloomberg.</b> An article in RBI's Bulletin records that Bloomberg took Indian government bonds into its emerging market local currency index on 31 January 2025. Bloomberg's own site did not open to FinLit, so this page gives no Bloomberg weight for India.</li><li><b>FTSE Russell.</b> Three of its emerging and Asian government bond indices took in FAR bonds from September 2025. Its estimate of September 2024 was a weight of 9.35% in the emerging market one. Its review of 6 October 2026 made no change to its watch list.</li></ul><h3>What money came with it</h3><p>An article in RBI's Bulletin counted $9.4 billion of foreign debt money into government bonds through the FAR in 2024-25, the year of the J.P. Morgan entry. It did not say how much came because of the index. An article of February 2025 did tie one amount to one step: it wrote that Bloomberg's inclusion of 31 January 2025 brought in more than $1.0 billion. Both articles give their authors' views, not RBI's. J.P. Morgan's podcast said that the foreign share of FAR bonds had grown from around 2% to around 6%.</p><p>Foreign flows into shares and bonds together are on <a href=\"/learn/economy/fpi-and-dii-flows\">FPI and DII flows</a>.</p><h3>Tax on foreign holders</h3><p>Interest and capital gains of a Foreign Institutional Investor on Indian government securities are exempt from income tax. Act 21 of 2026, which got assent on 17 August 2026, says so and counts as in force from 1 April 2026. An Ordinance had come before it and was repealed. The government's note of June 2026 says the earlier tax was 20% on interest, 30% on short-term gains and 12.5% on long-term gains. The exemption is for these investors and, in a separate entry, for the Bank for International Settlements. It is not for residents, whose tax is on <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p><h3>From India to bonds abroad</h3><p>A resident individual may send up to $2,50,000 abroad in a financial year under the <a href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>. RBI sets no rating or quality limit on what is bought, and expects due diligence. Its 2022 directions keep unlisted debt out of portfolio investment abroad. Indian mutual funds may buy foreign government bonds and other debt within a ceiling of $7 billion for the industry. <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">Investing outside India</a> covers the ways in and their limits.</p><h3>India's own inflation bonds</h3><p>In 2013 the government sold inflation indexed bonds that followed wholesale prices. They protected both interest and principal, and promised at least the face value at the end. The 1.44% bond of June 2013 had a maturity date of 5 June 2023, and the government had offered in March 2016 to buy back ₹3,298.72 crore of it. In December 2013 came a version for individuals that paid 1.5% a year plus consumer price inflation, for ten years from issue.</p><p>By their printed terms these have run their course. FinLit found no official text that says none is outstanding. The Finance Ministry's debt paper records no new inflation indexed bonds in 2024-25.</p><p>Individuals can buy ordinary central and state bonds directly, as <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">state development loans and RBI Retail Direct</a> explains.</p>"
+   "body_html": "<h3>Two routes for foreign money</h3><p>Foreign portfolio investors are funds and institutions registered with SEBI to buy Indian securities. For central government bonds they have two routes.</p><p>The <b>General Route</b> has a ceiling. All of them together may hold up to 6% of the central government securities outside the open list, and up to 2% of state government securities. The <b>Fully Accessible Route</b>, or FAR, has none. It covers named bonds, plus new central government issues of 5, 7, 10, 15, 30 and 40 years. A bond once named stays open until it matures.</p><p>At the end of June 2026 foreign portfolio investors held 3.24% of the central government's dated securities and 1.67% of its Treasury bills. The last official count of FAR bonds that FinLit read is older. On 31 March 2025 foreign portfolio investors had ₹3,06,248.71 crore in them, 7.06% of the bonds open under the route.</p><h3>What changed in 2026</h3><p>The FAR began on 1 April 2020 with 5-, 10- and 30-year issues. In July 2022 new 7- and 14-year bonds were added. On 29 July 2024 RBI took new 14- and 30-year bonds out again, while those already in the route stayed. In June 2026 new 30-year bonds came back in, new 15- and 40-year bonds joined them, and green bonds of the tenors covered were let in as well. RBI also removed three smaller limits under the General Route: on short-term paper, on concentration and on single securities.</p><p>RBI then put the rules in one text on 4 December 2026, with immediate effect. The new directions repeal a long list of circulars that goes back to 2003, the FAR ones included. New 14-year bonds have stayed outside since 2024. The Voluntary Retention Route, which let foreign investors in outside the usual limits if they promised to stay for a minimum period, takes no new money. What was invested there earlier runs on under its old terms. For company bonds the new text dropped the old ceiling of 15% of the bonds outstanding, though money market paper stays outside.</p><p>On 21 December 2026 a second set of directions rewrote the rules for trading government bonds after issue. It replaced circulars of 2000 to 2025.</p><h3>India in the bond indices</h3><p>A bond index is a list of bonds with weights, and funds that follow it buy in proportion. So the entry of a country can bring in money from those funds. The three providers have said the following.</p><ul><li><b>J.P. Morgan.</b> Its emerging market index, the GBI-EM, took in Indian government bonds from June 2024. A podcast of the bank recorded on 22 January 2025 named 10% as the final weight, due in March 2025. A note of 9 June 2026 on a related index gives 10% as the most any one country can have there. Such limits can be changed, and FinLit did not find J.P. Morgan's present limit for the main index or a published weight for India today.</li><li><b>Bloomberg.</b> An article in RBI's Bulletin records that Bloomberg took Indian government bonds into its emerging market local currency index on 31 January 2025. Bloomberg's own site did not open to FinLit, so this page gives no Bloomberg weight for India.</li><li><b>FTSE Russell.</b> Three of its emerging and Asian government bond indices took in FAR bonds from September 2025. Its estimate of September 2024 was a weight of 9.35% in the emerging market one. Its review of 6 October 2026 made no change to its watch list.</li></ul><h3>What money came with it</h3><p>An article in RBI's Bulletin counted $9.4 billion of foreign debt money into government bonds through the FAR in 2024-25, the year of the J.P. Morgan entry. It did not say how much came because of the index. An article of February 2025 did tie one amount to one step: it wrote that Bloomberg's inclusion of 31 January 2025 brought in more than $1.0 billion. Both articles give their authors' views, not RBI's. J.P. Morgan's podcast said that the foreign share of FAR bonds had grown from around 2% to around 6%.</p><p>Foreign flows into shares and bonds together are on <a href=\"/learn/economy/fpi-and-dii-flows\">FPI and DII flows</a>.</p><h3>Tax on foreign holders</h3><p>Interest and capital gains of a Foreign Institutional Investor on Indian government securities are exempt from income tax. Act 21 of 2026, which got assent on 17 August 2026, says so and counts as in force from 1 April 2026. An Ordinance had come before it and was repealed. The exemption is for these investors and, in a separate entry, for the Bank for International Settlements. It is not for residents, whose tax is on <a href=\"/learn/knowledge/market-concepts/taxing-your-investments\">taxing your investments</a>.</p><h3>From India to bonds abroad</h3><p>A resident individual may send up to $2,50,000 abroad in a financial year under the <a href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a>. RBI sets no rating or quality limit on what is bought, and expects due diligence. Its 2022 directions keep unlisted debt out of portfolio investment abroad. Indian mutual funds may buy foreign government bonds and other debt within a ceiling of $7 billion for the industry. <a href=\"/learn/economy/investing-outside-india-routes-and-limits\">Investing outside India</a> covers the ways in and their limits.</p><h3>India's own inflation bonds</h3><p>In 2013 the government sold inflation indexed bonds that followed wholesale prices. They protected both interest and principal, and promised at least the face value at the end. The 1.44% bond of June 2013 had a maturity date of 5 June 2023, and the government had offered in February 2016 to buy back up to ₹6,500 crore of it before that day. In December 2013 came a version for individuals that paid 1.5% a year plus consumer price inflation, for ten years from issue.</p><p>By their printed terms these have run their course. FinLit found no official text that says none is outstanding. The Finance Ministry's debt paper records no new inflation indexed bonds in 2024-25.</p><p>Individuals can buy ordinary central and state bonds directly, as <a href=\"/learn/economy/state-development-loans-and-rbi-retail-direct\">state development loans and RBI Retail Direct</a> explains.</p>"
   },
   {
    "key": "global",
@@ -61,7 +61,7 @@
    "title": "Real-world case studies",
    "access": "paid",
    "lead": "Bond markets have had several rough stretches since 2020, and five dated episodes show how quickly yields can move, who was forced to sell and who stepped in.",
-   "body_html": "<h3>March 2020: US government bonds are sold for cash</h3><p>When the pandemic hit markets, money first ran into US government bonds. The 10-year yield fell to 0.54% on 9 March 2020. Then the direction turned. By 18 March the yield was 1.18%, which means that prices had fallen. The Bank of England's committee later called the episode the dash for cash. British yields rose by about 25 to 85 basis points in seven days.</p><p>On 15 March the Federal Reserve announced purchases of at least $500 billion of Treasuries. On 23 March it dropped the number and promised whatever amounts were needed for smooth markets. The case shows that a bond with little doubt about repayment can still fall in price within days, when many holders need cash at once.</p><h3>September 2022: British long bonds and pension money</h3><p>On 23 September 2022 British yields began to rise at a speed the Bank of England's committee called unprecedented: about 100 to 120 basis points in three days. The Bank's fitted 30-year yield went from 3.54% on 21 September to 4.85% on 27 September, a rise of 1.31 percentage points.</p><p>The weak spot was a group of funds that ran pension money with borrowing, known as liability-driven funds. As prices fell they had to find cash, and some planned forced sales of gilts far above a normal day's trading. The Bank judged that the market could not have taken them without pushing yields higher still. From 28 September to 14 October it bought long bonds for a limited time. The 30-year yield was back at 3.72% on 28 September. A bond market can feed on itself when the holders have borrowed.</p><h3>August 2024: a Japanese rate rise and a bad Monday</h3><p>On 31 July 2024 the Bank of Japan raised its short rate to around 0.25%. It was a small step, taken a few months after the end of negative rates. On 5 August Japan's TOPIX share index fell 12% in a day as carry trades were closed. By 9 August it had made up most of the loss.</p><p>BIS economists listed several things that came together: the Japanese step read as a sign of more to come, a cautious Federal Reserve, weak US job data on 2 August, thin summer trading and positions run on borrowed money. They put currency carry trades at a rough ¥40 trillion before the fall and said that figure is too low if anything. So the rate rise was one cause among several. The rate has gone up since, to around 1.5% on 18 December 2026. <a href=\"/learn/economy/japan-prices-boj-and-market-reforms\">Japan's prices and the Bank of Japan</a> follows that path.</p><h3>February to December 2026: war, energy and long yields</h3><p>Government bond yields rose around the world from 27 February 2026, on the eve of the war in the Middle East, to 30 September. The British 10-year yield, by the Bank of England's curve, went from 4.35% on that day in February to 4.87% on 1 April. The IMF traced the rise to dearer energy. In most advanced economies the main driver was the expectation of higher short rates, with higher term premiums on top. Elsewhere, emerging markets included, term premiums played a larger part.</p><p>Autumn brought swings rather than a straight line. Between 4 September and 27 November long yields ended 15 basis points higher in the US and 5 in the UK, and lower by 7 in Germany and 28 in Japan. On 24 December the 10-year US yield stood at 5.04%, against 4.18% at the end of 2025.</p><h3>June 2024 to September 2025: India joins the indices</h3><p>The FAR of 2020 took away the ceiling for named bonds, and J.P. Morgan's index took them in from June 2024, followed by Bloomberg's in January 2025 and FTSE Russell's in September 2025. The full weight in the J.P. Morgan index was due in March 2025, by the bank's podcast of that January.</p><p>By 12 May 2026 foreigners held 6.74% of the FAR bonds and 0.83% of the rest. Taken together that was 3.34% of all central government securities. Two things went on in the same months, the entry into the indices and changes in interest rates at home and abroad, and the sources do not separate their effects, apart from the one flow of January 2025 named above.</p>"
+   "body_html": "<h3>March 2020: US government bonds are sold for cash</h3><p>When the pandemic hit markets, money first ran into US government bonds. The 10-year yield fell to 0.54% on 9 March 2020. Then the direction turned. By 18 March the yield was 1.18%, which means that prices had fallen. The Bank of England's committee later called the episode the dash for cash. British yields rose by about 25 to 85 basis points in seven days.</p><p>On 15 March the Federal Reserve announced purchases of at least $500 billion of Treasuries. On 23 March it dropped the number and promised whatever amounts were needed for smooth markets. The case shows that a bond with little doubt about repayment can still fall in price within days, when many holders need cash at once.</p><h3>September 2022: British long bonds and pension money</h3><p>On 23 September 2022 British yields began to rise at a speed the Bank of England's committee called unprecedented: about 100 to 120 basis points in three days. The Bank's fitted 30-year yield went from 3.54% on 21 September to 4.85% on 27 September, a rise of 1.31 percentage points.</p><p>The weak spot was a group of funds that ran pension money with borrowing, known as liability-driven funds. As prices fell they had to find cash, and some planned forced sales of gilts far above a normal day's trading. The Bank judged that the market could not have taken them without pushing yields higher still. From 28 September to 14 October it bought long bonds for a limited time. The 30-year yield was back at 3.72% on 28 September. A bond market can feed on itself when the holders have borrowed.</p><h3>August 2024: a Japanese rate rise and a bad Monday</h3><p>On 31 July 2024 the Bank of Japan raised its short rate to around 0.25%. It was a small step, taken a few months after the end of negative rates. On 5 August Japan's TOPIX share index fell 12% in a day as carry trades were closed. By 9 August it had made up most of the loss.</p><p>BIS economists listed several things that came together: the Japanese step read as a sign of more to come, a cautious Federal Reserve, weak US job data on 2 August, thin summer trading and positions run on borrowed money. They put currency carry trades at a rough ¥40 trillion before the fall and said that figure is too low if anything. So the rate rise was one cause among several. The rate has gone up since, to around 1.5% on 18 December 2026. <a href=\"/learn/economy/japan-prices-boj-and-market-reforms\">Japan's prices and the Bank of Japan</a> follows that path.</p><h3>February to December 2026: war, energy and long yields</h3><p>Government bond yields rose around the world from 27 February 2026, on the eve of the war in the Middle East, to 30 September. The British 10-year yield, by the Bank of England's curve, went from 4.35% on that day in February to 4.87% on 1 April. The IMF traced the rise to dearer energy. In most advanced economies the main driver was the expectation of higher short rates, with higher term premiums on top. Elsewhere, emerging markets included, term premiums played a larger part.</p><p>Autumn brought swings rather than a straight line. Between 4 September and 27 November long yields ended 15 basis points higher in the US and 5 in the UK, and lower by 7 in Germany and 28 in Japan. On 24 December the 10-year US yield stood at 5.04%, against 4.18% at the end of 2025.</p><h3>June 2024 to September 2025: India joins the indices</h3><p>The FAR of 2020 took away the ceiling for named bonds, and J.P. Morgan's index took them in from June 2024, followed by Bloomberg's in January 2025 and FTSE Russell's in September 2025. The full weight in the J.P. Morgan index was due in March 2025, by the bank's podcast of that January.</p><p>On 31 March 2025 foreign portfolio investors held 7.06% of the FAR bonds. Their share of all the central government's dated securities was 1.4% in March 2023, 2.3% in March 2024 and 3.1% in March 2025. Two things went on in the same months, the entry into the indices and changes in interest rates at home and abroad, and the sources do not separate their effects, apart from the one flow of January 2025 named above.</p>"
   },
   {
    "key": "impact",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "The figures on global bond markets come from central banks, finance ministries, the BIS, the IMF and index providers, each read on the day shown.",
-   "body_html": "<h3>How the page was built</h3><p>Market yields were taken from the files of the institutions that publish them, for the day printed beside each number. The Japanese yields are the Ministry of Finance's. An IMF report gives slightly different ones, and they are not used here.</p><p>The findings of studies are told only where the full text was read, or the whole chapter of a longer report. That was done for the BIS article on bond statistics, BIS Bulletins 90 and 124, the opening chapter of the BIS Quarterly Review of December 2026, the IMF working paper on Japan, chapter 1 of the IMF's Global Financial Stability Report of October 2026 and of its Fiscal Monitor of April 2026, two Federal Reserve staff notes, two sections of the Fed's Financial Stability Report and two articles in RBI's Bulletin. The views in the BIS article and bulletins, the staff notes, the working paper and the Bulletin articles are their authors' own.</p><p>The two RBI directions of December 2026 and Act 21 of 2026 were read whole, as was the circular of 29 July 2024 on the Fully Accessible Route. The limits for mutual funds rest on SEBI's Master Circular of 20 March 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>FinLit's own sums</h3><p>The change in the price of the US note, the breakeven of 17 December, the TIPS example, the interest burden, the share of foreign holdings in the open list and the rupee example are FinLit's arithmetic on the published figures. The one-year bond, the 8% company bond, the dollar at ₹86 and the 5% bond with 6% inflation are invented to show a sum. The rupee example starts one year before the latest weekly exchange rate, a date fixed by the data and not by the result.</p><h3>What could not be checked</h3><p>FinLit has not verified India's weight today in the J.P. Morgan or the Bloomberg index. The page does not tell the start dates for central clearing of US Treasury trades, because the rule itself could not be read. No daily level of US high-yield spreads is quoted, since the terms of that series do not allow it. The BIS statistics page and its data were not open to FinLit, so amounts by country come from each issuer and cannot be compared. No amount is given for the euro area.</p>"
+   "body_html": "<h3>How the page was built</h3><p>Market yields were taken from the files of the institutions that publish them, for the day printed beside each number. The Japanese yields are the Ministry of Finance's. An IMF report gives slightly different ones, and they are not used here.</p><p>The findings of studies are told only where the full text was read, or the whole chapter of a longer report. That was done for the BIS article on bond statistics, BIS Bulletins 90 and 124, the opening chapter of the BIS Quarterly Review of December 2026, the IMF working paper on Japan, chapter 1 of the IMF's Global Financial Stability Report of October 2026 and of its Fiscal Monitor of April 2026, two Federal Reserve staff notes, two sections of the Fed's Financial Stability Report and two articles in RBI's Bulletin. The views in the BIS article and bulletins, the staff notes, the working paper and the Bulletin articles are their authors' own.</p><p>The two RBI directions of December 2026 and Act 21 of 2026 were read whole, as was the circular of 29 July 2024 on the Fully Accessible Route. The limits for mutual funds rest on SEBI's Master Circular of 20 March 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read.</p><h3>FinLit's own sums</h3><p>The change in the price of the US note, the breakeven of 17 December, the TIPS example, the interest burden and the rupee example are FinLit's arithmetic on the published figures. The one-year bond, the 8% company bond, the dollar at ₹86 and the 5% bond with 6% inflation are invented to show a sum. The rupee example starts one year before the latest weekly exchange rate, a date fixed by the data and not by the result.</p><h3>What could not be checked</h3><p>FinLit has not verified India's weight today in the J.P. Morgan or the Bloomberg index. The page does not tell the start dates for central clearing of US Treasury trades, because the rule itself could not be read. No daily level of US high-yield spreads is quoted, since the terms of that series do not allow it. The BIS statistics page and its data were not open to FinLit, so amounts by country come from each issuer and cannot be compared. No amount is given for the euro area.</p>"
   }
  ],
  "sources": [
@@ -143,15 +143,6 @@
    "section": "debt portfolio",
    "url": "https://www.dmo.gov.uk/media/r2ejghpr/apr-jun-2026a.pdf",
    "published": "2026-08-18",
-   "read": "2026-12-27"
-  },
-  {
-   "id": "pib_far",
-   "publisher": "Press Information Bureau, India",
-   "document": "Explainer on foreign investment in government securities",
-   "section": "table; FAR; tax",
-   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202666885601.pdf",
-   "published": "2026-06-06",
    "read": "2026-12-27"
   },
   {
@@ -494,19 +485,10 @@
    "read": "2026-12-27"
   },
   {
-   "id": "pib_buyback",
-   "publisher": "Press Information Bureau, India",
-   "document": "Buyback of 1.44% Inflation Indexed Government Stock-2023",
-   "section": "press release",
-   "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=138263&reg=48&lang=2",
-   "published": "2016-03-22",
-   "read": "2026-12-27"
-  },
-  {
    "id": "dea_sp25",
    "publisher": "Ministry of Finance, India",
    "document": "Status Paper on Government Debt for 2024-25",
-   "section": "para 5.9; Table 2.2; annex list of securities",
+   "section": "para 5.9; Tables 2.2, 2.10 and 2.12; annex list of securities",
    "url": "https://dea.gov.in/files/public_debt_management_documents/StatusPaperonGovernmentDebtfor2024-25.pdf",
    "published": "2025",
    "read": "2026-12-27",
@@ -743,7 +725,7 @@
    "id": "rbi_far2606",
    "publisher": "Reserve Bank of India",
    "document": "Investments by Foreign Portfolio Investors in Government Securities: amendments to the regulatory framework",
-   "section": "A.P. (DIR Series) Circular No. 11, paras 4 and 5",
+   "section": "A.P. (DIR Series) Circular No. 11, paras 2, 4 and 5",
    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13464&Mode=0",
    "published": "2026-06-05",
    "read": "2026-12-27"
@@ -767,6 +749,25 @@
    "published": "2025-12-01",
    "read": "2026-12-27",
    "date_note": "the paper prints only December 2025"
+  },
+  {
+   "id": "pdm",
+   "publisher": "Department of Economic Affairs, Ministry of Finance",
+   "document": "Public Debt Management, Quarterly Report, April-June 2026",
+   "section": "paras 4.3 to 4.5; Tables 4.2 to 4.4; the paper prints no date of issue; listed on 1 October 2026",
+   "url": "https://dea.gov.in/files/public_debt_management_documents/Q.pdf",
+   "published": "2026-10-01",
+   "read": "2026-12-27",
+   "date_note": "the paper prints no date of issue; listed on 1 October 2026"
+  },
+  {
+   "id": "rbi_bb16",
+   "publisher": "Reserve Bank of India",
+   "document": "Government of India to Repurchase of Inflation Indexed Bonds - 2023 (Press Release 2015-2016/1854)",
+   "section": "press release",
+   "url": "https://www.rbi.org.in/commonman/english/scripts/PressReleases.aspx?Id=1676",
+   "published": "2016-02-05",
+   "read": "2026-12-27"
   }
  ],
  "facts": [
@@ -853,12 +854,12 @@
   },
   {
    "id": "f20",
-   "text": "India's central government securities outstanding were ₹112.42 lakh crore on 12 May 2026.",
-   "value": "112.42",
+   "text": "The central government's dated securities outstanding were ₹124.33 lakh crore at the end of June 2026.",
+   "value": "124.33",
    "unit": "₹ lakh crore",
-   "source": "pib_far",
-   "locator": "table, FPI Investments in Government Securities",
-   "as_of": "2026-05-12"
+   "source": "pdm",
+   "locator": "para 4.3 and Table 4.2",
+   "as_of": "2026-06-30"
   },
   {
    "id": "f21",
@@ -1402,12 +1403,12 @@
   },
   {
    "id": "f99",
-   "text": "In March 2016 the government offered to buy back ₹3,298.72 crore of its 1.44% inflation indexed bond of 2023.",
-   "value": "3298.72",
+   "text": "In February 2016 the government offered to buy back its 1.44% inflation indexed bond of 2023 by reverse auction, for up to ₹6,500 crore of face value.",
+   "value": "6500",
    "unit": "₹ crore",
-   "source": "pib_buyback",
+   "source": "rbi_bb16",
    "locator": "press release",
-   "as_of": "2016-03-22"
+   "as_of": "2016-02-05"
   },
   {
    "id": "f100",
@@ -1537,21 +1538,21 @@
   },
   {
    "id": "f121",
-   "text": "Foreign portfolio investors held ₹3,75,171 crore of central government securities on 12 May 2026, 3.34% of the stock.",
-   "value": "375171",
-   "unit": "₹ crore",
-   "source": "pib_far",
-   "locator": "table, as on 12 May 2026",
-   "as_of": "2026-05-12"
+   "text": "Foreign portfolio investors held 3.24% of the central government's dated securities and 1.67% of its Treasury bills at the end of June 2026.",
+   "value": "3.24",
+   "unit": "%",
+   "source": "pdm",
+   "locator": "paras 4.4 and 4.5; Tables 4.3 and 4.4",
+   "as_of": "2026-06-30"
   },
   {
    "id": "f122",
-   "text": "Of that, ₹3,21,080 crore was in bonds under the Fully Accessible Route, 6.74% of the ₹47.63 lakh crore open to it. The General Route held ₹54,091 crore, 0.83% of the bonds under it.",
-   "value": "321080",
-   "unit": "₹ crore",
-   "source": "pib_far",
-   "locator": "table, as on 12 May 2026",
-   "as_of": "2026-05-12"
+   "text": "On 31 March 2025 foreign portfolio investors held ₹3,06,248.71 crore of bonds under the Fully Accessible Route, 7.06% of the ₹43,36,791.77 crore open to it.",
+   "value": "7.06",
+   "unit": "%",
+   "source": "dea_sp25",
+   "locator": "Table 2.12",
+   "as_of": "2025-03-31"
   },
   {
    "id": "f123",
@@ -1591,12 +1592,12 @@
   },
   {
    "id": "f128",
-   "text": "In June 2026 the route was widened to new 15-, 30- and 40-year bonds, and to green bonds issued in the tenors it covers. New 30-year bonds had been outside since July 2024.",
+   "text": "From 5 June 2026 the route takes in new 15-, 30- and 40-year bonds, and new green bonds in the tenors it covers.",
    "value": "2026-06-05",
    "unit": "",
-   "source": "pib_far",
-   "locator": "Expansion of the Fully Accessible Route",
-   "as_of": "2026-06-06"
+   "source": "rbi_far2606",
+   "locator": "paras 4 and 5",
+   "as_of": "2026-06-05"
   },
   {
    "id": "f129",
@@ -1651,15 +1652,6 @@
    "source": "act21",
    "locator": "ss. 1(2), 4(c): Schedule IV, serial 13D; s. 7",
    "as_of": "2026-08-17"
-  },
-  {
-   "id": "f136",
-   "text": "Before that change the government's note gives a tax of 20% on interest, 30% on short-term gains and 12.5% on long-term gains for such investors.",
-   "value": "20, 30, 12.5",
-   "unit": "%",
-   "source": "pib_far",
-   "locator": "part on taxation",
-   "as_of": "2026-06-06"
   },
   {
    "id": "f137",
@@ -1816,12 +1808,12 @@
   },
   {
    "id": "n7",
-   "text": "In June 2026 the government also removed the short-term, concentration and security-wise limits under the General Route. The overall limits stayed at 6% of central government securities and 2% of state government securities.",
-   "value": "6 and 2",
-   "unit": "%",
-   "source": "pib_far",
-   "locator": "Relaxation of Investment Restrictions under the General Route",
-   "as_of": "2026-06-06"
+   "text": "From 5 June 2026 RBI also withdrew the short-term, concentration and security-wise limits under the General Route.",
+   "value": null,
+   "unit": null,
+   "source": "rbi_far2606",
+   "locator": "paras 2 and 5",
+   "as_of": "2026-06-05"
   },
   {
    "id": "n9",
@@ -1912,6 +1904,15 @@
    "source": "fd_mspd1",
    "locator": "marketable, Federal Financing Bank",
    "as_of": "2026-11-30"
+  },
+  {
+   "id": "n30",
+   "text": "Foreign portfolio investors' share of the central government's dated securities was 1.4% in March 2023, 2.3% in March 2024 and 3.1% in March 2025.",
+   "value": "3.1",
+   "unit": "%",
+   "source": "dea_sp25",
+   "locator": "Table 2.10",
+   "as_of": "2025-03-31"
   }
  ],
  "calcs": [
@@ -2181,20 +2182,6 @@
    "pct": true,
    "indian": false,
    "text": "19.5"
-  },
-  {
-   "id": "c25",
-   "fn": "ratio",
-   "args": {
-    "part": 321080,
-    "whole": 375171
-   },
-   "key": null,
-   "result": 0.8558230780097609,
-   "places": 1,
-   "pct": true,
-   "indian": false,
-   "text": "85.6"
   },
   {
    "id": "c26",
@@ -2575,9 +2562,9 @@
   "by": "checker",
   "date": "2026-12-27",
   "sources_reread": 73,
-  "calcs_recomputed": 24,
-  "findings": 11,
-  "fixed": 11,
+  "calcs_recomputed": 23,
+  "findings": 21,
+  "fixed": 21,
   "notes": 5,
   "notes_open": [
    "J.P. Morgan's present country limit and India's present weight in its main index were not found in a paper FinLit could read; the page says so.",

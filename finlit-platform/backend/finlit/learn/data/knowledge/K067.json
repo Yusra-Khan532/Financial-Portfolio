@@ -54,7 +54,7 @@
    "title": "Global context",
    "access": "paid",
    "lead": "US law allows a fund up to seven days to pay a redemption and a redemption fee of up to 2%; EU law requires at least two liquidity tools to be selected for a UCITS fund; India's payment limit is 3 working days.",
-   "body_html": "<h3>United States</h3>\n<p>Section 22(e) of the Investment Company Act of 1940 bars a registered fund from postponing payment for more than seven days after units are tendered, apart from listed cases such as exchange closures, emergencies and periods the Securities and Exchange Commission (SEC) allows. India's limit is shorter on paper: 3 working days, with interest beyond it.</p>\n<p>The American counterpart of an exit load is the redemption fee. A fund's board may set one of up to 2% of the shares redeemed, for a holding period of at least seven calendar days, and the fund keeps it. The purpose is the same as in India since 2012: to recover the cost of quick exits for those who stay. The ceiling is lower than India's 3%.</p>\n<p>The US rules work more on the portfolio than on the exit. A fund sorts its holdings into four groups, from highly liquid to illiquid. It may not buy an illiquid investment if such assets would then exceed 15% of net assets. Illiquid means not expected to be saleable within seven calendar days without significantly changing the price.</p>\n<p>Money market funds went through a change of approach. The 2023 reform took away a board's ability to suspend redemptions when liquidity falls below a threshold, and raised the minimum daily and weekly liquid assets to 25% and 50% of assets. Funds that are neither government nor retail funds have to charge a liquidity fee when net redemptions on a day exceed 5% of net assets, at 1% if the actual cost cannot be estimated. A price on exit replaced a closed door.</p>\n<h3>European Union and United Kingdom</h3>\n<p>EU law requires at least two liquidity management tools to be selected for a UCITS fund, the EU's main retail fund type. That is how ESMA, the EU's markets regulator, puts it in its report of 15 April 2025. The tools it lists are redemption gates, longer notice periods, redemption fees, swing pricing, dual pricing, anti-dilution levies and redemption in kind. Separate technical standards on such tools, written for alternative funds and not for UCITS funds, apply from 16 April 2026. Alternative funds that existed before that date are treated as compliant until 16 April 2027.</p>\n<p>In the United Kingdom, swing pricing was ordinary practice well before India adopted it. A survey of 272 authorised funds with £137 billion of assets, by the Bank of England and the Financial Conduct Authority, found that 202 funds, or 83% of those with a single price, had the option to use it.</p>\n<h3>The international standard</h3>\n<p>The Financial Stability Board's recommendations of December 2023 ask authorities to make sure that such anti-dilution tools are available and used, so that leavers bear the explicit and implicit costs of redemption. They also tie dealing frequency to assets. Daily dealing stays for funds invested mainly in liquid assets. Funds with a significant share in illiquid ones, with more than 30% as a guide mark, are expected to deal less often or with long notice.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India</th><th>United States</th><th>European Union</th></tr></thead><tbody><tr><td>Charge on early exit</td><td>Exit load up to 3% of NAV, to the scheme</td><td>Redemption fee up to 2%, kept by the fund</td><td>Redemption fee is one of the listed tools</td></tr><tr><td>Time to pay</td><td>3 working days, or 5 for mostly overseas schemes</td><td>Seven days</td><td>Not covered here</td></tr><tr><td>Limit on redemption</td><td>Only in a systemic event: 10 working days in 90 calendar days</td><td>Postponement only in the cases the Act lists</td><td>Redemption gates among the listed tools</td></tr><tr><td>Price adjustment</td><td>Swing pricing for specified debt schemes</td><td>Liquidity fee for some money market funds</td><td>Swing or dual pricing, anti-dilution levies</td></tr></tbody></table></div>\n<p>FinLit could not open the EU law on liquidity tools itself, so the day it applies from for UCITS funds is not given. FinLit has not verified the EU's own payment deadline, and the UK fund rulebook could not be read, so neither is stated.</p>"
+   "body_html": "<h3>United States</h3>\n<p>Section 22(e) of the Investment Company Act of 1940 bars a registered fund from postponing payment for more than seven days after units are tendered, apart from listed cases such as exchange closures, emergencies and periods the Securities and Exchange Commission (SEC) allows. India's limit is shorter on paper: 3 working days, with interest beyond it.</p>\n<p>The American counterpart of an exit load is the redemption fee. A fund's board may set one of up to 2% of the shares redeemed, for a holding period of at least seven calendar days, and the fund keeps it. The purpose is the same as in India since 2012: to recover the cost of quick exits for those who stay. The ceiling is lower than India's 3%.</p>\n<p>The US rules work more on the portfolio than on the exit. A fund sorts its holdings into four groups, from highly liquid to illiquid. It may not buy an illiquid investment if such assets would then exceed 15% of net assets. Illiquid means not expected to be saleable within seven calendar days without significantly changing the price.</p>\n<p>Money market funds went through a change of approach. The 2023 reform took away a board's ability to suspend redemptions when liquidity falls below a threshold, and raised the minimum daily and weekly liquid assets to 25% and 50% of assets. Funds that are neither government nor retail funds have to charge a liquidity fee when net redemptions on a day exceed 5% of net assets, at 1% if the actual cost cannot be estimated. A price on exit replaced a closed door.</p>\n<h3>European Union and United Kingdom</h3>\n<p>EU law requires at least two liquidity management tools to be selected for a UCITS fund, the EU's main retail fund type. That is how ESMA, the EU's markets regulator, puts it in its report of 15 April 2025. The tools it lists are redemption gates, longer notice periods, redemption fees, swing pricing, dual pricing, anti-dilution levies and redemption in kind.</p>\n<p>In the United Kingdom, swing pricing was ordinary practice well before India adopted it. A survey of 272 authorised funds with £137 billion of assets, by the Bank of England and the Financial Conduct Authority, found that 202 funds, or 83% of those with a single price, had the option to use it.</p>\n<h3>The international standard</h3>\n<p>The Financial Stability Board's recommendations of December 2023 ask authorities to make sure that such anti-dilution tools are available and used, so that leavers bear the explicit and implicit costs of redemption. They also tie dealing frequency to assets. Daily dealing stays for funds invested mainly in liquid assets. Funds with a significant share in illiquid ones, with more than 30% as a guide mark, are expected to deal less often or with long notice.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Point</th><th>India</th><th>United States</th><th>European Union</th></tr></thead><tbody><tr><td>Charge on early exit</td><td>Exit load up to 3% of NAV, to the scheme</td><td>Redemption fee up to 2%, kept by the fund</td><td>Redemption fee is one of the listed tools</td></tr><tr><td>Time to pay</td><td>3 working days, or 5 for mostly overseas schemes</td><td>Seven days</td><td>Not covered here</td></tr><tr><td>Limit on redemption</td><td>Only in a systemic event: 10 working days in 90 calendar days</td><td>Postponement only in the cases the Act lists</td><td>Redemption gates among the listed tools</td></tr><tr><td>Price adjustment</td><td>Swing pricing for specified debt schemes</td><td>Liquidity fee for some money market funds</td><td>Swing or dual pricing, anti-dilution levies</td></tr></tbody></table></div>\n<p>The EU law on liquidity tools and the technical standards under it are not among the texts this page rests on, so the days they apply from are not given. FinLit has not verified the EU's own payment deadline, and the UK fund rulebook could not be read, so neither is stated.</p>"
   },
   {
    "key": "cases",
@@ -890,15 +890,6 @@
    "section": "Annex III, definitions and paragraph 14",
    "url": "https://www.esma.europa.eu/sites/default/files/2025-04/ESMA34-1985693317-1160_Final_Report_on_the_Guidelines_on_LMTs_of_UCITS_and_open-ended_AIFs.pdf",
    "published": "2025-04-15",
-   "read": "2026-12-24"
-  },
-  {
-   "id": "s89",
-   "publisher": "European Union",
-   "document": "Commission Delegated Regulation (EU) 2026/465 of 17 November 2025, characteristics of liquidity management tools (AIFs)",
-   "section": "Articles 10, 11",
-   "url": "https://eur-lex.europa.eu/eli/reg_del/2026/465/oj/eng",
-   "published": "2026-02-27",
    "read": "2026-12-24"
   },
   {
@@ -2360,15 +2351,6 @@
    "source": "s88",
    "locator": "Annex III, definition of selected LMTs and paragraph 14",
    "as_of": "2025-04-15"
-  },
-  {
-   "id": "f137",
-   "text": "EU technical standards on liquidity management tools for alternative funds apply from April 16, 2026; funds constituted before that date are deemed compliant until April 16, 2027.",
-   "value": null,
-   "unit": null,
-   "source": "s89",
-   "locator": "Articles 10, 11",
-   "as_of": "2026-02-27"
   },
   {
    "id": "f138",
@@ -5637,10 +5619,10 @@
  "reviewed": {
   "by": "checker",
   "date": "2026-12-27",
-  "sources_reread": 117,
+  "sources_reread": 116,
   "calcs_recomputed": 132,
-  "findings": 74,
-  "fixed": 74,
+  "findings": 77,
+  "fixed": 77,
   "notes": 23,
   "notes_open": [
    "Links to pages of the Knowledge Centre that are not published yet open once those pages are live.",
@@ -5648,7 +5630,7 @@
    "Orders and decisions named but not read: the Karnataka High Court's judgment of 24 October 2020, SEBI's order of 14 June 2021, the tribunal's stay orders of 2021, the UK High Court's approval of February 2024 and the FCA's two decision notices of August 2025. The page says so.",
    "The start day of the closing auction session is not printed in a text held (rule r43).",
    "The notifications of 30 March 2020 that fixed the start of the stamp duty were not opened; the start is read in the Act's own footnotes on India Code (rule r28).",
-   "On 27 December 2026 the FinLit checker rechecked the page after the EU directive on liquidity tools was taken out as a source: the point on two tools was read again in the saved report of the EU's markets regulator of 15 April 2025, and the technical standards in their saved official text."
+   "On 27 December 2026 the EU directive on liquidity tools and the EU regulation on its technical standards were taken out as sources: the point on two tools rests on the report of the EU's markets regulator of 15 April 2025, and the dates of the standards were removed."
   ]
  },
  "refresh": {

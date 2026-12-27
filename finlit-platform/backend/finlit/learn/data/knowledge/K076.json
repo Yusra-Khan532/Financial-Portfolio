@@ -40,7 +40,7 @@
    "title": "Key metrics and formulas",
    "access": "paid",
    "lead": "The measures behind CAGR and XIRR can each be written as one short formula, and the examples here put figures in, with the day count named each time.",
-   "body_html": "<h3>The formulas</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Measure</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Absolute return</td><td>Final value ÷ money paid in − 1</td><td>61.42%</td></tr><tr><td>CAGR</td><td>(Final value ÷ first value) to the power (1 ÷ years) − 1</td><td>10.04%</td></tr><tr><td>Years</td><td>Days between the two dates ÷ 365</td><td>1,827 ÷ 365 = 5.005</td></tr><tr><td>Simple annualised return</td><td>Return × 365 ÷ days</td><td>17.89% × 365 ÷ 244 = 26.76%</td></tr><tr><td>Time-weighted return</td><td>Multiply the growth factors of the separate periods, then take CAGR</td><td>1.7692 × 0.9124, or 10.04% a year</td></tr><tr><td>Real return</td><td>(1 + yearly rate) ÷ (1 + yearly inflation) − 1</td><td>5.04%</td></tr></tbody></table></div><p>XIRR has no formula that can be solved in one step, so a spreadsheet tries one rate after another. <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR on dated cash flows</a> shows the search. The general rules of compounding are under <a href=\"/learn/economy/money-arithmetic\">money arithmetic</a>.</p><h3>Three holders of one fund</h3><p>Three people, invented for this page, hold the same plan from 29 October 2021 to 30 October 2026. Each puts in ₹1,00,000 on the first day. A adds nothing. B adds ₹9,00,000 on 30 September 2024, when the NAV is ₹1,869.9871. C adds ₹9,00,000 on 30 June 2022, when it is ₹936.2609.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Holder A</th><th>Holder B</th><th>Holder C</th></tr></thead><tbody><tr><td>Paid in</td><td>₹1,00,000</td><td>₹10,00,000</td><td>₹10,00,000</td></tr><tr><td>Units</td><td>94.613</td><td>575.899</td><td>1,055.883</td></tr><tr><td>Value on 30 October 2026</td><td>₹1,61,422</td><td>₹9,82,561</td><td>₹18,01,477</td></tr><tr><td>Absolute return</td><td>61.42%</td><td>−1.74%</td><td>80.15%</td></tr><tr><td>XIRR</td><td>10.04%</td><td>−0.74%</td><td>14.29%</td></tr><tr><td>Time-weighted return</td><td>10.04%</td><td>10.04%</td><td>10.04%</td></tr></tbody></table></div><p>B has lost ₹17,439 and C has gained ₹8,01,477, in the same fund, over the same years. B and C differ only in the date of the second payment, and no one could know on that date what would follow.</p><p>The time-weighted figure is built in steps. For B, cut the five years at 30 September 2024. The NAV grew by a factor of 1.7692 up to that day and 0.9124 after it. Multiplied, they give 1.6142, which is 10.04% a year. For C the cut is on 30 June 2022, and 0.8858 × 1.8223 gives 1.6142 again. The amounts have dropped out, so the three holders share one figure.</p><p>B's XIRR can be checked. At −0.74% a year, the first ₹1,00,000 shrinks to ₹96,355 over the whole period and the ₹9,00,000 shrinks to ₹8,86,206 from 30 September 2024. Together that is the ₹9,82,561 B holds.</p><h3>A holder who takes payouts</h3><p>With the IDCW option part of the value leaves the NAV as cash. Take Franklin India Dividend Yield Fund, regular plan, IDCW option. ₹1,00,000 goes in on 24 September 2024 at ₹29.1323 and buys 3,432.616 units. The value is counted on 23 December 2026, 820 days later, at ₹21.9508.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Record date</th><th>Payout a unit</th><th>Cash received</th></tr></thead><tbody><tr><td>21 March 2025</td><td>₹0.90</td><td>₹3,089</td></tr><tr><td>19 September 2025</td><td>₹1.00</td><td>₹3,433</td></tr><tr><td>13 March 2026</td><td>₹1.10</td><td>₹3,776</td></tr><tr><td>25 September 2026</td><td>₹1.10</td><td>₹3,776</td></tr><tr><td>Total of the four</td><td></td><td>₹14,074</td></tr><tr><td>Units on 23 December 2026</td><td></td><td>₹75,349</td></tr></tbody></table></div><ul><li><b>NAV alone:</b> −24.65%. This is wrong for the holder, because it ignores the cash.</li><li><b>Absolute return with payouts:</b> ₹75,349 + ₹14,074 = ₹89,422 (each figure is rounded on its own), or −10.58%.</li><li><b>XIRR of the dated list:</b> −5.19% a year.</li><li><b>Growth option of the same plan:</b> −10.68% in all, a CAGR of −4.90%, days ÷ 365.</li></ul><p>The two yearly rates are close and not equal. In the growth option the money stayed in the fund to the end. The IDCW holder had some of it back earlier. A fund's printed return for this option assumes that each payout was put back into units, so it describes the fund and not someone who spent the cash. Payouts themselves are explained on the page on <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">growth and IDCW options</a>.</p><h3>Less than a year, and after costs</h3><p>From 31 March to 30 November 2026, 244 days, the Flexi Cap NAV rose 17.89%. Simple annualisation makes that 26.76% and compounding makes it 27.91%. Neither was earned. Both assume that the next four months go on like the last eight.</p><p>The 17.89% is also before costs. On ₹1,00,000, stamp duty of 0.005% is taken when buying. An exit load of 1% applies because the units are sold within a year. That leaves 16.70%. Short-term tax of 20% plus 4% cess on the gain is ₹3,474, and what remains is 13.23%. Securities transaction tax and surcharge are not counted.</p><p>Over longer periods the gap is smaller in yearly terms. Suppose ₹10,00,000 went in on 29 October 2021 and was sold on 30 October 2026, with no other such gains that year. After stamp duty it became ₹16,14,135. The gain above ₹1,25,000 is taxed at 12.5% plus cess, which is ₹63,588. The yearly rate, days ÷ 365, goes from 10.04% to 9.16%. The rates and who pays them are on the page on <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation</a>.</p><h3>After inflation</h3><p>The consumer price index stood at 165.5 in October 2021 and at 110.06 in October 2026, on two different bases. The statistics ministry's linking factor of 0.5267 turns the first into 87.17. Prices rose 26.26% in five years, or 4.77% a year.</p><p>The five-year CAGR of 10.05%, counted in whole years, is then a real return of 5.04% a year. See <a href=\"/learn/economy/cpi-inflation\">CPI inflation</a> for how the index is made.</p>"
+   "body_html": "<h3>The formulas</h3><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Measure</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Absolute return</td><td>Final value ÷ money paid in − 1</td><td>61.42%</td></tr><tr><td>CAGR</td><td>(Final value ÷ first value) to the power (1 ÷ years) − 1</td><td>10.04%</td></tr><tr><td>Years</td><td>Days between the two dates ÷ 365</td><td>1,827 ÷ 365 = 5.005</td></tr><tr><td>Simple annualised return</td><td>Return × 365 ÷ days</td><td>17.89% × 365 ÷ 244 = 26.76%</td></tr><tr><td>Time-weighted return</td><td>Multiply the growth factors of the separate periods, then take CAGR</td><td>1.7692 × 0.9124, or 10.04% a year</td></tr><tr><td>Real return</td><td>(1 + yearly rate) ÷ (1 + yearly inflation) − 1</td><td>5.04%</td></tr></tbody></table></div><p>XIRR has no formula that can be solved in one step, so a spreadsheet tries one rate after another. <a href=\"/learn/economy/xirr-return-on-dated-cash-flows\">XIRR on dated cash flows</a> shows the search. The general rules of compounding are under <a href=\"/learn/economy/money-arithmetic\">money arithmetic</a>.</p><h3>Three holders of one fund</h3><p>Three people, invented for this page, hold the same plan from 29 October 2021 to 30 October 2026. Each puts in ₹1,00,000 on the first day. A adds nothing. B adds ₹9,00,000 on 30 September 2024, when the NAV is ₹1,869.9871. C adds ₹9,00,000 on 30 June 2022, when it is ₹936.2609.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th></th><th>Holder A</th><th>Holder B</th><th>Holder C</th></tr></thead><tbody><tr><td>Paid in</td><td>₹1,00,000</td><td>₹10,00,000</td><td>₹10,00,000</td></tr><tr><td>Units</td><td>94.613</td><td>575.899</td><td>1,055.883</td></tr><tr><td>Value on 30 October 2026</td><td>₹1,61,422</td><td>₹9,82,561</td><td>₹18,01,477</td></tr><tr><td>Absolute return</td><td>61.42%</td><td>−1.74%</td><td>80.15%</td></tr><tr><td>XIRR</td><td>10.04%</td><td>−0.74%</td><td>14.29%</td></tr><tr><td>Time-weighted return</td><td>10.04%</td><td>10.04%</td><td>10.04%</td></tr></tbody></table></div><p>B has lost ₹17,439 and C has gained ₹8,01,477, in the same fund, over the same years. B and C differ only in the date of the second payment, and no one could know on that date what would follow.</p><p>The time-weighted figure is built in steps. For B, cut the five years at 30 September 2024. The NAV grew by a factor of 1.7692 up to that day and 0.9124 after it. Multiplied, they give 1.6142, which is 10.04% a year. For C the cut is on 30 June 2022, and 0.8858 × 1.8223 gives 1.6142 again. The amounts have dropped out, so the three holders share one figure.</p><p>B's XIRR can be checked. At −0.74% a year, the first ₹1,00,000 shrinks to ₹96,355 over the whole period and the ₹9,00,000 shrinks to ₹8,86,206 from 30 September 2024. Together that is the ₹9,82,561 B holds.</p><h3>A holder who takes payouts</h3><p>With the IDCW option part of the value leaves the NAV as cash. Take Franklin India Dividend Yield Fund, regular plan, IDCW option. ₹1,00,000 goes in on 24 September 2024 at ₹29.1323 and buys 3,432.616 units. The value is counted on 23 December 2026, 820 days later, at ₹21.9508.</p><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Record date</th><th>Payout a unit</th><th>Cash received</th></tr></thead><tbody><tr><td>21 March 2025</td><td>₹0.90</td><td>₹3,089</td></tr><tr><td>19 September 2025</td><td>₹1.00</td><td>₹3,433</td></tr><tr><td>13 March 2026</td><td>₹1.10</td><td>₹3,776</td></tr><tr><td>25 September 2026</td><td>₹1.10</td><td>₹3,776</td></tr><tr><td>Total of the four</td><td></td><td>₹14,074</td></tr><tr><td>Units on 23 December 2026</td><td></td><td>₹75,349</td></tr></tbody></table></div><ul><li><b>NAV alone:</b> −24.65%. This is wrong for the holder, because it ignores the cash.</li><li><b>Absolute return with payouts:</b> ₹75,349 + ₹14,074 = ₹89,422 (each figure is rounded on its own), or −10.58%.</li><li><b>XIRR of the dated list:</b> −5.19% a year.</li><li><b>Growth option of the same plan:</b> −10.68% in all, a CAGR of −4.90%, days ÷ 365.</li></ul><p>The two yearly rates are close and not equal. In the growth option the money stayed in the fund to the end. The IDCW holder had some of it back earlier. A fund's printed return for this option assumes that each payout was put back into units, so it describes the fund and not someone who spent the cash. Payouts themselves are explained on the page on <a href=\"/learn/knowledge/mutual-funds/growth-vs-idcw-options\">growth and IDCW options</a>.</p><h3>Less than a year, and after costs</h3><p>From 31 March to 30 November 2026, 244 days, the Flexi Cap NAV rose 17.89%. Simple annualisation makes that 26.76% and compounding makes it 27.91%. Neither was earned. Both assume that the next four months go on like the last eight.</p><p>The 17.89% is also before costs. On ₹1,00,000, stamp duty of 0.005% is taken when buying. An exit load of 1% applies because the units are sold within a year. That leaves 16.70%. Short-term tax of 20% plus 4% cess on the gain is ₹3,474, and what remains is 13.23%. Securities transaction tax and surcharge are not counted.</p><p>Over longer periods the gap is smaller in yearly terms. Suppose ₹10,00,000 went in on 29 October 2021 and was sold on 30 October 2026, with no other such gains that year. After stamp duty it became ₹16,14,135. The gain above ₹1,25,000 is taxed at 12.5% plus cess, which is ₹63,588. The yearly rate, days ÷ 365, goes from 10.04% to 9.16%. The rates and who pays them are on the page on <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">mutual fund taxation</a>.</p><h3>After inflation</h3><p>The consumer price index stood at 165.5 in October 2021, as first published, and at 110.06 in October 2026, on two different bases. The statistics ministry's linking factor of 0.5267 turns the first into 87.17. Prices rose 26.26% in five years, or 4.77% a year.</p><p>The five-year CAGR of 10.05%, counted in whole years, is then a real return of 5.04% a year. See <a href=\"/learn/economy/cpi-inflation\">CPI inflation</a> for how the index is made.</p>"
   },
   {
    "key": "india",
@@ -314,11 +314,11 @@
   },
   {
    "id": "cpi21",
-   "publisher": "MoSPI, National Statistics Office (file hosted by PIB)",
-   "document": "Press note, CPI on base 2012=100 for November 2021",
-   "section": "table of monthly changes, All India CPI (General)",
-   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/dec/doc2021121341.pdf",
-   "published": "2021-12-13",
+   "publisher": "Ministry of Statistics and Programme Implementation",
+   "document": "Press note, CPI on base 2012=100 for October 2021",
+   "section": "All India CPI (General), Combined",
+   "url": "https://mospi.gov.in/uploads/documents/CPI/Press/PR%20October%202021.pdf",
+   "published": "2021-11-12",
    "read": "2026-12-26"
   },
   {
@@ -922,6 +922,15 @@
    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2020/1593433538383.pdf",
    "published": "2020-06-29",
    "read": "2026-12-27"
+  },
+  {
+   "id": "fa24",
+   "publisher": "Ministry of Law and Justice, Legislative Department (Gazette of India Extraordinary; hosted on India Code)",
+   "document": "The Finance (No. 2) Act, 2024 (No. 15 of 2024)",
+   "section": "s.31 (section 112A of the 1961 Act)",
+   "url": "https://indiacode.gov.in/server/api/core/bitstreams/556bf6b5-ea49-42db-a2e5-4f1a4c3c6b35/content",
+   "published": "2024-08-16",
+   "read": "2026-12-24"
   }
  ],
  "facts": [
@@ -1368,11 +1377,11 @@
   },
   {
    "id": "f58",
-   "text": "CPI, all India, combined, October 2021 (final): 165.5 on base 2012=100.",
+   "text": "CPI, all India, combined, October 2021 (as first published, provisional): 165.5 on base 2012=100.",
    "value": 165.5,
    "unit": "index",
    "source": "cpi21",
-   "locator": "All India CPI (General), Combined, Oct.21",
+   "locator": "All India CPI (General), Combined, October 2021",
    "as_of": "2021-10-31"
   },
   {
@@ -2121,6 +2130,15 @@
    "locator": "scheme code 118535, row 31-Oct-2024",
    "as_of": "2024-10-31",
    "id": "f157"
+  },
+  {
+   "id": "f_fa24",
+   "text": "2024: the yearly amount free of tax under section 112A became ₹1,25,000. The Act applies it to the total of the gains before and from 23 July 2024. FinLit reads that as covering the whole of financial year 2024-25.",
+   "value": null,
+   "unit": null,
+   "source": "fa24",
+   "locator": "section 31, section 112A(2)(i) and proviso",
+   "as_of": "2024-07-23"
   }
  ],
  "calcs": [
@@ -5301,11 +5319,11 @@
   {
    "id": "r17",
    "rule": "₹1,25,000 a year of section 198 gains is not taxed. Replaces section 112A(2) of the 1961 Act (₹1,25,000 from 1 April 2024, the first day of financial year 2024-25; ₹1,00,000 before).",
-   "instrument": "Income-tax Act, 2025, s.198(2); for the earlier amount: government release of 24 July 2024 on the new capital gains rules",
+   "instrument": "Income-tax Act, 2025, s.198(2); for the earlier amount: Finance (No. 2) Act, 2024, section 31, in effect from 23 July 2024 and applied to the gains of the whole year together",
    "effective": "2026-04-01",
    "effective_basis": "start",
    "source": "act",
-   "other_dates": "1 April 2024 is the first day of financial year 2024-25, from which the ₹1,25,000 applied under the 1961 Act",
+   "other_dates": "1 April 2024 is the first day of financial year 2024-25, from which the ₹1,25,000 applied under the 1961 Act; section 31 has effect from 23 July 2024 and applies the amount to the total of the year's gains before and from that day",
    "applies_to": "assessees with long-term gains taxed under section 198, which are gains on listed shares, equity oriented fund units and business trust units taken together; Foreign Institutional Investors and specified funds have the same amount under section 210"
   },
   {
@@ -5499,10 +5517,10 @@
  "reviewed": {
   "by": "checker",
   "date": "2026-12-27",
-  "sources_reread": 82,
+  "sources_reread": 83,
   "calcs_recomputed": 131,
-  "findings": 12,
-  "fixed": 12,
+  "findings": 14,
+  "fixed": 14,
   "notes": 7,
   "notes_open": [
    "Later steps after SEBI's order of 26 May 2026 on First Global: the order records no appeal and a general web search of 27 December 2026 found none; the tribunal's and the Supreme Court's sites could not be searched. The page says so.",
