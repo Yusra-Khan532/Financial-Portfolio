@@ -18,7 +18,13 @@ def _doc():
         "kalcab.np.q2fy26": D.cell(214.0, "inr_cr", "Q2 FY26", SRC, "consolidated"),
         "kalcab.copper.q2fy27": D.cell(812.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
         "kalcab.wirevol.q2fy27": D.cell(41.0, "count", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.exportrev.q2fy27": D.cell(530.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.domrev.q2fy27": D.cell(1880.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.order.q2fy27": D.cell(9640.0, "inr_cr", "Q2 FY27", SRC, "consolidated"),
+        "kalcab.rev.fy26": D.cell(8820.0, "inr_cr", "FY26", SRC, "consolidated"),
     }
+    cells["kalcab.obr.q2fy27"] = D.derive("times", "order book at the end of Q2 FY27 over FY26 revenue", ["kalcab.order.q2fy27", "kalcab.rev.fy26"],
+                                          cells, "x", "Q2 FY27")
     cells["kalcab.rev.growth"] = D.derive("growth", "this quarter's sales against the same quarter a year before",
                                           ["kalcab.rev.q2fy27", "kalcab.rev.q2fy26"], cells, "pct", "Q2 FY27", signed=True)
     cells["kalcab.np.growth"] = D.derive("growth", "this quarter's net profit against the same quarter a year before",
@@ -29,7 +35,8 @@ def _doc():
         {"kind": "quote", "items": [
             {"text": "Net profit fell because copper prices rose faster than the company could pass them on to buyers.", "source": SRC},
             {"text": "Managing director Ravi Sahu said orders from power utilities were the highest in the company's history.", "source": SRC},
-            {"text": "The board approved a new plant at Cuttack, and the company's export orders fell.", "source": SRC}]},
+            {"text": "The board approved a new plant at Cuttack, and the company's export orders fell.", "source": SRC},
+            {"text": "We expect copper prices to settle by the end of the year.", "speaker": "Meera Pattnaik, Chief Financial Officer", "source": SRC}]},
         {"kind": "definition", "text": "Wire volume is the length of wire sold in the period, in thousand kilometres.", "source": LEARN},
         {"kind": "sources", "items": [{"id": SRC, "name": "Kalinga Cables results filing", "link": "https://www.nseindia.com/x", "date": "2026-10-28"},
                                       {"id": LEARN, "name": "FinLit Learn: wire volume", "link": "/learn/wire-volume"}]},
@@ -54,7 +61,12 @@ RIGHT = [
     "Net profit fell because copper prices rose faster than the company could pass them on to buyers [e1].",
     "Managing director Ravi Sahu said orders from power utilities were the highest in the company's history [e2].",
     "The board approved a new plant at Cuttack [e3].",
-    "Wire volume is the length of wire sold in the period, in thousand kilometres [e4].",
+    "Wire volume is the length of wire sold in the period, in thousand kilometres [e5].",
+    "Net profit was a twelfth of sales in the quarter ({kalcab.npm.q2fy27}).",                          # a share named by its part and its whole
+    "The order book is {kalcab.obr.q2fy27} the revenue of FY26.",                                     # a worked-out figure's input period
+    "Chief financial officer Meera Pattnaik expects copper prices to settle by the end of the year [e4].",  # the quote's speaker
+    "Export revenue was 530 crore in Q2 FY27.",                                                        # typed, a measure the table does not know
+    "Export revenue was {kalcab.exportrev.q2fy27} in Q2 FY27.",
     "Here is how the two quarters compare.",
     "Sales were 2,410 crore in the quarter.",                                       # typed: exactly one cell holds it
     "Consolidated net profit was {kalcab.np.q2fy27}.",
@@ -78,6 +90,7 @@ WRONG = [
     ("Net profit was {kalcab.np.q3fy27}.", "no such figure"),
     ("A higher net margin means more of each rupee of sales is kept as profit.", "a definition with no Glossary or Learn sentence cited"),
     ("Wire volume is the weight of copper bought in the period.", "a definition with no Glossary or Learn sentence cited"),
+    ("Domestic revenue was {kalcab.exportrev.q2fy27} in Q2 FY27.", "the words name another held figure"),
     ("Net profit was nearly double the year before's {kalcab.np.q2fy26} at {kalcab.np.q2fy27}.", "not 2.00"),
     ("Managing director Ravi Sahu said orders from power utilities were not the highest in the company's history [e2].", "the opposite"),
 ]
@@ -132,4 +145,4 @@ def test_how_often_figures_were_typed_and_could_not_be_attached():
 
 def test_an_uncited_definition_that_is_the_glossary_sentence_gets_its_badge_not_a_cut():
     line = C.check_lines(_doc(), ["Wire volume is the length of wire sold in the period, in thousand kilometres."], NAMES)[0]
-    assert line.faults == [] and line.cites == ["e4"]
+    assert line.faults == [] and line.cites == ["e5"]
