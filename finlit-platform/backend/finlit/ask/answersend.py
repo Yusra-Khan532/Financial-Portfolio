@@ -45,6 +45,7 @@ from . import (
     answerrank,
     answerseries,
     answerreport,
+    answerrsi,
     answersector,
     answersplit,
     answertopic,
@@ -164,6 +165,13 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
+    if len(named) == 1 and answerrsi.asked(question):      # "what is the RSI of X": the figure its report holds
+        prices, stock = await asyncio.gather(_read(gw, f"/api/stocks/{named[0]}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{named[0]}", f"The company {named[0]}"))
+        doc = answerrsi.rsi_of(named[0], _name(stock, named[0], await _listed(gw, named[0])), prices)
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the RSI document for %s is not sent: %s", named[0], "; ".join(faults[:3]))
+        return doc if doc and not faults else None
     beside = answerpeers.asked(question) if len(named) < 2 and (named or page_symbol) else None
     if beside:                                             # the growth its price counts on; whether it gains on its peers
         plan = {"type": "peers", "blocks": (), "sides": ("", "")}
