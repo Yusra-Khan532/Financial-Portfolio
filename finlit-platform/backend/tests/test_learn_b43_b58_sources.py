@@ -1,0 +1,50 @@
+"""B43 and B58: two concept docs checked against their primary sources. B58 (investing outside India) cites the overseas limits where they stand now, and says what SEBI told AMFI in March 2024 (the coordinator,
+27 Dec 2026, from KC-1's check). Sources read: SEBI Master Circular for Mutual Funds of 20 Mar 2026, para 13.11.2 (page 211 of 748: US$1 billion
+per fund and US$7 billion in all for overseas securities; US$300 million and US$1 billion for overseas ETFs); "Policy related letters/email
+issued by SEBI as on March 20, 2026", item 140 (SEBI email to AMFI of 19 Mar 2024: US$951 million of the US$1 billion used on 29 Feb 2024; stop
+subscriptions intending to invest in overseas ETFs from 1 Apr 2024)."""
+import json
+from pathlib import Path
+
+DOC = Path(__file__).resolve().parents[1] / "finlit/learn/data/concepts/B58.json"
+
+
+def text() -> str:
+    return json.dumps(json.loads(DOC.read_text(encoding="utf-8")), ensure_ascii=False)
+
+
+def test_b58_cites_the_master_circular_of_march_2026_not_the_2024_one():
+    t = text()
+    assert "SEBI Master Circular for Mutual Funds, 20 Mar 2026, para 13.11.2" in t
+    assert "para 12.19" not in t and "27 Jun 2024" not in t
+    assert "attachdocs/mar-2026/1774024028162.pdf" in t                     # the Master Circular itself, not a scheme document quoting it
+
+
+def test_b58_keeps_the_amounts():
+    t = text()
+    for words in ("US$7 billion", "US$1 billion", "US$300 million"):
+        assert words in t
+
+
+def test_b58_says_sebi_paused_overseas_etf_subscriptions_and_that_finlit_has_not_read_a_lifting():
+    t = text()
+    assert "On 19 Mar 2024 SEBI told AMFI to have fund houses stop subscriptions meant for overseas ETFs from 1 Apr 2024" in t
+    assert "US$951 million of the US$1 billion was in use" in t
+    assert "still lists this, and FinLit found nothing on whether it has been lifted" in t
+    assert "can stop taking new money when its limit is used" not in t
+    assert "item 140" in t
+
+
+# B43 (state development loans and RBI Retail Direct): the portal's products include Floating Rate Savings Bonds, 2020 (Taxable) (the coordinator,
+# 27 Dec 2026). Sources: RBI press release 2023-2024/1164 of 23 Oct 2023 ("has enabled subscription to Floating Rate Savings Bonds, 2020 (Taxable)";
+# it gives no separate start date, so the page says "announced"); the Ministry of Finance's features of 26 Jun 2020 (PIB); the portal itself, read
+# 27 Dec 2026 (rate linked to the NSC rate plus 0.35%; named as a link, never as today's figure).
+B43 = DOC.parent / "B43.json"
+
+
+def test_b43_names_the_floating_rate_savings_bonds_on_retail_direct_as_announced_not_as_added():
+    t = json.dumps(json.loads(B43.read_text(encoding="utf-8")), ensure_ascii=False)
+    assert "as the RBI announced on 23 October 2023, the Floating Rate Savings Bonds, 2020 (Taxable)" in t
+    assert "linked to the National Savings Certificate rate plus 0.35%" in t
+    assert "added on 23" not in t
+    assert "BS_PressReleaseDisplay.aspx?prid=56614" in t and "PressReleasePage.aspx?PRID=1634663" in t

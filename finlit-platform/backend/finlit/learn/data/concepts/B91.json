@@ -43,37 +43,37 @@
  "ai_answers": [
   {
    "q": "What is a mutual fund, and how is it different from buying stocks directly?",
-   "a": "A mutual fund pools many investors' money by issuing them units and invests it in securities according to the objective its offer document states; the gains and losses are shared in proportion to the units each investor holds. It is set up as a trust, with trustees holding its property for the unith",
+   "a": "A mutual fund pools many investors' money by issuing them units and invests it in securities according to the objective its offer document states; the gains and losses are shared in proportion to the units each investor holds. It is set up as a trust, with trustees holding its property for the unitholders, an asset management company running the money and a custodian keeping the securities, and it must be registered with SEBI before it collects money.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "What is the difference between direct and regular plans?",
-   "a": "A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portfolio, but the direct plan has a lower expense ratio and its own NAV; SEBI has required every fund to offer a direct plan ",
+   "a": "A direct plan is bought straight from the fund house; a regular plan is bought through a distributor, whose commission is paid out of the plan's expenses. Both hold the same portfolio, but the direct plan has a lower expense ratio and its own NAV; SEBI has required every fund to offer a direct plan since 1 Jan 2013.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "What is NAV, and does a low NAV make a fund cheap?",
-   "a": "NAV (net asset value) is the fund's net assets divided by the units outstanding, worked out every day under regulation 43 of the SEBI (Mutual Funds) Regulations, 2026. A low NAV does not make a fund cheap: Parag Parikh Flexi Cap Fund's direct and regular plans hold the same portfolio, yet their NAVs",
+   "a": "NAV (net asset value) is the fund's net assets divided by the units outstanding, worked out every day under regulation 43 of the SEBI (Mutual Funds) Regulations, 2026. A low NAV does not make a fund cheap: Parag Parikh Flexi Cap Fund's direct and regular plans hold the same portfolio, yet their NAVs on 22 Dec 2026 were ₹96.2368 and ₹87.5248, so ₹10,000 bought 103.91 and 114.25 units.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "What is the difference between growth and IDCW options?",
-   "a": "In the growth option gains stay in the fund and show up in the NAV; in the IDCW option (income distribution cum capital withdrawal, the name SEBI gave the dividend option from 1 Apr 2021) the fund pays out part of its assets, and the NAV falls by the amount paid",
+   "a": "In the growth option gains stay in the fund and show up in the NAV; in the IDCW option (income distribution cum capital withdrawal, the name SEBI gave the dividend option from 1 Apr 2021) the fund pays out part of its assets, and the NAV falls by the amount paid. As an illustration on assumed figures: 1,000 units at a NAV of ₹50 are worth ₹50,000; after an IDCW of ₹2 a unit they are worth ₹48,000, plus ₹2,000 paid out, with no market move assumed.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "What is the difference between point-to-point and rolling returns?",
-   "a": "A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026. Rolling returns work out the same-length return from every start date in a period: across 341 three-year windows, one from each week",
+   "a": "A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026. Rolling returns work out the same-length return from every start date in a period: across 341 three-year windows, one from each weekly NAV in FinLit's data between 22 Dec 2016 and 20 Dec 2023, the lowest was 0.46% a year (20 Mar 2017 to 23 Mar 2020), the highest 37.5% (23 Mar 2020 to 24 Mar 2023) and the middle one 21.7%.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "What does the riskometer mean?",
-   "a": "A riskometer reading means the risk level of what a scheme holds, on the six-level label SEBI requires on every scheme: Low, Low to Moderate, Moderate, Moderately High, High and Very High (levels 1 to 6). It describes the portfolio's risk, not the scheme's chance of loss in a given year or its retur",
+   "a": "A riskometer reading means the risk level of what a scheme holds, on the six-level label SEBI requires on every scheme: Low, Low to Moderate, Moderate, Moderately High, High and Very High (levels 1 to 6).",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   },
   {
    "q": "SIP or lump sum: which works better when markets are high?",
-   "a": "Neither is known in advance: it depends on how prices move after the money goes in. A lump sum is fully invested from the first day; a SIP (systematic investment plan) spreads the same money over months and buys more units when the NAV is lower",
+   "a": "Neither is known in advance: it depends on how prices move after the money goes in. A lump sum is fully invested from the first day; a SIP (systematic investment plan) spreads the same money over months and buys more units when the NAV is lower.",
    "src": "From Mutual fund basics › Questions people ask · FinLit"
   }
  ],

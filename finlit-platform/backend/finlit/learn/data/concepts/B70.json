@@ -43,7 +43,7 @@
   },
   {
    "q": "What is the difference between pre-money and post-money valuation?",
-   "a": "Post-money is pre-money plus the new investment.",
+   "a": "Pre-money is the value before the new investment; post-money is pre-money plus the investment. In FinLit's example, ₹5.0 crore into a post-money value of ₹26.3 crore buys 19.0% and implies a pre-money value of ₹21.3 crore.",
    "src": "From Valuing a pre-revenue startup › The venture capital method · FinLit"
   }
  ],

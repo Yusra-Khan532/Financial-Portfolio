@@ -40,22 +40,22 @@
  "ai_answers": [
   {
    "q": "Calculate the payoff of a bull call spread at expiry.",
-   "a": "Payoff at expiry = max(S − K1, 0) − max(S − K2, 0) − net premium paid, where S is the index at expiry, K1 the lower strike of the long call and K2 the higher strike of the short call",
+   "a": "Payoff at expiry = max(S − K1, 0) − max(S − K2, 0) − net premium paid, where S is the index at expiry, K1 the lower strike of the long call and K2 the higher strike of the short call.",
    "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
   },
   {
    "q": "How does an iron condor work, and what is its maximum loss?",
-   "a": "An iron condor is four options on one expiry: a short put and a short call around the current level, each with a long option further out. It gains the net premium received if the index ends between the two short strikes, and its maximum loss is the gap between the strikes on one side less that premi",
+   "a": "An iron condor is four options on one expiry: a short put and a short call around the current level, each with a long option further out. It gains the net premium received if the index ends between the two short strikes, and its maximum loss is the gap between the strikes on one side less that premium.",
    "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
   },
   {
    "q": "What do delta, gamma, theta and vega tell me about an option?",
-   "a": "Delta is how much the option's price moves for a ₹1 move in the underlying; gamma, how much delta itself moves; theta, how much the price falls in a day with nothing else changing; vega, how much it moves for a 1-point change in implied volatility",
+   "a": "Delta is how much the option's price moves for a ₹1 move in the underlying; gamma, how much delta itself moves; theta, how much the price falls in a day with nothing else changing; vega, how much it moves for a 1-point change in implied volatility. As an illustration, for an assumed call on an index at 24,000 with a 24,000 strike, 30 days left, 15% implied volatility and 6.5% interest, the Black-Scholes price is about ₹478: delta 0.56 (about ₹0.56 for each ₹1 the index moves), gamma 0.0004, theta −₹9.09 a day and vega ₹27.16 for each point of volatility.",
    "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
   },
   {
    "q": "What changed in SEBI's F&O rules for individual traders, and when do they apply?",
-   "a": "SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one benc",
+   "a": "SEBI's circular of 1 Oct 2024 (SEBI/HO/MRD/TPD-1/P/CIR/2024/132) set six measures for equity index derivatives. From 20 Nov 2024: a new index contract is worth at least ₹15 lakh, and the lot size keeps it within ₹15 lakh to ₹20 lakh at each review; each exchange offers weekly expiry on only one benchmark index; and short options expiring that day carry an extra 2% margin.",
    "src": "From Options arithmetic and SEBI's F&O rules › Questions people ask · FinLit"
   }
  ],
