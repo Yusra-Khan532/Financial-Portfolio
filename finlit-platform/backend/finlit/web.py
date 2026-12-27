@@ -79,7 +79,8 @@ async def fund_row(pool, code: int) -> Optional[dict]:
     option of the same plan (mf.growth_siblings), so the page says what is stored about the scheme instead of two lines."""
     async with pool.acquire() as conn:
         rec = await conn.fetchrow(f"SELECT {LIST_COLS}, isin, family, (SELECT h.d0 FROM mf_history h WHERE h.code = s.code) AS hist_from, "
-                                  f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
+                                  "(SELECT count(*) FROM mf_schemes t WHERE t.family = s.family AND t.name = s.name AND t.plan = s.plan AND t.option_class = s.option_class "
+                                  f"AND t.active AND t.code <> s.code) AS twins, ({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
         if not rec:
             return None
         row = dict(rec)
@@ -309,6 +310,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if t is None:
                 return seo.not_found(base)
             return seo.moved(f"/discover/themes/{t['moved']}") if t.get("moved") else seo.render_theme(base, slug, t)
+        if seo.SECTOR_PAGE.match(p):    # a macro sector, sector or industry of Discover, from the same board
+            from .discovery.api import sector_pages, theme_pages
+            levels, key = await sector_pages(request.app), p[len("discover/"):]
+            if levels is None:
+                return None
+            return seo.render_sector_page(base, key, levels, await theme_pages(request.app) or {}) if key in levels else seo.not_found(base)
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -420,6 +427,13 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             from .discovery.api import theme_pages
             return tuple((s, seo._day(t["to"])) for s, t in (await theme_pages(request.app) or {}).items() if seo.theme_indexed(t))
 
+        async def read_sectors():                 # its macro sectors, sectors and industries, the same way
+            from .discovery.api import sector_pages
+            return tuple((k, seo._day(s["to"])) for k, s in (await sector_pages(request.app) or {}).items() if seo.sector_indexed(s))
+
+        def kept_sectors():
+            return tuple((p[len("discover/"):], d) for p, d in last.items() if p.startswith(("discover/sectors/", "discover/industries/")))
+
         async def read_houses():                  # task #921: the fund houses' pages, from the list those pages read
             from . import fundhouses
             return tuple(await fundhouses.held(request.app))
@@ -459,10 +473,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         stories = await part("data stories", read_stories, kept_stories)
         learn = await part("learn", read_learn, kept_learn)
         themes = await part("themes", read_themes, lambda: tuple(sitemapdays.under(last, "discover/themes/")))
+        sectors = await part("sectors", read_sectors, kept_sectors)
         from . import content_dates
         base = base_of(request)
         return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
-                                                                 ipos, stories, content_dates.dated(), houses, years, themes))), missed
+                                                                 ipos, stories, content_dates.dated(), houses, years, themes, sectors))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by

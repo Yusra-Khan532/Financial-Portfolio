@@ -21,6 +21,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .. import finedge_end as FE
 from ..kpireg import bank_pl as BPL
 from ..kpireg import insurer_pl as IPL
 from ..kpireg import nbfc_pl as NPL
@@ -172,8 +173,10 @@ async def rows_for(conn: Any, symbol: str, basis: str) -> List[Dict[str, Any]]:
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
-PROVIDER_ENDED = date(2026, 12, 26)        # FinEdge's last day (task #923): after it, a quarter not read from a filing is the provider's copy as of then
-PROVIDER_NOTE = "provider figures as of 26 Dec 2026"
+# FinEdge's last day (task #923): after it, a quarter not read from a filing is the provider's copy as of then. Read from finlit/finedge_end.py, the
+# one place that says when the access ends (it moved from 26 Dec 2026 to 22 Jan 2027, provisional), so the mark moves with it
+PROVIDER_ENDED = FE.LAST_DAY
+PROVIDER_NOTE = f"provider figures as of {FE.LAST_DAY_TEXT}"
 
 
 def provider_mark(provider_rows: Sequence[Dict[str, Any]], done: Dict[str, Any], today: date) -> Dict[str, Any]:

@@ -18,6 +18,7 @@ from urllib.parse import quote
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -222,6 +223,20 @@ DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # A theme of Discover (/discover/themes/<slug>), answered only when the kept board has it (web.py); any other address under discover/themes/ is a 404.
 THEME_PAGE = re.compile(r"^discover/themes/[a-z0-9]+(?:-[a-z0-9]+)*$")
+# The same for an NSE macro sector, a sector in it, or an industry of Discover (board.sector_pages).
+SECTOR_PAGE = re.compile(r"^discover/(?:sectors(?:/[a-z0-9]+(?:-[a-z0-9]+)*){1,2}|industries/[a-z0-9]+(?:-[a-z0-9]+)*)$")
+DISCOVER_VIEWS = ("changes", "sectors", "industries", "companies", "calls", "results")     # Discover's other views (frontend discovery/model.ts parseRoute)
+
+
+@lru_cache(maxsize=1)
+def discover_groups() -> frozenset:
+    """The pages under Discover's What changed and Earnings calls views: the filing groups with the page's two brief cards, and the topics of the
+    keyword directory. Fixed lists, so any other address there is a 404."""
+    from .discovery import board, sources
+    return frozenset([f"changes/{k}" for k in (*board.EVENTS, "order-book", "plans")]
+                     + [f"{src}/{board.slug_of(sources.label_of(b))}" for src, x in sources.SOURCE_JSON.items() if isinstance(x, dict) for b in x["buckets"]])
+
+
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
 LOOKUP_PREFIXES = ("funds/house", "etfs", "ipo", "ipo/year", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
@@ -355,8 +370,11 @@ def is_known(path: str) -> Optional[bool]:
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/themes/"):
         return None if THEME_PAGE.match(p) else False
-    if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
-        return True
+    if p.startswith(("discover/sectors/", "discover/industries/")):
+        return None if SECTOR_PAGE.match(p) else False
+    if p.startswith("discover/"):       # task #260: the other views and the pages under them
+        rest = p[len("discover/"):]
+        return rest in DISCOVER_VIEWS or rest in discover_groups()
     head, _, value = p.rpartition("/")
     if head == "learn/fno-academy":     # task #662: the Academy's lessons and tools are fixed (data/fno_academy.json)
         return fno_item(value) is not None
@@ -845,6 +863,42 @@ def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
     return list(dict.fromkeys(t for t in want if t and t in TERMS))
 
 
+# What AMFI's scheme names carry in brackets that is not the fund's name: a former name, or a note on segregated portfolios
+_FUND_ASIDE = re.compile(r"erstwhile|former|known? as|earlier|previous|segregated portfolio", re.I)
+
+
+def fund_short_name(name: str) -> str:
+    """The scheme's name for a search title: without "(erstwhile ...)", "(formerly ...)" and the notes on segregated portfolios. The page itself says the
+    whole name. A bracket AMFI never closes ("(Formerly Union Tax Saver (ELSS) Fund") runs to the end; every other bracket is part of the name."""
+    out, i = "", 0
+    while i < len(name):
+        if name[i] == "(":
+            depth, j = 0, i
+            while j < len(name):
+                depth += (name[j] == "(") - (name[j] == ")")
+                j += 1
+                if depth == 0:
+                    break
+            if _FUND_ASIDE.search(name[i:j]):
+                i = j
+                continue
+        out += name[i]
+        i += 1
+    return " ".join(out.split()).rstrip(" -,&") or name
+
+
+def fund_title(code: int, row: Dict[str, Any]) -> str:
+    """A fund's search title: always the whole name, so no two funds share one (26 Dec 2026: cut at 46 characters, 53 funds of the sitemap shared 23 titles,
+    and others ended in "(erstwhile" or "Fund of"). The words after the name give way first; a few very long names make a title over 70 characters.
+    `twins`: other active schemes AMFI lists under the very same name, plan and kind of option; then the scheme code tells them apart."""
+    name = fund_short_name(row["name"]) + (f" ({code})" if row.get("twins") else "")
+    fof = re.sub(r"\bFund of Funds?\b", "FoF", name, flags=re.I)
+    for t in (f"{name} NAV, Returns and Details | {BRAND}", f"{name} NAV and Returns | {BRAND}", f"{name} NAV | {BRAND}", f"{fof} NAV and Returns | {BRAND}", f"{fof} NAV | {BRAND}"):
+        if len(t) <= 70:
+            return t
+    return f"{fof} | {BRAND}"
+
+
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines.
     Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good.
@@ -852,9 +906,7 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     if row.get("etf"):
         return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
     name, amc, cat = row["name"], row["amc"], row["category"]
-    title = f"{name} NAV, Returns and Details | {BRAND}"
-    if len(title) > 70:
-        title = f"{name[:46].rsplit(' ', 1)[0].rstrip(' &,-')} NAV and Returns | {BRAND}"      # cut at a whole word
+    title = fund_title(code, row)
     nav = row.get("nav")
     nav_txt = f"Latest NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
     desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
@@ -972,7 +1024,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     meta, prof, quote_ = s.get("meta") or {}, s.get("profile") or {}, s.get("quote") or {}
     dq = s.get("dataQuality") or {}
-    out: Dict[str, Any] = {"legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
+    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
                            "basic": prof.get("subIndustry") or prof.get("sector"), "macro": prof.get("macroSector"), "website": prof.get("website"),
                            "statement": meta.get("statement") or dq.get("statement"), "built": str(meta.get("generatedAt") or "")[:10] or None,
                            "priceAsOf": dq.get("priceAsOf"), "fundamentalsAsOf": dq.get("fundamentalsAsOf"), "isBank": bool(dq.get("isBank"))}
@@ -1083,7 +1135,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     if "market_cap" in m:
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
-                   + ", the share price times the number of shares."))
+                   + (f". {f['capNote']}" if f.get("capNote") else ", the share price times the number of shares.")))
     if nxt:
         qa.append((f"When are {of} next results?", f"{short} has announced a board meeting for its results on {nxt}, as listed in FinLit's results calendar."))
     if od.get("mix", {}).get("promoters"):
@@ -1291,15 +1343,22 @@ def _near_terms(term_id: str) -> List[str]:
     return [k for k in (ring[at + 1:] + ring[:at])[:NEAR_TERMS]]
 
 
+def term_title(term: str) -> str:
+    """A term's search title with the whole term, or the term without its closing bracket ("Broad market indices (Nifty 500, ...)"): never cut inside a word."""
+    main = re.sub(r"\s*\([^()]*\)$", "", term)
+    for t in (f"{term}: Meaning, Formula and Example | {BRAND}", f"{term}: Meaning and Formula | {BRAND}", f"{term}: Meaning | {BRAND}", f"{main}: Meaning and Formula | {BRAND}"):
+        if len(t) <= 70:
+            return t
+    return f"{main}: Meaning | {BRAND}"
+
+
 def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
     """`examples`: the term's "Example from listed companies" (task #786, finlit/glossary_examples.for_term), or None when it has none."""
     t = TERMS.get(term_id)
     if not t:
         return None
     meaning = t["meaning"].strip()
-    title = f"{t['term']}: Meaning, Formula and Example | {BRAND}"
-    if len(title) > 70:
-        title = f"{t['term'][:40].rstrip()}: Meaning and Formula | {BRAND}"
+    title = term_title(t["term"])
     desc = (meaning if len(meaning) <= 155 else meaning[:152].rsplit(" ", 1)[0] + "...")
     ld = [_crumbs(base, [("Glossary", "/glossary"), (t["term"], f"/glossary/{term_id}")]),
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
@@ -1863,6 +1922,49 @@ def render_theme(base: str, slug: str, t: Dict[str, Any]) -> Rendered:
     return Rendered(200, _head(base, path, title, desc, ok, ld), _body(name, lines, NAV, path, lead=lead), "index" if ok else "noindex", title)
 
 
+def sector_indexed(s: Dict[str, Any]) -> bool:
+    """A level of the NSE classification is a search result when it has enough companies and is not the same list as a level above it."""
+    return s["n"] >= THEME_MIN and not s["same"]
+
+
+def render_sector_page(base: str, key: str, pages: Dict[str, Dict[str, Any]], themes: Dict[str, Dict[str, Any]]) -> Rendered:
+    """One macro sector, sector or industry of Discover (/discover/<key>): the companies Discover has placed in it, A to Z, with the themes of their own
+    presentations. `pages` is board.sector_pages, `themes` board.theme_pages. Only pages that may be indexed are linked. It gives no reading of the
+    sector and sets no company before another."""
+    s, path = pages[key], f"discover/{key}"
+    name, kind, n = s["name"], s["kind"], s["n"]
+    said = f"{name} (Macro Sector)" if kind == "macro sector" else f"{name} {kind.title()}"
+    title = _title(f"{said}: Listed Indian Companies | {BRAND}", f"{said}: Companies | {BRAND}", said)
+    what = f"{n} listed Indian {'company' if n == 1 else 'companies'} on FinLit Discover {'is' if n == 1 else 'are'} in NSE's {name} {kind}."
+    desc = _fit(what, "With the themes of their own investor presentations.", "Information only.")
+    lines: List[str] = [what, "Discover holds the companies whose newest investor presentation, filed with NSE, names one of its themes, so this is not every listed company of the "
+                        f"{kind}."]
+    if s["from"]:
+        a, b = say_day(_day(s["from"])), say_day(_day(s["to"]))
+        lines.append(f"The {'presentation is' if n == 1 else 'presentations are'} dated {a}." if a == b else f"The presentations are dated {a} to {b}.")
+    lines += [Heading("How far along they are"), ("By the company's" if n == 1 else "By the companies'") + " own sentences on the main theme: "
+              + _and([f"{k} {x if x.startswith('MoU') else x.lower()}" for x, k in s["stages"]]) + "."]
+
+    def item(name: str, k: int, to: str, ok: bool) -> str:
+        return "<li>" + (f'<a href="/discover/{_e(to)}">{_e(name)}</a>' if ok else _e(name)) + f" ({k})</li>"
+    lead = ""
+    if s["same"]:
+        top = pages[s["same"]]
+        lead += f'<p>These are the same companies as in the {_e(top["kind"])} <a href="/discover/{_e(s["same"])}">{_e(top["name"])}</a>.</p>'
+    if s["down"]:
+        kinds = {pages[d]["kind"] for d in s["down"]}
+        lead += (f"<h2>{'Sectors' if kinds == {'sector'} else 'Industries' if kinds == {'industry'} else 'Sectors and industries'} in {_e(name)}</h2><ul>"
+                 + "".join(item(pages[d]["name"], pages[d]["n"], d, sector_indexed(pages[d])) for d in s["down"]) + "</ul>")
+    if s["themes"]:
+        lead += ("<h2>Their main themes</h2><ul>" + "".join(item(label, k, f"themes/{slug}", slug in themes and theme_indexed(themes[slug])) for label, slug, k in s["themes"]) + "</ul>")
+    lead += "<p>A theme word is not proof of real business. Check the figures and status in the company's own documents. Information only, not a recommendation.</p>"
+    lead += f"<h2>Companies in {_e(name)}, A to Z</h2><ul>" + "".join(f'<li><a href="/stocks/{_e(x)}">{_e(c)} ({_e(x)})</a></li>' for c, x in s["companies"]) + "</ul>"
+    trail = [("Discover", "/discover")] + [(pages[u]["name"], f"/discover/{u}") for u in s["up"] if not pages[u]["same"]] + [(name, "/" + path)]
+    ok = sector_indexed(s)
+    ld = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{name} ({kind})", "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, ok, ld), _body(name, lines, NAV, path, lead=lead), "index" if ok else "noindex", title)
+
+
 def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them.
     Task #665 (part 7): the page's own words (etf_facts) say every stored figure of the ETF, so the page is more than the site's shared links."""
@@ -2419,10 +2521,10 @@ def inject(index_html: str, r: Rendered) -> str:
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
 # F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), v5
 # since task #917 left out the rights entitlements and added the fund houses and the IPO years, v6 since the themes of
-# Discover joined (task #913), so a copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v6"
+# Discover joined (task #913), v7 since its sectors and industries did, so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v7"
 SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
-SITEMAP_BEFORE_KEY = "seo:sitemap:v5:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
+SITEMAP_BEFORE_KEY = "seo:sitemap:v6:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:
@@ -2441,7 +2543,8 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
                  learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
                  ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
                  written: Optional[Dict[str, Optional[date]]] = None, houses: Tuple[str, ...] = (),
-                 ipo_years: Tuple[str, ...] = (), themes: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
+                 ipo_years: Tuple[str, ...] = (), themes: Tuple[Tuple[str, Optional[date]], ...] = (),
+                 sectors: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
     """Every sitemap entry as (part, <url> element, lastmod), each address once.
     Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
     allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
@@ -2496,6 +2599,8 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
     for slug, day in themes:                          # each theme of Discover that may be indexed, dated by its companies' newest presentation
         add(f"discover/themes/{slug}", day, "weekly", "0.6")
+    for key, day in sectors:                          # each macro sector, sector and industry of Discover that may be indexed, the same way
+        add(f"discover/{key}", day, "weekly", "0.6")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
         if SYMBOL.match(sym):
             add(f"etfs/{sym}", day, "weekly", "0.6")

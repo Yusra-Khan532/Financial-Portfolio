@@ -142,6 +142,13 @@ def themes_html(pages: Dict[str, Dict[str, Any]]) -> str:
     return "<h2>Themes, A to Z</h2><ul>" + "".join(f'<li><a href="/discover/themes/{_e(s)}">{_e(name)}</a> ({n} companies)</li>' for name, s, n in mine) + "</ul>" if mine else ""
 
 
+def sectors_html(pages: Dict[str, Dict[str, Any]]) -> str:
+    """Discover's NSE macro sectors, A to Z, with how many of its companies are in each; the sectors and industries are on their pages."""
+    from . import seo
+    mine = sorted(((s["name"], key, s["n"]) for key, s in pages.items() if not s["up"] and seo.sector_indexed(s)), key=lambda x: x[0].lower())
+    return "<h2>By NSE sector</h2><ul>" + "".join(f'<li><a href="/discover/{_e(k)}">{_e(name)}</a> ({n} companies)</li>' for name, k, n in mine) + "</ul>" if mine else ""
+
+
 async def of(app: Any, page: str) -> str:
     """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything. The ETFs
     come from the copy the ETF pages hold (etf.held_rows), the fund houses from their own (fundhouses.held: one read an hour), the IPO years from the copy
@@ -166,8 +173,8 @@ async def of(app: Any, page: str) -> str:
         elif page == "superinvestors":
             text = investors_html()
         elif page == "discover":
-            from .discovery.api import theme_pages
-            text = themes_html(await theme_pages(app, build=False) or {})
+            from .discovery.api import sector_pages, theme_pages
+            text = themes_html(await theme_pages(app, build=False) or {}) + sectors_html(await sector_pages(app, build=False) or {})
         elif page == "glossary":
             text = glossary_html()
         elif page == "learn/fno-academy":

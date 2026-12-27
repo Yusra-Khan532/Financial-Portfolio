@@ -921,9 +921,18 @@ def _fmt(v: Any) -> str:
     return str(int(f)) if f.is_integer() else f"{f:g}"
 
 
+def _shown(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The rows that may be shown: a figure withdrawn by the KPI registry's live audit (kpireg/service.WITHDRAWN_FIGURES, 26 Dec 2026) is
+    hidden here too, so the report pages, the answers and the member routes never show it (the model's TMPV monthly offtake). Pure."""
+    from ..kpireg.service import _figure_withdrawn       # lazy: kpireg imports this module
+    return [r for r in rows if not _figure_withdrawn({"symbol": r.get("symbol"), "kpi": r.get("measure"), "period_end": r.get("period_end"),
+                                                      "value": r.get("value_std")})]
+
+
 async def for_company(conn: Any, symbol: str, periods: int = 6) -> Dict[str, Any]:
     """A company's KPIs: each measure's latest `periods` periods, the best value of each, with its document and page."""
     rows = [dict(r) for r in await conn.fetch(f"SELECT {COLS} FROM company_kpis WHERE symbol = $1", symbol.upper())]   # nosec B608 - constant columns
+    rows = _shown(rows)
     chosen = best(rows)
     titles = await _titles(conn, [r["link"] for r in chosen if r.get("link")])
     by: Dict[str, List[Dict[str, Any]]] = {}
@@ -943,6 +952,7 @@ async def for_industry(conn: Any, industry: str, limit: int = 60) -> Dict[str, A
     if industry not in MEASURES or industry == "all":
         return {"industry": None, "companies": []}
     rows = [dict(r) for r in await conn.fetch(f"SELECT {COLS} FROM company_kpis WHERE industry = $1", industry)]   # nosec B608 - constant columns
+    rows = _shown(rows)
     chosen = best(rows)
     titles = await _titles(conn, [r["link"] for r in chosen if r.get("link")])
     latest: Dict[str, Dict[str, Dict[str, Any]]] = {}
