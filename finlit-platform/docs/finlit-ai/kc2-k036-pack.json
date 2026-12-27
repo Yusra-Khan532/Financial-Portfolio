@@ -1,0 +1,2724 @@
+{
+ "doc_id": "K036",
+ "title": "Developed vs Emerging Markets",
+ "path": "/learn/knowledge/global-markets/developed-vs-emerging-markets",
+ "sources": [
+  {
+   "id": "sebi_bul",
+   "publisher": "SEBI",
+   "document": "SEBI Bulletin, November 2026",
+   "section": "International markets, pp. 21-22, Charts 23-24",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796034497050.pdf",
+   "published": "2026-11",
+   "read": "2026-12-27",
+   "file": "src/sebi_bul_nov26.pdf",
+   "date_note": "SEBI names MSCI as the source of the weights and forward P/E"
+  },
+  {
+   "id": "ar_ch2",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 2 Review of Financial Markets",
+   "section": "equity markets; FPI flows",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2002.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27",
+   "file": "src/sebi_ar_ch2.pdf"
+  },
+  {
+   "id": "ar_ch4",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 4 Secondary Market",
+   "section": "benchmark indices; P/E",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27",
+   "file": "src/sebi_ar_ch4.pdf"
+  },
+  {
+   "id": "ar_ch6",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, Chapter 6 Foreign Portfolio Investors",
+   "section": "Box 6.1; Table 6.2",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2006.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27",
+   "file": "src/sebi_ar_ch6.pdf"
+  },
+  {
+   "id": "ar1920",
+   "publisher": "SEBI",
+   "document": "Annual Report 2019-20",
+   "section": "relaxation in investment conditions",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2021/1612940539512.pdf",
+   "published": "2020",
+   "read": "2026-12-27",
+   "file": "src/sebi_ar1920.pdf"
+  },
+  {
+   "id": "fpiregs",
+   "publisher": "SEBI",
+   "document": "SEBI (Foreign Portfolio Investors) Regulations, 2019, amended up to 7 July 2026",
+   "section": "regs 2, 3, 20(7)",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785911821382.pdf",
+   "published": "2026-07-07",
+   "read": "2026-12-27",
+   "file": "src/fpiregs.pdf",
+   "date_note": "the date is the last amendment"
+  },
+  {
+   "id": "swagat",
+   "publisher": "SEBI",
+   "document": "Circular HO/19/34/14(5)2025-AFD-POD2/I/2703/2026: SWAGAT-FI framework",
+   "section": "paras 2, 3, 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768563562814.pdf",
+   "published": "2026-01-16",
+   "read": "2026-12-27",
+   "file": "src/swagat_circ.pdf"
+  },
+  {
+   "id": "wb_fy27",
+   "publisher": "World Bank",
+   "document": "Summary of changes in Country Analytical Income Classifications effective July 1, 2026",
+   "section": "tables and notes",
+   "url": "https://documents1.worldbank.org/curated/en/099063026190549947/pdf/BOSIB-8ff63426-3c40-412d-bad2-cc20a4ebea81.pdf",
+   "published": "2026-07-01",
+   "read": "2026-12-27",
+   "file": "src/wb_fy27.pdf"
+  },
+  {
+   "id": "wb_help",
+   "publisher": "World Bank",
+   "document": "World Bank Country and Lending Groups",
+   "section": "definitions and lists",
+   "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+   "published": "undated page (fiscal year 2027)",
+   "read": "2026-12-27",
+   "file": "src/wb_help.html"
+  },
+  {
+   "id": "wb_blog",
+   "publisher": "World Bank",
+   "document": "Blog on the income classifications for July 2026 to June 2027",
+   "section": "whole page",
+   "url": "https://blogs.worldbank.org/en/opendata/who-moves-up-and-why--a-closer-look-at-the-new-world-bank-group-",
+   "published": "2026-07-01",
+   "read": "2026-12-27",
+   "file": "src/wb_blog26.html"
+  },
+  {
+   "id": "gep26",
+   "publisher": "World Bank",
+   "document": "Global Economic Prospects, June 2026",
+   "section": "Tables 1.1 and 1.2",
+   "url": "https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/original/GEP-Jun-2026.pdf",
+   "published": "2026-06-11",
+   "read": "2026-12-27",
+   "file": "src/wb_gep26.pdf",
+   "licence": "CC BY 3.0 IGO"
+  },
+  {
+   "id": "frontier",
+   "publisher": "World Bank",
+   "document": "Frontier Market Economies: Promise, Performance, and Prospects (Global Economic Prospects, January 2026, chapter 4)",
+   "section": "Box 4.1; Annex 4.1",
+   "url": "https://documents1.worldbank.org/curated/en/099643408182629133/pdf/IDU-87beeb3a-d983-4649-9022-c01a93b7f092.pdf",
+   "published": "2026-01",
+   "read": "2026-12-27",
+   "file": "src/wb_frontier.pdf",
+   "licence": "CC BY 3.0 IGO",
+   "date_note": "advance edition; Box 4.1, the introduction and Annex 4.1 were read, not the whole chapter"
+  },
+  {
+   "id": "idu22",
+   "publisher": "World Bank",
+   "document": "India Development Update, November 2022",
+   "section": "section 2c, Figures 2.30-2.31",
+   "url": "https://documents1.worldbank.org/curated/en/099143112052224154/pdf/IDU0d4ad74a108a3304f93083990163996425f3a.pdf",
+   "published": "2022-11",
+   "read": "2026-12-27",
+   "file": "src/wb_idu22.pdf",
+   "date_note": "month taken from the text; only section 2c was read"
+  },
+  {
+   "id": "oecd",
+   "publisher": "OECD",
+   "document": "OECD Economic Outlook, December 2026 (No. 120)",
+   "section": "Table 1.1",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/7d1b78b8-en.pdf",
+   "published": "2026-12",
+   "read": "2026-12-27",
+   "file": "src/oecd_eo120.pdf"
+  },
+  {
+   "id": "ackr",
+   "publisher": "World Bank",
+   "document": "Policy Research Working Paper 10258: How Do Rising U.S. Interest Rates Affect Emerging and Developing Economies? It Depends (Arteta, Kamin, Ruch)",
+   "section": "main text",
+   "url": "https://documents1.worldbank.org/curated/en/099036212082239238/pdf/IDU032d1feef0db0d0480e0b3190f92d87c50de8.pdf",
+   "published": "2022-12",
+   "read": "2026-12-27",
+   "file": "src/wb_ackr.pdf",
+   "date_note": "working paper; main text read whole, appendices not"
+  },
+  {
+   "id": "ifdp1269",
+   "publisher": "Federal Reserve Board",
+   "document": "International Finance Discussion Paper 1269: When is Bad News Good News? (Hoek, Kamin, Yoldas)",
+   "section": "whole paper",
+   "url": "https://www.federalreserve.gov/econres/ifdp/files/ifdp1269.pdf",
+   "published": "2020-01",
+   "read": "2026-12-27",
+   "file": "src/fed_1269.pdf",
+   "date_note": "working paper"
+  },
+  {
+   "id": "taper23",
+   "publisher": "Federal Reserve Board",
+   "document": "FEDS Notes: U.S. Interest Rates and Emerging Market Currencies: Taking Stock 10 Years After the Taper Tantrum (Harikrishnan, Silk, Yoldas)",
+   "section": "Table 2 and text",
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/u-s-interest-rates-and-emerging-market-currencies-taking-stock-10-years-after-the-taper-tantrum-20231004.html",
+   "published": "2023-10-04",
+   "read": "2026-12-27",
+   "file": "src/fed_taper23.html"
+  },
+  {
+   "id": "h10",
+   "publisher": "Federal Reserve Board",
+   "document": "H.10 Foreign Exchange Rates, historical rates for the Indian rupee",
+   "section": "daily noon rates",
+   "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm",
+   "published": "2026-12",
+   "read": "2026-12-27",
+   "file": "src/h10_in.html"
+  },
+  {
+   "id": "raddatz",
+   "publisher": "World Bank Open Knowledge Repository (author version)",
+   "document": "International Asset Allocations and Capital Flows: The Benchmark Effect (Raddatz, Schmukler, Williams)",
+   "section": "whole paper",
+   "url": "https://openknowledge.worldbank.org/server/api/core/bitstreams/a1042793-1244-5aee-aa60-7985ffda7cd3/content",
+   "published": "2017-06",
+   "read": "2026-12-27",
+   "file": "src/wb_raddatz.pdf",
+   "date_note": "main text and conclusions read; tables and appendix scanned only"
+  },
+  {
+   "id": "ritter05",
+   "publisher": "University of Florida (author page)",
+   "document": "Economic growth and equity returns (Ritter), Pacific-Basin Finance Journal 13, 489-503",
+   "section": "whole paper",
+   "url": "https://site.warrington.ufl.edu/ritter/files/2015/04/Economic-growth-and-equity-returns-2005.pdf",
+   "published": "2005-08-09",
+   "read": "2026-12-27",
+   "file": "src/ritter05.pdf"
+  },
+  {
+   "id": "ritter22",
+   "publisher": "University of Florida (author page)",
+   "document": "What Matters More for Emerging Markets Investors: Economic Growth or EPS Growth? (Hsu, Ritter, Wool, Zhao)",
+   "section": "whole paper",
+   "url": "https://site.warrington.ufl.edu/ritter/files/Emerging-Markets-Returns.pdf",
+   "published": "2022-05",
+   "read": "2026-12-27",
+   "file": "src/ritter_em.pdf",
+   "date_note": "author version of an article in the Journal of Portfolio Management, July 2022; three authors work at an asset manager"
+  },
+  {
+   "id": "frh",
+   "publisher": "Federal Reserve History",
+   "document": "Asian Financial Crisis (Carson, Clark)",
+   "section": "whole essay",
+   "url": "https://www.federalreservehistory.org/essays/asian-financial-crisis",
+   "published": "2013-11-22",
+   "read": "2026-12-27",
+   "file": "src/frh_asia.html"
+  },
+  {
+   "id": "ff_desc",
+   "publisher": "Kenneth R. French Data Library, Dartmouth (Tuck)",
+   "document": "Description of Fama/French 5 Factors for Emerging Markets",
+   "section": "whole page",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_5emerging.html",
+   "published": "2026",
+   "read": "2026-12-27",
+   "file": "src/ff_em_desc.html"
+  },
+  {
+   "id": "ff_lib",
+   "publisher": "Kenneth R. French Data Library, Dartmouth (Tuck)",
+   "document": "Data Library home page and the Developed and Emerging 5-factor files",
+   "section": "terms; monthly data to October 2026",
+   "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "published": "2026",
+   "read": "2026-12-27",
+   "file": "src/ff_lib.html",
+   "data_files": [
+    "src/ff_dev/Developed_5_Factors.csv",
+    "src/ff_em/Emerging_5_Factors.csv"
+   ],
+   "terms": "summary statistics, charts and figures allowed; the data itself may not be redistributed"
+  },
+  {
+   "id": "dam_pbv",
+   "publisher": "Aswath Damodaran, NYU Stern",
+   "document": "Price to book and return on equity by industry: India and Emerging Markets",
+   "section": "Total Market rows",
+   "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/pbvIndia.xls",
+   "published": "2026-01-05",
+   "read": "2026-12-27",
+   "file": "src/dam/dam_pbvIndia-Industry Averages.csv",
+   "also": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/pbvemerg.xls",
+   "terms": "asks for credit"
+  },
+  {
+   "id": "dam_pe",
+   "publisher": "Aswath Damodaran, NYU Stern",
+   "document": "Price earnings multiples by industry: India and Emerging Markets",
+   "section": "Total Market rows",
+   "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/peIndia.xls",
+   "published": "2026-01-05",
+   "read": "2026-12-27",
+   "file": "src/dam/dam_peIndia-Industry Averages.csv",
+   "also": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/peemerg.xls",
+   "terms": "asks for credit"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f1",
+   "text": "There is no universally accepted definition of an emerging or a frontier market.",
+   "value": "none",
+   "unit": "definition",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "There is no universally accepted definition of frontier or emerging markets"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f2",
+   "text": "The big index compilers take different approaches to classifying countries.",
+   "value": "different approaches",
+   "unit": "method",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "major financial market index compilers take different approaches to classification"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f3",
+   "text": "The International Finance Corporation, part of the World Bank Group, developed the term \"emerging markets\", and coined \"frontier market\" in the early 1990s.",
+   "value": "IFC",
+   "unit": "origin",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "IFC had previously developed the term “emerging markets”",
+    "was coined in the early 1990s by the International Finance Corporation"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f4",
+   "text": "Equity index providers look mainly at the size, breadth and liquidity of the share market and at how easily foreign investors can use it.",
+   "value": "size, breadth, liquidity; accessibility",
+   "unit": "criteria",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "size, breadth, and liquidity of domestic equity markets",
+    "ease of financial market transactions"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f5",
+   "text": "Judgement also plays a part, such as views on institutions and regulation.",
+   "value": "qualitative judgments",
+   "unit": "criteria",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "qualitative judgments",
+    "also play a role in determining index inclusion"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f6",
+   "text": "An economy may move up from a frontier to an emerging index if its markets deepen and become easier to enter.",
+   "value": "possible",
+   "unit": "rule of index makers",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "its markets deepen and become more accessible"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f7",
+   "text": "For MSCI, a move from emerging to developed depends on an income threshold, stricter market access tests and at least five investable firms that meet higher size and liquidity tests (as the World Bank describes it).",
+   "value": "income, access, 5 firms",
+   "unit": "criteria",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "A transition from emerging to developed depends on a per capita income threshold",
+    "at least five investable firms"
+   ],
+   "note": "World Bank's description, not MSCI's own text",
+   "locator": "PDF page 50",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f8",
+   "text": "For FTSE Russell, a move from advanced emerging to developed needs minimum market size and number of shares, World Bank high income status and an investment-grade credit rating (as the World Bank describes it).",
+   "value": "size, count, high income, investment grade",
+   "unit": "criteria",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "The change from advanced emerging to developed depends on meeting minimum investable market capitalization",
+    "investment-grade credit rating"
+   ],
+   "note": "World Bank's description",
+   "locator": "PDF page 50",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f9",
+   "text": "For S&P Dow Jones Indices, a move from emerging to developed needs income above a threshold for two consecutive years and more advanced market structure and access (as the World Bank describes it).",
+   "value": "income 2 years, structure, access",
+   "unit": "criteria",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "meeting a per capita income threshold for two consecutive years"
+   ],
+   "note": "World Bank's description; no S&P page was opened",
+   "locator": "PDF page 50",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f10",
+   "text": "MSCI and S&P Dow Jones use three classes: frontier, emerging and developed. FTSE Russell splits emerging into advanced and secondary.",
+   "value": "3 or 4 classes",
+   "unit": "classes",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "further subdivision between secondary emerging and advanced emerging",
+    "MSCI equity market classifications: Economies are classified as frontier, emerging, or developed",
+    "S&P equity market classifications: Economies are classified as frontier, emerging, or developed"
+   ],
+   "locator": "PDF page 50",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f11",
+   "text": "Index providers commonly class India as an emerging market although its income level is lower than that of many others in the group.",
+   "value": "emerging",
+   "unit": "class of India",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "large but less affluent economies, such as India and Indonesia, are commonly classified as emerging markets by index providers"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f12",
+   "text": "Some high-income countries, such as Bahrain, Estonia, Iceland and Mauritius, are classed as frontier markets by some index providers.",
+   "value": "Bahrain, Estonia, Iceland, Mauritius",
+   "unit": "example",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "countries such as Bahrain, Estonia, Iceland, and Mauritius as frontier markets"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f13",
+   "text": "Being added to or dropped from an emerging or frontier index can matter as a signal of reform and as a direct force on money flows.",
+   "value": "signal and flows",
+   "unit": "effect",
+   "source": "frontier",
+   "as_of": "2026-01",
+   "check": [
+    "as a signal of market development and reform progress"
+   ],
+   "locator": "PDF page 15",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f14",
+   "text": "In the World Bank study, frontier market economies rose from 39 in 2012 to 56 in 2025. The count includes a bond index, so it is not the count of any share index.",
+   "value": "39 to 56",
+   "unit": "economies",
+   "source": "frontier",
+   "as_of": "2025",
+   "check": [
+    "There were 39 frontier markets as of 2012",
+    "56 economies"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/wb_frontier.txt"
+  },
+  {
+   "id": "f15",
+   "text": "The World Bank sorts economies into four income groups by gross national income per person in US dollars, worked out by its Atlas method.",
+   "value": "4 groups",
+   "unit": "classification",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "high, upper- middle, lower-middle, and low",
+    "GNI per capita expressed in US dollars according to the Atlas method"
+   ],
+   "locator": "PDF page 1",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f16",
+   "text": "Low income: 1,175 dollars or less a person in 2025.",
+   "value": 1175,
+   "unit": "US$ GNI per person",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "Low income ≤ 1,175 ≤ 1,135"
+   ],
+   "locator": "PDF page 2",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f17",
+   "text": "Lower-middle income: 1,176 to 4,635 dollars.",
+   "value": "1,176-4,635",
+   "unit": "US$ GNI per person",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "Lower-middle income 1,176 - 4,635"
+   ],
+   "locator": "PDF page 2",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f18",
+   "text": "Upper-middle income: 4,636 to 14,375 dollars.",
+   "value": "4,636-14,375",
+   "unit": "US$ GNI per person",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "Upper-middle income 4,636 – 14,375"
+   ],
+   "locator": "PDF page 2",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f19",
+   "text": "High income: more than 14,375 dollars. The line a year earlier was 13,935 dollars.",
+   "value": 14375,
+   "unit": "US$ GNI per person",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "High income > 14,375 > 13,935"
+   ],
+   "locator": "PDF page 2",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f20",
+   "text": "The lines are adjusted each year for inflation, using a deflator built on China, Japan, the UK, the US and the euro area.",
+   "value": "SDR deflator",
+   "unit": "method",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "weighted average of the GDP deflators of China, Japan, the UK, the US, and the Euro Area"
+   ],
+   "locator": "PDF page 1",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f21",
+   "text": "From 1 July 2026 Jordan, Micronesia, the Philippines, Sri Lanka and Viet Nam moved up to upper-middle income. No country moved down.",
+   "value": "5 up to upper-middle",
+   "unit": "countries",
+   "source": "wb_fy27",
+   "as_of": "2026-07-01",
+   "check": [
+    "No countries shift down",
+    "Sri Lan"
+   ],
+   "note": "Togo also moved up, from low to lower-middle",
+   "locator": "PDF page 2",
+   "checked_in": "flat/wb_fy27.txt"
+  },
+  {
+   "id": "f22",
+   "text": "India is in the lower-middle income group for the World Bank fiscal year 2027.",
+   "value": "lower-middle",
+   "unit": "income group",
+   "source": "wb_help",
+   "as_of": "2026-07-01",
+   "check": [
+    "LOWER-MIDDLE INCOME ECONOMIES ($1,176 TO $4,635) [ 47 ] Angola India"
+   ],
+   "locator": "definitions and lists",
+   "checked_in": "flat/wb_help.txt"
+  },
+  {
+   "id": "f23",
+   "text": "Korea, Taiwan, Greece, Poland, Czechia, Hungary, Chile, Qatar, Kuwait, Saudi Arabia and the United Arab Emirates are all high-income economies on the World Bank list.",
+   "value": "high income",
+   "unit": "income group",
+   "source": "wb_help",
+   "as_of": "2026-07-01",
+   "check": [
+    "HIGH-INCOME ECONOMIES ($14,375 OR MORE) [ 87 ]",
+    "Taiwan, China Curaçao",
+    "Korea, Rep. Slovenia",
+    "United Arab Emirates Denmark"
+   ],
+   "locator": "definitions and lists",
+   "checked_in": "flat/wb_help.txt"
+  },
+  {
+   "id": "f24",
+   "text": "The share of economies classed as low income fell from 30% in 1987 to 11%.",
+   "value": "30 to 11",
+   "unit": "per cent of economies",
+   "source": "wb_blog",
+   "as_of": "2026-07-01",
+   "check": [
+    "declining from 30% to 11%"
+   ],
+   "locator": "whole page",
+   "checked_in": "flat/wb_blog26.txt"
+  },
+  {
+   "id": "f25",
+   "text": "For its growth forecasts the World Bank uses a separate list: \"emerging market and developing economies\" are all those not on its named list of advanced economies.",
+   "value": "residual group",
+   "unit": "definition",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "include all those that are not classified as advanced economies"
+   ],
+   "locator": "PDF page 62",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f26",
+   "text": "Korea and Greece are on the World Bank's list of advanced economies. Poland, Qatar, Saudi Arabia and the United Arab Emirates are on its emerging and developing list.",
+   "value": "Korea, Greece advanced; Poland, Gulf not",
+   "unit": "lists",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "Germany; Greece; Hong Kong SAR",
+    "the Republic of Korea",
+    "Panama Kazakhstan* Uzbekistan Philippines Kenya West Bank and Gaza Poland"
+   ],
+   "locator": "PDF page 62",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f27",
+   "text": "India's weight in the MSCI Emerging Markets Index was 11.7% at the end of October 2026, the fourth largest.",
+   "value": 11.7,
+   "unit": "per cent",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "India’s weight in the MSCI EM Index stood at 11.7 per cent at the end of Oct-26"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f28",
+   "text": "Ahead of India at the end of October 2026 were Taiwan at 28.9%, China at 20.0% and South Korea at 19.7%.",
+   "value": "28.9 / 20.0 / 19.7",
+   "unit": "per cent",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "Taiwan (28.9 per cent), China (20.0 per cent) and South Korea (19.7 per cent)"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f29",
+   "text": "India's weight was 10.7% at the end of September 2026.",
+   "value": 10.7,
+   "unit": "per cent",
+   "source": "sebi_bul",
+   "as_of": "2026-09-30",
+   "check": [
+    "higher than the 10.7 per cent at the end of Sep-26"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f30",
+   "text": "India's weight was 16.2% at the end of October 2025.",
+   "value": 16.2,
+   "unit": "per cent",
+   "source": "sebi_bul",
+   "as_of": "2025-10-31",
+   "check": [
+    "16.2 per cent at the end of October 2025"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f31",
+   "text": "SEBI links the lower weight to the dominance of Asian markets with strong exposure to artificial intelligence and semiconductors.",
+   "value": "AI and semiconductor cycle",
+   "unit": "reason as SEBI tells it",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "strong exposure to the AI and semiconductor cycle"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f32",
+   "text": "SEBI names a shift of index-following money in emerging markets towards Taiwan and South Korea as one cause of foreign selling in India in 2025-26.",
+   "value": "reallocation",
+   "unit": "reason as SEBI tells it",
+   "source": "ar_ch2",
+   "as_of": "2026-03-31",
+   "check": [
+    "EM passive flows toward AI and semiconductor- dominated markets such as Taiwan and South Korea"
+   ],
+   "locator": "PDF page 10",
+   "checked_in": "flat/sebi_ar_ch2.txt"
+  },
+  {
+   "id": "f51",
+   "text": "MSCI India's forward P/E was 18.5 at the end of October 2026, about 14% below its five-year average of 21.4.",
+   "value": 18.5,
+   "unit": "times forward earnings",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "MSCI India’s forward PE was 18.5, about 14 per cent below its five-year average of 21.4"
+   ],
+   "locator": "PDF page 22",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f52",
+   "text": "The emerging index's forward P/E was 8.7 at the same date, against a five-year average of 11.9.",
+   "value": 8.7,
+   "unit": "times forward earnings",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "EM’s forward PE slipped to 8.7 from a 11.9 average"
+   ],
+   "locator": "PDF page 22",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f53",
+   "text": "China's forward P/E was 9.3, against an average of 10.7.",
+   "value": 9.3,
+   "unit": "times forward earnings",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "MSCI China, at 9.3, remained below its 10.7"
+   ],
+   "locator": "PDF page 22",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f54",
+   "text": "The US index's forward P/E was 18.7 against an average of 20.3, and the developed-world index's 17.4 against 18.0.",
+   "value": "18.7; 17.4",
+   "unit": "times forward earnings",
+   "source": "sebi_bul",
+   "as_of": "2026-10-31",
+   "check": [
+    "MSCI US traded at 18.7 against a 20.3 average",
+    "World at 17.4 versus 18.0"
+   ],
+   "locator": "PDF page 22",
+   "checked_in": "flat/sebi_bul_nov26.txt"
+  },
+  {
+   "id": "f55",
+   "text": "SEBI wrote in its annual report that India continued to trade at a premium to the wider emerging index.",
+   "value": "premium",
+   "unit": "statement",
+   "source": "ar_ch2",
+   "as_of": "2026-03-31",
+   "check": [
+    "India continued to trade at a premium to the broader MSCI EM universe"
+   ],
+   "locator": "PDF page 8",
+   "checked_in": "flat/sebi_ar_ch2.txt"
+  },
+  {
+   "id": "f56",
+   "text": "India's price to book value was 3.32 across 5,170 listed firms, in data updated on 5 January 2026.",
+   "value": 3.32,
+   "unit": "times book",
+   "source": "dam_pbv",
+   "as_of": "2026-01-05",
+   "check": [
+    "3.31909134253447",
+    "5170"
+   ],
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_pbvIndia-Industry Averages.csv"
+  },
+  {
+   "id": "f57",
+   "text": "India's return on equity in the same table was 14.87%.",
+   "value": 14.87,
+   "unit": "per cent",
+   "source": "dam_pbv",
+   "as_of": "2026-01-05",
+   "check": [
+    "14.8697785817685%"
+   ],
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_pbvIndia-Industry Averages.csv"
+  },
+  {
+   "id": "f58",
+   "text": "The emerging markets table of the same date shows a price to book value of 1.67 across 27,360 firms and a return on equity of 9.54%.",
+   "value": "1.67; 9.54%",
+   "unit": "times book; per cent",
+   "source": "dam_pbv",
+   "as_of": "2026-01-05",
+   "check": [
+    "1.67421682965202",
+    "27360",
+    "9.53604586361172%"
+   ],
+   "note": "file src/dam/dam_pbvemerg; whether this group includes India is not stated on the pages read",
+   "alt": "dam/dam_pbvemerg-Industry Averages.csv",
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_pbvemerg-Industry Averages.csv"
+  },
+  {
+   "id": "f59",
+   "text": "Market value was 23.24 times the last twelve months' profit for India's profit-making firms, against 16.57 for the emerging markets table.",
+   "value": "23.24 v 16.57",
+   "unit": "times trailing earnings",
+   "source": "dam_pe",
+   "as_of": "2026-01-05",
+   "check": [
+    "23.2372421839486"
+   ],
+   "note": "only profitable firms; second figure is in dam_peemerg",
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_peIndia-Industry Averages.csv"
+  },
+  {
+   "id": "f60",
+   "text": "Analysts expected earnings growth of 24.78% a year over five years for Indian firms and 21.18% for the emerging table, as averages in the same data.",
+   "value": "24.78 v 21.18",
+   "unit": "per cent a year, expected",
+   "source": "dam_pe",
+   "as_of": "2026-01-05",
+   "check": [
+    "24.78"
+   ],
+   "note": "forecasts of analysts as collected there; not results. The writer may leave this out",
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_peIndia-Industry Averages.csv"
+  },
+  {
+   "id": "f61",
+   "text": "The World Bank wrote in November 2022 that Indian shares had historically always been priced above other emerging markets, as their higher P/E shows, and that the gap peaked in October 2021.",
+   "value": "always higher; peak Oct 2021",
+   "unit": "history",
+   "source": "idu22",
+   "as_of": "2022-11",
+   "check": [
+    "Historically, Indian equities have always been overvalued relative to other EMEs",
+    "peaking in October 2021"
+   ],
+   "note": "the World Bank's word is \"overvalued\"; give it as its own wording",
+   "locator": "PDF page 19",
+   "checked_in": "flat/wb_idu22.txt"
+  },
+  {
+   "id": "f62",
+   "text": "The same report tied the later fall in that gap to foreign selling over uncertain growth and higher inflation.",
+   "value": "FPI exit",
+   "unit": "reason as told",
+   "source": "idu22",
+   "as_of": "2022-11",
+   "check": [
+    "as FPI exited the domestic market over concerns related to uncertain growth and higher inflation"
+   ],
+   "locator": "PDF page 19",
+   "checked_in": "flat/wb_idu22.txt"
+  },
+  {
+   "id": "f63",
+   "text": "SEBI lists worries about India's premium valuations while earnings growth slowed among the causes of record foreign selling in 2025-26.",
+   "value": "premium valuations",
+   "unit": "reason as told",
+   "source": "ar_ch2",
+   "as_of": "2026-03-31",
+   "check": [
+    "premium equity valuations in the",
+    "moderating earnings growth"
+   ],
+   "locator": "PDF page 10",
+   "checked_in": "flat/sebi_ar_ch2.txt"
+  },
+  {
+   "id": "f64",
+   "text": "Foreign investors took a net 19.7 billion dollars out of Indian shares in 2025-26, the most ever.",
+   "value": 19.7,
+   "unit": "US$ billion",
+   "source": "ar_ch2",
+   "as_of": "2026-03-31",
+   "check": [
+    "highest-ever FPI net equity outflows of USD 19.7 billion"
+   ],
+   "locator": "PDF page 10",
+   "checked_in": "flat/sebi_ar_ch2.txt"
+  },
+  {
+   "id": "f65",
+   "text": "Domestic institutions put in a record net ₹8.5 lakh crore in 2025-26. SEBI says they steadied the market.",
+   "value": 8.5,
+   "unit": "₹ lakh crore",
+   "source": "ar_ch4",
+   "as_of": "2026-03-31",
+   "check": [
+    "record net inflow of ₹8.5 lakh crore"
+   ],
+   "locator": "PDF page 1",
+   "checked_in": "flat/sebi_ar_ch4.txt"
+  },
+  {
+   "id": "f66",
+   "text": "The Nifty 50 fell 5.1% in rupees and 13.9% in dollars in 2025-26.",
+   "value": "-5.1; -13.9",
+   "unit": "per cent",
+   "source": "ar_ch4",
+   "as_of": "2026-03-31",
+   "check": [
+    "5.1 per cent decline during 2025-26",
+    "13.9 per"
+   ],
+   "locator": "PDF page 2",
+   "checked_in": "flat/sebi_ar_ch4.txt"
+  },
+  {
+   "id": "f67",
+   "text": "South Korean shares returned 99% and Taiwanese shares 60% in dollars in 2025-26.",
+   "value": "99; 60",
+   "unit": "per cent, US$",
+   "source": "ar_ch2",
+   "as_of": "2026-03-31",
+   "check": [
+    "full-year return of 99 per cent in US dollar terms",
+    "Taiwan followed with a 60 per cent return"
+   ],
+   "locator": "PDF page 7",
+   "checked_in": "flat/sebi_ar_ch2.txt"
+  },
+  {
+   "id": "f68",
+   "text": "The Nifty 50's trailing P/E was 19.6 on 31 March 2026, down from 21.4 a year earlier.",
+   "value": "19.6 from 21.4",
+   "unit": "times",
+   "source": "ar_ch4",
+   "as_of": "2026-03-31",
+   "check": [
+    "19.6 at the end of March 31, 2026",
+    "21.4 at end of 2024-25"
+   ],
+   "note": "another index and another P/E from the forward figures; do not mix",
+   "locator": "PDF page 5",
+   "checked_in": "flat/sebi_ar_ch4.txt"
+  },
+  {
+   "id": "f69",
+   "text": "In June 2026 the World Bank projected growth of 3.6% in 2026 and 4.2% in 2027 for emerging and developing economies.",
+   "value": "3.6; 4.2",
+   "unit": "per cent",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "Emerging market and developing economies 4.3 4.4 4.4 3.6 4.2 4.1"
+   ],
+   "locator": "PDF page 26",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f70",
+   "text": "For advanced economies it projected 1.5% in 2026 and 1.8% in 2027.",
+   "value": "1.5; 1.8",
+   "unit": "per cent",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "Advanced economies 1.6 1.8 1.8 1.5 1.8 1.7"
+   ],
+   "locator": "PDF page 26",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f71",
+   "text": "It cut the 2026 projection for emerging and developing economies by 0.4 points in five months.",
+   "value": -0.4,
+   "unit": "percentage points",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "3.6 4.2 4.1 -0.4 0.1"
+   ],
+   "note": "shows how quickly projections move",
+   "locator": "PDF page 26",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f72",
+   "text": "For India the World Bank projected 6.6% for the fiscal year 2026-27 and 7.2% for 2027-28.",
+   "value": "6.6; 7.2",
+   "unit": "per cent",
+   "source": "gep26",
+   "as_of": "2026-06",
+   "check": [
+    "India 2 7.2 7.1 7.7 6.6 7.2 7.0"
+   ],
+   "locator": "PDF page 26",
+   "checked_in": "flat/wb_gep26.txt"
+  },
+  {
+   "id": "f73",
+   "text": "In December 2026 the OECD projected India at 7.5% for 2026-27 and 6.9% for 2027-28.",
+   "value": "7.5; 6.9",
+   "unit": "per cent",
+   "source": "oecd",
+   "as_of": "2026-12",
+   "check": [
+    "India3 6.8 7.8 7.5 6.9 7.0"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/oecd_eo120.txt"
+  },
+  {
+   "id": "f74",
+   "text": "The OECD projected growth in 2027 of 1.9% for its members together and 4.2% for the rest.",
+   "value": "1.9; 4.2",
+   "unit": "per cent",
+   "source": "oecd",
+   "as_of": "2026-12",
+   "check": [
+    "Non-OECD² 4.5 4.7 4.1 4.2 4.3",
+    "OECD² 2.3 1.9 1.9 1.9 1.9"
+   ],
+   "note": "OECD members include Korea, Mexico, Poland, Chile, Türkiye and others often called emerging",
+   "locator": "PDF page 16",
+   "checked_in": "flat/oecd_eo120.txt"
+  },
+  {
+   "id": "f75",
+   "text": "One study of 16 countries over 1900 to 2002 found that faster growth in income per person went with lower, not higher, real share returns: a correlation of minus 0.37.",
+   "value": -0.37,
+   "unit": "correlation",
+   "source": "ritter05",
+   "as_of": "1900-2002",
+   "check": [
+    "for 16 countries over the 1900–2002 period",
+    "p-value of 0.16"
+   ],
+   "caution": "p-value 0.16: the link is weak in statistics",
+   "locator": "PDF page 2, 6",
+   "checked_in": "flat/ritter05.txt"
+  },
+  {
+   "id": "f76",
+   "text": "In the same study, 13 other countries, mainly emerging, showed no link over 1988 to 2002 (correlation 0.02).",
+   "value": 0.02,
+   "unit": "correlation",
+   "source": "ritter05",
+   "as_of": "1988-2002",
+   "check": [
+    "For the other 13 countries over 15 years, mainly emerging markets, the correlation is 0.02"
+   ],
+   "locator": "PDF page 8",
+   "checked_in": "flat/ritter05.txt"
+  },
+  {
+   "id": "f77",
+   "text": "Its author concludes that countries with high growth potential do not offer good equity opportunities unless valuations are low.",
+   "value": "valuation matters",
+   "unit": "finding",
+   "source": "ritter05",
+   "as_of": "2005",
+   "check": [
+    "do not offer good equity investment opportunities unless valuations are low"
+   ],
+   "locator": "PDF page 1",
+   "checked_in": "flat/ritter05.txt"
+  },
+  {
+   "id": "f78",
+   "text": "A 2022 paper on 15 emerging markets over 1988 to 2019 found a correlation of 0.19 between growth per person and real share returns, which it calls essentially zero.",
+   "value": 0.19,
+   "unit": "correlation",
+   "source": "ritter22",
+   "as_of": "1988-2019",
+   "check": [
+    "statistically insignificant 0.19 (p-value of 0.50",
+    "That is, essentially zero"
+   ],
+   "locator": "PDF page 6",
+   "checked_in": "flat/ritter_em.txt"
+  },
+  {
+   "id": "f79",
+   "text": "For 1996 to 2019 it found a stronger link with growth in earnings per share, 0.54.",
+   "value": 0.54,
+   "unit": "correlation",
+   "source": "ritter22",
+   "as_of": "1996-2019",
+   "check": [
+    "0.54 (p-value=0.04)"
+   ],
+   "caution": "yearly rates were capped at plus and minus 50%, independence between countries is assumed, and three of the four authors work at an asset manager",
+   "locator": "PDF page 12",
+   "checked_in": "flat/ritter_em.txt"
+  },
+  {
+   "id": "f80",
+   "text": "It shows India at a real return of 5.6% a year for 1996 to 2019, with income per person up 5.0% and earnings per share up 2.0% a year after inflation.",
+   "value": "5.6; 5.0; 2.0",
+   "unit": "per cent a year, real, rupees",
+   "source": "ritter22",
+   "as_of": "1996-2019",
+   "check": [
+    "India 1996-2019 5.6% 5.0% 2.0% 2.9%"
+   ],
+   "locator": "PDF page 11",
+   "checked_in": "flat/ritter_em.txt"
+  },
+  {
+   "id": "f81",
+   "text": "It shows China at a real return of 5.5% a year for 2000 to 2019, with income per person up 8.4%.",
+   "value": "5.5; 8.4",
+   "unit": "per cent a year, real, local currency",
+   "source": "ritter22",
+   "as_of": "2000-2019",
+   "check": [
+    "China 2000-2019 5.5% 8.4% 7.9% 8.0%"
+   ],
+   "locator": "PDF page 11",
+   "checked_in": "flat/ritter_em.txt"
+  },
+  {
+   "id": "f82",
+   "text": "The paper says returns come from dividend yields and growth of dividends per share, which need not follow national income.",
+   "value": "reason",
+   "unit": "explanation",
+   "source": "ritter22",
+   "as_of": "2022-05",
+   "check": [
+    "stock returns are based on dividend yields and dividends per share growth"
+   ],
+   "locator": "PDF page 12",
+   "checked_in": "flat/ritter_em.txt"
+  },
+  {
+   "id": "f83",
+   "text": "A 2022 World Bank paper splits rises in US rates into three causes: higher expected inflation, a tougher Federal Reserve, and a stronger US economy.",
+   "value": "3 causes",
+   "unit": "method",
+   "source": "ackr",
+   "as_of": "2022-12",
+   "check": [
+    "(1) inflation shocks",
+    "(2) reaction shocks",
+    "(3) real shocks"
+   ],
+   "locator": "PDF page 4",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f84",
+   "text": "In that paper, rises from inflation or a tougher Fed tighten emerging countries' money conditions, and consumption and investment fall. Rises from stronger growth are milder.",
+   "value": "cause matters",
+   "unit": "finding",
+   "source": "ackr",
+   "as_of": "2022-12",
+   "check": [
+    "EMDE financial conditions tighten, consumption and investment fall",
+    "relatively benign effects on EMDEs"
+   ],
+   "locator": "PDF page 2, 4",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f85",
+   "text": "It estimates that a rise of 0.25 points in two-year US yields caused by a tougher Fed lifts the chance of a financial crisis in a typical emerging country in a year from 3.5% to 6.6%.",
+   "value": "3.5 to 6.6",
+   "unit": "per cent",
+   "source": "ackr",
+   "as_of": "1985-2018",
+   "check": [
+    "(from 3.5 percent to 6.6 percent)"
+   ],
+   "caution": "the authors put \"a very large confidence interval\" around the estimate; 139 economies, 1985-2018",
+   "locator": "PDF page 6",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f86",
+   "text": "The authors warn that the size of the effect is notably uncertain.",
+   "value": "uncertain",
+   "unit": "caution",
+   "source": "ackr",
+   "as_of": "2022-12",
+   "check": [
+    "a very large confidence interval must be placed around the estimate"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f87",
+   "text": "A 2020 Federal Reserve staff paper on 22 emerging economies, January 2010 to March 2019, found that emerging currencies fell 11.7% on average for each full point of surprise rise in US rates around Fed meetings.",
+   "value": 11.7,
+   "unit": "per cent per 100 basis points",
+   "source": "ifdp1269",
+   "as_of": "2010-2019",
+   "check": [
+    "11.7 percent against the dollar for every 100 basis-point interest rate surprise",
+    "for 22 EMEs as dependent variables"
+   ],
+   "locator": "PDF page 12, 14",
+   "checked_in": "flat/fed_1269.txt"
+  },
+  {
+   "id": "f88",
+   "text": "In the same study local bond yields rose 0.96 points and share prices fell almost 10% for the same full-point surprise.",
+   "value": "0.96; almost 10",
+   "unit": "points; per cent",
+   "source": "ifdp1269",
+   "as_of": "2010-2019",
+   "check": [
+    "bond yields increase 0.96 percentage points, and stock prices decline almost 10 percent"
+   ],
+   "locator": "PDF page 14",
+   "checked_in": "flat/fed_1269.txt"
+  },
+  {
+   "id": "f89",
+   "text": "Surprises that large do not happen in practice: the usual size in the study was about 0.035 points.",
+   "value": 3.5,
+   "unit": "basis points",
+   "source": "ifdp1269",
+   "as_of": "2010-2019",
+   "check": [
+    "close to 3.5 basis points"
+   ],
+   "locator": "PDF page 14",
+   "checked_in": "flat/fed_1269.txt"
+  },
+  {
+   "id": "f90",
+   "text": "When the news was about the Fed being tougher, currencies fell 14% per full point. When it was about stronger growth, the fall was 3.5% and not statistically significant.",
+   "value": "14 v 3.5",
+   "unit": "per cent per 100 basis points",
+   "source": "ifdp1269",
+   "as_of": "2010-2019",
+   "check": [
+    "14 percent in response to a 100 basis- point surprise associated with monetary news",
+    "statistically insignificant 3.5 percent in response to comparable growth news"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/fed_1269.txt"
+  },
+  {
+   "id": "f91",
+   "text": "The difference was larger for countries with weaker economies. For the least vulnerable, a growth-driven rise in US rates may even ease conditions.",
+   "value": "vulnerability matters",
+   "unit": "finding",
+   "source": "ifdp1269",
+   "as_of": "2010-2019",
+   "check": [
+    "with very low levels of vulnerability, a growth-driven rise in U.S. interest rates may even ease financial conditions"
+   ],
+   "caution": "a preliminary discussion paper, as it says itself",
+   "locator": "PDF page 3",
+   "checked_in": "flat/fed_1269.txt"
+  },
+  {
+   "id": "f92",
+   "text": "In the 2013 taper episode the ten-year US yield rose 1.37 points and the dollar rose 8.8% against 18 emerging currencies.",
+   "value": "1.37; 8.8",
+   "unit": "points; per cent",
+   "source": "taper23",
+   "as_of": "2013",
+   "check": [
+    "Taper tantrum (2013) | 8.8 | 137",
+    "18 floating EME currencies"
+   ],
+   "locator": "Table 2 and text",
+   "checked_in": "flat/fed_taper23.txt"
+  },
+  {
+   "id": "f93",
+   "text": "In 2011 and 2020 emerging currencies fell about 13% to 14% against the dollar although US yields were falling, because investors fled risk.",
+   "value": "13.8; 13",
+   "unit": "per cent rise in dollar",
+   "source": "taper23",
+   "as_of": "2011; 2020",
+   "check": [
+    "European debt crisis (2011) | 13.8 | -100",
+    "COVID-19 (2020) | 13 | -124"
+   ],
+   "locator": "Table 2 and text",
+   "checked_in": "flat/fed_taper23.txt"
+  },
+  {
+   "id": "f94",
+   "text": "In the eight episodes, only two were led by US monetary news: 2013 and mid-2022.",
+   "value": "2 of 8",
+   "unit": "episodes",
+   "source": "taper23",
+   "as_of": "2023-10-04",
+   "check": [
+    "Only two episodes were dominated by monetary shocks"
+   ],
+   "locator": "Table 2 and text",
+   "checked_in": "flat/fed_taper23.txt"
+  },
+  {
+   "id": "f95",
+   "text": "In the 2013 episode sovereign spreads of emerging countries rose by 0.60 points between May and June, currencies fell and share prices fell.",
+   "value": 60,
+   "unit": "basis points",
+   "source": "ackr",
+   "as_of": "2013",
+   "check": [
+    "sovereign spreads rose by 60 basis points between May and June"
+   ],
+   "locator": "PDF page 12",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f96",
+   "text": "The rupee went from 55.62 a dollar on 22 May 2013 to 68.80 on 28 August 2013.",
+   "value": "55.62 to 68.80",
+   "unit": "₹ per US$",
+   "source": "h10",
+   "as_of": "2013-08-28",
+   "check": [
+    "55.62",
+    "68.80"
+   ],
+   "note": "daily noon rates in src/h10_in.txt; checked by calc.py",
+   "locator": "daily noon rates",
+   "checked_in": "src/h10_in.html"
+  },
+  {
+   "id": "f97",
+   "text": "A 2017 paper studied 2,837 share funds and 838 bond funds over 1996 to 2014.",
+   "value": "2,837; 838",
+   "unit": "funds",
+   "source": "raddatz",
+   "as_of": "1996-2014",
+   "check": [
+    "A total of 2,837 equity and 838 bond funds"
+   ],
+   "locator": "PDF page 4",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f98",
+   "text": "When a country's index weight rose 1%, the typical fund that follows the index raised its own holding by 0.7%.",
+   "value": 0.7,
+   "unit": "per cent",
+   "source": "raddatz",
+   "as_of": "1996-2014",
+   "check": [
+    "a 1 percent increase in a country’s benchmark weight results on average in a 0.7 percent increase"
+   ],
+   "locator": "PDF page 4",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f99",
+   "text": "Index changes explained nearly 40% of the money these funds moved between countries, and 70% at times of large changes.",
+   "value": "40; 70",
+   "unit": "per cent",
+   "source": "raddatz",
+   "as_of": "1996-2014",
+   "check": [
+    "nearly 40 percent of capital flows from mutual funds, with this percentage increasing to 70 percent"
+   ],
+   "locator": "PDF page 5",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f100",
+   "text": "MSCI announced in June 2009 that Israel would move from emerging to developed. The change took effect in May 2010.",
+   "value": "2009-06; 2010-05",
+   "unit": "dates",
+   "source": "raddatz",
+   "as_of": "2010-05",
+   "check": [
+    "In June 2009, MSCI announced its decision to upgrade Israel",
+    "In May 2010, the benchmark weight of Israel in the MSCI Emerging Markets Index turned zero"
+   ],
+   "locator": "PDF page 20",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f101",
+   "text": "Israel's weight went from 3.17% of the emerging index to 0.37% of the developed one.",
+   "value": "3.17 to 0.37",
+   "unit": "per cent",
+   "source": "raddatz",
+   "as_of": "2010-05",
+   "check": [
+    "was 3.17 percent and in the MSCI World Index 0.37 percent"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f102",
+   "text": "Emerging market funds took 2 billion dollars out of Israel while developed market funds put in 160 million.",
+   "value": "2 billion; 160 million",
+   "unit": "US$",
+   "source": "raddatz",
+   "as_of": "2010-05",
+   "check": [
+    "withdrew 2 billion U.S. dollars from Israel while developed market funds injected 160 million"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f103",
+   "text": "Israeli shares in the index fell almost 4% in the week of the upgrade news, and 4.2% in the week before it took effect.",
+   "value": "4; 4.2",
+   "unit": "per cent",
+   "source": "raddatz",
+   "as_of": "2009-2010",
+   "check": [
+    "fell almost 4 percent in the week of the announcement",
+    "4.2 percent drop in the MSCI Israel Index"
+   ],
+   "locator": "PDF page 21",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f104",
+   "text": "Qatar and the United Arab Emirates made up about 40% of the MSCI Frontier Markets Index before they moved up, so shares in the other frontier countries rose as money was moved to them.",
+   "value": 40,
+   "unit": "per cent",
+   "source": "raddatz",
+   "as_of": "2014",
+   "check": [
+    "accounted for around 40 percent of the MSCI Frontier Markets Index",
+    "there was an increase in prices of the stocks of the other frontier countries"
+   ],
+   "locator": "PDF page 22, 23",
+   "checked_in": "flat/wb_raddatz.txt"
+  },
+  {
+   "id": "f105",
+   "text": "Thailand devalued its currency on 2 July 1997. Federal Reserve History calls this the start of a deep crisis across much of East Asia.",
+   "value": "1997-07-02",
+   "unit": "date",
+   "source": "frh",
+   "as_of": "1997-07-02",
+   "check": [
+    "On July 2, 1997, Thailand devalued its currency",
+    "marked the beginning of a deep financial crisis across much of East Asia"
+   ],
+   "locator": "whole essay",
+   "checked_in": "flat/frh_asia.txt"
+  },
+  {
+   "id": "f106",
+   "text": "These economies had grown by more than 5% and often close to 10% a year. Strong growth had hidden heavy borrowing, much of it short-term and in foreign currency.",
+   "value": "over 5, near 10",
+   "unit": "per cent growth",
+   "source": "frh",
+   "as_of": "1997",
+   "check": [
+    "GDP growth rates exceeding 5 percent and often approaching 10 percent",
+    "the strong growth record of these economies had masked important vulnerabilities",
+    "often at short maturities"
+   ],
+   "locator": "whole essay",
+   "checked_in": "flat/frh_asia.txt"
+  },
+  {
+   "id": "f107",
+   "text": "Loans of 118 billion dollars were arranged for Thailand, Indonesia and South Korea.",
+   "value": 118,
+   "unit": "US$ billion",
+   "source": "frh",
+   "as_of": "1997-1998",
+   "check": [
+    "large loans totaling $118 billion for Thailand, Indonesia, and South Korea"
+   ],
+   "locator": "whole essay",
+   "checked_in": "flat/frh_asia.txt"
+  },
+  {
+   "id": "f108",
+   "text": "Kenneth French's library builds returns for whole groups of developed and emerging countries in US dollars, with dividends included.",
+   "value": "US$, dividends included",
+   "unit": "basis of returns",
+   "source": "ff_desc",
+   "as_of": "2026-10",
+   "check": [
+    "All returns are in U.S. dollars, include dividends and capital gains"
+   ],
+   "locator": "whole page",
+   "checked_in": "flat/ff_em_desc.txt"
+  },
+  {
+   "id": "f109",
+   "text": "Its emerging list has 24 countries, among them India, South Korea, Taiwan, Greece, Poland and the Gulf states.",
+   "value": 24,
+   "unit": "countries",
+   "source": "ff_desc",
+   "as_of": "2026-10",
+   "check": [
+    "Greece, Hungary, India, Indonesia",
+    "South Korea, Taiwan, Thailand, Turkey, United Arab Emirates"
+   ],
+   "note": "counted from the printed list; not the same list as any index provider",
+   "locator": "whole page",
+   "checked_in": "flat/ff_em_desc.txt"
+  },
+  {
+   "id": "f110",
+   "text": "Others may use the library \"as academics would\" for summary statistics, charts and figures. The data may not be passed on.",
+   "value": "summary use",
+   "unit": "terms",
+   "source": "ff_lib",
+   "as_of": "2026",
+   "check": [
+    "to produce summary statistics, charts, and figures",
+    "We do not allow redistribution of the data"
+   ],
+   "locator": "terms; monthly data to October 2026",
+   "checked_in": "flat/ff_lib.txt"
+  },
+  {
+   "id": "f111",
+   "text": "A single foreign portfolio investor, together with its investor group, must hold less than 10% of a company's paid-up equity.",
+   "value": "below 10",
+   "unit": "per cent",
+   "source": "fpiregs",
+   "as_of": "2026-07-07",
+   "check": [
+    "shall be below ten per cent of the total paid-up equity capital"
+   ],
+   "locator": "PDF page 16",
+   "checked_in": "flat/fpiregs.txt"
+  },
+  {
+   "id": "f112",
+   "text": "No one may deal in Indian securities as a foreign portfolio investor without a certificate from a designated depository participant acting for SEBI.",
+   "value": "registration needed",
+   "unit": "rule",
+   "source": "fpiregs",
+   "as_of": "2026-07-07",
+   "check": [
+    "unless it has obtained a certificate granted by a designated depository participant"
+   ],
+   "locator": "PDF page 3",
+   "checked_in": "flat/fpiregs.txt"
+  },
+  {
+   "id": "f113",
+   "text": "Since 1 April 2020 all foreign portfolio investors together may hold up to the sectoral cap of a company. Companies had until 31 March 2020 to choose a lower limit of 24%, 49% or 74%.",
+   "value": "sectoral cap",
+   "unit": "limit",
+   "source": "ar1920",
+   "as_of": "2020-04-01",
+   "check": [
+    "with effect from April 01, 2020, the aggregate limit for foreign investment by FPIs is the sectoral cap",
+    "before March 31, 2020"
+   ],
+   "locator": "PDF page 89",
+   "checked_in": "flat/sebi_ar1920.txt"
+  },
+  {
+   "id": "f114",
+   "text": "A lighter track for trusted foreign investors, such as governments, regulated pension funds, insurers and retail funds, has applied since 1 June 2026. Registration runs for ten years instead of three.",
+   "value": "SWAGAT-FI",
+   "unit": "rule",
+   "source": "swagat",
+   "as_of": "2026-06-01",
+   "check": [
+    "come into force with effect from June 01, 2026",
+    "10 years in case of SWAGAT-FI"
+   ],
+   "locator": "PDF page 3",
+   "checked_in": "flat/swagat_circ.txt"
+  },
+  {
+   "id": "f115",
+   "text": "The United States had 3,602 registered foreign portfolio investors holding 40.7% of foreign portfolio assets in India on 31 March 2026.",
+   "value": "3,602; 40.7",
+   "unit": "investors; per cent",
+   "source": "ar_ch6",
+   "as_of": "2026-03-31",
+   "check": [
+    "USA 3,571 3,602 0.9 29,38,081 28,35,018 -3.5 39.8 40.7"
+   ],
+   "locator": "PDF page 6",
+   "checked_in": "flat/sebi_ar_ch6.txt"
+  },
+  {
+   "id": "f117",
+   "text": "After the 2013 episode, growth in emerging economies appeared little affected and few financial crises followed, the World Bank paper says.",
+   "value": "little affected",
+   "unit": "finding",
+   "source": "ackr",
+   "as_of": "2013",
+   "check": [
+    "GDP growth appeared to be little affected",
+    "there was little incidence of financial crisis in EMDEs"
+   ],
+   "locator": "PDF page 12",
+   "checked_in": "flat/wb_ackr.txt"
+  },
+  {
+   "id": "f118",
+   "text": "In the same data the emerging markets table shows market value at 16.57 times the last twelve months' profit for its profit-making firms.",
+   "value": 16.57,
+   "unit": "times trailing earnings",
+   "source": "dam_pe",
+   "as_of": "2026-01-05",
+   "check": [
+    "16.5679565894503"
+   ],
+   "alt": "dam/dam_peemerg-Industry Averages.csv",
+   "locator": "Total Market rows",
+   "checked_in": "src/dam/dam_peemerg-Industry Averages.csv"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "A single foreign portfolio investor with its investor group must stay below 10% of a company's paid-up equity on a fully diluted basis. Any excess must be sold within five trading days of settlement, or the whole holding is treated as foreign direct investment.",
+   "instrument": "SEBI (Foreign Portfolio Investors) Regulations, 2019, reg. 20(7)",
+   "effective": null,
+   "source": "fpiregs",
+   "effective_basis": "consolidated",
+   "applies_to": "foreign portfolio investors",
+   "start_read": "text as amended up to 7 July 2026. Reg. 1(2) starts the Regulations on Gazette publication; that date is not printed in the file read, so no start date is given",
+   "other_dates": ""
+  },
+  {
+   "id": "r2",
+   "rule": "Foreign portfolio investors together may hold up to the sectoral cap of the company. Companies could choose a lower limit of 24%, 49% or 74% before 31 March 2020, and may raise it later.",
+   "instrument": "Foreign Exchange Management (Non-debt Instruments) Rules, 2019",
+   "effective": "2020-04-01",
+   "source": "ar1920",
+   "effective_basis": "start",
+   "applies_to": "listed Indian companies",
+   "start_read": "SEBI Annual Report 2019-20: 'with effect from April 01, 2020'",
+   "other_dates": "the Rules themselves were not opened for this point; a replacement is in draft (see announced_changes)"
+  },
+  {
+   "id": "r3",
+   "rule": "Trusted foreign investors (government investors, regulated pension funds, insurers and retail mutual funds) can use a lighter track called SWAGAT-FI, with a ten-year registration and KYC cycle.",
+   "instrument": "SEBI (FPI) (Second Amendment) Regulations, 2025 and circular of 16 January 2026",
+   "effective": "2026-06-01",
+   "source": "swagat",
+   "effective_basis": "start",
+   "applies_to": "eligible foreign portfolio investors",
+   "start_read": "circular para 5: 'with effect from June 01, 2026'; the Regulations' footnotes give the same date",
+   "other_dates": "notified 3 December 2025; circular 16 January 2026"
+  },
+  {
+   "id": "r4",
+   "rule": "The World Bank income lines for fiscal year 2027: low up to 1,175 dollars, lower-middle to 4,635, upper-middle to 14,375, high above that.",
+   "instrument": "World Bank analytical income classification",
+   "effective": "2026-07-01",
+   "source": "wb_fy27",
+   "effective_basis": "start",
+   "applies_to": "all economies, until the next update",
+   "start_read": "'effective July 1, 2026'",
+   "other_dates": "classification runs July 2026 to June 2027"
+  }
+ ],
+ "guidance": [
+  {
+   "id": "g2",
+   "body": "MSCI",
+   "what": "Review calendar, 2026 results and watch list: not sourced. msci.com closed today with a robot check.",
+   "date": "",
+   "source": "msci_fs",
+   "status": "gap"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a2",
+   "change": "SEBI (FPI) (Amendment) Regulations, 2026 change registration fee wording from 3 January 2027.",
+   "stage": "notified 7 July 2026",
+   "announced": "2026-07-07",
+   "expected": "2027-01-03",
+   "source": "fpiregs",
+   "note": "footnotes only; of little use to a saver"
+  },
+  {
+   "id": "a3",
+   "change": "The Non-debt Instruments Rules of 2019, which hold the foreign ownership limits, may be replaced by new rules.",
+   "stage": "draft for comments, July 2026",
+   "announced": "2026-07-21",
+   "expected": "not given",
+   "source": "",
+   "note": "known from the K035 pack, whose source is an RBI page that is closed here; not a sourced point of this pack. Leave out unless K035 is linked"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c1",
+   "title": "1997: a crisis that fast growth had hidden",
+   "date": "1997-07 to 1998",
+   "what_happened": "Thailand devalued on 2 July 1997. Currencies and share prices fell across East Asia. In the French data emerging markets lost 15.4% in 1997 and 20.5% in 1998 in dollars, while developed markets gained 13.9% and 20.5%.",
+   "why": "Heavy short-term borrowing in foreign currency, weak oversight of lenders and currency pegs that could not be held, as Federal Reserve History tells it.",
+   "what_changed_after": "Loans of 118 billion dollars came with reforms. Federal Reserve History says a strong recovery followed.",
+   "facts": [
+    "f105",
+    "f106",
+    "f107"
+   ],
+   "computations": [
+    "k5"
+   ],
+   "sources": [
+    "frh",
+    "ff_lib"
+   ],
+   "writer_note": "the emerging return covers the whole group, not only Asia"
+  },
+  {
+   "id": "c2",
+   "title": "2010: an upgrade that led to selling",
+   "date": "2009-06 to 2010-05",
+   "what_happened": "MSCI moved Israel from emerging to developed. Its weight went from 3.17% of one index to 0.37% of the other. Emerging funds withdrew 2 billion dollars and developed funds added 160 million.",
+   "why": "A small country becomes a very small part of the developed index.",
+   "what_changed_after": "Shares fell almost 4% in the week of the news and 4.2% in the week before the change took effect.",
+   "facts": [
+    "f100",
+    "f101",
+    "f102",
+    "f103"
+   ],
+   "computations": [],
+   "sources": [
+    "raddatz"
+   ],
+   "writer_note": "one paper; figures as the paper gives them"
+  },
+  {
+   "id": "c3",
+   "title": "2013: the taper episode",
+   "date": "2013-05 to 2013-08",
+   "what_happened": "Markets began to expect fewer Federal Reserve bond purchases. The ten-year US yield rose 1.37 points and emerging currencies fell. The dollar went from ₹55.62 to ₹68.80, a rise of 23.7%.",
+   "why": "The rise in yields came from a changed view of the Federal Reserve, and money had crowded into higher-yielding currencies.",
+   "what_changed_after": "The World Bank paper found that growth in emerging economies was little affected and few crises followed. Emerging shares ended 2013 flat in dollars while developed shares gained 28.7%.",
+   "facts": [
+    "f92",
+    "f95",
+    "f117",
+    "f96"
+   ],
+   "computations": [
+    "k13",
+    "k5"
+   ],
+   "sources": [
+    "taper23",
+    "ackr",
+    "h10",
+    "ff_lib"
+   ],
+   "writer_note": "K035 tells the liquidity side of 2013; here keep to emerging against developed"
+  },
+  {
+   "id": "c4",
+   "title": "2014: when two big members leave a small index",
+   "date": "2014-05",
+   "what_happened": "Qatar and the United Arab Emirates, about 40% of the MSCI Frontier Markets Index, moved up to emerging. Shares in the remaining frontier countries rose.",
+   "why": "Funds copying the frontier index had to put the freed money into the other members.",
+   "what_changed_after": "The index maker removed the two in steps to limit the disturbance.",
+   "facts": [
+    "f104"
+   ],
+   "computations": [],
+   "sources": [
+    "raddatz"
+   ],
+   "writer_note": ""
+  },
+  {
+   "id": "c5",
+   "title": "2025-26: India's weight falls while others race ahead",
+   "date": "2025-10 to 2026-10",
+   "what_happened": "India's weight in the emerging index fell from 16.2% to 11.7% in a year. In 2025-26 the Nifty 50 lost 13.9% in dollars while Korean shares returned 99% and Taiwanese 60%.",
+   "why": "SEBI names the artificial intelligence and chip boom in Taiwan and South Korea, foreign selling, a weaker rupee, premium valuations and slower earnings growth.",
+   "what_changed_after": "The weight was 10.7% in September and 11.7% in October 2026.",
+   "facts": [
+    "f27",
+    "f29",
+    "f30",
+    "f66",
+    "f67",
+    "f64",
+    "f31"
+   ],
+   "computations": [
+    "k8",
+    "k12"
+   ],
+   "sources": [
+    "sebi_bul",
+    "ar_ch2",
+    "ar_ch4"
+   ],
+   "writer_note": ""
+  },
+  {
+   "id": "c6",
+   "title": "Two decades, two answers",
+   "date": "2001 to 2020",
+   "what_happened": "From 2001 to 2010 emerging markets grew money 4.85 times in dollars against 1.50 times for developed. From 2011 to 2020 it was 1.54 against 2.60.",
+   "why": "No cause is claimed. The point is that a ten-year record did not tell the next ten years.",
+   "what_changed_after": "Since 2021 developed markets have again returned more, 11.5% a year against 6.4%, to October 2026.",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "computations": [
+    "k3"
+   ],
+   "sources": [
+    "ff_lib"
+   ],
+   "writer_note": "FinLit calculation; not from an official paper"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the difference between a developed and an emerging market?",
+   "origin": "MAC-10, CTY-EM-01",
+   "source": "frontier",
+   "facts": [
+    "f4",
+    "f5",
+    "f1"
+   ],
+   "computations": []
+  },
+  {
+   "question": "Is India a developed or an emerging market?",
+   "origin": "CTY-EM-01",
+   "source": "frontier",
+   "facts": [
+    "f11",
+    "f22"
+   ],
+   "computations": []
+  },
+  {
+   "question": "Who decides which country is emerging?",
+   "origin": "own",
+   "source": "frontier",
+   "facts": [
+    "f2",
+    "f10"
+   ],
+   "computations": []
+  },
+  {
+   "question": "How can a rich country such as Korea be an emerging market?",
+   "origin": "own",
+   "source": "wb_help",
+   "facts": [
+    "f23",
+    "f7"
+   ],
+   "computations": []
+  },
+  {
+   "question": "How big is India in the MSCI Emerging Markets Index?",
+   "origin": "MKT-28",
+   "source": "sebi_bul",
+   "facts": [
+    "f27",
+    "f28",
+    "f29",
+    "f30"
+   ],
+   "computations": [
+    "k8"
+   ]
+  },
+  {
+   "question": "Why does India's index weight change when no rule has changed?",
+   "origin": "MKT-28",
+   "source": "sebi_bul",
+   "facts": [
+    "f31",
+    "f67"
+   ],
+   "computations": [
+    "k8"
+   ]
+  },
+  {
+   "question": "Why do Indian shares cost more than those of other emerging markets?",
+   "origin": "CTY-IN-03",
+   "source": "sebi_bul",
+   "facts": [
+    "f51",
+    "f52",
+    "f61",
+    "f57"
+   ],
+   "computations": [
+    "k9",
+    "k10"
+   ]
+  },
+  {
+   "question": "What do rising US interest rates do to emerging markets?",
+   "origin": "MAC-19",
+   "source": "ackr",
+   "facts": [
+    "f83",
+    "f84",
+    "f90"
+   ],
+   "computations": [
+    "k14"
+   ]
+  },
+  {
+   "question": "Will emerging markets beat developed ones next year?",
+   "origin": "MAC-10",
+   "source": "ff_lib",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "computations": [
+    "k5",
+    "k6"
+   ]
+  },
+  {
+   "question": "Does faster economic growth bring higher share returns?",
+   "origin": "MAC-10",
+   "source": "ritter05",
+   "facts": [
+    "f75",
+    "f76",
+    "f78"
+   ],
+   "computations": [
+    "k15"
+   ]
+  },
+  {
+   "question": "Are emerging markets riskier than developed ones?",
+   "origin": "own",
+   "source": "ff_lib",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "computations": [
+    "k1"
+   ]
+  },
+  {
+   "question": "Does an upgrade to developed status lift share prices?",
+   "origin": "own",
+   "source": "raddatz",
+   "facts": [
+    "f101",
+    "f103"
+   ],
+   "computations": []
+  }
+ ],
+ "common_errors": [
+  "Taking \"emerging\" to mean poor. Korea, Taiwan, Greece and the Gulf states are high-income on the World Bank list and still sit in emerging lists of one or more index makers.",
+  "Treating one list as the only list. A country can be developed for one index maker and emerging for another.",
+  "Comparing two funds called \"emerging markets\" without checking the index. One may hold South Korea and the other may not.",
+  "Reading a growth forecast as a return forecast. Studies found little or no link between growth per person and share returns.",
+  "Reading a fall in India's weight as a fall in Indian shares. The weight also drops when other countries rise faster.",
+  "Mixing forward and trailing P/E, or an index P/E with a P/E of all listed firms.",
+  "Comparing returns in rupees with returns in dollars, or price returns with returns that include dividends.",
+  "Judging from one decade. The leader of 2001 to 2010 trailed in 2011 to 2020.",
+  "Thinking every rise in US rates hurts emerging markets equally. Studies find the cause of the rise matters.",
+  "Calling a low P/E cheap by itself. It can reflect lower profitability, different industries or higher risk."
+ ],
+ "method_steps": [
+  {
+   "step": 1,
+   "name": "Find the index",
+   "do": "Open the fund's factsheet and note the exact index name and its maker."
+  },
+  {
+   "step": 2,
+   "name": "Check the country list",
+   "do": "See whether South Korea is in, how many countries there are and how large the top four are."
+  },
+  {
+   "step": 3,
+   "name": "Note India's share",
+   "do": "Write down the weight and its date. Multiply it by the amount held to see how much more Indian equity it adds."
+  },
+  {
+   "step": 4,
+   "name": "Match the measures",
+   "do": "Compare P/E with P/E of the same kind and date. Look at return on equity and industries beside it."
+  },
+  {
+   "step": 5,
+   "name": "Match the returns",
+   "do": "Use the same period, currency and dividend treatment for both groups. Look at more than one period."
+  },
+  {
+   "step": 6,
+   "name": "Look at the fall as well as the return",
+   "do": "Note the deepest fall and how long the recovery took."
+  }
+ ],
+ "computations": [
+  {
+   "id": "k1",
+   "what": "Return, volatility and deepest fall of developed and emerging markets, July 1990 to October 2026, in dollars",
+   "result": {
+    "dev": {
+     "growth": 19.1404,
+     "cagr": 8.46,
+     "vol": 14.99,
+     "mdd": -53.62,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201304"
+    },
+    "em": {
+     "growth": 16.5623,
+     "cagr": 8.03,
+     "vol": 20.49,
+     "mdd": -61.2,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201104"
+    },
+    "span": [
+     "199007",
+     "202610"
+    ],
+    "usdinr": null
+   },
+   "formula": "product of (1+monthly return); yearly rate = growth^(12/months)-1; volatility = st. dev. of monthly returns x sqrt(12); fall = worst drop from a month-end high",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only."
+  },
+  {
+   "id": "k2",
+   "what": "The same since January 2001, in dollars and in rupees",
+   "result": {
+    "dev": {
+     "growth": 7.3747,
+     "cagr": 8.04,
+     "vol": 15.44,
+     "mdd": -53.62,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201304"
+    },
+    "em": {
+     "growth": 10.7202,
+     "cagr": 9.62,
+     "vol": 19.98,
+     "mdd": -61.2,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201104"
+    },
+    "dev_inr": {
+     "growth": 14.9766,
+     "cagr": 11.05,
+     "vol": 13.72,
+     "mdd": -39.89,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201101"
+    },
+    "em_inr": {
+     "growth": 21.7707,
+     "cagr": 12.66,
+     "vol": 17.23,
+     "mdd": -49.72,
+     "peak": "200710",
+     "trough": "200902",
+     "recovered": "201009"
+    },
+    "span": [
+     "200101",
+     "202610"
+    ],
+    "usdinr": [
+     [
+      "20001229",
+      46.75
+     ],
+     [
+      "20261030",
+      94.94
+     ]
+    ]
+   },
+   "formula": "rupee growth = dollar growth x USDINR month end / USDINR start (H.10)",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only. H.10 noon rates."
+  },
+  {
+   "id": "k3",
+   "what": "Two decades that point opposite ways: 2001-2010 and 2011-2020",
+   "result": {
+    "2001_2010": {
+     "dev": {
+      "growth": 1.4991,
+      "cagr": 4.13,
+      "vol": 17.33,
+      "mdd": -53.62,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": null
+     },
+     "em": {
+      "growth": 4.8519,
+      "cagr": 17.11,
+      "vol": 24.04,
+      "mdd": -61.2,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": null
+     },
+     "dev_inr": {
+      "growth": 1.4366,
+      "cagr": 3.69,
+      "vol": 14.76,
+      "mdd": -39.89,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": null
+     },
+     "em_inr": {
+      "growth": 4.6495,
+      "cagr": 16.61,
+      "vol": 21.0,
+      "mdd": -49.72,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": "201009"
+     },
+     "span": [
+      "200101",
+      "201012"
+     ],
+     "usdinr": [
+      [
+       "20001229",
+       46.75
+      ],
+      [
+       "20101230",
+       44.8
+      ]
+     ]
+    },
+    "2011_2020": {
+     "dev": {
+      "growth": 2.6026,
+      "cagr": 10.04,
+      "vol": 14.16,
+      "mdd": -21.77,
+      "peak": "201912",
+      "trough": "202003",
+      "recovered": "202008"
+     },
+     "em": {
+      "growth": 1.537,
+      "cagr": 4.39,
+      "vol": 17.31,
+      "mdd": -30.01,
+      "peak": "201801",
+      "trough": "202003",
+      "recovered": "202011"
+     },
+     "dev_inr": {
+      "growth": 4.2414,
+      "cagr": 15.54,
+      "vol": 12.46,
+      "mdd": -17.49,
+      "peak": "201809",
+      "trough": "201812",
+      "recovered": "201910"
+     },
+     "em_inr": {
+      "growth": 2.5048,
+      "cagr": 9.62,
+      "vol": 13.76,
+      "mdd": -20.84,
+      "peak": "201912",
+      "trough": "202003",
+      "recovered": "202007"
+     },
+     "span": [
+      "201101",
+      "202012"
+     ],
+     "usdinr": [
+      [
+       "20101230",
+       44.8
+      ],
+      [
+       "20201231",
+       73.01
+      ]
+     ]
+    }
+   },
+   "formula": "as above",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only."
+  },
+  {
+   "id": "k4",
+   "what": "Return to October 2026 over 1, 5, 10 and 20 years, in dollars and rupees",
+   "result": {
+    "1y": {
+     "dev": {
+      "growth": 1.1152,
+      "cagr": 11.52,
+      "vol": 12.92,
+      "mdd": -6.45,
+      "peak": "202602",
+      "trough": "202603",
+      "recovered": "202604"
+     },
+     "em": {
+      "growth": 1.1056,
+      "cagr": 10.56,
+      "vol": 25.31,
+      "mdd": -12.07,
+      "peak": "202602",
+      "trough": "202603",
+      "recovered": "202604"
+     },
+     "dev_inr": {
+      "growth": 1.193,
+      "cagr": 19.3,
+      "vol": 12.84,
+      "mdd": -3.57,
+      "peak": "202602",
+      "trough": "202603",
+      "recovered": "202604"
+     },
+     "em_inr": {
+      "growth": 1.1827,
+      "cagr": 18.27,
+      "vol": 25.45,
+      "mdd": -10.0,
+      "peak": "202605",
+      "trough": "202610",
+      "recovered": null
+     },
+     "span": [
+      "202511",
+      "202610"
+     ],
+     "usdinr": [
+      [
+       "20251031",
+       88.75
+      ],
+      [
+       "20261030",
+       94.94
+      ]
+     ]
+    },
+    "5y": {
+     "dev": {
+      "growth": 1.5969,
+      "cagr": 9.81,
+      "vol": 14.9,
+      "mdd": -25.46,
+      "peak": "202112",
+      "trough": "202209",
+      "recovered": "202312"
+     },
+     "em": {
+      "growth": 1.3877,
+      "cagr": 6.77,
+      "vol": 17.05,
+      "mdd": -27.21,
+      "peak": "202111",
+      "trough": "202210",
+      "recovered": "202409"
+     },
+     "dev_inr": {
+      "growth": 2.0214,
+      "cagr": 15.11,
+      "vol": 14.31,
+      "mdd": -18.47,
+      "peak": "202112",
+      "trough": "202209",
+      "recovered": "202306"
+     },
+     "em_inr": {
+      "growth": 1.7567,
+      "cagr": 11.93,
+      "vol": 16.22,
+      "mdd": -19.71,
+      "peak": "202111",
+      "trough": "202210",
+      "recovered": "202307"
+     },
+     "span": [
+      "202111",
+      "202610"
+     ],
+     "usdinr": [
+      [
+       "20211029",
+       75.0
+      ],
+      [
+       "20261030",
+       94.94
+      ]
+     ]
+    },
+    "10y": {
+     "dev": {
+      "growth": 3.2722,
+      "cagr": 12.59,
+      "vol": 14.89,
+      "mdd": -25.46,
+      "peak": "202112",
+      "trough": "202209",
+      "recovered": "202312"
+     },
+     "em": {
+      "growth": 2.2252,
+      "cagr": 8.33,
+      "vol": 16.69,
+      "mdd": -31.36,
+      "peak": "202106",
+      "trough": "202210",
+      "recovered": "202506"
+     },
+     "dev_inr": {
+      "growth": 4.6562,
+      "cagr": 16.63,
+      "vol": 14.17,
+      "mdd": -18.47,
+      "peak": "202112",
+      "trough": "202209",
+      "recovered": "202306"
+     },
+     "em_inr": {
+      "growth": 3.1664,
+      "cagr": 12.22,
+      "vol": 15.26,
+      "mdd": -23.61,
+      "peak": "202106",
+      "trough": "202210",
+      "recovered": "202406"
+     },
+     "span": [
+      "201611",
+      "202610"
+     ],
+     "usdinr": [
+      [
+       "20161031",
+       66.72
+      ],
+      [
+       "20261030",
+       94.94
+      ]
+     ]
+    },
+    "20y": {
+     "dev": {
+      "growth": 5.0899,
+      "cagr": 8.48,
+      "vol": 15.86,
+      "mdd": -53.62,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": "201304"
+     },
+     "em": {
+      "growth": 3.6063,
+      "cagr": 6.62,
+      "vol": 20.08,
+      "mdd": -61.2,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": "201104"
+     },
+     "dev_inr": {
+      "growth": 10.7625,
+      "cagr": 12.61,
+      "vol": 13.83,
+      "mdd": -39.89,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": "201101"
+     },
+     "em_inr": {
+      "growth": 7.6255,
+      "cagr": 10.69,
+      "vol": 16.92,
+      "mdd": -49.72,
+      "peak": "200710",
+      "trough": "200902",
+      "recovered": "201009"
+     },
+     "span": [
+      "200611",
+      "202610"
+     ],
+     "usdinr": [
+      [
+       "20061031",
+       44.9
+      ],
+      [
+       "20261030",
+       94.94
+      ]
+     ]
+    }
+   },
+   "formula": "as above",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only. The rupee result adds the fall of the rupee; it is not a forecast."
+  },
+  {
+   "id": "k5",
+   "what": "How often emerging beat developed in a calendar year, 1991 to 2025, and how often the winner repeated",
+   "result": {
+    "em_ahead": 18,
+    "years": 35,
+    "same_winner_next_year": [
+     20,
+     34
+    ]
+   },
+   "formula": "count of years; count of pairs of years with the same leader",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only. 20 of 34 repeats is little better than a coin toss."
+  },
+  {
+   "id": "k6",
+   "what": "All ten-year stretches since July 1990",
+   "result": {
+    "n": 317,
+    "em_ahead": 111,
+    "best": [
+     "200101",
+     "201012",
+     12.97717178826938
+    ],
+    "worst": [
+     "199401",
+     "200312",
+     -7.884183066646299
+    ]
+   },
+   "formula": "317 overlapping 120-month windows; emerging yearly rate minus developed yearly rate, in points",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only. Windows overlap, so they are not 317 separate tests."
+  },
+  {
+   "id": "k7",
+   "what": "How closely the two groups move together",
+   "result": {
+    "since Jul 1990": 0.779,
+    "since 2011": 0.798
+   },
+   "formula": "correlation of monthly dollar returns",
+   "facts": [
+    "f108",
+    "f109"
+   ],
+   "source_note": "Kenneth R. French Data Library, developed and emerging market return = (Mkt-RF) + RF, monthly, US dollars, dividends included, value-weighted, before any investor's tax or cost. Not an MSCI or FTSE index. Summary statistics only."
+  },
+  {
+   "id": "k8",
+   "what": "Rupees of Indian shares inside ₹10 lakh of a fund that copies the emerging index",
+   "result": {
+    "fund_10_lakh": {
+     "16.2": 162000,
+     "10.7": 107000,
+     "11.7": 117000
+    },
+    "pp_change_year": -4.5,
+    "rel": -27.8,
+    "relret_needed": -31.5
+   },
+   "formula": "₹10,00,000 x weight; change in points and in per cent of the old weight; relret_needed = return of India relative to the rest that alone would explain the fall",
+   "facts": [
+    "f27",
+    "f29",
+    "f30"
+   ],
+   "source_note": "SEBI figures. Ignores fund costs, cash and tracking difference."
+  },
+  {
+   "id": "k9",
+   "what": "India's forward P/E premium to the emerging index, end-October 2026",
+   "result": {
+    "fwd_ind": 18.5,
+    "fwd_em": 8.7,
+    "prem": 112.6,
+    "avg_prem": 79.8,
+    "ey_ind": 5.41,
+    "ey_em": 11.49
+   },
+   "formula": "18.5/8.7-1; 21.4/11.9-1; earnings yield = 100/PE",
+   "facts": [
+    "f51",
+    "f52"
+   ],
+   "source_note": "SEBI figures. The average premium is the ratio of two averages, not the average of the ratio."
+  },
+  {
+   "id": "k10",
+   "what": "How much of India's higher price to book goes with higher profitability",
+   "result": {
+    "pb_ratio": 1.982,
+    "roe_ratio": 1.559,
+    "price_per_profit_ratio": 1.271,
+    "share_of_gap_from_roe_log": 64.9,
+    "pe_prem": 40.3
+   },
+   "formula": "P/B ratio = ROE ratio x price-per-profit ratio; share = ln(1.559)/ln(1.982)",
+   "facts": [
+    "f56",
+    "f57",
+    "f58",
+    "f59"
+   ],
+   "source_note": "Damodaran totals, 5 January 2026. Arithmetic, not proof of cause. The emerging total may include India, which would make the true gap larger."
+  },
+  {
+   "id": "k11",
+   "what": "Rise needed to recover a fall",
+   "result": {
+    "25": 33.3,
+    "35": 53.8,
+    "50": 100.0,
+    "60": 150.0
+   },
+   "formula": "100/(1-fall)-100",
+   "facts": [],
+   "source_note": "arithmetic; link B76, do not repeat the page"
+  },
+  {
+   "id": "k12",
+   "what": "The Nifty 50's 2025-26 loss in dollars rebuilt from the rupee loss",
+   "result": {
+    "inr_ret": -5.1,
+    "usd_ret_sebi": -13.9,
+    "implied_inr_fall_pct": -9.27,
+    "rebuilt_usd_ret": -13.6,
+    "usdinr": [
+     85.43,
+     93.83
+    ]
+   },
+   "formula": "(1-0.051) x 85.43/93.83 - 1",
+   "facts": [
+    "f66"
+   ],
+   "source_note": "H.10 noon rates of 31 March 2025 and 2026 give -13.6%; SEBI prints -13.9%, on its own dates (base 28 March 2025) and rates."
+  },
+  {
+   "id": "k13",
+   "what": "The rupee from 22 May to 28 August 2013",
+   "result": {
+    "22May13": 55.62,
+    "28Aug13": 68.8,
+    "dollar_cost_up_pct": 23.7,
+    "rupee_value_down_pct": -19.2
+   },
+   "formula": "68.80/55.62-1 and 55.62/68.80-1",
+   "facts": [
+    "f96"
+   ],
+   "source_note": "H.10 noon rates"
+  },
+  {
+   "id": "k14",
+   "what": "Size of the study effect for a usual surprise",
+   "result": {
+    "per_100bp_fx": 11.7,
+    "per_25bp_if_linear": 2.92,
+    "per_3.5bp_if_linear": 0.41
+   },
+   "formula": "11.7 x 0.25; 11.7 x 0.035",
+   "facts": [
+    "f87",
+    "f89"
+   ],
+   "source_note": "Assumes the effect is in proportion to the size, which the paper does not show for large moves."
+  },
+  {
+   "id": "k15",
+   "what": "Projected growth gap, emerging and developing less advanced",
+   "result": {
+    "2027_emde_minus_adv": 2.4,
+    "2026": 2.1
+   },
+   "formula": "3.6-1.5; 4.2-1.8",
+   "facts": [
+    "f69",
+    "f70"
+   ],
+   "source_note": "World Bank, June 2026, at market exchange rates. Growth of GDP is not a share return."
+  }
+ ],
+ "live_data": [
+  {
+   "what": "FinLit page with dated foreign and domestic flows",
+   "path": "/learn/economy/fpi-and-dii-flows"
+  },
+  {
+   "what": "FinLit page on the outlook question",
+   "path": "/learn/economy/emerging-vs-developed-markets-outlook"
+  }
+ ],
+ "provider_terms": {
+  "MSCI": "factsheet notice: no commercial use without written permission; not investment advice",
+  "FTSE_Russell": "website terms: personal, non-professional use; no use in any work or publication; no linking without consent; no automated tools",
+  "French_library": "summary statistics, charts and figures allowed; no redistribution of the data",
+  "Damodaran": "free to use, asks for credit",
+  "World_Bank": "CC BY 3.0 IGO for the two reports read",
+  "SEBI": "official publication; its MSCI figures belong to MSCI"
+ },
+ "gaps": [
+  "MSCI's own classification criteria, 2026 review results, watch list and calendar: msci.com answered with a robot check at 09:34:47 UTC and was closed.",
+  "India's weight in the all-size MSCI index (IMI): not sourced. The writer can only say that this version adds small companies, and that rests on the held MSCI factsheet's description of the standard index.",
+  "India's P/B and dividend yield on the same day as the emerging index: MSCI's India factsheet was not opened. P/B is given from the NYU Stern data; India's dividend yield is missing.",
+  "India's sector mix beside the emerging index on one date: only the emerging side is held.",
+  "S&P Dow Jones: its site is closed (spglobal.com). Its criteria are given only as the World Bank describes them.",
+  "FTSE Russell facts are held but its terms bar use in a publication. The page may have to name the classes from the World Bank text alone.",
+  "No academic paper devoted to why India trades at a premium was found in an open official copy. Reasons rest on SEBI and the World Bank.",
+  "The aggregate foreign limit is read from SEBI, not from the Non-debt Instruments Rules. A later amendment to that limit was not ruled out.",
+  "Returns before July 1990 and other long records (Dimson, Marsh and Staunton) were not opened.",
+  "India's income per person in dollars was not extracted.",
+  "No official source was opened for Russia 2022 or Argentina, so neither is a case."
+ ],
+ "writer_notes": [
+  "FACTS WITH \"hold\": do not print them until the coordinator rules. The page works without them: weight and P/E from SEBI, criteria from the World Bank, returns from the French library.",
+  "MKT-28: give 11.7% at end-October 2026 (SEBI) with the date in the same sentence, then 10.7% and 16.2%.",
+  "CTY-IN-03: tell the premium as measured (18.5 against 8.7), then the reasons as SEBI and the World Bank give them, then what goes against. Points against: premium was named as a reason for record foreign selling; the P/E is below its own average; about 65% of the price to book gap goes with higher return on equity (k10). No view on fair value.",
+  "MAC-19: lead with \"it depends on why rates rise\". Name each paper as a working paper, with its period and caution.",
+  "MAC-10: nobody knows. The bank question is owned by B72 (/learn/economy/emerging-vs-developed-markets-outlook): link it, do not copy its question, do not give IMF figures. Use the World Bank or OECD figure with its month.",
+  "No FAQ heading of the form \"What happens ... if\".",
+  "Links: /learn/economy/emerging-vs-developed-markets-outlook, /learn/economy/global-growth-and-china, /learn/economy/fpi-and-dii-flows, /learn/economy/investing-outside-india-routes-and-limits, /learn/indices/nifty-50, /learn/economy/us-fed-and-global-markets, /learn/knowledge/global-markets/global-liquidity-and-the-us-dollar, /learn/knowledge/global-markets/asian-financial-markets, /learn/knowledge/global-markets/geopolitics-and-financial-markets, /learn/knowledge/mutual-funds/index-funds, /learn/knowledge/mutual-funds/benchmark-selection-and-peer-comparison, /learn/economy/magnificent-seven-index-concentration, /learn/economy/purchasing-power-parity, /learn/economy/recovering-from-a-loss, /learn/economy/dupont-analysis-roe.",
+  "Do not repeat: IMF projections, the FPI against DII reading, routes and limits for investing abroad, the Nifty 50 P/E of 20.95 and financials weight of 39.2%.",
+  "French library: print our own summary figures and name the library. Do not reproduce its monthly series or the full table of yearly pairs.",
+  "The World Bank word in f-idu22 is \"overvalued\". Quote it as theirs or say \"priced above\".",
+  "Glossary: index weight, free float, large and mid cap, investable market index, frontier market, standalone market, forward P/E, trailing P/E, price to book, return on equity, basis point, drawdown, volatility, benchmark, passive fund, sectoral cap, net and gross return.",
+  "\"Standalone\" is an MSCI term with no source in this pack: leave it out or define nothing about it."
+ ],
+ "least_sure_of": [
+  "Whether the MSCI factsheet may be used at all. It was served before the robot check, but its notice bars commercial use without permission.",
+  "SEBI gives MSCI and NSE as the source of its weight and P/E charts. It is an official document, yet the underlying data is MSCI's.",
+  "Whether the NYU Stern \"Emerging Markets\" total includes India. If it does, the gaps shown are understated.",
+  "The link between the rise in the weight in November 2026 and the Nifty's 13.5% gain is a reading of two figures, not a statement by SEBI or MSCI.",
+  "Some paper figures (World Bank 10258) come from the main text only; the appendices were not read."
+ ],
+ "log": {
+  "started": "2026-12-27T09:33:45Z",
+  "finished": "2026-12-27T09:50:30Z",
+  "pages_fetched": 59,
+  "not_usable": [
+   "sebi_may26: a company prospectus, not the regulations; set aside",
+   "https://www.sebi.gov.in/x: an address invented by mistake by the researcher, 404, nothing used",
+   "four MSCI files set aside unread"
+  ],
+  "pages_refused": [
+   "msci.com: two index factsheet addresses answered with a \"Challenge Validation\" robot check, 09:34:47 and 09:34:49 UTC. Site closed. Four files already being fetched were set aside unread."
+  ]
+ }
+}
