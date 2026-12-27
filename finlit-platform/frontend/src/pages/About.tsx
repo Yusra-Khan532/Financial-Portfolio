@@ -1,6 +1,6 @@
 import { PageArt } from "../components/PageArt";
 import { Link } from "react-router";
-import { FOUNDER, PILLARS, PRINCIPLES } from "../content/site";
+import { COFOUNDERS, FOUNDER, PILLARS, PRINCIPLES } from "../content/site";
 import { Icon } from "../lib/icons";
 import { Reveal } from "../components/Reveal";
 import { useDocTitle } from "../lib/title";
@@ -15,6 +15,10 @@ export function About() {
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap founder">
         <Reveal><img src={FOUNDER.photo} alt={`Portrait of ${FOUNDER.name}`} width="560" height="700" /></Reveal>
         <Reveal delay={100}><div className="eyebrow">Who leads the research</div><div className="sec-h" style={{ margin: "8px 0 0" }}><h2 className="ui-h2--marketing">{FOUNDER.name}</h2><p>{FOUNDER.role}</p></div><div className="cred">{FOUNDER.credentials.map((c) => <span className="chip gold" key={c}>{c}</span>)}</div><p className="muted">{FOUNDER.bio}</p><a className="btn" href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Reveal>
+      </div></section>
+      <section className="sec"><div className="wrap">
+        <Reveal className="sec-h"><div className="eyebrow">Our team</div><h2 className="ui-h2--marketing">The co-founders</h2></Reveal>
+        <div className="cards3">{COFOUNDERS.map((p, i) => <Reveal key={p.name} delay={i * 60}><div className="feat" style={{ "--ac": `var(--c${i + 1})`, height: "100%" } as React.CSSProperties}><h3>{p.name}</h3><p>{p.role}</p><p className="muted">{p.background}</p></div></Reveal>)}</div>
       </div></section>
       <section className="sec alt"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Our work</div><h2 className="ui-h2--marketing">What we work on</h2></Reveal>
