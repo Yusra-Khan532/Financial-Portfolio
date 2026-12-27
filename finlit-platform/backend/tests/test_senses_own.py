@@ -25,8 +25,9 @@ def test_the_words_beside_the_acronym_decide(q, want):
     "What is LTV?",                                      # neither meaning cued
     "What is the company's EV?",
     "What is LTV for customers of a gold loan NBFC?",    # both cued
-    "What is EV adoption in two-wheelers?",              # the cued meaning (electric vehicle) is not in the Glossary yet
-    "How does a CFO resignation affect a stock?",        # the cued meaning (chief financial officer) is not in the Glossary yet
+    # invented acronyms, because #2816 adds Electric vehicle (EV) and Chief financial officer (CFO) to the Glossary
+    "What is ZQV adoption in two-wheelers?",
+    "How does a QXR resignation affect a stock?",
 ])
 def test_both_or_neither_cued_or_an_unheld_meaning_gives_none_never_the_first_in_the_index(q):
     assert nearest.glossary_term(q) is None

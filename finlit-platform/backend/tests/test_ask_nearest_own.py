@@ -277,7 +277,7 @@ def test_the_asked_term_ends_its_phrase(q, want):
 
 @pytest.mark.parametrize("q", [
     # what is asked about is not held: a later term is never defined in its place
-    "What is alpha in a mutual fund's expense ratio?",
+    "What is a velmorite in a mutual fund's expense ratio?",  # invented, so no Glossary entry can hold it (#2816 added Alpha, 27 Dec 2026)
     "What is a zorvane, and how does it differ from a fixed deposit?",     # a made-up term, so no Glossary entry can ever hold it
     "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
 ])
