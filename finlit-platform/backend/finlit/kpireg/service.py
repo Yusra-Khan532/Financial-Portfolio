@@ -126,11 +126,13 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
     said = ", ".join(f"the {x['kind'].lower()} of {x['filed']:%d %b %Y}" for x in sorted(done, key=lambda x: KIND_RANK.get(x["kind"], 9)))
     # read, nothing taken: never "not printed" (the coordinator, 27 Dec 2026: 1,768 such blanks, none checked against its page). Only a person,
     # or a reader that found the ratios' own table, may say a line is not in it.
+    # `required`: the regulator's format (SEBI, RBI, IRDAI) demands the line in this filing, so an answer can say "the filing should hold it" by
+    # the field, never by reading the words (the coordinator, 27 Dec 2026).
     if kpi.required and d["kind"] == R.RESULTS:
-        return {"reason": "not_found", "why": f"FinLit hasn't found this figure in {said}; it may be printed there in a form FinLit doesn't read "
-                                               f"yet. Its format requires {kpi.name}, so the figure is in the filing.", "document": _doc(d)}
-    return {"reason": "not_found", "why": f"FinLit hasn't found this figure in {said}; it may be printed there in a form FinLit doesn't read yet. "
-                                           f"{kpi.not_filed}".strip(), "document": _doc(d)}
+        return {"reason": "not_found", "required": True, "why": f"FinLit hasn't found this figure in {said}; it may be printed there in a form "
+                f"FinLit doesn't read yet. Its format requires {kpi.name}, so the figure is in the filing.", "document": _doc(d)}
+    return {"reason": "not_found", "required": False, "why": f"FinLit hasn't found this figure in {said}; it may be printed there in a form "
+            f"FinLit doesn't read yet. {kpi.not_filed}".strip(), "document": _doc(d)}
 
 
 def derive_cost(values: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:

@@ -6,7 +6,7 @@ export type KpiDef = { id: string; name: string; definition: string; unit: strin
 export type KpiDoc = { kind: string; filed: string | null; page?: number | null; link: string; title?: string };
 export type KpiCell = {
   quarter: string; periodEnd: string; value: number | null; unit?: string; basis?: string | null; source?: "rules" | "filing";
-  document?: KpiDoc; quote?: string | null; reason?: "due" | "no_document" | "not_kept" | "not_read" | "not_found" | "not_printed"; why?: string;
+  document?: KpiDoc; quote?: string | null; reason?: "due" | "no_document" | "not_kept" | "not_read" | "not_found" | "not_printed"; why?: string; required?: boolean;
 };
 export type KpiCompany = {
   symbol: string; industry: string | null; why?: string; basicIndustry?: string | null; asOf?: string;
