@@ -72,7 +72,8 @@ try {
     // "Auto" draws at most six rows of a table, or eight of a table over time (its rows all periods: the newest eight, the rest under
     // "n earlier years in Detailed"; the coordinator, 27 Dec 2026): a table with more rows not marked `detail` fails by name
     const nameOf = (t, r) => { const x = r.cells[t.columns[0].key]; return !x ? "" : x.cell ? checked.doc.cells[x.cell].display : x.text ? lineText(x.text, checked.doc.cells) : x.blank; };
-    const caps = checked.doc.blocks.filter((b) => b.kind === "table").map((t) => periodRows(t.rows.map((r) => nameOf(t, r))).cap);
+    // (in the order the tables are drawn on Auto: a table whose every row waits for Detailed isn't)
+    const caps = checked.doc.blocks.filter((b) => b.kind === "table" && b.rows.some((r) => !r.detail)).map((t) => periodRows(t.rows.map((r) => nameOf(t, r))).cap);
     checked.doc.blocks.filter((b) => b.kind === "table").forEach((t, k) => { const n = t.rows.filter((r) => !r.detail).length;
       if (n > 6 && caps[k] === 6) lost.push(`a table with ${n} rows not marked detail: "${t.title || ""}"`); });
     // a chart of names (not periods): each name and each value must be drawn (the coordinator's point 6, ranking-made-up)
@@ -103,7 +104,10 @@ try {
       // (a narrow results answer leaves out on Auto the rows its cards already give: those wait in Detailed)
       const carded = new Set(width < 600 && current.checked.type === "results" ? current.checked.blocks.flatMap((b) => (b.kind === "keyfigures" ? b.items.map((i) => i.cell) : [])) : []);
       const inCards = (t, r) => t.columns.slice(1).some((c) => r.cells[c.key]?.cell && carded.has(r.cells[c.key].cell));
-      for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of t.rows.filter((r) => !r.detail && !inCards(t, r)))
+      // (and a sector's companies on a phone on Auto: the five largest)
+      const capRows = (t, rs) => (width < 600 && current.checked.type === "sector" && periodRows(t.rows.map((r) => nameOf(t, r))).cap === 6 ? rs.slice(0, 5) : rs);
+      // (a table whose every row waits for Detailed is not drawn on Auto)
+      for (const t of (current.checked.blocks || []).filter((b) => b.kind === "table")) for (const r of capRows(t, t.rows.filter((r) => !r.detail && !inCards(t, r))))
         for (const c of t.columns.slice(1)) { const x = r.cells[c.key]; if (x && x.cell) { const cl = current.checked.cells[x.cell]; figs.push(cl.short || cl.display, cl.display); } }
       const why = await p.evaluate(({ figs, caps, named, charts, links, type, narrowW }) => {
         const out = [];
@@ -335,6 +339,26 @@ try {
           const g = document.createRange(); g.selectNodeContents(after);
           const first = [...g.getClientRects()].find((x) => x.width > 1);
           if (first && first.top >= lab.getBoundingClientRect().bottom - 2) out.push(`a words table's column name on a line of its own: "${lab.textContent}"`);
+        }
+        // the coordinator's points of 27 Dec 2026 (08:46):
+        // "pts" is no word a beginner knows: never drawn
+        for (const f of doc.querySelectorAll(".ans-fig")) if (shown(f) && /\bpts\b/.test(f.innerText)) out.push(`"pts" drawn: "${f.innerText.trim()}"`);
+        // a period every card shares is said once above them, not in every card's name
+        for (const ul of doc.querySelectorAll(".ans-tiles")) {
+          const ends = [...ul.querySelectorAll(".ans-tile-name")].map((n) => /,\s*([^,]{3,40})$/.exec(n.textContent.trim())?.[1]);
+          if (ends.length >= 2 && ends.every((e) => e && e === ends[0])) out.push(`every card repeats its period: "${ends[0]}"`);
+        }
+        // a chart of names with values either side of zero: a gain carries its "+"
+        for (const v of doc.querySelectorAll(".ans-hbars")) { const vs = [...v.querySelectorAll(".ans-hb-v")].map((x) => x.textContent.trim());
+          if (vs.some((t) => /^[−-]/.test(t)) && vs.some((t) => /^₹?\d/.test(t))) out.push(`a gain without its "+" beside falls: "${vs.find((t) => /^₹?\d/.test(t))}"`); }
+        // a phone: line one, then the cards, then the rest (an overview's points after its cards too)
+        if (narrowW) { const kinds = [...doc.querySelectorAll(":scope > .ans-b")].map((b) => b.className.replace(/^ans-b ans-b-/, ""));
+          const k = kinds.indexOf("keyfigures"); if (k > 0 && kinds.slice(0, k).some((x) => !["verdict", "scope", "nothold"].includes(x))) out.push(`a phone draws ${kinds.slice(0, k).filter((x) => !["verdict", "scope", "nothold"].includes(x)).join(", ")} before the cards`); }
+        // two boxes side by side: each as tall as its own text (no blank half under one point beside three)
+        if (!narrowW) for (const two of doc.querySelectorAll(".ans-two")) for (const side of two.querySelectorAll(":scope > .ans-side")) {
+          const last = [...side.children].pop(); if (!last) continue;
+          const gap = side.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom;
+          if (gap > 40) out.push(`a two-sided box padded ${Math.round(gap)}px under its text`);
         }
         // a chart of names: every name and its value drawn
         doc.querySelectorAll(".ans-chart").forEach((c) => {

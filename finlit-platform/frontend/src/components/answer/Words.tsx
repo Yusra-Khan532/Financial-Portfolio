@@ -69,8 +69,8 @@ export function Fig({ k, short = false, abbr = false }: { k: string; short?: boo
   // a figure of up to 18 characters ("+₹50,172 crore", "loss of 1,851") is never broken, not even after its sign; a longer one wraps between
   // its words only (the coordinator, 27 Dec 2026)
   const cls = "ans-fig" + (text.length <= 18 ? " whole" : "");
-  // in a table on a phone, "−0.7 percentage points" is written "−0.7 pts" (the full words stay for a screen reader)
-  const pts = abbr && /\bpercentage\u00a0?\s?points?\b/.test(text) ? text.replace(/percentage(\u00a0|\s)points?/, "pts") : null;
+  // in a table on a phone, "−0.7 percentage points" is written "−0.7 points" (a word a beginner knows; the full words stay for a screen reader)
+  const pts = abbr && /\bpercentage\u00a0?\s?points?\b/.test(text) ? text.replace(/percentage(\u00a0|\s)(points?)/, "$2") : null;
   const shown = pts ? <><span className="pp-long">{nb(text)}</span><span className="pp-short" aria-hidden="true">{nb(pts)}</span></> : nb(text);
   if (!c.derived) return <span className={cls}>{shown}</span>;
   // a truly inline control (a <button> is a box a line may break after, "6.3%" / "."): Enter or Space opens it like a button

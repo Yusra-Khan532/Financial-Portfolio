@@ -84,7 +84,9 @@ export function AnswerBars({ b }: { b: Chart }) {
   // names, not periods: the bar the verdict names first is the one marked
   const cat = !line && !stack && !b.x.every(periodLabel);
   const said = cat ? lineText(doc.blocks[0]?.kind === "verdict" ? doc.blocks[0].text : undefined, doc.cells) : "";
-  const firstNamed = cat ? b.x.map((x, i) => [said.indexOf(x), i] as const).filter(([at]) => at >= 0).sort((a, c) => a[0] - c[0])[0]?.[1] : undefined;
+  // (a name named whole: "8%" is not named by "8.8%", nor "Beta" by "Betamax")
+  const at0 = (x: string) => { const m = new RegExp(`(?<![\\w.,])${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`).exec(said); return m ? m.index : -1; };
+  const firstNamed = cat ? b.x.map((x, i) => [at0(x), i] as const).filter(([at]) => at >= 0).sort((a, c) => a[0] - c[0])[0]?.[1] : undefined;
   // the marked bars: the chart's own marks; for a "how it changed" answer, which sets the first year against the latest, the first and the last
   const marks = new Set(line ? [] : b.marks?.length ? b.marks : cat ? (firstNamed != null ? [firstNamed] : []) : stack ? [0, last]
     : doc.type === "change" ? [b.series[0].values.findIndex((v) => v != null), last] : [last]);
@@ -96,6 +98,9 @@ export function AnswerBars({ b }: { b: Chart }) {
   const wanted = band >= room ? b.x.map((_, i) => i) : every ? [...b.x.map((_, i) => i).filter((i) => i % every === 0), n - 1]
     : [...new Set([0, ...[...marks].sort((a, c) => a - c), n - 1])];
   // names that don't fit under their bars, or values wider than their slot: the bars lie on their side
+  // a chart of names with values either side of zero: a gain carries its "+" as a fall its "−" (calc-prepay-or-invest)
+  const both = cat && b.series[0].values.some((v) => v != null && v < 0) && b.series[0].values.some((v) => v != null && v > 0);
+  const cv = (v: number | null) => (both && v != null && v > 0 ? "+" : "") + chartValue(v, b.unit, b.series[0].loss);
   const lying = cat && (band < room || b.series[0].values.some((v) => chartValue(v, b.unit, b.series[0].loss).length * CHB > band - 4));
   const named: number[] = [];
   for (const i of wanted) { if (named.length && cx(i) - cx(named[named.length - 1]) < room) { if (i === n - 1) named[named.length - 1] = i; continue; } named.push(i); }
@@ -132,7 +137,7 @@ export function AnswerBars({ b }: { b: Chart }) {
         return <ul className="ans-hbars" aria-label={b.title}>{b.x.map((x, i) => { const v = vs[i];
           return <li key={i} className={"ans-hb" + (marks.has(i) ? " on" : "") + (v != null && v < 0 && b.series[0].loss ? " lossbar" : "")} title={tip(i)}>
             <span className="ans-hb-name">{x}</span>
-            <span className="ans-hb-v">{v == null ? "not held" : chartValue(v, b.unit, b.series[0].loss)}</span>
+            <span className="ans-hb-v">{v == null ? "not held" : cv(v)}</span>
             <span className={"ans-hb-track" + (neg > 0 && pos > 0 ? " two" : "")} aria-hidden="true" style={{ ["--z" as string]: `${zero}%` }}>{v != null && <i className={v < 0 ? "neg" : undefined}
               style={v < 0 ? { right: `${100 - zero}%`, width: `max(3px, ${(-v / tot) * 100}%)` } : { left: `${zero}%`, width: `max(3px, ${(v / tot) * 100}%)` }} />}</span>
           </li>; })}</ul>; })() :
@@ -151,7 +156,7 @@ export function AnswerBars({ b }: { b: Chart }) {
         }) : !line ? b.series[0].values.map((v, i) => {
           if (v == null) return null;                                       // a quarter not held: a gap, never a zero
           const s = b.series[0], x = cx(i) - bw / 2, top = Math.min(y(v), y(0)), h = Math.max(1, Math.abs(y(v) - y(0)));
-          const on = marks.has(i), neg = v < 0, t = chartValue(v, b.unit, s.loss);
+          const on = marks.has(i), neg = v < 0, t = cv(v);
           return <g key={i} className={"ans-bar" + (on ? " on" : "") + (neg && s.loss ? " lossbar" : "")}
             onMouseEnter={() => setPick(i)} onMouseLeave={() => setPick(null)} onClick={() => setPick((p) => (p === i ? null : i))}>
             <title>{tip(i)}</title>

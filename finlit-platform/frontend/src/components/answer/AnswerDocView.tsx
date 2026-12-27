@@ -65,9 +65,16 @@ function useNarrow(): [React.RefObject<HTMLDivElement | null>, boolean] {
  *  what moved the profit, what went well and what did not, and only then the table; a wide answer keeps the document's order. */
 export function drawnOrder(doc: AnswerDoc, narrow: boolean, detailed = true): Block[] {
   // a block for "Detailed" only (a definition marked `detail`, a table whose every row is `detail`) is left out of the short answer
-  const later = (b: Block) => !detailed && ((b.kind === "definition" && !!b.detail) || (b.kind === "table" && b.rows.every((r) => r.detail)));
-  const blocks = doc.blocks.filter((b) => b.kind !== "followups" && !later(b));
-  if (!narrow || doc.type !== "results") return blocks;
+  // and a narrow results answer on Auto keeps "How to read a quarter" for Detailed: a method, not the answer (the coordinator, 27 Dec 2026)
+  const later = (b: Block) => !detailed && ((b.kind === "definition" && !!b.detail) || (b.kind === "table" && b.rows.every((r) => r.detail))
+    || (narrow && doc.type === "results" && b.kind === "howtoread"));
+  const all = doc.blocks.filter((b) => b.kind !== "followups" && !later(b));
+  if (!narrow) return all;
+  // a narrow answer of any kind: line one, then the cards, then the rest (one order: an overview's "What to know first" after its cards too)
+  const isLead = (b: Block) => b.kind === "verdict" || b.kind === "scope" || b.kind === "nothold";
+  const at = all.findIndex((b) => b.kind === "keyfigures");
+  const blocks = at < 0 ? all : [...all.slice(0, at).filter(isLead), all[at], ...all.filter((b, k) => k !== at && !(k < at && isLead(b)))];
+  if (doc.type !== "results") return blocks;
   const tables = blocks.filter((b) => b.kind === "table"), rest = blocks.filter((b) => b.kind !== "table");
   const after = Math.max(rest.findIndex((b) => b.kind === "twosides"), rest.findIndex((b) => b.kind === "bridge"), rest.findIndex((b) => b.kind === "keyfigures"));
   if (after < 0) return blocks;

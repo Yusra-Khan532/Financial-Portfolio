@@ -130,57 +130,37 @@
     ]
    }
   },
-  "q.pbt.now": {
-   "value": 38613.0,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "loss": true,
-   "display": "₹38,613 crore",
-   "short": "38,613"
-  },
-  "q.pbt.then": {
-   "value": 29124.0,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s5",
-   "loss": true,
-   "display": "₹29,124 crore",
-   "short": "29,124"
-  },
-  "q.pbt.eff": {
-   "value": 9489.0,
+  "q.np.eff": {
+   "value": 7383.0,
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s5",
    "signed": true,
-   "display": "+₹9,489 crore",
-   "short": "+9,489",
+   "display": "+₹7,383 crore",
+   "short": "+7,383",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
     "inputs": [
-     "q.pbt.now",
-     "q.pbt.then"
+     "q.np.now",
+     "q.np.then"
     ]
    }
   },
-  "q.pbt.effby": {
-   "value": 9489.0,
+  "q.np.effby": {
+   "value": 7383.0,
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s5",
-   "display": "₹9,489 crore",
-   "short": "9,489",
+   "display": "₹7,383 crore",
+   "short": "7,383",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
     "inputs": [
-     "q.pbt.eff"
+     "q.np.eff"
     ]
    }
   },
@@ -709,7 +689,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries runs the Jamnagar refining complex, petrochemical plants, a retail chain and Jio's telecom business. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit rose {y.np.by}. Its operating margin is about the same: {y.opm.now}.",
+   "text": "Reliance Industries runs the Jamnagar refining complex, petrochemical plants, a retail chain and Jio's telecom business. Its sales in FY26 were {y.rev.times} the FY21 figure, and its net profit rose {y.np.by}. Its operating margin is about the same as in FY21: {y.opm.now}.",
    "sources": [
     "s1",
     "s4"
@@ -717,7 +697,7 @@
   },
   {
    "kind": "scope",
-   "text": "Reliance Industries, FY26 against FY21; consolidated."
+   "text": "Reliance Industries, FY26 against FY21; consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "table",
@@ -744,7 +724,7 @@
     },
     {
      "key": "np",
-     "label": "Net profit",
+     "label": "Net profit (shareholders' share)",
      "type": "number",
      "priority": 1,
      "unit": "₹ crore"
@@ -931,7 +911,7 @@
     },
     {
      "claim": "In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier.",
-     "meaning": "Higher operating profit added the most: {q.op.effby}, more than the whole {q.pbt.effby} rise in profit before tax.",
+     "meaning": "Higher operating profit added the most: {q.op.effby}, more than the whole {q.np.effby} rise in net profit.",
      "about": "quarter"
     },
     {

@@ -1919,13 +1919,10 @@
   },
   {
    "kind": "chart",
-   "title": "Tata Motors PV's operating margin fell the most from Dec 2024 to Sep 2026",
+   "title": "Operating margin since Sep 2025: Maruti Suzuki's fell and Tata Motors PV's rose",
    "form": "line",
    "unit": "pct",
    "x": [
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025",
     "Sep 2025",
     "Dec 2025",
     "Mar 2026",
@@ -1936,9 +1933,6 @@
     {
      "name": "Maruti Suzuki",
      "values": [
-      13.1,
-      11.8,
-      12.0,
       12.0,
       11.2,
       11.7,
@@ -1949,9 +1943,6 @@
     {
      "name": "Tata Motors PV",
      "values": [
-      11.5,
-      14.1,
-      9.8,
       -1.9,
       1.3,
       10.7,
@@ -1963,9 +1954,9 @@
    "source": "s3",
    "marks": [
     0,
-    7
+    4
    ],
-   "note": "Percent of sales left after running costs, each quarter; below zero is an operating loss.",
+   "note": "Percent of sales left after running costs, each quarter; below zero is an operating loss. The lines begin at Sep 2025, Tata Motors PV's first quarter without the business that was separated from it.",
    "sources": [
     "s3"
    ]

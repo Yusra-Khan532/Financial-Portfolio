@@ -747,56 +747,6 @@
     ]
    }
   },
-  "b.rev.now": {
-   "value": 30578.4,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "₹30,578 crore",
-   "short": "30,578"
-  },
-  "b.rev.then": {
-   "value": 21255.86,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "₹21,256 crore",
-   "short": "21,256"
-  },
-  "b.rev.chg": {
-   "value": 43.9,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s6",
-   "signed": true,
-   "display": "+43.9%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "b.rev.now",
-     "b.rev.then"
-    ]
-   }
-  },
-  "b.rev.by": {
-   "value": 43.9,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s6",
-   "display": "43.9%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "b.rev.chg"
-    ]
-   }
-  },
   "b.op.now": {
    "value": 5644.83,
    "unit": "inr_cr",
@@ -846,6 +796,56 @@
     "op": "size",
     "inputs": [
      "b.op.chg"
+    ]
+   }
+  },
+  "b.rev.now": {
+   "value": 30578.4,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹30,578 crore",
+   "short": "30,578"
+  },
+  "b.rev.then": {
+   "value": 21255.86,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹21,256 crore",
+   "short": "21,256"
+  },
+  "b.rev.chg": {
+   "value": 43.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s6",
+   "signed": true,
+   "display": "+43.9%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "b.rev.now",
+     "b.rev.then"
+    ]
+   }
+  },
+  "b.rev.by": {
+   "value": 43.9,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "43.9%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "b.rev.chg"
     ]
    }
   },
@@ -1603,7 +1603,7 @@
      "measure": "HDFC Bank: whether expenses keep growing faster than income."
     },
     {
-     "measure": "ITC: whether the operating margin recovers."
+     "measure": "ITC: net revenue, after the duty the company collects and pays on."
     }
    ],
    "sources": [

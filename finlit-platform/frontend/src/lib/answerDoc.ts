@@ -37,7 +37,7 @@ export type Side = { title: string; points: Line[]; emptyWhy?: Line };
 export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side; claims?: boolean };
 export type Definition = { kind: "definition"; sources?: string[]; term?: string; text: Line; formula?: Line; example?: Line; source?: string; /** "Detailed" only */ detail?: boolean };
 /** One line saying a part of the answer is on a plan ("… is part of the Gold and Platinum plans"); no figure in it, just before the sources. */
-export type Plan = { kind: "plan"; sources?: string[]; plan: "gold" | "platinum"; text: Line };
+export type Plan = { kind: "plan"; sources?: string[]; plan: "silver" | "gold" | "platinum"; text: Line };
 export type Timeline = { kind: "timeline"; sources?: string[]; title?: string; items: { date: string; what: Line; why?: Line; source: string }[] };
 export type Quote = { kind: "quote"; sources?: string[]; items: { text: string; speaker: string; source: string }[] };
 export type Watch = { kind: "watch"; sources?: string[]; title?: string; items: { measure: Line; why?: Line; date?: string }[] };
@@ -56,7 +56,9 @@ const PH = /\{([a-z][a-z0-9_.]*)\}/g;
 const str = (x: unknown, max = 1200): string => (typeof x === "string" ? x : "").slice(0, max);
 const ISO = /\b((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/g;
 // a figure kept with its unit at a line end; a date written "2026-09-25" read as "25 Sep 2026" (a date, not a figure: the audit's F5)
-const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2").replace(ISO, (m) => dateText(m));
+// and a date kept whole: "1 Feb 2026" never breaks between its parts (the coordinator, 27 Dec 2026)
+const keepUnit = (t: string) => t.replace(/(\d) (crore|Cr|lakh|pp|bn|percentage)\b/g, "$1\u00a0$2").replace(ISO, (m) => dateText(m))
+  .replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) ((?:19|20)\d{2})\b/g, "$1\u00a0$2\u00a0$3");
 /** Words as drawn: one line, no web address (section 6), a figure kept with its unit at a line end. */
 export const tidy = (t: string): string => keepUnit(t.replace(WEB, "").replace(/\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s+/g, " ").trim());
 export const wordCount = (t: string): number => (t.trim() ? t.trim().split(/\s+/).length : 0);
@@ -219,7 +221,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       case "bridge": {
         const part = (x: unknown) => { const r = rec(x), name = TT(r.name, 100), cell = str(r.cell, 60); return name && cells[cell] && typeof cells[cell].value === "number" ? { name, cell } : null; };
         const items = arr(b.items).map(part).filter((i): i is NonNullable<typeof i> => !!i), total = part(b.total), title = TT(b.title, 160);
-        if (!title || !total || items.length < 2 || items.length > 6 || items.length !== arr(b.items).length) return no("a title, 2 to 6 parts and a total, each a figure the document holds");
+        if (!title || !total || items.length < 2 || items.length > 9 || items.length !== arr(b.items).length) return no("a title, 2 to 9 parts and a total, each a figure the document holds");
         return { kind, title, items, total, note: opt(b.note, 500) };
       }
       case "chart": {
@@ -292,7 +294,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
       }
       case "plan": {
         const text = L(b.text, 300);
-        if (!text || (b.plan !== "gold" && b.plan !== "platinum")) return no("a plan line needs its plan and words");
+        if (!text || (b.plan !== "silver" && b.plan !== "gold" && b.plan !== "platinum")) return no("a plan line needs its plan and words");
         if (text.some((r) => "cell" in r)) return no("a plan line holds no figure");
         return { kind, plan: b.plan, text };
       }

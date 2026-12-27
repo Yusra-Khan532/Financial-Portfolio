@@ -25,6 +25,7 @@ import SECTOR from "../../lib/__fixtures__/answerDocs/sector-defence.json";
 import EMI from "../../lib/__fixtures__/answerDocs/calc-emi.json";
 import ETERNAL from "../../lib/__fixtures__/answerDocs/overview-eternal.json";
 import RUPEE from "../../lib/__fixtures__/answerDocs/series-rupee-made-up.json";
+import PREPAY from "../../lib/__fixtures__/answerDocs/calc-prepay-or-invest.json";
 
 const ai = vi.hoisted(() => ({ runs: [] as unknown[][] }));
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async () => ({ fields: [], rows: [] }) }));
@@ -164,8 +165,9 @@ describe("the newer blocks", () => {
     expect(container.querySelectorAll(".ans-chart .ans-ends-first li")).toHaveLength(c.series.length);
     for (const s of c.series) {
       const vals = s.values.filter((v): v is number => v != null);
-      expect(ends).toContain(`${vals.at(-1)!.toFixed(1)}%`);
-      expect(ends).toContain(`${vals[0].toFixed(1)}%`);
+      const pc = (v: number) => `${v.toFixed(1).replace("-", "−")}%`;            // the page's minus sign, never a hyphen
+      expect(ends).toContain(pc(vals.at(-1)!));
+      expect(ends).toContain(pc(vals[0]));
     }
     expect([...container.querySelectorAll(".ans-chart .ans-legend li")].map((l) => l.textContent)).toEqual(c.series.map((s) => s.name));
   });
@@ -270,7 +272,7 @@ describe("percentage points in a table", () => {
     const { container } = draw(MARUTI);
     const f = [...container.querySelectorAll(".ans-tbl.ans-main .ans-fig")].find((x) => x.querySelector(".pp-short"))!;
     expect(f.querySelector(".pp-long")?.textContent).toMatch(/percentage points$/);
-    expect(f.querySelector(".pp-short")?.textContent).toMatch(/\u00a0?pts$/);
+    expect(f.querySelector(".pp-short")?.textContent).toMatch(/\d[\u00a0 ]points?$/);                   // "points": a word a beginner knows
     expect(f.querySelector(".pp-short")?.getAttribute("aria-hidden")).toBe("true");
   });
 });
@@ -434,7 +436,19 @@ describe("the coordinator's points of 27 Dec 2026, third round, and the plan lin
     const when = [...container.querySelectorAll(".ans-tbl.ans-main thead th")].find((h) => h.textContent === "When")!;
     expect(when.classList.contains("m")).toBe(true);                                   // drawn under the row on a phone
     const row = container.querySelector(".ans-tbl.ans-main tbody tr + tr.ans-mrow")!;
-    expect(row.querySelector(".ans-expl .nobr")?.textContent).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}$/);
+    expect(row.querySelector(".ans-expl .nobr")?.textContent).toMatch(/^\d{1,2}[ \u00a0][A-Z][a-z]{2}[ \u00a0]\d{4}$/);
+  });
+});
+
+describe("a table whose every row waits for Detailed (calc-prepay-or-invest's last table)", () => {
+  it("is hidden whole on Auto, title included, and drawn on Detailed", () => {
+    const t = (PREPAY.blocks as { kind: string; title?: string; rows?: { detail?: boolean }[] }[]).filter((b) => b.kind === "table").find((b) => b.rows!.every((r) => r.detail))!;
+    expect(t?.title).toBeTruthy();
+    const auto = render(<MemoryRouter><AnswerDocView doc={checkDoc(PREPAY).doc!} detailed={false} onDetailed={() => {}} /></MemoryRouter>).container;
+    expect(auto.textContent).not.toContain(t.title!);
+    cleanup();
+    const deep = render(<MemoryRouter><AnswerDocView doc={checkDoc(PREPAY).doc!} detailed /></MemoryRouter>).container;
+    expect([...deep.querySelectorAll(".ans-tblw figcaption")].some((f) => f.textContent!.startsWith(t.title!))).toBe(true);
   });
 });
 

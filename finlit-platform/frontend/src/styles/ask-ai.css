@@ -630,4 +630,4 @@
 .afc-list b { font-variant-numeric: tabular-nums; }
 .afc-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .afc-why { color: var(--muted); }
-.aif-save[role="button"] { display: inline; white-space: nowrap; }   /* inline, so it wraps with the question's last word */
+.aif-save[role="button"] { display: inline; white-space: nowrap; } .aif-save[role="button"]::before { content: "\2060"; }   /* inline, so it wraps with the question's last word */

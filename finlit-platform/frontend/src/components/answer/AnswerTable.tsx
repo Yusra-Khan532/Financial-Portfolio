@@ -32,7 +32,9 @@ export function AnswerTable({ b }: { b: Table }) {
   const shownAll = depth.detailed ? rowsAll : rowsAll.filter((r) => !r.detail && !(narrow && inCards(r)));
   const ys = shownAll.map((r) => periodYear(textOfCell(r.cells[b.columns[0].key])));
   const newestLast = !(ys[0] > ys[ys.length - 1]);
-  const rows = depth.detailed || shownAll.length <= per.cap || per.cap === 6 ? shownAll : newestLast ? shownAll.slice(-per.cap) : shownAll.slice(0, per.cap);
+  const rows0 = depth.detailed || shownAll.length <= per.cap || per.cap === 6 ? shownAll : newestLast ? shownAll.slice(-per.cap) : shownAll.slice(0, per.cap);
+  // a sector's companies on a narrow answer on Auto: the five largest, the rest in "Detailed" (the coordinator, 27 Dec 2026)
+  const rows = narrow && !depth.detailed && doc.type === "sector" && per.cap === 6 ? rows0.slice(0, 5) : rows0;
   const hidden = rowsAll.length - rows.length;
   const earlier = !depth.detailed && per.cap === 8 && shownAll.length > per.cap;
   // short cells everywhere but the names: the table is one of figures, whatever its columns' declared type
@@ -42,7 +44,7 @@ export function AnswerTable({ b }: { b: Table }) {
   const compact = b.columns.slice(1).every((c) => figLike(c) || rows.every((r) => { const x = r.cells[c.key]; return !x || "cell" in x || "blank" in x || textOfCell(x).length <= SHORT; }));
   const words = wordsOnly(b) && !compact;
   // a column of dates ("24 Dec 2026"): never a figure column; on a phone it stands under the row's name, quieter, so a date never breaks
-  const isDate = (t: string) => /^(?:\d{1,2} )?[A-Z][a-z]{2,8} (?:19|20)\d{2}$/.test(t.trim());
+  const isDate = (t: string) => /^(?:\d{1,2}[ \u00a0])?[A-Z][a-z]{2,8}[ \u00a0](?:19|20)\d{2}$/.test(t.trim());
   const dateCols = b.columns.slice(1).filter((c) => rows.some((r) => r.cells[c.key]) && rows.every((r) => { const x = r.cells[c.key]; return !x || "blank" in x || ("text" in x && isDate(textOfCell(x))); }));
   const figCols = b.columns.filter((c, j) => j > 0 && (compact || c.type !== "text") && !dateCols.includes(c));
   const isChange = (c: Column) => c.key === "chg" || /^change\b/i.test(c.label) || !!c.changeOf;

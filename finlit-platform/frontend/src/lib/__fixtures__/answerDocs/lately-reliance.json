@@ -301,7 +301,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Reliance Industries told the exchange on 23 Dec 2026: “Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company”. In the Sep 2026 quarter its net profit rose {q.np.by} on a year earlier: its oil-to-chemicals earnings rose {why.0} on refining margins.",
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: “Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company”. In the Sep 2026 quarter its net profit rose {q.np.by} on the year; it said its oil-to-chemicals earnings rose {why.0} on refining margins.",
    "sources": [
     "s2",
     "s3",
@@ -310,7 +310,7 @@
   },
   {
    "kind": "scope",
-   "text": "Reliance Industries, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated."
+   "text": "Reliance Industries, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "timeline",
@@ -452,7 +452,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit"
+       "text": "Net profit (shareholders' share)"
       },
       "now": {
        "cell": "q.np.now"

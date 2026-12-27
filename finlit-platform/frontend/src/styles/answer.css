@@ -68,7 +68,7 @@
 
 /* two sides */
 .ans-twow { display: grid; gap: 8px; }
-.ans-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ans-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }   /* each box as tall as its own text, never padded to the taller */
 .ans-side { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
 .ans-side.g .ans-h { color: var(--gain); } .ans-side.r .ans-h { color: var(--loss); }
 .ans-empty { margin-top: 8px !important; color: var(--muted); }
@@ -266,3 +266,15 @@
 /* a plan line: quiet, one line, the plan named as the site's other plan lines do */
 .ans-plan { color: var(--muted); }
 .ans-plan-lab { display: inline-block; margin-right: 4px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); color: var(--text); font-weight: 600; }
+.ans-src-open { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+@container ans (max-width: 520px) {
+  /* what moved the profit on a phone: name and figure on one line, a thin bar under them */
+  .ans-br { row-gap: 2px; } .ans-br-track { height: 6px; } .ans-br-track::before { top: -2px; bottom: -2px; }
+  .ans-doc .ans-bridge ul { gap: 8px; }
+}
+.ans-tiles-when { margin: 0 0 -10px; color: var(--muted); font-size: var(--fs-14); font-weight: 600; }   /* the cards' shared period, said once */
+@container ans (max-width: 620px) {
+  /* the label-above drawing: its first column starts at the left edge, head and values alike (a right-aligned head over a left-starting value
+     reads as a head over nothing) */
+  .ans-doc .use-measures > table.ans-measures thead th:first-child, .ans-doc .use-measures > table.ans-measures tr:not(.ans-nrow):not(.ans-grp):not(.ans-mrow2) > td:first-child { text-align: left !important; }
+}
