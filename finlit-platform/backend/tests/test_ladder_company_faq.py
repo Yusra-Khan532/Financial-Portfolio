@@ -7,11 +7,15 @@ import pytest
 from finlit.ask import companies, explain, ladder
 from test_ladder_learn_asked import GW, piece
 
-COMPANIES = {"Vega Glass": "VEGAGLASS", "Udaan Waste": "UDAANW"}
+COMPANIES = {"Vega Glass": "VEGAGLASS", "Udaan Waste": "UDAANW", "VCEM": "VCEM", "BLS": "BLS"}
 
 
 async def fake_named_in(gw, question, limit=2, skip=None):
     return [s for n, s in COMPANIES.items() if n.lower() in (question or "").lower()][:limit]
+
+
+async def fake_load(gw):
+    return [(companies.name_key(n) or companies.norm(n), s, False) for n, s in COMPANIES.items()], set(COMPANIES.values())
 
 
 VEGA_FAQ = piece("Glass - Consumer", "Questions people ask › Who owns Vega Glass, and are promoter shares pledged?",
@@ -28,6 +32,7 @@ PLEDGE_FAQ = piece("Shareholding", "Questions people ask › What does a promote
 @pytest.fixture(params=["off", "on"])
 def switch(request, monkeypatch):
     monkeypatch.setattr(companies, "named_in", fake_named_in)
+    monkeypatch.setattr(companies, "load", fake_load)
     if request.param == "on":
         monkeypatch.setenv(explain.ENV, "on")
     else:
@@ -87,3 +92,23 @@ async def test_a_company_s_line_never_leads_a_question_that_names_no_company(swi
     assert gone == [line] and got == ["From FinLit Learn:", other]
     kept, none = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", line], "How did Vega Glass do?", 0.0)
     assert none == [] and kept == ["From FinLit Learn:", line]                          # the question names that company: it stands
+
+
+async def test_an_industry_line_naming_its_makers_or_an_agency_sharing_a_symbol_still_leads(switch):
+    cement = ("- Cement & Cement Products, profitability and margins: the operating margin of 19 cement companies was 14.4% in Jul–Sep 2026, "
+              "and VCEM's slid every quarter. (FinLit Learn: Cement › Margins · 18 Dec 2026, finlitventures.com/learn/c#m)")
+    got, gone = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", cement], "How did the cement industry do in the latest quarter?", 0.0)
+    assert gone == [] and got == ["From FinLit Learn:", cement]
+    agency = ("- Four sets of official Vegaland figures show how its economy is doing: output, and jobs and prices from the BLS. "
+              "(FinLit Learn: Vegaland › Economy · 18 Dec 2026, finlitventures.com/learn/v#e)")
+    got, gone = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", agency], "Is the Vegaland economy slowing?", 0.0)
+    assert gone == [] and got == ["From FinLit Learn:", agency]
+    pair = ("- **Is the Vegaland economy slowing?** Jobs figures from the BLS slowed. (FinLit Learn: Vegaland › Questions people ask › "
+            "Is the Vegaland economy slowing? · 18 Dec 2026, finlitventures.com/learn/v#faq)")
+    got, gone = await ladder.company_line_lead(GW([]), ["From FinLit Learn:", pair], "Which data show the Vegaland jobs market?", 0.0)
+    assert gone == []                                                                    # a FAQ pair is judged by closest_on_subject, not here
+
+
+def test_without_names_takes_out_only_the_names():
+    assert ladder.without_names("Vega Holidays runs four parks on holiday weekends", ["vega holidays"]) == "runs four parks on holiday weekends"
+    assert ladder.without_names("The BLS counts jobs", ["BLS"]) == "the counts jobs"
