@@ -17,12 +17,12 @@
    "display": "54%"
   },
   "b.1": {
-   "value": "₹1,722 Cr",
+   "value": "₹1,722 crore",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s2",
-   "display": "₹1,722 Cr"
+   "display": "₹1,722 crore"
   },
   "q.rev.now": {
    "value": 20614.0,
@@ -740,8 +740,8 @@
    "left": {
     "title": "Strengths",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years.",
-     "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher; what lies behind it is told above."
+     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
+     "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },
    "right": {
@@ -764,7 +764,7 @@
      "why": "Interest took {q.fins.now} of operating profit this quarter."
     },
     {
-     "measure": "Why the margin rose: the notes on revenue and costs in the results filing.",
+     "measure": "Whether the operating margin stays this high.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     }
    ]

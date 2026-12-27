@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from ..learn import pack
 from . import answerdoc as D
 
-SECTIONS = ("cos", "quarter", "profit", "bs", "money", "drivers", "risk", "watch")
+SECTIONS = ("cos", "quarter", "profit", "bs", "money", "drivers", "policy", "risk", "watch")
 _H3 = re.compile(r"<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|\Z)", re.S)
 _LINK = re.compile(r'<a [^>]*href="/stocks/([^"#?]+)[^"]*"[^>]*>(.*?)</a>', re.S)
 _LIVE = re.compile(r'<span class="lv"[^>]*>(.*?)</span>', re.S)
@@ -317,7 +317,7 @@ def as_cells(doc: Any, words: str, period: str, src: str, stem: str) -> str:
 
     def cell(m: "re.Match[str]") -> str:
         cid = f"{stem}{len(made)}"
-        made[cid] = D.cell(m.group(0), "text", period, src)
+        made[cid] = D.cell(re.sub(r"\bCr\b", "crore", m.group(0)), "text", period, src)
         return "{" + cid + "}"
     text = _FIGURE.sub(cell, text)
     text = re.sub("\x00(.)\x00", lambda m: keep[ord(m.group(1)) - 0xE000], text)

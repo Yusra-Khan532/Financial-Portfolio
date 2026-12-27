@@ -9,12 +9,12 @@
  "private": false,
  "cells": {
   "r0.0": {
-   "value": "₹1.48 lakh Cr",
+   "value": "₹1.48 lakh crore",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s1",
-   "display": "₹1.48 lakh Cr"
+   "display": "₹1.48 lakh crore"
   },
   "r0.1": {
    "value": "60%",
@@ -25,20 +25,20 @@
    "display": "60%"
   },
   "r0.2": {
-   "value": "₹8.54 lakh Cr",
+   "value": "₹8.54 lakh crore",
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
    "source": "s1",
-   "display": "₹8.54 lakh Cr"
+   "display": "₹8.54 lakh crore"
   },
   "w0.0": {
-   "value": "₹1.48 lakh Cr",
+   "value": "₹1.48 lakh crore",
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
    "source": "s4",
-   "display": "₹1.48 lakh Cr"
+   "display": "₹1.48 lakh crore"
   },
   "w0.1": {
    "value": "8.7%",

@@ -7,11 +7,32 @@
   "name": "Price-to-earnings ratio (P/E)"
  },
  "private": false,
- "cells": {},
+ "cells": {
+  "real.titan": {
+   "value": 60.4,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s2",
+   "display": "60.4 times"
+  },
+  "real.hdfcbank": {
+   "value": 16.6,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s3",
+   "display": "16.6 times"
+  }
+ },
  "blocks": [
   {
    "kind": "verdict",
    "text": "The P/E ratio tells you how many rupees people pay for each rupee a company earns in a year. It says more about an IT company than about a bank, which needs a second measure beside it."
+  },
+  {
+   "kind": "scope",
+   "text": "The real companies' figures are for the last 12 months, at the latest price."
   },
   {
    "kind": "definition",
@@ -70,6 +91,60 @@
       },
       "with": {
        "text": "Price-to-book (P/B), bad loans and return on assets."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Real companies, at the latest price",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "kind",
+     "label": "Kind",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "pe",
+     "label": "P/E",
+     "type": "multiple",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Titan Company"
+      },
+      "kind": {
+       "text": "Consumer company"
+      },
+      "pe": {
+       "cell": "real.titan"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "HDFC Bank"
+      },
+      "kind": {
+       "text": "Bank"
+      },
+      "pe": {
+       "cell": "real.hdfcbank"
       }
      }
     }
@@ -140,6 +215,16 @@
      "id": "s1",
      "name": "FinLit Glossary: Price-to-earnings ratio (P/E)",
      "link": "/glossary#price-to-earnings-ratio-p-e"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, ratios, Titan Company",
+     "link": "/stocks/TITAN#ratios"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, ratios, HDFC Bank",
+     "link": "/stocks/HDFCBANK#ratios"
     }
    ]
   },

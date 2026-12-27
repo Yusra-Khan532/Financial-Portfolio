@@ -8,6 +8,7 @@ from test_answer_fill import block
 
 from finlit.ask import answeradvice as V
 from finlit.ask import answerdoc as D
+from finlit.ask import companywords as W
 
 ADVISES = re.compile(r"\b(?:you should|we recommend|good (?:buy|time|entry)|worth buying|undervalued|overvalued|cheap|expensive|attractive|avoid|accumulate|upside|downside)\b", re.I)
 
@@ -18,7 +19,9 @@ def test_both_sides_are_told_and_nothing_is_advised(sym, q):
     doc = V.advice(who(sym), q)
     text = D.to_text(doc)
     assert D.validate(doc) == [] and [b["kind"] for b in doc["blocks"]][:3] == ["verdict", "scope", "twosides"]
-    assert first(doc).startswith("FinLit gives no price target" if "target" in q else "FinLit describes and doesn't advise") and "This is not advice." in text
+    # the substance first and the limit last: the wording asked for on 27 Dec 2026, before this file was merged
+    assert (first(doc).startswith("FinLit gives no price target") if "target" in q else first(doc).endswith("The choice is yours: FinLit describes, it doesn't advise.")) and "This is not advice." in text
+    assert "figures don't show why" not in text and len(first(doc).split()) <= 45
     assert not ADVISES.search(text) and not D.CAUSAL.search(text)
     sides = block(doc, "twosides")
     assert (sides["left"]["title"], sides["right"]["title"]) == ("What stands for it", "What stands against it")
@@ -39,13 +42,53 @@ def test_no_document_without_years():
     assert V.advice(w) is None
 
 
-def test_line_one_carries_the_price_the_quarter_and_both_sides():
-    from test_answer_about import who
+def told(sym, **more):
+    w = {**who(sym), "words": W.company_words(sym, ("free", "paid")), **more}
+    return w, V.advice(w, "Should I buy it?")
 
-    from finlit.ask import answeradvice as A
-    w = who("TITAN")
-    doc = A.advice(w, "Should I buy Titan?")
-    line = D.said(doc["blocks"][0]["text"], doc["cells"])
-    assert "60.4 times a year's profit" in line and "rose 113.7%" in line and "For it:" in line and "Against it:" in line and len(line.split()) <= 45
+
+def side(doc, s):
+    return [D.said(p, doc["cells"]) for p in block(doc, "twosides")[s]["points"]]
+
+
+def test_line_one_is_what_it_is_best_at_the_price_and_the_main_point_against_it():
+    w, doc = told("TITAN")
+    assert first(doc) == ("Titan Company's operating profit rose 59.1% in the latest quarter. Its price is 60.4 times a year's profit. "
+                          "The main point against it is its other income: 27.2% of the Sep 2026 quarter's profit before tax. The choice is yours: FinLit describes, it doesn't advise.")
     w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
-    assert A._history(w) == (61.0, 80.1, "FY23 to FY26") and A._history(who("DIXON")) is None and D.validate(A.advice(w, "Should I buy Titan?")) == []
+    assert V._history(w) == (61.0, 80.1, "FY23 to FY26") and V._history(who("DIXON")) is None
+    doc = V.advice(w, "Should I buy Titan?")
+    assert "below its range since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "Against it: " in first(doc) and D.validate(doc) == []
+
+
+def test_each_side_is_specific_and_from_the_company_s_own_report():
+    _, dixon = told("DIXON")
+    against = side(dixon, "right")
+    assert against[0] == "Dixon's phone incentive has ended, and its operating margin was 2.7% in Jul\u2013Sep 2026." and any("Aditya Infotech" in p for p in against)
+    assert side(dixon, "left")[0] == "Sales in FY26 were 7.6 times the FY21 figure, and grew every year."
+    _, titan = told("TITAN")
+    assert any("27.2%, came from other income" in p for p in side(titan, "right")) and any("excluding a non-operating fair-value gain rose 54%" in p for p in side(titan, "left"))
+    assert "Whether profit holds up without other income" in block(titan, "points")["items"][0]["claim"] and len(block(titan, "points")["items"]) == 3
+
+
+def test_a_debt_is_never_a_strength_and_a_fall_never_stands_for_it():
+    for s in NAMES:
+        _, doc = told(s)
+        assert D.validate(doc) == [] and len(block(doc, "twosides")["left"]["points"]) <= 3
+        assert not any(re.search(r"\b(?:owes?|fell|loss|negative|narrowed|exposed)\b", p) for p in side(doc, "left")), s
+        assert not any(re.search(r"\b(?:largest|highest|not exposed)\b", p) for p in side(doc, "right")), s
+
+
+def test_the_peers_middle_figure_stands_beside_each_ratio_with_its_day():
+    peers = {"figures": {k: {"pe": v, "debt_to_equity": 0.5, "as_of": "2026-12-24"} for k, v in (("A", 30.2), ("B", 41.0), ("C", 55.0), ("TITAN", 60.0))}}
+    _, doc = told("TITAN", peers=peers)
+    rows = {r["cells"]["name"]["text"]: r["cells"]["peers"] for r in block(doc, "table")["rows"]}
+    assert doc["cells"][rows["P/E"]["cell"]]["value"] == 41.0 and doc["cells"]["peer.pe"]["period"] == "as of 24 Dec 2026" and rows["Return on capital (ROCE)"] == {"blank": "not held"}
+    peers["figures"].pop("C")
+    _, doc = told("TITAN", peers=peers)                              # two are no group
+    assert "peers" not in block(doc, "table")["rows"][0]["cells"]
+
+
+def test_a_free_member_s_answer_holds_nothing_of_the_paid_report():
+    free = V.advice({**who("DIXON"), "words": W.company_words("DIXON", ("free",))}, "Should I buy it?")
+    assert D.validate(free) == [] and "incentive" not in D.to_text(free) and "FinLit Learn" not in D.to_text(free)

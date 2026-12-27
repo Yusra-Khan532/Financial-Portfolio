@@ -11,7 +11,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "ROE: profit after tax divided by average shareholders' equity; it measures profit generated from owners' funds. ROCE: EBIT divided by capital employed; it measures operating return on long-term capital."
+   "text": "ROE asks how much profit the owners' own money makes; ROCE asks how much all the money in the business makes, borrowed money too."
   },
   {
    "kind": "table",
@@ -41,27 +41,13 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "What it is"
-      },
-      "a": {
-       "text": "Profit after tax divided by average shareholders' equity; it measures profit generated from owners' funds."
-      },
-      "b": {
-       "text": "EBIT divided by capital employed; it measures operating return on long-term capital."
-      }
-     }
-    },
-    {
-     "good": "none",
-     "cells": {
-      "name": {
        "text": "Worked out as"
       },
       "a": {
-       "text": "ROE % = Net profit ÷ Average shareholders' equity, as a percentage"
+       "text": "Net profit ÷ the owners' money (average of the year)"
       },
       "b": {
-       "text": "ROCE % = EBIT ÷ (Shareholders' equity + Debt), as a percentage"
+       "text": "Profit before interest and tax ÷ the owners' money and debt together"
       }
      }
     },
@@ -69,31 +55,73 @@
      "good": "none",
      "cells": {
       "name": {
-       "text": "Why it matters"
+       "text": "What it counts"
       },
       "a": {
-       "text": "It shows whether owners' money is being used well; a business that earns more on each rupee can grow without asking for more."
+       "text": "Profit after interest and tax: what is left for the owners."
       },
       "b": {
-       "text": "Unlike ROE, it cannot be boosted by borrowing, so it is a fairer test of the business itself."
+       "text": "Profit before interest and tax: what the business makes for everyone who put money in."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "What it leaves out"
+      },
+      "a": {
+       "text": "How much of the business runs on borrowed money."
+      },
+      "b": {
+       "text": "What the borrowing costs, and tax."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "When they part"
+      },
+      "a": {
+       "text": "Higher than ROCE when borrowed money earns more than its interest."
+      },
+      "b": {
+       "text": "Higher than ROE when tax and interest take much of the profit."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "For a bank"
+      },
+      "a": {
+       "text": "The one to read: borrowing money is its business."
+      },
+      "b": {
+       "text": "Not used."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "For a factory"
+      },
+      "a": {
+       "text": "Read it with debt beside it."
+      },
+      "b": {
+       "text": "The one to read first: it can't be lifted by borrowing."
       }
      }
     }
    ]
-  },
-  {
-   "kind": "definition",
-   "term": "Return on equity (ROE)",
-   "text": "ROE, worked through once.",
-   "source": "s1",
-   "example": "Net profit for the year: ₹120 Cr. Shareholders' equity: ₹900 Cr at the start of the year, ₹1,100 Cr at the end. Average equity: (₹900 Cr + ₹1,100 Cr) ÷ 2 = ₹1,000 Cr. ROE by the formula: ₹120 Cr ÷ ₹1,000 Cr × 100 = 12.0%."
-  },
-  {
-   "kind": "definition",
-   "term": "Return on capital employed (ROCE)",
-   "text": "ROCE, worked through once.",
-   "source": "s2",
-   "example": "Profit before interest and tax (EBIT): ₹300 Cr. Shareholders' equity ₹1,200 Cr and debt ₹300 Cr: ₹1,500 Cr together. ROCE by the formula: ₹300 Cr ÷ ₹1,500 Cr × 100 = 20.0%."
   },
   {
    "kind": "sources",

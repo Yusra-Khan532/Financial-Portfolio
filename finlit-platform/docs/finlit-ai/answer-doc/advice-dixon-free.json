@@ -26,38 +26,6 @@
    "display": "₹14,855 crore",
    "short": "14,855"
   },
-  "q.rev.chg": {
-   "value": 46.7,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+46.7%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.rev.now",
-     "q.rev.then"
-    ]
-   }
-  },
-  "q.rev.by": {
-   "value": 46.7,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "46.7%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.rev.chg"
-    ]
-   }
-  },
   "q.op.now": {
    "value": 596.82,
    "unit": "inr_cr",
@@ -77,38 +45,6 @@
    "loss": true,
    "display": "₹561 crore",
    "short": "561"
-  },
-  "q.op.chg": {
-   "value": 6.3,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "+6.3%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "q.op.now",
-     "q.op.then"
-    ]
-   }
-  },
-  "q.op.by": {
-   "value": 6.3,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "6.3%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "q.op.chg"
-    ]
-   }
   },
   "q.tax.now": {
    "value": 121.48,
@@ -278,19 +214,45 @@
    "source": "s2",
    "display": "0.1 times"
   },
-  "y.n.steps": {
-   "value": 5,
-   "unit": "count",
-   "period": "FY21 to FY26",
-   "basis": null,
+  "y.rev.now": {
+   "value": 48872.8,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
    "source": "s3",
-   "display": "5"
+   "display": "₹48,873 crore",
+   "short": "48,873"
+  },
+  "y.rev.then": {
+   "value": 6448.17,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "₹6,448 crore",
+   "short": "6,448"
+  },
+  "y.rev.times": {
+   "value": 7.6,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s3",
+   "display": "7.6 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.rev.now",
+     "y.rev.then"
+    ]
+   }
   }
  },
  "blocks": [
   {
    "kind": "verdict",
-   "text": "FinLit describes and doesn't advise. The price is {q.pe.now} a year's profit. Net profit fell {q.np.by} on the year in the Sep 2026 quarter. For it: sales grew from FY21 to FY26. Against it: sales moved far more than operating profit."
+   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure. Its price is {q.pe.now} a year's profit. Against it: net profit fell {q.np.by} in the Sep 2026 quarter. The choice is yours: FinLit describes, it doesn't advise."
   },
   {
    "kind": "scope",
@@ -301,19 +263,20 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years."
+     "Sales in FY26 were {y.rev.times} the FY21 figure, and grew every year."
     ]
    },
    "right": {
     "title": "What stands against it",
     "points": [
-     "In the Sep 2026 quarter: sales moved far more than operating profit. Sales were {q.rev.by} higher and operating profit {q.op.by} higher; FinLit's figures don't show why."
+     "Its operating margin fell to {q.opm.now} in the Sep 2026 quarter, from {q.opm.then} a year earlier.",
+     "Net profit fell {q.np.by} in the Sep 2026 quarter on a year earlier."
     ]
    }
   },
   {
    "kind": "table",
-   "title": "What is paid, and for what",
+   "title": "What is paid, and for what, last 12 months",
    "columns": [
     {
      "key": "name",
@@ -326,12 +289,6 @@
      "label": "Now",
      "type": "number",
      "priority": 1
-    },
-    {
-     "key": "when",
-     "label": "Period",
-     "type": "text",
-     "priority": 3
     },
     {
      "key": "means",
@@ -350,9 +307,6 @@
       "now": {
        "cell": "q.pe.now"
       },
-      "when": {
-       "text": "last 12 months"
-      },
       "means": {
        "text": "The share price against a year's profit: a higher number means more is paid for each rupee of it."
       }
@@ -366,9 +320,6 @@
       },
       "now": {
        "cell": "q.roce.now"
-      },
-      "when": {
-       "text": "last 12 months"
       },
       "means": {
        "text": "The yearly profit made on the money put into the business."
@@ -384,9 +335,6 @@
       "now": {
        "cell": "q.debt_to_equity.now"
       },
-      "when": {
-       "text": "last 12 months"
-      },
       "means": {
        "text": "What is borrowed for each rupee of the owners' money."
       }
@@ -399,16 +347,16 @@
    "title": "What the decision depends on",
    "items": [
     {
+     "claim": "Whether its operating margin gets back to {q.opm.then}.",
+     "meaning": "It was {q.opm.now} in the Sep 2026 quarter: each further point of margin is one more rupee kept from every hundred of sales."
+    },
+    {
      "claim": "How much growth the price already counts on: it is {q.pe.now} a year's profit.",
      "meaning": "The more is paid for each rupee of profit, the more the profit has to grow to match it."
     },
     {
-     "claim": "How long the money can stay invested.",
-     "meaning": "A share price can stay below what was paid for it for years, even when the company does well."
-    },
-    {
-     "claim": "How much of the whole is in one company, or one kind of business.",
-     "meaning": "A bad year for one company matters more when it is a large part of the money."
+     "claim": "How long the money can stay invested, and how much of the whole is in one company.",
+     "meaning": "A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money."
     }
    ]
   },
@@ -421,7 +369,7 @@
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {
-     "measure": "Why the margin fell: the notes on revenue and costs in the results filing.",
+     "measure": "Whether the operating margin recovers.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     },
     {

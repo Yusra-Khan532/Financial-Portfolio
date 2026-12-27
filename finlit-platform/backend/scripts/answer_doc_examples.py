@@ -66,9 +66,9 @@ def files() -> dict:
     demo = ROOT.parent / "frontend" / "public" / "demo" / "RELIANCE"            # the site's own demo company, as saved on 29 Sep 2026
     docs["move-reliance"] = answermove.move("RELIANCE", "Reliance Industries", json.loads((demo / "price-1Y.json").read_text()), None,
                                             json.loads((demo / "events.json").read_text()), "Why did Reliance fall last month?")
-    docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?")
+    docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?", {"TITAN": about["TITAN"]["ratios"], "HDFCBANK": about["HDFCBANK"]["ratios"]})
     docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?")
-    docs["concept-cement-earns"] = answerconcept.earns("cement", {})
+    docs["concept-cement-earns"] = answerconcept.earns("cement", {}, companywords.company_words("ULTRACEMCO", PAID))
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

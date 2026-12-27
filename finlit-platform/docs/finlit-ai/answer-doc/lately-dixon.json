@@ -390,7 +390,7 @@
      "why": "It made up {q.ois.now} of profit before tax this quarter."
     },
     {
-     "measure": "Why the margin fell: the notes on revenue and costs in the results filing.",
+     "measure": "Whether the operating margin recovers.",
      "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
     },
     {

@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import companywords as W
 
 _JUDGES = re.compile(r"\b(?:cheap|expensive|undervalued|overvalued|good|bad|buy|sell)\b", re.I)
 _EXAMPLE = re.compile(r"^(?:for example|for instance|e\.g\.)", re.I)
@@ -61,6 +62,20 @@ READING: Dict[str, Tuple[str, List[Tuple[str, str, str]], List[Tuple[str, str, s
         [("A rising margin can mean", "Prices rose faster than costs.", "Or that a costly part of the business was sold."),
          ("A falling margin can mean", "Costs rose faster than prices.", "Or that new shops or plants have yet to fill.")]),
 }
+# two terms members ask to tell apart: (the opening line, [(what is set side by side, the first, the second)])
+APART: Dict[Tuple[str, str], Tuple[str, List[Tuple[str, str, str]]]] = {
+    ("return-on-equity-roe", "return-on-capital-employed-roce"): (
+        "ROE asks how much profit the owners' own money makes; ROCE asks how much all the money in the business makes, borrowed money too.",
+        [("Worked out as", "Net profit \u00f7 the owners' money (average of the year)", "Profit before interest and tax \u00f7 the owners' money and debt together"),
+         ("What it counts", "Profit after interest and tax: what is left for the owners.", "Profit before interest and tax: what the business makes for everyone who put money in."),
+         ("What it leaves out", "How much of the business runs on borrowed money.", "What the borrowing costs, and tax."),
+         ("When they part", "Higher than ROCE when borrowed money earns more than its interest.", "Higher than ROE when tax and interest take much of the profit."),
+         ("For a bank", "The one to read: borrowing money is its business.", "Not used."),
+         ("For a factory", "Read it with debt beside it.", "The one to read first: it can't be lifted by borrowing.")])}
+# large, widely known companies of three kinds, shown with the P/E of the day: a real case of a higher and a lower one, and no choice of a better one
+REAL = (("TITAN", "Titan Company", "Consumer company"), ("INFY", "Infosys", "IT company"), ("HDFCBANK", "HDFC Bank", "Bank"))
+
+
 _KINDS = ((re.compile(r"\bbanks?\b|\bnbfcs?\b|\blenders?\b|\bfinance compan", re.I), ("Bank or finance company",)),
           (re.compile(r"\b(?:IT|software|tech(?:nology)?) (?:compan|firm|stock|service)|\bIT\b", 0), ("IT company", "IT or consumer company")),
           (re.compile(r"\b(?:cement|metals?|steel|chemicals?)\b", re.I), ("Cement, metal or chemical company", "Factory or plant owner")),
@@ -121,7 +136,25 @@ def _close(doc: F._Doc, kind_id: str, name: str, blocks: Sequence[Optional[Dict[
             "blocks": [*kept, {"kind": "sources", "items": doc.sources}, {"kind": "followups", "items": [{"text": f} for f in follow]}]}
 
 
-def term(t: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
+def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The P/E today of companies everyone knows, the highest first; None with fewer than two held for the same span."""
+    got = []
+    for sym, name, kind in REAL:
+        r = (((held.get(sym) or {}).get("latest") or {}).get("pe") or {}) if isinstance(held.get(sym), dict) else {}
+        if isinstance(r.get("value"), (int, float)) and r["value"] > 0 and r.get("period"):
+            got.append((round(float(r["value"]), 1), sym, name, kind, str(r["period"])))
+    if len(got) < 2 or len({g[4] for g in got}) != 1:
+        return None
+    rows = []
+    for v, sym, name, kind, span in sorted(got, reverse=True):
+        cid = f"real.{sym.lower()}"
+        doc.cells[cid] = D.cell(v, "x", "last 12 months" if span == "TTM" else span, doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios"))
+        rows.append({"good": "none", "cells": {"name": {"text": name}, "kind": {"text": kind}, "pe": {"cell": cid}}})
+    return {"kind": "table", "title": "Real companies, at the latest price", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "kind", "label": "Kind", "type": "text", "priority": 2},
+                                                                                       {"key": "pe", "label": "P/E", "type": "multiple", "priority": 1}], "rows": rows}
+
+
+def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """What a term means: the answer in one line, the way it is worked out with an example, how to read it, and for the best-known measures how each
     kind of company is read. None when the entry has no line without a figure."""
     doc = F._Doc()
@@ -146,7 +179,8 @@ def term(t: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     # the entry's own meaning where the opening line is ours; else why it matters, as the meaning is already said
     given = _definition(t, src, meaning if held else why or how)
     read = " ".join(x for x in ((why, how) if held else (how,)) if x and x != (given or {}).get("text"))
-    return _close(doc, str(t["id"]), str(t["term"]), [{"kind": "verdict", "text": lead}, given, table, both, {"kind": "howtoread", "text": read} if read else None],
+    case = _real(doc, real) if real and t.get("id") == "price-to-earnings-ratio-p-e" else None
+    return _close(doc, str(t["id"]), str(t["term"]), [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": "The real companies' figures are for the last 12 months, at the latest price."} if case else None, given, table, case, both, {"kind": "howtoread", "text": read} if read else None],
                   [f"Show {short} over five years for a company", f"Which other measures are read with {short}?"] if held else [f"Show me an example of {short} from a listed company", f"Why does {short} matter to an investor?"])
 
 
@@ -154,6 +188,15 @@ def difference(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[Dict[str, Any]]
     """Two terms side by side, with a worked example of each that has one."""
     doc = F._Doc()
     pair = (a, b)
+    for ids, (lead, told) in APART.items():
+        if {a.get("id"), b.get("id")} == set(ids):
+            flip = a.get("id") != ids[0]
+            names = [_short_name(t) for t in pair]
+            for t in pair:
+                _source(doc, t)
+            return _close(doc, f"{a['id']}-{b['id']}"[:80], f"{names[0]} and {names[1]}", [{"kind": "verdict", "text": lead},
+                          _table(f"{names[0]} and {names[1]}, side by side", (("name", ""), ("a", names[0]), ("b", names[1])), [(n, y, x) if flip else (n, x, y) for n, x, y in told])],
+                          [f"What is {names[0]}?", f"What is {names[1]}?"])
     means = [_plain(t.get("meaning")) for t in pair]
     if a.get("id") == b.get("id") or not all(means):
         return None
@@ -182,7 +225,7 @@ _ASKS = re.compile(r"\bwhat (?:is|are|does|do) (?:an? |the )?(?P<t>[\w/&' ()-]{2
 _READS = re.compile(r"^(?:\s*(?:and )?(?:how|why) (?:should|do|does|is|are|can|must) (?:i|you|we|it|one|an investor)\b.{0,120})?\s*$", re.I)
 
 
-def about(question: str) -> Optional[Dict[str, Any]]:
+def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """The document for a question about one term or two; None when it asks for anything the Glossary does not answer (dated cases, a company)."""
     from . import cards
     q = " ".join((question or "").split())
@@ -193,7 +236,7 @@ def about(question: str) -> Optional[Dict[str, Any]]:
     if t is None:
         m = _ASKS.search(q)
         t = cards.term_of(m.group("t")) if m and _READS.match(m.group("rest")) else None
-    return term(t, q) if t else None
+    return term(t, q, real) if t else None
 
 
 # ------------------------------------------------------------------------------------------------ one company's results on both bases
@@ -254,6 +297,7 @@ def bases(name: str, sym: str, alone: Any, whole: Any, t: Dict[str, Any], lender
 # Cement first: the parts are those of FinLit's own industry page, in this file's words. A made-up tonne, then what the companies filed.
 EARNS: Dict[str, Dict[str, Any]] = {"cement": {
     "is": re.compile(r"\bcement\b", re.I),
+    "real": re.compile(r"\bEBITDA per tonne (?:was )?\u20b9"),
     "name": "Cement and cement products", "page": "/learn/sectors/construction-materials/cement-cement-products",
     # large listed makers, in a fixed order whatever they filed; Ambuja's figures hold ACC's, so ACC is not beside it
     "companies": (("ULTRACEMCO", "UltraTech Cement"), ("AMBUJACEM", "Ambuja Cements"), ("SHREECEM", "Shree Cement"), ("JKCEMENT", "JK Cement"), ("DALBHARAT", "Dalmia Bharat")),
@@ -276,7 +320,14 @@ def business(question: str) -> Optional[str]:
     return next((k for k, e in EARNS.items() if e["is"].search(question or "")), None)
 
 
-def earns(key: str, filed: Dict[str, Any]) -> Dict[str, Any]:
+def _example(doc: F._Doc, e: Dict[str, Any], words: Any) -> Optional[Dict[str, Any]]:
+    """One company's own figure for it, from FinLit's report: the sentence that names its quarter."""
+    held = next((s for s in (words or {}).get("said") or [] if e["real"].search(s["text"]) and s["quarters"] and s["section"] == "cos"), None)
+    text = held["text"] if held else ""
+    return {"kind": "quote", "title": f"A real case: {e['companies'][0][1]}", "items": [{"text": text, "speaker": f"FinLit's report on {held['report']}, for {held['quarters'][0]}", "source": W.sourced(doc, held)}]} if held else None
+
+
+def earns(key: str, filed: Dict[str, Any], words: Any = None) -> Dict[str, Any]:
     """How one kind of company earns: the sum, a made-up example, what moves each part, and what the companies filed. `filed` is the KPI registry's
     answer by symbol; only a figure with its quarter, its document and its link is shown."""
     e = EARNS[key]
@@ -313,8 +364,9 @@ def earns(key: str, filed: Dict[str, Any]) -> Dict[str, Any]:
         used = {v["cell"] for r in rows[:3] for v in r["cells"].values() if "cell" in v}
         doc.cells = {k: c for k, c in doc.cells.items() if k in used}
         doc.sources = [s for s in doc.sources if s["id"] == src or s["id"] in {c["source"] for c in doc.cells.values()}]
+    real = _example(doc, e, words) if table is None else None
     return _close(doc, f"earns-{key}", e["name"], [
         {"kind": "verdict", "text": e["lead"]}, {"kind": "scope", "text": "The newest quarter each company has filed; figures as each company prints them."} if table else None,
         {"kind": "definition", "term": e["measures"][-1][1], "text": e["text"], "source": src, "formula": e["formula"], "example": e["example"]},
-        _table("What moves each part", (("part", "Part"), ("is", "What it is"), ("moves", "What moves it")), e["parts"]), table,
-        {"kind": "howtoread", "text": e["note"]} if table else {"kind": "nothold", "text": "FinLit doesn't hold enough filed figures for each tonne to set companies side by side here."}], e["follow"])
+        _table("What moves each part", (("part", "Part"), ("is", "What it is"), ("moves", "What moves it")), e["parts"]), table, real,
+        {"kind": "howtoread", "text": e["note"]} if table else None], e["follow"])

@@ -236,7 +236,7 @@ def test_sales_and_profit_far_apart_is_one_point_and_no_guess_at_the_reason():
         doc = results(sym)
         jump = [p for p in points(doc, "right") if p.startswith("Sales rose but operating profit fell")]
         assert len(jump) == 1 and "don't show why" in jump[0] and not any("kept" in p or "outran" in p for p in points(doc, "right"))
-        assert any("Why the margin fell" in i["measure"] for i in block(doc, "watch")["items"])
+        assert any("Whether the operating margin recovers" in i["measure"] for i in block(doc, "watch")["items"])
 
 
 def test_a_fall_in_other_income_is_never_told_as_good():

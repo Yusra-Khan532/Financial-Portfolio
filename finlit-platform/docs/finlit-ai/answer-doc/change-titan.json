@@ -631,102 +631,6 @@
    "basis": null,
    "source": "s3",
    "display": "5"
-  },
-  "y.np.chg": {
-   "value": 418.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+418.4%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.np.now",
-     "y.np.then"
-    ]
-   }
-  },
-  "y.np.by": {
-   "value": 418.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "418.4%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.np.chg"
-    ]
-   }
-  },
-  "y.rev.chg": {
-   "value": 304.7,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+304.7%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.rev.now",
-     "y.rev.then"
-    ]
-   }
-  },
-  "y.rev.by": {
-   "value": 304.7,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "304.7%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.rev.chg"
-    ]
-   }
-  },
-  "y.op.chg": {
-   "value": 384.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "signed": true,
-   "display": "+384.4%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "y.op.now",
-     "y.op.then"
-    ]
-   }
-  },
-  "y.op.by": {
-   "value": 384.4,
-   "unit": "pct",
-   "period": "FY26 against FY21",
-   "basis": "consolidated",
-   "source": "s3",
-   "display": "384.4%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "y.op.chg"
-    ]
-   }
   }
  },
  "blocks": [
@@ -950,14 +854,15 @@
     "title": "What got stronger",
     "points": [
      "Sales grew from FY21 to FY26. They rose in every one of the {y.n.steps} years, to {y.rev.times} the FY21 figure.",
-     "Its operating margin is higher. Operating profit rose {y.op.by} while sales rose {y.rev.by}, FY21 to FY26.",
-     "Profit grew faster than sales. Net profit rose {y.np.by} and sales rose {y.rev.by}, FY21 to FY26."
+     "Its operating margin is higher. It was {y.opm.now} in FY26, against {y.opm.then} in FY21.",
+     "Profit grew faster than sales. Net profit was {y.np.times} the FY21 figure, and sales were {y.rev.times}."
     ]
    },
    "right": {
     "title": "What got weaker",
-    "points": [],
-    "emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."
+    "points": [
+     "Borrowings are larger. They were {y.debt.now} in FY26, and {y.debt.then} in FY21."
+    ]
    }
   },
   {

@@ -157,6 +157,12 @@ def _kept(x: Any) -> int:
     return 1 if m > w else -1
 
 
+def _both(y: _Years, one: str, two: str, name: str, other: str) -> str:
+    """Two lines as so many times their earlier figure, the one form used from twice up; '' when one of them is not."""
+    a, b = y.times(one), y.times(two)
+    return f"{name} was {a} the {y.first} figure, and {other} {'were' if other == 'sales' else 'was'} {b}." if a and b else ""
+
+
 def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
     """What the years show, as (stronger, how much it matters, the point): each with its two figures. `table`: the years stand in a table beside
     them, so a point that would only read two of its rows aloud is left out."""
@@ -176,9 +182,9 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
             y.own.put("n.ups", D.cell(sum(ups), "count", span, x.src))
             y.own.put("n.steps", D.cell(len(ups), "count", span, x.src))
             out.append((a > 0, 5, f"{sales} {'grew' if a > 0 else 'fell'} from {y.first} to {y.last}. {'They' if sales == 'Sales' else 'It'} {'rose in every one of the {n.steps} years' if all(ups) else 'rose in {n.ups} of the {n.steps} years'}" +
-                        (f", to {t} the {y.first} figure." if t and not table else ".")))
+                        (f", to {t} the {y.first} figure." if t else f", {abs(a) and x.by(top)} {'more' if a > 0 else 'less'} in all.")))
     if not table and not y.split and not y.bent and a is not None and b is not None and abs(a - b) >= 10:
-        out.append((b > a, 4, f"Profit grew {'faster' if b > a else 'more slowly'} than {sales.lower()}. Net profit {F._moved(b)} {x.by('np')} and {sales.lower()} {F._moved(a)} {x.by(top)}, {span}."
+        out.append((b > a, 4, f"Profit grew {'faster' if b > a else 'more slowly'} than {sales.lower()}. " + (_both(y, "np", top, "Net profit", sales.lower()) or f"Net profit {F._moved(b)} {x.by('np')} and {sales.lower()} {F._moved(a)} {x.by(top)}, {span}.")
                     if a > 0 and b > 0 else f"Profit and {sales.lower()} moved apart. Net profit {F._moved(b)} {x.by('np')} while {sales.lower()} {F._moved(a)} {x.by(top)}, {span}."))
     elif (x.v("np") or 0) < 0:
         out.append((False, 6, f"It made a loss in {y.last}. The net loss was {x.size('np')}."))
@@ -188,7 +194,9 @@ def _trend(y: _Years, table: bool = False) -> List[Tuple[bool, float, str]]:
         return out
     p, up = x.pct("op"), _kept(x)
     if up and p is not None and a is not None and not y.split and not table:
-        out.append((up > 0, 4.5, f"Its operating margin is {'higher' if up > 0 else 'lower'}. Operating profit {F._moved(p)} {x.by('op')} while sales {F._moved(a)} {x.by('rev')}, {span}."))
+        out.append((up > 0, 4.5, f"Its operating margin is {'higher' if up > 0 else 'lower'}. It was {x.c('opm')} in {y.last}, against {x.c('opm', 'then')} in {y.first}."))
+    if not table and unsure_debt(y.who) and (x.v("debt") or 0) >= 2 * (x.v("debt", "then") or 0) > 0:          # gold on loan may stand outside it: the amounts, and nothing concluded
+        out.append((False, 1, f"Borrowings are larger. They were {x.c('debt')} in {y.last}, and {x.c('debt', 'then')} in {y.first}."))
     debt, was, eq = x.v("debt"), x.v("debt", "then"), x.v("op")
     if debt is not None and was is not None and eq and not unsure_debt(y.who) and max(debt, was) >= eq and abs(debt - was) >= 0.25 * max(was, 1):
         out.append((debt < was, 5.5 if debt >= MANY * max(was, 1) else 3, f"It {'owes less' if debt < was else 'owes more'}. Borrowings were {x.c('debt')} in {y.last} and {x.c('debt', 'then')} in {y.first}, against an operating profit of {x.c('op')} in {y.last}."))
@@ -355,7 +363,7 @@ class _Base:
                 # less or more from other income is a reason for the quarter's profit, told above, and no strength or risk
                 f = next((f for f in self.found if f.good is good and not f.late and "other income" not in f.text.split(". ")[0]), None)
                 if f:
-                    said_why = f.text.replace(F.UNKNOWN, "what lies behind it is told above") if self.behind else f.text
+                    said_why = f.text.replace("; " + F.UNKNOWN, "")            # what is not known stands on neither side
                     pts.append(f"In the {self.s.x.period('now')} quarter: {self.s.words(C._low(said_why))}")
             out[side] = {"title": title, "points": pts[:4], **({} if pts else {"emptyWhy": "Nothing stood out here in the years and the quarter FinLit holds."})}
         return out if out["left"]["points"] or out["right"]["points"] else None

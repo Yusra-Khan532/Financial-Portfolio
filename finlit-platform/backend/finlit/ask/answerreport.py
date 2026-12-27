@@ -68,6 +68,8 @@ def _named(text: str, name: str) -> str:
         return text
     if re.match(r"(?:India's|Asia's|The|An?) (?:\w+[- ])?(?:largest|biggest|only|first|second-largest|third-largest)\b", text):
         return f"{name} is {text[0].lower() + text[1:] if not text.startswith(('India', 'Asia')) else text}"
+    if text.split()[0].lower() in W._VERBS:
+        return f"{name} {text[0].lower() + text[1:]}"
     return re.sub(r"\b(?:it|the company)\b", name, text, count=1) if re.search(r"\b(?:it|the company)\b", text) else ""
 
 

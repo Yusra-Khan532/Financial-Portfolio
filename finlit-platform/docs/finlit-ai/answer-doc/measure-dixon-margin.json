@@ -782,13 +782,13 @@
      "source": "s4"
     },
     {
-     "text": "Contract makers earn a few paise in the rupee, so a small cost rise or a lost order hits profit hard: Dixon's operating margin was 2.7% and Amber's 3.7% in Jul–Sep 2026, and Amber made a loss of ₹80 Cr.",
+     "text": "Dixon's phone incentive has ended, and its operating margin was 2.7% in Jul–Sep 2026, FinLit's report of 11 Dec 2026 notes.",
      "speaker": "FinLit's report on Consumer Durables, 18 Dec 2026",
      "source": "s5"
     },
     {
-     "text": "In Jul–Sep 2026 its revenue rose 46.7% to ₹21,794 Cr and its operating profit to ₹597 Cr, a margin of 2.7%, while net profit attributable to shareholders fell 48.7% to ₹344 Cr after a smaller fair-value gain on its Aditya Infotech stake than a year earlier.",
-     "speaker": "FinLit's report on Consumer Electronics, 21 Dec 2026",
+     "text": "Contract makers earn a few paise in the rupee, so a small cost rise or a lost order hits profit hard: Dixon's operating margin was 2.7% and Amber's 3.7% in Jul–Sep 2026, and Amber made a loss of ₹80 Cr.",
+     "speaker": "FinLit's report on Consumer Durables, 18 Dec 2026",
      "source": "s6"
     }
    ]
@@ -835,12 +835,18 @@
     },
     {
      "id": "s5",
-     "name": "FinLit Learn: Consumer Durables, risks and who is most exposed",
+     "name": "FinLit Learn: Consumer Durables, policy and regulation",
      "date": "2026-12-18",
      "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
     },
     {
      "id": "s6",
+     "name": "FinLit Learn: Consumer Durables, risks and who is most exposed",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/consumer-durables/consumer-durables?view=full"
+    },
+    {
+     "id": "s7",
      "name": "FinLit Learn: Consumer Electronics, company snapshots",
      "date": "2026-12-21",
      "link": "/learn/sectors/consumer-durables/consumer-durables/consumer-electronics?view=full"

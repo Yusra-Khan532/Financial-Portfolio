@@ -86,7 +86,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         page = next((s for s in known if s.upper() == sent), "")
     syms = [page] * bool(page and page not in named) + named
     if plan["type"] == "concept":
-        doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question) if answerplan.earns(question) else answerconcept.about(question)) if not named else None
+        doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question, levels) if answerplan.earns(question) else await _idea(gw, question)) if not named else None
     elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif plan["type"] == "report":
@@ -154,13 +154,23 @@ async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
     return answerconcept.bases(_name(stock, sym), sym, alone, whole, t, KIND_OF.get(str((sector or {}).get("industry") or ""), False))
 
 
-async def _earns(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+async def _idea(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """A Glossary term; the P/E also with the figure of three known companies."""
+    doc = answerconcept.about(question)
+    if not doc or doc["subject"]["id"] != "price-to-earnings-ratio-p-e":
+        return doc
+    syms = [s for s, _, _ in answerconcept.REAL]
+    got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ratios", "The ratios") for s in syms))
+    return answerconcept.about(question, dict(zip(syms, got, strict=True))) or doc
+
+
+async def _earns(gw: Any, question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
     key = answerconcept.business(question)
     if key is None:
         return None
     syms = [s for s, _ in answerconcept.EARNS[key]["companies"]]
     got = await asyncio.gather(*(_read(gw, f"/api/kpi-registry/company/{s}", "The KPI registry") for s in syms))
-    return answerconcept.earns(key, dict(zip(syms, got, strict=True)))
+    return answerconcept.earns(key, dict(zip(syms, got, strict=True)), await asyncio.to_thread(_words, syms[0], levels))
 
 
 async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
@@ -186,13 +196,14 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
 
     async def nothing() -> None:
         return None
-    fin, registry, stock, sector, nxt, rat, own, events, prices = await asyncio.gather(
+    fin, registry, stock, sector, nxt, rat, own, events, prices, peers = await asyncio.gather(
         read(f"/api/stocks/{sym}/financials", "The financial statements"), read(f"/api/kpi-registry/company/{sym}", "The KPI registry"),
         read(f"/api/stocks/{sym}", f"The company {sym}"), read(f"/api/taxonomy/company/{sym}", "The classification"), next_results(pool, sym),
         read(f"/api/stocks/{sym}/ratios", "The ratios") if ratios else nothing(),
         read(f"/api/stocks/{sym}/ownership", "The shareholding") if more in ("overview", "change") else nothing(),
         read(f"/api/stocks/{sym}/events", "The filings") if more == "lately" else nothing(),
-        read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing())
+        read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
+        read(f"/api/stocks/{sym}/peers", "The peers") if more == "advice" else nothing())
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote)) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
@@ -202,7 +213,7 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": answerlenders.checked(sym, registry) if industry in KIND_OF else registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices}
+            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers}
 
 
 def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:

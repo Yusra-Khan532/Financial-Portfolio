@@ -21,7 +21,7 @@ def first(doc):
 
 @pytest.mark.parametrize("sym, name, q, start", [
     ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharmaceutical Industries' US formulations fell 8.2% to $455 million in Jul\u2013Sep 2026."),
-    ("LT", "Larsen & Toubro", LT, "Larsen & Toubro won record orders of \u20b91.48 lakh Cr"),
+    ("LT", "Larsen & Toubro", LT, "Larsen & Toubro won record orders of \u20b91.48 lakh crore"),
     ("INFY", "Infosys", "What is Infosys' guidance?", "On 23 Oct 2026 Infosys cut its FY27 growth guidance to 1\u20132% from 1.5\u20133%."),
     ("MARUTI", "Maruti Suzuki India", "What is Maruti's market share?", "Maruti Suzuki India is India's largest carmaker, with 40.2%")])
 def test_line_one_answers_in_the_report_s_own_words_and_every_figure_keeps_its_source(sym, name, q, start):

@@ -47,7 +47,7 @@ def test_a_carried_sentence_has_every_figure_as_a_cell_with_the_report_as_its_so
     d = F._Doc("DIXON")
     w = W.behind(W.company_words("DIXON", ALL), "2026-09-30")[0]
     line = W.carried(d, w, "b.")
-    assert not D.typed_figure(line) and D.said(line, d.cells) == w["text"]
+    assert not D.typed_figure(line) and D.said(line, d.cells) == w["text"].replace(" Cr", " crore")         # answers say crore everywhere (asked for on 27 Dec 2026)
     assert {c["period"] for c in d.cells.values()} == {"Jul\u2013Sep 2026"} and {c["source"] for c in d.cells.values()} == {d.sources[0]["id"]}
 
 

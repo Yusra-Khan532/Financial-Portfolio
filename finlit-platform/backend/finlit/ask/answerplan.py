@@ -16,7 +16,7 @@ BLOCKS: Dict[str, Tuple[str, ...]] = {
     "comparison": ("table", "chart", "points", "quote", "howtoread", "watch"),
     "valuation": ("table", "chart", "points", "howtoread"),
     "sector": ("definition", "table", "points", "twosides", "watch"),
-    "concept": ("definition", "table", "howtoread"),
+    "concept": ("definition", "table", "quote", "howtoread"),
     "move": ("keyfigures", "chart", "timeline", "points", "nothold"),
     "lately": ("timeline", "table", "watch"),
     "ranking": ("table", "points"),

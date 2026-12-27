@@ -298,7 +298,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
         size = lambda k, p: f"{x.by(k, when)} {'higher' if (p or 0) > 0 else 'lower'}"          # noqa: E731
         out.append(Finding(up, abs((v("op") or 0) - (then("op") or 0)), f"{head}. Sales were {size('rev', rev)} and operating profit {size('op', op)}{since}; " + UNKNOWN + ".",
                            f"sales {_moved(rev or 0)} {x.by('rev', when)} {'but' if turned else 'and'} operating profit {_moved(op or 0)} {x.by('op', when)}",
-                           f"Why the margin {'rose' if up else 'fell'}: the notes on revenue and costs in the results filing.", "What is operating margin?", about="margin"))
+                           "Whether the operating margin stays this high." if up else "Whether the operating margin recovers.", "What is operating margin?", about="margin"))
     elif not lender and rev is not None and op is not None and abs(op - rev) >= 0.5:
         up = op > rev
         out.append(Finding(up, abs(op - rev) / 100 * abs(then("op") or 0),

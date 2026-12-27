@@ -781,8 +781,8 @@
    "left": {
     "title": "Strengths",
     "points": [
-     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years.",
-     "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher; FinLit's figures don't show why."
+     "Sales grew from FY22 to FY26. They rose in every one of the {y.n.steps} years, {y.rev.by} more in all.",
+     "In the Sep 2026 quarter: operating profit moved far more than sales. Sales were {q.rev.by} higher and operating profit {q.op.by} higher."
     ]
    },
    "right": {

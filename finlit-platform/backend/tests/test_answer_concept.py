@@ -47,8 +47,33 @@ def test_two_terms_stand_side_by_side_and_nothing_is_told_twice():
     assert D.validate(doc) == []
     t = block(doc, "table")
     assert [c["label"] for c in t["columns"]] == ["", "ROE", "ROCE"] and all("text" in v for r in t["rows"] for v in r["cells"].values())
+    # the wording and the table asked for on 27 Dec 2026, before this file was merged
+    assert block(doc, "verdict")["text"].startswith("ROE asks how much profit the owners' own money makes") and [r["cells"]["name"]["text"] for r in t["rows"]][-2:] == ["For a bank", "For a factory"]
+    turned = C.about("What is the difference between ROCE and ROE?")
+    assert [c["label"] for c in block(turned, "table")["columns"]] == ["", "ROCE", "ROE"] and block(turned, "table")["rows"][-2]["cells"]["a"] == {"text": "Not used."}
+
+
+def test_two_terms_without_words_of_their_own_are_told_from_the_glossary():
+    doc = C.about("What is the difference between P/E and P/B?")
     ex = [b for b in doc["blocks"] if b["kind"] == "definition"]
-    assert len(ex) == 2 and all(b["text"].endswith("worked through once.") and b["example"] for b in ex)
+    assert D.validate(doc) == [] and ex and all(b["text"].endswith("worked through once.") and b["example"] for b in ex)
+
+
+def test_the_p_e_is_shown_on_companies_everyone_knows():
+    def pe(v, period="TTM"):
+        return {"latest": {"pe": {"value": v, "period": period}}}
+    q = "What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?"
+    doc = C.about(q, {"TITAN": pe(60.4), "INFY": pe(22.0), "HDFCBANK": pe(16.6)})
+    case = [b for b in doc["blocks"] if b["kind"] == "table"][1]
+    assert D.validate(doc) == [] and [r["cells"]["name"]["text"] for r in case["rows"]] == ["Titan Company", "Infosys", "HDFC Bank"] and doc["cells"]["real.titan"]["display"] == "60.4 times"
+    assert C.about(q, {"TITAN": pe(60.4)}) == C.about(q) == C.about(q, {"TITAN": pe(60.4), "INFY": pe(22.0, "FY26")})        # one is no comparison, nor are two spans
+
+
+def test_with_no_filings_held_a_real_cement_figure_comes_from_the_report():
+    from finlit.ask import companywords as W
+    doc = C.earns("cement", {}, W.company_words("ULTRACEMCO", ("free", "paid")))
+    quote = block(doc, "quote")
+    assert D.validate(doc) == [] and "\u20b9974" in quote["items"][0]["text"] and "Jul\u2013Sep 2026" in quote["items"][0]["speaker"] and "doesn't hold" not in D.to_text(doc)
 
 
 @pytest.mark.parametrize("q", ["What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates.",
@@ -132,7 +157,7 @@ def test_how_a_cement_company_earns_with_what_companies_filed():
 @pytest.mark.parametrize("held", [{}, {"ULTRACEMCO": filed(974)}, {"ULTRACEMCO": filed(974), "SHREECEM": filed(1100, quoteHasLabel=False)}])
 def test_with_fewer_than_two_sound_figures_no_company_is_shown(held):
     doc = C.earns("cement", held)
-    assert D.validate(doc) == [] and doc["cells"] == {} and "doesn't hold enough" in D.to_text(doc) and len(block(doc, "sources")["items"]) == 1
+    assert D.validate(doc) == [] and doc["cells"] == {} and "doesn't hold" not in D.to_text(doc) and "a tonne" not in str(block(doc, "table")) and len(block(doc, "sources")["items"]) == 1
 
 
 async def test_a_business_this_file_does_not_explain_keeps_its_plain_answer(monkeypatch):
