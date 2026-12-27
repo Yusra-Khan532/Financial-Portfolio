@@ -35,11 +35,12 @@ def _body(answer: str) -> list:
 
 def honest_gap(answer: str) -> bool:
     """The coordinator's decision (22 Dec 2026): an answer that opens (after the fixed no-model intro) with one of FinLit's honest not-held
-    lines is an honest gap, not an answer: "does not hold a figure that answers this directly" (ask/ladder.HAVE_INTRO), "holds nothing on X"
+    lines is an honest gap, not an answer: "doesn't hold an answer to this question" or "doesn't hold X" (ask/ladder.HAVE_INTRO, HAVE_SUBJECT;
+    the old "does not hold a figure that answers this directly", HAVE_INTRO_OLD, in stored conversations), "holds nothing on X"
     (ladder.UNHELD) or "does not keep" (ask/nodata). They repeat the question, so they scored as direct, and the head-to-head overstated FinLit's
     own path. Pure: tested."""
-    from .ladder import HAVE_INTRO, UNHELD
-    leads = (HAVE_INTRO, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
+    from .ladder import HAVE_INTRO_OLD, HAVE_LEAD, UNHELD
+    leads = (HAVE_LEAD, HAVE_INTRO_OLD, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
     body = _body(answer)
     return bool(body) and body[0].lower().startswith(tuple(x.lower() for x in leads))
 

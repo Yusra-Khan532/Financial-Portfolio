@@ -245,7 +245,7 @@ def test_the_honest_reply_names_its_subject_never_the_whole_question(monkeypatch
     assert ladder.asked_subject("Is the stock market open on this holiday?") == ""
     monkeypatch.setenv(explain.ENV, "on")
     line = ladder._have_line("Is the stock market open on this holiday?")
-    assert line == ladder.HAVE_INTRO + "; nothing is guessed." and "holiday" not in line       # never the question quoted back
+    assert line == ladder.HAVE_INTRO + "." and "holiday" not in line       # never the question quoted back
     text, _ = ladder.have_text("Is the stock market open on this holiday?", [])
     assert "could not read it just now" not in text
 

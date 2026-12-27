@@ -11,7 +11,7 @@ model), plus the prompt's own checks (`must` patterns that must appear, `must_no
   * fail whatever the score when no line of the answer is on the question's subject and topic (graders_local.on_topic; 22 Dec 2026);
   * partial: score at least rule.partial;
   * fail: below that, or no answer;
-  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
+  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "doesn't hold an answer to this question" or "doesn't hold X" line (before 27 Dec 2026: "does not hold a figure that answers this directly"). Honest,
     but no answer: never a pass, counted apart from pass, partial and fail ("gaps" in the breakdown), and ranked as a fail against a baseline.
 """
 from __future__ import annotations

@@ -255,7 +255,7 @@ async def test_answer_never_raises():
 
 
 # ------------------------------------------------------------------------------------------------ the hook, behind ASK_EXPLAIN
-HAVE = {"rung": "have", "text": "FinLit does not hold a figure that answers this directly", "calls": [], "tools": [], "pages": []}
+HAVE = {"rung": "have", "text": "FinLit doesn't hold an answer to this question.", "calls": [], "tools": [], "pages": []}
 OTHER = {"rung": "data", "text": "- Taiwan's export orders rose. (FinLit Learn: Taiwan: exports › Orders · 24 Dec 2026, finlitventures.com/x)",
          "calls": [("search_documents", {"query": "q"})], "tools": ["search_documents"], "pages": []}
 SAME = dict(OTHER, text="- An iron condor sells two spreads. (FinLit Learn: Options arithmetic and SEBI's F&O rules › FAQ · 24 Dec 2026, x)")

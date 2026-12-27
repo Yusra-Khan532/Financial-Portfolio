@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .service import reads_like_advice
 
-GAP = "FinLit does not hold a figure that answers this directly; nothing is guessed."
+GAP = "FinLit doesn't hold an answer to this question."      # the coordinator, 27 Dec 2026 (12:22)
 OPENER_WORDS = 60
 
 # single Glossary words too common to be what a question is about (they name a term, but a question using them asks about something else)

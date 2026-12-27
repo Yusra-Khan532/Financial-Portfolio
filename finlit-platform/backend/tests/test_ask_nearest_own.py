@@ -51,7 +51,7 @@ def test_an_opener_that_would_read_as_advice_is_not_given(monkeypatch):
 async def test_switch_off_the_have_reply_is_unchanged(monkeypatch):
     monkeypatch.delenv(explain.ENV, raising=False)
     got = await ladder.no_model(GW({}, []), IV, intro=ladder.DATA_INTRO_NO_MODEL)
-    assert got["rung"] == "have" and got["text"].startswith(ladder.HAVE_INTRO)
+    assert got["rung"] == "have" and got["text"].startswith(ladder.HAVE_LEAD)  # wording changed on the coordinator's ruling (27 Dec 2026)
 
 
 @pytest.mark.parametrize("q", ["TCS P/E against its peers", "What is the P/E of TCS?", "What is P/E?"])
@@ -82,11 +82,12 @@ async def test_switch_on_a_figure_question_keeps_the_gap_first_and_the_meaning_f
     got = await ladder.no_model(GW({}, []), IV, intro=ladder.DATA_INTRO_NO_MODEL)
     lines = [x for x in got["text"].split("\n") if x.strip()]
     assert got["rung"] == "have", got["text"][:500]
-    assert lines[0] == ladder.HAVE_INTRO + " on Implied volatility (IV); nothing is guessed.", lines[:3]   # the gap names its subject, not the
+    assert lines[0] == "FinLit doesn't hold the implied volatility of Infosys options.", lines[:3]   # the gap names its subject, not the
+    # (wording changed on the coordinator's ruling, 27 Dec 2026: never "does not hold a figure that answers this directly")
     assert IV not in lines[0]                                                          # whole question quoted back (the coordinator, 27 Dec 2026)
     assert lines[1] == explain.HEADINGS[0] and lines[2].startswith("- Implied volatility"), lines[:4]           # then what the term means
     assert honest_gap(got["text"])                                              # still an honest gap: the meaning is not passed off as the answer
-    assert sum(1 for x in lines if ladder.HAVE_INTRO in x) <= 1                 # the gap is said once
+    assert sum(1 for x in lines if ladder.HAVE_LEAD in x) <= 1                  # the gap is said once (wording changed on the coordinator's ruling)
     assert any(re.search(r"\bfinlitventures\.com/[a-z]", x) for x in lines[2:])     # the nearest pages still follow
 
 

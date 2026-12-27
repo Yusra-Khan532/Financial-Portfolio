@@ -82,7 +82,10 @@ SECTION_DOCS = 4                 # Learn docs read for their section leads: the 
 TEXT_WORDS = 70                  # words of one Learn piece shown
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
 DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
-HAVE_INTRO = "FinLit does not hold a figure that answers this directly"
+HAVE_INTRO = "FinLit doesn't hold an answer to this question"   # the coordinator, 27 Dec 2026 (12:22): never "does not hold a figure that answers this directly"
+HAVE_SUBJECT = "FinLit doesn't hold {subject}."                 # with the subject read
+HAVE_LEAD = "FinLit doesn't hold"                              # how both begin
+HAVE_INTRO_OLD = "FinLit does not hold a figure that answers this directly"   # stored conversations hold it: still read as an honest gap (ontopic)
 ALLOWANCE_NOTE = ("You have used all {cap} FinLit AI questions of your plan this month; they renew on {renews}. This answer comes from FinLit's own "
                   "data, without a written answer, and did not use a question.")
 FREE_NOTE = ("Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The "
@@ -988,10 +991,26 @@ def _heads(question: str, term: str) -> bool:
     return False
 
 
+def _glossary_named(question: str, phrase: str) -> bool:
+    try:
+        from .nearest import glossary_term
+        t = glossary_term(question)
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(t) and str(t.get("term") or "").strip() == phrase
+
+
 def _have_line(question: str) -> str:
     """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence."""
     phrase = asked_subject(question)
-    return f"{HAVE_INTRO}{' on ' + phrase if phrase else ''}; nothing is guessed."
+    if phrase and _glossary_named(question, phrase):         # FinLit holds a Glossary term's meaning: never "doesn't hold implied volatility"
+        from .faqlead import subject_of
+        whole = subject_of(" ".join((question or "").split()))
+        stems = lambda t: {w.lower()[:5] for w in re.findall(r"[A-Za-z]{3,}", t)} - {"the"}      # noqa: E731
+        phrase = whole if whole and stems(whole) > stems(re.sub(r"\([^)]*\)", "", phrase)) and "," not in whole else ""
+    if phrase and re.match(r"[A-Z][a-z]+\b", phrase) and not re.match(r"(?:India|Indian|Nifty|Sensex|Basel|SEBI|RBI)\b", phrase):
+        phrase = phrase[:1].lower() + phrase[1:]                    # a Glossary term is a common noun: "implied volatility (IV)"
+    return HAVE_SUBJECT.format(subject=phrase) if phrase else f"{HAVE_INTRO}."
 
 
 HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period."
@@ -1040,7 +1059,7 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
-             f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             f"{_have_line(question)} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
              "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
