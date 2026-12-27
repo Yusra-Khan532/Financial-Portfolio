@@ -19,6 +19,14 @@ makes companies file the schedule of an earnings call before it, the audio recor
 Nothing is guessed. A date or time a letter does not state is shown as "Date not stated" / "Time not stated in the filings". A date the letter calls "quarter
 ended ..." is a period, never the call. A recording or transcript dated after its own filing, or more than 30 days before it, is a misread and is dropped.
 
+**The quarter label fits the call's date, or there is none** (task #938, 27 Dec 2026). The page labelled Britannia's call of 6 Nov 2026 "Q2 FY26".
+Of 1,555 labelled calls that day, 42 did not fit their date: 24 were "Q2 FY26" on October and November 2026 calls. `parse.quarter_of` kept the
+first quarter a letter named and read "FY 26-27" as FY26. Now:
+- "FY 26-27" and "FY2026-27" read as FY27 (the second year, when it follows the first).
+- Of every quarter the letter names, the first that fits is kept (`parse.fits`): the quarter ended 5 to 100 days before the call's date, or 0 to 130 days before the filing's date when the call's date is not stated. None fits: no label. A letter that prints last year's quarter shows none, never a guessed one.
+- The page applies the same check to stored rows, taking another filing's fitting label for the same call.
+- The job reads stored letters whose label does not fit again, up to 30 a run, newest first. It writes only the quarter (the fitting one, or none when it does not fit or the exchange does not give the file). Each change is logged with the old label (`concall: relabel ... quarter OLD -> NEW`), so it can be undone. The run's result gives `quarterMisfits` (found before its reads) and `relabelled`.
+
 ## The job
 
 `refresh-concalls --max-minutes 20 --limit 160`, light, every 2 hours plus the night and morning windows. New call filings go into `concall_docs`; each schedule,

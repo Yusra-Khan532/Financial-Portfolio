@@ -150,26 +150,62 @@ def _fix_urls(text: str) -> str:
                   re.search(r"\.(?:mp3|m4a|wav|aac|ogg|pdf|html?|aspx?|php)$", m.group(1), re.I) else m.group(0), text)
 
 
-def quarter_of(text: str) -> Optional[str]:
-    """'Q2 FY27' when the letter names the quarter, read from 'Q2 FY27', 'Q2FY2026-27', 'Q2 & H1 FY27' or 'quarter ended September 30, 2026'."""
-    m = re.search(r"\bQ([1-4])\s*(?:&\s*H[12]\s*)?(?:FY|F\.Y\.)\s*'?\s*(?:(\d{4})\s*[-–]\s*(\d{2,4})|(\d{2,4}))", text, re.I)
-    if m:
+_Q_LABEL = re.compile(r"\bQ([1-4])\s*(?:&\s*H[12]\s*)?(?:FY|F\.Y\.)\s*'?\s*(?:(\d{4})\s*[-–/]\s*(\d{2,4})(?!\d)|(\d{2})\s*[-–/]\s*(\d{2})(?!\d)|(\d{2,4}))", re.I)
+_Q_ENDED = re.compile(r"quarter\s+(?:and\s+[\w\s-]{0,20}?)?ended(?:\s+on)?\W{0,5}", re.I)
+FIT_DAYS = (5, 100)             # task #938: a call is held 5 to 100 days after the quarter it reports on ends
+FIT_DAYS_FILED = (0, 130)       # with no call date, the filing's own date: a transcript can follow its call by a month
+
+
+def _label_end(label: Optional[str]) -> Optional[date]:
+    m = re.fullmatch(r"Q([1-4]) FY(\d{2})", label or "")
+    if not m:
+        return None
+    q, fy = int(m.group(1)), 2000 + int(m.group(2))
+    return {1: date(fy - 1, 6, 30), 2: date(fy - 1, 9, 30), 3: date(fy - 1, 12, 31), 4: date(fy, 3, 31)}[q]
+
+
+def fits(label: Optional[str], day: Optional[date], call_known: bool = True) -> bool:
+    """Task #938: whether a quarter label fits a call: the quarter ended 5 to 100 days before the call's date (or 0 to 130 days before the
+    filing's date when the call's date is not known). A label that does not fit is never shown."""
+    end = _label_end(label)
+    if end is None or day is None:
+        return False
+    lo, hi = FIT_DAYS if call_known else FIT_DAYS_FILED
+    return lo <= (day - end).days <= hi
+
+
+def _labels(text: str) -> List[str]:
+    out: List[str] = []
+    for m in _Q_LABEL.finditer(text):
         q = int(m.group(1))
-        if m.group(3):
-            y = int(m.group(3)[-2:])
+        if m.group(2):                                          # "FY2026-27", "FY 2026-2027": the second year, when it follows the first
+            a, b = int(m.group(2)) % 100, int(m.group(3)[-2:])
+            y = b if b == (a + 1) % 100 else a
+        elif m.group(4):                                        # "FY 26-27", "FY26-27" (task #938: was read as FY26)
+            a, b = int(m.group(4)), int(m.group(5))
+            y = b if b == (a + 1) % 100 else a
         else:
-            y = int(m.group(4)[-2:])
-        return f"Q{q} FY{y:02d}"
-    m = re.search(r"quarter\s+(?:and\s+[\w\s-]{0,20}?)?ended(?:\s+on)?\W{0,5}", text, re.I)
-    if m:
+            y = int(m.group(6)[-2:])
+        out.append(f"Q{q} FY{y:02d}")
+    for m in _Q_ENDED.finditer(text):
         ds = [d for p, d in dates_in(text[m.end():m.end() + 40]) if p < 5]
         if ds:
             d = ds[0]
             q = {6: 1, 9: 2, 12: 3, 3: 4}.get(d.month)
             if q:
                 fy = d.year + 1 if d.month >= 4 else d.year
-                return f"Q{q} FY{fy % 100:02d}"
-    return None
+                out.append(f"Q{q} FY{fy % 100:02d}")
+    return out
+
+
+def quarter_of(text: str, call: Optional[date] = None, filed: Optional[date] = None) -> Optional[str]:
+    """'Q2 FY27' when the letter names the quarter, read from 'Q2 FY27', 'Q2FY2026-27', 'Q2 FY 26-27', 'Q2 & H1 FY27' or 'quarter ended
+    September 30, 2026'. Given the call's date (or the filing's), the first quarter named that fits it (`fits`), else None (task #938)."""
+    labels = _labels(text)
+    if call is None and filed is None:
+        return labels[0] if labels else None
+    day, known = (call, True) if call else (filed, False)
+    return next((q for q in labels if fits(q, day, known)), None)
 
 
 def read_letter(text: str, kind: str, filed: Optional[date] = None) -> Letter:
@@ -182,7 +218,6 @@ def read_letter(text: str, kind: str, filed: Optional[date] = None) -> Letter:
     urls = [u for u in urls if not any(h in u.lower() for h in EXCHANGE_HOSTS)]
     out.audio = [u for u in urls if AUDIO_EXT.search(u)][:3]
     out.links = [u for u in urls if u not in out.audio and not re.search(r"\.pdf(?:$|[?#])", u, re.I)][:3]
-    out.quarter = quarter_of(body)
     found = dates_in(body)
     letter_day = found[0][1] if found and found[0][0] < 400 else filed
     best: Optional[Tuple[int, date]] = None
@@ -208,6 +243,7 @@ def read_letter(text: str, kind: str, filed: Optional[date] = None) -> Letter:
         out.call_date, out.call_time = None, None          # a recording or transcript is filed after its call, within weeks: anything else is a misread
     if out.call_date and filed and kind == "schedule" and ((filed - out.call_date).days > 3 or (out.call_date - filed).days > 120):
         out.call_date, out.call_time = None, None
+    out.quarter = quarter_of(body, out.call_date, filed)
     return out
 
 
