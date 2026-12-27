@@ -36,9 +36,9 @@ def test_another_question_on_the_subject_opens_with_the_closest_question_and_onl
     got, gone = ladder.faq_lead_lines(["From FinLit Learn:", FAQ], "What were Vega prices in November 2026?")
     assert gone == []
     lead = got[1]
-    assert lead.startswith("- " + CLOSEST_QUESTION.format(ask="Why did Vega Central Bank raise it?"))
-    assert "Prices rose 5.2% in November 2026" in lead and "4.10%" not in lead           # that pair's answer only, words unchanged
-    assert lead.endswith(CITE)                                                           # its cite kept
+    assert lead.startswith("- Prices rose 5.2% in November 2026, above its 2–4% band. ")    # line one is the answer (the coordinator, 27 Dec)
+    assert lead.endswith(" " + CLOSEST_QUESTION.format(ask="Why did Vega Central Bank raise it?") + CITE)   # which question, after it
+    assert "4.10%" not in lead                                                           # that pair's answer only, its cite kept
 
 
 def test_an_faq_sharing_no_word_with_the_question_is_taken_out_and_the_next_line_leads():
@@ -76,7 +76,7 @@ async def test_the_data_rung_answers_another_question_with_the_closest_question_
 
 async def test_the_data_rung_answers_the_faq_asked_word_for_word_straight(switch):
     got = await ladder.no_model(GW([VEGA_FAQ]), "What is the Vega rate now?", intro=ladder.DATA_INTRO_NO_MODEL)
-    assert "The closest question" not in got["text"] and "4.10%" in got["text"]
+    assert "The closest question" not in got["text"] and "FinLit answers this as" not in got["text"] and "4.10%" in got["text"]
 
 
 FAQ2 = ("- **When does Vega Central Bank meet next?** On 12 Feb 2027. Who sets the Vega rate? Its six-member board, which watches prices. (FinLit Learn: Vega rates › "
@@ -86,20 +86,20 @@ FACT = "- The Vega rate was 4.10% on 3 Dec 2026. (FinLit Learn: Vega rates › A
 
 def test_the_closest_question_is_said_once_by_the_faq_that_leads_and_a_later_faq_keeps_only_its_nearest_pair():
     got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FAQ, FAQ2], "What were Vega prices in November 2026?")
-    assert sum("The closest question" in x for x in got) == 1 and got[1].startswith("- The closest question")
-    assert "The closest question" not in got[2] and got[2].startswith("- **") and got[2].count("?**") == 1    # one pair, under its own question
+    assert sum("FinLit answers this as" in x for x in got) == 1 and got[1].startswith("- Prices rose 5.2%") and "FinLit answers this as" in got[1]
+    assert "FinLit answers this as" not in got[2] and got[2].startswith("- **") and got[2].count("?**") == 1    # one pair, under its own question
 
 
 def test_an_faq_below_a_fact_line_never_opens_with_the_closest_question():
     got, _ = ladder.faq_lead_lines(["From FinLit Learn:", FACT, FAQ], "What were Vega prices in November 2026?")
-    assert got[1] == FACT and not any("The closest question" in x for x in got)
+    assert got[1] == FACT and not any("FinLit answers this as" in x or "The closest question" in x for x in got)
     assert got[2] == "- **Why did Vega Central Bank raise it?** Prices rose 5.2% in November 2026, above its 2–4% band." + CITE
 
 
 def test_a_header_line_above_does_not_count_as_a_fact():
     header = "- From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:"
     got, _ = ladder.faq_lead_lines([header, FAQ], "What were Vega prices in November 2026?")
-    assert got[1].startswith("- The closest question")
+    assert got[1].startswith("- Prices rose 5.2%") and "FinLit answers this as" in got[1]
 
 
 # ------------------------------------------------------------------------------------------------ the coordinator's read of the 107 (A, C)
@@ -208,3 +208,25 @@ def test_two_of_three_plural_stems_and_doing_is_no_subject(monkeypatch):
     assert asksubject.stem("slabs") == asksubject.stem("slab") and asksubject.stem("class") == "class"
     d = asksubject.subject("How is the automobile industry doing in the latest quarter?")
     assert "doing" not in d.words
+
+
+def test_a_faq_asking_a_part_of_the_question_is_straight_and_the_part_not_held_is_said():
+    bond = {"q": "What is the 10-year bond yield in Vegaland?", "a": "7.34% on 4 Dec 2026."}
+    assert ladder.part_not_held("What is Vegaland's 10-year government bond yield today?", bond) == ""        # the same, in other words
+    grow = {"q": "How fast is Vegaland growing?", "a": "4.5% a year in Jul–Sep 2026."}
+    assert ladder.part_not_held("How fast did Vegaland's economy grow, and how reliable are the figures?", grow) == "how reliable are the figures?"
+    band = {"q": "What is the Vega Central Bank's inflation target?", "a": "4%, with 2% to 6% treated as acceptable."}
+    assert ladder.part_not_held("What is inflation targeting, and what is the Vega Central Bank's target band?", band) == ""   # band answered
+    other = {"q": "How is Vegaland's economy doing now?", "a": "Industrial output grew 4.6%."}
+    assert ladder.part_not_held("How exposed is the world economy to a slowdown in Vegaland?", other) is None   # another question
+    line = ("- **How fast is Vegaland growing?** 4.5% a year in Jul–Sep 2026. Who measures it? Its statistics office. (FinLit Learn: Vegaland › "
+            "Questions people ask › How fast is Vegaland growing? · 18 Dec 2026, finlitventures.com/learn/countries/vegaland#faq)")
+    got, _ = ladder.faq_lead_lines(["From FinLit Learn:", line], "How fast did Vegaland's economy grow, and how reliable are the figures?")
+    assert got[1].startswith("- **How fast is Vegaland growing?** 4.5% a year in Jul–Sep 2026.") and "FinLit answers this as" not in got[1]
+    assert 'FinLit does not hold the other part asked ("How reliable are the figures?").' in got[1]
+
+
+def test_a_frame_already_in_a_faq_answer_is_never_printed_twice():
+    from finlit.ask.faqlead import unframed
+    assert unframed('The closest question FinLit answers is: "Is this "viral" tip genuine?" Check it against the regulator\'s list.') == \
+        "Check it against the regulator's list."
