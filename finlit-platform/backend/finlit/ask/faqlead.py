@@ -287,6 +287,9 @@ def answer_line(line: str, held: str) -> str:
         if subject and " and " not in subject:
             return subject[:1].upper() + subject[1:] + " " + what.group(1).lower() + " " + line.strip()
         return line
+    if _BARE_FIGURE.match(line or ""):                              # "How fast is China growing?" -> "China: 4.5% a year in Jul–Sep 2026."
+        subject = subject_of(held)
+        return subject[:1].upper() + subject[1:] + ": " + line.strip() if subject else line
     m = _PRONOUN.match(line or "")
     if not m:
         return line

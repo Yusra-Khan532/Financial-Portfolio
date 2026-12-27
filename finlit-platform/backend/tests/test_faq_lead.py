@@ -477,6 +477,7 @@ def test_the_same_subject_in_other_words_stays_the_closest_question(asked, held,
     ("6.00%, from 4 Dec 2026, after a 0.5-point rise.", "What is the repo rate now?", "The repo rate is 6.00%, from 4 Dec 2026, after a 0.5-point rise."),
     ("$19.2 bn, 2.0% of GDP.", "What is India's current account deficit?", "India's current account deficit is $19.2 bn, 2.0% of GDP."),
     ("Real GDP grew 8.2% in Jul–Sep 2026.", "How fast did India's GDP grow?", "Real GDP grew 8.2% in Jul–Sep 2026."),            # stands as it is
+    ("4.5% a year in Jul–Sep 2026.", "How fast is China growing?", "China: 4.5% a year in Jul–Sep 2026."),                         # a bare figure
 ])
 def test_line_one_never_stands_without_its_subject(line, held, want):
     assert G.answer_line(line, held) == want
