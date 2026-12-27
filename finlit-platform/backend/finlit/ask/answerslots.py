@@ -498,6 +498,41 @@ def _cause_stands(slots: Sequence[Tuple[str, str]], offered: Dict[str, Offer], e
 # ------------------------------------------------------------------------------------------------ the answer: line one, why, one thing, the rest
 KEPT = ("scope", "nothold", "sources", "followups")                  # code's own blocks: always kept, in their place
 NO_REASON = "FinLit holds no stated reason."
+MATERIAL = 0.15                                                       # as answerfill: a move larger or smaller by more than this tells another story
+WHY_ASKED = re.compile(r"\bwhy\b|\breasons?\b|\bwhat (?:made|makes|drove|drives|explains|caused|lies behind)\b|\bhow (?:did|was|were|has|have)\b[^?]{0,60}"
+                       r"\b(?:do|did|done|doing|go|went|gone|fare|fared|quarter|results?|perform\w*)\b|\bresults\b", re.I)
+
+
+def _without_one_offs(cells: Dict[str, Any], first: "Offer") -> str:
+    """What the line led by looks like without the one-off items, when the document holds it (pbx: profit before tax less the exceptional
+    items) and it tells a different story: the other direction, a loss that narrowed where it widened, or a move larger or smaller by more
+    than MATERIAL. Said in the document's own cells, for the same company, quarters and basis as line one. "" otherwise."""
+    if first.kind != "short" or first.measure not in ("np", "pbt") or not first.slot.endswith(".short"):
+        return ""
+    pre = first.slot[2:-len(".short")].rsplit(".", 1)[0] if first.slot.count(".") > 2 else ""
+    pre = (pre + ".") if pre and not pre.endswith(".") else pre
+    led = f"{pre}{first.measure}"
+    now, then, exc = cells.get(f"{pre}pbx.now"), cells.get(f"{pre}pbx.then"), cells.get(f"{pre}exc.now")
+    a, b = cells.get(f"{led}.now"), cells.get(f"{led}.then")
+    if not (now and then and exc and a and b) or not all(isinstance(c.get("value"), (int, float)) for c in (now, then, exc, a, b)) or not exc["value"]:
+        return ""
+    if now.get("period") != a.get("period") or then.get("period") != b.get("period") or now.get("basis") != a.get("basis"):
+        return ""
+    x0, x1, y0, y1 = b["value"], a["value"], then["value"], now["value"]
+    better_led, better_core = x1 > x0, y1 > y0
+    if y0 > 0 and y1 > 0 and x0 > 0 and x1 > 0:
+        g_led, g_core = (x1 - x0) / x0, (y1 - y0) / y0
+        if better_led == better_core and abs(g_led - g_core) <= MATERIAL:
+            return ""
+        verb = "rose" if better_core else "fell"
+        by = f"{pre}pbx.by" if f"{pre}pbx.by" in cells else None
+        return (f"Without one-off items, profit before tax {verb} {{{by}}} to {{{pre}pbx.now}}." if by else
+                f"Without one-off items, profit before tax was {{{pre}pbx.now}}, against {{{pre}pbx.then}}.")
+    if y0 < 0 and y1 < 0 and better_led != better_core:
+        verb = "narrowed" if better_core else "widened"
+        if f"{pre}pbx.sizenow" in cells and f"{pre}pbx.sizethen" in cells:
+            return f"Without one-off items, the loss before tax {verb} to {{{pre}pbx.sizenow}} from {{{pre}pbx.sizethen}}."
+    return ""
 _WHY = re.compile(r"^(?:What lies behind|What is behind)", re.I)
 
 
@@ -529,7 +564,7 @@ def _own(cells: Dict[str, Any], ids: Sequence[str]) -> set:
     return D._own_figures(list(ids), cells)
 
 
-def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names: Optional[Dict[str, str]] = None) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
+def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names: Optional[Dict[str, str]] = None, question: str = "") -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
     """The writer's choice made into an answer document (the coordinator's frame B, 27 Dec 2026): line one is the short phrase of the figure the
     writer names first, with the reason FinLit holds for it (doc["reason"], kept by answerfill from companywords.cause) or "FinLit holds no
     stated reason."; then the why block; then the first block the writer names (the one thing to look at); then the others it names, in its
@@ -555,12 +590,18 @@ def compose(doc: Dict[str, Any], written: str, asked: Sequence[str] = (), names:
         return None, {"why": "line one is not of what was asked", "asked": list(asked), "led": first.measure}
     reason = full.get("reason") if isinstance(full.get("reason"), dict) else None
     line = render_slot(first)
-    if reason and reason.get("text") and first.measure in ("np", "pbt", "op") and reason.get("measure", "np") == first.measure:
+    held = bool(reason and reason.get("text"))
+    if held and first.measure in ("np", "pbt", "op") and reason.get("measure", "np") == first.measure:
         text = f"{line}, {reason['text']}"
     else:
-        text = f"{line}. {NO_REASON}" if not (reason and reason.get("text")) else line
+        text = line
     text = text[0].upper() + text[1:]
     text = text if text.endswith(".") else text + "."
+    beside = _without_one_offs(cells, first)
+    if beside:
+        text = f"{text} {beside}"
+    if not held and WHY_ASKED.search(str(question or "")):          # said only where the question asks why, or how the quarter went
+        text = f"{text} {NO_REASON}"
     if D.words_in(text, cells) > 45:
         return None, {"why": "line one longer than 45 words"}
     blocks = full["blocks"]

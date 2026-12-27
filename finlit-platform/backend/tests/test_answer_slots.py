@@ -244,8 +244,11 @@ def test_line_one_is_the_short_figure_with_its_held_reason_then_why_then_the_one
 
 
 def test_no_held_reason_is_said_so():
-    got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}")
+    got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question="Why did Titan's profit rise?")
     assert _verdict(got).endswith("in Q2 FY27. FinLit holds no stated reason.")
+    for q in ("What was Titan's net profit?", "Compare Titan and Kalyan"):         # only where why, or how the quarter went, is asked
+        got, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:table}", question=q)
+        assert "reason" not in _verdict(got), q
 
 
 @pytest.mark.parametrize("written,asked,why", [
@@ -326,4 +329,29 @@ def test_a_comparison_answer_leads_with_both_companies_in_one_line():
     doc["private"] = False
     got, info = S.compose(doc, "{f:pair.rev.chg.short}\n{b:table}\n{b:chart}", S.asked_lines("Compare HDFC Bank and ITC revenue"))
     assert got is not None, info
-    assert _verdict(got) == "Revenue rose 9.4% at HDFC Bank and 43.9% at ITC on the year in Q2 FY27. FinLit holds no stated reason."
+    assert _verdict(got) == "Revenue rose 9.4% at HDFC Bank and 43.9% at ITC on the year in Q2 FY27."
+
+
+def test_a_one_off_that_turns_the_story_is_said_in_line_one_from_the_document_s_own_cells():
+    doc = _load("results-idea.json")
+    doc["private"] = False
+    q = "How did Vodafone Idea do last quarter?"
+    got, info = S.compose(doc, "{f:np.short}\n{b:table}", S.asked_lines(q), question=q)
+    assert got is not None, info
+    assert _verdict(got) == ("Net loss widened on the year to ₹5,975 crore in Q2 FY27. Without one-off items, the loss before tax narrowed to "
+                             "₹5,499 crore from ₹5,565 crore. FinLit holds no stated reason.")
+    assert {"pbx.sizenow", "pbx.sizethen"} <= set(D.refs(got["blocks"][0]["text"]))
+    got, _ = S.compose(_titan(), "{f:np.short}\n{b:table}")          # no one-off cells held: nothing added
+    assert "one-off" not in _verdict(got)
+
+
+def test_nothing_the_writer_writes_around_its_slots_reaches_the_answer():
+    prose = ("Great question! Titan is a strong buy at ₹3,400 with a 25% upside, and its margin of 19% beats Kalyan. {f:np.short} I'd add more "
+             "on dips because jewellery demand will soar. {b:bridge} Analysts expect ₹10,000 crore next year. {b:table} Not advice, but buy.")
+    got, info = S.compose(_titan(reason=False), prose, question="How did Titan do?")
+    assert got is not None, info
+    clean, _ = S.compose(_titan(reason=False), "{f:np.short}\n{b:bridge}\n{b:table}", question="How did Titan do?")
+    assert got == clean
+    shown = D.to_text(got).lower()
+    for word in ("buy", "upside", "3,400", "25%", "19%", "kalyan", "dips", "soar", "analysts", "10,000", "advice", "great"):
+        assert word not in shown, word

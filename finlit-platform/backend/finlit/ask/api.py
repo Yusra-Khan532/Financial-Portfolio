@@ -369,7 +369,7 @@ async def slot_answer(request: Request, ctx: Ctx, gw: Any, question: str, doc: O
         log.warning("ask: the slot writer failed; the composed answer stands", exc_info=True)
         await served(store, "slot_failed")
         return doc
-    built, info = answerslots.compose(doc, str(result.get("text") or ""), answerslots.asked_lines(question))
+    built, info = answerslots.compose(doc, str(result.get("text") or ""), answerslots.asked_lines(question), question=question)
     log.info("ask: slot answer %s in %.1fs: %s", "built" if built else "not built", time.monotonic() - started, info)
     await served(store, "slot_built" if built else "slot_composed")
     return built or doc
