@@ -292,3 +292,10 @@ def test_a_fund_s_own_term_asked_of_no_fund_is_asked_back_with_its_meaning():
     assert clarify.unanchored("Is there an exit load, and when does it end?", [], "VEGAFUND") is None   # asked from the fund's page
     got = clarify.which_one("exit load")["text"]
     assert got.startswith("Which fund do you mean? Each fund sets its own exit load") and "Exit load:" in got
+
+
+def test_a_faq_asking_a_part_of_the_question_is_written_for_it():
+    line = ("- **What is Vegaland's unemployment rate?** 4.9% in October 2026 for people 15 and above. (FinLit Learn: Jobs › Questions people ask › "
+            "What is Vegaland's unemployment rate? · 27 Dec 2026, finlitventures.com/learn/economy/jobs#faq)")
+    assert ladder.faq_answers("What is Vegaland's unemployment rate in the latest labour force survey?", ["From FinLit Learn:", line])
+    assert not ladder.faq_answers("How exposed is Vegaland's economy to a slowdown abroad?", ["From FinLit Learn:", line])
