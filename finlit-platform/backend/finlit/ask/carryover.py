@@ -193,6 +193,22 @@ def last_answer(history: Sequence[Any]) -> str:
     return ""
 
 
+def earlier_answers(history: Sequence[Any], n: int = 6) -> List[Tuple[str, str]]:
+    """The assistant turns, newest first, at most n, each with the member's question it replied to: (question, answer). Used only to compare
+    a reply with (present.repeats), never as a source; the question tells a re-ask, which is answered again, from a new one. Pure: tested."""
+    turns = list(history or [])
+    def part(t: Any, key: str) -> Any:
+        return t.get(key) if isinstance(t, dict) else getattr(t, key, None)
+    out: List[Tuple[str, str]] = []
+    for i in range(len(turns) - 1, -1, -1):
+        if part(turns[i], "role") == "assistant":
+            asked = next((str(part(turns[j], "content") or "") for j in range(i - 1, -1, -1) if part(turns[j], "role") == "user"), "")
+            out.append((asked, str(part(turns[i], "content") or "")))
+            if len(out) >= n:
+                break
+    return out
+
+
 def card_fits(card: Optional[Dict[str, Any]], question: str, asked: str, history: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """The answer card for a follow-up, or None when it must not be served: the same card as the previous answer ("Go deeper" asks the same
     question again; the ladder answers instead), or the full company explainer opened only by a borrowed subject for a narrow question ("Why
