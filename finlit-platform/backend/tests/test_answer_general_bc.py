@@ -54,7 +54,8 @@ def test_the_parts_of_a_list_not_held_join_line_one_when_it_fits():
 
 def test_a_size_shown_on_a_live_page_gives_the_page_never_a_false_not_held():
     line = _line(_doc("MFD-27"))
-    assert line == "FinLit's Mutual fund insights page shows this, kept up to date: finlitventures.com/funds/insights."
+    assert line == ("The mutual fund industry's assets (AUM) and SIP flows each month, with the month before, are on FinLit's Mutual fund "
+                    "insights page, kept up to date: finlitventures.com/funds/insights.")           # point 5: the subject named
     assert "doesn't hold" not in line
 
 
@@ -128,11 +129,46 @@ def test_a_figure_asked_of_a_held_term_is_named_as_not_held(question, named):
     assert G._figure_asked(question, "x", G.later_part(question)) == named
 
 
-def test_the_honest_document_names_the_figure_after_the_meaning():
+def test_a_series_not_read_stays_not_read_and_the_meaning_follows():
+    # the coordinator (27 Dec 2026, 15:28, point 3): a definition never hides a failed read (CBK-01, CUR-07, ECO-01, ECO-05)
     doc = G.honest("What is the RBI repo rate now, and when did it last change?", [])
     assert doc is not None and D.validate(doc) == []
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Repo rate: ")
-    assert [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"] == ["FinLit doesn't hold an answer on what the RBI repo rate is now."]
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "FinLit couldn't read Repo rate just now; ask again in a few minutes."
+    assert doc["blocks"][1]["kind"] == "definition" and not any(b["kind"] == "nothold" for b in doc["blocks"])
+
+
+@pytest.mark.parametrize("question,line", [
+    ("How quickly do repo rate cuts reach home-loan and deposit rates?", "FinLit doesn't hold how quickly repo rate cuts reach home-loan and deposit rates."),
+    ("How is crypto taxed in India (the flat tax and TDS)?", "FinLit doesn't hold how crypto is taxed in India (the flat tax and TDS)."),
+    ("What do the related-party transaction rules require shareholders to approve?",
+     "FinLit doesn't hold what the related-party transaction rules require shareholders to approve."),
+    ('How much "dry powder" (unspent capital) do global PE funds hold?', 'FinLit doesn\'t hold how much "dry powder" (unspent capital) global PE funds hold.'),
+    ("Should I invest in a REIT or buy a flat?", "FinLit doesn't say whether to invest in a REIT or buy a flat."),   # advice: described, never given
+    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold the real effective exchange rate (REER)."),
+    ("Where is the highest call and put open interest for this week's Nifty expiry?",
+     "FinLit doesn't hold where the highest call and put open interest is for this week's Nifty expiry."),
+    ("Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?",
+     "FinLit doesn't hold which Nifty 500 companies saw promoter pledging rise in the latest quarter."),
+])
+def test_a_figure_or_judgement_asked_names_the_asked_part_first(question, line):
+    # the coordinator (27 Dec 2026, 15:28, points 2 and 4): the meaning leads only when it is asked; the term must be the asked subject
+    doc = G.honest(question, [])
+    assert doc is not None and D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]) == line
+
+
+@pytest.mark.parametrize("question,lead", [("What is Basel III, and why does it matter for banks?", "Basel III: "),
+                                           ("What are the Basel III capital rules in plain words?", "Basel III: ")])
+def test_a_meaning_asked_still_leads_with_the_meaning(question, lead):
+    assert D.said(G.honest(question, [])["blocks"][0]["text"], {}).startswith(lead)
+
+
+def test_the_word_pack_never_reaches_a_member():
+    # the coordinator (27 Dec 2026, 15:28, point 6): XIM-14 "..., FinLit's pack records."
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": {},
+           "blocks": [{"kind": "verdict", "text": "The 50% tariff ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records."}]}
+    assert G.no_pack(doc)["blocks"][0]["text"] == "The 50% tariff ended from 7 Feb 2026 under an interim India–US trade deal."
+    doc["blocks"].append({"kind": "scope", "text": "From the data pack."})
+    assert G.no_pack(doc) is None
 
 
 @pytest.mark.parametrize("question", ["Explain that to me like I am a beginner.", "Can you break this down?", "Tell me more about it."])

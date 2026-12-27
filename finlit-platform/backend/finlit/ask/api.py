@@ -404,7 +404,7 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         try:
             from . import answergeneral
             make = getattr(answergeneral, "honest", None)
-            return make(str(reply.get("question") or ""), list(reply.get("links") or [])) if make else None
+            return answergeneral.no_pack(make(str(reply.get("question") or ""), list(reply.get("links") or []))) if make else None
         except Exception:  # noqa: BLE001
             log.warning("ask: the honest document could not be made; the text stands", exc_info=True)
             return None
@@ -415,7 +415,7 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         from .explain import pieces_for_document
         question = str(reply.get("question") or "")
         pieces = pieces_for_document(question, list(reply["pieces"]))
-        return answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
+        return answergeneral.no_pack(answergeneral.general(question, pieces, list(reply.get("followups") or []))) if pieces else None
     except Exception:  # noqa: BLE001
         log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
         return None

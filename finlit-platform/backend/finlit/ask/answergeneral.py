@@ -16,6 +16,7 @@ document names every figure by its cell), dated as the page is. Pure: tests/test
 from __future__ import annotations
 
 import html
+import json
 import re
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -1307,6 +1308,126 @@ def _figure_asked(question: str, term: str, later: str = "") -> str:
     return f"{_ON}{wh}{what} {aux}{tail}."                      # "what is the Nifty's P/E now" -> "what the Nifty's P/E is now"
 
 
+_NOT_SUBJECT_BEFORE = {"the", "a", "an", "is", "are", "was", "were", "what", "whats", "how", "of", "on", "in", "for", "and", "or", "does", "do",
+                       "explain", "define", "about", "its", "their", "his", "her", "our", "my", "your", "this", "that", "these", "those", "to",
+                       "by", "with", "from", "current", "latest", "today's", "india's"}
+
+
+def _is_the_subject(question: str, written: str) -> bool:
+    """A Glossary term matched inside a longer phrase is not the subject asked (the coordinator, 27 Dec 2026, 15:28, point 4): "the real
+    effective exchange rate" asks REER, not the exchange rate; "call and put open interest" asks open interest, not options. The word just
+    before the term must be a small word, a possessive or a name in capitals; the word just after must not carry the noun on."""
+    m = re.search(r"(\S+)?\s{0,2}" + re.escape(written) + r"(?:\s\([^)]{1,30}\))?\s{0,2}(\S+)?", question, re.I)
+    if not m:
+        return True
+    before = (m.group(1) or "").strip(",;:()\"'").lower()
+    after = (m.group(2) or "").strip(",;:?.()\"'").lower()
+    ok_before = not before or before in _NOT_SUBJECT_BEFORE or before.endswith(("'s", "\u2019s")) or (m.group(1) or "")[:1].isupper() \
+        or not before.isalpha()
+    noun_after = bool(after) and after.isalpha() and after not in _NOT_SUBJECT_BEFORE and after not in {
+        "now", "today", "rise", "rises", "fall", "falls", "mean", "means", "work", "works", "matter", "matters", "affect", "affects", "change",
+        "changes", "be", "been", "being", "reach", "telling", "saying", "rate", "rates", "cut", "cuts", "hike", "hikes", "and", "or", "in",
+        "at", "if", "when", "as", "than", "vs", "versus", "under", "over", "against", "between", "deducted", "taxed", "required", "set",
+        "do", "does", "did", "is", "are", "was", "were", "has", "have", "had", "can", "will", "would", "should", "could", "may", "might"}
+    return ok_before and not (noun_after and after in _NOUN_ON)
+
+
+_NOUN_ON = {"interest", "ratio", "yield", "spread", "index", "premium", "fund", "funds", "account", "accounts", "price", "prices", "value",
+            "volume", "flows", "flow", "growth", "share", "shares", "market", "markets", "bond", "bonds", "curve", "reserves", "limit", "cap"}
+
+
+def _meaning_asked(question: str, term: str) -> bool:
+    """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
+    if not term:
+        return False
+    names = [term, _bare_name(term)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", term) for a in x.split("/")]
+    if _asks_meaning(question, names):
+        return True
+    plain = re.sub(r"\s(?:in\s(?:plain|simple)\s(?:words|terms|english)|simply|explained|for\sa\sbeginner)\b", "", question, flags=re.I)
+    m = re.match(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^,?]{2,80})", plain, re.I)
+    if m:                                                       # "What are the Basel III capital rules in plain words?": the meaning, in other words
+        extra = _stems(m.group(1)) - _GENERAL - set().union(*(_stems(n) for n in names if n))
+        if extra <= _stems("rule rules norms framework regime concept idea meaning requirements capital"):
+            return True
+    m = re.match(r"^\s{0,3}how\s(?:does|do)\s(?:an?\s|the\s)?(.{2,60}?)\swork\b", question, re.I)
+    return bool(m) and (_stems(m.group(1)) - _GENERAL) <= set().union(*(_stems(n) for n in names if n))
+
+
+_AUX = r"(?:is|are|was|were|do|does|did|has|have|can|will|should)"
+
+
+def reported(clause: str) -> str:
+    """A question's clause in reported form, for "FinLit doesn't hold <it>." (the coordinator, 27 Dec 2026, 15:28, point 2); "" when it does
+    not turn plainly. "How quickly do repo rate cuts reach X" -> "how quickly repo rate cuts reach X"; "What are the current rates on PPF"
+    -> "the current rates on PPF"; "How is crypto taxed in India" -> "how crypto is taxed in India"; "How much TDS is deducted on X" stays."""
+    c = " ".join(str(clause or "").split()).rstrip("?").strip()
+    if not c:
+        return ""
+    m = re.match(r"^(?i:what)\s(?:is|are|was|were)\s((?:the|an?|India's|[A-Z][\w&.-]*'s)\s.+)$", c)
+    if m and not re.search(r"\b\w{3,}ing\b", m.group(1)) and not re.search(r"\s" + _AUX + r"\s", m.group(1)):
+        return m.group(1)                                          # "the Nifty's P/E now", "the current interest rates on PPF ..."
+    m = re.match(r"^((?i:how\s(?:quickly|fast|often|much|many|far|long|soon)(?:\s[^?]{1,60}?)??|what|which|where|when|who|why))\s(do|does)\s(.+)$", c)
+    if m:
+        return f"{m.group(1)[:1].lower()}{m.group(1)[1:]} {m.group(3)}"        # "how quickly repo rate cuts reach ..."
+    m = re.match(r"^((?i:how|when|where|why))\s(is|are|was|were)\s([^,?]{1,40}?)\s(\w+ed)\b(.*)$", c)
+    if m:
+        return f"{m.group(1).lower()} {m.group(3)} {m.group(2)} {m.group(4)}{m.group(5)}"   # "how crypto is taxed in India"
+    m = re.match(r"^((?i:how\s(?:far|much|high|low|big|large)|where|what))\s(is|are|was|were)\s(the\s[^,?]{1,60}?|[A-Z][^,?\s]{1,30}(?:'s)?\s[^,?]{1,40}?)"
+                 r"(\s(?:from|in|at|on|for|of|against|compared|versus|now|today|currently|this year)\b[^?]{0,80})?$", c)
+    if m and not re.search(r"\b\w{3,}ing\b|\b(?:headed|going|likely|expected)\b", m.group(3), re.I):
+        return f"{m.group(1).lower()} {m.group(3)} {m.group(2)}{m.group(4) or ''}"
+    m = re.match(r"^((?i:how\s(?:much|many)\s[^?\s]{1,30}|which\s[^?]{1,40}?|what\s(?!" + _AUX + r"\b)[a-z]{3,}))\s(?!" + _AUX + r"\b)(\w+)\b(.*)$", c)
+    if m and not re.match(_AUX + r"$", m.group(2)):
+        return c[:1].lower() + c[1:]                               # already in reported order: "how much TDS is deducted ...", "which companies saw ..."
+    if re.match(r"^(?i:how\s(?:much|many))\s\S+(?:\s\S+){0,3}?\s(?:is|are|was|were)\s\w+ed\b", c):
+        return c[:1].lower() + c[1:]                               # "how much TDS is deducted on ...": already in reported order
+    m = re.match(r"^(?i:should)\s(?i:i|we|one)\s(\w+)\s(.+)$", c)
+    if m:
+        return f"whether to {m.group(1)} {m.group(2)}"
+    return ""
+
+
+def reported_line(question: str) -> str:
+    """Line one naming the asked part that isn't held, with its subject; "" when the first part does not turn plainly."""
+    first = re.split(r",\s{0,2}(?:and|but)\s", " ".join(str(question or "").split()), maxsplit=1)[0].rstrip("?")
+    said = reported(first)
+    unit = r"(?:\s?%|\s(?:percentage\spoints?|per\scent|points?|bp|basis\spoints?|crore|lakh|times|x))?"
+    said = re.sub(r"\s(?:by\s|of\s)?(?:more|less|fewer)\sthan\s[\d.,]+" + unit, "", said)
+    said = re.sub(r"\s(?:above|below|over|under)\s(?:₹\s?)?[\d.,]+" + unit, "", said)   # M5-Q9: a threshold is no figure FinLit holds
+    if not said or D.typed_figure(said):
+        return ""                                                  # a figure in the line needs a source: none is named
+    if not said:
+        return ""
+    if said.startswith("whether to "):
+        return f"FinLit doesn't say {said}."                     # advice asked: described, never given
+    return f"FinLit doesn't hold {said}."
+
+
+_PACK_CLAUSE = re.compile(r",?\s(?:as\s)?(?:FinLit's|the team's|the)\spack\srecords(?:\sthem|\sit)?\b", re.I)
+_PACK_NAME = re.compile(r"\b(?:FinLit's|the team's)\spack\b", re.I)
+_PACK = re.compile(r"\bpacks?\b", re.I)
+
+
+def no_pack(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """"Pack" is FinLit's own word for its gathered sources, never member text (the coordinator, 27 Dec 2026, 15:28, point 6: XIM-14's
+    "..., FinLit's pack records."). ", as FinLit's pack records (them)" is dropped, "FinLit's pack" or "the team's pack" is "FinLit's
+    sources"; a document that still says "pack" anywhere a member reads is refused (None: the text stands). Pure: tested."""
+    if not doc:
+        return doc
+
+    def fix(x: Any) -> Any:
+        if isinstance(x, str):
+            return _PACK_NAME.sub("FinLit's sources", _PACK_CLAUSE.sub("", x))
+        if isinstance(x, list):
+            return [fix(y) for y in x]
+        if isinstance(x, dict):
+            return {k: (fix(v) if k not in ("id", "kind", "type", "v", "link", "to") else v) for k, v in x.items()}
+        return x
+    out = fix(doc)
+    shown = json.dumps({k: v for k, v in out.items() if k != "subject"}, ensure_ascii=False)
+    return None if _PACK.search(shown) else out
+
+
 def ranking_line(question: str, term: str = "") -> str:
     """Line one for a ranking FinLit does not hold, naming its subject (the coordinator, 27 Dec 2026): "FinLit doesn't hold a ranking of
     private banks by CASA ratio." (M6-5); "FinLit doesn't hold a ranking of flexi-cap funds." (MFD-07); with no subject read, "FinLit
@@ -1562,22 +1683,28 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
 
 # The coordinator's A4 (27 Dec 2026, 12:33): where a live FinLit page holds what is asked, the honest document gives that page and says so.
 # Narrower than the pages' cue words (site_pages), which only point near: these name the very thing the page shows.
+# The live page that shows what is asked, and what it shows, named in line one (the coordinator, 27 Dec 2026, 15:28, point 5: "name the
+# subject", never "shows this"). The Trading lab's "market mood" is the tone of news headlines, not a fear-or-greed reading of investors,
+# so MKT-22 has no page here.
 _PAGE_HOLDS = (
-    ("indices", r"\bwhich (?:indices|indexes)\b[^?]{0,30}\b(?:did|have done|performed|returned)\b[^?]{0,12}\b(?:best|worst)\b"),      # MKT-04
-    ("lab", r"\bmarket (?:sentiment|mood)\b|\bfearful or greedy\b|\bgreedy or fearful\b"),                                              # MKT-22
-    ("fund_insights", r"\bcategor(?:y|ies)\b[^?]{0,40}\b(?:inflows?|outflows?)\b|\b(?:inflows?|outflows?)\b[^?]{0,40}\bcategor(?:y|ies)\b"   # MFD-28
-                      r"|\bhow (?:big|large) is the (?:indian\s)?mutual fund industry\b|\bmutual fund (?:industry(?:'s)?\s)?(?:aum|assets)\b"),   # MFD-27
-    ("results", r"\b(?:report|declare|announce)s?\s(?:their\s)?results\b[^?]{0,20}\b(?:this|next) week\b|\bresults? (?:calendar|dates?)\b"),  # NEW-13
+    ("indices", r"\bwhich (?:indices|indexes)\b[^?]{0,30}\b(?:did|have done|performed|returned)\b[^?]{0,12}\b(?:best|worst)\b",       # MKT-04
+     "Every NSE index's returns, with its P/E and P/B against its own five years, are"),
+    ("fund_insights", r"\bcategor(?:y|ies)\b[^?]{0,40}\b(?:inflows?|outflows?)\b|\b(?:inflows?|outflows?)\b[^?]{0,40}\bcategor(?:y|ies)\b",  # MFD-28
+     "Mutual fund inflows and outflows by category, with the month before, are"),
+    ("fund_insights", r"\bhow (?:big|large) is the (?:indian\s)?mutual fund industry\b|\bmutual fund (?:industry(?:'s)?\s)?(?:aum|assets)\b",  # MFD-27
+     "The mutual fund industry's assets (AUM) and SIP flows each month, with the month before, are"),
+    ("results", r"\b(?:report|declare|announce)s?\s(?:their\s)?results\b[^?]{0,20}\b(?:this|next) week\b|\bresults? (?:calendar|dates?)\b",  # NEW-13
+     "The days companies declare their quarterly results, this week and next, are"),
 )
 
 
 def page_holding(question: str) -> Optional[Dict[str, str]]:
     """{"to", "label"} of the live FinLit page that shows what the question asks, else None. Pure apart from site_pages' list: tested."""
     from . import site_pages
-    for key, rx in _PAGE_HOLDS:
+    for key, rx, what in _PAGE_HOLDS:
         page = site_pages.BY_KEY.get(key)
         if page is not None and re.search(rx, question or "", re.I):
-            return {"to": site_pages.link_of(page, {}), "label": page.title}
+            return {"to": site_pages.link_of(page, {}), "label": page.title, "what": what}
     return None
 
 
@@ -1602,6 +1729,7 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     named = _terms_named(_FIRST_CLAUSE.split(q, maxsplit=1)[0])
     several = len(named) >= 2                                       # "What are IRR, TVPI, DPI and PME": each meaning, no one term as subject
     terms: List[Dict[str, Any]] = []
+    rejected = False
     phrase = subject
     m = re.search(r"\bdifference between ([^?;]{3,160}?)(?:,? and (?=why|how|what|which|when|who|where|is|are|do|does)|,\s{0,2}(?=why|how|what|which)|\?|$)",
                   q, re.I)
@@ -1617,6 +1745,9 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         phrase = what                                               # B: the size asked or the measure compared is the subject, never a term in it
     else:
         term = glossary_term(q) if subject else None
+        written0 = next((w for a, t, w in named if t is term), "") if term else ""
+        if term and written0 and not _is_the_subject(q, written0):
+            term, rejected = None, True                                            # CUR-09: "real effective exchange rate" asks REER, not the exchange rate
         if term and subject == str(term.get("term") or "").strip():
             terms = [term]
             at = next((a for a, t, _ in named if t is term), -1)
@@ -1628,20 +1759,27 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         phrase = what                                               # B: the measure compared, the size asked
     if phrase and D.typed_figure(phrase):
         phrase = ""                                                 # "the 50/30/20 budgeting rule": a figure needs a source, so no subject
-    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": held_line(q, phrase, bool(between))}]
+    verdict = held_line(q, phrase, bool(between))
+    from .answerseries import asked as _series_asked
+    one_term = len(terms) == 1 and not several and not _meaning_asked(q, str(terms[0].get("term") or ""))
+    if not between and not _series_asked(q) and (rejected or one_term or verdict == "FinLit doesn't hold an answer to this question."):
+        verdict = reported_line(q) or verdict                     # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict}]
     kind, name = "concept", subject
     page = page_holding(q)
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
         sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
-        blocks = [{"kind": "verdict", "text": f"FinLit's {page['label']} page shows this, kept up to date: finlitventures.com{page['to']}.",
+        blocks = [{"kind": "verdict", "text": f"{page['what']} on FinLit's {page['label']} page, kept up to date: finlitventures.com{page['to']}.",
                    "sources": [sid]}]
         terms = []
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
             continue
-        sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
         meaning = " ".join(str(term["meaning"]).split())
-        if sid and D.words_in(meaning, {}) <= 120 and not D.typed_figure(meaning):
+        if D.words_in(meaning, {}) > 120 or D.typed_figure(meaning):
+            continue                                                # a meaning not shown is no source (M5-Q9's two terms)
+        sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
+        if sid:
             blocks.append({"kind": "definition", "term": str(term["term"]), "text": meaning, "source": sid})
     for x in links or []:
         to, label = str((x or {}).get("to") or ""), str((x or {}).get("label") or "").strip()
@@ -1660,7 +1798,18 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
                       *defs]
     if terms and not defs and not between and not several and not page:
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
-    if not between and not several and len(defs) == 1:          # the coordinator's A2 (27 Dec 2026): a held term is never "not held"
+    from .answerseries import asked as _series
+    asked_line = "" if _meaning_asked(q, defs[0]["term"] if len(defs) == 1 else "") else reported_line(q)
+    if not between and not several and len(defs) == 1 and (_series(q) or asked_line):
+        # the coordinator (27 Dec 2026, 15:28, points 2 and 3): the meaning leads only when the meaning is asked; a figure or a judgement
+        # asked is named first, by its subject ("FinLit doesn't hold how quickly repo rate cuts reach home-loan rates."), and a series that
+        # could not be read stays "FinLit couldn't read ... just now": a definition never hides a failure. The meaning follows.
+        later = later_part(q)
+        rest = part_line(later, q) if later else ""
+        first = blocks[0]["text"] if _series(q) else asked_line
+        blocks = [{"kind": "verdict", "text": first}, *defs,
+                  *([{"kind": "nothold", "text": rest}] if rest and not rest.endswith("the other part asked.") and not _series(q) else [])]
+    elif not between and not several and len(defs) == 1:          # the coordinator's A2 (27 Dec 2026): a held term is never "not held"
         b = defs[0]
         first = _sentences(b["text"])[0].rstrip(".")
         line = f"{b['term']}: {first}."                         # the Glossary's own line: "Inflation: the rate at which prices ..."

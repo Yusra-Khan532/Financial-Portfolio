@@ -1037,14 +1037,16 @@ def test_a_held_term_leads_with_its_meaning_then_names_the_part_not_held():
 
 
 def test_a_live_page_that_shows_what_is_asked_is_given_and_said():
-    # the coordinator's A4 (27 Dec 2026, 12:33): MKT-04, MKT-22, MFD-28, NEW-13 are on live FinLit pages
-    for q, to in [("Which indices did best this month: large, mid or small caps?", "/premium/markets"),
-                  ("Is market sentiment fearful or greedy right now?", "/lab"),
-                  ("Which categories saw the largest inflows and outflows last month?", "/funds/insights"),
-                  ("Which Nifty companies report results this week?", "/results")]:
+    # the coordinator's A4 (27 Dec 2026, 12:33): MKT-04, MFD-28, NEW-13 are on live FinLit pages; point 5 (15:28): the line names what the
+    # page shows, never "shows this"; MKT-22 is no page: the Trading lab's market mood is the tone of news headlines, not fear or greed
+    for q, to, what in [("Which indices did best this month: large, mid or small caps?", "/premium/markets", "Every NSE index's returns"),
+                        ("Which categories saw the largest inflows and outflows last month?", "/funds/insights", "Mutual fund inflows and outflows by category"),
+                        ("Which Nifty companies report results this week?", "/results", "The days companies declare their quarterly results")]:
         doc = G.honest(q, [])
-        assert D.said(doc["blocks"][0]["text"], doc["cells"]).endswith(f"finlitventures.com{to}."), q
+        line = D.said(doc["blocks"][0]["text"], doc["cells"])
+        assert line.startswith(what) and line.endswith(f"finlitventures.com{to}.") and "shows this" not in line, q
         assert "doesn't hold" not in D.to_text(doc)
+    assert "/lab" not in D.to_text(G.honest("Is market sentiment fearful or greedy right now?", []))
     for q in ("What was India's merchandise trade deficit last month?", "Which stocks crossed above their 200-day moving average today?",
               "What is the put-call ratio telling us about the Nifty?"):
         assert G.page_holding(q) is None, q                                    # not held on a page; a cue word near it is no page
