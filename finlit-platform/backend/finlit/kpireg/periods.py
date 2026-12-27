@@ -29,8 +29,10 @@ CUMULATIVE = re.compile(r"\bcumulative(?:ly)?\b", re.I)
 CUMULATIVE_OK = {"anda_filed"}
 # a span of months ("April-September", "Apr-Sep 2026", "April to December"): longer than three months is not a quarter
 _MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-_MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
-SPAN = re.compile(r"\b" + _MONTH + r"(?:\s*'?\d{2,4})?\s*(?:-|–|—|to|till|until)\s*" + _MONTH + r"(?![a-z])", re.I)
+# whole month words only, never a word that begins with a month's letters ("Margin", "Market", "Decline", "Separate", "Maybe")
+_MONTH = (r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|"
+          r"dec(?:ember)?)\b\.?")
+SPAN = re.compile(r"\b" + _MONTH + r"(?:\s*'?\d{2,4})?\s*(?:-|–|—|\bto\b|\btill\b|\buntil\b)\s*" + _MONTH, re.I)
 _AS_ON = re.compile(r"\bas\s+(?:on|at|of)\b", re.I)
 # a basis note that names the half year only to say how the columns are written ("not annualised for quarters/half year"): not a period word
 _BASIS_NOTE = re.compile(r"\(?\s*(?:not\s+)?annuali[sz]ed\s+(?:for\s+)?(?:the\s+)?quarters?\s*(?:/|,|and|or)\s*half[\s-]+years?\s*\)?", re.I)

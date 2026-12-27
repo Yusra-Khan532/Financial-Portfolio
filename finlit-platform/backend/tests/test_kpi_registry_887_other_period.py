@@ -44,6 +44,9 @@ def test_a_line_naming_another_period_is_caught_through_its_label(line, kpi):
     # as cumulative or held at a date
     ("5G order inflow 1,300", "order_inflow"), ("TCV of deals won in Q2 FY27 2,000", "deal_wins"), ("July-September order inflow 900", "order_inflow"),
     ("Jul-Sep 2026 inflow 900", "order_inflow"), ("Cumulative ANDAs filed 520", "anda_filed"), ("Cumulative order book 4,10,000", "order_book"),
+    # the coordinator's five of 05:14Z: a word that only begins with a month's letters is no month
+    ("EBITDA margin – decrease 18.2%", "ebitda_margin"), ("Market to decline 1,200", "us_revenue"), ("Marine – Separate segment 300", "revenue"),
+    ("Maybe to December 1,200", "order_inflow"), ("Janitorial – Decline 40", "revenue"),
 ])
 def test_a_quarters_line_and_the_near_misses_are_not_caught(line, kpi):
     assert not other_period(label_of(line), kpi), (line, label_of(line), other_period(label_of(line), kpi))
