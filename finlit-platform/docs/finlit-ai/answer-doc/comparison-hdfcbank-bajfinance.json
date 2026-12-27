@@ -432,53 +432,18 @@
     ]
    }
   },
-  "a.oi.now": {
-   "value": 34227.06,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹34,227 crore",
-   "short": "34,227"
-  },
-  "a.oi.then": {
-   "value": 31566.79,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "₹31,567 crore",
-   "short": "31,567"
-  },
-  "a.oi.chg": {
-   "value": 8.4,
+  "a.np.by": {
+   "value": 5.6,
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s2",
-   "signed": true,
-   "display": "+8.4%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "a.oi.now",
-     "a.oi.then"
-    ]
-   }
-  },
-  "a.oi.by": {
-   "value": 8.4,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "8.4%",
+   "display": "5.6%",
    "derived": {
     "formula": "the size of the change",
     "op": "size",
     "inputs": [
-     "a.oi.chg"
+     "a.np.chg"
     ]
    }
   },
@@ -654,6 +619,24 @@
     ]
    }
   },
+  "a.oi.now": {
+   "value": 34227.06,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹34,227 crore",
+   "short": "34,227"
+  },
+  "a.oi.then": {
+   "value": 31566.79,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹31,567 crore",
+   "short": "31,567"
+  },
   "a.oi.eff": {
    "value": 2660.27,
    "unit": "inr_cr",
@@ -729,8 +712,8 @@
    "basis": "consolidated",
    "source": "s2",
    "signed": true,
-   "display": "−₹84.0 crore",
-   "short": "−84.0",
+   "display": "−₹84 crore",
+   "short": "−84",
    "derived": {
     "formula": "the change in profit before tax less the parts above",
     "op": "rest",
@@ -739,21 +722,6 @@
      "a.oth.eff",
      "a.nii.eff",
      "a.oi.eff"
-    ]
-   }
-  },
-  "a.np.by": {
-   "value": 5.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s2",
-   "display": "5.6%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "a.np.chg"
     ]
    }
   },
@@ -1715,8 +1683,8 @@
      "about": "bridge"
     },
     {
-     "claim": "HDFC Bank: lending income grew faster than other income.",
-     "meaning": "Income after interest paid rose {a.nii.by}, while other income rose {a.oi.by}."
+     "claim": "HDFC Bank: the bank's core income grew, faster than its profit.",
+     "meaning": "Income after interest paid rose {a.nii.by}, while net profit rose {a.np.by}."
     }
    ]
   },

@@ -20,7 +20,7 @@ def test_both_sides_are_told_and_nothing_is_advised(sym, q):
     text = D.to_text(doc)
     assert D.validate(doc) == [] and [b["kind"] for b in doc["blocks"]][:3] == ["verdict", "scope", "twosides"]
     # the substance first and the limit last: the wording asked for on 27 Dec 2026, before this file was merged
-    assert (first(doc).startswith("FinLit gives no price target") if "target" in q else first(doc).endswith("The choice is yours: FinLit describes, it doesn't advise.")) and "This is not advice." in text
+    assert (first(doc).startswith("FinLit gives no price target") if "target" in q else "advis" not in first(doc)) and block(doc, "nothold")["text"].startswith("This is not advice.")
     assert "figures don't show why" not in text and len(first(doc).split()) <= 45
     assert not ADVISES.search(text) and not D.CAUSAL.search(text)
     sides = block(doc, "twosides")
@@ -53,12 +53,12 @@ def side(doc, s):
 
 def test_line_one_is_what_it_is_best_at_the_price_and_the_main_point_against_it():
     w, doc = told("TITAN")
-    assert first(doc) == ("Titan Company's operating profit rose 59.1% in the latest quarter. Its price is 60.4 times a year's profit. "
-                          "The main point against it is its other income: 27.2% of the Sep 2026 quarter's profit before tax. The choice is yours: FinLit describes, it doesn't advise.")
+    assert first(doc) == ("Titan Company earned \u20b92,393 crore in the Sep 2026 quarter, up 113.7% on the year. Its price is 60.4 times a year's profit. "
+                          "The main point against it is its other income: 27.2% of the Sep 2026 quarter's profit before tax.")
     w["ratios"]["valuationHistory"] = {"periods": ["FY23", "FY24", "FY25", "FY26"], "rows": {"pe": [80.1, None, 61.0, 64.4]}}
-    assert V._history(w) == (61.0, 80.1, "FY23 to FY26") and V._history(who("DIXON")) is None
+    assert V._history(w) == (61.0, 80.1, "FY23 to FY26", 64.4) and V._history(who("DIXON")) is None
     doc = V.advice(w, "Should I buy Titan?")
-    assert "below its range since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "Against it: " in first(doc) and D.validate(doc) == []
+    assert "since FY23" in first(doc) and "between 61.0 times and 80.1 times" in D.to_text(doc) and "against it is its operating margin" in first(doc) and D.validate(doc) == []
 
 
 def test_each_side_is_specific_and_from_the_company_s_own_report():

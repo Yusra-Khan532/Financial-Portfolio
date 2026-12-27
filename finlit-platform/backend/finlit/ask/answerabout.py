@@ -192,6 +192,11 @@ def _both(y: _Years, one: str, two: str, name: str, other: str) -> str:
 NOTHING = "Nothing stood out here in the years and the quarter FinLit holds."
 
 
+def _low(text: str, name: str) -> str:
+    """A sentence as part of another: its first letter small, unless it is the company's name."""
+    return text if text.startswith(name.split()[0]) else text[:1].lower() + text[1:]
+
+
 def _slipped(y: _Years) -> bool:
     """Whether any row of the years' table went the weaker way: then a reader is never told that nothing stood out."""
     x = y.x
@@ -532,10 +537,10 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
     size = y.words(f"had {word} of {x.c(top)} in {y.last}, and {y.profit()}")
     less = y.words(f"had {word} of {x.c(top)} in {y.last}")
     most = b.most()
-    tail = f". {now}" + (f": {most[0].lower() + most[1:].rstrip('.')}" if most and now else "")
+    tail = f". {now}" + (f": {_low(most, b.name).rstrip('.')}" if most and now else "")
     lead = f"{b.name}" + (f", listed under {who['industry']}," if who.get("industry") else "")
     cut = re.match(r"(.+?) (?:the most: )?(\{q\.\w+\.effby\})", most)            # "lower other income took away ₹427 crore", without what it is a part of
-    short = f". {now}: {cut[1][0].lower() + cut[1][1:]} {cut[2]}" if cut and now else tail
+    short = f". {now}: {_low(cut[1], b.name)} {cut[2]}" if cut and now else tail
     tries = ([f"{does} It {size}{tail}.", f"{does} It {less}{tail}.", f"{does} It {size}{short}.", f"{does} It {less}{short}.", f"{does} It {size}. {now}.", f"{does} It {less}. {now}.", f"{does} It {less}."] if does and now else [f"{does} It {size}."] if does else []) + \
         ([f"{lead} {size}{tail}.", f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
     room = {**{f"y.{k}": c for k, c in y.own.cells.items()}, **{f"q.{k}": c for k, c in b.s.own.cells.items()}}

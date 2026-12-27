@@ -78,7 +78,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         named += [s for s in both if s in listed and s not in named]
         split = "Tata Motors split in two: cars and Jaguar Land Rover (Tata Motors PV) and trucks (Tata Motors CV)."
     if not named and answertopic.asked(question):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
-        doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels))
+        if answertopic.asked(question) == "rural":
+            doc = answertopic.rural(await _calls(pool, [s for s, _ in answertopic.RURAL]), tuple(levels))
+        else:
+            doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels))
         faults = answerdoc.validate(doc) if doc else []
         if faults:
             log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
@@ -157,6 +160,20 @@ async def _listed(gw: Any, sym: str) -> str:
         return (await companies.names_of(gw, [sym])).get(sym, ("", ""))[1]
     except Exception:                                      # noqa: BLE001
         return ""
+
+
+async def _calls(pool: Any, syms: Sequence[str]) -> Dict[str, Any]:
+    """The newest call transcript FinLit has read of each company, with its pages; {} when they cannot be read."""
+    from types import SimpleNamespace
+
+    from .pagecards import last_call
+    if pool is None:
+        return {}
+    try:
+        return {s: await last_call(SimpleNamespace(pool=pool), s) for s in syms}          # one after the other: one connection at a time
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the call transcripts are not read (%s)", type(e).__name__)
+        return {}
 
 
 def _industry(sector: Any, sym: str) -> str:

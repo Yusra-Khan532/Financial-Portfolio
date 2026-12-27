@@ -210,7 +210,11 @@ def test_a_bank_s_result_names_its_core_income_first_and_what_went_against_it():
     weak = " ".join(points(doc, "right"))
     assert "Total expenses rose 9.6%, while total income rose 9.1%" in weak and "25.6% of profit before tax, against 24.3% a year earlier" in weak
     assert "5.6% higher than a year earlier and 7.6% higher than in the Jun 2026 quarter" in " ".join(points(doc, "left"))
-    assert verdict(doc).endswith("Higher net interest income added \u20b94,211 crore, but higher other costs took away \u20b94,868 crore.")
+    assert verdict(doc).endswith("Higher net interest income added \u20b94,211 crore, but higher other costs took away \u20b94,868 crore. Those are mostly running costs and money set aside for bad loans.")
+    assert points(doc, "left")[0].startswith("The bank's core income grew, faster than its profit.")
+    from finlit.ask import companywords
+    told = D.to_text(F.results("HDFCBANK", "HDFC Bank", FIVE["HDFCBANK"], None, "", "bank", words=companywords.company_words("HDFCBANK", ("free", "paid"))))
+    assert "bad loans and insurance payouts" in told and "the payouts of its insurance business, not split" in told          # its report names the insurance arm
     assert [t["name"].split(",")[0] for t in block(doc, "keyfigures")["items"]] == ["Net profit", "Net interest income", "Profit before tax"]
 
 
@@ -315,7 +319,7 @@ def test_the_parts_add_up_to_the_change(sym):
     c = doc["cells"]
     unsplit = [i for i in b["items"] if i["cell"] == "rest.eff"]
     if sym == "HDFCBANK":                       # the filed lines miss its profit before tax by Rs 84 crore over the two quarters: shown as its own part
-        assert c["rest.eff"]["display"] == "\u221284.0 crore".replace("\u2212", "\u2212\u20b9") and b["items"][-1] == unsplit[0]
+        assert c["rest.eff"]["display"] == "\u221284 crore".replace("\u2212", "\u2212\u20b9") and b["items"][-1] == unsplit[0]
     else:
         assert not unsplit
     assert abs(sum(c[i["cell"]]["value"] for i in b["items"]) - c[b["total"]["cell"]]["value"]) <= D.BRIDGE_GAP

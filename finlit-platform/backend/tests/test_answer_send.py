@@ -291,7 +291,9 @@ async def test_a_question_about_a_group_of_shares_is_never_answered_with_the_pag
     async def none(gw, q, limit=2):
         return []
     monkeypatch.setattr(S.companies, "named_in", none)
-    assert await S.build(GW(), "Why have Indian IT stocks moved the way they have over the last three months?", "TCS") is None
+    assert await S.build(GW(), "Why have Indian pharma stocks moved the way they have over the last three months?", "SUNPHARMA") is None
+    doc = await S.build(GW(), "Why have Indian IT stocks moved the way they have over the last three months?", "TCS")          # answered from the industry's report, about the group
+    assert doc["subject"]["kind"] == "market" and "TCS" not in D.to_text(doc)
 
 
 async def test_a_lender_s_filed_ratio_is_shown_only_when_it_was_read_by_eye(monkeypatch):

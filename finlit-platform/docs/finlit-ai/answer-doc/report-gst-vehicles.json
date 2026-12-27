@@ -1,0 +1,194 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "gst-vehicles",
+  "name": "GST on cars and two-wheelers"
+ },
+ "private": false,
+ "cells": {
+  "gst.small": {
+   "value": "18%",
+   "unit": "text",
+   "period": "since 22 Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "18%"
+  },
+  "bikes": {
+   "value": "33.85 lakh",
+   "unit": "text",
+   "period": "Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.85 lakh"
+  },
+  "cars": {
+   "value": "4.74 lakh",
+   "unit": "text",
+   "period": "Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "4.74 lakh"
+  },
+  "bikes.chg": {
+   "value": "28%",
+   "unit": "text",
+   "period": "Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "28%"
+  },
+  "cars.chg": {
+   "value": "10.7%",
+   "unit": "text",
+   "period": "Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "10.7%"
+  },
+  "rev.bikes": {
+   "value": "38.3%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "38.3%"
+  },
+  "np.bikes": {
+   "value": "53.2%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "53.2%"
+  },
+  "hyundai.now": {
+   "value": "9.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.5%"
+  },
+  "hyundai.then": {
+   "value": "13.9%",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "13.9%"
+  },
+  "maruti.now": {
+   "value": "8.9%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "8.9%"
+  },
+  "maruti.then": {
+   "value": "12.0%",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.0%"
+  },
+  "engine": {
+   "value": "350cc",
+   "unit": "text",
+   "period": "since 22 Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "350cc"
+  },
+  "gst.big": {
+   "value": "40%",
+   "unit": "text",
+   "period": "since 22 Sep 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "40%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The last change FinLit holds is the cut of 22 Sep 2025: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {gst.small}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."
+  },
+  {
+   "kind": "scope",
+   "text": "FinLit's reports on automobiles, 17 Dec 2026 and 20 Dec 2026."
+  },
+  {
+   "kind": "points",
+   "title": "What has happened since",
+   "items": [
+    {
+     "claim": "Larger models pay a higher rate.",
+     "meaning": "Bigger cars and bikes pay {gst.big}, so the cut reaches makers of small cars and commuter bikes most."
+    },
+    {
+     "claim": "Registrations have set records since.",
+     "meaning": "{bikes} two-wheelers were registered in Nov 2026, {bikes.chg} more than a year earlier, and {cars} cars and SUVs, {cars.chg} more."
+    },
+    {
+     "claim": "Makers of two-wheelers sold and earned more.",
+     "meaning": "In Jul–Sep 2026 their sales rose {rev.bikes} and their profit {np.bikes}, with three-wheeler makers counted in."
+    },
+    {
+     "claim": "Carmakers kept less of what they sold.",
+     "meaning": "Maruti Suzuki's operating margin was {maruti.now} in Jul–Sep 2026, against {maruti.then} a year earlier; Hyundai's was {hyundai.now}, against {hyundai.then}."
+    },
+    {
+     "claim": "How much of this is the tax cut is not held.",
+     "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."
+    }
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Monthly registrations against months that already had the lower rate.",
+     "why": "The first year's comparison was with dearer months."
+    },
+    {
+     "measure": "Carmakers' operating margins.",
+     "why": "They show whether higher sales turn into profit."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Automobiles",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: 2/3 Wheelers",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/automobile-and-auto-components/automobiles/2-3-wheelers"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How were Maruti Suzuki's latest results?"
+    },
+    {
+     "text": "What is operating margin?"
+    }
+   ]
+  }
+ ]
+}

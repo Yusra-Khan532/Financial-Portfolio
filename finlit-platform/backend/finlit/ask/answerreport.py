@@ -107,6 +107,51 @@ def _held(words: Dict[str, Any], rx: Any, names: Sequence[str]) -> Tuple[List[Di
     return out, watch
 
 
+QUARTERS = 5
+
+
+def _bad_loans(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
+    """A lender whose bad-loan figures FinLit does not hold: said first, then what is held for the same quarters, what the missing figures are and
+    who prints them. None for any other company, and as soon as one of the figures is held."""
+    if who.get("lender") not in ("bank", "nbfc") or not isinstance(who.get("fin"), dict):
+        return None
+    q = F.quarter_of(who["fin"], None)
+    if q is None:
+        return None
+    doc, sym, name = F._Doc(who["symbol"]), who["symbol"], who["name"]
+    x = F._Lines(doc, q, who["lender"], doc.source(f"{F.RESULTS_SRC}, {name}", link=f"/stocks/{sym}#financials"))
+    if x.main != "then" or any(r["key"] in F.BAD_LOANS for r in F._measure_rows(x, who.get("registry"), question, 9)) or F._at(q["rows"], "net_profit", q["i"]) is None:
+        return None
+    idx = [i for i in F._series(q, "net_profit")[0][-QUARTERS:] if i is not None]
+    lines = [(k, label) for k, label in (("rev", x.names["rev"]), ("pbt", x.names["pbt"]), ("np", x.names["np"])) if x.v(k) is not None]
+    rows = []
+    for n, i in enumerate(idx):
+        x.at[f"n{n}"] = i
+        rows.append({"cells": {"when": {"text": str(q["periods"][i])}, **{k: {"cell": x.c(k, f"n{n}")[1:-1]} if x.v(k, f"n{n}") is not None else {"blank": "not held"} for k, _ in lines}}})
+    if len(rows) < 3:
+        return None
+    many = F.NUMBERS[len(rows)]
+    first = f"n{len(rows) - 1}"
+    year = next((f"n{n}" for n, i in enumerate(idx) if i == x.at["then"]), "")
+    lead = f"FinLit doesn't hold {F.whose(name)} bad-loan figures for the last {many} quarters, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {x.c('np', first)} in {x.period('now')}" + (
+        f", against {x.c('np', year)} a year earlier." if year else ".")
+    used = {i for r in rows for v in r["cells"].values() if "cell" in v for i in [v["cell"]]}
+    doc.cells = {k: v for k, v in doc.cells.items() if k in used}
+    ids = {c["source"] for c in doc.cells.values()}
+    return {"v": D.VERSION, "type": "report", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": doc.cells, "blocks": [
+        {"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"{name}, {q['periods'][idx[0]]} to {q['periods'][idx[-1]]}; {q['basis']}."},
+        {"kind": "table", "title": f"What FinLit holds for those {many} quarters", "columns": [{"key": "when", "label": "Quarter", "type": "text", "priority": 1}] + [
+            {"key": k, "label": label, "type": "money", "priority": 1 if k != "pbt" else 2} for k, label in lines], "rows": rows},
+        {"kind": "points", "title": "The figures that would answer it", "items": [
+            {"claim": "Gross bad loans: gross NPA at a bank, gross stage three at a finance company.", "meaning": "The share of all loans on which payments have stopped. Rising quarter after quarter is the first warning."},
+            {"claim": "Net bad loans: what is left after the money set aside.", "meaning": "It shows how much of the trouble is not yet covered."},
+            {"claim": "Credit cost: the money set aside in the quarter, against all loans.", "meaning": "It comes straight out of profit."},
+            {"claim": "The lender prints them itself.", "meaning": "Look in its results filing and its investor presentation each quarter."}]},
+        {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Gross and net bad loans in the next results filing.", **({"date": who["next"]} if D.day(who.get("next")) else {})}]},
+        {"kind": "sources", "items": [s for s in doc.sources if s["id"] in ids]},
+        {"kind": "followups", "items": [{"text": "What is gross NPA?"}, {"text": f"What went well and what did not in {F.whose(name)} latest results?"}]}]}
+
+
 def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     """The document, or None when the question names no such part or the reports the member may read say nothing of it."""
     t = topic(question)
@@ -121,7 +166,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     about = str((words.get("does") or {}).get("text") or "")
     said = [{**s, "text": t} for n, s in enumerate(said) for t in [_named(_part(s["text"], rx, called, (s["quarters"] or [""])[0]) if not n else s["text"], called)] if t and (not n or not _same(t, about))]
     if len(said) < 1 or not _numbers(said[0]["text"]):
-        return None                                        # a sentence with no figure says the part exists, not how it did
+        return _bad_loans(who, question) if key == "npa" else None                                        # a sentence with no figure says the part exists, not how it did
     doc = F._Doc(who["symbol"])
     lines = [(s, line) for n, s in enumerate(said) for line in [W.carried(doc, s, f"r{n}.")] if line]
     if not lines or lines[0][0] is not said[0]:

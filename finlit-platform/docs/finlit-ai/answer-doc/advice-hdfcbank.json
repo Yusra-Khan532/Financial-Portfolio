@@ -228,53 +228,55 @@
     ]
    }
   },
-  "q.oi.now": {
-   "value": 34227.06,
+  "q.np.now": {
+   "value": 20700.03,
    "unit": "inr_cr",
    "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s3",
-   "display": "₹34,227 crore",
-   "short": "34,227"
+   "loss": true,
+   "display": "₹20,700 crore",
+   "short": "20,700"
   },
-  "q.oi.then": {
-   "value": 31566.79,
+  "q.np.then": {
+   "value": 19610.67,
    "unit": "inr_cr",
    "period": "Sep 2025",
    "basis": "consolidated",
    "source": "s3",
-   "display": "₹31,567 crore",
-   "short": "31,567"
+   "loss": true,
+   "display": "₹19,611 crore",
+   "short": "19,611"
   },
-  "q.oi.chg": {
-   "value": 8.4,
+  "q.np.chg": {
+   "value": 5.6,
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s3",
    "signed": true,
-   "display": "+8.4%",
+   "display": "+5.6%",
    "derived": {
     "formula": "the change in percent",
     "op": "growth",
     "inputs": [
-     "q.oi.now",
-     "q.oi.then"
+     "q.np.now",
+     "q.np.then"
     ]
    }
   },
-  "q.oi.by": {
-   "value": 8.4,
+  "q.np.by": {
+   "value": 5.6,
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s3",
-   "display": "8.4%",
+   "display": "5.6%",
    "derived": {
     "formula": "the size of the change",
     "op": "size",
     "inputs": [
-     "q.oi.chg"
+     "q.np.chg"
     ]
    }
   },
@@ -376,7 +378,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank is India's largest private bank. Its price is {q.pe.now} a year's profit, which counts on steady growth. Against it: total expenses rose {q.exp.by}, while total income rose {q.inc.by}. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "HDFC Bank earned {q.np.now} in the Sep 2026 quarter, up {q.np.by} on the year. Its price is {q.pe.now} a year's profit. Against it: total expenses rose {q.exp.by}, while total income rose {q.inc.by}."
   },
   {
    "kind": "scope",
@@ -388,7 +390,7 @@
     "title": "What stands for it",
     "points": [
      "HDFC Bank, the largest private bank, earned interest of {r10.0} in Jul–Sep 2026, up {r10.1} on a year earlier.",
-     "Lending income grew faster than other income. Net interest income rose {q.nii.by}, while other income rose {q.oi.by}."
+     "The bank's core income grew, faster than its profit. Net interest income rose {q.nii.by}, while net profit rose {q.np.by}."
     ]
    },
    "right": {

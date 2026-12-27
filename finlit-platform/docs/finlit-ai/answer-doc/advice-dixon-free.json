@@ -252,7 +252,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Dixon Technologies' sales in FY26 were {y.rev.times} the FY21 figure. Its price is {q.pe.now} a year's profit. Against it: net profit fell {q.np.by} in the Sep 2026 quarter. The choice is yours: FinLit describes, it doesn't advise."
+   "text": "Dixon Technologies earned {q.np.now} in the Sep 2026 quarter, down {q.np.by} on the year. Its price is {q.pe.now} a year's profit. The main point against it is its operating margin: {q.opm.now} in the Sep 2026 quarter, down from {q.opm.then} a year earlier."
   },
   {
    "kind": "scope",

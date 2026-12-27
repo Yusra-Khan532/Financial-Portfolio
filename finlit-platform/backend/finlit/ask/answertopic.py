@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from ..learn import pack
@@ -13,6 +14,10 @@ from . import answerdoc as D
 from . import answerfill as F
 
 CRUDE, SMALL, STATE, RATES, LOSS = "B26", "C06", "B29", "B04", "B76"
+AUTO = "A-I-automobile-and-auto-components--automobiles"
+BANKS, PRIVATE, STATE_BANKS = "A-I-financial-services--banks", "A-B-financial-services--banks--private-sector-bank", "A-B-financial-services--banks--public-sector-bank"
+WHEELERS = "A-B-automobile-and-auto-components--automobiles--2-3-wheelers"
+IT = "A-B-information-technology--it-software--computers-software-consulting"
 REIT = "A-B-realty--realty--real-estate-investment-trusts"
 _FOLLOWS = re.compile(r"^(?:and )?(?:which|what) (?:listed )?(?:companies|stocks)\b.{0,30}\b(?:exposed|affected|hit)\b[^,;]{0,12}\??$|\b(?:explain|simplify|say|tell me) (?:that|this|it)\b.*\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
 _SIMPLE = re.compile(r"\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
@@ -20,6 +25,10 @@ _COMPANIES = re.compile(r"\b(?:companies|stocks)\b", re.I)
 _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("crude", re.compile(r"\b(?:crude|brent|oil prices?)\b", re.I), re.compile(r"\b(?:happening|affect\w*|sectors?|impact\w*|explain|exposed|mean|matter\w*|hit|benefit\w*)\b", re.I)),
     ("small", re.compile(r"\bsmall[- ]?caps?\b|\bsmall companies\b", re.I), re.compile(r"\brisk\w*\b", re.I)),
+    ("it", re.compile(r"\bIT (?:stocks?|shares?|companies|sector|services)\b"), re.compile(r"\bwhy\b.*\b(?:mov\w+|fall\w*|fell|drop\w*|down|lower|slid\w*|weak\w*)\b", re.I)),
+    ("gst", re.compile(r"\bGST\b.*\b(?:cars?|two-?\s?wheelers?|bikes?|motorcycles?|vehicles?|autos?|automobiles?)\b", re.I), re.compile(r"\b(?:chang\w*|cuts?|affect\w*|impact\w*|effect)\b", re.I)),
+    ("rural", re.compile(r"\brural\b", re.I), re.compile(r"\b(?:fmcg|household[- ]goods|consumer (?:goods )?companies)\b", re.I)),
+    ("owners", re.compile(r"\bbanks\b|\bbank (?:stocks|shares)\b", re.I), re.compile(r"\b(?:foreign|fiis?|fpis?|mutual funds?)\b.*\b(?:position\w*|own\w*|hold\w*|stakes?)\b|\b(?:own\w*|hold\w*|stakes?)\b.*\b(?:foreign|fiis?|fpis?|mutual funds?)\b", re.I)),
     ("reit", re.compile(r"\bREITs?\b", re.I), re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bdeposits?\b|\bfds?\b|\bhow do\b", re.I)),
 )
 
@@ -31,8 +40,8 @@ class _Gone(Exception):
 class _Page:
     """A Learn page's tiles, table rows and answered questions, from the sections a member's plan opens."""
 
-    def __init__(self, doc_id: str, levels: Sequence[str]) -> None:
-        d = pack.doc(doc_id, "quick")
+    def __init__(self, doc_id: str, levels: Sequence[str], view: str = "quick") -> None:
+        d = pack.doc(doc_id, view)
         if d is None:
             raise _Gone(doc_id)
         self.title, self.path, self.as_of = d["title"], d["path"], str(d["as_of"])[:10]
@@ -279,14 +288,154 @@ def _reit(question: str, levels: Sequence[str]) -> Dict[str, Any]:
         ["What is dividend yield?", "Where are bank deposit rates now?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit}
+# ------------------------------------------------------------------------------------------------ why IT shares moved
+def _it(question: str, levels: Sequence[str]) -> Dict[str, Any]:
+    """FinLit's report holds a year's moves, not a quarter's, and gives no reason for either: line 1 says so with what is held; the points are
+    what the companies' own results show, never a cause."""
+    m, p = _Made(), _Page(IT, levels, "full")
+    moved = p.said("key", r"(\d+) of the (\d+) companies worth \u20b9100 Cr or more with a one-year price record rose over the year and (\d+) fell; the median move was ([+\u2212]?[\d.]+) ?%")
+    slow = p.said("key", r"In constant currency the four largest grew between ([\d.]+%) \([^)]*\) and ([\d.]+%) \([^)]*\) in (\w{3}\u2013\w{3} \d{4})")
+    thin = p.said("key", r"combined operating margin was ([\d.]+%) in (\w{3}\u2013\w{3} \d{4}) against ([\d.]+%) a year earlier")
+    grew = p.said("key", r"Cr of revenue in \w{3}\u2013\w{3} \d{4}, up ([\d.]+%) on a year earlier")
+    up, whole, down, mid = moved[1], moved[2], moved[3], moved[4]
+    fell = mid.startswith(D.MINUS)
+    if not fell or int(down) <= int(up):
+        raise _Gone("the year's move turned: the words below are for a fall")
+    year = f"the year to {D.day(p.as_of)}"
+    many, of, by = m.cell(p, "fell", down, year), m.cell(p, "of", whole, year), m.cell(p, "mid", mid.lstrip(D.MINUS) + "%", year)
+    lo, hi = m.cell(p, "slow.lo", slow[1], slow[3]), m.cell(p, "slow.hi", slow[2], slow[3])
+    now, was = m.cell(p, "opm.now", thin[1], thin[2]), m.cell(p, "opm.then", thin[3], f"a year before {thin[2]}")
+    sales = m.cell(p, "sales", grew[1], slow[3])
+    points = [{"claim": "The largest companies are growing slowly.", "meaning": f"Without the change in the rupee, the four largest grew between {lo} and {hi} in {slow[3]}."},
+              {"claim": "The weaker rupee makes sales look better.", "meaning": f"They are paid mostly in dollars. In rupees the group's sales rose {sales} in the same quarter."},
+              {"claim": f"They kept {'less' if _number(thin[1]) < _number(thin[3]) else 'more'} of each rupee of sales.", "meaning": f"The operating margin was {now} in {thin[2]}, against {was} a year earlier."},
+              {"claim": "AI cuts both ways.", "meaning": "It brings new projects, and it lets clients ask for routine work at a lower price."}]
+    span = re.search(r"\b(?:last|past) (\w+ (?:days?|weeks?|months?|quarters?))\b", question, re.I)
+    gap = "no move for the last " + span[1].lower() if span and "year" not in span[1] else "no move for a shorter time"
+    return m.close("it-shares", "IT shares", [
+        {"kind": "verdict", "text": f"FinLit's reports don't give a reason for the move. Most Indian IT shares fell over {year}: {many} of {of}, and the middle one lost {by}. The results behind them show slow growth at the largest companies and slightly {'thinner' if _number(thin[1]) < _number(thin[3]) else 'wider'} margins."},
+        {"kind": "scope", "text": f"Listed software and consulting companies large enough to compare; prices to {D.day(p.as_of)}."},
+        {"kind": "points", "title": "What their results show", "items": points},
+        {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Growth without the rupee's effect, at the largest companies.", "why": "It shows whether clients are buying more work."},
+                                                                   {"measure": "What each company says it expects for the year.", "why": "A change there is the company's own view of demand."}]},
+        {"kind": "nothold", "text": f"FinLit's report holds {gap}, and no study of what moved the shares. The points above are facts from the same period, not causes."}],
+        ["What is operating margin?", "What is constant currency growth?"])
+
+
+# ------------------------------------------------------------------------------------------------ GST on cars and two-wheelers
+def _gst(question: str, levels: Sequence[str]) -> Dict[str, Any]:
+    m, p, two = _Made(), _Page(AUTO, levels, "full"), _Page(WHEELERS, levels, "full")
+    cut = p.said("overview", r"GST on small cars and two-wheelers up to 350cc fell to (\d+%) from (\d{1,2} \w{3} \d{4}), and registrations have since set records")
+    sold = p.said("key", r"([\d.]+ lakh) two-wheelers were registered in (\w{3} \d{4}), up ([\d.]+%) and an all-time monthly record; cars and SUVs ([\d.]+ lakh), up ([\d.]+%)")
+    part = two.said("key", r"companies with (\w{3}\u2013\w{3} \d{4}) results rose ([\d.]+%) to \u20b9[\d,]+ Cr on a year earlier and net profit attributable to shareholders ([\d.]+%)")
+    thin = p.said("key", r"Hyundai Motor India's operating margin was ([\d.]+%) in (\w{3}\u2013\w{3} \d{4}) against ([\d.]+%) a year earlier; Maruti Suzuki's ([\d.]+%) against ([\d.]+%)")
+    rate = m.cell(p, "gst.small", cut[1], f"since {cut[2]}")
+    big = re.search(r"larger cars and bikes pay (\d+%)", _text(p.body.get("policy", "")))
+    bikes, cars = m.cell(p, "bikes", sold[1], sold[2]), m.cell(p, "cars", sold[4], sold[2])
+    up2, up4 = m.cell(p, "bikes.chg", sold[3], sold[2]), m.cell(p, "cars.chg", sold[5], sold[2])
+    rev2, np2 = m.cell(two, "rev.bikes", part[2], part[1]), m.cell(two, "np.bikes", part[3], part[1])
+    ago = f"a year before {thin[2]}"
+    hy, hy0, ma, ma0 = m.cell(p, "hyundai.now", thin[1], thin[2]), m.cell(p, "hyundai.then", thin[3], ago), m.cell(p, "maruti.now", thin[4], thin[2]), m.cell(p, "maruti.then", thin[5], ago)
+    if _number(thin[1]) >= _number(thin[3]) or _number(thin[4]) >= _number(thin[5]):
+        raise _Gone("carmakers' margins no longer fell")
+    engine = m.cell(p, "engine", "350cc", f"since {cut[2]}")
+    points = [{"claim": "Registrations have set records since.", "meaning": f"{bikes} two-wheelers were registered in {sold[2]}, {up2} more than a year earlier, and {cars} cars and SUVs, {up4} more."},
+              {"claim": "Makers of two-wheelers sold and earned more.", "meaning": f"In {part[1]} their sales rose {rev2} and their profit {np2}, with three-wheeler makers counted in."},
+              {"claim": "Carmakers kept less of what they sold.", "meaning": f"Maruti Suzuki's operating margin was {ma} in {thin[2]}, against {ma0} a year earlier; Hyundai's was {hy}, against {hy0}."},
+              {"claim": "How much of this is the tax cut is not held.", "meaning": "Festive buying and rural incomes helped sales too, and FinLit's reports don't separate them."}]
+    if big:
+        points.insert(0, {"claim": "Larger models pay a higher rate.", "meaning": f"Bigger cars and bikes pay {m.cell(p, 'gst.big', big[1], f'since {cut[2]}')}, so the cut reaches makers of small cars and commuter bikes most."})
+    return m.close("gst-vehicles", "GST on cars and two-wheelers", [
+        {"kind": "verdict", "text": f"The last change FinLit holds is the cut of {cut[2]}: GST on small cars, and on two-wheelers with engines up to {engine}, fell to {rate}. Registrations have set records since. Two-wheeler makers earned more, while Maruti Suzuki's and Hyundai's margins narrowed."},
+        {"kind": "scope", "text": f"FinLit's reports on automobiles, {D.day(p.as_of)} and {D.day(two.as_of)}."},
+        {"kind": "points", "title": "What has happened since", "items": points},
+        {"kind": "watch", "title": "What to watch next", "items": [{"measure": "Monthly registrations against months that already had the lower rate.", "why": "The first year's comparison was with dearer months."},
+                                                                   {"measure": "Carmakers' operating margins.", "why": "They show whether higher sales turn into profit."}]}],
+        ["How were Maruti Suzuki's latest results?", "What is operating margin?"])
+
+
+# ------------------------------------------------------------------------------------------------ rural demand
+RURAL = (("HINDUNILVR", "Hindustan Unilever"), ("ITC", "ITC"), ("NESTLEIND", "Nestle India"), ("BRITANNIA", "Britannia Industries"), ("DABUR", "Dabur India"), ("MARICO", "Marico"),
+         ("GODREJCP", "Godrej Consumer Products"), ("COLPAL", "Colgate-Palmolive (India)"))
+
+
+def rural(calls: Dict[str, Any], levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """What management said of rural demand in the newest call FinLit has read of each company: the transcript's own words, checked on their page
+    (the check of pagecards.call_lines). `calls`: {symbol: pagecards.last_call's reply}. None when no call was read; when calls were read and none
+    speaks of it, line 1 says so. Never an old call beside a new one: only those filed within a quarter of the newest."""
+    from .articles import _norm
+    held = {s: c for s, c in calls.items() if c and D.day(str(c.get("filed"))[:10]) and str(c.get("link") or "").startswith("https://")}
+    if not held:
+        return None
+    newest = max(date.fromisoformat(str(c["filed"])[:10]) for c in held.values())
+    held = {s: c for s, c in held.items() if (newest - date.fromisoformat(str(c["filed"])[:10])).days <= 92}
+    m, items, who, quiet, named = _Made(), [], [], [], dict(RURAL)
+    for sym, name in RURAL:
+        c = held.get(sym)
+        if c is None:
+            continue
+        pages = [_norm(str(t or "")) for t in c.get("pages") or []]
+        found = None
+        for x in [x for pts in ((c.get("article") or {}).get("sections") or {}).values() for x in pts or [] if isinstance(x, dict)]:
+            quote, page = " ".join(str(x.get("quote") or "").split()).strip(' "\u201c\u201d'), str(x.get("page") or "")
+            if re.search(r"\brural\b", quote, re.I) and len(quote.split()) >= 5 and page.isdigit() and 0 < int(page) <= len(pages) and _norm(quote) in pages[int(page) - 1]:
+                found = (quote, int(page))
+                break
+        if found is None:
+            quiet.append(name)
+        elif len(items) < 3:
+            day = str(c["filed"])[:10]
+            who.append(name)
+            items.append({"text": found[0], "speaker": f"{name}, earnings call; transcript filed {D.day(day)}, page {found[1]}",
+                          "source": m.doc.source(f"{name}: call transcript", date=day, page=found[1], link=c["link"])})
+    read = [named[s] for s, _ in RURAL if s in held]
+    if items:
+        lead = f"{', '.join(who[:-1]) + ' and ' + who[-1] if len(who) > 1 else who[0]} spoke of rural demand in the latest call{'s' if len(who) > 1 else ''} FinLit has read. {'Their' if len(who) > 1 else 'Its'} own words are below, with the page."
+    else:
+        lead = "The latest calls FinLit has read of these companies hold no remark on rural demand that it could check on the page, so there is nothing to quote."
+        for s in list(held)[:3]:
+            m.doc.source(f"{named[s]}: call transcript", date=str(held[s]["filed"])[:10], link=held[s]["link"])
+    return m.close("rural-demand", "Rural demand", [
+        {"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"Calls read: {', '.join(read)}."},
+        {"kind": "quote", "title": "What they said", "items": items} if items else None,
+        {"kind": "howtoread", "title": "How to read a remark on rural demand", "text": "Look for growth in volume, not in sales: prices can lift sales while people buy less. Then see whether villages grew faster than cities, and for how many quarters in a row."},
+        {"kind": "nothold", "text": f"The points FinLit has read from {', '.join(quiet)} say nothing on rural demand; the full transcript may." if quiet and items else "FinLit holds no official series for what villages spend."}],
+        ["How were Hindustan Unilever's latest results?", "How were ITC's latest results?"])
+
+
+# ------------------------------------------------------------------------------------------------ who owns the banks
+def _owners(question: str, levels: Sequence[str]) -> Dict[str, Any]:
+    """The stakes stand in the reports' paid part: without it there is no document."""
+    m, rows = _Made(), []                                  # type: ignore[var-annotated]
+    a, b, c = (_Page(i, levels, "full") for i in (BANKS, PRIVATE, STATE_BANKS))
+    one = a.said("val", r"foreign institutions owned ([\d.]+%) of the group on (\d{1,2} \w{3} \d{4}), ([\d.]+) points less than a year earlier; domestic institutions owned ([\d.]+%), up ([\d.]+) points")
+    two = b.said("val", r"foreign institutions owned ([\d.]+%) of the group at (\d{1,2} \w{3} \d{4}), down ([\d.]+) points in a year, domestic institutions ([\d.]+%), up ([\d.]+) points")
+    six = c.said("val", r"foreign institutions owned ([\d.]+%) of the \d+ banks at (\d{1,2} \w{3} \d{4}), up ([\d.]+) points in a year, domestic institutions ([\d.]+%) \(down ([\d.]+) points\)")
+    if len({one[2], two[2], six[2]}) != 1:
+        raise _Gone("three dates")
+    day = one[2]
+    for n, (name, p, hit, f, d) in enumerate((("All listed banks", a, one, D.MINUS, "+"), ("Private banks", b, two, D.MINUS, "+"), ("State-owned banks", c, six, "+", D.MINUS))):
+        rows.append((name, m.cell(p, f"f{n}", hit[1], day), m.cell(p, f"f{n}.chg", f + hit[3], f"the year to {day}"), m.cell(p, f"d{n}", hit[4], day), m.cell(p, f"d{n}.chg", d + hit[5], f"the year to {day}")))
+    return m.close("bank-owners", "Who owns the banks", [
+        {"kind": "verdict", "text": "Foreign investors' share of India's listed banks slipped to {f0} over the year, while that of Indian institutions, which include mutual funds, rose to {d0}. The fall was in private banks; in state-owned banks foreign investors' share rose."},
+        {"kind": "scope", "text": f"Shares held at {day}, weighted by each bank's value, against a year earlier."},
+        _table("Who holds the banks", (("name", "Banks"), ("f", "Foreign investors"), ("fc", "Foreign: change in points"), ("d", "Indian institutions"), ("dc", "Indian: change in points")), rows),
+        {"kind": "points", "title": "How to read it", "items": [
+            {"claim": "A share can fall without selling.", "meaning": "These are parts of the whole, so a price move or new shares can shift them too."},
+            {"claim": "In state-owned banks the government holds most.", "meaning": "That leaves less for either group, so small changes there matter more than they look."},
+            {"claim": "Mutual funds are not shown apart.", "meaning": "They are counted with insurers and other Indian institutions here."}]},
+        {"kind": "nothold", "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."}],
+        ["Who owns HDFC Bank?", "What is a foreign institutional investor?"])
+
+
+MAKE: Dict[str, Callable[[str, Sequence[str]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners}
 
 
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
-    return hit[0] if len(hit) == 1 and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None
+    return hit[0] if len(hit) == 1 and not (hit[0] == "gst" and re.search(r"\b(?:cement|steel|insurance|food|textiles?)\b", q, re.I)) and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None
 
 
 def carried(question: str, earlier: Sequence[str]) -> str:
@@ -304,6 +453,6 @@ def topic(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str
     """The document, or None: no such topic, or its page no longer holds a figure it needs."""
     key = asked(question)
     try:
-        return MAKE[key](question, levels) if key else None
+        return MAKE[key](question, levels) if key in MAKE else None
     except _Gone:
         return None

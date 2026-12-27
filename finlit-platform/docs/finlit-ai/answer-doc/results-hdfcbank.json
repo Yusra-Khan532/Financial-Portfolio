@@ -373,18 +373,18 @@
     ]
    }
   },
-  "oi.by": {
-   "value": 8.4,
+  "np.by": {
+   "value": 5.6,
    "unit": "pct",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "8.4%",
+   "display": "5.6%",
    "derived": {
     "formula": "the size of the change",
     "op": "size",
     "inputs": [
-     "oi.chg"
+     "np.chg"
     ]
    }
   },
@@ -417,21 +417,6 @@
     "inputs": [
      "tax.then",
      "pbt.then"
-    ]
-   }
-  },
-  "np.by": {
-   "value": 5.6,
-   "unit": "pct",
-   "period": "Sep 2026 against Sep 2025",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "5.6%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "np.chg"
     ]
    }
   },
@@ -624,47 +609,6 @@
     "op": "size",
     "inputs": [
      "nii.qchg"
-    ]
-   }
-  },
-  "oi.prev": {
-   "value": 42535.03,
-   "unit": "inr_cr",
-   "period": "Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "₹42,535 crore",
-   "short": "42,535"
-  },
-  "oi.qchg": {
-   "value": -19.5,
-   "unit": "pct",
-   "period": "Sep 2026 against Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "signed": true,
-   "display": "−19.5%",
-   "derived": {
-    "formula": "the change in percent",
-    "op": "growth",
-    "inputs": [
-     "oi.now",
-     "oi.prev"
-    ]
-   }
-  },
-  "oi.qby": {
-   "value": 19.5,
-   "unit": "pct",
-   "period": "Sep 2026 against Jun 2026",
-   "basis": "consolidated",
-   "source": "s1",
-   "display": "19.5%",
-   "derived": {
-    "formula": "the size of the change",
-    "op": "size",
-    "inputs": [
-     "oi.qchg"
     ]
    }
   },
@@ -906,8 +850,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "−₹84.0 crore",
-   "short": "−84.0",
+   "display": "−₹84 crore",
+   "short": "−84",
    "derived": {
     "formula": "the change in profit before tax less the parts above",
     "op": "rest",
@@ -923,7 +867,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added {nii.effby}, but higher other costs took away {oth.effby}."
+   "text": "HDFC Bank's net profit rose {np.by} to {np.now} in the Sep 2026 quarter. Higher net interest income added {nii.effby}, but higher other costs took away {oth.effby}. Those are running costs, money set aside for bad loans and insurance payouts."
   },
   {
    "kind": "scope",
@@ -1067,7 +1011,7 @@
        "cell": "exp.chg"
       },
       "means": {
-       "text": "Interest paid, running costs and money set aside for bad loans; they grew faster than total income."
+       "text": "Interest paid, running costs, money set aside for bad loans and the payouts of its insurance business, not split in FinLit's figures; they grew faster than total income."
       }
      }
     },
@@ -1164,7 +1108,7 @@
    "left": {
     "title": "What went well",
     "points": [
-     "Lending income grew faster than other income. Net interest income rose {nii.by}, while other income rose {oi.by}.",
+     "The bank's core income grew, faster than its profit. Net interest income rose {nii.by}, while net profit rose {np.by}.",
      "Profit rose on the year and on the quarter. It was {np.by} higher than a year earlier and {np.qby} higher than in the Jun 2026 quarter."
     ]
    },

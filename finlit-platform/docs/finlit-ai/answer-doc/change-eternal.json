@@ -81,8 +81,8 @@
    "basis": "consolidated",
    "source": "s4",
    "loss": true,
-   "display": "₹65.0 crore",
-   "short": "65.0"
+   "display": "₹65 crore",
+   "short": "65"
   },
   "q.np.chg": {
    "value": 92.3,
@@ -391,8 +391,8 @@
    "basis": "consolidated",
    "source": "s3",
    "loss": true,
-   "display": "₹42.0 crore",
-   "short": "42.0"
+   "display": "₹42 crore",
+   "short": "42"
   },
   "y.opm.y2": {
    "value": 0.3,

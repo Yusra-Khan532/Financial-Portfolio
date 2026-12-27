@@ -64,6 +64,8 @@ def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str
     if unit == "count" and v != int(v):
         places = 1
     n = grouped(v, places)
+    if unit == "inr_cr":                                   # "₹84 crore": a decimal only when it says something
+        n = n.removesuffix(".0")
     zero = not re.search(r"[1-9]", n)
     body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "x": f"{n} times",
             "count": n, "days": f"{n} days"}[unit]

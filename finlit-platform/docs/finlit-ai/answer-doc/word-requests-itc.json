@@ -622,7 +622,7 @@
    {
     "id": "oi.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹77.0 crore",
+    "display": "−₹77 crore",
     "unit": "inr_cr",
     "value": -77.04,
     "measure": "oi",
@@ -633,7 +633,7 @@
    {
     "id": "oi.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹77.0 crore",
+    "display": "₹77 crore",
     "unit": "inr_cr",
     "value": 77.04,
     "measure": "oi",
@@ -664,7 +664,7 @@
    {
     "id": "dep.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹56.0 crore",
+    "display": "−₹56 crore",
     "unit": "inr_cr",
     "value": -55.8,
     "measure": "dep",
@@ -675,7 +675,7 @@
    {
     "id": "dep.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹56.0 crore",
+    "display": "₹56 crore",
     "unit": "inr_cr",
     "value": 55.8,
     "measure": "dep",
@@ -2878,7 +2878,7 @@
    {
     "id": "oi.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹77.0 crore",
+    "display": "−₹77 crore",
     "unit": "inr_cr",
     "value": -77.04,
     "measure": "oi",
@@ -2889,7 +2889,7 @@
    {
     "id": "oi.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹77.0 crore",
+    "display": "₹77 crore",
     "unit": "inr_cr",
     "value": 77.04,
     "measure": "oi",
@@ -2920,7 +2920,7 @@
    {
     "id": "dep.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹56.0 crore",
+    "display": "−₹56 crore",
     "unit": "inr_cr",
     "value": -55.8,
     "measure": "dep",
@@ -2931,7 +2931,7 @@
    {
     "id": "dep.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹56.0 crore",
+    "display": "₹56 crore",
     "unit": "inr_cr",
     "value": 55.8,
     "measure": "dep",
@@ -3726,7 +3726,7 @@
    {
     "id": "oi.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹77.0 crore",
+    "display": "−₹77 crore",
     "unit": "inr_cr",
     "value": -77.04,
     "measure": "oi",
@@ -3737,7 +3737,7 @@
    {
     "id": "oi.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹77.0 crore",
+    "display": "₹77 crore",
     "unit": "inr_cr",
     "value": 77.04,
     "measure": "oi",
@@ -3768,7 +3768,7 @@
    {
     "id": "dep.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹56.0 crore",
+    "display": "−₹56 crore",
     "unit": "inr_cr",
     "value": -55.8,
     "measure": "dep",
@@ -3779,7 +3779,7 @@
    {
     "id": "dep.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹56.0 crore",
+    "display": "₹56 crore",
     "unit": "inr_cr",
     "value": 55.8,
     "measure": "dep",
@@ -4516,7 +4516,7 @@
    {
     "id": "oi.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹77.0 crore",
+    "display": "−₹77 crore",
     "unit": "inr_cr",
     "value": -77.04,
     "measure": "oi",
@@ -4527,7 +4527,7 @@
    {
     "id": "oi.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹77.0 crore",
+    "display": "₹77 crore",
     "unit": "inr_cr",
     "value": 77.04,
     "measure": "oi",
@@ -4558,7 +4558,7 @@
    {
     "id": "dep.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹56.0 crore",
+    "display": "−₹56 crore",
     "unit": "inr_cr",
     "value": -55.8,
     "measure": "dep",
@@ -4569,7 +4569,7 @@
    {
     "id": "dep.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹56.0 crore",
+    "display": "₹56 crore",
     "unit": "inr_cr",
     "value": 55.8,
     "measure": "dep",
@@ -5306,7 +5306,7 @@
    {
     "id": "oi.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹77.0 crore",
+    "display": "−₹77 crore",
     "unit": "inr_cr",
     "value": -77.04,
     "measure": "oi",
@@ -5317,7 +5317,7 @@
    {
     "id": "oi.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹77.0 crore",
+    "display": "₹77 crore",
     "unit": "inr_cr",
     "value": 77.04,
     "measure": "oi",
@@ -5348,7 +5348,7 @@
    {
     "id": "dep.eff",
     "period": "Sep 2026 against Sep 2025",
-    "display": "−₹56.0 crore",
+    "display": "−₹56 crore",
     "unit": "inr_cr",
     "value": -55.8,
     "measure": "dep",
@@ -5359,7 +5359,7 @@
    {
     "id": "dep.effby",
     "period": "Sep 2026 against Sep 2025",
-    "display": "₹56.0 crore",
+    "display": "₹56 crore",
     "unit": "inr_cr",
     "value": 55.8,
     "measure": "dep",

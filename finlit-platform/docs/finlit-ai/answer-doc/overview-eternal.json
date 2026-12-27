@@ -151,8 +151,8 @@
    "period": "Sep 2025",
    "basis": "consolidated",
    "source": "s2",
-   "display": "₹64.0 crore",
-   "short": "64.0"
+   "display": "₹64 crore",
+   "short": "64"
   },
   "q.pbt.then": {
    "value": 129.0,
@@ -265,8 +265,8 @@
    "basis": "consolidated",
    "source": "s2",
    "loss": true,
-   "display": "₹65.0 crore",
-   "short": "65.0"
+   "display": "₹65 crore",
+   "short": "65"
   },
   "q.np.chg": {
    "value": 92.3,

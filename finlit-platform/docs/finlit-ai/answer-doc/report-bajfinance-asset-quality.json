@@ -1,0 +1,331 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "company",
+  "id": "BAJFINANCE",
+  "name": "Bajaj Finance"
+ },
+ "private": false,
+ "cells": {
+  "rev.n0": {
+   "value": 20178.9,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹20,179 crore",
+   "short": "20,179"
+  },
+  "pbt.n0": {
+   "value": 6604.83,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹6,605 crore",
+   "short": "6,605"
+  },
+  "np.n0": {
+   "value": 4875.36,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹4,875 crore",
+   "short": "4,875"
+  },
+  "rev.n1": {
+   "value": 21213.89,
+   "unit": "inr_cr",
+   "period": "Dec 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹21,214 crore",
+   "short": "21,214"
+  },
+  "pbt.n1": {
+   "value": 5428.89,
+   "unit": "inr_cr",
+   "period": "Dec 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹5,429 crore",
+   "short": "5,429"
+  },
+  "np.n1": {
+   "value": 3977.85,
+   "unit": "inr_cr",
+   "period": "Dec 2025",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹3,978 crore",
+   "short": "3,978"
+  },
+  "rev.n2": {
+   "value": 21605.79,
+   "unit": "inr_cr",
+   "period": "Mar 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹21,606 crore",
+   "short": "21,606"
+  },
+  "pbt.n2": {
+   "value": 7399.63,
+   "unit": "inr_cr",
+   "period": "Mar 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹7,400 crore",
+   "short": "7,400"
+  },
+  "np.n2": {
+   "value": 5464.57,
+   "unit": "inr_cr",
+   "period": "Mar 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹5,465 crore",
+   "short": "5,465"
+  },
+  "rev.n3": {
+   "value": 23165.45,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹23,165 crore",
+   "short": "23,165"
+  },
+  "pbt.n3": {
+   "value": 8143.89,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹8,144 crore",
+   "short": "8,144"
+  },
+  "np.n3": {
+   "value": 5985.75,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹5,986 crore",
+   "short": "5,986"
+  },
+  "rev.n4": {
+   "value": 24546.37,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹24,546 crore",
+   "short": "24,546"
+  },
+  "pbt.n4": {
+   "value": 8533.47,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹8,533 crore",
+   "short": "8,533"
+  },
+  "np.n4": {
+   "value": 6266.2,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹6,266 crore",
+   "short": "6,266"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "FinLit doesn't hold Bajaj Finance's bad-loan figures for the last five quarters, so it can't show how its asset quality moved. It holds the profit left after money set aside for bad loans: {np.n4} in Sep 2026, against {np.n0} a year earlier."
+  },
+  {
+   "kind": "scope",
+   "text": "Bajaj Finance, Sep 2025 to Sep 2026; consolidated."
+  },
+  {
+   "kind": "table",
+   "title": "What FinLit holds for those five quarters",
+   "columns": [
+    {
+     "key": "when",
+     "label": "Quarter",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "rev",
+     "label": "Revenue",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "pbt",
+     "label": "Profit before tax",
+     "type": "money",
+     "priority": 2
+    },
+    {
+     "key": "np",
+     "label": "Net profit",
+     "type": "money",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "when": {
+       "text": "Sep 2025"
+      },
+      "rev": {
+       "cell": "rev.n0"
+      },
+      "pbt": {
+       "cell": "pbt.n0"
+      },
+      "np": {
+       "cell": "np.n0"
+      }
+     }
+    },
+    {
+     "cells": {
+      "when": {
+       "text": "Dec 2025"
+      },
+      "rev": {
+       "cell": "rev.n1"
+      },
+      "pbt": {
+       "cell": "pbt.n1"
+      },
+      "np": {
+       "cell": "np.n1"
+      }
+     }
+    },
+    {
+     "cells": {
+      "when": {
+       "text": "Mar 2026"
+      },
+      "rev": {
+       "cell": "rev.n2"
+      },
+      "pbt": {
+       "cell": "pbt.n2"
+      },
+      "np": {
+       "cell": "np.n2"
+      }
+     }
+    },
+    {
+     "cells": {
+      "when": {
+       "text": "Jun 2026"
+      },
+      "rev": {
+       "cell": "rev.n3"
+      },
+      "pbt": {
+       "cell": "pbt.n3"
+      },
+      "np": {
+       "cell": "np.n3"
+      }
+     }
+    },
+    {
+     "cells": {
+      "when": {
+       "text": "Sep 2026"
+      },
+      "rev": {
+       "cell": "rev.n4"
+      },
+      "pbt": {
+       "cell": "pbt.n4"
+      },
+      "np": {
+       "cell": "np.n4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "The figures that would answer it",
+   "items": [
+    {
+     "claim": "Gross bad loans: gross NPA at a bank, gross stage three at a finance company.",
+     "meaning": "The share of all loans on which payments have stopped. Rising quarter after quarter is the first warning."
+    },
+    {
+     "claim": "Net bad loans: what is left after the money set aside.",
+     "meaning": "It shows how much of the trouble is not yet covered."
+    },
+    {
+     "claim": "Credit cost: the money set aside in the quarter, against all loans.",
+     "meaning": "It comes straight out of profit."
+    },
+    {
+     "claim": "The lender prints them itself.",
+     "meaning": "Look in its results filing and its investor presentation each quarter."
+    }
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Gross and net bad loans in the next results filing."
+    }
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, quarterly results, Bajaj Finance",
+     "link": "/stocks/BAJFINANCE#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is gross NPA?"
+    },
+    {
+     "text": "What went well and what did not in Bajaj Finance's latest results?"
+    }
+   ]
+  }
+ ]
+}

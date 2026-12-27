@@ -61,6 +61,8 @@ def files() -> dict:
     for sym, name, q in (("SUNPHARMA", "Sun Pharmaceutical Industries", "How did Sun Pharma's US business do in the latest year, and why does it matter?"),
                          ("LT", "Larsen & Toubro", "Summarise Larsen & Toubro's order book and what it says about the next two years.")):
         docs[f"report-{sym.lower()}"] = answerreport.company({"symbol": sym, "name": name, "words": companywords.company_words(sym, PAID)}, q)
+    docs["report-bajfinance-asset-quality"] = answerreport.company({"symbol": "BAJFINANCE", "name": "Bajaj Finance", "lender": "nbfc", "fin": held["BAJFINANCE"], "words": companywords.company_words("BAJFINANCE", PAID)},
+                                                                   "Explain Bajaj Finance's asset quality over the last five quarters in plain language.")
     who["TMCV"] = {"symbol": "TMCV", "name": "Tata Motors Commercial Vehicles", "short": "Tata Motors CV", "lender": False, "fin": held["TMCV"], "ratios": ratios["TMCV"], "industry": "Commercial Vehicles"}
     docs["comparison-maruti-tata-motors-four-things"] = answercompare.compare(
         [who["MARUTI"], who["TMPV"]], "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt.",
@@ -73,6 +75,8 @@ def files() -> dict:
     docs["concept-cement-earns"] = answerconcept.earns("cement", {}, companywords.company_words("ULTRACEMCO", PAID))
     for name, q in (("report-crude-oil", "What is happening with crude oil prices, and which Indian sectors does it affect?"), ("report-crude-oil-companies", "Which listed companies are most exposed to crude oil prices?"),
                     ("report-crude-oil-simply", "Explain crude oil prices to me as a beginner."), ("report-small-caps", "What are the biggest risks for Indian small-cap investors right now?"),
+                    ("report-gst-vehicles", "What GST changes in the last year affected car and two-wheeler makers, and how?"), ("report-bank-owners", "How are mutual funds and foreign investors positioned in Indian banks this year?"),
+                    ("report-it-shares", "Why have Indian IT stocks moved the way they have over the last three months?"),
                     ("report-reit", "What is a REIT in India, and how have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?")):
         docs[name] = answertopic.topic(q, PAID)
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}

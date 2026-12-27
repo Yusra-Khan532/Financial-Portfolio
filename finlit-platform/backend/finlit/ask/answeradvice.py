@@ -27,15 +27,16 @@ RATIOS = {"pe": ("P/E", "The share price against a year's profit: a higher numbe
 
 
 def _history(who: Dict[str, Any]) -> Any:
-    """(lowest, highest, "FY22 to FY26") of the P/E of the years held, loss years left out; None with fewer than three. The member's own plan has
+    """(lowest, highest, "FY22 to FY26", middle) of the P/E of the years held, loss years left out; None with fewer than three. The member's own plan has
     decided before this whether the years are in the ratios at all."""
     held = who.get("ratios") if isinstance(who.get("ratios"), dict) else {}
     vh = held.get("valuationHistory") if isinstance(held.get("valuationHistory"), dict) else {}          # type: ignore[union-attr]
     got = zip(vh.get("periods") or [], (vh.get("rows") or {}).get("pe") or [])                             # type: ignore[union-attr]
     vals = [(str(p), round(float(v), 1)) for p, v in got if p and isinstance(v, (int, float)) and v > 0]
-    return (min(v for _, v in vals), max(v for _, v in vals), f"{vals[0][0]} to {vals[-1][0]}") if len(vals) >= 3 else None
+    return (min(v for _, v in vals), max(v for _, v in vals), f"{vals[0][0]} to {vals[-1][0]}", round(median(v for _, v in vals), 1)) if len(vals) >= 3 else None
 
 
+_GUIDED = re.compile(r"\b(?:cut|lowered|trimmed) its\b.{0,40}\bguidance\b", re.I)          # the company itself now expects less
 MOST = 3                            # points on each side
 _LEAD = re.compile(r"\b(?:largest|highest|steadiest|biggest)\b", re.I)
 _UP = re.compile(r"\b(?:rose|grew|jumped|widened|above the median|won record|moving to trial production|expects)\b", re.I)
@@ -59,7 +60,7 @@ def _years(b: A._Base) -> List[_Point]:
         got = [x.line(top, i) for i in range(x.at["then"], x.at["now"] + 1)]
         every = None not in got and len(got) >= 3 and all((v > u) == (p > 0) for u, v in zip(got, got[1:]))
         t, be = y.times(top), "were" if word == "sales" else "was"
-        said = f"{word} in {y.last} {be} {t} the {y.first} figure" if t else f"{word} {y.moved(top, True)}"
+        said = f"{word} in {y.last} {be} {t} the {y.first} figure" if t else f"{word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}"
         out.append(_Point(p > 0, 6 if t else 4, "sales", f"{said[0].upper() + said[1:]}{', and ' + ('grew' if p > 0 else 'fell') + ' every year' if every else ''}.", said))
     if x.kind != "company":
         return out
@@ -97,7 +98,7 @@ def _quarter(b: A._Base) -> List[_Point]:
     if x.kind != "company":
         for f in [f for f in b.found if not f.late][:6]:
             head, _, rest = f.text.partition(". ")
-            out.append(_Point(f.good, 5, f.about + f.row, w(f"{head}. {rest}"), w(rest[0].lower() + rest[1:].rstrip(".") if rest and "{" in rest and len(rest.split()) <= 14 and ". " not in rest else f.short)))
+            out.append(_Point(f.good, 5, f.about + f.row, w(f"{head}. {rest}"), w((rest if rest.startswith(b.name.split()[0]) else rest[0].lower() + rest[1:]).rstrip(".") if rest and "{" in rest and len(rest.split()) <= 14 and ". " not in rest else f.short)))
         return out
     m, was, op, rev = x.v("opm"), x.v("opm", main), x.pct("op", main), x.pct("rev", main)
     if m is not None and was is not None and was - m >= max(0.5, 0.08 * was):
@@ -137,7 +138,7 @@ def _reports(b: A._Base, name: str) -> List[_Point]:
         if good == bad:
             continue
         lead = bool(_LEAD.search(text)) and s["section"] in ("cos", "drivers", "quarter")
-        weight = 6.45 if s is reason else (7.2 if lead else 4.5 + bool(R._numbers(text))) if good else 7.1 if "has ended" in text else 6.3 if s in risks and R._numbers(text) else 5.2 if s in risks else 4.4
+        weight = 7.05 if bad and _GUIDED.search(text) else 6.45 if s is reason else (7.2 if lead else 4.5 + bool(R._numbers(text))) if good else 7.1 if "has ended" in text else 6.3 if s in risks and R._numbers(text) else 5.2 if s in risks else 4.4
         told = R._named(text, name)
         if told:
             out.append(_Point(good, weight, "report", told, ""))
@@ -175,6 +176,24 @@ def _pick(points: List[_Point], good: bool, doc: Any) -> List[Tuple[_Point, str]
     return out
 
 
+def _opening(b: A._Base, doc: Any, pe: Optional[float], own: str = "") -> List[str]:
+    """What it earned in the newest quarter and what is paid for it, longest first: "Infosys earned ₹7,364 crore in the Sep 2026 quarter, up 8.2%
+    on the year. Its price is 14.3 times a year's profit, against a middle of 21.0 times for its peers."."""
+    x, w = b.s.x, b.s.words
+    if b.s.q is None or x.v("np") is None:
+        return []
+    now, when, p = x.v("np") or 0, x.period("now"), x.pct("np") if x.main == "then" else None
+    if now < 0:
+        return [w(f"{b.name} made a net loss of {x.size('np')} in the {when} quarter.")]
+    earned = f"{b.name} earned {x.c('np')} in the {when} quarter"
+    if p is not None and round(p, 1):
+        earned += f", {'up' if p > 0 else 'down'} {x.by('np')} on the year"
+    price = "" if pe is None else f"Its price is {{q.pe.now}} a year's profit{', against a middle of {peer.pe} for its peers' if 'peer.pe' in doc.cells else ''}."
+    if own and "peer.pe" not in doc.cells:                 # with no peers held, its own past stands beside the price
+        price = own
+    return [" ".join(t for t in (w(earned) + ".", p) if t) for p in dict.fromkeys((price, price.partition(",")[0].rstrip(".") + "." if price else ""))]
+
+
 def _asks(pe: float) -> str:
     """What a price asks of the profit, without a judgement on it."""
     return "which counts on profit growing for years" if pe >= 30 else "which counts on steady growth" if pe >= 15 else "which counts on little growth"
@@ -210,6 +229,9 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
                 if key == "pe":
                     pe = v
             rows.append({"good": "none", "cells": {"name": {"text": label}, "now": c, "peers": beside, "means": {"text": means}}})
+            if key == "pe" and held:
+                doc.put("pe.mid", D.cell(held[3], "x", held[2], doc.source(f"FinLit company report, ratios by year, {name}", link=f"/stocks/{who['symbol']}#ratios")))
+                rows.append({"good": "none", "cells": {"name": {"text": f"P/E in the middle of its own years, {held[2]}"}, "now": {"cell": "pe.mid"}, "peers": {"blank": "not held"}, "means": {"text": "What was usually paid for it at the year ends."}}})
         if any("cell" in r["cells"]["peers"] for r in rows):
             peers = {"key": "peers", "label": "Peers' middle figure", "type": "number", "priority": 2}
         else:
@@ -248,19 +270,25 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
         price = "With no profit over the last 12 months, there is no P/E to read."
     room |= doc.cells
     ahead = advice_intent(question) in _AHEAD
-    lead, last = ("FinLit gives no price target and doesn't say where a price will go. ", "") if ahead else ("", " The choice is yours: FinLit describes, it doesn't advise.")
+    lead, last = "FinLit gives no price target and doesn't say where a price will go. " if ahead else "", ""          # what FinLit can't do is said once, in the last block
     named = W._whose(name)
     does = re.split(r", |; ", b.does.rstrip("."))[0] if b.does else ""
     does = does if _LEAD.search(does) and 4 <= len(does.split()) <= 12 else ""
     fors = [f"{does}."] if does else []
     fors += [f"{named} {re.sub('^its ', '', p.short)}." for p, _ in left if p.short]
     against = [f"The main point against it is {p.short}." if p.short.startswith("its ") else f"Against it: {p.short}." for p, _ in right if p.short]
-    against += [f"Against it: {re.sub('^its ', '', p.short)}." for p, _ in right if p.short.startswith("its ")]
-    if not against and right:
-        against = [f"Against it: {re.sub('^' + re.escape(named) + ' ', 'its ', t)}" for _, t in right]
+    against += [f"Against it: {re.sub('^its ', '', p.short).replace(': ', ' at ', 1)}." for p, _ in right if p.short.startswith("its ")]
+    if b.s.q is not None and (b.s.x.v("np") or 0) < 0:     # the first sentence is the loss itself
+        against = [a for a in against if "net loss" not in a]
+    told = [f"Against it: {re.sub('^' + re.escape(named) + ' ', 'its ', t)}" for p, t in right[:2] if getattr(p, "held", None)]
+    if right and getattr(right[0][0], "held", None):       # the weightiest point is the report's own sentence: it leads
+        against = told + against
+    against = against or told
+    opening = _opening(b, doc, pe, price if held else "")
     short_price = re.sub(r", which .*$", ".", price)
     tries = [" ".join(t for t in (f, p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""]) for f in (fors or [""])]
     tries += [" ".join(t for t in (p, a) if t) for p in dict.fromkeys((price, short_price)) for a in (against or [""])] + fors + against
+    tries = [f"{o} {a}".strip() for o in opening for a in (against or [""])] + tries
     verdict = next((f"{lead}{t}{last}" for t in tries if t and D.words_in(f"{lead}{t}{last}", room) <= F.VERDICT_WORDS), f"{lead}What stands for {name} and what stands against it are below.{last}")
     sides = {"kind": "twosides", **{side: {"title": title, "points": [t for _, t in got], **({} if got else {"emptyWhy": A.NOTHING})}
                                     for side, title, got in (("left", "What stands for it", left), ("right", "What stands against it", right))}}

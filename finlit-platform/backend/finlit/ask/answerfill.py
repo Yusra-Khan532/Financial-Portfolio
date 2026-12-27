@@ -129,6 +129,7 @@ class _Lines:
     """The figures of the quarter and of the two it is set against, made into cells only when something names them."""
 
     def __init__(self, d: _Doc, q: Dict[str, Any], kind: str, src: str) -> None:
+        self.insures = False                               # a bank whose group holds an insurer: its costs then hold payouts to policyholders too
         self.d, self.q, self.kind, self.src = d, q, kind, src
         self.basis = q["basis"] if q["basis"] in D.BASES else None
         self.at = {"now": q["i"], "then": q["j"] if q["against"] == "year" else None, "prev": q["before"]}
@@ -321,12 +322,12 @@ def findings(x: _Lines, when: str) -> List[Finding]:
         other = "oi" if x.kind == "bank" else "fin"
         p = pct(other)
         if p is not None and abs(nii - p) >= 0.5:
-            up = nii > 0 and nii > p
+            up = nii > 0                                   # against the bank's profit, not its other income: more of either is no fault of the other
             if x.kind == "bank":
                 out.append(Finding(up, abs((v("nii") or 0) - (then("nii") or 0)),
-                                   (f"Lending income grew {'faster' if up else 'more slowly'} than other income. " if nii > 0 else "Lending income fell. ")
-                                   + _pair(x, "nii", other, when) + since + ".",
-                                   ("lending income grew faster than other income" if up else "other income grew faster than lending income" if nii > 0 else "lending income fell"),
+                                   (f"The bank's core income grew{', faster than its profit' if (pct('np') or 0) > 0 and nii > (pct('np') or 0) else ''}. " if up else "The bank's core income fell. ")
+                                   + (_pair(x, "nii", "np", when) if pct("np") is not None else f"Net interest income {_moved(nii)} {x.by('nii', when)}") + since + ".",
+                                   "net interest income grew" if up else "net interest income fell",
                                    "Whether net interest income keeps growing faster than expenses.", "What is net interest income?"))
             elif rev is not None and abs(p - rev) >= 0.3:
                 up = rev > p
@@ -580,9 +581,9 @@ def own_words(reasons: Any, found: Sequence[Finding], x: _Lines, symbol: str = "
 # ------------------------------------------------------------------------------------------------ the table
 MEANS = {
     "bank": {"nii": "What the bank earns on loans after paying for its deposits and borrowings: the core of a bank.", "rev": "Interest from loans and investments, before paying depositors.",
-             "oi": "Fees, insurance and gains on investments; it can swing from quarter to quarter.", "exp": "Interest paid, running costs and money set aside for bad loans."},
+             "oi": "Fees, insurance and gains on investments; it can swing from quarter to quarter.", "exp": "Mostly interest paid, running costs and money set aside for bad loans, not split in FinLit's figures."},
     "nbfc": {"nii": "What is left of the income from lending after paying lenders for the money.", "rev": "Mostly interest on the loans it has given.",
-             "fin": "What it pays for the money it lends on.", "exp": "Interest paid, running costs and money set aside for bad loans."},
+             "fin": "What it pays for the money it lends on.", "exp": "Interest paid, running costs and money set aside for bad loans, not split in FinLit's figures."},
     "company": {"rev": "What the company sold in the quarter, before any cost.", "op": "What is left after running costs, before interest, depreciation and tax.",
                 "opm": "How much of each rupee of sales is left after running costs."},
 }
@@ -607,6 +608,8 @@ def _means(x: _Lines, k: str) -> str:
         return f"None this quarter; {x.vs} there was one, so the two are not like for like."
     p, inc, pbt = x.pct(k) if x.main else None, x.pct("inc") if x.main else None, x.pct("pbt") if x.main else None
     base = MEANS[x.kind].get(k) or MEANS_ALL.get(k, "")
+    if k == "exp" and x.insures:
+        base = "Interest paid, running costs, money set aside for bad loans and the payouts of its insurance business, not split in FinLit's figures."
     if k == "exp" and p is not None and inc is not None and abs(p - inc) >= 0.3:
         return base.rstrip(".") + f"; they grew {'faster' if p > inc else 'more slowly'} than total income." if min(p, inc) > 0 else base
     if k == "tax" and p is not None and pbt is not None and abs(p - pbt) >= 2 and min(p, pbt) > 0:
@@ -842,6 +845,9 @@ METHOD = {
 }
 
 
+_INSURES = re.compile(r"\binsurance\b[^.;]{0,60}\b(?:arms?|subsidiar\w+)\b|\bsubsidiaries in insurance\b", re.I)          # a report's sentence on a bank whose group holds an insurer
+
+
 def results(sym: str, name: str, fin: Any, registry: Any = None, question: str = "", lender: Any = False,
             sides: Tuple[str, str] = ("What went well", "What did not"), next_results: Optional[str] = None, reasons: Any = None, words: Any = None) -> Optional[Dict[str, Any]]:
     """The document for a quarter's results, whole; None when the quarter is not held (the answer then takes another road). `lender`: "bank",
@@ -853,6 +859,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
     d = _Doc(sym)
     ended = D.day(q["ends"][q["i"]])
     x = _Lines(d, q, kind, d.source(f"{RESULTS_SRC}, quarter ended {ended}", link=f"/stocks/{sym}#financials"))
+    x.insures = kind == "bank" and any(_INSURES.search(w["text"]) for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])])
     rows = _rows(x)
     measures = _measure_rows(x, registry, question, 4 if kind != "company" else max(0, min(3, MOST_ROWS - len(rows))))
     if len(rows) + len(measures) > MOST_ROWS:
@@ -901,6 +908,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         title = {"then": "against a year earlier", "prev": "against the quarter before"}.get(main or "", "")
         blocks["table"] = {"kind": "table", "title": f"The {now_p} quarter {title}".strip(), "columns": columns, "rows": [{"good": "down" if r["cells"]["name"].get("text") in LOSSES.values() else _good(r["key"]), "cells": {c["key"]: r["cells"][c["key"]] for c in columns}} for r in rows]}
     moved = bridge(x)
+    if moved and "other costs" in moved[1]:                # the main part of the change is never left as a riddle
+        moved = (moved[0], moved[1] + f". Those are {'running costs, money set aside for bad loans and insurance payouts' if x.insures else 'mostly running costs and money set aside for bad loans'}")
     if moved:
         blocks["bridge"] = moved[0]
     quotes = own_words(reasons, found, x, sym)

@@ -305,8 +305,8 @@
    "period": "Sep 2026",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹14.0 crore",
-   "short": "14.0"
+   "display": "₹14 crore",
+   "short": "14"
   },
   "tax.then": {
    "value": -3.1,
@@ -823,8 +823,8 @@
    "basis": "consolidated",
    "source": "s1",
    "signed": true,
-   "display": "+₹63.0 crore",
-   "short": "+63.0",
+   "display": "+₹63 crore",
+   "short": "+63",
    "derived": {
     "formula": "the other quarter less this quarter: a rise in a cost takes from profit",
     "op": "difference",
@@ -840,8 +840,8 @@
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s1",
-   "display": "₹63.0 crore",
-   "short": "63.0",
+   "display": "₹63 crore",
+   "short": "63",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
