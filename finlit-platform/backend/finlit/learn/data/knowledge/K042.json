@@ -5393,7 +5393,7 @@
   {
    "id": "r1",
    "rule": "Mid Cap Fund category: a minimum share of total assets in equity and equity related instruments of mid cap companies, as set in the equity table (the figure is in the definition section).",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, equity table item 4; restated by the circular of 26 February 2026 and now Master Circular para 3.8.1",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, equity table item 4; restated by the circular of 26 February 2026 and now Master Circular of 20 March 2026, para 3.8.1",
    "effective": "2017-10-06",
    "source": "s5",
    "effective_basis": "issue",
@@ -5402,7 +5402,7 @@
   {
    "id": "r3",
    "rule": "The ranking uses the average full market capitalisation of the previous six months.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/126; now Master Circular para 3.9.2",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/126; now Master Circular of 20 March 2026, para 3.9.2",
    "effective": "2017-12-04",
    "source": "s6",
    "effective_basis": "issue",
@@ -5411,7 +5411,7 @@
   {
    "id": "r4",
    "rule": "AMFI classifies newly listed companies, including those listed through a demerger or similar scheme, every month against the last list's cut-offs.",
-   "instrument": "SEBI letter of 2 February 2022 (item 71); now Master Circular para 3.9.4",
+   "instrument": "SEBI letter of 2 February 2022 (item 71); now Master Circular of 20 March 2026, para 3.9.4",
    "effective": "2022-03-01",
    "source": "s4",
    "applies_to": "AMFI, for newly listed stocks and listings arising from schemes of arrangement such as demergers"
@@ -5419,7 +5419,7 @@
   {
    "id": "r5",
    "rule": "Existing schemes had to comply with the 2026 categorisation rules by this date, except that existing sectoral and thematic schemes have three years for the 50% portfolio overlap limit.",
-   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.3.7 and 2.6.7 (six months from its date); now Master Circular para 3.8.9, which prints the date",
+   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.3.7 and 2.6.7 (six months from its date); now Master Circular of 20 March 2026, para 3.8.9, which prints the date",
    "effective": "2026-08-26",
    "source": "s2",
    "applies_to": "existing schemes; existing sectoral and thematic schemes have longer to meet the portfolio overlap limit"
@@ -5427,17 +5427,18 @@
   {
    "id": "r6",
    "rule": "Monthly website disclosure of category-wise portfolio overlap; existing schemes had until 26 August 2026.",
-   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.8 and 3; now Master Circular para 3.8.10, and para 3.8.9 (date for existing schemes)",
+   "instrument": "Circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, paras 2.6.8 and 3; now Master Circular of 20 March 2026, para 3.8.10, and para 3.8.9 (date for existing schemes)",
    "effective": "2026-02-26",
    "source": "s1",
    "other_dates": "26 August 2026 is the deadline for existing schemes, not a second start",
    "applies_to": "mutual funds, for their equity, debt and hybrid schemes, each compared with the others of its own kind",
-   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'"
+   "start_read": "circular of 26 February 2026, para 3, page 12; date on page 1: 'This circular shall come into force with effect from the date of this circular.'",
+   "effective_basis": "issue"
   },
   {
    "id": "r7",
    "rule": "In schemes other than index funds, ETFs and overnight funds, a passive breach of the asset allocation is corrected within 30 business days, extendable by the investment committee by up to 60 business days.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; now Master Circular para 3.11",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/39; now Master Circular of 20 March 2026, paras 3.11.1 and 3.11.2",
    "effective": "2022-07-01",
    "source": "s7",
    "applies_to": "schemes other than index funds, exchange traded funds and overnight funds, for the main portfolio and not segregated portfolios"
@@ -5445,7 +5446,7 @@
   {
    "id": "r22",
    "rule": "After AMFI updates its size list, a scheme rebalances to it within one month. This limit is separate from the one for passive breaches.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para 9; now Master Circular para 3.9.3; kept separate by SEBI's letter of 29 June 2022 (policy letters, item 84.2)",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2017/114, para 9; now Master Circular of 20 March 2026, para 3.9.3; kept separate by SEBI's letter of 29 June 2022 (policy letters, item 84.2)",
    "effective": "2017-10-06",
    "effective_basis": "issue",
    "source": "s5",
@@ -5454,7 +5455,7 @@
   {
    "id": "r8",
    "rule": "The same timelines cover all passive breaches, including issuer, group and sector limits, for actively managed schemes.",
-   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92, para 3.1",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92, para 3.1; now Master Circular of 20 March 2026, para 3.11.1",
    "effective": "2025-06-26",
    "source": "s8",
    "effective_basis": "issue",
@@ -5525,7 +5526,7 @@
   {
    "id": "r21",
    "rule": "Stress testing of all schemes except close-ended and interval schemes, at least monthly; the results may be placed before the trustees every quarter (no publication required by this rule).",
-   "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, Annexure A; start moved from 1 January 2022 to 1 April 2022 by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular Annexure 4",
+   "instrument": "Circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2021/630 of 27 September 2021, Annexure A; start moved from 1 January 2022 to 1 April 2022 by circular SEBI/HO/IMD/DF2/CIR/P/2021/683 of 10 December 2021, para 3.2; now Master Circular of 20 March 2026, Annexure 4",
    "effective": "2022-04-01",
    "effective_basis": "start",
    "source": "s81",
@@ -5553,7 +5554,7 @@
   {
    "id": "r14",
    "rule": "Growth and equity oriented schemes use a first-tier benchmark that reflects the category, chosen from AMFI's list.",
-   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 2(ii), 3(a) and 5; now Master Circular para 7.22",
+   "instrument": "Circular SEBI/HO/IMD/IMD-II DF3/P/CIR/2021/652, paras 2(ii), 3(a) and 5; now Master Circular of 20 March 2026, paras 7.22.2 and 7.22.3",
    "effective": "2021-12-01",
    "source": "s9",
    "applies_to": "growth and equity oriented schemes; sectoral and thematic schemes, index funds and ETFs have a single benchmark instead"
@@ -5561,7 +5562,7 @@
   {
    "id": "r15",
    "rule": "The risk-o-meter scores each equity holding on market capitalisation, volatility and impact cost.",
-   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/197; now Master Circular annexure",
+   "instrument": "Circular SEBI/HO/IMD/DF3/CIR/P/2020/197; now Master Circular of 20 March 2026, para 6.16.1(g) and Annexure 10",
    "effective": "2021-01-01",
    "source": "s10",
    "applies_to": "equity securities held by mutual fund schemes"
@@ -5569,7 +5570,7 @@
   {
    "id": "r16",
    "rule": "REIT units count as equity related instruments.",
-   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a)",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(a); now Master Circular of 20 March 2026, para 13.13.1",
    "effective": "2026-01-01",
    "source": "s12",
    "applies_to": "investments in REITs by mutual funds and Specialized Investment Funds; REITs that debt schemes of mutual funds and investment strategies of SIFs held on December 31, 2025 are grandfathered"
@@ -5577,7 +5578,7 @@
   {
    "id": "r24",
    "rule": "AMFI includes REITs in its size list.",
-   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(c); now Master Circular para 3.9.2",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(c); now Master Circular of 20 March 2026, para 3.9.2",
    "effective": "2025-11-28",
    "effective_basis": "issue",
    "source": "s12",
@@ -5586,7 +5587,7 @@
   {
    "id": "r17",
    "rule": "Equity indices may include REITs from this date.",
-   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(e)",
+   "instrument": "Circular HO/24/13/12(1)2025-IMD-POD-2/I/157/2025 of 28 November 2025, para 1(e); now Master Circular of 20 March 2026, para 13.13.4",
    "effective": "2026-07-01",
    "source": "s12",
    "applies_to": "equity indices that include REITs"
@@ -5594,7 +5595,7 @@
   {
    "id": "r18",
    "rule": "Redemption may be restricted only in circumstances leading to a systemic crisis or event that severely constricts market liquidity or the efficient functioning of markets (market-wide illiquidity; market failures and exchange closures, including from political, economic, military, monetary or other emergencies; unpredictable operational issues), for at most 10 working days in 90 calendar days, with the first ₹2 lakh always payable.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4 (applicable immediately); now Master Circular para 5.3",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4 (applicable immediately); now Master Circular of 20 March 2026, para 5.3",
    "effective": "2016-05-31",
    "source": "s11",
    "effective_basis": "issue",
@@ -5603,7 +5604,7 @@
   {
    "id": "r26",
    "rule": "The same limits on restricting redemptions apply to schemes that already existed on 31 May 2016.",
-   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); now Master Circular para 5.3",
+   "instrument": "Circular SEBI/HO/IMD/DF2/CIR/P/2016/57, para 4(ii); now Master Circular of 20 March 2026, para 5.3",
    "effective": "2016-07-01",
    "effective_basis": "start",
    "source": "s11",
