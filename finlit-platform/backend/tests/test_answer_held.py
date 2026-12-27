@@ -17,12 +17,13 @@ def fin(pl=None, bs=None, cf=None):
         "pl": part({"revenue": [1000.0, 1200.0, 1460.0], "operating_profit": [180.0, 220.0, 260.0], "net_profit": [100.0, 126.0, 146.0], **(pl or {})}),
         "bs": part({"total_equity": [500.0, 600.0, 730.0], "total_assets": [1000.0, 1200.0, 1825.0], "receivables": [100.0, 120.0, 200.0], "cash": [50.0, 60.0, 70.0],
                     "investments": [100.0, 140.0, 230.0], "borrowings": [90.0, 80.0, 400.0], **(bs or {})}),
-        "cf": part({"operating": [110.0, 130.0, 150.0], "dividends_paid": [-20.0, -25.0, -30.0], **(cf or {})})}}
+        "cf": part({"operating": [110.0, 130.0, 150.0], "dividends_paid": [-20.0, -25.0, -30.0], "free_cash_flow": [80.0, 90.0, 130.0], **(cf or {})})}}
 
 
 def who(lender=False, ratios=True, **parts):
     latest = {"roe": {"value": 21.3, "period": "TTM"}, "cash_conversion_cycle": {"value": 84.0, "period": "TTM"}}
-    return {"symbol": "CEDAR", "name": "Cedar", "fin": fin(**parts), "ratios": {"latest": latest} if ratios else None, "lender": lender, "words": None}
+    return {"symbol": "CEDAR", "name": "Cedar", "fin": fin(**parts), "ratios": {"meta": {"statement": "consolidated"}, "latest": latest,
+            "history": {"periods": ["FY21", "FY22", "FY23", "FY24", "FY25", "FY26"], "rows": {"roce": [30.0, None, 25.0, 20.0, 24.0, 26.0], "roe": [15.0, 16.0, 17.0, 20.0, 21.0, 20.0]}}} if ratios else None, "lender": lender, "words": None}
 
 
 def first(doc):
@@ -34,6 +35,7 @@ def first(doc):
     ("What is Bajaj Finance's ROE, and what drives it?", "roe"), ("Why is Nestle's return on equity so high?", "roe"),
     ("How long does Pidilite take to collect cash from customers (working-capital days)?", "days"), ("What are Dixon's debtor days?", "days"),
     ("How much cash and investments does Infosys hold?", "cash"), ("How much cash does Infosys have?", "cash"),
+    ("Does the company turn its profit into cash? Compare free cash flow with net profit.", "turned"), ("What is the company's ROCE trend over 10 years?", "returns"),
     ("What is TCS's ROE?", None), ("How much money did Infosys make last year?", None), ("How much cash did Titan generate?", None), ("What is Titan's free cash flow?", None),
     ("How did Dixon earn its money this quarter?", None), ("What went well in Infosys's latest results?", None)])
 def test_what_is_asked(question, kind):
@@ -130,3 +132,54 @@ def test_the_send_path_answers_it(monkeypatch, question, starts):
     doc = asyncio.run(S.build(None, question))
     assert first(doc).startswith(starts) and doc["type"] == "measure"
     assert asyncio.run(S.build(None, "What is Cedar's ROE?")) is None          # one figure keeps its one line
+
+
+def test_profit_beside_its_cash_is_added_up_over_the_years():
+    doc = H.turned(who())
+    text = D.to_text(doc)
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc) == ("Most of its profit arrived as cash. Over the three years from FY24 to FY26, Cedar made \u20b9372 crore of net profit and \u20b9300 crore of free cash flow, 80.6% of it.")
+    assert "| FY26 | \u20b9146 crore | \u20b9150 crore | \u20b9130 crore | 89.0% |" in text and "In FY26 the business brought in more cash than its net profit." in text
+    out = H.turned(who(cf={"free_cash_flow": [-80.0, -90.0, -30.0], "operating": [10.0, 5.0, -8.0]}))
+    assert D.validate(out) == [] and "but \u20b9200 crore more cash went out than came in, after capital spending." in first(out) and "used cash beside its net profit" in D.to_text(out)
+    lost = H.turned(who(pl={"net_profit": [100.0, 126.0, -20.0]}))
+    assert D.validate(lost) == [] and "| a loss |" in D.to_text(lost) and "Its result was a loss of \u20b920 crore." in D.to_text(lost)
+    assert H.turned(who(lender="bank")) is None and H.turned(who(pl={"net_profit": [-100.0, -126.0, 20.0]})) is None
+
+
+def test_roce_by_year_is_the_run_of_years_held_and_says_how_many():
+    doc = H.returns(who(), "What is the company's ROCE trend over 10 years?")
+    assert D.validate(doc) == [], D.validate(doc)
+    assert first(doc) == ("Cedar's return on capital employed (ROCE) was 26.0% in FY26, up from 25.0% in FY23. Its highest year was FY26, at 26.0%, and its lowest FY24, at 20.0%.")          # FY21 stands before a gap
+    assert "FinLit holds four years on end of this figure for Cedar, not ten." in D.to_text(doc)
+    assert first(H.returns(who(), "How has Cedar's ROE changed over five years?")).startswith("Cedar's return on equity (ROE) was 20.0% in FY26, up from 15.0% in FY21.")
+    assert H.returns(who(lender="bank"), "ROCE trend") is None and H.returns(who(ratios=False), "ROCE trend") is None
+
+
+@pytest.mark.parametrize("question, held", [
+    ("What is the implied volatility of Infosys options before results?", False), ("Did Reliance beat or miss estimates this quarter?", False), ("What is the earnings surprise history for this stock over 8 quarters?", False),
+    ("What went well in Infosys's latest results?", True), ("What is Titan's debt?", True), ("Give me an analysis of Titan", True)])
+def test_what_finlit_does_not_hold_keeps_its_plain_answer(question, held):
+    assert P.not_held(question) is not held
+
+
+def test_a_question_beside_a_topic_is_not_answered_by_its_page():
+    from finlit.ask import answertopic as T
+    assert T.asked("What are REITs and InvITs, and how do they pay investors?") == "reit" and T.asked("What are small and medium REITs and fractional ownership platforms, and how do they differ?") is None
+    assert T.asked("How does a $10 rise in crude affect India's import bill, inflation and fiscal deficit?") is None
+    assert T.asked("What is happening with crude oil prices, and which Indian sectors does it affect?") == "crude"
+
+
+def test_market_share_is_the_share_and_not_five_years_of_accounts():
+    assert P.plan("What is Asian Paints' market share, and how has it changed?", ["company"], named=1)["type"] == "report"
+    assert P.plan("How has Asian Paints changed over the last five years?", ["company"], named=1)["type"] == "change"
+
+
+def test_why_did_its_margin_fall_opens_with_the_margin():
+    from test_answer_fill import FIVE
+
+    from finlit.ask import answerfill as F
+    ask = "Why did its margins change this quarter?"
+    doc = F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, ask)
+    assert D.validate(doc) == [] and first(doc).startswith("Maruti's operating margin ") and "operating profit" in first(doc)
+    assert first(F.results("MARUTI", "Maruti", FIVE["MARUTI"], None, "How were its results?")).startswith("Maruti's net profit")

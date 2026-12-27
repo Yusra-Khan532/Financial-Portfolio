@@ -94,6 +94,16 @@ def measure_asked(question: str) -> Optional[str]:
     return "debt" if debt else "net margin" if _NET.search(q) else "margin"
 
 
+# what analysts expect, option prices and a share's own swings: FinLit holds none of it, and a results document beside such a question answers another one
+_NOT_HELD = re.compile(r"\b(?:implied volatility|put-?call|open interest|options? (?:chain|pric\w+|market|premiums?)|consensus|(?:beat|miss(?:ed)?|met) (?:or (?:beat|miss) )?(?:the )?(?:estimates?|expectations?|street)|"
+                       r"earnings (?:surprises?|estimates?)|(?:eps|analysts?'?|earnings|revenue) estimates?|estimate revisions?|target prices?|price targets?|analysts?)\b", re.I)
+
+
+def not_held(question: str) -> bool:
+    """A question on what FinLit does not hold about a company: it keeps its plain answer, which says so."""
+    return bool(_NOT_HELD.search(question or "")) and not advice_intent(question or "")
+
+
 def elsewhere(question: str) -> bool:
     """The member's own holdings, or something said earlier in the chat: no company's document answers it."""
     q = " ".join((question or "").split())
@@ -135,6 +145,8 @@ def plan(question: str, kinds: Sequence[str] = (), bank: bool = False, named: in
         typ = None
     elif _LATELY.search(q):
         typ = "lately"
+    elif re.search(r"\bmarket share\b", q, re.I) and named < 2:
+        typ = "report"                                     # "what is its market share, and how has it changed": the share, not five years of accounts
     elif _CHANGED.search(q):
         typ = "change"
     elif kind in ("results", "bank_results"):

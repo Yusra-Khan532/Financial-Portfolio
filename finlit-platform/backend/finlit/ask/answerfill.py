@@ -827,7 +827,7 @@ def turned(x: _Lines) -> str:
     return f"without one-off items, the result before tax was {x.c('pbx')}, against {x.c('pbx', x.main)}"
 
 
-def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False, turn: str = "", more: str = "") -> str:
+def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False, turn: str = "", more: str = "", margin: bool = False) -> str:
     """The result, then its main finding with the other side in the same breath."""
     period, now = x.period("now"), x.v("np")
     if now is None:
@@ -847,6 +847,13 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter"
     if x.main is None:
         return lead + ". FinLit holds no earlier quarter to compare it with."
+    if margin and x.kind == "company" and x.v("opm") is not None and x.v("opm", str(x.main)) is not None:          # "why did its margins fall": the margin, what it is made of, then what the company named
+        a, b = round(x.v("opm") or 0, 1), round(x.v("opm", str(x.main)) or 0, 1)
+        first = f"{whose(name)} operating margin " + (f"stayed at {x.c('opm')} in the {period} quarter, the same as" if a == b else f"{'rose' if a > b else 'fell'} to {x.c('opm')} in the {period} quarter, from {x.c('opm', str(x.main))}") + f" {x.vs.removeprefix('against ').removeprefix('in ')}."
+        rev, op = x.pct("rev"), x.pct("op")
+        parts = f" Sales {_moved(rev)} {x.by('rev')} and operating profit {_moved(op)} {x.by('op')}." if rev is not None and op is not None and round(rev, 1) and round(op, 1) else ""
+        named = " For the quarter, " + cause.removeprefix("and ") + "." if cause.startswith("and the company ") else ""
+        return next(t for t in (first + parts + named, first + parts, first) if D.words_in(t, x.d.cells) <= VERDICT_WORDS)
     if turn:                                               # leaving the one-offs out turns the story: that is said before anything else
         one = x.v("exc") or 0
         with_ = f"{lead}, with a one-off {'gain' if one > 0 else 'charge'} of {x.size('exc')} in it" if one else lead
@@ -1115,7 +1122,8 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         reason = _reason(d, "without", apart)
         plain(blocks.get("table"), apart)
     verdict = _verdict(name, x, found, moved[1] if moved and (moved[0]["total"] and x.d.cells["pbt.eff"]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
-                       cause, without, beside, turned(x), also(d, words, x) if beside else "")
+                       cause, without, beside, turned(x), also(d, words, x) if beside else "",
+                       bool(main and re.search(r"\bwhy\b.*\bmargins?\b", question, re.I) and not re.search(r"\b(?:net|gross|interest) (?:profit )?margins?\b", question, re.I)))
     # what line one already gives is not told again under the bars
     given = [D.said(t, d.cells).rstrip(".") for t in (cause, without) if t and t.rstrip(".") in verdict]
     rest = [w for w in behind if not any(g in re.sub(r"\bCr\b", "crore", w["text"]) for g in given)]

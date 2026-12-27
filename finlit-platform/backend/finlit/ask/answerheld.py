@@ -16,13 +16,15 @@ YEARS = 6
 ASKS = (
     ("model", re.compile(r"\bbusiness model\b|\bhow (?:does|do|did) .{2,60}\b(?:make|earn)s? (?:its |their )?(?:money|a living)\b(?!.*\b(?:quarter|results?|q[1-4])\b)", re.I)),
     ("days", re.compile(r"\bworking[- ]capital (?:days|cycle)\b|\bcash conversion cycle\b|\b(?:debtor|receivables?) days\b|\bcollection period\b|\bcollect (?:cash|money|payments?) from (?:its )?customers\b", re.I)),
+    ("turned", re.compile(r"\b(?:turn|convert)\w* (?:\w+ ){0,3}profits? (?:in)?to cash\b|\bcash conversion\b(?! cycle)|\b(?:free )?cash flow (?:with|to|against|and|versus|vs\.?) (?:its )?(?:net )?profit\b", re.I)),
+    ("returns", re.compile(r"(?=.*\b(?:roce|roe|return on (?:equity|capital employed))\b)(?=.*\b(?:trend|history|over (?:the )?(?:last |past )?\w+ years|each year|by year|chang\w+)\b)", re.I)),
     ("roe", re.compile(r"(?=.*\b(?:roe|return on equity)\b)(?=.*(?:\bwhat (?:drives|makes|decides|explains|lies behind)\b|\bwhy\b|\bexplain\b|\bdrivers?\b))", re.I)),
     ("cash", re.compile(r"^(?!.*\b(?:generat\w*|flows?|burn\w*|paid|pay|return\w*|spen[dt]\w*|rais\w*|using|used?)\b)(?=.*(?:\bhow much cash\b|\bcash (?:and|&) (?:current )?investments\b|\bcash (?:balance|pile|reserves?)\b|\bcash and (?:cash equivalents|bank)\b))", re.I)),
 )
 
 
 def asked(question: str) -> Optional[str]:
-    """"model", "days", "roe" or "cash", or None. A plain "what is its ROE" keeps its one line: here the question asks what lies behind it."""
+    """"model", "days", "turned", "returns", "roe" or "cash", or None. A plain "what is its ROE" keeps its one line: here the question asks what lies behind it."""
     return next((k for k, rx in ASKS if rx.search(question or "")), None)
 
 
@@ -224,6 +226,95 @@ def cash(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
                     [f"How has {h.name} changed over the last five years?", f"What dividends has {h.name} paid?"])
 
 
+@D.finished
+def turned(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+    """Whether profit arrives as cash: net profit beside the cash the business brought in and what was left after capital spending, year by year. None
+    for a lender, whose cash flows are its loans, or without two years of both."""
+    h = _Held(who)
+    at = [n for n, e in enumerate(h.ends) if h.v("pl", "net_profit", e) is not None and h.v("cf", "operating", e) is not None and h.v("cf", "free_cash_flow", e) is not None]
+    if who.get("lender") or len(at) < 2 or at[-1] != len(h.ends) - 1:
+        return None
+    rows = []
+    for n in at:
+        np, op, fcf = h.c("pl", "net_profit", n), h.c("cf", "operating", n), h.c("cf", "free_cash_flow", n)
+        good = (h.v("pl", "net_profit", h.ends[n]) or 0) > 0
+        rows.append({"good": "none", "cells": {"when": {"text": h.names[n]}, "np": {"cell": np}, "op": {"cell": op}, "fcf": {"cell": fcf},
+                                               "of": {"cell": h.made(f"of.y{n}", "share", "free cash flow as a share of net profit", [fcf, np], "pct", n)} if good else {"blank": "a loss"}}})
+    z, a = at[-1], at[0]
+    tot = {}
+    for k, part in (("net_profit", "pl"), ("free_cash_flow", "cf")):
+        ins = [h.c(part, k, n) for n in at]
+        h.doc.put(f"all.{k}", D.derive("sum", "the years added up", ins, h.doc.cells, "inr_cr", f"{h.names[a]} to {h.names[z]}"))
+        tot[k] = float(h.doc.cells[f"all.{k}"]["value"])
+    if tot["net_profit"] <= 0:
+        return None
+    h.doc.put("all.of", D.derive("share", "free cash flow as a share of net profit", ["all.free_cash_flow", "all.net_profit"], h.doc.cells, "pct", f"{h.names[a]} to {h.names[z]}"))
+    share, count = tot["free_cash_flow"] / tot["net_profit"], F.NUMBERS[len(at)]
+    says = "Most of its profit arrived as cash" if 0.75 <= share < 1 else "More cash than profit came in" if share >= 1 else "Part of its profit arrived as free cash" if share > 0 else "Its profit did not arrive as free cash"
+    if share > 0:
+        lead = f"{says}. Over the {count} years from {h.names[a]} to {h.names[z]}, {h.name} made {{all.net_profit}} of net profit and {{all.free_cash_flow}} of free cash flow, {{all.of}} of it."
+    else:
+        h.made("all.out", "size", "the size of the amount", ["all.free_cash_flow"], "inr_cr", z)
+        lead = f"{says}. Over the {count} years from {h.names[a]} to {h.names[z]}, {h.name} made {{all.net_profit}} of net profit, but {{all.out}} more cash went out than came in, after capital spending."
+    points = [{"claim": "Free cash flow is what is left after capital spending.", "meaning": "It is the cash the business brings in, less what it spends on plants, stores and machines."}]
+    op, np = h.v("cf", "operating", h.ends[z]) or 0, h.v("pl", "net_profit", h.ends[z]) or 0
+    points.insert(0, {"claim": f"In {h.names[z]} the business {'brought in more cash than' if op > np else 'brought in less cash than' if op > 0 else 'used cash beside'} its net profit.",
+                      "meaning": f"Its cash from running the business was {{operating.y{z}}}, against a net profit of {{net_profit.y{z}}}."} if np > 0 else {"claim": f"{h.names[z]} was a year of loss.", "meaning": f"Its result was a {{net_profit.y{z}}}."})
+    points.append({"claim": "A gap in one year isn't a fault by itself.", "meaning": "Stock bought ahead of sales, customers paying later, or a new plant all take cash first. A gap that lasts for years is worth looking into."})
+    table = {"kind": "table", "title": f"{F.whose(h.name)} profit beside its cash, {h.names[a]} to {h.names[z]}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "np", "label": "Net profit", "type": "money", "priority": 1},
+             {"key": "op", "label": "Cash from the business", "type": "money", "priority": 3}, {"key": "fcf", "label": "Free cash flow", "type": "money", "priority": 1}, {"key": "of", "label": "Free cash flow to profit", "type": "percent", "priority": 2}], "rows": rows}
+    return h.finish("measure", lead, f"{h.name}, years {h.names[a]} to {h.names[z]}" + (f"; {h.basis}" if h.basis else "") + ".", [table, {"kind": "points", "title": "How to read it", "items": points}],
+                    [f"How much cash and investments does {h.name} hold?", f"How has {h.name} changed over the last five years?"])
+
+
+RETURNS = {"roce": ("return on capital employed (ROCE)", "ROCE", "It is the operating profit a company earns on all the money put into it, its owners' and its lenders'."),
+           "roe": ("return on equity (ROE)", "ROE", "It is the net profit a company earns on its owners' own money.")}
+
+
+@D.finished
+def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
+    """ROCE or ROE by year, as FinLit's company report holds it, with its highest and lowest year. None with fewer than four years on end."""
+    key = "roce" if re.search(r"\broce\b|capital employed", question, re.I) else "roe"
+    if key == "roce" and who.get("lender"):                # a lender's borrowings are its raw material: ROCE does not describe it
+        return None
+    long, name, means = RETURNS[key]
+    h = _Held(who)
+    ratios = who.get("ratios") if isinstance(who.get("ratios"), dict) else {}
+    hist = (ratios or {}).get("history") or {}
+    got = [(str(p), F.B._num(v)) for p, v in zip(hist.get("periods") or [], (hist.get("rows") or {}).get(key) or [])][-10:]
+    first = max((i + 1 for i, (_, v) in enumerate(got) if v is None), default=0)          # the years on end up to the newest
+    years = [(p, float(v)) for p, v in got[first:] if v is not None]
+    if len(years) < 4:
+        return None
+    src = h.doc.source(f"FinLit company report, ratios, {h.name}, {years[0][0]} to {years[-1][0]}", link=f"/stocks/{h.sym}#ratios")
+    basis = str(((ratios or {}).get("meta") or {}).get("statement") or "")
+    basis = basis if basis in D.BASES else ""
+    for p, v in years:
+        h.doc.put(f"r.{p.lower()}", D.cell(round(v, 1), "pct", p, src, basis or None))
+    at = lambda p: f"{{r.{p.lower()}}}"          # noqa: E731
+    (p0, v0), (p1, v1) = years[0], years[-1]
+    top, low = max(years, key=lambda y: y[1]), min(years, key=lambda y: y[1])
+    lead = f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, {_went(v1, v0, 'pct', f'r.{p0.lower()}', f'in {p0}')}. " if D.show(v1, "pct") != D.show(v0, "pct") else f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, the same as in {p0}. "
+    if D.show(top[1], "pct") != D.show(low[1], "pct"):
+        lead += f"Its highest year was {top[0]}, at {at(top[0])}, and its lowest {low[0]}, at {at(low[0])}."
+    rows = []
+    for n, (p, _) in enumerate(years):
+        c: Dict[str, Any] = {"when": {"text": p}, "v": {"cell": f"r.{p.lower()}"}, "chg": {"blank": "first year shown"}}
+        if n:
+            cid = f"chg.{p.lower()}"
+            h.doc.put(cid, D.derive("difference", "this year less the year before", [f"r.{p.lower()}", f"r.{years[n - 1][0].lower()}"], h.doc.cells, "pp", p, signed=True))
+            c["chg"] = {"cell": cid}
+        rows.append({"good": "none", "cells": c})
+    asked_for = re.search(r"\b(?:10|ten)\b", question)
+    return h.finish("measure", lead, f"{h.name}, years {p0} to {p1}" + (f"; {basis}" if basis else "") + ".", [
+        {"kind": "chart", "form": "line", "unit": "pct", "title": f"{name} by year, {p0} to {p1}", "x": [p for p, _ in years], "series": [{"name": name, "values": [round(v, 1) for _, v in years]}], "source": src},
+        {"kind": "table", "title": f"{F.whose(h.name)} {name}, {p0} to {p1}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "v", "label": name, "type": "percent", "priority": 1}, {"key": "chg", "label": "Change on the year before", "type": "number", "priority": 2}], "rows": rows},
+        {"kind": "points", "title": "How to read it", "items": [{"claim": f"What {name} counts.", "meaning": means},
+                                                                {"claim": "Look at the run of years, not one.", "meaning": "One year can be bent by a one-off item, a large purchase or a weak market. Compare it with companies in the same business."}]},
+        {"kind": "nothold", "text": f"FinLit holds {F.NUMBERS[len(years)] if len(years) < len(F.NUMBERS) else 'nine'} years on end of this figure for {h.name}, not ten."} if asked_for and len(years) < 10 else None],
+        [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"])
+
+
 # the sentence such a paragraph opens with: one kind of company and what it earns on ("A software firm sells its people's time"), never a count of ways
 _OPENS = re.compile(r"^An? [\w ,&'-]{3,60}? (?:earns?|sells|makes money|is paid|keeps)\b(?!.{0,60}\b(?:two|three|four|five|different|several) (?:\w+ )?ways\b)")
 _OPEN_TO_ALL = re.compile(r"^(?:The|These|Most|Large) (?:[\w-]+ ){0,4}(?:firms|companies|makers|lenders|banks|operators)\b[^.]*\b(?:sell|are paid|bill|earn|charge)\b")          # the same, as an overview puts it
@@ -294,5 +385,5 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
                     [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"], keep)
 
 
-def make(key: str, who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
-    return model(who, levels) if key == "model" else {"roe": roe, "days": days, "cash": cash}[key](who)
+def make(key: str, who: Mapping[str, Any], levels: Sequence[str] = ("free",), question: str = "") -> Optional[Dict[str, Any]]:
+    return model(who, levels) if key == "model" else returns(who, question) if key == "returns" else {"roe": roe, "days": days, "cash": cash, "turned": turned}[key](who)
