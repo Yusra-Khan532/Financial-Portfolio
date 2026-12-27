@@ -14,7 +14,9 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 
-_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
+_SENT = re.compile(r"(?<=[.!?])(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)(?<!\bNo\.)(?<!U\.S\.)"           # an abbreviation ends no sentence
+                   r"(?<!\b[ap]\.m\.(?=\s(?:Eastern|Pacific|Central|IST|ET|EST|EDT|GMT|UTC|India|Indian|local|Tokyo|London|New York)\b))"
+                   r"\s+(?=[A-Z₹0-9\"'(])")
 
 
 _BOLD_ASK = re.compile(r"^\*\*([^*]{1,300}?)\*\*\s*")

@@ -34,7 +34,9 @@ LINE_ONE_WHOLE = 60
 BLANK = "Not given on the page"                              # a cell the page itself leaves blank (TRD-17's "Put price if volatility had not risen")                              # a first sentence with no clean cut stands whole up to this (the coordinator, 27 Dec 2026)
 SHORT = 6                                        # "Very." "Usually, yes." "No.": a first sentence this short is read with the next
 HOW_MOST = 110                                   # words in one "how to read it" block (answerdoc's limit)
-_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
+_SENT = re.compile(r"(?<=[.!?])(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)(?<!\bNo\.)(?<!U\.S\.)"           # an abbreviation ends no sentence
+                   r"(?<!\b[ap]\.m\.(?=\s(?:Eastern|Pacific|Central|IST|ET|EST|EDT|GMT|UTC|India|Indian|local|Tokyo|London|New York)\b))"
+                   r"\s+(?=[A-Z₹0-9\"'(])")
 _FRAC = "¼½¾⅓⅔⅛⅜⅝⅞"                                 # "1¾–2¼%": a fraction is part of its figure, and a range is one figure
 _FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion|cc|kg|km|mt|gw|mw|gb|x)?(?![\w])")
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)

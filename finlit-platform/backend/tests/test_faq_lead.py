@@ -552,3 +552,10 @@ def test_line_one_names_what_was_asked_when_the_faq_asks_a_part_of_it():
 def test_the_subject_of_a_progressive_question_stops_at_its_verb():
     assert G.subject_of('Is the "China plus one" shift helping Indian specialty chemical makers?') == 'the "China plus one" shift'
     assert G.subject_of("Is rural or urban demand stronger?") == "rural or urban demand"
+
+
+def test_an_abbreviation_ends_no_sentence():
+    # NEW-15 (B7, 27 Dec 2026): line one was cut at "a.m." and the next opened "m. Eastern; ..."
+    assert G._sentences("The jobs report is out at 8:30 a.m. Eastern; the December CPI follows on 13 Jan. Next one.") == \
+        ["The jobs report is out at 8:30 a.m. Eastern; the December CPI follows on 13 Jan.", "Next one."]
+    assert G._sentences("Trading ends at 3:30 p.m. The next session opens Monday.") == ["Trading ends at 3:30 p.m.", "The next session opens Monday."]
