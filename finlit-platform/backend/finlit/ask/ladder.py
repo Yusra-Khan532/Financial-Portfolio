@@ -4311,6 +4311,15 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
     return out, gone
 
 
+_ANSWERED_AT = re.compile(r'^(- )(.{1,1500}?) FinLit answers this as: "([^\n]{3,300}?\?)"( \(FinLit.{0,600})?$', re.M)
+
+
+def _framed_first(text: str) -> str:
+    """The text as the on-topic guard reads it: a closest line ("<answer> FinLit answers this as: "<question>"") with the FAQ's question first,
+    as it was judged before the answer came first (the guard reads each line by its first sentence: XIM-06's Taiwan exports pair). Pure."""
+    return _ANSWERED_AT.sub(lambda m: f'{m.group(1)}The closest question FinLit answers is: "{m.group(3)}" {m.group(2)}{m.group(4) or ""}', text or "")
+
+
 def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
     """Whether a FAQ's own question asks a part of the question asked, in other words (the coordinator, 27 Dec 2026: "What is the 10-year bond
     yield in India?" for "What is India's 10-year government bond yield today?"): every word of the FAQ's question stands in the question
@@ -4319,20 +4328,41 @@ def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
     return part_not_held(question, pair) is not None
 
 
+_GENERAL_VERBS = {"grow", "change", "happen", "show", "expect", "help", "open", "charge", "tell"}
+
+
 def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
     """For a FAQ asking a part of the question (asks_a_part): "" when the pair answers the whole, else the later clause it leaves unanswered
     ("how reliable are the official figures?"); None when the FAQ asks no part of it. Pure: tested."""
     from .asksubject import GENERAL, _FIRST_CLAUSE, speaks_of, stem, subject, words
     def own(text: str) -> set:
         base = [(w.lower(), re.sub(r"(?<=[a-z]{3})(?:ing|ed)$", "", w.lower())) for w in words(text) if not w.isdigit()]
-        return {stem(b) for w, b in base if w not in GENERAL and b not in GENERAL}            # "growing" is "grow", a general word
+        return {stem(b) for w, b in base if w not in GENERAL and not (b in GENERAL and b in _GENERAL_VERBS)}   # "growing" is "grow"; "funding" stays
     held, said = own(pair.get("q") or ""), own(pair.get("a") or "")
     if not held:
         return None
+
+    def inner(text: str, left: set) -> bool:          # a word left over sits inside the FAQ's own phrase ("10-year government bond"),
+        seq = [x for x in (own(w) for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text)) if x]     # never at its head ("margin funding")
+        flat = [next(iter(x)) for x in seq]
+        toks = [w.lower() for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text) if own(w)]
+        raw = re.findall(r"[A-Za-z0-9][A-Za-z0-9&'/-]*", text.lower())
+        for k, w in enumerate(flat):
+            if w not in left:
+                continue
+            at = raw.index(toks[k]) if toks[k] in raw else -1
+            if at > 0 and raw[at - 1] in ("or", "and"):
+                continue                                  # an alternative or an addition asked ("adding to or cutting"): the part not held
+            if not (0 < k < len(flat) - 1 and flat[k - 1] in held and flat[k + 1] in held):
+                return False
+        return True
+
+    def part(text: str) -> bool:
+        asked = own(text)
+        left = asked - held - said
+        return held <= asked and len(left) <= 1 and inner(text, left)
     parts = _FIRST_CLAUSE.split(question or "", maxsplit=1)
-    whole = held <= own(question) and len(own(question) - held - said) <= 1
-    first = own(parts[0])
-    if not whole and not (len(parts) == 2 and held <= first and len(first - held - said) <= 1):
+    if not part(question) and not (len(parts) == 2 and part(parts[0])):
         return None
     if len(parts) == 2:                                   # a later clause the pair does not speak of is the part not held
         later = parts[1].strip()
@@ -4580,7 +4610,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
             # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
             judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
-            score = topic_score(question, judged, " ".join(who)) if learn_only else None
+            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest

@@ -215,8 +215,8 @@ def test_a_faq_asking_a_part_of_the_question_is_straight_and_the_part_not_held_i
     assert ladder.part_not_held("What is Vegaland's 10-year government bond yield today?", bond) == ""        # the same, in other words
     grow = {"q": "How fast is Vegaland growing?", "a": "4.5% a year in Jul–Sep 2026."}
     assert ladder.part_not_held("How fast did Vegaland's economy grow, and how reliable are the figures?", grow) == "how reliable are the figures?"
-    band = {"q": "What is the Vega Central Bank's inflation target?", "a": "4%, with 2% to 6% treated as acceptable."}
-    assert ladder.part_not_held("What is inflation targeting, and what is the Vega Central Bank's target band?", band) == ""   # band answered
+    band = {"q": "What is the inflation target?", "a": "4%, with 2% to 6% treated as acceptable."}
+    assert ladder.part_not_held("What is inflation targeting, and what is its target band?", band) == ""   # the band is its target: answered
     other = {"q": "How is Vegaland's economy doing now?", "a": "Industrial output grew 4.6%."}
     assert ladder.part_not_held("How exposed is the world economy to a slowdown in Vegaland?", other) is None   # another question
     line = ("- **How fast is Vegaland growing?** 4.5% a year in Jul–Sep 2026. Who measures it? Its statistics office. (FinLit Learn: Vegaland › "
@@ -245,3 +245,9 @@ def test_the_honest_reply_names_its_subject_never_the_whole_question(monkeypatch
     assert line == ladder.HAVE_INTRO + "; nothing is guessed." and "holiday" not in line       # never the question quoted back
     text, _ = ladder.have_text("Is the stock market open on this holiday?", [])
     assert "could not read it just now" not in text
+
+
+def test_the_on_topic_guard_reads_a_closest_line_with_its_question_first():
+    line = '- Vegaland\'s exports grew 44.8% in November 2026. FinLit answers this as: "How fast are Vegaland\'s exports growing?" (FinLit Learn: x)'
+    assert ladder._framed_first(line) == ('- The closest question FinLit answers is: "How fast are Vegaland\'s exports growing?" '
+                                          "Vegaland's exports grew 44.8% in November 2026. (FinLit Learn: x)")
