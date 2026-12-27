@@ -14,7 +14,8 @@ import { PrismBadge } from "../../components/ScoreBadge";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { prefetchStock, type PeerItem, type PeerPrism, type Peers } from "../../lib/api";
+import { prefetchStock, type PeerItem, type PeerPrism, type Peers, type Ratios } from "../../lib/api";
+import { OneOffMark, peNotCompared } from "../oneOffMark";
 import { dateIN, MINUS } from "../../lib/format";
 import { PEER_MEASURES, againstLine, fmtPeer, othersRange, peerTable, rankWord, sortPeers, type PeerCo, type PeerKey } from "../../lib/peerCompare";
 import { prismBandWord, prismWordBand } from "../../lib/scoreBands";
@@ -87,12 +88,12 @@ export function istStamp(iso: string): string {
   return `${g("day")} ${g("month")} ${g("year")}, ${g("hour")}:${g("minute")} IST`;
 }
 
-type Props = { self: string; selfName: string; short: string; me: { market_cap: number | null; pe: number | null; roe: number | null }; peers: PeerItem[];
+type Props = { self: string; selfName: string; short: string; /** #2778: the company's ratios, for its one-off mark and an unrated P/E */ ratios?: Ratios; me: { market_cap: number | null; pe: number | null; roe: number | null }; peers: PeerItem[];
   /** the peers answer: its `figures` and `prism` (task #502) */
   data?: Pick<Peers, "figures" | "prism" | "prismAsOf" | "techAsOf" | "scoresError"> | null;
   /** true for a plan with FinLit Prism (the three score columns); false: the six figures only, as before */
   showScores: boolean };
-export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }: Props) {
+export function PeerBoxes({ self, selfName, short, me, peers, data, showScores, ratios }: Props) {
   const nav = useNavigate(), qc = useQueryClient();
   const [by, setBy] = useState<SortBy>("market_cap");
   // Task #725 (change 31): every heading sorts the peers; pressing the same heading again reverses the order. This company stays on top.
@@ -133,7 +134,8 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
             const r = othersRange(cos, m.key, self);
             return <li key={m.key} className="pc54-t"><span className="pc54-k">{m.col}<Tip text={`${m.col}: ${m.what}.`} label={`About ${m.col}`} /></span>
               <b className="pc54-me">{blank(mine.v[m.key]) ?? (m.key === "pe" && mine.loss ? "Loss" : fmtPeer(m.key, mine.v[m.key]))}</b>
-              <span className="pc54-r">{waiting && mine.v[m.key] == null ? "Loading the figures…" : rankWord(cos, m.key, self)}</span>
+              {m.key === "pe" && <OneOffMark r={ratios} k="pe" />}
+              <span className="pc54-r">{waiting && mine.v[m.key] == null ? "Loading the figures…" : m.key === "pe" && peNotCompared(ratios) ? "Not ranked" : rankWord(cos, m.key, self)}</span>
               {r && <small className="pc54-o">{r}</small>}</li>;
           })}
         </ul>

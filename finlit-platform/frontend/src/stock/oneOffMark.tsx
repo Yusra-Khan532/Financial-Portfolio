@@ -16,3 +16,18 @@ export function OneOffMark({ r, k }: { r: Ratios | undefined; k: string }) {
   if (!text) return null;
   return <a className={"oneoff-mark" + (r?.oneOff?.[k as "pe" | "roce"]?.level === "most" ? " most" : "")} href={`#oneoff-${k}`}>{text} ↓</a>;
 }
+
+/** A P/E or ROCE that may not be judged, compared or ranked (#2778, coordinator 27 Dec 2026): "most" (mostly one-off items) and "unproven"
+ *  (FinLit can't rebuild it from the statements it holds). The page still shows the figure; it just doesn't rate it. */
+export function notRated(r: Ratios | undefined, k: string): "most" | "unproven" | null {
+  if (!r || (k !== "pe" && k !== "roce") || !r.latest[k]) return null;
+  const lv = r.oneOff?.[k]?.level;
+  return lv === "most" || lv === "unproven" ? lv : null;
+}
+
+/** The sentence that stands in place of a P/E comparison (with the company's own past, or with its peers), or null when it may be compared. */
+export function peNotCompared(r: Ratios | undefined): string | null {
+  const why = notRated(r, "pe");
+  return why === "most" ? "Not compared: this P/E is mostly one-off items (see the line under Ratios)."
+    : why === "unproven" ? "Not compared: this P/E can't be checked against our statements." : null;
+}
