@@ -42,7 +42,7 @@ def test_a_working_note_or_the_other_site_as_a_source_fails_every_industry_promp
 
 def test_the_13_carry_their_20_dec_grade_and_both_runs_are_recorded():
     d = irischeck.data()
-    m5 = {p["id"]: p["dec20"] for p in d["prompts"] if p.get("set") != "M6"}
+    m5 = {p["id"]: p["dec20"] for p in d["prompts"] if p.get("set") not in ("M6", "M9")}      # task #796: M9 carries its own 25 Dec scores
     assert len(m5) == 13 and m5["N-fx"] == {"finlit": "pass", "iris": "fail"} and m5["T2"] == {"finlit": "partial", "iris": "pass"}
     assert sum(1 for g in m5.values() if g["finlit"] == "pass") == 10 and sum(1 for g in m5.values() if g["iris"] == "pass") == 4
     runs = {(r["date"], r["prompts"]): r for r in d["runs"]}

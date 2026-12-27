@@ -211,10 +211,11 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
     now = (pub.get("totals") or {}).get("now") or {}
     bank = (pub.get("totals") or {}).get("bank") or {}
     m6 = (pub.get("totals") or {}).get("m6") or {}
+    m9 = (pub.get("totals") or {}).get("m9") or {}            # task #796: the 25 Dec member-run questions, on their own line
     gaps = (pub.get("totals") or {}).get("gaps") or {}       # honest "FinLit does not hold..." replies (22 Dec 2026): counted apart, never a pass
     # B8 (task #799): the run also asks the question bank's prompts; the head-to-head counts only the 6 Dec Iris prompts (task #873: and not the
     # 20 Dec industry prompts, counted on their own line)
-    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0) - int(m6.get("n") or 0))
+    asked = max(0, int(pub["run"].get("asked") or 0) - int(bank.get("n") or 0) - int(m6.get("n") or 0) - int(m9.get("n") or 0))
     in_set = int((pub.get("set") or {}).get("prompts") or 0)
     lines = [f"FinLit now: {now.get('pass', 0)} pass, {now.get('partial', 0)} partial, {now.get('fail', 0)} fail of the {asked} prompts asked "
              f"(run {pub['run']['id']}, {str(pub['run'].get('finishedAt') or '')[:10]}).",
@@ -236,6 +237,13 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
         lines.append(f"The 20 Dec industry prompts (task #873), {m6['n']} asked: {mn.get('pass', 0)} pass, {mn.get('partial', 0)} partial, "
                      f"{mn.get('fail', 0)} fail{m6_gaps} (FinLit on 20 Dec: {mb.get('pass', 0)}, "
                      f"{mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+    if m9.get("n"):
+        ex, base = m9.get("explains") or {}, m9.get("baseline") or {}
+        graded = (f"{ex['total']} of 50 on the ten points over {ex['answers']} answers" if ex.get("answers") else "none graded yet")
+        moved = m9.get("change")
+        since = (f", {abs(moved)} {'up' if moved > 0 else 'down'} on the run before" if moved else ", the same as the run before" if moved == 0 else "")
+        lines.append(f"The 25 Dec member-run questions (task #796), {m9['n']} asked: {graded}{since if ex.get('answers') else ''} "
+                     f"(on 25 Dec: FinLit {base.get('finlit')}, the other AI {base.get('iris')}).")
     cardn = (pub.get("totals") or {}).get("cards") or {}         # the own path tries the card first, as a member's question does (22 Dec 2026)
     if sum(int(cardn.get(k) or 0) for k in ("now", "bank", "m6")):
         lines.append(f"{sum(int(cardn.get(k) or 0) for k in ('now', 'bank', 'm6'))} of the answers were given by an answer card (FinLit's documents "
