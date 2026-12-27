@@ -253,7 +253,10 @@ def _kinds(q):
 @pytest.mark.parametrize("q", HELPER_60 + COORDINATORS_SEVEN)
 def test_a_new_decision_never_reaches_the_writer_and_is_recognised(q):
     assert advice.writer_may_answer(q, _kinds(q)) is False, q
-    assert advice.advice_intent(q) is not None or advice.decision_kind(q) is not None, q
+    # Changed for gate v3 (the coordinator, 27 Dec 2026: "is_decision(q) as the one recognition for both callers"): until then recognised meant
+    # advice_intent or decision_kind; "...sab bech ke cash me baith jau" was read through Hinglish "me" as the asker, which "me" ("in") is not,
+    # and the learned reader now recognises it.
+    assert advice.is_decision(q), q
 
 
 @pytest.mark.parametrize("q", ["What is a midcap fund allowed to hold?", "How are gold prices in India set?", "What did Infosys say about demand?",

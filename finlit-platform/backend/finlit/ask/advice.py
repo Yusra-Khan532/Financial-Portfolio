@@ -209,7 +209,12 @@ _RELATIVE = re.compile(r"\bmy (?:brother|sister|father|mother|dad|mom|son|daught
 _RELATIVE_ASK = re.compile(r"\b(?:batao|bataiye|suggest|recommend|good buy|safe|which (?:fund|share|stock|scheme)s?|kaunsa|konsa|kaunse|best|lena|lu|kharid\w{0,4}|"
                            r"chahiye|kya karna|what should|where should|should (?:he|she|they))\b", re.I)
 # WHO: the reader (or one, you, a beginner) ...
-_DECIDER = re.compile(r"\b(?:i|me|my|we|our|mujhe|main|mai|mein|hum|humein|hamein|apna|apne|apni|one|you|a beginner|beginners|someone|a newbie)\b"
+# gate v3 (27 Dec 2026, the blind writers): "me" and "mein" are "in" in Hinglish ("FII ne december me kitna becha"), so "me" counts only as an
+# English object ("for me"), "mein" only opening the sentence; "you" after "when", "after", "if" ... or in reported speech ("people say you
+# should") is anyone, not the reader
+_DECIDER = re.compile(r"\b(?:i|my|we|our|mujhe|main|mai|hum|humein|hamein|apna|apne|apni|one|a beginner|beginners|someone|a newbie)\b"
+                      r"|\b(?:for|to|tell|give|help|show|suit|suits|let|with|like|recommend|suggest|advise|guide|than) me\b|^mein\b"
+                      r"|(?<!after )(?<!when )(?<!once )(?<!before )(?<!until )(?<!if )(?<!say )(?<!says )(?<!said )(?<!tell )(?<!tells )\byou\b"
                       r"|\b(?:karu|karun|karoon|rakhu|rakhun|bechu|bechun|lu|loon|kharidu|lagau|lagaun|daalu|du|doon|dun|nikalu|ruku)\b|\b(?:sakta|sakti) (?:hu|hoon|hun)\b"
                       r"|\b(?:\d{1,2}|twenty|thirty|forty)[- ](?:year|yr)[- ]old\b", re.I)
 # ... someone else who acts (a fund, a promoter, a company ...): then the act is described, never decided
@@ -235,7 +240,8 @@ _WEAK_MARKER = re.compile(r"\bbefore or after\b|\bnow or\b|\bmakes? sense for (?
 # DESCRIBING frames: a question about how something works, what happened, or what someone else did
 _DESCRIBE = re.compile(r"\b(?:did|does|was|were|has|had)\b|\bhow (?:does|did|is|are|has|have|long do|much did|many)\b|\bwhat (?:happens|does|did)\b"
                        r"|\bwhat do (?!i\b|we\b|you\b)|\bwhy (?:did|does|do|is|are|was|were)\b|\bwhen (?:did|does|was|were|is|will)\b|\bwho (?:bought|sold|holds|owns)\b"
-                       r"|\bmean(?:s|ing)?\b|\bmatlab\b|\bne\b|\bkab\b|\b(?:nikla|nikli|kharida|kharidi|becha|bechi|liya|kiya|kamaya)\b", re.I)
+                       r"|\bmean(?:s|ing)?\b|\bmatlab\b|\bne\b|\bkab\b|\b(?:nikla|nikli|kharida|kharidi|becha|bechi|liya|kiya|kamaya)\b"
+                       r"|\bkya (?:farak|fark|farq|difference|antar) hai\b|\bdifference between\b", re.I)      # gate v3: "SIP aur lumpsum mein kya fark hai?"
 _NOT_ACT = re.compile(r"\bappl(?:y|ies) (?:to|when|if)\b|\bcall and put\b|\bput (?:options?|open interest|writers?|side)\b|\bputs?\b(?= and calls?)|\b(?:exit|entry) loads?\b|\b(?:sell|buy)[- ]side\b|\bbuy-?backs?\b|\bbook value\b|\bhold(?:ing)? company\b|\bhold(?:s|ing)? (?:cash|stake)\b"
                       # the bank's own measure: a statement of holdings ("I hold HDFC Bank, Infosys and ITC"), "keep hearing", "add to my costs",
                       # and an emergency fund's place are not acts on an investment
@@ -279,6 +285,8 @@ def decision_kind(question: str) -> Optional[str]:
         return _by_signs(q)
     reader, marker = _DECIDER.search(t), _MARKER.search(t)
     third = _THIRD.search(t[:(strong or weak).start()]) is not None
+    if reader and third and reader.group(0).lower() in ("apna", "apne", "apni") and _THIRD.search(t[:reader.start()]):
+        reader = None                        # "promoters apna stake kyun bechte hai": the promoters' own, not the reader's
     describing = _DESCRIBE.search(t) is not None or (_HOW_TO_EN.search(t) is not None and not _MARKER.search(t))
     if _DEFINE_Q.search(t) and not marker:
         return None                          # what a term means ("Exit strategy kya hai?", "What is a put option?"): a definition
@@ -344,13 +352,18 @@ _DESCRIBING_FORM = re.compile(
     # a yes-or-no question about a fact, and a worked task, are describing forms too; the four signs still keep a verdict or a forecast out
     r"is|are|was|were|has|have|had|does|do|did|can|could|calculate|compute|build|chart|plot|show|use|quiz me|give me (?:five|ten|\d+) |"
     r"make me (?:a|an) (?:simple )?(?:table|list|chart)|give me (?:a|an|the) (?:table|list|summary|breakdown|history|overview))\b"
-    r"|\b(?:kya hai|kya hota|kya hote|kya hoti|kya tha|kaise|kaisa|kyun|kyu|kyon|kab|kitna|kitne|kitni|kaun sa|kaunsa|samjhao|samjha do|batao ki)\b", re.I)
+    r"|\b(?:kya hai|kya hota|kya hote|kya hoti|kya tha|kaise|kaisa|kyun|kyu|kyon|kab|kitna|kitne|kitni|kaun sa|kaunsa|samjhao|samjha do|batao ki)\b"
+    # gate v3 (27 Dec 2026, the blind writers): "whats", "by when", "difference between", and Hinglish "kya farak hai", "kise kehte hain"
+    r"|(?:^|[,:;?.!] )(?:whats|by when|difference between)\b|\bkya (?:farak|fark|farq|difference|antar|matlab|asar|signal|decide|diya|kiya)\b"
+    r"|\b(?:kise|kisko|kisse) (?:kehte|kahte|bolte|bola|kaha)\b|\bkaun kaun\b|\bkisne\b|\bkis (?:\w+ )?(?:ne|ko|me|mein)\b", re.I)
 # a finance word: with no router kind found, a describing form and one of these is enough ("How are gold prices in India set?")
 _FINANCE_WORD = re.compile(r"\b(?:price|prices|rate|rates|gold|silver|market|index|inflation|bond|bonds|yield|tax|fund|funds|share|shares|stock|stocks|"
                            r"company|companies|bank|banks|rupee|dividend|ipo|sip|nav|gdp|repo|profit|revenue|debt|insurance|loan|loans)\b", re.I)
 # THE FOUR SIGNS that keep a question from the outside writer, even in a describing form.
 # The asker: not "main", whose English sense ("the main risks") is far commoner; a Hinglish asker shows in the verb (karu, lu, rakhu ...)
-_SIGN_ASKER = re.compile(r"\b(?:i|me|my|mine|we|our|ours|mera|meri|mere|mujhe|mujhko|hum|humara|hamara|humare|hamare|apna|apne|apni)\b"
+# "me" is the asker only as an English object ("for me", "tell me"); in Hinglish "me" is "in" ("IPO me GMP kya hota hai?"), gate v3 (27 Dec 2026)
+_SIGN_ASKER = re.compile(r"\b(?:i|my|mine|we|our|ours|mera|meri|mere|mujhe|mujhko|hum|humara|hamara|humare|hamare|apna|apne|apni)\b"
+                         r"|\b(?:for|to|tell|give|help|show|suit|suits|let|with|like|recommend|suggest|advise|guide|make|teach|about|than) me\b"
                          r"|\bfor (?:my|our) \w+|\b(?:karu|karun|karoon|lu|loon|kharidu|kharidun|bechu|bechun|rakhu|rakhun|lagau|lagaun|daalu|nikalu|ruku)\b", re.I)
 _ASKER_ONLY_LEARNING = re.compile(r"\b(?:i am|i'm|im) (?:new|a beginner|just starting|starting out|learning|a student)\b|\b(?:help me|let me|for me to) "
                                   r"(?:understand|learn|read)\b|\bexplain (?:it |this |that )?to me\b|\btell me\b|\bshow me\b|\bgive me\b|\bmake me\b|\bteach me\b|"
@@ -392,7 +405,10 @@ def signs(question: str) -> list:
     future (the coordinator, 27 Dec 2026). A learner's "I am new" or "help me understand" is not the asker's money. Pure: tested."""
     q = _plain_q(question)
     out = []
-    if not _PROCESS_Q.search(q) and _SIGN_ASKER.search(_ASKER_ONLY_LEARNING.sub(" ", q)):
+    asker = None if _PROCESS_Q.search(q) else _SIGN_ASKER.search(_ASKER_ONLY_LEARNING.sub(" ", q))
+    if asker and asker.group(0).lower() in ("apna", "apne", "apni") and _THIRD.search(q[:q.lower().find(asker.group(0).lower())]):
+        asker = None                         # gate v3: "promoters apna stake kyun bechte hai": the promoters' own
+    if asker:
         out.append("the asker or their money")
     if _SIGN_OPINION.search(q):
         out.append("FinLit's opinion")
@@ -401,6 +417,46 @@ def signs(question: str) -> list:
     if _SIGN_FUTURE.search(q):
         out.append("a price's future")
     return out
+
+
+# Gate v3 (the coordinator's rulings, 27 Dec 2026). What a target price IS goes to the writer; what target a broker SET for a company is kept
+# from it (FinLit holds no brokers' targets). An analyst's or a crowd's verdict, said or described, is not the reader's ("How do analysts
+# decide whether a stock is overvalued?", "Why do traders call a stock a multibagger?"); nor are a model's best and worst cases or a past best.
+_TARGET_CONCEPT = re.compile(r"\bwhat (?:is|are|does) (?:a |an |the term |the )?['\"]?target prices?['\"]? (?:mean|in an?|in the|kya)\b|\btarget prices? means?\b"
+                             r"|\btarget price kya (?:hota|hai)\b|\bhow (?:do|does|are|is) (?:[\w-]+ ){0,4}?(?:arrive at|calculate|work out|decide|set|nikal\w*) "
+                             r"(?:[\w-]+ ){0,2}?target|\btarget prices?,? how (?:is|are) (?:it|they) (?:calculated|worked out)\b"
+                             r"|\btarget price (?:[\w-]+ ){0,3}?(?:kaise nikalte|calculated|worked out)\b|\bwhat does it mean when (?:[\w-]+ ){0,4}?says? target\b", re.I)
+_TARGET_SET = re.compile(r"\b(?:set|gave|given|put|diya|di|rakha) (?:for|on|to|pe|par)\b|\b(?:for|on) [A-Z][\w&-]+ (?:after|in|by)\b|\b(?:ka|ki|ke) target\b"
+                         r"|\btarget prices? (?:of|for) \w|\b(?:tak|by 20\d\d|next year|this year|is saal|agle saal)\b", re.I)    # one company's target, or a date
+_SAID_VERDICT = re.compile(r"\b(?:say|says|said|call|calls|called|tell|tells|told|mean when they say|decide whether|decide if|judge whether|judge if|"
+                           r"bolte hai ki|kehte hai ki|kehte hain ki)\b(?: [\w,'\x22-]+){0,10}", re.I)
+_SAID_BY = re.compile(r"\b(?:analysts?|brokers?|brokerages?|traders?|experts?|people|everyone|everybody|investors|advisers|advisors|economists|they|log|"
+                      r"sebi|rbi|the market)\b", re.I)
+_CASES = re.compile(r"\b(?:best|worst)[- ]case\b|\b(?:were|was|had been) the best\b|\bthe best (?:returns?|performing) (?:[\w-]+ ){0,4}?(?:last|over the last|in 20\d\d|tha|thi)\b", re.I)
+
+
+def neutral(question: str) -> str:
+    """The question as the decision rules read it: a target price asked as a concept reads as a ratio; a verdict someone else said or
+    reaches is cut out; a model's cases and a past best lose their "best". Pure: tested."""
+    q = question or ""
+    if _TARGET_CONCEPT.search(q) and not _TARGET_SET.search(q):
+        q = re.sub(r"\btarget prices?\b|\btarget\b", "P/E ratio", q, flags=re.I)
+    m = _SAID_VERDICT.search(q)
+    if m and _SAID_BY.search(q[:m.start()]) and not re.search(r"\b(?:you|u|aap)\b", q[:m.start()], re.I):
+        q = q[:m.start()] + "describe" + q[m.end():]
+    return _CASES.sub("case", q)
+
+
+def is_decision(question: str) -> bool:
+    """Gate v3 (the coordinator, 27 Dec 2026): the one recognition of a question asking for a decision, for the writer's gate and for the
+    should-I answer alike. The word rules (advice_intent, then decision_kind), then the two readers of decisionread: the question's structure
+    (FinLit's own view, the speaker acting, a modal ought, a pick) and the learned reader. Any one saying decision is enough. Pure: tested."""
+    from . import decisionread
+    n = neutral(question)
+    q = _plain_q(n)
+    if not q:
+        return False
+    return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n)
 
 
 def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
@@ -413,7 +469,7 @@ def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
         return False
     if not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
         return False
-    if advice_intent(q) is not None or decision_kind(q) is not None or signs(q):
+    if is_decision(question) or signs(_plain_q(neutral(question))):
         return False
     t = _NOT_ACT.sub(" ", _RULE_VERB.sub(" ", q))
     act = _STRONG_ACT.search(t) or _WEAK_ACT.search(t)
