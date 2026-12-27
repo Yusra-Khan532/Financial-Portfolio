@@ -183,6 +183,10 @@ function ValuationHistory({ r }: { r: Ratios }) {
 /** The meter's plain sentence; for a figure made mostly of one-off items it says so (#2778). */
 export function sayOf(m: (typeof METERS)[number], r: Ratios): string {
   const x = r.latest[m.key].value;
+  if (notRated(r, m.key) === "most" && r.oneOff?.[m.key as "pe" | "roce"]?.kind === "charge") {   // a charge cut the profit: no one-off is left in it
+    if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, after a large one-off charge.`;
+    if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, after a large one-off charge.`;
+  }
   if (notRated(r, m.key) === "most") {
     if (m.key === "pe") return `You pay ₹${nf(x, 1)} for every ₹1 of last year's profit, most of it one-off.`;
     if (m.key === "roce") return `It earned ₹${nf(x, 1)} for every ₹100 of all capital used, most of it from one-off items.`;

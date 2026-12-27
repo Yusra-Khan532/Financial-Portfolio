@@ -26,7 +26,8 @@ The test, on the figure's own inputs (the stored statements, as the page's ratio
   The level (coordinator, 27 Dec 2026), one rule for the page and for FinLit AI's answers:
     "some" - 15% up to 50%: the figure is shown with the line beside it, on the page and in answers;
     "most" - 50% or more, or a loss without them: the page still shows the figure with the line (never hidden), but an answer does not use it
-             in its first line, a ranking or a comparison (the cell says "mostly one-off items" and the line gives the figure and the amounts).
+             in its first line, a ranking or a comparison (the cell says "mostly one-off items", or for a charge "large one-off charge inside":
+             the profit left holds no one-off, a charge cut it; the line gives the figure and the amounts).
   The line is given only where these inputs reproduce the figure shown within 1% (P/E: market value / the four quarters' net profit; ROCE:
   EBIT over total assets less current liabilities, FinLit's own basis, or over equity plus borrowings): where the figure rests on another
   basis (a provider's own, another period) the level is "unproven", with no amounts.
