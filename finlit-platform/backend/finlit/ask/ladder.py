@@ -309,7 +309,9 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
         rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
-    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+    # a FAQ written for the question or one of its clauses (asked_faq) is on it, whatever words its answer repeats ("15% since 13 May 2026: a
+    # 10% basic customs duty ..." answers "What is the import duty on gold, and how much gold does India import?")
+    return [p for p in rows if hits(p) >= need or named_in_title(p) or asked_faq(question, p.get("heading"))]
 
 
 # OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
@@ -364,10 +366,8 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip():
         if _NEEDS_QUESTION.match(bare):
             return f"**{heading}** {bare}"
-        if question:
-            from ..learn.search import is_asked
-            if is_asked(question, heading):
-                return f"**{heading}** {bare}"
+        if question and asked_faq(question, heading):       # the member's question or one of its clauses (is_asked, by clause)
+            return f"**{heading}** {bare}"
     return bare
 
 
@@ -482,7 +482,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
                         plain = plain_pieces(d2["learn"])
-                        mine = [x for x in plain if written_for(x, question)]      # none when no question is given
+                        mine = [x for x in plain if written_for(x, question) or (isinstance(x, dict) and asked_faq(question, x.get("heading")))]
                         if mine or by_word:
                             first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
@@ -3341,7 +3341,8 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES}),
                 gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES}), return_exceptions=True)
             opened = open_read if isinstance(open_read, dict) else None
-            if any(written_for(p, question) for p in (opened or {}).get("pieces") or []):
+            if any(written_for(p, question) or asked_faq(question, (p or {}).get("heading")) for p in (opened or {}).get("pieces") or []
+                   if isinstance(p, dict)):
                 got = opened
             else:
                 got = doc_read if isinstance(doc_read, dict) else None
@@ -3398,6 +3399,58 @@ def written_for(piece: Any, question: str) -> bool:
     def norm(x: Any) -> str:
         return " ".join(str(x or "").lower().split()).rstrip("?").strip()
     return isinstance(piece, dict) and bool(norm(question)) and norm(piece.get("heading")) == norm(question)
+
+
+# OWN-AI (the coordinator, 27 Dec 2026, from WRITER's 252 not-held list: "an FAQ whose own question is the one asked must always win"): a
+# member's question often joins two asks ("Why is copper called a barometer of the economy, and what is it signalling?"), and a Learn FAQ
+# answers one of them ("Why is copper called a barometer of the economy?"). The question and the heading are each read whole and by their
+# clauses (cut at ", and", ";", "?", ":" or " and what/why/how ..."); a clause of either that is the other's, or nearly (learn.search.is_asked:
+# alike by FAQ_LEAD with three search words shared at least), makes the FAQ one asked. A clause of fewer than two search words never stands
+# alone ("and why does it matter"), so a FAQ is never taken for one on a shared tail.
+_ASK_WORDS = frozenset({"what", "why", "how", "which", "who", "when", "where", "is", "are", "does", "do", "did", "can", "could", "will",
+                        "would", "has", "have"})
+
+
+def asked_parts(text: str) -> List[str]:
+    """A question whole, then each of its clauses of two search words or more (learn.search.words_of): cut after a word ending in ";", "?" or
+    ":", at "and", "or" or "but" after a comma, and at "and" before a question word. Split on words, never by a backtracking pattern (CodeQL).
+    Pure: tested."""
+    from ..learn.search import words_of
+    words = str(text or "").split()
+    whole = " ".join(words).rstrip(" ?.")
+    if not whole:
+        return []
+    clauses: List[List[str]] = [[]]
+    for i, w in enumerate(words):
+        nxt = words[i + 1].lower() if i + 1 < len(words) else ""
+        low = w.lower()
+        if low in ("and", "or", "but") and clauses[-1] and clauses[-1][-1].endswith(","):
+            clauses.append([])
+            continue
+        if low == "and" and nxt in _ASK_WORDS and clauses[-1]:
+            clauses.append([])
+            continue
+        clauses[-1].append(w)
+        if w.endswith((";", "?", ":")):
+            clauses.append([])
+    out = [whole]
+    for c in clauses:
+        part = " ".join(c).strip(" ?.,;:")
+        if part and part not in out and len(words_of(part)) >= 2:
+            out.append(part)
+    return out
+
+
+def asked_faq(question: str, heading: Any) -> bool:
+    """A Learn FAQ (its heading a question) written for this question or for one of its clauses: a clause of the heading is a clause of the
+    question, case and spacing aside, or nearly (learn.search.is_asked). Pure: tested."""
+    from ..learn.search import is_asked
+    head = " ".join(str(heading or "").split())
+    if not head.endswith("?") or not str(question or "").strip():
+        return False
+    mine, theirs = asked_parts(question), asked_parts(head)
+    low = {x.lower() for x in theirs}
+    return any(a.lower() in low or any(is_asked(a, b) for b in theirs) for a in mine)
 
 
 def engine_of(rung: str) -> str:
