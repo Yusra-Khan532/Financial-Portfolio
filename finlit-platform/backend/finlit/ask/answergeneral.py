@@ -174,7 +174,11 @@ def _cut(sentence: str) -> Tuple[str, str]:
     return (sentence, "") if len(sentence.split()) <= LINE_ONE_WHOLE else ("", "")
 
 
-def _line_one(lead: Dict[str, Any]) -> Tuple[str, List[str]]:
+def _answering(question: str, sentence: str) -> int:
+    return len((_stems(question) - _GENERAL) & _stems(sentence))
+
+
+def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]:
     """(line one, the lead's other sentences): its first sentence, joined by the next while within LINE_ONE words (a definition, or a first
     sentence of a word or two: "Very.", "Usually, yes."); a longer first sentence is cut at a clause (_cut), its rest read next."""
     ss = _sentences(_plain(lead))
@@ -186,6 +190,8 @@ def _line_one(lead: Dict[str, Any]) -> Tuple[str, List[str]]:
     line, rest = ss[0], ss[1:]
     while rest and len((line + " " + rest[0]).split()) <= LINE_ONE and (lead.get("kind") == "definition" or len(line.split()) < SHORT):
         line, rest = line + " " + rest[0], rest[1:]
+    if question and rest and not _formula_like(line) and _answering(question, rest[0]) > _answering(question, line) and len((line + " " + rest[0]).split()) <= LINE_ONE_WHOLE:
+        line, rest = line + " " + rest[0], rest[1:]   # the sentence that answers stays in line one (the coordinator, PRT-17: 50.2% and 11.3%)
     return line, rest
 
 
@@ -273,6 +279,17 @@ _FORMULA = re.compile(r"[÷×=^Σ√]|\bdivided by\b|\(1 \+ [a-z]\)|\b[a-z] [×x
 _WORKED = re.compile(r"[" + D.RUPEE + r"$]\s?\d|\d[\d,.]*\s?(?:%|crore|lakh)")
 
 
+_CALC_ASKED = re.compile(r"\b(?:how much|how many|calculate|calculated|work(?:ed)? out|what will|becomes?|would (?:i|it|my)|need to (?:save|invest)|"
+                         r"per month|a month|emi)\b|\d", re.I)
+
+
+def _calculation_asked(question: str) -> bool:
+    """A member asked for a figure to be worked out (the result leads), not what a thing is ("What is compounding, explained with a simple
+    example?": the definition leads, the worked figure follows; the coordinator, EDU-01)."""
+    q = re.sub(r"\bexplained with (?:a|an) (?:simple |easy |short )?example\b|\bwith (?:a|an) (?:simple )?example\b", " ", question or "", flags=re.I)
+    return bool(_CALC_ASKED.search(q))
+
+
 def _formula_like(text: str) -> bool:
     """A formula, not its result ("goal × i ÷ ((1 + i)^n − 1)"): a member asked a calculation wants the result first."""
     return bool(_FORMULA.search(text or ""))
@@ -318,6 +335,20 @@ def _with_subject(line: str, asked: str) -> str:
         return line
     subject = m.group(2)
     return subject[:1].upper() + subject[1:] + " " + m.group(1) + " " + line
+
+
+_WHEN_ASKED = re.compile(r"\b(?:in|for|during|of)\s((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s)?20\d\d(?:-\d\d)?|"
+                         r"Q[1-4]\s(?:FY)?\d{2,4}(?:-\d\d)?)\b", re.I)
+_HAS_WHEN = re.compile(r"\b20\d\d\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s\d|\bQ[1-4]\b|\bFY\d", re.I)
+
+
+def _with_period(line: str, asked: str) -> str:
+    """An answer that names no period takes the FAQ's own question's (the coordinator, MKT-17: "They bought a net ₹1,35,912 Cr on the exchanges"
+    under "Did foreign investors buy or sell in November 2026?" -> "... on the exchanges in November 2026.")."""
+    m = _WHEN_ASKED.search(str(asked or ""))
+    if not m or _HAS_WHEN.search(line or "") or not line.rstrip().endswith("."):
+        return line
+    return line.rstrip()[:-1] + f" in {m.group(1)}."
 
 
 def _explained(term: str, other: str, text: str) -> bool:
@@ -381,16 +412,17 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     made = _Made()
     made.question = question
     sid = made.source(lead)
-    line, rest = _line_one(lead)
+    line, rest = _line_one(lead, question)
     rest = _own_pair(rest)
     worked = None
-    if line and _formula_like(line):  # a calculation: the result leads, the formula follows under "How it's worked out" (the coordinator)
+    if line and _formula_like(line) and _calculation_asked(question):  # a calculation: the result leads, the formula follows under "How it's worked out" (the coordinator)
         worked = _worked(rest, [p for p in pieces if p is not lead and _same_page(p, lead)])
         if worked is not None:
             formula, line = line, worked[0]
             rest = [x for x in rest if x != line]
     if line:
         line = _with_subject(line, str(lead.get("asked") or "") or _heading(lead.get("source") or ""))
+        line = _with_period(line, str(lead.get("asked") or "") or _heading(lead.get("source") or ""))
     if not sid or not line:
         return None
     made.fresh([line])
@@ -412,7 +444,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look and not _repeats(p, said_above, question, lead)]
     others = [p for p in others if p.get("kind") not in ("definition", "formula") or p in defs[:1]]
     if rest:                                                     # the lead's own further sentences: read first, under its heading
-        b = _read(lead, rest, made, sid, "What it means")
+        example = re.search(r"\bexample\b", question, re.I) and any(_WORKED.search(x) for x in rest)
+        b = _read(lead, rest, made, sid, "An example" if example else "What it means")
         blocks += [b] if b else []
     for p in defs[:1]:
         s = made.source(p)
@@ -425,7 +458,12 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         ff = [x for x in ss if re.search(r"\bdivided by\b|=|÷|×", x)] if p.get("kind") == "formula" else []
         tt = [x for x in ss if x not in ff]
         text, formula = (" ".join(tt), " ".join(ff)) if tt else (ff[0], " ".join(ff[1:])) if ff else (" ".join(ss), "")
-        block = {"kind": "definition", "term": made.named(_heading(p.get("source") or ""), s, date), "text": made.named(text, s, date), "source": s}
+        term = _heading(p.get("source") or "")
+        if term.rstrip().endswith("?"):         # a heading that asks is no term (B7, FIS-10): a worked figure under it is the page's example
+            term = "A worked example" if _WORKED.search(text) else "How it is worked out" if formula else ""
+        if not term:
+            continue
+        block = {"kind": "definition", "term": made.named(term, s, date), "text": made.named(text, s, date), "source": s}
         if formula:
             block["formula"] = made.named(formula, s, date)
         if D.words_in(block["text"], made.cells) + D.words_in(block.get("formula", ""), made.cells) <= 120:
@@ -471,10 +509,107 @@ def _day(text: str) -> Tuple[int, str]:
         return 0, text
 
 
+_MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+_YEAR = re.compile(r"\b(20\d\d)(?:-(\d\d))?\b")
+
+
+def _when(label: str) -> Optional[Tuple[int, int, int]]:
+    """A row's period as (year, end month, months spanned), or None when the label is no period: "Nov 2026" (2026, 11, 1), "Jul–Sep 2026"
+    (2026, 9, 3), "Q1 2027-28" and "2026-27 (full year)" by the Indian year (Apr to Mar)."""
+    low = label.lower()
+    y = _YEAR.search(low)
+    if not y:
+        return None
+    year = int(y.group(1))
+    months = [_MON[m] for m in re.findall(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", low)]
+    q = re.search(r"\bq([1-4])\b", low)
+    if months:
+        end = months[-1]
+        span = (end - months[0]) % 12 + 1 if len(months) > 1 else 1
+        return year, end, span
+    if q and y.group(2):                                          # an Indian-year quarter: Q1 is Apr to Jun of its first year
+        k = int(q.group(1))
+        return (year, 3 * k + 3, 3) if k < 4 else (year + 1, 3, 3)
+    if y.group(2):
+        return year + 1, 3, 12
+    return year, 12, 12
+
+
+def _period_only(label: str) -> bool:
+    """A label that is a period and nothing else: "2026", "Nov 2026", "Q1 2027-28", "2026-27 (full year)"; not "Apr–Oct 2026, US$ mn"."""
+    rest = re.sub(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\bq[1-4]\b|\bfy\b|\bfull year\b|\b20\d\d(?:-\d\d)?\b", " ",
+                  label.lower())
+    return _when(label) is not None and not re.search(r"[a-z0-9]", rest)
+
+
+def _figure(text: str) -> bool:
+    """A cell that is one figure: a number with its unit, a few words at most ("₹2.17 lakh Cr", "+27.2%", "11.1%")."""
+    return bool(re.search(r"\d", text)) and len(text.split()) <= 4 and not re.search(r"[;:]", text)
+
+
+def _amount(text: str) -> Optional[float]:
+    m = re.search(r"\d[\d,]*(?:\.\d+)?", text)
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+def _unit_of(text: str) -> str:
+    """What a shown figure is counted in, its number left aside: two cells compare only when this is the same."""
+    return re.sub(r"[\d,.\s≈~+]+", " ", text).strip()
+
+
+def _year_before(label: str) -> str:
+    return _YEAR.sub(lambda m: str(int(m.group(1)) - 1) + (f"-{int(m.group(2)) - 1:02d}" if m.group(2) else ""), label)
+
+
+def table_line(question: str, piece: Dict[str, Any]) -> str:
+    """Line one made from a table that answers (the coordinator, 27 Dec 2026), in words of its cells only, or "" when no sentence can be
+    made. The row is the one the question names, else the newest: the last when the rows run oldest first, else the first (a page puts its
+    headline or newest row on top). Its subject, its period and its cells, then the change on a year in words when the same period a year
+    earlier is shown ("up from ... in Jul–Sep 2025"): no figure is worked out."""
+    rows = [[str(c).strip() for c in r] for r in piece.get("rows") or [] if isinstance(r, (list, tuple)) and r]
+    if len(rows) < 2 or len({len(r) for r in rows}) != 1 or len(rows[0]) < 2:
+        return ""
+    head, body = rows[0], rows[1:]
+    title = _whose(piece)
+    heading = _heading(piece.get("source") or "") or str(piece.get("text") or "").strip()
+    subject = heading if _NAMED.search(heading) else (_page(piece) or title)      # "RBI's forecasts"; else the page: "Automobiles", "GST collections"
+    asked = _stems(question)
+    named = [r for r in body if _stems(r[0]) and _stems(r[0]) <= asked]
+    whens = [_when(r[0]) if _period_only(r[0]) else None for r in body]
+    if named:
+        row = named[0]
+    elif all(whens) and len(body) > 1:
+        keys = [(w[0], w[1]) for w in whens]                      # type: ignore[index]
+        row = body[-1] if keys == sorted(keys) and len(set(keys)) == len(keys) else body[0]
+    else:
+        row = body[0]
+    cells = [(h, v) for h, v in zip(head[1:], row[1:]) if h and _figure(v)]
+    if not cells:
+        return ""                                                 # no figure to say: the line says what FinLit holds instead
+    when = _when(row[0]) if all(whens) else None
+    if when is None and not all(_period_only(h) for h, _ in cells):
+        return ""                                                 # rows by name need their columns to be periods: "World 3.1% in 2026"
+    if when is not None:
+        said = [f"{h[:1].lower() + h[1:] if not h[:2].isupper() else h} {v}" for h, v in cells]
+        before = _year_before(row[0])
+        then = next((r for r in body if r[0] == before), None) if before != row[0] else None
+        if then is not None:
+            a, b = _amount(row[1]), _amount(then[1])
+            if a is not None and b is not None and row[1] and then[1] and _unit_of(row[1]) == _unit_of(then[1]) and a != b:
+                said[0] += f", {'up' if a > b else 'down'} from {then[1]} in {before}"
+        due = _when(str(piece.get("date") or "")) or (0, 0, 0)
+        ahead = (when[0], when[1]) > (due[0], due[1])               # a forecast's period is still ahead: "for", else "in"
+        line = f"{subject} {'for' if ahead else 'in'} {row[0]}: " + "; ".join(said) + "."
+    else:                                                         # a row by name, the columns its periods: "World: 3.5% in 2025, ..."
+        parts = [f"{v} in {h}" if _when(h) else f"{h} {v}" for h, v in cells]
+        line = f"{title}: {row[0]} " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + "."
+    return line if len(line.split()) <= LINE_ONE else ""
+
+
 def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """No sentence answers, but a table whose title, page or header names the question's subject is held (the coordinator, 27 Dec 2026):
-    the document says so in the words of FinLit's closest-figure answers, shows that table and its page, and claims nothing else. None when
-    no such table is held."""
+    line one is made from the table (table_line): the asked or newest row in one sentence. When no such sentence can be made, line one says
+    "Here is what FinLit holds on ...". Never a denial over the answer the table holds. None when no such table is held."""
     for p in pieces:
         if p.get("kind") != "table" or not _names_subject(question, p):
             continue
@@ -485,8 +620,8 @@ def closest(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[st
         if t is None:
             continue
         title = _whose(p)
-        blocks = [{"kind": "verdict", "text": made.named(f"FinLit doesn't hold a direct answer to this. The closest it holds is {title}, as of {date}.",
-                                                         sid, date), "sources": [sid]}]
+        line = table_line(question, p) or f"Here is what FinLit holds on {title[:1].lower() + title[1:] if not title[:2].isupper() else title}, as of {date}."
+        blocks = [{"kind": "verdict", "text": made.named(line, sid, date), "sources": [sid]}]
         if made.cells:
             blocks.append({"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}." if str(p.get("source") or "").startswith("FinLit Learn:")
                            else f"From FinLit's own pages, as of {date}."})

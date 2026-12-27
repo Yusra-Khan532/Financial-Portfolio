@@ -1,6 +1,8 @@
 """The general answer document (ask/answergeneral.py): the composer's pieces as an answer document, with no writer and no words of its own."""
 import re
 
+import pytest
+
 from finlit.ask import answerdoc as D
 from finlit.ask import answergeneral as G
 
@@ -193,8 +195,8 @@ OFF = {"role": "lead", "kind": "faq", "text": "China's industrial output grew 4.
 def test_no_answer_but_a_table_naming_the_subject_says_so_and_shows_only_that_table():
     doc = G.general("How did the IMF change its growth forecasts in the latest World Economic Outlook?", [OFF, _imf()], [])
     assert D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "table", "sources"]
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("FinLit doesn't hold a direct answer to this. The closest it holds is IMF forecasts "
-                                                               "by economy, as of 24 Dec 2026.")
+    # the coordinator, 27 Dec 2026 (point B): never a denial over the answer the table holds; line one is made from the table's first row
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "IMF forecasts by economy: World 3.5% in 2025 and 3.1% in 2026."
     assert "industrial output" not in D.to_text(doc)                       # the FAQ that answers another question is not printed
 
 
@@ -426,3 +428,127 @@ def test_a_glossary_piece_whose_term_line_one_explains_or_the_answer_never_uses_
         doc = G.general(q, [lead, extra])
         assert doc is not None and not any(b["kind"] == "definition" for b in doc["blocks"])
     assert not G._explained("tenure", "", a) and G._explained("EMI", "equated monthly instalment", a)
+
+
+# ---- the coordinator, 27 Dec 2026, point B: when the table is the answer, line one is made from it, never "FinLit doesn't hold a direct answer"
+
+def _tab(page, heading, rows, date="17 Dec 2026", slug="x"):
+    return {"role": "context", "kind": "table", "text": heading, "source": f"FinLit Learn: {page} > {heading}",
+            "link": f"finlitventures.com/learn/{slug}#t", "date": date, "rows": rows}
+
+
+QUARTERS = [["Quarter", "Revenue", "Net profit", "Operating margin"], ["Jul–Sep 2025", "₹2,31,366 Cr", "₹90,192 Cr", "10.4%"],
+            ["Oct–Dec 2025", "₹2,44,785 Cr", "₹12,471 Cr", "11.5%"], ["Jan–Mar 2026", "₹2,89,149 Cr", "₹22,518 Cr", "13.1%"],
+            ["Apr–Jun 2026", "₹2,85,974 Cr", "₹17,546 Cr", "11.5%"], ["Jul–Sep 2026", "₹3,01,822 Cr", "₹10,768 Cr", "11.1%"]]
+B_CASES = [
+    ("How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",               # DEEP-autos: oldest first
+     _tab("Automobiles", "The latest quarter in numbers", QUARTERS),
+     "Automobiles in Jul–Sep 2026: revenue ₹3,01,822 Cr, up from ₹2,31,366 Cr in Jul–Sep 2025; net profit ₹10,768 Cr; operating margin 11.1%."),
+    ("How much GST did the government collect last month?",                                                         # FIS-11: newest first
+     _tab("GST collections", "History", [["Period", "Gross GST", "Growth"], ["Nov 2026", "₹2.17 lakh Cr", "+27.2%"], ["Oct 2026", "≈₹2.31 lakh Cr", "+22.9%"],
+                                         ["Apr–Nov 2026", "₹16.94 lakh Cr", "+14.8%"], ["Nov 2025", "₹1.70 lakh Cr", "+0.7%"]], "27 Dec 2026"),
+     "GST collections in Nov 2026: gross GST ₹2.17 lakh Cr, up from ₹1.70 lakh Cr in Nov 2025; growth +27.2%."),
+    ("What did the RBI project for growth and inflation in its latest policy?",                                     # CBK-08: a forecast, "for"
+     _tab("RBI monetary policy", "RBI's forecasts", [["Quarter", "CPI inflation", "GDP growth"], ["2026-27 (full year)", "5.3%", "7.5%"],
+                                                     ["Q3 (Oct–Dec 2026)", "6.3%", "7.5%"], ["Q4 (Jan–Mar 2027)", "6.1%", "7.1%"]], "27 Dec 2026"),
+     "RBI's forecasts for 2026-27 (full year): CPI inflation 5.3%; GDP growth 7.5%."),
+    ("How did the IMF change its growth forecasts in the latest World Economic Outlook?",                           # MAC-04: rows by name
+     _tab("Global growth and China", "IMF forecasts by economy", [["Economy", "2025", "2026", "2027"], ["World", "3.5%", "3.1%", "3.4%"],
+                                                                  ["Japan", "1.2%", "0.7%", "0.7%"]], "27 Dec 2026"),
+     "IMF forecasts by economy: World 3.5% in 2025, 3.1% in 2026 and 3.4% in 2027."),
+    ("What are the IMF growth forecasts for Japan?",                                                    # unseen: the row asked
+     _tab("Global growth and China", "IMF forecasts by economy", [["Economy", "2025", "2026", "2027"], ["World", "3.5%", "3.1%", "3.4%"],
+                                                                  ["Japan", "1.2%", "0.7%", "0.7%"]], "27 Dec 2026"),
+     "IMF forecasts by economy: Japan 1.2% in 2025, 0.7% in 2026 and 0.7% in 2027."),
+    ("How did cement companies do in the latest quarter?",                                                          # unseen: a fall in words
+     _tab("Cement", "The latest quarter in numbers", [["Quarter", "Revenue", "Operating margin"], ["Jul–Sep 2025", "₹48,210 Cr", "14.2%"],
+                                                      ["Apr–Jun 2026", "₹55,004 Cr", "18.9%"], ["Jul–Sep 2026", "₹46,880 Cr", "13.0%"]]),
+     "Cement in Jul–Sep 2026: revenue ₹46,880 Cr, down from ₹48,210 Cr in Jul–Sep 2025; operating margin 13.0%."),
+]
+
+
+@pytest.mark.parametrize("question,table,line", B_CASES)
+def test_a_table_that_answers_gives_line_one_in_its_own_cells(question, table, line):
+    doc = G.general(question, [table], [])
+    assert doc is not None and D.validate(doc) == [] and _kinds(doc) == ["verdict", "scope", "table", "sources"]
+    said = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert said == line and "doesn't hold" not in D.to_text(doc)
+    shown = " ".join(" ".join(r) for r in table["rows"])
+    figs = [f.rstrip(",.") for f in re.findall(r"[₹+]?\d[\d,.]*%?", said)]
+    assert all(f in shown for f in figs if not re.fullmatch(r"20\d\d", f))      # no figure the table lacks
+
+
+@pytest.mark.parametrize("question,table", [
+    ("What happens after an IPO closes when applying through UPI?",                                 # DEA-04's table: a timeline in words
+     _tab("Shareholder events", "Applying for an IPO through UPI", [["Day", "What happens"], ["T (issue closes)", "Bids accepted until 5 pm"],
+                                                                     ["T+1", "Basis of allotment approved by 9 pm"], ["T+3", "Shares listed"]], "27 Dec 2026")),
+    ("What changed in income tax slabs and capital gains tax in the latest budget?",               # FIS-12: columns that are no periods
+     _tab("Income tax and capital gains tax", "Tax on investment gains", [["Investment", "Held up to 12 months", "Held over 12 months"],
+                                                                          ["Listed shares", "20%", "12.5% above ₹1.25 lakh a year"],
+                                                                          ["Dividends", "Slab rate", "Slab rate"]], "27 Dec 2026")),
+])
+def test_a_table_with_no_sentence_to_make_says_what_finlit_holds_never_a_denial(question, table):
+    doc = G.general(question, [table], [])
+    said = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert said.startswith("Here is what FinLit holds on ") and said.endswith(", as of 27 Dec 2026.") and "doesn't hold" not in said
+
+
+# ---- point D: line one keeps the sentence that answers; the period comes from the FAQ's own question when the answer has none
+
+def _faqp(page, q, a, date="27 Dec 2026"):
+    return {"role": "lead", "kind": "faq", "text": a, "source": f"FinLit Learn: {page} > Questions people ask > {q}",
+            "link": f"finlitventures.com/learn/economy/{re.sub(r'[^a-z]+', '-', page.lower())}#faq", "date": date}
+
+
+def test_line_one_keeps_the_sentence_that_answers_the_question():
+    q = "What happens to returns if you miss the 10 best days in the market?"                     # PRT-17
+    doc = G.general(q, [_faqp("Missing the market's best days", q, "In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over "
+                                 "1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%.")], [])
+    line = D.said(doc["blocks"][0]["text"], doc["cells"])
+    assert "50.2%" in line and "11.3%" in line and "10.2%" in line
+    q2 = "How fast did India's GDP grow in the latest quarter?"                                     # unseen: the first sentence answers, the next stays below
+    doc2 = G.general(q2, [_faqp("India's GDP", q2, "Real GDP grew 8.2% in Jul–Sep 2026, the fastest in six quarters. Nominal growth was 8.7%.")], [])
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "Real GDP grew 8.2% in Jul–Sep 2026, the fastest in six quarters."
+
+
+def test_an_answer_with_no_period_takes_the_faq_questions():
+    doc = G.general("How much did foreign investors (FIIs) buy or sell this month?",                # MKT-17
+                    [_faqp("FPI and DII flows", "Did foreign investors buy or sell in November 2026?", "They bought a net ₹1,35,912 Cr on the exchanges.")], [])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "They bought a net ₹1,35,912 Cr on the exchanges in November 2026."
+    q = "Did domestic institutions buy or sell in October 2026?"                                     # unseen: its own period stands, never twice
+    doc2 = G.general(q, [_faqp("FPI and DII flows", q, "They bought a net ₹52,794 Cr in October 2026.")], [])
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]) == "They bought a net ₹52,794 Cr in October 2026."
+
+
+# ---- point F: "What is X, explained with a simple example": the definition first, then the worked figure; result first only for a calculation
+
+def test_what_is_with_an_example_puts_the_definition_first_and_a_calculation_its_result():
+    q = "What is compounding, explained with a simple example?"                                     # EDU-01
+    doc = G.general(q, [_faqp("Money arithmetic", q, "Compounding is earning a return on past returns as well as on the money first put in: value after "
+                             "n years = amount × (1 + r)^n. As an illustration, at an assumed 10% a year ₹1,00,000 becomes ₹1,10,000 after one year, "
+                             "₹1,21,000 after two and ₹2,59,374 after ten.")], [])
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Compounding is earning a return on past returns")
+    ex = next(b for b in doc["blocks"] if b["kind"] == "howtoread")
+    assert ex["title"] == "An example" and "2,59,374" in D.said(ex["text"], doc["cells"])
+    q2 = "What is CAGR, explained with an example?"                                                  # unseen
+    doc2 = G.general(q2, [_faqp("Money arithmetic", q2, "CAGR is the steady yearly rate that takes a starting value to an ending value: "
+                               "(end ÷ start)^(1/n) − 1. As an illustration, ₹1,00,000 growing to ₹2,00,000 in 6 years is a CAGR of about 12.2%.")], [])
+    assert D.said(doc2["blocks"][0]["text"], doc2["cells"]).startswith("CAGR is the steady yearly rate")
+    q3 = "How much should I save each month to reach ₹10 lakh in 5 years?"                           # a calculation asked: the result leads
+    doc3 = G.general(q3, [_faqp("Money arithmetic", q3, "Monthly saving = goal × i ÷ ((1 + i)^n − 1). At an assumed 12% a year, about ₹12,250 a "
+                               "month for 60 months reaches ₹10 lakh.")], [])
+    assert D.said(doc3["blocks"][0]["text"], doc3["cells"]).startswith("At an assumed 12% a year, about ₹12,250 a month")
+    assert _kinds(doc3)[2] == "definition"
+
+
+def test_a_definition_whose_heading_asks_a_question_is_titled_as_the_pages_example():
+    q = "Why do credit rating agencies care about a country's fiscal deficit?"                      # FIS-10 (B7, 27 Dec 2026)
+    lead = _faqp("Why rating agencies watch a country's fiscal deficit", q, "Because a sovereign rating judges whether a government can and will "
+                 "repay its debt on time, and the deficit is what it borrows each year.")
+    worked = {"role": "context", "kind": "formula", "text": "With debt at 84.3% of GDP and nominal growth assumed at 10% a year, a deficit of about 7.7% "
+              "of GDP leaves the ratio where it began. One that equals the debt ratio times nominal GDP growth, divided by one plus that growth.",
+              "source": "FinLit Learn: Why rating agencies watch a country's fiscal deficit > How large a deficit keeps a country's debt from rising?",
+              "link": "finlitventures.com/learn/economy/fiscal-deficit-ratings#deficit", "date": "27 Dec 2026"}
+    doc = G.general(q, [lead, worked], [])
+    d = next(b for b in doc["blocks"] if b["kind"] == "definition")
+    assert D.said(d["term"], doc["cells"]) == "A worked example" and not d["term"].endswith("?")
