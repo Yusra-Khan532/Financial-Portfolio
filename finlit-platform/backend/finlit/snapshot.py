@@ -200,7 +200,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
-    finlit_roce(ratio_view, pl, pl_q, bs, lender, symbol, (now or datetime.now(timezone.utc)).date())   # 27 Dec 2026: FinLit's own ROCE, one basis
+    finlit_roce(ratio_view, pl, pl_q, bs, lender, symbol, (now or datetime.now(timezone.utc)).date(),   # 27 Dec 2026: FinLit's own ROCE, one basis
+                bundle.get("bs_newest_filed"))
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
     if settled and not market_cap:
         computed.update({k: None for k in settled_shares.MULTIPLES})
@@ -212,7 +213,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
     # 27 Dec 2026 (coordinator; ANSWER-FORMAT on Vodafone Idea): whether one-off items are inside the P/E and the ROCE shown, on their own inputs
     # (finlit/oneoff.py); the figures are never changed, the page adds one line beside each (the entry's "line", "some" and "most" only)
-    ratio_view["oneOff"] = oneoff.with_lines(oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows))
+    ratio_view["oneOff"] = oneoff.with_lines(oneoff.one_off(pl, pl_q, bs, ratio_view.get("latest") or {}, market_cap, pl_rows, pl_q_rows,
+                                                           _sheet_capital(bundle.get("bs_newest_filed"))))
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -426,6 +428,14 @@ ROCE_INCOMPLETE = "No ROCE: the quarters FinLit holds are incomplete, so the las
 ROCE_ENTRY = {"label": "ROCE", "unit": "%", "better": "higher", "group": "returns"}
 
 
+def _sheet_capital(sheet: Optional[dict]) -> Optional[float]:
+    """Total assets less current liabilities of a filed balance sheet (resultsread/statements.newest_sheet), in crore, or None."""
+    try:
+        return round((float(sheet["assets"]) - float(sheet["currentLiabilities"])) / 1e7, 2) if sheet else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def _end_date(table: dict, i: int = -1) -> Optional[date]:
     ends = table.get("periodEnds") or []
     try:
@@ -465,7 +475,8 @@ def _quarters_incomplete(pl_q: dict) -> bool:
     return None in pbt[-4:]
 
 
-def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date) -> None:
+def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, symbol: str, today: date,
+                newest_sheet: Optional[dict] = None) -> None:
     """Replaces the provider's ROCE (latest and history row) with FinLit's own, or blanks it with its reason. Pure on its inputs."""
     if ROCE_BASIS == "provider":
         return
@@ -514,6 +525,12 @@ def finlit_roce(ratio_view: dict, pl: dict, pl_q: dict, bs: dict, lender: bool, 
     cap_end = _end_date(bs, bs_periods.index(cap_p))
     cap_at = day_text(cap_end) if cap_end else cap_p
     capital = ta[cap_p] - cl[cap_p]
+    # the newest balance sheet a results filing printed (the half-year statement of assets and liabilities, read by RESULTS-READER:
+    # resultsread/statements.newest_sheet), when newer than the yearly one: the capital moves to it, with its date
+    sheet_end = parse_date((newest_sheet or {}).get("period_end"))
+    if sheet_end and (not cap_end or sheet_end > cap_end) and (newest_sheet or {}).get("assets") is not None and newest_sheet.get("currentLiabilities") is not None:
+        capital = round((float(newest_sheet["assets"]) - float(newest_sheet["currentLiabilities"])) / 1e7, 2)
+        cap_end, cap_at = sheet_end, day_text(sheet_end)
     qrows = pl_q.get("rows") or {}
     q_end = _end_date(pl_q)
     n_twelve = _twelve_months(pl_q)        # 4 consecutive quarters, or 2 consecutive half-years (a half-yearly filer), else 0

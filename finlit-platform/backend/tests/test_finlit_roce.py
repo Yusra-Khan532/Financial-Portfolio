@@ -35,6 +35,20 @@ def test_latest_is_the_last_four_quarters_over_the_newest_capital_with_both_date
     assert e["basis"] == "Four quarters to Sep 2026 · capital at 31 Mar 2026"
 
 
+def test_a_newer_filed_balance_sheet_becomes_the_capital_with_its_date():
+    # CPPLUS's shape: the Q2 filing's statement of assets and liabilities at 30 Sep 2026 (rupees), read by RESULTS-READER
+    sheet = {"period_end": "2026-09-30", "assets": 2_800 * 1e7, "currentLiabilities": 700 * 1e7, "role": "current"}
+    v = view()
+    snapshot.finlit_roce(v, *tables(), False, "TESTCO", TODAY, sheet)
+    e = v["latest"]["roce"]
+    assert e["value"] == round(500 / 2100 * 100, 2) and e["basis"] == "Four quarters to Sep 2026 · capital at 30 Sep 2026"
+    assert v["history"]["rows"]["roce"] == [33.0, round(460 / 1400 * 100, 2)]          # the year row keeps each year's own capital
+    old = {"period_end": "2025-09-30", "assets": 9e10, "currentLiabilities": 1e10}       # older than the year-end sheet: ignored
+    v2 = view()
+    snapshot.finlit_roce(v2, *tables(), False, "TESTCO", TODAY, old)
+    assert v2["latest"]["roce"]["value"] == round(500 / 1400 * 100, 2) and "capital at 31 Mar 2026" in v2["latest"]["roce"]["basis"]
+
+
 def test_history_is_whole_years_each_over_its_own_year_end_capital():
     v = run(view(), *tables())
     assert v["history"]["rows"]["roce"] == [round(330 / 1000 * 100, 2), round(460 / 1400 * 100, 2)]    # 33.0, 32.86: never the TTM figure
@@ -140,3 +154,14 @@ def test_the_providers_figure_is_kept_for_the_change_over_and_never_served():
     data = {**v, "valuationHistory": {"rows": {}, "periods": []}, "history": {"periods": ["FY25", "FY26"], "rows": dict(v["history"]["rows"])}}
     for plan in ("free", "gold"):
         assert "roceProvider" not in redact_section("ratios", json.loads(json.dumps(data)), plan)
+
+
+def test_newest_sheet_takes_a_filed_half_year_newer_than_every_year_held():
+    from datetime import date as d
+    from finlit.resultsread.statements import newest_sheet
+    rows = [{"statement": "bs", "period_end": d(2026, 9, 30), "role": "current", "row": {"assets": 6.7e11, "currentLiabilities": 2.9e11}},
+            {"statement": "bs", "period_end": d(2026, 3, 31), "role": "comparative", "row": {"assets": 4.0e11, "currentLiabilities": 2.0e11}}]
+    got = newest_sheet(rows, [{"period_end": 20260331}])
+    assert got == {"period_end": "2026-09-30", "assets": 6.7e11, "currentLiabilities": 2.9e11, "role": "current"}
+    assert newest_sheet(rows, [{"period_end": 20270331}]) is None                                   # a newer year held: nothing
+    assert newest_sheet([{**rows[0], "row": {"assets": 6.7e11}}], [{"period_end": 20260331}]) is None   # no current liabilities printed

@@ -193,7 +193,7 @@ def _raw_checked(table: Optional[dict], raw_rows: Optional[list], n: int) -> Tup
     return table, False
 
 
-def roce_ttm_entry(pl_q: Optional[dict], bs: Optional[dict], roce: Optional[float]) -> Optional[Dict[str, Any]]:
+def roce_ttm_entry(pl_q: Optional[dict], bs: Optional[dict], roce: Optional[float], newer_capital: Optional[float] = None) -> Optional[Dict[str, Any]]:
     """The one-off items inside FinLit's own ROCE (snapshot.finlit_roce, 27 Dec 2026): the last four quarters' exceptional items against their
     profit before tax + finance costs, the capital at the newest balance sheet. Same levels as roce_entry. Pure."""
     if roce is None:
@@ -206,8 +206,8 @@ def roce_ttm_entry(pl_q: Optional[dict], bs: Optional[dict], roce: Optional[floa
     found = _kind(e, ebit)
     if not found:
         return None
-    cap = (assets[-1] - cl[-1]) if assets and cl and assets[-1] is not None and cl[-1] is not None else None
-    if not cap or cap <= 0 or not _close(ebit / cap * 100, roce):
+    caps = [c for c in (newer_capital, (assets[-1] - cl[-1]) if assets and cl and assets[-1] is not None and cl[-1] is not None else None) if c]
+    if not any(c > 0 and _close(ebit / c * 100, roce) for c in caps):
         return {"kind": found[0], "level": "unproven"}
     periods = list((pl_q or {}).get("periods") or [])[-4:]
     return {"kind": found[0], "level": found[1], "basis": "four_quarters_over_latest_capital", "exceptionalCr": round(abs(e), 2),
@@ -215,7 +215,7 @@ def roce_ttm_entry(pl_q: Optional[dict], bs: Optional[dict], roce: Optional[floa
 
 
 def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest: Dict[str, Any], market_cap: Optional[float],
-            pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None) -> Dict[str, Any]:
+            pl_rows: Optional[list] = None, pl_q_rows: Optional[list] = None, newer_capital: Optional[float] = None) -> Dict[str, Any]:
     """{"pe": entry or None, "roce": entry or None} for the ratios shown in `latest` (the page's ratio entries); pl_rows and pl_q_rows are
     the provider's raw rows, read only to tell exceptional items reported as nil from items not reported. Pure."""
     out = {}
@@ -228,7 +228,7 @@ def one_off(pl: Optional[dict], pl_q: Optional[dict], bs: Optional[dict], latest
         elif key == "pe":
             out[key] = pe_entry(table, shown, market_cap)
         else:
-            out[key] = roce_ttm_entry(table, bs, shown) if ttm_roce else roce_entry(table, bs, shown)
+            out[key] = roce_ttm_entry(table, bs, shown, newer_capital) if ttm_roce else roce_entry(table, bs, shown)
     out["peLeftOut"] = left_out(pl_q, _value(latest, "pe"), market_cap)
     return out
 
