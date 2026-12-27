@@ -283,23 +283,44 @@ def subject_of(held: str) -> str:
 _BARE_FIGURE = re.compile(r"^[₹$€£−-]?\s?\d")
 
 
-def answer_line(line: str, held: str) -> str:
+def _subject_asked(asked: str, held: str) -> str:
+    """The subject of the member's question when the FAQ asks a part of it and that subject reads cleanly ("India's 10-year government bond
+    yield", "the RBI repo rate", "China's economy"), so line one names what was asked (the coordinator's example, 27 Dec 2026); else ""."""
+    if not asked or not held or asked.strip().lower() == held.strip().lower():
+        return ""
+    from .ladder import part_not_held
+    if part_not_held(asked, {"q": held, "a": ""}) is None and part_not_held(asked, {"q": held, "a": held}) is None:
+        return ""
+    from .asksubject import _FIRST_CLAUSE
+    first = _FIRST_CLAUSE.split(asked, maxsplit=1)[0].strip().rstrip("?,") + "?"     # the subject of what was asked first
+    s = re.sub(r"\s+(?:now|today|this year)$", "", subject_of(first), flags=re.I).strip()
+    if not s or "," in s or len(s.split()) > 8 or s.split()[-1].lower() in ("of", "and", "or", "to", "the", "a", "an"):
+        return ""
+    from .asksubject import GENERAL, words
+    def whole(text: str) -> set:                      # whole words ("targeting" is not "target"), a plural's s taken off
+        return {re.sub(r"(?<=[a-z]{3})s$", "", w.lower()) for w in words(text) if w.lower() not in GENERAL}
+    own = subject_of(held)
+    mine, theirs = whole(s), whole(own)
+    return s if theirs and theirs <= mine else ""     # the FAQ's own subject, said more fully ("the RBI repo rate"), never another thing
+
+
+def answer_line(line: str, held: str, asked: str = "") -> str:
     """Line one with its subject (the coordinator, 27 Dec 2026): a sentence opening with They, It, This, Both, Its or Their takes the FAQ's
     own subject ("They bought a net ₹1,35,912 Cr" -> "Foreign investors bought a net ₹1,35,912 Cr"); "" when that subject cannot be read, for
     such a line never stands alone. Under "What is X?", a line opening with a figure becomes "X is <figure> ..."."""
     what = re.match(r"^\s*(?:what|how much|how many)\s+(is|was|are|were)\b", html.unescape(str(held or "")), re.I)
     if what and _BARE_FIGURE.match(line or ""):                     # "What is X?" answered "6.00%, from 4 Dec 2026" -> "X is 6.00%, ..."
-        subject = subject_of(held)
+        subject = _subject_asked(asked, held) or subject_of(held)
         if subject and " and " not in subject:
             return subject[:1].upper() + subject[1:] + " " + what.group(1).lower() + " " + line.strip()
         return line
     if _BARE_FIGURE.match(line or ""):                              # "How fast is China growing?" -> "China: 4.5% a year in Jul–Sep 2026."
-        subject = subject_of(held)
+        subject = _subject_asked(asked, held) or subject_of(held)
         return subject[:1].upper() + subject[1:] + ": " + line.strip() if subject else line
     m = _PRONOUN.match(line or "")
     if not m:
         return line
-    subject = subject_of(held)
+    subject = _subject_asked(asked, held) or subject_of(held)
     if not subject:
         return ""
     word = m.group(1).lower()

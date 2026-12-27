@@ -506,3 +506,11 @@ def test_the_frame_is_one_scope_line_and_never_twice():
 def test_a_figure_asked_that_the_faq_does_not_name_is_never_a_part_of_it():
     assert not G.straight("If yields fall 2%, how much does a bond with a duration of 7 years gain?",
                           "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "About 7%.")
+
+
+def test_line_one_names_what_was_asked_when_the_faq_asks_a_part_of_it():
+    assert G.answer_line("7.34% on 4 Dec 2026.", "What is the 10-year bond yield in Vegaland?", "What is Vegaland's 10-year government bond yield today?") == \
+        "Vegaland's 10-year government bond yield is 7.34% on 4 Dec 2026."             # the coordinator's own example, in Vegaland
+    assert G.answer_line("4%, with 2% to 6% held acceptable.", "What is the VCB's inflation target?",
+                         "What is inflation targeting, and what is the VCB's target band?") == "The VCB's inflation target is 4%, with 2% to 6% held acceptable."
+    assert G.answer_line("4.5% a year.", "How fast is Vegaland growing?", "") == "Vegaland: 4.5% a year."          # no question given: as before
