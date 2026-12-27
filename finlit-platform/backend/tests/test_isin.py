@@ -208,6 +208,37 @@ async def test_search_list_carries_each_bse_scrip_id_a_broker_file_names_a_compa
         await db.invalidate_search()
 
 
+async def test_search_list_gives_a_new_listing_its_bse_code_by_isin(db):
+    """27 Dec 2026: the provider's company list has no BSE code for a new mainboard listing (Encube Ethicals, 545047), so a search for the code found
+    nothing. The exchange's scrip master has it, against the same ISIN."""
+    from finlit import jsonx
+
+    async def codes():
+        await db.invalidate_search()
+        return {row[0]: row[2] for row in jsonx.loads((await db.search_index())[0])["rows"]}
+
+    assert not (await codes())["ZZPART"]                       # on no BSE list: no code, never a guess
+    add = "INSERT INTO dhan_instruments (exch, security_id, symbol, isin, name, series) VALUES ('BSE', $1, 'ZZPARTB', $2, 'Zz Partly', $3)"
+    drop = "DELETE FROM dhan_instruments WHERE exch = 'BSE' AND security_id = $1"
+    try:
+        async with db.pool.acquire() as conn:
+            await conn.execute(add, "299103", CUR2, "NS")
+        assert not (await codes())["ZZPART"]                   # an NSE share BSE only lets trade (series NS): not listed on BSE, so not its code
+        async with db.pool.acquire() as conn:
+            await conn.execute(add, "999103", CUR2, "B")
+        got = await codes()
+        assert got["ZZPART"] == "999103"
+        assert got["ZZKNOW"] == "999101" and not got["ZZATLANTAE"]      # the provider's own code stays; a company with no ISIN gets none
+        async with db.pool.acquire() as conn:
+            await conn.execute("UPDATE companies SET bse_code = '999103' WHERE symbol = 'ZZATLANTA'")
+        assert not (await codes())["ZZPART"]                   # another company carries the code: it is not given twice
+    finally:
+        async with db.pool.acquire() as conn:
+            await conn.execute(drop, "299103")
+            await conn.execute(drop, "999103")
+        await db.invalidate_search()
+
+
 async def test_loader_reads_the_zip_nsdl_sends_and_refuses_a_cut_short_file(db, tmp_path: Path):
     small = tmp_path / "ISIN_DETAILS_01-Dec-2026.zip"
     with zipfile.ZipFile(small, "w") as z:

@@ -169,6 +169,33 @@ class FakeNse:
 
 
 @pytest.mark.integration
+async def test_each_issue_finds_its_company_page_by_nse_symbol_then_bse_code(app):  # noqa: F811
+    """27 Dec 2026: only the NSE symbol was looked up, so 136 issues of 2026 listed on BSE alone had no link to their company page."""
+    store_ = app.state.store
+    companies = [("ZZNSE", None), ("999201", "999201"), ("ZZNEWNAME", "999202"), ("ZZTWOA", "999203"), ("ZZTWOB", "999203")]
+    issues = [(990001, "ZZNSE", "999202", "ZZNSE"),          # the NSE symbol first, whatever the BSE code says
+              (990002, None, "999201", "999201"),            # BSE only: the company's own symbol is its BSE code
+              (990003, "ZZOLDNAME", "999202", "ZZNEWNAME"),  # renamed since its issue: found by the code it kept
+              (990004, None, "999203", None),                # two companies carry the code: neither is guessed
+              (990005, None, None, None), (990006, "ZZNOWHERE", "", None)]
+    ids, syms = [i[0] for i in issues], [c[0] for c in companies]
+    async with store_.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp WHERE ig_id = ANY($1)", ids)
+        await conn.execute("DELETE FROM companies WHERE symbol = ANY($1)", syms)
+        try:
+            await conn.executemany("INSERT INTO companies (symbol, name, bse_code) VALUES ($1, 'Zz', $2)", companies)
+            await conn.executemany("INSERT INTO ipo_gmp (ig_id, url, name, nse, bse, board, issue_price, listed, listing_date) "
+                                   "VALUES ($1, 'u', 'Zz', $2, $3, 'sme', 100, true, '2026-12-15')", [i[:3] for i in issues])
+            got = {r["ig_id"]: ipoapi.row(dict(r), date(2026, 12, 27)) for r in await conn.fetch(ipoapi.ROWS_SQL, None)}
+            assert {i: (got[i]["companySymbol"], got[i]["companyPage"]) for i in ids} == {i[0]: (i[3], i[3] is not None) for i in issues}
+            one = await conn.fetch(ipoapi.ROWS_SQL, 990002)
+            assert [(r["ig_id"], r["page_symbol"]) for r in one] == [(990002, "999201")]                  # one row per issue, never doubled by the joins
+        finally:
+            await conn.execute("DELETE FROM ipo_gmp WHERE ig_id = ANY($1)", ids)
+            await conn.execute("DELETE FROM companies WHERE symbol = ANY($1)", syms)
+
+
+@pytest.mark.integration
 async def test_job_stores_the_record_and_the_nse_book_and_the_api_serves_them(app):  # noqa: F811
     import httpx
     from httpx import ASGITransport, AsyncClient

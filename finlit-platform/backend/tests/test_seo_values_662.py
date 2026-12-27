@@ -27,7 +27,7 @@ ETF_A = {"symbol": "EXAMPLEBEES", "isin": "INF000X01012", "display_name": "Examp
 ETF_B = {**ETF_A, "symbol": "EXAMPLEGOLD", "isin": "INF000X01020", "display_name": "Example Gold ETF", "category": "gold", "price": 112.5, "ret_1y": 41.2, "cagr_3y": 22.0}
 IPO_COLUMNS = ("ig_id url name nse bse isin board sector issue_price listing_price listing_date subscription issue_size_cr gmp gmp_pct listing_pct listed open_date "
                "close_date fetched_at issue day1_open day1_high day1_low day1_close day1_src last_px last_px_date last_px_src ca_factor tt cats listing_open "
-               "listing_close last_close last_day has_page quote_price quote_at").split()
+               "listing_close last_close last_day page_symbol quote_price quote_at").split()
 IPO_ROW = {**{k: None for k in IPO_COLUMNS}, "ig_id": 1913, "name": "Example Containers", "board": "mainboard", "sector": "Industrial Products", "listed": False,
            "issue_price": 819, "issue_size_cr": 306.72, "open_date": date(2026, 12, 17), "close_date": date(2026, 12, 21),
            "issue": json.dumps({"priceLow": 774, "priceHigh": 819}), "tt": json.dumps({"listing": "2026-12-24"}), "cats": "[]"}

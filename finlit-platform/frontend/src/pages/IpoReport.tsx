@@ -102,12 +102,13 @@ export function IpoReportPage() {
   const year = yearOf(r);        // task #921 (PR D): the list of its year, as in the server's breadcrumb
   const steps = d ? STEPS.filter(([k]) => d.timetable[k]).map(([k, l]) => ({ k, l, at: d.timetable[k] as string })) : [];
   const words = inWords(r);
+  const pageSymbol = r.companySymbol ?? r.nse;        // a BSE-only company's page is at its BSE code
   const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="wrap ir">
       <PageHeader plan="free" title={`${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
         description={<><span className={"ir-st " + r.status}>{STATUS_LABEL[r.status]}</span> {meta}</>}
-        actions={r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : undefined} />
+        actions={r.companyPage && pageSymbol ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(pageSymbol)}`}>Company page →</Link> : undefined} />
 
       <section className="ir-tiles" aria-label="Headline figures">
         <Tile k={r.status === "listed" || r.status === "closed" ? "Issue price" : "Price band"} v={r.status === "listed" || r.status === "closed" ? rupees(r.issuePrice) : r.priceHigh != null ? `${r.priceLow != null && r.priceLow !== r.priceHigh ? rupees(r.priceLow) + "–" : ""}${rupees(r.priceHigh)}` : MINUS}

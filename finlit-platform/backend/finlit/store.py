@@ -15,6 +15,7 @@ import re
 import time
 import asyncio
 import zlib
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -429,6 +430,10 @@ COMPANY_ISIN_SQL = """
     FROM companies c WHERE c.symbol = ANY($1::text[])"""
 
 
+
+# BSE's scrip master also lists NSE shares that are only permitted to trade there, under a code of their own (series NS and NT, codes from 200001: BSE
+# Ltd is 201890). Those companies are not listed on BSE, so the code is never shown as theirs.
+BSE_PERMITTED_SERIES = ("NS", "NT")
 
 # Daily prices (price_daily): the last PRICE_DAYS days are kept, those older than COMPRESS_AFTER days compressed (TimescaleDB). docs/STORAGE.md
 PRICE_DAYS = 500
@@ -1796,7 +1801,8 @@ class Store:
         Beside the rows, three parallel lists keep the payload small: `sectors` (distinct sector names, most companies first), `sec` (per row: index into
         `sectors`, -1 when unknown) and `mc` (per row: market value in rupees crore rounded up, 0 when unknown) and `isin` (per row: ISIN, empty when not known)
         and `bseId` (per row: the BSE scrip ID, such as SPICY for BSE code 540084, from the exchange's scrip master; empty when it is the symbol or NSE
-        code already, or not known). A broker's holdings file names a BSE-only company by that ID, which no other field holds."""
+        code already, or not known). A broker's holdings file names a BSE-only company by that ID, which no other field holds. `bse` is the provider's
+        code, else the one BSE's scrip master gives the same share (ISIN); empty for a share BSE does not list."""
         # Task #728 (14 Dec 2026): the list (about 600 KB, and its gzip) is the same for every visitor and changes a few times a day. The website keeps the
         # copy it last read in memory and asks Redis only for the copy's ETag (a few bytes) on each request: the same ETag serves the kept copy; a new
         # one (a load rebuilt the list) or none (dropped by invalidate_search) reads or builds the list as before.
@@ -1829,6 +1835,7 @@ class Store:
             return got
 
     async def _build_search_index(self) -> Tuple[bytes, bytes, str]:
+        from .dhan import EQUITY_SERIES
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
                 """SELECT c.symbol, c.name, c.nse_code, c.bse_code,
@@ -1841,14 +1848,18 @@ class Store:
                                    (SELECT b.isin FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '' AND b.isin IS NOT NULL LIMIT 1),
                                    (SELECT min(d.isin) FROM disclosure_isin d WHERE d.symbol = c.symbol)) AS isin,
                           (SELECT b.symbol FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> ''
-                            ORDER BY b.symbol LIMIT 1) AS bse_id
+                            ORDER BY b.symbol LIMIT 1) AS bse_id,
+                          CASE WHEN COALESCE(c.bse_code, '') = '' AND c.nse_code <> '' THEN
+                              (SELECT min(b.security_id) FROM dhan_instruments n JOIN dhan_instruments b ON b.exch = 'BSE' AND b.isin = n.isin
+                                WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND n.series = ANY($1::text[]) AND n.isin <> ''
+                                  AND COALESCE(b.series, '') <> ALL($2::text[]) HAVING count(DISTINCT b.security_id) = 1) END AS bse_found
                    FROM companies c
                    LEFT JOIN listing_quotes l ON l.symbol = c.symbol
                    LEFT JOIN company_classification k ON k.symbol = c.symbol
                    LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
-                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
+                   ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""", list(EQUITY_SERIES), list(BSE_PERMITTED_SERIES))  # biggest companies first: the order of the list is the ranking the search shows
         # 11 Dec 2026 (website-wide stalls): the list's shaping, its JSON and the level-9 gzip run in a worker thread, not on the event loop
         body, packed = await asyncio.to_thread(_search_body, rows)
         etag = etag_for(body)
@@ -1980,11 +1991,17 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
     icode = {name: i for i, name in enumerate(industries)}
     ind = [icode.get(v, -1) if v else -1 for v in ind_of]     # -1: industry not known
     out, sec, mc, isin, bse_id = [], [], [], [], []
+    # 27 Dec 2026: a company the provider's list gives no BSE code (every new mainboard listing: Encube Ethicals) gets it from the exchange's scrip
+    # master, by its share's ISIN, so it is found by that code too; never a code another row already has, or that two rows would get
+    held = {r["bse_code"] for r in rows if r["bse_code"]} | {r["symbol"] for r in rows}
+    found = Counter(_get(r, "bse_found") for r in rows)
     for r, sector in zip(rows, sec_of):
         isin.append(r["isin"] or "")
         bid = (r["bse_id"] or "").strip().upper()
         bse_id.append(bid if bid and bid not in (r["symbol"], r["nse_code"], r["bse_code"]) else "")   # only when it adds a name the row lacks      # the current ISIN: the exchanges' (NSE, else BSE), else the funds' disclosure files ("" when none knows it); task #128
-        row = [r["symbol"], r["name"], r["bse_code"], int(r["ready"])]
+        extra = _get(r, "bse_found")
+        code_bse = extra if extra and extra not in held and found[extra] == 1 else r["bse_code"]      # `extra` is only looked for when the row has none
+        row = [r["symbol"], r["name"], code_bse, int(r["ready"])]
         if r["nse_code"] and r["nse_code"] != r["symbol"]:
             row.append(r["nse_code"])
         out.append(row)

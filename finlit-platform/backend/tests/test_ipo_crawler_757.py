@@ -16,7 +16,7 @@ TODAY = date(2026, 12, 18)
 LISTED = {**{k: None for k in IPO_COLUMNS}, "ig_id": 2001, "name": "Example Pumps", "nse": "EXPUMP", "board": "sme", "sector": "Capital Goods", "listed": True,
           "issue_price": 120, "issue_size_cr": 48.5, "subscription": 210.4, "open_date": date(2026, 11, 3), "close_date": date(2026, 11, 5),
           "listing_date": date(2026, 11, 10), "listing_price": 150, "listing_pct": 25.0, "gmp": 30, "gmp_pct": 25.0, "day1_open": 151, "day1_high": 158,
-          "day1_low": 140, "day1_close": 143.5, "day1_src": "NSE", "last_px": 131.2, "last_px_date": date(2026, 12, 17), "has_page": True,
+          "day1_low": 140, "day1_close": 143.5, "day1_src": "NSE", "last_px": 131.2, "last_px_date": date(2026, 12, 17), "page_symbol": "EXPUMP",
           "issue": json.dumps({"priceLow": 114, "priceHigh": 120, "lotSize": 1000, "kind": "Book Built Issue IPO", "exchanges": ["NSE SME"]}),
           "tt": json.dumps({"listing": "2026-11-10"}), "cats": json.dumps([{"key": "qib", "times": 150.2}, {"key": "retail", "times": 260.9}]),
           "listing_open": 151, "listing_close": 143.5, "quote_price": 130.0, "quote_at": datetime(2026, 12, 17, 10, 0, tzinfo=timezone.utc)}

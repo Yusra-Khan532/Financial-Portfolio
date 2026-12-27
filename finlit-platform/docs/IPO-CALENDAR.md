@@ -50,3 +50,6 @@ opened) → Listed → the as-of line.
 * Issue size: the calendar shows the whole issue from the IPO record first. FinEdge's figure leaves out the anchor (and market maker) portion: Carlsberg India 2,570.96 against 3,672.80 crore.
   Conceptia Technologies was settled from its offer document: 26,01,600 shares, at Rs 81 = 21.07 crore (FinEdge: 15.11).
 * A GMP is shown with its own date: always on the IPO report before listing, on the calendar once it is more than two days old. It is never in the text sent to crawlers.
+* The company page of an issue (27 Dec 2026): `companySymbol` in `/api/ipos/history` and `/api/ipos/record/<id>`, and `companyPage` true when there is one. It is the company with the issue's NSE
+  symbol; else the one whose symbol is its BSE code (a BSE-only company, such as 545054); else the only company that carries that BSE code (renamed since: Barbeque Nation is UFBL). The IPO report's
+  "Company page →" and the crawler page's link both use it. Before, only the NSE symbol was looked up, so 136 of the 351 issues listed in 2026 had no link.
