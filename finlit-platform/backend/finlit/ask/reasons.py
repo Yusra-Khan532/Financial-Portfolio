@@ -3,12 +3,13 @@ from the company's own results filing, investor presentation or call transcript,
 transcript the speaker.
 
 `reasons(pool_or_store, sym, quarter_end_iso, topics)` gives at most 4, best first:
-[{"text", "kind", "filed", "page", "link", "topic", "direction", "against", "speaker"?, "scope"?}].
+[{"text", "kind", "filed", "page", "link", "topic", "scope", "direction"?, "against"?, "speaker"?}] (plain values ANSWER-FORMAT matches on).
 Topics: "sales", "costs", "operating profit", "other income", "bad loans".
-- direction: which way the sentence says the measure moved: "up", "down" or "not told";
-- against: what it was compared with: "year", "quarter" or "not told". A quote whose direction or comparison is not told may be shown as
-  "the company also said", never as the reason for a move (the coordinator's rule 6);
-- scope: a segment's or subsidiary's name, when the sentence is about that part only (never told as the whole company's reason).
+- scope: "company", or the segment's or subsidiary's name as printed when the sentence is about that part only (never told as the whole
+  company's reason); a sentence whose part can't be told is never returned;
+- direction: which way the sentence says the measure moved, "up" or "down"; absent when not told;
+- against: what it was compared with, "year" or "quarter"; absent when not told. A quote without both may be shown as "the company also
+  said", never as the reason for a move (the coordinator's rule 6).
 
 It FAILS CLOSED (the coordinator, 27 Dec 2026: this is the "why" of every results answer, so a wrong one is worse than none). A sentence comes
 out only when every rule holds:
@@ -364,8 +365,9 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
                 score = (way == NOT_TOLD, own[1] is not None, -sum(1 for _, rx in want if rx.search(s)), not figures, KIND_RANK.get(kind, 3),
                          -filed_d.toordinal(), int(r.get("page") or 0))
                 found.append((score, {"text": s, "kind": kind, "filed": filed_d.isoformat(), "page": int(r.get("page") or 0), "link": link,
-                                      "topic": topic, "direction": way, "against": against,
-                                      **({"speaker": speaker} if speaker else {}), **({"scope": own[1]} if own[1] else {})}))
+                                      "topic": topic, "scope": own[1] or "company",
+                                      **({"direction": way} if way != NOT_TOLD else {}), **({"against": against} if against != NOT_TOLD else {}),
+                                      **({"speaker": speaker} if speaker else {})}))
     found.sort(key=lambda x: x[0])
     out: List[Dict[str, Any]] = []
     for _, item in found:                   # one per topic first, best first; then the rest
@@ -378,7 +380,7 @@ def pick(rows: Iterable[Dict[str, Any]], quarter_end: date, topics: Sequence[str
 
 
 SQL = ("SELECT link, kind, filed, page, part, text FROM doc_passages WHERE symbol = $1 AND filed > $2 AND filed <= $3 AND kind = ANY($4) "
-       "ORDER BY link, page, part LIMIT " + str(ROWS))
+       "ORDER BY link, page, part LIMIT $5")
 NAME_SQL = "SELECT name FROM companies WHERE symbol = $1"
 
 
@@ -390,7 +392,7 @@ async def reasons(pool_or_store: Any, sym: str, quarter_end_iso: str, topics: Se
         if pool is None or not sym or not topics:
             return []
         async with pool.acquire() as conn:
-            got = await conn.fetch(SQL, str(sym).upper(), qe, qe + timedelta(days=WINDOW_DAYS), list(KINDS))
+            got = await conn.fetch(SQL, str(sym).upper(), qe, qe + timedelta(days=WINDOW_DAYS), list(KINDS), ROWS)
             try:
                 company = str(await conn.fetchval(NAME_SQL, str(sym).upper()) or "")
             except Exception:  # noqa: BLE001

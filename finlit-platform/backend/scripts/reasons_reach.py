@@ -32,9 +32,9 @@ async def one(pool, sym: str, qe: date) -> dict:
         held = {r["kind"]: int(r["docs"]) for r in await conn.fetch(HELD_SQL, sym, qe, qe + timedelta(days=R.WINDOW_DAYS), list(R.KINDS))}
     got = await R.reasons(pool, sym, qe.isoformat(), TOPICS)
     return {"symbol": sym, "held": held, "found": len(got),
-            "reasons": [{"topic": g["topic"], "direction": g["direction"], "against": g["against"], "kind": g["kind"], "filed": g["filed"],
-                         "page": g["page"], **({"speaker": g["speaker"]} if g.get("speaker") else {}),
-                         **({"scope": g["scope"]} if g.get("scope") else {}), "start": g["text"][:80]} for g in got],
+            "reasons": [{"topic": g["topic"], "scope": g["scope"], "direction": g.get("direction"), "against": g.get("against"),
+                         "kind": g["kind"], "filed": g["filed"], "page": g["page"], **({"speaker": g["speaker"]} if g.get("speaker") else {}),
+                         "start": g["text"][:80]} for g in got],
             **({} if got else {"why": "no document held for the quarter" if not held else "documents held, no sentence passed every rule"})}
 
 

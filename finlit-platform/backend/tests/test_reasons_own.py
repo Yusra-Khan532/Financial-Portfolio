@@ -114,7 +114,7 @@ def test_reasons_reads_one_company_s_quarter_and_never_raises():
     pool = Pool(sorted(parts, key=lambda x: x["part"]))
     got = asyncio.run(R.reasons(pool, "kestrel", "2026-09-30", ["sales", "costs"]))
     assert got[0]["text"].startswith("Revenue from operations rose 14%") and pool.conn.args[0] == "KESTREL"
-    assert pool.conn.args[1:3] == (date(2026, 9, 30), date(2027, 1, 8))
+    assert pool.conn.args[1:3] == (date(2026, 9, 30), date(2027, 1, 8)) and pool.conn.args[4] == R.ROWS and "LIMIT $5" in R.SQL
 
     class Broken:
         def acquire(self):
@@ -197,7 +197,7 @@ def test_4_the_industry_the_market_peers_or_another_firm_are_never_the_company_s
              "text": "Revenue of the Rail Components segment rose 18% in the quarter, driven by higher wagon orders from the railways."}]
     got = R.pick(rows, QE, ["sales"], {}, "Kestrel Forge Ltd")
     assert len(got) == 1 and got[0]["scope"] == "Rail Components segment"
-    assert "scope" not in R.pick([dict(rows[0], text=REASON)], QE, ["sales"], {}, "Kestrel Forge Ltd")[0]
+    assert R.pick([dict(rows[0], text=REASON)], QE, ["sales"], {}, "Kestrel Forge Ltd")[0]["scope"] == "company"
     assert _res("Kestrel Forge's revenue rose 12% in the quarter, driven by higher axle volumes from the railways.") != []
 
 
@@ -216,10 +216,14 @@ def test_6_the_direction_and_the_comparison_are_returned():
     def one(s):
         got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE,
                      ["sales", "operating profit", "costs"], {}, "Kestrel Forge Ltd")
-        return (got[0]["direction"], got[0]["against"]) if got else None
+        return (got[0].get("direction", "not told"), got[0].get("against", "not told")) if got else None
     assert one(REASON) == ("up", "year")
     assert one("EBITDA margin fell 110 basis points sequentially due to higher steel prices that were only partly passed on.") == ("down", "quarter")
     assert one("EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on.") == ("not told", "not told")
+    plain = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4,
+                     "text": "EBITDA margin was 12.4% in the quarter, due to higher steel prices that were only partly passed on."}], QE,
+                   ["operating profit"], {}, "Kestrel Forge Ltd")[0]
+    assert "direction" not in plain and "against" not in plain and plain["scope"] == "company"
     assert one("Other expenses rose 9% in the quarter, mainly due to higher freight costs and lower plant utilisation.") == ("up", "not told")
     assert one("Revenue fell 4% over Q2 FY26 due to lower export volumes to Europe after the plant shutdown.") == ("down", "year")
 
@@ -228,7 +232,7 @@ def test_the_measure_named_first_is_the_topic_annual_as_a_word_is_no_period_and_
     def one(s):
         got = R.pick([{"link": RES, "kind": "Results filing", "filed": "2026-11-05", "page": 4, "text": s}], QE, list(R.TOPICS), {},
                      "Kestrel Forge Ltd")
-        return (got[0]["topic"], got[0]["direction"], got[0]["against"]) if got else None
+        return (got[0]["topic"], got[0].get("direction", "not told"), got[0].get("against", "not told")) if got else None
     assert one("Raw material costs fell as a share of sales due to softer steel prices during the quarter.") == ("costs", "down", "not told")
     assert one("Employee benefit expenses rose 11% in the quarter due to annual wage increments effective July.") == ("costs", "up", "not told")
     assert one("Provisions fell 20% from Q1 FY27 due to lower slippages in the agricultural book.") == ("bad loans", "down", "quarter")
