@@ -303,6 +303,7 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
             facts = from_score(row) if row else None
         if facts is None:
             return None, None
+        facts = settled_shares.on_facts(facts, sym)
     else:
         sections = {}
         for r in rows:

@@ -19,7 +19,8 @@ PER SHARE (27 Dec 2026, the FinLit AI coordinator's question). After the row, Bo
 the 2.95 crore shares of before. For a row with a record date (`ex`), as long as the newest share count in the company's stored accounts is not the row's
 own (`per_share_old`): earnings per share stay as reported, with words beside them (`perShareNote`); the dividend yield, the Graham value, the screener's
 other figures per share and the 52-week high are left out with that reason. Nothing is divided by us: the provider restates the accounts by itself later
-(it did for Tech Mahindra), and then all of this ends by itself.
+(it did for Tech Mahindra), and then all of this ends by itself. One exception: the provider's own 52-week high (`quote.high52`) stays out until the row is
+deleted, as nothing says when it is right again; the page's range is then the year of the stored closes.
 """
 from __future__ import annotations
 
@@ -125,28 +126,28 @@ def accounts_count(financials: Any) -> Optional[float]:
 
 
 def per_share_old(symbol: Any, count: Optional[float]) -> Optional[str]:
-    """The words for a company whose stored accounts (their newest `count`, crore; None when they state none) are still per share of before a bonus or
-    split, or None: no row, no record date, or the accounts carry the new count. Pure."""
+    """"split and bonus of 23 Dec 2026" for a company whose stored accounts (their newest `count`, crore; None when they state none) are still per share
+    of before it, or None: no row, no record date, or the accounts carry the new count. Pure."""
     r = ROWS.get(str(symbol or "").upper())
     if r is None or r.ex is None or r.full is None or (count and abs(count * 1e7 / r.full - 1) <= NEW_COUNT):
         return None
-    return f"per share as it was before the {r.what} of {r.ex.day} {r.ex.strftime('%b %Y')}; the new shares are not in it"
+    return f"{r.what} of {r.ex.day} {r.ex.strftime('%b %Y')}"
 
 
-def _cap(words: str) -> str:
-    return words[0].upper() + words[1:] + "."
-
-
-def left_out(what: str, words: str) -> str:
-    return f"{what} is not shown: the company's stored figures are {words}."
+# the reason of each figure, true for that figure; `{}` is per_share_old's answer
+EPS_WORDS = "Earnings per share are on the shares before the {}; the new shares are not counted yet."
+EPS_OUT = "Earnings per share are not shown here: they are on the shares before the {}."
+HIGH_OUT = "The 52-week high is not shown: it is from before the {}."
+YIELD_OUT = "The dividend yield is not shown: the dividends were paid on the shares before the {}."
 
 
 def on_financials(fin: Dict[str, Any], symbol: Any) -> None:
-    """The words beside earnings per share, on the accounts of a company they concern."""
-    words = per_share_old(symbol, accounts_count(fin))
-    fin.pop("perShareNote", None)
-    if words:
-        fin["perShareNote"] = _cap("Earnings are " + words)
+    """The words beside earnings per share, on the accounts of a company they concern, and `perShareOld`, which is what a reader asks (never the words)."""
+    act = per_share_old(symbol, accounts_count(fin))
+    for k in ("perShareNote", "perShareOld"):
+        fin.pop(k, None)
+    if act:
+        fin["perShareNote"], fin["perShareOld"] = EPS_WORDS.format(act), True
 
 
 def built(profile: Any, symbol: Any) -> bool:
@@ -185,7 +186,7 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
     if ROWS[str(symbol).upper()].ex and q.get("high52"):
         q["high52"] = None
     if words:
-        prof["perShareNote"] = left_out("The 52-week high", words)
+        prof["perShareNote"] = HIGH_OUT.format(words)
         if isinstance(summary.get("range52"), dict):
             summary["range52"]["high"] = None
         for m in summary.get("keyMetrics") or []:
@@ -203,7 +204,7 @@ def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[dat
     words_ = per_share_old(symbol, count)
     if words_:
         view.setdefault("latest", {}).pop("dividend_yield", None)
-        view.setdefault("blanks", {})["dividend_yield"] = left_out("The dividend yield", words_)
+        view.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     cap, _, words = got
     latest, blanks = view.setdefault("latest", {}), view.setdefault("blanks", {})
     if cap is not None:
@@ -217,6 +218,40 @@ def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[dat
     for k in ("market_cap", *MULTIPLES):
         latest.pop(k, None)
         blanks[k] = words
+
+
+def on_parts(profile: Dict[str, Any], quote: Dict[str, Any], ratios: Dict[str, Any], symbol: Any, today: Optional[date] = None) -> Optional[str]:
+    """The same guard for a reader that takes its own pick of the stored sections past store.get_section (portfolio_overview): the market value, the
+    multiples of a report not built on the settled count, the dividend yield. `ratios`: {"latest", "blanks"}. Returns per_share_old's answer. Changes
+    what it is given; nothing for a company with no row."""
+    if not covers(symbol):
+        return None
+    on_summary({"profile": profile, "quote": quote}, symbol, today)
+    latest, blanks = {k: v for k, v in (ratios.get("latest") or {}).items()}, dict(ratios.get("blanks") or {})
+    if profile.get("marketCapSource") == "checking":
+        for k in MULTIPLES:
+            latest[k], blanks[k] = None, CHECKING
+    elif not built(profile, symbol):
+        for k in MULTIPLES:
+            if latest.get(k) is not None:
+                latest[k], blanks[k] = None, REWORK
+    act = per_share_old(symbol, profile.get("accountsShares"))
+    if act:
+        latest["dividend_yield"], blanks["dividend_yield"] = None, YIELD_OUT.format(act)
+    ratios.update(latest=latest, blanks=blanks)
+    return act
+
+
+def on_facts(facts: Dict[str, Any], symbol: Any, today: Optional[date] = None) -> Dict[str, Any]:
+    """The search engines' text of a company with NO stored report (its kept record, or its score row): nothing says on which count those figures rest, so
+    the multiples, the dividend yield and the 52-week range are left out and the market value is the row's."""
+    if not covers(symbol):
+        return facts
+    cap = (value(symbol, facts.get("price"), today) or (None,))[0]
+    metrics = {k: v for k, v in (facts.get("metrics") or {}).items() if k not in (*MULTIPLES, "dividend_yield", "market_cap")}
+    if cap:
+        metrics["market_cap"] = {"v": cap, "p": "Today"}
+    return {**{k: v for k, v in facts.items() if k not in ("high52", "low52")}, "metrics": metrics}
 
 
 def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optional[bytes] = None, today: Optional[date] = None) -> Tuple[bytes, str]:
@@ -251,7 +286,7 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
         words_ = per_share_old(symbol, (summ.get("profile") or {}).get("accountsShares"))
         if words_:
             latest.pop("dividend_yield", None)
-            new.setdefault("blanks", {})["dividend_yield"] = left_out("The dividend yield", words_)
+            new.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     if new == old:
         return body, etag
     out = json.dumps(new, ensure_ascii=False, separators=(",", ":")).encode()
