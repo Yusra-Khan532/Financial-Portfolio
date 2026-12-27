@@ -16,5 +16,11 @@
   "old": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,093 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026.</p>",
   "new": "<td><b>All funds</b></td><td class=\"kd-r\"><b>−₹4,179 Cr</b></td></tr></tbody></table></div><p class=\"kd-xs kd-mut\" style=\"margin-top:6px\">Source: <a class=\"kd-lk2\" href=\"https://www.amfiindia.com\" target=\"_blank\" rel=\"noopener\">AMFI</a> monthly data, 10 Dec 2026. The rows are a selection: debt funds other than liquid funds, index funds, ETFs other than gold, overseas fund of funds, solution-oriented and close-ended schemes are not listed, so the rows do not add up to the total for all funds.</p>",
   "why": "AMFI's November 2026 report prints a Grand Total net of -4,178.72 crore (portal.amfiindia.com/spages/amnov2026repo.xls); the pack's -4,093 left out the close-ended ELSS row (net -86.01). FinLit's stored series already held AMFI's figure. The table's rows are a selection, so a line now says which categories are not listed."
+ },
+ {
+  "doc": "B41|quick",
+  "old": "</span><span>Next release <b>Compliance by Aug 2026</b></span><span>Source: SEBI, AMFI</span>",
+  "new": "</span><span>Source: SEBI, AMFI</span>",
+  "why": "The 'Next release' line printed 'Compliance by Aug 2026', a date already past (KC-1, 26 Dec 2026). The rule in force is SEBI's Master Circular for Mutual Funds of 20 Mar 2026, in force since 1 Apr 2026; no source gives a next scheduled release for the category rules, so the line goes."
  }
 ]
