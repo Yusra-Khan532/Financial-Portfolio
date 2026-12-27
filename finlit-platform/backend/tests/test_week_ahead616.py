@@ -146,8 +146,14 @@ def test_the_end_of_the_period_a_filing_is_about_is_never_its_day():
                  "results for the quarter ended December 2026 on 22 January 2027",
                  "results for the half year ended 31st December, 2026 on 22-Jan-2027",
                  "H1 ended 31-12-2026, call on 22.01.2027",
-                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027"):
+                 "results for the period ending on the 31st of December 2026, on 22nd January, 2027",
+                 "Q3FY27 ended 31st December 2026 on 22nd January 2027",                # the period named any way at all
+                 "Q3 & 9M FY27 ended December 31, 2026 on January 22, 2027",
+                 "quarter ended as on December 31, 2026 on January 22, 2027"):
         assert wk.after(said, date(2026, 12, 24)) == on, said
     rows = [{"id": 1, "symbol": "X", "company": "X Ltd", "item_date": date(2026, 12, 24), "link": "l", "title": "Analysts/Institutional Investor Meet/Con. Call Updates",
              "lead": con}]
     assert wk.pick_meets(rows)["meets"][0]["on"] == "2027-01-22"
+    window = [{**rows[0], "title": "Intimation of closure of trading window", "lead": "The trading window shall remain closed from January 1, 2027 until 48 hours "
+               "after the declaration of the results for the quarter ended December 31, 2026."}]
+    assert wk.pick_meets(window)["meets"] == []
