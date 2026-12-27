@@ -184,3 +184,30 @@ async def test_when_a_builder_answers_named_funds_the_honest_document_is_never_m
     r, ev = await ask(m, "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.")
     assert r.status_code == 200 and dict(ev).get("doc", {}).get("type") == "fund"
     assert made == []                                                                    # never the honest document over the builder's
+
+
+@pg
+async def test_a_held_figure_always_wins_over_a_glossary_meaning(app, ingested, monkeypatch):  # noqa: F811
+    # the coordinator (27 Dec 2026, 15:28, point 1): MKT-03 had its figure (the Nifty's distance from its highest held close) and, where the
+    # index history was not read, opened with the Glossary's "All-time high". Where the card reads the history, its figure is line one and
+    # the honest document (a meaning first) is never made. Asked of the 52-week high here: "all-time" as a company's name is kept out by
+    # #2732's companies fix, which this branch does not hold; the measuring tree runs MKT-03 as asked.
+    from finlit.ask import cards
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    monkeypatch.setenv("ASK_CARDS", "on")                  # off for the rest of the suite (conftest); the cards are what answers here
+    made = []
+    real_honest = answergeneral.honest
+    monkeypatch.setattr(answergeneral, "honest", lambda q, links=(), what="": made.append(q) or real_honest(q, links), raising=False)
+    rows = [{"d": "2024-09-26", "c": 26216.05}, {"d": "2026-06-30", "c": 25890.5}, {"d": "2026-12-21", "c": 25123.45}]
+
+    async def history(gw, code, kind):
+        lines = cards.index_high_lines({"code": code, "name": "Nifty 50", "rows": rows, "from": "2021-12-20", "to": "2026-12-21"}, kind)
+        return {"kind": "index_high", "text": "\n".join(lines), "pages": [{"to": "/premium/markets", "label": "Index valuations"}],
+                "sources": ["get_market_overview"], "shared": False, "subject": {"kind": "market", "id": code}}
+    monkeypatch.setattr(cards, "index_high_card", history)
+    m = await signed_in(app, "high@example.com", plan="gold")
+    r, ev = await ask(m, "How far is the Nifty from its 52-week high?")
+    text = "".join(d.get("text", "") for e, d in ev if e == "text")
+    first = next(x for x in text.split("\n") if x.strip())
+    assert r.status_code == 200 and first.startswith("The Nifty 50 closed at 25,123.45 on 21 Dec 2026, 2.96% below its 52-week high"), first
+    assert "high:" not in text.split("\n")[0] and made == []
