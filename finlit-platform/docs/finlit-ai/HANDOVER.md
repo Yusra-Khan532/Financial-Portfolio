@@ -22,7 +22,32 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 05:25 UTC (10:55 IST): 36B is fully green, the general questions are the next big gap, ROCE stays the provider's (read first)
+## 27 Dec 2026, 06:00 UTC (11:30 IST): the 623 questions sorted, the outside writer prints no free text (read first)
+
+Newer than the sections below where they differ.
+- **The question bank is 623 now: 133 get a designed answer, 17 name a company without one, 473 are general without one.** Of the 473, the composer
+  has pieces for 162 and nothing for 252 (the rest are cards, refusals or data lines). OWN-AI sorted the 252 (workspace #796, updates 7558 and 7559):
+  71 held but not reached, 89 a Knowledge Centre document (15 of them past every check), 7 a calculator, 48 a new Learn page, 37 not answerable.
+- **Who builds what:** WRITER the general document (Learn and Knowledge Centre pieces, with section tables); ANSWER-FORMAT a calculator document (28
+  questions) and a series document (10: CPI, repo, GDP, rupee, index levels, gold); OWN-AI the 71, by cause, never by listing questions;
+  AI-CONTENT the 48, in four pages first (sustainability reporting, exporter's guide, tax on investing abroad, return assumptions), after its
+  older-pages PR. Line one comes only from an FAQ whose own question is the one asked, or a definition of the term named.
+- **The outside writer never prints free text (final).** Two unseen sets for its check (#2724): 22 of 25 wrong sentences passed at first, 5 of 44 on
+  the last head. So with `ai_outside` on, FinLit AI uses the slot answer only (the writer picks and orders sentences and figures FinLit holds); what
+  fails gives the composed answer. The slot PR tests that no setting leads to free text. #2724 (0c0fda3dc) lands with it, after train 40.
+- **A company answer must agree with the company page.** #2732's ROE answer gave HINDUNILVR FY26 30.9% against the page's 21.8% (the profit of a sold
+  business was counted): sent back; each year is compared with the page's own row, and a year that differs is not shown.
+- **ROCE: the provider's figure is right for IKS, CPPLUS and VEDL** (their September sheets reproduce it to the hundredth). #2819 stores FinLit's own
+  beside it, unserved; one switch (`roce_finlit`, migration **350**) flips every page, screener, score and alert at once, and only when 95% of the
+  companies above 1,000 crore have a figure and 80% of those stand on the half-year sheet. Next free migration: 351.
+- **Train 40** is built and tested on TRAIN4's machine: 22 PRs, build b9a32336 on train 39's landing. Out of it: #2718 (B7 fixes it after 36B: #2714's rule wins),
+  #2805, #2784, #2814, #2762, #2807 (each merges main after 36B; #2807 after #2812). One known failure: #2763's page now answers a test's example of
+  "nothing held"; AI-CONTENT changes that example after 36B.
+- **#2811 (fund house files) went back once more:** the site is behind Cloudflare, which ends a request after about 100 s, and a factsheet takes that
+  long to read. The upload must answer at once and read in the background. No PDF is uploaded before it is live.
+- **C2:** deep-auto did not start on Sat 26 Dec: it waited for memory for its whole two-hour window; its fix must be live before Sat 2 Jan, 23:00 IST.
+
+## 27 Dec 2026, 05:25 UTC (10:55 IST): 36B is fully green, the general questions are the next big gap, ROCE stays the provider's
 
 Newer than the sections below where they differ.
 - **36B (0c770ba4) is ALL GREEN** (four backend shards, code scan 0, build, deploy, security); its 37 heads are unchanged and main is still 90cbc9d1.
