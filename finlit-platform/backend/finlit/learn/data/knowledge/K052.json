@@ -53,8 +53,8 @@
    "key": "global",
    "title": "Global context",
    "access": "paid",
-   "lead": "Government bond funds in the United States and Europe run under rules that fix the name or the spread of holdings, and in 2022 they showed that a safe borrower does not make a steady price.",
-   "body_html": "<h3>United States: the name is the promise</h3>\n<p>Under the SEC's names rule a fund whose name points to one kind of investment needs a policy of keeping at least 80% of its assets in it, the same share SEBI uses. The rule also deals with a misunderstanding that is easy to make in India too. A fund's name may not suggest that the fund is guaranteed or approved by the government: words such as \"guaranteed\" or \"insured\" next to \"U.S. Government\" count as misleading. The bonds carry the state's promise. The fund's units do not. FinLit read the rule as amended in October 2023, and not any later change to its start dates.</p>\n<h3>Europe: at least six issues</h3>\n<p>The European directive on retail funds lets a fund be allowed to put up to 100% of its assets into one government's securities. It has to own at least six different issues, none above 30% of assets, and its prospectus has to say so in a prominent place. This is the text as it stood at the end of 2020.</p>\n<p>India's limit on one issuer leaves government securities out and sets no minimum number of issues in the paragraph FinLit read. That is how two Indian 10-year funds could have 93% and 97% of their money in one bond. The danger of that is not default, since six bonds of the same government would fail together. It is that the fund depends on the price and trading of one line.</p>\n<h3>The year 2022</h3>\n<p>The Federal Reserve's stability report of November 2022 states the general point for American funds: fixed-income mutual funds typically lose when interest rates rise, and for most of that year they had negative returns and sizable outflows. The duration of their holdings had reached its highest level since at least 2005, so they were more exposed than before. In Britain the same year brought a sharper episode, told under the cases below.</p>\n<p>Indian gilt funds came through 2022 with small gains. The lowest calendar-year return among 18 of them was 1.35% and the highest 4.23%. The yield they earned more than covered the fall in prices, which is what the breakeven sum above measures.</p>"
+   "lead": "A government bond fund in the United States runs under a rule about its name, and in 2022 markets there and in Britain showed that a safe borrower does not make a steady price.",
+   "body_html": "<h3>United States: the name is the promise</h3>\n<p>Under the SEC's names rule a fund whose name points to one kind of investment needs a policy of keeping at least 80% of its assets in it, the same share SEBI uses. The rule also deals with a misunderstanding that is easy to make in India too. A fund's name may not suggest that the fund is guaranteed or approved by the government: words such as \"guaranteed\" or \"insured\" next to \"U.S. Government\" count as misleading. The bonds carry the state's promise. The fund's units do not. FinLit read the rule as amended in October 2023, and not any later change to its start dates.</p>\n<h3>India: government bonds outside the issuer limit</h3>\n<p>India's limit on one issuer leaves government securities out and sets no minimum number of issues in the paragraph FinLit read. That is how two Indian 10-year funds could have 93% and 97% of their money in one bond. More issues would not guard against default, since all bonds of one government rest on the same promise. The danger is that the fund depends on the price and trading of one line.</p>\n<h3>The year 2022</h3>\n<p>The Federal Reserve's stability report of November 2022 states the general point for American funds: fixed-income mutual funds typically lose when interest rates rise, and for most of that year they had negative returns and sizable outflows. The duration of their holdings had reached its highest level since at least 2005, so they were more exposed than before. In Britain the same year brought a sharper episode, told under the cases below.</p>\n<p>Indian gilt funds came through 2022 with small gains. The lowest calendar-year return among 18 of them was 1.35% and the highest 4.23%. The yield they earned more than covered the fall in prices, which is what the breakeven sum above measures.</p>"
   },
   {
    "key": "cases",
@@ -96,7 +96,7 @@
    "title": "Sources and methodology",
    "access": "free",
    "lead": "This document rests on papers of SEBI, the RBI, the Finance Ministry, AMFI, fund houses and foreign authorities, read on 27 December 2026, and on FinLit's own sums from them.",
-   "body_html": "<h3>The fund record</h3>\n<p><b>Choice of schemes.</b> All 23 gilt schemes and all five 10-year schemes under AMFI's two headings on 24 December 2026, regular plan, growth option. None was picked or dropped by its result. A scheme counts in a period only if its NAVs cover the start of it. For the funds of SBI, ICICI Prudential, Aditya Birla Sun Life, Invesco, LIC, Nippon India, DSP and Franklin Templeton the NAV of 30 November 2026 was matched with the figure in the fund house's own paper.</p>\n<p><b>What is missing.</b> Schemes merged or closed before December 2026. The 10-year schemes ran under other mandates before SEBI's circular of 6 October 2017, so their earlier results are not used.</p>\n<p><b>What was left out.</b> Baroda BNP Paribas Gilt Fund's NAV rises 10.87% on 30 March 2010 in AMFI's data, and Invesco India Gilt Fund's rises 3.78% on 28 June and 4.08% on 5 July 2010. No paper read explains the jumps. Invesco's NAV is also a hundred times larger from 22 April 2013; FinLit put its earlier NAVs on the same scale. The Baroda BNP Paribas NAV was also almost still in 2008 and 2009, so that fund is left out of the figures for those two years. The year 2010 is not shown, and both funds are left out of the figures for periods of one, three and five years.</p>\n<p><b>Difference from the debt funds guide.</b> That page follows three fund houses. This one uses every scheme in the two categories, so its ranges are wider.</p>\n<p><b>Method.</b> A fall is the largest drop from a high to a later low inside the stated period. The wait is counted in calendar days from the low to the first NAV at or above the old high. Returns for one, three and five years are taken at month-ends.</p>\n<h3>The sums on bonds</h3>\n<p>Prices are the present value of each half-yearly payment at the stated yield, with a month counted as 30 days and a year as 360. Bond terms and yields are from DSP's portfolio of 30 November 2026 and the bill's yield from ICICI Prudential's factsheet. The 7.34% used in the examples is the 10-year yield on FinLit's page on interest rates and bond yields, taken as a starting point and not as a forecast. All the examples assume one move in yields, the same for every length, and leave out buying and selling costs.</p>\n<h3>Rules</h3>\n<p>The rules on gilt funds rest on SEBI's Master Circular of 20 March 2026 and the older circulars it brings together; those on buying bonds directly rest on RBI's own papers. For newer changes FinLit read SEBI's public lists: circulars from 27 October to 23 December 2026, consultation papers from 11 August to 24 December 2026, press releases from 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read. For tax, the Income-tax Act, 2025 was read with the Finance Act, 2026 and the Taxation and Other Laws (Amendment) Act, 2026.</p>\n<h3>What was not found or not opened</h3>\n<ul><li>Retail Direct statistics later than 12 August 2024. The RBI's Annual Report for 2025-26, the scheme's own site and the RBI's speech of 23 November 2026 were read for them.</li>\n<li>An official paper that says whether a government security in a Retail Direct account counts as listed for capital gains tax, or as an \"unlisted bond\" under section 76 of the Income-tax Act. The Income Tax Department's page refused the request.</li>\n<li>A reason for the one-day fall in gilt funds of 7 January 2009, when 14 funds lost between 0.68% and 6.63%. It is noted here and not explained.</li>\n<li>Papers of several fund houses with gilt funds, among them HDFC, Kotak, Bandhan, Axis and Edelweiss. Durations and shares of state loans are given only for the houses read.</li>\n<li>The RBI Bulletin of December 2026, whose file did not open.</li>\n<li>The European directive after 31 December 2020. The copy read is the one kept by the United Kingdom.</li></ul>\n<p>No order of a court, tribunal or regulator is told on this page.</p>"
+   "body_html": "<h3>The fund record</h3>\n<p><b>Choice of schemes.</b> All 23 gilt schemes and all five 10-year schemes under AMFI's two headings on 24 December 2026, regular plan, growth option. None was picked or dropped by its result. A scheme counts in a period only if its NAVs cover the start of it. For the funds of SBI, ICICI Prudential, Aditya Birla Sun Life, Invesco, LIC, Nippon India, DSP and Franklin Templeton the NAV of 30 November 2026 was matched with the figure in the fund house's own paper.</p>\n<p><b>What is missing.</b> Schemes merged or closed before December 2026. The 10-year schemes ran under other mandates before SEBI's circular of 6 October 2017, so their earlier results are not used.</p>\n<p><b>What was left out.</b> Baroda BNP Paribas Gilt Fund's NAV rises 10.87% on 30 March 2010 in AMFI's data, and Invesco India Gilt Fund's rises 3.78% on 28 June and 4.08% on 5 July 2010. No paper read explains the jumps. Invesco's NAV is also a hundred times larger from 22 April 2013; FinLit put its earlier NAVs on the same scale. The Baroda BNP Paribas NAV was also almost still in 2008 and 2009, so that fund is left out of the figures for those two years. The year 2010 is not shown, and both funds are left out of the figures for periods of one, three and five years.</p>\n<p><b>Difference from the debt funds guide.</b> That page follows three fund houses. This one uses every scheme in the two categories, so its ranges are wider.</p>\n<p><b>Method.</b> A fall is the largest drop from a high to a later low inside the stated period. The wait is counted in calendar days from the low to the first NAV at or above the old high. Returns for one, three and five years are taken at month-ends.</p>\n<h3>The sums on bonds</h3>\n<p>Prices are the present value of each half-yearly payment at the stated yield, with a month counted as 30 days and a year as 360. Bond terms and yields are from DSP's portfolio of 30 November 2026 and the bill's yield from ICICI Prudential's factsheet. The 7.34% used in the examples is the 10-year yield on FinLit's page on interest rates and bond yields, taken as a starting point and not as a forecast. All the examples assume one move in yields, the same for every length, and leave out buying and selling costs.</p>\n<h3>Rules</h3>\n<p>The rules on gilt funds rest on SEBI's Master Circular of 20 March 2026 and the older circulars it brings together; those on buying bonds directly rest on RBI's own papers. For newer changes FinLit read SEBI's public lists: circulars from 27 October to 23 December 2026, consultation papers from 11 August to 24 December 2026, press releases from 5 October to 22 December 2026. SEBI's circulars of 21 March to 26 October 2026 were not all read. For tax, the Income-tax Act, 2025 was read with the Finance Act, 2026 and the Taxation and Other Laws (Amendment) Act, 2026.</p>\n<h3>What was not found or not opened</h3>\n<ul><li>Retail Direct statistics later than 12 August 2024. The RBI's Annual Report for 2025-26, the scheme's own site and the RBI's speech of 23 November 2026 were read for them.</li>\n<li>An official paper that says whether a government security in a Retail Direct account counts as listed for capital gains tax, or as an \"unlisted bond\" under section 76 of the Income-tax Act. The Income Tax Department's page refused the request.</li>\n<li>A reason for the one-day fall in gilt funds of 7 January 2009, when 14 funds lost between 0.68% and 6.63%. It is noted here and not explained.</li>\n<li>Papers of several fund houses with gilt funds, among them HDFC, Kotak, Bandhan, Axis and Edelweiss. Durations and shares of state loans are given only for the houses read.</li>\n<li>The RBI Bulletin of December 2026, whose file did not open.</li>\n<li>The European Union's limits for such funds. Its law site gave no text when FinLit asked for it.</li></ul>\n<p>No order of a court, tribunal or regulator is told on this page.</p>"
   }
  ],
  "sources": [
@@ -602,15 +602,6 @@
    "section": "rule 35d-1(a)(1) and (a)(2)(i); effective date line",
    "url": "https://www.govinfo.gov/content/pkg/FR-2023-10-11/html/2023-20793.htm",
    "published": "2023-10-11",
-   "read": "2026-12-27"
-  },
-  {
-   "id": "ucits54",
-   "publisher": "European Union directive 2009/65/EC, copy on legislation.gov.uk",
-   "document": "Article 54, funds that invest up to 100% in one government's securities",
-   "section": "paras 1 to 3; the copy carries no change after 31 December 2020",
-   "url": "https://www.legislation.gov.uk/eudr/2009/65/article/54",
-   "published": "2020-12-31",
    "read": "2026-12-27"
   },
   {
@@ -2020,19 +2011,6 @@
    "source": "fed22",
    "locator": "page 57 of the file",
    "as_of": "2022-11-30"
-  },
-  {
-   "id": "f121",
-   "text": "European directive as it stood at the end of 2020: a fund may be allowed up to 100% in one government's securities, with at least six issues and none above 30%; the prospectus has to say so prominently. In India two 10-year funds hold 93% and 97% in one bond.",
-   "value": [
-    100,
-    6,
-    30
-   ],
-   "unit": "%; issues; %",
-   "source": "ucits54",
-   "locator": "paras 1 and 3; Indian figures from icfs and dsppf",
-   "as_of": "2020-12-31"
   },
   {
    "id": "n01",
@@ -3795,7 +3773,7 @@
   "global": {
    "status": "covered",
    "section": "global",
-   "evidence": "It has to own at least six different issues"
+   "evidence": "Under the SEC's names rule a fund whose name points to one kind of investment needs a policy of keeping at least 80% of its assets in it"
   },
   "cases": {
    "status": "covered",
@@ -3830,7 +3808,8 @@
   "calcs_recomputed": 59,
   "findings": 20,
   "fixed": 20,
-  "notes": 6
+  "notes": 7,
+  "notes_open": []
  },
  "refresh": {
   "rule": "Re-read AMFI's monthly report, the houses' factsheets and the Finance Ministry's debt report each quarter; redo the NAV record twice a year; look again for newer Retail Direct statistics and for a ruling on whether bonds in that account are listed for tax; update on any notified change.",
