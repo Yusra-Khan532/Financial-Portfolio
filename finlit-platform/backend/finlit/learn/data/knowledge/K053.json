@@ -1,0 +1,3871 @@
+{
+ "schema": 1,
+ "doc_id": "K053",
+ "path": "/learn/knowledge/mutual-funds/credit-risk-funds",
+ "title": "Credit Risk Funds",
+ "category": "Mutual Funds, ETFs & Fund Investing",
+ "sub": "What lending to companies below the top ratings pays, what it takes to lose that extra, how a fallen bond reaches the NAV or a side pocket, and what came back in the Indian cases since 2018.",
+ "as_of": "2026-12-27",
+ "sections": [
+  {
+   "key": "summary",
+   "title": "Executive summary",
+   "access": "free",
+   "lead": "A credit risk fund lends mostly to companies below the top two rating steps, for a higher yield and a larger chance of loss. In September 2026 three-year AA bonds paid 8.63% on average, against 7.85% for AAA.",
+   "body_html": "<p>The extra income arrives in small, even steps. The losses arrive in large and uneven ones, often on a single day. That difference in shape is behind much of what has happened to this category in India since 2018, and it is what this document works through with real funds, real bonds and rupee sums.</p>\n<p>What the figures show:</p>\n<ul><li>AA bonds paid 0.78 of a percentage point more than AAA in September 2026. If one bond that makes up 5% of a fund is marked down by three quarters, the fund loses 3.75%, close to five years of that extra.</li>\n<li>Between September 2018 and December 2020 the 12 funds with a record that long fell from a high by anything between 2.18% and 73.48%. The median fall was 4.00%.</li>\n<li>A cut below investment grade did not say how much would be lost. Of four borrowers whose bonds UTI's credit risk fund set aside in 2019 and 2020, one was paid in full within a week and one was still valued at nil on 30 November 2026.</li>\n<li>Holders took out ₹19,238.98 crore net in April 2020 alone. Assets were ₹22,189.95 crore at the end of November 2026, 27.9% of the ₹79,643.89 crore of April 2019.</li>\n<li>The label covers very different funds. On 30 November 2026 SBI's fund had 27.74% below AA by its own factsheet, and UTI's had 16.47% by the ratings printed beside its bonds.</li>\n<li>In a crisis declared by SEBI, a fund in the riskiest class whose risk-o-meter also reads High or Very High has to cut its NAV by at least 2% for those who leave and those who enter. Redemptions of up to ₹2 lakh are spared.</li></ul>"
+  },
+  {
+   "key": "definition",
+   "title": "Definition and context",
+   "access": "free",
+   "lead": "A credit risk fund is an open ended debt fund that has to keep most of its bond money in companies rated AA or lower, with AA+ left out of the count.",
+   "body_html": "<p>The page on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a> gives the rule in one line among all the others. Two details in SEBI's own wording change what the line means, so this section reads the text itself.</p>\n<h3>Which ratings count</h3>\n<p>SEBI's Master Circular of 20 March 2026 describes the category as \"predominantly investing in AA and below rated corporate bonds (excluding AA+ rated corporate bonds)\" and asks for a minimum of 65% in such bonds. The words in brackets matter. AAA is the top step of the scale, AA+ is the next, and AA comes third. A bond rated AA+ may sit in the fund, but it does not help to fill the 65%. The first version of the rule, of 6 October 2017, was changed on 4 December 2017 to say so.</p>\n<p>The line between this category and a corporate bond fund runs exactly there. A corporate bond fund fills its own minimum with AA+ and AAA paper, as <a href=\"/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds\">Corporate Bond and Banking &amp; PSU Funds</a> explains. The two sides of the border do not overlap.</p>\n<h3>65% of what</h3>\n<p>A small mark beside the 65% sends the reader to another paragraph on liquid assets. Debt funds of this kind keep at least 10% of net assets in liquid assets, and the 65% is worked out on what is left. SEBI prints a worked figure only for banking and PSU funds. The sum for this category is FinLit's own: 65% of 90% is 58.5% of all net assets. Units a fund has to place in the backstop fund described further down are taken out of the base as well.</p>\n<p>So the floor on AA and lower bonds, seen against the whole fund, is nearer to six rupees in ten than to seven. The rest may be AAA or AA+ bonds, government paper, certificates of deposit of banks, cash or, within limits, units of infrastructure and property trusts.</p>\n<h3>\"Below\" stops at investment grade</h3>\n<p>A reader may think that \"AA and below\" has no floor. It has one at the moment of purchase. Among rated bonds, SEBI lets debt funds buy only investment grade, which ends at BBB minus. Bonds rated BB, B, C or D are in these funds because a rating fell after the purchase.</p>\n<h3>A name with a history</h3>\n<p>Before the 2017 rules such schemes had names that spoke of return. SEBI's circular of October 2017 gave Credit Opportunities, High Yield and Credit Advantage as examples of names this category could no longer carry, so that the name says risk instead. Since 26 February 2026 the bar on words that stress only return covers every scheme category. An older statement or article that mentions a \"credit opportunities fund\" is often about a scheme that now has credit risk in its name.</p>\n<h3>Size of the category</h3>\n<p>Thirteen schemes held ₹22,189.95 crore for 2,67,991 folios at the end of November 2026. That is 1.19% of the money in open ended debt funds. How debt funds as a whole earn, value and pay out is told in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. This document stays with what is particular to lending at the lower end.</p>"
+  },
+  {
+   "key": "how",
+   "title": "How it works",
+   "access": "paid",
+   "lead": "A credit risk fund collects a higher rate from weaker borrowers every day, and gives part or all of it back on the days when one of them is downgraded or fails to pay.",
+   "body_html": "<h3>Step one: the extra income</h3>\n<p>A company rated AA pays more than one rated AAA for the same three years, because lenders ask to be paid for the higher chance that something goes wrong and for the trouble of selling a bond that few people want. RBI's table for September 2026 shows the price of that. AAA paid 7.85%, AA 8.63% and BBB minus 12.23%, each a monthly average for three-year bonds. The gap to AAA was 0.78 of a point for AA and 4.38 points for BBB minus.</p>\n<p>There is a hole in the middle of that table. It has no line for bonds rated A, although some funds own a good deal of them: 21.65% of Nippon India's fund was in the A steps on 30 November 2026. How a spread splits into its parts is the subject of <a href=\"/learn/knowledge/market-concepts/credit-spread-and-risk-premium\">Credit Spread and Risk Premium</a>.</p>\n<p>On ₹1,00,000 lent for a year, the AA step is worth ₹780 before costs.</p>\n<h3>Step two: the rating falls and the price moves</h3>\n<p>Most of the damage in this category does not need a default. ICRA counted what happened to its own ratings over ten years. In a year, 2.5% of AA ratings moved down to A, against 0.1% that ended in default. The grading itself is explained on the page about <a href=\"/learn/sectors/financial-services/capital-markets/ratings\">rating agencies</a>.</p>\n<p>A cut in rating reaches the fund at once, because bonds are valued every day at the average of the prices given by the valuation agencies. A rough size can be worked out from RBI's table. Take a three-year bond bought at 100 with a yearly coupon of 8.63, the AA yield. If the market suddenly treats the borrower as BBB minus and asks 12.23%, the three payments are worth 91.39 today. The bond has lost 8.61% although not one payment has been missed.</p>\n<h3>Step three: below investment grade</h3>\n<p>Once a rating drops below BBB minus, a stricter set of rules starts. The agencies' price is used if they give one. Until they do, a standard haircut applies from the day of the event. If the bond trades at a lower price in the minimum size, that lower price is used. The haircut is taken from unpaid interest too, and in default no further interest is added.</p>\n<p>Taurus Mutual Fund prints the table of standard haircuts in its valuation policy. For secured senior bonds of manufacturers and financial companies the cut is 20% at BB, 40% at B, 55% at C and 75% at D. For subordinated or unsecured bonds it is 25%, 50%, 70% and 100%. That is why a fund can lose three quarters of a bond's value in one step while the legal claim against the borrower stays whole.</p>\n<h3>Step four: a side pocket, if the fund house chooses one</h3>\n<p>When an issuer falls below investment grade, the fund house may split the bond off into a segregated portfolio, usually called a side pocket. It is a choice, and it is open only if the scheme document allows it. The full procedure is in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. A sum shows what it does to a holder of this kind of fund.</p>\n<p>Suppose an investor has 10,000 units at a NAV of ₹15, worth ₹1,50,000. One bond is 8% of the fund, so ₹12,000 of that money sits in it. The borrower is cut to D and the bond is marked down by 75%, to ₹3,000. The fund house splits it off. The investor now has 10,000 units of the main fund worth ₹1,38,000, a NAV of ₹13.80, and 10,000 units of the side pocket worth ₹0.30 each.</p>\n<p>The main units can be redeemed as soon as the trustees have approved the split. The pocket units cannot, though they are listed on an exchange. If 60% of the bond's original value is recovered two years later, ₹7,200 goes to whoever holds the pocket units then, even if the main units were cashed in long ago. Without a split, the same recovery would be shared with everyone in the fund on the day it arrives, including people who came in after the fall.</p>\n<h3>Step five: holders leave and the rest are left with more of the problem</h3>\n<p>Bonds rated AA and lower are hard to sell in bad weeks. RBI staff wrote in June 2020 that it \"may be difficult to generate liquidity\" out of credit risk funds in a severe dislocation. A fund that has to pay departing holders therefore uses its cash, its government paper and its better bonds first.</p>\n<p>Take a fund of ₹2,000 crore with ₹100 crore in one troubled bond. That is 5%. If half the money leaves and the bond can't be sold, the same ₹100 crore is 10% of the ₹1,000 crore that remains. The people who stay now carry twice the weight in it, without having done anything. UTI's credit risk fund lived through this. FinLit's sums from UTI's own percentages put its size at about ₹3,450 crore in September 2019, ₹1,088 crore in February 2020 and ₹441 crore in July 2020.</p>\n<h3>How many defaults the extra income can absorb</h3>\n<p>All this comes down to one question: does the extra yield cover the losses? The break-even rate answers it for one year. With AA bonds at 8.63% and AAA at 7.85%, the extra is gone if 0.72% of the AA bonds default and nothing is recovered. If 50% is recovered the figure is 1.33%. ICRA's ten-year average default rate for AA is 0.1% in a year. On averages alone, the spread looks generous.</p>\n<p>The trouble is that no fund owns the average. It owns a few dozen bonds, sometimes fewer than twenty. The next sections come back to this.</p>"
+  },
+  {
+   "key": "types",
+   "title": "Types and classifications",
+   "access": "paid",
+   "lead": "SEBI has one category called credit risk fund, and inside it funds differ by how far below AA they go, how few borrowers they lend to and how their risk class reads.",
+   "body_html": "<h3>By rating mix</h3>\n<p>Fund houses publish every bond they own, with a rating beside it. FinLit added up the lines of four funds for 30 November 2026. The result shows how wide the label is.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Share of net assets, 30 November 2026</th><th>AA</th><th>Below AA</th><th>AAA and AA+</th><th>Government</th><th>Cash, bank paper, trusts and other</th></tr></thead><tbody>\n<tr><td>DSP</td><td>36.19%</td><td>22.36%</td><td>14.70%</td><td>8.46%</td><td>18.29%</td></tr>\n<tr><td>Nippon India</td><td>17.02%</td><td>41.13%</td><td>21.72%</td><td>11.23%</td><td>8.90%</td></tr>\n<tr><td>SBI</td><td>38.69%</td><td>27.74%</td><td>10.37%</td><td>11.99%</td><td>11.21%</td></tr>\n<tr><td>UTI</td><td>32.15%</td><td>16.47%</td><td>26.86%</td><td>11.45%</td><td>13.07%</td></tr></tbody></table></div>\n<p>Three of these are FinLit's counts from full holdings. SBI's figures are printed in its factsheet. In DSP's and UTI's funds nothing was printed below AA minus. Nippon India's went down to A minus.</p>\n<p>The first two columns add up to 58.55% for DSP, 58.15% for Nippon India and 48.62% for UTI. Set beside the 58.5% worked out above, UTI's figure needs a word of explanation, and it is not a finding against the fund. The portfolio file prints one agency's rating beside each bond. A bond can carry ratings from more than one agency, and the file does not say which one the fund house uses to sort it. FinLit's count can only follow what is printed, so it describes the file. It does not test the rule.</p>\n<h3>By number of borrowers</h3>\n<p>A fund can own AA bonds from ten companies or from forty. DSP's fund lent to 17 issuers other than governments, UTI's to 13 and Nippon India's to 41. The ten largest were 61.27% of DSP's fund and 40.97% of Nippon India's. The same default therefore costs the holder of one fund far more than the holder of another, though both units say \"credit risk fund\".</p>\n<h3>By size, yield and risk class</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Fund, 30 November 2026</th><th>Assets, ₹ crore</th><th>Yield to maturity</th><th>Macaulay duration, years</th><th>Risk class</th><th>Largest company in it</th></tr></thead><tbody>\n<tr><td>ICICI Prudential</td><td>6,301.01</td><td>9.14%</td><td>2.25</td><td>C-III</td><td>JTPM Metal Traders, 4.39%</td></tr>\n<tr><td>SBI</td><td>2,188.61</td><td>9.50%</td><td>2.18</td><td>C-III</td><td>JSW Paints and H.G. Infra Engineering, 4.59% each</td></tr>\n<tr><td>Aditya Birla Sun Life</td><td>1,758.50</td><td>8.62%</td><td>1.75</td><td>C-III</td><td>JSW Paints, 5.23%</td></tr>\n<tr><td>Nippon India</td><td>1,715.75</td><td>not in the file read</td><td>not in the file read</td><td>C-III</td><td>NABARD, 7.40%</td></tr>\n<tr><td>DSP</td><td>348.20</td><td>8.70%</td><td>1.69</td><td>not read</td><td>GMR Airports, 7.94%</td></tr>\n<tr><td>UTI</td><td>238.93</td><td>not in the file read</td><td>not in the file read</td><td>not read</td><td>JTPM Metal Traders, 7.71%</td></tr>\n<tr><td>Invesco</td><td>175.71</td><td>8.08%</td><td>1.47</td><td>B-III</td><td>Tata Projects, 8.54%</td></tr></tbody></table></div>\n<p>These are the houses whose own papers for that date opened to an ordinary request. They were not chosen for size or for results. For the houses that print only a list of the ten largest lines, the last column is the largest line in it.</p>\n<p>The risk class is a promise about the most risk a scheme may take. Its letter covers credit, from A to C, and its number covers interest rates, from I to III. The category does not fix the letter. Invesco describes its fund as \"moderate credit risk\", class B, while the other houses in the table that print a class say C. The class and the monthly risk-o-meter are two separate labels, and <a href=\"/learn/knowledge/mutual-funds/riskometer-and-scheme-risk-classification\">Riskometer and Scheme Risk Classification</a> tells how each is worked out.</p>\n<h3>What the category is not</h3>\n<p>Other debt funds also lend to AA and A borrowers. SBI Medium Term Fund had 23.29% below AA on the same day. SEBI's text for the medium and short term categories sets a range of duration and names no rating, so credit risk is found outside this category too. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a> tells of other debt schemes that met the same troubles in 2018 to 2020.</p>"
+  },
+  {
+   "key": "metrics",
+   "title": "Key metrics and formulas",
+   "access": "paid",
+   "lead": "Five sums tell most of what can be known about a credit risk fund from outside: the extra yield, what is left after cost, the break-even rate, the cost of one bad bond and the credit risk value.",
+   "body_html": "<h3>Extra yield over AAA</h3>\n<p><b>Extra yield = yield of the lower rated bond − yield of an AAA bond of the same length</b></p>\n<p>For September 2026: 8.63 − 7.85 = 0.78 points for AA, and 12.23 − 7.85 = 4.38 points for BBB minus. The figure moves with fear. The table shows the three-year spread over government bonds on two single days and two later averages.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Three-year spread over government bonds, basis points</th><th>AAA</th><th>AA</th><th>BBB minus</th><th>AA less AAA</th></tr></thead><tbody>\n<tr><td>26 March 2020</td><td>276</td><td>344</td><td>658</td><td>68</td></tr>\n<tr><td>26 February 2021</td><td>37</td><td>97</td><td>412</td><td>60</td></tr>\n<tr><td>September 2026, average</td><td>122</td><td>200</td><td>561</td><td>78</td></tr>\n<tr><td>1 to 18 November 2026, average</td><td>121</td><td>196</td><td>558</td><td>75</td></tr></tbody></table></div>\n<p>All from RBI, for bonds of three years; a hundred basis points make one percentage point. In late March 2020, when lenders were frightened, the gap between AA and AAA was only 68 basis points. Both had risen together. The extra for lending to the weaker borrower was no larger than in calm times, which is one reason a quoted spread says little about whether a buyer can be found.</p>\n<h3>Yield after cost</h3>\n<p><b>What reaches the holder before any loss = yield to maturity − total expense ratio</b></p>\n<p>SBI's fund printed a yield of 9.50% and a total expense ratio of 1.55% for the regular plan and 0.90% for the direct plan. That leaves 7.95% and 8.60%. The regular plan's cost is 2.0 times the 0.78 point that AA paid over AAA. Cost is certain and the extra yield is not, so the order in which they are subtracted matters.</p>\n<p>Not all houses print the same measure. ICICI Prudential gives a base expense ratio of 1.22% for the regular plan, before trading costs and levies. The two kinds of number are not compared here. <a href=\"/learn/knowledge/mutual-funds/nav-aum-and-expense-ratio\">NAV, AUM and Expense Ratio</a> explains the difference.</p>\n<h3>Break-even default rate</h3>\n<p><b>Break-even rate = extra yield ÷ (100 + yield − amount recovered) × 100</b></p>\n<p>The assumptions are plain: one year, bonds bought at 100, no cost, no downgrade, and any recovery received at the end of the year. The sum gives the share of bonds that has to default for the weaker bonds to end level with AAA.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Recovered out of 100</th><th>AA against AAA</th><th>BBB minus against AAA</th></tr></thead><tbody>\n<tr><td>Nothing</td><td>0.72%</td><td>3.90%</td></tr>\n<tr><td>30.52</td><td>1.00%</td><td>5.36%</td></tr>\n<tr><td>50</td><td>1.33%</td><td>7.04%</td></tr></tbody></table></div>\n<p>The middle row uses the average that creditors received in insolvency cases that ended in a plan, up to June 2026. That 30.52% covers every kind of creditor and every kind of debt. It is not a figure for bonds owned by funds, and none was found.</p>\n<h3>Observed default rates</h3>\n<p>To judge a break-even rate one needs to know how often such borrowers do default. Two agencies publish it for their own ratings.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Share in default, ten-year average</th><th>AA</th><th>A</th><th>BBB</th><th>BB</th></tr></thead><tbody>\n<tr><td>ICRA, within one year</td><td>0.1%</td><td>0.2%</td><td>1.1%</td><td>3.7%</td></tr>\n<tr><td>ICRA, within three years</td><td>0.5%</td><td>0.9%</td><td>4.2%</td><td>9.4%</td></tr>\n<tr><td>ICRA, within five years</td><td>1.3%</td><td>1.8%</td><td>6.8%</td><td>12.7%</td></tr>\n<tr><td>India Ratings, within three years</td><td>0.4%</td><td>2.5%</td><td>6.0%</td><td>not used here</td></tr></tbody></table></div>\n<p>The ten years end in March 2025. The two sets are built differently, and what each leaves out matters. India Ratings drops what it calls isolated defaults, among them the IL&amp;FS group and Altico Capital, two names that hurt funds told of in this document. ICRA leaves out companies that were not cooperating with it, and says this makes its rates look higher than those in its regulatory disclosures. In ICRA's own table the rate for AAA over one year, 0.2%, is higher than the rate for AA. It gives IL&amp;FS and a group of DHFL securitisations as the reason. A rating is an opinion that can be badly wrong in a cluster.</p>\n<h3>The cost of one bad bond</h3>\n<p><b>Loss to the fund = weight of the bond × markdown</b></p>\n<p>With 5% in the bond and a markdown of 75%, the loss is 3.75% of the NAV. On ₹1,00,000 that is ₹3,750, against ₹780 of extra income in a year. Dividing one by the other gives 4.8 years. The sum is kind to the fund, because it treats all of its money as earning the AA extra. The averages in the break-even table describe a large pool. This line describes what a holder actually sees.</p>\n<h3>Credit risk value</h3>\n<p><b>Credit risk value = sum of (share of net assets × value of the rating)</b></p>\n<p>SEBI gives each rating a number: 13 for government paper and cash, 12 for AAA, 11 for AA+, 10 for AA, 9 for AA minus, 7 for A, 4 for BBB and 1 for anything below investment grade. The average decides the class: 12 or more for class A, 10 or more for class B, below 10 for class C.</p>\n<p>A made-up fund with 10% in cash, 15% in AAA, 40% in AA, 25% in AA minus and 10% in A scores 10.05, just inside class B. If a tenth of its AA bonds is cut to A, the score falls to 9.93 and the fund has left class B, though no borrower has failed.</p>\n<h3>Adding up a year</h3>\n<p>Put together, a holder's result over a year is roughly the yield, less the cost, less losses from downgrades and defaults, plus or minus what interest rates do to prices. The last part works as in any bond fund, by duration, and is worked out in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>. The page on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a> has the live rates.</p>"
+  },
+  {
+   "key": "india",
+   "title": "India-specific framework",
+   "access": "paid",
+   "lead": "SEBI's rules for a credit risk fund fix how much goes into lower rated bonds, how much one borrower may take, how a fallen bond is valued and who bears the cost of leaving in a crisis.",
+   "body_html": "<p>The table of rules in force at the end of this section gives each instrument and its date. The text here explains the ones that weigh most on this category.</p>\n<h3>One limit that skips this category</h3>\n<p>The debt of one issuer may be up to 10% of net assets, or 12% with the approval of the trustees and the board of the fund house. In November 2022 SEBI added a finer step: 10% for an issuer rated AAA, 8% for AA and 6% for A and below, each with room for 2 points more on approval. The text applies it to \"actively managed mutual fund schemes other than credit risk funds\".</p>\n<p>The effect is worth spelling out. A corporate bond or short duration fund may put 8% in an AA company before it needs approval, while a credit risk fund, whose whole business is AA and lower, may go to 10%. So the funds that lend to weaker borrowers have a looser limit per borrower than other actively managed debt funds. A fund house can set a tighter one itself. Nippon India's product note for its fund says \"Not more than 5% of exposure in a single issuer\".</p>\n<h3>Other ceilings</h3>\n<p>One business group may be at most 20% of net assets, 25% with approval. One sector may be at most 20%, with extra room for some housing finance. Unrated debt is limited to 5% of net assets. Unlisted debentures are limited to 10% of the debt portfolio, and only if they are plain, rated, secured and pay interest monthly.</p>\n<p>Bonds that lean on someone else's support get a separate limit. If the rating without that support would be below investment grade, such debt may be at most 10% of the debt portfolio and 5% for one group. The Zee Learn case below shows why. That bond was rated AA with support and fell to B in one step.</p>\n<h3>When the mix slips</h3>\n<p>If prices move or a rating changes and a fund falls outside its limits without having traded, it has 30 business days to come back, and its investment committee may add up to 60 more. After that the fund house may not launch new schemes and may not charge exit load to people who leave. For a credit risk fund this cuts both ways. An upgrade from AA to AA+ also takes a bond out of the 65%.</p>\n<h3>Valuation when a bond has fallen</h3>\n<p>A fund house may depart from the agencies' price for a fallen bond, but it has to record why, report it and publish it. BOI AXA did so in its accounts for 31 March 2020, in the case below. Money recovered later goes in a fixed order. It first covers interest and principal that are still counted in the NAV. Only what is above that is booked as a gain on amounts written off.</p>\n<h3>The side pocket, in one place</h3>\n<p>The rule dates from 28 December 2018 and was widened to unrated paper on 7 November 2019. Trustees decide within one business day, and buying and redeeming stop until they have. No investment and advisory fee is charged on the pocket, and other costs only in proportion to what is recovered. The number of pockets a scheme still has is printed in its name on AMFI's list. The rest is in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>.</p>\n<h3>Leaving in a crisis: swing pricing</h3>\n<p>If SEBI declares a market dislocation, certain debt schemes have to lower their NAV for everyone who deals that day, so that the cost of raising cash falls on those who leave. The least the cut may be depends on the risk class: 2% in C-III, 1.75% in C-II, 1.5% in B-III and C-I, 1.25% in B-II and 1% in A-III. On a redemption of ₹5,00,000 from a C-III fund, 2% is ₹10,000. Redemptions of up to ₹2 lakh are spared.</p>\n<p>The class alone does not decide it. The rule is compulsory only where the scheme's risk-o-meter also reads High or Very High. That second condition splits the category. On 30 November 2026 ICICI Prudential's and SBI's funds were in C-III and read High. Nippon India's fund is also in C-III, but its product note for September 2026 read Moderately High, which on that reading leaves it outside the compulsory part. A risk-o-meter is reviewed every month, so the answer can change.</p>\n<h3>Can redemptions be stopped</h3>\n<p>Only for a crisis that hits the market or the fund's operations, for at most 10 working days in any 90, and the first ₹2 lakh of a request is paid. A single bad bond is not such a reason. A fund may also borrow up to 20% of its net assets for up to six months to pay those who leave.</p>\n<h3>The backstop fund does not cover weak bonds</h3>\n<p>Debt schemes pay 0.25% of their assets into the Corporate Debt Market Development Fund, which in a declared dislocation buys bonds from them. It takes only listed, investment-grade bonds with up to five years left. It can help a credit risk fund to sell a sound AA bond in a panic. It does nothing for a bond that has already fallen below BBB minus.</p>\n<h3>Entry limits and exit loads</h3>\n<p>Fund houses add terms of their own. On 30 November 2026 ICICI Prudential charged nothing on 10% of the units and 1% on the rest within a year. SBI charged nothing on 8% of the investment and 3% on the rest in the first year, 1.5% in the second and 0.75% in the third. For someone who put in ₹1,00,000 and left within the year with the value unchanged, that is ₹900 in one fund and ₹2,760 in the other. ICICI Prudential has also capped what one investor may put in at ₹75 crore since 11 June 2026, with an exception for larger sums within limits.</p>\n<h3>Tax</h3>\n<p>For units acquired on or after 1 April 2023 the gain counts as short-term however long they are kept, and is taxed at the investor's slab rate. This is section 76 of the Income-tax Act, 2025, earlier section 50AA. Units bought before that date are long-term after 24 months, or after 12 months if the units are listed on an exchange, and are then taxed at 12.5% before cess, without indexation. A side pocket raises its own questions about cost and dates, which <a href=\"/learn/knowledge/mutual-funds/mutual-fund-taxation-in-india\">Mutual Fund Taxation in India</a> is the place for.</p>\n<h3>What it is measured against</h3>\n<p>SEBI told AMFI in December 2023 that debt schemes are to be compared with an index of credit class A, except credit risk funds, whose index is of class B and duration class II. A fund in C-III is therefore compared with an index that takes less risk than the fund may. A gap between the two in a calm year may simply be pay for the extra risk.</p>\n<h3>What is announced</h3>\n<p>Three changes were on record on 27 December 2026. A common advertisement code starts on 8 April 2027. SEBI has consulted on a coloured Credit Risk-o-Meter for bonds sold to investors, which would not be a label for fund schemes; comments closed on 3 September 2026. RBI has published draft directions that would let banks issue general-purpose bonds, planned from 1 April 2027. No proposal to change the credit risk fund category itself was found in the SEBI lists read for this document.</p>"
+  },
+  {
+   "key": "global",
+   "title": "Global context",
+   "access": "paid",
+   "lead": "Funds that lend to weaker companies exist in most large markets, but what India calls a credit risk fund starts higher up the rating scale than a high-yield fund abroad.",
+   "body_html": "<h3>Two meanings of a high yield</h3>\n<p>In the United States and Europe a high-yield bond is one rated below investment grade when it is sold. Funds buy such bonds on purpose. An Indian credit risk fund may not. Its range at purchase runs from AA down to BBB minus. Some of what it owns would count as solid investment grade on the label alone.</p>\n<p>Setting an Indian AA beside an American AA is not safe either. Indian agencies grade most local bonds on a scale of their own for India. How the national and global scales map onto each other was not studied for this document, so no such comparison is made here.</p>\n<h3>United States: size and a limit on what can't be sold</h3>\n<p>American mutual funds for high-yield bonds held $290 billion in August 2026, against $2,640 billion in funds for investment-grade bonds. The Federal Reserve's report of November 2026 describes high-yield bonds and bank loans as \"riskier and less liquid\" and notes that their spreads were still at the low end of their history.</p>\n<p>The rule that matters most to an open ended fund there is about selling, and it doesn't mention ratings. A fund may not acquire an illiquid investment if more than 15% of its net assets would then be in such investments. It also sorts everything it owns into four groups by how fast each could be turned into cash. India comes at the same problem from the other end. It asks for at least 10% in liquid assets. The limits read for this document contain no ceiling on hard-to-sell bonds as such; the ones on unlisted and unrated debt come closest.</p>\n<h3>Euro area: buffers that may not be enough</h3>\n<p>The European Central Bank looked in November 2026 at what high-yield bond funds could sell quickly. Around half of the largest ones did not own enough high-quality liquid assets to cover the outflow in its redemption shock. SEBI asks Indian fund houses to stress test their debt schemes too. Results for this category on its own were not looked for.</p>\n<p>In the European Union the manager of an open ended bond fund picks its tools for bad times in advance, for instance swing pricing, notice periods or gates. Guidelines of the European Securities and Markets Authority of 12 March 2026 set out how. In India SEBI writes the swing factors and declares the dislocation. A fund house may add a partial swing in normal times, and it may choose a side pocket when a borrower falls.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Question</th><th>India</th><th>United States</th><th>European Union</th></tr></thead><tbody>\n<tr><td>Lowest rating at purchase in the category</td><td>BBB minus</td><td>Below investment grade is the point of a high-yield fund</td><td>Same meaning of high yield</td></tr>\n<tr><td>Liquidity rule</td><td>At least 10% in liquid assets</td><td>No purchase that takes illiquid ones above 15%</td><td>Tools chosen in advance by the manager</td></tr>\n<tr><td>Cost of leaving in a crisis</td><td>Swing factor fixed by SEBI</td><td>Not studied here</td><td>Swing pricing among the tools a manager may pick</td></tr></tbody></table></div>\n<p>The table sums up the passages above. The common thread is that every one of these regulators worries about the same mismatch. The fund promises cash in days, and the bonds may take months to sell.</p>"
+  },
+  {
+   "key": "cases",
+   "title": "Real-world case studies",
+   "access": "paid",
+   "lead": "Six events in Indian credit risk funds since 2018 show how differently the same kind of blow can end, from full payment within a week to nothing after more than six years.",
+   "body_html": "<p>Each case is told from the fund house's own papers and from AMFI's NAV record. Where a paper gives a reason for a fall, it is repeated. Where none was found, only the dates are given.</p>\n<h3>Half the NAV in a day: BOI AXA Credit Risk Fund, 2019 to 2022</h3>\n<p>This is the deepest fall in the record. The fund, now Bank of India Credit Risk Fund, had a NAV of 13.7494 on 31 August 2018. It lost 15.34% on 13 June 2019 and 29.61% on 26 June 2019. From 1 July 2019 it took no new money. No paper was found that ties those two days to a borrower.</p>\n<p>The annual report for 2019-20 shows what stood behind the year as a whole. The fund had bonds of Sintex-BAPL and Kwality that had cost ₹212.79 crore, and it valued them at zero on 31 March 2020. It set aside the agencies' prices to do so and printed its reasons. Assets were ₹167.42 crore by then, against about ₹727 crore a year earlier.</p>\n<p>Then came 24 April 2020. The fund house marked down seven more bonds and two overdue amounts, from ₹102.67 crore to ₹21.26 crore. The report speaks of \"severe illiquidity in the debt market\" and says further erosion in value was expected. The NAV went from 7.3408 to 3.6542 in a day, a fall of 50.22%. On the evening before, ₹1,00,000 was the value of 13,622.49 units. A day later those units were worth ₹49,779.</p>\n<p>On 31 March 2022 the NAV jumped from 4.6321 to 10.2756, which is 121.83% in a day. The annual report speaks of \"recoveries of funds from defaulted securities\" and names no borrower. On that date 79.98% of the fund was in overnight lending. The NAV passed its high of September 2018 on 30 April 2026. The recovery went into the NAV of the fund itself. Anyone who had left between the two dates took the loss and had no part in it. The scheme document allowed a side pocket only from 15 May 2020, three weeks after the fall.</p>\n<h3>Four side pockets, four endings: UTI Credit Risk Fund, 2019 to 2026</h3>\n<p>UTI's fund split off four borrowers in ten months. Together they show how little a cut below investment grade says about the final loss.</p>\n<p><b>Altico Capital.</b> The fund had ₹201.82 crore in this lender on 12 September 2019. CARE cut the rating to B the next day, and UTI marked the bond down by 75% and set it aside. Five payments followed between December 2019 and March 2022, ₹146.47 crore in all, or 72.6% of the September figure. The markdown had said 25%.</p>\n<p><b>Vodafone Idea.</b> Bonds valued at ₹107.82 crore were set aside on 17 February 2020 after a cut to BB minus. They made up 9.91% of the fund. One of them had been valued at ₹28.43 crore. It paid ₹102.64 crore at maturity in January 2022, 3.6 times that value. On the day of the split the main NAV fell 9.88%, about the weight of the bonds, which holders now had in the pocket instead. A larger fall had come a month earlier. The fund lost 10.42% on 17 January 2020, the day after the Supreme Court had dismissed the company's plea for a review of its dues to the government. That order was not opened; its date comes from a press release of Nippon India, and no UTI paper was found that gives the reason for the fall.</p>\n<p><b>Yes Bank.</b> Perpetual bonds of ₹45.13 crore were set aside on 6 March 2020 and valued at nil. On 30 November 2026 they were still at nil. Nippon India's credit risk fund has a larger pocket of the same kind, ₹739.80 crore of face value on 15 October 2026. Its NAV had fallen 11.91% on 5 March 2020, the day it marked them down to zero, one day before the pocket was proposed. On 15 October 2026 the Supreme Court left the write-down of these bonds set aside, and UTI wrote the next day that it was waiting for clarity. The judgment was read on 27 December 2026 for <a href=\"/learn/knowledge/mutual-funds/corporate-bond-and-banking-and-psu-funds\">Corporate Bond and Banking &amp; PSU Funds</a>, which tells the whole story. FinLit could not search the Supreme Court's site, and a later order may exist. <a href=\"/learn/knowledge/financial-instruments/perpetual-bonds-and-at1-instruments\">Perpetual Bonds and AT1 Instruments</a> explains the bonds themselves.</p>\n<p><b>Zee Learn.</b> The bond was rated AA(CE), the letters showing that the rating leaned on another company's support. On 7 July 2020, a day before it was due, CARE cut it to B, and UTI set aside ₹40.77 crore. One week later it was paid in full with interest, ₹40.86 crore. UTI's note says the High Court of Bombay had dismissed a petition by the company the day before; the order itself was not opened.</p>\n<h3>A loss taken before any pocket: DHFL in UTI's fund, 2019 to 2024</h3>\n<p>UTI marked its bonds of Dewan Housing Finance down by 75% on 4 June 2019 and by the full amount soon after. There was no side pocket for these. When the insolvency plan paid in September 2021, the credit risk fund received ₹88.05 crore, of which ₹40.00 crore was cash and the rest new bonds. The money went into the NAV and so to those who were in the fund that month. UTI put the recovery at 43.28% of its claim across all its schemes. A further ₹1.52 crore reached the credit risk fund on 31 August 2024, after a Supreme Court order of 23 July 2024.</p>\n<p>The tribunal's order approving the plan and the Supreme Court's order are told here through UTI's notes and were not opened. UTI wrote on 5 September 2024 that a dispute over part of the money was still before the Court. FinLit could not search the Supreme Court's site, and a later order may exist. How the company fell, and what it did to other funds, is in <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a>.</p>\n<h3>From A+ to D in a month: DSP Credit Risk Fund and IL&amp;FS, 2018 to 2026</h3>\n<p>IL&amp;FS Energy Development was rated A+ until 6 September 2018, BB minus from that day and D on 5 October 2018. A second group company, IL&amp;FS Transportation Networks, went from AAA(so) to D over about the same weeks. DSP marked the bonds down in steps, by half in all, and then to zero on 19 December 2018. The side pocket rule came nine days later.</p>\n<p>Eight years on, the fund's own statement lists what has come back. On ₹233.96 crore due from the transport company it has received ₹35.44 crore in cash and ₹25.89 crore in units of a trust that owns roads. That is 15.1% and 11.1%. From the energy company it has received ₹0.30 crore on ₹245.07 crore, about 0.1%. The notes add that the payouts could be claimed back. Those who were in the fund in 2018 and left have no share in them. The NAV rose 7.60% on 19 October 2023, 7.64% on 7 March 2025 and 5.68% on 16 April 2026, days on which payouts were booked.</p>\n<h3>AA+ when bought: Nippon India, then Reliance, in April 2019</h3>\n<p>Two finance companies, Reliance Home Finance and Reliance Commercial Finance, were cut to C and D on 26 April 2019. Both had been rated AA+ when the fund bought them, by April 2018. The fund house put the effect on its credit risk fund at 2.16% of NAV on 30 April 2019. Its note expected full repayment on the due dates. What this fund later recovered was not found. The bonds would not have counted towards the 65% on the day they were bought, since AA+ is outside it. The harm came from the part of the fund that looked safer.</p>\n<h3>Unrated and unlisted: Aditya Birla Sun Life and Adilink Infra, November 2019</h3>\n<p>Aditya Birla Sun Life Credit Risk Fund had ₹212.93 crore in a bond of Adilink Infra, a company of the Essel group. It had no rating and was not listed. When the company failed to pay another holder on 25 November 2019, the fund split the bond off that day. The house cut the price from 80.4047 to 61.8497, or 23.08%, having already valued the bond at 65% of its face value. The NAV fell 3.61%.</p>\n<p>The security was the leftover equity in 12 road projects, and repayment was to come from their sale. SEBI had put a ceiling on unrated and unlisted debt eight weeks earlier, on 1 October 2019, but bonds already owned could run on. What the pocket finally paid was not found in a paper that opened.</p>\n<h3>What came back, side by side</h3>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Borrower and fund</th><th>Amount at the start, ₹ crore</th><th>Received, ₹ crore</th><th>Time</th></tr></thead><tbody>\n<tr><td>Zee Learn, UTI</td><td>40.77</td><td>40.86</td><td>One week</td></tr>\n<tr><td>Vodafone Idea, first bond, UTI</td><td>28.43, after markdowns</td><td>102.64</td><td>Under two years</td></tr>\n<tr><td>Altico Capital, UTI</td><td>201.82</td><td>146.47</td><td>Two and a half years</td></tr>\n<tr><td>IL&amp;FS Transportation, DSP</td><td>233.96 due</td><td>35.44 cash and 25.89 in units</td><td>So far, by 30 November 2026</td></tr>\n<tr><td>IL&amp;FS Energy, DSP</td><td>245.07 due</td><td>0.30</td><td>So far, by 30 November 2026</td></tr>\n<tr><td>Yes Bank perpetual bonds, UTI</td><td>45.13</td><td>Nil</td><td>So far, by 30 November 2026</td></tr></tbody></table></div>\n<p>The rows come from the papers cited above. They are the cases for which a fund house's own figures could be found, so they are no sample and give no average. Read them for the spread between the first row and the last.</p>\n<p>One more name belongs to this history. Franklin India Credit Risk Fund was among the six schemes that Franklin Templeton stopped on 23 April 2020. <a href=\"/learn/knowledge/mutual-funds/debt-mutual-funds\">Debt Mutual Funds: Complete Guide</a> tells that story in full.</p>"
+  },
+  {
+   "key": "impact",
+   "title": "Impact on investors and markets",
+   "access": "paid",
+   "lead": "For the people in a credit risk fund the effect shows in scattered returns, and for companies rated AA and lower it shows in how much fund money is there to borrow.",
+   "body_html": "<h3>What holders received</h3>\n<p>The table lists all 13 schemes that AMFI counts, regular plan with growth, in the order of the alphabet. The falls are the largest drop from a high between 1 September 2018 and 31 December 2020.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Scheme</th><th>Three years to 30 November 2026, a year</th><th>Eight years, a year</th><th>Largest fall, 2018 to 2020</th><th>Back above the old high</th></tr></thead><tbody>\n<tr><td>Aditya Birla Sun Life</td><td>11.95%</td><td>8.44%</td><td>4.00%</td><td>July 2020</td></tr>\n<tr><td>Axis</td><td>7.85%</td><td>6.66%</td><td>3.51%</td><td>November 2019</td></tr>\n<tr><td>Bandhan</td><td>6.01%</td><td>5.92%</td><td>2.65%</td><td>June 2020</td></tr>\n<tr><td>Bank of India</td><td>9.61%</td><td>1.58%</td><td>73.48%</td><td>April 2026</td></tr>\n<tr><td>DSP</td><td>12.82%</td><td>8.73%</td><td>6.18%</td><td>March 2020</td></tr>\n<tr><td>HDFC</td><td>7.47%</td><td>7.41%</td><td>2.60%</td><td>June 2020</td></tr>\n<tr><td>HSBC</td><td>10.75%</td><td>no record</td><td>no record</td><td>no record</td></tr>\n<tr><td>ICICI Prudential</td><td>8.13%</td><td>7.76%</td><td>2.18%</td><td>April 2020</td></tr>\n<tr><td>Invesco India</td><td>7.53%</td><td>5.25%</td><td>8.30%</td><td>June 2020</td></tr>\n<tr><td>Kotak</td><td>7.25%</td><td>6.26%</td><td>3.99%</td><td>July 2020</td></tr>\n<tr><td>Nippon India</td><td>7.93%</td><td>5.54%</td><td>13.89%</td><td>July 2021</td></tr>\n<tr><td>SBI</td><td>7.66%</td><td>7.10%</td><td>2.28%</td><td>May 2020</td></tr>\n<tr><td>UTI</td><td>6.87%</td><td>1.54%</td><td>35.08%</td><td>April 2025</td></tr></tbody></table></div>\n<p>These are records of the past and say nothing about the years to come. Three cautions go with them. When a bond is split off, its value leaves the main NAV, so part of UTI's 35.08% is value that moved into pockets. The payouts from pockets are not in a NAV either, so UTI's row is lower than what a holder from 2018 received in all. The rows of Nippon India and Aditya Birla Sun Life leave out whatever their pockets paid. Merged and closed schemes are missing, and they may include worse cases. And some of the high three-year figures owe much to a few single days. DSP's fund rose 7.64% on 7 March 2025 and 5.68% on 16 April 2026, days on which payouts on old bonds were booked. HSBC's rose 11.02% on 28 April 2025, and no paper was found that gives the reason.</p>\n<p>The eight-year column is the one that spans the bad years. Its middle value is 6.46% a year, with 1.54% at the bottom and 8.73% at the top. Bank of India's fund is the plainest example of what a deep fall does. Its NAV on 30 November 2026 was 6.1% above that of 31 August 2018, in all and not per year.</p>\n<h3>Credit, not interest rates</h3>\n<p>When rates rose in 2022 and early 2023 the same 12 funds lost between 0.53% and 3.21% from a high, with a median of 1.04%. In 2018 to 2020 the median was 4.00% and the worst 73.48%. With durations near two years, this category feels interest rates mildly. Its large losses came from borrowers.</p>\n<h3>Money that left and did not return</h3>\n<p>Assets stood at ₹79,643.89 crore in April 2019 and at ₹19,611.24 crore at the low of March 2026. The worst month was April 2020. Holders took out ₹19,238.98 crore net, 34.7% of what the funds had held a month before. By financial year, net flows ran like this.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Financial year</th><th>Net flow, ₹ crore</th></tr></thead><tbody>\n<tr><td>2019-20</td><td>−28,027.52</td></tr><tr><td>2020-21</td><td>−28,922.53</td></tr><tr><td>2021-22</td><td>+567.20</td></tr><tr><td>2022-23</td><td>−4,141.47</td></tr>\n<tr><td>2023-24</td><td>−3,468.18</td></tr><tr><td>2024-25</td><td>−4,489.91</td></tr><tr><td>2025-26</td><td>−2,412.39</td></tr><tr><td>April to November 2026</td><td>+1,729.42</td></tr></tbody></table></div>\n<p>The sums are FinLit's, from 92 monthly reports of AMFI. Of the 1,729.42 that came in during 2026, 1,317.68 arrived in April alone, and no source read gives the reason. The page on <a href=\"/learn/economy/mutual-fund-and-sip-flows\">mutual fund and SIP flows</a> follows the later months.</p>\n<h3>What it means for borrowers</h3>\n<p>A smaller category lends less. A company rated AA minus or A that once could count on a pool of nearly ₹80,000 crore now finds little more than a quarter of it. The market for such bonds has not shrunk with it. RBI reports that the share of new issues rated below AA rose to 25% in 2025-26 from 14% in 2022-23, so others, possibly debt funds of other kinds among them, have been taking such bonds. Who they are, the report does not say in that passage.</p>\n<p>The few funds that remain often choose the same names. On 30 November 2026 JTPM Metal Traders was in at least five of the seven funds in the table of types, and so was JSW Paints. If one of these companies were cut, several funds would be looking for a buyer in the same week.</p>"
+  },
+  {
+   "key": "risks",
+   "title": "Risks and limitations",
+   "access": "paid",
+   "lead": "The dangers of a credit risk fund are a borrower that fails, a bond that can't be sold, too much in one name, and a price that may lag behind what everyone already suspects.",
+   "body_html": "<h3>The rating can be wrong, and late</h3>\n<p>The rule that defines this category sorts bonds by rating, so it is only as good as the rating. IL&amp;FS Energy went from A+ to D within a month. Zee Learn went from AA with support to B in one step. The Reliance finance companies were AA+ about a year before they were cut to C and D. When SEBI counted defaults among rated listed bonds, 11 of the 22 in 2024-25 and 3 of the 11 in 2025-26 came from investment grade. The page on <a href=\"/learn/economy/credit-ratings-and-independent-directors\">credit ratings</a> explains when a rating is required at all.</p>\n<h3>There may be no buyer</h3>\n<p>India's corporate bonds number nearly 33,000, and a SEBI member said in August 2026 that only around 400 to 500 of them trade on a typical day. The last table of trading by rating that was found is old: from April to November 2018, 72.51% of the value traded was AAA and 7.67% was below investment grade, with everything between sharing the rest. In UTI's fund every company bond carried the mark for \"non traded\" on 30 November 2026.</p>\n<p>So the price in the NAV is, most of the time, an estimate by valuation agencies. It is made under rules, but it isn't an offer from a buyer. April 2020 showed the gap between the two.</p>\n<h3>Few borrowers</h3>\n<p>With 17 issuers, one failure is a fund event. The limit for one issuer, 10% and up to 12% with approval, is the same for a AAA company and a BBB one in this category. A 75% markdown on a 10% weight takes 7.5% of the NAV. At the extra 0.78 point of AA over AAA, that is 9.6 years of additional income.</p>\n<h3>The people beside you can leave</h3>\n<p>A holder's risk depends on what other holders do. Those who leave first are paid from cash and good bonds, at a NAV that may not yet show the trouble. Those who stay own what is left. Swing pricing was meant to blunt this, but it has to be declared by SEBI, and it is compulsory only for schemes that also read High or Very High on the risk-o-meter.</p>\n<h3>Recovery is slow, and it goes to whoever is entitled on the day</h3>\n<p>Cases that ended in an insolvency plan took 757 days on average. In a side pocket those who hold its units receive the money: the holders on the day of the split, unless they have sold those units on the exchange. Without one, the holders on the day of payment do. Two investors in the same bond through two funds can therefore end up with very different results, depending on a choice the fund house made.</p>\n<h3>Averages flatter calm years</h3>\n<p>Over the last five years ICRA's one-year default rate was nil for AA and 0.6% for BBB. Over ten years it was 0.1% and 1.1%. A break-even sum that uses the calm years will make the category look safer than its history. RBI made a similar point in December 2019, when it wrote that the risk premium \"may not be commensurate\" with the risks in corporate bonds at the time.</p>\n<h3>Limits of this document</h3>\n<p>The holdings of six of the 13 schemes for November 2026 were not read, because their papers did not open or were not found. The causes of several large one-day falls were not found in a primary paper and are left open. What the <a href=\"/learn/tools/mutual-fund-score\">scheme score</a> can't see matters here too: a score built on past NAVs shows a credit problem only once it has reached the NAV.</p>"
+  },
+  {
+   "key": "monitor",
+   "title": "What to monitor",
+   "access": "paid",
+   "lead": "The papers worth following for a credit risk fund are its fortnightly list of bonds, its size, its risk labels, and RBI's monthly table of what weaker borrowers pay.",
+   "body_html": "<h3>In the fund's own papers</h3>\n<ul><li><b>Rating changes since the last list.</b> Debt schemes publish their holdings every fortnight. A name that moves from AA to AA minus or A is the first visible sign. <a href=\"/learn/knowledge/mutual-funds/mutual-fund-portfolio-disclosure\">Mutual Fund Portfolio Disclosure</a> shows how to read the file.</li>\n<li><b>Weight of the largest names.</b> A weight can grow without any purchase when others leave. Compare it with the size of the fund, not with last month's rupee value.</li>\n<li><b>Size.</b> A fast fall in assets matters more here than in a fund of AAA bonds.</li>\n<li><b>Bonds with a support mark.</b> The letters CE or SO beside a rating mean that it rests on someone else's promise.</li>\n<li><b>Segregated portfolios.</b> The scheme's name shows how many are still open, and the house reports what each has paid.</li>\n<li><b>Both risk labels.</b> The risk class sets the ceiling, and the risk-o-meter decides whether the swing rule applies.</li>\n<li><b>Exit load and any stop on new money.</b> Both can change by notice. <a href=\"/learn/knowledge/mutual-funds/scheme-documents-sid-kim-sai\">Scheme Documents</a> tells where such notices sit.</li></ul>\n<h3>In the market</h3>\n<ul><li><b>The gap between AA and AAA</b> in RBI's table of three-year yields: 78 basis points in September 2026 and 75 in the first part of November.</li>\n<li><b>BBB minus against AAA.</b> This wider gap is the one that opens when lenders grow nervous about weak borrowers.</li>\n<li><b>Yearly default studies</b> of the rating agencies, usually with data to March.</li>\n<li><b>SEBI's list of circulars</b>, for any change to the 65%, to the limits by issuer or to the swing rules.</li></ul>\n<h3>FinLit's live pages for this topic</h3>\n<p>The policy rate and government bond yields are on <a href=\"/learn/economy/interest-rates-and-bond-yields\">interest rates and bond yields</a>, the current list of categories on <a href=\"/learn/economy/mutual-fund-categories\">mutual fund categories</a>, and the record of a single scheme on the <a href=\"/learn/tools/mutual-fund-score\">mutual fund score</a>. Bond arithmetic can be tried on <a href=\"/learn/economy/bond-arithmetic\">its own page</a>.</p>"
+  },
+  {
+   "key": "faq",
+   "title": "FAQs and glossary",
+   "access": "free",
+   "lead": "The questions below are the ones a reader of a credit risk fund's factsheet tends to ask, each answered from the figures and rules told above.",
+   "body_html": "<p>Figures carry the date of the paper they come from.</p>\n<details class=\"kd-dd\"><summary>What is a credit risk fund?</summary><div><p>It is a debt fund that lends mainly to companies rated AA or lower, so it earns more than a fund of top rated bonds and loses more often. SEBI asks for at least 65% in such bonds, and those rated AA+ do not count.</p></div></details>\n<details class=\"kd-dd\"><summary>Why does it yield more than a corporate bond fund?</summary><div><p>Because its borrowers pay more. A corporate bond fund fills its minimum with AA+ and AAA bonds, while this one starts at AA. Three-year AA bonds paid 0.78 of a point more than AAA in September 2026, before cost and before any loss.</p></div></details>\n<details class=\"kd-dd\"><summary>How many defaults does it take to lose the extra yield?</summary><div><p>On the averages of September 2026, about 0.72% of AA bonds in a year if nothing is recovered, or 1.33% if half is. A real fund has few bonds, so one failure usually matters more than the percentage.</p></div></details>\n<details class=\"kd-dd\"><summary>Can the NAV fall by half?</summary><div><p>It has happened once in the record of the 13 schemes: BOI AXA Credit Risk Fund lost 50.22% on 24 April 2020. The median fall from a high between September 2018 and December 2020 was 4.00%.</p></div></details>\n<details class=\"kd-dd\"><summary>Does a downgrade mean the money is lost?</summary><div><p>No. Zee Learn's bond was cut to B and paid in full a week later, while Yes Bank's perpetual bonds in UTI's fund were still at nil on 30 November 2026. A downgrade says that the risk has risen, not how the matter will end.</p></div></details>\n<details class=\"kd-dd\"><summary>Side pocket ka paisa kab milta hai?</summary><div><p>Koi tay tareekh nahin hoti. Jab borrower paisa deta hai, tab fund house use side pocket ke unit holders mein baant deta hai. UTI ke fund mein Zee Learn ka paisa ek hafte mein aaya, Altico ka dhai saal mein paanch kishton mein, aur Yes Bank ka 30 November 2026 tak nahin aaya.</p></div></details>\n<details class=\"kd-dd\"><summary>Credit risk fund mein paisa doob sakta hai kya?</summary><div><p>Haan, kuch hissa doob sakta hai. Agar kisi company ka bond default kare to NAV usi din girti hai. Fund mein kai bond hote hain, isliye ek default se poora paisa aam taur par nahin jaata, lekin BOI AXA ke fund ki NAV ek din mein 50.22% giri thi.</p></div></details>\n<details class=\"kd-dd\"><summary>Are all credit risk funds equally risky?</summary><div><p>No. On 30 November 2026 SBI's fund had 27.74% below AA and UTI's 16.47%. DSP's fund lent to 17 issuers and Nippon India's to 41. The rating mix, the number of borrowers and the risk class tell more than the category name.</p></div></details>\n<details class=\"kd-dd\"><summary>Can a fund house stop redemptions after a default?</summary><div><p>Not for one bad bond. Redemptions can be restricted only in a crisis that hits the market or the fund's operations, for at most 10 working days in any 90. While trustees decide on a side pocket, dealing stops for up to one business day.</p></div></details>\n<details class=\"kd-dd\"><summary>How is the gain taxed?</summary><div><p>Units acquired on or after 1 April 2023 give a short-term gain however long they are kept, taxed at the investor's slab rate. Units bought earlier are long-term after 24 months, or 12 months if listed on an exchange, at 12.5% before cess.</p></div></details>\n<details class=\"kd-dd\"><summary>Is it the same as a high-yield fund abroad?</summary><div><p>No. High-yield funds in the United States buy bonds that are already below investment grade. An Indian credit risk fund may buy only down to BBB minus.</p></div></details>\n<h3>Glossary</h3>\n<p>These are the terms this document leans on most.</p>\n<ul><li><b>Credit event:</b> A downgrade to below investment grade, or a default, that starts the stricter valuation rules and allows a side pocket.</li><li><b>Investment grade:</b> Ratings from AAA down to BBB minus; debt funds may buy only within this range.</li><li><b>Haircut:</b> The part cut from a bond's value before it is counted in the NAV.</li><li><b>Segregated portfolio (side pocket):</b> A fallen bond kept apart in units of its own, paid out only as money is recovered.</li><li><b>Break-even default rate:</b> The share of bonds that has to fail in a year for the extra yield to be used up.</li><li><b>Credit risk value:</b> The average of SEBI's number for each rating in the fund, from 13 for government paper to 1 for bonds below investment grade.</li><li><b>Swing pricing:</b> A cut in the NAV, in a crisis declared by SEBI, that makes those who leave bear the cost of raising cash.</li><li><b>Credit enhancement (CE, SO):</b> Support from another party on which a bond's rating leans.</li><li><b>Passive breach:</b> A limit crossed because prices or ratings moved, without a purchase by the fund.</li><li><b>Recovery:</b> The part of what is due that lenders finally receive.</li></ul>"
+  },
+  {
+   "key": "sources",
+   "title": "Sources and methodology",
+   "access": "free",
+   "lead": "The figures on credit risk funds come from AMFI's NAVs, the fund houses' own papers, RBI's tables, the rating agencies' studies and SEBI's texts, all read in December 2026.",
+   "body_html": "<p><b>Funds.</b> The NAV record covers all 13 schemes AMFI counts as credit risk funds, regular plan with growth, a set fixed before any result was looked at. Each row is the scheme's ordinary regular growth plan. For six houses the NAV of 30 November 2026 was matched with the factsheet or portfolio paper of the same day, and for Bank of India the NAV of 31 March 2022 with that month's factsheet. For the other six the name on AMFI's list was the check. Portfolios were read for seven houses whose own papers for 30 November 2026 opened to an ordinary request.</p>\n<p><b>FinLit's arithmetic.</b> The 58.5%, the break-even rates, the rating counts, the falls, the returns and the sums of flows are worked out by FinLit from the inputs shown. Values are rounded once, from the raw figures.</p>\n<p><b>Rules.</b> They rest on SEBI's Master Circular for Mutual Funds of 20 March 2026, on the Regulations as amended to 10 October 2026 and on the circulars named in the table. SEBI's ordinary lists were read for 27 October to 23 December 2026 (circulars), 11 August to 24 December 2026 (consultation papers) and 5 October to 22 December 2026 (press releases). SEBI's circulars of 21 March to 26 October 2026 were not all read.</p>\n<p><b>Orders told through other papers.</b> The Bombay High Court's order on Zee Learn, the tribunal and Supreme Court orders on DHFL's payout and the Supreme Court's dismissal of Vodafone Idea's review plea were not opened. They are told through the fund houses' own notes, and the text says so. FinLit could not search the Supreme Court's site, and a later order may exist.</p>\n<p><b>Not found.</b> A recovery rate for bonds alone in India, a table of trading by rating after November 2018, a spread for A rated bonds in RBI's table, ICRA's default study for 2025-26, the final payout of the Adilink pocket, the borrower behind the recovery of 31 March 2022, and the causes of the falls named as open in the cases.</p>"
+  }
+ ],
+ "sources": [
+  {
+   "id": "perp21",
+   "publisher": "SEBI",
+   "document": "Review of norms regarding investment in debt instruments with special features, SEBI/HO/IMD/DF4/CIR/P/2021/032",
+   "section": "limits and effective date",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2021/1615379441578.pdf",
+   "published": "2021-03-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "red16",
+   "publisher": "SEBI",
+   "document": "Restriction on redemption in Mutual Funds, circular of 31 May 2016",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/1464693701007.pdf",
+   "published": "2016-05-31",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mc26",
+   "publisher": "SEBI",
+   "document": "Master Circular for Mutual Funds, 20 March 2026",
+   "section": "3.8 (pages 31 to 40), 3.11, 3.12, 5.3, 5.5, 5.7, 5.8, 6.1, 6.18, 10.2.3, 13.1 and chapter 18; page of the file = printed page",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774024028162.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "regs26",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 2026 (amended up to 10 October 2026)",
+   "section": "regulations 36 to 38, 42 and 66",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792659909505.pdf",
+   "published": "2026-10-10",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "reg96",
+   "publisher": "SEBI",
+   "document": "SEBI (Mutual Funds) Regulations, 1996, consolidated text",
+   "section": "dated by the latest amendment printed in it, 1 November 2025; footnotes print the start of each change; replaced by the 2026 Regulations on 1 April 2026",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768571780322.pdf",
+   "published": "2025-11-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c17",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/114",
+   "section": "debt table pages 5 and 6",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf",
+   "published": "2017-10-06",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c17d",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, SEBI/HO/IMD/DF3/CIR/P/2017/126",
+   "section": "changes to the debt table",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2017/1512388961648.pdf",
+   "published": "2017-12-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "prc",
+   "publisher": "SEBI",
+   "document": "Potential Risk Class Matrix for debt schemes based on Interest Rate Risk and Credit Risk, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573",
+   "section": "para 28",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1623068571719.pdf",
+   "published": "2021-06-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "swingx",
+   "publisher": "SEBI",
+   "document": "Swing pricing framework for mutual fund schemes, Extension of timeline, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2022/1645783179462.pdf",
+   "published": "2022-02-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "liq20",
+   "publisher": "SEBI",
+   "document": "Holding of liquid assets in open ended debt schemes and stress testing, SEBI/HO/IMD/DF3/CIR/P/2020/229",
+   "section": "paras 1, 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2020/1604665207954.pdf",
+   "published": "2020-11-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "lrm21",
+   "publisher": "SEBI",
+   "document": "Prudential norms for liquidity risk management for open ended debt schemes, SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583",
+   "section": "paras 2 and 4",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2021/1624625715439.pdf",
+   "published": "2021-06-25",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "val19m",
+   "publisher": "SEBI",
+   "document": "Valuation of money market and debt securities, SEBI/HO/IMD/DF4/CIR/P/2019/41",
+   "section": "paras on securities below investment grade",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2019/1553266453349.pdf",
+   "published": "2019-03-22",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "apr20",
+   "publisher": "SEBI",
+   "document": "Relaxation in compliance with requirements pertaining to Mutual Funds, SEBI/HO/IMD/DF3/CIR/P/2020/76",
+   "section": "tables of extended dates",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/apr-2020/1588245165674.pdf",
+   "published": "2020-04-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "seg18",
+   "publisher": "SEBI",
+   "document": "Creation of segregated portfolio in mutual fund schemes, SEBI/HO/IMD/DF2/CIR/P/2018/160",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2018/1545995832816.pdf",
+   "published": "2018-12-28",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "seg19",
+   "publisher": "SEBI",
+   "document": "Creation of segregated portfolio in mutual fund schemes (unrated instruments), SEBI/HO/IMD/DF2/CIR/P/2019/127",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2019/1573133167794.pdf",
+   "published": "2019-11-07",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "oct19",
+   "publisher": "SEBI",
+   "document": "Review of investment norms for mutual funds for investment in Debt and Money Market Instruments, SEBI/HO/IMD/DF2/CIR/P/2019/104",
+   "section": "parts A to F",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2019/1569936177376.pdf",
+   "published": "2019-10-01",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "iss22",
+   "publisher": "SEBI",
+   "document": "Introduction of credit risk based single issuer limit, SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2022/164",
+   "section": "limits and applicability",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2022/1669716151647.pdf",
+   "published": "2022-11-29",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "cdinv",
+   "publisher": "SEBI",
+   "document": "Investment by Mutual Fund Schemes and AMCs in units of Corporate Debt Market Development Fund, SEBI/HO/IMD/PoD2/P/CIR/2023/129",
+   "section": "whole circular",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2023/1690448149986.pdf",
+   "published": "2023-07-27",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "ita",
+   "publisher": "Government of India, Gazette of India",
+   "document": "The Income-tax Act, 2025 (No. 30 of 2025)",
+   "section": "sections 2(101), 72, 76, 197, 202 and 393; Gazette dated by its cover",
+   "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf",
+   "published": "2025-08-21",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "mpr",
+   "publisher": "RBI",
+   "document": "Monetary Policy Report, October 2026",
+   "section": "Table II.4, yields for September 2026",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24085",
+   "published": "2026-10-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbnov26",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, November 2026: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24587",
+   "published": "2026-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rbmar21",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, March 2021: State of the Economy",
+   "section": "table of corporate bond yields and spreads (source named there: FIMMDA)",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=20141",
+   "published": "2021-03-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr19",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, December 2019, chapter III",
+   "section": "para 3.39",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=953",
+   "published": "2019-12",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul20",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, June 2020: Issues in Non-bank Financial Intermediation",
+   "section": "introduction and sections II to IV; staff article",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=18995",
+   "published": "2020-06-10",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "am26",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Report, November 2026",
+   "section": "open ended debt rows, index fund and ETF rows; data as on 30 November 2026, no release date printed",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "amser",
+   "publisher": "AMFI",
+   "document": "AMFI Monthly Reports, April 2019 to November 2026 (92 reports, same address pattern: am<mon><yyyy>repo.pdf)",
+   "section": "debt rows in every report, checked against the printed sub-totals; dated by the latest report",
+   "url": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "sbifs",
+   "publisher": "SBI Mutual Fund",
+   "document": "All schemes factsheet, November 2026",
+   "section": "pages 92, 93 and 116; data as on 30 November 2026",
+   "url": "https://www.sbimf.com/docs/default-source/scheme-factsheets/all-sbimf-schemes-factsheet-november-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icfs",
+   "publisher": "ICICI Prudential Mutual Fund",
+   "document": "Complete factsheet, November 2026",
+   "section": "pages 215 to 217; data as on 30 November 2026",
+   "url": "https://www.icicipruamc.com/blob/downloads/Files/Factsheets/Factsheet%20November%202026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslfs",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Factsheet with data of 30 November 2026",
+   "section": "page 160; data as on 30 November 2026",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/factsheets/2026/absl-sebi-factsheet_december-2026.pdf",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "invfs",
+   "publisher": "Invesco Mutual Fund",
+   "document": "Factsheet, November 2026",
+   "section": "page 87; data as on 30 November 2026",
+   "url": "https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-20262c0542c8-69b1-4ed5-a8a4-b7ca6a816a47.pdf?sfvrsn=73c13cd_1",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dsppf",
+   "publisher": "DSP Mutual Fund",
+   "document": "Month-end portfolio, 30 November 2026 (workbook)",
+   "section": "sheet CREDIT RISK, holdings and note on matured bonds",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/portfolio-disclosures/4e32342e92-1797836058/dsp-monthend-portfolio-as-on-30-november-2026.zip",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utipf",
+   "publisher": "UTI Mutual Fund",
+   "document": "Scheme portfolios, 30 November 2026 (workbook)",
+   "section": "UTI Credit Risk Fund and its segregated portfolio",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-12/fw_uti_mf_scheme_portfolios_30.11.2026.zip?VersionId=MvshFnhPL5RiDkUliidcHzL9lXPiZHKh",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "us16",
+   "publisher": "US Securities and Exchange Commission",
+   "document": "Investment Company Liquidity Risk Management Programs, final rule (Federal Register)",
+   "section": "rule 22e-4, pages 124 and 125 of the file",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2016-11-18/pdf/2016-25348.pdf",
+   "published": "2016-11-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "esma",
+   "publisher": "European Securities and Markets Authority",
+   "document": "Guidelines on Liquidity Management Tools of UCITS and open-ended AIFs, ESMA34-671404336-1364",
+   "section": "paras 1 to 4 and 14",
+   "url": "https://www.esma.europa.eu/sites/default/files/2026-03/ESMA34-671404336-1364_Guidelines_on_liquidity_management_tools_of_UCITS_and_open-ended_AIFs.pdf",
+   "published": "2026-03-12",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "dhcrom",
+   "publisher": "SEBI",
+   "document": "Consultation paper on the mandatory adoption of a Credit Risk-o-Meter for debt securities",
+   "section": "paras 1 to 5",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786634007688.pdf",
+   "published": "2026-08-13",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "adcode",
+   "publisher": "SEBI",
+   "document": "Common Advertisement Code for Specified SEBI Regulated Entities, circular of 18 December 2026",
+   "section": "paras 2 and 15",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf",
+   "published": "2026-12-18",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "nav",
+   "publisher": "AMFI",
+   "document": "NAV history of each scheme",
+   "section": "daily NAVs, one request per scheme and period; no release date printed",
+   "url": "https://www.amfiindia.com/net-asset-value/nav-history",
+   "published": "2026-12-24",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "letters",
+   "publisher": "SEBI",
+   "document": "Policy related letters and emails issued by SEBI, as on 20 March 2026",
+   "section": "item 130, letter of 14 December 2023, pages 147 and 148",
+   "url": "https://www.sebi.gov.in/sebi_data/commondocs/mar-2026/Policy%20related%20Letters%20and%20Emails%20issued%20by%20SEBI%20as%20on%20March%2020%202026_p.pdf",
+   "published": "2026-03-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "icra25",
+   "publisher": "ICRA",
+   "document": "Rating Transition and Default Study, FY2025",
+   "section": "pages 12, 33, 34 and 48",
+   "url": "https://www.icra.in/Rating/GetRatingPerformanceFileViewer/60~FY2025%20Rating%20Transition%20and%20Default%20Study.pdf",
+   "published": "2025-04",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ind25",
+   "publisher": "India Ratings and Research",
+   "document": "Transition and Default Study, FY2025",
+   "section": "slides 15 and 16; no print date: the slide refers to RBI press release of 27 April 2026 and the file is dated 13 July 2026",
+   "url": "https://www.indiaratings.co.in/data/Uploads/TransitionandDefaultStudy.pdf",
+   "published": "2026-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ar26c7",
+   "publisher": "SEBI",
+   "document": "Annual Report 2025-26, chapter 7",
+   "section": "printed pages 108 to 110",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2007.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ibbi",
+   "publisher": "Insolvency and Bankruptcy Board of India",
+   "document": "Insolvency and Bankruptcy News, April to June 2026",
+   "section": "section C.1 page 12 and section C.4.1 page 16 of the file (file dated 14 August 2026)",
+   "url": "https://ibbi.gov.in/uploads/publication/2a6b0d98890fdf684bb77baa10b131bc.pdf",
+   "published": "2026-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bul19",
+   "publisher": "RBI",
+   "document": "RBI Bulletin, January 2019: Corporate bond market in India, article",
+   "section": "Table 6, rating-wise trading; section on private placements",
+   "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=17995",
+   "published": "2019-01",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fsr26a",
+   "publisher": "RBI",
+   "document": "Financial Stability Report, June 2026, chapter I",
+   "section": "paras 1.40 and 1.41",
+   "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1324",
+   "published": "2026-06-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "sebisp",
+   "publisher": "SEBI",
+   "document": "Speaking notes of a whole-time member at a corporate bond market summit, 20 August 2026",
+   "section": "paras 4, 7, 10 and 12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787219973644.pdf",
+   "published": "2026-08-20",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "taurus",
+   "publisher": "Taurus Mutual Fund",
+   "document": "Investment Valuation Policy, 16 July 2026",
+   "section": "pages 6 and 7, haircut tables",
+   "url": "https://taurusmutualfund.com/sites/default/files/2026-08/Valuation_Policy_16._07_2026.pdf",
+   "published": "2026-07-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boi20",
+   "publisher": "Bank of India Mutual Fund (then BOI AXA)",
+   "document": "Abridged annual report 2019-20",
+   "section": "pages 10, 45 and 50 to 53 of the file: assets, defaulted and below investment grade securities, events after the balance sheet date",
+   "url": "https://www.boimf.in/docs/default-source/default-document-library/abridged-annual-report-2019-20.pdf",
+   "published": "2020-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boi22",
+   "publisher": "Bank of India Mutual Fund",
+   "document": "Abridged annual report 2021-22",
+   "section": "pages 24 and 64 of the file",
+   "url": "https://www.boimf.in/docs/default-source/reports/financials/annual-report-2021-22.pdf",
+   "published": "2022",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "boifs22",
+   "publisher": "Bank of India Mutual Fund (then BOI AXA)",
+   "document": "Factsheet, March 2022",
+   "section": "page 14",
+   "url": "https://www.boimf.in/docs/default-source/advisorcorner/downloads/marketing-materials/factsheet-march-2022.pdf",
+   "published": "2022-03-31",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utialt1",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: creation of segregated portfolio in UTI Credit Risk Fund (Altico Capital)",
+   "section": "whole release",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Segregation%20of%20Porfolio-%20Altica-130919%28first%20release%2920190913-12070420220510-130106.pdf?VersionId=8mN1QhHYoZIZ_TY75HDZsoaz97jccViF",
+   "published": "2019-09-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utivod1",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Vodafone Idea), after trustee approval",
+   "section": "page 1, table of exposures",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Segregation%20of%20Porfolio-%20vodafone-%20180220%28after%20Trustee%20approval%2920200218-07232120220510-124150.pdf?VersionId=HcmZMZest1Ie7njx0LjnMPfa4I14xi0S",
+   "published": "2020-02-18",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utivod2",
+   "publisher": "UTI Mutual Fund",
+   "document": "Details of receipt of maturity proceeds from Vodafone Idea",
+   "section": "page 1",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Vodafone%20Idea%20Ltd._Maturity%20proceeds%20Communication_2022012820220510-104023.pdf?VersionId=DC_WYksYPnYL4GR0bQhDIHXmP.im7tuq",
+   "published": "2022-01-28",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utizee2",
+   "publisher": "UTI Mutual Fund",
+   "document": "Update on Zee Learn",
+   "section": "whole release",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Update%20on%20Zee%20Learn%20Ltd.%202020071520220510-123908.pdf?VersionId=aQ1iz8Gx_HZSZUh6DZJE06UC0bISYAyu",
+   "published": "2020-07-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utidhfl",
+   "publisher": "UTI Mutual Fund",
+   "document": "Details of receipt of recovery proceeds from DHFL",
+   "section": "page 1",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Details%20of%20Receipt%20of%20recovery%20proceeds%20from%20DHFL-2019092920220510-123734.pdf?VersionId=TGc0MIQwUbHClfTF4HrfS62_sZrbPfut",
+   "published": "2021-09-29",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utiyb",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Yes Bank), after trustee approval",
+   "section": "page 1, table of exposures",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Segregation%20of%20Portfolio-%20Yes%20Bank%20Ltd-%2006032020%20%28%20after%20Trustee%20approval%29%20%282%2920200306-17260420220510-124036.pdf?VersionId=FmudWEX0ZDbe5va1bbXv778W7J1t6xT6",
+   "published": "2020-03-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utiyb26",
+   "publisher": "UTI Mutual Fund",
+   "document": "Update note on Yes Bank",
+   "section": "page 1",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2026-10/update_note_yes_bank_ltd_16oct2026.pdf?VersionId=r9MUr_IxryNJ8CInB1qhVQWH5x65m3VS",
+   "published": "2026-10-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipvod",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Press release: proposed creation of segregated portfolios (Vodafone Idea)",
+   "section": "page 1, chronology and table of holdings",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Press-Release-1.pdf",
+   "published": "2020-02-17",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipyb26",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Update on issuers rated below investment grade, 15 October 2026",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Update-on-Issuers-rated-Below-Investment-Grade-15-October-2026.pdf",
+   "published": "2026-10-15",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "niprhf",
+   "publisher": "Nippon India Mutual Fund (then Reliance)",
+   "document": "Update on rating actions on Reliance Home Finance and Reliance Commercial Finance",
+   "section": "page 1; the note prints no date of its own, its data are of 30 April 2019",
+   "url": "https://mf.nipponindiaim.com/Documents/Update-on-RHF-and-RCF-rating-actions-and-its-impact.pdf",
+   "published": "2019",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslseg",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Press release: creation of segregated portfolios (Adilink Infra)",
+   "section": "whole release",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/market-update/nov-25-2019post-trustee-approvalpr-for-segregation.pdf",
+   "published": "2019-11-25",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "abslval",
+   "publisher": "Aditya Birla Sun Life Mutual Fund",
+   "document": "Rationale for valuation, Adilink Infra",
+   "section": "page 1",
+   "url": "https://mutualfund.adityabirlacapital.com/-/media/bsl/files/resources/rationale-for-valuation/adilink-infra-multitrading-pvt-ltd2611.pdf",
+   "published": "2019-11-26",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspoct",
+   "publisher": "DSP Mutual Fund",
+   "document": "Update for IL&FS Energy Development Company, 8 October 2018",
+   "section": "page 1",
+   "url": "https://dspim.com/media/pages/update-on-ilandfs/1f9531e36c-1720430386/update-on-iedcl-08-oct-2018.pdf",
+   "published": "2018-10-08",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspdec",
+   "publisher": "DSP Mutual Fund",
+   "document": "Important update: IL&FS Energy Development and IL&FS Transportation Networks",
+   "section": "page 1",
+   "url": "https://dspim.com/media/pages/update-on-ilandfs/708c2561de-1715849275/il-amp-fs-an-update-dec-2018.pdf",
+   "published": "2018-12-19",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "dspitnl",
+   "publisher": "DSP Mutual Fund",
+   "document": "Update for IL&FS Transportation Networks, third interim cash distribution",
+   "section": "page 1 and table 1",
+   "url": "https://www.dspim.com/media/pages/mandatory-disclosures/disclosure-under-regulation-60/f8b601db37-1776766610/update-for-il-fs-transportation-networks-limited-itnl-interim-distribution-april-16-2026.pdf",
+   "published": "2026-04-16",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "fed26",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "document": "Financial Stability Report, November 2026",
+   "section": "pages 16, 28, 51 and 68 of the file",
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+   "published": "2026-11-13",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "ecb26",
+   "publisher": "European Central Bank",
+   "document": "Financial Stability Review, November 2026",
+   "section": "chapter 4, text at chart 4.6",
+   "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html",
+   "published": "2026-11",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "calc",
+   "publisher": "FinLit calculation from primary data",
+   "document": "FinLit counts for this document",
+   "section": "returns and falls from AMFI's NAV history; flows from AMFI's monthly reports; rating counts from the houses' portfolio files; method in the Sources section",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/credit-risk-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bankbond",
+   "publisher": "RBI",
+   "document": "Press release of 4 December 2026 on draft directions for general-purpose bonds issued by banks",
+   "section": "whole release; the draft directions themselves were not opened",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+   "published": "2026-12-04",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c22",
+   "publisher": "SEBI",
+   "document": "Timelines for Rebalancing of Portfolios of Mutual Fund Schemes, circular of 30 March 2022",
+   "section": "paras 1(a) to 1(c) and 2",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2022/1648639233807.pdf",
+   "published": "2022-03-30",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "c26",
+   "publisher": "SEBI",
+   "document": "Categorization and Rationalization of Mutual Fund Schemes, HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026",
+   "section": "debt table pages 5 to 9; para 3 page 12",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/feb-2026/1772079826878.pdf",
+   "published": "2026-02-26",
+   "read": "2026-12-26"
+  },
+  {
+   "id": "flm",
+   "publisher": "FinLit",
+   "document": "Credit Risk Funds",
+   "section": "terms, the mechanics of lending, assumed amounts and the record of pages searched, in this document",
+   "url": "https://finlitventures.com/learn/knowledge/mutual-funds/credit-risk-funds",
+   "published": "2026-12-27",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utidh24",
+   "publisher": "UTI Mutual Fund",
+   "document": "Update on recovery from Dewan Housing Finance Limited (DHFL)",
+   "section": "page 1, scheme-wise table",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2024-09/Update%20on%20recovery%20from%20DHFL%20-%20Sep%202024.pdf?VersionId=rb1_U3aspwrCX8.E5vBq9NaftJrB285r",
+   "published": "2024-09-05",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipsep",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Nippon India Credit Risk Fund, product note, data of 30 September 2026",
+   "section": "pages 1 and 2",
+   "url": "https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-Credit-Risk-Fund-Sep-2026.pdf",
+   "published": "2026-09-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "utidh19",
+   "publisher": "UTI Mutual Fund",
+   "document": "Press release: update on UTI Mutual Fund's exposure to DHFL",
+   "section": "whole release",
+   "url": "https://d3ce1o48hc5oli.cloudfront.net/s3fs-public/2023-10/Press%20Release%20for%20DHFL%20exposure20190607-13400520220510-130128.pdf?VersionId=NF1Pu_AXPCk1ShhurNbtVeOuN0oRQHni",
+   "published": "2019-06-07",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipyb1",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Press release: proposed creation of segregated portfolios (Yes Bank)",
+   "section": "page 1",
+   "url": "https://mf.nipponindiaim.com/MediaRoom/Pages/Press-Release-1-Yes-Bank.pdf",
+   "published": "2020-03-06",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "nipport",
+   "publisher": "Nippon India Mutual Fund",
+   "document": "Month-end portfolio, 30 November 2026 (workbook)",
+   "section": "sheet SD, Nippon India Credit Risk Fund",
+   "url": "https://mf.nipponindiaim.com/InvestorServices/FactsheetsDocuments/NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls",
+   "published": "2026-11-30",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "reb25",
+   "publisher": "SEBI",
+   "document": "Timelines for rebalancing of portfolios of mutual fund schemes in cases of all passive breaches, circular SEBI/HO/IMD/PoD2/P/CIR/2025/92",
+   "section": "para 3.1",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750938257248.pdf",
+   "published": "2025-06-26",
+   "read": "2026-12-24"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f001",
+   "text": "A credit risk fund puts at least 65% of its base in corporate bonds rated AA and below. Bonds rated AA+ do not count.",
+   "value": 65,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 3.8.2 row 12, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f002",
+   "text": "The mark beside the 65% in the table is \"@\", and its note sends the reader to para 5.7 on minimum liquid assets.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.8.2, note, pages 34 and 35",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f003",
+   "text": "Open ended debt funds of this kind keep at least 10% of net assets in liquid assets, and the 65% is worked out on what is left.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "paras 5.7.1 and 5.7.2(b), pages 79 and 80",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f004",
+   "text": "65% of 90% is 58.5% of all net assets. SEBI prints a worked figure only for banking and PSU funds (72%); the 58.5% is FinLit's.",
+   "value": 58.5,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f006",
+   "text": "If a price move or downgrade, and not the fund's own purchase, takes a scheme outside its asset mix, it has 30 business days to get back; the investment committee may add up to 60 more.",
+   "value": 30,
+   "unit": "business days",
+   "source": "mc26",
+   "locator": "paras 3.11.1 and 3.11.2, page 42",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f007",
+   "text": "A fund that stays outside after that may not launch new schemes and may not charge exit load on those who leave.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 3.11.3, page 42",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f008",
+   "text": "Funds buy only investment grade paper: BBB minus or better at purchase. Bonds fall below that later.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "footnote 143, page 99, pointing to the Regulations",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f009",
+   "text": "SEBI's scale gives each holding a credit risk value: government paper and cash 13, AAA 12, AA+ 11, AA 10, AA- 9, A+ 8, A 7, A- 6, BBB+ 5, BBB 4, BBB- 3, unrated 2, below investment grade 1.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 103",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f010",
+   "text": "A scheme's class is set by its average: Class A at 12 or more, Class B at 10 or more, Class C below 10. The category does not fix the class.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 6.18, pages 98 to 103",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f011",
+   "text": "Credit risk funds sit in different cells: ICICI Prudential, Aditya Birla Sun Life and Nippon India call themselves C-III; Invesco is B-III, \"moderate credit risk\".",
+   "value": null,
+   "unit": "",
+   "source": "invfs",
+   "locator": "page 87; ICICI Prudential page 217; Aditya Birla Sun Life page 160 (type line, high rate and high credit risk); Nippon India product note",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f012",
+   "text": "SEBI told AMFI in December 2023 that the first tier benchmarks of open ended debt schemes are of credit risk class A, except for credit risk funds, whose index is of class B and duration class II.",
+   "value": null,
+   "unit": "",
+   "source": "letters",
+   "locator": "item 130, pages 147 and 148",
+   "as_of": "2023-12-14"
+  },
+  {
+   "id": "f013",
+   "text": "SEBI's 2017 circular gave Credit Opportunities, High Yield and Credit Advantage as examples of names a credit risk fund may not carry.",
+   "value": null,
+   "unit": "",
+   "source": "c17",
+   "locator": "annexure on scheme names",
+   "as_of": "2017-10-06"
+  },
+  {
+   "id": "f014",
+   "text": "In September 2026 three-year bonds yielded on average 7.85% if AAA, 8.63% if AA and 12.23% if BBB minus.",
+   "value": 8.63,
+   "unit": "%",
+   "source": "mpr",
+   "locator": "Table II.4, monthly averages",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f015",
+   "text": "The spreads over government yields that month: AAA 122 basis points, AA 200, BBB minus 561.",
+   "value": 561,
+   "unit": "basis points",
+   "source": "mpr",
+   "locator": "Table II.4",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f017",
+   "text": "From 1 to 18 November 2026 the averages were AAA 8.29%, AA 9.04% and BBB minus 12.65%; spreads 121, 196 and 558 basis points.",
+   "value": 9.04,
+   "unit": "%",
+   "source": "rbnov26",
+   "locator": "Table IV.1, three-year rows",
+   "as_of": "2026-11-18"
+  },
+  {
+   "id": "f018",
+   "text": "On 26 March 2020 the three-year spread was 276 basis points for AAA, 344 for AA and 658 for BBB minus. By 26 February 2021 it was 37, 97 and 412.",
+   "value": 658,
+   "unit": "basis points",
+   "source": "rbmar21",
+   "locator": "annex table 3, yields on the two dates",
+   "as_of": "2021-02-26"
+  },
+  {
+   "id": "f019",
+   "text": "RBI's table has no line for A rated bonds: it jumps from AA to BBB minus.",
+   "value": null,
+   "unit": "",
+   "source": "mpr",
+   "locator": "Table II.4",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "f020",
+   "text": "ICRA, ten-year average: the share of ratings in default within one year was 0.1% for AA, 0.2% for A, 1.1% for BBB and 3.7% for BB.",
+   "value": 1.1,
+   "unit": "%",
+   "source": "icra25",
+   "locator": "page 33",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f021",
+   "text": "ICRA, ten-year average within three years: AA 0.5%, A 0.9%, BBB 4.2%, BB 9.4%. Within five years: 1.3%, 1.8%, 6.8% and 12.7%.",
+   "value": 4.2,
+   "unit": "%",
+   "source": "icra25",
+   "locator": "page 33",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f022",
+   "text": "ICRA's AAA line is above its AA line over ten years (0.2% against 0.1% in one year) because of IL&FS in 2018-19 and four DHFL securitisations in 2019-20.",
+   "value": 0.2,
+   "unit": "%",
+   "source": "icra25",
+   "locator": "page 33, note",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f023",
+   "text": "Over the last five years ICRA's one-year rate was nil for AA, 0.1% for A and 0.6% for BBB: calm years make the average look small.",
+   "value": 0.6,
+   "unit": "%",
+   "source": "icra25",
+   "locator": "page 33",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f024",
+   "text": "Downgrades are far more common than defaults. ICRA, ten-year average, one year ahead: 2.5% of AA ratings moved to A and 0.1% to BBB; 3.2% of A ratings moved to BBB.",
+   "value": 2.5,
+   "unit": "%",
+   "source": "icra25",
+   "locator": "page 12",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f025",
+   "text": "ICRA prints that its rates differ from its regulatory disclosures because entities that were not cooperating are left out, which makes its rates appear higher.",
+   "value": null,
+   "unit": "",
+   "source": "icra25",
+   "locator": "page 48",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f026",
+   "text": "India Ratings, ten-year average within three years: AA 0.4%, A 2.5%, BBB 6.0%.",
+   "value": 6.0,
+   "unit": "%",
+   "source": "ind25",
+   "locator": "slide 16, adjusted average cumulative default rates",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f027",
+   "text": "India Ratings calls those rates adjusted: it leaves out what it calls isolated defaults, among them the IL&FS group and Altico Capital, the lender whose default hit UTI's credit risk fund in 2019.",
+   "value": null,
+   "unit": "",
+   "source": "ind25",
+   "locator": "slides 15 and 16",
+   "as_of": "2025-03-31"
+  },
+  {
+   "id": "f028",
+   "text": "SEBI counted 11 defaults among rated listed securities in 2025-26, three of them from investment grade; the year before there were 22, eleven from investment grade.",
+   "value": 11,
+   "unit": "defaults",
+   "source": "ar26c7",
+   "locator": "printed pages 108 to 110",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f029",
+   "text": "Till June 2026 creditors got 30.52% of admitted claims under insolvency plans (\"more than 30.52%\" in the newsletter), and 166.58% of liquidation value. The figure covers all creditors and all kinds of debt, not bonds held by funds.",
+   "value": 30.52,
+   "unit": "%",
+   "source": "ibbi",
+   "locator": "section C.1, page 12",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f030",
+   "text": "IBBI puts the average time to close a case at 757 days for cases that ended in a resolution plan.",
+   "value": 757,
+   "unit": "days",
+   "source": "ibbi",
+   "locator": "page 13, table, average time taken for closure",
+   "as_of": "2026-06-30"
+  },
+  {
+   "id": "f035",
+   "text": "RBI writes that the share of new bond issues rated below AA rose to 25% in 2025-26 from 14% in 2022-23.",
+   "value": 25,
+   "unit": "%",
+   "source": "fsr26a",
+   "locator": "para 1.40",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f036",
+   "text": "RBI wrote in December 2019 that the extra yield \"may not be commensurate\" with the risk in corporate bonds. Bonds downgraded in the previous six months were a record 3.69% of debt funds' assets in February 2019.",
+   "value": 3.69,
+   "unit": "%",
+   "source": "fsr19",
+   "locator": "para 3.39",
+   "as_of": "2019-02-28"
+  },
+  {
+   "id": "f037",
+   "text": "Every bond is valued at the average of the valuation agencies' prices, so a downgrade reaches the NAV the day the price moves, not at maturity.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f038",
+   "text": "Below investment grade the agency's price is used; until there is one, standard haircuts apply from the day of the credit event. A traded price that is lower is used instead.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f039",
+   "text": "Taurus Mutual Fund prints the agencies' haircut table. Senior secured bonds of manufacturers and financial companies: BB 20%, B 40%, C 55%, D 75%.",
+   "value": 75,
+   "unit": "%",
+   "source": "taurus",
+   "locator": "page 7",
+   "as_of": "2026-07-16"
+  },
+  {
+   "id": "f040",
+   "text": "In the same table, subordinated or unsecured bonds lose 25% at BB, 50% at B, 70% at C and 100% at D, whatever the sector.",
+   "value": 100,
+   "unit": "%",
+   "source": "taurus",
+   "locator": "pages 7 and 8",
+   "as_of": "2026-07-16"
+  },
+  {
+   "id": "f041",
+   "text": "The haircut on principal is applied to unpaid interest too. Below investment grade but not in default, interest still accrues with the haircut; in default it stops.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f042",
+   "text": "Money recovered goes first to interest already in the NAV, then to principal in the NAV; anything above that goes to interest and then principal written off.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f043",
+   "text": "A fund house may depart from the agencies' price, but has to record why and disclose it.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 10.2.3, pages 173 to 178",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f044",
+   "text": "Side pocket: the trigger is a downgrade of the issuer to below investment grade, or a further one from there. It is optional, and open only if the scheme document allows it.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f045",
+   "text": "Trustees decide within one business day, and buying and redeeming stop until then. No investment and advisory fee is charged on the side pocket.",
+   "value": 1,
+   "unit": "business day",
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f046",
+   "text": "Money recovered in a side pocket goes to its holders at once, even if the bond had been written off.",
+   "value": null,
+   "unit": "",
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f047",
+   "text": "Thirteen credit risk funds held ₹22,189.95 crore for 2,67,991 folios at the end of November 2026.",
+   "value": 22189.95,
+   "unit": "₹ crore",
+   "source": "am26",
+   "locator": "Credit Risk Fund row",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f050",
+   "text": "In April 2019, the first month with a row of its own in AMFI's report, the group held ₹79,643.89 crore in 20 schemes and 5,76,015 folios.",
+   "value": 79643.89,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "April 2019 report",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f051",
+   "text": "The low is March 2026: ₹19,611.24 crore, about a quarter of April 2019.",
+   "value": 19611.24,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "March 2026 report",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f052",
+   "text": "April 2020 took the most: ₹19,238.98 crore left net, and assets fell from ₹55,380.52 crore to ₹35,222.36 crore in a month.",
+   "value": -19238.98,
+   "unit": "₹ crore",
+   "source": "amser",
+   "locator": "April 2020 report",
+   "as_of": "2020-04-30"
+  },
+  {
+   "id": "f054",
+   "text": "Net flows by financial year, ₹ crore: 2019-20 -28,027.52; 2020-21 -28,922.53; 2021-22 +567.20; 2022-23 -4,141.47; 2023-24 -3,468.18; 2024-25 -4,489.91; 2025-26 -2,412.39.",
+   "value": -28922.53,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-03-31"
+  },
+  {
+   "id": "f055",
+   "text": "From April to November 2026 a net ₹1,729.42 crore came in, of which ₹1,317.68 crore in April alone. No source gives the reason.",
+   "value": 1729.42,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f056",
+   "text": "Money left in 78 of the 92 months from April 2019 to November 2026.",
+   "value": 78,
+   "unit": "months",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f059",
+   "text": "DSP Credit Risk Fund, by the rating printed beside each line: AA and below 58.55% of net assets, AA+ and AAA 14.70%, government 8.46%, bank paper A1+ 7.08%, the rest mostly cash.",
+   "value": 58.55,
+   "unit": "%",
+   "source": "dsppf",
+   "locator": "every line of the portfolio, added up by FinLit by the rating printed beside it",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f060",
+   "text": "Nippon India Credit Risk Fund: AA and below 58.15%, of which A category 21.65%; AAA 14.41%, AA+ 7.31%, government 11.23%.",
+   "value": 58.15,
+   "unit": "%",
+   "source": "nipport",
+   "locator": "every line of the portfolio, added up by FinLit by the rating printed beside it",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f061",
+   "text": "UTI Credit Risk Fund: AA and below 48.62%, AA+ 26.86%, government 11.45%, net current assets 11.68%.",
+   "value": 48.62,
+   "unit": "%",
+   "source": "utipf",
+   "locator": "every line of the portfolio, added up by FinLit by the rating printed beside it",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f062",
+   "text": "No bond in DSP's or UTI's main portfolio was printed below AA-; Nippon India's went down to A-.",
+   "value": null,
+   "unit": "",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f063",
+   "text": "SBI Credit Risk Fund: AA 38.69%, below AA 27.74%, AAA 4.71%, AA+ 5.66%, government 11.99%, infrastructure trusts 8.83%, cash and other 2.38%.",
+   "value": [
+    38.69,
+    27.74,
+    4.71,
+    5.66,
+    11.99,
+    8.83,
+    2.38
+   ],
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "page 116 of the file, allocation by credit rating",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f064",
+   "text": "Issuers other than governments: DSP 17, Nippon India 41, UTI 13.",
+   "value": 17,
+   "unit": "issuers",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f065",
+   "text": "The ten largest such issuers were 61.27% of DSP's fund and 40.97% of Nippon India's.",
+   "value": 61.27,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f066",
+   "text": "Largest company holding on 30 November 2026: GMR Airports 7.94% in DSP's fund, JTPM Metal Traders 7.71% in UTI's, NABARD 7.40% in Nippon India's, Tata Projects 8.54% in Invesco's, JSW Paints 5.23% in Aditya Birla Sun Life's, JTPM Metal Traders 4.39% in ICICI Prudential's, JSW Paints and H.G. Infra Engineering 4.59% each in SBI's. For Invesco, Aditya Birla Sun Life, ICICI Prudential and SBI it is the largest line in the printed top ten.",
+   "value": [
+    7.94,
+    7.71,
+    7.4,
+    8.54,
+    5.23,
+    4.39,
+    4.59
+   ],
+   "unit": "%",
+   "source": "calc",
+   "locator": "portfolio files and factsheets of the houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f068",
+   "text": "ICICI Prudential Credit Risk Fund: ₹6,301.01 crore, yield 9.14%, Macaulay duration 2.25 years, average maturity 3.42 years; 5.35% in InvITs, 3.62% in REITs, 5.17% in cash.",
+   "value": 9.14,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "pages 215 and 216",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f070",
+   "text": "Aditya Birla Sun Life Credit Risk Fund: ₹1,758.50 crore, yield 8.62%, Macaulay duration 1.75 years, average maturity 2.09 years.",
+   "value": 8.62,
+   "unit": "%",
+   "source": "abslfs",
+   "locator": "page 160",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f071",
+   "text": "Invesco India Credit Risk Fund: ₹175.71 crore, yield 8.08%, Macaulay duration 1.47 years, average maturity 1.79 years.",
+   "value": 8.08,
+   "unit": "%",
+   "source": "invfs",
+   "locator": "page 87",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f072",
+   "text": "DSP Credit Risk Fund: ₹348.20 crore, yield 8.70%, Macaulay duration 1.69 years.",
+   "value": 8.7,
+   "unit": "%",
+   "source": "dsppf",
+   "locator": "sheet CREDIT RISK",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f073",
+   "text": "SBI Credit Risk Fund: ₹2,188.61 crore, yield 9.50%, Macaulay duration 2.18 years, modified duration 2.04 years, total expense ratio 1.55% regular and 0.90% direct.",
+   "value": [
+    2188.61,
+    9.5,
+    2.18,
+    2.04,
+    1.55,
+    0.9
+   ],
+   "unit": "%",
+   "source": "sbifs",
+   "locator": "pages 92, 93 and 116",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f074",
+   "text": "UTI's fund held ₹238.93 crore and Nippon India's ₹1,715.75 crore.",
+   "value": 238.93,
+   "unit": "₹ crore",
+   "source": "utipf",
+   "locator": "credit risk fund total; Nippon India sheet SD, grand total",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f075",
+   "text": "Base expense ratio, regular and direct (before trading costs and levies): ICICI Prudential 1.22% and 0.68%, Aditya Birla Sun Life 1.36% and 0.68%, Invesco 1.24% and 0.24%. SBI's 1.55% and 0.90% are total expense ratios, so the two sets are not compared.",
+   "value": 1.36,
+   "unit": "%",
+   "source": "abslfs",
+   "locator": "page 160; ICICI Prudential page 215; Invesco page 87",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f077",
+   "text": "Three years to 30 November 2026, regular growth plans, 13 funds: 6.01% to 12.82% a year, median 7.85%. Each row is the scheme's ordinary regular growth plan: the NAV of ICICI Prudential, SBI, Aditya Birla Sun Life, Invesco, DSP and Nippon India was matched with the house's own paper of 30 November 2026, that of Bank of India with its factsheet of 31 March 2022, the others with the plan name on AMFI's list.",
+   "value": 7.85,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f079",
+   "text": "Seven years, 12 funds: 2.44% to 10.76% a year, median 7.02%. Eight years, a span that takes in the 2018 to 2020 events: 1.54% to 8.73%, median 6.46%.",
+   "value": 6.46,
+   "unit": "% a year",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f081",
+   "text": "Largest fall from a high, September 2018 to December 2020, 12 funds: from 2.18% (ICICI Prudential) to 73.48% (Bank of India), median 4.00%.",
+   "value": -73.48,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2020-12-31"
+  },
+  {
+   "id": "f082",
+   "text": "In the rate rises of 2022 and early 2023 the largest fall in the same 12 funds was 0.53% to 3.21%, median 1.04%. The damage of 2018 to 2020 was about credit.",
+   "value": -3.21,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2023-06-30"
+  },
+  {
+   "id": "f083",
+   "text": "Bank of India Credit Risk Fund (then BOI AXA): NAV down 50.22% on 24 April 2020, from 7.3408 to 3.6542.",
+   "value": -50.22,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scheme 133867",
+   "as_of": "2020-04-24"
+  },
+  {
+   "id": "f084",
+   "text": "The same fund fell 15.34% on 13 June 2019 and 29.61% on 26 June 2019.",
+   "value": -29.61,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scheme 133867",
+   "as_of": "2019-06-26"
+  },
+  {
+   "id": "f085",
+   "text": "Its NAV was 13.7494 on 31 August 2018 and 14.5866 on 30 November 2026: 6.1% in all, in more than eight years.",
+   "value": 6.1,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f086",
+   "text": "UTI Credit Risk Fund: worst days 10.42% on 17 January 2020, 9.88% on 17 February 2020, 9.16% on 7 July 2020 and 5.73% on 13 September 2019. On 17 February and 7 July 2020 bonds worth 9.91% and 9.24% of the fund were split off into pockets.",
+   "value": -10.42,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scheme 117981",
+   "as_of": "2020-07-07"
+  },
+  {
+   "id": "f087",
+   "text": "UTI's fund fell 35.08% from 3 June 2019 to 27 August 2020 and passed the old NAV on 17 April 2025. Four side pockets were split off between those dates, so part of the fall is value that moved into them. Side pocket payouts came on top and are not in that NAV.",
+   "value": -35.08,
+   "unit": "%",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2025-04-17"
+  },
+  {
+   "id": "f088",
+   "text": "Nippon India Credit Risk Fund: 11.91% on 5 March 2020; it passed its earlier high on 7 July 2021.",
+   "value": -11.91,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scheme 112938",
+   "as_of": "2020-03-05"
+  },
+  {
+   "id": "f089",
+   "text": "Other worst days: Invesco 6.62% on 25 January 2019, DSP 4.33% on 18 December 2018, Aditya Birla Sun Life 3.61% on 25 November 2019, Axis 3.48% on 4 June 2019. HSBC's fund rose 11.02% on 28 April 2025, from 28.7837 to 31.9565 (scheme 151043); no paper was found that gives the reason.",
+   "value": -6.62,
+   "unit": "%",
+   "source": "nav",
+   "locator": "schemes 130721, 101837, 134383, 130309, 151043",
+   "as_of": "2019-11-25"
+  },
+  {
+   "id": "f091",
+   "text": "Recoveries arrive in jumps too: DSP's fund rose 7.60% on 19 October 2023, 7.64% on 7 March 2025 and 5.68% on 16 April 2026, days on which it booked IL&FS payouts.",
+   "value": 7.64,
+   "unit": "%",
+   "source": "nav",
+   "locator": "scheme 101837; dates in DSP's note of 16 April 2026",
+   "as_of": "2026-04-16"
+  },
+  {
+   "id": "f092",
+   "text": "Nippon India's press release of 17 February 2020: on 16 January 2020 the Supreme Court dismissed Vodafone Idea's review petition on dues to the government. The order itself was not opened. UTI's fund, which held the same company's bonds a month later, fell 10.42% on 17 January 2020; that one caused the other is not proved.",
+   "value": null,
+   "unit": "",
+   "source": "nipvod",
+   "locator": "page 1, chronology",
+   "as_of": "2020-02-17"
+  },
+  {
+   "id": "f093",
+   "text": "BOI AXA Credit Risk Fund valued ₹212.79 crore of its Sintex-BAPL and Kwality bonds (cost) at zero on 31 March 2020, setting aside the agencies' prices and printing why.",
+   "value": 212.79,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown; annual report page 51",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f094",
+   "text": "On 24 April 2020 the fund marked down seven bonds and two matured amounts still due, from ₹102.67 crore to ₹21.26 crore. The report names \"severe illiquidity in the debt market\" and anticipated further erosion in value.",
+   "value": 102.67,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown; annual report pages 52 and 53",
+   "as_of": "2020-04-24"
+  },
+  {
+   "id": "f095",
+   "text": "The fund had ₹167.42 crore on 31 March 2020, against about ₹727 crore a year earlier.",
+   "value": 167.42,
+   "unit": "₹ crore",
+   "source": "boi20",
+   "locator": "page 10; the year before worked out from page 45, calculation from the inputs shown",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f096",
+   "text": "It stopped taking new money on 1 July 2019; the March 2022 factsheet still says so.",
+   "value": null,
+   "unit": "",
+   "source": "boifs22",
+   "locator": "page 14, note",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f097",
+   "text": "On 31 March 2022 its NAV rose 121.83% in a day, from 4.6321 to 10.2756. The annual report puts the year's gain down to \"recoveries of funds from defaulted securities\" and names no borrower.",
+   "value": 121.83,
+   "unit": "%",
+   "source": "boi22",
+   "locator": "page 24; NAV scheme 133867",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f098",
+   "text": "On the same date the fund was ₹172.25 crore, 79.98% of it in overnight repo.",
+   "value": 79.98,
+   "unit": "%",
+   "source": "boifs22",
+   "locator": "page 14",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "f099",
+   "text": "UTI Credit Risk Fund made four side pockets in ten months: Altico Capital (5.85% of assets), Vodafone Idea (9.91%), Yes Bank (5.13%) and Zee Learn (9.24%).",
+   "value": 4,
+   "unit": "side pockets",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2020-07-07"
+  },
+  {
+   "id": "f100",
+   "text": "Altico Capital: ₹201.82 crore on 12 September 2019. UTI marked it down by 75% and set it aside from 13 September 2019, the day CARE cut the rating to B.",
+   "value": 201.82,
+   "unit": "₹ crore",
+   "source": "utialt1",
+   "locator": "whole release; markdown in the release of 6 January 2020",
+   "as_of": "2019-09-13"
+  },
+  {
+   "id": "f101",
+   "text": "The Altico pocket was paid ₹12.23, 7.34, 112.67, 2.05 and 12.18 crore from December 2019 to March 2022, ₹146.47 crore in all; UTI puts the whole recovery at about 72% of dues.",
+   "value": [
+    12.23,
+    7.34,
+    112.67,
+    2.05,
+    12.18,
+    146.47,
+    72
+   ],
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown; UTI note of March 2022",
+   "as_of": "2022-03-10"
+  },
+  {
+   "id": "f102",
+   "text": "Vodafone Idea: three bonds of ₹28.43, 23.92 and 55.47 crore, ₹107.82 crore in all, set aside on 17 February 2020 after a cut to BB-.",
+   "value": [
+    28.43,
+    23.92,
+    55.47,
+    107.82
+   ],
+   "unit": "₹ crore",
+   "source": "utivod1",
+   "locator": "table of exposures, three lines; maturity note of 28 January 2022",
+   "as_of": "2022-01-28"
+  },
+  {
+   "id": "f104",
+   "text": "Zee Learn: ₹40.77 crore, rated AA(CE) until the cut to B. Set aside on 7 July 2020, it paid ₹40.86 crore in full with interest on 14 July 2020.",
+   "value": 40.86,
+   "unit": "₹ crore",
+   "source": "utizee2",
+   "locator": "whole release; exposure in the release of 8 July 2020",
+   "as_of": "2020-07-14"
+  },
+  {
+   "id": "f105",
+   "text": "Yes Bank perpetual bonds: ₹45.13 crore set aside on 6 March 2020 and valued at nil. The pocket is open and still at zero on 30 November 2026.",
+   "value": 45.13,
+   "unit": "₹ crore",
+   "source": "utiyb",
+   "locator": "table of exposures; UTI portfolio of 30 November 2026",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f106",
+   "text": "The Supreme Court on 15 October 2026 left the write-down of those bonds set aside. UTI wrote the next day that it awaits further clarity.",
+   "value": null,
+   "unit": "",
+   "source": "utiyb26",
+   "locator": "page 1; judgment 2026 INSC 1132",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "f107",
+   "text": "As holders left, the same rupees weighed more. UTI's own percentages put the fund at about ₹3,450 crore in September 2019, ₹1,088 crore in February 2020 and ₹441 crore in July 2020.",
+   "value": 441,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown",
+   "as_of": "2020-07-06"
+  },
+  {
+   "id": "f108",
+   "text": "DHFL: UTI marked its bonds down by 75% on 4 June 2019. In September 2021 its credit risk fund got ₹88.05 crore, ₹40.00 crore in cash and the rest in new bonds; UTI recovered 43.28% of its claim across schemes.",
+   "value": 88.05,
+   "unit": "₹ crore",
+   "source": "utidhfl",
+   "locator": "page 1, scheme table; markdown in the release of 7 June 2019",
+   "as_of": "2021-09-29"
+  },
+  {
+   "id": "f109",
+   "text": "Nippon India (then Reliance): two companies, Reliance Home Finance and Reliance Commercial Finance, were cut to C and D on 26 April 2019. The fund house put the hit to its credit risk fund at 2.16% of NAV on 30 April. Both had been AA+ when bought by April 2018.",
+   "value": 2.16,
+   "unit": "%",
+   "source": "niprhf",
+   "locator": "page 1",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "f110",
+   "text": "Nippon India's credit risk fund held Yes Bank perpetual bonds of ₹739.80 crore face value in its side pocket on 15 October 2026.",
+   "value": 739.8,
+   "unit": "₹ crore",
+   "source": "nipyb26",
+   "locator": "page 1, two lines added",
+   "as_of": "2026-10-15"
+  },
+  {
+   "id": "f111",
+   "text": "Aditya Birla Sun Life Credit Risk Fund set aside ₹212.93 crore of an unrated, unlisted bond of Adilink Infra, an Essel group company, on 25 November 2019 after the bond defaulted to another holder.",
+   "value": 212.93,
+   "unit": "₹ crore",
+   "source": "abslseg",
+   "locator": "table of exposures; the paper is called unrated and unlisted in the valuation note",
+   "as_of": "2019-11-25"
+  },
+  {
+   "id": "f112",
+   "text": "The price went from 80.4047 to 61.8497, a cut of 23.08%. The bond rested on the leftover equity of 12 road projects.",
+   "value": -23.08,
+   "unit": "%",
+   "source": "abslval",
+   "locator": "page 1",
+   "as_of": "2019-11-25"
+  },
+  {
+   "id": "f113",
+   "text": "DSP Credit Risk Fund held IL&FS group bonds that were A+ in one case and AAA(so) in the other in August 2018 and D by 5 October 2018.",
+   "value": null,
+   "unit": "",
+   "source": "dspdec",
+   "locator": "page 1",
+   "as_of": "2018-10-05"
+  },
+  {
+   "id": "f114",
+   "text": "DSP cut the bonds by half in steps and to zero on 19 December 2018. IL&FS Energy alone was 2.83% of the credit risk fund on 5 October 2018.",
+   "value": 2.83,
+   "unit": "%",
+   "source": "dspoct",
+   "locator": "page 1; full markdown in the note of 19 December 2018",
+   "as_of": "2018-12-19"
+  },
+  {
+   "id": "f115",
+   "text": "DSP's fund shows ₹35.44 crore in cash and ₹25.89 crore in trust units from IL&FS Transportation, on ₹233.96 crore due; from IL&FS Energy, ₹0.30 crore on ₹245.07 crore.",
+   "value": 35.44,
+   "unit": "₹ crore",
+   "source": "calc",
+   "locator": "calculation from the inputs shown; portfolio notes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f116",
+   "text": "Franklin India Credit Risk Fund was one of the six schemes that Franklin Templeton stopped on 23 April 2020.",
+   "value": null,
+   "unit": "",
+   "source": "bul20",
+   "locator": "the closure is told there; link only",
+   "as_of": "2020-04-23"
+  },
+  {
+   "id": "f117",
+   "text": "Of ₹6,65,611 crore of bonds traded from April to November 2018, 72.51% was AAA and 7.67% below investment grade, by RBI's table. AA, A and BBB share what is left.",
+   "value": 72.51,
+   "unit": "%",
+   "source": "bul19",
+   "locator": "Table 6",
+   "as_of": "2018-11-30"
+  },
+  {
+   "id": "f118",
+   "text": "No later table of trading by rating was found.",
+   "value": null,
+   "unit": "",
+   "source": "bul19",
+   "locator": "see gaps",
+   "as_of": "2018-11-30"
+  },
+  {
+   "id": "f121",
+   "text": "RBI's June 2020 study found 53.5% of credit risk funds' bonds rated AA and above, against 97.3% in corporate bond funds, and wrote that it \"may be difficult to generate liquidity\" from them in a severe dislocation.",
+   "value": 53.5,
+   "unit": "%",
+   "source": "bul20",
+   "locator": "section on composition of corporate bond funds",
+   "as_of": "2020-03-31"
+  },
+  {
+   "id": "f122",
+   "text": "Nearly every company bond in the DSP portfolio and all in UTI's carry the mark for \"non traded\".",
+   "value": null,
+   "unit": "",
+   "source": "dsppf",
+   "locator": "notes to sheet CREDIT RISK; UTI portfolio notes",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f123",
+   "text": "Exit loads on 30 November 2026: ICICI Prudential nil on 10% of units and 1% on the rest within a year; Aditya Birla Sun Life and Invesco 1% within a year; nil after that in all three.",
+   "value": 1,
+   "unit": "%",
+   "source": "icfs",
+   "locator": "page 215; Aditya Birla Sun Life page 160; Invesco page 87",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f124",
+   "text": "ICICI Prudential has limited each investor to ₹75 crore since 11 June 2026, with an exception up to 5% of the fund.",
+   "value": 75,
+   "unit": "₹ crore",
+   "source": "icfs",
+   "locator": "page 217, notes",
+   "as_of": "2026-06-11"
+  },
+  {
+   "id": "f125",
+   "text": "A scheme may borrow up to 20% of net assets, for six months at most, to pay those who redeem.",
+   "value": 20,
+   "unit": "%",
+   "source": "regs26",
+   "locator": "regulation 42(1); text as last amended",
+   "as_of": "2026-10-10"
+  },
+  {
+   "id": "f126",
+   "text": "Swing pricing in a dislocation declared by SEBI: the cut is at least 2% in cell C-III, 1.75% in C-II, 1.5% in B-III and C-I, 1.25% in B-II and 1% in A-III. It is compulsory only for schemes in these cells whose risk-o-meter also reads High or Very High.",
+   "value": [
+    2,
+    1.75,
+    1.5,
+    1.25,
+    1
+   ],
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 5.8, pages 81 and 82",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f127",
+   "text": "The debt of one issuer: up to 10% of net assets, 12% with approval of trustees and board. The rating step of 10%, 8% and 6% applies to actively managed schemes \"other than credit risk funds\", so it does not bind them.",
+   "value": 10,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.1 item 2, pages 197 and 198",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f128",
+   "text": "One business group: 20% of net assets, 25% with approval. One sector: 20%, plus 10 points for housing finance companies and 5 for affordable-housing loans.",
+   "value": 20,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.1 items 7 and 8",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f129",
+   "text": "Unrated debt: at most 5% of net assets. Unlisted debentures: at most 10% of the debt portfolio. Structured or credit-enhanced debt that would be below investment grade on its own: at most 10%, and 5% for a group.",
+   "value": 5,
+   "unit": "%",
+   "source": "mc26",
+   "locator": "para 13.1 items 3, 4 and 10, pages 198 to 203",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "f130",
+   "text": "Units bought on or after 1 April 2023: the gain is short-term however long they are held and is taxed at the investor's slab rate, under section 76 of the Income-tax Act, 2025 (earlier section 50AA). The test is more than 65% in debt and money market instruments.",
+   "value": null,
+   "unit": "",
+   "source": "ita",
+   "locator": "section 76",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f131",
+   "text": "Units bought before 1 April 2023: long-term after 24 months, or after 12 months if listed on an exchange, taxed at 12.5% before cess, without indexation.",
+   "value": 12.5,
+   "unit": "%",
+   "source": "ita",
+   "locator": "sections 2(101), 72 and 197",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "f132",
+   "text": "United States: an open-ended fund may not acquire an illiquid investment if more than 15% of its net assets would then be in such investments, and sorts its holdings into four groups by how fast they can be sold.",
+   "value": 15,
+   "unit": "%",
+   "source": "us16",
+   "locator": "rule 22e-4",
+   "as_of": "2016-11-18"
+  },
+  {
+   "id": "f133",
+   "text": "US high-yield bond mutual funds held $290 billion in August 2026, against $2,640 billion in investment-grade ones.",
+   "value": 290,
+   "unit": "$ billion",
+   "source": "fed26",
+   "locator": "page 68 of the file, note to figure 4.8",
+   "as_of": "2026-08-31"
+  },
+  {
+   "id": "f134",
+   "text": "The Federal Reserve calls high-yield bonds and bank loans \"riskier and less liquid\" and says their spread rose moderately over six months and still stood at the low end of its historical range.",
+   "value": null,
+   "unit": "",
+   "source": "fed26",
+   "locator": "pages 16 and 51 of the file",
+   "as_of": "2026-10-28"
+  },
+  {
+   "id": "f135",
+   "text": "Euro area: around half of the largest high-yield bond funds do not hold enough high-quality liquid assets for the redemption shock the ECB tests.",
+   "value": null,
+   "unit": "",
+   "source": "ecb26",
+   "locator": "chapter 4, text at chart 4.6",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "f136",
+   "text": "European Union: a manager of an open-ended bond fund picks its liquidity tools in advance, such as swing pricing, notice periods or gates; ESMA's guidelines set out how.",
+   "value": null,
+   "unit": "",
+   "source": "esma",
+   "locator": "guidelines",
+   "as_of": "2026-03-12"
+  },
+  {
+   "id": "n01",
+   "text": "Category row 12, credit risk fund: \"Minimum investment in corporate bonds- 65% of total assets (only in AA and below rated corporate bonds)\"; described as \"predominantly investing in AA and below rated corporate bonds (excluding AA+ rated corporate bonds)\".",
+   "value": 65,
+   "source": "mc26",
+   "locator": "para 3.8.2, row 12, page 34",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n03",
+   "text": "The circular of 4 December 2017 reworded the category of 6 October 2017 so that AA+ bonds are left out.",
+   "value": null,
+   "source": "c17d",
+   "locator": "changes to the debt table",
+   "as_of": "2017-12-04"
+  },
+  {
+   "id": "n04",
+   "text": "Units of the Corporate Debt Market Development Fund are excluded from the base of net assets when asset allocation limits are calculated.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 3.12, page 43",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n05",
+   "text": "The part outside the minimum may go into other debt and, up to ceilings, units of infrastructure investment trusts.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 3.8.2, note (e), page 36; para 13.13.5",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n06",
+   "text": "From 26 February 2026 words that stress only return may not be used in the name of any scheme.",
+   "value": null,
+   "source": "c26",
+   "locator": "clause 2.6.5; now Master Circular para 3.8.7, page 39",
+   "as_of": "2026-02-26"
+  },
+  {
+   "id": "n07",
+   "text": "Units of a side pocket are listed on an exchange within 10 business days; money recovered goes to those who hold the pocket units.",
+   "value": 10,
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n08",
+   "text": "The portfolio files of DSP, Nippon India and UTI print one agency's rating beside each bond. A bond can be rated by more than one agency, and the files do not say which rating the house uses to sort it. FinLit's count follows the printed rating and does not test the category rule.",
+   "value": null,
+   "source": "flm",
+   "locator": "method",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n09",
+   "text": "The seven houses in the table of types are those whose own papers for 30 November 2026 opened to an ordinary request. The houses of the other six schemes refused, gave no link or were not read.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages tried",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n10",
+   "text": "Share of net assets by the rating printed beside each line, 30 November 2026. DSP: AA 36.19%, below AA 22.36%. Nippon India: AA 17.02%, below AA 41.13%, AAA and AA+ 21.72%. UTI: AA 32.15%, below AA 16.47%.",
+   "value": [
+    36.19,
+    22.36,
+    17.02,
+    41.13,
+    21.72,
+    32.15,
+    16.47
+   ],
+   "source": "calc",
+   "locator": "every line of the three houses' portfolio files; ratings with a (CE) mark counted with their letter",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n11",
+   "text": "SBI Medium Term Fund had 23.29% below AA on 30 November 2026. SEBI's text for the medium and short term debt categories sets a range of duration and names no rating.",
+   "value": 23.29,
+   "source": "sbifs",
+   "locator": "page 92 of the file; Master Circular para 3.8.2, pages 32 to 35",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n12",
+   "text": "Limits by rating for one issuer (10% AAA, 8% AA, 6% A and below, each plus 2 points with approval, up to 12%) apply to \"actively managed mutual fund schemes other than credit risk funds\".",
+   "value": [
+    10,
+    8,
+    6,
+    2,
+    12
+   ],
+   "source": "mc26",
+   "locator": "para 13.1 item 2, pages 197 and 198",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n13",
+   "text": "Nippon India's product note for its credit risk fund: \"Not more than 5% of exposure in a single issuer\".",
+   "value": 5,
+   "source": "nipsep",
+   "locator": "page 2",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "n14",
+   "text": "Unlisted debentures may be at most 10% of the debt portfolio, and only if plain, rated, secured and paying interest monthly.",
+   "value": 10,
+   "source": "mc26",
+   "locator": "para 13.1 item 3, page 198",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n15",
+   "text": "Side pockets were allowed by a circular of 28 December 2018 and widened to unrated paper by one of 7 November 2019.",
+   "value": null,
+   "source": "seg19",
+   "locator": "whole circular; first circular of 28 December 2018 also read",
+   "as_of": "2019-11-07"
+  },
+  {
+   "id": "n16",
+   "text": "Other expenses of a side pocket are charged only in proportion to what is recovered.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n17",
+   "text": "The name of a scheme shows how many segregated portfolios it has.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.5, pages 73 to 78; AMFI's list shows it",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n18",
+   "text": "Redemptions of up to ₹2 lakh per investor per scheme are exempt from swing pricing.",
+   "value": 2,
+   "source": "mc26",
+   "locator": "para 5.8, pages 80 to 83",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n19",
+   "text": "ICICI Prudential and SBI credit risk funds: risk class C-III and risk-o-meter High on 30 November 2026. Nippon India's: C-III and Moderately High in the product note with data of 30 September 2026.",
+   "value": null,
+   "source": "icfs",
+   "locator": "pages 215 to 217; SBI factsheet page 116; Nippon India product note page 1",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n20",
+   "text": "Redemptions may be restricted only for a crisis that hits market liquidity, market functioning or operations, for at most 10 working days in any 90; the first ₹2 lakh of a request is paid.",
+   "value": [
+    10,
+    90,
+    2
+   ],
+   "source": "mc26",
+   "locator": "para 5.3, pages 71 and 72",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n21",
+   "text": "Debt schemes put 0.25% of their assets in the Corporate Debt Market Development Fund. In a dislocation it buys listed investment-grade corporate bonds with up to five years left.",
+   "value": [
+    0.25,
+    5
+   ],
+   "source": "mc26",
+   "locator": "chapter 18, pages 272 to 276",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n22",
+   "text": "SBI Credit Risk Fund, exit load: nil on 8% of the investment; on the rest 3% within 12 months, 1.5% from 12 to 24 months, 0.75% from 24 to 36 months, nil after that.",
+   "value": [
+    8,
+    3,
+    1.5,
+    0.75
+   ],
+   "source": "sbifs",
+   "locator": "page 116 of the file",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n23",
+   "text": "The NAV of Bank of India Credit Risk Fund passed its high of 3 September 2018 (13.7543) on 30 April 2026.",
+   "value": 13.7543,
+   "source": "nav",
+   "locator": "scheme 133867",
+   "as_of": "2026-04-30"
+  },
+  {
+   "id": "n24",
+   "text": "The provisions for a segregated portfolio were put into the documents of BOI AXA Credit Risk Fund with effect from 15 May 2020.",
+   "value": null,
+   "source": "boifs22",
+   "locator": "page 14, note",
+   "as_of": "2022-03-31"
+  },
+  {
+   "id": "n25",
+   "text": "Vodafone Idea bond INE669E08284 in UTI Credit Risk Fund: valued at ₹28.43 crore on 16 February 2020, ₹102.64 crore received at maturity in January 2022.",
+   "value": [
+    28.43,
+    102.64
+   ],
+   "source": "utivod2",
+   "locator": "page 1; value of 2020 from the release of 18 February 2020",
+   "as_of": "2022-01-28"
+  },
+  {
+   "id": "n26",
+   "text": "Zee Learn: the bond was due on 8 July 2020; it had been rated on the strength of an undertaking by Zee Entertainment to fund a reserve account. UTI's note says the High Court of Bombay dismissed the company's writ petition on 13 July 2020. The order was not opened.",
+   "value": null,
+   "source": "utizee2",
+   "locator": "whole release; due date and support from the release of 8 July 2020",
+   "as_of": "2020-07-15"
+  },
+  {
+   "id": "n27",
+   "text": "UTI raised its markdown of DHFL bonds from 75% to 100% by its release of 7 June 2019.",
+   "value": [
+    75,
+    100
+   ],
+   "source": "utidh19",
+   "locator": "whole release",
+   "as_of": "2019-06-07"
+  },
+  {
+   "id": "n28",
+   "text": "UTI Credit Risk Fund received ₹1,51,53,217 more from DHFL on 31 August 2024. UTI's note says the Supreme Court had allowed further distributions on 23 July 2024 and that the dispute with the National Housing Bank over part of the money was pending before it on 5 September 2024. The orders were not opened.",
+   "value": [
+    1.52,
+    15153217
+   ],
+   "source": "utidh24",
+   "locator": "page 1",
+   "as_of": "2024-09-05"
+  },
+  {
+   "id": "n29",
+   "text": "IL&FS Energy Development: cut by CARE from A+ to BB- on 6 September 2018 and to D on 5 October 2018. DSP marked its bonds down by 25% on 7 September 2018, a further 25% of the original amount on 8 October 2018, and the remaining 50% on 19 December 2018.",
+   "value": [
+    25,
+    50
+   ],
+   "source": "dspoct",
+   "locator": "page 1; last step from the update of 19 December 2018",
+   "as_of": "2018-12-19"
+  },
+  {
+   "id": "n30",
+   "text": "The payouts of IL&FS Transportation Networks were received subject to a clawback undertaking.",
+   "value": null,
+   "source": "dspitnl",
+   "locator": "page 1",
+   "as_of": "2026-04-16"
+  },
+  {
+   "id": "n31",
+   "text": "The fund house's note of 2019 expected full repayment on the due dates. What Nippon India Credit Risk Fund later recovered from the two companies was not found.",
+   "value": null,
+   "source": "niprhf",
+   "locator": "page 1; second sentence from FinLit's record of pages tried",
+   "as_of": "2019-04-30"
+  },
+  {
+   "id": "n32",
+   "text": "Adilink Infra: the house had valued the bond at 65%; repayment was to come from the completion and sale of the road assets, or refinancing.",
+   "value": 65,
+   "source": "abslval",
+   "locator": "page 1",
+   "as_of": "2019-11-26"
+  },
+  {
+   "id": "n33",
+   "text": "The circular of 1 October 2019 set ceilings on unrated and unlisted debt; unlisted debentures owned before it could be kept to maturity.",
+   "value": null,
+   "source": "oct19",
+   "locator": "parts A and B",
+   "as_of": "2019-10-01"
+  },
+  {
+   "id": "n34",
+   "text": "For each of the 13 schemes: return a year over three and eight years to 30 November 2026, and the largest fall from a high between 1 September 2018 and 31 December 2020. The month of recovery is the first in which the NAV was at or above the latest high before the fall. HSBC's record starts in November 2022.",
+   "value": {
+    "Aditya Birla Sun Life": [
+     11.95,
+     8.44,
+     -4.0
+    ],
+    "Axis": [
+     7.85,
+     6.66,
+     -3.51
+    ],
+    "Bandhan": [
+     6.01,
+     5.92,
+     -2.65
+    ],
+    "Bank of India": [
+     9.61,
+     1.58,
+     -73.48
+    ],
+    "DSP": [
+     12.82,
+     8.73,
+     -6.18
+    ],
+    "HDFC": [
+     7.47,
+     7.41,
+     -2.6
+    ],
+    "HSBC": [
+     10.75
+    ],
+    "ICICI Prudential": [
+     8.13,
+     7.76,
+     -2.18
+    ],
+    "Invesco India": [
+     7.53,
+     5.25,
+     -8.3
+    ],
+    "Kotak": [
+     7.25,
+     6.26,
+     -3.99
+    ],
+    "Nippon India": [
+     7.93,
+     5.54,
+     -13.89
+    ],
+    "SBI": [
+     7.66,
+     7.1,
+     -2.28
+    ],
+    "UTI": [
+     6.87,
+     1.54,
+     -35.08
+    ]
+   },
+   "source": "calc",
+   "locator": "AMFI NAV history, regular plan, growth: last NAV on or before each date",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n35",
+   "text": "Side pocket payouts are not part of the main scheme's NAV. Schemes merged or closed, those of Franklin Templeton among them, are not in the 13.",
+   "value": null,
+   "source": "flm",
+   "locator": "method",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "n36",
+   "text": "On 30 November 2026 JTPM Metal Traders was in the DSP, UTI, ICICI Prudential, Aditya Birla Sun Life and SBI funds; JSW Paints was in the Nippon India, UTI, ICICI Prudential, Aditya Birla Sun Life and SBI funds. For ICICI Prudential, Aditya Birla Sun Life, SBI and Invesco only the ten largest lines were read.",
+   "value": 5,
+   "source": "calc",
+   "locator": "portfolio files and factsheets of the houses",
+   "as_of": "2026-11-30"
+  },
+  {
+   "id": "n37",
+   "text": "Of nearly 33,000 corporate bonds outstanding, \"only around 400 to 500 trade on a typical day\".",
+   "value": [
+    33000,
+    400,
+    500
+   ],
+   "source": "sebisp",
+   "locator": "para 10",
+   "as_of": "2026-08-20"
+  },
+  {
+   "id": "n38",
+   "text": "Debt schemes publish their portfolio every fortnight, within five days.",
+   "value": 5,
+   "source": "mc26",
+   "locator": "para 6.1, page 86",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n39",
+   "text": "All open ended debt schemes except overnight funds have to be stress tested.",
+   "value": null,
+   "source": "liq20",
+   "locator": "para 2",
+   "as_of": "2020-11-06"
+  },
+  {
+   "id": "n40",
+   "text": "In normal times a fund house may choose to use a partial swing.",
+   "value": null,
+   "source": "mc26",
+   "locator": "para 5.8, pages 80 to 83",
+   "as_of": "2026-03-20"
+  },
+  {
+   "id": "n41",
+   "text": "Nippon India marked its Yes Bank perpetual bonds down to zero on 5 March 2020 and proposed a segregated portfolio for them on 6 March 2020.",
+   "value": null,
+   "source": "nipyb1",
+   "locator": "page 1",
+   "as_of": "2020-03-06"
+  },
+  {
+   "id": "g01",
+   "text": "Mechanics: interest builds up daily while a loss is booked at once. A fund that has to pay leavers tends to use cash, government paper and its easier bonds first, so the weight of the hard ones grows for those who stay. A gain or a loss in the NAV reaches the units held on that day. An upgrade to AA+ takes a bond out of the 65%. Default studies usually run to March. Other buyers must have taken the new low rated bonds that funds did not.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms and mechanics",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g02",
+   "text": "Terms: AAA is the top rating, AA+ the next, AA the third; investment grade ends at BBB minus; BB, B, C and D are below it. A basis point is one hundredth of a percentage point. CE or SO beside a rating marks support from another party. A high-yield bond is one below investment grade. \"Credit opportunities fund\" is an older name for schemes of this kind.",
+   "value": null,
+   "source": "flm",
+   "locator": "terms",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g03",
+   "text": "No primary paper was found that gives the reason for these one-day falls: Bank of India on 13 and 26 June 2019, UTI on 17 January 2020, Invesco on 25 January and 12 June 2019, Axis on 4 June 2019.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "g05",
+   "text": "Not found, not opened or not studied: a recovery rate for bonds alone in India; how Indian and global rating scales compare; other rules of the United States on leaving costs; stress test results by fund category; the final payout of the Adilink pocket; holdings of six of the 13 schemes for November 2026; part of SEBI's circulars of 21 March to 26 October 2026. SEBI's lists of circulars (27 October to 23 December 2026), consultation papers (11 August to 24 December 2026) and press releases (5 October to 22 December 2026) show no proposal on the credit risk fund category.",
+   "value": null,
+   "source": "flm",
+   "locator": "record of pages searched",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "a01",
+   "text": "Assumptions of the worked figures: break-even over one year, bonds bought at 100, no cost, no downgrade, recovery at the end of the year, 50 or 30.52 of 100 recovered. A three-year bond bought at 100 with one coupon of 8.63 a year. An investor with 10,000 units at ₹15 in a fund with 8% in one bond, marked down by 75%, of which 60% is later recovered. A fund of ₹2,000 crore with ₹100 crore in one bond, half of whose money leaves. An issuer at 10% of a fund marked down by 75%. A yield of 12.23% is written 1.1223 in the sum.",
+   "value": [
+    100,
+    50,
+    8.63,
+    10000,
+    15,
+    8,
+    75,
+    60,
+    2000,
+    10,
+    1.1223,
+    150000,
+    500000
+   ],
+   "source": "flm",
+   "locator": "assumed for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "a02",
+   "text": "A made-up fund: 10% cash, 15% AAA, 40% AA, 25% AA minus, 10% A. A tenth of its AA bonds, 4% of the fund, is cut to A.",
+   "value": [
+    10,
+    15,
+    40,
+    25,
+    4,
+    36,
+    14
+   ],
+   "source": "flm",
+   "locator": "assumed for the examples",
+   "as_of": "2026-12-27"
+  },
+  {
+   "id": "h02",
+   "text": "The common advertisement code of 18 December 2026 starts on 8 April 2027.",
+   "value": null,
+   "source": "adcode",
+   "locator": "paras 2 and 15",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "h03",
+   "text": "Proposed: a colour-coded Credit Risk-o-Meter with six levels in offer documents and advertisements of bonds. It is about bonds sold to investors, not about fund schemes. Comments closed on 3 September 2026.",
+   "value": null,
+   "source": "dhcrom",
+   "locator": "paras 1 to 5",
+   "as_of": "2026-08-13"
+  },
+  {
+   "id": "h04",
+   "text": "RBI released draft directions on 4 December 2026 that would let banks issue general-purpose bonds; planned start 1 April 2027. The release was read, the directions were not.",
+   "value": null,
+   "source": "bankbond",
+   "locator": "whole release",
+   "as_of": "2026-12-04"
+  }
+ ],
+ "calcs": [
+  {
+   "id": "c01",
+   "fn": "share_of",
+   "args": {
+    "amount": 90,
+    "share": 0.65
+   },
+   "result": 58.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "58.5%"
+  },
+  {
+   "id": "c02",
+   "fn": "less",
+   "args": {
+    "amount": 8.63,
+    "minus": 7.85
+   },
+   "result": 0.78,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.78"
+  },
+  {
+   "id": "c03",
+   "fn": "less",
+   "args": {
+    "amount": 12.23,
+    "minus": 7.85
+   },
+   "result": 4.38,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "4.38"
+  },
+  {
+   "id": "c04",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0078
+   },
+   "result": 780.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹780"
+  },
+  {
+   "id": "c05",
+   "fn": "total",
+   "args": {
+    "values": [
+     7.689566,
+     6.851614,
+     76.846287
+    ]
+   },
+   "result": 91.39,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "91.39"
+  },
+  {
+   "id": "c06",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 91.387467
+   },
+   "result": 8.61,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "8.61%"
+  },
+  {
+   "id": "c07",
+   "fn": "ratio",
+   "args": {
+    "part": 0.78,
+    "whole": 108.63
+   },
+   "result": 0.0072,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "0.72%"
+  },
+  {
+   "id": "c08",
+   "fn": "ratio",
+   "args": {
+    "part": 0.78,
+    "whole": 58.63
+   },
+   "result": 0.0133,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.33%"
+  },
+  {
+   "id": "c09",
+   "fn": "share_of",
+   "args": {
+    "amount": 5,
+    "share": 0.75
+   },
+   "result": 3.75,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "3.75%"
+  },
+  {
+   "id": "c10",
+   "fn": "ratio",
+   "args": {
+    "part": 3.75,
+    "whole": 0.78
+   },
+   "result": 4.8,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "4.8 years"
+  },
+  {
+   "id": "c11",
+   "fn": "amount_for",
+   "args": {
+    "units": 10000,
+    "per_unit": 15
+   },
+   "result": 150000,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,50,000"
+  },
+  {
+   "id": "c12",
+   "fn": "share_of",
+   "args": {
+    "amount": 150000,
+    "share": 0.08
+   },
+   "result": 12000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹12,000"
+  },
+  {
+   "id": "c13",
+   "fn": "share_of",
+   "args": {
+    "amount": 12000,
+    "share": 0.25
+   },
+   "result": 3000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,000"
+  },
+  {
+   "id": "c14",
+   "fn": "less",
+   "args": {
+    "amount": 150000,
+    "minus": 12000
+   },
+   "result": 138000,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,38,000"
+  },
+  {
+   "id": "c15",
+   "fn": "ratio",
+   "args": {
+    "part": 138000,
+    "whole": 10000
+   },
+   "result": 13.8,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "13.80"
+  },
+  {
+   "id": "c16",
+   "fn": "ratio",
+   "args": {
+    "part": 3000,
+    "whole": 10000
+   },
+   "result": 0.3,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.30"
+  },
+  {
+   "id": "c17",
+   "fn": "share_of",
+   "args": {
+    "amount": 12000,
+    "share": 0.6
+   },
+   "result": 7200.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹7,200"
+  },
+  {
+   "id": "c18",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 2000
+   },
+   "result": 0.05,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "5%"
+  },
+  {
+   "id": "c19",
+   "fn": "share_of",
+   "args": {
+    "amount": 2000,
+    "share": 0.5
+   },
+   "result": 1000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹1,000 crore"
+  },
+  {
+   "id": "c20",
+   "fn": "ratio",
+   "args": {
+    "part": 100,
+    "whole": 1000
+   },
+   "result": 0.1,
+   "places": 0,
+   "pct": true,
+   "indian": false,
+   "text": "10%"
+  },
+  {
+   "id": "c21",
+   "fn": "less",
+   "args": {
+    "amount": 9.5,
+    "minus": 1.55
+   },
+   "result": 7.95,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "7.95%"
+  },
+  {
+   "id": "c22",
+   "fn": "less",
+   "args": {
+    "amount": 9.5,
+    "minus": 0.9
+   },
+   "result": 8.6,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "8.60%"
+  },
+  {
+   "id": "c23",
+   "fn": "ratio",
+   "args": {
+    "part": 1.55,
+    "whole": 0.78
+   },
+   "result": 2.0,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "2.0 times"
+  },
+  {
+   "id": "c24",
+   "fn": "ratio",
+   "args": {
+    "part": 0.78,
+    "whole": 78.11
+   },
+   "result": 0.01,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.00%"
+  },
+  {
+   "id": "c25",
+   "fn": "ratio",
+   "args": {
+    "part": 4.38,
+    "whole": 112.23
+   },
+   "result": 0.039,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "3.90%"
+  },
+  {
+   "id": "c26",
+   "fn": "ratio",
+   "args": {
+    "part": 4.38,
+    "whole": 81.71
+   },
+   "result": 0.0536,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "5.36%"
+  },
+  {
+   "id": "c27",
+   "fn": "ratio",
+   "args": {
+    "part": 4.38,
+    "whole": 62.23
+   },
+   "result": 0.0704,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "7.04%"
+  },
+  {
+   "id": "c28",
+   "fn": "share_of",
+   "args": {
+    "amount": 100000,
+    "share": 0.0375
+   },
+   "result": 3750.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹3,750"
+  },
+  {
+   "id": "c29",
+   "fn": "total",
+   "args": {
+    "values": [
+     1.3,
+     1.8,
+     4.0,
+     2.25,
+     0.7
+    ]
+   },
+   "result": 10.05,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "10.05"
+  },
+  {
+   "id": "c43",
+   "fn": "total",
+   "args": {
+    "values": [
+     1.3,
+     1.8,
+     3.6,
+     2.25,
+     0.98
+    ]
+   },
+   "result": 9.93,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.93"
+  },
+  {
+   "id": "c30",
+   "fn": "ratio",
+   "args": {
+    "part": 22189.95,
+    "whole": 79643.89
+   },
+   "result": 0.279,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "27.9%"
+  },
+  {
+   "id": "c31",
+   "fn": "ratio",
+   "args": {
+    "part": 22189.95,
+    "whole": 1864615.58
+   },
+   "result": 0.0119,
+   "places": 2,
+   "pct": true,
+   "indian": false,
+   "text": "1.19%"
+  },
+  {
+   "id": "c32",
+   "fn": "ratio",
+   "args": {
+    "part": 201.82,
+    "whole": 0.0585
+   },
+   "result": 3450.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "3,450"
+  },
+  {
+   "id": "c33",
+   "fn": "ratio",
+   "args": {
+    "part": 107.82,
+    "whole": 0.0991
+   },
+   "result": 1088.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "1,088"
+  },
+  {
+   "id": "c34",
+   "fn": "ratio",
+   "args": {
+    "part": 40.77,
+    "whole": 0.0924
+   },
+   "result": 441.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "441"
+  },
+  {
+   "id": "c35",
+   "fn": "total",
+   "args": {
+    "values": [
+     36.194,
+     22.358
+    ]
+   },
+   "result": 58.55,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "58.55%"
+  },
+  {
+   "id": "c36",
+   "fn": "total",
+   "args": {
+    "values": [
+     17.023,
+     41.127
+    ]
+   },
+   "result": 58.15,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "58.15%"
+  },
+  {
+   "id": "c37",
+   "fn": "total",
+   "args": {
+    "values": [
+     32.148,
+     16.469
+    ]
+   },
+   "result": 48.62,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "48.62%"
+  },
+  {
+   "id": "c38",
+   "fn": "total",
+   "args": {
+    "values": [
+     4.71,
+     5.66
+    ]
+   },
+   "result": 10.37,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "10.37%"
+  },
+  {
+   "id": "c39",
+   "fn": "less",
+   "args": {
+    "amount": 344,
+    "minus": 276
+   },
+   "result": 68,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "68"
+  },
+  {
+   "id": "c40",
+   "fn": "less",
+   "args": {
+    "amount": 97,
+    "minus": 37
+   },
+   "result": 60,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "60"
+  },
+  {
+   "id": "c41",
+   "fn": "less",
+   "args": {
+    "amount": 200,
+    "minus": 122
+   },
+   "result": 78,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "78"
+  },
+  {
+   "id": "c42",
+   "fn": "less",
+   "args": {
+    "amount": 196,
+    "minus": 121
+   },
+   "result": 75,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "75"
+  },
+  {
+   "id": "c44",
+   "fn": "share_of",
+   "args": {
+    "amount": 500000,
+    "share": 0.02
+   },
+   "result": 10000.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹10,000"
+  },
+  {
+   "id": "c45",
+   "fn": "charge_at",
+   "args": {
+    "amount": 90000,
+    "rate": 0.01
+   },
+   "result": 900.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹900"
+  },
+  {
+   "id": "c46",
+   "fn": "charge_at",
+   "args": {
+    "amount": 92000,
+    "rate": 0.03
+   },
+   "result": 2760.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹2,760"
+  },
+  {
+   "id": "c47",
+   "fn": "total",
+   "args": {
+    "values": [
+     57.53,
+     99.5,
+     15.39,
+     24.89,
+     15.48
+    ]
+   },
+   "result": 212.79,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "212.79"
+  },
+  {
+   "id": "c48",
+   "fn": "ratio",
+   "args": {
+    "part": 703.7249,
+    "whole": 0.9679
+   },
+   "result": 727.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "727"
+  },
+  {
+   "id": "c49",
+   "fn": "total",
+   "args": {
+    "values": [
+     32.2,
+     3.68,
+     3.77,
+     5.09,
+     46.83,
+     3.05,
+     2.5,
+     5.37,
+     0.18
+    ]
+   },
+   "result": 102.67,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "102.67"
+  },
+  {
+   "id": "c50",
+   "fn": "total",
+   "args": {
+    "values": [
+     5.1916,
+     0.7446,
+     0.7543,
+     1.2721,
+     11.7232,
+     1.5321,
+     0,
+     0,
+     0.0449
+    ]
+   },
+   "result": 21.26,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "21.26"
+  },
+  {
+   "id": "c51",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 49.779316
+   },
+   "result": 50.22,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "50.22%"
+  },
+  {
+   "id": "c52a",
+   "fn": "ratio",
+   "args": {
+    "part": 100000,
+    "whole": 7.3408
+   },
+   "result": 13622.49,
+   "places": 2,
+   "pct": false,
+   "indian": true,
+   "text": "13,622.49"
+  },
+  {
+   "id": "c52",
+   "fn": "amount_for",
+   "args": {
+    "units": 13622.49,
+    "per_unit": 3.6542
+   },
+   "result": 49779.0,
+   "places": 0,
+   "pct": false,
+   "indian": true,
+   "text": "₹49,779"
+  },
+  {
+   "id": "c53",
+   "fn": "total",
+   "args": {
+    "values": [
+     12.23,
+     7.34,
+     112.67,
+     2.05,
+     12.18
+    ]
+   },
+   "result": 146.47,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "146.47"
+  },
+  {
+   "id": "c54",
+   "fn": "ratio",
+   "args": {
+    "part": 146.47,
+    "whole": 201.82
+   },
+   "result": 0.726,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "72.6%"
+  },
+  {
+   "id": "c55",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 75
+   },
+   "result": 25,
+   "places": 0,
+   "pct": false,
+   "indian": false,
+   "text": "25%"
+  },
+  {
+   "id": "c56",
+   "fn": "total",
+   "args": {
+    "values": [
+     28.43,
+     23.92,
+     55.47
+    ]
+   },
+   "result": 107.82,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "107.82"
+  },
+  {
+   "id": "c57",
+   "fn": "ratio",
+   "args": {
+    "part": 102.64,
+    "whole": 28.43
+   },
+   "result": 3.6,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "3.6 times"
+  },
+  {
+   "id": "c59",
+   "fn": "total",
+   "args": {
+    "values": [
+     14.5966,
+     7.3878,
+     13.4552
+    ]
+   },
+   "result": 35.44,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "35.44"
+  },
+  {
+   "id": "c60",
+   "fn": "ratio",
+   "args": {
+    "part": 35.4396,
+    "whole": 233.96
+   },
+   "result": 0.151,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "15.1%"
+  },
+  {
+   "id": "c61",
+   "fn": "ratio",
+   "args": {
+    "part": 25.8867,
+    "whole": 233.96
+   },
+   "result": 0.111,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "11.1%"
+  },
+  {
+   "id": "c62",
+   "fn": "total",
+   "args": {
+    "values": [
+     138.62,
+     106.45
+    ]
+   },
+   "result": 245.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "245.07"
+  },
+  {
+   "id": "c63",
+   "fn": "total",
+   "args": {
+    "values": [
+     0.1203,
+     0.0501,
+     0.0919,
+     0.0382
+    ]
+   },
+   "result": 0.3,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "0.30"
+  },
+  {
+   "id": "c64",
+   "fn": "ratio",
+   "args": {
+    "part": 0.3005,
+    "whole": 245.07
+   },
+   "result": 0.001,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "0.1%"
+  },
+  {
+   "id": "c70",
+   "fn": "total",
+   "args": {
+    "values": [
+     2.61,
+     2.2,
+     5.1
+    ]
+   },
+   "result": 9.91,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "9.91%"
+  },
+  {
+   "id": "c66",
+   "fn": "less",
+   "args": {
+    "amount": 106.088993,
+    "minus": 100
+   },
+   "result": 6.1,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "6.1%"
+  },
+  {
+   "id": "c71",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 81.713
+   },
+   "result": 18.29,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "18.29%"
+  },
+  {
+   "id": "c72",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 91.1
+   },
+   "result": 8.9,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "8.90%"
+  },
+  {
+   "id": "c73",
+   "fn": "total",
+   "args": {
+    "values": [
+     8.83,
+     2.38
+    ]
+   },
+   "result": 11.21,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "11.21%"
+  },
+  {
+   "id": "c74",
+   "fn": "less",
+   "args": {
+    "amount": 100,
+    "minus": 86.929
+   },
+   "result": 13.07,
+   "places": 2,
+   "pct": false,
+   "indian": false,
+   "text": "13.07%"
+  },
+  {
+   "id": "c67",
+   "fn": "ratio",
+   "args": {
+    "part": 19238.98,
+    "whole": 55380.52
+   },
+   "result": 0.347,
+   "places": 1,
+   "pct": true,
+   "indian": false,
+   "text": "34.7%"
+  },
+  {
+   "id": "c68",
+   "fn": "share_of",
+   "args": {
+    "amount": 10,
+    "share": 0.75
+   },
+   "result": 7.5,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "7.5%"
+  },
+  {
+   "id": "c69",
+   "fn": "ratio",
+   "args": {
+    "part": 7.5,
+    "whole": 0.78
+   },
+   "result": 9.6,
+   "places": 1,
+   "pct": false,
+   "indian": false,
+   "text": "9.6 years"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01",
+   "rule": "A credit risk fund has at least 65% in corporate bonds rated AA and below, with bonds rated AA+ left out.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/126; now Master Circular of 20 March 2026, para 3.8.2 (page 34)",
+   "effective": "2017-12-04",
+   "source": "c17d",
+   "applies_to": "credit risk funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r02",
+   "rule": "The 65% is worked out on net assets without the 10% held as liquid assets. Limits by issuer, group and sector use all net assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/583, para 3 and annexure A; now Master Circular of 20 March 2026, para 5.7.2",
+   "effective": "2021-06-25",
+   "source": "lrm21",
+   "applies_to": "banking and PSU, floating rate, credit risk and corporate bond funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r03",
+   "rule": "Open ended debt schemes hold at least 10% of net assets in liquid assets.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF3/CIR/P/2020/229, para 4; now Master Circular of 20 March 2026, para 5.7",
+   "effective": "2021-02-01",
+   "source": "liq20",
+   "applies_to": "open ended debt schemes except overnight, liquid, gilt and 10-year gilt funds",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r04",
+   "rule": "Words that stress only return may not be used in any scheme's name.",
+   "instrument": "now Master Circular of 20 March 2026, para 3.8.7; from circular HO/24/13/15(2)2026-IMD-RAC4/I/5764/2026, clause 2.6.5; the October 2017 circular had it for credit risk funds only",
+   "effective": "2026-02-26",
+   "source": "c26",
+   "applies_to": "names of schemes in SEBI's scheme categories, across mutual funds, existing schemes included",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r05",
+   "rule": "Each debt scheme sits in one of nine cells of the Potential Risk Class matrix: the most interest rate risk it may take (Macaulay duration up to 1 year, up to 3 years, any) against the most credit risk it may take (credit risk value of 12 or more, 10 or more, below 10). Moving to a riskier cell is a change of a fundamental attribute.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/573, para 28; now Master Circular of 20 March 2026, para 6.18 (pages 98 to 103)",
+   "effective": "2021-12-01",
+   "source": "prc",
+   "applies_to": "all the existing debt schemes and all the debt schemes to be launched",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r06",
+   "rule": "A scheme may hold up to 10% of net assets in the debt of one issuer, or 12% with the approval of the trustees and the board.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 1996, Seventh Schedule clause 1, as amended in 2016 and 2021; now Master Circular of 20 March 2026, para 13.1 item 2 (page 197)",
+   "effective": "2016-02-12",
+   "source": "reg96",
+   "applies_to": "mutual fund schemes, for debt instruments rated not below investment grade; government securities, treasury bills, triparty repo on them and debt exchange traded funds are outside",
+   "effective_basis": "start",
+   "start_read": "consolidated 1996 Regulations, Seventh Schedule clause 1, footnote 370, page 128: \"w.e.f. 12-02- 2016\""
+  },
+  {
+   "id": "r07",
+   "rule": "Within that limit, one issuer may be at most 10% if rated AAA, 8% if AA and 6% if A or below; each may rise by 2 points with approval, inside the 12% cap. Schemes that existed on the date of the circular keep earlier holdings until those mature.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-1 DOF2/P/CIR/2022/164; now Master Circular of 20 March 2026, para 13.1",
+   "effective": "2022-11-29",
+   "source": "iss22",
+   "applies_to": "actively managed mutual fund schemes other than credit risk funds",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r08",
+   "rule": "One business group may be at most 20% of net assets, 25% with approval, not counting public sector undertakings, public financial institutions and public sector banks. Groups of the sponsor and the fund house: 10%, 15% with approval.",
+   "instrument": "SEBI Master Circular of 20 March 2026, para 13.1 item 7; the first circulars are not cited for this date",
+   "effective": "2026-03-20",
+   "source": "mc26",
+   "applies_to": "debt schemes, investments in instruments issued by group companies",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r09",
+   "rule": "One sector may be at most 20% of net assets. In the financial services sector 10 points more are allowed for securities rated AA and above of housing finance companies registered with the National Housing Bank, with all housing finance companies together at most 20%, and 5 points more for securitised retail housing loans and affordable housing loans. Bank certificates of deposit, government paper, short term deposits and AAA securities of public financial institutions and public sector banks are not counted.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, paras D and G, at once for new schemes and by 1 April 2020 for existing open ended schemes; that date moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 13.1 item 8",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "existing open ended debt schemes",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed date for existing schemes; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r10",
+   "rule": "Unlisted debentures may be at most 10% of the debt portfolio, and only if plain, rated, secured and paying interest monthly. Holdings made before the rule may run to maturity.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, part B, in two steps: 15% as on 31 March 2020 and 10% as on 30 June 2020; now Master Circular of 20 March 2026, para 13.1 item 3 (page 198)",
+   "effective": "2020-06-30",
+   "source": "oct19",
+   "applies_to": "mutual fund schemes, for unlisted non-convertible debentures",
+   "effective_basis": "start",
+   "other_dates": "31 March 2020 was the first step, at 15%",
+   "start_read": "SEBI circular of 1 October 2019, para B(2)(a), page 2: the timeline table prints \"30/06/2020\" for the 10% limit"
+  },
+  {
+   "id": "r11",
+   "rule": "Unrated debt may be at most 5% of net assets, with prior approval of the boards of the fund house and the trustee.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104; now Master Circular of 20 March 2026, para 13.1 item 4 (page 199)",
+   "effective": "2019-10-01",
+   "source": "oct19",
+   "applies_to": "debt and money market instruments that are generally not rated",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r12",
+   "rule": "Debt with structured obligations or credit enhancement, where the rating without the support is below investment grade, may be at most 10% of the debt portfolio and 5% for one group; securitised debt is not counted. Debt backed by shares needs cover of at least four times, counted at the market value of the shares.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/104, paras C and G; now Master Circular of 20 March 2026, para 13.1 item 10 (page 203)",
+   "effective": "2020-01-01",
+   "source": "oct19",
+   "applies_to": "fresh investments by debt schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r13",
+   "rule": "Perpetual bonds and others that can be written off or turned into shares may be at most 10% of the debt portfolio, 5% for one issuer, and at most 10% of one issuer's such bonds across the house.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2021/032; now Master Circular of 20 March 2026, para 13.1 item 9",
+   "effective": "2021-04-01",
+   "source": "perp21",
+   "applies_to": "debt instruments with special features held by mutual fund schemes",
+   "effective_basis": "start"
+  },
+  {
+   "id": "r14",
+   "rule": "After a passive breach of its asset allocation, a scheme has 30 business days to rebalance; the investment committee may add up to 60 business days.",
+   "instrument": "Circular of 30 March 2022 on rebalancing timelines, paras 1(a), 1(b) and 2; now Master Circular of 20 March 2026, para 3.11",
+   "effective": "2022-07-01",
+   "source": "c22",
+   "applies_to": "schemes other than index funds, exchange traded funds and overnight funds",
+   "effective_basis": "start",
+   "start_read": "circular of 30 March 2022, para 2, page 2: \"shall be effective from July 01, 2022\""
+  },
+  {
+   "id": "r15",
+   "rule": "The same timelines cover all passive breaches, including issuer, group and sector limits, for actively managed schemes.",
+   "instrument": "Circular SEBI/HO/IMD/PoD2/P/CIR/2025/92, para 3.1; now Master Circular of 20 March 2026, para 3.11.1",
+   "effective": "2025-06-26",
+   "source": "reb25",
+   "effective_basis": "issue",
+   "applies_to": "actively managed mutual fund schemes; overnight funds have no set rebalancing period"
+  },
+  {
+   "id": "r16",
+   "rule": "Debt and money market securities are valued at the average of the prices given by the valuation agencies; spreading a gain evenly to maturity (amortisation) ended.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/102, which printed 1 April 2020; timeline moved to 30 June 2020 by circular SEBI/HO/IMD/DF3/CIR/P/2020/76 of 30 April 2020; now Master Circular of 20 March 2026, para 10.2.3 (pages 173 to 178)",
+   "effective": "2020-06-30",
+   "source": "apr20",
+   "applies_to": "all money market and debt securities irrespective of residual maturity",
+   "effective_basis": "start",
+   "other_dates": "1 April 2020 was the first printed start; the circular of 30 April 2020 extended it"
+  },
+  {
+   "id": "r17",
+   "rule": "A security below investment grade is valued at the price the valuation agencies give or, until they give one, after the indicative haircuts these agencies provide; a lower traded price of the minimum size is used instead. A fund house may depart from this if it records, reports and publishes its reasons.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/41; now Master Circular of 20 March 2026, para 10.2.3",
+   "effective": "2019-03-22",
+   "source": "val19m",
+   "applies_to": "money market and debt securities rated below investment grade",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r18",
+   "rule": "Below investment grade, interest that has built up takes the same haircut as principal; in default no more interest is added. Money recovered goes first to interest and then principal already in the NAV.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF4/CIR/P/2019/41; now Master Circular of 20 March 2026, para 10.2.3 (pages 173 to 178)",
+   "effective": "2019-03-22",
+   "source": "val19m",
+   "applies_to": "money market and debt securities classified as below investment grade or default",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r19",
+   "rule": "After a downgrade below investment grade a fund house may split the hit bond into a segregated portfolio (side pocket): holders get equal units in it, cannot redeem them, and are paid as money is recovered.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160; now Master Circular of 20 March 2026, para 5.5 (pages 73 to 78)",
+   "effective": "2018-12-28",
+   "source": "seg18",
+   "applies_to": "AMCs, for debt and money market instruments of a scheme, if the scheme document provides for it",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r20",
+   "rule": "Side pockets may also be made for unrated paper of an issuer with no other rated paper, when it actually defaults on interest or principal.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2019/127; now Master Circular of 20 March 2026, para 5.5",
+   "effective": "2019-11-07",
+   "source": "seg19",
+   "applies_to": "unrated debt or money market instruments of an issuer without outstanding rated instruments",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r21",
+   "rule": "A side pocket bears no investment and advisory fee, and other expenses only in proportion to what is recovered.",
+   "instrument": "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160; now Master Circular of 20 March 2026, para 5.5 (pages 73 to 78)",
+   "effective": "2018-12-28",
+   "source": "seg18",
+   "applies_to": "segregated portfolios of mutual fund schemes",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r22",
+   "rule": "Swing pricing: when SEBI declares a market dislocation, the NAV of high risk debt schemes in cells A-III, B-II, B-III, C-I, C-II and C-III is cut by at least 1% to 2%, so those who leave bear the cost of selling; those who enter get the same adjusted NAV. Redemptions up to ₹2 lakh per investor per scheme are exempt.",
+   "instrument": "SEBI circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2021/631, which printed 1 March 2022; start moved to 1 May 2022 by circular SEBI/HO/IMD/IMD-II DOF3/P/CIR/2022/24 of 25 February 2022; now Master Circular of 20 March 2026, para 5.8 (pages 80 to 83)",
+   "effective": "2022-05-01",
+   "source": "swingx",
+   "applies_to": "open ended debt schemes except overnight funds, gilt funds and 10-year gilt funds; compulsory for those with high or very high risk in the cells named",
+   "effective_basis": "start",
+   "other_dates": "1 March 2022 was the first printed start; the circular of 25 February 2022 put it off"
+  },
+  {
+   "id": "r23",
+   "rule": "Specified debt schemes put 0.25% of their assets, and their fund houses 0.02% of those assets, in the Corporate Debt Market Development Fund, a backstop that in a market dislocation buys from them listed investment-grade corporate bonds with up to five years left, paying 90% in cash and 10% in its own units. The fund house pays its part once.",
+   "instrument": "SEBI circular SEBI/HO/IMD/PoD2/P/CIR/2023/129; now Master Circular of 20 March 2026, chapter 18 (pages 272 to 276)",
+   "effective": "2023-07-27",
+   "source": "cdinv",
+   "applies_to": "open ended debt oriented schemes and conservative hybrid funds, excluding overnight funds, gilt funds, index funds and ETFs, and their AMCs",
+   "effective_basis": "issue"
+  },
+  {
+   "id": "r24",
+   "rule": "Redemptions can be restricted only for a crisis that hits market liquidity, market functioning or operations, for at most 10 working days in any 90 days; the first ₹2 lakh of a request is paid.",
+   "instrument": "SEBI circular of 31 May 2016, for existing schemes from 1 July 2016; now Master Circular of 20 March 2026, para 5.3 (pages 71 and 72)",
+   "effective": "2016-05-31",
+   "source": "red16",
+   "applies_to": "new schemes from the date of the circular; existing schemes from 1 July 2016",
+   "effective_basis": "issue",
+   "other_dates": "1 July 2016 is the printed start for existing schemes"
+  },
+  {
+   "id": "r25",
+   "rule": "A scheme borrows only to meet redemptions, payouts and settlement needs, up to 20% of net assets and for six months at most.",
+   "instrument": "SEBI (Mutual Funds) Regulations, 2026, regulation 42(1); the 1996 Regulations carried a limit of 20% too",
+   "effective": "2026-10-10",
+   "source": "regs26",
+   "applies_to": "mutual fund schemes",
+   "effective_basis": "consolidated"
+  },
+  {
+   "id": "r26",
+   "rule": "The first tier benchmark of a credit risk fund is the B-II index of its category.",
+   "instrument": "SEBI letter to AMFI of 14 December 2023, item 130 of the policy letters published as on 20 March 2026 (pages 147 and 148)",
+   "effective": "2026-03-20",
+   "source": "letters",
+   "applies_to": "credit risk funds, for the first tier benchmark",
+   "effective_basis": "consolidated",
+   "other_dates": "14 December 2023 is the date of the letter"
+  },
+  {
+   "id": "r27",
+   "rule": "Gains on a specified mutual fund bought on or after 1 April 2023 are short-term however long it is held, and are taxed at the investor's slab rate. The test: more than 65% of its proceeds in debt and money market instruments, as a yearly average of daily closing figures, or 65% or more in units of such a fund.",
+   "instrument": "Income-tax Act, 2025, section 76 (earlier section 50AA of the 1961 Act); the 65% test came with the Finance (No. 2) Act, 2024",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "units of a specified mutual fund acquired on or after 1 April 2023",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date in the section"
+  },
+  {
+   "id": "r28",
+   "rule": "Debt fund units bought before 1 April 2023 are long-term after 24 months, or after 12 months if listed on an exchange; listed bonds after 12 months. The long-term rate is 12.5% before cess, with no indexation.",
+   "instrument": "Income-tax Act, 2025, sections 2(101), 72 and 197 (earlier sections 2(42A), 48 and 112)",
+   "effective": "2026-04-01",
+   "source": "ita",
+   "applies_to": "capital assets not covered by section 76; listed securities",
+   "effective_basis": "start",
+   "start_read": "Income-tax Act, 2025, section 1(3): in force on 1 April 2026",
+   "other_dates": "1 April 2023 is the purchase date after which section 76 applies"
+  }
+ ],
+ "announced_changes": [
+  {
+   "id": "a1",
+   "change": "One advertisement code for several SEBI regulated entities, fund houses included.",
+   "stage": "notified, effective later",
+   "announced": "2026-12-18",
+   "expected": "2027-04-08",
+   "source": "adcode"
+  },
+  {
+   "id": "a2",
+   "change": "A colour-coded Credit Risk-o-Meter with six levels in offer documents and advertisements of bonds. It is about bonds sold to investors, not about fund schemes.",
+   "stage": "consultation paper; comments closed 3 September 2026",
+   "announced": "2026-08-13",
+   "expected": "not announced",
+   "source": "dhcrom"
+  },
+  {
+   "id": "a3",
+   "change": "Banks may be allowed to issue general-purpose bonds in India, which would widen what debt funds can buy. RBI released draft directions for comment the same day; the release was read, the directions were not.",
+   "stage": "draft directions; comments closed 25 December 2026",
+   "announced": "2026-12-04",
+   "expected": "2027-04-01",
+   "source": "bankbond"
+  }
+ ],
+ "questions": [
+  {
+   "q": "What is a credit risk fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "Why does it yield more than a corporate bond fund?",
+   "bank_ids": []
+  },
+  {
+   "q": "How many defaults does it take to lose the extra yield?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can the NAV fall by half?",
+   "bank_ids": []
+  },
+  {
+   "q": "Does a downgrade mean the money is lost?",
+   "bank_ids": []
+  },
+  {
+   "q": "Side pocket ka paisa kab milta hai?",
+   "bank_ids": []
+  },
+  {
+   "q": "Credit risk fund mein paisa doob sakta hai kya?",
+   "bank_ids": []
+  },
+  {
+   "q": "Are all credit risk funds equally risky?",
+   "bank_ids": []
+  },
+  {
+   "q": "Can a fund house stop redemptions after a default?",
+   "bank_ids": []
+  },
+  {
+   "q": "How is the gain taxed?",
+   "bank_ids": []
+  },
+  {
+   "q": "Is it the same as a high-yield fund abroad?",
+   "bank_ids": []
+  }
+ ],
+ "links": {
+  "must_link": [
+   "/learn/economy/mutual-fund-categories",
+   "/learn/economy/credit-ratings-and-independent-directors",
+   "/learn/sectors/financial-services/capital-markets/ratings",
+   "/learn/economy/interest-rates-and-bond-yields",
+   "/learn/tools/mutual-fund-score"
+  ]
+ },
+ "aspects": {
+  "definition": {
+   "status": "covered",
+   "section": "definition",
+   "evidence": "The words in brackets matter. AAA is the top step of the scale, AA+ is the next, and AA comes third."
+  },
+  "mechanism": {
+   "status": "covered",
+   "section": "how",
+   "evidence": "A cut in rating reaches the fund at once, because bonds are valued every day at the average of the prices given by the valuation agencies."
+  },
+  "types": {
+   "status": "covered",
+   "section": "types",
+   "evidence": "The category does not fix the letter."
+  },
+  "formulas": {
+   "status": "covered",
+   "section": "metrics",
+   "evidence": "Break-even rate = extra yield ÷ (100 + yield − amount recovered) × 100"
+  },
+  "rule_in_force": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "The text applies it to \"actively managed mutual fund schemes other than credit risk funds\"."
+  },
+  "announced": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "A common advertisement code starts on 8 April 2027."
+  },
+  "tax": {
+   "status": "covered",
+   "section": "india",
+   "evidence": "This is section 76 of the Income-tax Act, 2025, earlier section 50AA."
+  },
+  "global": {
+   "status": "covered",
+   "section": "global",
+   "evidence": "Funds buy such bonds on purpose."
+  },
+  "cases": {
+   "status": "covered",
+   "section": "cases",
+   "evidence": "The NAV went from 7.3408 to 3.6542 in a day, a fall of 50.22%."
+  },
+  "impact": {
+   "status": "covered",
+   "section": "impact",
+   "evidence": "The worst month was April 2020."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risks",
+   "evidence": "With 17 issuers, one failure is a fund event."
+  },
+  "monitor": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "A name that moves from AA to AA minus or A is the first visible sign."
+  },
+  "live": {
+   "status": "covered",
+   "section": "monitor",
+   "evidence": "FinLit's live pages for this topic"
+  }
+ },
+ "reviewed": {
+  "by": "checker",
+  "date": "2026-12-27",
+  "sources_reread": 61,
+  "calcs_recomputed": 73,
+  "findings": 18,
+  "fixed": 18,
+  "notes": 7
+ },
+ "refresh": {
+  "rule": "Re-read AMFI's monthly report, RBI's yield table and the houses' portfolio files each quarter; redo the rating counts and the NAV record twice a year; look for new payouts from the open side pockets and from IL&FS; update on any notified change.",
+  "every": "quarter",
+  "next_review": "2027-03-27",
+  "watch": [
+   "Any SEBI change to the 65%, the issuer limits or the swing rules for credit risk funds",
+   "Any later step after the Supreme Court judgment of 15 October 2026 on Yes Bank AT1 bonds",
+   "Further IL&FS payouts to DSP Credit Risk Fund",
+   "ICRA and India Ratings default studies for 2025-26",
+   "Risk-o-meter of the Nippon India fund, which decides whether the swing rule is compulsory for it",
+   "Finance Bill, 2027: section 76 of the Income-tax Act, 2025"
+  ]
+ },
+ "glossary": {
+  "Credit event": "A downgrade to below investment grade, or a default, that starts the stricter valuation rules and allows a side pocket.",
+  "Investment grade": "Ratings from AAA down to BBB minus; debt funds may buy only within this range.",
+  "Haircut": "The part cut from a bond's value before it is counted in the NAV.",
+  "Segregated portfolio (side pocket)": "A fallen bond kept apart in units of its own, paid out only as money is recovered.",
+  "Break-even default rate": "The share of bonds that has to fail in a year for the extra yield to be used up.",
+  "Credit risk value": "The average of SEBI's number for each rating in the fund, from 13 for government paper to 1 for bonds below investment grade.",
+  "Swing pricing": "A cut in the NAV, in a crisis declared by SEBI, that makes those who leave bear the cost of raising cash.",
+  "Credit enhancement (CE, SO)": "Support from another party on which a bond's rating leans.",
+  "Passive breach": "A limit crossed because prices or ratings moved, without a purchase by the fund.",
+  "Recovery": "The part of what is due that lenders finally receive."
+ }
+}
