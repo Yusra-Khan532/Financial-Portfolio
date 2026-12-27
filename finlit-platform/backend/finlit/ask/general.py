@@ -255,7 +255,28 @@ def terms_in(question: str, limit: int = TERMS, strict: bool = False) -> List[Di
         taken.append((m.start(), m.end()))
         if all(x.get("term") != t.get("term") for _, x in found):
             found.append((m.start(), t))
+    found = [(at, t) for at, t in found if not _support_word(q, at, t, found)]
     return [t for _, t in sorted(found, key=lambda x: x[0])][:limit]
+
+
+# An everyday word that is a Glossary entry of its own ("investing", "profit", "saving": #2735) gives its meaning only when it is what the
+# question asks about, never as a support meaning beside the term it acts on: "the risks of investing in small caps" asks about small caps,
+# "how a bank makes profit from deposits" about deposits (the coordinator, 27 Dec 2026). The word, written in small letters, followed by in,
+# into or from and then another entry the question names (before a mark or a new part) is such a support word. "The beta of a portfolio"
+# (X of Y asks about X), "saving and investing" (two sides) and "accounting profit for valuation" (a purpose: measured on the 623) are not.
+_SUPPORT_LINK = re.compile(r"\s+(?:in|into|from)\s+[^;,?.!]*$")
+
+
+def _support_word(q: str, at: int, t: Dict[str, Any], found: List[Tuple[int, Dict[str, Any]]]) -> bool:
+    word = q[at:].split(" ", 1)[0].strip("?.!,;:'\"")
+    if " " in str(t.get("term") or "").strip() or not word.isalpha() or not word.islower():
+        return False
+    for at2, t2 in found:
+        if at2 > at and t2 is not t:
+            between = q[at + len(word):at2]
+            if _SUPPORT_LINK.match(between + "x") and not re.search(r"[;,?.!]", between):
+                return True
+    return False
 
 
 def _meaning_line(t: Dict[str, Any], words: int = MEANING_WORDS, bullet: bool = True) -> str:

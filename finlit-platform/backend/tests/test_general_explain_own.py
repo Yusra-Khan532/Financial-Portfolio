@@ -378,7 +378,7 @@ def test_an_everyday_word_listed_only_as_another_entry_s_alias_holds_no_side(wor
 
 def test_a_support_meaning_is_never_another_entry_s_corner():
     assert [x["term"] for x in G.terms_in("How does a security get listed?")] == []
-    assert [x["term"] for x in G.terms_in("What are the risks of buying small caps?")] == ["Large cap, mid cap, small cap and micro cap"]
+    assert [x["term"] for x in G.terms_in("What are the risks of investing in small caps?")] == ["Large cap, mid cap, small cap and micro cap"]
 
 
 @pytest.mark.parametrize("a,b,term", [("large cap", "mid cap", "Large cap, mid cap, small cap and micro cap"),
@@ -594,3 +594,19 @@ def test_a_reply_without_both_sides_names_is_not_kept_by_the_blind_rule():
     assert G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Total return: y.")
     assert not G._both_sides_stand(q, "diff", ("price return", "total return"), sides, "Price return: x. Something else.")
     assert not G._both_sides_stand(q, "what", ("price return", "total return"), sides, "Price return: x. Total return: y.")
+
+
+def _subject_terms(q):
+    return [t["term"] for t in G.terms_in(" ; ".join(G.subjects_of(q, G.kind_of(q))))]
+
+
+def test_an_everyday_entry_gives_its_meaning_only_when_asked_about_never_beside_the_term_it_acts_on():
+    # the coordinator, 27 Dec 2026: "investing", "profit", "saving" (#2735) and the like are support words in "X in/into/from <entry>"
+    assert _subject_terms("What are the risks of investing in small caps?") == ["Large cap, mid cap, small cap and micro cap"]
+    assert _subject_terms("What are the risks of hedging in commodities?") == ["Commodities"]
+    # asked about, it stays: on its own, as one of two sides, as X of Y, and beside a purpose
+    assert _subject_terms("What is hedging?") == ["Hedging"]
+    assert _subject_terms("What is the benefit of rebalancing?") == ["Rebalancing"]
+    assert _subject_terms("What are the risks of hedging in a bond fund?") == ["Hedging"]          # nothing held after "in"
+    assert G.side_meanings(G.sides_of("What is the difference between hedging and rebalancing?"))[0]["term"] == "Hedging"
+    assert not G._support_word("hedging and rebalancing", 0, {"term": "Hedging"}, [(0, {"term": "Hedging"}), (12, {"term": "Rebalancing"})])
