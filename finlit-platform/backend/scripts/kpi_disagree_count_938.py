@@ -11,8 +11,8 @@ from finlit.jobs.signals import BEAT_KEY
 from finlit.kpireg import registry as R
 from finlit.kpireg import service as S
 
-# PR #2822 (task #938), A13's point 4: how many live KPI cells would go blank under "two documents more than 1% apart on one basis show
-# neither" (service.disagree, which the server does not have yet, so its rule is copied here). Read only: the live table's own values
+# PR #2822 (task #938), A13's point 4: how many live KPI cells would go blank under "two documents more than 1% apart on the shown figure's
+# basis show neither" (service.settle at the PR's head, which the server does not have yet, so its rule and pick are copied here). Read only: the live table's own values
 # (service._values on main, after its withdrawals), five quarters, every industry; counts by industry, and up to 3 examples each with both
 # documents, so a restated year-earlier column can be told from a misread. Nothing is written.
 PAIR_GAP = 0.01
@@ -29,12 +29,25 @@ def decimals(x):
     return len(t.split(".")[1]) if "." in t else 0
 
 
-def apart(nums):
+FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def printed_decimals(v):
+    """A figure's decimals as printed in its quote ("2.0" has one), else as stored (a converted unit)."""
+    x = float(v["value"])
+    shown = [t for t in FIGURE.findall(str(v.get("quote") or "")) if abs(float(t.replace(",", "")) - x) < 1e-9]
+    if shown:
+        return max(len(t.split(".")[1]) if "." in t else 0 for t in shown)
+    return decimals(x)
+
+
+def apart(rows):
+    nums = [float(v["value"]) for v in rows]
     hi, lo = max(nums), min(nums)
     top = max(abs(hi), abs(lo))
     if not top or (hi - lo) / top <= PAIR_GAP:
         return False
-    d = min(decimals(x) for x in nums)
+    d = min(printed_decimals(v) for v in rows)
     return len({round(x, d) for x in nums}) > 1
 
 
@@ -43,22 +56,42 @@ def own_quarter(v):
     return not (hasattr(filed, "toordinal") and hasattr(end, "toordinal")) or S.reports_on(filed) <= end
 
 
-def disagree(values):
-    """Two of the quarter's own documents more than 1% apart on one basis; a later filing's year-earlier column is a restatement instead."""
+def pick(values):
+    """The PR's pick: as main's, with the quarter's own documents before a later filing's year-earlier column."""
+    out = {}
+
+    def rank(v):
+        return (1 if v["source"] == "derived" else 0, 0 if own_quarter(v) else 1, S.KIND_RANK.get(v.get("kind") or "", 9),
+                0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
+    for v in values:
+        k = (v["symbol"], v["kpi"], v["period_end"])
+        if k not in out or rank(v) < rank(out[k]):
+            out[k] = v
+    return out
+
+
+def settle(values, chosen):
+    """The PR's service.settle: on the shown figure's basis only, a later filing's figure stands (restatement or confirmation); otherwise two
+    of the quarter's own documents apart blank the cell. Returns (blanked {key: own docs}, later figures that stand {key: row})."""
     groups = {}
     for v in values:
         if v.get("source") == "derived" or v.get("value") is None:
             continue
         groups.setdefault((v["symbol"], v["kpi"], v["period_end"], *basis_key(v.get("basis"))), []).append(v)
-    out, restated = {}, 0
-    for k, vs in groups.items():
+    split, newer = {}, {}
+    for k, shown in chosen.items():
+        vs = groups.get((*k, *basis_key(shown.get("basis"))), [])
         own = [v for v in vs if own_quarter(v)]
         later = [v for v in vs if not own_quarter(v)]
-        if len({v.get("link") for v in own}) >= 2 and apart([float(v["value"]) for v in own]):
-            out[k[:3]] = own
-        if own and later and apart([float(max(later, key=lambda v: v["filed"])["value"])] + [float(v["value"]) for v in own]):
-            restated += 1
-    return out, restated
+        dispute = len({v.get("link") for v in own}) >= 2 and apart(own)
+        if later and own:
+            last = max(later, key=lambda v: v["filed"])
+            if dispute or apart([last] + own):
+                newer[k] = last
+                continue
+        if dispute:
+            split[k] = own
+    return split, newer
 
 
 async def long_jobs():
@@ -95,10 +128,10 @@ async def m():
                     continue
                 vals = await S._values(c, ind, syms, since)
                 qs = S.quarters(today, max([v["period_end"] for v in vals], default=None))
-                chosen = S.pick(vals)
+                chosen = pick(vals)
                 live = {k for k in chosen if k[2] in qs}
-                split, rs = disagree(vals)
-                total_restated += rs
+                split, newer = settle(vals, chosen)
+                total_restated += sum(1 for k in newer if k in live)
                 filled += len(live)
                 hit = [k for k in split if k in live]
                 blank += len(hit)
@@ -114,7 +147,8 @@ async def m():
                 print(f"{ind.key}: {blank} of {filled} filled cells would go blank")
     finally:
         await c.close()
-    print(f"ALL: {total_blank} of {total_filled} filled cells would go blank; {total_restated} quarters restated by a later filing (newest stands)")
+    print(f"ALL: {total_blank} of {total_filled} filled cells would go blank; in {total_restated} a later filing's figure would stand "
+          "(a restatement, or the confirmation of a disagreement)")
     print("by measure:", dict(by_kpi.most_common()))
     print("by document kinds:", dict(kinds.most_common()))
     print("ten examples (symbol, measure, quarter end, [value, kind, filed, page, quote, link]):")
