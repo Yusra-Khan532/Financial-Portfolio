@@ -22,7 +22,20 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 08:52 UTC (14:22 IST): plan line and split companies in the answers, train 40 rebuilt (read first)
+## 27 Dec 2026, 09:55 UTC (15:25 IST): the owner's six chats, new answers today, evening order (read first)
+
+**The owner's orders of today (they govern):** the usage limit runs out fast, so "Pause the others"; "combine all works in 5-6 chats ... complete the New answer design of general question, company question ... on priority"; then "please complete this today". Batch messages, wake no paused session without need (a message wakes it), start no new sessions.
+
+**Running:** the coordinator; B7 (general questions: reach, page texts, OWN-AI's reach work); WRITER (general document, #2851, then #2834 and the slot PR); ANSWER-FORMAT (company questions with figures, calculators, series, #2732); RESULTS-READER (company facts #2852, funds `claude/923-fund-answer`, banks); A14 (drawing, #2756).
+**Paused, work saved on their branches:** OWN-AI, KC-PLAN, KC-1 to 3, A3-odd-2, D16, A12b, B3, AI-CONTENT, TRAIN3, TRAIN4, MEM, A13, data-even, C2. When the owner says the limit has reset, wake them by importance, data-even first: growth is wrong where a filing restated the year-ago quarter (Hatsun Agro: ours -3.7%, filing +5.6%; Cera: ours +23.6%, filing +27.4%); the ruling is that the filing's own comparative is used when it differs by more than 1%, and said.
+**Check-ins switched off, to be switched on again then:** AI-CONTENT's, MEM's two, data-even's and C2's for #2382.
+
+**Company questions: 70.** 30 build on real data, 6 partly seen, 13 in #2852, 4 in #2847 (approved at 19f353e0b), COM-42 built and switched off; waiting: BNK-06 to 09, OWN-16 (#923), COM-33 (funds), OWN-29 (a follow-up); 4 FinLit doesn't hold; TRD-04, CMD-16, CMD-21, PFT-24 and ESG-01 counted as general. All 27 calculators build. The 11 series questions build on the real payloads of /api/macro and the index, rupee and gold routes. General questions: 101 of 623 right at the last count; B7's table of the rest by cause is due today.
+**Landing order of the answers:** #2732, #2847, #2852 (keeps both hooks), the fund answer, with #2756 right after #2732; not before 28 Dec evening, behind `ask_explain`, which stays off until the sealed tests pass.
+
+**Main is 713d2f5d8b** (#2729, landed on the owner's word at 14:38 IST). **Tonight:** #2598 alone, #2706, #2775, train 36B (e91b7e8867), #2830, #2829 (60feec86c, green), then the search team's group ending #2776 and #2788. Rehearsed on this main: tree c3b4b3d754 after #2776, 32e80dff23 at the end. #2598 with #2706 is rebuilt on this main by TRAIN3 once main's checks are green. **28 Dec:** R1 and R2 first (C2 cherry-picks), #2857 (Prism chat), then trains 39, 40, 41. #2849 (b9114b2409, green) joins train 41.
+
+## 27 Dec 2026, 08:52 UTC (14:22 IST): plan line and split companies in the answers, train 40 rebuilt
 
 Newer than the sections below where they differ.
 - **Answer documents (#2732, c09247e05):** an answer now says which part belongs to the Gold and Platinum plans (`ask/answergate.py`) and compares nothing from
