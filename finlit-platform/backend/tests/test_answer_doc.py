@@ -191,3 +191,20 @@ def test_a_page_s_own_sentence_may_say_why_in_line_one_and_nothing_else_may():
     assert faults(text="Profit fell because sales fell.") and faults(text="Profit fell {np.by} because sales fell.")          # our own code's
     assert faults(text="It is {np.by} here. A bond's price falls when yields rise because new bonds pay more.")               # a figure beside it
     assert faults(quoted="") and faults(source="s2") and faults(kind="results") and faults(link="/stocks/ITC")
+
+
+def test_line_one_may_hold_the_management_s_own_words_only_as_they_are_quoted_below():
+    said = "Rural demand grew 6% because crop incomes improved, and we see it holding."
+
+    def faults(text, kind="management", quoted=said, shown=said, source="s1", speaker="The chief executive"):
+        doc = {"v": 1, "type": kind, "subject": {"kind": "company", "id": "ITC", "name": "ITC"}, "private": False, "cells": {}, "blocks": [
+            {"kind": "verdict", "text": text, "quoted": {"source": source, "text": quoted}},
+            {"kind": "quote", "items": [{"text": shown, "speaker": speaker, "source": "s1"}]},
+            {"kind": "sources", "items": [{"id": "s1", "name": "Earnings call, 28 Oct 2026", "link": "https://nsearchives.nseindia.com/a.pdf"}]}]}
+        return [f for f in D.validate(doc) if f.startswith("verdict")]
+    line = "ITC's chief executive said on the call: \u201cRural demand grew 6% because crop incomes improved\u201d."
+    assert faults(line) == []
+    assert faults(line.replace("6%", "9%")) and faults(line.replace("\u201c", "").replace("\u201d", ""))          # another figure, or no quotation marks
+    assert faults(line, kind="results") and faults(line, shown="Something else.") and faults(line, source="s2") and faults(line, speaker="")
+    assert faults(line + " It rose because prices fell.") and faults(line + " Sales rose 4%.")          # FinLit's own words keep the rules
+    assert faults(line.replace("said on the call: ", "is right: "))

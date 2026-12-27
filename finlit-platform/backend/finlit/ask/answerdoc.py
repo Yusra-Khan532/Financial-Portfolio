@@ -568,6 +568,8 @@ def validate(doc: Any) -> List[str]:
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
+            if b["kind"] == "verdict":
+                text = _without_said(doc, b, text)
             fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
             if fig:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
@@ -581,6 +583,19 @@ def validate(doc: Any) -> List[str]:
                 if where not in ("title",) and any((cells.get(r) or {}).get("signed") for r in refs(text)):
                     p.append(f"{b['kind']} {where}: a signed change inside a sentence (name its size)")
     return p
+
+
+def _without_said(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> str:
+    """Line one of what a management said may hold the speaker's own words, a figure or a cause among them, between quotation marks after "said" or
+    "told": they are the company's, not FinLit's. The block's `quoted` gives the passage and its source, and the same passage stands with its
+    speaker in a quote block below. The line without those words is what the rules on figures and causes are held against."""
+    q = b.get("quoted") or {}
+    held = " ".join(str(q.get("text") or "").split())
+    shown = any(i.get("source") == q.get("source") and " ".join(str(i.get("text") or "").split()) == held and i.get("speaker")
+                for x in doc.get("blocks") or [] if x.get("kind") == "quote" for i in x.get("items") or [])
+    if doc.get("type") != "management" or not held or not shown:
+        return text
+    return re.sub(r"(\b(?:said|told)\b[^\u201c\u201d.]{0,80})\u201c([^\u201c\u201d]+)\u201d", lambda m: m[1] if " ".join(m[2].split()).rstrip(".,") in held else m[0], text)
 
 
 def _taught(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> bool:
