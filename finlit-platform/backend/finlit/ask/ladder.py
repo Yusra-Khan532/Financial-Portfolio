@@ -309,9 +309,9 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     if my_money(question):          # the member's own money: an industry report's pieces are not on it (PFT-01), unless written for it
         rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
-    # a FAQ written for the question or one of its clauses (asked_faq) is on it, whatever words its answer repeats ("15% since 13 May 2026: a
+    # a FAQ written for the question or one of its clauses (faq_reached) is on it, whatever words its answer repeats ("15% since 13 May 2026: a
     # 10% basic customs duty ..." answers "What is the import duty on gold, and how much gold does India import?")
-    return [p for p in rows if hits(p) >= need or named_in_title(p) or asked_faq(question, p.get("heading"))]
+    return [p for p in rows if hits(p) >= need or named_in_title(p) or faq_reached(question, p.get("heading"), p.get("link"))]
 
 
 # OWN-AI (the coordinator, 24 Dec 2026, from B7's 623 run): PFT-01 "How big should my emergency fund be, and where should I keep it?" led with
@@ -366,9 +366,33 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
     if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip():
         if _NEEDS_QUESTION.match(bare):
             return f"**{heading}** {bare}"
-        if question and asked_faq(question, heading):       # the member's question or one of its clauses (is_asked, by clause)
-            return f"**{heading}** {bare}"
+        if question:
+            from ..learn.search import is_asked
+            if faq_is_the_question(question, heading):
+                return f"**{heading}** {bare}"
+            # OWN-AI (the coordinator, 27 Dec 2026): a FAQ reached for the question (nearly its words, or one of its clauses) that is not the
+            # question asked never leads as if it were: it opens with the closest-question sentence, faqlead's words, so the member sees
+            # which question is answered ("Is my bank deposit insured, and up to how much?" ← "How much of my bank deposit is insured in India?")
+            if is_asked(question, heading) or faq_reached(question, heading, p.get("link")):
+                return f"{CLOSEST_QUESTION.format(ask=heading)} {bare}"
     return bare
+
+
+try:          # the one framing rule is faqlead's (WRITER, 27 Dec 2026); until it is on main, its sentence word for word and a strict match
+    from .faqlead import CLOSEST_QUESTION, straight as _faqlead_straight
+except ImportError:       # pragma: no cover - faqlead not yet merged
+    CLOSEST_QUESTION = 'The closest question FinLit answers is: "{ask}"'
+    _faqlead_straight = None
+
+
+def faq_is_the_question(question: str, heading: Any) -> bool:
+    """A FAQ heading that is the question asked: word for word (case, spacing and the final "?" aside), or faqlead's straight rule once it is
+    on main. Pure: tested."""
+    def norm(x: Any) -> str:
+        return " ".join(re.findall(r"[a-z0-9&%₹.]+", str(x or "").lower())).rstrip(".")
+    if norm(question) and norm(question) == norm(heading):
+        return True
+    return bool(_faqlead_straight and _faqlead_straight(str(question or ""), str(heading or "")))
 
 
 _LED = re.compile(r"\*\*([^*\n]{3,300}?\?)\*\* ")
@@ -482,7 +506,8 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                     d2 = e2.get("data") if e2 else None
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
                         plain = plain_pieces(d2["learn"])
-                        mine = [x for x in plain if written_for(x, question) or (isinstance(x, dict) and asked_faq(question, x.get("heading")))]
+                        mine = [x for x in plain if written_for(x, question)
+                                or (isinstance(x, dict) and faq_reached(question, x.get("heading"), x.get("link")))]
                         if mine or by_word:
                             first = piece_lines(mine or relevant(plain, question), question or str((a2 or {}).get("query") or ""))
                         if first:
@@ -3331,6 +3356,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     async def pieces() -> Dict[str, Any]:
         got = opened = None
+        cap = PIECES
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             # AI-CONTENT (23 Dec 2026, h2h M6-14): a Learn answer written for this very question (a concept doc's FAQ whose heading is the
             # member's question, word for word) comes before the industry doc: "Which Indian pharma companies received USFDA warning letters
@@ -3341,9 +3367,26 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES}),
                 gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES}), return_exceptions=True)
             opened = open_read if isinstance(open_read, dict) else None
-            if any(written_for(p, question) or asked_faq(question, (p or {}).get("heading")) for p in (opened or {}).get("pieces") or []
-                   if isinstance(p, dict)):
+            found = [p for p in (opened or {}).get("pieces") or [] if isinstance(p, dict)]
+            asked = [p for p in found if not written_for(p, question) and faq_reached(question, p.get("heading"), p.get("link"))]
+            if any(written_for(p, question) for p in found):
                 got = opened
+            elif asked:
+                # OWN-AI (the coordinator, 27 Dec 2026): a FAQ asked by a clause of the question, or nearly, leads; the industry doc's own
+                # pieces follow it, never dropped ("What tariff does the US charge on Indian textiles now?": the 10% on Indian goods since
+                # July 2026, then the textiles doc's "the 50% ended from 7 Feb 2026", so a member who remembers 50% reads both). Not marked
+                # as the industry's doc: every piece stays under the on-topic guard.
+                # The asked FAQ's own page-mates from the open read stay beside it ("Is my bank deposit insured, and up to how much?": the
+                # DICGC's ₹5 lakh, then what the cover leaves out, from the same page); the industry doc's pieces have room after them.
+                theirs = [p for p in (doc_read.get("pieces") or [] if isinstance(doc_read, dict) else []) if isinstance(p, dict)]
+                pages = {p.get("doc") for p in asked}
+                mates = [p for p in found if p not in asked and p.get("doc") in pages]
+                seen, joined = set(), []
+                for p in asked + mates + theirs:
+                    if (p.get("heading"), p.get("text")) not in seen:
+                        seen.add((p.get("heading"), p.get("text")))
+                        joined.append(p)
+                got, cap = {"pieces": joined}, PIECES + len(asked)
             else:
                 got = doc_read if isinstance(doc_read, dict) else None
                 if (got or {}).get("pieces"):
@@ -3352,7 +3395,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                     got = opened    # the doc had nothing: the open read already made is the open search (a doc is set only with no company named)
         if not (got or {}).get("pieces") and not (doc and opened is not None):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
-        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
+        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:cap]}}), "error": False}
     topics = section_topics(question) if not named else []
     docs = sub_docs(question, doc) if topics or (not named and _SECTION_WORDS.search(question or "")) else []
     econ = dict(economy_docs(question)) if not named else {}
@@ -3441,13 +3484,39 @@ def asked_parts(text: str) -> List[str]:
     return out
 
 
-def asked_faq(question: str, heading: Any) -> bool:
+def _heading_names(head: str) -> set:
+    """The names and acronyms a FAQ heading carries ("IT", "Taiwan's" as "taiwan"), lower case: capitalised words that do not open the heading
+    or a clause of it, and words in capitals, without India (FinLit's own country, never a subject that tells two FAQs apart)."""
+    out, opens = set(), True
+    for w in head.split():
+        bare = w.strip("\"'()[],;:?!.")
+        if bare.endswith(("'s", "’s")):
+            bare = bare[:-2]
+        if bare and (len(bare) >= 2 and bare.isupper() or (not opens and bare[:1].isupper())):
+            out.add(bare.lower())
+        opens = w.endswith(("?", ".", ";", ":"))
+    return out - _COMMON
+
+
+def faq_reached(question: str, heading: Any, link: Any = None) -> bool:
     """A Learn FAQ (its heading a question) written for this question or for one of its clauses: a clause of the heading is a clause of the
-    question, case and spacing aside, or nearly (learn.search.is_asked). Pure: tested."""
+    question, case and spacing aside, or nearly (learn.search.is_asked). Never one on another subject: a name or acronym in the heading that the
+    question does not carry ("Which IT companies grew fastest?" for "Which fertilizer companies grew fastest?", alike by three of five words),
+    nor, when the question names an industry (industry_doc), another industry's report (its `link` outside that industry's pages); the question
+    word for word is always asked. Pure: tested."""
     from ..learn.search import is_asked
     head = " ".join(str(heading or "").split())
     if not head.endswith("?") or not str(question or "").strip():
         return False
+    low_q = str(question).lower()
+    if " ".join(low_q.split()).rstrip(" ?") == head.lower().rstrip(" ?"):
+        return True                     # the question word for word (written_for): always asked, whatever the doc
+    if any(not re.search(r"\b" + re.escape(n) + r"\b", low_q) for n in _heading_names(head)):
+        return False
+    if isinstance(link, str) and link.startswith("/learn/sectors/"):
+        ind = industry_doc(question)
+        if ind and not re.split(r"[?#]", link, maxsplit=1)[0].rstrip("/").startswith(ind.rstrip("/")):
+            return False
     mine, theirs = asked_parts(question), asked_parts(head)
     low = {x.lower() for x in theirs}
     return any(a.lower() in low or any(is_asked(a, b) for b in theirs) for a in mine)

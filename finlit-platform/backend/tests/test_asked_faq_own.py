@@ -2,7 +2,7 @@
 member's question often joins two asks, and a Learn FAQ answers one of them: "Why is copper called a barometer of the economy, and what is it
 signalling?" against the Copper doc's "Why is copper called a barometer of the economy?" (CMD-13). The industry the question names (Non-Ferrous
 Metals) was read in its place, and FAQs answered in other words ("15% since 13 May 2026: ..." for the gold duty, CMD-12) failed the word gate.
-ladder.asked_faq reads the question and the heading whole and by their clauses; such a FAQ leads, passes the word gate and is led by its own
+ladder.faq_reached reads the question and the heading whole and by their clauses; such a FAQ leads, passes the word gate and is led by its own
 question. The contents below are made up (no Learn page is needed), except where a pure rule is shown on a bank question's wording."""
 import json
 import time
@@ -15,18 +15,34 @@ GOLD_H = "What is the import duty on gold, and how much gold does India import?"
 
 
 def test_a_clause_of_the_question_that_is_the_faq_heading_makes_it_asked():
-    assert ladder.asked_faq(COPPER_Q, "Why is copper called a barometer of the economy?")
-    assert ladder.asked_faq(GOLD_Q, GOLD_H)                       # one clause of each, nearly alike (is_asked)
-    assert ladder.asked_faq("Is my bank deposit insured, and up to how much?", "Is my bank deposit insured?")
-    assert ladder.asked_faq(COPPER_Q, "  why is COPPER called a barometer of the economy ? ")      # case and spacing aside
+    assert ladder.faq_reached(COPPER_Q, "Why is copper called a barometer of the economy?")
+    assert ladder.faq_reached(GOLD_Q, GOLD_H)                       # one clause of each, nearly alike (is_asked)
+    assert ladder.faq_reached("Is my bank deposit insured, and up to how much?", "Is my bank deposit insured?")
+    assert ladder.faq_reached(COPPER_Q, "  why is COPPER called a barometer of the economy ? ")      # case and spacing aside
 
 
 def test_a_faq_on_other_words_or_a_shared_tail_is_not_asked():
-    assert not ladder.asked_faq("Which free trade agreements does India have, and how much are they used?", "Which trade agreements are in force?")
-    assert not ladder.asked_faq("What is the bank's CASA ratio, and why does it matter?", "Why does it matter?")       # a tail never stands alone
-    assert not ladder.asked_faq("How many rate cuts do markets expect from the Fed next year?", "How many times will the Fed meet in 2027?")
-    assert not ladder.asked_faq(COPPER_Q, "Why is copper called a barometer of the economy")        # a heading that is no question: a section
-    assert not ladder.asked_faq("", "Why is copper called a barometer of the economy?") and not ladder.asked_faq(COPPER_Q, None)
+    assert not ladder.faq_reached("Which free trade agreements does India have, and how much are they used?", "Which trade agreements are in force?")
+    assert not ladder.faq_reached("What is the bank's CASA ratio, and why does it matter?", "Why does it matter?")       # a tail never stands alone
+    assert not ladder.faq_reached("How many rate cuts do markets expect from the Fed next year?", "How many times will the Fed meet in 2027?")
+    assert not ladder.faq_reached(COPPER_Q, "Why is copper called a barometer of the economy")        # a heading that is no question: a section
+    assert not ladder.faq_reached("", "Why is copper called a barometer of the economy?") and not ladder.faq_reached(COPPER_Q, None)
+
+
+def test_a_faq_on_another_subject_is_never_asked():
+    # alike by three of five words, but another industry's FAQ (the covering run, test_ladder_industry_doc_866): a name or acronym the
+    # question does not carry, or, for a question naming an industry, another industry's report
+    q = "Which fertilizer companies grew fastest?"
+    assert not ladder.faq_reached(q, "Which IT companies grew fastest?")
+    assert not ladder.faq_reached(q, "Which cement companies grew fastest?", "/learn/sectors/construction-materials/cement?view=full#faq")
+    assert ladder.faq_reached(q, "Which fertilizer companies grew fastest?", "/learn/sectors/chemicals/fertilizers-agrochemicals?view=full#faq")
+    copper = "/learn/sectors/metals-mining/non-ferrous-metals/copper?view=full#faq"          # a sub-industry of the industry named
+    assert ladder.faq_reached(COPPER_Q, "Why is copper called a barometer of the economy?", copper)
+    assert ladder.faq_reached("Is my bank deposit insured, and up to how much?", "How much of my bank deposit is insured in India?",
+                            "/learn/economy/bank-failures-and-safeguards#faq")              # an economy doc; India is never a subject
+    fdi = "What are the FDI caps for insurance, defence and banking?"               # word for word: asked in any doc
+    assert ladder.faq_reached(fdi, fdi, "/learn/sectors/financial-services/insurance/general-insurance?view=full#faq")
+    assert ladder._heading_names("How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?") == {"taiwan", "ai"}
 
 
 def test_the_clauses_are_cut_at_joins_and_need_two_search_words():
@@ -40,7 +56,7 @@ def test_the_clauses_are_cut_at_joins_and_need_two_search_words():
 def test_long_runs_of_joins_and_marks_are_cut_quickly():
     t = time.monotonic()
     ladder.asked_parts("word, and " * 20000)
-    ladder.asked_faq("x\t?" * 20000 + " and what" * 5000, "y; z? " * 20000)
+    ladder.faq_reached("x\t?" * 20000 + " and what" * 5000, "y; z? " * 20000)
     assert time.monotonic() - t < 3.0
 
 
@@ -55,9 +71,22 @@ def test_the_word_gate_keeps_a_faq_asked_by_one_clause():
     assert ladder.relevant([OTHER], GOLD_Q) == []                  # nothing else is let through
 
 
-def test_such_a_faq_is_led_by_its_own_question():
-    assert ladder.piece_text(GOLD, GOLD_Q).startswith(f"**{GOLD_H}** 15% since")
-    assert ladder.piece_text(GOLD, "What is the GST on gold jewellery?") == GOLD["text"]      # not the member's question: its own lead stays
+def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were():
+    # the coordinator, 27 Dec 2026: reached (a clause of the question, or nearly its words) is not asked; such a FAQ opens with faqlead's
+    # closest-question sentence, and only the question asked, word for word, is led by its heading in bold
+    closest = 'The closest question FinLit answers is: "'
+    assert ladder.piece_text(GOLD, GOLD_Q) == f'{closest}{GOLD_H}" {GOLD["text"]}'
+    assert ladder.piece_text(GOLD, GOLD_H.upper()) == f"**{GOLD_H}** {GOLD['text']}"          # the question itself, case aside
+    assert ladder.piece_text(GOLD, "What is the GST on gold jewellery?") == GOLD["text"]      # not reached: its own lead stays
+    for q, h in (("Is my bank deposit insured, and up to how much?", "How much of my bank deposit is insured in India?"),          # BNK-16
+                 ("What were Taiwan's export orders last month, and how much came from AI servers and chips?",                    # XIM-06
+                  "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?"),
+                 ("What were the highlights of Tata Motors' latest quarterly results?",
+                  "What were the highlights of Tata Motors Passenger Vehicles' latest quarterly results?")):
+        line = ladder.piece_text({"heading": h, "section": "Questions people ask", "text": "Up to ₹5 lakh per depositor per bank."}, q)
+        assert line.startswith(f'{closest}{h}" Up to') and "**" not in line, q
+        assert not ladder.faq_is_the_question(q, h)
+    assert ladder.CLOSEST_QUESTION == 'The closest question FinLit answers is: "{ask}"'      # faqlead's words, one sentence for both
 
 
 # the industry doc the question names is read first (task #866); an open-search FAQ asked by one of the question's clauses leads instead
@@ -85,6 +114,10 @@ def _learn(reads):
 async def test_a_faq_asked_by_one_clause_comes_before_the_industry_doc_and_stays_guarded():
     assert ladder.industry_doc(Q)
     docs, args = _learn(await ladder._quick_reads(GW(FERT, SUBSIDY + NBFC), Q, [], until=time.monotonic() + 5))
-    assert docs == ["Farm subsidies", NBFC[0]["doc"]] and not args.get("industry_doc")      # the open read: under the on-topic guard
+    # the asked FAQ leads, the industry doc's own pieces follow (never dropped); the open read's other pieces stay out; all under the guard
+    assert docs == ["Farm subsidies", "Fertilizers & Agrochemicals"] and not args.get("industry_doc")
+    mate = [dict(SUBSIDY[0], heading="Who pays the subsidy", text="The Union government pays it to the makers.")]
+    docs, args = _learn(await ladder._quick_reads(GW(FERT, SUBSIDY + NBFC + mate), Q, [], until=time.monotonic() + 5))
+    assert docs == ["Farm subsidies", "Farm subsidies", "Fertilizers & Agrochemicals"]     # its own page-mate stays beside it
     docs, args = _learn(await ladder._quick_reads(GW(FERT, NBFC), Q, [], until=time.monotonic() + 5))
     assert docs == ["Fertilizers & Agrochemicals"] and args.get("industry_doc")              # with none, the industry doc as before
