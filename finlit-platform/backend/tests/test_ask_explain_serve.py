@@ -31,7 +31,7 @@ async def test_on_the_answer_comes_first_and_the_done_extras_are_there(monkeypat
     monkeypatch.setenv("ASK_EXPLAIN", "on")
     got = await _m6_27()
     assert not got["text"].startswith(ladder.DATA_INTRO_NO_MODEL) and ladder.DATA_INTRO_NO_MODEL not in got["text"]
-    assert got["text"].startswith("- ") and "1. What it means" in got["text"]
+    assert not got["text"].startswith("- ") and got["text"].strip() and "1. What it means" in got["text"]  # the coordinator's ruling (27 Dec 2026, 19:18): no leading "- " in line one with explain on; the same line, without the dash
     assert "parts" in got and isinstance(got.get("followups"), list)
     assert set(api.shaped_done(got)) >= {"parts"}
 

@@ -97,7 +97,7 @@ async def test_switch_on_a_meaning_question_opens_with_the_held_meaning_then_one
     got = await ladder.no_model(GW({}, []), q, intro=ladder.DATA_INTRO_NO_MODEL)
     lines = [x for x in got["text"].split("\n") if x.strip()]
     assert got["rung"] == "have", got["text"][:500]
-    assert lines[0].startswith("- Implied volatility"), lines[:3]
+    assert lines[0].startswith("Implied volatility"), lines[:3]  # the coordinator's ruling (27 Dec 2026, 19:18): no leading "- " in line one with explain on; the same line, without the dash
     assert lines[1].startswith(ladder.HAVE_INTRO) and lines[1].count(".") <= 2      # one gap line
     assert sum(1 for x in lines if ladder.HAVE_INTRO in x) <= 1
 
