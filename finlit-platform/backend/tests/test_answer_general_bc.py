@@ -213,3 +213,20 @@ def test_the_meanings_side_by_side_and_a_meaning_with_figures_are_designed_docum
         "50/30/20 budgeting rule: A simple way to split take-home pay: about 50% for needs")
     assert G.meanings_document("What is the difference between revenue, EBITDA, operating profit and net profit?") is not None   # EDU-02
     assert G.meanings_document("What is the outlook for cement?") is None
+
+
+@pytest.mark.asyncio
+async def test_this_year_or_last_year_is_never_asked_back_with_the_explained_answers_on(monkeypatch):
+    # the coordinator (27 Dec 2026, 15:36, point 4): CMD-12, XIM-08, XIM-02, VCS-01, VCS-15, DEA-07: the words name the period
+    from datetime import date
+    from finlit.ask import clarify, companies
+
+    async def none(*a, **k):
+        return []
+    monkeypatch.setattr(companies, "named_in", none)
+    monkeypatch.setattr(clarify, "company_options", lambda *a, **k: none())
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    d = date(2026, 12, 18)
+    for q in ("How has gold done this year?", "What was India's export growth last year?"):
+        assert clarify.period(q, d) is not None                          # the choices themselves are unchanged (test_ask_actions_775)
+        assert await clarify.ask_back(None, None, q, None, d) is None, q

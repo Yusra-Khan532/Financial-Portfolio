@@ -141,6 +141,9 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
         if c:
             return c
     p = period(question, today)
+    from . import explainswitch
+    if p and explainswitch.on() and (_THIS_YEAR.search(question or "") or _LAST_YEAR.search(question or "")):
+        return None                                                 # the coordinator (27 Dec 2026): "this year" / "last year" name the period
     if p:
         p["text"] = "Which period do you mean? " + ("The financial year runs April to March." if "year" in question.lower() else
                                                     "Pick one and FinLit AI answers for it.")
