@@ -298,3 +298,14 @@ async def test_a_reit_named_in_the_question_still_gets_the_reit_page():
         assert doc and doc["subject"]["id"] == "reit"
     finally:
         S.companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+def test_reits_and_invits_are_set_side_by_side():
+    q = "What are REITs and InvITs, and how do they pay investors?"
+    assert T.asked("What is an InvIT?") == "invit" and T.asked("What is a REIT?") == "reit"
+    doc = T.topic(q, ("free",), {})
+    said = D.to_text(doc)
+    assert D.validate(doc) == [] and doc["private"] is False and T.topic("What is an InvIT?", ("free",), {})["subject"]["id"] == "invit"
+    assert "InvIT" not in D.to_text(T.topic("What is a REIT?", ("free",), {}))
+    assert "| What it owns | Mostly finished offices and malls" in said and "2,345 km of roads" in said and "\u20b943,638 crore" in said
+    assert "FinLit doesn't hold what each trust paid for a unit" in said

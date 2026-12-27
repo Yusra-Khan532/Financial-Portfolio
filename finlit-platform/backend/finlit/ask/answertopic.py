@@ -25,6 +25,7 @@ REIT = "A-B-realty--realty--real-estate-investment-trusts"
 _FOLLOWS = re.compile(r"^(?:and )?(?:which|what) (?:listed )?(?:companies|stocks)\b.{0,30}\b(?:exposed|affected|hit)\b[^,;]{0,12}\??$|\b(?:explain|simplify|say|tell me) (?:that|this|it)\b.*\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
 _SIMPLE = re.compile(r"\b(?:beginner|simple|simply|simpler|new to|easy)\b", re.I)
 _COMPANIES = re.compile(r"\b(?:companies|stocks)\b", re.I)
+_INVIT = re.compile(r"\bInvITs?\b|\binfrastructure investment trusts?\b", re.I)
 _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("crude", re.compile(r"\b(?:crude|brent|oil prices?)\b", re.I), re.compile(r"\b(?:happening|affect\w*|sectors?|impact\w*|explain|exposed|mean|matter\w*|hit|benefit\w*)\b", re.I)),
     ("small", re.compile(r"\bsmall[- ]?caps?\b|\bsmall companies\b", re.I), re.compile(r"\brisk\w*\b", re.I)),
@@ -33,6 +34,7 @@ _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("rural", re.compile(r"\brural\b", re.I), re.compile(r"\b(?:fmcg|household[- ]goods|consumer (?:goods )?companies)\b", re.I)),
     ("owners", re.compile(r"\bbanks\b|\bbank (?:stocks|shares)\b", re.I), re.compile(r"\b(?:foreign|fiis?|fpis?|mutual funds?)\b.*\b(?:position\w*|own\w*|hold\w*|stakes?)\b|\b(?:own\w*|hold\w*|stakes?)\b.*\b(?:foreign|fiis?|fpis?|mutual funds?)\b", re.I)),
     ("pledge", re.compile(r"\bpledg\w*", re.I), re.compile(r"\bpromoters?\b.*\b(?:sell\w*|sale|sales|sold)\b|\b(?:recent|latest|examples?|cases?)\b", re.I)),
+    ("invit", _INVIT, re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bhow do\b", re.I)),
     ("reit", re.compile(r"\bREITs?\b", re.I), re.compile(r"\bwhat (?:is|are)\b|\bexplain\b|\bdeposits?\b|\bfds?\b|\bhow do\b", re.I)),
 )
 
@@ -355,6 +357,8 @@ def _small(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict
 
 # ------------------------------------------------------------------------------------------------ a REIT beside a deposit
 def _reit(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    if _INVIT.search(question):
+        return _trusts(question, levels, series)
     m, p, rates = _Made(), _Page(REIT, levels), _Page(RATES, levels)
     p.said("what", r"must pay out most of its distributable cash")          # what line 1 rests on
     m.source(p)
@@ -383,6 +387,40 @@ def _reit(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[
             {"claim": "Compare them after tax.", "meaning": "A REIT's payout has parts that are taxed in different ways, while interest is added to your income."}], "sources": [m.source(rates), m.source(p)]},
         {"kind": "nothold", "text": f"FinLit doesn't hold payout figures for {who}, so the two are compared by how they work and not by what they paid."} if one or deposit else None],
         ["What is dividend yield?", "Where are bank deposit rates now?"])
+
+
+ROADS = "A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity"
+LINES = "A-B-power--power--power-transmission"
+
+
+def _trusts(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    """REITs and InvITs side by side: what each owns, what it earns and how that reaches the unit holder."""
+    m, p, roads, lines = _Made(), _Page(REIT, levels), _Page(ROADS, levels, "full"), _Page(LINES, levels, "full")
+    p.said("what", r"must pay out most of its distributable cash")
+    roads.said("gloss", r"A trust that owns infrastructure such as roads, raises money by issuing units and pays out their cash flow")
+    lines.said("overview", r"two listed infrastructure trusts, IndiGrid and the Power Grid InvIT, own operating lines")
+    held = roads.said("faq", r"NHAI alone had moved ([\d,]+) km into its InvIT, raising \u20b9([\d,]+) Cr, .{0,120}? by (FY\d\d)")
+    km, raised = m.cell(roads, "km", held[1], f"till {held[3]}"), m.cell(roads, "raised", f"\u20b9{held[2]} Cr", f"till {held[3]}")
+    both = [m.source(p), m.source(roads)]
+    return m.close("invit", "REITs and InvITs", [
+        {"kind": "verdict", "text": "Both are trusts that own things which earn steady money, and pass most of that cash to the people who hold their units. A REIT owns rented buildings; an InvIT owns roads, power lines and other infrastructure."},
+        {"kind": "scope", "text": f"What the two are, from FinLit's Learn pages of {D.day(p.as_of)} and {D.day(roads.as_of)}. FinLit describes; it doesn't advise."},
+        {**_table("A REIT beside an InvIT", (("name", "Question"), ("reit", "REIT"), ("invit", "InvIT")), [
+            ("What it owns", "Mostly finished offices and malls that are rented out.", "Roads, power lines and similar assets already in use."),
+            ("Where the money comes from", "Rent from tenants.", "Tolls, or fixed charges for using the lines."),
+            ("What can lower it", "Empty space, lower rents, dearer loans.", "Less traffic, dearer loans, or a contract that ends."),
+            ("How long it lasts", "A building can be let again and again.", "Many roads are held for a set number of years, then go back to the government."),
+            ("Who sets the rules", "SEBI", "SEBI")]), "sources": both},
+        {"kind": "points", "title": "How they pay you", "items": [
+            {"claim": "You are paid for each unit you hold.", "meaning": "The trust collects its income, pays its costs and loan interest, and shares out most of what is left, usually every few months."},
+            {"claim": "The payment has parts.", "meaning": "It can be interest, dividend and a return of your own money. Each part is taxed in its own way, and the trust says how much of each it paid."},
+            {"claim": "Money returned to you is not income earned.", "meaning": "An asset with a set life is worth less as its end comes near, so part of a high payout can be your own money coming back."},
+            {"claim": "The unit's price moves too.", "meaning": "Units trade on the exchanges like shares. When interest rates rise, steady payouts look less attractive and prices often slip."}], "sources": both},
+        {"kind": "points", "title": "InvITs in India", "items": [
+            {"claim": "Most finished toll roads now sit in InvITs.", "meaning": f"The national highways authority (NHAI) alone had moved {km} km of roads into its own trust till {held[3]}, and raised {raised} from it.", "source": m.source(roads)},
+            {"claim": "IndiGrid and the Power Grid InvIT own power lines.", "meaning": "Both are listed on the exchanges.", "source": m.source(lines)}]},
+        {"kind": "nothold", "text": "FinLit doesn't hold what each trust paid for a unit, so it can't show their payouts side by side."}],
+        ["What is a REIT, and how is it different from a bank deposit?", "What is dividend yield?"])
 
 
 # ------------------------------------------------------------------------------------------------ why IT shares moved
@@ -728,13 +766,15 @@ def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         ["What is promoter holding?", "What is a block deal?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
+MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
 
 
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
+    if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
+        hit = ["reit"]
     if _OTHER_PART.search(q):
         return None
     return hit[0] if len(hit) == 1 and not (hit[0] == "gst" and re.search(r"\b(?:cement|steel|insurance|food|textiles?)\b", q, re.I)) and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None

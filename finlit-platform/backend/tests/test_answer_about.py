@@ -193,3 +193,12 @@ def test_borrowings_that_leapt_in_one_year_are_told_as_today_s_level_only():
 
 def test_the_net_profit_row_says_what_it_did_without_a_one_time_gain():
     assert "The change is 54% without a one-time gain." in D.to_text(A.lately({**who("TITAN"), "words": W.company_words("TITAN", ("free", "paid"))}, TODAY))
+
+
+def test_a_merger_in_the_years_gives_both_amounts_in_line_one():
+    doc = A.change(who("HDFCBANK"))
+    assert D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("HDFC Bank's net interest income went from \u20b969,305 crore in FY21 to \u20b91,63,124 crore in FY26, and its net profit from "
+                                                              "\u20b931,833 crore to \u20b976,026 crore. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.")
+    assert "The years before and after FY24 are not like for like." in block(doc, "scope")["text"]
+    assert any("merger" in s["name"] for s in block(doc, "sources")["items"])

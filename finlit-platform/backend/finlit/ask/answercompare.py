@@ -359,8 +359,14 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
     rows.append(_row("np", 4, "Net profit", [s.cell("np") for s in sides], f"{saved[0].short} would have made a profit before tax without its one-off charge." if saved else
                      f"{losers[0].short} made a loss." if len(losers) == 1 else "What was left for shareholders.", "up"))
     was = next((s for s in sides if s.x.v("disc", "then")), None)       # a year-earlier profit that is not like for like is said where it is compared
+    alone = ""                                              # and what the company said the change was without a gain that does not come back
+    for s in sides if was is None else []:
+        said = W.apart(doc, s.told, s.q["ends"][s.q["i"]], F.went(s.x)) if s.x.at["then"] is not None else ""
+        if said:
+            alone = f"{F.whose(s.short)} change is {said[3:]}."
+            break
     rows.append(_row("np.chg", 4, "Net profit, change", [s.chg("np") for s in sides], f"{F.whose(was.short)} year-earlier result held {was.ref('disc', 'then')} from discontinued operations."
-                     if was else "Against the same quarter a year earlier.", "up"))
+                     if was else alone or "Against the same quarter a year earlier.", "up"))
     if BUSINESS in topics and any(s.does for s in sides):
         for s in sides:
             if s.does:

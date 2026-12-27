@@ -463,7 +463,7 @@ class _Base:
                 used.update(new)
                 todo += new
         cells = {k: v for k, v in self.doc.cells.items() if k in used}
-        told = ({self.y.joined_src} if self.y.joined_src and (self.y.joined or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and (self.words.get("does") or self.words.get("makes")) else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
+        told = ({self.y.joined_src} if self.y.joined_src and (NOT_ALIKE.sub("", self.y.joined) or self.y.since) in str([verdict, blocks]) else set()) | ({self.does_src} if self.does and (self.words.get("does") or self.words.get("makes")) else set()) | {c["source"] for c in cells.values()} | {b.get("source") for b in blocks.values() if b} | {i.get("source") for b in blocks.values() if b for i in b.get("items") or [] if isinstance(i, dict)}
         body = [blocks[k] for k in BLOCKS[kind] if blocks.get(k)]
         D.short_claims(body, cells)
         return {"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": self.who["symbol"], "name": self.name}, "private": False, "cells": cells,
@@ -478,6 +478,9 @@ def _named(verdict: str, scope: str, blocks: Dict[str, Any]) -> set:
     return out
 
 
+NOT_ALIKE = re.compile(r", so (the years before and after \S+ are not like for like) and not all of the rise is growth\.$")
+
+
 def _story(b: _Base) -> str:
     """Sales, profit and margin over the years, in one or two sentences."""
     y, x = b.y, b.y.x
@@ -487,6 +490,9 @@ def _story(b: _Base) -> str:
     p = x.pct(top)
     t = y.times(top)
     if y.joined:                        # a rise with a merger in it is told as two amounts, never as growth
+        if (x.v("np") or 0) > 0 and (x.v("np", "then") or 0) > 0 and not y.bent and NOT_ALIKE.search(y.joined):          # both amounts in line one; the years that differ go to the scope
+            return (f"{F.whose(b.name)} {word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}, and its net profit from {x.c('np', 'then')} to {x.c('np')}. "
+                    f"{NOT_ALIKE.sub(', so not all of the rise is growth.', y.joined)}")
         return f"{F.whose(b.name)} {word} {'were' if word == 'sales' else 'was'} {x.c(top)} in {y.last} and {x.c(top, 'then')} in {y.first}. {y.joined}"
     lead = f"{F.whose(b.name)} {word} in {y.last} were {t} the {y.first} figure" if t and word == "sales" else f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure" if t else \
         (f"{F.whose(b.name)} {word} {y.moved(top, True)}" if p >= 100 * (MANY - 1) else f"{F.whose(b.name)} {word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}") if p is not None else f"{b.name} had {word} of {x.c(top)} in {y.last}"
@@ -524,7 +530,7 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         more = y.words(f" Its borrowings went from {x.c('debt', 'then')} to {x.c('debt')}.")
         if D.words_in(verdict + more, {}) <= F.VERDICT_WORDS - 2:
             verdict += more
-    if y.joined and y.joined not in verdict:
+    if y.joined and NOT_ALIKE.sub("", y.joined) not in verdict:
         points.append({"claim": y.joined, "about": "joined"})
     low = "" if y.joined else y.low()
     if low:
@@ -558,7 +564,9 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
               "twosides": b.sides(("What got stronger", "What got weaker"), False)}
     less = "" if y.count == YEARS else f" FinLit's figures start in {y.first}." if x.q["j"] == 0 else ""
     follow = [f"What went well and what did not in {F.whose(b.name)} latest results?", f"How is {b.name} valued against its own history?", f"What are {F.whose(b.name)} strengths and risks?"]
-    return b.finish("change", verdict, f"{b.name}, {y.last} against {y.first}; {x.q['basis']}.{less}", blocks, follow)
+    unlike = NOT_ALIKE.search(y.joined)
+    alike = f" {unlike[1][0].upper()}{unlike[1][1:]}." if unlike and "like for like" not in verdict and D.words_in(f"{less} {unlike[1]}", {}) <= 30 else ""
+    return b.finish("change", verdict, f"{b.name}, {y.last} against {y.first}; {x.q['basis']}.{less}{alike}", blocks, follow)
 
 
 def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks")) -> Optional[Dict[str, Any]]:
