@@ -36,6 +36,7 @@ _D2 = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\
 _D3 = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b")
 _RESCHED = re.compile(r"re-?\s?schedul|postpone|cancell?(?:ed|ation)|revised schedule|change in (?:the )?schedule|deferr?", re.I)
 _NOT_SCHEDULE = re.compile(r"transcript|recording|outcome|presentation|audio|video|newspaper", re.I)
+_WINDOW = re.compile(r"\btrading\s+window\b", re.I)
 _SCHEDULE = re.compile(r"schedul|intimation|meet|conference|call", re.I)
 _PURPOSE = re.compile(r"for the purpose of\s+(.+?)\s+is\b", re.I)
 _PURPOSE_WORDS = (("bonus", "bonus"), ("split", "split"), ("sub-division", "split"), ("subdivision", "split"), ("buyback", "buyback"),
@@ -89,8 +90,8 @@ _ENDED_ON = (r"(?:\d{1,2}(?:st|nd|rd|th)?[\s,-]*(?:of\s+)?" + _MONTH + _YEAR +  
              r"|" + _MONTH + r"[\s,]*\d{1,2}(?!\d)(?:st|nd|rd|th)?" + _YEAR +                # December 31, 2026, December, 31 2026, Dec 31
              r"|" + _MONTH + r"[\s,]*(?:19|20)\d{2}(?!\d)" +                                  # December 2026
              r"|\d{1,2}[./-]\d{1,2}(?:[./-](?:19|20)?\d{2})?(?!\d))")                        # 31.12.2026, 31/12/26, 31.12
-PERIOD_END = re.compile(r"\b(?:quarter|half[- ]?year|year|period|(?:three|six|nine|twelve) months|months|Q[1-4]|H[12])\s+(?:ended|ending)\s+"
-                        r"(?:on\s+)?(?:the\s+)?" + _ENDED_ON, re.I)
+# a date straight after "ended"/"ending" is never the day of a coming event, whatever period it closes ("Q3FY27", "9M FY27", "quarter ended as on")
+PERIOD_END = re.compile(r"\b(?:ended|ending)\s+(?:as\s+)?(?:(?:on|at)\s+)?(?:the\s+)?" + _ENDED_ON, re.I)
 
 
 def after(text: str, filed: date) -> Optional[date]:
@@ -151,7 +152,7 @@ def pick_meets(rows: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]
     resched: Dict[str, Dict[str, Any]] = {}
     for r in sorted(rows, key=lambda r: (r["item_date"], r.get("id") or 0), reverse=True):
         k = meet_kind(r["title"] or "", r.get("lead") or "")
-        if not k:
+        if not k or _WINDOW.search(f"{r['title'] or ''} {(r.get('lead') or '')[:400]}"):     # a trading window's dates are not a meet's
             continue
         bag = resched if k == "resched" else meets
         if r["symbol"] in bag:
