@@ -6,7 +6,8 @@ import { readFileSync } from "node:fs";
 import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
-import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
+import { landingFiles, pageFiles, type BuiltFile } from "./src/landing/r926/files";
+import { PAGE_KINDS } from "./src/lib/pageKinds";
 import { logoBackground, logoFirst } from "./src/lib/logoFirst";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
@@ -27,13 +28,14 @@ const versionFile = (): Plugin => ({
 // Task #926: the landing page is a file of its own (src/landing/r926/Landing926.tsx, loaded by pages/Home.tsx). Its script and style addresses are
 // written into the hashed copy, which asks for them on "/" only, so the landing page does not wait one more round trip for them.
 const themeInit = (): Plugin => {
-  const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/";
+  const plain = readFileSync(new URL("./public/theme-init.js", import.meta.url), "utf8"), MARK = "/*landing-files*/", PAGES = "/*page-files*/";
   let building = false, base = "/", source = "", fileName = "";
   type Out = Record<string, BuiltFile>;
   const write = (bundle: Out) => {
     if (fileName) return;
-    if (!plain.includes(MARK)) throw new Error("public/theme-init.js lost its landing-files mark");
-    source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "));
+    if (!plain.includes(MARK) || !plain.includes(PAGES)) throw new Error("public/theme-init.js lost its landing-files mark");
+    source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "))
+      .replace(PAGES, PAGE_KINDS.map(([address, file]) => JSON.stringify([address, pageFiles(bundle, file).map((f) => base + f)])).join(", "));
     fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
   };
   return {

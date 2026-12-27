@@ -18,6 +18,16 @@
   setTimeout(function () { if (!document.styleSheets.length || getComputedStyle(root).getPropertyValue("--bg") === "") bare(); }, 10000);
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
+  // Asks for script and style files as the page starts, exactly as the build's own loader asks for them (without crossOrigin the browser fetches a sheet twice).
+  var ask = function (files) {
+    for (var i = 0; i < files.length; i++) {
+      var ml = document.createElement("link"), css = /\.css$/.test(files[i]);
+      ml.rel = css ? "preload" : "modulepreload"; if (css) ml.as = "style";
+      ml.crossOrigin = "";
+      ml.href = files[i];
+      document.head.appendChild(ml);
+    }
+  };
   // The landing page's main picture is the product tour's poster (the dark recording's on the light page, the light one's on the dark: pages/Home.tsx
   // TOURS). Asked for here, it arrives with the page's code instead of after it has run (S6, task #666: about a second sooner on a phone).
   try {
@@ -28,15 +38,11 @@
       document.head.appendChild(pl);
       // The landing page's own script and style files (task #926): the build writes their addresses here (vite.config.ts), so they arrive with the main
       // script instead of being asked for after it has run.
-      var files = [/*landing-files*/];
-      for (var i = 0; i < files.length; i++) {
-        var ml = document.createElement("link"), css = /\.css$/.test(files[i]);
-        ml.rel = css ? "preload" : "modulepreload"; if (css) ml.as = "style";
-        ml.crossOrigin = "";   // as the build's own loader asks for them: without it the browser fetches the style sheet twice
-        ml.href = files[i];
-        document.head.appendChild(ml);
-      }
+      ask([/*landing-files*/]);
     }
+    // The same for the kinds of page people open first (src/lib/pageKinds.ts): [address, files] each, written by the build.
+    var pages = [/*page-files*/];
+    for (var k = 0; k < pages.length; k++) if (new RegExp(pages[k][0]).test(location.pathname)) ask(pages[k][1]);
   } catch (e) {}
   // The member's palette, saved as ready-made variables by the app, so the first paint is already in their colours.
   try {

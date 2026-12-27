@@ -3,10 +3,13 @@ export type BuiltFile = { type: string; fileName: string; isEntry?: boolean; imp
 
 /** The landing page's own script, the shared pieces it is built from that the page's HTML does not ask for already, and their style sheets. Without the
  *  shared pieces the browser learns of them only when the landing page's script starts, one more round trip later (0.4 s on a slow phone). */
-export function landingFiles(bundle: Record<string, BuiltFile>): string[] {
+export const landingFiles = (bundle: Record<string, BuiltFile>): string[] => pageFiles(bundle, "/landing/r926/Landing926.tsx");
+
+/** The same for any page with a file of its own. */
+export function pageFiles(bundle: Record<string, BuiltFile>, source: string): string[] {
   const chunks = Object.values(bundle).filter((x) => x.type === "chunk");
-  const page = chunks.find((x) => x.moduleIds?.some((m) => m.endsWith("/landing/r926/Landing926.tsx")));
-  if (!page) throw new Error("the landing page's own file is missing from the build");
+  const page = chunks.find((x) => x.moduleIds?.some((m) => m.endsWith(source)));
+  if (!page) throw new Error(`${source}: this page's own file is missing from the build`);
   const withImports = (names: string[]) => {
     const seen = new Set<string>(), next = [...names];
     for (let n = next.pop(); n !== undefined; n = next.pop()) if (!seen.has(n)) { seen.add(n); next.push(...(bundle[n]?.imports ?? [])); }
