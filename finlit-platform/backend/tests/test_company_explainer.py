@@ -53,7 +53,8 @@ def test_a_loss_gives_no_percentage_and_no_quarter_gives_nothing():
     rows = X.quarter_rows(loss, lender=False)
     np_ = next(r for r in rows if r["key"] == "net_profit")
     assert np_["yoy"] is None
-    assert X.verdict("Eternal", rows) == ("In the Sep 2026 quarter, Eternal's net profit was ₹35 Cr, against a loss of ₹120 Cr in the Sep 2025 quarter, "
+    # the change from a loss in words, never a percentage on a negative base (the coordinator's (c), 26 Dec 2026)
+    assert X.verdict("Eternal", rows) == ("In the Sep 2026 quarter, Eternal's net profit turned to ₹35 Cr, from a loss of ₹120 Cr in the Sep 2025 quarter, "
                                           "on revenue up 30.0%. [FinLit company report, quarterly results, quarter ended 30 Sep 2026]")
     assert "| Net profit | ₹35 Cr | loss ₹120 Cr | — |" in X.table(rows)          # a loss in the table reads as one, never "₹−120 Cr"
     assert X.quarter_rows({}, lender=False) == [] and X.verdict("X", []) is None and X.table([]) == []
