@@ -299,7 +299,8 @@
       "b": {
        "cell": "sb6"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -312,7 +313,8 @@
       "b": {
        "cell": "sb7"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "columns": [

@@ -426,10 +426,6 @@
      "meaning": "Over five years it was well ahead of the median mid cap fund."
     },
     {
-     "claim": "In falls it fell about {dcap} as much as the median.",
-     "meaning": "The months the median mid cap fund fell, over three years."
-    },
-    {
      "claim": "It costs {ter} a year; the median costs {mter}.",
      "meaning": "The median mid cap fund, Direct plans."
     }

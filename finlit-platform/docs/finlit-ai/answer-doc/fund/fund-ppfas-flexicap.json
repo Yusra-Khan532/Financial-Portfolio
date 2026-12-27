@@ -168,6 +168,38 @@
    "source": "s1",
    "display": "₹95.64"
   },
+  "dcap": {
+   "value": 44,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "44%"
+  },
+  "fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  },
+  "mfall": {
+   "value": -16.62,
+   "unit": "pct",
+   "period": "largest fall, median of flexi cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−16.6%"
+  },
+  "outside": {
+   "value": 11.5,
+   "unit": "pct",
+   "period": "outside shares, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "11.5%"
+  },
   "mx.0": {
    "value": 79.1,
    "unit": "pct",
@@ -288,37 +320,13 @@
    "source": "s2",
    "display": "4.6 percentage points"
   },
-  "dcap": {
-   "value": 44,
-   "unit": "pctn",
-   "period": "the last 3 years, months the category median fell",
-   "basis": null,
-   "source": "s2",
-   "display": "44%"
-  },
-  "fall3y": {
-   "value": -9.97,
+  "top10": {
+   "value": 53.2,
    "unit": "pct",
-   "period": "largest fall, month-end NAVs, the last 3 years",
-   "basis": null,
-   "source": "s1",
-   "display": "−10.0%"
-  },
-  "mfall": {
-   "value": -16.62,
-   "unit": "pct",
-   "period": "largest fall, median of flexi cap funds, the last 3 years",
-   "basis": null,
-   "source": "s2",
-   "display": "−16.6%"
-  },
-  "outside": {
-   "value": 11.5,
-   "unit": "pct",
-   "period": "outside shares, 30 Nov 2026",
+   "period": "share of the fund, 30 Nov 2026",
    "basis": null,
    "source": "s6",
-   "display": "11.5%"
+   "display": "53.2%"
   },
   "k10": {
    "value": 10000,
@@ -415,14 +423,6 @@
    "basis": null,
    "source": "s6",
    "display": "102"
-  },
-  "top10": {
-   "value": 53.2,
-   "unit": "pct",
-   "period": "share of the fund, 30 Nov 2026",
-   "basis": null,
-   "source": "s6",
-   "display": "53.2%"
   },
   "nshares": {
    "value": 56,
@@ -594,17 +594,17 @@
      "meaning": "Over five years it was about level with the median flexi cap fund."
     },
     {
-     "claim": "In falls it fell about {dcap} as much as the median.",
-     "meaning": "The months the median flexi cap fund fell, over three years."
-    },
-    {
      "claim": "It costs {ter} a year; the median costs {mter}.",
      "meaning": "The median flexi cap fund, Direct plans."
+    },
+    {
+     "claim": "Its ten largest holdings are {top10} of the fund."
     }
    ],
    "sources": [
     "s2",
-    "s5"
+    "s5",
+    "s6"
    ]
   },
   {

@@ -112,14 +112,6 @@
    "source": "s5",
    "display": "9.3%"
   },
-  "b.m5y": {
-   "value": 9.27,
-   "unit": "pct",
-   "period": "5 years, a year to 24 Dec 2026",
-   "basis": null,
-   "source": "s6",
-   "display": "9.3%"
-  },
   "b.ter": {
    "value": 0.25,
    "unit": "pct2",
@@ -364,19 +356,16 @@
    "title": "Each against its own category",
    "items": [
     {
-     "claim": "Parag Parikh Flexi Cap Fund: {a.r5y} a year over five years.",
-     "meaning": "The median flexi cap fund's was {a.m5y}: it was about level with it."
+     "claim": "Parag Parikh Flexi Cap Fund: about level with the median flexi cap fund over five years.",
+     "meaning": "The median's was {a.m5y} a year."
     },
     {
-     "claim": "UTI Nifty 50 Index Fund: {b.r5y} a year over five years.",
-     "meaning": "The median Nifty 50 index fund's was {b.m5y}: it was about level with it."
+     "claim": "UTI Nifty 50 Index Fund: level with the median Nifty 50 index fund over five years."
     }
    ],
    "sources": [
     "s1",
-    "s2",
-    "s5",
-    "s6"
+    "s2"
    ]
   },
   {
@@ -397,6 +386,7 @@
   },
   {
    "kind": "howtoread",
+   "title": "How the overlap is counted",
    "text": "Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings, in the portfolios of 30 Nov 2026.",
    "sources": [
     "s1",
@@ -405,6 +395,7 @@
   },
   {
    "kind": "howtoread",
+   "title": "How to read falls and the Sharpe ratio",
    "text": "In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.",
    "sources": [
     "s1",
@@ -435,12 +426,6 @@
     {
      "id": "s5",
      "name": "AMFI NAV file, on FinLit's fund page, UTI Nifty 50 Index Fund",
-     "link": "/funds/120716",
-     "date": "2026-12-24"
-    },
-    {
-     "id": "s6",
-     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit), UTI Nifty 50 Index Fund",
      "link": "/funds/120716",
      "date": "2026-12-24"
     },

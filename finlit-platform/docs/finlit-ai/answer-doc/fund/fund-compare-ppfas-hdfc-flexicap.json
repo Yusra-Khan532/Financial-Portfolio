@@ -450,6 +450,7 @@
   },
   {
    "kind": "howtoread",
+   "title": "How to read falls and the Sharpe ratio",
    "text": "In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.",
    "sources": [
     "s1",

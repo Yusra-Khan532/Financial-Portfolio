@@ -112,23 +112,6 @@
    "source": "s2",
    "display": "₹1,08,181"
   },
-  "aum": {
-   "value": 147064.47,
-   "unit": "inr_cr",
-   "period": "quarterly average to 30 Sep 2026",
-   "basis": null,
-   "source": "s2",
-   "display": "₹1,47,064 crore",
-   "short": "1,47,064"
-  },
-  "aumof": {
-   "value": 40,
-   "unit": "count",
-   "period": "flexi cap funds, Direct plans",
-   "basis": null,
-   "source": "s2",
-   "display": "40"
-  },
   "terreg": {
    "value": 1.29,
    "unit": "pct2",
@@ -238,23 +221,6 @@
    "sources": [
     "s2",
     "s5"
-   ]
-  },
-  {
-   "kind": "points",
-   "title": "Other costs and its size",
-   "items": [
-    {
-     "claim": "An exit load of up to {exitpct} if sold within {exitdays}.",
-     "meaning": "The fund house's terms set the steps; after that none is charged."
-    },
-    {
-     "claim": "It manages {aum}, the largest of {aumof} flexi cap funds.",
-     "meaning": "A quarterly average to 30 Sep 2026, all plans together."
-    }
-   ],
-   "sources": [
-    "s2"
    ]
   },
   {

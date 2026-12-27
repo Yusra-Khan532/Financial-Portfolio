@@ -21,8 +21,8 @@ Returns against the median flexi cap fund
 
 What stands out
 - Over the last year it was 4.6 percentage points behind the median. Over five years it was about level with the median flexi cap fund.
-- In falls it fell about 44% as much as the median. The months the median flexi cap fund fell, over three years.
 - It costs 0.68% a year; the median costs 0.96%. The median flexi cap fund, Direct plans.
+- Its ten largest holdings are 53.2% of the fund.
 
 What ₹10,000 put in five years ago is worth now
 - Value: ₹10,000 (24 Dec 2021) to ₹17,900 (24 Dec 2026)
@@ -229,7 +229,6 @@ Returns against the median mid cap fund
 
 What stands out
 - Over the last year it was 1.7 percentage points behind the median. Over five years it was well ahead of the median mid cap fund.
-- In falls it fell about 88% as much as the median. The months the median mid cap fund fell, over three years.
 - It costs 0.74% a year; the median costs 0.92%. The median mid cap fund, Direct plans.
 
 What ₹10,000 put in five years ago is worth now
@@ -544,6 +543,7 @@ Falls, swings and cost
 
 How much the two overlap is not known: FinLit doesn't hold HDFC Flexi Cap Fund's monthly portfolio yet.
 
+How to read falls and the Sharpe ratio
 In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
 
 Sources
@@ -580,14 +580,16 @@ Falls, swings and cost
 | UTI Nifty 50 Index Fund | −14.7% | not worked out for an index fund | 0.05 | 0.25% |
 
 Each against its own category
-- Parag Parikh Flexi Cap Fund: 12.3% a year over five years. The median flexi cap fund's was 12.2%: it was about level with it.
-- UTI Nifty 50 Index Fund: 9.3% a year over five years. The median Nifty 50 index fund's was 9.3%: it was about level with it.
+- Parag Parikh Flexi Cap Fund: about level with the median flexi cap fund over five years. The median's was 12.2% a year.
+- UTI Nifty 50 Index Fund: level with the median Nifty 50 index fund over five years.
 
 - Overlap of the two portfolios: 41.1%
 - Stocks both hold: 28
 
+How the overlap is counted
 Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings, in the portfolios of 30 Nov 2026.
 
+How to read falls and the Sharpe ratio
 In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.
 
 Sources
@@ -595,9 +597,8 @@ Sources
 2. FinLit fund list (AMFI NAVs, figures worked out by FinLit), Parag Parikh Flexi Cap Fund, 24 Dec 2026
 3. AMFI expense ratio (TER) file, Parag Parikh Flexi Cap Fund, 8 Nov 2026
 4. AMFI NAV file, on FinLit's fund page, UTI Nifty 50 Index Fund, 24 Dec 2026
-5. FinLit fund list (AMFI NAVs, figures worked out by FinLit), UTI Nifty 50 Index Fund, 24 Dec 2026
-6. AMFI expense ratio (TER) file, UTI Nifty 50 Index Fund, 6 Nov 2026
-7. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
+5. AMFI expense ratio (TER) file, UTI Nifty 50 Index Fund, 6 Nov 2026
+6. PPFAS Mutual Fund, monthly portfolio disclosure, 30 Nov 2026
 ```
 ## Asked on a fund's page without naming it (MFD-12, MFD-16, MFD-17)
 
@@ -666,10 +667,6 @@ What costs take from ₹1,00,000 in 20 years, at a made-up 10% a year before cos
 | This fund, Direct plan | 0.68% | ₹5,94,282 | ₹78,468 |
 | Median flexi cap fund | 0.96% | ₹5,64,569 | ₹1,08,181 |
 Costs as of 8 Nov 2026, from AMFI's expense ratio file.
-
-Other costs and its size
-- An exit load of up to 2% if sold within 730 days. The fund house's terms set the steps; after that none is charged.
-- It manages ₹1,47,064 crore, the largest of 40 flexi cap funds. A quarterly average to 30 Sep 2026, all plans together.
 
 Sources
 1. FinLit fund list (AMFI NAVs, figures worked out by FinLit), 24 Dec 2026

@@ -189,7 +189,8 @@
       "pct": {
        "cell": "w7"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -199,7 +200,8 @@
       "pct": {
        "cell": "w8"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -209,7 +211,8 @@
       "pct": {
        "cell": "w9"
       }
-     }
+     },
+     "detail": true
     },
     {
      "cells": {
@@ -219,7 +222,8 @@
       "pct": {
        "cell": "w10"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "columns": [

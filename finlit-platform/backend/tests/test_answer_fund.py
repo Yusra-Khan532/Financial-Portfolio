@@ -458,7 +458,7 @@ def test_two_funds_of_two_categories_each_against_its_own_median():
     doc, text = run("Compare Parag Parikh Flexi Cap and HDFC Mid Cap on returns, risk and cost.", gw=_found())
     assert text.startswith("Parag Parikh Flexi Cap Fund is a flexi cap fund and HDFC Mid Cap Fund a mid cap fund: unlike funds.")
     assert "Median" not in "".join(r for r in text.splitlines() if r.startswith("|"))     # no one median for unlike funds
-    assert "- HDFC Mid Cap Fund: 19.3% a year over five years. The median mid cap fund's was 15.6%: it was well ahead of it." in text
+    assert "- HDFC Mid Cap Fund: well ahead of the median mid cap fund over five years. The median's was 15.6% a year." in text
     assert not WINNER.search(text.replace("not which will do better", ""))
 
 
@@ -559,3 +559,40 @@ def test_the_compare_chart_names_the_finding_only_when_it_holds_for_every_period
     gaps = [c[f"a.r{p}"]["value"] - c[f"b.r{p}"]["value"] for p in ("1y", "3y", "5y")]
     assert chart["title"] == ("Returns side by side" if not (all(g > 0 for g in gaps) or all(g < 0 for g in gaps)) else chart["title"])
     assert D.validate(doc) == []
+
+
+def _said_twice(doc):
+    """Cells named more than once in a document's words (tables, charts, key figures, sources and follow-ups not counted)."""
+    seen = {}
+
+    def walk(o, where):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(v, str) and k in ("text", "claim", "meaning", "note", "title", "detail"):
+                    for cid in re.findall(r"\{([a-z][a-z0-9_.]*)\}", v):
+                        seen.setdefault(cid, []).append(where)
+                elif isinstance(v, (dict, list)):
+                    walk(v, where)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, where)
+    for i, b in enumerate(doc["blocks"]):
+        if b.get("kind") not in ("table", "chart", "keyfigures", "sources", "followups"):
+            walk(b, i)
+        elif b.get("kind") == "chart" and b.get("note"):
+            walk({"note": b["note"]}, i)
+    return {k: v for k, v in seen.items() if len(v) > 1}
+
+
+@pytest.mark.parametrize("q, page", [(q, None) for q in QUESTIONS] + [
+    ("Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.", None), ("Compare Parag Parikh Flexi Cap and UTI Nifty 50 Index Fund on returns, risk and cost.", None),
+    ("Is there an exit load, and when does it end?", "/funds/122639"), ("What is this fund's expense ratio, and what does it cost me over 20 years?", "/funds/122639"),
+    ("What are the Sharpe ratio, standard deviation and maximum drawdown?", "/funds/122639")])
+def test_no_figure_is_said_twice_and_no_table_shows_more_than_six_rows_on_auto(q, page):
+    """The coordinator, 27 Dec: a figure is said once in a fund document; a table shows at most six rows on Auto; two reading notes never share a title."""
+    ask = F.asked(q, page=page)
+    doc = asyncio.run(F.build(_found(), None, ask, q, page=page))
+    assert _said_twice(doc) == {}, q
+    assert all(sum(not r.get("detail") for r in b["rows"]) <= 6 for b in doc["blocks"] if b["kind"] == "table"), q
+    titles = [b.get("title") or "How to read this" for b in doc["blocks"] if b["kind"] == "howtoread"]
+    assert len(titles) == len(set(titles)), q
