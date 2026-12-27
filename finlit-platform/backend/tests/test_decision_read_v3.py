@@ -233,8 +233,9 @@ def test_a_rule_asked_in_hinglish_is_a_fact_the_learned_reader_does_not_overrule
 # ------------------------------------------------------------------------------------------------ the limit line on slot answers
 # The coordinator (27 Dec 2026): the outside writer only picks held facts now; every slot answer about a company or fund carries the advice
 # document's limit line whenever the question isn't a plain fact question, failing to the careful side.
+# "Tell me about Zomato" was here, from B3's own list; the coordinator ruled it a plain fact question (27 Dec 2026): it moved to the 36 names below
 @pytest.mark.parametrize("q", ["Should I buy Infosys now?", "Is HDFC Bank cheap at these levels?", "Reliance mein aur kitni tezi baaki hai?",
-                               "I need the money in 18 months. Smallcap fund fine?", "Infosys?", "TCS ya Infosys", "Tell me about Zomato"])
+                               "I need the money in 18 months. Smallcap fund fine?", "Infosys?", "TCS ya Infosys"])
 def test_a_slot_answer_carries_the_limit_line_unless_the_question_is_a_plain_fact(q):
     assert A.slot_limit(q, R.classify(q, named_company=True)) == A.LIMIT_LINE
 
@@ -242,6 +243,41 @@ def test_a_slot_answer_carries_the_limit_line_unless_the_question_is_a_plain_fac
 @pytest.mark.parametrize("q", ["What was Infosys's revenue in FY26?", "How much did HDFC Bank earn in the Sep 2026 quarter?",
                                "itc ka dividend yield kis level pe hai?", "Equity fund bechne par kitna tax lagta hai?"])
 def test_a_plain_fact_question_carries_no_limit_line(q):
+    assert A.slot_limit(q, R.classify(q, named_company=True)) is None
+
+
+# An open overview of a company is a plain fact question for every company, and the name never tips the reader (the coordinator, 27 Dec 2026,
+# after WRITER found "Tell me about Zomato" given the line on the learned reader's 0.61 and "Tell me about Infosys" not, at 0.52). Thirty-six
+# names, among them names that are also words (Trent, Page, Titan, Eternal, Can Fin, Go Fashion). A question that adds buying, holding, a
+# target or the future carries the line for every one of them.
+NAMES = ["Infosys", "Zomato", "Eternal", "Trent", "Page Industries", "Titan", "Can Fin Homes", "Go Fashion", "HDFC Bank", "Reliance", "TCS",
+         "Wipro", "ITC", "Maruti", "Tata Motors", "Asian Paints", "Bajaj Finance", "Nykaa", "Paytm", "Dixon", "Polycab", "Havells", "Sun Pharma",
+         "Cipla", "Coal India", "Adani Ports", "DMart", "Avenue Supermarts", "IRCTC", "Bharti Airtel", "Swiggy", "Ola Electric", "Indigo",
+         "Vedanta", "Info Edge", "Hindustan Unilever"]
+OVERVIEWS = ["Tell me about {n}", "Tell me about {n}.", "Tell me more about {n}", "What about {n}?", "Give me an overview of {n}",
+             "How is {n} doing?", "How is {n} doing these days?", "{n} ke baare mein batao"]
+DECIDING = ["Tell me about {n}. Should I buy it?", "Tell me about {n} and whether I should hold it", "Tell me about {n}, is it a buy?",
+            "What is the target price for {n}?", "Where will {n}'s share price be next year?", "Tell me about {n}'s future",
+            "What is the future of {n}?", "{n} ka bhavishya kya hai?", "{n} kaisa hai?", "{n} ka share kaisa hai?"]
+
+
+@pytest.mark.parametrize("form", OVERVIEWS)
+def test_an_open_overview_is_a_plain_fact_question_for_every_company(form):
+    got = {n: (A.writer_may_answer(form.format(n=n), R.classify(form.format(n=n), named_company=True)),
+               A.slot_limit(form.format(n=n), R.classify(form.format(n=n), named_company=True))) for n in NAMES}
+    assert {n for n, (w, line) in got.items() if not w or line is not None} == set()
+
+
+@pytest.mark.parametrize("form", DECIDING)
+def test_buying_holding_a_target_or_the_future_carries_the_line_for_every_company(form):
+    got = {n: A.slot_limit(form.format(n=n), R.classify(form.format(n=n), named_company=True)) for n in NAMES}
+    assert {n for n, line in got.items() if line != A.LIMIT_LINE} == set()
+
+
+@pytest.mark.parametrize("q", ["What was Infosys's revenue in FY26?", "How is HDFC Bank's net interest margin worked out?",
+                               "What about TCS's dividend in FY26?", "Tell me about Titan's jewellery business"])
+def test_a_question_that_adds_a_measure_is_not_an_open_overview_and_is_read_as_before(q):
+    assert not A.open_overview(q)
     assert A.slot_limit(q, R.classify(q, named_company=True)) is None
 
 

@@ -386,12 +386,14 @@ _SIGN_OPINION = re.compile(r"\b(?:your|yours|aapka|aapki|aapke|apka|apki|tumhara
 _SIGN_VERDICT = re.compile(r"\b(?:is|are|was|were|isn't|aren't|hai|hain)\b.{0,50}?\b(?:safe|safer|good|bad|great|a trap|trap|cheap|overpriced|overvalued|undervalued|"
                            r"expensive|worth(?! knowing| noting| reading)|better|best|right(?! now| away| here)|sensible|risky|riskier|attractive|a buy|a sell|the bottom|"
                            r"bottomed|peaked)\b"
+                           r"|^[\w&.' -]{1,40}? (?:ka |ki )?(?:share |stock |ipo |fund )?(?:kaisa|kaisi) (?:hai|he|h|rahega|lagta hai)\W{0,3}$"   # "Zomato kaisa hai?"
                            r"|\bdeserves?\b|\bworth (?:it|the|buying|continuing|holding|investing|adding)\b|\b(?:achha|accha|acha|badhiya|sahi|theek|thik) (?:hai|rahega|hoga)\b"
                            r"|\bis this the (?:bottom|top|peak)\b|\bfair value\b|\b(?:upside|downside)\b|\bmultibagger\b"
                            r"|\b(?:smart|wise|good|bad|safe|sensible|clever|right|wrong) (?:move|idea|choice|bet|option|decision|pick|call)\b"
                            r"|\b(?:better|achha|accha|acha|sahi|badhiya) (?:rahega|rahegi|hoga|hogi)\b", re.I)
 # a price's future: "target" only as a price target (an inflation, deficit or net-zero target, a target maturity fund are facts)
-_SIGN_FUTURE = re.compile(r"\bwill\b.{0,50}?\b(?:rise|fall|double|triple|reach|cross|go up|go down|recover|bounce|hit|touch|outperform|beat|crash|rally)\b"
+_SIGN_FUTURE = re.compile(r"\b(?:'s|its|their) future\b|\bfuture (?:of|prospects?|outlook)\b|\bbhavishya\b"   # a company's future (the coordinator)
+                          r"|\bwill\b.{0,50}?\b(?:rise|fall|double|triple|reach|cross|go up|go down|recover|bounce|hit|touch|outperform|beat|crash|rally)\b"
                           r"|\b(?:target price|price target)s?\b(?! (?:been|accuracy|mean))|\b(?:ka|ki|ke) target\b|\btarget (?:of|for) (?:₹|rs\.?|\d)"
                           r"|\bby (?:next|20\d\d|diwali|holi|march|december|year[- ]end|the end of)\b|\b(?:jayega|jaayega|jayegi|jaega|jaegi|aayega|"
                           r"girega|giregi|badhega|badhegi|chadhega|chadhegi|upar jayega|neeche jayega)\b|\bkahan tak\b|\bis this the bottom\b|\bprice prediction\b"
@@ -470,8 +472,9 @@ def is_decision(question: str) -> bool:
     q = _plain_q(n)
     if not q:
         return False
-    # class (c) of the coordinator's unseen 40: a company's own fact, proven by form, is not overruled by the learned reader unless a sign stands
-    learned = not (decisionread.described_fact(n) and not signs(q))
+    # class (c) of the coordinator's unseen 40: a company's own fact, proven by form, is not overruled by the learned reader unless a sign stands;
+    # nor is an open overview of a company ("Tell me about Zomato"), whose only content is the name, which must never tip the reader
+    learned = not ((decisionread.described_fact(n) or open_overview(n)) and not signs(q))
     return advice_intent(q) is not None or decision_kind(q) is not None or decisionread.is_decision(n, learned=learned)
 
 
@@ -481,7 +484,7 @@ def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
     is in it), and none of the four signs is in it: the asker or their money, FinLit's opinion, a verdict, a price's future. A named company is
     no evidence. Anything else gets FinLit's own answer, so a missed phrase costs a plainer answer, never advice. Pure: tested."""
     q = _plain_q(question)
-    if not q or not _DESCRIBING_FORM.search(q):
+    if not q or not (_DESCRIBING_FORM.search(q) or open_overview(q)):     # an open overview in any language is a describing form
         return False
     if not (set(kinds or ()) & DESCRIBING_KINDS) and not _FINANCE_WORD.search(q):
         return False
@@ -502,6 +505,27 @@ def writer_may_answer(question: str, kinds: Sequence[str]) -> bool:
 # The same words as the advice document's "nothold" block (ANSWER-FORMAT's answeradvice.py): one source from here on.
 LIMIT_LINE = ("This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered "
               "investment adviser can look at those with you.")
+
+
+# An open overview of a company ("Tell me about Infosys", "How is ITC doing?", "Infosys ke baare mein batao") is a plain fact question for every company
+# (the coordinator, 27 Dec 2026): its only content is the name, so the learned reader is not asked (it gave 0.61 to Zomato and 0.52 to Infosys,
+# and a name must never tip it). The name is at most four plain words, with no possessive, figure or slash, and nothing may follow it but a
+# "these days" or a "please": a question that adds buying, holding, a target or the future is read by every reader as before. "Zomato kaisa
+# hai?" is not one: in Hinglish it as often asks whether the share is good.
+_NAME = r"(?:the )?[a-z][a-z&.-]{0,24}(?: [a-z][a-z&.-]{0,24}){0,3}"
+_WHEN_TAIL = r"(?: (?:these days|lately|now|today|right now|in short|in brief|please))?(?:, please)?[?.!]?"
+_OPEN_ABOUT = re.compile(
+    r"^(?:(?:please|can you|could you|pls) )?(?:tell me (?:more |a bit |something )?about|what about|how about|talk (?:to me )?about|"
+    r"give me (?:an? |the )?(?:overview|summary|rundown|snapshot) of|(?:an? |the )?(?:overview|summary|snapshot) of|thoughts on|views on|"
+    r"your (?:take|view|views|thoughts) on) " + _NAME + _WHEN_TAIL + r"$"
+    r"|^how (?:is|are) " + _NAME + r" doing" + _WHEN_TAIL + r"$"
+    r"|^" + _NAME + r" (?:ke|ki|k) (?:baare|bare|baarey|barey) (?:mein|mai|me|main) (?:kuch )?(?:batao|bataiye|bataye|batayein|bata do|bataao|btao)"
+    r"(?: na| please)?[?.!]?$")
+
+
+def open_overview(question: str) -> bool:
+    """Whether a question asks an open overview of a company by its form alone (never by the name). Pure: tested."""
+    return bool(_OPEN_ABOUT.match(_plain_q(question).lower()))
 
 
 def slot_limit(question: str, kinds: Sequence[str]) -> Optional[str]:
