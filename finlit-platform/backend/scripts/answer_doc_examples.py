@@ -9,7 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 from test_writer_company_block import BANK_REG, FIN  # noqa: E402
 
-from finlit.ask import answerabout, answeradvice, answercompare, answerdoc, answerfill, answermove, answerwords  # noqa: E402
+from finlit.ask import (  # noqa: E402
+    answerabout,
+    answeradvice,
+    answercompare,
+    answerconcept,
+    answerdoc,
+    answerfill,
+    answermove,
+    answerwords,
+)
 
 OUT = ROOT.parent / "docs" / "finlit-ai" / "answer-doc"
 NAMES = (("HDFCBANK", "HDFC Bank", "bank"), ("IDEA", "Vodafone Idea", False), ("ITC", "ITC", False), ("RELIANCE", "Reliance Industries", False),
@@ -45,6 +54,8 @@ def files() -> dict:
     demo = ROOT.parent / "frontend" / "public" / "demo" / "RELIANCE"            # the site's own demo company, as saved on 29 Sep 2026
     docs["move-reliance"] = answermove.move("RELIANCE", "Reliance Industries", json.loads((demo / "price-1Y.json").read_text()), None,
                                             json.loads((demo / "events.json").read_text()), "Why did Reliance fall last month?")
+    docs["concept-pe"] = answerconcept.about("What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?")
+    docs["concept-roe-roce"] = answerconcept.about("What is the difference between ROE and ROCE?")
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 
 

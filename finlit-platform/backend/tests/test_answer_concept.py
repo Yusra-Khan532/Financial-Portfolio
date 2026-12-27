@@ -1,0 +1,108 @@
+"""Questions about an idea (ask/answerconcept.py): the Glossary's own words, a made-up example told as one, and never a wrong kind of answer."""
+import copy
+import json
+
+import pytest
+from test_answer_about import HELD
+from test_answer_fill import block
+
+from finlit.ask import answerconcept as C
+from finlit.ask import answerdoc as D
+from finlit.ask import answersend as S
+from finlit.ask import cards
+from finlit.ask.pages import glossary_terms
+
+PE = "I am new to investing. What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?"
+
+
+def test_a_ratio_is_defined_worked_through_and_read_for_the_companies_asked_about():
+    doc = C.about(PE)
+    assert D.validate(doc) == [] and doc["type"] == "concept" and doc["cells"] == {} and doc["private"] is False
+    kinds = [b["kind"] for b in doc["blocks"]]
+    assert kinds == ["verdict", "definition", "table", "table", "howtoread", "sources", "followups"]
+    d = block(doc, "definition")
+    assert d["formula"] == "P/E = Share price \u00f7 EPS" and d["example"].endswith("= 15.") and "Example (made-up figures)" in D.to_text(doc)
+    assert [r["cells"]["kind"]["text"] for r in block(doc, "table")["rows"]] == ["IT company", "Bank or finance company"]
+    assert "cheap" not in D.to_text(doc) and "expensive" not in D.to_text(doc)
+
+
+@pytest.mark.parametrize("tid", list(C.READING))
+def test_every_measure_with_its_own_reading_makes_a_sound_document(tid):
+    t = next(x for x in glossary_terms() if x["id"] == tid)
+    doc = C.term(t)
+    assert D.validate(doc) == [] and len(block(doc, "table")["rows"]) == 3
+    jsonschema = pytest.importorskip("jsonschema")
+    jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
+
+
+def test_no_entry_of_the_glossary_breaks_the_filler_and_most_make_a_document():
+    docs = [C.term(t) for t in glossary_terms()]
+    sound = [d for d in docs if d and D.validate(d) == []]
+    assert len(sound) > 0.85 * len(docs)
+    assert not any(C._JUDGES.search(b["text"]) for d in sound for b in d["blocks"] if b["kind"] in ("howtoread", "definition") and d["subject"]["id"] not in C.READING)
+
+
+def test_two_terms_stand_side_by_side_and_nothing_is_told_twice():
+    doc = C.about("What is the difference between ROE and ROCE?")
+    assert D.validate(doc) == []
+    t = block(doc, "table")
+    assert [c["label"] for c in t["columns"]] == ["", "ROE", "ROCE"] and all("text" in v for r in t["rows"] for v in r["cells"].values())
+    ex = [b for b in doc["blocks"] if b["kind"] == "definition"]
+    assert len(ex) == 2 and all(b["text"].endswith("worked through once.") and b["example"] for b in ex)
+
+
+@pytest.mark.parametrize("q", ["What do promoter pledging and promoter selling tell an investor? Give recent Indian examples with dates.",
+                               "What is a REIT in India, and which one has paid the most?", "What is a zzyzx ratio?", ""])
+def test_a_question_that_asks_for_more_than_the_glossary_holds_keeps_its_plain_answer(q):
+    assert C.about(q) is None
+
+
+def both(lower=0.6, profit=None):
+    whole = copy.deepcopy(HELD["TITAN"]["fin"])
+    whole["meta"] = {**(whole.get("meta") or {}), "statement": "consolidated"}
+    alone = copy.deepcopy(whole)
+    alone["meta"]["statement"] = "standalone"
+    rows = alone["quarterly"]["pl"]["rows"]
+    for k in rows:
+        by = (profit or lower) if k == "net_profit" else lower
+        rows[k] = [None if v is None else round(v * by, 2) for v in rows[k]] if isinstance(rows[k], list) else rows[k]
+    return alone, whole
+
+
+ENTRY = cards.term_of("Consolidated and standalone results")
+
+
+def test_a_company_s_results_on_both_bases_with_the_gap_worked_out():
+    doc = C.bases("Titan Company", "TITAN", *both(), ENTRY)
+    assert D.validate(doc) == []
+    c = doc["cells"]
+    assert c["rest.rev"]["value"] == pytest.approx(c["all.rev.now"]["value"] - c["one.rev.now"]["value"], abs=0.02)
+    assert (c["one.rev.now"]["basis"], c["all.rev.now"]["basis"]) == ("standalone", "consolidated") and c["one.rev.now"]["source"] != c["all.rev.now"]["source"]
+    text = D.to_text(doc)
+    assert "The group's profit is higher than the parent's own." in text and "can't say which part of the group" in text
+    assert "lower than the parent's own" in D.to_text(C.bases("Titan Company", "TITAN", *both(profit=1.4), ENTRY))
+
+
+def test_both_bases_are_needed_and_for_the_same_quarter():
+    alone, whole = both()
+    assert C.bases("T", "TITAN", whole, whole, ENTRY) is None and C.bases("T", "TITAN", None, whole, ENTRY) is None          # the group's figures sent twice are never told as both
+    late = copy.deepcopy(alone)
+    pl = late["quarterly"]["pl"]
+    pl["periodEnds"], pl["periods"] = pl["periodEnds"][:-1], pl["periods"][:-1]
+    assert C.bases("T", "TITAN", late, whole, ENTRY) is None
+
+
+async def test_the_send_path_reads_both_bases_only_for_the_question_that_asks(monkeypatch):
+    alone, whole = both()
+
+    class GW:
+        async def json(self, path, params=None, **k):
+            return (alone if (params or {}).get("statement") == "standalone" else whole) if path.endswith("/financials") else {"profile": {"name": "Titan Company Limited"}} if path == "/api/stocks/TITAN" else None
+
+    async def named(gw, q, limit=2):
+        return ["TITAN"] if "Titan" in q else []
+    monkeypatch.setattr(S.companies, "named_in", named)
+    doc = await S.build(GW(), "Explain the difference between standalone and consolidated results, using Titan as the example.")
+    assert doc["type"] == "concept" and "rest.np" in doc["cells"]
+    assert (await S.build(GW(), PE))["type"] == "concept"
+    assert await S.build(GW(), "What is a REIT in India, and how have Titan's payouts compared with a bank fixed deposit?") is None

@@ -14,10 +14,24 @@ from typing import Any, AsyncIterator, Awaitable, Callable, Dict, Optional
 
 from starlette.responses import StreamingResponse
 
-from . import answerabout, answeradvice, answercompare, answerdoc, answerfill, answerlenders, answermove, answerplan, companies, explainswitch, reasons, routing
+from . import (
+    answerabout,
+    answeradvice,
+    answercompare,
+    answerconcept,
+    answerdoc,
+    answerfill,
+    answerlenders,
+    answermove,
+    answerplan,
+    companies,
+    explainswitch,
+    reasons,
+    routing,
+)
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("advice", "results", "comparison", "overview", "change", "lately", "move")
+FILLED = ("advice", "concept", "results", "comparison", "overview", "change", "lately", "move")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -68,7 +82,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         sent = str(page_symbol).upper()
         page = next((s for s in known if s.upper() == sent), "")
     syms = [page] * bool(page and page not in named) + named
-    if plan["type"] == "move":
+    if plan["type"] == "concept":
+        doc = await _bases(gw, named[0], question) if len(named) == 1 else answerconcept.about(question) if not named else None
+    elif plan["type"] == "move":
         doc = await _moved(gw, syms[0], question) if len(syms) == 1 else None
     elif len(syms) > 1 and (plan["type"] in ("results", "comparison") or split):
         who = await asyncio.gather(*(_company(gw, s, pool, ratios=True) for s in syms))
@@ -115,6 +131,18 @@ def _name(stock: Any, sym: str) -> str:
     for end in (" Limited", " Ltd.", " Ltd", " (India)"):               # "Dixon Technologies (India) Limited" is known as Dixon Technologies
         name = name.removesuffix(end)
     return name
+
+
+async def _bases(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
+    """"The difference between standalone and consolidated results, using Tata Steel": the only idea answered with a company yet."""
+    from .cards import term_of
+    t = term_of("Consolidated and standalone results")
+    if not answerconcept.BASES.search(question) or not t:
+        return None
+    alone, whole, stock, sector = await asyncio.gather(
+        _read(gw, f"/api/stocks/{sym}/financials", "The standalone statements", {"statement": "standalone"}), _read(gw, f"/api/stocks/{sym}/financials", "The financial statements"),
+        _read(gw, f"/api/stocks/{sym}", f"The company {sym}"), _read(gw, f"/api/taxonomy/company/{sym}", "The classification"))
+    return answerconcept.bases(_name(stock, sym), sym, alone, whole, t, KIND_OF.get(str((sector or {}).get("industry") or ""), False))
 
 
 async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
