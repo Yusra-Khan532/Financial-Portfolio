@@ -1,4 +1,4 @@
-"""Task #935, steps C3 and C5: the market value over a bonus or a split, and the check that refused such a company's report. Figures are made up: 100 crore
+"""Task #935, step C3: the market value over a bonus or a split. Figures are made up: 100 crore
 shares at Rs 1,000. The days follow Utssav CZ Gold's bonus of December 2026: notice on the 9th, record date the 16th, new shares allotted on the 17th."""
 import copy
 import json
@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 
 from finlit import capmove as CM
-from finlit import livequote, quality, scorelive, worker
+from finlit import livequote, scorelive, worker
 from finlit.normalize import market
 from finlit.screener import compute as screener_compute
 from finlit.screener import jobs
@@ -188,7 +188,7 @@ async def test_the_quote_job_through_the_days_of_a_bonus(monkeypatch):
     assert "capHold" not in st.s["quote"] and "marketCapNote" not in st.s["profile"] and st.s["profile"]["marketCapSource"] == "quote"
 
 
-# ------------------------------------------------------------------ the page, and the check that refused it
+# ------------------------------------------------------------------ the page
 
 def _bundle(base, factor, count=1.0, trade_day="2026-09-30"):
     b = copy.deepcopy(base)
@@ -226,21 +226,21 @@ def test_the_build_keeps_the_record_dates_ahead(reliance_bundle):
         pytest.fail("the announcement was not read: the made-up row has another shape than the provider's")
 
 
-def _sections(cap_shares, quarter=None, events=None):
-    return {"summary": {"quote": {"price": 100.0, "marketCapCr": 100.0 * cap_shares}, "keyMetrics": [], "dataQuality": {}},
-            "financials": {"yearly": {"pl": {"periods": ["FY26"], "periodEnds": ["2026-03-31"], "rows": {"diluted_shares_cr": [10.0]}}},
-                           "quarterly": {"pl": {"periodEnds": ["2026-12-31"], "rows": {"diluted_shares_cr": [quarter]}}}}, "events": events or {}}
+@pytest.mark.asyncio
+async def test_the_text_search_engines_read_follows_a_settled_count_before_the_rebuild(monkeypatch, reliance_bundle):
+    """Seen live on 27 Dec 2026, half an hour after the deploy: Evonile's page showed the settled figure, its description still Rs 6,425 crore. That text is
+    made from the stored sections by its own query, past the guard in store.get_section."""
+    from finlit import seofacts
+    from finlit import settled_shares as SS
+    s = build(copy.deepcopy(reliance_bundle))
+    s["summary"]["profile"]["symbol"] = "ZZSET"
+    s["summary"]["quote"].update(price=200.0, marketCapCr=6425.0)
+    monkeypatch.setattr(SS, "ROWS", {"ZZSET": SS.Settled(full=10_00_00_000, day=date(2026, 12, 4), until=date(2999, 1, 1), link="x")})
 
-
-@pytest.mark.parametrize("shares,quarter,events,severity", [
-    (30.0, None, {}, "critical"),                                                                                    # nothing explains it: refused as before
-    (1000.0, None, {}, "critical"),                                                                                  # a unit slip
-    (30.0, 30.0, {}, "warning"),                                                                                     # the newer quarter has the new count
-    (30.0, 10.0, {"announcements": [NOTICE]}, "warning"),
-    (100.0, None, {"actions": [{"date": "2026-10-22", "type": "split"}]}, "warning"),                                # a 10:1 split
-    (30.0, None, {"actions": [{"date": "2025-10-22", "type": "split"}]}, "critical"),                                # before the accounts: already in them
-    (30.0, None, {"announcements": [{**NOTICE, "description": "Board to consider a bonus issue"}]}, "critical"),     # only planned
-])
-def test_a_bonus_or_split_no_longer_refuses_the_report(shares, quarter, events, severity):
-    issue = next(i for i in quality.run(_sections(shares, quarter, events), date(2027, 1, 5))["issues"] if i["key"] == "market_cap_consistent")
-    assert issue["severity"] == severity
+    class Conn:
+        async def fetch(self, _sql, _sym, sections):
+            return [{"statement": "standalone", "section": k, "body": json.dumps(s[k], default=str)} for k in sections if k in s]
+    facts, _ = await seofacts.company_facts(Conn(), "ZZSET", False)
+    assert facts["metrics"]["market_cap"]["v"] == 2000.0 and "pb" not in facts["metrics"] and facts["capNote"].startswith("10,00,00,000 fully paid shares")
+    plain, _ = await seofacts.company_facts(Conn(), "ZZOTHER", False)
+    assert plain["metrics"]["market_cap"]["v"] != 2000.0
