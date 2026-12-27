@@ -30,13 +30,19 @@
   "Price index": "An index that tracks share prices alone; dividends are left out."
  },
  "questions": [
-  "How often does the market fall 10% or more in a year?"
+  "How often does the market fall 10% or more in a year?",
+  "Why do correlations rise in a crisis?"
  ],
  "ai_answers": [
   {
    "q": "How often does the market fall 10% or more in a year?",
    "a": "In 3 of the last 5 calendar years (2022, 2024, 2026); 3 separate falls of 10% or more, each 15–17% deep (22 Dec 2021 to 22 Dec 2026).",
    "src": "From How often the market falls 10% › Year by year · FinLit, Nifty 50 closes"
+  },
+  {
+   "q": "Why do correlations rise in a crisis?",
+   "a": "Correlations rise in a crisis because the same few forces move most prices at once: investors cut risk together and raise cash from whatever can be sold quickly.",
+   "src": "From How often the market falls 10% or more › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how often the market falls.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details><details class=\"kd-dd\"><summary>Why do correlations rise in a crisis?</summary><div><p>Correlations rise in a crisis because the same few forces move most prices at once: investors cut risk together and raise cash from whatever can be sold quickly. Margin calls and redemptions force some of that selling, and foreign money leaves a market as a whole rather than share by share. So spreading money across many shares of one market does least just when a fall is deepest, and correlations measured over calm years understate how closely assets move together in a fall. Assets driven by different forces can still move apart, but no mix is shown to do so in every crisis. What to watch: how the shares in a portfolio moved in the falls of 10% or more listed above, not only in calm years.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 90
+   "words": 224
   },
   {
    "no": 6,

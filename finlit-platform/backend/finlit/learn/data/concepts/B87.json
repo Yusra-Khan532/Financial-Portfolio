@@ -31,13 +31,19 @@
  },
  "questions": [
   "How has the rupee done against the dollar, euro and yuan over 10 years?",
-  "Why is a rise in rupees per dollar a fall in the rupee?"
+  "Why is a rise in rupees per dollar a fall in the rupee?",
+  "What is the impossible trinity in international economics?"
  ],
  "ai_answers": [
   {
    "q": "How has the rupee done against the dollar, euro and yuan over 10 years?",
    "a": "Weaker against all three, 16 Dec 2016 to 18 Dec 2026: ₹ per dollar +36.1%, per euro +39.2%, per yuan +41.3% (Federal Reserve H.10; crosses FinLit's).",
    "src": "From The rupee against the dollar, euro and yuan › Ten years · Federal Reserve"
+  },
+  {
+   "q": "What is the impossible trinity in international economics?",
+   "a": "The impossible trinity says a country can't have all three of a fixed exchange rate, free movement of capital and an interest rate set for its own economy; it can have any two.",
+   "src": "From The rupee against the dollar, euro and yuan over ten years › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -91,11 +97,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the rupee's ten years.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How has the rupee done against the dollar, euro and yuan over 10 years?</summary><div><p>It weakened against all three. From 16 Dec 2016 to 18 Dec 2026 a dollar went from ₹67.82 to ₹92.31 (+36.1%), a euro from ₹70.91 to ₹98.71 (+39.2%) and a yuan from ₹9.75 to ₹13.77 (+41.3%); put the other way, the rupee lost 26.5%, 28.2% and 29.2% of its value against them, about 3.1%, 3.4% and 3.5% a year. Source: the Federal Reserve's H.10 rates; the euro and yuan in rupees are FinLit's cross of the Fed's dollar rates.</p></div></details><details class=\"kd-dd\"><summary>Why is a rise in rupees per dollar a fall in the rupee?</summary><div><p>Because more rupees are needed for each dollar. If a dollar costs ₹67.82 and later ₹92.31, each rupee is worth 1 ÷ 67.82 = 0.0147 dollars at first and 1 ÷ 92.31 = 0.0108 later: 26.5% less. The percentage rise in rupees per dollar (36.1%) is larger than the rupee's percentage fall, because the two are worked on different bases.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How has the rupee done against the dollar, euro and yuan over 10 years?</summary><div><p>It weakened against all three. From 16 Dec 2016 to 18 Dec 2026 a dollar went from ₹67.82 to ₹92.31 (+36.1%), a euro from ₹70.91 to ₹98.71 (+39.2%) and a yuan from ₹9.75 to ₹13.77 (+41.3%); put the other way, the rupee lost 26.5%, 28.2% and 29.2% of its value against them, about 3.1%, 3.4% and 3.5% a year. Source: the Federal Reserve's H.10 rates; the euro and yuan in rupees are FinLit's cross of the Fed's dollar rates.</p></div></details><details class=\"kd-dd\"><summary>Why is a rise in rupees per dollar a fall in the rupee?</summary><div><p>Because more rupees are needed for each dollar. If a dollar costs ₹67.82 and later ₹92.31, each rupee is worth 1 ÷ 67.82 = 0.0147 dollars at first and 1 ÷ 92.31 = 0.0108 later: 26.5% less. The percentage rise in rupees per dollar (36.1%) is larger than the rupee's percentage fall, because the two are worked on different bases.</p></div></details><details class=\"kd-dd\"><summary>What is the impossible trinity in international economics?</summary><div><p>The impossible trinity says a country can't have all three of a fixed exchange rate, free movement of capital and an interest rate set for its own economy; it can have any two. With capital free, a rate set below other countries' sends money out and one above draws it in, and that flow moves the currency, so a fixed rate gives way unless the central bank spends reserves or limits the flows. Euro area members show one choice: a single currency among themselves and free capital, with interest rates set by the ECB for the area as a whole. Many economies sit between the corners, with capital partly managed and a currency that moves but not freely. What to watch: the currency, the reserves and the policy rate together, as the ten years above show for the rupee.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 166
+   "words": 313
   },
   {
    "no": 5,

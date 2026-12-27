@@ -31,7 +31,8 @@
  },
  "questions": [
   "What happens to returns if you miss the 10 best days in the market?",
-  "Are the best and worst days in the market close together?"
+  "Are the best and worst days in the market close together?",
+  "Is it better to stay invested or move to cash before a correction?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "Are the best and worst days in the market close together?",
    "a": "Six of the Nifty 50's 10 best days in five years came within five trading days of one of its 10 worst.",
    "src": "From Missing the market's best days › The best and worst days · FinLit"
+  },
+  {
+   "q": "Is it better to stay invested or move to cash before a correction?",
+   "a": "Moving to cash before a correction pays only if both the exit and the return are timed well, and FinLit's Nifty 50 figures show what missing the market's best days cost.",
+   "src": "From Missing the market's best days › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -110,11 +116,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about the market's best and worst days.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What happens to returns if you miss the 10 best days in the market?</summary><div><p>In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.</p></div></details><details class=\"kd-dd\"><summary>Are the best and worst days in the market close together?</summary><div><p>Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What happens to returns if you miss the 10 best days in the market?</summary><div><p>In the five years from 22 Dec 2021 to 22 Dec 2026, the Nifty 50 rose 50.2% over 1,231 trading days. Leaving out its 10 best days, the rise was 11.3%; leaving out the 20 best, it fell 10.2%. Six of those 10 best days came within five trading days of one of the 10 worst, so the best days mostly arrived in the most turbulent weeks. These are FinLit's figures from the index's daily closes, without dividends.</p></div></details><details class=\"kd-dd\"><summary>Are the best and worst days in the market close together?</summary><div><p>Mostly, in the Nifty 50's last five years: six of its 10 best days came within five trading days of one of its 10 worst (22 Dec 2021 to 22 Dec 2026). The largest fall, -5.93% on 4 Jun 2024, was followed the next day by a rise of 3.36%, one of the 10 best.</p></div></details><details class=\"kd-dd\"><summary>Is it better to stay invested or move to cash before a correction?</summary><div><p>Moving to cash before a correction pays only if both the exit and the return are timed well, and FinLit's Nifty 50 figures show what missing the market's best days cost. From 22 Dec 2021 to 22 Dec 2026 the index rose 50.2%, but only 11.3% without its 10 best days, and it fell 10.2% without its 20 best. Six of the 10 best days came within five trading days of one of the 10 worst, so the days a cash holder misses tend to come just after the falls being avoided. These are price returns: they leave out dividends, taxes and the interest cash would have earned. What to watch: how often the index falls 10% or more, on the page on corrections.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 158
+   "words": 295
   },
   {
    "no": 6,

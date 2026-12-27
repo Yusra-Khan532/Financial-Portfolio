@@ -30,13 +30,19 @@
   "Provisional": "A first figure that DGCI&S may revise as more shipping records arrive."
  },
  "questions": [
-  "Which markets are growing fastest for Indian engineering goods?"
+  "Which markets are growing fastest for Indian engineering goods?",
+  "What is comparative advantage, and why do countries trade?"
  ],
  "ai_answers": [
   {
    "q": "Which markets are growing fastest for Indian engineering goods?",
    "a": "Among markets over US$500 mn in Apr–Oct 2026: Oman +127.6%, Malaysia +99.0%, Sri Lanka +94.9%; all markets +22.3%.",
    "src": "From Engineering exports by market › Fastest growing · DGCI&S, FinLit grouping"
+  },
+  {
+   "q": "What is comparative advantage, and why do countries trade?",
+   "a": "Comparative advantage means a country gains from trade by making what costs it least in other goods given up, compared with other countries, even when another country is better at making everything.",
+   "src": "From Engineering exports by market › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +110,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on India's engineering exports by market.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Which markets are growing fastest for Indian engineering goods?</summary><div><p>Among the 36 markets that took at least US$500 million of India's engineering exports in April–October 2026, the fastest growing on a year earlier were Oman (+127.6%), Malaysia (+99.0%), Sri Lanka (+94.9%), China (+64.1%), Indonesia (+58.8%), by FinLit's grouping of DGCI&S principal commodities (provisional, read 23 Dec 2026). All markets together took US$80.84 bn, +22.3%. DGCI&S publishes no engineering goods group by country; FinLit's grouping and its 32 codes are listed here.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which markets are growing fastest for Indian engineering goods?</summary><div><p>Among the 36 markets that took at least US$500 million of India's engineering exports in April–October 2026, the fastest growing on a year earlier were Oman (+127.6%), Malaysia (+99.0%), Sri Lanka (+94.9%), China (+64.1%), Indonesia (+58.8%), by FinLit's grouping of DGCI&S principal commodities (provisional, read 23 Dec 2026). All markets together took US$80.84 bn, +22.3%. DGCI&S publishes no engineering goods group by country; FinLit's grouping and its 32 codes are listed here.</p></div></details><details class=\"kd-dd\"><summary>What is comparative advantage, and why do countries trade?</summary><div><p>Comparative advantage means a country gains from trade by making what costs it least in other goods given up, compared with other countries, even when another country is better at making everything. As a worked example on assumed figures, country A can make 10 machines or 20 shirts in a day and country B 4 machines or 16 shirts: A is better at both, but a machine costs A 2 shirts and B 4, so A gains by making machines and B by making shirts, and trading lets both end up with more of each than working alone. Countries also trade because of scale, different resources and different tastes, and tariffs and transport costs eat into the gain. What to watch: which goods a country's exports lean to, as the table above shows for engineering goods.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 81
+   "words": 226
   },
   {
    "no": 6,

@@ -31,13 +31,19 @@
   "Needs method": "Working out cover from what the family would need, rather than from a multiple of income."
  },
  "questions": [
-  "How much term life cover do I need?"
+  "How much term life cover do I need?",
+  "Why do advisers prefer term insurance to endowment or ULIP plans?"
  ],
  "ai_answers": [
   {
    "q": "How much term life cover do I need?",
    "a": "It depends on each household; FinLit recommends no amount. The needs method: family spending valued today, plus loans and goals, minus savings and cover; FinLit's example gives about ₹1.74 crore.",
    "src": "From Term life cover › The method · FinLit"
+  },
+  {
+   "q": "Why do advisers prefer term insurance to endowment or ULIP plans?",
+   "a": "The usual reason given is that all of a term plan's premium buys life cover, while an endowment or ULIP plan puts part of each premium into savings or investments, so the same premium buys a smaller sum assured.",
+   "src": "From Term life cover › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -105,11 +111,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on how much term life cover a family would need.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much term life cover do I need?</summary><div><p>Cover needed = the family's future spending valued today + loans outstanding + future goals − savings − cover already held; the spending part is its yearly spending for the years it must be met, allowing for inflation and for what the money earns. It depends on your own household's figures, and FinLit recommends no amount. As an illustration only, on assumed figures (spending ₹6.0 lakh a year for 25 years, an assumed 6% inflation and 7% return, ₹30.0 lakh of loans, ₹25.0 lakh of goals, ₹15.0 lakh saved), the formula gives about ₹1.74 crore.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much term life cover do I need?</summary><div><p>Cover needed = the family's future spending valued today + loans outstanding + future goals − savings − cover already held; the spending part is its yearly spending for the years it must be met, allowing for inflation and for what the money earns. It depends on your own household's figures, and FinLit recommends no amount. As an illustration only, on assumed figures (spending ₹6.0 lakh a year for 25 years, an assumed 6% inflation and 7% return, ₹30.0 lakh of loans, ₹25.0 lakh of goals, ₹15.0 lakh saved), the formula gives about ₹1.74 crore.</p></div></details><details class=\"kd-dd\"><summary>Why do advisers prefer term insurance to endowment or ULIP plans?</summary><div><p>The usual reason given is that all of a term plan's premium buys life cover, while an endowment or ULIP plan puts part of each premium into savings or investments, so the same premium buys a smaller sum assured. A term plan pays only if the insured person dies within the term; an endowment or ULIP plan also pays at maturity, after its charges. Comparing them rests on two things: how much cover each premium buys, set against the need worked out above, and what the saving part returns after charges, set against keeping that money elsewhere. FinLit doesn't say which to choose. What to watch: the sum assured against the family's need, and the charges in the plan's benefit illustration.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 103
+   "words": 235
   },
   {
    "no": 6,
