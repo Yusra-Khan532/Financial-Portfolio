@@ -20,6 +20,8 @@ ROWS = [{"code": 3, "name": "Alpha  Liquid Fund", "amc": "Alpha Mutual Fund", "c
         {"code": 2, "name": "Alpha <Mid> Cap Fund", "amc": "Alpha Mutual Fund", "category": "Equity Scheme - Mid Cap Fund"},
         {"code": 4, "name": "Beta Flexi Cap Fund", "amc": "beta & Sons Mutual Fund", "category": "Equity Scheme - Flexi Cap Fund"}]
 
+OTHERS = [{"code": 5, "name": "ALPHA OLD BOND FUND", "amc": "Alpha Mutual Fund", "category": "Debt Scheme - Liquid Fund", "plan": "Regular", "option_class": "IDCW", "option_label": "Monthly IDCW"}]
+
 
 class Pool:
     def __init__(self, rows=None, fail=False):
@@ -36,6 +38,8 @@ class Pool:
                 return False
 
             async def fetch(self, q, *a):
+                if q == fundhouses.OTHERS_SQL:            # task #922: read with the list, not counted
+                    return OTHERS
                 pool.reads += 1
                 if pool.fail:
                     raise RuntimeError("database away")
@@ -52,6 +56,15 @@ def test_the_houses_are_a_to_z_with_their_funds_by_type():
     assert list(h) == ["alpha", "beta-sons"] and h["alpha"]["count"] == 3
     assert [(g["label"], [f["code"] for f in g["funds"]]) for g in h["alpha"]["groups"]] == [("Equity", [1, 2]), ("Debt", [3])]     # the read is A to Z by name
     assert h["alpha"]["groups"][1]["funds"][0]["name"] == "Alpha Liquid Fund"
+
+
+def test_a_fund_without_a_direct_growth_plan_has_a_link_and_is_not_counted():
+    """Task #922: such a fund's pages were linked from no page."""
+    h = fundhouses.houses_of(ROWS, OTHERS)["alpha"]
+    assert h["count"] == 3 and h["others"] == [{"code": 5, "name": "Alpha Old Bond Fund Regular Monthly IDCW", "category": "Liquid"}]
+    body = seo.render_fund_house(BASE, h).body
+    assert '<h2>Funds without a Direct Growth plan (1)</h2><ul><li><a href="/funds/5">Alpha Old Bond Fund Regular Monthly IDCW</a>' in body and "has 3 funds on FinLit in the Direct plan" in body
+    assert "without a Direct Growth plan" not in seo.render_fund_house(BASE, fundhouses.houses_of(ROWS)["alpha"]).body
 
 
 def test_every_house_finlit_reads_has_its_own_address():
@@ -124,19 +137,24 @@ from test_integration import ingested, store  # noqa: E402,F401
 async def test_the_houses_hold_exactly_the_sitemap_s_funds_and_the_route_is_not_read_as_a_scheme_code(app):  # noqa: F811
     pool = app.state.store.pool
     async with pool.acquire() as conn:
-        await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 990001 AND 990005")
+        await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 990001 AND 990009")
         await conn.executemany("INSERT INTO mf_schemes (code, name, amc, scheme_type, category, plan, option_class, family, active, isin) VALUES ($1, $2, 'Zeta Mutual Fund', "
                                "'Open Ended', 'Equity Scheme - Large Cap Fund', $3, $4, 'zeta', $5, $6)",
                                [(990001, "Zeta Large Cap Fund", "Direct", "Growth", True, None), (990002, "Zeta Large Cap Fund", "Regular", "Growth", True, None),
                                 (990003, "Zeta Large Cap Fund", "Direct", "IDCW", True, None), (990004, "Zeta Old Fund", "Direct", "Growth", False, None)])
+        await conn.execute("INSERT INTO mf_schemes (code, name, amc, scheme_type, category, plan, option_class, option_label, family, active) SELECT * FROM (VALUES "
+                           "(990006, 'Zeta Bond', 'Zeta Mutual Fund', 'Open Ended', 'Debt Scheme - Liquid Fund', 'Direct', 'IDCW', 'IDCW', 'zeta b', true), "
+                           "(990007, 'Zeta Bond', 'Zeta Mutual Fund', 'Open Ended', 'Debt Scheme - Liquid Fund', 'Regular', 'Growth', 'Growth', 'zeta b', true), "
+                           "(990008, 'Zeta Bond', 'Zeta Mutual Fund', 'Open Ended', 'Debt Scheme - Liquid Fund', 'Direct', 'Growth', 'Growth', 'zeta b', false)) v")
     try:
         app.state.fund_houses = None
         async with new_client(app) as c:
             r = await c.get("/api/mf/houses/zeta")
             assert r.status_code == 200, r.text
             assert [f["code"] for g in r.json()["groups"] for f in g["funds"]] == [990001]
+            assert [(f["code"], f["name"]) for f in r.json()["others"]] == [(990007, "Zeta Bond Regular Growth")]      # task #922: one plan of a fund with no live Direct Growth
             assert any(h["slug"] == "zeta" and h["count"] == 1 for h in (await c.get("/api/mf/houses")).json()["houses"])
     finally:
         async with pool.acquire() as conn:
-            await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 990001 AND 990005")
+            await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 990001 AND 990009")
         app.state.fund_houses = None

@@ -909,7 +909,8 @@ def render_fund_house(base: str, h: Dict[str, Any]) -> Rendered:
     first = f"{name} has {n} {funds} on FinLit in the Direct plan with the Growth option: {kinds}."
     desc = _fit(first, "Open any for its NAV, returns, risk and cost.", "Information only.")
     lead = "".join(f"<h2>{_e(g['label'])} ({len(g['funds'])})</h2><ul>" + "".join(
-        f'<li><a href="/funds/{f["code"]}">{_e(f["name"])}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>" for g in h["groups"])
+        f'<li><a href="/funds/{f["code"]}">{_e(display_name(f["name"]))}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>"
+        for g in h["groups"] + ([{"label": fundnames.OTHERS, "funds": h["others"]}] if h.get("others") else []))
     paras = [first, "Each name opens the fund's page: its NAV, past returns, risk, size and expense ratio, each with its date. The Regular plan and the payout options are linked from there.",
              "The list is A to Z within each type, not a ranking."]
     ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, "/" + path)]),

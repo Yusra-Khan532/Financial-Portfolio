@@ -11,6 +11,7 @@ from typing import Any, Dict, Iterable
 from .display_name import display_name
 
 BRAND = "FinLit"
+OTHERS = "Funds without a Direct Growth plan"      # their group on a fund house's page (fundhouses.py)
 GOOD, MOST = 60, 70          # characters of a title: aimed at, and allowed before words are given up
 
 # What AMFI's scheme names carry in brackets that is not the fund's name: a former name, or a note on segregated portfolios
