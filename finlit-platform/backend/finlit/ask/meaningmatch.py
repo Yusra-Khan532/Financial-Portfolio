@@ -26,6 +26,12 @@ DATA = Path(__file__).resolve().parent.parent / "kpireg" / "meaning"
 # the naive Bayes probability floor and lead, set by leave-one-out on the tuning two-thirds only (wrong at most 3% there); the held-out third
 # is reported by tests/test_meaning_match.py and never tuned on
 FLOOR, MARGIN = 0.2, 0.35
+# a lead within a pair the data lists as confused with each other ("confused_with": pcr and credit cost, car and cet1, operating profit and
+# revenue) below this gives none (the coordinator, 27 Dec 2026, rule 3). Measured by leave-one-out on the bank file's 322 measure phrasings:
+# every wrong pick of the model sat inside such a pair, at leads of 0.50 to 0.77, among right picks at 0.47 to 0.65: the lead does not
+# separate them. At 0.55 two of the three wrong picks go, and 19 of the 227 right picks become none (12 of them gross NPA, which the
+# explainer's bad-loans rule still answers with gross and net NPA).
+PAIR_MARGIN = 0.55
 
 _STOP = set("""a an the of in on for to at by with and or but is are was were be been being do does did has have had it its it's this that these those
 i me my we our you your he she they them their what which who whom how much many when where why there here as from into about than then so
@@ -285,42 +291,87 @@ _JAWS = re.compile(r"\b(?:income|revenue|sales|earnings|kamai)\b.{0,40}?\b(?:fas
                    r"\bcost[- ]to[- ]income\b|\bcushion\b.{0,30}?\bshrink\w*\b")
 
 
+# A match by meaning only (grade "meant") never stands when the question holds a word of a kind the measure can't hold (the coordinator,
+# 27 Dec 2026, rule 2). Kinds, not one question's words; literals and bounded gaps only (CodeQL).
+# an amount unit: a ratio can't be said in rupees, crore or lakh, nor counted ("how many", but not "how many of its deposits", a share)
+_UNIT = re.compile(r"\bin (?:rupees|rs|inr|crores?|lakhs?|cr)\b|\b(?:rupees|crores?|lakhs?|cr)\b|\brs\.? ?\d|₹|\bhow many\b(?! of\b)|"
+                   r"\bkitne rupa(?:ye|iye|ee)\b")
+# an addition in the period (new, fresh, slipped, added): a flow of things no ratio of the file holds
+_ADDED = re.compile(r"\b(?:new|fresh|additional|incremental|naye|nayi|naya)\b(?: [a-z]+)? (?:bad loans?|npas?|loans?|slippages?|defaults?|"
+                    r"deposits?|accounts?|customers?|borrowers?|branches)\b|\bslipp(?:ed|age|ages|ing)\b|\badd(?:ed|itions?) (?:to|in)\b|"
+                    r"\bturned bad\b|\bwent bad\b")
+# two things set against each other ("lend more than it takes in deposits"): no single measure answers it; a period after "than" is one
+# measure's own past ("higher than last year"), which stays
+_TWO = re.compile(r"\b(?:more|less|higher|lower|bigger|smaller|greater|fewer)\b (?:than|then)\b(?! (?:the |a |in |its |it was |it did )?"
+                  r"(?:last|previous|prior|year|quarter|before|earlier|ago|q[1-4]|fy|\d))|\bexceeds?\b|\boutstrips?\b|\bzyada .{0,20}?\bse\b")
+
+
+def refused_kind(question: str, mid: str) -> Optional[str]:
+    """Why a match by meaning can't stand for this measure, by the kind of a word in the question, else None. Pure: tested."""
+    low = " ".join((question or "").lower().split())
+    ratio = mid not in AMOUNTS
+    if ratio and not _SHARE.search(low) and _UNIT.search(low):
+        return "an amount asked (a unit or a count); a ratio can't answer it"
+    if ratio and _ADDED.search(low):
+        return "an addition in the period asked (new, fresh, slipped); no ratio of the file holds it"
+    if _TWO.search(low):
+        return "two things set against each other; no single measure answers it"
+    return None
+
+
+def near_pair(industry: str, ranked: Sequence[Tuple[float, str]]) -> bool:
+    """The first two picks are a pair the data lists as confused, and the lead is under PAIR_MARGIN. Pure apart from the data files."""
+    if len(ranked) < 2:
+        return False
+    (p1, a), (p2, b) = ranked[0], ranked[1]
+    cw = {m["id"]: set(m.get("confused_with") or []) for m in entries(industry)}
+    return (b in cw.get(a, set()) or a in cw.get(b, set())) and p1 - p2 < PAIR_MARGIN
+
+
 def match(question: str, industry: str, held: Optional[Iterable[str]] = None, drop: Iterable[str] = ()) -> Dict[str, Any]:
     """{"id": the measure that leads or None, "ranked": [(score, id), ...top 3], "why": None | "no clear match" | "qualified: retail" |
-    "no meaning file"}. `held`: the ids the company holds a figure for (results lines and registry measures); a measure not held can still
+    "no meaning file" | ..., "grade": "exact" (a results line said by its own name) | "meant" (by meaning only; the caller says it is the
+    closest figure held) | None}. `held`: the ids the company holds a figure for (results lines and registry measures); a measure not held can still
     lead (the caller then says it isn't filed). `drop`: the company's own name words. Pure apart from the data files (read once)."""
     idx = _index(industry)
     if idx is None:
-        return {"id": None, "ranked": [], "why": "no meaning file"}
+        return {"id": None, "ranked": [], "why": "no meaning file", "grade": None}
     if _OWN_MONEY.search(" ".join((question or "").split())):
-        return {"id": None, "ranked": [], "why": "the member's own money"}
+        return {"id": None, "ranked": [], "why": "the member's own money", "grade": None}
     low = " ".join((question or "").lower().split())
     share = bool(_SHARE.search(low))
     if _JAWS.search(low):
-        return {"id": None, "ranked": [], "why": "two growth rates set against each other; no one measure answers it"}
+        return {"id": None, "ranked": [], "why": "two growth rates set against each other; no one measure answers it", "grade": None}
     q = words(question, drop)
     ranked = idx.score(q)
     mid = decide(ranked, known=known_share(idx, q))
+    named = None
     own = {w for w in re.findall(r"[a-z0-9]+", low) if w not in _STOP and w not in set(drop or ()) and not any(c.isdigit() for c in w)}
     if own:                                               # a short typed form that is a results line's own name, and nothing else, leads
         ids = {m["id"] for m in entries(industry)}
         named = next((i for n, i in RESULT_NAMES if set(n.split()) == own and i in ids), None)
         mid = named or mid
+    if mid is not None and not named and near_pair(industry, ranked):    # rule 3: too close inside a confused pair to tell
+        return {"id": None, "ranked": ranked[:3], "why": "too close between two measures often taken for each other", "grade": None}
     if mid is None and q and len(set(q)) <= 4:          # a short typed form said exactly as one measure's own phrasing
         mid = _exact(industry).get(frozenset(q))
     items = entries(industry)
     if mid is None or mid == "_none":
-        return {"id": None, "ranked": ranked[:3], "why": "no clear match"}
+        return {"id": None, "ranked": ranked[:3], "why": "no clear match", "grade": None}
+    grade = "exact" if named else "meant"
+    why = None if named else refused_kind(question, mid)
+    if why:
+        return {"id": None, "ranked": ranked[:3], "why": why, "grade": None}
     if share and mid in AMOUNTS:                         # a share asked never gets an amount line (the coordinator, set B, 27 Dec 2026)
-        return {"id": None, "ranked": ranked[:3], "why": "a share asked; no amount answers it"}
+        return {"id": None, "ranked": ranked[:3], "why": "a share asked; no amount answers it", "grade": None}
     if not share and _AMOUNT_ASKED.search(low) and not _IN_RATIO.search(low) and kind_of(industry, mid) == "registry":
-        return {"id": None, "ranked": ranked[:3], "why": "an amount asked; no ratio answers it"}
+        return {"id": None, "ranked": ranked[:3], "why": "an amount asked; no ratio answers it", "grade": None}
     if mid in STOCKS and _FLOW.search(low):
-        return {"id": None, "ranked": ranked[:3], "why": "a flow in a period asked; the bad-loan stock does not answer it"}
+        return {"id": None, "ranked": ranked[:3], "why": "a flow in a period asked; the bad-loan stock does not answer it", "grade": None}
     qual = qualified(question, mid, items)
     if qual:
-        return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}"}
-    return {"id": mid, "ranked": ranked[:3], "why": None}
+        return {"id": None, "ranked": ranked[:3], "why": f"qualified: {qual}", "grade": None}
+    return {"id": mid, "ranked": ranked[:3], "why": None, "grade": grade}
 
 
 def kind_of(industry: str, mid: Optional[str]) -> Optional[str]:

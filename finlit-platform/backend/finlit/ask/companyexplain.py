@@ -384,9 +384,9 @@ async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = 
     if lead_kind in ("quarter", "business", "why", "reading") and not built and reg:
         # B: the question names no measure word, but means one of its industry's measures ("enough capital to absorb losses" is the CRAR):
         # matched by the measures' own names, definitions and Glossary meanings; led with it when it matches
-        meant = match_measures(question, reg, name, sym)
+        meant, grade = match_graded(question, reg, name, sym)
         if meant:
-            got = measure_items(name, reg, question, bool(_WHY.search(question or "")), lender, meant=meant)
+            got = measure_items(name, reg, question, bool(_WHY.search(question or "")), lender, meant=meant, grade=grade)
             if got:
                 p["items"] = [x for x in p["items"] if x["part"] not in ("lead", "points", "define")]
                 p["items"] = got + p["items"]
@@ -838,15 +838,23 @@ def applies(k: Dict[str, Any], block: Dict[str, Any]) -> bool:
 
 
 def match_measures(question: str, block: Dict[str, Any], name: str = "", sym: str = "") -> List[str]:
+    """The ids of match_graded. Pure: tested."""
+    return match_graded(question, block, name, sym)[0]
+
+
+def match_graded(question: str, block: Dict[str, Any], name: str = "", sym: str = "") -> Tuple[List[str], Optional[str]]:
     """The registry measures of the company's industry a question asks for, by meaning: the question's content words against each measure's
     name (counted twice) and its definition and Glossary meaning, each word weighted by how rare it is among the industry's measures. At most
-    two, a measure with filed values first among near ties; empty when no measure shares a telling word. Pure: tested."""
+    two, a measure with filed values first among near ties; empty when no measure shares a telling word. With the grade (the coordinator,
+    27 Dec 2026): "exact" when the measure's own name, bracketed form or initials is said, "meant" when an industry's meaning file matched it
+    by meaning only (the answer then says it is the closest figure held), None otherwise (no meaning file: the label match as before). Pure:
+    tested."""
     import math
     from . import kpicards as KC
     from . import meaningmatch as MM
     defs = [k for k in (block or {}).get("kpis") or [] if k.get("id") and applies(k, block)]
     if not defs:
-        return []
+        return [], None
     if MM.entries(str((block or {}).get("industry") or "")):
         # plan B (the coordinator, 26 Dec 2026): an industry with a meaning file is matched by meaning, not by label: the one measure the
         # question means, clearly ahead, or none (the caller's other lead; never a guess). A results line meant is not a registry measure.
@@ -864,9 +872,9 @@ def match_measures(question: str, block: Dict[str, Any], name: str = "", sym: st
                 named.append((hit, k["id"]))
         if named:
             mid = max(named)[1]
-            return [] if MM.qualified(question, mid, MM.entries(str(block.get("industry")))) else [mid]
+            return ([], None) if MM.qualified(question, mid, MM.entries(str(block.get("industry")))) else ([mid], "exact")
         got = MM.match(own_part(question), str(block.get("industry")), drop=tokens(f"{name} {sym}"))
-        return [got["id"]] if got["id"] in {k["id"] for k in defs} else []
+        return ([got["id"]], got.get("grade")) if got["id"] in {k["id"] for k in defs} else ([], None)
     row = (block or {}).get("company") or {}
     co = set(tokens(f"{name} {sym}"))
     q = {t for t in tokens(own_part(question)) if t not in _GENERIC and not any(_same(t, c) for c in co)}
@@ -892,10 +900,10 @@ def match_measures(question: str, block: Dict[str, Any], name: str = "", sym: st
         score[kid] = total
     best = max(score.values()) if score else 0
     if best < 2.0:                                     # a word in a measure's name, or two telling words of its definition
-        return []
+        return [], None
     near = [k for k, v in score.items() if v >= 0.5 * best and v > 0]
     # the measure that covers more of what was asked first; among those covering as much ("both match"), a filed value before a blank one
-    return sorted(near, key=lambda k: (-cover[k], not KC._filed(row, k), -score[k]))[:2]
+    return sorted(near, key=lambda k: (-cover[k], not KC._filed(row, k), -score[k]))[:2], None
 
 
 # C: "what to check / look at / watch first"
@@ -2361,11 +2369,24 @@ def consecutive(cells: Sequence[Dict[str, Any]]) -> bool:
     return len(ix) >= 2 and all(x is not None for x in ix) and all(a - b == 1 for a, b in zip(ix, ix[1:]))
 
 
+def closest_line(label: str, definition: Optional[str], filed: bool) -> Optional[str]:
+    """"The closest figure FinLit holds is net interest margin (NIM): what the bank earns ... ." from the registry's own definition; None
+    without one. Pure: tested."""
+    d = " ".join(str(definition or "").split()).rstrip(".")
+    if not d:
+        return None
+    lab = label[0].lower() + label[1:] if len(label) > 1 and label[1].islower() else label
+    d = d[0].lower() + d[1:] if len(d) > 1 and d[1].islower() and not d.split()[0].isupper() else d
+    return f"The closest {'figure FinLit holds' if filed else 'measure FinLit tracks'} is {lab}: {d}. [FinLit KPI registry: {label}]"
+
+
 def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool, lender: bool = True,
-                  meant: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
+                  meant: Optional[Sequence[str]] = None, grade: Optional[str] = None) -> List[Dict[str, Any]]:
     """The lead, points and definition for a measure asked, from the registry's served company block: the direction over the filed quarters
     (newest first, at most five), each quarter with its filing and page; a blank measure says so in the first line and names the filing that
-    prints it. Empty: no registry measure of this company's industry is asked. Pure: tested."""
+    prints it. grade "meant" (matched by meaning only, the coordinator, 27 Dec 2026): the first line says first what the measure is, in the
+    registry's own definition, as the closest figure FinLit holds, and the definition is not said again. Empty: no registry measure of this
+    company's industry is asked. Pure: tested."""
     from . import kpicards as KC
     row = (block or {}).get("company") or {}
     defs = {k["id"]: k for k in (block or {}).get("kpis") or []}
@@ -2383,9 +2404,15 @@ def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool
         return []
     out: List[Dict[str, Any]] = []
     heads: List[str] = []
-    for k in kpis[:2]:
+    for i, k in enumerate(kpis[:2]):
         label = (defs.get(k) or {}).get("name") or k
         cells = KC._filed(row, k)[:5]
+        said_what = False
+        if grade == "meant" and i == 0:          # what the nearest measure is, before any figure, so a near miss reads as one
+            what = closest_line(label, (defs.get(k) or {}).get("definition"), bool(cells))
+            if what:
+                heads.append(what)
+                said_what = True
         if not cells:
             gap = KC.blank_line(row, k, label)
             said = gap[2:].removesuffix(" [FinLit KPI registry]").strip() if gap else ""
@@ -2417,7 +2444,7 @@ def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool
         out += [{"part": "points", "text": f"{label}, {c['quarter']}: {c['valueText']} [{KC.cite(c)}]", "source": "FinLit KPI registry",
                  "date": (c.get("document") or {}).get("filed")} for c in cells[1:]]
         d = (defs.get(k) or {}).get("definition")
-        if d:
+        if d and not said_what:
             out.append({"part": "define", "text": f"{label}: {d} [FinLit KPI registry: {label}]", "source": "FinLit KPI registry", "date": None})
     newest = next((KC._filed(row, k)[0]["quarter"] for k in kpis[:2] if KC._filed(row, k)), None)
     lead = " ".join(heads) + (" " + no_reason(newest) if ask_why else "")
@@ -2447,9 +2474,9 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
             block = block if isinstance(block, dict) else {}
             got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender)
             if not got:                       # B: no measure word matched: the measures the question means, from their definitions
-                meant = match_measures(question, block, name, sym)
+                meant, grade = match_graded(question, block, name, sym)
                 if meant:
-                    got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender, meant=meant)
+                    got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender, meant=meant, grade=grade)
             if got:
                 return got
             from . import meaningmatch as MM               # the coordinator's cause 5: a results line meant leads with the quarter's results
