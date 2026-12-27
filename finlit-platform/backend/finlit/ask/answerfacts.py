@@ -387,3 +387,280 @@ def words(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[Dict
         (" and its notices to the exchange of the last two years." if quotes and events else ".")
     return _finish("report", sym, name, doc, verdict, scope, blocks,
                    (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", f"How has {short} changed over the last five years?"))
+
+
+# ------------------------------------------------------------------------------------------------ not held: COM-05 market share, COM-26 pay
+SHARE = re.compile(r"\bmarket share\b|\bshare of (?:the )?market\b|\bmarket leader\b", re.I)
+PAY = re.compile(r"\b(?:ceo|md|managing director|chief executive|chairman|director)'?s? (?:pay|salary|remuneration|compensation)\b|\bmedian (?:employee|remuneration|pay|salary)\b|"
+                 r"\bpay ratio\b|\bremuneration ratio\b|\bhow much is (?:the )?(?:ceo|md|chief executive) paid\b", re.I)
+PEERS_MIN = 3
+
+
+def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
+    """COM-05: market share is not held, said first; then the company's share of the revenue of the listed companies FinLit groups with it,
+    named exactly that and worked from the revenue cells shown, the same year for all. `who["group"]`: {"name" ("listed paint makers"),
+    "rows": [{symbol, name, revenue_cr, period, link}]}. Without a group of at least PEERS_MIN on one year, the not-held answer alone."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    group = who.get("group") if isinstance(who.get("group"), dict) else {}
+    doc = F._Doc(sym)
+    gname = str(group.get("name") or "listed peers")                                                                    # type: ignore[union-attr]
+    rows = [r for r in group.get("rows") or [] if _num(r.get("revenue_cr")) and r["revenue_cr"] > 0 and r.get("period")]  # type: ignore[union-attr]
+    year = max((r["period"] for r in rows), default=None, key=lambda p: (len(str(p)), str(p)))
+    rows = [r for r in rows if r["period"] == year]
+    mine = next((r for r in rows if r.get("symbol") == sym), None)
+    not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs every maker's sales, listed and unlisted, and FinLit holds "
+                "only the listed companies'.")
+    if not mine or len(rows) < PEERS_MIN:
+        src = doc.source(f"FinLit company report, {name}", link=f"/stocks/{sym}")
+        return _finish("figure", sym, name, doc, not_held, f"About {name}.", [{"kind": "nothold", "text": "FinLit gives market shares only where an "
+                       "official body publishes them, such as vehicle registrations and general insurance premiums.", "source": src}],
+                       (f"How were {F.whose(short)} latest results?", f"Who are {F.whose(short)} peers?", f"How has {short} changed over the last five years?"))
+    cids = []
+    for i, r in enumerate(sorted(rows, key=lambda r: -r["revenue_cr"])):
+        sid = doc.source(f"FinLit company report, yearly results, {r.get('name') or r['symbol']}", link=r.get("link") or f"/stocks/{r['symbol']}#financials")
+        cids.append((r, doc.put(f"r.{i}", D.cell(round(float(r["revenue_cr"]), 1), "inr_cr", year, sid))))
+    doc.put("r.n", D.cell(len(rows), "count", year, doc.cells[cids[0][1]]["source"]))
+    doc.put("r.total", D.derive("sum", f"the revenue of FinLit's {len(rows)} {gname} added up", [c for _, c in cids], doc.cells, "inr_cr", year))
+    table_rows = []
+    for r, c in cids:
+        s = doc.put(f"{c}.share", D.derive("share", f"the company's revenue as a part of the {gname}' revenue added up", [c, "r.total"], doc.cells, "pct", year))
+        table_rows.append({"good": "none", "cells": {"co": {"text": r.get("name") or r["symbol"]}, "rev": {"cell": c},
+                                                     "share": {"cell": s} if doc.cells[s]["value"] >= UNDER else {"text": LITTLE}}})
+        if r is mine:
+            my_share = s
+    verdict = not_held + f" Among FinLit's {{r.n}} {gname}, {short} had {{{my_share}}} of their revenue in {year}."
+    table = {"kind": "table", "title": f"Share of the revenue of FinLit's {{r.n}} {gname}, {year}", "columns": [
+        {"key": "co", "label": "Company", "type": "text", "priority": 1}, {"key": "rev", "label": "Revenue", "type": "money", "priority": 1},
+        {"key": "share", "label": "Share of the group", "type": "percent", "priority": 1}], "rows": table_rows[:ROWS]}
+    if mine not in [r for r, _ in cids[:ROWS]]:
+        table["rows"] = table_rows[:ROWS - 1] + [next(t for (r, _), t in zip(cids, table_rows) if r is mine)]
+    scope = (f"This is a share of the listed companies' revenue, not of the whole market: unlisted makers and imports are not in it. Revenue from "
+             f"operations for {year}, as each company reported it.")
+    return _finish("measure", sym, name, doc, verdict, scope, [table, {"kind": "nothold", "text": "How the share moved over the years needs the same "
+                   "group each year; a company that listed or merged changes the group, so FinLit sets out only the latest year."}],
+                   (f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", f"Who owns {short}?"))
+
+
+def pay(who: Mapping[str, Any], question: str = "") -> Dict[str, Any]:
+    """COM-26: the ratio of the chief executive's pay to the median employee's is not held; where it is printed (the directors' report of the
+    annual report, under Section 197 of the Companies Act and its rules), with the link to the annual report FinLit holds, else the company's
+    filings."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    doc = F._Doc(sym)
+    ar = who.get("annual") if isinstance(who.get("annual"), dict) else None
+    if ar and ar.get("link"):
+        src = doc.source(f"{name}, annual report, filed {_when(ar.get('filed'))}", date=str(ar.get("filed"))[:10], link=ar["link"])
+        where = f"It is printed in the directors' report of {F.whose(short)} annual report of {_when(ar.get('filed'))}, linked below."
+    else:
+        src = doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")
+        where = "It is printed in the directors' report of the annual report; FinLit hasn't read one of these yet."
+    verdict = f"FinLit doesn't hold the ratio of {F.whose(short)} chief executive's pay to the median employee's. {where}"
+    return _finish("figure", sym, name, doc, verdict, f"About {name}.", [{"kind": "nothold", "text": "Every listed company must print each director's pay as "
+                   "a multiple of the median employee's, and the rise in each, in that part of the annual report.", "source": src}],
+                   (f"Who runs {short}?", f"How were {F.whose(short)} latest results?", f"Who owns {short}?"))
+
+
+# ------------------------------------------------------------------------------------------------ COM-32: insiders' trades
+INSIDERS = re.compile(r"\binsiders?\b|\binsider (?:trades?|trading|buying|selling)\b|\b(?:promoters?|directors?|management) (?:have )?(?:bought|sold|buying|selling)\b", re.I)
+_DIR = {"acquired": "Bought", "disposed": "Sold", "buy": "Bought", "sell": "Sold"}
+
+
+def insiders(who: Mapping[str, Any], question: str = "") -> Dict[str, Any]:
+    """COM-32: the insider and takeover-code trades FinLit has read from the company's filings, newest first; with none, that none has been read
+    since FinLit began reading them, and that many filed forms could not be read, so this is never "no insider traded". `who["insider"]`: the
+    insider route's body (rows, reader); `who["insider_since"]`: the day FinLit's reading of these forms begins."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    body = who.get("insider") if isinstance(who.get("insider"), dict) else {}
+    since = who.get("insider_since")
+    rows = [r for r in body.get("rows") or [] if isinstance(r, dict) and _num(r.get("shares"))][:ROWS]                   # type: ignore[union-attr]
+    doc = F._Doc(sym)
+    files = ((body.get("reader") or {}).get("files") or {})                                                             # type: ignore[union-attr]
+    unread = sum(v for k, v in files.items() if k in ("not_form", "no_text", "failed") and isinstance(v, int))
+    read = sum(v for v in files.values() if isinstance(v, int))
+    caveat = "Many insider filings FinLit fetched could not be read as a form, so a trade can be missing." if read and unread * 2 >= read else \
+        "A filing FinLit couldn't read as a form is not in this list."
+    if not rows:
+        src = doc.source(f"{name}, insider trading disclosures filed with the exchange", link=f"/stocks/{sym}#ownership")
+        verdict = (f"FinLit has read no insider or takeover-code trade in {F.whose(short)} filings" + (f" since {_when(since)}." if since else ".") +
+                   " That is what FinLit has read, not proof that no insider traded.")
+        return _finish("figure", sym, name, doc, verdict, f"About {name}.", [{"kind": "nothold", "text": caveat, "source": src}],
+                       (f"Who owns {short}?", f"How were {F.whose(short)} latest results?", f"What dividends has {short} paid?"))
+    table_rows = []
+    for i, r in enumerate(rows):
+        sid = doc.source(f"{r.get('formName') or 'Insider trading disclosure'}, {name}", date=str(r.get("filed") or "")[:10], link=r.get("link") or f"/stocks/{sym}#ownership")
+        on = str(r.get("tradeTo") or r.get("tradeFrom") or r.get("filed") or "")[:10]
+        who_ = " ".join(str(r.get("person") or "An insider").split())
+        if D.typed_figure(who_):
+            who_ = "An insider"
+        cells = {"on": {"text": _when(on) or "date not given"}, "who": {"text": who_ + (f" ({r['category']})" if r.get("category") and not D.typed_figure(str(r["category"])) else "")},
+                 "did": {"text": _DIR.get(str(r.get("direction") or "").lower(), "Traded")},
+                 "n": {"cell": doc.put(f"t.{i}.n", D.cell(int(r["shares"]), "count", _when(on) or "as filed", sid))}}
+        cells["after"] = {"cell": doc.put(f"t.{i}.after", D.cell(round(float(r["afterPct"]), 2), "pct2", _when(on) or "as filed", sid))} if _num(r.get("afterPct")) is not None else {"blank": "not given in the form"}
+        table_rows.append({"good": "none", "cells": cells})
+    first = rows[0]
+    verdict = (f"The latest trade FinLit has read: {table_rows[0]['cells']['who']['text']} {table_rows[0]['cells']['did']['text'].lower()} "
+               f"{{t.0.n}} shares of {short}" + (f" on {_when(str(first.get('tradeTo') or first.get('filed'))[:10])}." if (first.get("tradeTo") or first.get("filed")) else "."))
+    if len(rows) > 1:
+        verdict += f" The table lists the latest {'trades' if len(rows) > 2 else 'two'}, newest first."
+    scope = "Trades by promoters, directors, key managers and large holders, as they filed them with the exchange" + (f", read since {_when(since)}." if since else ".")
+    table = {"kind": "table", "title": f"Insider trades in {short}, as filed", "columns": [{"key": "on", "label": "Traded", "type": "date", "priority": 1},
+             {"key": "who", "label": "Who", "type": "text", "priority": 1}, {"key": "did", "label": "Bought or sold", "type": "text", "priority": 1},
+             {"key": "n", "label": "Shares", "type": "number", "priority": 2}, {"key": "after", "label": "Holding after", "type": "percent", "priority": 2}],
+             "rows": table_rows} if len(table_rows) >= 2 else None
+    return _finish("figure", sym, name, doc, verdict, scope, [table, {"kind": "nothold", "text": caveat}],
+                   (f"Who owns {short}?", f"How were {F.whose(short)} latest results?", f"What dividends has {short} paid?"))
+
+
+# ------------------------------------------------------------------------------------------------ plans: what the company page shows each plan
+def opens(tier: str, gate: str) -> bool:
+    """Whether the asker's access tier opens a gate of the company page, with the page's own function (auth.entitlements.has). `tier`: the
+    member's Ctx.plan ("basic", "silver", "gold"), or "all" for an administrator who sees every plan."""
+    from ..auth.entitlements import has
+    return tier == "all" or has(tier, gate)
+
+
+def upsell(what: str, gate: str, many: bool = False) -> str:
+    """One line for a figure the asker's plan doesn't show: the page's own words for the plans that open it, never the figure or a hint of it."""
+    from ..auth.entitlements import part_of
+    return f"{what} {'are' if many else 'is'} part of {part_of(gate)}."
+
+
+# ------------------------------------------------------------------------------------------------ COM-43: how much the price swings
+VOLATILE = re.compile(r"\bvolatil\w*\b|\bbeta\b|\b52[- ]?(?:week|wk)s?\b|\bswings?\b|\bdrawdown\b|\b(?:1|one)[- ]year (?:high|low|range)\b", re.I)
+STATS_GATE, BETA_GATE = "silver", "gold"          # /stats: redact_section("stats"); Prism's beta: prism._access
+
+
+def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[str, Any]]:
+    """COM-43: the 52-week range and the price (every plan, as the page); the price's yearly volatility and its deepest fall (the page's price
+    statistics, every paid plan); beta with its index, period and date (FinLit Prism's, the Gold and Platinum plans). A part the plan doesn't
+    open is one line naming the plans that do. `who`: symbol, name, short, `stock` (the company report: quote.high52, low52, price, asOf),
+    `stats` (the price statistics), `prism` (the newest Prism report: observations.beta, benchmark; technical.asOf). `tier`: see opens()."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    q = ((who.get("stock") or {}).get("quote") or {}) if isinstance(who.get("stock"), dict) else {}
+    hi, lo, px = _num(q.get("high52")), _num(q.get("low52")), _num(q.get("price"))
+    if hi is None or lo is None:
+        return None
+    on = _when(str(q.get("asOf") or "")[:10]) or "latest"
+    doc = F._Doc(sym)
+    qs = doc.source(f"FinLit quote, {name}", date=str(q.get("asOf") or "")[:10], link=f"/stocks/{sym}")
+    doc.put("hi", D.cell(round(hi, 2), "inr", f"52 weeks to {on}", qs))
+    doc.put("lo", D.cell(round(lo, 2), "inr", f"52 weeks to {on}", qs))
+    rows = [{"good": "none", "cells": {"m": {"text": "52-week high"}, "v": {"cell": "hi"}}}, {"good": "none", "cells": {"m": {"text": "52-week low"}, "v": {"cell": "lo"}}}]
+    verdict = f"{F.whose(short)} share price ranged from {{lo}} to {{hi}} over the 52 weeks to {on}"
+    if px is not None:
+        doc.put("px", D.cell(round(px, 2), "inr", on, qs))
+        verdict += ", and stood at {px}"
+        rows.append({"good": "none", "cells": {"m": {"text": "Price"}, "v": {"cell": "px"}}})
+    verdict += "."
+    locked: List[str] = []
+    st = who.get("stats") if isinstance(who.get("stats"), dict) else {}
+    if opens(tier, STATS_GATE) and st.get("available") and not st.get("locked"):                                       # type: ignore[union-attr]
+        ss = doc.source(f"FinLit price statistics, {name}", date=str(st.get("to") or "")[:10], link=f"/stocks/{sym}#stats")    # type: ignore[union-attr]
+        vol = st.get("volatility") or {}                                                                                 # type: ignore[union-attr]
+        dd = (st.get("drawdown") or {}).get("max") or {}                                                                 # type: ignore[union-attr]
+        if _num(vol.get("current")) is not None:
+            doc.put("vol", D.cell(float(vol["current"]), "pct", f"to {_when(str(st.get('to'))[:10])}", ss))         # type: ignore[union-attr]
+            rows.append({"good": "none", "cells": {"m": {"text": "Volatility, yearly"}, "v": {"cell": "vol"}}})
+        if _num(dd.get("pct")) is not None:
+            doc.put("dd", D.cell(abs(float(dd["pct"])), "pct", f"since {_when(str(st.get('from'))[:10])}", ss))      # type: ignore[union-attr]
+            rows.append({"good": "none", "cells": {"m": {"text": "Deepest fall from a high"}, "v": {"cell": "dd"}}})
+    elif not opens(tier, STATS_GATE):
+        locked.append(upsell("FinLit's price statistics (how much the price swings, and its deepest fall)", STATS_GATE, many=True))
+    pr = who.get("prism") if isinstance(who.get("prism"), dict) else {}
+    obs, tech = (pr.get("observations") or {}), (pr.get("technical") or {})                                             # type: ignore[union-attr]
+    if opens(tier, BETA_GATE) and _num(obs.get("beta")) is not None and obs.get("benchmark") and tech.get("asOf"):
+        bs = doc.source(f"FinLit Prism report, {name}, technical", date=str(tech["asOf"])[:10], link=f"/prism/{sym}")
+        doc.put("beta", D.cell(float(obs["beta"]), "x2", f"about six months to {_when(str(tech['asOf'])[:10])}", bs))
+        rows.append({"good": "none", "cells": {"m": {"text": f"Beta against the {obs['benchmark']}"}, "v": {"cell": "beta"}}})
+        verdict += f" Its beta against the {obs['benchmark']} is {{beta}}."
+    elif not opens(tier, BETA_GATE) and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I):
+        locked.append(upsell("FinLit's beta", BETA_GATE))
+    scope = f"From FinLit's quote of {on}" + (" and its price statistics" if "vol" in doc.cells or "dd" in doc.cells else "") + \
+        (", and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size."
+         if "beta" in doc.cells else ".")
+    table = {"kind": "table", "title": f"How {F.whose(short)} share price moves", "columns": [{"key": "m", "label": "Measure", "type": "text", "priority": 1},
+             {"key": "v", "label": "Figure", "type": "number", "priority": 1}], "rows": rows}
+    blocks: List[Optional[Dict[str, Any]]] = [table if len(rows) >= 3 else None]
+    if locked:
+        blocks.append({"kind": "nothold", "text": " ".join(locked)})
+    out = _finish("measure", sym, name, doc, verdict, scope, blocks,
+                  (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", "What is beta?"))
+    out["private"] = True                                  # what a plan opens is never cached for another person
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ COM-44: accounting red flags
+FLAGS = re.compile(r"\bred flags?\b|\baccounting (?:red flags?|issues?|concerns?|quality|irregularit\w*|manipulat\w*)\b|\bearnings quality\b|\bfudg\w*\b|"
+                   r"\bcooking the books\b|\bbeneish\b|\bpiotroski\b|\baltman\b", re.I)
+CHECKS_GATE = "gold"                              # acc_checks_api.checks: the Gold and Platinum plans (and the p2_checks switch)
+SCORES = (("f", "Piotroski F-score", "count", "nine tests of profit, debt and efficiency, scored as how many it passes out of nine"),
+          ("m", "Beneish M-score", "num", "a formula of eight ratios built to spot profit that may have been inflated"),
+          ("z", "Altman Z-score", "num", "a formula of five ratios built to gauge the risk of financial distress"))
+
+
+def redflags(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[str, Any]]:
+    """COM-44: line one is what the auditor's report in the newest annual report says (its own words, checked on the page), or that FinLit
+    hasn't read it; then FinLit's three accounting scores, named as scores with what each measures and never read as a verdict, for the plans
+    the company page shows them to. `who`: as words(), plus `checks` (the checks route's body, None when the page doesn't show them)."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    base = words(who, "auditor", question)
+    doc = F._Doc(sym)
+    blocks: List[Optional[Dict[str, Any]]] = []
+    if base:
+        for s in base["blocks"]:
+            if s["kind"] in ("quote", "timeline"):
+                for x in s.get("items") or []:
+                    old = next(z for z in base["blocks"] if z["kind"] == "sources")["items"]
+                    src = next(o for o in old if o["id"] == x["source"])
+                    x["source"] = doc.source(src["name"], date=src.get("date"), page=src.get("page"), link=src["link"])
+                blocks.append({k: v for k, v in s.items() if k != "sources"})
+        verdict = base["blocks"][0]["text"]
+    else:
+        verdict = f"FinLit hasn't read the auditor's report in {F.whose(short)} newest annual report, or any notice of an auditor's change."
+    ck = who.get("checks") if isinstance(who.get("checks"), dict) else None
+    if opens(tier, CHECKS_GATE) and ck and ck.get("fy"):
+        cs = doc.source(f"FinLit accounting checks, {name}, {ck['fy']}", link=f"/stocks/{sym}#earnings-quality")
+        rows = []
+        for key, label, unit, means in SCORES:
+            sc = _num((ck.get(key) or {}).get("score"))
+            if sc is None:
+                continue
+            cid = doc.put(f"sc.{key}", D.cell(int(sc) if unit == "count" else round(sc, 2), unit, str(ck["fy"]), cs, ck.get("basis") if ck.get("basis") in D.BASES else None))
+            rows.append({"good": "none", "cells": {"s": {"text": label}, "v": {"cell": cid}, "m": {"text": means[0].upper() + means[1:]}}})
+        if len(rows) >= 2:
+            blocks.append({"kind": "table", "title": f"FinLit's accounting scores for {short}, {ck['fy']}", "columns": [
+                {"key": "s", "label": "Score", "type": "text", "priority": 1}, {"key": "v", "label": f"{short}", "type": "number", "priority": 1},
+                {"key": "m", "label": "What it measures", "type": "text", "priority": 2}], "rows": rows})
+            blocks.append({"kind": "howtoread", "text": "These scores are worked out by formula from the reported statements. They point to figures worth "
+                           "reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check."})
+    elif not opens(tier, CHECKS_GATE) and who.get("checks") is not False:          # False: the page's switch is off, so the page shows nothing
+        blocks.append({"kind": "nothold", "text": upsell("FinLit's accounting checks (the Piotroski, Beneish and Altman scores)", CHECKS_GATE, many=True)})
+    last = {"kind": "nothold", "text": "FinLit doesn't call accounts clean, or find red flags of its own: it gives the auditor's words and the scores."}
+    if not doc.sources:                                    # nothing read: the answer stands on where FinLit looked
+        last["source"] = doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")
+    blocks.append(last)
+    scope = f"From {F.whose(short)} newest annual report FinLit has read and its exchange filings" + (", and FinLit's scores on its reported statements." if "sc.f" in doc.cells or "sc.m" in doc.cells else ".")
+    out = _finish("report", sym, name, doc, verdict, scope, blocks, (f"Has {F.whose(short)} auditor qualified its accounts?", f"What are {F.whose(short)} contingent liabilities?",
+                                                                     f"How were {F.whose(short)} latest results?"))
+    out["private"] = True
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ COM-31: institutions buying or selling
+INSTITUTIONS = re.compile(r"\b(?:fiis?|fpis?|foreign (?:institutions?|investors?|portfolio investors?)|diis?|domestic institutions?|mutual funds?|institutional "
+                          r"investors?)\b", re.I)
+
+
+def institutions(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
+    """COM-31: who owns the company now and a year earlier, from its shareholding filing (answerholders.holders, every plan, as the page), with
+    plainly that mutual funds are counted inside the Indian institutions and are not held apart."""
+    from . import answerholders
+    doc = answerholders.holders(who, question)
+    if not doc:
+        return None
+    if re.search(r"\bmutual funds?\b|\bfunds?\b", question or "", re.I):
+        note = {"kind": "nothold", "text": "Mutual funds are counted inside the Indian institutions in the shareholding filing; FinLit doesn't hold "
+                                           "their part apart, or which funds bought or sold."}
+        at = next(i for i, b in enumerate(doc["blocks"]) if b["kind"] == "sources")
+        doc["blocks"].insert(at, note)
+    return D.with_sources(doc)

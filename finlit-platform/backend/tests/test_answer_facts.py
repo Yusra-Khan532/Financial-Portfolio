@@ -142,3 +142,97 @@ def test_nothing_read_is_no_document_and_asks_are_told_apart():
     assert AF.asked_words("What are the contingent liabilities, and are any of them material?") == "contingent"
     assert AF.asked_words("Are there related-party transactions worth knowing about?") == "related_parties"
     assert AF.asked_words("Has the auditor resigned or qualified the accounts recently?") == "auditor"
+
+
+def _paints(n=4):
+    rows = [("ASIANPAINT", "Asian Paints", 33000.0), ("BERGEPAINT", "Berger Paints", 11500.0), ("KANSAINER", "Kansai Nerolac", 7800.0),
+            ("INDIGOPNTS", "Indigo Paints", 1300.0), ("SHALPAINTS", "Shalimar Paints", 600.0)][:n]
+    return {"symbol": "ASIANPAINT", "name": "Asian Paints", "short": "Asian Paints",
+            "group": {"name": "listed paint makers", "rows": [{"symbol": s, "name": nm, "revenue_cr": v, "period": "FY26"} for s, nm, v in rows]}}
+
+
+def test_market_share_is_said_not_held_first_then_the_share_of_the_listed_group_named_so():
+    doc = AF.market_share(_paints(), "What is Asian Paints' market share, and how has it changed?")
+    assert D.validate(doc) == [], D.validate(doc)
+    v = doc["blocks"][0]["text"]
+    assert v.startswith("FinLit doesn't hold Asian Paints's market share") or v.startswith("FinLit doesn't hold Asian Paints' market share")
+    assert "Among FinLit's 4 listed paint makers" in D.to_text(doc) and "not of the whole market" in D.to_text(doc)
+    alone = AF.market_share(_paints(2), "market share?")
+    assert D.validate(alone) == [] and [b["kind"] for b in alone["blocks"]] == ["verdict", "scope", "nothold", "sources", "followups"]
+
+
+def test_pay_against_the_median_is_not_held_and_says_where_it_is_printed():
+    doc = AF.pay(_co(annual=ANNUAL), "How much is the CEO paid compared with the median employee?")
+    assert D.validate(doc) == [], D.validate(doc)
+    assert "doesn't hold the ratio" in doc["blocks"][0]["text"] and "directors' report" in doc["blocks"][0]["text"]
+    assert doc["blocks"][-2]["items"][0]["link"] == "https://example.invalid/ar.pdf"
+
+
+INS = {"reader": {"files": {"none": 125, "failed": 5, "not_form": 729, "no_text": 32, "ok": 51}}, "rows": [
+    {"person": "Rahul Sharma", "category": "promoter", "direction": "disposed", "shares": 125000, "afterPct": 41.25, "tradeTo": "2026-12-19",
+     "filed": "2026-12-22", "formName": "Insider trade (Form C)", "link": "https://example.invalid/c1.pdf"},
+    {"person": "Asha Rao", "category": "director", "direction": "acquired", "shares": 2000, "tradeTo": "2026-12-02", "filed": "2026-12-04",
+     "formName": "Insider trade (Form C)", "link": "https://example.invalid/c2.pdf"}]}
+
+
+def test_insider_trades_newest_first_and_none_read_is_never_no_trade():
+    doc = AF.insiders(_co(insider=INS, insider_since=date(2026, 11, 28)), "Have insiders bought or sold shares recently?")
+    assert D.validate(doc) == [], D.validate(doc)
+    v = doc["blocks"][0]["text"]
+    assert v.startswith("The latest trade FinLit has read: Rahul Sharma (promoter) sold") and "19 Dec 2026" in D.to_text(doc)
+    assert "could not be read as a form" in D.to_text(doc)
+    none = AF.insiders(_co(insider={"rows": [], "reader": INS["reader"]}, insider_since=date(2026, 11, 28)), "insiders?")
+    assert D.validate(none) == [], D.validate(none)
+    assert none["blocks"][0]["text"] == ("FinLit has read no insider or takeover-code trade in Dixon's filings since 28 Nov 2026. That is what "
+                                         "FinLit has read, not proof that no insider traded.")
+
+
+STOCK = {"quote": {"high52": 1720.5, "low52": 1180.0, "price": 1402.35, "asOf": "2026-12-26T10:00:00+05:30"}}
+STATS = {"available": True, "from": "2021-12-27", "to": "2026-12-26", "volatility": {"current": 24.6}, "drawdown": {"max": {"pct": -38.2, "date": "2023-03-20"}}}
+PRISM = {"observations": {"beta": 1.12, "benchmark": "Nifty 50"}, "technical": {"asOf": "2026-12-24"}}
+Q43 = "How volatile is the stock (beta, 52-week range) compared with the market?"
+
+
+def test_each_plan_sees_what_the_company_page_shows_it_and_a_line_for_the_rest():
+    who = _co(stock=STOCK, stats=STATS, prism=PRISM)
+    free = AF.volatility(who, Q43, "basic")
+    assert D.validate(free) == [], D.validate(free)
+    t = D.to_text(free)
+    assert "1,180" in t and "24.6" not in t and "1.12" not in t and "38.2" not in t
+    assert "part of every paid plan" in t and "FinLit's beta is part of the Gold and Platinum plans." in t and "not held" not in t
+    paid = AF.volatility(who, Q43, "silver")
+    t = D.to_text(paid)
+    assert D.validate(paid) == [] and "24.6%" in t and "38.2%" in t and "1.12" not in t and "Gold and Platinum" in t
+    gold = AF.volatility(who, Q43, "gold")
+    t = D.to_text(gold)
+    assert D.validate(gold) == [] and "1.12 times" in t and "Nifty 50" in t and "part of" not in t
+    assert AF.volatility(who, Q43, "all")["cells"]["beta"]["value"] == 1.12
+    assert free["private"] is True and gold["private"] is True
+
+
+CHECKS = {"fy": "FY26", "basis": "consolidated", "f": {"score": 7}, "m": {"score": -2.41}, "z": {"score": 5.83}}
+Q44 = "Are there any accounting red flags in the latest annual report?"
+
+
+def test_red_flags_lead_with_the_auditors_words_and_give_the_scores_as_scores_by_plan():
+    gold = AF.redflags(_co(annual=ANNUAL, checks=CHECKS), Q44, "gold")
+    assert D.validate(gold) == [], D.validate(gold)
+    t = D.to_text(gold)
+    assert gold["blocks"][0]["text"].startswith("The auditor's report in Dixon's annual report of 5 Aug 2026 gives an unmodified opinion")
+    assert "Piotroski F-score" in t and "−2.41" in t and "doesn't call accounts clean" in t and "no red flag" not in t.lower()
+    free = AF.redflags(_co(annual=ANNUAL, checks=None), Q44, "basic")
+    t = D.to_text(free)
+    assert D.validate(free) == [] and "−2.41" not in t and "part of the Gold and Platinum plans" in t
+    off = AF.redflags(_co(annual=ANNUAL, checks=False), Q44, "basic")
+    assert "part of" not in D.to_text(off)
+    nothing = AF.redflags(_co(checks=False), Q44, "basic")
+    assert D.validate(nothing) == [] and nothing["blocks"][0]["text"].startswith("FinLit hasn't read the auditor's report")
+
+
+def test_institutions_say_mutual_funds_are_inside_the_indian_institutions():
+    import test_answer_holders as TH
+    doc = AF.institutions(TH.who(), "Have FIIs or mutual funds been buying or selling this stock?")
+    assert D.validate(doc) == [], D.validate(doc)
+    assert "Mutual funds are counted inside the Indian institutions" in D.to_text(doc)
+    plain = AF.institutions(TH.who(), "Have FIIs been buying this stock?")
+    assert "Mutual funds" not in D.to_text(plain)
