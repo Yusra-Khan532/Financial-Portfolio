@@ -68,6 +68,8 @@ RIGHT = [
     "Export revenue was 530 crore in Q2 FY27.",                                                        # typed, a measure the table does not know
     "Export revenue was {kalcab.exportrev.q2fy27} in Q2 FY27.",
     "Here is how the two quarters compare.",
+    "**Kalinga Cables' quarter**",
+    "## What Kalinga Cables said",
     "Sales were 2,410 crore in the quarter.",                                       # typed: exactly one cell holds it
     "Consolidated net profit was {kalcab.np.q2fy27}.",
 ]

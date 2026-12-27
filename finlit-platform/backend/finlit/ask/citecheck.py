@@ -591,7 +591,7 @@ class Checker:
                 line.faults.append(f"the cited sentence does not say this ({', '.join(missing[:4])})")
             if bool(NEGATION.search(plain)) != bool(any(NEGATION.search(c["text"]) for c in cited)):
                 line.faults.append("says the opposite of the cited sentence (a not, no or never)")
-        elif not line.refs and not line.attached and not line.tool_figures:
+        elif not line.refs and not line.attached and not line.tool_figures and not is_heading(line.raw):
             if DEFINES.search(plain) and not self.companies_named(plain) and not SAID_BY.search(plain):
                 own = self.glossary_sentence(plain)
                 if own:
@@ -636,6 +636,13 @@ class Checker:
 
 
 SOFT_STEMS = {stem(w) for w in SOFT}
+_HEADING = re.compile(r"^(?:#{1,6} .+|\*\*[^*]{1,80}\*\*:?|[A-Z][^.!?]{0,60}:)$")
+
+
+def is_heading(text: str) -> bool:
+    """A heading or a label ("**Sahyadri Bank's quarter**", "## Results", "What changed:"): it names, it claims nothing."""
+    t = " ".join(str(text or "").split())
+    return bool(_HEADING.match(t)) and len(t.split()) <= 10
 
 
 def _near_stem(a: str, b: str) -> bool:

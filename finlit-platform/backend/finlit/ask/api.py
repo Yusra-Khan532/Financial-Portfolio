@@ -34,6 +34,7 @@ import copy
 import hashlib
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime
@@ -50,7 +51,7 @@ from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from . import answermeasure, answermix, answersend, answertopic, companyblock, evidence
-from . import linegate, writercheck
+from . import chatdoc, linegate, writercheck
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
@@ -956,6 +957,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 if not co_blocks:     # no company block: the Glossary meanings of the terms the question names, on their own
                     co_text.append(companyblock.render_terms(companyblock.terms_of(question)))
             card = "\n".join(cards + [t for t in co_text if t]) or None
+            # #2724 by id: the company blocks as a document of figures with ids and sentences with marks, listed with the question; the writer
+            # names figures by id, and each line is checked by them (ask/chatdoc, ask/citecheck). Only for the outside writer, behind ASK_CITE.
+            cdoc = chatdoc.build(co_blocks) if cite_on() and not local and kind == "question" and co_blocks else None
+            if cdoc is not None:
+                note = service.cite_note(*chatdoc.listing(cdoc))
+                card = "\n".join(x for x in (card, note) if x) or None
             # the block's figures count as read for the figure check (memory.tool_results_of), like the card they sit beside
             co_reads = [("get_company_block", {"symbol": b["symbol"]}, {"text": t, "error": False}) for b, t in zip(co_blocks, co_text)] + \
                 [("lookup_glossary", {}, {"text": t, "error": False}) for t in co_text[len(co_blocks):] if t]
@@ -1093,7 +1100,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             gate = None if checking else linegate.LineGate(
                 emit, lambda: memory.tool_results_of(messages, cards_now) + writercheck.conversation(messages, typed=[question]),
                 names=writer_names(memory.tool_results_of(messages, cards_now)), member=member_words(messages, question), fixed=FIXED_LINES,
-                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text))
+                general=lambda text: general_line_check(kind, list(want or named or []), memory.tool_results_of(messages, cards_now), text),
+                cite={"doc": cdoc, "names": writer_names(co_reads + memory.tool_results_of(messages, cards_now))} if cdoc is not None else None)
             out_emit = gate or emit
             result = await engines.answer(eng, st, cfg, gw, messages, out_emit, prefetched, effort, client_for, budget=budget, spent=spent,
                                           max_tokens=room, on_failure=heard)
@@ -1163,7 +1171,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 why = "working_note"
                 log.warning("ask: %s for %s ended as a working note only (stop=%s, %s words)", kind, body.symbol, result.get("stop"),
                             len((result.get("text") or "").split()))
-        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note"):
+        gate_ = done_.get("gate") if done_ else None
+        if err is None and why is None and gate_ is not None and getattr(gate_, "uncited", False):
+            why = "uncited"                   # #2724 by id: the writer's first lines could not be tied to FinLit's figures; nothing was shown
+            log.warning("ask: %s for %s: the writer's first lines were not tied to FinLit's figures (%s)", kind, body.symbol, gate_.summary())
+        if err is not None or why in ("unfit", "declined", "slow", "empty", "working_note", "uncited"):
             reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
             who = list(pre.get("want") or early_want())
             try:
@@ -1801,6 +1813,12 @@ def _page_of(name: str, args: Dict[str, Any]) -> Optional[Dict[str, str]]:
 
 
 FIXED_LINES = (service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN)
+
+
+def cite_on() -> bool:
+    """The writer names FinLit's figures by id and each line is checked by them (the coordinator, 27 Dec 2026, #2724 by id). Off unless the
+    server's settings say ASK_CITE=on; it applies only when the outside writer answers (ai_outside on)."""
+    return os.environ.get("ASK_CITE", "off").strip().lower() == "on"
 
 
 def writer_names(reads: List[Any]) -> Dict[str, List[str]]:

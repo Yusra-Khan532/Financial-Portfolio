@@ -16,18 +16,24 @@ from __future__ import annotations
 import time
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
-from . import writercheck
+from . import citecheck, writercheck
 
 STATUS = "Checking each line against what FinLit read"
+# By id (the coordinator, 27 Dec 2026, #2724): nothing is shown until the first lines that carry a figure or a claim are checked, so that a
+# writer which does not tie its lines to FinLit's figures is replaced by FinLit's own answer before the member has read anything.
+FIRST_CLAIMS, FIRST_WORDS = 3, 200
 
 Emit = Callable[[str, Dict[str, Any]], Awaitable[None]]
 
 
 class LineGate:
     def __init__(self, emit: Emit, evidence: Callable[[], List[Tuple[str, Dict[str, Any], Any]]], names: Optional[Dict[str, Sequence[str]]] = None,
-                 member: str = "", fixed: Sequence[str] = (), general: Optional[Callable[[str], Optional[bool]]] = None):
+                 member: str = "", fixed: Sequence[str] = (), general: Optional[Callable[[str], Optional[bool]]] = None,
+                 cite: Optional[Dict[str, Any]] = None):
         """`general(text)`: None when the answer is not on the general path (a company named or FinLit's data read), else whether the text passes
-        the general path's check (writercheck.general). A general answer is short and checked whole, so it is held to the end and shown at once."""
+        the general path's check (writercheck.general). A general answer is short and checked whole, so it is held to the end and shown at once.
+        `cite`: the answer document the writer names figures from by id (ask/chatdoc.build) and the company names, {"doc", "names"}: each line
+        is then checked by id (ask/citecheck) and shown with its ids replaced and its marks taken out; its sources are kept for the badges."""
         self.emit, self.evidence, self.names, self.member, self.fixed = emit, evidence, names, member, tuple(fixed)
         self.general = general
         self.held_general: List[str] = []
@@ -35,6 +41,14 @@ class LineGate:
         self.holds: List[float] = []         # seconds from a line's first piece to its being shown
         self.checks: List[float] = []        # seconds each line's check took
         self.cut = 0
+        self.cite = cite if cite and isinstance(cite.get("doc"), dict) and (cite["doc"].get("cells") or cite["doc"].get("blocks")) else None
+        self.uncited = False                 # the first lines failed the check by id: FinLit's own answer instead (api: why "uncited")
+        self.claims = 0                      # lines that carried a figure or a claim
+        self.claims_cut = 0
+        self.typed_uncut = 0                 # of those, lines whose typed figure could not be tied to an id (term 6)
+        self.badges: List[str] = []          # source ids of the lines shown, in order
+        self.waiting: List[str] = []         # lines checked but not yet shown (before the first claims are judged)
+        self.released = False
         self._reset()
 
     def _reset(self) -> None:
@@ -90,6 +104,9 @@ class LineGate:
                 await self.emit("status", {"text": STATUS})
             self.held_general.append(line)
             return
+        if self.cite is not None:
+            await self._cited(line)
+            return
         if self.ans is None:
             self.ans = writercheck.Answer(self.evidence(), self.names, self.member, self.fixed)
             await self.emit("status", {"text": STATUS})
@@ -109,6 +126,61 @@ class LineGate:
                 self.holds.append(time.monotonic() - self.t_line)
         self.t_line = None
 
+    async def _cited(self, line: str) -> None:
+        """One line checked by id: cut, or kept as the member reads it (ids replaced, marks out). Until the first claims are judged, kept lines
+        wait; then all are shown at once, or none when most of those claims were cut."""
+        if not self.claims and not self.waiting and not self.released:
+            await self.emit("status", {"text": STATUS})
+        out: Optional[str]
+        if not line.strip() or self._fixed(line):
+            out, marks, claim, bad = line, [], False, False
+        else:
+            tools = " ".join(str((r if isinstance(r, dict) else {}).get("text") or r) for _, _, r in self.evidence())
+            t0 = time.monotonic()
+            got = citecheck.check_lines(self.cite["doc"], [line], self.cite.get("names"), tool_text=tools)[0]
+            self.checks.append(time.monotonic() - t0)
+            claim = bool(got.refs or got.cites or got.attached or got.tool_figures or got.faults)
+            bad = bool(got.faults)
+            if bad and any("not named by its id" in f for f in got.faults):
+                self.typed_uncut += 1
+            if bad:
+                out, marks = None, []
+            else:
+                out, marks = citecheck.member_text(self.cite["doc"], got.text + "".join(f" [{e}]" for e in got.cites))
+        if claim:
+            self.claims += 1
+            self.claims_cut += bad
+        if out is None:
+            self.cut += 1
+        else:
+            self.badges += [m for m in marks if m not in self.badges]
+        if self.released:
+            await self._show(out)
+            return
+        if out is not None:
+            self.waiting.append(out)
+        if self.claims >= FIRST_CLAIMS or sum(len(w.split()) for w in self.waiting) >= FIRST_WORDS:
+            await self._judge()
+
+    async def _judge(self) -> None:
+        """The first claims judged: most of them cut means the writer's lines are not tied to FinLit's figures, and nothing is shown."""
+        if self.claims_cut >= 2 or (self.claims and self.claims_cut == self.claims):
+            self.uncited, self.dead, self.waiting = True, True, []
+            return
+        self.released = True
+        waiting, self.waiting = self.waiting, []
+        for w in waiting:
+            await self._show(w)
+
+    async def _show(self, out: Optional[str]) -> None:
+        if out is not None and (out or self.shown):
+            piece = ("\n" if self.shown else "") + out
+            self.shown += piece
+            await self.emit("text", {"text": piece})
+            if self.t_line is not None:
+                self.holds.append(time.monotonic() - self.t_line)
+        self.t_line = None
+
     async def flush(self) -> None:
         """The last line (no line break after it) and a table row still waiting: checked and shown now the writing has ended."""
         rest, self.buf = self.buf, ""
@@ -117,6 +189,8 @@ class LineGate:
             await self._feed(row, rest)
         if rest.strip():
             await self._feed(rest, "")
+        if self.cite is not None and not self.released and not self.dead:
+            await self._judge()
         if self.held_general:
             lines, self.held_general = self.held_general, []
             text = "\n".join(lines).strip()
@@ -136,5 +210,9 @@ class LineGate:
 
     def summary(self) -> Dict[str, Any]:
         h = sorted(self.holds)
-        return {"lines": len(self.checks), "cut": self.cut, "checkMs": round(1000 * sum(self.checks), 1),
-                "holdMedianS": round(h[len(h) // 2], 2) if h else 0.0, "holdMaxS": round(h[-1], 2) if h else 0.0}
+        out = {"lines": len(self.checks), "cut": self.cut, "checkMs": round(1000 * sum(self.checks), 1),
+               "holdMedianS": round(h[len(h) // 2], 2) if h else 0.0, "holdMaxS": round(h[-1], 2) if h else 0.0}
+        if self.cite is not None:
+            out.update(byId=True, claims=self.claims, claimsCut=self.claims_cut, uncited=self.uncited,
+                       typedUntied=self.typed_uncut, typedUntiedShare=round(self.typed_uncut / self.claims, 3) if self.claims else 0.0)
+        return out
