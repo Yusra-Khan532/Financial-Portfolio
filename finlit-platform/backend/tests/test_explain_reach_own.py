@@ -35,6 +35,7 @@ def test_the_list_file_runs_whole_and_counts_every_row(capsys):
 
 def test_a_wider_shape_never_turns_nothing_held_into_a_loose_page():
     for q in ("How do I file a complaint against a broker or company through SCORES?",          # its page (K194) is not written yet
-              "How do banks react when the RBI changes rates?", "How do I buy my first share: demat, trading account and broker?"):
+              "How do banks react when the RBI changes rates?",
+              "How do I transfer shares from one demat account to another?"):   # in place of the first-share question (B98, #2763, answers it)
         assert R.reach(q)["verdict"] == "NOTHING", q
     assert R.reach("How do Gulf economies' sovereign wealth funds invest in India and abroad?")["verdict"] in ("NOTHING", "-")
