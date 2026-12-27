@@ -36,7 +36,7 @@ SHORT = 6                                        # "Very." "Usually, yes." "No."
 HOW_MOST = 110                                   # words in one "how to read it" block (answerdoc's limit)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹0-9\"'(])")
 _FRAC = "¼½¾⅓⅔⅛⅜⅝⅞"                                 # "1¾–2¼%": a fraction is part of its figure, and a range is one figure
-_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion)?(?![\w])")
+_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion|cc|kg|km|mt|gw|mw|gb|x)?(?![\w])")
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
 
 
