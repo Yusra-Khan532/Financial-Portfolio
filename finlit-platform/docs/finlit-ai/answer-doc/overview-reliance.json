@@ -521,7 +521,7 @@
    "items": [
     {
      "claim": "Reliance Industries' sales in FY26 were {y.rev.times} the FY21 figure.",
-     "meaning": "Its net profit rose {y.np.by}. Its operating margin is about the same: {y.opm.now}.",
+     "meaning": "Its net profit rose {y.np.by}. Its operating margin is about the same as in FY21: {y.opm.now}.",
      "about": "years"
     },
     {

@@ -111,72 +111,26 @@
    ]
   },
   {
-   "kind": "table",
-   "title": "Real companies, at the latest price",
-   "columns": [
+   "kind": "chart",
+   "form": "bar",
+   "unit": "x",
+   "title": "P/E at the latest price: from {real.infy} at Infosys to {real.titan} at Titan Company",
+   "x": [
+    "Titan Company (consumer)",
+    "HDFC Bank (bank)",
+    "Infosys (IT)"
+   ],
+   "series": [
     {
-     "key": "name",
-     "label": "Company",
-     "type": "text",
-     "priority": 1
-    },
-    {
-     "key": "kind",
-     "label": "Kind",
-     "type": "text",
-     "priority": 2
-    },
-    {
-     "key": "pe",
-     "label": "P/E",
-     "type": "multiple",
-     "priority": 1
+     "name": "P/E",
+     "values": [
+      60.4,
+      16.6,
+      14.3
+     ]
     }
    ],
-   "rows": [
-    {
-     "good": "none",
-     "cells": {
-      "name": {
-       "text": "Titan Company"
-      },
-      "kind": {
-       "text": "Consumer company"
-      },
-      "pe": {
-       "cell": "real.titan"
-      }
-     }
-    },
-    {
-     "good": "none",
-     "cells": {
-      "name": {
-       "text": "HDFC Bank"
-      },
-      "kind": {
-       "text": "Bank"
-      },
-      "pe": {
-       "cell": "real.hdfcbank"
-      }
-     }
-    },
-    {
-     "good": "none",
-     "cells": {
-      "name": {
-       "text": "Infosys"
-      },
-      "kind": {
-       "text": "IT company"
-      },
-      "pe": {
-       "cell": "real.infy"
-      }
-     }
-    }
-   ],
+   "source": "s2",
    "sources": [
     "s2",
     "s3",

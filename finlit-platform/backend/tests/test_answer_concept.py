@@ -65,8 +65,10 @@ def test_the_p_e_is_shown_on_companies_everyone_knows():
         return {"latest": {"pe": {"value": v, "period": period}}}
     q = "What is a P/E ratio, and how should I read it for an Indian bank versus an IT company?"
     doc = C.about(q, {"TITAN": pe(60.4), "INFY": pe(22.0), "HDFCBANK": pe(16.6)})
-    case = [b for b in doc["blocks"] if b["kind"] == "table"][1]
-    assert D.validate(doc) == [] and [r["cells"]["name"]["text"] for r in case["rows"]] == ["Titan Company", "Infosys", "HDFC Bank"] and doc["cells"]["real.titan"]["display"] == "60.4 times"
+    case = block(doc, "chart")                              # drawn, so that the answer has one thing to look at (the coordinator, 27 Dec 2026; it was a table)
+    assert D.validate(doc) == [] and case["form"] == "bar" and case["x"] == ["Titan Company (consumer)", "Infosys (IT)", "HDFC Bank (bank)"] and doc["cells"]["real.titan"]["display"] == "60.4 times"
+    assert case["series"][0]["values"] == [60.4, 22.0, 16.6] and D.said(case["title"], doc["cells"]) == "P/E at the latest price: from 16.6 times at HDFC Bank to 60.4 times at Titan Company"
+    assert len(case["sources"]) == 3
     assert C.about(q, {"TITAN": pe(60.4)}) == C.about(q) == C.about(q, {"TITAN": pe(60.4), "INFY": pe(22.0, "FY26")})        # one is no comparison, nor are two spans
 
 

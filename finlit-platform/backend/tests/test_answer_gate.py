@@ -114,6 +114,8 @@ def test_the_line_names_its_plan_and_holds_no_figure():
     out = G.closed(doc, ["ITC's P/E at its past year ends"])
     assert [b["kind"] for b in out["blocks"]] == ["verdict", "plan", "sources"] and [f for f in D.validate(out) if f.startswith("plan")] == []
     assert G.closed(out, ["more"]) == out and G.closed(doc, []) is doc
+    silver = {**out, "blocks": [out["blocks"][0], {"kind": "plan", "plan": "silver", "text": f"The price statistics are part of {part_of('silver')}."}, out["blocks"][2]]}
+    assert [f for f in D.validate(silver) if f.startswith("plan")] == []          # what every paid plan opens, in the page's own words for it
     for bad in ("It is closed.", "FinLit doesn't hold it on the Gold plan.", "It was 14 times on the Gold plan."):
         broken = copy.deepcopy(out)
         broken["blocks"][1]["text"] = bad

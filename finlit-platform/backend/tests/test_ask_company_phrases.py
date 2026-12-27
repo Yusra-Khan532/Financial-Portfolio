@@ -64,3 +64,20 @@ def test_every_company_is_still_found_by_its_full_name():
     ("why is icici low on last quarter", {"ICICIBANK"}), ("hdfc results", {"HDFCBANK"}), ("Compare ICICI and HDFC", {"ICICIBANK", "HDFCBANK"}), ("HDFC Bank or HDFC Life?", {"HDFCBANK", "HDFCLIFE"})])
 def test_a_group_s_other_business_is_not_its_bank(q, syms):
     assert set(C.find(q, NAMES, SYMBOLS, 4)) == syms
+
+
+@pytest.mark.parametrize("q, syms", [
+    ("Go Fashion results", {"GOCOLORS"}), ("How did Go Fashion do last quarter?", {"GOCOLORS"}), ("go fashion india results", {"GOCOLORS"}), ("Compare Go Fashion and Titan", {"GOCOLORS", "TITAN"}),
+    ("where can i go fashion shopping", set()), ("Go fashion shopping in Delhi", set()), ("Go Fashion Shopping", set()), ("What does the word go fashion mean?", set())])
+def test_a_name_with_a_two_letter_first_word_is_read_only_when_written_as_one(q, syms):
+    assert set(C.find(q, NAMES, SYMBOLS, 4)) == syms
+
+
+def test_a_rights_entitlement_beside_a_company_does_not_take_its_short_name():
+    rows = [*ROWS, ["OLAELEC-RE", "Ola Electric Mobility Ltd-RE", "", 0]]
+    for listed in (rows, [*ROWS, ["OLARE", "Ola Electric Mobility RE", "", 0]]):
+        names, symbols = C.index_from(listed)
+        assert C.find("Ola Electric results", names, symbols) == ["OLAELEC"] and C.find("ola electric share price", names, symbols) == ["OLAELEC"]
+    # two companies that do start the same way still leave it open
+    names, symbols = C.index_from([*ROWS, ["OLAX", "Ola Electric Batteries Ltd", "", 0]])
+    assert C.find("ola electric results", names, symbols) == []

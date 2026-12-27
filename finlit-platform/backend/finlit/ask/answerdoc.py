@@ -389,7 +389,7 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
     return check
 
 
-PLAN_NAMES = {"gold": "Gold", "platinum": "Platinum"}
+PLAN_NAMES = {"silver": "every paid plan", "gold": "Gold", "platinum": "Platinum"}
 
 
 def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:

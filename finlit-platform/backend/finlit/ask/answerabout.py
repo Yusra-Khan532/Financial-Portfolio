@@ -563,7 +563,7 @@ def _story(b: _Base) -> str:
     if x.taxed("then"):                                    # what its sales count changed in between: no word on which way the margin went
         return lead + f". Its sales count a duty from {x.taxed('then')}, so its margins are not like for like."
     if not _kept(x):
-        return lead + f". Its operating margin is about the same: {x.c('opm')}."
+        return lead + f". Its operating margin is about the same as in {y.first}: {x.c('opm')}."
     return lead + f". Its operating margin {'rose' if m > w else 'fell'} to {x.c('opm')}, from {x.c('opm', 'then')}."
 
 
