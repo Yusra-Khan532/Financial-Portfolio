@@ -22,7 +22,24 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 27 Dec 2026, 09:55 UTC (15:25 IST): the owner's six chats, new answers today, evening order (read first)
+## 27 Dec 2026, 11:50 UTC (17:20 IST): company answers finished, general answers being joined (read first)
+
+Newer than the sections below where they differ.
+- **Company questions: 59 of 70 built.** Approved and frozen: #2732 720cc6c98 (all checks green), #2847 19f353e0b, #2852 cc4726447, #2860 45dcfe8e1, #2862 7f2857d9d (a finance company's
+  bad loans, on #2860), #2859 df00210f2 (funds). Landing: #2732, #2756, #2847, #2852, #2860, #2862, #2859, from 28 Dec evening, behind `ask_explain` (off). The stacked ones merge main
+  in and get their full checks after #2732. ANSWER-FORMAT and RESULTS-READER are done and idle. ANSWER-FORMAT holds three commits locally (3de1ee6b3, on 720cc6c98: the lines on
+  Kwality Wall's, Hindustan Unilever, Siemens and Siemens Energy, and three wordings): wake it when #2732 is on main.
+- **Drawing (#2756, accc12734):** results answers right. Open: a bar chart with two series draws only the first; the year at both ends of a time axis; "times" for the sign; a list whose
+  points are all for Detailed hidden whole. Look at pictures of the fund, bank and general answers before it lands.
+- **General questions (623).** Of the 558 without a passing document: no page 193, reached without a document 132, company or fund 88, page holds it but not reached 51, partial 42, live
+  data 28, fail 20, calculator 4. The 193 re-read over all texts (`claude/general-send-read` c050ec42c): 7 held, 107 covered by a planned Knowledge Centre document, 79 nowhere.
+  WRITER owns `answergeneral.py` and `faqlead.py` (`claude/answer-general`); B7 owns the reach work (`claude/faq-lead`, `claude/general-send`, #2846 draft, OWN-AI's five branches merged in).
+  Tonight B7 runs the 623 on ONE local measuring tree: main, trains 36B, 39 and 40, all answer PRs and the new Learn rows. That count is the one to report.
+- **Learn rows (AI-CONTENT, awake again):** batch 1 is #2863 473d214ad (15 rows, all read, squash when green), batch 2 stacks on it. Rule: a definition, a mechanism or arithmetic needs no
+  outside source; a law, a date, a real figure or a claim of what happened does. First sentence within 45 words, and it answers.
+- **Tonight:** the order below stands. #2598 with #2706 is green on this main (118007ca3). 36B replayed on 713d2f5d: no conflict, 2,956 job tests pass. #2729 is live.
+
+## 27 Dec 2026, 09:55 UTC (15:25 IST): the owner's six chats, new answers today, evening order
 
 **The owner's orders of today (they govern):** the usage limit runs out fast, so "Pause the others"; "combine all works in 5-6 chats ... complete the New answer design of general question, company question ... on priority"; then "please complete this today". Batch messages, wake no paused session without need (a message wakes it), start no new sessions.
 
