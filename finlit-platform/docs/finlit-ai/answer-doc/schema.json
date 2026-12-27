@@ -98,6 +98,10 @@
       "enum": [
        "inr_cr",
        "inr",
+       "inr0",
+       "num",
+       "pctn",
+       "ppn",
        "pct",
        "pct2",
        "pp",
@@ -614,6 +618,10 @@
         "enum": [
          "inr_cr",
          "inr",
+         "inr0",
+         "num",
+         "pctn",
+         "ppn",
          "pct",
          "pct2",
          "pp",

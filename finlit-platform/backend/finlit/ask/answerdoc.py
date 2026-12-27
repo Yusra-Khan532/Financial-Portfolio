@@ -25,7 +25,7 @@ TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "
          "management", "advice", "howto", "figure", "report")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
           "nothold", "sources", "followups")
-UNITS = ("inr_cr", "inr", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text")
+UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
 GOOD = ("up", "down", "none")                 # which way is good for a measure; the page colours a change only for up or down
@@ -57,18 +57,20 @@ def grouped(v: float, places: int) -> str:
 def show(value: Any, unit: str, signed: bool = False, loss: bool = False) -> str:
     """A cell's display text; the only place in an answer document where a number becomes text. `signed`: a change, "+5.6%". `loss`: a profit
     line, where below zero reads "loss of", never a bare minus. "pct2" is a ratio a filing prints to two decimals (net NPA 0.42%), where one
-    decimal would lose the change; every other percentage has one. "pts2" is percentage points under a column head that says so."""
+    decimal would lose the change; every other percentage has one. "num", "pctn" and "ppn" are for a sum's own figures, written as given ("12%"). "pts2" is percentage points under a column head that says so."""
     if unit == "text":
         return " ".join(str(value).split())
     v = float(value)
-    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "pts2": 2, "x": 1, "count": 0, "days": 0}[unit]
+    places = {"inr_cr": 0 if abs(v) >= 100 else 1, "inr": 2, "inr0": 0, "pct": 1, "pct2": 2, "pp": 1, "pp2": 2, "pts2": 2, "x": 1, "count": 0, "days": 0, "num": 2, "pctn": 2, "ppn": 2}[unit]
     if unit == "count" and v != int(v):
         places = 1
     n = grouped(v, places)
     if unit == "inr_cr":                                   # "₹84 crore": a decimal only when it says something
         n = n.removesuffix(".0")
+    if unit in ("num", "pctn", "ppn"):                     # as a person writes it: "12%", "8.5%", "8.04"
+        n = n.rstrip("0").rstrip(".")
     zero = not re.search(r"[1-9]", n)
-    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times",
+    body = {"inr_cr": f"{RUPEE}{n} crore", "inr": f"{RUPEE}{n}", "inr0": f"{RUPEE}{n}", "pct": f"{n}%", "pct2": f"{n}%", "pp": f"{n} percentage points", "pp2": f"{n} percentage points", "pts2": n, "x": f"{n} times", "num": n, "pctn": f"{n}%", "ppn": "1 percentage point" if n == "1" else f"{n} percentage points",
             "count": n, "days": "1 day" if n == "1" else f"{n} days"}[unit]
     if zero:
         return "nil" if unit == "inr_cr" else body

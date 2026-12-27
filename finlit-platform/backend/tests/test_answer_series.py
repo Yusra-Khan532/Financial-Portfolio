@@ -1,0 +1,216 @@
+"""A figure read again and again as a document (27 Dec 2026): the newest reading with its date, the change, the line, what it measures, when the next
+is due, its source. The payloads have the real routes' shape (macro.build, macro.usdinr_daily, indices.history, commodity_history.shape_history);
+the September 2026 inflation figures and the RBI's decisions are the real ones, the other readings are made up for these tests."""
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+from finlit import macro
+from finlit.ask import answerdoc as D, answersend, answerseries as A
+
+TODAY = dt.date(2026, 12, 27)
+BANK = {q["id"]: q["question"] for q in json.loads((Path(A.__file__).parent / "qbank.json").read_text())["questions"]}
+
+
+def ends(first, n, step=1):
+    """n month ends, `step` months apart."""
+    out, y, m = [], *first
+    for _ in range(n):
+        nxt = dt.date(y + (m == 12), m % 12 + 1, 1)
+        out.append(nxt - dt.timedelta(days=1))
+        m += step
+        y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
+    return out
+
+
+def line(key, days, values):
+    m = macro.SERIES[key]
+    return {"label": m["label"], "unit": m["unit"], "freq": m["freq"], "source": m["source"], "points": [[d.isoformat(), v] for d, v in zip(days, values)]}
+
+
+def page():
+    months = ends((2014, 1), 153)                                     # January 2014 to September 2026
+    cpi = [round(4.5 + 3 * ((i * 7) % 13 - 6) / 6, 2) for i in range(153)]
+    cpi[-1], cpi[-2], cpi[-13] = 5.54, 5.10, 2.05
+    dec = [{"date": x.date.isoformat(), "rate": x.rate, "bp": x.change_bp, "url": x.source} for x in macro.load_decisions()]
+    repo = [next((x["rate"] for x in reversed(dec) if x["date"] <= d.isoformat()), 6.75) for d in months]
+    q = ends((2023, 6), 14, 3)
+    weeks = [dt.date(2025, 12, 5) + dt.timedelta(days=7 * i) for i in range(55)]
+    return {"series": {"cpi": line("cpi", months, cpi), "repo": line("repo", months, repo), "gdp": line("gdp", q, [7.0, 7.5, 8.1, 7.8, 6.7, 5.6, 6.4, 7.4, 7.8, 8.2, 7.6, 7.3, 7.82, 7.1]),
+                       "gdp_nominal": line("gdp_nominal", q, [9.0] * 13 + [10.33]), "iip": line("iip", months[-30:], [3.0 + i % 4 for i in range(29)] + [-1.2]),
+                       "iip_mining": line("iip_mining", months[-1:], [-4.0]), "iip_mfg": line("iip_mfg", months[-1:], [0.4]), "iip_elec": line("iip_elec", months[-1:], [2.1]),
+                       "fx_reserves": line("fx_reserves", weeks, [700 + i / 10 for i in range(55)])},
+            "cpiDivisions": [{"key": "cpi_div_01", "label": "Food and beverages", "points": [[months[-1].isoformat(), 7.36]]}, {"key": "cpi_div_04", "label": "Housing", "points": [[months[-1].isoformat(), 3.1]]}],
+            "targetWatch": {"target": macro.TARGET, "band": list(macro.BAND)}, "decisions": dec}
+
+
+def daily(n, start, step, last=dt.date(2026, 12, 24)):
+    days = [d for d in (last - dt.timedelta(days=i) for i in range(n)) if d.weekday() < 5]
+    return [{"d": d.isoformat(), "c": round(start - i * step, 4)} for i, d in enumerate(days)][::-1]
+
+
+def due(code, day):
+    return {"events": [{"country": "US", "code": "us-cpi", "day": "2026-12-28", "actual": None}, {"country": "IN", "code": code, "day": "2026-12-27", "actual": "5.1%"}, {"country": "IN", "code": code, "day": day, "actual": None}]}
+
+
+ANSWERS = {
+    "/api/macro": page(),
+    "/api/macro/usdinr/daily": {"rows": daily(1000, 94.5, 0.01)},
+    "/api/indices": {"marketOpen": False, "items": [{"code": "NIF50", "close": 26150.4, "changePct": 0.42, "points": 109.0, "date": "2026-12-24"}, {"code": "SNSXSENSEX", "close": 85410.15, "changePct": -0.1, "points": -85.0, "date": "2026-12-24"}]},
+    "/api/indices/NIF50/history": {"rows": daily(3300, 26150.4, 6.5)},
+    "/api/indices/SNSXSENSEX/history": {"rows": daily(700, 85410.15, 20)},
+    "/api/commodity-prices/history": {"unit": "\u20b9 per gram", "candles": [{"day": r["d"], "close": f"{r['c']:.2f}"} for r in daily(1000, 13500, 5)]},
+    "/api/world/calendar": due("in-cpi", "2027-01-12"),
+}
+
+
+class Gw:
+    def __init__(self, **changed):
+        self.has, self.asked = {**ANSWERS, **changed}, []
+
+    async def json(self, path, params=None, **k):
+        self.asked.append(path)
+        if self.has.get(path) is None:
+            raise RuntimeError(path)
+        return self.has[path]
+
+
+@pytest.fixture(autouse=True)
+def fixed_day(monkeypatch):
+    monkeypatch.setattr("finlit.calendars.today_ist", lambda: TODAY)
+
+    async def none(*a, **k):
+        return []
+    monkeypatch.setattr(answersend.companies, "named_in", none)
+
+
+async def made(q, **changed):
+    return await answersend.build(Gw(**changed), BANK.get(q, q))
+
+
+def lead(doc):
+    return D.said(doc["blocks"][0]["text"], doc["cells"])
+
+
+def kinds(doc):
+    return [b["kind"] for b in doc["blocks"]]
+
+
+TEN = ("MKT-01", "MKT-02", "CBK-01", "ECO-01", "ECO-05", "ECO-07", "ECO-22", "CUR-01", "CUR-07", "CMD-08")
+
+
+@pytest.mark.parametrize("q", TEN)
+async def test_each_of_the_ten_is_a_whole_document(q):
+    doc = await made(q)
+    assert doc and D.validate(doc) == [] and doc["private"] is False
+    assert {"verdict", "scope", "table", "chart", "points", "sources", "followups"} <= set(kinds(doc))
+    assert D.words_in(doc["blocks"][0]["text"], doc["cells"]) <= 45
+    assert all(c["period"] and c["source"] for c in doc["cells"].values())
+    assert "FinLit" in json.dumps(next(b for b in doc["blocks"] if b["kind"] == "sources"))
+
+
+async def test_inflation_gives_the_month_before_the_year_before_and_food():
+    doc = await made("ECO-07")
+    assert lead(doc) == "India's CPI inflation was 5.54% in Sep 2026, up from 5.10% in Aug 2026 and 2.05% a year earlier."
+    said = D.to_text(doc)
+    assert "Food prices rose 7.36% on a year earlier." in said and "It doesn't hold which foods drove it." in said
+    assert "It is inside the RBI's range, above its target. The government has set the target at 4%, and inflation has to stay between 2% and 6%." in said
+    assert "The next inflation figure is due on 12 Jan 2027." in said          # not the one already out, nor another country's
+
+
+async def test_without_a_date_on_the_calendar_none_is_given():
+    said = D.to_text(await made("ECO-07", **{"/api/world/calendar": None}))
+    assert "due on" not in said and "5.54%" in said
+
+
+async def test_the_repo_rate_gives_the_day_and_the_size_of_the_last_change():
+    doc = await made("CBK-01")
+    assert lead(doc) == "The RBI's repo rate is 6.00%. It last changed on 4 Dec 2026, when the RBI raised it from 5.50%."
+    assert "| 5 Dec 2025 | 5.25% | 0.25 percentage points | Cut |" in D.to_text(doc)
+
+
+async def test_growth_says_what_is_not_held_about_its_cause():
+    doc = await made("ECO-01")
+    assert lead(doc) == "India's economy grew 7.10% in Q2 FY27 against the same quarter a year earlier. That growth is down from 7.82% in Q1 FY27 and 8.20% a year earlier."
+    assert "can't say what drove it" in D.to_text(doc)
+
+
+async def test_a_quarter_in_which_the_economy_shrank_is_not_said_to_have_grown():
+    p = page()
+    p["series"]["gdp"]["points"][-1][1] = -2.4
+    doc = await made("ECO-01", **{"/api/macro": p})
+    assert lead(doc).startswith("India's economy shrank 2.40% in Q2 FY27")
+
+
+async def test_output_that_fell_is_said_to_have_fallen():
+    assert lead(await made("ECO-05")) == "India's industrial production fell 1.20% in Sep 2026 against the same month a year earlier. That change is down from 3.00% in Aug 2026 and 4.00% a year earlier."
+
+
+async def test_reserves_say_that_months_of_imports_are_not_held():
+    doc = await made("CUR-07")
+    assert lead(doc).startswith("India's foreign exchange reserves were US$705.4 billion on 18 Dec 2026, up from US$705.3 billion on 11 Dec 2026")
+    assert "can't say how many months of imports they cover" in D.to_text(doc)
+
+
+async def test_inflation_and_the_repo_rate_are_two_lines_since_the_year_asked():
+    doc = await made("ECO-22")
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert [s["name"] for s in chart["series"]] == ["CPI inflation", "Repo rate"] and chart["x"][0] == "Jan 2014" and len(chart["x"]) == 153
+    cpi, repo = (s["values"] for s in chart["series"])
+    assert doc["cells"]["months"]["value"] == sum(a > b for a, b in zip(cpi, repo)) and doc["cells"]["all"]["value"] == 153
+
+
+async def test_a_line_that_starts_later_than_asked_says_so():
+    p = page()
+    p["series"]["repo"]["points"] = p["series"]["repo"]["points"][27:]
+    assert "FinLit holds both from Apr 2016." in D.to_text(await made("ECO-22", **{"/api/macro": p}))
+
+
+async def test_the_rupee_gives_the_day_before_and_the_year():
+    doc = await made("CUR-01")
+    assert lead(doc) == "One US dollar cost \u20b994.50 on 24 Dec 2026, up from \u20b994.49 on 23 Dec 2026. A year earlier it was \u20b991.89, so it has risen 2.8% since."
+    assert "A higher figure means a weaker rupee." in D.to_text(doc)
+
+
+async def test_gold_is_the_exchange_s_ten_grams_and_no_jeweller_s_price():
+    doc = await made("CMD-08")
+    assert lead(doc).startswith("Gold closed at \u20b91,35,000 for 10 grams on 24 Dec 2026, up from \u20b91,34,950 on 23 Dec 2026.")
+    assert "before GST" in D.to_text(doc) and "A jeweller's price is different." in D.to_text(doc)
+
+
+async def test_the_two_indices_at_their_last_close():
+    doc = await made("MKT-01")
+    assert lead(doc) == "At the close on 24 Dec 2026: the Nifty 50 at 26,150.40, up 0.42% and the Sensex at 85,410.15, down 0.10%."
+    chart = next(b for b in doc["blocks"] if b["kind"] == "chart")
+    assert len(chart["series"]) == 2 and all(90 < v < 130 for s in chart["series"] for v in s["values"] if v is not None)
+
+
+async def test_while_the_market_is_open_the_level_is_not_called_a_close():
+    live = {**ANSWERS["/api/indices"], "marketOpen": True}
+    doc = await made("MKT-01", **{"/api/indices": live})
+    assert lead(doc).startswith("In trading now on 24 Dec 2026") and "still moving" in D.to_text(doc)
+
+
+async def test_the_index_s_returns_are_the_text_answer_s_own():
+    from finlit.ask import ladder
+    doc = await made("MKT-02")
+    ask = ladder.index_ask(BANK["MKT-02"])
+    text = "\n".join(ladder.index_return_lines(ask, ANSWERS["/api/indices/NIF50/history"])).replace("-", D.MINUS)
+    for n in (3, 5):
+        assert f"{doc['cells'][f'y{n}']['value']:+.2f}% in all, {doc['cells'][f'y{n}a']['value']:+.2f}% a year".replace("-", D.MINUS) in text
+    assert f"{doc['cells']['ytd']['value']:+.2f}%" in text
+    assert "y10" not in doc["cells"] and "FinLit's daily closes for the Nifty 50 start on" in D.to_text(doc)        # nine years held, ten asked
+
+
+async def test_no_reading_no_document():
+    assert await made("ECO-07", **{"/api/macro": None}) is None
+    assert await made("MKT-01", **{"/api/indices": None}) is None
+    assert await made("CMD-08", **{"/api/commodity-prices/history": {"unit": "\u20b9 per kg", "candles": ANSWERS["/api/commodity-prices/history"]["candles"]}}) is None
+
+
+@pytest.mark.parametrize("q", ["Will the repo rate fall next year?", "How do changes in the repo rate affect banks?", "What is US CPI inflation now?", "What is GDP?", "Should I buy gold at today's price in rupees?",
+                               "Why did the Nifty fall today?", "Where did Bank Nifty close today?", "Which stocks gain from a lower repo rate now?", "Is the Nifty 50 expensive now compared with its own history?"])
+def test_other_questions_are_left_alone(q):
+    assert A.asked(q) is None
