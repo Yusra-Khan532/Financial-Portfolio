@@ -22,8 +22,8 @@ FULL = {"name": "Example Flexi Cap Fund", "amc": "Example Mutual Fund", "categor
         "active": True, "has_hist": True, "r1m": -1.234, "r6m": 4.5, "r1y": 9.16, "r3y": 11.56, "r5y": 7.76, "vol1y": 13.2, "vol3y": 14.05, "mdd": -32.41,
         "metrics_date": D(2026, 12, 11), "sip3y": 19.76, "sip5y": 21.77, "mdd3y_m": -15.48, "aum_lakh": 3214376.0, "aum_asof": D(2026, 9, 30), "aum_kind": "q",
         "ter": 0.61, "ter_date": D(2026, 11, 5), "ret_hold": None, "isin": "INF000X01AB1", "family": 77, "hist_from": D(2013, 1, 2), "etf": None,
-        "kin": [{"code": 900002, "plan": "Regular", "option_label": "Growth Option", "nav": 101.25, "nav_date": D(2026, 12, 11)},
-                {"code": 900003, "plan": "Direct", "option_label": "IDCW Option", "nav": 31.4, "nav_date": D(2026, 12, 11)}], "growth": None}
+        "kin": [{"code": 900002, "plan": "Regular", "option_class": "Growth", "option_label": "Growth Option", "nav": 101.25, "nav_date": D(2026, 12, 11)},
+                {"code": 900003, "plan": "Direct", "option_class": "IDCW", "option_label": "IDCW Option", "nav": 31.4, "nav_date": D(2026, 12, 11)}], "growth": None}
 # a scheme a few months old (like a new index fund): one month's return, a fall since launch, size and cost
 NEW = {**FULL, "name": "Example Auto Index Fund", "category": "Index Funds - Equity Funds", "r6m": None, "r1y": None, "r3y": None, "r5y": None, "vol1y": None,
        "vol3y": None, "mdd": -17.37, "mdd3y_m": None, "sip3y": None, "sip5y": None, "hist_from": D(2026, 7, 7), "aum_lakh": 15054.0, "r1m": 0.62, "kin": FULL["kin"][:1]}
@@ -35,7 +35,7 @@ IDCW = {**FULL, "name": "Example Banking and PSU Debt Fund", "category": "Income
 BARE = {"name": "Example Fixed Maturity Plan Series 9 (93 Days)", "amc": "Example Mutual Fund", "category": "Income/Debt Oriented Schemes - Fixed Term Plan",
         "scheme_type": "Close Ended", "plan": "Direct", "option_class": "Growth", "option_label": "Growth", "nav": 10.0044, "nav_date": D(2026, 12, 11),
         "prev_nav": 10.002, "prev_date": D(2026, 12, 10), "active": True, "has_hist": False, "isin": "INF000X01CD9", "family": 78, "etf": None,
-        "kin": [{"code": 900021, "plan": "Regular", "option_label": "Growth", "nav": 10.0031, "nav_date": D(2026, 12, 11)}], "growth": None}
+        "kin": [{"code": 900021, "plan": "Regular", "option_class": "Growth", "option_label": "Growth", "nav": 10.0031, "nav_date": D(2026, 12, 11)}], "growth": None}
 
 
 def _own(code: int, row: dict) -> str:
@@ -62,8 +62,8 @@ def test_the_page_says_every_stored_figure_with_its_date():
 
 def test_other_plans_and_glossary_terms_are_links():
     body = seo.render_fund(BASE, 900001, FULL).body
-    assert '<a href="/funds/900002">Regular plan, Growth Option</a> (NAV Rs 101.2500 on 11 Dec 2026)' in body
-    assert '<a href="/funds/900003">Direct plan, IDCW Option</a>' in body
+    assert '<a href="/funds/900002">Regular Growth</a> (NAV Rs 101.2500 on 11 Dec 2026)' in body
+    assert '<a href="/funds/900003">Direct IDCW</a>' in body
     for slug in ("net-asset-value-nav", "expense-ratio", "isin", "direct-plan", "growth-option", "volatility", "drawdown", "assets-under-management-aum", "amfi"):
         assert f'href="/glossary/{slug}"' in body, slug
     shared = body.split('<nav aria-label="Main pages">')[1]
@@ -129,7 +129,7 @@ class _Conn:
     async def fetch(self, q, *a):
         self.asked.append(q)
         if "family = $1" in q:
-            return [{"code": 900002, "plan": "Regular", "option_label": "Growth Option", "nav": 101.25, "nav_date": D(2026, 12, 11)}]
+            return [{"code": 900002, "plan": "Regular", "option_class": "Growth", "option_label": "Growth Option", "nav": 101.25, "nav_date": D(2026, 12, 11)}]
         return [{"of_code": 900005, "code": 900010, "name": "x", "r1y": 3.92, "r3y": None, "r5y": None, "metrics_date": D(2026, 12, 11)}]
 
 

@@ -6,6 +6,8 @@
 
 *Pictures and videos in search (task #919, 22 Dec 2026): measured in `MEDIA-SEARCH-2026-12-22.md`. The blog's share pictures may now be shown by other sites and image search; alt texts needed nothing; no page qualifies for video data. Company, fund, glossary and Learn pages have a share picture of their own (`SHARE-PICTURES-919.md`; merges from 26 Dec). Left: an image sitemap after S4 part 3.*
 
+*Fund pages say their plan (task #922, 27 Dec 2026): AMFI lists every plan and option of a fund under one name, so 5,659 of the 8,024 open fund pages shared their title, and 8,002 their heading, with another plan of the same fund. Title, heading and description now carry the plan and option after the fund's name (`backend/finlit/fundnames.py`; the page's data sends the same heading and tab title, so the app shows them too). Tried on all 8,024 names of AMFI's file of 24 Dec: none shares a title, a heading or a description; 482 carry the scheme code because AMFI's words do not tell them apart; 850 titles are over 70 characters, because a fund's name is never cut. The description says the NAV with its date whole on every page and the category once. Every other live plan is linked under the heading (it was the first six). The sitemap is unchanged: Direct Growth only. Left: Regular Growth in the sitemap once this is live; whether payout plans should name their Growth plan as the main address, after Google's next crawl.*
+
 ## Pipeline (re-audit of 12 Dec 2026): do the stages in this order
 *Pranjal Jain asked on 12 Dec 2026 for the analysis to be done again after the new logo, the design-pack pages and the moved addresses, and for a pipeline that carries the work through. The findings and their evidence are in `AUDIT-2026-12-12.md`.*
 

@@ -246,7 +246,7 @@ def test_every_link_text_and_address_is_used_once_and_the_heading_words_are_in_t
 async def test_a_fund_page_has_its_own_head_and_facts_and_only_active_funds_are_offered(site):
     seo._cache.clear()
     r = await site.get("/funds/119551")
-    assert r.status_code == 200 and "Example Banking and PSU Debt Fund NAV, Returns and Details | FinLit" in r.text and "Latest NAV Rs 107.4135 on 9 Nov 2026." in r.text and "on 2026-11-09" not in r.text
+    assert r.status_code == 200 and "Example Banking and PSU Debt Fund Direct Growth NAV | FinLit" in r.text and "Latest NAV Rs 107.4135 on 9 Nov 2026." in r.text and "on 2026-11-09" not in r.text
     assert f'<link rel="canonical" href="{BASE}/funds/119551">' in r.text and "1 year 7.50%" in r.text and '"@type": "InvestmentFund"' in r.text
     seo._cache.clear()
     gone = await site.get("/funds/42")                       # the stand-in database answers every code; an inactive scheme is kept out of search engines
@@ -293,7 +293,7 @@ def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
     t = seo.render_fund(BASE, 1, row).title
-    assert len(t) <= 70 and "Banking & PSU Debt Fund NAV and Returns" in t   # 26 Dec 2026: the whole name, the words after it give way
+    assert len(t) <= 70 and "Banking & PSU Debt Fund Direct Growth |" in t   # 26 Dec 2026: the whole name, the words after it give way
 
 
 def test_task_474_the_sharpe_and_sortino_calculators_are_public_indexed_pages_in_the_sitemap():

@@ -22,7 +22,7 @@ from urllib.parse import quote
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
+from . import asset_archive, crawlers, edgecache, fundnames, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures, sitemapdays
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
@@ -69,7 +69,7 @@ SITE_HEADERS = {
 }
 
 
-FUND_KIN_MAX = 6
+FUND_KIN_MAX = 60    # task #922: every other plan of a fund is linked (the largest has 36); it was 6
 SHARE_QUEUE = 8     # task #919: share pictures being drawn or waiting; past it the general picture goes out
 
 
@@ -79,16 +79,16 @@ async def fund_row(pool, code: int) -> Optional[dict]:
     option of the same plan (mf.growth_siblings), so the page says what is stored about the scheme instead of two lines."""
     async with pool.acquire() as conn:
         rec = await conn.fetchrow(f"SELECT {LIST_COLS}, isin, family, (SELECT h.d0 FROM mf_history h WHERE h.code = s.code) AS hist_from, "
-                                  "(SELECT count(*) FROM mf_schemes t WHERE t.family = s.family AND t.name = s.name AND t.plan = s.plan AND t.option_class = s.option_class "
-                                  f"AND t.active AND t.code <> s.code) AS twins, ({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
+                                  f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - fixed columns and sub-queries; the code is a bound parameter
         if not rec:
             return None
         row = dict(rec)
         if row.get("etf"):
             return row          # the page moves to /etfs/<symbol>
         row["kin"] = [dict(k) for k in await conn.fetch(
-            f"SELECT code, plan, option_label, nav, nav_date FROM mf_schemes s WHERE family = $1 AND code <> $2 AND active AND ({ETF_OF_SCHEME}) IS NULL "
+            f"SELECT code, name, plan, option_class, option_label, nav, nav_date FROM mf_schemes s WHERE family = $1 AND code <> $2 AND active AND ({ETF_OF_SCHEME}) IS NULL "
             f"ORDER BY plan, option_class, code LIMIT {FUND_KIN_MAX}", row["family"], code)] if row.get("family") else []   # nosec B608 - fixed sub-query; values are bound
+        row["twins"] = fundnames.twins(row, row["kin"])
         row["growth"] = (await growth_siblings(conn, [code])).get(code) if row.get("option_class") != "Growth" else None
     return row
 

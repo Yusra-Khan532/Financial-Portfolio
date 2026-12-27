@@ -14,6 +14,11 @@ const SRC = resolve(__dirname, "..");
 const code = (p: string) => readFileSync(join(SRC, p), "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
 
 describe("displayName", () => {
+  it("reads the same as the server's own page (backend display_name.py, task #922)", () => {
+    const pairs = JSON.parse(readFileSync(resolve(__dirname, "../../../backend/tests/fixtures/display_names_922.json"), "utf8")) as [string, string][];
+    expect(pairs.length).toBeGreaterThan(40);
+    for (const [raw, shown] of pairs) expect(displayName(raw)).toBe(shown);
+  });
   it("the pack's examples: title case, the short forms kept", () => {
     expect(displayName("SBI HEALTHCARE OPPORTUNITIES FUND")).toBe("SBI Healthcare Opportunities Fund");
     expect(displayName("ICICI PRUDENTIAL SILVER ETF")).toBe("ICICI Prudential Silver ETF");
