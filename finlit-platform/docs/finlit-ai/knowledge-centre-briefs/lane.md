@@ -80,8 +80,8 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
 ## Refusals and other routes: the coordinator's rulings (27 Dec 2026, after the lanes' fetch-log sweeps)
 **Closed hosts: one list, read it before any fetch.** `finlit-platform/backend/finlit/learn/data/knowledge_closed_hosts.csv` on
 `claude/kc-schema-audit` (#2575, from 0c6be7af9) holds every host closed to FinLit's fetching (HANDOVER's closed hosts, the owner's list and
-the rulings below, pib.gov.in among them) and the few sources that stand on one, each with its reason. Send no request to a listed host and use no
-copy of its text; a source on one fails the audit unless the list marks it standing. A new refusal is reported to KC-PLAN, who adds the host.
+the rulings below: pib.gov.in; www.rbi.org.in and rbidocs from 23 Dec 2026 12:58 UTC, after a worded block page; indiabudget.gov.in from 22 Dec 2026 05:49 UTC) and the few sources that stand on one, each with its reason. Send no request to a listed host and use no
+copy of its text; a source on one fails the audit unless the list marks it standing. A new refusal is reported to KC-PLAN, who adds the host. A text read on a host after its closing time cannot carry a page, and the page is not counted, until the text is re-sourced from another official publisher or the gap is stated. The RBI and budget sources are kept, not cut, until the coordinator's list of where each is otherwise published (the Gazette, India Code, the Retail Direct portal, the ministry or sansad.in, SEBI, AMFI or NPCI) is ruled on. Lane fetches have identified as curl's or the fetch tool's own client; that does not change.
 A refusal (401, 403, 405, a robot check, a block page, an empty 202 challenge, a page that answers 200 but says "Request Access") closes that
 document or data **for all of FinLit**, not only for the agent that met it, on every host and through every tool, API, mirror or copy, unless the
 refusing page itself links the other address. Waiting and asking the same address again, slower, is allowed only where the site's own message
