@@ -76,3 +76,28 @@ LESSONS FROM THE CHECKS OF K085-K087 (KC-3, 24 Dec 2026)
      circular of 7 August 2009), that date is the source's own: "start", with start_read quoting it (KC-2's K067 r39).
   3. other_dates is not printed: any older start goes in the rule or its instrument (the audit now checks full dates).
   4. Every rule has applies_to, in the words of its source; a changed date is re-read and recorded (old, new, page, quote).
+
+## Refusals and other routes: the coordinator's rulings (27 Dec 2026, after the lanes' fetch-log sweeps)
+A refusal (401, 403, 405, a robot check, a block page, an empty 202 challenge, a page that answers 200 but says "Request Access") closes that
+document or data **for all of FinLit**, not only for the agent that met it, on every host and through every tool, API, mirror or copy, unless the
+refusing page itself links the other address. Waiting and asking the same address again, slower, is allowed only where the site's own message
+invites it (SEC's rate notice sets a rate: one request after a pause, as ourselves, or leave it). Our requests always say what they are: our own
+client's user agent, never a browser's name, never a made-up client name or contact address (a checker once sent one to sec.gov after a 403
+and got a company filing; that never happens again), and never the owner's e-mail.
+1. **Another official publisher of the same law: ALLOWED.** After one office refuses, the same law, rule or official notice may be read from
+   another official publisher's own publication, openly served: govinfo.gov (the US Government Publishing Office), India Code, Parliament
+   (sansad.in), the Gazette, incometax.gov.in. The source names the site it was read on, and the refusal is logged. Laws, rules and official
+   notices only, never data, studies or articles.
+2. **eCFR's API: ALLOWED** where eCFR's refusal page itself points programs to it.
+3. **EU law.** The UK's retained text (legislation.gov.uk) never stands for EU law in force: take it from EUR-Lex or the Official Journal as
+   ourselves, or state the gap. A EUR-Lex text read with a changed user agent, or a copy of one, is not allowed. An empty 202 from EUR-Lex is a
+   refusal; asking the same address again is not allowed. The EU Council's own published document with the Commission's text is allowed.
+4. **ibbi.gov.in: ALLOWED for insolvency orders.** IBBI is that law's regulator and publishes them itself, as SEBI does for its matters; the
+   source says "as published by IBBI", and no private person is named. Orders outside insolvency law: the court's or tribunal's own site only
+   (or SEBI's page on its own matters), or the agreed wording.
+5. **egazette.gov.in by the fetch tool after curl's certificate failure: allowed**, TLS checking never off. Anything read there after a real
+   refusal (403, a block page) comes out or is taken from India Code or Parliament.
+6. **PRS's copies** of Bills and committee reports: take them from sansad.in if it serves them, otherwise state the gap.
+7. **Same organisation, same data, other door: not allowed.** After imf.org refused, its data service; after a BIS statistics page refused, its
+   data portal. imf.org and data.imf.org are closed to new requests for every lane; what was read openly before any refusal, kept with its
+   hash, may be used (the COFER brief of 21 December 2026, read 06:06 UTC on 27 December).
