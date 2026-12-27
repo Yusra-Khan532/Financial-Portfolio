@@ -321,3 +321,136 @@ def test_a_half_term_never_matches():
 
 def test_the_shared_ranking_leaves_the_knowledge_centre_out_unless_its_docs_are_given():
     assert "p.doc_id !~ '^K[0-9]{3}$'" in search.NO_K and "$2::text[] IS NOT NULL" in search.NO_K
+
+
+# K044, K047, K057 (KC-1) and K007 (KC-2) as they stood on 27 Dec 2026, for the tie-break and the hyphen
+EXTRA = [
+ {
+  "doc_id": "K044",
+  "title": "Flexi-Cap and Multi-Cap Funds",
+  "path": "/learn/knowledge/mutual-funds/flexi-cap-and-multi-cap-funds",
+  "as_of": "2026-12-26",
+  "synonyms": [
+   "flexi cap fund",
+   "multi cap fund",
+   "flexicap fund",
+   "multicap fund",
+   "flexicap vs multicap",
+   "flexi cap kya hai"
+  ],
+  "faqs": [
+   "Can a flexi cap fund hold no small caps at all?",
+   "Has a multi cap fund broken the rule if one size reads 24%?",
+   "Why did so many multi cap funds become flexi cap funds in 2021?",
+   "Which index is a flexi cap fund compared with?",
+   "Why does a fund look better against one index than another?",
+   "Do multi cap funds fall more than flexi cap funds?",
+   "How much can AMFI's list change a multi cap portfolio overnight?",
+   "Does the 25% floor make a multi cap fund dearer to run?",
+   "Can turnover ratios from two fund houses be compared directly?",
+   "Does a multi cap fund have to match the 50:25:25 index?",
+   "Are stress test results published for these funds?"
+  ]
+ },
+ {
+  "doc_id": "K047",
+  "title": "Value, Contra and Focused Funds",
+  "path": "/learn/knowledge/mutual-funds/value-contra-and-focused-funds",
+  "as_of": "2026-12-26",
+  "synonyms": [
+   "value fund",
+   "contra fund",
+   "focused fund",
+   "value mutual fund",
+   "contra mutual fund kya hai",
+   "focused fund kya hota hai",
+   "concentrated mutual fund",
+   "value investing fund"
+  ],
+  "faqs": [
+   "What is the difference between a value fund and a contra fund?",
+   "Can one fund house run both a value fund and a contra fund?",
+   "What does a focused fund focus on?",
+   "Are focused funds riskier than flexi cap funds?",
+   "Do value funds really own cheap shares?",
+   "How long have value funds lagged the Nifty 50 in India?",
+   "What happens to a focused fund if its largest holding falls by half?",
+   "Is a value index fund the same as a value fund?",
+   "How are gains on value, contra and focused funds taxed?"
+  ]
+ },
+ {
+  "doc_id": "K057",
+  "title": "Index Funds",
+  "path": "/learn/knowledge/mutual-funds/index-funds",
+  "as_of": "2026-12-27",
+  "synonyms": [
+   "index fund kya hai",
+   "index mutual fund",
+   "passive fund kya hota hai",
+   "index fund vs active fund",
+   "nifty 50 index fund"
+  ],
+  "faqs": [
+   "What is an index fund?",
+   "Did an index fund return more than active large cap funds over 10 years?",
+   "Can an index fund lose money?",
+   "Why does an index fund return less than its index?",
+   "Is a demat account needed for an index fund?",
+   "Can a monthly SIP be run in an index fund?",
+   "Do two Nifty 50 index funds hold different shares?",
+   "What happens when a company leaves the index?",
+   "How are index funds taxed in India?",
+   "Does an index fund always hold every share of the index?"
+  ]
+ },
+ {
+  "doc_id": "K007",
+  "title": "Government Debt and Debt-to-GDP",
+  "path": "/learn/knowledge/macroeconomics/government-debt-and-debt-to-gdp",
+  "as_of": "2026-12-27",
+  "synonyms": [
+   "sarkari karz kitna hai",
+   "Bharat par kitna karz hai",
+   "desh ka karz",
+   "national debt meaning",
+   "public debt India",
+   "US debt ceiling kya hai",
+   "US debt limit",
+   "India debt to GDP"
+  ],
+  "faqs": [
+   "What is debt-to-GDP, in simple words?",
+   "Is government debt the same as the fiscal deficit?",
+   "Why do papers give different figures for India's debt?",
+   "Did India's debt ratio rise in 2026 because of the new GDP series?",
+   "How much of the centre's income goes to interest?",
+   "Who lends to the Government of India?",
+   "Did India meet the 40% debt mark in the FRBM Act?",
+   "Is there a debt level at which a country gets into trouble?",
+   "What is the US debt ceiling, and what follows when it is not raised?",
+   "Does a very high debt ratio always lead to default?",
+   "Can a state government borrow as much as it wants?",
+   "Does more government borrowing push up bond yields?"
+  ]
+ }
+]
+
+
+def test_equal_matches_put_the_page_whose_own_line_is_the_question_first():
+    """Pages that match equally are ordered by how close their own nearest line is to the question, before the document number (KC-1)."""
+    got = [x["doc_id"] for x in search.go_deeper("What is an index fund?", pages=PAGES + EXTRA)]
+    assert got and got[0] == "K057", got
+
+
+def test_a_hyphenated_word_meets_its_parts():
+    """"debt-to-GDP" in a question meets K007's own "Debt-to-GDP" and its "debt to GDP" alike (KC-2)."""
+    for q in ("What is India's debt-to-GDP ratio?", "India debt to GDP"):
+        got = [x["doc_id"] for x in search.go_deeper(q, pages=PAGES + EXTRA)]
+        assert got and got[0] == "K007", (q, got)
+    assert search.subject_words("short-term debt-to-GDP") == {"short", "term", "debt", "gdp"}
+
+
+def test_not_before_and_after_are_subject_words():
+    """They change what is asked (the coordinator, 27 Dec 2026): they are never dropped as question words."""
+    assert {"not", "before", "after"} <= search.subject_words("Can I not redeem before or after the lock-in?")

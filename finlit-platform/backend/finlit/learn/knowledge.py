@@ -842,6 +842,9 @@ def audit(doc: Dict[str, Any], *, link_ok: Callable[[str], bool] = lambda p: Tru
     srcs = {s.get("id"): s for s in doc.get("sources") or []}
     if not srcs:
         err.append("source_date: no sources")
+    # every link to a source in the text names a listed source: a source taken out leaves no link behind (KC-1, 27 Dec 2026)
+    for sid in sorted({m.group(1) for m in re.finditer(r"#src-([A-Za-z0-9_.:-]+)", raw)} - {str(k) for k in srcs}):
+        err.append(f"source_link: a link to #src-{sid} names no listed source")
     for sid, s in srcs.items():
         for f in ("publisher", "document", "url"):
             if not s.get(f):

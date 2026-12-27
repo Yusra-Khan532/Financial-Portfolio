@@ -294,12 +294,13 @@ def test_the_closed_host_list_fails_every_closed_host_but_a_standing_source(tmp_
         assert h in hosts, h
     assert standing and all(len(why) >= 20 for why in standing.values())
     for url in ("https://www.pib.gov.in/PressReleasePage.aspx?PRID=1", "https://static.pib.gov.in/WriteReadData/x.pdf",
-                "https://www.imf.org/en/Publications/WEO", "https://data.imf.org/x", "https://www.ecfr.gov/current/title-17"):
+                "https://www.imf.org/en/Publications/WEO", "https://data.imf.org/x", "https://www.ecfr.gov/current/title-17",
+                "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=153", "https://rbidocs.rbi.org.in/x.pdf", "https://www.indiabudget.gov.in/doc/memo.pdf"):
         d = good()
         d["sources"][0]["url"] = url
         assert errors_with(d, "closed_site"), url
     for url in ("https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-17.xml?part=270",
-                "https://data.imf.org/en/news/imf%20data%20brief%20december%2021", "https://www.rbi.org.in/x?ref=pib.gov.in"):
+                "https://data.imf.org/en/news/imf%20data%20brief%20december%2021", "https://www.sebi.gov.in/x?ref=pib.gov.in"):
         d = good()
         d["sources"][0]["url"] = url
         assert not errors_with(d, "closed_site"), url
@@ -827,3 +828,11 @@ def test_a_case_title_naming_a_private_person_fails():
                   {"id": "fy", "text": "Appeals 68 and 69 of 2007, NSDL and CDSL v. SEBI; Civil Appeal Nos. 498-501 of 2021, the appeals of the trustee company."},
                   {"id": "fz", "text": "Ten years after a delisting under Chapter V. Exceptions apply; main board versus SME IPOs."}]
     assert not knowledge.case_title_faults(d)
+
+
+def test_a_link_to_a_source_that_is_not_listed_fails():
+    """A table cell left linking to #src-gone after that source was taken out fails the audit (KC-1, 27 Dec 2026)."""
+    d = good()
+    assert not errors_with(d, "source_link")
+    d["sections"][1]["body_html"] += '<p>The rate <a href="#src-gone">source</a>, and the rule <a href="#src-s1">source</a>.</p>'
+    assert errors_with(d, "source_link") == ["source_link: a link to #src-gone names no listed source"]

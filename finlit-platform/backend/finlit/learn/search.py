@@ -162,7 +162,9 @@ async def piece_count(conn: Any) -> int:
     """How many pieces the library has (kept an hour in this process), for the words' idf."""
     import time
     if not _COUNT["n"] or time.monotonic() - _COUNT["at"] > 3600:
-        _COUNT.update(at=time.monotonic(), n=int(await conn.fetchval("SELECT count(*) FROM ai_piece") or 0))
+        # K documents leave the shared ranking (NO_K), so they leave its word weights too: a word common in the Knowledge Centre ("option" in
+        # "growth option") must not lose weight for the pieces still ranked (B94's options question, found by KC-1, 27 Dec 2026)
+        _COUNT.update(at=time.monotonic(), n=int(await conn.fetchval("SELECT count(*) FROM ai_piece WHERE doc_id !~ '^K[0-9]{3}$'") or 0))
     return _COUNT["n"]
 
 
@@ -281,8 +283,9 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
         # each word weighted by how rare it is in the library (BM25's idf), so 'change' (in every "What changed") never outweighs 'h-1b'; a
         # piece scores the sum over its words of idf x ts_rank (heading A 1.0, text B 0.4, table rows C 0.2)
         stats = await conn.fetch(
-            "SELECT x.term, (SELECT count(*) FROM ai_piece WHERE tsv @@ to_tsquery('english', x.term)) AS df "
-            "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms)
+            "SELECT x.term, (SELECT count(*) FROM ai_piece p WHERE p.tsv @@ to_tsquery('english', x.term) "
+            "AND ($2::text[] IS NOT NULL OR p.doc_id !~ '^K[0-9]{3}$')) AS df "
+            "FROM unnest($1::text[]) x(term) WHERE numnode(to_tsquery('english', x.term)) > 0", terms, docs)
         n = await piece_count(conn)
         kept = [(r["term"], idf(n, r["df"])) for r in stats if r["df"]]
         if kept:
@@ -369,8 +372,8 @@ QUESTION_WORDS = {
     "best", "better", "worse", "compare", "compared", "comparison", "difference", "different", "between", "same", "like", "use", "used", "make",
     "makes", "need", "needs", "if", "we", "our", "us", "one", "keep", "hearing", "go", "going", "done", "doing", "changed", "change", "changes",
     "new", "today", "way", "ways", "kind", "type", "types", "usually", "behave", "look", "see", "know", "take", "give", "matter", "matters",
-    "important", "so", "than", "then", "more", "most", "less", "out", "up", "into", "over", "after", "before", "all", "any", "some", "every",
-    "each", "only", "just", "not", "no", "also", "very", "far", "think", "read", "given", "affect", "affects", "impact", "worth", "right",
+    "important", "so", "than", "then", "more", "most", "less", "out", "up", "into", "over", "all", "any", "some", "every",
+    "each", "only", "just", "also", "very", "far", "think", "read", "given", "affect", "affects", "impact", "worth", "right",
     "wrong", "help", "helps", "real", "true", "kya", "hai", "ka", "ki", "ke", "se"}
 GO_DEEPER_ALIKE = 0.6     # a page's own FAQ question this alike to the one asked (FAQ_LEAD's measure) is the question asked
 GO_DEEPER_COVER = 0.6     # a page's title or search word, held whole in the question, covers at least this share of its subject words (0.5 let
@@ -378,8 +381,27 @@ GO_DEEPER_COVER = 0.6     # a page's title or search word, held whole in the que
 
 
 def subject_words(text: str) -> set:
-    """The words a question or a page's line is about: its search words less the question words, plural or not. Pure: tested."""
-    return {_stem(w) for w in words_of(text) if w not in QUESTION_WORDS}
+    """The words a question or a page's line is about: its search words less the question words, plural or not, a hyphenated word counted as
+    its parts ("debt-to-GDP" meets "debt to GDP"; KC-2, 27 Dec 2026). "not", "no", "before" and "after" stay: they change what is asked.
+    Pure: tested."""
+    out = set()
+    for w in words_of(text):
+        for part in (w.split("-") if "-" in w else [w]):
+            if len(part) > 1 and part not in QUESTION_WORDS and part not in _STOP:
+                out.add(_stem(part))
+    return out
+
+
+def deeper_closeness(question: str, lines: Sequence[str]) -> float:
+    """How close the question is to the nearest of a page's own lines (subject words, shared over joined): the tie-break between pages that
+    match equally, so the page whose own line is the question comes first ("What is an index fund?" lists K057; KC-1, 27 Dec 2026). Pure."""
+    qs = subject_words(question)
+    best = 0.0
+    for line in lines:
+        ls = subject_words(line)
+        if qs and ls:
+            best = max(best, len(qs & ls) / len(qs | ls))
+    return best
 
 
 def deeper_match(question: str, title: str, synonyms: Sequence[str], faqs: Sequence[str]) -> Optional[Tuple[float, str]]:
@@ -445,7 +467,8 @@ def go_deeper(question: str, shown: Iterable[str] = (), pages: Optional[Sequence
             continue
         m = deeper_match(question, p["title"], p.get("synonyms") or [], p.get("faqs") or [])
         if m:
-            hits.append((-m[0], p["doc_id"], p, m[1]))
-    hits.sort(key=lambda h: (h[0], h[1]))
+            close = deeper_closeness(question, [p["title"], *(p.get("synonyms") or []), *(p.get("faqs") or [])])
+            hits.append((-m[0], -close, p["doc_id"], p, m[1]))
+    hits.sort(key=lambda h: (h[0], h[1], h[2]))
     return [{"doc_id": p["doc_id"], "title": p["title"], "question": q or None, "as_of": p.get("as_of"),
-             "link": f"{p['path']}#{'faq' if q else 'summary'}"} for _, _, p, q in hits[:limit]]
+             "link": f"{p['path']}#{'faq' if q else 'summary'}"} for _, _, _, p, q in hits[:limit]]

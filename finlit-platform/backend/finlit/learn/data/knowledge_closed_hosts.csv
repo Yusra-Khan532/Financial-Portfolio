@@ -1,4 +1,6 @@
 # Hosts closed to FinLit's fetching, and the sources that stand on one (read openly before it closed, or by a ruling).
+# Not closed, noted: courier.cbic.gov.in, another official publisher of the same law, answered at the first request (27 Dec 2026, 06:54 UTC);
+# cbic.gov.in failed curl's certificate check, which is not a refusal.
 # closed_on: the first refusal or listing on record; blank where the record gives no date. One refusal by any reader closes a host for all.
 kind,value,closed_on,why
 host,nseindia.com,,The owner's closed list (finlit-platform/CLAUDE.md): NSE refuses automated clients; nsearchives.nseindia.com included
@@ -9,7 +11,7 @@ host,crisilratings.com,2026-12-21,406 at 18:17 UTC on 21 Dec 2026 (HANDOVER: clo
 host,niti.gov.in,,The owner's closed list: NITI Aayog refuses automated clients
 host,acuite.in,,"HANDOVER, closed hosts: all hosts"
 host,indiaratings.co.in,,"HANDOVER, closed hosts: India Ratings"
-host,pib.gov.in,2026-12-21,"403 to a report writer on 21 Dec 2026 (closed that day for all sessions), to FinLit's alternate-data and news-wire readers (#2048), and on robots.txt to AI-CONTENT on 22 Dec; a later open answer does not reopen it (the coordinator, 27 Dec 2026). static.pib.gov.in included"
+host,pib.gov.in,2026-12-21,"403 on 21 Dec 2026 (closed that day), to FinLit's alternate-data and news-wire readers (#2048), and on robots.txt at 05:49 UTC on 22 Dec; several refusals to several readers, so a later open answer does not reopen it (27 Dec 2026). static.pib.gov.in included"
 host,meity.gov.in,2026-12-21,403 at 18:54 UTC on 21 Dec 2026 (HANDOVER: closed hosts)
 host,powermin.gov.in,2026-12-21,"Listed as closed in HANDOVER at 23:00 UTC on 21 Dec 2026 (""one refusal closes for all"")"
 host,www.hul.co.in,2026-12-21,"Listed as closed in HANDOVER at 23:00 UTC on 21 Dec 2026 (""one refusal closes for all"")"
@@ -28,20 +30,36 @@ host,www.nestle.in,2026-12-22,Added to the closed hosts in HANDOVER at 03:40 UTC
 host,cdn.shriramfinance.in,2026-12-22,Added to the closed hosts in HANDOVER at 03:40 UTC on 22 Dec 2026
 host,media.britannia.co.in,2026-12-22,Added to the closed hosts in HANDOVER at 03:40 UTC on 22 Dec 2026
 host,ntpc.co.in,2026-12-22,Added to the closed hosts in HANDOVER at 03:40 UTC on 22 Dec 2026
-host,ecfr.gov,,"eCFR refused the lanes' page requests; its API, where the refusal page itself points programs to it, is allowed (ruling 2, 27 Dec 2026): see the standing rows"
-host,eur-lex.europa.eu,,"An empty 202 challenge to the lanes, a refusal; asking again is not allowed (ruling 3, 27 Dec 2026)"
-host,imf.org,2026-12-27,403 on the World Economic Outlook at 06:13 UTC on 27 Dec 2026; closed to new requests for every lane at 06:45 (the coordinator). data.imf.org included
-host,data.bis.org,2026-12-27,"First refusal to the lanes at 06:08 UTC on 27 Dec 2026; same organisation, same data, other door is not allowed (ruling 7)"
+host,ecfr.gov,,"eCFR refused page requests; its API, where the refusal page itself points programs to it, is allowed (ruling 2, 27 Dec 2026): see the standing rows"
+host,eur-lex.europa.eu,2026-12-24,"An empty 202 challenge (first at 20:29 UTC on 24 Dec 2026), a refusal; asking again is not allowed (ruling 3, 27 Dec 2026)"
+host,imf.org,2026-12-27,403 on the World Economic Outlook at 06:13 UTC on 27 Dec 2026; closed to new requests at 06:45. data.imf.org included
+host,data.bis.org,2026-12-27,"First refusal at 06:08 UTC on 27 Dec 2026; same organisation, same data, other door is not allowed (ruling 7)"
 host,bloomberg.com,2026-12-27,"403 and a robot check on two pages, one the index document list (K026, 27 Dec 2026)"
-host,bbhub.io,2026-12-27,"Bloomberg's own file host for the same index documents: the same organisation's other door (the coordinator, 27 Dec 2026)"
+host,bbhub.io,2026-12-27,"Bloomberg's own file host for the same index documents: the same organisation's other door (27 Dec 2026)"
 standing,https://www.ecfr.gov/api/,2026-12-27,"Ruling 2: eCFR's API, where eCFR's refusal page itself points programs to it"
-standing,https://data.imf.org/en/news/imf%20data%20brief%20december%2021,2026-12-27,"K035 cofer3: read openly at 06:06:21 UTC on 27 Dec 2026, before any IMF refusal; kept with its hash (the coordinator)"
-standing,https://data.bis.org/static/bulk/WS_GLI_csv_flat.zip,2026-12-27,"K035: read openly at 06:07:32 UTC on 27 Dec 2026, before the lanes' first BIS refusal (06:08:27); kept"
+standing,https://data.imf.org/en/news/imf%20data%20brief%20december%2021,2026-12-27,"K035 cofer3: read openly at 06:06:21 UTC on 27 Dec 2026, before any IMF refusal; kept with its hash"
+standing,https://data.bis.org/static/bulk/WS_GLI_csv_flat.zip,2026-12-27,"K035: read openly at 06:07:32 UTC on 27 Dec 2026, before the first BIS refusal (06:08:27); kept"
 standing,https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch1.pdf,2026-12-27,"K035: read openly at 06:07:35 UTC on 27 Dec 2026, before the IMF's refusal of 06:13"
 standing,https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/text.pdf,2026-12-27,"K026: read openly at 06:13:38 UTC on 27 Dec 2026, before the IMF's refusal of 06:13:39"
-standing,https://www.imf.org/-/media/files/publications/fiscal-monitor/2026/april/english/ch1.pdf,2026-12-27,"K026: another document than the refused one, served at the first request at 06:15:57 UTC, before the closure of 06:45 (the coordinator, 27 Dec 2026)"
-standing,https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025227-source-pdf.pdf,2026-12-27,"K026: another document than the refused one, served at the first request at 06:17:39 UTC, before the closure of 06:45 (the coordinator)"
-standing,https://www.imf.org/-/media/files/publications/esr/2023/english/ch2.pdf,2026-12-27,"K035: another document than the refused one, served at the first request at 06:14:34 UTC, before the closure of 06:45 (the coordinator)"
-standing,https://www.imf.org/en/blogs/articles/2025/10/01/dollars-share-of-reserves-held-steady-in-second-quarter-when-adjusted-for-fx-moves,2026-12-27,"K035: another document than the refused one, served at the first request at 06:15:10 UTC, before the closure of 06:45 (the coordinator)"
-standing,https://www.imf.org/-/media/files/publications/esr/2026/english/text.pdf,2026-12-27,"K035: another document than the refused one, served at the first request at 06:16:01 UTC, before the closure of 06:45 (the coordinator)"
+standing,https://www.imf.org/-/media/files/publications/fiscal-monitor/2026/april/english/ch1.pdf,2026-12-27,"K026: another document than the refused one, served at the first request at 06:15:57 UTC, before the closure of 06:45 (27 Dec 2026)"
+standing,https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025227-source-pdf.pdf,2026-12-27,"K026: another document than the refused one, served at the first request at 06:17:39 UTC, before the closure of 06:45"
+standing,https://www.imf.org/-/media/files/publications/esr/2023/english/ch2.pdf,2026-12-27,"K035: another document than the refused one, served at the first request at 06:14:34 UTC, before the closure of 06:45"
+standing,https://www.imf.org/en/blogs/articles/2025/10/01/dollars-share-of-reserves-held-steady-in-second-quarter-when-adjusted-for-fx-moves,2026-12-27,"K035: another document than the refused one, served at the first request at 06:15:10 UTC, before the closure of 06:45"
+standing,https://www.imf.org/-/media/files/publications/esr/2026/english/text.pdf,2026-12-27,"K035: another document than the refused one, served at the first request at 06:16:01 UTC, before the closure of 06:45"
 standing,https://www.imf.org/-/media/files/publications/wp/2019/wpiea2019227-print-pdf.pdf,2026-12-27,"K049 imf19: read on 26 Dec 2026, before the IMF's first refusal (06:13 UTC on 27 Dec)"
+standing,https://www.imf.org/-/media/files/publications/imf-notes/2026/english/insea2026007.pdf,2026-12-27,"K056: read openly at 03:36:56 UTC on 27 Dec 2026, before the IMF's refusal of 06:13"
+host,rbi.org.in,2026-12-23,"418 and a block page (""Unauthorised Access ... You are not authorized to view this page"") at 12:58:16 UTC on 23 Dec 2026 to a self-named reader; 418 block pages again on 26-27 Dec; listed closed in the FinLit AI plan that day. rbidocs.rbi.org.in (a bot-challenge page at 06:28 UTC on 22 Dec, empty replies since) and www.rbi.org.in included"
+host,indiabudget.gov.in,2026-12-22,"403 on robots.txt at 05:49:51 UTC on 22 Dec 2026; 403 on a page at 02:09:57 UTC on 27 Dec. www.indiabudget.gov.in included"
+host,incometaxindia.gov.in,2026-12-22,403 on robots.txt at 05:49:46 UTC on 22 Dec 2026
+host,content.dgft.gov.in,2026-12-27,403 on robots.txt at 07:25:43 UTC on 27 Dec 2026
+host,services9.arcgis.com,2026-12-23,403 on robots.txt at 21:12 UTC on 23 Dec 2026
+host,nber.org,2026-12-26,"403 on www.nber.org at 20:54 UTC on 26 Dec 2026; conference.nber.org included"
+host,kotakmf.com,2026-12-26,403 at 20:45 UTC on 26 Dec 2026
+host,invescomutualfund.com,2026-12-27,403 at 05:52 UTC on 27 Dec 2026
+host,data.worldbank.org,2026-12-27,403 at 06:15 UTC on 27 Dec 2026
+host,api.worldbank.org,2026-12-27,"The same World Bank data as data.worldbank.org, which refused at 06:15 UTC on 27 Dec 2026: the same organisation's other door"
+standing,https://vatseelabs-s3.kotakmf.com/FormsDownloads/Removal-of-subscription-limits-in-Kotak-Smallcap-Fund/,2026-12-27,"K043 s54: read on 24 Dec 2026, before kotakmf.com's first refusal (26 Dec, 20:45 UTC)"
+standing,https://www.kotakmf.com/mutual-funds/tax-saver-funds/kotak-elss-tax-saver-fund/dir-g,2026-12-27,"K045 s21: read at 21:58 UTC on 24 Dec 2026, before kotakmf.com's first refusal (26 Dec, 20:45 UTC)"
+standing,https://www.invescomutualfund.com/docs/default-source/presentations-pdf/invesco-india-small-cap-fund---april-2026.pdf,2026-12-27,"K043 s58: read on 24 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
+standing,https://www.invescomutualfund.com/docs/default-source/factsheet/invesco-mf-factsheet-november-2026,2026-12-27,"K047, K051 to K056: the factsheet read at 21:23 UTC on 26 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
+standing,https://www.invescomutualfund.com/docs/default-source/presentations-pdf/invesco-india-contra-fund---jul-26.pdf,2026-12-27,"K047 icp: read at 21:23 UTC on 26 Dec 2026, before invescomutualfund.com's first refusal (27 Dec, 05:52 UTC)"
