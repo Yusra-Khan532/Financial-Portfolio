@@ -1377,7 +1377,7 @@ def reported(clause: str) -> str:
     if m and not re.search(r"\b\w{3,}ing\b|\b(?:headed|going|likely|expected)\b", m.group(3), re.I):
         return f"{m.group(1).lower()} {m.group(3)} {m.group(2)}{m.group(4) or ''}"
     m = re.match(r"^((?i:how\s(?:much|many)\s[^?\s]{1,30}|which\s[^?]{1,40}?|what\s(?!" + _AUX + r"\b)[a-z]{3,}))\s(?!" + _AUX + r"\b)(\w+)\b(.*)$", c)
-    if m and not re.match(_AUX + r"$", m.group(2)):
+    if m and not re.match(_AUX + r"$", m.group(2)) and not re.search(r"\s(?:did|do|does)\s", c):   # VCS-01: "how much X did Y raise" is not reported order
         return c[:1].lower() + c[1:]                               # already in reported order: "how much TDS is deducted ...", "which companies saw ..."
     if re.match(r"^(?i:how\s(?:much|many))\s\S+(?:\s\S+){0,3}?\s(?:is|are|was|were)\s\w+ed\b", c):
         return c[:1].lower() + c[1:]                               # "how much TDS is deducted on ...": already in reported order

@@ -1938,6 +1938,8 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
         fig = ("fig", "borrowings" if c["kind"] == "debtfree" else "net_profit")
     if fig is None and c["kind"] == "level":
         return []                                        # a level of a figure this answer doesn't hold: the usual answer, not a claim line
+    if fig is None and phrase.split()[0].lower() in ("are", "is", "was", "were", "they", "them", "these", "those", "do", "does", "did"):
+        return []                                        # ESG-01: "... and are they falling?" names no claim: the usual answer, no claim line
     if fig is None:
         return nv(f"this answer can't check {phrase}")
     if c["kind"] in ("level", "debtfree", "losing"):
