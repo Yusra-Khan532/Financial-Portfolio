@@ -173,6 +173,18 @@ function ValuationHistory({ r }: { r: Ratios }) {
   );
 }
 
+/** #2754 PR 2: one line under the P/E and the ROCE when one-off items are inside the figure ("some" or "most"). The text comes from the backend
+ *  (finlit/oneoff.py line(), the entry's "line"), so the page and FinLit AI say the same; the figure is never changed or hidden. "unproven" and
+ *  "unknown" carry no line, and a ratio the plan can't see has none (the backend drops it). */
+export function OneOffLines({ r }: { r: Ratios }) {
+  const items = (["pe", "roce"] as const).flatMap((k) => {
+    const e = r.oneOff?.[k], shown = r.latest[k];
+    return e?.line && shown ? [{ k, label: shown.label, line: e.line }] : [];
+  });
+  if (!items.length) return null;
+  return <ul className="oneoff-lines" aria-label="One-off items inside these ratios">{items.map((x) => <li key={x.k}><b>{x.label}</b> {x.line}</li>)}</ul>;
+}
+
 export function RatiosSection({ r, lender = false, sector, industry, labels }: { r?: Ratios; lender?: boolean; sector?: string | null; industry?: string | null; labels?: (string | null | undefined)[] }) {
   const { has, upgrade } = useUI();
   const [sel, setSel] = useState("pe");
@@ -190,6 +202,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
         <p>Point at, tap or move the keyboard focus to a ratio's name to see what it measures and how it is worked out.</p></>} />
       <div className="mtr-grid">{meters.map((m) => <Meter key={m.key} m={m} r={r} on={cur?.key === m.key} onSel={() => setSel(m.key)} />)}</div>
       {cur && <p className="mtr-say" aria-live="polite"><b>{r.latest[cur.key].label}</b> {cur.say(r.latest[cur.key].value)}</p>}
+      <OneOffLines r={r} />
       {/* task #216 (README 3.9): the meters stay above; the rest is one tab group with the Key view badge. Task #222 (owner, 18 Nov: "in 09 swap 1st and 3rd tabs - bring ratio history to the front"): it opens on Ratio history */}
       <TabGroup label="Ratios" variant="key" hint="Ratio history shown here" views={[
         { key: "history", label: "Ratio history", content: <>
