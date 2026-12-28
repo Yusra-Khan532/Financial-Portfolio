@@ -34,8 +34,8 @@ B32,B,T2,economy,private-capital,"Private capital (PE, VC and AIFs)",/learn/econ
 B33,B,T11,economy,trade-policy-and-tariffs,Trade policy and tariffs,/learn/economy/trade-policy-and-tariffs,B01,no,,When a notice or data release lands,"Ministry of Commerce, DGFT, CBIC, DGTR; partner governments' official notices",1,tariff; tariffs; us deal; section 301; fta; trade agreement; anti-dumping; safeguard duty
 B34,B,T12,economy,order-books,Order books and order wins,/learn/economy/order-books,B01,no,,Daily (filings),Exchange filings; Ministry of Defence and other buyers' releases,2,order book; order wins; orders
 B35,B,T13,economy,forecasts,Forecasts for India's economy,/learn/economy/forecasts,B01,no,,On each forecaster's release,RBI; Ministry of Finance; IMF; World Bank; ADB,1,gdp forecast; inflation forecast; outlook
-C01,C,T9,index,nifty-50,Nifty 50,/learn/indices/nifty-50,,no,,Nightly,NSE Indices; FinLit price tables,3,
-C02,C,T9,index,sensex,Sensex,/learn/indices/sensex,,no,,Nightly,BSE Index Services; FinLit price tables,3,
+C01,C,T9,index,nifty-50,Nifty 50,/learn/indices/nifty-50,,no,,Nightly,NSE Indices; FinLit price tables,3,what is nifty
+C02,C,T9,index,sensex,Sensex,/learn/indices/sensex,,no,,Nightly,BSE Index Services; FinLit price tables,3,what is sensex
 C03,C,T9,index,nifty-next-50,Nifty Next 50,/learn/indices/nifty-next-50,,no,,Nightly,NSE Indices; FinLit price tables,3,
 C04,C,T9,index,nifty-bank,Nifty Bank,/learn/indices/nifty-bank,,no,,Nightly,NSE Indices; FinLit price tables,3,
 C05,C,T9,index,nifty-midcap-150,Nifty Midcap 150,/learn/indices/nifty-midcap-150,,no,,Nightly,NSE Indices; FinLit price tables,3,
