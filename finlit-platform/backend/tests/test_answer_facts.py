@@ -149,6 +149,14 @@ def test_management_changes_come_from_the_filings_with_the_rule_left_out_of_the_
     assert [b["kind"] for b in doc["blocks"]].count("timeline") == 1
 
 
+@pytest.mark.parametrize("claims,said", [([{"point": "x"}], True), ([], False), (None, False)])
+def test_the_people_s_promises_are_named_only_where_the_tracker_holds_them(claims, said):
+    call = {"filed": "2026-10-20", "link": "https://example.invalid/call.pdf", "article": {}, "pages": ["Management: Ms. Priya Nair - Chief Executive Officer; Mr. Ashok Rao - Chief Financial Officer"]}
+    doc = AF.words(_co(call=call, claims=claims), "management", "Who runs the company, and what is their track record?")
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "FinLit doesn't score people." in text and ("promised on its calls" in text) is said
+
+
 def test_nothing_read_is_no_document_and_asks_are_told_apart():
     none = AF.words(_co(), "contingent", "contingent liabilities?")
     assert D.validate(none) == [] and none["blocks"][0]["text"] == "FinLit hasn't read the contingent liabilities note of Dixon's newest annual report yet."

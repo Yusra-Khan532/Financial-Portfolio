@@ -790,7 +790,8 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
         blocks.append({"kind": "howtoread", "title": "Where the names come from", "text": "The roles are the ones the call's own transcript gives for its management.", "source": sid})
         if len(events) == 1:
             blocks.append({"kind": "howtoread", "title": "The newest change", "text": f"{newest['date']}: {newest['what']}.", "source": newest["source"]})     # type: ignore[index]
-        blocks.append({"kind": "howtoread", "title": "Their track record", "text": "FinLit doesn't score people. What management promised on its calls is set beside what the company reported next, on the company's page."})
+        blocks.append({"kind": "howtoread", "title": "Their track record", "text": "FinLit doesn't score people." +
+                       (" What management promised on its calls is set beside what the company reported next, on the company's page." if who.get("claims") else "")})
     if not blocks:                                         # nothing read: said plainly, with where the company prints it and where FinLit looked
         one = events[0] if events else None
         verdict = ((f"FinLit hasn't read the auditor's report in {F.whose(short)} newest annual report yet." if ask == "auditor" else

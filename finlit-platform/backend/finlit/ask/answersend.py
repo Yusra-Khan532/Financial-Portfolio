@@ -199,7 +199,10 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
     if len(named) < 2 and answernone.asks_estimates(question) and (named or (page_symbol and answerfacts.page_meant(question))):          # not held, with what is: the newest quarter and its own guidance
         sym = named[0] if named else await _page_company(gw, page_symbol)
-        doc = answernone.estimates(await one(gw, sym, pool, levels=levels), question) if sym else None
+        doc = None
+        if sym:
+            c, claims = await asyncio.gather(one(gw, sym, pool, levels=levels), _claims(gw, sym))
+            doc = answernone.estimates({**c, "claims": claims}, question)
         return _sent(answergate.closed(answersplit.told(doc, sym), answergate.parts("figure", seen)), f"estimates document for {sym}")
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
@@ -587,6 +590,12 @@ async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
     return group
 
 
+async def _claims(gw: Any, sym: str) -> List[Any]:
+    """What management said on its calls that the promise tracker holds for this company; [] when it holds none or can't be read."""
+    got = await _read(gw, f"/api/stocks/{sym}/promises", "The promise tracker")
+    return list(got.get("claims") or []) if isinstance(got, dict) else []
+
+
 async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional[str], question: str, fact: str, levels: Sequence[str], tier: str,
                  one: Callable[..., Awaitable[Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
     """The document of answerfacts for one company's question, with the reads it needs and only those, a part the plan leaves out never read;
@@ -609,6 +618,8 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
         if store is None:
             return None
         who.update(store)
+    if fact == "management":
+        who["claims"] = await _claims(gw, sym)
     if fact == "mix":
         who["mix"] = await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}")
         if who["mix"] is None:

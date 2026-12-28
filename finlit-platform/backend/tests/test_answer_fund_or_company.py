@@ -42,8 +42,10 @@ class GW:
 def _list():
     companies._cache.update(at=time.monotonic(), names=NAMES, symbols=SYMBOLS)
     fundnames._said.clear()
+    fundnames._unread.clear()
     yield
     fundnames._said.clear()
+    fundnames._unread.clear()
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
 
 
@@ -313,3 +315,64 @@ async def test_the_fund_list_never_takes_a_company_s_question(q):
 def test_another_house_s_scheme_settles_nothing():
     found = {"items": [{"name": "Tata Ethical Fund", "amc": "Tata Mutual Fund"}]}
     assert fundnames._schemes("tata ethical", found) and not fundnames._schemes("kotak ethical", found) and not fundnames._schemes("tata mutual fund", found)
+
+
+# ------------------------------------------------------------------- a company's measure that schemes are also called (the coordinator, 28 Dec 2026)
+MEASURED = GW("HDFC Dividend Yield Fund", "LIC MF Dividend Yield Fund", "UTI Dividend Yield Fund", "ICICI Dividend Yield Fund", "HDFC Value Fund", "HDFC Equity Savings Fund", "SBI Equity Savings Fund",
+              "HDFC Credit Risk Debt Fund", "HDFC Defence Fund", "Kotak Emerging Equity Fund")
+
+
+@pytest.mark.parametrize("q", (
+    "LIC dividend yield", "LIC dividend yield 2026", "UTI dividend yield", "HDFC dividend yield", "What is HDFC dividend yield?", "what's the hdfc dividend yield", "HDFC dividend yield now",
+    "HDFC dividend yield vs ICICI dividend yield", "HDFC dividend yield FY26", "HDFC value", "HDFC equity savings", "SBI equity savings", "HDFC credit risk", "HDFC short term debt",
+    "HDFC dividend yield and returns on equity", "HDFC dividend yield and promoter holdings"))
+async def test_a_company_s_measure_is_the_company_s_with_the_list_read_or_not(q):
+    for _ in range(2):                                     # the second time with what the list said kept
+        await fundnames.settle(MEASURED, q)
+        assert fundnames.named(q) == [] and fundnames.from_list(q) == [] and answerfund.names_in(q) == [], q
+    if q.lower().find("hdfc") >= 0:
+        assert "HDFCBANK" in await companies.named_in(MEASURED, q, 3)
+
+
+@pytest.mark.parametrize("q", (
+    "HDFC Dividend Yield Fund", "HDFC Dividend Yield returns", "HDFC Dividend Yield 5 year returns", "HDFC Dividend Yield NAV", "HDFC Dividend Yield expense ratio", "What is the NAV of HDFC Dividend Yield?",
+    "What has HDFC Dividend Yield returned?", "SIP in HDFC Dividend Yield", "HDFC Equity Savings Fund", "HDFC Equity Savings returns", "SBI Equity Savings NAV", "HDFC Value returns",
+    "HDFC Defence", "Kotak Emerging Equity"))
+async def test_a_fund_s_own_word_makes_it_the_fund(q):
+    assert await companies.named_in(MEASURED, q, 3) == [] and len(fundnames.named(q)) == 1, q
+    assert len(answerfund.names_in(q)) == 1 and answerfund.names_in("LIC MF Dividend Yield") == ["LIC MF Dividend Yield"]          # "LIC MF" is only a fund house
+
+
+async def test_a_list_that_fails_or_is_slow_is_waited_for_once(monkeypatch):
+    class Slow(GW):
+        async def json(self, path, params=None, subject=""):
+            if path == "/api/mf/search":
+                self.asked.append(params["q"])
+                await asyncio.sleep(1)
+            return await super().json(path, params, subject)
+    monkeypatch.setattr(fundnames, "SECONDS", 0.01)
+    for gw in (GW(fails=True), Slow("Kotak Emerging Equity Fund")):
+        fundnames._unread.clear()
+        for q in ("Kotak Emerging Equity", "Kotak Emerging Equity", "What is Kotak Emerging Equity's cost?", "HDFC Defence"):          # and no other name in the same seconds
+            assert len(await companies.named_in(gw, q, 3)) == 1
+        assert len(gw.asked) == 1
+    now = time.monotonic()
+    monkeypatch.setattr(fundnames.time, "monotonic", lambda: now + fundnames.REST + 1)
+    gw = GW("Kotak Emerging Equity Fund", "HDFC Defence Fund")
+    assert await companies.named_in(gw, "HDFC Defence", 3) == [] and await companies.named_in(gw, "Kotak Emerging Equity", 3) == ["KOTAKBANK"]          # another name after five seconds, that one after a minute
+    monkeypatch.setattr(fundnames.time, "monotonic", lambda: now + fundnames.UNREAD + 1)
+    assert await companies.named_in(gw, "Kotak Emerging Equity", 3) == []
+
+
+async def test_a_caller_whose_own_time_runs_out_is_not_made_to_wait_again():
+    class Never(GW):
+        async def json(self, path, params=None, subject=""):
+            if path == "/api/mf/search":
+                self.asked.append(params["q"])
+                await asyncio.sleep(9)
+            return await super().json(path, params, subject)
+    gw = Never()
+    with pytest.raises(asyncio.TimeoutError):
+        await asyncio.wait_for(fundnames.settle(gw, "Kotak Emerging Equity"), 0.01)
+    await fundnames.settle(gw, "Kotak Emerging Equity")
+    assert len(gw.asked) == 1

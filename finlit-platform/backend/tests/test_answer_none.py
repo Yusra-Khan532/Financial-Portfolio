@@ -12,9 +12,9 @@ from finlit.ask import answernone as N
 from finlit.ask import answersend as S
 from finlit.mcp.gateway import ToolError
 
-ASKS = [("What is the implied volatility of Infosys options before results?", {}, "FinLit doesn't hold the implied volatility of Titan Company's options."),
+ASKS = [("What is the implied volatility of Infosys options before results?", {}, "This answer doesn't have the implied volatility of Titan Company's options."),          # the option chain holds it for the F&O stocks
         ("Did Titan beat or miss estimates this quarter?", {}, "FinLit doesn't hold analysts' estimates for Titan Company. So it can't say whether its results came in above or below them."),
-        ("What are Titan's carbon emissions (Scope 1, 2 and 3), and are they falling?", {}, "FinLit doesn't hold Titan Company's carbon emissions. So it can't say whether they are falling."),
+        ("What are Titan's carbon emissions (Scope 1, 2 and 3), and are they falling?", {}, "This answer doesn't have Titan Company's carbon emissions."),          # kpireg/esg.py holds the companies read
         ("What is the promoter holding, and how much of it is pledged?", {"/api/stocks/TITAN/ownership": "none", "/api/stocks/TITAN/ownership-insights": "none"}, "FinLit doesn't hold Titan Company's promoter holding and pledge."),
         ("What is the promoter holding, and how much of it is pledged?", {"/api/stocks/TITAN/ownership": "broke"}, "FinLit couldn't read Titan Company's promoter holding and pledge just now."),
         ("Which mutual funds hold the most of this stock?", {"funds": "none"}, "FinLit doesn't hold which mutual funds hold Titan Company."),
@@ -34,6 +34,21 @@ def test_the_subject_is_named_and_the_question_is_not_quoted_back(q, reads, line
     assert D.validate(doc) == [] and doc["blocks"][0]["text"].startswith(line)
     assert not N.said_so(text) and q not in text and "\u20b9" not in text and not any(b["kind"] == "table" for b in doc["blocks"])
     assert not any(w in text for w in ("are they falling?", "{x"))
+
+
+@pytest.mark.parametrize("q,read,what", [
+    ("What are Titan's carbon emissions?", "emissions", "Titan Company's carbon emissions"), ("What does it earn on each tonne, per tonne of steel?", "kpi", "Titan Company's figures for each tonne sold"),
+    ("What is its realisation?", "kpi", "Titan Company's figures for each tonne sold"), ("What is the put-call ratio?", "options", "option and futures prices for Titan Company"),
+    ("What is the implied volatility?", "options", "the implied volatility of Titan Company's options"), ("What is its market share?", "share", "Titan Company's market share")])
+def test_what_finlit_holds_for_some_companies_is_not_said_to_be_missing_until_looked_for(q, read, what):
+    first = lambda reads: N.nothing("TITAN", "Titan Company", q, reads)["blocks"][0]["text"]          # noqa: E731
+    for reads in ({}, {"documents": "none"}, {read: "held"}, {read: "none", f"{read}:realisation": "held"} if read == "kpi" else {}):
+        assert first(reads).startswith(f"This answer doesn't have {what}."), reads
+    assert first({read: "none"}).startswith(f"FinLit doesn't hold {what}.") and first({read: "broke"}).startswith(f"FinLit couldn't read {what} just now.")
+
+
+def test_only_estimates_are_held_nowhere():
+    assert {s.what for s in N.SUBJECTS if not s.reads} == {"analysts' estimates for {x}", "analysts' estimates or ratings for {x}"}
 
 
 def test_not_held_is_said_only_of_what_was_looked_for():
@@ -131,7 +146,7 @@ def on(monkeypatch):
 @pytest.mark.parametrize("wait", [0.0, 0.01])
 async def test_the_old_text_never_reaches_the_reader(wait):
     got = b"".join(await run([ev("meta"), ev("text", text=OLD), ev("done", engine="finlit-data")], wait)).decode()
-    assert "nothing is guessed" not in got and "event: doc" in got and "doesn't hold the implied volatility" in got and got.count("event: done") == 1
+    assert "nothing is guessed" not in got and "event: doc" in got and "This answer doesn't have the implied volatility" in got and got.count("event: done") == 1
 
 
 @pytest.mark.parametrize("wait", [0.0, 0.01])

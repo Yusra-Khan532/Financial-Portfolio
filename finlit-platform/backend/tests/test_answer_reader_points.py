@@ -221,6 +221,28 @@ def test_estimates_are_named_as_not_held_and_ratings_too():
     assert D.validate(doc) == [] and first(doc).startswith("FinLit doesn't hold analysts' estimates or ratings for HDFC Bank") and "| Net profit |" in D.to_text(doc)
 
 
+@pytest.mark.parametrize("claims,said", [([{"point": "x"}], True), ([], False), (None, False)])
+def test_the_promises_are_named_only_where_the_tracker_holds_them(claims, said):
+    doc = N.estimates({"symbol": "HDFCBANK", "name": "HDFC Bank", "short": "HDFC Bank", "fin": FIVE["HDFCBANK"], "lender": "bank", "claims": claims}, "How many analysts rate HDFC Bank a buy?")
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and ("promise" in text) is said and ("Estimates come from brokers" if said else "Brokers and data firms make them") in text
+
+
+async def test_the_promises_are_read_from_the_tracker_s_own_route():
+    class GW:
+        def __init__(self, got):
+            self.got, self.asked = got, []
+
+        async def json(self, path, params=None, **k):
+            self.asked.append(path)
+            if isinstance(self.got, Exception):
+                raise self.got
+            return self.got
+    for got, claims in (({"claims": [{"point": "x"}]}, [{"point": "x"}]), ({"claims": []}, []), (RuntimeError("late"), [])):
+        gw = GW(got)
+        assert await S._claims(gw, "TITAN") == claims and gw.asked == ["/api/stocks/TITAN/promises"]
+
+
 # ---------------------------------------------------------------------------------- 28. "don't show why" where another plan's report says why
 def test_the_words_go_only_for_the_company_whose_reason_is_held():
     doc = {"blocks": [{"kind": "points", "items": [{"claim": "Aa: profit fell; FinLit's figures don't show why."}, {"claim": "Bb: profit fell. FinLit's figures don't show why."}]},

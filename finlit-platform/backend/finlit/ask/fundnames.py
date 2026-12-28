@@ -6,7 +6,8 @@ for the company list (companies.py), the question back (clarify.py), the convers
 
 Read word by word, in one pass: no pattern here can run slow on a long question. A name the words do not settle ("Kotak Emerging Equity", "HDFC
 Defence") is looked up in FinLit's own fund list (settle), only where the house's name would otherwise be read as a company; what the list says is
-kept for an hour, so every reader of the same question agrees. No list, no change."""
+kept for an hour, so every reader of the same question agrees. No list, no change. A company's own measure is never a fund by its words alone:
+"HDFC dividend yield" asks for the bank's, though a scheme carries that name; "HDFC Dividend Yield Fund" and "HDFC Dividend Yield returns" are the fund."""
 
 from __future__ import annotations
 
@@ -59,6 +60,12 @@ more most much many result results share shares stock stocks price give gives ga
 use uses used hold holds sold sell sells buy bought manage manages own owns offer offers run runs set sets via through also often fully partly ever still even now new big cost
 loan loans deposit deposits capex project projects plant lending borrowing borrowings pension provident gratuity sinking venture relief welfare csr employee employees staff
 option options reserve contingency hedge alternate alternative alternatives sovereign trust emergency startup startups incentive margin working surplus rescue mutual""")
+# what a company is measured by, which schemes are also called: only a fund's own word beside it makes it the fund (the coordinator, 28 Dec 2026)
+_MEASURES = tuple(tuple(k.split()) for k in ("dividend yield", "dividend", "earnings yield", "value", "book value", "market value", "equity value", "equity savings", "equity", "savings", "capital",
+                                             "credit risk", "income", "debt", "short term debt", "medium term debt", "long term debt"))
+_WHEN = re.compile(r"(?:fy)?\d+|years?|yrs?|months?|one|two|three|four|five|seven|ten|last|past|annual|now|today|currently|this")
+_OWN = _set("fund funds scheme schemes etf etfs fof nav navs sip sips return returns returned returning")
+_OWN_TWO = frozenset((("expense", "ratio"), ("exit", "load"), ("mutual", "fund"), ("direct", "plan"), ("regular", "plan")))
 MOST = 9                                                   # the words a scheme's own name takes ("SBI CRISIL IBX SDL Index - June 2034 Fund")
 _PRIVATE = (("private", "equity"),)
 _TALK = re.compile(r"\b(?:navs?|expense ratio|exit load|ter|invest(?:ed|ing)? in|sip in|holdings|fund managers?|returns?|returned|lump ?sum)\b", re.I)
@@ -126,6 +133,32 @@ def _plan(w: Sequence[_W], i: int) -> int:
     return i
 
 
+def _own(w: Sequence[_W], n: int) -> bool:
+    """A word only a fund has stands at n; "returns on equity" and "returns to shareholders" are a company's."""
+    if not 0 <= n < len(w):
+        return False
+    nxt = w[n + 1].low if n + 1 < len(w) else ""
+    return (w[n].low in _OWN and not (w[n].low.startswith("return") and nxt in ("on", "to", "ratio"))) or (w[n].low, nxt) in _OWN_TWO
+
+
+def _measure(w: Sequence[_W], i: int, h: int, e: int) -> bool:
+    """The house's name is w[i:h] and w[h:e] may be a scheme's: whether those words are only a company's measure ("dividend yield", "dividend yield
+    2026"), with no word of a fund's right after them ("... Fund", "... 5 year returns") or right before ("the NAV of ...")."""
+    if w[h - 1].low == "mf":                               # "LIC MF" is the fund house, no company
+        return False
+    said = [x.low for x in w[h:e] if not _WHEN.fullmatch(x.low)]
+    if tuple(said) not in _MEASURES:
+        return False
+    n = e
+    while n < len(w) and n < e + 4 and w[n].joined and _WHEN.fullmatch(w[n].low):
+        n += 1
+    b = i - 1
+    while b > 0 and w[b].low in ("the", "of", "in", "for", "from"):
+        b -= 1
+    before = b < i - 1 and (_own(w, b) or (b > 0 and _own(w, b - 1) and w[b].low in ("ratio", "load", "fund", "plan")))
+    return not ((n < len(w) and w[n].joined and _own(w, n)) or before)
+
+
 def _read(w: Sequence[_W], i: int, h: int, talk: bool) -> int:
     """The house's name is w[i:h]. The end of the fund's name; 0 where the words after it speak of the company; -1 where they say nothing of funds."""
     if h >= len(w) or not w[h].joined or w[h].low in _COMPANY:
@@ -152,7 +185,7 @@ def _read(w: Sequence[_W], i: int, h: int, talk: bool) -> int:
         if nxt and nxt[0] in _LISTED:
             return 0                                       # "SBI large cap stock"
         if sure:
-            return end
+            return 0 if _measure(w, i, h, end) else end    # "HDFC equity savings"
         if i > 0 and w[i].joined and w[i - 1].low in _IS_IT and (not nxt or nxt[0] in _ENDS):
             return 0                                       # "Is HDFC large cap or mid cap?"
         return end if not owned and (not nxt or nxt[0] in _NEXT) else 0
@@ -217,6 +250,8 @@ def _tries(q: str) -> List[Tuple[int, List[Tuple[int, str]]]]:
         tries: List[Tuple[int, str]] = []
 
         def add(n: int, mark: str = "") -> None:
+            if _measure(w, i, h, h + n):                   # "LIC dividend yield 2026": the company's
+                return
             tries.append((w[h + n - 1].end, mark + " ".join(q[start:w[h + n - 1].end].split())))
         to_fund = next((n + 1 for n, x in enumerate(low) if n and x in _FUND), 0)
         if to_fund:
@@ -286,6 +321,11 @@ def about_company(question: str, start: int, end: int) -> bool:
     here = [what for a, _, what in _all(q) if a == start]
     if here and here[0] >= 0:
         return here[0] == 0
+    w = _words(q)
+    i = next((n for n, x in enumerate(w) if x.start == start), -1)
+    h = i + _starts(w, i, HOUSES) if here and i >= 0 else 0
+    if h and _measure(w, i, h, sum(1 for x in w if x.start < end)):
+        return True                                        # "HDFC dividend yield"
     name = _words(q[start:end])
     if here and (name[0].low == "union" or any((x.low in _NOT_A_NAME and x.low not in ("of", "mutual")) or _starts(name, n, _PRIVATE) for n, x in enumerate(name))):
         return True                                        # "SBI staff provident fund", "HDFC or ICICI large cap", "Union healthcare scheme"
@@ -307,6 +347,8 @@ _NAV = _set("nav return returns sip")                      # words only a fund h
 _NAV_TWO = frozenset((("expense", "ratio"), ("exit", "load")))
 EXACT = "="                                                # before a name that must be a scheme's whole name
 KEEP, MOST_KEPT, SECONDS = 3600.0, 2000, 0.6               # what the list said, for an hour; a lookup is a help, never a wait
+UNREAD, REST = 60.0, 5.0                                   # a name whose lookup failed or came late is not asked again for a minute; no name for five seconds
+_unread: Dict[str, float] = {}                             # such a name -> when ("" for the list itself): read as before meanwhile, never waited for again
 _said: Dict[str, Tuple[float, FrozenSet[str]]] = {}        # a name as asked -> when, and the words of the schemes that hold it (none: no scheme)
 
 
@@ -317,6 +359,12 @@ def _key(name: str) -> str:
 def _kept(name: str) -> Any:
     got = _said.get(_key(name))
     return got[1] if got and time.monotonic() - got[0] < KEEP else None
+
+
+def _late(name: str) -> bool:
+    """The list did not answer for this name within the last minute, or for any name within the last seconds."""
+    now = time.monotonic()
+    return now - _unread.get(_key(name).lstrip(EXACT), -UNREAD) < UNREAD or now - _unread.get("", -REST) < REST
 
 
 def _whole(name: Any) -> List[str]:
@@ -354,13 +402,18 @@ LIMIT = 50                                                 # the most the fund s
 
 async def settle(gw: Any, question: str) -> None:
     """Looks the names the words leave open up in FinLit's fund list and keeps what it says; at most three names. A list that cannot be read, or
-    not in time, keeps nothing: the question is then read as before."""
+    not in time, settles nothing: the question is then read as before, and its names are not looked up again for a minute, so the readers of one
+    answer wait for a slow list once."""
+    asked = _tries(question or "")[:3]
+    names = [name for _, tries in asked for _, name in tries if _kept(name) is None]
+    if not names or all(_late(name) for name in names):
+        return
+
     async def look() -> None:
-        q = question or ""
-        for _, tries in _tries(q)[:3]:
+        for _, tries in asked:
             for _, name in tries:
                 bare = _key(name).lstrip(EXACT)
-                if _kept(name) is None:
+                if _kept(name) is None and not _late(name):
                     found = await gw.json("/api/mf/search", {"q": bare[:80], "limit": LIMIT}, subject="Fund search")
                     if len(_said) >= MOST_KEPT:
                         _said.clear()
@@ -370,5 +423,9 @@ async def settle(gw: Any, question: str) -> None:
                     break
     try:
         await asyncio.wait_for(look(), SECONDS)
-    except Exception:                                      # noqa: BLE001 (not read, or not in time: as before)
-        return
+    except BaseException as e:                             # not read, or not in time: as before (a caller's own time running out too)
+        if len(_unread) >= MOST_KEPT:
+            _unread.clear()
+        _unread.update({k: time.monotonic() for k in ("", *(_key(name).lstrip(EXACT) for name in names if _kept(name) is None))})
+        if not isinstance(e, Exception):
+            raise

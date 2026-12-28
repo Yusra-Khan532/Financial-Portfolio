@@ -22,23 +22,26 @@ class Subject(NamedTuple):
     then: str                                              # what follows from it, "" for nothing
     where: str                                             # where it is published
     term: str                                              # the Glossary's entry, "" for none
-    reads: str                                             # the reads it stands on: a failure of one of them is "couldn't read"
+    reads: str                                             # the reads it stands on: a failure of one of them is "couldn't read"; "" only for what FinLit holds nowhere
     page: str                                              # the part of the company's page
+    shown: bool                                            # whether the company's page shows it where it is held
 
 
-def _s(asks: str, what: str, then: str = "", where: str = "", term: str = "", reads: str = "", page: str = "") -> Subject:
-    return Subject(re.compile(asks, re.I), what, then, where, term, reads, page)
+def _s(asks: str, what: str, then: str = "", where: str = "", term: str = "", reads: str = "", page: str = "", shown: bool = True) -> Subject:
+    return Subject(re.compile(asks, re.I), what, then, where, term, reads, page, shown)
 
 
+# `reads` of a name no answer reads yet (options, emissions, share): FinLit holds the thing for some companies (the option chain of the F&O stocks;
+# kpireg/esg.py's Scope 1 and 2; a share its Learn reports or a call state), so "doesn't hold" is never said of it before it is looked for
 # the more exact first: "implied volatility of options" before volatility, a fund's holding before the owners
 SUBJECTS: Tuple[Subject, ...] = (
-    _s(r"\bimplied volatility\b", "the implied volatility of {xs} options", "", "Exchanges and brokers show it beside each option's price.", "implied volatility"),
-    _s(r"\bput-?call\b|\bopen interest\b|\boptions? (?:chain|pric\w+|market|premiums?)\b|\bfutures price", "option and futures prices for {x}", "", "The exchange publishes them for every contract."),
+    _s(r"\bimplied volatility\b", "the implied volatility of {xs} options", "", "Exchanges and brokers show it beside each option's price.", "implied volatility", r"^options$", shown=False),
+    _s(r"\bput-?call\b|\bopen interest\b|\boptions? (?:chain|pric\w+|market|premiums?)\b|\bfutures price", "option and futures prices for {x}", "", "The exchange publishes them for every contract.", "", r"^options$", shown=False),
     _s(r"\b(?:beat|miss(?:ed)?|met)\b.{0,20}\b(?:estimates?|expectations?|street)\b|\bearnings surprises?\b", "analysts' estimates for {x}",
        "So it can't say whether its results came in above or below them.", "Estimates are gathered by brokers and data firms; a company doesn't file them."),
     _s(r"\bconsensus\b|\bestimates?\b|\btarget prices?\b|\bprice targets?\b|\banalysts?\b", "analysts' estimates or ratings for {x}", "", "Brokers and data firms gather them; a company doesn't file them."),
     _s(r"\b(?:carbon|greenhouse|ghg|co2)\b|\bemissions?\b|\bscope (?:1|2|3|one|two|three)\b", "{xs} carbon emissions", "So it can't say whether they are falling.",
-       "Large listed companies print them in the sustainability part of the annual report (the BRSR)."),
+       "Large listed companies print them in the sustainability part of the annual report (the BRSR).", "", r"^emissions$", shown=False),
     _s(r"\bpledg\w+\b.*|\bpromoters?\b.{0,20}\b(?:hold\w*|stake|share\w*)\b", "{xs} promoter holding and pledge", "", "The company files both with the exchange each quarter, in its shareholding pattern.", "promoter pledge", r"/ownership", "#ownership"),
     _s(r"\bwhich (?:mutual )?funds\b|\bfunds? (?:that )?(?:hold|own)s?\b", "which mutual funds hold {x}", "", "Each fund house lists what its schemes hold every month.", "", r"^funds$", "#ownership"),
     _s(r"\b(?:fiis?|fpis?|diis?|foreign (?:investors?|institutions?)|mutual funds?|institutions?)\b", "what foreign investors and mutual funds have done with {xs} shares", "",
@@ -53,8 +56,8 @@ SUBJECTS: Tuple[Subject, ...] = (
     _s(r"\bcontingent liabilit\w*\b|\blitigation\b", "{xs} contingent liabilities", "", "They are in a note to the accounts in the annual report.", "contingent liabilities", r"documents", "#filings"),
     _s(r"\brelated[- ]part(?:y|ies)\b", "{xs} related-party transactions", "", "They are in a note to the accounts in the annual report.", "", r"documents", "#filings"),
     _s(r"\bauditors?\b|\baudit (?:opinion|report)\b", "the auditor's report on {x}", "", "It is printed in the annual report, before the accounts.", "", r"documents", "#filings"),
-    _s(r"\b(?:per|a) (?:metric )?ton(?:ne)?s?\b|\breali[sz]ations?\b", "{xs} figures for each tonne sold", "", "Some makers give them in their results presentation."),
-    _s(r"\bmarket share\b", "{xs} market share", "", "It needs the whole market's figures, unlisted companies' included."),
+    _s(r"\b(?:per|a) (?:metric )?ton(?:ne)?s?\b|\breali[sz]ations?\b", "{xs} figures for each tonne sold", "", "Some makers give them in their results presentation.", "", r"^kpi(?::(?:realisation|cost_per_tonne|ebitda_per_tonne))?$"),
+    _s(r"\bmarket share\b", "{xs} market share", "", "It needs the whole market's figures, unlisted companies' included.", "", r"^share$", shown=False),
     _s(r"\brsi\b|\brelative strength index\b", "{xs} RSI", "", "It is worked out from the share's daily prices.", "RSI", r"/price-1Y", "#price"),
 )
 
@@ -93,7 +96,7 @@ def nothing(sym: str, name: str, question: str, reads: Optional[Mapping[str, str
     else:
         what = s.what.replace("{xs}", xs).replace("{x}", name)
         verdict = f"FinLit couldn't read {what} just now. Please ask again in a few minutes." if broke else \
-            f"FinLit doesn't hold {what}." + (f" {s.then}" if s.then else "") if not s.reads or looked == {"none"} else f"This answer doesn't have {what}. Its page on FinLit shows what is held."
+            f"FinLit doesn't hold {what}." + (f" {s.then}" if s.then else "") if not s.reads or looked == {"none"} else f"This answer doesn't have {what}." + (" Its page on FinLit shows what is held." if s.shown else "")
     where = s.where if s and not broke else ""
     blocks: List[Optional[Dict[str, Any]]] = [_means(s.term, doc) if s else None,
                                               {"kind": "nothold", "text": f"{where} {xs} page on FinLit has its results, ratios, owners and filings.".strip(), "source": page}]
@@ -137,11 +140,14 @@ def estimates(who: Mapping[str, Any], question: str) -> Optional[Dict[str, Any]]
     told = next((line for n, s in enumerate(s for s in words.get("said") or [] if _GUIDED.search(s["text"])) for line in [W.carried(doc, s, f"g{n}.")] if line), "")
     items = [{**D.claimed(told, doc.cells, f"What {short} itself expects"), "about": "report"}] if told else []
     items.append({"claim": "Estimates come from brokers and data firms.", "meaning": "A company doesn't file them, so FinLit has none to show."})
-    items.append({"claim": "What management promised on its calls is on its page.", "meaning": "The promise tracker sets each promise FinLit has read beside what the company reported next."})
+    if who.get("claims"):                                  # only where the promise tracker holds this company's (GET /api/stocks/<symbol>/promises)
+        items.append({"claim": "What management promised on its calls is on its page.", "meaning": "The promise tracker sets each promise FinLit has read beside what the company reported next."})
+    instead = {"kind": "points", "title": "What to use in their place", "items": items} if len(items) > 1 else \
+        {"kind": "howtoread", "title": "Where estimates come from", "text": "Brokers and data firms make them. A company doesn't file them, so FinLit has none to show."}
     return _finish("figure", who["symbol"], name, doc, verdict, f"{name}, quarter ended {D.day(side.q['ends'][side.q['i']])}, against a year earlier; {x.basis or side.q['basis']}.",
                    [{"kind": "table", "title": "What FinLit holds: the newest quarter", "columns": [{"key": "name", "label": "Line", "type": "text", "priority": 1}, {"key": "now", "label": x.period("now"), "type": "money", "priority": 1},
                                                                                                     {"key": "chg", "label": "Change on the year", "type": "percent", "priority": 1}], "rows": rows},
-                    {"kind": "points", "title": "What to use in their place", "items": items}],
+                    instead],
                    (f"What went well and what did not in {F.whose(short)} latest results?", f"What did {F.whose(short)} management say about the coming quarters?", f"How has {short} changed over the last five years?"))
 
 
