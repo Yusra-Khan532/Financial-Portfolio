@@ -21,6 +21,10 @@ STOP = set("which their there about after before above below while where these t
            "crore lakh billion million percent".split())
 WORKED = re.compile(r"(worked example|made-up|assumed figures|for example, (?:a|an|if)\b).*?(?=What to watch:|(?<=\. )FinLit |$)", re.S)
 
+# Pages whose every FAQ row is read too, not only the batch rows: B50 and B53 (#2839, #2869) and, when present, the beginners' and later
+# pages B98-B104 (#2763, #2764, #2801, #2838, #2848).
+EXTRA_PAGES = {"B50", "B53", "B98", "B99", "B100", "B101", "B102", "B103", "B104"}
+
 # Figures still flagged, each with what clears it: text the row or its page's source list carries (the official source named beside the
 # figure), "page:<id>" (a concept page's free text holds it) or "pack:<id>" (a pack page's free Quick-view text holds it).
 NAMED = {
@@ -41,6 +45,7 @@ NAMED = {
     "CMD-17": {"8.64": "MoSPI"},
     "MAC-08": {"29.5": "page:B57"},
     "PRT-02": {"60": "60/40"},
+    "B53|What is US inflation now?": {"8.6": "BLS, 10 Dec 2026"},
 }
 
 
@@ -100,11 +105,16 @@ def site():
                     faqs.setdefault(_text(q), []).append((cid, _text(a)))
             else:
                 (free if s.get("access") == "free" else paid).append(_sec_text(s))
-    rows = []
+    rows, seen = [], set()
     for md in glob.glob(str(ROWS_DIR / "batch-*.md")):
         for rid, q in re.findall(r"^## (\S+): (.*)$", Path(md).read_text(encoding="utf-8"), re.M):
             for cid, a in faqs.get(q.strip(), []):
                 rows.append((rid, cid, a))
+                seen.add((cid, q.strip()))
+    for q, places in faqs.items():                          # every other FAQ row of the pages the combined PR brings (EXTRA_PAGES)
+        for cid, a in places:
+            if cid in EXTRA_PAGES and (cid, q) not in seen:
+                rows.append((f"{cid}|{q}", cid, a))
     return {"free": free, "paid": paid, "pack_free": pack_free, "concepts": concepts, "rows": rows}
 
 
@@ -124,6 +134,8 @@ def _flags(site):
 def test_every_batch_row_is_read(site):
     ids = {r[0] for r in site["rows"]}
     assert len(site["rows"]) >= 180 and {"CMD-14", "XIM-16", "ALT-15", "PRT-16"} <= ids
+    pages = {cid for rid, cid, _ in site["rows"] if "|" in rid}
+    assert {"B50", "B53"} <= pages and pages <= EXTRA_PAGES
 
 
 def test_no_row_carries_a_figure_held_only_on_a_paid_plan(site):
@@ -147,7 +159,19 @@ def test_no_row_carries_a_figure_held_only_on_a_paid_plan(site):
     assert not bad, bad
 
 
+# CMD-14 and XIM-16 (batch 10) printed the anti-dumping duty and case list that FinLit holds only in the paid sections of its Trade policy
+# and tariffs page; each now says where the figure it keeps is free, and XIM-16 where the list is.
+DUTY_ROWS = {"CMD-14": ["(Ministry of Finance, on FinLit's Ferrous Metals page)"],
+             "XIM-16": ["is in its sections on the Gold and Platinum plans", "FinLit's Ferrous Metals page shows (Ministry of Finance)"]}
+
+
 def test_the_paid_only_duty_figures_are_gone(site):
+    seen = set()
     for rid, cid, a in site["rows"]:
-        if rid in ("CMD-14", "XIM-16"):
-            assert "$223.82" not in a and "27 Jan 2027" not in a and "on the Gold and Platinum plans" in a + " on the Gold and Platinum plans" * (rid == "CMD-14"), rid
+        if rid in DUTY_ROWS:
+            seen.add(rid)
+            assert "$223.82" not in a and "27 Jan 2027" not in a and "CRNO" not in a and "hot-rolled" not in a, rid
+            assert "on FinLit's Trade policy and tariffs page)" not in a, rid
+            for n in DUTY_ROWS[rid]:
+                assert n in a, (rid, n)
+    assert seen == set(DUTY_ROWS)
