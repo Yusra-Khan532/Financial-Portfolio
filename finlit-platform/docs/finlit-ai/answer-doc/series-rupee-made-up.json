@@ -1,0 +1,262 @@
+{
+ "v": 1,
+ "type": "figure",
+ "subject": {
+  "kind": "concept",
+  "id": "usdinr",
+  "name": "Rupees for one US dollar"
+ },
+ "private": false,
+ "cells": {
+  "now": {
+   "value": 94.5,
+   "unit": "inr",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹94.50"
+  },
+  "prev": {
+   "value": 94.49,
+   "unit": "inr",
+   "period": "23 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹94.49"
+  },
+  "year": {
+   "value": 91.89,
+   "unit": "inr",
+   "period": "24 Dec 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "₹91.89"
+  },
+  "chg": {
+   "value": 2.8404,
+   "unit": "pct",
+   "period": "24 Dec 2025 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "2.8%"
+  },
+  "lo": {
+   "value": 91.89,
+   "unit": "inr",
+   "period": "24 Dec 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "₹91.89"
+  },
+  "ch.first": {
+   "value": 89.33,
+   "unit": "inr",
+   "period": "Dec 2024",
+   "basis": null,
+   "source": "s1",
+   "display": "₹89.33"
+  },
+  "ch.last": {
+   "value": 94.5,
+   "unit": "inr",
+   "period": "Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹94.50"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "One US dollar cost {now} on 24 Dec 2026, up from {prev} on 23 Dec 2026. A year earlier it was {year}, so a dollar costs {chg} more. The latest is the highest in a year.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "This is the official reference rate, set once each working day. A bank or card charges more than this when you buy dollars."
+  },
+  {
+   "kind": "table",
+   "title": "The latest beside earlier readings",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Reading",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "Rupees for a dollar",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "c2",
+     "label": "When",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Latest"
+      },
+      "c1": {
+       "cell": "now"
+      },
+      "c2": {
+       "text": "24 Dec 2026"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "The day before"
+      },
+      "c1": {
+       "cell": "prev"
+      },
+      "c2": {
+       "text": "23 Dec 2026"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Lowest in a year"
+      },
+      "c1": {
+       "cell": "lo"
+      },
+      "c2": {
+       "text": "24 Dec 2025"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr",
+   "title": "The rupee weakened from {ch.first} to {ch.last} a dollar, Dec 2024 to Dec 2026",
+   "x": [
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025",
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "series": [
+    {
+     "name": "Rupees for one US dollar",
+     "values": [
+      89.33,
+      89.56,
+      89.76,
+      89.97,
+      90.19,
+      90.41,
+      90.62,
+      90.85,
+      91.06,
+      91.28,
+      91.51,
+      91.71,
+      91.94,
+      92.16,
+      92.36,
+      92.58,
+      92.8,
+      93.01,
+      93.23,
+      93.46,
+      93.67,
+      93.89,
+      94.11,
+      94.32,
+      94.5
+     ]
+    }
+   ],
+   "source": "s1",
+   "note": "Each point is the month's last reading.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "A higher figure means a weaker rupee.",
+     "meaning": "It takes more rupees to buy the same dollar.",
+     "source": "s1"
+    },
+    {
+     "claim": "A weaker rupee cuts both ways.",
+     "meaning": "Oil, foreign travel and study cost more, and companies that earn in dollars get more rupees for them.",
+     "source": "s1"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FBIL reference rate, published by the RBI, on FinLit's India economy page",
+     "link": "/macro"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How large are India's foreign exchange reserves now?"
+    },
+    {
+     "text": "How much will rupee depreciation add to my US education or travel costs?"
+    }
+   ]
+  }
+ ]
+}

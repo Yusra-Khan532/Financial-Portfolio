@@ -93,6 +93,20 @@ def _no_instant_fill(monkeypatch):
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
 
 
+WHOLE_INDEX = 1000          # the real company list holds over 5,000; a test's own made-up list a handful
+
+
+@pytest.fixture(autouse=True)
+def _no_made_up_company_list_left():
+    """Ask keeps the company list for an hour in the process (finlit/ask/companies.py). A test that gave it a made-up list of two companies left that
+    list to every test after it, so in one CI shard "Reliance Industries" was no company (27 Dec 2026: test_results_card before
+    test_writer_company_block). A made-up list goes with its test; the whole real list is kept, so it is not read again for each test."""
+    yield
+    companies = sys.modules.get("finlit.ask.companies")
+    if companies and 0 < len(companies._cache["symbols"]) < WHOLE_INDEX:
+        companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
+
+
 # Kept clean answers carried between CI shards and runs (22 Dec 2026): LEARN_CLEAN_CACHE names a gzip JSON file {"key": ..., "entries": {sha256 of
 # the text: answer}} that the shards restore before the tests and save after (actions/cache in platform-ci.yml). Its "key" is the sha256 of the code
 # that makes the answer (learn/sanitize.py and learn/content.py, the only inputs besides the text: sanitize imports only the standard library and
