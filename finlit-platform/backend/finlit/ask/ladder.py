@@ -5097,6 +5097,17 @@ _HELD_FIGURE = re.compile(r"\d[\d,.]*\s?(?:%|×|crore|lakh|billion|million|trill
                           r"[₹$€£]\s?\d|\b\d{1,2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s\d{4}\b")
 
 
+_PERIOD_WORD = re.compile(r"\b(lock-in|lock in|holding|notice|waiting|cooling-off|vesting|grace) (?:period|duration|term)\b", re.I)
+_HOW_LONG = re.compile(r"^\s{0,3}how long (is|are) ", re.I)
+
+
+def period_plain(question: str) -> str:
+    """"period" beside "lock-in" (and "how long is") names no subject of its own (the coordinator, 28 Dec 2026, #2905): "What is the ELSS
+    lock-in period?" and "How long is the ELSS lock-in?" read as "What is the ELSS lock-in?". Any other question as it is. Pure: tested."""
+    q = _PERIOD_WORD.sub(r"\1", str(question or ""))
+    return _HOW_LONG.sub(lambda m: "What " + m.group(1) + " the " if not re.match(r"the\b", q[m.end():], re.I) else "What " + m.group(1) + " ", q)
+
+
 def held_answer(lines: Sequence[str], question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 review, point 2, rule i): when the lead rules have left nothing, the reply's own lines are read
     before any "not held" is said. The line whose sentence holds the most of what was asked with a figure or a date (answergeneral.held_score;
@@ -5104,6 +5115,7 @@ def held_answer(lines: Sequence[str], question: str) -> List[str]:
     Pure: tested."""
     from .answergeneral import held_score
     from .asksubject import head_noun, holds_head
+    question = period_plain(question)
     head = head_noun(question)
 
     rule = measure_rule(question)
@@ -5178,6 +5190,7 @@ def pack_answer(question: str) -> List[str]:
     apart from the pack and the Glossary: tested against the real pack."""
     from .answergeneral import asked_words_held, asked_words_in, asked_words_of
     from .asksubject import head_noun, holds_head, speaks_of, subject
+    question = period_plain(question)
     if _REPORTED.search(question or ""):                    # "What did the RBI say about growth?": what the RBI expects for growth
         question = _REPORTED.sub(" ", re.sub(r"\b(?:has|have|had|did|does|do|is|are|was)\b", " ", question, count=1, flags=re.I))
     judged_asked = bool(_JUDGED.search(question or ""))
@@ -5200,7 +5213,8 @@ def pack_answer(question: str) -> List[str]:
     whole = type(subj)(subj.words, False, subj.also)
     spelled = _spelled_out().get(head.upper(), "") if head.isupper() else ""
     rule = measure_rule(question)
-    best, score = None, 0
+    best, score = None, (False, 0)
+    n_asked = len(asked_words_of(question))
     what_is = bool(re.match(r"^\s{0,3}what(?:'s|\s(?:is|are))\b", question, re.I))
     for title, path, as_of, q, a in _pack_faqs():
         if what_is and _COUNT_ASK.match(q):
@@ -5222,8 +5236,10 @@ def pack_answer(question: str) -> List[str]:
             got = asked_words_held(question, plain)
             if got < len(asked_words_of(question)) - len(asked_words_of(question)) // 4:
                 continue                               # the pack is read without the search's ranking: every asked word but one in four
-            if got > score:
-                best, score = (title, path, as_of, q, sent), got
+            # the FAQ whose own question holds every asked word leads; one that only names them in its answer comes after (#2905's STT rows)
+            rank = (asked_words_held(question, q) >= n_asked, got)
+            if rank > score:
+                best, score = (title, path, as_of, q, sent), rank
     return _pack_line(best)
 
 
@@ -6582,22 +6598,31 @@ async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: 
 EXCHANGES = ("NSE", "BSE", "MCX")
 
 
+def _exchange_patterns(sym: str) -> Tuple["re.Pattern[str]", "re.Pattern[str]"]:
+    """(the exchange named, the company named) for one of EXCHANGES: built once, here, from the fixed tuple only."""
+    return (re.compile(rf"\b{sym}\b"),
+            re.compile(rf"\b{sym}(?:'s|’s)?\s+(?:ltd|limited|shares?|stock|share price|results?|profits?|revenue|earnings|dividends?|ipo|q[1-4]|"
+                       rf"quarter\w*|market cap\w*|valuation)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings) of {sym}\b|"
+                       r"\bmulti commodity exchange of india (?:ltd|limited)\b|"
+                       # ANSWER-FORMAT via the coordinator (28 Dec 2026): a company's margin ("MCX's operating margin", "BSE margin", "NSE's net
+                       # profit margin") is the company; a trading margin ("margin on MCX gold futures", "MCX margin requirement") stays the exchange
+                       rf"\b{sym}(?:'s|’s)?\s+(?:(?:operating|net|net profit|profit|ebitda|pat|gross)\s+)?margins?\b"
+                       r"(?!\s(?:requirements?|money|rules?|calls?|trading|funding|obligations?|on|for)\b)|"
+                       rf"\b(?:operating|net|net profit|profit|ebitda|pat|gross) margins? of {sym}\b", re.I))
+
+
+_EXCHANGE_RX = {sym: _exchange_patterns(sym) for sym in EXCHANGES}
+
+
 def exchange_as_exchange(text: str, symbol: str) -> bool:
     """Whether a text names a listed exchange (BSE, MCX; NSE) as an exchange, not as the company (the coordinator, 27 Dec 2026, 21:46: MKT-27
     was asked "Which company do you mean?" for "What is the difference between NSE and BSE?"): the company only where its full name, or its
-    shares, stock, results or figures stand by it ("BSE share price", "How were BSE's results?", "the shares of MCX"). Pure: tested."""
-    sym = str(symbol or "").upper()
-    if sym not in EXCHANGES or not re.search(rf"\b{sym}\b", text or ""):
+    shares, stock, results or figures stand by it ("BSE share price", "How were BSE's results?", "the shares of MCX"). No pattern is built from
+    the symbol: the three exchanges' patterns are made once (_EXCHANGE_RX); any other symbol is False. Pure: tested."""
+    pats = _EXCHANGE_RX.get(str(symbol or "").upper())
+    if pats is None or not pats[0].search(text or ""):
         return False
-    company = (rf"\b{sym}(?:'s|’s)?\s+(?:ltd|limited|shares?|stock|share price|results?|profits?|revenue|earnings|dividends?|ipo|q[1-4]|"
-               rf"quarter\w*|market cap\w*|valuation)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings) of {sym}\b|"
-               r"\bmulti commodity exchange of india (?:ltd|limited)\b|"
-               # ANSWER-FORMAT via the coordinator (28 Dec 2026): a company's margin ("MCX's operating margin", "BSE margin", "NSE's net profit
-               # margin") is the company; a trading margin ("margin on MCX gold futures", "MCX margin requirement") stays the exchange
-               rf"\b{sym}(?:'s|’s)?\s+(?:(?:operating|net|net profit|profit|ebitda|pat|gross)\s+)?margins?\b"
-               r"(?!\s(?:requirements?|money|rules?|calls?|trading|funding|obligations?|on|for)\b)|"
-               rf"\b(?:operating|net|net profit|profit|ebitda|pat|gross) margins? of {sym}\b")
-    return not re.search(company, text or "", re.I)
+    return not pats[1].search(text or "")
 
 
 _ASKS_COMPANIES = re.compile(r"\b(?:compan(?:y|ies)|stocks|firms|makers|players|leaders|lenders|banks|insurers|who)\b", re.I)
