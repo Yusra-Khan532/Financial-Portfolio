@@ -124,6 +124,13 @@ async def test_the_fund_document_is_tried_with_no_company_named(monkeypatch):
     assert seen == [["Parag Parikh Flexi Cap", "HDFC Flexi Cap"], ["SBI Small Cap Fund"]]
 
 
+def test_a_name_with_brackets_is_read_at_once():
+    assert answerfund._tokens("HDFC Mid Cap Fund (erstwhile HDFC Mid-Cap Opportunities Fund)") == answerfund._tokens("HDFC Mid Cap Fund")
+    began = time.monotonic()
+    answerfund._tokens("(" * 100000)
+    assert time.monotonic() - began < 1
+
+
 def test_a_long_question_is_read_at_once():
     began = time.monotonic()
     for s in ("hdfc " + "digital india " * 5000, "hdfc " * 8000, "hdfc nifty 50 " * 3000, "hdfc" + " " * 20000):

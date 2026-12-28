@@ -157,7 +157,7 @@ FILLER = frozenset({"fund", "plan", "scheme", "direct", "regular", "growth", "op
 
 
 def _tokens(name: str) -> List[str]:
-    t = re.sub(r"\(.*?\)", " ", str(name or "").lower()).replace("&", " and ")
+    t = re.sub(r"\([^()]*\)", " ", str(name or "").lower()).replace("&", " and ")
     t = re.sub(r"\b(mid|small|large|multi|flexi) cap\b", r"\1cap", t)
     return [w for w in re.findall(r"[a-z0-9]+", t) if w not in FILLER]
 
