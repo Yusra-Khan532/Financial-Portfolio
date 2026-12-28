@@ -69,8 +69,8 @@
     "What is a cooperative bank?"
    ],
    "facts": [
-    "owned by its members",
-    "company owned by shareholders",
+    "owned by its members, mainly its customers",
+    "owned by its shareholders, who need not be its customers",
     "answers to a Registrar of Cooperative Societies",
     "wind up a cooperative bank",
     "without the RBI's written approval",
@@ -79,7 +79,7 @@
     "primary cooperative societies, which are not banks, are not",
     "as it applies to cooperative societies"
    ],
-   "first": "A cooperative bank is a cooperative society owned by its members, who are also its customers, while a commercial bank is a company owned by shareholders; the RBI regulates both, but a cooperative bank also answers to a Registrar of Cooperative Societies."
+   "first": "A cooperative bank is a cooperative society owned by its members, mainly its customers, while a commercial bank is owned by its shareholders, who need not be its customers; the RBI regulates both, but a cooperative bank also answers to a Registrar of Cooperative Societies."
   },
   {
    "id": "BGC-09",
@@ -220,10 +220,11 @@
     "STT was paid",
     "1 Apr 2026",
     "₹21,875",
-    "₹22,750",
+    "₹22,750, before any surcharge",
+    "surcharge at higher incomes",
     "does not cover this tax"
    ],
-   "first": "Long-term capital gains tax on listed shares is 12.5% of the gain on shares kept more than 12 months, charged only on a year's long-term gains above ₹1.25 lakh, plus cess; gains on shares kept up to 12 months are taxed at 20%."
+   "first": "Long-term capital gains tax on listed shares is 12.5% of the gain on shares kept more than 12 months, on a year's long-term gains above ₹1.25 lakh, plus cess, and surcharge at higher incomes; gains within 12 months are taxed at 20%."
   }
  ],
  "pack": [
@@ -238,7 +239,7 @@
    ],
    "facts": [
     "securities transaction tax",
-    "the rate on a sale of shares is held nowhere on FinLit",
+    "FinLit's Learn pages give its rates for futures and options, not the rate on a sale of shares",
     "0.05%",
     "0.15% of the premium",
     "from 1 Apr 2026",
@@ -246,7 +247,7 @@
     "not a tax on profit",
     "1 Feb 2027"
    ],
-   "first": "STT, the securities transaction tax, is a tax on the value of securities traded on a stock exchange, collected through the broker; FinLit holds its rates for futures and options, while the rate on a sale of shares is held nowhere on FinLit."
+   "first": "STT, the securities transaction tax, is a tax on the value of securities traded on a stock exchange, collected through the broker; FinLit's Learn pages give its rates for futures and options, not the rate on a sale of shares."
   },
   {
    "id": "BGC-10",

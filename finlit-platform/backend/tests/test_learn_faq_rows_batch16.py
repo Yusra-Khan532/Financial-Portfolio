@@ -126,7 +126,7 @@ def test_the_skipped_questions_are_answered_where_the_texts_file_says():
 
 def test_what_finlit_does_not_hold_is_named_exactly():
     _, rows = _rows_of(_pack("B36|quick"))
-    assert "the rate on a sale of shares is held nowhere on FinLit" in rows["What is STT, and how much is it when I sell shares?"]
+    assert "FinLit's Learn pages give its rates for futures and options, not the rate on a sale of shares" in rows["What is STT, and how much is it when I sell shares?"]
     _, gold = _rows_of(_concept("B58"))
     assert "whether new tranches are being issued, are held nowhere on FinLit" in gold["What is a sovereign gold bond?"]
     assert not any("holds no official terms" in a for a in gold.values())
