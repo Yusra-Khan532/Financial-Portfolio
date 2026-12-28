@@ -880,11 +880,27 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     if (doc is not None and _NOW_LEVEL.search(question or "") and not re.search(r",\s|;\s|\band\s(?:what|how|why|which|is|are|does|do|did)\b", question or "", re.I)
             and not _line_one_figure(doc) and held_piece(question, pieces)):
         return None                       # rule iv: "What is X now?" takes the held level before the meaning (#2873 point F)
+    if doc is not None and _meaning_then_figures(question, doc, pieces):
+        return None                       # #2900 i: "What is NPA in banking?": the meaning leads the text, then the figures, never "beyond this meaning"
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
     if doc is not None:
         doc = _shown_not_unheld(question, doc)
     return doc
+
+
+def _meaning_then_figures(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """For "What is X in Y?" whose meaning the Glossary gives in that context (ladder.meaning_in_context_leads), a document that says a part
+    is not held while a piece of the reply holds a figure on X: the text, meaning then figures, stands instead. Pure apart from the Glossary."""
+    from .ladder import _term_in_context, asked_x_on_y
+    xy = asked_x_on_y(question)
+    if not xy or _term_in_context(f"{xy[0]} in {xy[1]}") is None:
+        return False
+    if not (_says_not_held(doc) or any(b.get("kind") == "nothold" for b in doc.get("blocks") or [])):
+        return False
+    x = xy[0].lower()
+    return any(isinstance(p, dict) and p.get("kind") != "definition" and x in str(p.get("text") or "").lower()
+               and re.search(r"\d", str(p.get("text") or "")) for p in pieces)
 
 
 def _shown_not_unheld(question: str, doc: Dict[str, Any]) -> Dict[str, Any]:
@@ -1652,6 +1668,18 @@ def _meanings_listed(question: str, terms: Sequence[str]) -> bool:
     return len(extra) <= 1
 
 
+_EXAMPLE_TAIL = re.compile(r",?\s{0,3}(?:with|and give|giving|using) (?:an |a simple |one )?examples?\b|,?\s{0,3}for example\b", re.I)
+
+
+def _only_meaning(question: str, term: str) -> bool:
+    """#2900 c: the question asks the term's meaning and nothing else ("What is exit load?", "What is EBITDA, with an example?"): its
+    meaning is the answer, so no "beyond this meaning" line follows. Pure: tested."""
+    q = _EXAMPLE_TAIL.sub("", " ".join(str(question or "").split())).strip()
+    if not re.match(r"^(?:what\s(?:is|are)|define|explain)\s(?:an?\s|the\s)?[^,;?]{2,80}\??$", q, re.I):
+        return False
+    return _meaning_asked(q, term)
+
+
 def _meaning_asked(question: str, term: str) -> bool:
     """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
     if not term:
@@ -1773,6 +1801,8 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     doc = meanings_document(question)
     if doc is None:
         return None
+    if _meaning_then_figures(question, doc, pieces):
+        return None                                                 # "What is NPA in banking?": meaning, then the figures, as the text (#2900 i)
     if _lead_is_another_thing(question, pieces):
         return doc                                                  # "What is the coupon of a bond?" led by a yield sum (#2900)
     if _two_compared(question) and not _lead_names_both(question, pieces) and any(b.get("kind") == "nothold" for b in doc["blocks"]):
@@ -2550,12 +2580,12 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             asked = _figure_asked(q, str(b["term"]), later)          # MKT-07: "the Nifty's P/E now" is what isn't held, named
             if asked:
                 rest = asked[:-1] + (", or on " + rest[len(_ON):] if rest.startswith(_ON) else ".")
-            if not rest:
+            if not rest and not _only_meaning(q, str(b["term"])):    # #2900 c: the meaning that was asked is the whole answer
                 rest = "Beyond this meaning, FinLit doesn't hold an answer to this question."
             more = _sentences(b["text"])[1:]
             blocks = [{"kind": "verdict", "text": line, "sources": [b["source"]]},
                       *([{**b, "text": " ".join(more)}] if more else []),
-                      {"kind": "nothold", "text": rest}]
+                      *([{"kind": "nothold", "text": rest}] if rest else [])]
     for b in blocks:                                                # PFT-05: "50/30/20" in a Glossary name is the entry's own figure, named by it
         sid = b.get("source") or (b.get("sources") or [None])[0]
         if sid and isinstance(b.get("text"), str) and D.typed_figure(b["text"]):

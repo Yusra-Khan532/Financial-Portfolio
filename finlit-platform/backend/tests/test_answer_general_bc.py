@@ -1015,7 +1015,8 @@ def test_brent_comes_from_the_macro_page_when_the_world_screen_holds_none():
     assert brent_tile(own, macro_data) is own and brent_tile(own, {"brent": {"value": 92.14}}) is own
 
 
-def test_new_age_tech_ipos_get_the_years_listings_as_a_whole_and_say_they_are_not_sorted_by_it():
+def test_new_age_tech_ipos_get_the_years_listings_as_a_whole_and_say_they_are_not_sorted_by_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
     # the coordinator's point 3, ruling 3, condition 2 (VCS-16): the IPO record carries the source's own sector, no "new-age tech" tag,
     # so the year's listings as a whole, with "FinLit doesn't sort IPOs by new-age tech" in line one; ipo_ask still reads no kind
     import datetime as _dt
@@ -1056,7 +1057,8 @@ def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held()
     assert failed[0].startswith("- FinLit couldn't read NSDL's FPI flows by sector just now") and "doesn't hold" not in failed[0]
 
 
-def test_an_off_pair_whose_answer_holds_the_asked_subject_with_a_figure_leads_by_that_sentence():
+def test_an_off_pair_whose_answer_holds_the_asked_subject_with_a_figure_leads_by_that_sentence(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
     # the coordinator's point 3 (XIM-02): an IT-exports FAQ, read as off the subject, holds the services-exports figure asked
     from finlit.ask.asksubject import head_noun
     from finlit.ask.ladder import faq_lead_lines, held_sentence
@@ -1085,7 +1087,8 @@ def test_a_year_alone_is_no_held_figure_and_a_long_sentence_is_read_by_its_claus
     assert held_sentence("What was India's current account deficit as a share of GDP?", long) == "The current account deficit was 2.0% of GDP in Jul–Sep."
 
 
-def test_the_held_sentence_needs_the_head_as_one_phrase_and_never_carries_the_guards_frame():
+def test_the_held_sentence_needs_the_head_as_one_phrase_and_never_carries_the_guards_frame(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
     # run D: ECO-07 ("CPI inflation") took a Core PCE FAQ ("... PCE inflation, not CPI"); COM-07 led with the guard's own frame
     from finlit.ask.ladder import held_sentence
     pce = ("**What is core PCE inflation?** Core PCE inflation is the yearly rise in the price index for personal consumption expenditures; the "
@@ -1218,6 +1221,7 @@ def test_m6_1_very_reads_very_concentrated_and_a_learn_piece_is_cut_at_a_whole_s
 
 
 def test_point_6_and_7_the_finding_or_what_is_not_held_leads(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
     # the coordinator (28 Dec 2026, points 6 and 7): DEA-17 says QIPs aren't held, then the block deals; M5-T4 drops "Conditions: none" and
     # leads with the finding; CMD-01 says the cause isn't held in line one and names no Global Desk page while the desk is closed
     import datetime as _d
@@ -1269,7 +1273,8 @@ def test_eco_01_growth_by_sector_is_said_from_learn_for_its_own_quarter_and_only
     assert S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")[1].startswith("FinLit holds growth for")
 
 
-def test_fo_expiries_name_the_learn_page_with_its_rule_never_a_date():
+def test_fo_expiries_name_the_learn_page_with_its_rule_never_a_date(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
     # the coordinator (28 Dec 2026): the dates stay not held; the options page and SEBI's rule are named
     from finlit.ask import ladder
     ask = {"from": "2026-12-28", "to": "2027-01-03", "when": "this week", "results": False, "expiry": True, "expected": False}

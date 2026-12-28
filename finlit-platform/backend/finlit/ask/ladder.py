@@ -784,11 +784,79 @@ _LEADING_NAME = re.compile(r"^((?:[A-Z][\w&-]{0,20}|[IVX]{1,4}|\d{1,4})(?:\s(?:[
 _RULES_WORD = re.compile(r"\s(?:rules|norms|framework|regulations|requirements|standards)$", re.I)
 
 
+_CONTEXT = re.compile(r"^(.{2,40}?) (?:in|on|for|of) (?:the |a |an )?([a-z][a-z -]{2,30}?)$", re.I)
+_CONTEXT_WORDS = {"banking": ("bank", "loan", "lend", "deposit"), "banks": ("bank", "loan", "lend"), "futures": ("future", "derivative"),
+                  "options": ("option", "derivative"), "stock market": ("share", "stock", "market"), "mutual funds": ("fund",)}
+
+
+def _term_in_context(term: str) -> Optional[Dict[str, Any]]:
+    """#2900 i: "NPA in banking" is the Glossary's NPA when its meaning speaks of that context (a bank, a loan); "lot size in futures" is
+    never the IPO's lot, whose meaning says nothing of futures. Pure over the Glossary file: tested."""
+    m = _CONTEXT.match(" ".join(str(term or "").split()))
+    if not m:
+        return None
+    t = _glossary_of(m.group(1))
+    if not t:
+        return None
+    ctx = m.group(2).lower().strip()
+    said = (str(t.get("term") or "") + " " + str(t.get("meaning") or "")).lower()
+    stems = _CONTEXT_WORDS.get(ctx) or tuple(w[:5] for w in re.findall(r"[a-z]{3,}", ctx))
+    return t if any(x in said for x in stems) else None
+
+
+def asked_x_on_y(question: str) -> Optional[Tuple[str, str]]:
+    """(X, Y) for "What is (the) X on/in/for Y?" when Y is a thing ("GST on gold", "lot size in futures", "NPA in banking"), never a place,
+    a time or the member ("in India", "in 2026", "for me"). Pure: tested."""
+    m = re.match(r"^\s{0,3}what(?:'s| is| are) (?:the |an? )?([a-z][\w/&-]{1,20}(?: [a-z][\w/&-]{1,20}){0,2}) (?:on|in|for) (?:the |an? )?"
+                 r"([a-z][\w-]{2,20}(?: [a-z][\w-]{2,20})?)\s{0,3}\?$", " ".join(str(question or "").split()), re.I)
+    if not m:
+        return None
+    y = m.group(2).lower()
+    if re.search(r"\b(?:india|indian|world|us|me|my|now|today|this|last|next|year|month|week|quarter|\d{4})\b", y):
+        return None
+    return m.group(1), m.group(2)
+
+
+def meaning_in_context_leads(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 i: "What is NPA in banking?" asks the meaning of NPA where it is used: the Glossary's meaning leads (when it speaks of that
+    context, _term_in_context), then the figures found. Any other question: the lines as they are. Pure over the Glossary file: tested."""
+    got = asked_x_on_y(question)
+    t = _term_in_context(f"{got[0]} in {got[1]}") if got else None
+    if not t:
+        return list(lines)
+    line = f"- {t['term']}: {str(t.get('meaning') or '').strip()} (FinLit Glossary: {t['term']}, finlitventures.com/glossary#{t.get('id')})"
+    rest = [x for x in lines if x.startswith("- ") and "(FinLit Glossary: " + str(t["term"]) not in x]
+    return ["From FinLit Learn:", line] + rest
+
+
+def x_on_y_gate(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 i: for "What is X on/in Y?", a line goes unless it speaks of both X and Y ("GST on gold" is never GST collections, nor gold's
+    import duty; "lot size in futures" is never the IPO's lot); the Glossary's own meaning line of X in Y stays. Pure: tested."""
+    got = asked_x_on_y(question)
+    if not got:
+        return list(lines)
+    x, y = got
+    xs = [w[:5].lower() for w in re.findall(r"[A-Za-z/&]{2,}", x)]
+    ys = list(_CONTEXT_WORDS.get(y.lower()) or tuple(w[:5].lower() for w in re.findall(r"[a-z]{3,}", y.lower())))
+    keep = []
+    for line in lines:
+        if not line.startswith("- "):
+            keep.append(line)
+            continue
+        low = line.lower()
+        if all(w in low for w in xs) and any(w in low for w in ys):
+            keep.append(line)
+    return keep if any(k.startswith("- ") for k in keep) else []
+
+
 def _glossary_or_name(term: str) -> Optional[Dict[str, Any]]:
     """The Glossary's entry for the term, else for the name it starts with when only lowercase words follow and the term ends on a rules
     word ("Basel III capital rules": Basel III); never for a lowercase start ("working capital" is never "working") nor another thing asked
     of the name ("Nifty 50 rebalancing schedule"). Pure over the Glossary file: tested."""
     t = _glossary_of(term)
+    if t:
+        return t
+    t = _term_in_context(term)
     if t:
         return t
     m = _LEADING_NAME.match(term or "")
@@ -1016,7 +1084,9 @@ def asked_subject(question: str) -> str:
         from .asksubject import speaks_of, subject
         t = glossary_term(question)
         subj = subject(question)
-        if t and str(t.get("term") or "").strip() and subj and speaks_of(str(t["term"]), subj) and _heads(question, str(t["term"])):
+        xy = asked_x_on_y(question) if branch_rules() else None
+        unfit = bool(xy) and _term_in_context(f"{xy[0]} in {xy[1]}") is None     # #2900 i: the IPO's lot is no subject of "lot size in futures"
+        if t and str(t.get("term") or "").strip() and subj and speaks_of(str(t["term"]), subj) and _heads(question, str(t["term"])) and not unfit:
             return str(t["term"]).strip()             # the term is the thing asked about, not a word beside it (core PCE is not the CPI)
     except Exception:  # noqa: BLE001
         pass
@@ -1033,7 +1103,10 @@ def asked_subject(question: str) -> str:
         return ""
     at = q.find(phrase)
     after = q[at + len(phrase):].strip() if at >= 0 else ""
-    if re.fullmatch(r"(?:the|a|an)\s(?:limit|cap|rule|ceiling|floor|threshold|level|size)", phrase, re.I):
+    xy = asked_x_on_y(question) if branch_rules() else None
+    if xy and phrase.lower().endswith(xy[0].lower()) and re.match(r"(?:on|in|for)\s", after, re.I):
+        return f"{phrase} {after.rstrip(' ?')}"                    # "the GST on gold", never "the GST" (#2900 i)
+    if branch_rules() and re.fullmatch(r"(?:the|a|an)\s(?:limit|cap|rule|ceiling|floor|threshold|level|size)", phrase, re.I):
         whole = re.match(r"((?:on|for|of)\s[a-z][a-z -]{2,60}?)\s{0,2}\??$", after, re.I)
         if whole:
             return f"{phrase} {whole.group(1)}"               # "the limit on promoter pledging", never "the limit" (#2900)
@@ -1137,12 +1210,12 @@ def found_on_pages(question: str, x: str) -> Optional[Dict[str, str]]:
     last = order[-1] if order else ""                            # only the head, the last word, may be missing
     for t, toks in toks_of:                                      # an entry naming every word of X, or every word but one when the words
         got = want & toks                                       # it names are rare in the Glossary ("a circuit filter": Circuit limit;
-        if len(want) == 1 and got == want and seen(next(iter(want))) > 3:
+        if len(want) == 1 and got == want and seen(next(iter(want))) > 3 and branch_rules():
             continue                                             # one common word alone ("the limit") names no entry (#2900, Basket)
         if got == want or (len(want) >= 2 and len(got) == len(want) - 1 and last not in got and any(seen(w) <= 3 for w in got)):
             return link(t)                                       # never "the term premium": Grey market premium's "premium")
 
-    faq_want = want if len(want) > 1 else (want | {stem(w) for w in _found_words(question)})   # one word alone: the question's words too
+    faq_want = want if len(want) > 1 or not branch_rules() else (want | {stem(w) for w in _found_words(question)})   # one word alone: its words too
     for title, path, _as_of, q, _a in _pack_faqs():
         held = {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z-]{1,30}", q)}
         if faq_want <= held:
@@ -1699,7 +1772,7 @@ def ownership_lines(d: Dict[str, Any]) -> List[str]:
     out = [f"FinLit's shareholding screen of the {idx.get('name')} ({idx.get('members')} companies as listed today), {quarters.get('compared')}:",
            "- Conditions: " + "; ".join(str(c) for c in d.get("conditions") or []) + "."]
     matches = d.get("matches") or []
-    every = str((d.get("conditions") or [""])[0]).startswith("none:")
+    every = str((d.get("conditions") or [""])[0]).startswith("none:") and branch_rules()
     if every:                                   # M5-T4 (the coordinator, 28 Dec 2026, point 6): no condition asked, so none is said; the finding leads
         out.pop()
         for h, b in (d.get("acrossTheIndex") or {}).items():
@@ -2194,7 +2267,7 @@ def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: O
                     + (f" ({r['link']})" if r.get("link") else "") + "." for r in rows]
         else:
             first = next((i for i, x in enumerate(out) if re.match(r"- \d{4}-\d{2}-\d{2}: |- \d{1,2} [A-Z][a-z]{2} \d{4}: ", x)), None)
-            if first is None:
+            if first is None or not branch_rules():
                 out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
             else:                                          # DEA-17 (the coordinator, 28 Dec 2026, point 6): line one says QIPs aren't held, then the deals
                 deal = {"block": "block deal", "bulk": "bulk deal"}.get(ask.get("deals") or "", "deal")
@@ -2489,7 +2562,7 @@ def ipo_kind_ask(question: str) -> Optional[Dict[str, Any]]:
     """{"kind": "after", "sme", "unsorted": the kind named} for how one kind of company's IPOs did after listing, which FinLit doesn't sort
     by; None otherwise (ipo_ask reads the rest). Pure: tested."""
     q = " ".join((question or "")[:300].split())
-    if not _IPO.search(q) or _IPO_NOT.search(q) or not _IPO_AFTER.search(q) or ipo_ask(q) is not None:
+    if not branch_rules() or not _IPO.search(q) or _IPO_NOT.search(q) or not _IPO_AFTER.search(q) or ipo_ask(q) is not None:
         return None
     m = _IPO_KIND.search(q)
     return {"kind": "after", "sme": bool(re.search(r"\bsme\b", q, re.I)), "unsorted": m.group(1).lower()} if m else None
@@ -2499,6 +2572,8 @@ def _ipo_money(x: Any) -> str:
     """An issue size in crore as people write it (the coordinator, 28 Dec 2026, point 8): "₹5,200 crore", a real part kept ("₹62.5 crore")."""
     if not isinstance(x, (int, float)):
         return ""
+    if not branch_rules():
+        return f"₹{x:,.2f} Cr"                      # main's form, with the explained answers off
     whole = f"{x:,.2f}".rstrip("0").rstrip(".")
     return f"₹{whole} crore"
 
@@ -3062,7 +3137,7 @@ async def market_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
         data = await gw.json("/api/world/markets", None, subject="FinLit's world market screen")
     except Exception:
         data = None
-    if "brent" in ask["keys"]:
+    if "brent" in ask["keys"] and branch_rules():
         try:
             data = brent_tile(data if isinstance(data, dict) else None, await gw.json("/api/macro", None, subject="FinLit's macro page"))
         except Exception:   # nosec B110 - the screen's own answer stands
@@ -3808,7 +3883,8 @@ async def events_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     if ask.get("results"):
         out += await calendar_read(gw, {"from": ask["from"], "to": ask["to"], "when": ask["when"], "index": "NIFTY50", "label": "Nifty 50"})
     if ask.get("expiry"):
-        out.append("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed. The rule is on FinLit Learn's "  # the coordinator,
+        out.append("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed." if not branch_rules() else
+                   "- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed. The rule is on FinLit Learn's "  # the coordinator,
                    "page \"Options arithmetic and SEBI's F&O rules\" (finlitventures.com/learn/economy/options-payoffs-greeks-and-sebi-fo-rules): "  # 28 Dec 2026: the
                    "all of an exchange's equity derivatives expire on one day, Tuesday or Thursday, under SEBI's circular of 26 May 2025.")    # page, with the rule
     return out
@@ -4193,14 +4269,14 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if valuey:
         jobs.insert(0, ("get_index_valuation", {"code": valuey["code"]}, value_job()))
-    secflowy = sector_flow_ask(question) if hasattr(gw, "json") and not named else None
+    secflowy = sector_flow_ask(question) if branch_rules() and hasattr(gw, "json") and not named else None
 
     async def secflow_job() -> Dict[str, Any]:
         return {"text": json.dumps({"tool": "get_sector_fpi_flows", "data": {"lines": await sector_flow_read(gw, secflowy)}}),   # type: ignore[arg-type]
                 "error": False}
     if secflowy:
         jobs.insert(0, ("get_sector_fpi_flows", {"span": secflowy["span"]}, secflow_job()))
-    cutsy = cuts_ask(question) if hasattr(gw, "json") and not named else None
+    cutsy = cuts_ask(question) if branch_rules() and hasattr(gw, "json") and not named else None
 
     async def cuts_job() -> Dict[str, Any]:
         return {"text": json.dumps({"tool": "get_rate_cut_moves", "data": {"lines": await cuts_read(gw, cutsy)}}),   # type: ignore[arg-type]
@@ -5152,6 +5228,101 @@ _JUDGED = re.compile(r"\b(?:good|healthy|ideal|right|safe|normal|reasonable|acce
 _REPORTED = re.compile(r"\b(?:say|says|said|saying|tell|tells|told|think|thinks|thought)\b(?:\s(?:about|on|of))?", re.I)
 
 
+# The coordinator's #2900 list (28 Dec 2026, b, d, e, f, g): a wording a Learn FAQ answers, listed as its equal. Each is (the member's
+# wording, the FAQ's own question, word for word): the FAQ leads, with its cite; the lines found stay after it.
+ASKED_AS: Tuple[Tuple["re.Pattern[str]", str], ...] = (
+    (re.compile(r"^\s{0,3}how (?:fast|quickly) is (?:india(?:'s|\u2019s)? (?:economy|gdp)|the indian economy|india) growing\b|"
+                r"^\s{0,3}(?:what is|how much is) india(?:'s|\u2019s)? (?:economic|gdp) growth(?: rate)?(?: now| today)?\s{0,3}\??$", re.I),
+     "How fast did India grow in Jul–Sep 2026?"),
+    (re.compile(r"^\s{0,3}how (?:do i|do you|to|can i|is) (?:calculate|work out|compute|find)(?: the)? cagr\b|"
+                r"^\s{0,3}what is the (?:formula|calculation) (?:of|for) cagr\b", re.I),
+     "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?"),
+    (re.compile(r"^\s{0,3}(?:what is|how much is) the (?:total )?(?:aum|assets under management|size) of (?:indian |india(?:'s|\u2019s) )?"
+                r"(?:the )?mutual funds?(?: industry)?(?: in india)?\s{0,3}\??$", re.I),
+     "How big is the mutual fund industry?"),
+    (re.compile(r"^\s{0,3}(?:what is|where is|how much is) the rupee(?: at)?(?: against| to| versus| vs\.?) the (?:us )?dollar(?: now| today)?\s{0,3}\??$|"
+                r"^\s{0,3}what is the (?:rupee[- ]dollar|dollar[- ]rupee|usd[- /]inr) (?:rate|exchange rate)(?: now| today)?\s{0,3}\??$", re.I),
+     "What is the rupee rate?"),
+    (re.compile(r"^\s{0,3}what are india(?:'s|\u2019s) (?:biggest|largest|top|main) exports\s{0,3}\??$", re.I),
+     "Which are India's top 10 export products and destinations?"),
+)
+
+
+def listed_equal(question: str, faq_question: str) -> bool:
+    """Whether the question is listed in ASKED_AS as this FAQ question's equal (case and spacing aside). Pure: tested."""
+    q = " ".join(str(question or "").split())
+    held = " ".join(str(faq_question or "").split()).lower()
+    return any(rx.search(q) and faq.lower() == held for rx, faq in ASKED_AS)
+
+
+_NOTE_ONLY = re.compile(r"^(?:weights|data|figures|prices|values?|holdings) (?:at|as at|as of|on) [^.]{4,40}\.(?: (?:sources?|note):[^()]{0,300})?$|"
+                        r"^(?:sources?|note):", re.I)
+_INDEX_PAGE = re.compile(r"\(FinLit Learn: ((?:Nifty|BSE|S&P BSE|India VIX)[A-Za-z0-9 &-]{0,40}?) ›")
+
+
+def no_note_lead(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 h: a line that is only a note on other figures ("Weights at 30 Nov 2026. Source: Nifty 50 factsheet ...") never stands as line
+    one: it follows a line that holds something, or goes; and a line from another index's page than the one the question names (Nifty
+    Next 50 for "Nifty 50") goes. Pure: tested."""
+    named = next((name for rx, _code, name in INDEX_NAMES if re.search(rx, question or "", re.I)), None)
+    facts = []
+    for x in lines:
+        if not x.startswith("- "):
+            continue
+        page = _INDEX_PAGE.search(x[_cite_at(x):])
+        if named and page and page.group(1).strip().lower() != named.lower():
+            continue                                                        # another index's page
+        facts.append(x)
+    notes = [x for x in facts if _NOTE_ONLY.match(x[2:_cite_at(x)].strip())]
+    held = [x for x in facts if x not in notes]
+    if facts == [x for x in lines if x.startswith("- ")] and (not notes or (held and facts[0] in held)):
+        return list(lines)
+    head = [x for x in lines if not x.startswith("- ")][:1] or ["From FinLit Learn:"]
+    return head + held + (notes if held else []) if held else []
+
+
+_HOW_CALC = re.compile(r"^\s{0,3}how (?:do i|do you|to|can i|should i) (?:calculate|work out|compute|find)(?: the| a| an| my)? "
+                       r"([A-Za-z][\w/&-]{1,20}(?: [A-Za-z][\w/&-]{1,20}){0,3})\s{0,3}\?$|"
+                       r"^\s{0,3}how (?:is|are) (?:the |an? )?([A-Za-z][\w/&-]{1,20}(?: [A-Za-z][\w/&-]{1,20}){0,3}) (?:calculated|worked out|computed)\s{0,3}\?$",
+                       re.I)
+
+
+def formula_leads(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 d: "How do I calculate CAGR?" leads with the Glossary's own formula for the term, then the lines found (the worked FAQ). A term
+    the Glossary gives no formula for, or any other question: the lines as they are. Pure over the Glossary file: tested."""
+    m = _HOW_CALC.match(" ".join(str(question or "").split()))
+    t = _glossary_of(next(g for g in m.groups() if g)) if m else None
+    if not t or not str(t.get("formula") or "").strip():
+        return list(lines)
+    formula = str(t["formula"]).strip().rstrip(".")
+    meaning = str(t.get("meaning") or "").strip()
+    line = (f"- {t['term']}: {formula}. {meaning} (FinLit Glossary: {t['term']}, finlitventures.com/glossary#{t.get('id')})")
+    rest = [x for x in lines if x.startswith("- ") and "(FinLit Glossary: " + str(t["term"]) not in x]
+    return ["From FinLit Learn:", line] + rest
+
+
+def equal_faq_leads(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 (b, d, e, f, g): a question listed as a Learn FAQ's equal (ASKED_AS) leads with that FAQ's answer and cite; a line already
+    holding that FAQ moves to the front instead; the other lines stay after it. Any other question: the lines as they are. Pure apart from
+    the pack: tested."""
+    q = " ".join(str(question or "").split())
+    want = next((faq for rx, faq in ASKED_AS if rx.search(q)), None)
+    if not want:
+        return list(lines)
+    out = list(lines)
+    mine = next((x for x in out if x.startswith("- ") and f"› {want}" in x), None)
+    if mine is None:
+        row = next((r for r in _pack_faqs() if r[3] == want), None)
+        got = _pack_line(row)
+        if not got:
+            return out
+        mine = got[1]
+    else:
+        out.remove(mine)
+    rest = [x for x in out if x.startswith("- ")]
+    return ["From FinLit Learn:", mine] + rest
+
+
 def _pack_line(best: Optional[Tuple[str, str, str, str, str]]) -> List[str]:
     """One Learn FAQ sentence as a Learn line with its cite ("From FinLit Learn:" above it); [] for none."""
     if best is None:
@@ -5210,7 +5381,8 @@ def _holds_noun(text: str, nouns: Set[str]) -> bool:
 
 _PUBLIC_NAMES = frozenset("Centre Center Government India Indian Indians States State Union Budget Parliament Reserve Bank Indian RBI SEBI "
                           "GST NSE BSE Nifty Sensex January February March April May June July August September October November "
-                          "December Monday Tuesday Wednesday Thursday Friday".split())     # a public body or a date, never one company
+                          "December Monday Tuesday Wednesday Thursday Friday IMF ECB Federal Fed World WTO OECD US UK China European "
+                          "Europe Japan".split())     # a public body, a place or a date, never one company
 
 
 def subject_gate(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
@@ -5246,10 +5418,13 @@ def subject_gate(lines: Sequence[str], question: str) -> Tuple[List[str], List[s
 
     def another_name(x: str) -> bool:                                       # "Who owns La Opala, ...?" leads no general question (#2900)
         asks = faq_question_of(x) or ""
+        if asks and " ".join(asks.lower().split()).rstrip("?") == " ".join((question or "").lower().split()).rstrip("?"):
+            return False                                                    # the question's own FAQ: its answer names whom it must
         names = re.findall(r"(?<=\s)[A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,}){0,3}", " " + asks[asks.find(" ") + 1:] if " " in asks else "")
         body = re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", x[2:_cite_at(x)])
         names += re.findall(r"\b([A-Z][A-Za-z&]{1,30}(?:\s[A-Z][A-Za-z&]{1,30}){0,3})(?:'s|\u2019s)\s", body[:400])   # "MedPlus's promoter shares"
-        return any(n not in (question or "") and n.split()[0] not in _PUBLIC_NAMES and n.split()[0].lower() not in _subject_nouns(question)
+        names = [n[4:] if n.startswith("The ") else n for n in names]          # "The ECB's": the ECB
+        return any(n and n not in (question or "") and n.split()[0] not in _PUBLIC_NAMES and n.split()[0].lower() not in _subject_nouns(question)
                    for n in names)
 
     holding = [i for i in facts if _holds_noun(opens(out[i]), nouns) and not another_name(out[i])
@@ -5297,6 +5472,36 @@ _LEVEL_MONTHS = r"(?:January|February|March|April|May|June|July|August|September
 _LEVEL_ABROAD = re.compile(r"\b(?:US|U\.S\.|American|euro|Euro|China|Chinese|Japan|Japanese|UK|British|German\w*|world|global|households?)\b")
 
 
+class _Level:
+    """A level read from an FAQ's own question and its answer's opening figure, read as level_now_leads reads a match."""
+    def __init__(self, what: str, figure: str, month: str) -> None:
+        self._g = (what, figure, month)
+
+    def group(self, n: int) -> str:
+        return self._g[n - 1]
+
+    def start(self) -> int:
+        return 0
+
+
+_LEVEL_SAME = {"wholesale": "wpi", "wpi": "wpi", "retail": "cpi", "consumer": "cpi", "cpi": "cpi", "headline": "cpi"}
+_LEVEL_PLAIN = frozenset("what is are was the a an india india's indian how much high now today current currently latest right present at "
+                         "these days in of rate level price prices".split())
+
+
+def level_qualifiers(text: str, head: str, found_text: bool = False) -> Set[str]:
+    """The words that qualify a level's head in a question ("rural", "kerala", "wpi" for "wholesale"), the measure words read as one
+    ("retail", "consumer", "CPI" are the CPI); in a found text, every word it carries (so its own qualifiers are there to match). Pure: tested."""
+    low = str(text or "").lower()
+    words = re.findall(r"[a-z]{2,20}", low)
+    if found_text:
+        return {_LEVEL_SAME.get(w, w) for w in words}
+    at = low.find(head.lower())
+    before = re.findall(r"[a-z]{2,20}", low[:at]) if at >= 0 else []
+    after = re.findall(r"\b(?:in|of|for) ([a-z]{3,20})\b", low[at + len(head):]) if at >= 0 else []
+    return {_LEVEL_SAME.get(w, w) for w in before[-2:] + after if w not in _LEVEL_PLAIN}
+
+
 def level_now_leads(lines: Sequence[str], searched: Sequence[str], question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 point F): "What is the inflation rate in India right now?" leads with the newest held level of
     what was asked (CPI inflation of 6.17% in November 2026), wherever FinLit's lines or its Learn FAQ answers hold it, never with the row
@@ -5308,22 +5513,42 @@ def level_now_leads(lines: Sequence[str], searched: Sequence[str], question: str
     if not re.search(r"\b(?:now|right now|current(?:ly)?|latest|today|at present|these days)\b", q, re.I) or _LEVEL_ABROAD.search(q):
         return out
     head = head_noun(q)
+    how = re.match(r"\s{0,3}how (?:much|high) is (?:india's |the )?([a-z]{4,20})(?: rate)? (?:now|today|right now)\b", q, re.I)
+    head = head or (how.group(1) if how else "")              # "How much is India's inflation today?" (#2900 a)
     if not head or len(head) < 4:
         return out
-    rx = re.compile(r"\b((?:CPI\s|retail\s|consumer price\s)?" + re.escape(head) + r")\s(?:of|was|at|stood at|is)\s(\d[\d.,]*%)\s(?:in|for)\s("
-                    + _LEVEL_MONTHS + r"\s\d{4})", re.I)
+    head = re.sub(r"^(?:wholesale|retail|consumer|rural|urban|core|food|headline)\s", "", head, flags=re.I)   # the measure is a qualifier
+    rx = re.compile(r"\b((?:CPI\s|WPI\s|retail\s|wholesale\s|consumer price\s)?" + re.escape(head) + r")\s(?:of|was|at|stood at|is)\s"
+                    r"(\d[\d.,]*%)\s(?:in|for)\s(" + _LEVEL_MONTHS + r"\s\d{4})", re.I)
+    asked = level_qualifiers(q, head)
+
+    def same_measure(m: Any, before: str) -> bool:
+        """#2900 a: a qualifier the question gives (WPI, rural, Kerala) the found text must carry too, and a plain question is the CPI one,
+        never a WPI row: any other measure or place is no lead."""
+        said = level_qualifiers(m.group(1) + " " + before[-60:], head, found_text=True)
+        return asked <= said and (asked or "wpi" not in level_qualifiers(m.group(1), head, found_text=True))
     found = []
     for x in list(searched) + list(lines):
         if not x.startswith("- "):
             continue
         body, cite = x[2:_cite_at(x)], x[_cite_at(x):]
         for m in rx.finditer(body):
-            if not _LEVEL_ABROAD.search(body[max(0, m.start() - 60):m.start()]):
+            if not _LEVEL_ABROAD.search(body[max(0, m.start() - 60):m.start()]) and same_measure(m, body[:m.start()]):
                 found.append((m, cite))
-    if not found:
+    if not found or asked:          # a qualified measure (WPI) is read from its own page too, not only from the lines found (#2900 a)
+        own_q = re.compile(r"^\s{0,3}what is (?:india(?:'s|\u2019s) |the )?((?:CPI |WPI |retail |wholesale |consumer price )?" + re.escape(head)
+                           + r") now\?$", re.I)
+        own_a = re.compile(r"^(\d[\d.,]*%) (?:in|for) (" + _LEVEL_MONTHS + r" \d{4})\b")
+        for title, path, as_of, fq, a in _pack_faqs():   # "What is WPI inflation now?" → "12.29% in October 2026."
+            q_m, a_m = own_q.match(fq), own_a.match(a)
+            if q_m and a_m and not _LEVEL_ABROAD.search(fq + " " + title):
+                m = _Level(q_m.group(1), a_m.group(1), a_m.group(2))
+                if same_measure(m, ""):
+                    got = _pack_line((title, path, as_of, fq, a))
+                    found.append((m, got[1][got[1].rfind(" (FinLit Learn:"):] if len(got) > 1 else ""))
         for title, path, as_of, fq, a in _pack_faqs():
             for m in rx.finditer(a):
-                if not _LEVEL_ABROAD.search(a[max(0, m.start() - 60):m.start()] + " " + title):
+                if not _LEVEL_ABROAD.search(a[max(0, m.start() - 60):m.start()] + " " + title) and same_measure(m, fq + " " + a[:m.start()]):
                     got = _pack_line((title, path, as_of, fq, a))
                     found.append((m, got[1][got[1].rfind(" (FinLit Learn:"):] if len(got) > 1 else ""))
     if not found:
@@ -5336,8 +5561,15 @@ def level_now_leads(lines: Sequence[str], searched: Sequence[str], question: str
         except ValueError:
             return 0, 0
 
-    m, cite = max(found, key=lambda t: when(t[0]))
+    def page(cite: str) -> Tuple[bool, bool]:          # on a tie, the measure's own economy page before a sector's FAQ (#2900 a: WPI)
+        low = cite.lower()
+        return "/learn/economy/" in low, any(w in low for w in asked | {head.lower()})
+    m, cite = max(found, key=lambda t: (when(t[0]), page(t[1])))
     what = m.group(1)
+    at = cite.find(" › Questions people ask › ")
+    if at >= 0:                  # the level is said in the reply's own words: the page is its source, never another FAQ's question (#2900 a)
+        end = min([i for i in (cite.find(" · ", at), cite.find(", finlitventures", at)) if i >= 0] or [len(cite)])
+        cite = cite[:at] + cite[end:]
     said = f"- India's {what[:1].lower() + what[1:] if not what[:3].isupper() else what} was {m.group(2)} in {m.group(3)}.{cite}"
     rest = [x for x in out if x.startswith("- ")]
     top = [x for x in out if not x.startswith("- ")][:1] or ["From FinLit Learn:"]
@@ -5495,7 +5727,7 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
     return out, gone
 
 
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹$])")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s{1,4}(?=[A-Z₹$])")
 _SENTENCE_FIGURE = re.compile(r"\d[\d,.]*\s?%|[₹$€£]\s?\d|\b\d[\d,.]*\s?(?:bn|billion|million|trillion|crore|cr|lakh|tonnes|points|times)\b", re.I)   # a year alone is no figure
 
 
@@ -5510,8 +5742,8 @@ def held_sentence(question: str, text: str) -> str:
         return ""
     body = re.sub(r'^The closest question FinLit answers is: "[^"]{3,300}"\s*', "", " ".join(str(text or "").split()))   # the guard's frame
     body = re.sub(r"^\*\*[^*]{2,300}\*\*\s*", "", body)
-    phrase = re.compile(r"\b" + r"(?:['’]s)?\s+".join(re.escape(w) for w in words) + r"\b", re.I)          # the head as one phrase
-    parts = [c for sent in _SENTENCE_END.split(body) for c in (re.split(r";\s+(?:and\s+)?", sent) if len(sent.split()) > 45 else [sent])]
+    phrase = re.compile(r"\b" + r"(?:['’]s)?\s{1,3}".join(re.escape(w) for w in words) + r"\b", re.I)          # the head as one phrase
+    parts = [c for sent in _SENTENCE_END.split(body) for c in (re.split(r";\s{1,3}(?:and\s{1,3})?", sent) if len(sent.split()) > 45 else [sent])]
     for sent in parts:
         sent = sent.strip().rstrip(";")
         sent = (sent[:1].upper() + sent[1:]) if sent[:1].islower() else sent
@@ -5728,7 +5960,7 @@ _SHARE_PAGE_CITE = re.compile(r"\(FinLit Learn: ([^›()\[\]]{3,80}?)\s›[^()]{
 _COMMON_HEAD = re.compile(r"(?:The|A|An|Revenue|Sales|Profit|Profits|Growth|Exports|Imports|Output|Margins?|Its|Their|These|This|Net)\s[a-z0-9₹]")
 
 
-_DEGREE = re.compile(r"^(\*\*[^*]{3,300}\*\*\s)?(Very|Highly|Largely|Mostly|Fairly|Quite|Extremely|Moderately|Not very)\.\s+(?=[A-Z])")
+_DEGREE = re.compile(r"^(\*\*[^*]{3,300}\*\*\s)?(Very|Highly|Largely|Mostly|Fairly|Quite|Extremely|Moderately|Not very)\.\s{1,3}(?=[A-Z])")
 _HOW_ADJ = re.compile(r"\bhow\s([a-z]{4,20})\s(?:is|are|was|were)\b", re.I)
 _LEAVING = re.compile(r"^(Leaving out|Excluding|Not counting)\s([^;]{3,160}?)(\sso that [^,;]{3,80})?,\s(?=[a-z₹0-9])")
 
@@ -5802,7 +6034,8 @@ def answering_sentence_leads(lines: Sequence[str], question: str) -> List[str]:
         if len(parts) < 2 or on_topic(question, parts[0]) >= ON_TOPIC:     # (#2873 review, point 4), never shuffled in front
             out[at] = "- " + " ".join(parts) + (" " + cite.lstrip() if cite.strip() else "")
             return out
-    hit = next((j for j in range(1, min(len(parts), 4)) if not _POINTS_BACK.match(parts[j]) and on_topic(question, parts[j]) >= 0.5), None)
+    back = lambda x: bool(_POINTS_BACK.match(x)) or bool({"them", "it", "these", "those"} & set(re.findall(r"[a-z]+", " ".join(x.split()[1:5]))))  # noqa: E731
+    hit = next((j for j in range(1, min(len(parts), 4)) if not back(parts[j]) and on_topic(question, parts[j]) >= 0.5), None)   # "follow them" (#2900 i)
     if hit is None:
         return out
     moved = [parts[hit]] + [x for j, x in enumerate(parts) if j != hit]
@@ -6332,7 +6565,10 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = level_now_leads(lines, searched, question)                       # "What is X now?": the newest held level leads (F)
             lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
             lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
-            lines = no_bare_header(after_failed_read(lines))
+            lines = no_bare_header(after_failed_read(no_note_lead(x_on_y_gate(lines, question), question)))
+            equal = meaning_in_context_leads(formula_leads(equal_faq_leads(lines, question), question), question)   # a listed equal (#2900);
+            if equal != list(lines):                                                 # it holds the subject in the FAQ's words: the topic
+                lines, held_kept = equal, True                                       # guard is not its
             not_asked = not_asked + off_subject
             if not_asked and not any(x.startswith("- ") for x in lines):
                 kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []

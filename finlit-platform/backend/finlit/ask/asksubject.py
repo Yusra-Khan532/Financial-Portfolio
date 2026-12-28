@@ -234,7 +234,7 @@ _HEAD_SHAPES = (
      "np"),
     (re.compile(r"^why\s(?:is|are|was|were|has|have|had)\s(.{2,60}?)\s[a-z]{3,30}ing\b", re.I), "np"),
     # point 3 (XIM-02): "How did India's services exports grow this year" asks the services exports
-    (re.compile(r"^how\s(?:did|do|does)\s((?:(?!,|\sand\s|\sor\s).){2,80}?)\s(?:grow|grown|rise|risen|fall|fallen|change|changed|move|moved|perform|performed|"
+    (_GREW_SHAPE := re.compile(r"^how\s(?:did|do|does)\s((?:(?!,|\sand\s|\sor\s).){2,80}?)\s(?:grow|grown|rise|risen|fall|fallen|change|changed|move|moved|perform|performed|"
                 r"trend|trended|fare|fared)\b", re.I), "np"),
     (re.compile(r"^(?:what|which)\s(?:is|are|was|were)\s(.{2,200})$", re.I), "np"),          # "What is the US 10-year Treasury yield"
     (re.compile(r"^(?:what|which)\s(?:does|do|did)\s(.{2,120}?)\s(?:mean|show|measure|tell|say|cover)\b", re.I), "np"),   # "What does CBAM mean"
@@ -247,12 +247,29 @@ _HEAD_SHAPES = (
 )
 
 
+def _np_head_main(np: str) -> str:
+    """The head as read before #2900, with the explained answers off: no pair, no judgement word taken off."""
+    ws = [w for w in _WORD.findall(_HEAD_CUT.split(" " + np + " ", maxsplit=1)[0]) if w.lower() not in _STOP]
+    passed = False
+    while ws and (ws[-1].lower() in _WEAK_HEADS or ws[-1].lower() in GENERAL or ws[-1].isdigit()):
+        passed = passed or ws[-1].lower() in _WEAK_HEADS
+        ws.pop()
+    if not ws:
+        return ""
+    before = ws[-2] if (passed or _COMPOUND.match(ws[-2] if len(ws) > 1 else "")) and len(ws) > 1 and ws[-2].lower() not in GENERAL \
+        and ws[-2].lower() not in _WEAK_HEADS and not ws[-2].isdigit() and not re.search(r"['’]s$", ws[-2]) and ws[-2][:1].islower() else ""
+    return f"{before} {ws[-1]}" if before else ws[-1]
+
+
 def _np_head(np: str) -> str:
     """The noun phrase's head; past a weak head ("the electric vehicle share"), the word before it too ("electric vehicle": either stands)."""
+    from .ladder import branch_rules
+    if not branch_rules():
+        return _np_head_main(np)
     pair = re.search(r"\b([a-z]{2,20})(?:\sto\s([a-z]{2,20})\s(?:ratio|ratios)\b|-to-([a-z]{2,20})\b)", np, re.I)
     if pair and not re.match(r"(?:how|what|when|where|why|go|come|move|fall|rise)$", pair.group(1), re.I):
         return f"{pair.group(1)}-to-{pair.group(2) or pair.group(3)}"           # "a good debt to equity ratio": debt-to-equity, one thing
-    np = re.sub(r"^\s*(?:an?\s|the\s)?(?:good|healthy|ideal|right|safe|normal|bad|reasonable|acceptable)\s", " ", np, flags=re.I)  # a judgement
+    np = re.sub(r"^\s{0,3}(?:an?\s|the\s)?(?:good|healthy|ideal|right|safe|normal|bad|reasonable|acceptable)\s", " ", np, flags=re.I)  # a judgement
     ws = [w for w in _WORD.findall(_HEAD_CUT.split(" " + np + " ", maxsplit=1)[0]) if w.lower() not in _STOP]
     passed = False
     while ws and (ws[-1].lower() in _WEAK_HEADS or ws[-1].lower() in GENERAL or ws[-1].isdigit()):
@@ -276,7 +293,11 @@ def head_noun(question: str) -> str:
     "" when the clause has none of the shapes read here, or its head is a general word. Pure: tested."""
     first = _FIRST_CLAUSE.split(" ".join((question or "").split()), maxsplit=1)[0].rstrip("?. ")
     first = " ".join(re.sub(r"\([^)]{0,120}\)", " ", first).split())
+    from .ladder import branch_rules
+    rules = branch_rules()
     for rx, kind in _HEAD_SHAPES:
+        if rx is _GREW_SHAPE and not rules:
+            continue                                           # #2900's shape: with the explained answers on only
         m = rx.match(first)
         if not m:
             continue
@@ -305,9 +326,11 @@ def holds_head(text: str, head: str) -> bool:
         return True
     # a short head with its own endings ("cap": "capped"; "lock-in": "locked in"), the coordinator's #2873 review, point 2
     low = {w.lower() for w in ws}
+    from .ladder import branch_rules
+    branch_rules_on = branch_rules()
     for h in head.split():
         parts = h.lower().split("-")
-        if len(parts) > 2 or (len(parts) == 2 and len(parts[1]) > 3):
+        if branch_rules_on and (len(parts) > 2 or (len(parts) == 2 and len(parts[1]) > 3)):
             continue                                           # "debt-to-equity" is never held by "debt" alone; "lock-in" by "locked"
         base = parts[0]
         if len(base) >= 3 and any(re.fullmatch(rf"{re.escape(base)}{re.escape(base[-1])}?(?:s|es|ed|ing)?", w) for w in low):

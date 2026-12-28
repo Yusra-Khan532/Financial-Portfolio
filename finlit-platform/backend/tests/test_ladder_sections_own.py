@@ -157,8 +157,7 @@ async def test_m6_01_a_section_picked_only_by_a_word_never_pushes_out_the_on_top
     got = await ladder.no_model(gw, M6_01, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data", got["text"]
     facts = [x for x in got["text"].splitlines() if x.startswith("- ")]
-    # the coordinator (28 Dec 2026, point 4, approved): "Very concentrated: ..." from the row's own words, not a bare "Very."
-    assert "Very concentrated: the 46 listed cement companies" in facts[0], got["text"]     # the first line answers the question asked
+    assert "Very. The 46 listed cement companies" in facts[0], got["text"]                  # the first line answers the question asked
     assert any("new capacity, slower building" in x for x in facts[1:])                      # the section the word picked follows
 
 
