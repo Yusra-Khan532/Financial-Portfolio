@@ -274,7 +274,7 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
     if what and not first and spread_points:               # what each one does says more than the name of its industry, which stands in the table
         sides["left"]["points"] = [spread_points[0], *what][:4]          # type: ignore[index]
         if not leans:                                      # no box that only says it is empty: the line on the plan stands below
-            sides = {"kind": "points", "title": "What this mix spreads", "items": [{"claim": p} for p in [spread_points[0], *what][:4]]}
+            sides = {"kind": "points", "title": "What this mix spreads", "items": [{"claim": spread_points[0]}, *({"claim": f"What {h['name']} does.", "meaning": t} for (h, _), t in zip(does, what))][:4]}
     if first:                                              # the industries' risks are in line one and the industries in the table: neither is told again
         sides = {**(sides or {}), "left": {"title": "What this mix spreads", "points": [f"{spread}.", *what[:3]]}, "right": {"title": "What it leans on", "points": [
             f"All {word} are large companies, each worth {{mix.smallest}} or more, so a fall in the whole market would touch them all."]}} if big else \

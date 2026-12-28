@@ -280,7 +280,7 @@ def test_a_mix_on_free_says_what_each_company_does_when_all_are_known():
                                           ("ITC", "ITC", "Fast Moving Consumer Goods", "Diversified FMCG")), does)]
     q = "I hold HDFC Bank, Infosys and ITC. What are the main risks in this mix?"
     text = D.to_text(X.mix(q, held, ("free",)))
-    assert "- Infosys earns from multi-year contracts" in text and "- ITC earns most of its profit on cigarettes" in text and "HDFC Bank: Banks." not in text
+    assert "What Infosys does. Infosys earns from multi-year contracts" in text and "What ITC does. ITC earns most of its profit on cigarettes" in text and "HDFC Bank: Banks." not in text
     assert "What it leans on" not in text                  # no box that says only that it is empty
     held[1]["does"] = None                                 # one not known: the industries, as before
     assert "HDFC Bank: Banks." in D.to_text(X.mix(q, held, ("free",)))
