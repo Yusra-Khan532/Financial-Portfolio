@@ -743,7 +743,34 @@ def concept_term(question: str) -> Optional[str]:
         return None
     t = next((g for g in m.groups() if g), "") or ""
     t = re.sub(r"^(?:an?|the)\s+", "", t.strip(), flags=re.I).strip(" '\"")
+    t = _PLAIN_TAIL.sub("", t).strip()        # run 8 (BNK-19): "Basel III capital rules in plain words" asks Basel III's rules
     return t or None
+
+
+_PLAIN_TAIL = re.compile(r"\s(?:in\s(?:plain|simple|layman'?s|easy)\s(?:words|terms|english|language)|simply|explained)$", re.I)
+# a name at the start of a term, then lowercase words only ("Basel III capital rules"): the name is the Glossary's term
+_LEADING_NAME = re.compile(r"^((?:[A-Z][\w&-]{0,20}|[IVX]{1,4}|\d{1,4})(?:\s(?:[A-Z][\w&-]{0,20}|[IVX]{1,4}|\d{1,4})){0,3})(?:\s[a-z][\w-]{0,20}){1,4}$")
+
+
+_RULES_WORD = re.compile(r"\s(?:rules|norms|framework|regulations|requirements|standards)$", re.I)
+
+
+def _glossary_or_name(term: str) -> Optional[Dict[str, Any]]:
+    """The Glossary's entry for the term, else for the name it starts with when only lowercase words follow and the term ends on a rules
+    word ("Basel III capital rules": Basel III); never for a lowercase start ("working capital" is never "working") nor another thing asked
+    of the name ("Nifty 50 rebalancing schedule"). Pure over the Glossary file: tested."""
+    t = _glossary_of(term)
+    if t:
+        return t
+    m = _LEADING_NAME.match(term or "")
+    if not m or not _RULES_WORD.search(term):
+        return None                   # "Nifty 50 rebalancing schedule" asks a schedule, never what the Nifty 50 is
+    t = _glossary_of(m.group(1))
+    tail = re.findall(r"[a-z][\w-]{0,20}", term[m.end(1):])[:-1]           # "capital" of "capital rules"
+    said = str((t or {}).get("meaning") or "").lower()
+    if not t or any(w[:5] not in said for w in tail):
+        return None                   # "SEBI margin rules": the meaning of SEBI says nothing of margins
+    return t
 
 
 UNHELD_REGISTRY = "{term}, as FinLit's KPI registry defines it: {meaning} [FinLit KPI registry: {term}]"
@@ -772,7 +799,7 @@ def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str
     if not term:
         return None
     shown = "\n".join(lines).lower()
-    t = _glossary_of(term)
+    t = _glossary_or_name(term)
     if t:
         meaning = str(t["meaning"]).strip()
         return None if meaning[:60].lower() in shown else UNHELD_MEANING.format(term=t["term"], meaning=meaning) + " The nearest facts FinLit has follow."
@@ -5051,6 +5078,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
 
 
 LINE_ONE_WORDS = 45                 # the coordinator (28 Dec 2026, run 7 A, 2b): line one's cap, its citation left out
+LINE_ONE_FRAGMENT = 4      # a first sentence of fewer words ("Very.", "Yes, mostly.") is a fragment: it goes with the next one
 
 
 _CITE_SPAN = re.compile(r"\s?\((?:FinLit (?:Learn|Glossary)|close,|finlitventures\.com)[^()]{0,400}(?:\([^()]{0,80}\)[^()]{0,200})*\)")
@@ -5078,6 +5106,8 @@ def cap_line_one(text: str) -> str:
     if _words_of(said) <= LINE_ONE_WORDS:
         return text
     parts = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"(])", said) if x]
+    while len(parts) >= 2 and _words_of(parts[0]) < LINE_ONE_FRAGMENT:
+        parts = [f"{parts[0]} {parts[1]}"] + parts[2:]          # run 8 (M6-1): "Very." is never line one alone; it joins the next sentence
     if len(parts) < 2 or _words_of(parts[0]) > LINE_ONE_WORDS:
         return text
     keep: List[str] = []

@@ -874,3 +874,43 @@ def test_the_page_s_own_question_asked_with_a_full_stop_is_never_line_one():
                      "deposit and bond interest is taxed at your slab rate. So the comparison turns on the pre-tax return, the risk and the timing of tax."}
     d = general("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", [piece])
     assert d is not None and D.to_text(d).startswith("After tax the gap between the three narrows"), D.to_text(d)[:200]
+
+
+def test_a_one_word_first_sentence_is_never_line_one_alone():
+    # the coordinator's read of run 8 (2a, M6-1): "Very." stood as line one; it joins the next sentence
+    from finlit.ask.ladder import cap_line_one
+    long = " ".join(["word"] * 30)
+    t = (f"- Very. The largest five make up 86.6% of the value, {long}. The Aditya Birla group and the Adani group are the two largest, {long}. "
+         "(FinLit Learn: Cement › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, finlitventures.com/learn/x#faq)")
+    first = cap_line_one(t).split("\n")[0]
+    assert first.startswith("- Very. The largest five make up 86.6%") and first != "- Very."
+    # near miss: a first sentence of four words or more is cut as before
+    t2 = (f"- Cement is very concentrated. The largest five make up 86.6% of the value, {long} {long}. "
+          "(FinLit Learn: Cement › x · 28 Dec 2026, finlitventures.com/learn/x#faq)")
+    assert cap_line_one(t2).split("\n")[0].startswith("- Cement is very concentrated. (FinLit Learn:")
+
+
+def test_past_a_weak_verb_its_object_is_the_head_asked():
+    # the coordinator's read of run 8 (2b, 2d): TRD-12 asked FII positions in index futures and got cash flows; ECO-11 asked what changed
+    # with the new base year and got what the CPI is
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("How are FIIs positioned in index futures and options?")
+    assert h == "futures options" and not holds_head("FIIs bought a net ₹1,35,911.86 Cr in November 2026", h)
+    assert head_noun("How has the CPI basket changed with the new base year?") == "base"
+    # near misses: a strong verb keeps its own word; a weak verb with no such object keeps the subject
+    assert head_noun("How are PE funds exiting their investments?") == "exiting"
+    assert head_noun("How have bond yields moved?") == "bond yields"
+    assert head_noun("How has the rupee moved against the dollar this year?") == "rupee"
+
+
+def test_a_rules_question_in_plain_words_gets_the_name_s_glossary_meaning():
+    # the coordinator's read of run 8 (2b, BNK-19): "What are the Basel III capital rules in plain words?" led with an AT1 bond line
+    from finlit.ask import ladder as L
+    q = "What are the Basel III capital rules in plain words?"
+    assert L._asked_term(q, False) == "Basel III capital rules"
+    lead = L.meaning_lead(q, ["- AT1 (Additional Tier 1) bonds are perpetual bank bonds under Basel III."])
+    assert lead and lead.startswith("Basel III, as FinLit's Glossary defines it:")
+    # near misses: another thing asked of a name, a meaning that does not speak of the tail, a lowercase start
+    assert L._glossary_or_name("Nifty 50 rebalancing schedule") is None
+    assert L._glossary_or_name("SEBI margin rules") is None
+    assert (L._glossary_or_name("working capital") or {}).get("term") == "Working capital"

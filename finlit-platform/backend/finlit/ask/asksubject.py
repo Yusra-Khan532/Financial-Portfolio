@@ -234,7 +234,8 @@ _HEAD_SHAPES = (
     (re.compile(r"^how\s(?:will|would|does|do|did|could|can|might|may)\s(.{2,80}?)\s" + _AFFECT + r"\b", re.I), "np"),   # "How will the monsoon affect"
     (re.compile(r"^(?:what|which)\s([a-z][a-z-]{2,30})\s(?:has|have|had|did|do|does|is|are|was|were|will|can)\b", re.I), "word"),   # "What stimulus has"
     (re.compile(r"^how\s(?:do|does|can|should|could|would)\s(?:i|we|you|one|an\sindividual|a\sperson|investors?)\s([a-z]{3,30})\b", re.I), "word"),
-    (re.compile(r"^how\s(?:are|is|were|was|have|has)\s(.{2,60}?)\s([a-z]{3,30}(?:ing|ed))\b", re.I), "verb"),   # "How are PE funds exiting"
+    (re.compile(r"^how\s(?:are|is|were|was|have|has)\s(.{2,60}?)\s([a-z]{3,30}(?:ing|ed))\b(?:\s(?:in|into|with|through)\s(.{2,120}))?", re.I),
+     "verb"),   # "How are PE funds exiting"; past a weak verb, its object: "How are FIIs positioned in index futures" (run 8, TRD-12)
 )
 
 
@@ -272,7 +273,10 @@ def head_noun(question: str) -> str:
         if kind == "word":
             w = m.group(1)
             return "" if w.lower() in GENERAL or w.lower() in _WEAK_HEADS else w
-        return _np_head(m.group(1)) if m.group(2).lower() in _WEAK_HEADS else m.group(2)
+        if m.group(2).lower() in _WEAK_HEADS:
+            obj = _np_head(m.group(3)) if m.lastindex and m.lastindex >= 3 and m.group(3) else ""
+            return obj or _np_head(m.group(1))
+        return m.group(2)
     return ""
 
 
