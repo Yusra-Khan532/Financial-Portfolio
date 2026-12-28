@@ -25,6 +25,7 @@ from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
+from . import fundnames
 from .answerfill import _Doc
 from ..mfportfolio.spread import NO_ISIN_MAX, no_isin_weight, pair_overlap, shares_of, stock_key
 
@@ -104,6 +105,8 @@ def names_in(question: str) -> List[str]:
     out: List[str] = []
     for m in _NAME.finditer(question or ""):
         name = " ".join(m.group(0).split())
+        if fundnames.about_company(question, m.start(), m.end()):
+            continue                                       # "Is HDFC a large cap?", "SBI fund raising plan": the company, not a fund
         if name.lower() not in (n.lower() for n in out):
             out.append(name)
     for m in _BEES.finditer(question or ""):
