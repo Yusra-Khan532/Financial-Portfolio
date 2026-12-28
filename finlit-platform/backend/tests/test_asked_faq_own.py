@@ -66,12 +66,14 @@ GOLD = {"doc": "Gems, Jewellery And Watches", "heading": GOLD_H, "section": "Que
 OTHER = {"doc": "Retail", "heading": "Who grew fastest", "text": "Apparel retailers grew 12% in Jul–Sep 2026."}
 
 
-def test_the_word_gate_keeps_a_faq_asked_by_one_clause():
+def test_the_word_gate_keeps_a_faq_asked_by_one_clause(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     assert ladder.relevant([OTHER, GOLD], GOLD_Q) == [GOLD]
     assert ladder.relevant([OTHER], GOLD_Q) == []                  # nothing else is let through
 
 
-def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were():
+def test_a_reached_faq_that_is_not_the_question_never_leads_as_if_it_were(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     # the coordinator, 27 Dec 2026: reached (a clause of the question, or nearly its words) is not asked; such a FAQ opens with its answer
     # and says which question it answers after it (faqlead's ANSWERED_AS, the scope position); only the question asked, word for word, is
     # led by its heading in bold
@@ -121,7 +123,8 @@ def _learn(reads):
     return [p["doc"] for p in json.loads(text)["data"]["learn"]], args
 
 
-async def test_a_faq_asked_by_one_clause_comes_before_the_industry_doc_and_stays_guarded():
+async def test_a_faq_asked_by_one_clause_comes_before_the_industry_doc_and_stays_guarded(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     assert ladder.industry_doc(Q)
     docs, args = _learn(await ladder._quick_reads(GW(FERT, SUBSIDY + NBFC), Q, [], until=time.monotonic() + 5))
     # the asked FAQ leads, the industry doc's own pieces follow (never dropped); the open read's other pieces stay out; all under the guard

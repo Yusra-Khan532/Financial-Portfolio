@@ -23,8 +23,9 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import functools
-from .sentsplit import sentences
+from .sentsplit import drop_brackets, sentences
 import html
 import json
 import logging
@@ -332,11 +333,35 @@ def gate_need(words: Dict[str, str]) -> int:
     return (n + 1) // 2
 
 
+def _relevant_main(rows: List[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """main's word gate (42717bc6e), as members have it with the explained answers off. Pure: tested."""
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    if not words:
+        return rows
+    need = (len(words) + 1) // 2
+
+    def hits(p: Dict[str, Any]) -> int:
+        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
+        return sum(1 for w in words if w in body)
+
+    def named_in_title(p: Dict[str, Any]) -> bool:
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
+        return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
+    anchors = anchors_of(question)
+    single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}
+    if my_money(question):
+        rows = [p for p in rows if not str(p.get("link") or "").startswith("/learn/sectors/") or written_for(p, question)]
+    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
     order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
     rows = [p for p in pieces if isinstance(p, dict)]
+    if not branch_rules():
+        return _relevant_main(rows, question)           # main's word gate, with the switch off (the coordinator's ruling, 28 Dec 2026)
     words = gate_words(question)
     if not words:
         return rows
@@ -430,6 +455,8 @@ def piece_text(p: Dict[str, Any], question: str = "") -> str:
             return f"**{heading}** {bare}"
         if question:
             from ..learn.search import is_asked
+            if not branch_rules():
+                return f"**{heading}** {bare}" if is_asked(question, heading) else bare          # main's, with the switch off
             if faq_is_the_question(question, heading):
                 return f"**{heading}** {bare}"
             # OWN-AI (the coordinator, 27 Dec 2026): a FAQ reached for the question (nearly its words, or one of its clauses) that is not the
@@ -570,7 +597,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                     if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
                         plain = plain_pieces(d2["learn"])
                         mine = [x for x in plain if written_for(x, question)]
-                        if not mine:      # a FAQ reached by a clause leads; the pieces on the question's subject still follow it (M6-1)
+                        if not mine and branch_rules():      # a FAQ reached by a clause leads; the pieces on the question's subject still follow it (M6-1)
                             reached = [x for x in plain if isinstance(x, dict) and faq_reached(question, x.get("heading"), x.get("link"))]
                             mine = reached + [x for x in relevant(plain, question) if x not in reached] if reached else []
                         if mine or by_word:
@@ -671,7 +698,7 @@ def faq_answers(question: str, lines: Sequence[str]) -> bool:
         if any(norm(g) == q for g in got):
             return True
         led = re.match(r"^- \*\*([^*\n]{3,300}?\?)\*\* (.{1,1500}?)(?: \(FinLit|$)", line or "")
-        if led and part_not_held(question, {"q": led.group(1), "a": led.group(2)}) is not None and not names_lacking_q(question, led.group(1)):
+        if branch_rules() and led and part_not_held(question, {"q": led.group(1), "a": led.group(2)}) is not None and not names_lacking_q(question, led.group(1)):
             return True                 # B7 (27 Dec 2026, ECO-13): the FAQ that leads asks a part of the question in other words: written for it
     return False
 
@@ -745,7 +772,7 @@ def concept_term(question: str) -> Optional[str]:
         return None
     t = next((g for g in m.groups() if g), "") or ""
     t = re.sub(r"^(?:an?|the)\s+", "", t.strip(), flags=re.I).strip(" '\"")
-    t = _PLAIN_TAIL.sub("", t).strip()        # run 8 (BNK-19): "Basel III capital rules in plain words" asks Basel III's rules
+    t = _PLAIN_TAIL.sub("", t).strip() if branch_rules() else t        # run 8 (BNK-19): "Basel III capital rules in plain words" asks Basel III's rules
     return t or None
 
 
@@ -801,7 +828,7 @@ def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str
     if not term:
         return None
     shown = "\n".join(lines).lower()
-    t = _glossary_or_name(term)
+    t = _glossary_or_name(term) if branch_rules() else _glossary_of(term)
     if t:
         meaning = str(t["meaning"]).strip()
         return None if meaning[:60].lower() in shown else UNHELD_MEANING.format(term=t["term"], meaning=meaning) + " The nearest facts FinLit has follow."
@@ -1015,7 +1042,7 @@ def _heads(question: str, term: str) -> bool:
     something else is set against ("debt to GDP", "GDP per capita")."""
     from .asksubject import _FIRST_CLAUSE
     first = _FIRST_CLAUSE.split(question or "", maxsplit=1)[0].lower()
-    keys = [k.strip().lower() for k in re.findall(r"\(([^()]{2,20})\)", term)] + [re.sub(r"\s*\([^()]*\)", "", term).strip().lower()]
+    keys = [k.strip().lower() for k in re.findall(r"\(([^()]{2,20})\)", term)] + [drop_brackets(term).strip().lower()]
     for k in [x for x in keys if x]:
         for k2 in [x.strip() for x in k.split("/") if x.strip()]:
             m = re.search(r"(?<![a-z])" + re.escape(k2) + r"(?![a-z])", first)
@@ -1063,6 +1090,16 @@ def _found_words(x: str) -> List[str]:
             if w not in _FOUND_STOP and (len(w) >= 3 or w.isupper())]
 
 
+def _no_bracket(text: str) -> str:
+    """The text without its first bracket ("EMI (equated monthly instalment)": "EMI"), whitespace collapsed; plain string code (CodeQL)."""
+    flat = " ".join(str(text or "").split())
+    a = flat.find("(")
+    b = flat.find(")", a + 1) if a >= 0 else -1
+    if a < 0 or b < 0 or b - a > 81:
+        return flat
+    return " ".join((flat[:a] + " " + flat[b + 1:]).split())
+
+
 def found_on_pages(question: str, x: str) -> Optional[Dict[str, str]]:
     """Whether FinLit's pages hold something on X, the thing a "doesn't hold" line would name (the coordinator, 28 Dec 2026, #2873 point B):
     a Glossary term or alias that shares one of X's words ("a circuit filter": Circuit limit; "the STT": Trading charges (... STT ...)), or a
@@ -1074,24 +1111,25 @@ def found_on_pages(question: str, x: str) -> Optional[Dict[str, str]]:
     words = _found_words(x)
     if not words:
         return None
+    bare = _no_bracket(x)
     stem = lambda w: w.lower().rstrip("s")[:6]                    # noqa: E731
     want = {stem(w) for w in words}
     link = lambda t: {"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"}      # noqa: E731
     try:
         from .cards import glossary_index, term_of
-        exact = term_of(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))
+        exact = term_of(bare)
         if exact:
             return link(exact)                                    # "EMI (equated monthly instalment)": the term itself
         entries = list({id(t): t for t in glossary_index().values()}.values())
     except Exception:  # noqa: BLE001  (no Glossary read: nothing found there)
         entries = []
-    want = {stem(w) for w in _found_words(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))} or want
+    want = {stem(w) for w in _found_words(bare)} or want
     toks_of = []
     for t in entries:
         names = [str(t.get("term") or "")] + [str(a) for a in (t.get("aliases") or [])]
         toks_of.append((t, {stem(w) for n in names for w in re.findall(r"[A-Za-z][A-Za-z-]{1,30}", n) if len(w) >= 3 or w.isupper()}))
     seen = lambda w: sum(w in k for _t, k in toks_of)               # noqa: E731  how many entries name the word
-    order = [stem(w) for w in _found_words(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))]
+    order = [stem(w) for w in _found_words(bare)]
     last = order[-1] if order else ""                            # only the head, the last word, may be missing
     for t, toks in toks_of:                                      # an entry naming every word of X, or every word but one when the words
         got = want & toks                                       # it names are rare in the Glossary ("a circuit filter": Circuit limit;
@@ -1305,11 +1343,16 @@ ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ..
 )
 
 
+_BRANCH_DOCS = frozenset({"/learn/economy/income-tax-and-capital-gains"})
+
+
 def economy_docs(question: str) -> List[Tuple[str, Tuple[str, ...]]]:
     """The economy docs the question names, each with the section keys read from it for what it asks. Pure: tested."""
     q = question or ""
     out: List[Tuple[str, Tuple[str, ...]]] = []
     for rx, slug, asks in ECONOMY_DOCS:
+        if slug in _BRANCH_DOCS and not branch_rules():
+            continue                                   # a doc this branch added to the reach list: with the switch on only
         if rx.search(q):
             keys = next((k for ask, k in asks if ask.search(q)), None)
             if keys:
@@ -3313,7 +3356,7 @@ async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     try:
         if ask["kind"] == "level":
             return index_level_lines(ask, await gw.json("/api/indices", None, subject="FinLit's index prices"))
-        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": history_years(ask)},
+        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": history_years(ask) if branch_rules() else 5},
                                                      subject="FinLit's index history"))
     except Exception:
         return (index_level_lines(ask, None) if ask["kind"] == "level" else
@@ -3868,7 +3911,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if indexy:
         jobs.insert(0, ("get_index_levels", {"kind": indexy["kind"]}, index_job()))
-    valuey = value_ask(question) if hasattr(gw, "json") and not named and not indexy else None
+    valuey = value_ask(question) if branch_rules() and hasattr(gw, "json") and not named and not indexy else None
 
     async def value_job() -> Dict[str, Any]:
         return {"text": json.dumps({"tool": "get_index_valuation", "data": {"lines": await value_read(gw, valuey)}}),   # type: ignore[arg-type]
@@ -4028,7 +4071,8 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES}), return_exceptions=True)
             opened = open_read if isinstance(open_read, dict) else None
             found = [p for p in (opened or {}).get("pieces") or [] if isinstance(p, dict)]
-            asked = [p for p in found if not written_for(p, question) and faq_reached(question, p.get("heading"), p.get("link"))]
+            asked = [p for p in found if not written_for(p, question) and faq_reached(question, p.get("heading"), p.get("link"))] \
+                if branch_rules() else []
             if any(written_for(p, question) for p in found):
                 got = opened
             elif asked:
@@ -4243,6 +4287,20 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
     except Exception:
         log.warning("ask ladder: our own writer's answer could not be read", exc_info=True)
         return None
+
+
+_RULES: "contextvars.ContextVar[Optional[bool]]" = contextvars.ContextVar("ask_branch_rules", default=None)
+
+
+def branch_rules() -> bool:
+    """The coordinator's ruling (28 Dec 2026, #2873): this branch's lead, gate, swap and drop rules run only with the explained answers on.
+    The switch is read once per answer, where the answer starts (_rungs), and every rule reads that one value here; outside an answer, the
+    switch itself."""
+    v = _RULES.get()
+    if v is None:
+        from . import explain
+        return explain.on()
+    return bool(v)
 
 
 ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (default on)
@@ -4735,7 +4793,7 @@ def pack_answer(question: str) -> List[str]:
         if not asked or len(asked) + len(names) < 2:
             return []
         hits = [f for f in _pack_faqs() if asked_words_held(question, f[3]) == len(asked)
-                and all(re.search(rf"\b{n}\b", f[3]) for n in names)]
+                and names <= set(re.findall(r"\b[A-Z]{2,6}\b", f[3]))]
         return _pack_line(next(((t, p, a, q, sent) for t, p, a, q, x in hits for sent in sentences(x, "A-Z₹0-9", ".!?")[:1]
                                 if _HELD_FIGURE.search(sent) and len(sent) <= 400), None))
     whole = type(subj)(subj.words, False, subj.also)
@@ -4841,7 +4899,7 @@ def subject_gate(lines: Sequence[str], question: str) -> Tuple[List[str], List[s
         cite = x[_cite_at(x):]
         own = re.search(r"›\s([^›()]{3,300}\?)\s·", cite)                   # "› Common questions › How much tax can ELSS save? ·"
         bold = re.match(r"^\*\*([^*]{3,300})\*\*", body)                     # "**Did foreign investors buy or sell in November 2026?**"
-        title = re.match(r"\s*\(FinLit Learn:\s([^›()]{2,120}?)\s›", cite)       # the page the piece is on: its own subject
+        title = re.match(r"\(FinLit Learn: ([^›()]{2,120}?) ›", cite.lstrip())    # the page the piece is on: its own subject
         asks = " ".join(t for t in (faq_question_of(x), own and own.group(1), bold and bold.group(1), title and title.group(1)) if t)
         return asks + " " + (sentences(re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", body), "A-Z₹0-9", ".!?") or [""])[0]
 
@@ -5086,6 +5144,25 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
         else:
             out.append(x)
     return out, gone
+
+
+def own_faq_leads(lines: Sequence[str], question: str) -> List[str]:
+    """With the explained answers off (the coordinator's ruling, 28 Dec 2026): the Learn FAQ line whose own question is the one asked (word
+    for word or its listed equal: faqlead's "straight") leads its block; nothing else moves, nothing is rewritten or dropped. Pure: tested."""
+    from .faqlead import faq_lead
+    out = list(lines)
+    facts = [i for i, x in enumerate(out) if x.startswith("- ")]
+    for i in facts:
+        x = out[i]
+        if faq_question_of(x) is None:
+            continue
+        cut = _cite_at(x)
+        source = x[cut:].strip().lstrip("(").rstrip(".").rstrip(")").split(" · ")[0].split(", finlitventures")[0].strip()
+        if faq_lead(question, {"kind": "faq", "text": x[2:cut].strip(), "source": source})[0] == "straight":
+            if i != facts[0]:
+                out.insert(facts[0], out.pop(i))
+            break
+    return out
 
 
 def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
@@ -5693,6 +5770,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                  reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                  read_more: bool = True) -> Dict[str, Any]:
     until = time.monotonic() + seconds
+    from . import explain as _explain
+    _RULES.set(_explain.on())                      # the one switch check (the coordinator's ruling, 28 Dec 2026): every rule reads branch_rules()
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
     hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
     read_failed = False
@@ -5735,62 +5814,66 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
         searched = list(lines)                     # the reply's own lines before the lead rules: what they hold is read first (held_answer)
         held_kept = False                          # held_answer's lines hold the asked subject in its own words: the topic guard is not theirs
-        named_as = " ".join(who)
-        if who and gw is not None:                 # the named companies' own names: a company is never the question's particular subject
-            try:
-                from .companies import names_of
-                named_as += " " + " ".join(n for _, n in (await names_of(gw, who)).values())
-            except Exception:
-                log.warning("ask ladder: the named companies' names could not be read", exc_info=True)
-        lines, not_asked = asked_learn_lines(lines, used, question, named_as)
-        lines, off_lead = particular_lead(lines, used, question, named_as)     # the lead must name the subject asked about
-        lines, no_attr = attribute_unheld(lines, used, question)               # an asked tax, fee, lock-in ... that no line speaks of
-        lines, terms = sector_terms_lead(lines, used, question, named_as)     # a sector's glossary block leads only its own sector's question
-        not_asked = not_asked + off_lead + no_attr + terms
         if not who and await company_faq_lead(gw, lines, question, until):   # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
-        before_faq = list(lines)
-        lines, faq_off = faq_lead_lines(lines, question)                     # the one FAQ-lead rule: straight, the closest question, or off
-        first_faq = next((x for x in before_faq if faq_question_of(x)), None)
-        if first_faq is not None and first_faq in faq_off:                   # the leading FAQ was off the subject: no answer of something else
-            lines, off_subject = on_subject_lines(lines, question)
-            faq_off = faq_off + off_subject
-        not_asked = not_asked + faq_off
-        if not who:                                                           # a company's line never leads a question naming none (NEW-14)
-            lines, company_lines = await company_line_lead(gw, lines, question, until)
-            lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
-            lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
-            lines, off_measure = measure_lead(lines, question)                  # the asked verb or measure leads (#2873 review, point 3)
-            off_head = off_head + off_measure
-            lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
-            lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
-            not_asked = not_asked + company_lines + off_lead_lines + off_head
-        lines = clause_answers(lines, question)
-        better = held_over(lines, searched, question)
-        if better:                                 # a held answer never stands behind a line that holds less of what was asked (point A)
-            lines, held_kept = better, True
-        lines = level_now_leads(lines, searched, question)                       # "What is X now?": the newest held level leads (F)
-        lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
-        lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
-        not_asked = not_asked + off_subject
-        if not_asked and not any(x.startswith("- ") for x in lines):
-            kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
-            kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
-            if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
-                lines, not_asked, held_kept = kept, [], True
-        if not_asked and not any(x.startswith("- ") for x in lines):
-            if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
-                from .valuecards import value_card
+        rules = branch_rules()                     # the coordinator's ruling (28 Dec 2026, #2873): with the explained answers off the reply is
+        if not rules:                              # main's, but for the question's own FAQ leading; every lead, gate, swap or drop rule of
+            lines = own_faq_leads(lines, question)  # this branch runs only with them on. The one switch check.
+        else:
+            named_as = " ".join(who)
+            if who and gw is not None:                 # the named companies' own names: a company is never the question's particular subject
                 try:
-                    got = await asyncio.wait_for(value_card(gw, question, str(who[0])), timeout=max(0.5, until - time.monotonic()))
+                    from .companies import names_of
+                    named_as += " " + " ".join(n for _, n in (await names_of(gw, who)).values())
                 except Exception:
-                    log.warning("ask ladder: the company's own figures could not be read", exc_info=True)
-                    got = None
-                if isinstance(got, dict) and str(got.get("text") or "").strip():
-                    return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
-                            "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
-            hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
-            raise _Unnamed()
+                    log.warning("ask ladder: the named companies' names could not be read", exc_info=True)
+            lines, not_asked = asked_learn_lines(lines, used, question, named_as)
+            lines, off_lead = particular_lead(lines, used, question, named_as)     # the lead must name the subject asked about
+            lines, no_attr = attribute_unheld(lines, used, question)               # an asked tax, fee, lock-in ... that no line speaks of
+            lines, terms = sector_terms_lead(lines, used, question, named_as)     # a sector's glossary block leads only its own sector's question
+            not_asked = not_asked + off_lead + no_attr + terms
+            before_faq = list(lines)
+            lines, faq_off = faq_lead_lines(lines, question)                     # the one FAQ-lead rule: straight, the closest question, or off
+            first_faq = next((x for x in before_faq if faq_question_of(x)), None)
+            if first_faq is not None and first_faq in faq_off:                   # the leading FAQ was off the subject: no answer of something else
+                lines, off_subject = on_subject_lines(lines, question)
+                faq_off = faq_off + off_subject
+            not_asked = not_asked + faq_off
+            if not who:                                                           # a company's line never leads a question naming none (NEW-14)
+                lines, company_lines = await company_line_lead(gw, lines, question, until)
+                lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
+                lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
+                lines, off_measure = measure_lead(lines, question)                  # the asked verb or measure leads (#2873 review, point 3)
+                off_head = off_head + off_measure
+                lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
+                lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
+                not_asked = not_asked + company_lines + off_lead_lines + off_head
+            lines = clause_answers(lines, question)
+            better = held_over(lines, searched, question)
+            if better:                                 # a held answer never stands behind a line that holds less of what was asked (point A)
+                lines, held_kept = better, True
+            lines = level_now_leads(lines, searched, question)                       # "What is X now?": the newest held level leads (F)
+            lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
+            lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
+            not_asked = not_asked + off_subject
+            if not_asked and not any(x.startswith("- ") for x in lines):
+                kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
+                kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
+                if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
+                    lines, not_asked, held_kept = kept, [], True
+            if not_asked and not any(x.startswith("- ") for x in lines):
+                if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
+                    from .valuecards import value_card
+                    try:
+                        got = await asyncio.wait_for(value_card(gw, question, str(who[0])), timeout=max(0.5, until - time.monotonic()))
+                    except Exception:
+                        log.warning("ask ladder: the company's own figures could not be read", exc_info=True)
+                        got = None
+                    if isinstance(got, dict) and str(got.get("text") or "").strip():
+                        return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []),
+                                "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
+                hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
+                raise _Unnamed()
         sym1 = _bare_card(lines, more if quick else reads, who)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
             from .companyexplain import default_card
@@ -5843,7 +5926,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
             # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
             judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
-            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written and not held_kept else None
+            score = (topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written and not held_kept else None) if rules \
+                else (topic_score(question, judged, " ".join(who)) if learn_only else None)
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest

@@ -161,6 +161,8 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
 # asks which one, in one short line, without a model and without counting a question: the member names it or asks from the company's page.
 _UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(?:(?:two|three|four|both)\s+)?(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
                          re.I)
+_UNANCHORED_MAIN = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
+                              re.I)       # main's rule, as members have it with the explained answers off
 _WHICH = {"company": "company", "companies": "companies", "stock": "company", "stocks": "companies", "share": "company", "shares": "companies",
           "scheme": "fund", "schemes": "funds", "fund": "fund", "funds": "funds", "bank": "bank", "insurer": "insurer", "ipo": "IPO"}
 _WHERE = {"ETF": ("the ETF's page", "/etfs"), "fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
@@ -223,6 +225,13 @@ def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Option
     if named or symbol:
         return None
     q = question or ""
+    from . import explainswitch
+    if not explainswitch.on():
+        # the coordinator's ruling (28 Dec 2026): with the explained answers off, main's question back stands as it is; the new pointed words
+        # ask back only where main asked nothing (kind 1, the clarify)
+        old = _UNANCHORED_MAIN.search(q)
+        if old:
+            return old.group(0)
     if _GENERAL_ASK.search(q):                        # a role, rule or definition, a "my/I" situation, "the deal with", "the merger of <names>"
         return None
     m = next((x for x in _UNANCHORED.finditer(q) if _is_head(q, x.end(), this=True)), None)
@@ -265,6 +274,9 @@ async def a_page_asks_it(pool: Any, question: str) -> bool:
 def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
     """The short question back for an unanchored question, with the page to ask from. With a definition part asked ("What is merger arbitrage,
     and ...", "..., and why does it matter?"), the Glossary's meaning leads (the coordinator, 27 Dec 2026: DEA-14, BNK-08). Pure: tested."""
+    from . import explainswitch
+    if not explainswitch.on():
+        return _which_one(phrase)                  # main's question back, with the explained answers off
     meaning = None
     first = re.split(r",\s{0,2}(?:and|but)\s", question or "", maxsplit=1)[0]
     own = bool(phrase) and phrase.lower() in first.lower() and not re.search(r"\bwhy (?:does|do) (?:it|this|they) matter\b", question or "", re.I)

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from typing import Dict, List, Optional, Tuple
+from .sentsplit import drop_brackets
 
 
 def _cues(*words: str) -> re.Pattern:
@@ -84,6 +85,6 @@ def term_named(meaning: str, terms: List[Dict]) -> Optional[Dict]:
     want = meaning.lower()
     for t in terms:
         name = " ".join(str(t.get("term") or "").split())
-        if name.lower() == want or re.sub(r"\s*\([^)]*\)", "", name).strip().lower() == want:
+        if name.lower() == want or drop_brackets(name).strip().lower() == want:
             return t
     return None

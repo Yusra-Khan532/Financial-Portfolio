@@ -92,8 +92,7 @@ class _Gw:
 
 
 @pytest.mark.parametrize("q, want, route", [(MKT01, "- BSE SENSEX: 84,702.11 on 23 Dec 2026", ("/api/indices", None)),
-                                            # ten years asked: eleven read, the reach the route and the series document have (MKT-02)
-                                            (MKT02, "- 5 years (from the 10,000.00 close of 2021-12-23)", ("/api/indices/NIF50/history", {"years": 11}))])
+                                            (MKT02, "- 5 years (from the 10,000.00 close of 2021-12-23)", ("/api/indices/NIF50/history", {"years": 5}))])
 async def test_the_ladder_reads_the_index_route_and_answers_from_it(monkeypatch, q, want, route):
     monkeypatch.setattr(ladder, "card_hook", None)
     gw = _Gw()
@@ -101,6 +100,16 @@ async def test_the_ladder_reads_the_index_route_and_answers_from_it(monkeypatch,
     assert got["rung"] == "data" and want in got["text"], got["text"][:1500]
     assert route in gw.paths
 
+
+
+async def test_ten_years_asked_reads_eleven_with_the_explained_answers_on(monkeypatch):
+    # ten years asked: eleven read, the reach the route and the series document have (MKT-02); with the switch off, main's five (the ruling, 28 Dec 2026)
+    monkeypatch.setattr(ladder, "card_hook", None)
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    gw = _Gw()
+    got = await ladder.no_model(gw, MKT02)
+    assert got["rung"] == "data" and "- 5 years (from the 10,000.00 close of " in got["text"], got["text"][:1500]
+    assert ("/api/indices/NIF50/history", {"years": 11}) in gw.paths
 
 
 def test_the_years_read_follow_the_longest_span_asked():

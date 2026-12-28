@@ -22,7 +22,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
-from .sentsplit import sentences
+from .sentsplit import drop_brackets, sentences
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _sentences, _stems, asked_with_a_stop, asks_same,  # noqa: F401
                       faq_lead, strict_match)
 from .asksubject import _FIRST_CLAUSE
@@ -94,12 +94,12 @@ def _one_word(question: str, text: str) -> str:
     q = str(question or "")
     low = str(text or "").lower()
     if _LENDER.search(q) and _LENDER.search(text or "") and not re.search(r"\b(?:interest|rates?|EMIs?|repay\w*)\b", q, re.I):
-        said = next((w for w in _LENDING if re.search(rf"\b{w}\b", low)), "")
+        said = next((w for w in _LENDING if w in set(re.findall(r"[a-z]+", low))), "")         # word sets (CodeQL, #2873)
         if said:
             q = re.sub(r"\b(loans?|credit|advances)\b(?!\s(?:rates?|EMIs?|interest|apps?|cards?|scores?))",
                        lambda m: said if not re.search(r"\b(?:rate|EMI|interest)\b", q[m.end():m.end() + 12]) else m.group(0), q, flags=re.I)
     if _CENTRAL.search(q) and _CENTRAL.search(text or "") and not re.search(r"\b(?:brokers?|economists?|analysts?|banks')\b", q, re.I):
-        said = next((w for w in _OUTLOOK if re.search(rf"\b{w}\b", low)), "")
+        said = next((w for w in _OUTLOOK if w in set(re.findall(r"[a-z]+", low))), "")
         if said:
             q = re.sub(r"\b(?:projections?|forecasts?|outlook|project(?:ed)?)\b", said, q, flags=re.I)
     return q
@@ -164,7 +164,7 @@ def _show(text: str) -> str:
 
 def _shown_name(source: Any) -> str:
     """A source as the member reads it: its levels split by "›", never by an escaped "&gt;" (the coordinator, 27 Dec 2026)."""
-    return re.sub(r"\s+>\s+", " \u203a ", html.unescape(" ".join(str(source or "").split())))
+    return html.unescape(" ".join(str(source or "").split())).replace(" > ", " \u203a ")    # blanks collapsed: one blank each side
 
 
 # FinLit's own talk about its reading is never said to the member (B7's hand-over, point 6): "NPCI's own monthly page could not be read as
@@ -1879,7 +1879,7 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
     """The coordinator's ruling 4 (27 Dec 2026, 12:12) for a closest question's line one: it names the pair's own subject when the pair asks
     of one group the line leaves unnamed ("In FMCG, ...": M6-20), and what was asked and isn't held ("Taiwan's exports grew ...; FinLit
     doesn't hold Taiwan's export orders.": XIM-06) when a word of the asked subject stands nowhere in the answer; within 45 words."""
-    caps = [t for t in dict.fromkeys(re.findall(r"\b[A-Z]{2,6}\b", held)) if t not in line and (re.search(rf"\b{t}\b", page) or t == "".join(w[0] for w in page.split() if w[:1].isupper()))]   # the page's own group
+    caps = [t for t in dict.fromkeys(re.findall(r"\b[A-Z]{2,6}\b", held)) if t not in line and (re.search(rf"\b{re.escape(t)}\b", page) or t == "".join(w[0] for w in page.split() if w[:1].isupper()))]   # the page's own group
     if len(caps) == 1 and len(re.findall(r"\b[A-Z]{2,6}\b", held)) == 1:
         first = line.split()[0] if line.split() else ""
         lower = line[:1].lower() + line[1:] if first[:1].isupper() and first[1:2].islower() and first not in _PROPER else line
@@ -2017,7 +2017,7 @@ def _terms_named(question: str) -> List[Tuple[int, Dict[str, Any], str]]:
 def _term_phrase(term: Dict[str, Any], written: str, at: int) -> str:
     """A Glossary name as it stands mid-sentence: lower case when the member wrote it so ("the put-call ratio (PCR)"), as written in capitals
     otherwise ("Basel III", "India VIX"), its long name in lower case when only the acronym was written ("GDP"); a bracket that lists several names is left out."""
-    name = re.sub(r"\s*\([^()]*,[^()]*\)", "", str(term.get("term") or "")).strip()
+    name = drop_brackets(str(term.get("term") or ""), comma=True).strip()
     first = name.split()[0] if name.split() else ""
     if (at > 0 and written[:1].islower() or written.isupper()) and first[:1].isupper() and first[1:2].islower():
         name = first[:1].lower() + name[1:]
@@ -2032,7 +2032,7 @@ def _short(term: str) -> str:
     m = re.search(r"\(([A-Z][A-Za-z/&-]{1,9})\)$", str(term or ""))
     if m:
         return m.group(1)
-    t = re.sub(r"\s*\([^()]*\)", "", str(term or "")).strip()
+    t = drop_brackets(str(term or "")).strip()
     return "the " + t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
 
 

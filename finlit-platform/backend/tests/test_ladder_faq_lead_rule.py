@@ -70,7 +70,8 @@ def switch(request, monkeypatch):
         monkeypatch.delenv(explain.ENV, raising=False)
 
 
-async def test_the_data_rung_answers_another_question_with_the_closest_question_form(switch):
+async def test_the_data_rung_answers_another_question_with_the_closest_question_form(switch, monkeypatch):
+    monkeypatch.setenv(explain.ENV, "on")       # the closest-question form for a reached FAQ: with the explained answers on only (the ruling, 28 Dec 2026)
     got = await ladder.no_model(GW([VEGA_FAQ]), "What were Vega prices in November 2026?", intro=ladder.DATA_INTRO_NO_MODEL)
     assert CLOSEST_QUESTION.format(ask="Why did Vega prices lead the bank to raise it?") in got["text"]
     assert "5.2%" in got["text"]
@@ -297,7 +298,8 @@ def test_a_fund_s_own_term_asked_of_no_fund_is_asked_back_with_its_meaning():
     assert got.startswith("Which fund do you mean? Each fund sets its own exit load") and "Exit load:" in got
 
 
-def test_a_faq_asking_a_part_of_the_question_is_written_for_it():
+def test_a_faq_asking_a_part_of_the_question_is_written_for_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     line = ("- **What is Vegaland's unemployment rate?** 4.9% in October 2026 for people 15 and above. (FinLit Learn: Jobs › Questions people ask › "
             "What is Vegaland's unemployment rate? · 27 Dec 2026, finlitventures.com/learn/economy/jobs#faq)")
     assert ladder.faq_answers("What is Vegaland's unemployment rate in the latest labour force survey?", ["From FinLit Learn:", line])
