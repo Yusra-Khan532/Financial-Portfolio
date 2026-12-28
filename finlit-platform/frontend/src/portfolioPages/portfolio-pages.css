@@ -347,6 +347,7 @@
   font-style: normal;
   font-weight: 400;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -477,6 +478,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-28) !important;
   line-height: 38px !important;
   font-family: var(--serif);
@@ -486,6 +488,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -495,6 +498,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-16) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -517,6 +521,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-28) !important;
   line-height: 36px !important;
   font-family: var(--serif);
@@ -526,6 +531,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -550,6 +556,7 @@
   font-style: italic;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 16px !important;
   font-family: var(--serif);
@@ -1034,6 +1041,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-28) !important;
   line-height: 36px !important;
   font-family: var(--serif);
@@ -1051,6 +1059,7 @@
   font-style: normal;
   font-weight: 400;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 18px !important;
   font-family: var(--sans);
@@ -1231,7 +1240,7 @@
 :is(#content.pf-pages,#pf-layer) .tool {
   position: sticky;
   top: 64px;
-  z-index: 45;
+  z-index: 31;
   background: var(--s1);
   margin: 0 -24px;
   padding: 8px 24px !important;
@@ -1384,6 +1393,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 17px !important;
   font-family: var(--sans);
@@ -1498,6 +1508,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -1605,6 +1616,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-16) !important;
   line-height: 24px !important;
   font-family: var(--serif);
@@ -1616,6 +1628,7 @@
   font-style: normal;
   font-weight: 400;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 18px !important;
   font-family: var(--sans);
@@ -1700,6 +1713,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 24px !important;
   font-family: var(--serif);
@@ -1836,6 +1850,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -2281,6 +2296,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -2324,6 +2340,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -2416,6 +2433,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -3198,6 +3216,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 24px !important;
   font-family: var(--serif);
@@ -3343,6 +3362,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-16) !important;
   line-height: 22px !important;
   font-family: var(--serif);
@@ -3966,6 +3986,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4050,6 +4071,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -4238,6 +4260,7 @@
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -4284,7 +4307,7 @@
 :is(#content.pf-pages,#pf-layer) .sbar {
   position: sticky;
   top: 64px;
-  z-index: 40;
+  z-index: 30;
   margin: 0 -10px 8px;
   padding: 6px 10px !important;
 }
@@ -4344,6 +4367,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4470,6 +4494,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4504,6 +4529,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 18px !important;
   font-family: var(--sans);
@@ -4558,6 +4584,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4619,6 +4646,7 @@
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4682,7 +4710,7 @@ body.pf-bigo {
   background: linear-gradient(180deg,color-mix(in srgb,var(--gold2) 9%,var(--s1)),var(--s1) 130px);
   overflow: clip;
 }
-:is(#content.pf-pages,#pf-layer) .aic.rd {
+:is(#content.pf-pages,#pf-layer) .aic.pf-rd {
   background: var(--s1);
   border-color: var(--edge);
 }
@@ -4692,7 +4720,7 @@ body.pf-bigo {
   place-items: center;
   flex: none;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aig {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aig {
   background: var(--gain-s);
   color: var(--gain);
 }
@@ -4717,6 +4745,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 27px !important;
   font-family: var(--serif);
@@ -4727,10 +4756,10 @@ body.pf-bigo {
   color: var(--mut);
   font-size: var(--ui-fs-pf-14) !important;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aio {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aio {
   padding: 11px 20px !important;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aio .t>b {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aio .t>b {
   font-size: var(--ui-fs-pf-16) !important;
   line-height: 22px !important;
 }
@@ -4782,6 +4811,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-28) !important;
   line-height: 35px !important;
   font-family: var(--serif);
@@ -4875,6 +4905,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -4888,6 +4919,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-28) !important;
   line-height: 34px !important;
   font-family: var(--serif);
@@ -5290,13 +5322,13 @@ body.pf-bigo {
   justify-content: center !important;
   height: 40px;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aio {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aio {
   padding: 12px 14px !important;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aio em {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aio em {
   display: none;
 }
-:is(#content.pf-pages,#pf-layer) .rd .aio .btn {
+:is(#content.pf-pages,#pf-layer) .pf-rd .aio .btn {
   height: 36px;
 }
 :is(#content.pf-pages,#pf-layer) .afs {
@@ -6003,6 +6035,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -6379,6 +6412,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -6510,6 +6544,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -6734,6 +6769,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-13) !important;
   line-height: 1 !important;
   font-family: var(--sans);
@@ -7280,6 +7316,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 26px !important;
   font-family: var(--sans);
@@ -7405,6 +7442,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-12) !important;
   line-height: 22px !important;
   font-family: var(--sans);
@@ -9286,6 +9324,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -9305,6 +9344,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -9313,6 +9353,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-16) !important;
   line-height: 22px !important;
   font-family: var(--sans);
@@ -9321,6 +9362,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 20px !important;
   font-family: var(--sans);
@@ -9329,6 +9371,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 27px !important;
   font-family: var(--serif);
@@ -9342,6 +9385,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 26px !important;
   font-family: var(--serif);
@@ -9360,6 +9404,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-20) !important;
   line-height: 24px !important;
   font-family: var(--serif);
@@ -9647,6 +9692,7 @@ body.pf-bigo {
   font-style: normal;
   font-weight: 600;
   font-variant-numeric: normal !important;
+  font-feature-settings: normal;
   font-size: var(--ui-fs-pf-14) !important;
   line-height: 20px !important;
   font-family: var(--sans);

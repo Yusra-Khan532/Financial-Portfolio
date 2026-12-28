@@ -135,7 +135,7 @@ export function PortfolioPages({ page }: { page: PageKey }) {
     const el = root.current; if (!el) return;
     if (!live) { el.innerHTML = SKELETON; return; }
     const layer = document.createElement("div");
-    layer.id = "pf-layer"; layer.innerHTML = LAYER;
+    layer.id = "pf-layer"; layer.dataset.textAsis = ""; layer.innerHTML = LAYER;
     document.body.appendChild(layer); el.innerHTML = "";
     const here = window.location.pathname + window.location.search; at.current = here;
     try {
@@ -173,7 +173,7 @@ export function PortfolioPages({ page }: { page: PageKey }) {
 
   return <>
     {broken && <div className="card" role="alert" style={{ margin: 16, padding: 20 }}><h1 className="ui-title">{TITLE[page]}</h1><p>This page could not be drawn just now. Your list is safe. Please reload the page.</p></div>}
-    <div className="pf-pages" id="content" ref={root} tabIndex={-1} />
+    <div className="pf-pages" id="content" data-text-asis="" ref={root} tabIndex={-1} />
     {linking && broker.data && <BrokerConsent status={broker.data} onClose={() => setLinking(false)} />}
   </>;
 }

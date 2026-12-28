@@ -1355,5 +1355,7 @@ load();
 const V0=()=>secs()[0][0];
 const start=q=>{S.acct=q.pf&&S.page==='equity'&&ACC.some(a=>a.id===q.pf)?q.pf:'all';const r=readAt(q);render(1);if(r&&q.step&&isAll())goSec(1);if(q.open)A[q.open]&&A[q.open]()};
 start(host.query);
+/* the site's fonts can arrive after the first drawing: what was measured in the stand-in font is measured again */
+if(document.fonts&&document.fonts.addEventListener)on(document.fonts,'loadingdone',()=>{if(!dead)after()});
 return {update,go:q=>{if(readAt(q)){render(1);goSec(1)}},open:(a,v)=>A[a]&&A[a](v),redraw:()=>{S.hide=host.hidden();render(1)},destroy(){dead=true;clearTimeout(sgT);clearTimeout(rt);OFF.splice(0).forEach(f=>f());document.body.classList.remove('pf-bigo');document.body.style.overflow='';ROOT.innerHTML='';LAYER.innerHTML=''}};
 }

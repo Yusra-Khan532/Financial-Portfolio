@@ -39,7 +39,8 @@ const COLOUR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgb|hsl)a?\(/;
 const slug = (v) => v.replace(/px$/, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
 
 function scope(sel) {
-  let s = sel.trim().replace(/\[data-theme=dark\]/g, '[data-theme="dark"]'), theme = "";
+  // .rd is the chart readout's own class on the site (charts/readoutClash39.test.tsx): the pack's takes another name
+  let s = sel.trim().replace(/\[data-theme=dark\]/g, '[data-theme="dark"]').replace(/\.rd(?![\w-])/g, ".pf-rd"), theme = "";
   for (const t of [DARK, LIGHT, '[data-theme="dark"]']) if (s === t || s.startsWith(t + " ")) { theme = (t[0] === "[" ? DARK : t) + " "; s = s.slice(t.length).trim(); break; }
   let big = "";
   if (s === "body.bigo") return "body.pf-bigo";
@@ -72,7 +73,7 @@ export function port(css) {
     if (d.value === "inherit") { d.after({ prop: "line-height", value: "inherit", important: i }).after({ prop: "font-size", value: "inherit", important: i }).after({ prop: "font-variant-numeric", value: "inherit", important: i }); return; }
     const m = /^(italic )?(?:(\d{3}) )?([\d.]+px)(?:\/([\d.]+(?:px)?))? (var\(--(?:sans|serif)\))$/.exec(d.value);
     if (!m) throw new Error(`font shorthand not understood: ${d.value}`);
-    put({ "font-style": m[1] ? "italic" : "normal", "font-weight": m[2] ?? "400", "font-variant-numeric": "normal", "font-size": m[3], "line-height": m[4] ?? "normal", "font-family": m[5] });
+    put({ "font-style": m[1] ? "italic" : "normal", "font-weight": m[2] ?? "400", "font-variant-numeric": "normal", "font-feature-settings": "normal", "font-size": m[3], "line-height": m[4] ?? "normal", "font-family": m[5] });
     d.remove();
   });
 
@@ -103,6 +104,9 @@ export function port(css) {
     if (!r.nodes.length) r.remove();
   }
   root.walkDecls((d) => { if (FIRM.test(d.prop)) d.important = true; });
+
+  // the site keeps every page bar under its header and the header's menus (layer 40, task #715): the pack's two sticky bars (40 and 45) take 30 and 31, in the same order
+  root.walkRules((r) => { if (r.nodes.some((d) => d.prop === "position" && d.value === "sticky")) r.walkDecls("z-index", (d) => { if (+d.value >= 40) d.value = +d.value > 40 ? "31" : "30"; }); });
 
   const block = postcss.rule({ selector: ROOT });
   for (const [k, v] of [...vars].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))) block.append({ prop: k, value: v });
