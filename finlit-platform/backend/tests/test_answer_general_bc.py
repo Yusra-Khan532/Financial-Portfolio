@@ -763,6 +763,11 @@ def test_a_citation_bracket_is_never_dropped_as_a_sentence():
     # near misses: an unclosed bracket still goes whole (PRT-14), and so does an unclosed one holding a link
     assert _whole_brackets("FinLit doesn't hold factor exposures (value.") == "FinLit doesn't hold factor exposures."
     assert _whole_brackets("Its revenue (see finlitventures.com/x. Then more.") == "Its revenue. Then more."
+    # the host is read at its place, as the citation's last link (CodeQL): another opener ending on FinLit's link stays whole; an address
+    # that only holds the host further along is no citation
+    cite = "Debt rose (IMF data. Table 1, 27 Dec 2026, finlitventures.com/learn/economy/fiscal#cmp) last year."
+    assert _whole_brackets(cite) == cite
+    assert _whole_brackets("Debt rose (see x.example/finlitventures.com/a. Then more)") != "Debt rose (see x.example/finlitventures.com/a. Then more)"
 
 
 def test_line_one_keeps_whole_sentences_within_45_words():

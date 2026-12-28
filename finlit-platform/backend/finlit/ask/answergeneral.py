@@ -1564,6 +1564,11 @@ def _day_words(m: "re.Match[str]") -> str:
     return f"{int(m.group(3))} {_MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
 
 
+# a citation's served form ends on FinLit's own link, after a space or comma ("(..., 27 Dec 2026, finlitventures.com/learn/x#faq)"): the
+# host is matched at its place, never anywhere in the text (CodeQL: no substring test on an address)
+_OWN_LINK_END = re.compile(r"(?:^|[\s,])finlitventures\.com/[^\s()]{0,300}$")
+
+
 def _whole_brackets(line: str) -> str:
     """A bracket opened and not closed before its sentence ends is dropped whole (run 6, PRT-14: "FinLit doesn't hold factor exposures
     (value." -> "FinLit doesn't hold factor exposures."); a closed bracket, or one closed later in the line, stays. Pure: tested."""
@@ -1573,7 +1578,7 @@ def _whole_brackets(line: str) -> str:
         if at < 0:
             return out
         close = out.find(")", at)
-        if close > at and (out.startswith("(FinLit", at) or "finlitventures.com" in out[at:close]):
+        if close > at and (out.startswith("(FinLit", at) or _OWN_LINK_END.search(out[at + 1:close])):
             i = close + 1                      # a citation is never a sentence: its FAQ's question may end in "." (BND-18, ALT-06)
             continue
         stop = next((k for k in range(at, len(out)) if out[k] == "." and (k + 1 == len(out) or out[k + 1] in " \n")
