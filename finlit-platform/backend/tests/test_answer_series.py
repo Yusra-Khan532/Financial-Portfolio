@@ -308,3 +308,19 @@ async def test_no_sentence_or_title_has_a_minus_for_a_reading_below_zero():
     doc = await made("What was India's WPI inflation last month?", **{"/api/macro": w})
     assert D.validate(doc) == [] and "\u2212" not in lead(doc) + titles(doc)
     assert "inflation was 0.70% below zero in Sep 2026, down from 0.30% in Aug 2026" in lead(doc) and "from 0.50% below zero to 0.70% below zero" in titles(doc)
+
+
+async def test_reserves_say_in_line_one_that_the_months_of_imports_are_not_held():
+    said = lead(await made("CUR-07"))
+    assert said.endswith(" a year earlier; FinLit can't say how many months of imports they cover.") and len(said.split()) <= 45
+
+
+@pytest.mark.parametrize("last,prev,year,says", [(4.7, 4.9, 4.7, "was 4.7% in Sep 2026, down from 4.9% in Aug 2026 and the same as a year earlier."), (4.7, 4.7, 4.7, "was 4.7% in Sep 2026, the same as in Aug 2026 and a year earlier."),
+                                                 (4.7, 4.7, 5.2, "was 4.7% in Sep 2026, the same as in Aug 2026 and down from 5.2% a year earlier.")])
+async def test_a_figure_that_has_not_changed_is_not_said_twice(last, prev, year, says):
+    p = page()
+    v = [5.0] * 18
+    v[-1], v[-2], v[-13] = last, prev, year
+    p["series"]["unemployment"] = {"label": "Unemployment rate", "unit": "%", "freq": "M", "source": "MoSPI", "points": [[d.isoformat(), x] for d, x in zip(ends((2025, 4), 18), v)]}
+    doc = await made("ECO-13", **{"/api/macro": p})
+    assert D.validate(doc) == [] and lead(doc).endswith(says)

@@ -21,7 +21,7 @@ from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..mcp.gateway import Gateway, ToolError
-from . import companies
+from . import companies, fundnames
 
 MAX_OPTIONS = 6
 ACRONYMS = {"icici", "hdfc", "sbi", "lic", "idfc", "jsw", "itc", "l&t"}
@@ -106,6 +106,12 @@ async def company_options(gw: Gateway, pool, text: str, question: str, skip_symb
     word = companies.group_word(text, names, skip=skip_symbol)
     if not word or _ABOUT_GROUP.search(question or ""):
         return None
+    for name in fundnames.maybe(question):                 # a scheme in FinLit's own fund list settles it: "Kotak Emerging Equity" is a fund
+        try:
+            if fundnames.listed(name, await gw.json("/api/mf/search", {"q": name, "limit": 10}, subject="Fund search")):
+                return None
+        except ToolError:
+            break
     syms: List[str] = []
     for key, sym, loose in names:
         if not loose and key.split()[:1] == [word] and sym not in syms:

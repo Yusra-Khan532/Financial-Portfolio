@@ -30,13 +30,31 @@
   "Return contribution": "A member's weight at the start of a period times its return over the period: its part of the index's return."
  },
  "questions": [
-  "What are the Magnificent Seven, and how much of the index's return came from them?"
+  "What are the Magnificent Seven, and how much of the index's return came from them?",
+  "Is the rally broad, or driven by a few heavyweight stocks?",
+  "How big is AI-related capital spending, and what does it do to growth?",
+  "What was today's advance-decline ratio?"
  ],
  "ai_answers": [
   {
    "q": "What are the Magnificent Seven, and how much of the index's return came from them?",
    "a": "A nickname for Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia, Tesla. Their share of an index's return is weight × return, summed, over the index return; FinLit's example gives 57%. FinLit holds no S&P 500 weights.",
    "src": "From The Magnificent Seven › How the share is worked out · FinLit; ECB"
+  },
+  {
+   "q": "Is the rally broad, or driven by a few heavyweight stocks?",
+   "a": "Whether a rally is broad shows in how many shares are rising, not only in the index: when a few large companies drive it, a market-value-weighted index rises much more than an equal-weighted one, and fewer shares rise than fall.",
+   "src": "From The Magnificent Seven › Questions people ask · FinLit"
+  },
+  {
+   "q": "How big is AI-related capital spending, and what does it do to growth?",
+   "a": "The ECB's November 2026 Financial Stability Review cites a forecast that US big technology firms' capital spending will reach about $5.5 trillion in all by 2030, while noting that estimates vary widely; the IMF says such spending lifts growth now through investment and exports.",
+   "src": "From The Magnificent Seven › Questions people ask · FinLit"
+  },
+  {
+   "q": "What was today's advance-decline ratio?",
+   "a": "FinLit doesn't give a daily advance-decline ratio for the whole market; its Sector Pulse page, on the Gold and Platinum plans, counts after every close how many of the stocks it scans rose and how many fell.",
+   "src": "From The Magnificent Seven › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -104,11 +122,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the Magnificent Seven.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What are the Magnificent Seven, and how much of the index's return came from them?</summary><div><p>The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return: in FinLit's example, a 30% weight returning 25% gives 57% of a 13.1% index return. FinLit holds no S&P 500 weights, so it does not give the actual share.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are the Magnificent Seven, and how much of the index's return came from them?</summary><div><p>The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return: in FinLit's example, a 30% weight returning 25% gives 57% of a 13.1% index return. FinLit holds no S&P 500 weights, so it does not give the actual share.</p></div></details><details class=\"kd-dd\"><summary>Is the rally broad, or driven by a few heavyweight stocks?</summary><div><p>Whether a rally is broad shows in how many shares are rising, not only in the index: when a few large companies drive it, a market-value-weighted index rises much more than an equal-weighted one, and fewer shares rise than fall. As a worked example on assumed figures, in an index of 50 shares where the five largest make up 40% of its value and rise 20% while the other 45 are flat, the index gains 8% but the equal-weighted average only 2%. The usual measures are the gap between market-value-weighted and equal-weighted returns, how many shares rise against how many fall, and the share of the index's return from its largest members, as FinLit's page on the Magnificent Seven works out for those seven shares. FinLit doesn't count these for the Nifty; its Sector Pulse page, on the Gold and Platinum plans, counts, across the stocks it scans, how many rose and fell and how many trade above their 50- and 200-day averages. What to watch: the equal-weighted return beside the index's own.</p></div></details><details class=\"kd-dd\"><summary>How big is AI-related capital spending, and what does it do to growth?</summary><div><p>The ECB's November 2026 Financial Stability Review cites a forecast that US big technology firms' capital spending will reach about $5.5 trillion in all by 2030, while noting that estimates vary widely; the IMF says such spending lifts growth now through investment and exports. The ECB put overall AI investment needs at more than 3% of US GDP a year between 2025 and 2032, more than past major innovations needed, and said the spending is increasingly paid for with debt, with record issuance for AI infrastructure in 2026 (Financial Stability Review, 18 Nov 2026). The IMF's October 2026 outlook said the AI-driven momentum offsets geopolitical headwinds in the short term through exports, investment and capital deepening, and could change productivity in the longer term, but is unlikely to lift all economies equally. These are the forecast's and the institutions' figures, not FinLit's. What to watch: the big technology companies' quarterly capital spending and their bond issuance.</p></div></details><details class=\"kd-dd\"><summary>What was today's advance-decline ratio?</summary><div><p>FinLit doesn't give a daily advance-decline ratio for the whole market; its Sector Pulse page, on the Gold and Platinum plans, counts after every close how many of the stocks it scans rose and how many fell. The advance-decline ratio is the number of stocks that rose divided by the number that fell; 2.0 means two rose for each that fell. It shows breadth: an index can rise on a few large shares while most stocks fall, and the ratio shows it. A ratio well above 1 on a day the index rises means a broad move; below 1 means a narrow one. Over weeks, a running total of advances minus declines, the advance-decline line, is set against the index. What to watch: the ratio beside the index's move, and the equal-weighted return explained in the answer on concentration.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 111
+   "words": 608
   },
   {
    "no": 6,
@@ -118,11 +136,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The concentration finding is the ECB's, from its review of November 2026; the method and example are FinLit's arithmetic on stated figures.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapters 2 and 4, published 18 Nov 2026</li><li>FinLit: the return-contribution method and example, Dec 2026</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapters 2 and 4, published 18 Nov 2026</li><li>FinLit: the return-contribution method and example, Dec 2026</li><li>IMF: <a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">World Economic Outlook, October 2026</a>, chapter 1, published 13 Oct 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 23
+   "words": 36
   }
  ]
 }
