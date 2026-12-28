@@ -24,6 +24,8 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    # questions with nothing held, page 1 (OWN-AI's list and KC-PLAN's check, 27 Dec 2026); ESG-04 is reworded on the page (REWORDED below)
+    "B103": {"ESG-02": "What does the company's BRSR report disclose on water, waste and employees?", "ESG-13": "What are the ISSB climate disclosure standards, and who must follow them?", "ESG-11": "What is the EU carbon price now, and what drives it?", "ESG-12": "Which sectors face the most transition risk from climate policy?"},
     # beginners' batch 1 (OWN-AI's reachability rows R001-R015; the coordinator read every sentence, 26 Dec 2026)
     "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?", "BEG-R024": "What is a market order, and what is a limit order?"},
     "B99": {"BEG-R005": "What is the difference between saving and investing?", "BEG-R006": "What is risk, and why does a higher return come with more risk?", "BEG-R007": "What is an emergency fund, and how big should it be?", "BEG-R012": "Why should I diversify, and how does it lower risk?", "BEG-R015": "What are the risks of small caps?"},
@@ -137,6 +139,7 @@ NEXT_RELEASE = {
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
     "B99": date(2027, 1, 10),     # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E, via C06; the coordinator, 27 Dec 2026)
     "B101": date(2027, 1, 10),    # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E and volatility, via C06)
+    "B103": date(2027, 1, 4),     # the European Commission's CBAM certificate price for the fourth quarter of 2026
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B102"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
@@ -145,6 +148,9 @@ GRACE = timedelta(days=14)
 # answer first and the doc's investing section second.
 # Germany's fiscal question shares "fiscal policy" and "growth" with India's budget and growth docs: its FAQ answer first, the Germany section second.
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
+                # B103's own FAQ answer first and its ETS/CBAM answer second; the next places go to the bank and financial-services pages'
+                # climate-risk methods; FinLit holds no ranking of sectors by transition risk, and B103 says so rather than add sections for it
+                "Which sectors face the most transition risk from climate policy?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
                 "What happens to global markets if the yen carry trade unwinds?": 3,
@@ -190,6 +196,10 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "What is a credit score, and why does it matter?": 2,
                 # "bull": B94's bull call spread, and an industry doc's market-size piece
                 "What is a bull market and a bear market?": 2}
+# A bank question the page asks in other words, with the coordinator's leave (27 Dec 2026: "Has the company ..." needs a named company, so the
+# page asks how a reader checks one); the bank's own wording must still reach the page's answer among the first three
+REWORDED = {"ESG-04": ("B103", "Has the company set a net-zero target, and is it validated by an outside body?",
+                       "How can I tell whether a company's net-zero target has been checked by an outside body?")}
 # The beginners' batch: a member's first questions; each one's own answer must come FIRST in Learn search, not only in the first three
 BEGINNER_FIRST = {q for asked in ASKED.values() for k, q in asked.items() if k.startswith("BEG-")}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
@@ -267,6 +277,9 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 assert sum(p["doc_id"] == doc_id for p in top) >= FEWER_PLACES.get(q, 4), (q, [p["piece"] for p in top])
                 if q in BEGINNER_FIRST:
                     assert top[0]["doc_id"] == doc_id and html.unescape(top[0]["heading"]) == q, (q, [p["piece"] for p in top])
+        for doc_id, bank, asked in REWORDED.values():
+            top = await search.search(conn, bank, "free", limit=6)
+            assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == asked for p in top[:3]), (bank, [p["piece"] for p in top])
 
 
 def test_no_concept_doc_serves_figures_past_their_next_release():
