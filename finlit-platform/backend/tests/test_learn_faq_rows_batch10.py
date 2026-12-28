@@ -48,7 +48,7 @@ FACTS = {
     "CMD-07": ["nil on 3–5 Dec 2026", "FinLit shows no Asian LNG price"],
     "CMD-09": ["$698.59 billion on 4 Dec 2026", "$95.93 billion", "FinLit has no world total of central-bank gold purchases"],
     "CMD-11": ["$3,821 an ounce", "no silver price", "0.931 ÷ 0.83 ≈ 1.12"],
-    "CMD-14": ["11.5% until 20 Apr 2027", "12% from 21 Apr 2025", "$223.82–$415 a tonne", "65.8% higher"],
+    "CMD-14": ["11.5% until 20 Apr 2027", "12% from 21 Apr 2025", "on FinLit's Ferrous Metals page", "65.8% higher"],
     "BND-18": ["After tax the gap between the three narrows", "bought from 1 Apr 2023", "about 4.8%", "about 5.5%", "about 5.2%", "₹5 lakh"],
     "BNK-04": ["FinLit has no figure for their bad-loan rate"],
     "CBK-16": ["Since October 2019", "6.00% from 4 Dec 2026", "6.11% from 5.88%", "FinLit has no series measuring how long transmission takes"],
@@ -66,7 +66,7 @@ FACTS = {
     "ESG-05": ["regulation 23, as amended up to 15 Oct 2026", "no related party allowed to vote"],
     "REG-09": ["in force since 19 Dec 2025", "₹2,000 crore plus 5%", "₹5,000 crore, whichever is lower", "₹2,500 crore", "above 5% of turnover"],
     "REG-16": ["2014/65/EU", "8 Apr 2025", "EUR 1 billion", "14 Nov 2024"],
-    "XIM-16": ["$223.82–$415 a tonne", "27 Jan 2027", "rather than a complete list"],
+    "XIM-16": ["on the Gold and Platinum plans", "FinLit's Ferrous Metals page shows", "rather than a complete list"],
     "MAC-29": ["$13,109 a tonne in November 2026", "$3,093", "FinLit holds no projection"],
 }
 SOURCES = {
