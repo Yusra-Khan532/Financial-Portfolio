@@ -157,6 +157,12 @@ describe("a list that is not here is never taken for an empty one", () => {
     expect(d.calls.filter((c) => c[0] === "save")).toEqual([]);
     expect(document.querySelector(".dlg")!.textContent).toContain("ETF portfolio is part of a higher plan.");
   });
+  it("on All my investments a list that did not come is named, with Try again, and never reads as an empty one", () => {
+    const m = made({ n: 5, funds: 0, etfs: 3 }), note = "Your mutual funds could not be loaded just now, so they are missing from this page and its totals.";
+    const off = draw("all", { ...dataOf("all", m), note, loaded: { eq: true, mf: false, etf: true } });
+    expect(off.text()).toContain(note); expect(off.text()).toContain("Your funds could not be loaded just now."); expect(off.text()).not.toMatch(/No funds yet/); expect(off.root.querySelector('[data-a="retry"][data-v="all"]')).not.toBeNull();
+    expect(draw("all", dataOf("all", m)).text()).toMatch(/No funds yet/);
+  });
   it("a page whose list did not come says so, and does not invite the member to begin", () => {
     for (const p of ["mf", "etf"] as const) {
       const d = draw(p, { ...dataOf(p, made({ n: 0, funds: 0, etfs: 0 })), loaded: { eq: true, mf: false, etf: false }, st: { all: { s: "fail", why: "This part could not be loaded just now." } } });

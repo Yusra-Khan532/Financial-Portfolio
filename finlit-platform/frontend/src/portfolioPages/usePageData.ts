@@ -100,9 +100,12 @@ export function usePageData(page: PageKey) {
       Object.assign(part, throughRows(aq.data, all1.data?.parts.all, part.all));
       const changes: State = !all1.data ? part.st!.all : aq.data || !allSyms.length ? { s: "ok" } : aq.error ? { s: "fail", why: "The filings could not be loaded just now." } : { s: "wait" };
       const off = [!mfL && !!(mf1.error || mf1.data) && "mutual funds", !etfL && !!(etf1.error || etf1.data) && "ETFs"].filter(Boolean);
-      if (off.length) part.note = `Your ${off.join(" and ")} could not be loaded just now, so they may be missing from this page. Nothing in your list has changed.`;
+      if (off.length) part.note = `Your ${off.join(" and ")} could not be loaded just now, so they are missing from this page and its totals. Nothing in your list has changed.`;
       part.st = { ...part.st, changes, mfList: stateOf(mf1.data, "portfolio", why(mf1.error)), etfList: stateOf(etf1.data, "portfolio", why(etf1.error)) };
     }
+    // no share has a price because the prices did not come: the totals leave the shares out, and the page says so
+    const src = page === "equity" ? { q: eq1, got: !!eq1.data?.parts.overview } : page === "all" ? { q: all1, got: !!all1.data?.parts.all } : null;
+    if (src && (src.q.error || src.q.data) && !src.got && symbols.length) part.note = [`The prices of your shares could not be loaded just now, so your shares are missing from ${page === "all" ? "this page's totals" : "the figures below"}. Nothing in your list has changed.`, part.note].filter(Boolean).join(" ");
     const at = part.navDate && page === "mf" ? `NAVs of ${onDay(part.navDate).slice(0, -5)}` : part.priceDate ? `Prices at the close of ${onDay(part.priceDate).slice(0, -5)}` : "";
     const isLive = live && page !== "mf" && !!part.priceDate && istDay(part.priceDate) === today, t = new Date(now * 60_000 + 330 * 60_000).toISOString().slice(11, 16);
     const sums = Object.fromEntries((Object.keys(ai) as SwotKind[]).filter((k) => asked.includes(k)).flatMap((k): [PageKey, unknown][] => {
