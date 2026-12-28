@@ -3406,7 +3406,7 @@ def sector_flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today
     dii = ("- Domestic institutions' buying and selling is not published by sector (NSDL's report covers foreign portfolio investors only), so "
            "FinLit doesn't hold which industries domestic institutions bought; nothing is guessed.") if ask.get("dii") else ""
     if not isinstance(data, dict):
-        return ["- FinLit could not read NSDL's FPI flows by sector right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+        return ["- FinLit couldn't read NSDL's FPI flows by sector just now, so no figure is given; nothing is guessed. Ask again in a few minutes."] + ([dii] if dii else [])
     fns = [f for f in data.get("fortnights") or [] if isinstance(f, dict) and len(str(f.get("start") or "")) == 10 and len(str(f.get("end") or "")) == 10]
     start, end, label = _span_of(ask["span"], d)
     if start:
@@ -3416,7 +3416,7 @@ def sector_flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today
         label = inside[0].get("label") or f"{inside[0]['start']} to {inside[0]['end']}" if inside else ""
     ok = [f for f in inside if f.get("status") == "ok"]
     if not ok:
-        return [f"- FinLit holds no NSDL fortnight of FPI flows by sector for {label or 'the latest fortnight'}; nothing is guessed (finlitventures.com/fii-dii)."] + ([dii] if dii else [])
+        return [f"- FinLit holds no FPI figures by sector for {label or 'the latest fortnight'}; nothing is guessed (finlitventures.com/fii-dii)."] + ([dii] if dii else [])
     net: Dict[str, float] = {}
     for f in ok:
         for x in f.get("sectors") or []:

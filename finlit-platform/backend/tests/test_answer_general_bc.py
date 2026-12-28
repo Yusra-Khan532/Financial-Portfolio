@@ -1023,6 +1023,11 @@ def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held()
     assert out[0].startswith("- Foreign portfolio investors' net equity investment by sector, Jul–Sep 2026 (2 of its 6 fortnights held)")
     assert "net selling was in Financial Services (₹6,200 Cr)" in out[0] and "net buying in Healthcare (₹1,500 Cr)" in out[0] and "IT" not in out[0]
     assert out[1].startswith("- Domestic institutions' buying and selling is not published by sector")
+    # the coordinator (28 Dec 2026, point 3): an empty feed is never "none held" for good, a failed read never "not held"
+    empty = sector_flow_lines(ask, {"fortnights": []}, _dt.date(2026, 12, 28))
+    assert empty[0].startswith("- FinLit holds no FPI figures by sector for Jul–Sep 2026") and len(empty) == 2
+    failed = sector_flow_lines(ask, None, _dt.date(2026, 12, 28))
+    assert failed[0].startswith("- FinLit couldn't read NSDL's FPI flows by sector just now") and "doesn't hold" not in failed[0]
 
 
 def test_an_off_pair_whose_answer_holds_the_asked_subject_with_a_figure_leads_by_that_sentence():
@@ -1063,3 +1068,58 @@ def test_the_held_sentence_needs_the_head_as_one_phrase_and_never_carries_the_gu
     framed = ('The closest question FinLit answers is: "What were the services exports of India?" Services exports were $256.8 bn in Apr–Oct '
               '2026, up 9.7%.')
     assert held_sentence("How did India's services exports grow this year?", framed) == "Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%."
+
+
+_ECO_HEAD = "From FinLit's India economy page:"
+_ECO = {
+    "usdinr": "- Rupee per US dollar: ₹93.57 (FBIL reference rate, 17 Nov 2026); ₹94.12 monthly average in Nov 2026 [RBI / FBIL, via FinLit's India "
+              "economy page · updated 17 Nov 2026]",
+    "iip": "- Industrial production: 6.70% (Sep 2026); 7.80% in Aug 2026; 6.10% a year earlier [MoSPI, via FinLit's India economy page · updated "
+           "17 Nov 2026]",
+    "unemp": "- Unemployment rate: 4.90% (Oct 2026); 5.00% in Sep 2026; 5.20% a year earlier [PLFS / MoSPI, via FinLit's India economy page · "
+             "updated 17 Nov 2026]",
+    "gdp": "- GDP growth: 7.82%, Q1 FY27 (Apr-Jun 2026); 8.56% in Q4 FY26 (Jan-Mar 2026); 6.86% a year earlier [NSO / MoSPI, via FinLit's India "
+           "economy page · updated 17 Nov 2026]",
+    "cpi": "- CPI inflation: 6.09% (Oct 2026); 5.54% in Sep 2026; 0.04% a year earlier [MoSPI, via FinLit's India economy page · updated 17 Nov 2026]",
+}
+
+
+def _eco(*keys, what=""):
+    return {"kind": "economy", "text": "\n".join([_ECO_HEAD] + [_ECO[k] for k in keys] + ([f"- What it measures: {what} [FinLit's India economy "
+                                                                                           "page]"] if what else []))}
+
+
+@pytest.mark.parametrize("q, keys, first", [
+    ("What is the dollar-rupee rate today?", ("usdinr",), "Rupee per US dollar stood at ₹93.57 (FBIL reference rate, 17 Nov 2026)"),          # CUR-01
+    ("What was India's industrial production (IIP) growth last month?", ("iip",), "Industrial production stood at 6.70% (Sep 2026)"),      # ECO-05
+    ("What is India's unemployment rate in the latest labour force survey?", ("unemp",), "Unemployment rate stood at 4.90% (Oct 2026)"),   # ECO-13
+    ("What is India's GDP growth rate?", ("gdp",), "GDP growth stood at 7.82%, Q1 FY27 (Apr-Jun 2026)"),
+    ("What is India's CPI inflation?", ("cpi",), "CPI inflation stood at 6.09% (Oct 2026)"),
+    ("What is the dollar-rupee rate today?", ("gdp", "usdinr"), "Rupee per US dollar stood at ₹93.57"),     # near miss: the asked part leads
+])
+def test_a_card_header_never_stands_in_line_one(q, keys, first):
+    # the coordinator's point 2 (28 Dec 2026): the point that answers leads as a sentence; the header follows as the scope line
+    from finlit.ask.answergeneral import card_line_one
+    out = card_line_one(_eco(*keys, what="Reference rate."), q)["text"].split("\n")
+    assert out[0].startswith(first) and out[0].endswith("updated 17 Nov 2026].") and out[1] == "" and out[2] == "From FinLit's India economy page."
+    assert out[3:] and all(x.startswith("- ") for x in out[3:]) and not any(first.split(" stood at")[0] + ":" in x for x in out[3:])
+
+
+def test_a_versus_card_leads_with_the_comparison_and_a_card_with_no_answering_point_stays():
+    from finlit.ask.answergeneral import card_line_one
+    vs = ("Gold against the Nifty 50, from FinLit's stored daily prices:\n"
+          "- 20 years is more than FinLit holds: gold's daily prices go back to 25 Dec 2023 and the Nifty 50's daily levels to 27 Dec 2021, so the "
+          "comparison covers 25 Dec 2023 to 25 Dec 2026, the span FinLit holds both. [FinLit price history]\n"
+          "- Gold: ₹5,837.12 to ₹9,557.59 per gram, +63.7% (+17.9% a year compounded) [MCX futures price (via Dhan); FinLit commodity history]\n"
+          "- Nifty 50: 17,178.17 to 22,680.23 points, +32.0% (+9.7% a year compounded) [FinLit index history]\n"
+          "- Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]")                                    # CMD-10
+    out = card_line_one({"kind": "versus", "text": vs}, "How has gold performed against the Nifty over 20 years?")["text"].split("\n")
+    assert out[0] == "Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]"
+    assert out[2] == "Gold against the Nifty 50, from FinLit's stored daily prices." and out[3].startswith("- 20 years is more than FinLit holds")
+    # near misses: a versus card with no point comparing both sides, and a card no point of which answers, keep today's order
+    one_side = {"kind": "versus", "text": "\n".join(vs.split("\n")[:4])}
+    assert card_line_one(one_side, "How has gold performed against the Nifty over 20 years?") == one_side
+    card = _eco("gdp")
+    assert card_line_one(card, "What is the repo rate?") == card
+    plain = {"kind": "figures", "text": "TCS's revenue rose 8%.\n- Revenue: ₹65,000 Cr"}
+    assert card_line_one(plain, "What was TCS's revenue?") == plain

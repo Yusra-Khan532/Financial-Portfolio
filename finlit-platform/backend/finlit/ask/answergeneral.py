@@ -1505,6 +1505,53 @@ _CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^
                            r"\bside by side from the FinLit Glossary\b", re.I)
 
 
+_CARD_MEANING = re.compile(r"^- (?:What it measures|What it means|How to read it|Basis|Note|Source)s?:", re.I)
+_CARD_POINT = re.compile(r"^- ([^:\[\]]{2,80}):\s(.+)$")
+
+
+def _card_sentence(point: str) -> str:
+    """A card point as a sentence with its subject: "- Unemployment rate: 4.90% (Oct 2026); ... [PLFS / MoSPI]" is "Unemployment rate stood at
+    4.90% (Oct 2026); ... [PLFS / MoSPI]."; a point that is a sentence already keeps its words. Pure."""
+    m = _CARD_POINT.match(point)
+    said = f"{m.group(1)} stood at {m.group(2)}" if m and re.match(r"[-+−]?[₹$€£]?\s?\d", m.group(2)) else point[2:]
+    core = re.sub(r"\s\[[^\]]{1,300}\]$", "", said.rstrip())          # "... +32.0%. [FinLit price history]" ends a sentence already
+    return said if core.rstrip().endswith((".", "!", "?")) else said.rstrip() + "."
+
+
+def card_line_one(card: Optional[Dict[str, Any]], question: str) -> Optional[Dict[str, Any]]:
+    """The coordinator (28 Dec 2026, point 2): a card's header ending in ":" ("From FinLit's India economy page:") never stands in line one.
+    The card's first point that answers the question leads, as a sentence with its subject and date, and the header follows as the scope line;
+    a versus card leads with the point that compares both sides, never one side alone; when no point answers, the card stays as it was.
+    Applied by the answer layer (api), behind ASK_EXPLAIN. Pure: tested."""
+    if not isinstance(card, dict) or not isinstance(card.get("text"), str):
+        return card
+    lines = card["text"].split("\n")
+    at = next((k for k, x in enumerate(lines) if x.strip()), None)
+    if at is None or not lines[at].rstrip().endswith(":") or lines[at].startswith("- "):
+        return card
+    end = at + 1
+    while end < len(lines) and lines[end].startswith("- "):
+        end += 1
+    points = lines[at + 1:end]
+    header = lines[at].rstrip()
+    sides = re.match(r"^(.{2,60}?) (?:against|versus|vs\.?) (?:the )?(.{2,60}?)(?:,|:)", header, re.I)
+    if card.get("kind") == "versus" or sides:
+        names = [re.sub(r"^the\s", "", x.strip().lower()) for x in sides.groups()] if sides else []
+        pick = next((x for x in points if names and all(n in x.lower() for n in names) and x.count("%") >= 2), None)
+    else:
+        asked = _stems(question) - _GENERAL
+        scored = [(len(asked & _stems((_CARD_POINT.match(x) or re.match(r"(.*)", x)).group(1))), k) for k, x in enumerate(points)
+                  if not _CARD_MEANING.match(x)]
+        best = max(scored, default=(0, -1))
+        pick = points[best[1]] if best[0] > 0 else None
+    if not pick:
+        return card
+    scope = header[:-1].rstrip() + "."
+    rest = [x for x in points if x is not pick]
+    text = "\n".join(lines[:at] + [_card_sentence(pick), "", scope] + rest + lines[end:])
+    return {**card, "text": text}
+
+
 def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
     """With the explained answers on, a designed answer wins over a plain card (the coordinator, 27 Dec 2026, 16:01): a Glossary card (one
     meaning, or meanings side by side) gives way, and so does any card whose line one repeats the question, is a heading ("Key highlights:
