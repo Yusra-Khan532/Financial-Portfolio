@@ -989,22 +989,20 @@ def test_brent_comes_from_the_macro_page_when_the_world_screen_holds_none():
     assert brent_tile(own, macro_data) is own and brent_tile(own, {"brent": {"value": 92.14}}) is own
 
 
-def test_new_age_tech_ipos_are_listed_by_the_exchanges_own_sector_and_say_so():
-    # the coordinator's point 3, ruling 3 (VCS-16): "new-age tech" is no FinLit tag: listed by the exchange's sector, said so, never our pick
+def test_new_age_tech_ipos_get_the_years_listings_as_a_whole_and_say_they_are_not_sorted_by_it():
+    # the coordinator's point 3, ruling 3, condition 2 (VCS-16): the IPO record carries the source's own sector, no "new-age tech" tag,
+    # so the year's listings as a whole, with "FinLit doesn't sort IPOs by new-age tech" in line one; ipo_ask still reads no kind
     import datetime as _dt
-    from finlit.ask.ladder import ipo_ask, ipo_lines
-    ask = ipo_ask("How have Indian new-age tech IPOs performed after listing?")
-    assert ask == {"kind": "after", "sme": False, "sector": "tech"}
-    items = [{"name": "Web Co", "status": "listed", "board": "mainboard", "sector": "Internet & Catalogue Retail", "listingDate": "2026-03-02",
-              "listingPct": 12.5, "sinceIpoPct": -8.0, "lastDay": "2026-12-24"},
-             {"name": "Steel Co", "status": "listed", "board": "mainboard", "sector": "Iron & Steel", "listingDate": "2026-04-02", "listingPct": 5.0}]
-    out = ipo_lines(ask, {"items": items}, _dt.date(2026, 12, 28))
-    assert out[0].startswith('- "New-age tech" is not a category FinLit or the exchanges tag') and "1 mainboard issue, 1 listed above" in out[0]
-    assert out[2] == "- Web Co (Internet & Catalogue Retail, listed 2026-03-02): listing +12.50% on the issue price, -8.00% at the close of 2026-12-24."
-    assert not any("Steel Co" in x for x in out)
-    # near misses: a period-less "how have IPOs done" with no kind still reads nothing; advice still reads nothing
-    assert ipo_ask("How have IPOs done after listing?") is None and ipo_ask("Should I apply for new-age tech IPOs after listing?") is None
-
+    from finlit.ask.ladder import ipo_ask, ipo_kind_ask, ipo_lines
+    q = "How have Indian new-age tech IPOs performed after listing?"
+    assert ipo_ask(q) is None and ipo_kind_ask(q) == {"kind": "after", "sme": False, "unsorted": "new-age tech"}
+    items = [{"name": "A", "status": "listed", "board": "mainboard", "listingDate": "2026-03-02", "listingPct": 12.5, "issueSizeCr": 900},
+             {"name": "B", "status": "listed", "board": "mainboard", "listingDate": "2026-05-02", "listingPct": -3.0, "issueSizeCr": 400}]
+    out = ipo_lines(ipo_kind_ask(q), {"items": items}, _dt.date(2026, 12, 28))
+    assert out[0].startswith("- FinLit doesn't sort IPOs by new-age tech; across all 2 mainboard IPOs listed in 2026")
+    # near misses: a kind it has no word for, advice, and a period-only question (ipo_ask's own)
+    assert ipo_kind_ask("How have family-owned companies' IPOs performed after listing?") is None
+    assert ipo_kind_ask("Should I apply for new-age tech IPOs?") is None and ipo_kind_ask("How have this year's IPOs done after listing?") is None
 
 def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held():
     # the coordinator's point 3, ruling 3 (M6-20): FPI flows by sector only; domestic institutions not published by sector

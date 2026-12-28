@@ -2320,15 +2320,28 @@ def ipo_ask(question: str) -> Optional[Dict[str, Any]]:
     if name and name.split()[0].lower() not in ("which", "what", "how", "the", "sme", "mainboard", "upcoming", "open", "new", "recent", "list", "show"):
         return {"kind": "one", "name": name, "sme": sme}
     if _IPO_AFTER.search(q):        # a period is needed (DEA-07 "this year's"); a kind of company ("new-age tech", VCS-16) is not held by kind
-        if re.search(r"\bnew[- ]age\b|\btech(?:nology)?\b|\binternet\b|\bstart-?ups?\b", q, re.I):
-            # the coordinator (28 Dec 2026, point 3, ruling 3): "new-age tech" is no FinLit tag: listed by the exchange's own sector, said so
-            return {"kind": "after", "sme": sme, "sector": "tech"}
-        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I):
+        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I) and not re.search(r"\bnew[- ]age\b|\btech\b", q, re.I):
             return {"kind": "after", "sme": sme}
         return None
     if _IPO_SOON.search(q):
         return {"kind": "soon", "week": bool(re.search(r"\bthis week\b|\bnext (?:7|seven) days\b", q, re.I)), "sme": sme}
     return None
+
+
+# WRITER (the coordinator, 28 Dec 2026, point 3, ruling 3 and its condition 2): "How have Indian new-age tech IPOs performed after listing?"
+# (VCS-16). FinLit's IPO record carries the IPO source's own sector label, not a "new-age tech" tag, so the issues are not sorted by that kind:
+# the year's listings as a whole are given, and line one says FinLit doesn't sort IPOs by it. ipo_ask itself still reads no kind of company.
+_IPO_KIND = re.compile(r"\b(new[- ]age tech(?:nology)?|new[- ]age|tech(?:nology)?|internet|start-?ups?|consumer tech|fintech)\b", re.I)
+
+
+def ipo_kind_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "after", "sme", "unsorted": the kind named} for how one kind of company's IPOs did after listing, which FinLit doesn't sort
+    by; None otherwise (ipo_ask reads the rest). Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _IPO.search(q) or _IPO_NOT.search(q) or not _IPO_AFTER.search(q) or ipo_ask(q) is not None:
+        return None
+    m = _IPO_KIND.search(q)
+    return {"kind": "after", "sme": bool(re.search(r"\bsme\b", q, re.I)), "unsorted": m.group(1).lower()} if m else None
 
 
 def _ipo_money(x: Any) -> str:
@@ -2348,30 +2361,6 @@ def _ipo_terms(r: Dict[str, Any]) -> str:
         parts = [x for x in parts if x]
         bits.append(f"size {_ipo_money(r['issueSizeCr'])}" + (f" ({', '.join(parts)})" if parts else ""))
     return ", ".join(bits)
-
-
-_IPO_TECH_SECTOR = re.compile(r"\b(?:it|information technology|software|internet|technology|e-?commerce|fintech|computers?|digital)\b", re.I)
-
-
-def _ipo_tech_lines(rows: Sequence[Dict[str, Any]], board: str, d: Any, src: str) -> List[str]:
-    """Listed issues whose exchange sector names technology, each with its listing-day move and its move since the issue at the latest close;
-    "new-age tech" is no FinLit or exchange tag, so the list is by the exchange's sector and says so; never FinLit's own pick. Pure: tested."""
-    note = ("\"New-age tech\" is not a category FinLit or the exchanges tag, so these are the listed issues whose exchange sector names "
-            "technology (IT, software, internet, e-commerce)")
-    pick = [r for r in rows if r.get("status") == "listed" and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))
-            and _IPO_TECH_SECTOR.search(str(r.get("sector") or ""))]
-    if not pick:
-        return [f"- {note}; FinLit's IPO record holds none with its listing figures (as of {d.day} {d:%b %Y}); nothing is guessed (finlitventures.com/ipo)."]
-    pick.sort(key=lambda r: str(r.get("listingDate") or ""), reverse=True)
-    since = [r for r in pick if isinstance(r.get("sinceIpoPct"), (int, float))]
-    out = [f"- {note}, from {src}: {len(pick)} {board} issue{'s' if len(pick) != 1 else ''}, {sum(1 for r in pick if r['listingPct'] > 0)} listed above "
-           f"the issue price" + (f"; at the latest close, {sum(1 for r in since if r['sinceIpoPct'] > 0)} of {len(since)} were above it" if since else "")
-           + ". Past listings do not say how the next will do."]
-    out.append(f"- The {min(IPOS_SHOWN, len(pick))} most recent:")
-    for r in pick[:IPOS_SHOWN]:
-        out.append(f"- {r['name']} ({r.get('sector')}, listed {r.get('listingDate')}): listing {r['listingPct']:+.2f}% on the issue price"
-                   + (f", {r['sinceIpoPct']:+.2f}% at the close of {r['lastDay']}" if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
-    return out
 
 
 def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Optional[Any] = None) -> List[str]:
@@ -2416,17 +2405,17 @@ def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Option
         for r in pick[:IPOS_SHOWN]:
             out.append(f"- {r['name']}: {r.get('status')}, bidding {r.get('openDate')} to {r.get('closeDate')}" + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "") + ".")
         return out
-    if ask.get("sector") == "tech":
-        return _ipo_tech_lines(rows, board, d, src)
     year = [r for r in rows if r.get("status") == "listed" and str(r.get("listingDate") or "")[:4] == str(d.year)
             and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))]
     if not year:
-        return [f"- FinLit's IPO record holds no {board} IPO listed in {d.year} with its listing figures; nothing is guessed (finlitventures.com/ipo)."]
+        return [(f"- FinLit doesn't sort IPOs by {ask['unsorted']}, and its" if ask.get("unsorted") else "- FinLit's")
+                + f" IPO record holds no {board} IPO listed in {d.year} with its listing figures; nothing is guessed (finlitventures.com/ipo)."]
     gains = sorted(r["listingPct"] for r in year)
     mid = gains[len(gains) // 2] if len(gains) % 2 else (gains[len(gains) // 2 - 1] + gains[len(gains) // 2]) / 2
     since = [r for r in year if isinstance(r.get("sinceIpoPct"), (int, float))]
     above = sum(1 for r in since if r["sinceIpoPct"] > 0)
-    out = [f"- {len(year)} {board} IPOs listed in {d.year} to {d.day} {d:%b %Y}, from {src}: {sum(1 for g in gains if g > 0)} listed above their "
+    unsorted = f"FinLit doesn't sort IPOs by {ask['unsorted']}; across all " if ask.get("unsorted") else ""
+    out = [f"- {unsorted}{len(year)} {board} IPOs listed in {d.year} to {d.day} {d:%b %Y}, from {src}: {sum(1 for g in gains if g > 0)} listed above their "
            f"issue price and {sum(1 for g in gains if g < 0)} below; the median listing-day gain was {mid:+.2f}%"
            + (f"; at their latest close, {above} of {len(since)} were above the issue price" if since else "") + ". Past listings do not say how the next will do."]
     year.sort(key=lambda r: -(r.get("issueSizeCr") or 0))
@@ -4058,7 +4047,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "list_etfs", "data": {"lines": lines}}), "error": False}
     if etfy:
         jobs.insert(0, ("list_etfs", {"category": etfy["category"]}, etf_job()))
-    ipoy = ipo_ask(question) if hasattr(gw, "json") else None
+    ipoy = (ipo_ask(question) or ipo_kind_ask(question)) if hasattr(gw, "json") else None
 
     async def ipo_job() -> Dict[str, Any]:
         try:
