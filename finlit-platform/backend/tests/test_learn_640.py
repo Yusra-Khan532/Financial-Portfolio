@@ -26,8 +26,8 @@ PSB = content.PSB
 AD = content.AD
 ALLOW = checks.ALLOW
 pg = pytest.mark.integration
-# Concept docs numbered past B94: B95-B97 are taken by open pull requests, so the beginners' batch (26 Dec 2026) starts at B98
-LATER_B = ["B98", "B99", "B100"]
+# Concept docs numbered past B94: B95-B97 are taken by open pull requests, so the beginners' batch (26 Dec 2026) starts at B98; B101 and B102: batch 3 (27 Dec 2026)
+LATER_B = ["B98", "B99", "B100", "B101", "B102"]
 BY_NUMBER = lambda doc_id: (len(doc_id), doc_id)          # ids sort by number: as text, "B100" falls between "B10" and "B11", which is not how the hub lists docs (content.ECON_GROUPS, B100 after B99)
 
 
@@ -47,7 +47,7 @@ def checked(doc_id, view="quick"):
 def test_the_tree_is_12_22_59_197_from_the_nse_file_with_no_duplicate_address():
     docs = tree.doc_list()
     assert tree.counts(list(docs)) == {"macro": 12, "sector": 22, "industry": 59, "sub": 197}
-    assert len(docs) == 439          # the pack's 383 pages and the repo's 56 concept docs (B42-B94, B98-B100)
+    assert len(docs) == 441          # the pack's 383 pages and the repo's 58 concept docs (B42-B94, B98-B102)
     assert not [s for s, n in Counter(d["slug"] for d in docs).items() if n > 1]
     for d in docs:      # the slug rule, and no reserved name directly under /learn or /learn/sectors
         parts = d["slug"].split("/")
@@ -78,9 +78,9 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     p1 = tree.phase1()
     # 21 Dec 2026 (the owner): D45, Connect AI assistants, is written but kept unpublished while /mcp is for administrators only (tree.UNPUBLISHED)
     assert set(tree.UNPUBLISHED) == {"D45"}
-    assert len(tree.doc_list()) == 439 and len(p1) == 439 - len(tree.UNPUBLISHED)       # 383 pack pages + 56 concept docs
+    assert len(tree.doc_list()) == 441 and len(p1) == 441 - len(tree.UNPUBLISHED)       # 383 pack pages + 58 concept docs
     fam = Counter(d["family"] for d in tree.doc_list())
-    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 97, "C": 7, "D": 45}
+    assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 99, "C": 7, "D": 45}
     assert Counter(d["family"] for d in p1)["D"] == 44
     assert sorted((d["doc_id"] for d in p1 if d["family"] == "B"), key=BY_NUMBER) == [f"B{i:02d}" for i in range(1, 95)] + LATER_B
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "C") == [f"C{i:02d}" for i in range(1, 8)]
@@ -127,7 +127,7 @@ def test_the_doc_list_csv_is_the_packs_and_its_search_words_reach_search():
 
 def test_economy_groups_hold_all_41_docs_once_in_the_previews_order():
     ids = [i for _, g in content.ECON_GROUPS for i in g]          # the pack's 41 and the repo's concept docs B42-B52
-    assert sorted(ids, key=BY_NUMBER) == [f"B{i:02d}" for i in range(1, 95)] + LATER_B and len(ids) == len(set(ids)) == 97
+    assert sorted(ids, key=BY_NUMBER) == [f"B{i:02d}" for i in range(1, 95)] + LATER_B and len(ids) == len(set(ids)) == 99
     assert content.GROUP_OF["B42"] == content.GROUP_OF["B43"] == "RBI and rates"
     assert {content.GROUP_OF[f"B{i}"] for i in (44, 45, 46, 47, 52)} == {"Rules for investors"}
     assert [content.GROUP_OF[f"B{i}"] for i in range(48, 52)] == ["Inflation", "Banks and jobs", "World", "Trade and the rupee"]
@@ -269,7 +269,7 @@ async def _seed(store):  # noqa: F811
 @pg
 async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa: F811
     got = await _seed(store)
-    assert got["docs"] == 439 and got["held"] == 0 and got["changes"] > 0
+    assert got["docs"] == 441 and got["held"] == 0 and got["changes"] > 0
     async with store.pool.acquire() as conn:
         lv = dict(await conn.fetch("SELECT level, count(*) FROM doc GROUP BY level"))
         assert (lv["macro"], lv["sector"], lv["industry"], lv["sub"]) == (12, 22, 59, 197)
@@ -289,7 +289,7 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         extra_full = [d for d in pack.deep_ids() if (d, "full") not in pack._index()]
         assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589 + len(extra_full) + len(pack.concept_files())
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
-        assert fam == {"A": 290, "B": 97, "C": 7, "D": 44}   # B42-B57: concept docs; 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
+        assert fam == {"A": 290, "B": 99, "C": 7, "D": 44}   # B42-B57: concept docs; 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
         ver = await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3")
     again = await loader.sync(store.pool)
@@ -394,9 +394,9 @@ async def test_moving_now_is_platinum_only(app):  # noqa: F811
         hub = (await c.get("/api/learn/hub")).json()
     assert hub["moving_now"] == {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
     assert len(hub["macros"]) == 12 and sum(len(s["industries"]) for m in hub["macros"] for s in m["sectors"]) == 59
-    assert hub["families"] == {"industries": 290, "economy": 97, "indices": 7, "tools": 45}
-    assert hub["published"] == {"industries": 290, "economy": 97, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
-    assert sum(len(g["docs"]) for g in hub["economy"]) == 97 and all(x["to"] for g in hub["economy"] for x in g["docs"])
+    assert hub["families"] == {"industries": 290, "economy": 99, "indices": 7, "tools": 45}
+    assert hub["published"] == {"industries": 290, "economy": 99, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
+    assert sum(len(g["docs"]) for g in hub["economy"]) == 99 and all(x["to"] for g in hub["economy"] for x in g["docs"])
     assert [x["to"] for x in hub["indices"]][:2] == ["/learn/indices/nifty-50", "/learn/indices/sensex"] and len(hub["indices"]) == 7
     assert len(hub["tools"]) == 44 and all(t["doc_id"] != "D45" for t in hub["tools"]) and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
     assert hub["for_you"]["signed_in"] is False

@@ -28,6 +28,8 @@ ASKED = {
     "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?", "BEG-R024": "What is a market order, and what is a limit order?"},
     "B99": {"BEG-R005": "What is the difference between saving and investing?", "BEG-R006": "What is risk, and why does a higher return come with more risk?", "BEG-R007": "What is an emergency fund, and how big should it be?", "BEG-R012": "Why should I diversify, and how does it lower risk?", "BEG-R015": "What are the risks of small caps?"},
     "B100": {"BEG-R022": "What is ROE, and what is ROCE?", "BEG-R023": "What is book value, and what is price-to-book?", "BEG-R021": "What is the difference between profit and cash flow?", "BEG-R020": "What is a cash flow statement, and why is cash different from profit?", "BEG-R016": "What is the difference between equity and debt?"},
+    "B101": {"BEG-S01": "What counts as a small cap in India?", "BEG-S02": "Why do small-cap shares fall more?", "BEG-S03": "What does thin trading mean for a small-cap share?", "BEG-S04": "Are small caps expensive?", "BEG-S05": "Can a single company's shares do worse than the small-cap index?"},
+    "B102": {"BEG-T01": "What is a REIT payout made of?", "BEG-T02": "How is a REIT payout taxed?", "BEG-T03": "What is a return of capital in a REIT payout?", "BEG-T04": "How is a REIT payout different from fixed deposit interest?", "BEG-T05": "Is a REIT insured like a bank deposit?", "BEG-T06": "How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
     "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
@@ -133,8 +135,10 @@ NEXT_RELEASE = {
     "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B99": date(2027, 1, 10),     # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E, via C06; the coordinator, 27 Dec 2026)
+    "B101": date(2027, 1, 10),    # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E and volatility, via C06)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B99"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B102"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
@@ -247,7 +251,7 @@ def test_the_members_questions_are_asked_word_for_word_and_answered(doc_id):
 
 @pg
 async def test_each_question_finds_its_own_answer_first_in_learn_search(store):  # noqa: F811
-    assert len(BEGINNER_FIRST) == 21          # batch 1: 13; batch 2: 8
+    assert len(BEGINNER_FIRST) == 32          # batch 1: 13; batch 2: 8; batch 3 (B101, B102): 11
     got = await _seed(store)
     assert got["held"] == 0
     async with store.pool.acquire() as conn:
@@ -273,6 +277,15 @@ def test_no_concept_doc_serves_figures_past_their_next_release():
         "every concept doc is either in NEXT_RELEASE or in UNSCHEDULED"
     for doc_id, due in NEXT_RELEASE.items():
         assert today <= due + GRACE, f"{doc_id}: its figures were due for an update on {due:%d %b %Y}; refresh the doc and NEXT_RELEASE"
+
+
+def test_a_doc_with_a_next_release_says_so_on_its_page():
+    """The coordinator (27 Dec 2026): B99 was due on 10 Jan 2027 in NEXT_RELEASE while its page said "Next release: A method; no data to refresh".
+    A doc with a date here never tells the reader its figures do not change."""
+    for doc_id in NEXT_RELEASE:
+        line = re.search(r"Next release <b>(.*?)</b>", pack.doc(doc_id, "quick").get("meta") or "")
+        if line:
+            assert not re.search(r"no data to refresh|fixed history|rules change only", line.group(1), re.I), (doc_id, line.group(1))
 
 
 @pytest.mark.parametrize("doc_id", sorted(CALENDARS))
