@@ -24,6 +24,12 @@ const chg = (a: number | null | undefined, b: number | null | undefined) => (a =
 const ratio = (a: (number | null)[], b: (number | null)[]) => a.map((x, i) => (x != null && b[i] && (b[i] as number) > 0 ? (x / (b[i] as number)) * 100 : null));   // task #789: no margin over a negative revenue
 // developer file 45 (founder, 27 Nov 2026: "too many colours? yes"): a chart of one line of this company is blue; a second line beside it is the palette's
 // second colour. The quarter tiles and the trend cards had four colours (green, blue, orange, violet) for single lines with no meaning between them.
+/** Task #660 (X9): on a wide screen the open chart moves to the first row, so the page follows it (and its small place again when it shrinks). On a phone
+ *  the chart stays where it is and nothing scrolls. */
+function keepInView(btn: HTMLElement) {
+  if (typeof matchMedia !== "function" || matchMedia("(max-width: 760px)").matches) return;
+  requestAnimationFrame(() => btn.closest(".tr-c")?.scrollIntoView?.({ block: "nearest" }));
+}
 const ONE = "var(--c1)", TWO = "var(--c2)";
 
 function Delta({ v, label }: { v: number | null; label: string }) {
@@ -288,7 +294,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         return (
           <div className={"card tr-c" + (open ? " big" : "") + (span > 1 ? " tr-span" : "")} key={c.id} style={span > 1 ? { gridColumn: `span ${span}` } : undefined}>
             <div className="tr-h"><h3>{c.title} <ChartHelp id={"trend-" + c.id} /></h3>{c.annualOnly && mode === "q" && <span className="chip ghost">Annual</span>}
-              <button type="button" className="tr-x" aria-label={open ? `Shrink ${c.title}` : `Expand ${c.title}`} aria-expanded={open} title={open ? "Shrink chart (Esc)" : "Expand chart"} onClick={() => setBig(open ? null : c.id)}><Icon name="arrow" /></button></div>
+              <button type="button" className="tr-x" aria-label={open ? `Shrink ${c.title}` : `Expand ${c.title}`} aria-expanded={open} title={open ? "Shrink chart (Esc)" : "Expand chart"} onClick={(e) => { setBig(open ? null : c.id); keepInView(e.currentTarget); }}><Icon name="arrow" /></button></div>
             {single && (li >= 0 ? <>
               <div className="tr-v">{money(v0[li] as number)}</div>
               <div className="tr-b">{bd && <span className={"tr-bd " + bd.tone} title={bd.title}>{ARROW[bd.tone] && <span aria-hidden="true">{ARROW[bd.tone]} </span>}{bd.text}</span>}<span className="tr-per">{shortPeriod(d.labels[li])}</span></div></>

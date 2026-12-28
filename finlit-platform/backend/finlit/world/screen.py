@@ -647,14 +647,21 @@ async def load_live(conn, symbols: Iterable[str]) -> Dict[Tuple[str, str], Dict[
     return out
 
 
-NIFTY_MAX_D = 5      # the Nifty 50 close GIFT Nifty is compared with: at most this many days old (a long weekend with a holiday)
+def nifty_session(now: datetime) -> date:
+    """The last completed NSE session: the only Nifty 50 close GIFT Nifty is compared with (task #660, W4: on the evening of 28 Dec 2026 the gap was
+    still worked out from the close of 24 Dec, because any close up to five days old was taken)."""
+    from ..jobs.schedule import expected_session
+    from ..sector_job import trading_day_on_or_before
+    return trading_day_on_or_before(expected_session(now))
+
+
 
 
 def gift_block(g: Dict[str, Any], proxies: List[Dict[str, Any]], gauge: Optional[Dict[str, Any]], nifty: Optional[Tuple[date, float]],
-               now: datetime) -> Dict[str, Any]:
+               now: datetime, session: Optional[date] = None) -> Dict[str, Any]:
     """GIFT Nifty with the stale rule (D59): a last trade more than GIFT_STALE_MIN old (or only a settlement) shows the overnight India proxies
-    beside it, the gauge and each instrument's move; the gap to the Nifty 50's last close is worked out when both are there and that close is at
-    most NIFTY_MAX_D days old (else the reason, `vsNiftyWhy`)."""
+    beside it, the gauge and each instrument's move; the gap is worked out against the Nifty 50's close of the last
+    completed session only (`session`, by default nifty_session), and never from a GIFT settlement older than that close (else the reason, `vsNiftyWhy`)."""
     out = dict(g)
     age = None
     if g.get("asOfKind") == "time" and g.get("asOf"):
@@ -670,13 +677,18 @@ def gift_block(g: Dict[str, Any], proxies: List[Dict[str, Any]], gauge: Optional
                                  "the Nifty's open."),
                         "gauge": gauge, "rows": [{k: p.get(k) for k in ("key", "label", "value", "unit", "d1", "state", "asOf", "asOfKind", "source", "delay", "why")}
                                                  for p in proxies]}
-    if g.get("value") is not None and nifty and (now.date() - nifty[0]).days > NIFTY_MAX_D:
-        out["vsNiftyWhy"] = (f"The Nifty 50's last close in FinLit's index store is from {nifty[0].day} {nifty[0]:%b %Y}, more than {NIFTY_MAX_D} days "
-                             "old, so no gap is worked out.")
+    want = session or nifty_session(now)
+    if g.get("value") is not None and (not nifty or nifty[0] < want):
+        out["vsNiftyWhy"] = (f"The Nifty 50's close of {want.day} {want:%b %Y} is not in FinLit's store yet"
+                             + (f" (the last one held is of {nifty[0].day} {nifty[0]:%b %Y})" if nifty else "") + ", so no gap is worked out.")
+    elif g.get("value") is not None and nifty and g.get("asOfKind") == "day" and str(g.get("asOf") or "")[:10] < nifty[0].isoformat():
+        d = date.fromisoformat(str(g["asOf"])[:10])
+        out["vsNiftyWhy"] = (f"GIFT Nifty's price here is the settlement of {d.day} {d:%b %Y}, older than the Nifty 50's close of {nifty[0].day} "
+                             f"{nifty[0]:%b %Y}, so no gap is worked out.")
     elif g.get("value") is not None and nifty:
         out["vsNifty"] = {"niftyClose": nifty[1], "niftyDate": nifty[0].isoformat(), "gap": round(g["value"] - nifty[1], 2),
                           "gapPct": round((g["value"] / nifty[1] - 1) * 100, 2),
-                          "note": ("The gap between GIFT Nifty and the Nifty 50's last close (FinLit's index store). A futures price includes the cost of "
+                          "note": ("The gap between GIFT Nifty and the Nifty 50's last close. A futures price includes the cost of "
                                    "carrying the position to expiry, so the two differ even on a quiet day.")}
     return out
 
@@ -734,9 +746,11 @@ def em_tile(iso: str) -> Dict[str, Any]:
     return _t(f"em_{iso.lower()}", iname, "em", name, "pts", ((Y, f"em_{iso.lower()}", f"index level ({ysym})"),), EM_LINE, "fpi-flows")
 
 
-async def board(conn, reg: Dict[str, Dict[str, Any]], now: datetime, env: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
+async def board(conn, reg: Dict[str, Dict[str, Any]], now: datetime, env: Optional[Mapping[str, str]] = None,
+                nifty_close: Optional[Tuple[date, float]] = None) -> Dict[str, Any]:
     """The whole screen, read from the store: tiles by tab, GIFT Nifty with its proxies, the ADR table, FinLit's gauges and the emerging-markets
-    table, with the sources in use and when the job last ran."""
+    table, with the sources in use and when the job last ran. `nifty_close`: the last session's close as the Dashboard shows it, when
+    the caller holds it; it stands before the index store's, which is filled later in the evening."""
     from ..macro import get_meta
     meta = (await get_meta(conn, META)) or {}
     why_of = {FEED_OF[k]: v for k, v in (meta.get("why") or {}).items() if k in FEED_OF}
@@ -753,6 +767,8 @@ async def board(conn, reg: Dict[str, Dict[str, Any]], now: datetime, env: Option
     gauge_by = {g["id"]: g for g in gauges}
     nifty_pts = await G.index_closes(conn, now.date() - timedelta(days=10))
     nifty = max(nifty_pts.items()) if nifty_pts else None
+    if nifty_close and (nifty is None or nifty_close[0] >= nifty[0]):
+        nifty = nifty_close
     gift = gift_block(serve(GIFT, live, daily, reg, now, why_of, env), [by_key[k] for k in PROXIES], gauge_by.get("overnight_india"), nifty, now)
     adr_row = await conn.fetchrow("SELECT date, inputs FROM world_gauges WHERE gauge = 'adr_premium' AND version = $1 ORDER BY date DESC LIMIT 1",
                                   G.BY_ID["adr_premium"].version)

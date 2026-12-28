@@ -1,6 +1,10 @@
 /* Task #804 (FinLit AI D5): the research reports page (pages/ResearchReports.tsx). Scoped rsr- classes, tokens only. */
 .rsr { display: grid; gap: 16px; }
 .rsr-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
+/* task #660 (X3): the three choices need 382 px in one row, so they wrap on a small phone; the chosen one wears the site's own "selected" look */
+.rsr-form .seg { flex: 0 1 auto; flex-wrap: wrap; max-width: 100%; }
+.rsr-form .seg button[aria-checked="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); }
+.rsr-picked { display: flex; flex-wrap: wrap; gap: 6px; }
 .rsr-field { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--muted); min-width: 0; flex: 1 1 220px; }
 .rsr-field input, .rsr-field select { min-width: 0; width: 100%; }
 .rsr-err { flex-basis: 100%; margin: 0; color: var(--loss); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
