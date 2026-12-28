@@ -213,5 +213,5 @@ def test_could_not_read_is_said_only_when_a_read_failed():
     q = "What is the implied volatility of Vega Paints options before results?"
     firm, _ = ladder.have_text(q, [], written=False)
     failed, _ = ladder.have_text(q, [], written=False, read_failed=True)
-    assert "could not read it just now" not in firm
-    assert "could not read" in failed or "couldn't read" in failed
+    assert "could not read it just now" not in firm and "It may not be in the filings and data FinLit keeps. Nothing is guessed." in firm
+    assert "It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed." in failed
