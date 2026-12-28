@@ -129,7 +129,7 @@
     "30 Dec 2024",
     "for an hour",
     "for two hours",
-    "15-minute pre-open call auction",
+    "The last 15 minutes of each halt",
     "dynamic price bands at 10% of the previous close",
     "between ₹190 and ₹210"
    ],
@@ -184,14 +184,14 @@
    ],
    "facts": [
     "invoke the pledge",
-    "No limit on how much a promoter may pledge is held anywhere on FinLit",
+    "FinLit has no rule that sets a limit on it",
     "within seven working days",
     "as amended up to 5 Dec 2025",
     "pledged 40% of their holding",
     "their stake falls to 40%",
     "every quarter"
    ],
-   "first": "A promoter pledge is a company's promoters putting up their shares as security for a loan; if the share price falls and the loan is not topped up or repaid, the lender can invoke the pledge and take the shares, cutting the promoters' stake."
+   "first": "A promoter pledge is a promoter's shares put up as security for a loan, which the lender can take if the loan isn't repaid; FinLit has no rule that sets a limit on it."
   },
   {
    "id": "BGB-12",
@@ -269,7 +269,11 @@
     "from 31 Jan 2025",
     "as on 31 Dec 2024",
     "100 at a time",
-    "from 1 May 2025"
+    "from 1 May 2025",
+    "1 Nov 2025",
+    "29 Apr 2025",
+    "30 Oct 2025",
+    "no later T+0 circular on 28 Dec 2026"
    ],
    "first": "T+0 settlement, or same-day settlement, means a share trade settles the same day, with shares and money changing hands on the trade date rather than the next working day; in India it is an optional cycle that runs alongside the standard T+1."
   }

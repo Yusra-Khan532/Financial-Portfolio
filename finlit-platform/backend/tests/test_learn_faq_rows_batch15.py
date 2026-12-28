@@ -123,7 +123,7 @@ def test_the_skip_for_a_sip_with_an_example_holds():
 
 def test_no_row_states_a_limit_on_pledges_or_a_muhurat_time():
     _, rows = _rows_of(_concept("B93"))
-    assert "No limit on how much a promoter may pledge is held anywhere on FinLit" in rows["What is a promoter pledge, and is there a limit?"]
+    assert "FinLit has no rule that sets a limit on it" in rows["What is a promoter pledge, and is there a limit?"]
     assert not any("muhurat" in a.lower() for a in rows.values())
 
 
