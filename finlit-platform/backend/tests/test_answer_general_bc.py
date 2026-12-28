@@ -982,8 +982,8 @@ def test_the_market_after_the_last_rbi_cuts_is_read_from_decisions_and_closes():
     out = cuts_lines({"n": 5}, decisions, {"rows": rows})
     assert out[0].endswith("FinLit's RBI decisions hold 2, not 5:") and "1 trading day and 1 month later" in out[0]
     # the coordinator (28 Dec 2026, point 6): the finding leads, counts only, no average
-    assert out[1] == ("- After the RBI's last 2 repo-rate cuts, the Nifty 50 closed higher 1 trading day later after 2 of 2 and 1 month later "
-                      "after 2 of 2 (finlitventures.com/macro).")
+    assert out[1] == "- After the RBI's last 2 repo-rate cuts, the Nifty 50 was higher a day later after 2 of 2, and higher a month later after 2 (finlitventures.com/macro)."
+    assert "cuts (6 Jun 2025 to 5 Dec 2025), from" in out[0]
     assert out[2].startswith("- 5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day +") and "1 month +" in out[2]
     assert out[3].startswith("- 6 Jun 2025: repo rate cut 50 basis points") and len(out) == 5 and "average" not in " ".join(out[:4])
     # a cut older than the closes held: said, never guessed
@@ -1167,8 +1167,16 @@ def test_m6_13_a_share_asked_and_not_held_is_said_first_and_a_rule_line_never_le
             "patented drugs and leaves generics out." + cite)
     held = "- Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%." + cite
     out = ladder.share_lead(["From FinLit Learn:", rule, held], q)
-    assert out[1].startswith("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; what it holds: "
-                             "Revenue of the 25 largest drugmakers rose 12.7%") and out[2] == rule
+    # the coordinator (28 Dec 2026): revenue growth is not about the US, so it is never "what it holds"; nothing about the US held: the first
+    # half and the page
+    assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; FinLit Learn's page on "
+                      "Pharmaceuticals & Biotechnology is at finlitventures.com/learn/sectors/healthcare/x.") and out[2:] == [rule, held]
+    us = "- US sales at the four large makers that report them ranged from −23% (Dr Reddy's) to +25% (Aurobindo) in Jul–Sep 2026." + cite
+    out = ladder.share_lead(["From FinLit Learn:", rule, held, us], q)
+    assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; what it holds: US sales at "
+                      "the four large makers that report them ranged from −23% (Dr Reddy's) to +25% (Aurobindo) in Jul–Sep 2026." + cite)
+    lower = ladder.share_lead(["From FinLit Learn:", rule, "- Sales in the US fell 8% at Sun Pharma." + cite], q)[1]
+    assert "what it holds: sales in the US fell 8%" in lower                              # no capital after "what it holds:"
     lines, _ = ladder.head_lead(["From FinLit Learn:", held, rule], q)
     assert lines[1] == held                                                 # "generics" in a rule line is no reason to lead
     shared = "- Exports made up 41% of revenue in FY26." + cite
@@ -1215,9 +1223,9 @@ def test_point_6_and_7_the_finding_or_what_is_not_held_leads(monkeypatch):
               "matched": 2, "acrossTheIndex": {"fii": {"companies": 2, "rose": 1, "fell": 1, "unchanged": 0, "medianChangePts": -0.05}},
               "source": "filings", "asOf": "28 Dec 2026"}
     lines = ladder.ownership_lines(screen)
-    assert not any("Conditions" in x for x in lines) and sum("Across the" in x for x in lines) == 1
-    assert lines[1] == ("- Across the NIFTY IT, FII/FPI: rose at 1, fell at 1, unchanged at 0 of 2 companies; median change −0.05 pts; the largest move: "
-                        "A Ltd (AL), 12.50% → 11.00% (−1.50 pts).")
+    assert not any("Conditions" in x or "Across the" in x for x in lines)
+    assert lines[1] == ("- Foreign investors' holding rose at 1, fell at 1 and didn't change at 0 of the 2 Nifty IT companies FinLit has figures for (the "
+                        "index has 3); the median change was −0.05 pts; the largest move was A Ltd's, 12.50% → 11.00% (−1.50 pts).")
     tile = {"key": "brent", "label": "Brent crude", "value": 92.14, "unit": "US$/bbl", "source": "EIA daily spot price", "asOf": "2026-11-11"}
     mask = {"keys": ["brent"], "kind": "level", "why": True}
     monkeypatch.setenv(explain.ENV, "on")

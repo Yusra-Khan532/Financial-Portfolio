@@ -1579,9 +1579,13 @@ def ownership_lines(d: Dict[str, Any]) -> List[str]:
                 continue
             med = b.get("medianChangePts")
             top = next((m for m in matches if isinstance(m.get(h), list) and len(m[h]) == 3), None)
-            out.append(f"- Across the {idx.get('name')}, {short.get(h, h)}: rose at {b.get('rose')}, fell at {b.get('fell')}, unchanged at "
-                       f"{b.get('unchanged')} of {b.get('companies')} companies" + (f"; median change {_pts(float(med))}" if isinstance(med, (int, float)) else "")
-                       + (f"; the largest move: {top.get('name') or top.get('symbol')} ({top.get('symbol')}), {top[h][0]:.2f}% → {top[h][1]:.2f}% "
+            who = {"FII/FPI": "Foreign investors'", "DII": "Domestic institutions'"}.get(short.get(h, h), f"{short.get(h, h)}'s")
+            name = re.sub(r"^NIFTY\b", "Nifty", str(idx.get("name") or "index"))
+            part = (f" (the index has {idx['members']})" if isinstance(idx.get("members"), int) and b.get("companies") != idx["members"] else "")
+            out.append(f"- {who} holding rose at {b.get('rose')}, fell at {b.get('fell')} and didn't change at {b.get('unchanged')} of the "
+                       f"{b.get('companies')} {name} companies FinLit has figures for{part}"
+                       + (f"; the median change was {_pts(float(med))}" if isinstance(med, (int, float)) else "")
+                       + (f"; the largest move was {top.get('name') or top.get('symbol')}'s, {top[h][0]:.2f}% → {top[h][1]:.2f}% "
                           f"({_pts(top[h][2])})" if top else "") + ".")
     if not matches:
         out.append(f"- No company met them ({d.get('checked')} checked).")
@@ -3516,7 +3520,8 @@ def cuts_lines(ask: Dict[str, Any], macro_data: Optional[Dict[str, Any]], hist: 
                   and isinstance(r.get("c"), (int, float)))
     pick = cuts[:ask["n"]]
     fewer = f" FinLit's RBI decisions hold {len(pick)}, not {ask['n']}." if len(pick) < ask["n"] else ""
-    out = [f"- The Nifty 50 after the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}, from FinLit's RBI decisions "
+    span = "" if len(pick) < 2 else f" ({_dmy(str(pick[-1]['date']))} to {_dmy(str(pick[0]['date']))})"
+    out = [f"- The Nifty 50 after the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}{span}, from FinLit's RBI decisions "
            "(finlitventures.com/macro) and the Nifty 50's daily closes, each move from the close on the decision day to the close 1 trading "
            f"day and 1 month later{';' + fewer[:-1] if fewer else ''}:"]
 
@@ -3542,13 +3547,20 @@ def cuts_lines(ask: Dict[str, Any], macro_data: Optional[Dict[str, Any]], hist: 
             months_n, months_up = months_n + 1, months_up + (month[1] > base[1])
         out.append(f"{said}; Nifty 50 " + ("; ".join(parts) if parts else "no later close held yet") + f", from {base[1]:,.2f} on {fmt(base[0])}.")
     if days_n:                                  # MKT-06 (the coordinator, 28 Dec 2026, point 6): the finding leads, counts only, no average
-        which = (f"{days_n} of the RBI's last {len(pick)} repo-rate cuts (those FinLit's Nifty 50 closes reach)" if days_n < len(pick)
-                 else f"the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}")
-        out.insert(1, f"- After {which}, the Nifty 50 closed higher 1 trading day later after {days_up} of {days_n}"
-                      + (f" and 1 month later after {months_up} of {months_n}" if months_n else "") + " (finlitventures.com/macro).")
+        cuts_said = f"the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}"
+        them = "it" if days_n == 1 else "them"
+        out.insert(1, f"- FinLit's Nifty 50 closes cover {days_n} of {cuts_said}: " if days_n < len(pick) else f"- After {cuts_said}, ")
+        out[1] += (f"the index was higher a day later after {days_up} of {them}" if days_n < len(pick) else f"the Nifty 50 was higher a day later after {days_up} of {days_n}")
+        out[1] += ((f", and higher a month later after {months_up}" + (f" of {months_n}" if months_n != days_n else "")) if months_n else "") + " (finlitventures.com/macro)."
     out.append("- Past moves do not say how the market will meet the next cut; no average is drawn from so few cases.")
     return out
 
+
+
+def _dmy(day: str) -> str:
+    from datetime import date as _date
+    d = _date.fromisoformat(day)
+    return f"{d.day} {d:%b %Y}"
 
 
 async def cuts_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
@@ -5113,14 +5125,29 @@ def share_lead(lines: Sequence[str], question: str) -> List[str]:
     if not asked or at is None or _SHARE_FIGURE.search(out[at][:_cite_at(out[at])]):
         return out
     body = lambda i: out[i][2:_cite_at(out[i])]                       # noqa: E731
-    near = next((i for i in range(at, len(out)) if out[i].startswith("- ") and _SHARE_FIGURE.search(body(i))), None)
-    if near is None and _RULE_LINE.search(out[at]):
-        near = next((i for i in range(at + 1, len(out)) if out[i].startswith("- ") and not _RULE_LINE.search(out[i])
-                     and re.search(r"\d", body(i))), None)
-    if near is not None and near != at:
+    # what is held must be about the asked part (the coordinator, 28 Dec 2026: revenue growth is not about the US at all): a share figure, or a
+    # figure right after one of the part's own words ("US sales ranged from −23% to +25%")
+    part = (_SHARE_ASK.search(question) or [None] * 4)[3] or ""
+    words = [w for w in re.findall(r"[A-Za-z]{2,20}", part) if w.lower() not in ("the", "and", "of", "its", "their", "from", "in")]
+    about = [re.compile(rf"\b{re.escape(w)}\b[^.;]{{0,80}}?[−+-]?\d+(?:\.\d+)?\s?%", 0 if w.isupper() else re.I) for w in words]
+    near = next((i for i in range(at, len(out)) if out[i].startswith("- ") and (_SHARE_FIGURE.search(body(i)) or any(r.search(body(i)) for r in about))),
+                None)
+    if near is None:                                  # nothing held about it: the first half, and the page
+        page = next((m for m in (_LEARN_CITE.search(x) for x in out) if m), None)
+        where = f"; FinLit Learn's page on {page.group(1).strip()} is at {page.group(2)}" if page else ""
+        out.insert(at, f"- FinLit doesn't hold {asked}{where}.")
+        return out
+    if near != at:
         out.insert(at, out.pop(near))
-    out[at] = f"- FinLit doesn't hold {asked}; what it holds: " + out[at][2:]     # one sentence: the cite stays with the held figure
+    held = out[at][2:]
+    if _COMMON_HEAD.match(held):
+        held = held[:1].lower() + held[1:]
+    out[at] = f"- FinLit doesn't hold {asked}; what it holds: " + held     # one sentence: the cite stays with the held figure
     return out
+
+
+_LEARN_CITE = re.compile(r"\(FinLit Learn: ([^›()\[\]]{3,80}?)\s›[^()]{0,160}?(finlitventures\.com/learn/[\w/-]{3,150})")
+_COMMON_HEAD = re.compile(r"(?:The|A|An|Revenue|Sales|Profit|Profits|Growth|Exports|Imports|Output|Margins?|Its|Their|These|This|Net)\s[a-z0-9₹]")
 
 
 _DEGREE = re.compile(r"^(\*\*[^*]{3,300}\*\*\s)?(Very|Highly|Largely|Mostly|Fairly|Quite|Extremely|Moderately|Not very)\.\s+(?=[A-Z])")

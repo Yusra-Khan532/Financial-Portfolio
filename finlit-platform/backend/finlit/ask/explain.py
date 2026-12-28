@@ -75,9 +75,13 @@ def answer_line(lines: Sequence[str]) -> Optional[str]:
         body = line[2:].strip()
         if body.rstrip().endswith(":") or (_NOT_HELD.search(body) and not _faq_holds(body)) or _SOURCES_CITE.search(body):
             continue                            # EDU-26: a doc's list of sources and dates answers nothing (the coordinator, 17:48)
-        if figures_in(body) or _WRITTEN_FAQ.match(body) or _FAQ_CITE.search(body):
+        if figures_in(body) or _WRITTEN_FAQ.match(body) or _FAQ_CITE.search(body) or _SHARE_UNHELD.match(body):
             return line                         # a Learn FAQ's answer, read off its cite ("› Questions people ask ›"), with or without its question
     return None
+
+
+# M6-13 (the coordinator, 28 Dec 2026): a share asked that nothing held is about (ladder.share_lead) is answered by saying so, with the page
+_SHARE_UNHELD = re.compile(r"FinLit doesn't hold the share of [^;]{3,200}; FinLit Learn's page on [^;]{3,120} is at finlitventures\.com/learn/")
 
 
 _SOURCES_CITE = re.compile(r"\(FinLit Learn: [^()]{0,300}? › Sources(?: and dates)?(?: ·| ›|\))")
