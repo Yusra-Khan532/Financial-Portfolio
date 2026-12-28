@@ -62,11 +62,17 @@ def _ix(key: str, label: str, group: str, chain, city: str, lat: float, lon: flo
             "city": city, "lat": lat, "lon": lon, "tz": tz, "session": session}
 
 
+# Task #660 (M2, 28 Dec 2026): FRED posts these a working day late, so Markets showed the S&P 500 of 23 Dec while World markets had the 24th. The daily
+# closes World markets stores come first, as for the FTSE 100, and FRED's copy stands behind them.
+def LATEST_IX(symbol: str) -> Tuple[Tuple[str, str], ...]:
+    return (("yahoo-chart", symbol), (FRED_IX, symbol))
+
+
 NY = ("New York", 40.71, -74.01, "America/New_York", ("09:30", "16:00"))
 SERIES: List[Dict[str, Any]] = [
-    _ix("sp500", "S&P 500", "US", _chain((FRED_IX,), "sp500"), *NY),
-    _ix("nasdaq", "Nasdaq Composite", "US", _chain((FRED_IX,), "nasdaq"), *NY),
-    _ix("dow", "Dow Jones", "US", _chain((FRED_IX,), "dow"), *NY),
+    _ix("sp500", "S&P 500", "US", LATEST_IX("sp500"), *NY),
+    _ix("nasdaq", "Nasdaq Composite", "US", LATEST_IX("nasdaq"), *NY),
+    _ix("dow", "Dow Jones", "US", LATEST_IX("dow"), *NY),
     # Task #660 (O2, 28 Dec 2026): the index level itself, from the daily closes World markets stores (world/screen.py, Yahoo's ^FTSE), else Twelve
     # Data. Before, a fund that tracks it stood in (22 Nov 2026, when no index level was stored) and its price, 1,063 pence, read as the index
     # (10,938). The fund is no longer in the chain: with no index level the row is a dash with its reason.
@@ -74,7 +80,7 @@ SERIES: List[Dict[str, Any]] = [
         "London", 51.51, -0.13, "Europe/London", ("08:00", "16:30")),
     _ix("dax", "DAX", "Europe", _chain(MARKET, "dax"), "Frankfurt", 50.11, 8.68, "Europe/Berlin", ("09:00", "17:30")),
     _ix("cac", "CAC 40", "Europe", _chain(MARKET, "cac"), "Paris", 48.86, 2.35, "Europe/Paris", ("09:00", "17:30")),
-    _ix("nikkei", "Nikkei 225", "Asia", _chain((FRED_IX,), "nikkei"), "Tokyo", 35.68, 139.69, "Asia/Tokyo", ("09:00", "15:30")),
+    _ix("nikkei", "Nikkei 225", "Asia", LATEST_IX("nikkei"), "Tokyo", 35.68, 139.69, "Asia/Tokyo", ("09:00", "15:30")),
     _ix("hangseng", "Hang Seng", "Asia", _chain(MARKET, "hangseng"), "Hong Kong", 22.32, 114.17, "Asia/Hong_Kong", ("09:30", "16:00")),
     _ix("shanghai", "Shanghai Composite", "Asia", _chain(MARKET, "shanghai"), "Shanghai", 31.23, 121.47, "Asia/Shanghai", ("09:30", "15:00")),
     {"key": "gold", "label": "Gold", "group": "Commodities", "unit": "US$/oz", "chain": _chain(MARKET, "gold")},

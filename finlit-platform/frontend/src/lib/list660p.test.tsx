@@ -208,4 +208,22 @@ describe("task #660, Group 5: other screens", () => {
     const c = { terms: 1287, topics: 20, added: 846, updated: 55, finlit: 48 };
     expect(tiles(c).map((x) => x.v)).toEqual([1287, 20, 901, 48]); expect(tabs(c)[2].sub).toContain("901");
   });
+  it("G6: every step of the dashboard heatmap is readable, light and dark (4.5 to 1)", () => {
+    const css = src("components/dashboard/fd/fd.css"), get = (n: string) => [...css.matchAll(new RegExp(`--${n}: (#[0-9a-f]{3,6});`, "g"))].map((m) => (m[1].length === 4 ? "#" + [...m[1].slice(1)].map((c) => c + c).join("") : m[1]));
+    const lum = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+    for (let k = 1; k <= 9; k++) { const bg = get("hm" + k), ink = get("hmf" + k); expect(bg).toHaveLength(2); bg.forEach((b, i) => { const [x, y] = [lum(b), lum(ink[i])].sort((m, n) => n - m); expect((x + 0.05) / (y + 0.05), `step ${k} ${b}`).toBeGreaterThanOrEqual(4.5); }); }
+  });
+  it("F6: Block deals and Discover have no text under 12 px; F4: small controls are 40 px for a finger", () => {
+    expect(src("styles/block-bulk-deals751.css")).toContain("--ui-fs-10: 12px; --ui-fs-10-5: 12px; --ui-fs-11: 12px; --ui-fs-11-5: 12px;");
+    expect(src("styles/discover715.css")).toContain("--ui-fs-11: 12px;");
+    expect(src("styles/mobile-app.css")).toMatch(/\.mc-seg button, \.r7-links a,[^{]*\{ display: inline-flex; align-items: center; min-height: 40px; \}/);
+  });
+  it("O6: the home page promises no WhatsApp and no email", () => {
+    const h = src("landing/r926/page.html"); expect(h).not.toMatch(/WhatsApp/); expect(h).not.toMatch(/>[^<]*\b[Ee]mail\b[^<]*</);
+  });
+  it("M5, M6: guide words are drawn over the lines with an edge; the Stress Lab's first column is readable", () => {
+    expect(src("styles/macro.css")).toContain(".mc-ref text, .mc-brk text { paint-order: stroke; stroke: var(--s1);");
+    const m = src("pages/Macro.tsx"); expect(m.indexOf('className="mc-line"')).toBeLessThan(m.indexOf("{b.label}</text>"));
+    expect(src("stress/stresslab.css")).toContain("#hist table.t td:first-child");
+  });
 });

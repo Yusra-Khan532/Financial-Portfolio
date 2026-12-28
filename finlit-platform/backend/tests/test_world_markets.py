@@ -68,7 +68,10 @@ def test_every_public_row_maps_to_a_register_row():
         assert r["sourceId"] in SEED and r["source"] and r["delay"] and r["as_of"] == "2026-12-04" and r["why"] is None, r["key"]
         assert r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST", "Delayed 15 min"), r   # crude: futures (task 748, D-03)
     rows = {r["key"]: r for r in out["rows"]}
-    assert rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
+    # task #660 (M2): the four indices FRED posts a working day late read the closes World markets stores, with FRED behind them
+    for k in ("sp500", "nasdaq", "dow", "nikkei"):
+        assert rows[k]["source"] == "Yahoo Finance" and dict((s["key"], s["chain"]) for s in gm.SERIES)[k] == (("yahoo-chart", k), ("fred-csv", k))
+    assert rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
     assert out["summary"]["indices"] == 9
     # task #660 (O2): the FTSE 100 is the index level or a dash with its reason, never the price of a fund that tracks it
     ftse = next(s for s in gm.SERIES if s["key"] == "ftse")
