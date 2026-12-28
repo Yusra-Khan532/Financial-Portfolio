@@ -869,6 +869,14 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     doc = _general(question, pieces, followups, other_company, _second)
     if doc is not None and _example_of_another(question, pieces) and not _meaning_leads(doc, pieces):
         return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
+    if doc is not None and _two_compared(question) and not _lead_names_both(question, pieces):
+        side = meanings_document(question)
+        if side is not None and any(b.get("kind") == "nothold" for b in side.get("blocks") or []):
+            return None                   # "Rights issue vs bonus issue?": both meanings side by side (meanings_instead), never a line on one side (#2900)
+    if doc is not None and _lead_is_another_thing(question, pieces):
+        made = meanings_document(question)
+        if made is not None:
+            return made                   # "What is the coupon of a bond?": the Glossary's meaning, never a yield sum (#2900)
     if (doc is not None and _NOW_LEVEL.search(question or "") and not re.search(r",\s|;\s|\band\s(?:what|how|why|which|is|are|does|do|did)\b", question or "", re.I)
             and not _line_one_figure(doc) and held_piece(question, pieces)):
         return None                       # rule iv: "What is X now?" takes the held level before the meaning (#2873 point F)
@@ -945,6 +953,55 @@ def _example_of_another(question: str, pieces: Sequence[Dict[str, Any]]) -> bool
     meaning = any(isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition") for p in pieces or [])
     lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
     return bool(meaning and lead is not None and lead.get("kind") == "faq" and faq_lead(question, lead)[0] != "straight")
+
+
+def _two_compared(question: str) -> bool:
+    """Whether the question sets two Glossary terms side by side (the card's own finder). Pure apart from the Glossary."""
+    try:
+        from . import cards as _cards
+        return bool(_cards.two_terms(question or ""))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _lead_names_both(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Whether the lead piece's first sentence names both things compared (a comparison in its own words stands). Pure apart from the
+    Glossary."""
+    from . import cards as _cards
+    pair = _cards.two_terms(question or "") or ()
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    if lead is None or len(pair) < 2:
+        return True
+    first = re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", str(lead.get("text") or ""))
+    first = (_sentences(first) or [""])[0].lower()
+    return all(_bare_name(str(t.get("term") or "")).lower() in first or str(t.get("term") or "").lower() in first for t in pair)
+
+
+def _lead_is_another_thing(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """A plain "What is X?" whose X is a Glossary term (the card's own finder), when the lead piece is no Glossary meaning and neither its
+    first sentence nor its own question's head names X: the lead is about another thing ("What is the yield to maturity of a bond priced
+    at 98 with a 7% coupon?" for "What is the coupon of a bond?"). Pure apart from the Glossary: tested."""
+    if not re.match(r"^\s{0,3}(?:what\s(?:is|are)|what\sdoes\s.{1,60}\smean\b)", question or "", re.I) or RANKING.search(question or ""):
+        return False
+    try:
+        from . import cards as _cards
+        from .asksubject import head_noun
+        term = _cards.define_term(question or "")
+    except Exception:  # noqa: BLE001
+        return False
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    if not term or lead is None or lead.get("role") == "meaning" or lead.get("kind") == "definition":
+        return False
+    names = [str(term.get("term") or "")] + [str(a) for a in term.get("aliases") or []]
+    stems = {w.lower().rstrip("s")[:5] for n in names for w in re.findall(r"[A-Za-z][A-Za-z&/-]{1,30}", re.sub(r"\([^)]{0,80}\)", " ", n))
+             if w.lower() not in _GENERAL and len(w) >= 3 or w.isupper()}
+    text = str(lead.get("text") or "")
+    first = (_sentences(text) or [""])[0]
+    has = lambda t: bool(stems & {w.lower().rstrip("s")[:5] for w in re.findall(r"[A-Za-z][A-Za-z&/-]{1,30}", t)})   # noqa: E731
+    own = re.search(r"›\s([^›]{3,300}\?)\s{0,2}$", str(lead.get("source") or ""))     # "… › Questions people ask › What is …?"
+    asks = str(lead.get("question") or lead.get("heading") or (own.group(1) if own else ""))
+    head = head_noun(asks) if asks.endswith("?") else ""
+    return not has(first) and not (head and has(head))
 
 
 def _meaning_leads(doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
@@ -1602,6 +1659,13 @@ def _meaning_asked(question: str, term: str) -> bool:
     names = [term, _bare_name(term)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", term) for a in x.split("/")]
     if _asks_meaning(question, names):
         return True
+    try:                                                        # the card's own finder reads it as this term's meaning ("What is the
+        from . import cards as _cards                           # coupon of a bond?": Coupon rate; "What is GMP in an IPO?") (#2900)
+        found = _cards.define_term(question)
+        if found and str(found.get("term") or "").strip() == term.strip() and re.match(r"^\s{0,3}what\s(?:is|are)\s", question, re.I):
+            return True
+    except Exception:  # noqa: BLE001
+        pass
     plain = re.sub(r"\s(?:in\s(?:plain|simple)\s(?:words|terms|english)|simply|explained|for\sa\sbeginner)\b", "", question, flags=re.I)
     m = re.match(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^,?]{2,80})", plain, re.I)
     if m:                                                       # "What are the Basel III capital rules in plain words?": the meaning, in other words
@@ -1709,6 +1773,10 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     doc = meanings_document(question)
     if doc is None:
         return None
+    if _lead_is_another_thing(question, pieces):
+        return doc                                                  # "What is the coupon of a bond?" led by a yield sum (#2900)
+    if _two_compared(question) and not _lead_names_both(question, pieces) and any(b.get("kind") == "nothold" for b in doc["blocks"]):
+        return doc                                                  # two compared, the lead on one side only: both meanings (#2900)
     terms = [str(b.get("term") or "") for b in doc["blocks"] if b.get("kind") == "definition"]
     terms += [str(b["text"]).split(":", 1)[0] for b in doc["blocks"][:1] if ":" in str(b.get("text") or "")]
     lead = " ".join(str(p.get("text") or "") for p in pieces if p.get("role") == "lead" or p.get("kind") in ("faq", "definition")
@@ -2329,6 +2397,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     phrase = subject
     m = re.search(r"\bdifference between ([^?;]{3,160}?)(?:,? and (?=why|how|what|which|when|who|where|is|are|do|does)|,\s{0,2}(?=why|how|what|which)|\?|$)",
                   q, re.I)
+    if not m:                                                       # "Rights issue vs bonus issue?", "How is A different from B?" (#2900)
+        vs = re.match(r"^\s{0,3}(?:(?:what\sis\s)?(?:an?\s|the\s)?([a-z][\w/&-]{0,30}(?:\s[\w/&-]{1,30}){0,3})\s(?:vs\.?|versus)\s"
+                      r"(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3})|how\s(?:is|are)\s(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3})"
+                      r"\sdifferent\sfrom\s(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3}))\s{0,2}\??$", q, re.I)
+        if vs:
+            a, b = (vs.group(1), vs.group(2)) if vs.group(1) else (vs.group(3), vs.group(4))
+            m = re.search(r"\bdifference between (.{3,160})$", f"the difference between {a.lower()} and {b.lower()}")
     between = f"the difference between {m.group(1).strip()}" if m and len(m.group(1).split()) <= 12 else ""
     if several or between:                                          # a difference asked is the subject, never one of its terms (GDP / GVA)
         terms = [t for _, t, _ in named[:3]]
@@ -2337,8 +2412,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             alt = (_cards.many_terms(q) or _cards.two_terms(q) or []) if between else []
         except Exception:  # noqa: BLE001
             alt = []
-        if len(alt) > len(terms):
-            terms = list(alt)
+        if len(alt) > len(terms) or (between and len(alt) >= 2 and len(alt) == len(terms)):
+            terms = list(alt)                                       # the card's sides are the two compared (rights v bonus issue, #2900)
         if between and not len(alt) == len(terms) > 0:                                                 # REG-06: a term that only qualifies a thing compared ("SEBI-registered") is no thing
             sides = [x.strip().lower() for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()]
             terms = [t for t in terms if any(_bare_name(str(t.get("term") or "")) and x.endswith(_bare_name(str(t.get("term") or ""))) or
@@ -2348,6 +2423,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         phrase = what                                               # B: the size asked or the measure compared is the subject, never a term in it
     else:
         term = glossary_term(q) if subject else None
+        if term is None and subject:
+            try:                                                    # "What is the coupon of a bond?": the card's own finder (#2900)
+                from . import cards as _cards
+                term = _cards.define_term(q)
+                subject = phrase = str(term.get("term") or "").strip() if term else subject
+            except Exception:  # noqa: BLE001
+                term = None
         if not subject and re.match(r"^(?:what|who)\s(?:is|are)\s(?:an?\s)?[^,?]{2,60}(?:,|\?|$)", q, re.I):
             term = glossary_term(q)                                 # DEA-20: "What is a demerger, and ...": the Glossary's term is the subject
             subject = str((term or {}).get("term") or "").strip() if term and _meaning_asked(q, str(term.get("term") or "")) else subject
@@ -2405,8 +2487,9 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
         if D.typed_figure(str(term["term"])) and not _meaning_asked(q, str(term["term"])):
             continue                                                # TRD-03: "Moving average (50-day, 200-day)" as a term name stands only in line one
-        if D.typed_figure(meaning) and len(terms) > 1:
-            continue                                                # several terms (M5-Q9): a meaning with figures is not shown, as before
+        if D.typed_figure(meaning) and len(terms) > 1 and not between:
+            continue                                                # several terms (M5-Q9): a meaning with figures is not shown, as before;
+                                                                    # two compared are side by side, each figure a Glossary cell (#2900)
         if sid and D.typed_figure(meaning):
             meaning = made.named(meaning, sid, "")                  # PFT-05: "about 50% for needs": each figure a cell of the Glossary entry
             if D.typed_figure(meaning):

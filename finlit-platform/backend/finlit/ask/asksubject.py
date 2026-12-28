@@ -249,6 +249,10 @@ _HEAD_SHAPES = (
 
 def _np_head(np: str) -> str:
     """The noun phrase's head; past a weak head ("the electric vehicle share"), the word before it too ("electric vehicle": either stands)."""
+    pair = re.search(r"\b([a-z]{2,20})(?:\sto\s([a-z]{2,20})\s(?:ratio|ratios)\b|-to-([a-z]{2,20})\b)", np, re.I)
+    if pair and not re.match(r"(?:how|what|when|where|why|go|come|move|fall|rise)$", pair.group(1), re.I):
+        return f"{pair.group(1)}-to-{pair.group(2) or pair.group(3)}"           # "a good debt to equity ratio": debt-to-equity, one thing
+    np = re.sub(r"^\s*(?:an?\s|the\s)?(?:good|healthy|ideal|right|safe|normal|bad|reasonable|acceptable)\s", " ", np, flags=re.I)  # a judgement
     ws = [w for w in _WORD.findall(_HEAD_CUT.split(" " + np + " ", maxsplit=1)[0]) if w.lower() not in _STOP]
     passed = False
     while ws and (ws[-1].lower() in _WEAK_HEADS or ws[-1].lower() in GENERAL or ws[-1].isdigit()):
@@ -302,7 +306,10 @@ def holds_head(text: str, head: str) -> bool:
     # a short head with its own endings ("cap": "capped"; "lock-in": "locked in"), the coordinator's #2873 review, point 2
     low = {w.lower() for w in ws}
     for h in head.split():
-        base = h.lower().split("-")[0]
+        parts = h.lower().split("-")
+        if len(parts) > 2 or (len(parts) == 2 and len(parts[1]) > 3):
+            continue                                           # "debt-to-equity" is never held by "debt" alone; "lock-in" by "locked"
+        base = parts[0]
         if len(base) >= 3 and any(re.fullmatch(rf"{re.escape(base)}{re.escape(base[-1])}?(?:s|es|ed|ing)?", w) for w in low):
             return True
     return False
