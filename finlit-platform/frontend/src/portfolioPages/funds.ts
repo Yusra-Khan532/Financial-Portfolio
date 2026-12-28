@@ -1,12 +1,12 @@
 // Task #929: the Mutual funds page's figures from GET /api/me/portfolio-pages/mf (first, rest). Pure.
 import { shortFund, type MfRisk } from "../lib/mfPack";
 import type { Holding, MfPortfolio, MfSpread, TrendRead } from "../lib/mfPortfolio";
-import { dayMonth, type Changes } from "../lib/whatChanged";
+import { type Changes } from "../lib/whatChanged";
 import { cname } from "../lib/screener659p7";
 import type { Portfolio } from "../lib/portfolio";
 import { fundType, type MfList } from "./lists";
 import { indexName, insideFilings, macroRows, ownMacro, parts, sizeParts, yearsOf, type Look } from "./inside";
-import { asOfLine, nr, stateOf, whole, type Answer, type State } from "./shared";
+import { asOfLine, nr, onDay, stateOf, whole, type Answer, type State } from "./shared";
 import type { FundInside, FundRisk, MixRow, NewsItem, PageData, TrendCells } from "./types";
 
 export type MfFirst = { portfolio: MfPortfolio; book: { portfolios: Portfolio[] } };
@@ -105,6 +105,6 @@ export function mfData(x: MfInput): Partial<PageData> {
     news: r?.whatsNew ? { items: r.whatsNew.items } : null, tell: r?.whatsNew?.tell ?? null, note: "",
     st: { all: stateOf(x.first, "portfolio", x.err?.first), facts: stateOf(x.first, "portfolio", x.err?.first), spread: st("spread"), inside: st("spread"), risk: st("risk"), changes: st("changes"), score: p?.scoreLocked ? { s: "lock", why: "Fund scores come with a higher plan." } : stateOf(x.first, "portfolio", x.err?.first),
       mfTrend: r?.spread?.trendLocked ? locked : st("spread") },
-    asOf: asOfLine([sum?.navTo && `NAVs of ${dayMonth(sum.navTo)}`, inside?.asOf && `Fund files of ${dayMonth(inside.asOf)}`, risk?.to && `Risk figures to ${dayMonth(risk.to)}`]),
+    asOf: asOfLine([sum?.navTo && `NAVs of ${onDay(sum.navTo)}`, inside?.asOf && `Fund files of ${onDay(inside.asOf)}`, risk?.to && `Risk figures to ${onDay(risk.to)}`]),
   } as Partial<PageData>;
 }

@@ -1,11 +1,11 @@
 // Task #929: the ETF page's figures from GET /api/me/portfolio-pages/etf (first, rest). Pure.
 import type { Book } from "../lib/etfBook";
 import type { EtfPortfolio, EtfRisk, EtfRow, Inside } from "../lib/etfPortfolio";
-import { dayMonth, type Changes } from "../lib/whatChanged";
+import { type Changes } from "../lib/whatChanged";
 import { cname } from "../lib/screener659p7";
 import type { EtfList } from "./lists";
 import { biggest, indexName, insideFilings, macroRows, ownMacro, parts, sizeParts, yearsOf, type Look } from "./inside";
-import { asOfLine, nr, stateOf, whole, type Answer } from "./shared";
+import { asOfLine, nr, onDay, stateOf, whole, type Answer } from "./shared";
 import type { EtfInside, FundRisk, MixRow, NewsItem, Num, PageData } from "./types";
 
 export type EtfBook = Book;
@@ -86,6 +86,6 @@ export function etfData(x: EtfInput): Partial<PageData> {
     eti: inside, etr: risk, eto: linkGrid(r?.risk, nameOf), prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: day, to: risk?.to ?? null, wcDays: r?.changes?.days || 90,
     inw: insideFilings(r?.changes, look, "ETFs", (s) => holders.get(s) ?? []), news: r?.whatsNew ? { items: r.whatsNew.items } : null, tell: r?.whatsNew?.tell ?? null,
     st: { all: stateOf(x.first, "portfolio", x.err?.first), facts: stateOf(x.first, "portfolio", x.err?.first), inside: st("inside"), spread: st("inside"), risk: st("risk"), changes: st("changes") },
-    asOf: asOfLine([day && `Prices: close of ${dayMonth(day)}`, inside?.asOf && `ETF files of ${dayMonth(inside.asOf)}`, risk?.to && `Risk figures to ${dayMonth(risk.to)}`]),
+    asOf: asOfLine([day && `Prices: close of ${onDay(day)}`, inside?.asOf && `ETF files of ${onDay(inside.asOf)}`, risk?.to && `Risk figures to ${onDay(risk.to)}`]),
   };
 }
