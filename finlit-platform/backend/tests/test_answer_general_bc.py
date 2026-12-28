@@ -749,3 +749,33 @@ def test_a_weak_head_gives_way_and_either_word_of_two_stands():
     # near misses: a head nowhere in the text; "the RBI's KYC rules" never takes the RBI as the second word
     assert not holds_head("Retail Direct accounts open online.", "KYC")
     assert head_noun("What are the RBI's KYC rules for opening an account?") == "KYC"
+
+
+def test_a_citation_bracket_is_never_dropped_as_a_sentence():
+    # run 7 (BND-18, ALT-06, EDU-26, ETF-08, ALT-13): a FAQ's own question ending in "." inside the citation read as the end of a sentence,
+    # and "(FinLit Learn: ... › Questions people ask › ..." was dropped, leaving "a 7%…. · 27 Dec 2026, finlitventures.com/...#faq)"
+    from finlit.ask.answergeneral import _whole_brackets, member_words
+    t = ("So it turns on tax. As a worked example, a 7%… (FinLit Learn: Bond arithmetic › Questions people ask › FD, bond or debt fund after "
+         "tax. · 27 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic#faq)")
+    assert _whole_brackets(t) == t and "(FinLit Learn: Bond arithmetic › Questions people ask ›" in member_words(t)
+    # near misses: an unclosed bracket still goes whole (PRT-14), and so does an unclosed one holding a link
+    assert _whole_brackets("FinLit doesn't hold factor exposures (value.") == "FinLit doesn't hold factor exposures."
+    assert _whole_brackets("Its revenue (see finlitventures.com/x. Then more.") == "Its revenue. Then more."
+
+
+def test_line_one_keeps_whole_sentences_within_45_words():
+    # the coordinator (28 Dec 2026, run 7 A, 2b): no grader change; line one within 45 words, its citation left out
+    from finlit.ask.ladder import cap_line_one
+    s1 = "After tax the gap between the three narrows: fixed-deposit and corporate-bond interest is taxed at your slab rate."
+    s2 = "So the comparison turns on the pre-tax return, the risk and the timing of tax."
+    s3 = "As a worked example on assumed figures, in the 30% slab with 4% cess, a 7% deposit keeps about 4.8% after tax, and a fund held long keeps more."
+    cite = "(FinLit Learn: Bond arithmetic › Questions people ask › Is an FD or a bond better after tax? · 27 Dec 2026, finlitventures.com/x#faq)"
+    got = cap_line_one(f"{s1} {s2} {s3} {cite}\n\n1. What it means\n- x")
+    assert got == f"{s1} {s2} {cite}\n\n{s3}\n\n1. What it means\n- x"            # the cut sentence follows, word for word
+    # near misses: within the cap, unchanged; one sentence over the cap alone, unchanged (named for AI-CONTENT)
+    short = f"{s1} {cite}"
+    assert cap_line_one(short) == short
+    long1 = " ".join(["word"] * 50) + ". Then a second sentence."
+    assert cap_line_one(long1) == long1
+    mid = f"{s1} {cite} {s2}"                                   # a citation mid-line is no word of the answer (MKT-07): within the cap
+    assert cap_line_one(mid) == mid

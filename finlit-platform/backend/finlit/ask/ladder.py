@@ -5020,8 +5020,48 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     from . import explain
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
-        got["text"] = _no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question)
+        got["text"] = cap_line_one(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))
     return got
+
+
+LINE_ONE_WORDS = 45                 # the coordinator (28 Dec 2026, run 7 A, 2b): line one's cap, its citation left out
+
+
+_CITE_SPAN = re.compile(r"\s?\((?:FinLit (?:Learn|Glossary)|close,|finlitventures\.com)[^()]{0,400}(?:\([^()]{0,80}\)[^()]{0,200})*\)")
+
+
+def _words_of(text: str) -> int:
+    """Words a member reads as the answer: every citation left out, wherever it stands in the line."""
+    return len(re.findall(r"\S+", _CITE_SPAN.sub("", text or "")))
+
+
+def cap_line_one(text: str) -> str:
+    """Line one within LINE_ONE_WORDS words, its citation left out (the coordinator, 28 Dec 2026, run 7 A: no grader change; the cap rule):
+    it ends at the last whole sentence that keeps it within the cap, its citation after it, and the sentences cut follow as the next
+    paragraph, word for word (nothing held is lost). A first sentence over the cap alone is left as it is (named for AI-CONTENT to reword).
+    Pure: tested."""
+    lines = (text or "").split("\n")
+    at = next((i for i, x in enumerate(lines) if x.strip()), None)
+    if at is None:
+        return text
+    line = lines[at]
+    bullet = "- " if line.startswith("- ") else ""
+    body = line[len(bullet):]
+    cut = _cite_at(body) if "(FinLit " in body else len(body)
+    said, cite = body[:cut].rstrip(), body[cut:].strip()
+    if _words_of(said) <= LINE_ONE_WORDS:
+        return text
+    parts = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"(])", said) if x]
+    if len(parts) < 2 or _words_of(parts[0]) > LINE_ONE_WORDS:
+        return text
+    keep: List[str] = []
+    for x in parts:
+        if _words_of(" ".join(keep + [x])) > LINE_ONE_WORDS:
+            break
+        keep.append(x)
+    rest = " ".join(parts[len(keep):])
+    head = f"{bullet}{' '.join(keep)}" + (f" {cite}" if cite else "")
+    return "\n".join(lines[:at] + [head, "", rest] + lines[at + 1:])
 
 
 def _no_heading_lead(text: str) -> str:

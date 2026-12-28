@@ -1536,6 +1536,9 @@ def _whole_brackets(line: str) -> str:
         if at < 0:
             return out
         close = out.find(")", at)
+        if close > at and (out.startswith("(FinLit", at) or "finlitventures.com" in out[at:close]):
+            i = close + 1                      # a citation is never a sentence: its FAQ's question may end in "." (BND-18, ALT-06)
+            continue
         stop = next((k for k in range(at, len(out)) if out[k] == "." and (k + 1 == len(out) or out[k + 1] in " \n")
                      and not re.search(r"\b(?:e\.g|i\.e|etc|vs|no|Rs|approx)$", out[at:k], re.I)), -1)
         if stop >= 0 and (close < 0 or close > stop) and "(" not in out[at + 1:stop]:
