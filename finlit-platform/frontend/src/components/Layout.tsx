@@ -12,6 +12,7 @@ import { Tape } from "./Tape";
 import { SearchPalette } from "./SearchPalette";
 import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
+import { startTapTitles } from "../lib/tapTitle";   // task #660 (F5)
 import { AssistantLauncher } from "./AssistantLauncher";
 // S6 (task #666): "Questions about this page" sits at the foot of every page, so its code and the site's question sets (about 24 KB compressed) load
 // after the first view instead of in it; the box draws the moment they arrive, below the page.
@@ -144,6 +145,7 @@ export function Layout() {
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);
   useDisabledWhy();   // task #660 (GS-7): on a touch screen a tap on a switched-off button shows its reason
   useRouteTop();   // a new address opens at the top, unless the page asked to keep its place for it (task #505: Discover's view tabs, lib/keepPlace.ts)
+  useEffect(() => startTapTitles(), []);   // task #660 (F5): a tap opens the notes that only a mouse could open
   useEffect(() => initDepth(), []);
   useEffect(() => {
     // soft glow that follows the pointer on cards (one delegated listener)
