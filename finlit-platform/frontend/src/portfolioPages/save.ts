@@ -10,7 +10,7 @@ import { DEFAULT_PF, portfolio, type Holding, type Portfolio, type PState } from
 import { changedKeys, rowsBack, type Account, type Held, type Keyed, type Kind, type Sale } from "./books";
 
 const MF = "/api/me/mf-portfolio", ETF = "/api/me/etf-portfolio";
-export type PageList = { PF: { eq: (Held & { s: string })[]; mf: (Held & { id: string; code?: number })[]; etf: (Held & { id: string })[]; sx: Sale[] }; ACC: Account[] };
+export type PageList = { PF: { eq: (Held & { s: string })[]; mf: (Held & { id: string; code?: number; folio?: string })[]; etf: (Held & { id: string })[]; sx: Sale[] }; ACC: Account[] };
 /** The stored lists a save starts from. `amounts`: the exact amount of each stored fund line (its NAV is worked out, so the amount is the truth). */
 export type Stored = {
   eq: PState; eqShown: Set<string>;
@@ -27,8 +27,8 @@ export function whyNot(e: unknown): string {
 }
 
 export function keyedOf(l: PageList, k: Kind): Keyed[] {
-  const sx = l.PF.sx.filter((x) => x.k === k), held = new Map((k === "eq" ? l.PF.eq.map((h) => [h.s, h] as const) : l.PF[k].map((h) => [h.id, h] as const)));
-  return [...new Set([...held.keys(), ...sx.map((x) => x.s)])].map((key) => ({ key, held: (held.get(key) as Held | undefined) ?? null, sales: sx.filter((x) => x.s === key) }));
+  const sx = l.PF.sx.filter((x) => x.k === k), held = new Map<string, Held>(k === "eq" ? l.PF.eq.map((h) => [h.s, h]) : l.PF[k].map((h) => [h.id, h]));
+  return [...new Set([...held.keys(), ...sx.map((x) => x.s)])].map((key) => ({ key, held: held.get(key) ?? null, sales: sx.filter((x) => x.s === key) }));
 }
 
 type Line = { units: string; invested?: string; avgCost?: string; boughtOn?: string; pf: string; side: "buy" | "sell" };
@@ -95,7 +95,7 @@ export function createSaver(first: Stored, deps: Deps) {
           continue;
         }
         if (!c.held && !c.sales.length) continue;
-        const f = funds.get(c.key) ?? { code: now.PF.mf.find((h) => h.id === c.key)?.code ?? Number(c.key), folio: "" };
+        const row = now.PF.mf.find((h) => h.id === c.key), f = funds.get(c.key) ?? { code: row?.code ?? Number(c.key), folio: row?.folio ?? "" };
         if (!f.code) throw new Error("bad fund");
         funds.set(c.key, f);
         if (mine.length && plain(mine)) {
