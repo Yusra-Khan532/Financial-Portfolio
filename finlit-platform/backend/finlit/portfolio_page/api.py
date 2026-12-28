@@ -105,6 +105,16 @@ async def _sector_spellings(app) -> Dict[str, str]:
     return mapping
 
 
+def page_key(symbols: List[str], week: str) -> str:
+    """Where the spread answer of these share names is kept (names only, shared by every member who holds the same ones)."""
+    return "pfpage:" + ":".join([CACHE_VERSION, week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+
+
+def risk_key(symbols: List[str], week: str) -> str:
+    """The same for the risk answer without quantities."""
+    return "pfrisk:" + ":".join(["v5", week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+
+
 def _plan_tag(ctx: Ctx) -> str:
     """The plan part of a member-cache key: an answer kept for one plan is never read for another (task #660 A1a)."""
     return "all" if sees_all(ctx) else str(ctx.plan)
@@ -124,7 +134,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     symbols = body.symbols
     week = div.unfinished_week(div.now_ist())
-    key = "pfpage:" + ":".join([CACHE_VERSION, week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+    key = page_key(symbols, week)
     redis = app.state.store.redis
     try:
         cached = await redis.get(key)
@@ -181,7 +191,7 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
     symbols = body.symbols
     qty = {s: q for s, q in zip(symbols, body.qty or []) if q}
     week = div.unfinished_week(div.now_ist())
-    key = "pfrisk:" + ":".join(["v5", week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+    key = risk_key(symbols, week)
     redis = app.state.store.redis
     try:
         cached = await redis.get(key)

@@ -1,0 +1,216 @@
+"""Task #929 end to end against real Postgres and Redis: the one-answer route of the four portfolio pages (plan rules, the member's own list only, one part
+failing never fails the rest, private answers), New for you with its read marks, the notes a member asked for, and the morning's worked-out answers."""
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+from finlit.myinvest.api import status_word
+from finlit.portfolio_pages import api as P
+from finlit.portfolio_pages import tell as T
+from finlit.portfolio_pages import warm
+from finlit.portfolio_page import api as pp
+from finlit.auth.mailer import ConsoleMailer
+from test_auth import app, new_client, signed_in  # noqa: F401
+from test_integration import ingested, make_settings, store  # noqa: F401
+from test_diversification_api import _clock, seed  # noqa: F401
+from test_diversification_calc import SAMPLE
+from test_mfportfolio_api import BASE, schemes  # noqa: F401  (the made-up funds, autouse)
+
+pytestmark = pytest.mark.integration
+URL, NEWS = "/api/me/portfolio-pages", "/api/me/whats-new"
+MIG = Path(P.__file__).parent.parent / "migrations"
+FRI, SAT = date(2026, 12, 18), date(2026, 12, 19)
+SYMS = SAMPLE[:4]
+
+
+@pytest.fixture(autouse=True)
+async def tables(app):  # noqa: F811
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DROP TABLE IF EXISTS whats_new_read, swot_feedback, etf_holdings, etf_books CASCADE")
+        for f in ("104_etf_portfolio.sql", "109_etf_holdings_isin.sql", "172_swot_feedback.sql", "350_portfolio_pages_929.sql"):
+            await conn.execute((MIG / f).read_text())
+        for f in MIG.glob("*etf_book*.sql"):
+            await conn.execute(f.read_text())
+    await seed(app)
+    async with app.state.store.pool.acquire() as conn:
+        for i, s in enumerate(SYMS):
+            await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'summary', $2, 'e', now()) "
+                               "ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body",
+                               s, json.dumps({"quote": {"price": 100.0 * (i + 1), "changePct": [3.0, -1.0, 0.5, 0.2][i], "asOf": "2026-12-17"}}))
+    yield
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", SYMS)
+
+
+async def put(c, rows):
+    hs = [{"id": f"h{i}", "symbol": s, "qty": q, "price": 50.0, "date": "2025-01-06", "owned": True, **kw} for i, (s, q, kw) in enumerate(rows)]
+    r = await c.put("/api/me/portfolio", json={"holdings": hs})
+    assert r.status_code == 200, r.text
+
+
+async def pick(c, how):
+    r = await c.put("/api/me/prefs", json={"portfolioNotes": how})
+    assert r.status_code == 200, r.text
+
+
+async def uid(app, mail):  # noqa: F811
+    async with app.state.store.pool.acquire() as conn:
+        return await conn.fetchval("SELECT id FROM users WHERE email = $1", mail)
+
+
+async def bells(app, mail):  # noqa: F811
+    async with app.state.store.pool.acquire() as conn:
+        return [dict(r) for r in await conn.fetch("SELECT n.title, n.body, n.link FROM notifications n JOIN users u ON u.id = n.user_id WHERE u.email = $1 ORDER BY n.id", mail)]
+
+
+async def test_each_page_follows_its_plan(app):  # noqa: F811
+    assert (await new_client(app).get(f"{URL}/equity")).status_code == 401
+    for plan, opens in (("free", ""), ("mfetf", "mf etf"), ("equity", "equity"), ("combined", "all equity mf etf"), ("gold", "all equity mf etf")):
+        c = await signed_in(app, f"{plan}929@example.com", plan=plan)
+        for page in ("all", "equity", "mf", "etf"):
+            for r in (await c.get(f"{URL}/{page}"), await c.get(NEWS, params={"page": page})):
+                assert r.status_code == (200 if page in opens.split() else 403), (plan, page, r.text)
+                if r.status_code == 200:
+                    assert r.headers["cache-control"] == "private, no-store"
+    assert (await c.get(f"{URL}/other")).status_code == 422 and (await c.get(f"{URL}/equity", params={"part": "x"})).status_code == 422
+
+
+async def test_the_equity_page_in_two_answers_from_the_saved_list(app):  # noqa: F811
+    c = await signed_in(app, "eq929@example.com", plan="gold")
+    await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {}), (SYMS[2], 4, {}), (SYMS[2], 4, {"side": "sell", "date": "2025-02-06"}), (SYMS[3], 1, {"owned": False})])
+    first = (await c.get(f"{URL}/equity")).json()
+    assert set(first["parts"]) == {"overview", "leadership", "facts"} and first["failed"] == {}, first["failed"]
+    assert set(first["parts"]["facts"]) == set(SYMS[:2])                     # sold in full and only followed: not in the list
+    rest = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()
+    assert rest["failed"] == {}, rest["failed"]
+    assert set(rest["parts"]) == {"page", "risk", "trend", "score", "changes", "dividends", "industries", "whatsNew"}
+    # each part is what its own route answers for the same list
+    own = (await c.post("/api/portfolio/risk", json={"symbols": SYMS[:2], "qty": [10, 5]})).json()
+    assert rest["parts"]["risk"] == own and own["byValue"] is not None
+    assert rest["parts"]["page"] == (await c.post("/api/portfolio/page", json={"symbols": SYMS[:2]})).json()
+
+
+async def test_another_members_list_is_never_seen(app):  # noqa: F811
+    a, b = await signed_in(app, "a929@example.com", plan="gold"), await signed_in(app, "b929@example.com", plan="gold")
+    await put(a, [(SYMS[0], 10, {})])
+    r = (await b.get(f"{URL}/equity")).json()
+    assert r["parts"] == {} and SYMS[0] not in json.dumps(r)
+    assert (await b.get(NEWS, params={"page": "equity"})).json()["items"] == []
+
+
+async def test_one_part_failing_leaves_the_others(app, monkeypatch):  # noqa: F811
+    c = await signed_in(app, "f929@example.com", plan="gold")
+    await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {})])
+
+    async def broken(*_a, **_k):
+        raise RuntimeError("no")
+    monkeypatch.setattr(pp, "risk_page", broken)
+    r = await c.get(f"{URL}/equity", params={"part": "rest"})
+    assert r.status_code == 200 and list(r.json()["failed"]) == ["risk"] and r.json()["failed"]["risk"] == {"status": "error", "why": P.WHY} and "page" in r.json()["parts"]
+
+
+async def test_silver_sees_what_its_plan_allows(app):  # noqa: F811
+    c = await signed_in(app, "s929@example.com", plan="silver")
+    await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {})])
+    r = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()
+    assert r["parts"]["industries"]["locked"] is True and r["parts"]["industries"]["plan"] == "gold"
+    assert not any(i["k"] == "Industry" for i in r["parts"]["whatsNew"]["items"])
+    own = await c.post("/api/portfolio/score", json={"items": [{"symbol": s, "qty": q} for s, q in ((SYMS[0], 10), (SYMS[1], 5))]})
+    assert (r["parts"].get("score") == own.json()) if own.status_code == 200 else r["failed"]["score"]["status"] == own.json()["detail"]["status"]
+
+
+async def test_funds_and_etfs_and_everything_together(app):  # noqa: F811
+    c = await signed_in(app, "m929@example.com", plan="gold")
+    assert (await c.post("/api/me/mf-portfolio", json={"code": BASE + 5, "units": "10", "invested": "500", "boughtOn": "2024-01-01", "pf": "main"})).status_code == 201
+    await put(c, [(SYMS[0], 10, {})])
+    mf = (await c.get(f"{URL}/mf")).json()
+    assert set(mf["parts"]) == {"portfolio", "book"} and mf["parts"]["portfolio"] == (await c.get("/api/me/mf-portfolio")).json()
+    rest = (await c.get(f"{URL}/mf", params={"part": "rest"})).json()
+    assert set(rest["parts"]) | set(rest["failed"]) == {"spread", "risk", "changes", "whatsNew"}
+    etf = (await c.get(f"{URL}/etf")).json()
+    assert set(etf["parts"]) == {"portfolio", "book"} and etf["parts"]["portfolio"]["count"] == 0
+    al = (await c.get(f"{URL}/all")).json()
+    assert set(al["parts"]) == {"all", "mfBook", "etfBook"}, al["failed"]
+    everything = al["parts"]["all"]
+    assert everything["shares"][0]["symbol"] == SYMS[0] and "scoreStatus" in everything["shares"][0]                       # change 3
+    # change 7: the money page and the Mutual fund page show one Mutual Fund Score
+    assert everything["health"]["funds"]["score"] == mf["parts"]["portfolio"]["summary"]["score"]["value"] == 52.0
+
+
+def test_the_words_for_a_scores_state():
+    assert status_word("PROVISIONAL") == "provisional" and status_word("RATED") == "rated" and status_word(None) is None
+
+
+# ------------------------------------------------------------------------------------------------------------------ New for you
+async def test_new_for_you_and_its_read_marks(app, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(P, "today_ist", lambda: FRI)
+    c = await signed_in(app, "n929@example.com", plan="gold")
+    await put(c, [(s, 10, {}) for s in SYMS])
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO feed_items (kind, title, symbol, item_date, period, dedupe) VALUES ('result', 'Results', $1, $2, 'October to December', 't929') ON CONFLICT DO NOTHING", SYMS[1], FRI + timedelta(days=20))
+    try:
+        got = (await c.get(NEWS, params={"page": "equity"})).json()
+        kinds = {i["k"]: i for i in got["items"]}
+        assert {"Your money", "Coming up"} <= set(kinds) and not any(i["read"] for i in got["items"])
+        assert kinds["Your money"]["h"].endswith("carried your list on 17 Dec") and kinds["Coming up"]["st"] == ["20%", "of your shares"]
+        one = kinds["Your money"]["id"]
+        assert (await c.post(NEWS, json={"page": "equity", "ids": [one]})).status_code == 200
+        assert (await c.post(NEWS, json={"page": "equity", "ids": [one]})).status_code == 200      # twice is fine
+        again = {i["id"]: i["read"] for i in (await c.get(NEWS, params={"page": "equity"})).json()["items"]}
+        assert again[one] is True and sum(again.values()) == 1
+        other = await signed_in(app, "n929b@example.com", plan="gold")
+        await put(other, [(s, 10, {}) for s in SYMS])
+        assert not any(i["read"] for i in (await other.get(NEWS, params={"page": "equity"})).json()["items"])
+        for bad in (["<b>"], ["other-1"], [], ["money-" + "x" * 200]):
+            assert (await c.post(NEWS, json={"page": "equity", "ids": bad})).status_code == 422
+        c.headers.pop("X-CSRF-Token")
+        assert (await c.post(NEWS, json={"page": "equity", "ids": [one]})).status_code == 403
+    finally:
+        async with app.state.store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM feed_items WHERE dedupe = 't929'")
+
+
+async def test_an_etf_summary_can_be_rated(app):  # noqa: F811
+    async with app.state.store.pool.acquire() as conn:
+        who = await uid(app, "none") or None
+        checks = await conn.fetchval("SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid = 'swot_feedback'::regclass AND contype = 'c' AND pg_get_constraintdef(oid) LIKE '%kind%'")
+    assert who is None and "'etf'" in checks and "'mf'" in checks
+
+
+# ------------------------------------------------------------------------------------------------------------------ Tell me
+async def test_notes_go_only_to_members_who_chose_them_and_once(app, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(P, "today_ist", lambda: FRI)
+    st = app.state.store
+    who = {}
+    for how in ("c", "d", "w", "n", None):
+        mail = f"tell-{how or 'x'}@example.com"
+        who[how] = mail
+        c = await signed_in(app, mail, plan="gold")
+        await put(c, [(s, 10, {}) for s in SYMS])
+        if how:
+            await pick(c, how)
+    assert (await c.put("/api/me/prefs", json={"portfolioNotes": "hourly"})).status_code == 422
+    run = lambda day: T.run(st, app.state.settings, ConsoleMailer(st.pool), "https://example.com", day)   # noqa: E731
+    assert (await run(FRI))["sent"] == 1                                   # "d" only: a day's price move is not a change
+    assert [len(await bells(app, who[k])) for k in ("c", "d", "w", "n", None)] == [0, 1, 0, 0, 0]
+    b = (await bells(app, who["d"]))[0]
+    assert b["link"] == "/my-investments" and "carried your list" in b["title"] and b["body"].endswith(T.FOOTER)
+    assert (await run(FRI))["sent"] == 0 and len(await bells(app, who["d"])) == 1       # the job run twice tells it once
+    assert (await run(FRI + timedelta(days=3)))["sent"] == 0                            # nothing new on Monday: the same item is not told again
+    assert (await run(SAT))["sent"] == 1 and len(await bells(app, who["w"])) == 1
+
+
+# ------------------------------------------------------------------------------------------------------------------ the morning's work
+async def test_saved_lists_are_worked_out_ahead_without_quantities(app):  # noqa: F811
+    st = app.state.store
+    c = await signed_in(app, "w929@example.com", plan="gold")
+    await put(c, [(SYMS[0], 123457, {}), (SYMS[1], 5, {})])
+    got = await warm.run(st, app.state.settings)
+    assert got["worked"] == got["lists"] == 1 and got["failed"] == 0
+    from finlit.diversification import api as div
+    week = div.unfinished_week(div.now_ist())
+    for k in (pp.page_key(SYMS[:2], week), pp.risk_key(SYMS[:2], week)):
+        body = await st.redis.get(k)
+        assert body and b"123457" not in (body if isinstance(body, bytes) else body.encode()) and await st.redis.ttl(k) > 0
