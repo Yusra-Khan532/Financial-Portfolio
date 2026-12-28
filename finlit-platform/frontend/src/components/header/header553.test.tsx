@@ -124,7 +124,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
   it("Ask FinLit AI reads 'AI' at 1330 px and narrower; the menus fold into the menu button at 1120 px and narrower (a visitor 1190, the landing page 1275: more buttons there); the phone header at 760 px and narrower", () => {
     expect(css).toMatch(/@media \(max-width: 1330px\) \{[^\n]*\.flh \.flh-ai-t \{ display: none; \} \.flh \.flh-ai-s \{ display: inline; \}/);
     for (const [w, who] of [[1120, ".flh"], [1190, ".flh.is-out"], [1275, ".flh.is-out.is-land"]] as const) {
-      const k = who.replace(/\./g, "\\.");
+      const k = who.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
       expect(css, `${w}`).toMatch(new RegExp(`@media \\(max-width: ${w}px\\) \\{\\s*${k} \\.flh-menus \\{ display: none; \\}[^@]*${k} \\.flh-tile\\.flh-burger \\{ display: grid; \\}`));
     }
     expect(css).toMatch(/\.flh \.flh-tile\.flh-burger \{ display: none;/);
