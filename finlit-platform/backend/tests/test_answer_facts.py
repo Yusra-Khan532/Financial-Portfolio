@@ -923,8 +923,9 @@ def test_own16_a_finance_company_asset_quality_over_five_quarters():
     doc = AF.answer(_bajaj(kpis), "npa", q, "basic", date(2026, 12, 27))
     assert D.validate(doc) == []
     text = D.to_text(doc)
-    assert text.startswith("Bajaj Finance's gross stage three loans (its gross NPA) were 1.24% of its loans and its net stage three 0.60% at the end of "
-                           "Sep 2026, against 1.06% at the end of Sep 2025; its provisions covered 52.0% of its bad loans (provision coverage ratio).")
+    # the coordinator, 28 Dec 2026, point 14: plain language was asked, so what the change means comes first; every figure stays, and the net one gets its year-earlier figure
+    assert text.startswith("A larger part of Bajaj Finance's loans is long overdue than a year earlier, though less than in Jun 2026: gross NPA was 1.24%, against 1.06%, "
+                           "and net NPA 0.60%, against 0.46%, at the end of Sep 2026. Provisions covered 52.0% of its bad loans.")
     assert "| Quarter to Sep 2026 | 1.24% | 0.60% | 52.0% |" in text                               # one precision per measure: 0.60 kept as filed
     assert "Consolidated figures throughout." in text and "1.30%" not in text                     # the standalone figure is never mixed in
     assert "as the lender states it" in text and "| Gross Stage 3 (gross NPA) | Net Stage 3 (net NPA) | Provision coverage ratio |" in text
@@ -963,7 +964,7 @@ def test_own16_through_the_send_path_with_and_without_stage_three(monkeypatch):
     monkeypatch.setattr(S.companies, "named_in", named)
     monkeypatch.setattr(S, "_company", company)
     doc = asyncio.run(S.build(None, q, pool=_Pool([]), levels=("free", "paid")))
-    assert D.validate(doc) == [] and D.to_text(doc).startswith("Bajaj Finance's gross stage three loans (its gross NPA) were 1.24% of its loans")
+    assert D.validate(doc) == [] and D.to_text(doc).startswith("A larger part of Bajaj Finance's loans is long overdue than a year earlier") and "gross NPA was 1.24%" in D.to_text(doc)          # point 14
     held["kpis"] = {}
     doc = asyncio.run(S.build(None, q, pool=_Pool([]), levels=("free", "paid")))
     assert doc is not None and D.validate(doc) == [] and D.to_text(doc).startswith("FinLit hasn't read Bajaj Finance's bad-loan figures for the last five quarters yet")

@@ -542,13 +542,15 @@ def _story(b: _Base) -> str:
         return f"A business was sold or separated after {y.first}, so the years are not like for like. In {y.last} {b.short} had {word} of {x.c(top)} and {y.profit()}."
     p = x.pct(top)
     t = y.times(top)
-    if y.joined:                        # a rise with a merger in it is told as two amounts, never as growth
+    if y.joined:                        # a rise with a merger in it is never called growth
         if (x.v("np") or 0) > 0 and (x.v("np", "then") or 0) > 0 and not y.bent and NOT_ALIKE.search(y.joined):          # both amounts in line one; the years that differ go to the scope
             tn = y.times("np")
-            up, same = (f", {t} as much", f", {tn} as much") if t and tn else ("", "")          # how many times as much: the growth asked for, with the merger beside it
-            said = lambda a, b_: (f"{F.whose(b.name)} {word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}{a}, and its net profit from {x.c('np', 'then')} to {x.c('np')}{b_}. "          # noqa: E731
-                                  f"{NOT_ALIKE.sub(', so not all of the rise is growth.', y.joined)}")
-            return said(up, same) if D.words_in(said(up, same), y.own.cells) <= F.VERDICT_WORDS else said("", "")
+            tail = NOT_ALIKE.sub(", so not all of the rise is growth.", y.joined)
+            if t and tn:                    # how many times as much, both lines: the growth asked for, with the merger beside it; the first year's amounts stand in the table
+                short = f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure, at {x.c(top)}, and its net profit {tn}, at {x.c('np')}. {tail}"
+                if D.words_in(short, y.own.cells) <= F.VERDICT_WORDS:
+                    return short
+            return f"{F.whose(b.name)} {word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}, and its net profit from {x.c('np', 'then')} to {x.c('np')}. {tail}"
         return f"{F.whose(b.name)} {word} {'were' if word == 'sales' else 'was'} {x.c(top)} in {y.last} and {x.c(top, 'then')} in {y.first}. {y.joined}"
     lead = f"{F.whose(b.name)} {word} in {y.last} were {t} the {y.first} figure" if t and word == "sales" else f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure" if t else \
         (f"{F.whose(b.name)} {word} {y.moved(top, True)}" if p >= 100 * (MANY - 1) else f"{F.whose(b.name)} {word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}") if p is not None else f"{b.name} had {word} of {x.c(top)} in {y.last}"

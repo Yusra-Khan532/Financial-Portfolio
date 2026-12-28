@@ -254,6 +254,22 @@
     ]
    }
   },
+  "y.nii.times": {
+   "value": 2.4,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "2.4 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.nii.now",
+     "y.nii.then"
+    ]
+   }
+  },
   "y.np.now": {
    "value": 76025.97,
    "unit": "inr_cr",
@@ -273,6 +289,22 @@
    "loss": true,
    "display": "₹31,833 crore",
    "short": "31,833"
+  },
+  "y.np.times": {
+   "value": 2.4,
+   "unit": "x",
+   "period": "FY26 against FY21",
+   "basis": "consolidated",
+   "source": "s4",
+   "display": "2.4 times",
+   "derived": {
+    "formula": "the FY26 figure divided by the FY21 one",
+    "op": "times",
+    "inputs": [
+     "y.np.now",
+     "y.np.then"
+    ]
+   }
   },
   "y.oi.then": {
    "value": 27332.88,
@@ -570,7 +602,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "HDFC Bank's net interest income went from {y.nii.then} in FY21 to {y.nii.now} in FY26, and its net profit from {y.np.then} to {y.np.now}. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.",
+   "text": "HDFC Bank's net interest income in FY26 was {y.nii.times} the FY21 figure, at {y.nii.now}, and its net profit {y.np.times}, at {y.np.now}. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.",
    "sources": [
     "s4",
     "s6"

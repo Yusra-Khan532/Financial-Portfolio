@@ -1287,20 +1287,21 @@ def _bad_loans_said(cells: Mapping[str, Any], ends: Sequence[str], year_ago: Opt
     if now is None or then is None:
         return "", []
     more = "A larger" if now > then else "A smaller" if now < then else "The same"
-    plain = f"{more} part was long overdue"
+    plain = f"{more} part of its loans is long overdue {'than' if now != then else 'as'} a year earlier"
     items = [{"claim": f"{more} part of its loans is long overdue {'than' if now != then else 'as'} a year earlier.",
               "meaning": f"The gross figure counts every such loan: {{gnpa.0}}, against {{gnpa.{year_ago}}}" + ("." if now != then else " then.")}]
     a, b = v("nnpa", 0), v("nnpa", year_ago)
     if a is not None and b is not None:
         items.append({"claim": f"What is not yet provided for {'rose' if a > b else 'fell' if a < b else 'stayed level'}.",
-                      "meaning": f"The net figure is what is left after the money set aside: {{nnpa.0}}, against {{nnpa.{year_ago}}} a year earlier."})
+                      "meaning": f"The net figure is what is left after the money set aside: {{nnpa.0}}, against {{nnpa.{year_ago}}} a year earlier." if a != b else
+                      "The net figure is what is left after the money set aside: {nnpa.0}, the same as a year earlier."})
     if prev is not None:
         turned = (now < prev) == (now > then) and now != prev and now != then
         if turned:
             plain += f", {'though less' if now < prev else 'but more'} than in {_month_end(ends[1])}"
         items.append({"claim": f"Since {_month_end(ends[1])} it has {'eased' if now < prev else 'risen' if now > prev else 'not moved'}.",
                       "meaning": "The gross figure was {gnpa.1} then. One quarter doesn't show a new direction by itself."})
-    return plain + ".", items
+    return plain, items
 
 
 def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[Dict[str, Any]]:
@@ -1402,8 +1403,10 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
         if "nnpa.0" not in doc.cells:
             blocks.append({"kind": "nothold", "text": f"FinLit hasn't read {F.whose(short)} {'net stage three' if finance else 'net NPA'} for {when} from its filings yet."})
         plain, meant = _bad_loans_said(doc.cells, ends, year_ago)
-        if finance and plain and D.words_in(f"{v} {plain}", doc.cells) <= F.VERDICT_WORDS:
-            v += f" {plain}"
+        if finance and plain and has_net and f"nnpa.{year_ago}" in doc.cells:          # OWN-16 asks for plain language: what it means first, both figures with a year earlier's
+            said = plain.replace("its loans", f"{F.whose(short)} loans", 1) + f": its gross NPA was {{gnpa.0}}, against {{gnpa.{year_ago}}}, and its net NPA {{nnpa.0}}, against {{nnpa.{year_ago}}}, at the end of {when}."
+            cover = " Provisions covered {pcr.0} of its bad loans." if "pcr.0" in doc.cells else ""
+            v = next((s for s in (said + cover, said.replace(" its gross", " gross").replace(" its net", " net") + cover) if D.words_in(s, doc.cells) <= F.VERDICT_WORDS), v)
         if len(meant) >= 2:
             blocks.insert(1, {"kind": "points", "title": "What the change means", "items": meant})
         blocks.append(how)
