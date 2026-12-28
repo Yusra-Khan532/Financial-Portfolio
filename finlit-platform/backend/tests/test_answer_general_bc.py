@@ -939,3 +939,15 @@ def test_a_line_that_says_it_cannot_answer_is_never_told_so_twice():
                  "into rural and urban, so it cannot say."}
     first = D.to_text(general("What do rural and urban consumption data show?", [p])).split("\n")[0]
     assert first.endswith("so it cannot say.") and "doesn't hold" not in first
+
+
+def test_a_share_from_and_a_why_lagging_name_their_head():
+    # the coordinator's read of run 8: M6-13 asked the US-generics share and opened on the industry's total; BNK-03 asked why deposits
+    # lag and opened on margins
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("What share of Indian pharma companies' revenue comes from US generics, and how has it changed?")
+    assert h == "generics" and not holds_head("Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026", h)
+    assert head_noun("Why is deposit growth lagging loan growth, and what does it do to bank margins?") == "deposit growth"
+    # near misses: another verb than "comes from", a why with no "-ing" verb: no head read
+    assert head_noun("What share of exports goes to the US?") == ""
+    assert head_noun("Why did the Nifty fall today?") == ""

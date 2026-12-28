@@ -228,6 +228,11 @@ _HEAD_CUT = re.compile(r"\s(?:of|for|in|on|to|by|from|since|at|with|against|unde
                        r"that|so|as|when|if|right|made|mean|means|work)\b", re.I)
 _AFFECT = r"(?:affect|hit|change|impact|shape|move|drive|reach|influence|help|hurt)"
 _HEAD_SHAPES = (
+    # the coordinator's read of run 8: "What share of Indian pharma companies' revenue comes from US generics" asks the generics (M6-13);
+    # "Why is deposit growth lagging loan growth" asks about deposits (BNK-03)
+    (re.compile(r"^(?:what|how much)\s(?:share|part|portion|proportion|percentage|fraction)\sof\s.{2,120}?\s(?:comes?|came)\sfrom\s(.{2,120})$", re.I),
+     "np"),
+    (re.compile(r"^why\s(?:is|are|was|were|has|have|had)\s(.{2,60}?)\s[a-z]{3,30}ing\b", re.I), "np"),
     (re.compile(r"^(?:what|which)\s(?:is|are|was|were)\s(.{2,200})$", re.I), "np"),          # "What is the US 10-year Treasury yield"
     (re.compile(r"^(?:what|which)\s(?:does|do|did)\s(.{2,120}?)\s(?:mean|show|measure|tell|say|cover)\b", re.I), "np"),   # "What does CBAM mean"
     (re.compile(r"^(?:compare|chart|list|show|plot|rank)\s(.{2,200})$", re.I), "np"),        # "Compare the distribution yields of ..."
