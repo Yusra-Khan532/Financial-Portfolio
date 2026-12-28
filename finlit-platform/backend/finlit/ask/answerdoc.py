@@ -271,6 +271,10 @@ def fitted(doc: Any) -> Any:
         return doc
     cells, blocks = doc.get("cells") or {}, list(doc.get("blocks") or [])
     moved: List[str] = []
+    first = blocks[0] if blocks and isinstance(blocks[0], dict) else {}
+    if first.get("kind") == "verdict" and str(first.get("text")).rstrip().endswith(":"):          # line one stands alone: it never leads into the next block
+        blocks[0] = {**first, "text": str(first["text"]).rstrip().rstrip(":").rstrip() + "."}
+        doc = {**doc, "blocks": blocks}
     for i, b in enumerate(blocks[:2]):
         if isinstance(b, dict) and b.get("kind") in ("verdict", "scope") and words_in(b.get("text"), cells) > LINE_WORDS:
             kept, rest = _whole(str(b["text"]), cells)
@@ -581,6 +585,8 @@ def validate(doc: Any) -> List[str]:
         return p + [f"unknown block {k}" for k in kinds if k not in BLOCKS]
     if not kinds or kinds[0] != "verdict":
         p.append("the verdict is not first")
+    elif str((doc["blocks"][0] or {}).get("text") or "").rstrip().endswith(":"):
+        p.append("line one ends in a colon")
     for k in ("verdict", "scope", "sources", "followups"):
         if kinds.count(k) > 1:
             p.append(f"more than one {k}")
@@ -726,8 +732,8 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
         return head + ["- " + s(x["measure"]) + (f" {s(x['why'])}" if x.get("why") else "") + (f" Next: {day(x['date'])}." if x.get("date") else "")
                        for x in b["items"]]
     if k == "sources":
-        return [head[0] if head else "Sources"] + [f"{i}. " + ", ".join(str(v) for v in (x["name"], day(x.get("date")), f"p.{x['page']}" if x.get("page") else "") if v)
-                                                   for i, x in enumerate(b["items"], 1)]
+        return ["Sources: " + "; ".join(f"{i}. " + ", ".join(str(v) for v in (x["name"], day(x.get("date")), f"p.{x['page']}" if x.get("page") else "") if v)
+                                         for i, x in enumerate(b["items"], 1)) + "."]
     return []              # followups are chips, never part of the answer's text
 
 

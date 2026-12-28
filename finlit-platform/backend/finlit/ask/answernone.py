@@ -98,3 +98,13 @@ def nothing(sym: str, name: str, question: str, reads: Optional[Mapping[str, str
                                               {"kind": "nothold", "text": f"{where} {xs} page on FinLit has its results, ratios, owners and filings.".strip(), "source": page}]
     return _finish("figure", sym, name, doc, verdict, f"This is about {name}.", blocks,
                    (f"How were {xs} latest results?", f"How has {name} changed over the last five years?", f"Who owns {name}?"))
+
+
+# how FinLit's fixed replies open before a list: a card's heading, the intro of a reply made without a writer
+_OPENS = re.compile(r"\A((?:Written answers from FinLit AI [^\n]*\n+)?[^\n]*\b(?:FinLit company reports?|shareholding pattern|own data shows on this, each with its source[^\n]*|on these pages)):[ \t]*(?=\n)")
+
+
+def opened(text: str) -> str:
+    """A fixed reply whose first line leads into a list with a colon, that line ended as a sentence: line one is read by itself (the coordinator, 28
+    Dec 2026). Any other text as it is."""
+    return _OPENS.sub(r"\1.", text or "")

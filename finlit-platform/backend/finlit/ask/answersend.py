@@ -802,6 +802,12 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]],
             async for chunk in inner:
                 raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
                 words = raw.startswith((b"event: text\n", b"event: replace\n"))
+                if words:
+                    was = _words_of(raw)
+                    now = answernone.opened(was)
+                    if now != was:                         # a card or a fixed reply with no document: its first line ends as a sentence
+                        chunk = _with_words(raw, now)
+                        raw = chunk
                 if words and instead and not held and not sent and task.done() and _none(task) and answernone.said_so(_words_of(raw)):
                     held.append(chunk)                     # one fixed reply, then `done`: kept until then
                     continue
@@ -860,6 +866,12 @@ def _words_of(chunk: Any) -> str:
         return str(json.loads(raw.split(b"data: ", 1)[1]).get("text") or "") if raw.startswith((b"event: text\n", b"event: replace\n")) else ""
     except (ValueError, IndexError, AttributeError):
         return ""
+
+
+def _with_words(chunk: bytes, text: str) -> bytes:
+    """A text event with other words, the rest of it kept."""
+    kind, data = chunk.split(b"\ndata: ", 1)
+    return kind + b"\ndata: " + json.dumps({**json.loads(data), "text": text}, ensure_ascii=False).encode() + b"\n\n"
 
 
 def _of_data(done: bytes) -> bool:
