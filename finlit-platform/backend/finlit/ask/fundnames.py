@@ -1,102 +1,263 @@
 """Is it a fund, or a company of the same group? "HDFC Flexi Cap", "SBI Small Cap Fund" and "Bajaj Finserv ELSS" are mutual funds, never HDFC Bank,
 State Bank of India or Bajaj Finserv, and never a reason to ask "which HDFC company?" (the coordinator, 28 Dec 2026). A fund house's name DIRECTLY
-followed by a fund's own words names a fund; anything between them ("Is HDFC a large cap?") leaves the company, and so do the words that make a
-fund word speak of the company ("SBI fund raising plan", "SBI large cap stock"). The one reading for the company list (companies.py), the question
-back (clarify.py), the conversation (carryover.py) and the fund documents (answerfund.py). Pure: tested."""
+followed by a scheme's own words names a fund. Where the words may as well speak of the company, the company stays: "Is HDFC a large cap?", "Did
+Kotak fund Paytm?" (a verb), "SBI funds from deposits" (money), "Angel One SIP registrations" (its business), "SBI blue chip status". The one reading
+for the company list (companies.py), the question back (clarify.py), the conversation (carryover.py) and the fund documents (answerfund.py).
+
+Read word by word, in one pass: no pattern here can run slow on a long question. Pure: tested."""
 
 from __future__ import annotations
 
 import re
-from typing import Any, List, Sequence
-
-# a fund house as it is written, with the second words that belong to its name
-HOUSE = (r"(?:icici(?:\s+pru(?:dential)?)?|hdfc|sbi|kotak(?:\s+mahindra)?|axis|tata|aditya\s+birla(?:\s+sun\s*life)?|birla\s+sun\s*life|bajaj(?:\s+finserv)?|"
-         r"mahindra(?:\s+manulife)?|motilal\s+oswal|nippon(?:\s+india)?|canara(?:\s+robeco)?|baroda(?:\s+bnp(?:\s+paribas)?)?|uti|lic(?:\s+mf)?|bandhan|"
-         r"shriram|sundaram|parag\s+parikh|ppfas|mirae(?:\s+asset)?|jio\s*blackrock|jm(?:\s+financial)?|angel\s+one|union|edelweiss|360\s+one)")
-_SIZE = r"(?:large|mid|small)[\s-]?cap"
-_PRODUCT = r"(?:mutual\s+funds?|funds?|schemes?|etfs?|fofs?|sips?|(?:direct|regular)\s+(?:plan|growth))"
-_KIND = (r"(?:flexi[\s-]?cap|multi[\s-]?cap|large\s+(?:&|and)\s+mid[\s-]?cap|" + _SIZE + r"|elss|tax\s+saver|balanced\s+advantage|blue\s?chip|contra|arbitrage|overnight|"
-         r"multi[\s-]asset|equity\s+savings|top\s+[12]00(?!\s+(?:share)?holders)|focused(?!\s+on\b)|nifty(?:\s+(?:next\s+)?\d{1,3})?|sensex)")
-# words that name a fund only with one of _PRODUCT after them: "Tata Digital India Fund", "HDFC Gold ETF"; alone they may speak of the business
-_THEME = (r"(?:digital|india|psu|banking|financial|services|defence|infrastructure|infra|technology|pharma|healthcare|health|care|consumption|business|cycle|manufacturing|"
-          r"innovation|opportunities|equity|debt|hybrid|aggressive|conservative|dynamic|asset|allocation|gilt|income|bond|corporate|credit|risk|short|ultra|low|medium|long|term|"
-          r"duration|money|market|liquid|gold|silver|index|value|growth|dividend|yield|midcap|children'?s|retirement|savings|magnum|emerging|energy|resources|transportation|"
-          r"logistics|housing|quant|momentum|quality|volatility|alpha|international|global|us|and|&|\d{1,3})")
-_FUND = re.compile(rf"\b{HOUSE}\s+(?:(?:magnum\s+)?{_KIND}(?:\s+{_THEME}){{0,4}}(?:\s+{_PRODUCT}\b){{0,2}}|(?:{_THEME}\s+){{0,5}}{_PRODUCT}\b(?:\s+{_PRODUCT}\b)?)(?!\w)", re.I)
-# what follows a fund word when the sentence is about the company: money raised, a verb ("how does SBI fund its loans"), its size or its index weight
-_RAISED = re.compile(r"^[\s-]*(?:rais\w+|infusion|flows?|crunch|requirements?|needs?|management|mobili[sz]\w+|its|their|the|this|new|loans?|capex|growth|projects?|of\s+(?:arrangement|amalgamation))\b", re.I)
-_LISTED = re.compile(r"^\s*(?:stocks?|compan(?:y|ies)|shares?|banks?|peers?|weight\w*|index\s+weight\w*|rank\w*|members?\w*|inclusion|constituents?)\b", re.I)
-_IS_IT = re.compile(r"\b(?:is|was|are|were|isn['’]?t|call|consider)\s+$", re.I)
-_ENDS = re.compile(r"^\s*(?:$|[?.!,]|or\b|now\b|today\b|yet\b|still\b|anymore\b)", re.I)
+from typing import Any, List, NamedTuple, Sequence, Tuple
 
 
-def spans(question: str) -> List["re.Match[str]"]:
-    """Where the question names a fund by its house and its own words. Pure: tested."""
-    q, out = question or "", []
-    for m in _FUND.finditer(q):
-        before, words, after = q[:m.start()], m.group(0), q[m.end():]
-        plain = not re.search(r"\b(?:funds?|schemes?|etfs?|fofs?|sips?|plan)$", words, re.I)
-        if not plain and _RAISED.search(after) and re.search(r"\b(?:funds?|schemes?)$", words, re.I) and not re.search(_KIND + r"\s+(?:funds?|schemes?)$", words, re.I):
-            continue                                       # "SBI fund raising", "Tata scheme of arrangement"; "HDFC Flexi Cap Fund growth" stays the fund
-        if plain and (_LISTED.search(after) or (re.search(_SIZE + "$", words, re.I) and _IS_IT.search(before) and _ENDS.search(after))):
-            continue                                       # "SBI large cap stock", "HDFC Nifty weight", "Is HDFC large cap or mid cap?"
-        out.append(m)
+def _set(words: str) -> frozenset:
+    return frozenset(words.split())
+
+
+# a fund house as it is written, with the second words that belong to its name; the longest first
+HOUSES = tuple(sorted((tuple(h.split()) for h in """icici prudential|icici pru|icici|hdfc|sbi|kotak mahindra|kotak|axis|tata|aditya birla sun life|aditya birla sunlife|
+aditya birla|birla sun life|birla sunlife|bajaj finserv|bajaj|mahindra manulife|mahindra|motilal oswal|nippon india|nippon|canara robeco|canara|baroda bnp paribas|
+baroda bnp|baroda|uti|lic mf|lic|bandhan|shriram|sundaram|parag parikh|ppfas|mirae asset|mirae|jio blackrock|jioblackrock|jm financial|jm|angel one|union|edelweiss|
+360 one""".replace("\n", "").split("|")), key=len, reverse=True))
+# the first word of a listed company of these groups: "Tata Power fund", "HDFC Life NAV" speak of that company
+_COMPANY = _set("""bank life amc power steel motors motor technologies consumer consultancy elxsi chemicals communications finance auto securities lombard ergo cards card
+lifespaces lifespace logistics capital fashion teleservices investment holdings electricals credila insurance asset""")
+# a scheme's own kind. The first are said of nothing else; the others are said of a company too ("SBI blue chip status"), so they need a fund's word next
+_SURE = tuple(tuple(k.split()) for k in ("flexi cap", "flexicap", "multi cap", "multicap", "large & mid cap", "large and mid cap", "large & midcap", "large and midcap", "elss",
+                                         "balanced advantage", "equity savings"))
+_EITHER = tuple(tuple(k.split()) for k in ("large cap", "largecap", "mid cap", "midcap", "small cap", "smallcap", "tax saver", "blue chip", "bluechip", "contra", "arbitrage",
+                                           "overnight", "multi asset", "top 100", "top 200", "focused", "sensex", "nifty"))
+# words of schemes' names, which name a fund only with "Fund" or "ETF" at the end: "Tata Digital India Fund", "HDFC Gold ETF"
+_THEME = _set("""flexi treasury digital india psu banking financial services defence infrastructure infra technology pharma healthcare health care consumption business cycle cycles
+manufacturing innovation opportunities equity debt hybrid aggressive conservative dynamic asset allocation gilt income bond corporate credit risk short ultra low medium
+long term duration money market liquid gold silver index value growth dividend yield midcap children childrens retirement savings magnum emerging energy resources
+transportation logistics housing quant momentum quality volatility alpha international global us and & nifty sensex bse crisil ibx sdl next equal weight it bank private
+realty frontline ethical pioneer mnc fmcg esg commodities""")
+_FUND = _set("fund etf fof etfs fofs")
+_LOOSE = _set("funds scheme schemes sip sips")             # a class, a government's or a lender's plan, a broker's business: a fund only where the question speaks of one
+_AUX = _set("did does do will can could would should must may might to didn didnt doesnt wont cant")          # "Did Kotak fund Paytm?": a verb
+_MONEY = _set("""raise raised raises raising infusion infused flow flows crunch requirement requirements need needs mobilisation mobilization mobilised mobilized its their the
+this that these from through via by for of loans loan capex projects project""")
+_WORK = _set("""registrations registration book books count counts inflow inflows outflow outflows business arm subsidiary distribution distributor commission commissions
+revenue revenues spending spend outlay outlays allocation stake ipo customers accounts volumes volume additions industry share market""")
+# what may follow a scheme's name where its last words are said of companies too
+_NEXT = _set("""return returns returned returning performance performed perform nav cost costs expense exit holdings portfolio sip sips fund funds direct regular growth
+opportunities and or vs versus against compared than is are was has have had been do doing did does done fare fared over for since good safe better best worth risky risk risks fall falls fell
+lost drawdown manager managers category overlap beat benchmark rating charge charges charged hold holds ter lumpsum units""")
+_LISTED = _set("stock stocks company companies share shares bank banks peer peers member members inclusion constituent constituents")
+_IS_IT = _set("is was are were isn isnt call consider")
+_ENDS = _set("or now today yet still anymore")
+# never inside a scheme's name: a sentence, a verb, or the company's own money ("SBI staff pension fund", "HDFC term loan fund")
+_NOT_A_NAME = _set("""a an the its it is are was were has have had does do did doing done against versus vs than with to for on by from how what which or in of at per no any
+more most much many result results share shares stock stocks price give gives gave get gets got raise raised raises raising launch launched plan plans planned want wants need needs
+use uses used hold holds sold sell sells buy bought manage manages own owns offer offers run runs set sets via through also often fully partly ever still even now new big cost
+loan loans deposit deposits capex project projects plant lending borrowing borrowings pension provident gratuity sinking venture relief welfare csr employee employees staff
+option options reserve contingency hedge alternate alternative alternatives sovereign trust emergency startup startups incentive margin working surplus rescue mutual""")
+MOST = 9                                                   # the words a scheme's own name takes ("SBI CRISIL IBX SDL Index - June 2034 Fund")
+_PRIVATE = (("private", "equity"),)
+_TALK = re.compile(r"\b(?:navs?|expense ratio|exit load|ter|invest(?:ed|ing)? in|sip in|holdings|fund managers?|returns?|returned|lump ?sum)\b", re.I)
+_NOTMOST = 9                                                   # the words a scheme's own name takes ("SBI CRISIL IBX SDL Index - June 2034 Fund")
+_NOT_TALK = re.compile(r"\breturns? (?:on|to|ratio)\b|\bshareholders?\b", re.I)
+_WORD = re.compile(r"[A-Za-z0-9&]+")
+
+
+class _W(NamedTuple):
+    low: str
+    start: int
+    end: int
+    joined: bool                                           # only a space or a hyphen stands before it: the phrase goes on
+    owned: bool                                            # "'s" follows it
+
+
+def _words(q: str) -> List[_W]:
+    out: List[_W] = []
+    at = 0
+    for m in _WORD.finditer(q):
+        if m.group(0) == "s" and out and q[at:m.start()] in ("'", "’"):
+            out[-1] = out[-1]._replace(owned=True)
+            at = m.end()
+            continue
+        gap = q[at:m.start()].strip()
+        out.append(_W(m.group(0).lower(), m.start(), m.end(), bool(out) and gap in ("", "-", "–"), False))
+        at = m.end()
     return out
 
 
+def _starts(w: Sequence[_W], i: int, phrases: Sequence[Tuple[str, ...]]) -> int:
+    """How many words from i are one of the phrases, unbroken; 0 for none."""
+    for p in phrases:
+        if i + len(p) <= len(w) and all(w[i + k].low == p[k] and (k == 0 or w[i + k].joined) for k in range(len(p))):
+            return len(p)
+    return 0
+
+
+def _after(w: Sequence[_W], i: int, most: int) -> List[str]:
+    """The next words of the same phrase, from i."""
+    out: List[str] = []
+    while i < len(w) and w[i].joined and len(out) < most:
+        out.append(w[i].low)
+        i += 1
+    return out
+
+
+def _no_name(w: Sequence[_W], p: int) -> bool:
+    """A word no scheme's name has inside it; "Nifty IT" and "New Age" are names."""
+    if (w[p].low == "it" and w[p - 1].low == "nifty") or (w[p].low == "new" and _after(w, p + 1, 1) == ["age"]):
+        return False
+    return w[p].low in _NOT_A_NAME or w[p].low.endswith("ly")
+
+
+def _plan(w: Sequence[_W], i: int) -> int:
+    """The end of what belongs to a fund's name after its fund word: "FoF", "Direct Plan", "SIP"."""
+    while i < len(w) and w[i].joined:
+        if w[i].low in _FUND or w[i].low in _LOOSE:
+            i += 1
+        elif w[i].low == "passive" and _after(w, i + 1, 1)[:1] in (["fof"], ["fund"]):
+            i += 2
+        elif w[i].low in ("direct", "regular") and i + 1 < len(w) and w[i + 1].joined and w[i + 1].low in ("plan", "growth"):
+            i += 2
+        else:
+            break
+    return i
+
+
+def _read(w: Sequence[_W], i: int, h: int, talk: bool) -> int:
+    """The house's name is w[i:h]. The end of the fund's name; 0 where the words after it speak of the company; -1 where they say nothing of funds."""
+    if h >= len(w) or not w[h].joined or w[h].low in _COMPANY:
+        return -1
+    union, owned = w[i].low == "union", w[h - 1].owned
+    aux = i > 0 and w[i].joined and w[i - 1].low in _AUX
+    k = h + 1 if w[h].low == "magnum" else h
+    sure, either = _starts(w, k, _SURE), _starts(w, k, _EITHER)
+    if sure or either:
+        end = k + (sure or either)
+        if w[end - 1].low == "nifty":
+            nxt = _after(w, end, 2)
+            end += 2 if nxt[:1] == ["next"] and nxt[1:] and nxt[1].isdigit() else 1 if nxt and nxt[0].isdigit() else 0
+        for p in range(end, min(end + MOST, len(w))):         # "Mid-Cap Opportunities Fund", "Nifty 50 Equal Weight Index Fund"
+            if not w[p].joined or _no_name(w, p):
+                break
+            if w[p].low in _FUND or (w[p].low in _LOOSE and p == end) or (p == end and _plan(w, p) > p):
+                return _plan(w, p)
+            if w[p].low == "index" and (_after(w, p + 1, 1) or ["nav"])[0] in _NEXT - _FUND:
+                return p + 1                               # "HDFC Nifty 50 Index returns"; never "SBI Nifty index weight"
+        nxt = _after(w, end, 2)
+        if nxt[:1] == ["on"] and nxt[1:] and nxt[1] in _NEXT:
+            nxt = nxt[1:]                                  # "HDFC Mid Cap on returns, risk and cost"
+        if nxt and nxt[0] in _LISTED:
+            return 0                                       # "SBI large cap stock"
+        if sure:
+            return end
+        if i > 0 and w[i].joined and w[i - 1].low in _IS_IT and (not nxt or nxt[0] in _ENDS):
+            return 0                                       # "Is HDFC large cap or mid cap?"
+        return end if not owned and (not nxt or nxt[0] in _NEXT) else 0
+    if union:
+        return -1                                          # "Union scheme spending": the government's; its schemes are known by their kind
+    p = h
+    while p < min(h + MOST, len(w)) and w[p].joined and w[p].low not in _FUND and w[p].low not in _LOOSE and not (w[p].low == "mutual" and p == h):
+        if w[p].low in ("direct", "regular") and p == h and _plan(w, p) > p:
+            return _plan(w, p)                             # "HDFC direct plan"
+        if _no_name(w, p) or _starts(w, p, HOUSES) or _starts(w, p, _PRIVATE):
+            return -1
+        p += 1
+    if p >= min(h + MOST, len(w)) or not w[p].joined:
+        return -1
+    after = _after(w, p + 1, 3)
+    if w[p].low == "mutual":
+        if after[:1] not in (["fund"], ["funds"]):
+            return -1
+        return 0 if owned or any(x in _WORK for x in after[1:]) else _plan(w, p + 1)
+    if w[p].low in _FUND and w[p].low != "fund":
+        return 0 if p == h and any(x in _WORK for x in after) else _plan(w, p)
+    mine = talk and not aux and not owned and (not after or after[0] in _NEXT) and not any(x in _WORK for x in after)
+    if p == h or w[p].low in _LOOSE:
+        return _plan(w, p) if mine else 0                  # "HDFC fund returns"; never "SBI funds from deposits", "Tata scheme of arrangement"
+    if after and after[0] in _MONEY and not (after[0] in ("for", "by") and talk):
+        return 0                                           # "SBI infrastructure fund raising"
+    known = any(x.low in _THEME for x in w[h:p])
+    if aux and not (not after or after[0] in _NEXT):
+        return 0                                           # "Did Tata digital fund Paytm?"
+    return _plan(w, p) if known or mine else 0
+
+
+def _all(question: str) -> List[Tuple[int, int, int]]:
+    """Every fund house in the question: (start, end of the fund's name or of the house's, what it is: 1 a fund, 0 the company, -1 not said)."""
+    q = question or ""
+    w = _words(q)
+    talk = bool(_TALK.search(q)) and not _NOT_TALK.search(q)
+    out, i = [], 0
+    while i < len(w):
+        n = _starts(w, i, HOUSES)
+        if not n:
+            i += 1
+            continue
+        end = _read(w, i, i + n, talk)
+        out.append((w[i].start, w[(end if end > 0 else i + n) - 1].end, 1 if end > 0 else end))
+        i = end if end > 0 else i + n
+    return out
+
+
+def spans(question: str) -> List[Tuple[int, int]]:
+    """Where the question names a fund, as (start, end)."""
+    return [(a, b) for a, b, what in _all(question) if what == 1]
+
+
 def named(question: str) -> List[str]:
-    """The fund names as written, each once. Pure: tested."""
-    return list(dict.fromkeys(" ".join(m.group(0).split()) for m in spans(question)))
+    """The fund names as written, each once."""
+    return list(dict.fromkeys(" ".join((question or "")[a:b].split()) for a, b in spans(question)))
 
 
 def without(question: str) -> str:
-    """The question with its fund names taken out, so that what is left names only companies. Pure: tested."""
+    """The question with its fund names taken out, so that what is left names only companies."""
     out, at = [], 0
-    for m in spans(question):
-        out += [(question or "")[at:m.start()], ";"]
-        at = m.end()
+    for a, b in spans(question):
+        out += [(question or "")[at:a], ";"]
+        at = b
     return "".join([*out, (question or "")[at:]])
 
 
-# a fund name never runs over these: "HDFC doing against its large cap" is a sentence about HDFC
-_SENTENCE = re.compile(r"\b(?:an?|the|its|it|is|are|was|were|has|have|does|do|did|doing|done|against|versus|vs|than|with|to|for|on|by|from|how|what|which|results?|shares?|stock|price)\b", re.I)
-
-
-def sentence(name: str) -> bool:
-    """A stretch of words that starts with a fund house's name but is a sentence about the company, not a fund's name. Pure: tested."""
-    return bool(_SENTENCE.search(name or ""))
-
-
 def about_company(question: str, start: int, end: int) -> bool:
-    """The stretch question[start:end], read loosely as a fund's name, speaks of the company by the words around it. Pure: tested."""
+    """The stretch question[start:end], read loosely as a fund's name, speaks of the company by the words in it or around it."""
     q = question or ""
-    if sentence(q[start:end]):
-        return True
-    hit = _FUND.match(q, start)
-    if hit:
-        return all(m.start() != start for m in spans(q))
-    return bool(_LISTED.search(q[end:]) or (_RAISED.search(q[end:]) and re.search(r"\b(?:funds?|schemes?)$", q[start:end], re.I)))
+    here = [what for a, _, what in _all(q) if a == start]
+    if here and here[0] >= 0:
+        return here[0] == 0
+    name = _words(q[start:end])
+    if here and (name[0].low == "union" or any((x.low in _NOT_A_NAME and x.low not in ("of", "mutual")) or _starts(name, n, _PRIVATE) for n, x in enumerate(name))):
+        return True                                        # "SBI staff provident fund", "HDFC or ICICI large cap", "Union healthcare scheme"
+    if here and name[-1].low not in _FUND | _LOOSE and re.match(r"\s?[A-Za-z]", q[end:end + 2]) and _words(q[end:end + 60])[0].low not in _NEXT | {"on"}:
+        return True                                        # "HDFC liquid assets ratio", "HDFC PSU loans"; "HDFC Liquid returns" stays the fund
+    inside, after = [x.low for x in name], [x.low for x in _words(q[end:end + 60])]
+    return any(x in _SAID for x in inside) or (bool(after) and (
+        after[0] in _LISTED or after[0].startswith("weight") or (after[0] in _MONEY and inside[-1:] in (["fund"], ["funds"]))))
 
 
-_PLAIN = frozenset("""equity value gold silver index debt income credit growth energy infrastructure bank banking power steel motors results profit price share shares
-stock group company companies loan loans sales revenue margin margins dividend capital technology insurance finance q1 q2 q3 q4 quarter year and or vs""".split())
-_AFTER = re.compile(rf"\b({HOUSE})((?:\s+[\w&-]+){{1,2}})(?!['’\w])", re.I)
+# "HDFC doing against its large cap" is a sentence about HDFC
+_SAID = _set("a an the its it is are was were has have does do did doing done against versus vs than with to for on by from how what which result results share shares stock price")
+_PLAIN = _set("""equity value gold silver index debt income credit growth energy infrastructure bank banking power steel motors results profit price share shares
+stock group company companies loan loans sales revenue margin margins dividend capital technology insurance finance q1 q2 q3 q4 quarter year and or vs""")
 
 
 def maybe(question: str) -> List[str]:
-    """Names FinLit's fund list has to settle: a house's name with the next two words, then the next one, where the rule above says nothing
-    ("Kotak Emerging Equity returns"). At most two. Pure: tested."""
-    question = without(question)
-    m = _AFTER.search(question)
-    if not m or _FUND.match(question or "", m.start()):     # the rule has read it already, as the company's
-        return []
-    words = m.group(2).split()
-    tries = [words, words[:1]] if len(words) == 2 else [words]
-    return [f"{' '.join(m.group(1).split())} {' '.join(t)}" for t in tries if not sentence(" ".join(t)) and t[0].lower() not in _PLAIN]
+    """Names FinLit's fund list has to settle: a house's name with the next two words, then the next one, where the words above say nothing
+    ("Kotak Emerging Equity returns"). At most two."""
+    q = question or ""
+    w = _words(q)
+    for a, b, what in _all(q):
+        if what != -1:
+            continue
+        at = next((n for n, x in enumerate(w) if x.start >= b), len(w))
+        nxt = _after(w, at, 2)
+        if at and w[at - 1].owned:
+            continue
+        return [" ".join(q[a:w[at + n - 1].end].split()) for n in (2, 1) if len(nxt) >= n and not any(x in _SAID for x in nxt[:n]) and nxt[0] not in _PLAIN]
+    return []
 
 
 def listed(name: str, found: Any) -> bool:
-    """Whether the fund search's answer holds a scheme with every word of `name`. Pure: tested."""
+    """Whether the fund search's answer holds a scheme with every word of `name`."""
     from .answerfund import _tokens, pick
     items: Sequence[Any] = (found or {}).get("items") or [] if isinstance(found, dict) else []
     own = set(_tokens(name))

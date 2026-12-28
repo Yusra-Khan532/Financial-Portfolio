@@ -1,5 +1,7 @@
 """A fund of a group, or a company of it: the company list, the question back, the page's company, the conversation and the fund document agree."""
+import json
 import time
+from pathlib import Path
 
 import pytest
 
@@ -15,7 +17,7 @@ ROWS = [["HDFCBANK", "HDFC Bank Ltd"], ["HDFCLIFE", "HDFC Life Insurance Company
 NAMES, SYMBOLS = companies.index_from(ROWS)
 HOUSES = ("HDFC", "SBI", "ICICI", "ICICI Prudential", "Kotak", "Tata", "Aditya Birla", "Aditya Birla Sun Life", "Bajaj", "Bajaj Finserv", "Mahindra", "Mahindra Manulife", "Axis")
 FUNDS = ("Flexi Cap", "Mid Cap", "Small Cap Fund", "Large Cap", "large & mid cap fund", "ELSS", "Liquid Fund", "Index Fund", "Balanced Advantage Fund", "mutual fund",
-         "scheme", "ETF", "SIP", "direct plan", "regular plan", "Nifty 50 Index Fund", "Nifty Next 50", "Digital India Fund", "Gold ETF")
+         "ETF", "direct plan", "regular plan", "Nifty 50 Index Fund", "Nifty Next 50", "Digital India Fund", "Gold ETF")
 
 
 class GW:
@@ -122,6 +124,95 @@ async def test_the_fund_document_is_tried_with_no_company_named(monkeypatch):
     assert await answersend.build(GW(), "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap") is None
     assert await answersend.build(GW(), "SBI Small Cap Fund returns", "TITAN") is None
     assert seen == [["Parag Parikh Flexi Cap", "HDFC Flexi Cap"], ["SBI Small Cap Fund"]]
+
+
+# questions about a company, a lender's money, a broker's business or the government, with a fund's words right after a fund house's name: the ten the
+# coordinator found (28 Dec 2026), then others of each cause (a verb, money, a business, a government's scheme, a size, an index, a pension fund)
+COMPANY = (
+    "How much did Tata fund for the EV plant?", "Did Kotak fund Paytm?", "SBI funds from deposits", "Angel One SIP registrations this quarter",
+    "Angel One SIP book", "Angel One SIP count", "Angel One SIP market share", "Angel One SIP inflows", "India's Union scheme outlay",
+    "Union healthcare scheme spending", "Union scheme spending this year", "Which is better, HDFC or ICICI large cap wise?", "SBI blue chip status",
+    "HDFC contra asset", "Tata Technologies fund raise", "Will Tata fund the Air India losses?", "Can Bajaj fund its new plant without debt?",
+    "How will Mahindra fund the EV business?", "Does Axis fund startups?", "Did HDFC fund the merger with shares?", "How much does ICICI fund through bonds?",
+    "Is Tata going to fund the chip plant?", "SBI funds cost this quarter", "Kotak funds raised abroad", "SBI fund flows to agriculture",
+    "HDFC funds mix of CASA and term deposits", "What is SBI's fund based income?", "Tata fund infusion in Tata Play", "ICICI fund crunch in 2008",
+    "SBI scheme for farmers", "SBI gold loan scheme", "SBI senior citizen deposit scheme returns", "HDFC deposit scheme rates", "Tata EV incentive scheme",
+    "Bajaj PLI scheme benefit", "Mahindra scrappage scheme", "SBI pension fund assets", "SBI staff provident fund", "Kotak venture fund",
+    "ICICI private equity fund exits", "Axis alternate fund business", "HDFC mutual fund business", "Axis mutual fund market share", "ICICI mutual fund arm IPO",
+    "SBI mutual fund stake sale", "Angel One SIP customers", "Shriram top 100 branches", "SBI top 100 borrowers", "HDFC arbitrage income", "SBI overnight lending",
+    "Is Tata focused on EVs?", "HDFC focused strategy", "Kotak multi asset platform", "SBI small cap exposure", "ICICI mid cap lending", "Axis large cap clients",
+    "HDFC tax saver FD", "SBI Nifty 50 weight", "Is Axis in the Nifty 50?", "HDFC Nifty 50 contribution", "Is Kotak Nifty 50 stock?",
+    "Is SBI mid cap or large cap?", "Tata Power fund requirement", "HDFC Life fund performance", "Bajaj Finance fund cost", "SBI Cards fund raise",
+    "Mahindra Logistics fund raising", "LIC fund size", "LIC scheme for women", "HDFC credit card scheme", "SBI return on funds",
+    "SBI funds returns to shareholders", "HDFC index inclusion", "Tata growth plan", "HDFC direct selling agents", "SBI long term funds", "SBI short term funds",
+    "Tata infrastructure spending", "Union Budget scheme outlay", "Union government infrastructure fund", "Can Tata fund both the EV and chip plants?",
+    "Should HDFC fund more affordable homes?", "Has Axis funded any startup?", "How does Bajaj fund its gold loans?", "Did Mahindra fund the Meru deal in cash?",
+    "Will SBI fund Adani's airport?", "Could ICICI fund a new insurance buyout?", "Must Tata fund Tata Digital's losses?", "Kotak fund based lending",
+    "SBI funds from bulk deposits", "HDFC funds cost after the merger", "Axis funds deployed in retail loans", "Bajaj funds borrowed through NCDs",
+    "Angel One SIP volume growth", "Angel One SIP accounts added last quarter", "Shriram scheme for truck owners", "SBI scheme for MSME borrowers",
+    "LIC scheme sales in rural India", "Tata scheme for employees", "Mahindra scheme of amalgamation", "Union scheme for semiconductor makers",
+    "Union infrastructure scheme and L&T", "Union pharma scheme and Sun Pharma", "Is ICICI large cap or mid cap?", "Is Bajaj focused on lending?",
+    "HDFC large cap index inclusion", "Kotak mid cap clients", "SBI small cap loan book", "Axis blue chip customers", "Tata blue chip reputation",
+    "Mahindra contra entry in the accounts", "SBI arbitrage between deposit and lending rates", "ICICI overnight borrowing from RBI", "HDFC multi asset lending",
+    "SBI top 100 defaulters", "HDFC Nifty 50 share", "SBI Nifty contribution this year", "Axis tax saver deposit rate", "HDFC pension fund AUM",
+    "SBI provident fund liability", "Kotak infrastructure fund raise", "Tata Steel fund raising", "HDFC Bank fund cost", "ICICI mutual fund business profit",
+    "SBI mutual fund arm valuation", "Tata mutual fund stake in the group",
+)
+
+
+COMPANY += ("Kotak growth and value creation", "HDFC liquid assets ratio", "Kotak dynamic pricing", "HDFC PSU loans", "SBI green fund for solar projects",
+            "Tata innovation fund for startups", "HDFC index weight in Sensex", "Is HDFC blue chip?", "Did Tata fund returns to shareholders?", "Union gold bond scheme")
+
+
+@pytest.mark.parametrize("q", COMPANY)
+def test_a_company_s_words_are_never_taken_for_a_fund(q):
+    assert fundnames.named(q) == [] and answerfund.names_in(q) == [] and answerfund.asked(q) is None
+    assert fundnames.without(q) == q                       # the company list reads every word
+
+
+@pytest.mark.parametrize("q,found", (
+    ("Did Kotak fund Paytm?", ["KOTAKBANK"]), ("SBI funds from deposits", ["SBIN"]), ("SBI blue chip status", ["SBIN"]), ("HDFC contra asset", ["HDFCBANK"]),
+    ("Which is better, HDFC or ICICI large cap wise?", ["HDFCBANK", "ICICIBANK"]), ("Can Bajaj Finance fund its growth?", ["BAJFINANCE"]), ("Will Mahindra fund the EV business?", ["M&M"])))
+def test_the_company_is_found_there(q, found):
+    assert set(companies.find(q, NAMES, SYMBOLS, 3)) == set(found)
+
+
+# every scheme name of these groups the repository holds (fund data, fixtures and code)
+SCHEMES = json.loads((Path(__file__).parent / "fixtures" / "group_scheme_names.json").read_text())["names"]
+
+
+@pytest.mark.parametrize("ask", ("{}", "How did {} do last year?", "What are the returns of {}?", "{} nav"))
+def test_the_real_scheme_names_are_read_whole(ask):
+    left = [n for n in SCHEMES if fundnames.named(ask.format(n)) != [n]]
+    assert len(SCHEMES) > 160 and left == ["Kotak Manufacture in India Fund"]          # "in": the one the words do not settle
+
+
+@pytest.mark.parametrize("q,name", (
+    ("How did Aditya Birla Sun Life Frontline Equity Fund do?", "Aditya Birla Sun Life Frontline Equity Fund"), ("Union Flexi Cap", "Union Flexi Cap"),
+    ("Union Small Cap Fund", "Union Small Cap Fund"), ("HDFC fund returns", "HDFC fund"), ("How do I invest in SBI fund?", "SBI fund"), ("Is SBI small cap good?", "SBI small cap"),
+    ("How has HDFC Small Cap done over 5 years?", "HDFC Small Cap"), ("HDFC Mid Cap on returns and cost", "HDFC Mid Cap"), ("HDFC Nifty 50 Index returns", "HDFC Nifty 50 Index"),
+    ("HDFC Defence Fund growth", "HDFC Defence Fund"), ("What is HDFC's Flexi Cap Fund's cost?", "HDFC's Flexi Cap Fund")))
+def test_a_fund_asked_about_is_still_a_fund(q, name):
+    assert fundnames.named(q) == [name]
+
+
+@pytest.mark.parametrize("house", HOUSES)
+def test_a_bare_fund_scheme_or_sip_is_a_fund_only_where_the_question_speaks_of_one(house):
+    for word in ("fund", "funds", "scheme", "SIP"):
+        assert fundnames.named(f"{house} {word} returns") == [f"{house} {word}"] and fundnames.named(f"{house} {word}") == [], word
+
+
+@pytest.mark.parametrize("text", ("hdfc large ", "hdfc nifty 50 index ", "hdfc digital ", "hdfc a b c d e f g h ", "kotak ", "hdfc" + " " * 300, "aditya birla sun ", "union scheme ", "a-", "hdfc's "))
+def test_a_question_s_length_costs_no_more_than_its_length(text):
+    def cost(n):
+        s, best = (text * (n // len(text) + 1))[:n], 9.0
+        for _ in range(3):
+            began = time.perf_counter()
+            fundnames.spans(s), fundnames.maybe(s), fundnames.about_company(s, 0, 20)
+            best = min(best, time.perf_counter() - began)
+        return best
+    assert cost(1000) < 0.25                               # the longest question the box takes
+    assert cost(32000) < 40 * cost(4000) + 0.5             # eight times the length, never sixty-four times the time
 
 
 def test_a_name_with_brackets_is_read_at_once():
