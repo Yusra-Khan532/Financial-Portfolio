@@ -25,11 +25,12 @@ _BOLD_ASK = re.compile(r"^\*\*([^*]{1,300}?)\*\*\s*")
 def _plain(piece: Dict[str, Any]) -> str:
     """A piece's words without the page's own question in front of them ("**How does X work?** X is …": the question is the heading)."""
     text = " ".join(str(piece.get("text") or "").split())
-    m = _BOLD_ASK.match(text)
-    if m and m.group(1).strip().endswith("?"):
-        text = text[m.end():]
     ask = _heading(piece.get("source") or "")
-    if ask.endswith("?") and text.startswith(ask):
+    own = ask.endswith("?") or asked_with_a_stop(piece.get("source") or "")     # BND-18: its own question, asked with a full stop
+    m = _BOLD_ASK.match(text)
+    if m and (m.group(1).strip().endswith("?") or (own and m.group(1).strip() == ask)):
+        text = text[m.end():]
+    if own and text.startswith(ask):
         text = text[len(ask):].lstrip()
     return text.replace("**", "")
 

@@ -835,3 +835,35 @@ def test_the_sentence_that_answers_leads_its_line():
     assert same[1] == FIS07_LINE
     back = FIS07_LINE.replace("India's deficit was 7.8%", "Its deficit was 7.8%")
     assert answering_sentence_leads(["From FinLit Learn:", back], "What is India's general government debt to GDP?")[1] == back
+
+
+FIS07_PIECE = {"role": "lead", "kind": "fact", "text": "India's deficit was 7.8% and its debt 76.5% of GDP in 2019. India's General government deficit "
+               "is among the larger ones, close to the US, China and Brazil, and its debt below theirs; Indonesia runs far less of both. Source: "
+               "IMF, World Economic Outlook, October 2026: general government gross debt.",
+               "source": "FinLit Learn: Why rating agencies watch a country's fiscal deficit › India beside other economies",
+               "link": "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp", "date": "28 Dec 2026",
+               "doc": "fiscal-deficit-and-sovereign-ratings", "shown": True}
+
+
+def test_no_not_held_document_over_a_lead_that_holds_the_figure_asked():
+    # run 8 (FIS-07): the text led with India's debt to GDP, and the document replaced it with "FinLit doesn't hold ..."
+    from finlit.ask.answergeneral import general
+    assert general("What is India's general government debt to GDP?", [FIS07_PIECE]) is None      # the composed text stands
+    # near misses: another country asked, or a lead with no figure: the rule does not hold, and the honest path runs as before
+    from finlit.ask.answergeneral import _fact_on_the_question
+    assert _fact_on_the_question("What is India's general government debt to GDP?", FIS07_PIECE)
+    assert not _fact_on_the_question("What is China's general government debt to GDP?", FIS07_PIECE)
+    words = {**FIS07_PIECE, "text": "India's debt is high against its peers, and its deficit too."}
+    assert not _fact_on_the_question("What is India's general government debt to GDP?", words)
+
+
+def test_the_page_s_own_question_asked_with_a_full_stop_is_never_line_one():
+    # run 8 (BND-18): the FAQ line came as "**Compare ... after tax.** After tax the gap ...", and the document led with the question
+    from finlit.ask.answergeneral import general
+    src = "FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate bond and a debt fund after tax."
+    piece = {"role": "lead", "kind": "faq", "source": src, "link": "finlitventures.com/learn/markets/bond-arithmetic#faq", "date": "28 Dec 2026",
+             "doc": "bond-arithmetic", "shown": True,
+             "text": "**Compare a bank fixed deposit, a corporate bond and a debt fund after tax.** After tax the gap between the three narrows: "
+                     "deposit and bond interest is taxed at your slab rate. So the comparison turns on the pre-tax return, the risk and the timing of tax."}
+    d = general("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", [piece])
+    assert d is not None and D.to_text(d).startswith("After tax the gap between the three narrows"), D.to_text(d)[:200]

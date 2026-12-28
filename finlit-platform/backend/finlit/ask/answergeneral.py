@@ -913,7 +913,11 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
                               other_company, _second=True)
                 if _direct(doc):
                     return doc
-        return closest(question, pieces) or not_held(question, pieces) or refused(question, pieces)   # another subject or measure leads
+        doc = closest(question, pieces) or not_held(question, pieces) or refused(question, pieces)   # another subject or measure leads
+        said = str(((doc or {}).get("blocks") or [{}])[0].get("text") or "")
+        if said.startswith("FinLit doesn't hold") and _fact_on_the_question(question, lead):
+            return None               # run 8 (FIS-07): the text's own lead holds the figure asked; never "not held" over it
+        return doc
     if not sid or not line:
         return None
     line = _together(line, question)                              # M6-6: the group together, never bank by bank
@@ -1337,6 +1341,17 @@ def _is_the_subject(question: str, written: str) -> bool:
 
 _NOUN_ON = {"interest", "ratio", "yield", "spread", "index", "premium", "fund", "funds", "account", "accounts", "price", "prices", "value",
             "volume", "flows", "flow", "growth", "share", "shares", "market", "markets", "bond", "bonds", "curve", "reserves", "limit", "cap"}
+
+
+def _fact_on_the_question(question: str, lead: Dict[str, Any]) -> bool:
+    """A fact lead under a section heading that is no question, whose first sentence is on the question (ontopic, at least 0.5) and
+    holds a figure (run 8, FIS-07: "India's deficit was 7.8% and its debt 76.5% of GDP in 2019." for India's general government debt to
+    GDP): the composed text answers, so no document says "not held" over it. Pure: tested."""
+    from .ontopic import on_topic
+    if lead.get("kind") not in ("fact", "series"):
+        return False
+    first = (_sentences(_plain(lead)) or [""])[0]
+    return bool(re.search(r"\d", first) and D.typed_figure(first)) and on_topic(question, first) >= 0.5
 
 
 def _meanings_listed(question: str, terms: Sequence[str]) -> bool:
