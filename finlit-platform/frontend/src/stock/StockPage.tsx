@@ -97,8 +97,12 @@ export function StockPage() {
   const nav = useNavigate();
   const queryClient = useQueryClient();
   useEffect(() => { if (symbol !== raw.toUpperCase()) nav(`/stocks/${symbol}`, { replace: true }); }, [symbol, raw]); // eslint-disable-line react-hooks/exhaustive-deps
+  const loc = useLocation();
   const { showcase } = useAuth();
   const sum = useSummary(symbol);
+  // task #932: an old symbol (a saved list, a link inside the site) is answered with the company's current report; the address follows it, as the server's 301 does
+  const now = sum.data?.meta.formerly?.includes(symbol) ? sum.data.meta.symbol : null;
+  useEffect(() => { if (now && now !== symbol) nav(`/stocks/${encodeURIComponent(now)}${loc.search}${loc.hash}`, { replace: true }); }, [now, symbol]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = useWithLatest(sum.data);   // task #338: the latest price (asked again every 30 s in market hours), the same on every page
   const ready = !!s;
   const names = useSearchIndex(!s);   // the company's name for the waiting page, before its report exists (the list is cached for the search box anyway)

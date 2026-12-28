@@ -30,10 +30,11 @@ def test_action_factors_read_bonus_and_split_ratios():
 
 def test_sources_close_market_cap_and_quarter():
     v = {"exchange": {"day": LAST, "close": 505.0, "exch": "NSE"}, "stored_close_on": 505.0, "market_cap": 5050.0, "shares_cr": 10.0,
-         "quarter": {"periodEnd": "2026-09-30", "revenue": 110.0, "netProfit": 12.0}}
-    assert DC.check_sources("ZZA", v, {"periodEnd": "2026-09-30", "revenue": 110.5, "netProfit": 12.2}) == ([], [])
-    f, _ = DC.check_sources("ZZB", {**v, "stored_close_on": 520.0}, {"periodEnd": "2026-09-30", "revenue": 130.0, "netProfit": 12.0})
-    assert [(x["field"], x["level"]) for x in f] == [("close", "red"), ("revenue", "red")]
+         "quarter": {"periodEnd": "2026-09-30", "revenue": 80.0, "totalIncome": 110.0, "netProfit": 12.0}}
+    assert DC.check_sources("ZZA", v, {"periodEnd": "2026-09-30", "totalIncome": 110.5, "netProfit": 12.2}) == ([], [])   # never against our revenue of 80
+    f, _ = DC.check_sources("ZZB", {**v, "stored_close_on": 520.0}, {"periodEnd": "2026-09-30", "totalIncome": 130.0, "netProfit": 12.0})
+    assert [(x["field"], x["level"]) for x in f] == [("close", "red"), ("totalIncome", "red")]
+    assert f[1]["message"].startswith("ZZB total income, quarter to 2026-09-30: FinLit ₹110.00 Cr, Upstox ₹130.00 Cr")   # which figure is compared
     assert "FinLit ₹520.00, the exchange (NSE) ₹505.00, 2.97% apart" in f[0]["message"]
     f, _ = DC.check_sources("ZZC", {**v, "market_cap": 8000.0}, None)
     assert [(x["field"], x["level"]) for x in f] == [("marketCap", "amber")]
@@ -41,22 +42,107 @@ def test_sources_close_market_cap_and_quarter():
     assert skipped == ["ZZC quarter: no Upstox token on the server, so no second source for quarterly results"]
     _, skipped = DC.check_sources("ZZE", {**v, "exchange": None}, {"why": "the second source sent no quarterly results"})
     assert skipped[0].startswith("ZZE close: the exchange's candles hold no close") and skipped[-1] == "ZZE quarter: the second source sent no quarterly results"
-    _, skipped = DC.check_sources("ZZF", v, {"periodEnd": "2026-06-30", "revenue": 1.0, "netProfit": 1.0})   # different quarters: never compared
+    _, skipped = DC.check_sources("ZZF", v, {"periodEnd": "2026-06-30", "totalIncome": 1.0, "netProfit": 1.0})   # different quarters: never compared
     assert skipped == ["ZZF quarter: FinLit's latest is 2026-09-30, the second source's 2026-06-30"]
+
+
+async def test_a_close_that_is_the_last_trade_says_so_and_names_its_day():
+    # Moldtek Technologies on 24 Dec 2026: NSE close 73.31, BSE close 73.26, BSE last trade 74.66 (the exchanges' own files); FinLit's stored close was 74.66
+    from finlit import eod_bhav
+    head = "TradDt,FinInstrmTp,FinInstrmId,TckrSymb,SctySrs,OpnPric,HghPric,LwPric,ClsPric,LastPric,TtlTradgVol"
+    files = {"NSE": f"{head}\n2026-12-24,STK,1,ZZM,EQ,74,75,73,73.31,73.40,28242\n", "BSE": f"{head}\n2026-12-24,STK,590000,ZZM,B,74,75,73,73.26,74.66,1955\n"}
+
+    async def get(url, referer):
+        return (200, files["BSE"].encode()) if "/BSE_CM" in url or "BhavCopy_BSE" in url else (200, files["NSE"].encode())
+    lasts = await eod_bhav.last_trades(date(2026, 12, 24), get)
+    assert lasts == {"NSE": {"ZZM": 73.4}, "BSE": {"590000": 74.66}}
+    v = {"exchange": {"day": date(2026, 12, 24), "close": 73.31, "exch": "NSE"}, "stored_close_on": 74.66}
+    codes = {"ZZM": {"NSE": "ZZM", "BSE": "590000"}}
+    f, _ = DC.check_sources("ZZM", v, None)
+    DC.explain_closes(f, lasts, codes)
+    assert f[0]["kind"] == "last trade, not the close" and f[0]["day"] == "2026-12-24" and "2026-12-24" in f[0]["message"]
+    assert f[0]["message"].endswith("Ours is BSE's last trade of that day, not the close")
+    f, _ = DC.check_sources("ZZM", {**v, "stored_close_on": 74.0}, None)
+    DC.explain_closes(f, lasts, codes)
+    assert "kind" not in f[0], "neither exchange's last trade: nothing is claimed"
+
+    async def refused(url, referer):
+        return 403, b""
+    assert await eod_bhav.last_trades(date(2026, 12, 24), refused) == {}
+
+
+def test_every_name_is_kept_up_to_a_hundred():
+    from finlit import integrity
+    names = [f"ZZ{i}: shows 1, the provider has 2" for i in range(130)]
+    c = integrity.make_check("price", 5000, names)
+    assert c["examples"] == names[:5] and c["all"] == names[:100] and c["bad"] == 130
+    fs = [DC.finding("sources", f"ZZ{i}", "close", "red", "x") for i in range(130)]
+    s = DC.summarise("sources", 200, fs, [f"part {i}" for i in range(130)])
+    assert len(s["findings"]) == len(s["notChecked"]) == 100 and s["bad"] == 130 and "130 parts not checked" in s["message"]
 
 
 def test_split_or_bonus_adjusted_correctly_passes_and_unadjusted_is_red():
     good = {"raw_before": 1000.0, "raw_after": 200.0, "stored_before": 200.0, "stored_after": 201.0, "eps_per_profit_before": 0.1, "eps_per_profit_after": 0.1,
             "page_high52": 210.0, "history_high52": 205.0, "within_year": True}
-    assert DC.check_action("ZZS", {"date": "2026-10-19", "type": "split", "ratio": "10:2"}, good) == ([], None)
+    assert DC.check_action("ZZS", {"date": "2026-10-19", "type": "split", "ratio": "10:2"}, good) == ([], None, "5x from the stored ratio")
     bad = {"raw_before": 800.0, "raw_after": 400.0, "stored_before": 800.0, "stored_after": 400.0, "eps_per_profit_before": 2.0, "eps_per_profit_after": 1.0,
            "page_high52": 820.0, "history_high52": 410.0, "within_year": True}
-    f, why = DC.check_action("ZZU", {"date": "2026-10-19", "type": "bonus", "ratio": "1:1"}, bad)
+    f, why, _ = DC.check_action("ZZU", {"date": "2026-10-19", "type": "bonus", "ratio": "1:1"}, bad)
     assert why is None and [x["field"] for x in f] == ["priceHistory", "perShare", "page52wHigh"] and {x["level"] for x in f} == {"red"}
-    # the exchange's own closes do not show the action: reported as not checkable, never as a FinLit fault
-    f, why = DC.check_action("ZZX", {"date": "2026-10-19", "type": "split", "ratio": "1:5"}, {**good, "raw_before": 200.0})
-    assert f == [] and "the exchange's own closes moved 1.00x, not about 5.00x" in why
+    # the exchange's own closes jump by another size: reported as not checkable, never as a FinLit fault
+    f, why, how = DC.check_action("ZZX", {"date": "2026-10-19", "type": "split", "ratio": "1:5"}, {**good, "raw_before": 400.0})
+    assert f == [] and how is None and "the exchange's own closes moved 2.00x, neither 5x nor 1x" in why
+    # they do not jump at all: the exchange's history was loaded again, already adjusted, and FinLit's must be too
+    split = {"date": "2026-10-19", "type": "split", "ratio": "1:5"}
+    assert DC.check_action("ZZX", split, {**good, "raw_before": 200.0})[:2] == ([], None)
+    f, _, _ = DC.check_action("ZZX", split, {**good, "raw_before": 200.0, "stored_before": 1000.0})
+    assert [x["field"] for x in f] == ["priceHistory"]
+    # a fall of its size on another day near the recorded one is not hidden by the quiet recorded day
+    f, _, _ = DC.check_action("ZZX", split, {**good, "steepest_fall": {"day": "2026-10-22", "jump": 4.9}})
+    assert [x["field"] for x in f] == ["priceHistory"] and "4.90x on 2026-10-22" in f[0]["message"]
     assert "too small" in DC.check_action("ZZY", {"date": "2026-10-19", "type": "bonus", "ratio": "1:10"}, good)[1]
+
+
+BONUS = {"date": "2026-10-19", "type": "bonus", "ratio": None}      # as the provider sends it: without a ratio
+QUIET = {"raw_before": 201.0, "raw_after": 200.0, "stored_before": 201.0, "stored_after": 200.0, "eps_per_profit_before": 0.1, "eps_per_profit_after": 0.1}
+
+
+def test_an_action_without_a_ratio_says_how_its_size_is_known_or_is_not_checked():
+    # from the exchange's price jump; the unadjusted history is caught
+    f, why, how = DC.check_action("ZZU", BONUS, {**QUIET, "raw_before": 410.0, "stored_before": 410.0})
+    assert why is None and how == "2x from the exchange's price jump" and [x["field"] for x in f] == ["priceHistory"] and "(2x, from the exchange's price jump)" in f[0]["message"]
+    assert DC.check_action("ZZU", BONUS, {**QUIET, "raw_before": 410.0}) == ([], None, "2x from the exchange's price jump")
+    # from the share count, with the EPS still on the old count
+    f, _, how = DC.check_action("ZZU", BONUS, {**QUIET, "shares_jump": 2.01, "eps_per_profit_before": 0.2})
+    assert how == "2x from the share count" and [x["field"] for x in f] == ["perShare"]
+    # from the dividend the provider adjusted
+    assert DC.check_action("ZZU", BONUS, {**QUIET, "shares_jump": 1.0, "dividend_factor": 2.0}) == ([], None, "2x from the adjusted dividend before it")
+    # nothing shows it, or only an odd size (1.75 is near no usual split or bonus): not checked, with the reason, never "fine"
+    for v in ({}, {"shares_jump": 1.0, "dividend_factor": 1.0}, {"raw_before": 350.0}, {"shares_jump": 1.75}):
+        f, why, how = DC.check_action("ZZU", BONUS, {**QUIET, **v})
+        assert f == [] and how is None and "no ratio is stored, and neither" in why
+
+
+def test_the_size_from_dividends_and_shares():
+    div = lambda day, amount, adjusted: {"date": day, "type": "final_dividend", "amount": amount, "adjustedAmount": adjusted}
+    bonus = {"date": "2026-10-19", "type": "bonus", "ratio": None}
+    when = date(2026, 10, 19)
+    assert DC.dividend_factor({"actions": [bonus, div("2026-08-01", 10.0, 5.0)]}, when) == 2.0
+    assert DC.dividend_factor({"actions": [bonus, div("2026-11-01", 3.0, 3.0), div("2026-08-01", 10.0, 5.0)]}, when) == 2.0
+    later = {"date": "2026-12-01", "type": "split", "ratio": None}
+    assert DC.dividend_factor({"actions": [later, bonus, div("2026-08-01", 10.0, 1.0)]}, when) is None                      # both in one figure
+    assert DC.dividend_factor({"actions": [later, div("2026-11-01", 5.0, 1.0), bonus, div("2026-08-01", 10.0, 1.0)]}, when) == 2.0
+    earlier = {"date": "2026-09-01", "type": "split", "ratio": None}
+    assert DC.dividend_factor({"actions": [bonus, earlier, div("2026-08-01", 10.0, 1.0)]}, when) is None
+    assert DC.dividend_factor({"actions": [bonus]}, when) is None and DC.dividend_factor(None, when) is None
+    q = {"quarterly": {"pl": {"periodEnds": ["2026-09-30", "2026-12-31"], "rows": {"diluted_shares_cr": [10.0, 20.0]}}}}
+    assert DC.share_jump(q, when) == 2.0 and DC.share_jump({}, when) is None
+
+
+def test_a_bonus_and_a_split_on_one_day_are_one_action():
+    ev = lambda a, b: {"actions": [{"date": "2026-10-19", "type": "bonus", "ratio": a}, {"date": "2026-10-19", "type": "split", "ratio": b}]}
+    assert DC.recent_actions(ev("4:1", "2:1"), DAY) == [{"date": "2026-10-19", "type": "bonus and split", "ratio": None, "factor": 10.0}]
+    assert DC.recent_actions(ev(None, "2:1"), DAY)[0]["factor"] is None
 
 
 def test_dates_company_and_fund():
@@ -116,7 +202,7 @@ def summary(price_as_of, high=None):
 
 def financials(eps=(1.0, 1.2)):
     return {"unit": "Cr", "yearly": {"pl": {"periods": ["Mar 2025", "Mar 2026"], "rows": {"diluted_shares_cr": [10.0, 10.0]}}},
-            "quarterly": {"pl": {"periodEnds": ["2026-06-30", "2026-09-30"], "rows": {"revenue": [100.0, 110.0], "net_profit": [10.0, 12.0], "eps": list(eps)}}}}
+            "quarterly": {"pl": {"periodEnds": ["2026-06-30", "2026-09-30"], "rows": {"revenue": [70.0, 80.0], "total_income": [100.0, 110.0], "net_profit": [10.0, 12.0], "eps": list(eps)}}}}
 
 
 COMPANIES = {   # symbol -> (stored close on LAST, exchange close on LAST, listing market cap, page price date)
@@ -171,7 +257,16 @@ async def _wipe_conn(conn):
 @pytest.mark.integration
 async def test_a_full_run_on_made_up_data_reports_and_changes_nothing(store, monkeypatch):  # noqa: F811
     monkeypatch.setattr(DC, "FUND_SQL", DC.FUND_SQL.replace("WHERE s.active", "WHERE s.active AND s.code >= 9900000"))   # only the made-up funds
+    from finlit import eod_bhav
+    asked = []
+
+    async def lasts(day, get=None):
+        asked.append(day)
+        return {"NSE": {"ZZB": COMPANIES["ZZB"][0]}}
+    monkeypatch.setattr(eod_bhav, "last_trades", lasts)          # never the exchanges themselves
     await _load(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE companies SET nse_code = 'ZZB' WHERE symbol = 'ZZB'")
     try:
         async with store.pool.acquire() as conn:
             before = [tuple(r) for r in await conn.fetch("SELECT symbol, day, close FROM price_daily WHERE symbol LIKE 'ZZ%' ORDER BY 1, 2")]
@@ -181,13 +276,16 @@ async def test_a_full_run_on_made_up_data_reports_and_changes_nothing(store, mon
         assert res["level"] == "red" and res["date"] == "2026-12-18" and res["readOnly"] and res["secondSource"] == "Upstox quarterly results"
 
         src = {(f["symbol"], f["field"]): f["level"] for f in by["sources"]["findings"]}
-        assert src == {("ZZB", "close"): "red", ("ZZB", "revenue"): "red", ("ZZC", "marketCap"): "amber"}
+        assert src == {("ZZB", "close"): "red", ("ZZB", "totalIncome"): "red", ("ZZC", "marketCap"): "amber"}
+        (late,) = [f for f in by["sources"]["findings"] if f["field"] == "close"]
+        assert late["kind"] == "last trade, not the close" and asked == [LAST]
         assert by["sources"]["checked"] == 4                                     # every made-up company with a score row (a full report)
         assert any(s.startswith("ZZD quarter: the second source does not list") for s in by["sources"]["notChecked"])
 
         act = {(f["symbol"], f["field"]) for f in by["actions"]["findings"]}
         assert act == {("ZZU", "priceHistory"), ("ZZU", "perShare"), ("ZZS", "page52wHigh")} and by["actions"]["checked"] == 2
         assert by["actions"]["level"] == "red"
+        assert by["actions"]["message"] == "2 checked, 2 with a difference; sizes known from the stored ratio (2)" and len(by["actions"]["howKnown"]) == 2
 
         dates = {(f["symbol"], f["field"]): f["level"] for f in by["dates"]["findings"]}
         assert dates == {("ZZD", "priceAsOf"): "red", ("fund 9900002", "prevDate"): "red"}
@@ -203,7 +301,7 @@ async def test_a_full_run_on_made_up_data_reports_and_changes_nothing(store, mon
         # without an Upstox token the quarter lines say so; the other checks still run
         none = await DC.run(store, None, DAY)
         nby = {c["key"]: c for c in none["checks"]}
-        assert ("ZZB", "revenue") not in {(f["symbol"], f["field"]) for f in nby["sources"]["findings"]} and none["secondSource"] is None
+        assert ("ZZB", "totalIncome") not in {(f["symbol"], f["field"]) for f in nby["sources"]["findings"]} and none["secondSource"] is None
         assert sum("no Upstox token" in s for s in nby["sources"]["notChecked"]) == 4
     finally:
         async with store.pool.acquire() as conn:

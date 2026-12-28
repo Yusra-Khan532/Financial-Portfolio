@@ -16,6 +16,7 @@ const SRC = join(process.cwd(), "src") + "/";
 
 /** Files whose charts carry the shared arrow: each must use ChartZoom (or MiniBars' zoomLabel). */
 const ZOOM = [
+  "components/answer/AnswerBars.tsx",   // FinLit AI's drawn answer: its bar or line chart (docs/finlit-ai/ANSWER-PRESENTATION.md)
   "pages/MarketsToday.tsx",   // the Nifty 50 line (docs/MOBILE-APP.md)
   "pages/OrderFlow.tsx",      // Trading Lab > Order Flow: the market depth curve and the flow board
   "components/lab/OptionPulse.tsx",   // Trading Lab > Order Flow > Option Pulse: the OI ladder and the max pain curve
