@@ -538,7 +538,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if kind == "question" and nodata.asks_estimates(question):
         n_e = await used_safe(store.pool, ctx.user_id, month, kind)
         sym = await advice_company(request, st, ctx, question, body.symbol)
-        nd = nodata.reply_for(sym)
+        nd = nodata.reply_for(sym, claims=await nodata.has_claims(store.pool, sym))
         await served(store, "refusal", checking)
 
         async def no_estimates() -> AsyncIterator[bytes]:

@@ -34,6 +34,7 @@ from . import (
     answerconcept,
     answerdebt,
     answerdoc,
+    answeremissions,
     answerfacts,
     answerfill,
     answerfund,
@@ -143,6 +144,8 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
+    if answertopic.asked(question) in answertopic.NO_COMPANY:          # "what TCS applies?" is a tax, "futures on MCX" the exchange
+        named = [s for s in named if s != answertopic.NO_COMPANY[answertopic.asked(question) or ""]]
     split = ""
     if companies.demerger_note(question):                  # one name, two listed companies since a demerger: both, whichever the list matched
         _, listed = await companies.load(gw)
@@ -204,6 +207,12 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
             c, claims = await asyncio.gather(one(gw, sym, pool, levels=levels), _claims(gw, sym))
             doc = answernone.estimates({**c, "claims": claims}, question)
         return _sent(answergate.closed(answersplit.told(doc, sym), answergate.parts("figure", seen)), f"estimates document for {sym}")
+    if len(named) < 2 and (named or page_symbol) and answeremissions.asked(question) and (named or answerfacts.page_meant(question)):          # Scope 1 and 2, from its own annual report
+        sym = named[0] if named else await _page_company(gw, page_symbol)
+        rows = await _emitted(pool, sym) if sym else []
+        doc = answeremissions.emissions(sym, _name(None, sym, await _listed(gw, sym)), rows, question) if rows else None
+        if doc:
+            return _sent(answersplit.told(doc, sym), f"emissions document for {sym}")
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
     if len(named) < 2 and (named or page_symbol) and answerrsi.asked(question) and (named or answerfacts.page_meant(question)):          # "what is the RSI of X": the figure its report holds
@@ -590,6 +599,31 @@ async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
     return group
 
 
+async def _emitted(pool: Any, sym: str) -> List[Dict[str, Any]]:
+    """The company's Scope 1 and 2 as read from its annual reports; [] when none is held or they can't be read."""
+    if pool is None:
+        return []
+    try:
+        rows = await answeremissions.read(pool, sym)
+        _note("emissions", rows)
+        return rows
+    except Exception as e:                                 # noqa: BLE001 (the honest document then says it couldn't be read)
+        _note("emissions", e)
+        log.info("ask: the emissions of %s are not read (%s)", sym, type(e).__name__)
+        return []
+
+
+_SHARE_FIGURE = re.compile(r"\bmarket shares?\b[^.?!]{0,80}\d|\d[\d.]*\s?%[^.?!]{0,40}\bmarket shares?\b", re.I)
+
+
+def _share_said(store: Optional[Dict[str, Any]]) -> str:
+    """Whether the newest call FinLit holds gives a market share: "call" when it does, "none" when it was read and doesn't, or no call is held;
+    "unread" when that is not known."""
+    if store is None:
+        return "unread"
+    return "call" if _SHARE_FIGURE.search(" ".join(str(p) for p in (store.get("call") or {}).get("pages") or [])) else "none"
+
+
 async def _claims(gw: Any, sym: str) -> List[Any]:
     """What management said on its calls that the promise tracker holds for this company; [] when it holds none or can't be read."""
     got = await _read(gw, f"/api/stocks/{sym}/promises", "The promise tracker")
@@ -626,6 +660,10 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
             return None
         who.update({k: v for k, v in ((await _facts_store(pool, sym, fact)) or {}).items() if k in ("results", "call")})
     elif fact == "share":
+        told = answerreport.company(c, question)           # FinLit's own reports give some companies' share: that is the answer
+        if told:
+            return _sent(answersplit.told(told, sym), "report document")
+        who["share_said"] = _share_said(await _facts_store(pool, sym, fact))
         who["names"] = await _near(gw, who["peers"]) if who.get("peers") else {}
         who["main"] = answerfacts.main_part(await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}"))
         who["group"] = await _peer_group(gw, pool, sym) if not (who["main"].get("held") and (who["main"].get("share") or 0) < answerfacts.MAIN_MIN) else None
@@ -707,6 +745,8 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
         return {"it": (got or {}).get("rows")}
     if key == "pledge":                                    # the newest promoter filings across companies, as filed
         return {"filed": (await _read(gw, "/api/insider", "The insider trades", {"limit": "200"}) or {}).get("rows")}
+    if key == "mcx":
+        return {"gold": await _read(gw, "/api/commodity-prices/history", "The gold price", {"code": "gold", "range": "1M"})}
     if key == "owners":                                    # the large banks one by one, from each one's own filings
         got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ownership", "The shareholding") for s, _ in answertopic.LARGE_BANKS))
         return {"banks": {s: b for (s, _), b in zip(answertopic.LARGE_BANKS, got, strict=True)}}

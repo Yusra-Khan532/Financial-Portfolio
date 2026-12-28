@@ -868,7 +868,7 @@ def _beside_peers(doc: Any, who: Mapping[str, Any]) -> Tuple[Optional[Dict[str, 
         doc.put(cid, {**cell, "source": ids[cell["source"]]} if cell.get("source") in ids else dict(cell))
     span = m[1] if (m := re.search(r"\bover (\w+ years),", made["blocks"][0]["text"])) else "up to five years"
     return {**table, "note": "Sales growing faster than its peers' means a larger part of their combined sales; it is not a market share."}, \
-        f" Its sales grew {{{who['symbol'].lower()}.g}} a year over {span}; the middle of its listed peers was {{mid}}."
+        f" Its sales grew {{{F.cell_key(who['symbol'])}.g}} a year over {span}; the middle of its listed peers was {{mid}}."
 
 
 def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
@@ -890,8 +890,10 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
         rows = []
     mine = next((r for r in rows if r.get("symbol") == sym), None)
     several = main.get("held") and (main.get("share") is None or main["share"] < MAIN_MIN)
-    not_held = (f"FinLit doesn't hold {F.whose(short)} market share: that needs the whole market's figures, unlisted companies' included, and "
-                "FinLit holds only the listed companies'.")
+    # looked for in FinLit's reports and the newest call first (answersend._share_said): "doesn't hold" only when both were read and neither gives it
+    where = str(who.get("share_said") or "none")
+    not_held = ("FinLit doesn't hold" if where == "none" else "This answer doesn't have") + \
+        f" {F.whose(short)} market share: that needs the whole market's figures, unlisted companies' included, and the accounts here are only the listed companies'."
     grew, said = _beside_peers(doc, who)
     if not mine or len(rows) < PEERS_MIN or several:
         not_held += said if D.words_in(not_held + said, doc.cells) <= F.VERDICT_WORDS else ""
@@ -899,7 +901,9 @@ def market_share(who: Mapping[str, Any], question: str = "") -> Optional[Dict[st
         follow = ((f"What are {F.whose(short)} business segments and how much does each bring in?",) if several else ()) + \
             (f"How were {F.whose(short)} latest results?", f"Who are {F.whose(short)} peers?", f"How has {short} changed over the last five years?")
         text = (f"{short} has several businesses, so its revenue beside a group's would not be a share of one market; its segments show how much "
-                "each brings in." if several else "Some markets have an official count, kept by the body that collects it; FinLit doesn't hold those counts.")
+                "each brings in." if several else "Some markets have an official count, kept by the body that collects it; this answer doesn't have one.")
+        if where == "call":
+            follow = (f"What did {F.whose(short)} management say about market share?", *follow)
         return _finish("figure", sym, name, doc, not_held, f"From its own segment figures for {main['label']}." if several and main.get("label") else "From the accounts of the listed companies FinLit covers.", [grew, {"kind": "nothold", "text": text, "source": src}], follow[:3])
     cids = []
     for i, r in enumerate(sorted(rows, key=lambda r: -r["revenue_cr"])):
