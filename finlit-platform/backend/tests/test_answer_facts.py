@@ -772,7 +772,11 @@ def test_bnk08_the_casa_ratio_from_its_own_filings_and_how_it_is_read():
     assert D.validate(doc) == []
     text = D.to_text(doc)
     assert text.startswith("HDFC Bank's CASA ratio was 34.1% at the end of Sep 2026, against 37.0% a year earlier.")
-    assert "| Quarter to Sep 2026 | 34.1% |" in text and "| Quarter to Dec 2025 | 36.2% |" in text and "Mar 2026" not in text   # a quarter not read is left out
+    # the coordinator, 28 Dec 2026, point 9: a quarter not read has its row, which says so and carries no figure, its own or another quarter's
+    assert "| Quarter to Sep 2026 | 34.1% |" in text and "| Quarter to Dec 2025 | 36.2% |" in text and text.count("Mar 2026") == 1
+    assert "| Quarter to Jun 2026 | 35.0% |\n| Quarter to Mar 2026 | not read |\n| Quarter to Dec 2025 | 36.2% |" in text
+    row = next(r for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"] if r["cells"]["q"].get("text") == "Quarter to Mar 2026")
+    assert row["cells"]["casa"] == {"blank": "not read"} and not any("Mar 2026" in str(c.get("period")) for c in doc["cells"].values())
     assert "CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits. These deposits pay little interest" in text
     src = {s["id"]: s for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
     first = src[doc["cells"]["casa.0"]["source"]]
@@ -784,7 +788,9 @@ def test_bnk09_capital_against_the_minimum_the_glossary_gives():
     doc = AF.answer(_bank(CAP), "capital", "How much capital does the bank hold above the minimum (CRAR, CET1)?", "basic", date(2026, 12, 27))
     assert D.validate(doc) == []
     text = D.to_text(doc)
-    assert text.startswith("HDFC Bank's capital adequacy ratio (CRAR) was 19.62% at the end of Sep 2026, and its common equity tier one ratio 17.37%.")
+    # the coordinator, 28 Dec 2026, point 8: how much above the minimum is the question, so it comes first; both ratios keep their figures in line one
+    assert text.startswith("HDFC Bank's capital adequacy ratio (CRAR) was about 8.1 percentage points above the minimum of about 11.5% for most banks, buffers included: "
+                           "19.62% at the end of Sep 2026. Its common equity tier one ratio was 17.37%.")
     assert "CRAR 19.62%: about 8.1 percentage points above the minimum of about 11.5%." in text           # never more exact than the Glossary
     assert "Common equity tier one 17.37%: FinLit's Glossary holds no minimum for it." in text
     assert "FinLit Glossary: Capital adequacy ratio (CAR) and Common equity tier one" in text                       # both terms quoted are named

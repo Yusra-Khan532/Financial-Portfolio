@@ -37,8 +37,9 @@ def test_the_split_or_its_absence_stands_in_line_one(main, line):
 
 def test_its_own_past_is_said_first_when_it_is_not_there():
     doc = V.value(alpha(), OWN)
+    # the coordinator, 28 Dec 2026, point 23: "It" read as the past P/E
     assert D.validate(doc) == [] and first(doc) == ("Alpha Paints trades at 52.0 times its yearly profit. FinLit doesn't hold its P/E of past years to set that against. "
-                                                  "It is above all four peers with a P/E (25.0 times to 41.0 times).")
+                                                  "That P/E is above all four peers with a P/E (25.0 times to 41.0 times).")
     assert D.to_text(doc).count("past years") == 1
     free = V.value(alpha(shut=True), OWN)                  # held for another plan: never said not to be held
     assert D.validate(free) == [] and "doesn't hold" not in first(free) and "can't set that beside its own past years" in first(free)
@@ -59,7 +60,8 @@ def test_how_it_earns_where_the_reports_are_closed():
 def test_a_report_s_subject_where_the_reports_are_closed():
     q = "How did Maruti's US business do in the latest year, and why does it matter?"
     doc = R.open_part(real("MARUTI"), q)
-    assert D.validate(doc) == [] and first(doc).startswith("This answer doesn't have figures for Maruti Suzuki") and "US business. All its sales came to \u20b9" in first(doc)
+    # the coordinator, 28 Dec 2026, point 29: which plan has it, in place of "This answer doesn't have figures"
+    assert D.validate(doc) == [] and first(doc).startswith("Figures on Maruti Suzuki") and "US business are part of the Gold and Platinum plans. All its sales came to \u20b9" in first(doc)
     assert "doesn't hold" not in D.to_text(doc) and "Why its US business matters" in D.to_text(doc)
     assert R.open_part(real("MARUTI"), "How were Maruti's results?") is None and R.open_part({**real("MARUTI"), "fin": None}, q) is None
 
@@ -72,7 +74,8 @@ async def test_each_plan_gets_a_document_and_free_is_told_what_gold_adds(monkeyp
     told = {"text": "Titan's US sales rose 61.5% in the Sep 2026 quarter.", "section": "x", "title": "x", "quarters": ["Sep 2026"], "report": "x", "date": "2026-12-20", "link": "/learn/x?view=full"}
     monkeypatch.setattr(S, "_words", lambda sym, levels: {"does": None, "said": [told] if "paid" in levels else [], "beside": []})
     free = await asked(US, "free", monkeypatch)
-    assert first(free).startswith("This answer doesn't have figures for Titan Company's US business. All its sales came to") and "61.5" not in D.to_text(free)
+    # point 29 again
+    assert first(free).startswith("Figures on Titan Company's US business are part of the Gold and Platinum plans. All its sales came to") and "61.5" not in D.to_text(free)
     assert plan_lines(free) == ["More on Titan Company from FinLit's industry reports is part of the Gold and Platinum plans."]
     for plan in ("gold", "platinum"):
         doc = await asked(US, plan, monkeypatch)
