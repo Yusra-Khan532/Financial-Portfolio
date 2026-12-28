@@ -213,3 +213,69 @@ def a_part_for_the_whole(question: str, asked: str) -> bool:
             if j and aw[j - 1].lower() != mod and aw[j - 1] not in _STOP and mod not in [x.lower() for x in aw]:
                 return True
     return False
+
+
+# The head noun asked (the coordinator, 28 Dec 2026, run 7 B: "a one- or two-word overlap still passes when the asked head noun (yield,
+# switch, category, KYC, stimulus, exit) isn't in the piece's own question or first sentence"). Weak heads ("rules", "rate", "difference")
+# give way to the word before them ("the RBI's KYC rules": KYC).
+_WEAK_HEADS = frozenset("rule rules norm norms data figure figures number numbers level levels rate rates thing things way ways kind kinds type "
+                        "types step steps detail details list lists amount amounts value values share shares size sizes term terms part parts "
+                        "trend trends change changes impact effect effects role model models difference differences made over trending doing "
+                        "going moving changing implying happening performing working faring moved changed positioned fared shifted "
+                        "evolved behaved done gone report reports release releases reading readings print outlook outlooks forecast forecasts "
+                        "prospects picture status situation".split())
+_HEAD_CUT = re.compile(r"\s(?:of|for|in|on|to|by|from|since|at|with|against|under|over|between|among|across|per|vs|versus|now|today|this|"
+                       r"that|so|as|when|if|right|made|mean|means|work)\b", re.I)
+_AFFECT = r"(?:affect|hit|change|impact|shape|move|drive|reach|influence|help|hurt)"
+_HEAD_SHAPES = (
+    (re.compile(r"^(?:what|which)\s(?:is|are|was|were)\s(.{2,200})$", re.I), "np"),          # "What is the US 10-year Treasury yield"
+    (re.compile(r"^(?:what|which)\s(?:does|do|did)\s(.{2,120}?)\s(?:mean|show|measure|tell|say|cover)\b", re.I), "np"),   # "What does CBAM mean"
+    (re.compile(r"^(?:compare|chart|list|show|plot|rank)\s(.{2,200})$", re.I), "np"),        # "Compare the distribution yields of ..."
+    (re.compile(r"^how\s(?:will|would|does|do|did|could|can|might|may)\s(.{2,80}?)\s" + _AFFECT + r"\b", re.I), "np"),   # "How will the monsoon affect"
+    (re.compile(r"^(?:what|which)\s([a-z][a-z-]{2,30})\s(?:has|have|had|did|do|does|is|are|was|were|will|can)\b", re.I), "word"),   # "What stimulus has"
+    (re.compile(r"^how\s(?:do|does|can|should|could|would)\s(?:i|we|you|one|an\sindividual|a\sperson|investors?)\s([a-z]{3,30})\b", re.I), "word"),
+    (re.compile(r"^how\s(?:are|is|were|was|have|has)\s(.{2,60}?)\s([a-z]{3,30}(?:ing|ed))\b", re.I), "verb"),   # "How are PE funds exiting"
+)
+
+
+def _np_head(np: str) -> str:
+    """The noun phrase's head; past a weak head ("the electric vehicle share"), the word before it too ("electric vehicle": either stands)."""
+    ws = [w for w in _WORD.findall(_HEAD_CUT.split(" " + np + " ", maxsplit=1)[0]) if w.lower() not in _STOP]
+    passed = False
+    while ws and (ws[-1].lower() in _WEAK_HEADS or ws[-1].lower() in GENERAL or ws[-1].isdigit()):
+        passed = passed or ws[-1].lower() in _WEAK_HEADS
+        ws.pop()
+    if not ws:
+        return ""
+    before = ws[-2] if passed and len(ws) > 1 and ws[-2].lower() not in GENERAL and ws[-2].lower() not in _WEAK_HEADS \
+        and not ws[-2].isdigit() and not re.search(r"['’]s$", ws[-2]) and ws[-2][:1].islower() else ""
+    return f"{before} {ws[-1]}" if before else ws[-1]
+
+
+def head_noun(question: str) -> str:
+    """The thing the question's first clause asks about, one word as written ("yield", "switch", "categories", "KYC", "stimulus", "exiting");
+    "" when the clause has none of the shapes read here, or its head is a general word. Pure: tested."""
+    first = _FIRST_CLAUSE.split(" ".join((question or "").split()), maxsplit=1)[0].rstrip("?. ")
+    first = " ".join(re.sub(r"\([^)]{0,120}\)", " ", first).split())
+    for rx, kind in _HEAD_SHAPES:
+        m = rx.match(first)
+        if not m:
+            continue
+        if kind == "np":
+            return _np_head(m.group(1))
+        if kind == "word":
+            w = m.group(1)
+            return "" if w.lower() in GENERAL or w.lower() in _WEAK_HEADS else w
+        return _np_head(m.group(1)) if m.group(2).lower() in _WEAK_HEADS else m.group(2)
+    return ""
+
+
+def holds_head(text: str, head: str) -> bool:
+    """Whether a text holds the head noun asked, as a 5-letter stem ("exiting" and "exits", "categories" and "category")."""
+    if not head:
+        return True
+    def st(w: str) -> str:
+        w = w.lower()
+        return stem(re.sub(r"(?:ing|ed)$", "", w) if len(w) > 6 else w)
+    have = {stem(w) for w in words(text)} | {st(w) for w in words(text)}
+    return any(st(h) in have for h in head.split())

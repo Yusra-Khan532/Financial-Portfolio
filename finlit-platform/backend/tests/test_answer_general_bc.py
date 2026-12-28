@@ -704,3 +704,48 @@ def test_a_fund_figure_asked_of_this_fund_asks_which_fund_first():
     assert got.startswith("Which fund do you mean?")
     b = clarify.which_one("the bank's", "What is the bank's CASA ratio, and why does it matter?")["text"]
     assert b.startswith("- CASA ratio:")
+
+
+_KYC_Q = "What are the RBI's KYC rules for opening an account?"
+_RD = ("- Since 12 Nov 2021 an individual can hold government securities in a free account with the RBI. (FinLit Learn: State development loans "
+       "and RBI Retail Direct › RBI Retail Direct · 27 Dec 2026, finlitventures.com/learn/markets/sdl#rd)")
+_KYC = ("- A bank checks identity and address before it opens an account. (FinLit Learn: Banks › KYC and onboarding · 27 Dec 2026, "
+        "finlitventures.com/learn/sectors/banks#kyc)")
+_KYC_LATER = ("- A bank opens an account once papers are checked; the KYC rules set which papers count. (FinLit Learn: Banks › Onboarding · "
+              "27 Dec 2026, finlitventures.com/learn/sectors/banks#on)")
+
+
+def test_the_asked_head_noun_reads_from_the_question():
+    from finlit.ask.asksubject import head_noun
+    assert head_noun("What is the US 10-year Treasury yield, and why has it moved this week?") == "yield"
+    assert head_noun("How do I switch from a regular plan to a direct plan, and is it taxed?") == "switch"
+    assert head_noun("What are the three categories of AIFs, and what does each do?") == "categories"
+    assert head_noun(_KYC_Q) == "KYC"                                                     # "rules" is weak: the word before it
+    assert head_noun("What stimulus has Beijing announced this year, and how big is it?") == "stimulus"
+    assert head_noun("How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?") == "exiting"
+    # near misses: a general head, a shape not read
+    assert head_noun("What is the Nifty now?") == "" and head_noun("Is gold a good hedge?") == ""
+
+
+def test_the_asked_head_noun_leads():
+    # the coordinator (28 Dec 2026, run 7 B, REG-11): a Retail Direct section led the KYC rules asked, on the word "account"
+    from finlit.ask.ladder import head_lead
+    head = ["From FinLit Learn:"]
+    assert head_lead(head + [_RD, _KYC], _KYC_Q) == (head + [_KYC, _RD], [])                 # the line holding KYC leads; nothing goes
+    got, gone = head_lead(head + [_RD], _KYC_Q)
+    assert gone == [_RD] and not any(x.startswith("- ") for x in got)                       # none holds it: the lead goes, the honest line follows
+    # near misses: KYC only past the first sentence keeps a lone lead; the lead holding it stays; no head read, nothing moves
+    assert head_lead(head + [_KYC_LATER], _KYC_Q) == (head + [_KYC_LATER], [])
+    assert head_lead(head + [_KYC, _RD], _KYC_Q) == (head + [_KYC, _RD], [])
+    assert head_lead(head + [_RD, _KYC], "Is it worth opening an account?") == (head + [_RD, _KYC], [])
+
+
+def test_a_weak_head_gives_way_and_either_word_of_two_stands():
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?")
+    assert h == "electric vehicle" and holds_head("electric models were 6.6% of sales", h)          # past "share": either word stands
+    assert head_noun("How have raw material and fuel costs moved for cement makers over the last two years?") == "costs"   # "moved" is weak
+    assert head_noun("What did the latest US jobs report show (payrolls, unemployment, wages)?") == "jobs"                 # "report" is weak
+    # near misses: a head nowhere in the text; "the RBI's KYC rules" never takes the RBI as the second word
+    assert not holds_head("Retail Direct accounts open online.", "KYC")
+    assert head_noun("What are the RBI's KYC rules for opening an account?") == "KYC"

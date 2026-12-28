@@ -4724,6 +4724,52 @@ def _meaning_once(gap: Optional[str], lines: Sequence[str]) -> List[str]:
     return [x for k, x in enumerate(out) if not (k > 0 and not x.strip() and not out[k - 1].strip())]
 
 
+def head_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """The asked head noun stands in the lead (the coordinator, 28 Dec 2026, run 7 B: REG-11 asked the RBI's KYC rules and a Retail Direct
+    section led on "account"; PEQ-15 asked how PE funds exit and a lock-in FAQ led; one or two shared words were enough). When the leading
+    Learn line (a FAQ too, unless it answers the question asked) holds asksubject.head_noun neither in its own heading or FAQ question nor in
+    its first sentence, the first later Learn line that does leads in its place; with none, a lead that holds the head nowhere in its text
+    goes (the honest line follows when nothing is left), up to three times. Pure: tested."""
+    from .asksubject import head_noun, holds_head
+    out, gone = list(lines), []
+    head = head_noun(question)
+    if not head:
+        return out, gone
+
+    def parts(x: str) -> Tuple[str, str]:
+        cut = _cite_at(x)
+        said, cite = x[2:cut], x[cut:]
+        where = re.search(r"›\s(.{2,300}?)\s·\s", cite)
+        first = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", said, maxsplit=1)[0]
+        return f"{where.group(1) if where else ''} {first}", said
+
+    def learn(x: str) -> bool:
+        return x.startswith("- ") and _LEARN_LINE in x and not x.rstrip().endswith(":")
+
+    for _ in range(3):
+        at = next((i for i, x in enumerate(out) if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+        if at is None or not learn(out[at]):
+            break
+        lead = out[at]
+        fq = faq_question_of(lead)
+        if fq and _faqlead_straight(question, fq):
+            break
+        own, said = parts(lead)
+        if holds_head(own, head):
+            break
+        nxt = next((i for i in range(at + 1, len(out)) if learn(out[i]) and holds_head(parts(out[i])[0], head)
+                    and not (faq_question_of(out[i]) and not _faqlead_straight(question, faq_question_of(out[i]))
+                             and not holds_head(faq_question_of(out[i]) or "", head))), None)
+        if nxt is not None:
+            out.insert(at, out.pop(nxt))
+            break
+        if holds_head(said, head):
+            break
+        out.pop(at)
+        gone.append(lead)
+    return _tidy_learn(out) if gone else out, gone
+
+
 _FIG_YEAR = re.compile(r"(?<!Jan )(?<!Feb )(?<!Mar )(?<!Apr )(?<!May )(?<!Jun )(?<!Jul )(?<!Aug )(?<!Sep )(?<!Oct )(?<!Nov )(?<!Dec )"
                        r"\b(?:in|for|during|by|of)\s(?:FY\s?|calendar\s|the year\s)?(20\d{2})\b(?![-–/]\d)")
 
@@ -5117,8 +5163,9 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         if not who:                                                           # a company's line never leads a question naming none (NEW-14)
             lines, company_lines = await company_line_lead(gw, lines, question, until)
             lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
+            lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
             lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
-            not_asked = not_asked + company_lines + off_lead_lines
+            not_asked = not_asked + company_lines + off_lead_lines + off_head
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
