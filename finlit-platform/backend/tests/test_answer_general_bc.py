@@ -981,8 +981,11 @@ def test_the_market_after_the_last_rbi_cuts_is_read_from_decisions_and_closes():
         d += _dt.timedelta(days=1)
     out = cuts_lines({"n": 5}, decisions, {"rows": rows})
     assert out[0].endswith("FinLit's RBI decisions hold 2, not 5:") and "1 trading day and 1 month later" in out[0]
-    assert out[1].startswith("- 5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day +") and "1 month +" in out[1]
-    assert out[2].startswith("- 6 Jun 2025: repo rate cut 50 basis points") and len(out) == 4 and "average" not in " ".join(out[:3])
+    # the coordinator (28 Dec 2026, point 6): the finding leads, counts only, no average
+    assert out[1] == ("- After the RBI's last 2 repo-rate cuts, the Nifty 50 closed higher 1 trading day later after 2 of 2 and 1 month later "
+                      "after 2 of 2 (finlitventures.com/macro).")
+    assert out[2].startswith("- 5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day +") and "1 month +" in out[2]
+    assert out[3].startswith("- 6 Jun 2025: repo rate cut 50 basis points") and len(out) == 5 and "average" not in " ".join(out[:4])
     # a cut older than the closes held: said, never guessed
     assert "do not reach that date" in cuts_lines({"n": 1}, decisions, {"rows": rows[-20:]})[1]
 
@@ -1189,3 +1192,33 @@ def test_m6_1_very_reads_very_concentrated_and_a_learn_piece_is_cut_at_a_whole_s
     assert ladder.degree_lead(["From FinLit Learn:", plain], "Which cement company is largest?")[1] == plain   # no "How X is" asked: kept
     cut = line.replace("the two largest groups.", "the two largest…")
     assert ladder.degree_lead(["From FinLit Learn:", cut], q)[1].endswith("counted twice." + cite)   # never "largest…." mid-sentence
+
+
+def test_point_6_and_7_the_finding_or_what_is_not_held_leads(monkeypatch):
+    # the coordinator (28 Dec 2026, points 6 and 7): DEA-17 says QIPs aren't held, then the block deals; M5-T4 drops "Conditions: none" and
+    # leads with the finding; CMD-01 says the cause isn't held in line one and names no Global Desk page while the desk is closed
+    import datetime as _d
+    from finlit.ask import explain, ladder
+    ask = ladder.deals_ask("Which companies raised money through QIPs and block deals this quarter?", _d.date(2026, 12, 22))
+    deal = {"day": "20 Dec 2026", "name": "ABC Ltd", "symbol": "ABCL", "client": "XYZ Fund", "side": "SELL", "qty": 1200000, "price": 845.5,
+            "valueCr": 101.4}
+    got = ladder.deals_lines(ask, {"deals": [deal]}, {"items": []})
+    assert got[1] == ("- FinLit's News & filings holds no exchange filing about a QIP this quarter (since 1 Oct 2026) (finlitventures.com/news); the "
+                      "largest block deal this quarter was on 20 Dec 2026: ABC Ltd (ABCL), XYZ Fund sell 1,200,000 shares at ₹845.5, ₹101 Cr.")
+    assert len(got) == 2
+    screen = {"index": {"name": "NIFTY IT", "members": 3}, "quarters": {"compared": "Jun 2026 to Sep 2026"}, "columns": {"fii": "Foreign institutions"},
+              "conditions": ["none: every company with figures is listed, the largest move first"],
+              "matches": [{"name": "A Ltd", "symbol": "AL", "fii": [12.5, 11.0, -1.5]}, {"name": "B Ltd", "symbol": "BL", "fii": [18.0, 19.4, 1.4]}],
+              "matched": 2, "acrossTheIndex": {"fii": {"companies": 2, "rose": 1, "fell": 1, "unchanged": 0, "medianChangePts": -0.05}},
+              "source": "filings", "asOf": "28 Dec 2026"}
+    lines = ladder.ownership_lines(screen)
+    assert not any("Conditions" in x for x in lines) and sum("Across the" in x for x in lines) == 1
+    assert lines[1] == ("- Across the NIFTY IT, FII/FPI: rose at 1, fell at 1, unchanged at 0 of 2 companies; median change −0.05 pts; the largest move: "
+                        "A Ltd (AL), 12.50% → 11.00% (−1.50 pts).")
+    tile = {"key": "brent", "label": "Brent crude", "value": 92.14, "unit": "US$/bbl", "source": "EIA daily spot price", "asOf": "2026-11-11"}
+    mask = {"keys": ["brent"], "kind": "level", "why": True}
+    monkeypatch.setenv(explain.ENV, "on")
+    out = ladder.market_lines(mask, {"tiles": [tile]})
+    assert out[1].endswith("; FinLit doesn't hold why it moved.") and not any("Global Desk" in x or "/world." in x for x in out)
+    monkeypatch.delenv(explain.ENV, raising=False)
+    assert ladder.market_lines(mask, {"tiles": [tile]})[-1].startswith("- What drives or moved it")        # switch off: as today

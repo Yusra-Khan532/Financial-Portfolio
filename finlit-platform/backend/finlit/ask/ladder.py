@@ -1571,6 +1571,18 @@ def ownership_lines(d: Dict[str, Any]) -> List[str]:
     out = [f"FinLit's shareholding screen of the {idx.get('name')} ({idx.get('members')} companies as listed today), {quarters.get('compared')}:",
            "- Conditions: " + "; ".join(str(c) for c in d.get("conditions") or []) + "."]
     matches = d.get("matches") or []
+    every = str((d.get("conditions") or [""])[0]).startswith("none:")
+    if every:                                   # M5-T4 (the coordinator, 28 Dec 2026, point 6): no condition asked, so none is said; the finding leads
+        out.pop()
+        for h, b in (d.get("acrossTheIndex") or {}).items():
+            if not (isinstance(b, dict) and b.get("companies")):
+                continue
+            med = b.get("medianChangePts")
+            top = next((m for m in matches if isinstance(m.get(h), list) and len(m[h]) == 3), None)
+            out.append(f"- Across the {idx.get('name')}, {short.get(h, h)}: rose at {b.get('rose')}, fell at {b.get('fell')}, unchanged at "
+                       f"{b.get('unchanged')} of {b.get('companies')} companies" + (f"; median change {_pts(float(med))}" if isinstance(med, (int, float)) else "")
+                       + (f"; the largest move: {top.get('name') or top.get('symbol')} ({top.get('symbol')}), {top[h][0]:.2f}% → {top[h][1]:.2f}% "
+                          f"({_pts(top[h][2])})" if top else "") + ".")
     if not matches:
         out.append(f"- No company met them ({d.get('checked')} checked).")
     for m in matches[:OWNER_SHOWN]:
@@ -1585,7 +1597,7 @@ def ownership_lines(d: Dict[str, Any]) -> List[str]:
         out.append(f"- … and {more} more companies met them.")
     for n in d.get("notApplied") or []:
         out.append(f"- Not applied: {n.get('condition')}. {n.get('why')}")
-    for h, b in (d.get("acrossTheIndex") or {}).items():
+    for h, b in ({} if every else d.get("acrossTheIndex") or {}).items():
         if isinstance(b, dict) and b.get("companies"):
             med = b.get("medianChangePts")
             out.append(f"- Across the index, {short.get(h, h)}: rose at {b.get('rose')}, fell at {b.get('fell')}, unchanged at {b.get('unchanged')} of "
@@ -2049,7 +2061,14 @@ def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: O
             out += [f"- {str(r.get('date'))[:10]}: {r.get('company') or r.get('symbol')} ({r.get('symbol')}): \"{r.get('title')}\""
                     + (f" ({r['link']})" if r.get("link") else "") + "." for r in rows]
         else:
-            out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
+            first = next((i for i, x in enumerate(out) if re.match(r"- \d{4}-\d{2}-\d{2}: |- \d{1,2} [A-Z][a-z]{2} \d{4}: ", x)), None)
+            if first is None:
+                out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
+            else:                                          # DEA-17 (the coordinator, 28 Dec 2026, point 6): line one says QIPs aren't held, then the deals
+                deal = {"block": "block deal", "bulk": "bulk deal"}.get(ask.get("deals") or "", "deal")
+                day, _, rest = out[first][2:].partition(": ")
+                out[first] = (f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']} (finlitventures.com/news); the largest "
+                              f"{deal} {ask['period'].split(' (')[0]} was on {day}: {rest}")
     return out
 
 
@@ -2867,8 +2886,13 @@ def market_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[st
             out.append(f"- The gold-silver ratio: {float(vals[0]) / float(vals[1]):,.1f}, the ounces of silver one ounce of gold's price buys "
                        "(gold's price over silver's, both from the tiles above).")
     if ask.get("why"):
-        out.append("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes; nothing is guessed. The Global Desk's "
-                   "stories are at finlitventures.com/world.")
+        from .explain import on as explained
+        held = next((k for k, t in enumerate(tiles, start=1) if isinstance(t.get("value"), (int, float))), None)
+        if explained() and held is not None:   # CMD-01 (the coordinator, 28 Dec 2026, point 7): line one says the cause is not held; the desk
+            out[held] = out[held].rstrip(".") + "; FinLit doesn't hold why it moved."    # (world_desk off, as desk_closed_line) is never named
+        else:
+            out.append("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes; nothing is guessed. The Global Desk's "
+                       "stories are at finlitventures.com/world.")
     return out
 
 
@@ -3495,6 +3519,7 @@ def cuts_lines(ask: Dict[str, Any], macro_data: Optional[Dict[str, Any]], hist: 
     def fmt(day: str) -> str:
         y, mth, dd = (int(x) for x in day.split("-"))
         return f"{dd} {_date(y, mth, dd):%b %Y}"
+    days_up, months_up, days_n, months_n = 0, 0, 0, 0
     for c in pick:
         day = str(c["date"])
         said = f"- {fmt(day)}: repo rate cut {abs(c['bp']):g} basis points" + (f" to {c['rate']:g}%" if isinstance(c.get("rate"), (int, float)) else "")
@@ -3507,11 +3532,19 @@ def cuts_lines(ask: Dict[str, Any], macro_data: Optional[Dict[str, Any]], hist: 
         parts = []
         if nxt:
             parts.append(f"1 day {100 * (nxt[1] / base[1] - 1):+.2f}% (close of {fmt(nxt[0])})")
+            days_n, days_up = days_n + 1, days_up + (nxt[1] > base[1])
         if month and month[0] > base[0] and month[0] >= (_date.fromisoformat(day) + _td(days=25)).isoformat():
             parts.append(f"1 month {100 * (month[1] / base[1] - 1):+.2f}% (close of {fmt(month[0])})")
+            months_n, months_up = months_n + 1, months_up + (month[1] > base[1])
         out.append(f"{said}; Nifty 50 " + ("; ".join(parts) if parts else "no later close held yet") + f", from {base[1]:,.2f} on {fmt(base[0])}.")
+    if days_n:                                  # MKT-06 (the coordinator, 28 Dec 2026, point 6): the finding leads, counts only, no average
+        which = (f"{days_n} of the RBI's last {len(pick)} repo-rate cuts (those FinLit's Nifty 50 closes reach)" if days_n < len(pick)
+                 else f"the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}")
+        out.insert(1, f"- After {which}, the Nifty 50 closed higher 1 trading day later after {days_up} of {days_n}"
+                      + (f" and 1 month later after {months_up} of {months_n}" if months_n else "") + " (finlitventures.com/macro).")
     out.append("- Past moves do not say how the market will meet the next cut; no average is drawn from so few cases.")
     return out
+
 
 
 async def cuts_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
