@@ -39,7 +39,7 @@ Not in this group: W2 (task #942), W10 and X7 (task #751), X5 (task #752), X4 (p
 | P10 | The AI summary stood last in the call window | It comes first | list660p.test |
 | P12 | The guide was open on every first visit | Closed first; the box is on the first screen | queryBuilder501, browser |
 | P13 | A bin beside the bell on every row; codes before names | On a phone the bin is inside Details; the name comes first | Watchlist.test; a signed-in phone after the merge |
-| P14 | The empty News Journal and the closed Global Desk were linked | News Journal is off the menus until it has a post (News & filings shows its posts by itself); the driver library is linked only while the desk is open | nav, NewsJournal, WorldMethodology tests |
+| P14 | The closed Global Desk pages were linked from an open page | The driver library is linked only while the desk is open; no menu, footer or open page links to the desk, the calendar or the pre-open brief. News Journal stays in the menus (the owner, 29 Dec 2026) | WorldMethodology test |
 | P15 | "Ctrl K" on touch screens | Hidden there | Browser |
 | P17 | AMFI's bracket about segregated portfolios was part of the name | Left out of the list; the fund's own page keeps it | list660p.test |
 | P18 | The calendar sent codes only; every filing was listed | Company names; rows that say nothing and repeats are left out and counted under the table | list660p.test |
@@ -48,3 +48,9 @@ Not in this group: W2 (task #942), W10 and X7 (task #751), X5 (task #752), X4 (p
 | P21 | Four old texts | Corrected; no arrow at zero | glossaryPack, Glossary tests |
 
 Not in this group: P6 (#659), P11 (preview first), P16 (#751). The Global Desk's own tab bar is left for its opening: members see it only then.
+
+## Group 2 also holds O1
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| O1 | FinEdge files the BSE indices days late, and Dhan's closing levels were dropped at midnight | The closing levels are kept until the next ones and used for every index whose FinEdge row is older; when they were not read after the bell they are asked for again until 23:00; a level older than the page's date shows its own date | test_indices_dhan (660), list660p.test; the live page on the evening after the merge |

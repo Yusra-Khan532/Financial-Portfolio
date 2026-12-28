@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Glossary } from "../lib/api";
-import { useIndices } from "../lib/indices";
+import { olderDate, useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
 import { srcText } from "../lib/flowsMath";
@@ -92,7 +92,7 @@ function IndexChips() {
     <p className="mkt-ixh">Day range under each index<Info g={TIP.range} /></p>
     <div className="mkt-hs" role="list" aria-label="Indices">
       {rows.map((x) => { const p = x.high != null && x.low != null && x.close != null && x.high > x.low ? ((x.close - x.low) / (x.high - x.low)) * 100 : 50;
-        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
+        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}{olderDate(ix.data, x) && ` · ${dm(olderDate(ix.data, x)!)}`}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
           <span className={"mkt-pill sm" + tone(x.changePct)}>{sgn(x.changePct)}</span>
           {x.high != null && x.low != null && <><span className="mkt-rng" aria-hidden="true"><i style={{ left: `${Math.max(0, Math.min(100, p)).toFixed(0)}%` }} /></span>
             <span className="mkt-rngl num" aria-label={`Day range ${nf(x.low, 0)} to ${nf(x.high, 0)}`}><span>{nf(x.low, 0)}</span><span>{nf(x.high, 0)}</span></span></>}</div>; })}

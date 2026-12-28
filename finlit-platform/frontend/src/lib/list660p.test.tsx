@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { useCloseOutside } from "./closeOutside";
 import { fundListName } from "./displayName";
+import { olderDate } from "./indices";
 import { usefulRows } from "./marketEvents";
 
 const src = (f: string) => readFileSync("src/" + f, "utf8");
@@ -66,5 +67,14 @@ describe("lists on a phone, second half", () => {
     const r = (symbol: string, what: string, date = "2026-12-28T10:00:00") => ({ symbol, date, category: "Updates", description: `${symbol} Limited has informed the Exchange about ${what}` });
     const rows = [r("AAA", "Of the company."), r("BBB", "Voting results."), r("CCC", "meeting with investors on 30 December"), r("CCC", "Meeting with investors on 30 December."), r("DDD", ""), r("CCC", "meeting with investors on 30 December", "2026-12-27T10:00:00"), r("EEE", "the company winning an order of Rs 20 crore")];
     expect(usefulRows(rows).map((x) => x.symbol)).toEqual(["CCC", "CCC", "EEE"]);
+  });
+});
+
+describe("O1: a level never stands under a later day's date", () => {
+  it("gives the row's own date only when it is older than the page's", () => {
+    const feed = { items: [], key: [], asOf: "2026-12-28", marketOpen: false };
+    expect(olderDate(feed, { date: "2026-12-23" })).toBe("2026-12-23");
+    expect(olderDate(feed, { date: "2026-12-28" })).toBeNull();
+    expect(olderDate(undefined, { date: "2026-12-23" })).toBeNull();
   });
 });
