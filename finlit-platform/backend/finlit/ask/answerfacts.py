@@ -1062,16 +1062,20 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     `stats` (the price statistics), `prism` (the newest Prism report: observations.beta, benchmark; technical.asOf). `tier`: see opens()."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     q = ((who.get("stock") or {}).get("quote") or {}) if isinstance(who.get("stock"), dict) else {}
-    hi, lo, px = _num(q.get("high52")), _num(q.get("low52")), _num(q.get("price"))
+    from .pagecards import range_of
+    hi, lo, closes = range_of(who.get("stock"))
+    px = _num(q.get("price"))
     if hi is None or lo is None:
         return None
     on = _when(str(q.get("asOf") or "")[:10]) or "latest"
     doc = F._Doc(sym)
     qs = doc.source(f"FinLit quote, {name}", date=str(q.get("asOf") or "")[:10], link=f"/stocks/{sym}")
-    doc.put("hi", D.cell(round(hi, 2), _rupees(hi), f"52 weeks to {on}", qs))
-    doc.put("lo", D.cell(round(lo, 2), _rupees(lo), f"52 weeks to {on}", qs))
+    rs = doc.source(f"FinLit company report, price history, {name}", date=str(q.get("asOf") or "")[:10], link=f"/stocks/{sym}#price") if closes else qs
+    span = f"over the 52 weeks to {on}" + (", by closing price" if closes else "")
+    doc.put("hi", D.cell(round(hi, 2), _rupees(hi), f"52 weeks to {on}", rs))
+    doc.put("lo", D.cell(round(lo, 2), _rupees(lo), f"52 weeks to {on}", rs))
     rows = [{"good": "none", "cells": {"m": {"text": "52-week high"}, "v": {"cell": "hi"}}}, {"good": "none", "cells": {"m": {"text": "52-week low"}, "v": {"cell": "lo"}}}]
-    verdict = f"{F.whose(short)} share price ranged from {{lo}} to {{hi}} over the 52 weeks to {on}"
+    verdict = f"{F.whose(short)} share price ranged from {{lo}} to {{hi}} {span}"
     if px is not None:
         doc.put("px", D.cell(round(px, 2), _rupees(px), on, qs))
         verdict += ", and stood at {px}"
@@ -1116,13 +1120,13 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     elif re.search(r"\b52[- ]?(?:week|wk)s?\b|\b(?:1|one)[- ]year (?:high|low)\b", q, re.I) and re.search(r"\bhigh\b|\blow\b", q, re.I) \
             and not re.search(r"\bvolatil|\bbeta\b|\brange\b", q, re.I):
         lo_first = bool(re.search(r"\blow\b", q, re.I)) and not re.search(r"\bhigh\b", q, re.I)
-        verdict = (f"{F.whose(short)} 52-week low is {{lo}}, over the 52 weeks to {on}; its high was {{hi}}." if lo_first else
-                   f"{F.whose(short)} 52-week high is {{hi}}, over the 52 weeks to {on}; its low was {{lo}}.") + (" It stood at {px}." if "px" in doc.cells else "")
+        verdict = (f"{F.whose(short)} 52-week low is {{lo}}, {span}; its high was {{hi}}." if lo_first else
+                   f"{F.whose(short)} 52-week high is {{hi}}, {span}; its low was {{lo}}.") + (" It stood at {px}." if "px" in doc.cells else "")
     elif "vol" in doc.cells and re.search(r"\bvolatil|\bswings?\b|\bhow much (?:does|do) .* move", q, re.I):
         lead = "{vol}"                                     # a question about swings leads with the swing where the plan shows it
         rest = verdict.replace(f"{F.whose(short)} share price ranged", "Its share price ranged").replace(", and stood at {px}", "")
         verdict = f"{F.whose(short)} yearly volatility is {lead}. " + rest
-    scope = f"From FinLit's quote of {on}" + (" and its price statistics" if "vol" in doc.cells or "dd" in doc.cells else "") + \
+    scope = (f"From the share's own daily closing prices to {on}, on its FinLit report" if closes else f"From FinLit's quote of {on}") + (" and its price statistics" if "vol" in doc.cells or "dd" in doc.cells else "") + \
         (", and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size."
          if "beta" in doc.cells else ".")
     table = {"kind": "table", "title": f"How {F.whose(short)} share price moves", "columns": [{"key": "m", "label": "Measure", "type": "text", "priority": 1},

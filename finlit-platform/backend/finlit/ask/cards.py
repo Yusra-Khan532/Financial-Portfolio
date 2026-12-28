@@ -44,6 +44,7 @@ import asyncpg
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
+from .pagecards import range_of
 from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
 from .calc import calc_card as _calc_plain
 
@@ -855,8 +856,8 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
             t = None
         stamp = (f"{day_text(t.date())}, {time_ist(t)}" if t and t.tzinfo else _day_of(when)) if when else ""
         src = f"FinLit quote · {stamp}" if stamp else "FinLit quote"
-        vals = {"price": (quote.get("price"), "₹"), "market_cap": (quote.get("marketCapCr"), "Cr"), "high52": (quote.get("high52"), "₹"),
-                "low52": (quote.get("low52"), "₹")}
+        high, low, closes = range_of(qd)
+        vals = {"price": (quote.get("price"), "₹"), "market_cap": (quote.get("marketCapCr"), "Cr"), "high52": (high, "₹"), "low52": (low, "₹")}
         for k in wanted:
             if WHERE[k] != "quote":
                 continue
@@ -865,6 +866,9 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                 missing.append(k)
                 continue
             shown = fmt_unit(float(v), "Cr") if unit == "Cr" else "₹" + fmt_unit(float(v))
+            if closes and k in ("high52", "low52"):        # no range in the quote: the year of the share's own closes, said to be that
+                out[k] = (f"{LABELS[k]} (daily closing prices)", shown, _day_of(when), "FinLit company report, price history")
+                continue
             out[k] = (LABELS[k], shown, stamp, src)
     if renv:
         latest = (renv.get("data") or {}).get("latest") or {}
