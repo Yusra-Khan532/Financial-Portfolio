@@ -57,10 +57,9 @@ def effective_expected(now: datetime, found_target: Optional[date]) -> date:
 
 
 def _prev_weekday(d: date) -> date:
-    d -= timedelta(days=1)
-    while not is_weekday(d):
-        d -= timedelta(days=1)
-    return d
+    """The session before `d`: weekends and listed exchange holidays skipped (schedule.previous_session, 27 Dec 2026 for #899)."""
+    from .schedule import previous_session
+    return previous_session(d)
 
 
 def judge_session(key: str, label: str, jobs: List[str], actual: Any, expected: date, now: datetime, grace_h: float, stale_h: float, detail: str = "") -> Dataset:

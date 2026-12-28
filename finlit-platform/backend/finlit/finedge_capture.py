@@ -696,9 +696,29 @@ class KeyRefused(Exception):
 # this capture paces at the night pace (its own window only: the site's visitor lane, site_first, and every other job's market hours are unchanged).
 # Only days held from a source; more can be given without a code change in FINEDGE_CAPTURE_HOLIDAYS (comma-separated YYYY-MM-DD; a value that is not
 # a date is ignored). NSE's holiday page refuses automated clients, so the list was not fetched; a day is added here only from a source.
-EXCHANGE_HOLIDAYS = frozenset({date(2026, 12, 25)})
-EXCHANGE_HOLIDAYS_SOURCE = ("Christmas (25 Dec) is an NSE trading holiday every year (NSE's annual holiday circular); the list was not fetched (NSE "
-                            "refuses automated clients); further dates go in FINEDGE_CAPTURE_HOLIDAYS")
+# 27 Dec 2026 (for #899, the coordinator's written OK): NSE's weekday trading holidays of 2027, from its holiday circular of 22 Dec 2026. NSE refuses
+# automated clients, so the circular itself was not read; the dates are the ones both published copies give, identical in date, weekday and name:
+# ANI's story of 22 Dec 2026 17:02 IST (devdiscourse.com, "NSE releases trading holidays schedule for calendar year 2027") and INDmoney's
+# "Stock Market Holidays 2027" (22 Dec 2026). Both name ten weekday holidays and nine on a Saturday or Sunday (6 Mar, 1 May, 15 Aug, 4 Sep,
+# 2 Oct, 9 Oct, 30 Oct, 14 Nov, 25 Dec 2027: no weekday is lost). The tenth weekday, Fri 29 Oct 2027 (Diwali Laxmi Pujan), is left out on
+# purpose: both copies say a Muhurat trading session is held that day, so a file may come, and a day that is not sure stays a session (a missing
+# session warns, which is the safe side).
+EXCHANGE_HOLIDAYS = frozenset({
+    date(2026, 12, 25),                                                     # Christmas
+    date(2027, 1, 26),                                                      # Republic Day (Tue)
+    date(2027, 3, 10),                                                      # Id-ul-Fitr / Ramzan Eid (Wed)
+    date(2027, 3, 22),                                                      # Holi (Mon)
+    date(2027, 3, 26),                                                      # Good Friday (Fri)
+    date(2027, 4, 14),                                                      # Dr. Baba Saheb Ambedkar Jayanti (Wed)
+    date(2027, 4, 15),                                                      # Shri Ram Navami (Thu)
+    date(2027, 4, 19),                                                      # Shri Mahavir Jayanti (Mon)
+    date(2027, 5, 17),                                                      # Bakri Id (Mon)
+    date(2027, 6, 16),                                                      # Muharram (Wed)
+})
+EXCHANGE_HOLIDAYS_SOURCE = ("Christmas (25 Dec) is an NSE trading holiday every year (NSE's annual holiday circular); the 2027 weekday holidays are "
+                            "NSE's circular of 22 Dec 2026 as two published copies give it (ANI via devdiscourse, INDmoney), 29 Oct 2027 left a session "
+                            "for its Muhurat trading; the list was not fetched (NSE refuses automated clients); further dates go in "
+                            "FINEDGE_CAPTURE_HOLIDAYS")
 
 
 def exchange_holidays() -> frozenset:
