@@ -961,3 +961,10 @@ def test_own16_through_the_send_path_with_and_without_stage_three(monkeypatch):
     held["kpis"] = {}
     doc = asyncio.run(S.build(None, q, pool=_Pool([]), levels=("free", "paid")))
     assert doc is not None and D.validate(doc) == [] and D.to_text(doc).startswith("FinLit hasn't read Bajaj Finance's bad-loan figures for the last five quarters yet")
+
+
+def test_a_question_for_the_whole_company_is_not_taken_for_its_risks_section():
+    from finlit.ask import nearest
+    assert AF.asked(nearest.advice_facts_question("TCS")) is None          # what "should I buy TCS now?" is answered with
+    assert AF.asked("Reliance: its latest results and the main risks") is None
+    assert AF.asked("What are the main risks of investing in TCS?") == "risks"

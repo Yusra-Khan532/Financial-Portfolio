@@ -1312,6 +1312,7 @@ _VIEW = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b(?! back)|\bsell\b(?!ing)|\bgood\
                    r"\bwhat (?:is|are) an?\b|\bmean(?:s|ing)?\b|\bdefin\w*\b", re.I)
 
 
+_WHOLE = re.compile(r"\bresults\b|\bvaluation\b|\bagainst (?:its )?peers\b|\bto watch\b", re.I)
 _DEFINE = re.compile(r"^\s*[Ww]hat (?:is|are) (?!the\b|its\b|their\b|this\b|[A-Z][\w&.-]*(?:'s?|’s?)?\s)[a-z][a-z /-]*\?\s*$")
 
 
@@ -1369,6 +1370,8 @@ def asked(question: str) -> Optional[str]:
         if rx.search(q):
             return key
     own = asked_words(q)
+    if own == "risks" and _WHOLE.search(q):                # "its results, valuation, main risks ...": the whole company is asked for, not one section
+        return None
     if own:
         return own
     return "mix" if SEGMENTS.search(q) else None
