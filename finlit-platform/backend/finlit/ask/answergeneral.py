@@ -114,9 +114,22 @@ def _says_the_subject(question: str, text: str) -> bool:
     """Whether a fact line with no question of its own answers the question: every word of the question's subject (asksubject) stands in it
     (FIS-12's capital-gains tax and MAC-04's IMF outlook are answered by the section's own lead line; ACC's fuel cost is not cement's
     concentration)."""
-    from .asksubject import speaks_of, subject
-    subj = subject(_one_word(_POLICY_TAIL.sub("?", question or ""), text))
-    return bool(subj) and speaks_of(text, type(subj)(subj.words, False, subj.also))
+    from .asksubject import speaks_of, stem, subject, words
+    q = _one_word(_POLICY_TAIL.sub("?", question or ""), text)
+    subj = subject(q)
+    if not subj:
+        return False
+    if speaks_of(text, type(subj)(subj.words, False, subj.also)):
+        return True
+    # the rarest words come from the Learn pack's FAQ counts, so which of two joined parts gives the third word moves as the pack grows: a line
+    # that carries every rare word but one, the missing one standing in the other part of "X and Y", answers the part it speaks of
+    if not subj.any or len(subj.words) < 3:
+        return False
+    have = {stem(w) for w in words(text)} | {stem(w.rstrip("s")) for w in words(text)}
+    missing = [w for w in subj.words if w not in have]
+    parts = [{stem(w) for w in words(c)} for c in re.split(r"\sand\s", q, maxsplit=3)]
+    return (len(missing) == 1 and len(parts) >= 2 and any(missing[0] in c for c in parts)
+            and any(w in have and missing[0] not in c and w in c for c in parts for w in subj.words))
 
 
 def _path(link: str) -> str:
