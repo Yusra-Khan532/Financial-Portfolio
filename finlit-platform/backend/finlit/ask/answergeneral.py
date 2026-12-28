@@ -1552,6 +1552,26 @@ def card_line_one(card: Optional[Dict[str, Any]], question: str) -> Optional[Dic
     return {**card, "text": text}
 
 
+_LEARN_ASKS: Optional[frozenset] = None
+
+
+def _learn_asks() -> frozenset:
+    """The questions FinLit Learn's pages list as the ones they answer (the pack's concept pages, "questions"), in plain words; read once.
+    The coordinator (28 Dec 2026, PFT-17): with the explained answers on, such a page's own answer leads and a card never beats it."""
+    global _LEARN_ASKS
+    if _LEARN_ASKS is None:
+        from pathlib import Path
+        found = set()
+        for f in sorted((Path(__file__).resolve().parent.parent / "learn" / "data" / "concepts").glob("*.json")):
+            try:
+                qs = json.loads(f.read_text(encoding="utf-8")).get("questions") or []
+            except (OSError, ValueError, AttributeError):
+                continue
+            found.update(" ".join(re.findall(r"[a-z0-9]+", str(q).lower())) for q in qs if isinstance(q, str))
+        _LEARN_ASKS = frozenset(x for x in found if x)
+    return _LEARN_ASKS
+
+
 def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
     """With the explained answers on, a designed answer wins over a plain card (the coordinator, 27 Dec 2026, 16:01): a Glossary card (one
     meaning, or meanings side by side) gives way, and so does any card whose line one repeats the question, is a heading ("Key highlights:
@@ -1566,6 +1586,8 @@ def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
     norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
     if norm(first) and norm(first) == norm(question):
         return True                                                 # CUR-10, ECO-10, REG-03, ALT-17: the question said back
+    if norm(question) in _learn_asks():
+        return True                                                 # PFT-17: a Learn page asks this question word for word (B82)
     return bool(_CARD_HEADING.search(first))                        # DEEP-banks, M6-7; EDU-07, FIS-04
 
 

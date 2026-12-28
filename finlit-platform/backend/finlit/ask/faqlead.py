@@ -274,7 +274,8 @@ def unframed(text: str) -> str:
     return _FRAMED.sub("", str(text or ""), count=1)
 
 
-_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b\s*", re.I)
+_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b(?!\s(?:depends|varies|turns\son|differs|is\shard\sto\ssay)\b)\s*",
+                      re.I)                                 # "It depends on ..." (PFT-17, B82): no subject stands for that "It"
 _AUX = r"(?:did|do|does|has|have|had|is|are|was|were|will|can|could|should|would)"
 _VERBS = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
             "gain gains run runs change changes charge charges apply applies get gets hold holds own owns trade trades move moves cut cuts "

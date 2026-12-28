@@ -1123,3 +1123,16 @@ def test_a_versus_card_leads_with_the_comparison_and_a_card_with_no_answering_po
     assert card_line_one(card, "What is the repo rate?") == card
     plain = {"kind": "figures", "text": "TCS's revenue rose 8%.\n- Revenue: ₹65,000 Cr"}
     assert card_line_one(plain, "What was TCS's revenue?") == plain
+
+
+def test_pft17_a_learn_page_asking_the_question_beats_the_card_and_an_impersonal_it_needs_no_subject():
+    # the coordinator (28 Dec 2026, PFT-17): with the explained answers on, B82's FAQ (asked word for word) leads and the tax card never beats it
+    from finlit.ask import answergeneral as G, taxcards as T
+    from finlit.ask.faqlead import answer_line
+    q = "Old or new tax regime: which is better for my salary and deductions?"
+    assert G.card_gives_way(T.regime_card(q), q)
+    other = "New vs old tax regime, which one should I choose?"
+    assert not G.card_gives_way(T.regime_card(other), other)              # no page asks this one word for word: the card stays
+    said = "It depends on your deductions: at ₹15 lakh the regimes give the same tax with about ₹5.44 lakh of old-regime deductions."
+    assert answer_line(said, q, q) == said                                  # "It depends": no subject stands for that "It"
+    assert answer_line("It rose 8% in Q2.", "Old or new tax regime: which is better?", q) == ""     # a real "It" with no subject: no line
