@@ -572,12 +572,15 @@ def document(question: str, company: str = "") -> Optional[Dict[str, Any]]:
     row = lambda name, cid: {"good": "none", "cells": {"name": {"text": name}, "v": {"cell": cid}}}          # noqa: E731
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": s.lead}]
     blocks.append({"kind": "scope", "text": (f"The figures are made up to show the sum. They are not {F.whose(company)}, and the result says nothing about its shares." if made_up and company else "The figures are made up to show the sum; your own will give another result." if made_up else "Worked out from the figures in your question." + (" It is a sum, not a forecast of what any investment will return." if any("assumed" in n for _, n, *_ in s.given) else "")) + (f" {s.note}" if s.note else "")})
-    blocks.append({"kind": "table", "title": "What goes in", "columns": cols("Figure", "Value"), "rows": [row(n, c) for c, n, *_ in s.given]})
+    blocks.append({"kind": "table", "title": "What goes in", "columns": cols("Figure", "Value"), "rows": [{**row(n, c), **({"detail": True} if i >= F.SHORT_ROWS else {})} for i, (c, n, *_) in enumerate(s.given)]})
     blocks.append({"kind": "definition", "term": "How it is worked out", "text": s.formula, "source": src})
     if s.drawn:
         blocks.append({**s.drawn, "source": src})
     if len(s.steps) >= 2:
-        blocks.append({"kind": "table", "title": "Step by step", "columns": cols("Step", "Value"), "rows": [row(n, c) for c, n, *_ in s.steps]})
+        # the smallest steps stand in the detailed answer only; the last two, the total and what is left, always stay
+        small = sorted(s.steps[:-2], key=lambda x: abs(x[2]))[:max(0, len(s.steps) - F.SHORT_ROWS)]
+        blocks.append({"kind": "table", "title": "Step by step", "columns": cols("Step", "Value"), "rows": [{**row(x[1], x[0]), **({"detail": True} if x in small else {})} for x in s.steps],
+                       **({"note": f"The smallest are counted too: {' and '.join(x[1] for x in s.steps if x in small)}."} if small else {})})
     base = next(v for c, _, v, _ in s.steps if c == s.result_id)
     rows = []
     for n, (name, v) in enumerate(s.changes if s.listed else sorted(s.changes, key=lambda c: -abs(c[1] - base))):
