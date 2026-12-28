@@ -1,0 +1,126 @@
+{
+ "doc_id": "B98",
+ "path": "/learn/economy/shares-and-the-stock-market",
+ "title": "Shares and the stock market: what a share is, how prices move, NSE and BSE, the Nifty 50 and the Sensex",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "What owning a share means, how buyers and sellers set its price, how NSE and BSE differ, what the Nifty 50 and the Sensex measure, and the accounts needed to buy a first share.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>The Nifty 50 and Sensex rules</b>, as of 13 Dec 2026</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: NSE Indices; Asia Index (BSE); FinLit (worked examples)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-26",
+ "reviewed": "2026-12-26",
+ "glossary": {
+  "Share": "A small, equal part of the ownership of a company.",
+  "Stock exchange": "A market, such as NSE or BSE, that lists companies and matches orders to buy and sell their shares.",
+  "Stock market index": "A number that tracks the prices of a fixed group of shares, so its level shows how they moved together.",
+  "Free-float market value": "The market value of a company's shares that can trade, leaving out those held by promoters and similar long-term holders.",
+  "Demat account": "An account that holds shares and other securities in electronic form, opened with a depository participant."
+ },
+ "questions": [
+  "What is a share, and what do I own when I buy one?",
+  "What is the stock market, and how does a share price move?",
+  "What is the difference between NSE and BSE?",
+  "What are the Nifty 50 and the Sensex?",
+  "How do I buy my first share: demat, trading account and broker?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is a share, and what do I own when I buy one?",
+   "a": "A share is a small, equal part of the ownership of a company, so a shareholder owns a slice of the business rather than lending it money.",
+   "src": "From Shares and the stock market › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is the stock market, and how does a share price move?",
+   "a": "The stock market is where shares of listed companies are bought and sold, and a share's price moves because buyers and sellers keep agreeing new prices with each other.",
+   "src": "From Shares and the stock market › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is the difference between NSE and BSE?",
+   "a": "NSE and BSE are India's two main stock exchanges: both list companies and match orders to buy and sell their shares, under SEBI's rules.",
+   "src": "From Shares and the stock market › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are the Nifty 50 and the Sensex?",
+   "a": "The Nifty 50 and the Sensex are stock market indices: each tracks the prices of a fixed group of large Indian companies, so its level shows how those shares have moved together.",
+   "src": "From Shares and the stock market › Questions people ask · FinLit"
+  },
+  {
+   "q": "How do I buy my first share: demat, trading account and broker?",
+   "a": "To buy a share in India, a person needs a trading account with a SEBI-registered stockbroker, which places the orders, and a demat account with a depository participant, which holds the shares once bought.",
+   "src": "From Shares and the stock market › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India's two main stock exchanges are NSE and BSE; their main indices, the Nifty 50 and the Sensex, hold 50 and 30 large companies and are reviewed twice a year.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Nifty 50 companies</small><b>50</b><span>Base 1,000 on 3 Nov 1995</span></div><div class=\"kd-tile\"><small>Sensex companies</small><b>30</b><span>Base 100 in 1978-79</span></div><div class=\"kd-tile\"><small>Sensex launched</small><b>1 Jan 1986</b><span>India's oldest index</span></div><div class=\"kd-tile\"><small>Nifty 50 launched</small><b>22 Apr 1996</b><span>NSE Indices</span></div><div class=\"kd-tile\"><small>Index reviews</small><b>Twice a year</b><span>Sensex: June and December</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 42
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "How shares, prices and indices work",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A share is part-ownership of a company; its price is set by trades between buyers and sellers on an exchange, and an index tracks a fixed group of shares.",
+   "body_html": "<p>A <span class=\"kd-term\">Share</span><button type=\"button\" class=\"kd-i\" data-g=\"Share\" aria-label=\"What is Share?\">i</button> gives a claim on profits, a vote and a last claim if the company is wound up. On a <span class=\"kd-term\">Stock exchange</span><button type=\"button\" class=\"kd-i\" data-g=\"Stock exchange\" aria-label=\"What is Stock exchange?\">i</button>, each trade between a buyer and a seller sets the latest price; the exchange matches orders and does not set prices. A <span class=\"kd-term\">Stock market index</span><button type=\"button\" class=\"kd-i\" data-g=\"Stock market index\" aria-label=\"What is Stock market index?\">i</button> such as the Nifty 50 or the Sensex weights its companies by <span class=\"kd-term\">Free-float market value</span><button type=\"button\" class=\"kd-i\" data-g=\"Free-float market value\" aria-label=\"What is Free-float market value?\">i</button>.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Who</th><th>What they do</th></tr></thead><tbody><tr><td>Stock exchange (NSE, BSE)</td><td>Lists companies and matches orders to buy and sell</td></tr><tr><td>Stockbroker</td><td>Places a client's orders on the exchange, through a trading account</td></tr><tr><td>Depository (NSDL, CDSL)</td><td>Records who holds which shares, in electronic form</td></tr><tr><td>Depository participant</td><td>Opens and runs the investor's <span class=\"kd-term\">Demat account</span><button type=\"button\" class=\"kd-i\" data-g=\"Demat account\" aria-label=\"What is Demat account?\">i</button></td></tr><tr><td>SEBI</td><td>Regulates the exchanges, brokers and depositories</td></tr></tbody></table></div><p>Owning a share means owning part of a company, recorded in the owner's demat account. Most large companies are listed on both NSE and BSE, so a share can be bought on either exchange. To buy a first share, an investor needs a trading account with a stockbroker and a demat account with a depository participant; most brokers open both, linked through the PAN.</p><p>Index levels are not prices in rupees; they mean something only against their own past. Worked lines use round, made-up numbers, marked as such.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 214
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to first questions about shares and the stock market.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is a share, and what do I own when I buy one?</summary><div><p>A share is a small, equal part of the ownership of a company, so a shareholder owns a slice of the business rather than lending it money. Owning shares gives three things. First, a claim on the company's profits: the board may pay part of them out as dividends, and keeps the rest in the business. Second, a vote at general meetings, for example on electing directors, in proportion to the shares held. Third, if the company is wound up, a claim on what is left after lenders and other creditors are paid. Shareholders are paid last, which is why shares carry more risk than a loan to the same company. A share does not give a right to run the company day to day, or to a fixed income. In India listed shares are held in electronic form in a demat account, so the holding is recorded with a depository rather than on a paper certificate. Example (round, made-up numbers): a company with 1 crore shares in issue, of which someone holds 1,000, is 0.01% owned by that person, and receives 0.01% of any dividend paid.</p></div></details><details class=\"kd-dd\"><summary>What is the stock market, and how does a share price move?</summary><div><p>The stock market is where shares of listed companies are bought and sold, and a share's price moves because buyers and sellers keep agreeing new prices with each other. On an exchange, every order to buy says the most a buyer will pay, and every order to sell says the least a seller will take. A trade happens when the two meet, and that trade sets the latest price. If more shares are wanted than offered at the current price, buyers raise their offers and the price rises; if more are offered than wanted, it falls. What changes their minds is news and expectations: a company's results, its plans, interest rates, the economy, or events in other countries. Over a day, prices can move on sentiment alone; over years, they have tended to follow what the company earns, though not in a straight line. The exchange does not set the price; it only matches orders and publishes each trade. Example (round, made-up numbers): if the highest offer to buy is ₹100 and the lowest offer to sell is ₹101, a buyer who accepts ₹101 makes ₹101 the latest price.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between NSE and BSE?</summary><div><p>NSE and BSE are India's two main stock exchanges: both list companies and match orders to buy and sell their shares, under SEBI's rules. Most large companies are listed on both, so the same share can be bought on either, usually at almost the same price: each exchange has its own buyers and sellers, and a gap between the two tends to close quickly. NSE and BSE differ in history, in how much is traded on each and in their indices. BSE is the older: its index, the Sensex, has a base year of 1978-79 and was launched on 1 Jan 1986, which makes it India's oldest index. NSE's main index is the Nifty 50, launched on 22 Apr 1996. For an investor, the choice usually makes little difference: a broker sends the order to the exchange where it can be filled, and shares bought on either sit in the same demat account. Sources: FinLit's Sensex and Nifty 50 docs (C02, C01), as of 13 Dec 2026.</p></div></details><details class=\"kd-dd\"><summary>What are the Nifty 50 and the Sensex?</summary><div><p>The Nifty 50 and the Sensex are stock market indices: each tracks the prices of a fixed group of large Indian companies, so its level shows how those shares have moved together. The Nifty 50 holds fifty of India's largest and most traded companies, picked by NSE Indices and weighted by the value of their shares that can trade (free-float market value). It is reviewed twice a year; its base is 1,000 on 3 Nov 1995. The Sensex holds thirty large, liquid companies listed on BSE, also weighted by free-float value, and is reviewed in June and December; its base is 100 in 1978-79. Because most of the Sensex's companies are also in the Nifty 50, the two usually move closely together. An index's level is not a price in rupees; it only means something compared with its own past. Index funds and ETFs copy an index so that investors can own all its shares at once. Sources: FinLit's Nifty 50 and Sensex docs (C01, C02), as of 13 Dec 2026.</p></div></details><details class=\"kd-dd\"><summary>How do I buy my first share: demat, trading account and broker?</summary><div><p>To buy a share in India, a person needs a trading account with a SEBI-registered stockbroker, which places the orders, and a demat account with a depository participant, which holds the shares once bought. Most brokers open both together. Opening them needs KYC: PAN, proof of address, a bank account and a few personal details, usually checked online. The trading account and the demat account are linked through the PAN. To buy, the investor adds money to the trading account, chooses the share and the number to buy, and places either a market order (at the price available now) or a limit order (only at a set price or better). The exchange matches the order, and after settlement the shares appear in the demat account in the investor's name, recorded with a depository (NSDL or CDSL). Costs include the broker's fee and charges set by the exchange and government. Shares are bought in whole numbers, so the smallest purchase is one share at its current price. Example (round, made-up numbers): buying 5 shares at ₹200 costs ₹1,000 plus the charges.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 947
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The index rules come from FinLit's Nifty 50 and Sensex docs, as of 13 Dec 2026; the worked lines are round, made-up numbers.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: Nifty 50 doc (C01), from NSE Indices' methodology and the factsheet of 30 Nov 2026; as of 13 Dec 2026</li><li>FinLit: Sensex doc (C02), from Asia Index (a BSE and S&amp;P Dow Jones Indices venture); as of 13 Dec 2026</li><li>FinLit: worked examples on round, made-up numbers, written 26 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  }
+ ]
+}

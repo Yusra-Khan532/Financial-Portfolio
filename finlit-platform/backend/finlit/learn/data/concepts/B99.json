@@ -1,0 +1,126 @@
+{
+ "doc_id": "B99",
+ "path": "/learn/economy/saving-investing-risk-and-return",
+ "title": "Saving, investing, risk and return: emergency funds, diversification and the risks of small caps",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How saving and investing differ, why a higher return comes with more risk, the common ways people size an emergency fund, why diversification lowers the risk of a large loss, and the risks of small caps.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Nifty Smallcap 250 valuation</b>, 30 Nov 2026</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: SEBI; NSE Indices; FinLit index closes; FinLit (worked examples)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-26",
+ "reviewed": "2026-12-26",
+ "glossary": {
+  "Saving": "Setting aside part of income where the amount put in does not fall, such as a bank account.",
+  "Investing": "Putting money into things whose value can rise or fall, for the chance of more growth over time.",
+  "Emergency fund": "Money kept aside, easy to reach and safe from market falls, for something unexpected.",
+  "Diversification": "Spreading money across different investments, so that one going wrong does less damage to the whole.",
+  "Small cap": "A share of one of the smaller listed companies; in India, usually one ranked below the 250 largest by market value."
+ },
+ "questions": [
+  "What is the difference between saving and investing?",
+  "What is risk, and why does a higher return come with more risk?",
+  "What is an emergency fund, and how big should it be?",
+  "Why should I diversify, and how does it lower risk?",
+  "What are the risks of small caps?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is the difference between saving and investing?",
+   "a": "Saving is setting money aside where the amount put in does not fall, such as a bank account, while investing is putting money into things whose value can rise or fall, such as shares or funds, for the chance of more growth.",
+   "src": "From Saving, investing, risk and return › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is risk, and why does a higher return come with more risk?",
+   "a": "In investing, risk is the chance that an investment ends up worth less than expected, including less than was put in, and a higher return usually comes with more risk because investors want to be paid for taking that chance.",
+   "src": "From Saving, investing, risk and return › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is an emergency fund, and how big should it be?",
+   "a": "An emergency fund is money kept aside, easy to reach and safe from market falls, to pay for something unexpected such as a job loss, a medical bill or an urgent repair, without borrowing or selling investments at a bad time.",
+   "src": "From Saving, investing, risk and return › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why should I diversify, and how does it lower risk?",
+   "a": "Diversifying means spreading money across different investments, so that one going wrong does less damage to the whole; it lowers the risk of a large loss without needing to know in advance which investment will do badly.",
+   "src": "From Saving, investing, risk and return › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are the risks of small caps?",
+   "a": "Small caps are the shares of smaller listed companies, the 251st onward by full market value, and their prices have moved more, fallen further and traded more thinly than those of large companies.",
+   "src": "From Saving, investing, risk and return › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Nifty Smallcap 250 traded at 32.54 times earnings at the end of November 2026, against 21.30 for the Nifty 50; it holds the companies ranked 251 to 500 by market value.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Nifty Smallcap 250 P/E</small><b>32.54</b><span>30 Nov 2026</span></div><div class=\"kd-tile\"><small>Nifty 50 P/E</small><b>21.30</b><span>30 Nov 2026</span></div><div class=\"kd-tile\"><small>Smallcap 250 ranks</small><b>251–500</b><span>By full market value</span></div><div class=\"kd-tile\"><small>Real return, 3% earned and 6% inflation</small><b>≈ −2.8%</b><span>Round example</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 34
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Saving, investing and risk",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Saving protects the amount put in; investing accepts that the value can fall for the chance of more growth, and a higher expected return usually comes with more risk.",
+   "body_html": "<p><span class=\"kd-term\">Saving</span><button type=\"button\" class=\"kd-i\" data-g=\"Saving\" aria-label=\"What is Saving?\">i</button> and <span class=\"kd-term\">Investing</span><button type=\"button\" class=\"kd-i\" data-g=\"Investing\" aria-label=\"What is Investing?\">i</button> serve different purposes: near-term needs and an <span class=\"kd-term\">Emergency fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Emergency fund\" aria-label=\"What is Emergency fund?\">i</button> on one side, goals years away on the other. <span class=\"kd-term\">Diversification</span><button type=\"button\" class=\"kd-i\" data-g=\"Diversification\" aria-label=\"What is Diversification?\">i</button> lowers the risk of a large loss without removing risk; a <span class=\"kd-term\">Small cap</span><button type=\"button\" class=\"kd-i\" data-g=\"Small cap\" aria-label=\"What is Small cap?\">i</button> carries more of it than a large company.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where money is kept</th><th>Can the amount fall?</th><th>Main risks</th></tr></thead><tbody><tr><td>Savings account or bank deposit</td><td>No</td><td>Inflation; rarely, the bank failing</td></tr><tr><td>Debt fund</td><td>Yes, usually a little</td><td>Interest rates rising; a borrower not paying</td></tr><tr><td>Shares or an equity fund</td><td>Yes, sometimes sharply</td><td>Prices swinging; a company failing</td></tr></tbody></table></div><p>FinLit gives no figure for how much to save, invest or keep aside; worked lines use round, made-up numbers, marked as such.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 117
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to first questions about saving, investing and risk.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is the difference between saving and investing?</summary><div><p>Saving is setting money aside where the amount put in does not fall, such as a bank account, while investing is putting money into things whose value can rise or fall, such as shares or funds, for the chance of more growth. The two serve different purposes. Saved money is there for near-term spending and emergencies: it is easy to reach and the amount is safe, but it grows slowly, and after inflation it can lose buying power. Invested money is usually meant for goals years away: its value moves up and down, sometimes sharply, and it can be worth less than was put in, especially over short periods. Many households do both, keeping some money saved for the near term and investing some for the long term; how they split it depends on their own needs and how much a fall would hurt them. Example (round, made-up numbers): ₹1 lakh in a savings account earning 3% while prices rise 5% buys about 2% less a year later, even though the balance went up.</p></div></details><details class=\"kd-dd\"><summary>What is risk, and why does a higher return come with more risk?</summary><div><p>In investing, risk is the chance that an investment ends up worth less than expected, including less than was put in, and a higher return usually comes with more risk because investors want to be paid for taking that chance. Different investments carry different risks. A bank deposit's main risks are inflation and, rarely, the bank failing. A bond's include the borrower not paying and interest rates rising. A share's price can swing widely, and a company can fail. People are willing to accept those swings only if they expect, on average, to earn more than from a safe deposit; that extra expected return is the reward for taking the risk. The relationship is about expectations, not promises: a riskier investment can do worse than a safe one, even for years. Risk is often measured by how much a price swings (volatility) or by its largest fall from a high. Example (round, made-up numbers): a deposit sure to pay 7% and a share fund that has averaged 12% but fell 30% in one year offer a trade-off, not a free gain.</p></div></details><details class=\"kd-dd\"><summary>What is an emergency fund, and how big should it be?</summary><div><p>An emergency fund is money kept aside, easy to reach and safe from market falls, to pay for something unexpected such as a job loss, a medical bill or an urgent repair, without borrowing or selling investments at a bad time. People usually keep it where the amount does not fall and can be drawn quickly, such as a savings account or a sweep-in deposit; some use a liquid fund, whose value can dip slightly. FinLit gives no figure for how big it should be; there are common ways people think about it. Many count it in months of essential spending (rent or EMI, food, school fees, insurance premiums, bills), and choose more months when their income is irregular, when one income supports the family, or when they have no health cover. Others start with what a specific shock would cost, such as three months without a salary. Whatever the size, it is usually kept separate from money invested for long-term goals. Example (round, made-up numbers): someone whose essential spending is ₹30,000 a month and who wants to cover six months would aim for ₹1,80,000.</p></div></details><details class=\"kd-dd\"><summary>Why should I diversify, and how does it lower risk?</summary><div><p>Diversifying means spreading money across different investments, so that one going wrong does less damage to the whole; it lowers the risk of a large loss without needing to know in advance which investment will do badly. A single company can fail, a single sector can have a bad decade, and a single kind of asset can fall for years. Holding many companies, across sectors, and more than one kind of asset (shares, bonds, gold, deposits) means the losses of some are often offset by others, because they do not all move together. Diversification does not remove risk altogether: when a whole market falls, most shares fall with it. It also caps the gain from any single winner. A mutual fund or an index fund is one common way to hold many companies at once. Over-diversifying, by holding many funds that own the same shares, adds paperwork without spreading risk further. Example (round, made-up numbers): if one of 20 equal holdings goes to zero, the portfolio loses 5%; if it was the only holding, it loses everything.</p></div></details><details class=\"kd-dd\"><summary>What are the risks of small caps?</summary><div><p>Small caps are the shares of smaller listed companies, the 251st onward by full market value, and their prices have moved more, fallen further and traded more thinly than those of large companies. SEBI's circular of 6 October 2017 sets that line: the first 100 companies are large caps and the 101st to 250th mid caps. On FinLit's daily closes, the Nifty Smallcap 250's volatility over the five years to 24 Dec 2026 was 18.6%, against 14.0% for the Nifty 50, and its deepest fall was 26.9% (17 Jan to 20 Jun 2022), against 17.2% for the Nifty 50 (18 Oct 2021 to 17 Jun 2022). SEBI's annual report for 2025-26 says that in March 2026 the ten largest small-cap funds by assets needed 38 days on average to sell half their portfolios in its stress test, against 17 days for the ten largest mid-cap funds. At the end of November 2026 the Nifty Smallcap 250 traded at 32.54 times earnings, against 21.30 for the Nifty 50. A small-cap fund spreads this risk across many companies but does not remove it. Sources: SEBI; FinLit's Nifty Smallcap 250 doc (C06), as of 13 Dec 2026; FinLit's index closes.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 963
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The small-cap line comes from SEBI, NSE Indices via FinLit's Nifty Smallcap 250 doc, and FinLit's index closes; the worked lines are round, made-up numbers.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2017/1509103633344.pdf\" target=\"_blank\" rel=\"noopener\">SEBI circular SEBI/HO/IMD/DF3/CIR/P/2017/114, 6 Oct 2017</a>, paragraph 7: large, mid and small caps</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2005.pdf\" target=\"_blank\" rel=\"noopener\">SEBI Annual Report 2025-26, chapter 5, part K</a>: mutual fund stress test, March 2026</li><li>FinLit: Nifty Smallcap 250 doc (C06), from NSE Indices' factsheet of 30 Nov 2026; as of 13 Dec 2026</li><li>FinLit: daily closes of the Nifty Smallcap 250 and the Nifty 50, to 24 Dec 2026 (volatility over five years, falls from a peak)</li><li>FinLit: worked examples on round, made-up numbers, written 26 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 83
+  }
+ ]
+}
