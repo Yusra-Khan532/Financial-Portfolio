@@ -276,7 +276,8 @@
       "v": {
        "cell": "later"
       }
-     }
+     },
+     "detail": true
     }
    ],
    "sources": [

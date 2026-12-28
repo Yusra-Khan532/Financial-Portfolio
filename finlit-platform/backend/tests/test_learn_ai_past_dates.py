@@ -44,14 +44,18 @@ def test_two_dates_one_passed_one_ahead_marks_only_the_passed_one():
 
 # The full pack on 27 Dec 2026: every sentence the rule marks (17 with a full date, 15 placed by the text's own date) (listed for the coordinator in the PR). A pack change that moves this list is meant to be
 # seen here and the list read again, not the count changed to fit.
+# 28 Dec 2026 (32 to 39, the coordinator's yes): the sentence split lost the text between a decimal point ("15.4%") and the next sentence end in
+# 313 pieces, and with it 7 passed dates: construction-vehicles and industrial-gases (0 to 1); ceramics, granites-marbles,
+# plywood-boards-laminates, sanitary-ware and trading-metals (1 to 2), each "The core industries data for November, due around 21 Dec 2026".
 MARKED_27_DEC = {
+    "A-B-capital-goods--agricultural-commercial-construction-vehicles--construction-vehicles": 1,
     "A-B-capital-goods--industrial-products--castings-forgings": 2, "A-B-capital-goods--industrial-products--electrodes-refractories": 1,
-    "A-B-chemicals--chemicals-petrochemicals--carbon-black": 1, "A-B-chemicals--chemicals-petrochemicals--trading-chemicals": 2,
-    "A-B-consumer-durables--consumer-durables--ceramics": 1, "A-B-consumer-durables--consumer-durables--granites-marbles": 1,
-    "A-B-consumer-durables--consumer-durables--leather-and-leather-products": 1, "A-B-consumer-durables--consumer-durables--plywood-boards-laminates": 1,
-    "A-B-consumer-durables--consumer-durables--sanitary-ware": 1, "A-B-fast-moving-consumer-goods--food-products--seafood": 2,
+    "A-B-chemicals--chemicals-petrochemicals--carbon-black": 1, "A-B-chemicals--chemicals-petrochemicals--industrial-gases": 1, "A-B-chemicals--chemicals-petrochemicals--trading-chemicals": 2,
+    "A-B-consumer-durables--consumer-durables--ceramics": 2, "A-B-consumer-durables--consumer-durables--granites-marbles": 2,
+    "A-B-consumer-durables--consumer-durables--leather-and-leather-products": 1, "A-B-consumer-durables--consumer-durables--plywood-boards-laminates": 2,
+    "A-B-consumer-durables--consumer-durables--sanitary-ware": 2, "A-B-fast-moving-consumer-goods--food-products--seafood": 2,
     "A-B-forest-materials--paper-forest-jute-products--jute-jute-products": 1, "A-B-metals-mining--ferrous-metals--pig-iron": 1,
-    "A-B-metals-mining--metals-minerals-trading--trading-metals": 1, "A-B-metals-mining--non-ferrous-metals--copper": 1,
+    "A-B-metals-mining--metals-minerals-trading--trading-metals": 2, "A-B-metals-mining--non-ferrous-metals--copper": 1,
     "A-B-services--commercial-services-supplies--trading-distributors": 2, "A-B-services--engineering-services--dredging": 1,
     "A-B-textiles--textiles-apparels--trading-textile-products": 1,
     "B03": 2, "B05": 3, "B06": 1, "B09": 1, "B14": 1, "B16": 1, "B20": 1, "B36": 1,

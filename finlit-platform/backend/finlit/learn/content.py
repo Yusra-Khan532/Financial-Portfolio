@@ -428,7 +428,10 @@ _AHEAD = re.compile(r"\b(?:comes? out|comes? on|comes? around|is due|are due|fal
 _PAST = re.compile(r"\b(?:said|noted|read|released|issued|held|completed|was|were|listed|raised|announced|published|came|reported|began|started|after|since)\b", re.I)
 _FULL_DAY = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b\.?,?\s+(\d{4})\b"
                        r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
-_SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+(?=\s|$)|$)")
+# A sentence ends at ".", "!" or "?" before a space or the end; one not followed by a space (a decimal point, "₹9.8 lakh") is inside it. The
+# matches cover the whole text, so mark_passed never loses a word (run 7, ALT-18: "...when the customer pays.3% a year before fees" had
+# lost "As a worked example ... about 8", because the old pattern could not match across "9.8" and finditer skipped those characters).
+_SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?![.!?]*(?:\s|$)))*(?:[.!?]+(?=\s|$)|$)")
 
 
 def _full_day(m: "re.Match") -> Optional[date]:
