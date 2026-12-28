@@ -49,8 +49,11 @@
     "What is the difference between a call and a put?"
    ],
    "facts": [
+    "the right to purchase",
+    "the right to make a sale",
     "the strike",
     "the most the buyer can lose",
+    "only beyond the premium paid",
     "a writer's loss on a call has no cap",
     "a gain of 300",
     "a loss of 180",
@@ -58,7 +61,7 @@
     "a loss of 200",
     "multiplied by the lot size"
    ],
-   "first": "A call option gains when the price of what it is written on ends above a set price, the strike, and a put option gains when it ends below it; the option's buyer pays a premium up front, the most the buyer can lose."
+   "first": "A call option gives its buyer the right to purchase at a set price, the strike, and a put option the right to make a sale at that price; the buyer pays a premium up front, the most the buyer can lose."
   },
   {
    "id": "BGN-04",
@@ -320,8 +323,8 @@
     "0.15% on exercised options",
     "from 1 Apr 2026",
     "up from 0.02%, 0.1% and 0.125%",
-    "carries ₹500",
-    "carry ₹150",
+    "each ₹10 lakh on which futures STT is charged carries ₹500",
+    "carries ₹150",
     "1 Feb 2027"
    ],
    "first": "Securities transaction tax (STT) on futures and options is 0.05% on futures, 0.15% on the option premium and 0.15% on exercised options, from 1 Apr 2026, up from 0.02%, 0.1% and 0.125%, as announced in the Budget speech."
