@@ -24,3 +24,27 @@ The list is "FULL LIST FROM THE CHECK OF THE WHOLE WEBSITE (28 Dec 2026)" on wor
 | X9 Company report, Trends "Expand" opened out of view | The order on a phone, and no scroll on a wide screen | The chart is brought into view | `list660w.test.ts` |
 
 Not in this group: W2 (task #942), W10 and X7 (task #751), X5 (task #752), X4 (preview first), X6 (its own change).
+
+## Group 2: faults on the phone (P) and four texts
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| P1, P2 | The page never told the phone's browser that light mode is meant, so its own dark mode recoloured it; a first visit ignored a dark phone | `light only` on the page, the address-bar colour follows the theme, a first visit on a dark phone opens dark | theme.test; browser: dark and light phone, dark desktop |
+| P3 | Each page styled its own date box | One shared rule | Browser: XIRR boxes 44 px, inside the card |
+| P4 | Text under 16 px in the sector search box; the list opened over it | 16 px, the list opens below | list660p.test |
+| P5 | The Columns list had no way to close | Done button; a tap outside or Esc closes it | list660p.test, browser |
+| P7 | Name, code, size and date shared one line of the card | The name has its own line | list660p.test |
+| P8 | Chips and controls overlapped on Compare | Chips under the box, one Prism number | Browser |
+| P9 | The DCF showed the example's numbers as if they were the reader's | "No value yet" until the reader starts; a thin strip that hides while typing | Dcf732, DcfFields |
+| P10 | The AI summary stood last in the call window | It comes first | list660p.test |
+| P12 | The guide was open on every first visit | Closed first; the box is on the first screen | queryBuilder501, browser |
+| P13 | A bin beside the bell on every row; codes before names | On a phone the bin is inside Details; the name comes first | Watchlist.test; a signed-in phone after the merge |
+| P14 | The empty News Journal and the closed Global Desk were linked | News Journal is off the menus until it has a post (News & filings shows its posts by itself); the driver library is linked only while the desk is open | nav, NewsJournal, WorldMethodology tests |
+| P15 | "Ctrl K" on touch screens | Hidden there | Browser |
+| P17 | AMFI's bracket about segregated portfolios was part of the name | Left out of the list; the fund's own page keeps it | list660p.test |
+| P18 | The calendar sent codes only; every filing was listed | Company names; rows that say nothing and repeats are left out and counted under the table | list660p.test |
+| P19 | "Net" shown on days without one | Shown only when it is not zero | deals727 |
+| P20 | Every link of the footer was open, some twice | Six folds on a phone, each link once | SocialFollow549, browser: 710 px |
+| P21 | Four old texts | Corrected; no arrow at zero | glossaryPack, Glossary tests |
+
+Not in this group: P6 (#659), P11 (preview first), P16 (#751). The Global Desk's own tab bar is left for its opening: members see it only then.
