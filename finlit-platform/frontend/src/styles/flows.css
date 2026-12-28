@@ -182,7 +182,7 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
   .fl-panel.fl-shut > :not(.fl-ph) { display: none; }
   /* task #660 (M3): closed sections stand close together as one list, each a heading and its button on one line at the same place */
   .fl-panel.fl-shut { padding-block: 8px; margin-top: 0; } .fl-panel.fl-shut + .fl-panel.fl-shut { margin-top: -8px; }
-  .fl-panel.fl-shut > .fl-ph h2 { flex: 1 1 0; min-width: 0; font-size: var(--fs-17, 17px); line-height: 1.3; }
+  .fl-panel.fl-shut > .fl-ph h2 { flex: 1 1 0; min-width: 0; --ui-fs-h2: var(--fs-16); font-size: var(--ui-fs-h2); line-height: 1.3; }
   .fl-panel.fl-shut > .fl-ph { margin-bottom: 0; padding-right: 0 !important; flex-wrap: nowrap; align-items: center; }   /* the room for a chart's expand button (chartzoom.css) is not kept while the chart is closed: it put "Flow vs Nifty 50" out of line */
   .fl-panel.fl-shut > .fl-ph > :not(h2):not(.fl-fold) { display: none; }
   .fl-seg button, .fl-tog { min-height: var(--ui-ctl-h, 44px); }

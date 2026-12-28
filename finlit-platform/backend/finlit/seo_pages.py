@@ -622,6 +622,9 @@ TEXT: Dict[str, PageText] = {
         ()),
 }
 
+# Task #660 (O7): the Services page is hidden (seo.TEMPORARY sends it to Contact). Its text is kept for the day it comes back, out of the public pages' texts.
+HIDDEN_TEXT: Dict[str, PageText] = {"services": TEXT.pop("services")}
+
 
 # Task #665 (the tool template): the /calculators and /methodology hubs (frontend/src/pages/Hubs.tsx), in the lines people see there.
 # CALC_HUB is frontend/src/lib/nav.ts's "calc" group (path, label, line, Gold), with the method each page writes out (frontend/src/content/hubs.ts
