@@ -234,3 +234,23 @@ describe("the bars that stick (S3), inside the site's own frame", () => {
   });
   it("the column headings stay when the site slides its bars away on a phone", () => { expect(show("equity", { n: 12 }, "portfolio", "shares").root.querySelector(".th")?.hasAttribute("data-bar-keep")).toBe(true); });
 });
+
+describe("the AI summary card (A5, S4) and its ready questions", () => {
+  const pt = (id: string, quadrant: string) => ({ id, quadrant, text: `Point ${id}.`, page: "holdings", severity: 2, score: 1, how: { metric: "Largest share", value: "18%", yardstick: "10% is the line", source: "Your list", date: "2026-12-24" } });
+  const summary = { id: "x1", status: "ok", headline: "One share leads the list.", snapshot: { text: "Six shares in five sectors." }, points: { S: [pt("s1", "S"), pt("s2", "S")], W: [pt("w1", "W")], O: [], T: [pt("t1", "T")] }, skipped: [{ focus: "Yearly return", why: "Needs buy dates." }], notes: [], dates: [{ text: "Prices 24 Dec 2026" }] };
+  const card = (page: PageKey) => { const d = draw(page, { ...dataOf(page, made({ n: 6, funds: 3, etfs: 3 })), ai: { [page]: { data: summary, at: "24 Dec 2026, 21:00" } } }); if (!d.root.querySelector("#ai")) d.engine.open("pn", "a"); return d; };
+  const asks = (d: Drawn) => [...d.root.querySelectorAll(".aqb")].map((b) => b.textContent);
+  it("has every part, with buttons only in an open point", () => {
+    const t = card("equity"), ai = t.root.querySelector("#ai")!;
+    for (const w of ["Look at these first", "Ask about your shares", "Your goal is", "Comfort with swings", "Strengths", "Weaknesses", "Threats", "Opportunities: checked, nothing stands out.", "1 check we could not run", "it is not advice"]) expect(ai.textContent, w).toContain(w);
+    expect(ai.querySelectorAll('[data-a="vote"]').length).toBe(0);
+  });
+  it("asks the approved questions on each page and answers them from the page's own figures", () => {
+    const d = card("all"); expect(asks(d)).toEqual(["What if the market falls 10%?", "Which companies do I hold twice?", "How much is outside India?", "Which part is healthiest?"]);
+    d.engine.open("aiq", "3"); expect(d.root.querySelector(".ans")!.textContent).toMatch(/Prism Fundamental \d+, .*Mutual Fund Score \d+.*read by cost, \d\.\d\d% a year/);
+    expect(asks(card("etf"))).toEqual(expect.arrayContaining(["What do they cost me a year?", "How much follows the US?", "Which ETF moves my money most?"]));
+    expect(asks(card("mf"))).toEqual(expect.arrayContaining(["Do two of my funds do one job?", "What do my funds cost me?", "Which fund ranks lowest?"]));
+    expect(asks(card("equity"))).toEqual(expect.arrayContaining(["What if the market falls 10%?", "Which shares swing my list most?", "Where did my loss come from?", "Which shares score lowest?"]));
+    for (const p of PAGES) { const x = card(p); asks(x).forEach((_, i) => { x.engine.open("aiq", String(i)); expect(x.root.querySelector(".ans")?.textContent ?? "").not.toMatch(/NaN|undefined|null/); x.engine.open("aiq", String(i)); }); expect(x.errors).toEqual([]); }
+  });
+});
