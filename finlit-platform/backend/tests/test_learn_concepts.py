@@ -25,13 +25,14 @@ pg = pytest.mark.integration
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
     # beginners' batch 1 (OWN-AI's reachability rows R001-R015; the coordinator read every sentence, 26 Dec 2026)
-    "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?"},
+    "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?", "BEG-R024": "What is a market order, and what is a limit order?"},
     "B99": {"BEG-R005": "What is the difference between saving and investing?", "BEG-R006": "What is risk, and why does a higher return come with more risk?", "BEG-R007": "What is an emergency fund, and how big should it be?", "BEG-R012": "Why should I diversify, and how does it lower risk?", "BEG-R015": "What are the risks of small caps?"},
+    "B100": {"BEG-R022": "What is ROE, and what is ROCE?", "BEG-R023": "What is book value, and what is price-to-book?", "BEG-R021": "What is the difference between profit and cash flow?", "BEG-R020": "What is a cash flow statement, and why is cash different from profit?", "BEG-R016": "What is the difference between equity and debt?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
     "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
     "B91": {"MFD-01": "What is a mutual fund, and how is it different from buying stocks directly?", "MFD-02": "What is the difference between direct and regular plans?", "MFD-04": "What is NAV, and does a low NAV make a fund cheap?", "MFD-05": "What is the difference between growth and IDCW options?", "MFD-13": "What is the difference between point-to-point and rolling returns?", "MFD-15": "What does the riskometer mean?", "MFD-22": "SIP or lump sum: which works better when markets are high?", "BEG-R013": "What is a fixed deposit, and how is it different from a debt fund?", "BEG-R014": "What is a SIP?"},
-    "B90": {"EDU-01": "What is compounding, explained with a simple example?", "EDU-14": "What is the CAGR if \u20b91 lakh grew to \u20b93 lakh in 8 years?", "EDU-15": "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "EDU-16": "What is the present value of \u20b910 lakh received in 10 years at 7%?", "EDU-19": "Use the rule of 72: how long does money take to double at 9%?", "PFT-02": "How much do I need to save each month to have \u20b92 crore in 20 years?", "PFT-14": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?", "EDU-18": "What is the real return if my fund earned 12% and inflation was 6%?", "BEG-R011": "What is inflation, and why does it eat into savings?"},
+    "B90": {"EDU-01": "What is compounding, explained with a simple example?", "EDU-14": "What is the CAGR if \u20b91 lakh grew to \u20b93 lakh in 8 years?", "EDU-15": "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "EDU-16": "What is the present value of \u20b910 lakh received in 10 years at 7%?", "EDU-19": "Use the rule of 72: how long does money take to double at 9%?", "PFT-02": "How much do I need to save each month to have \u20b92 crore in 20 years?", "PFT-14": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?", "EDU-18": "What is the real return if my fund earned 12% and inflation was 6%?", "BEG-R011": "What is inflation, and why does it eat into savings?", "BEG-R028": "What is a credit score, and why does it matter?"},
     "B89": {"M6-28": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?"},
     "B88": {"PRT-10": "What is my portfolio's XIRR, given these dated cash flows?"},
     "B87": {"CUR-03": "How has the rupee done against the dollar, euro and yuan over 10 years?"},
@@ -54,7 +55,7 @@ ASKED = {
     "B70": {"VCS-10": "How do I value a pre-revenue startup?"},
     "B69": {"PFT-10": "How much term life cover do I need?"},
     "B68": {"MKT-10": "What is the equity risk premium, and what does it say about valuations now?"},
-    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?"},
+    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?", "BEG-R026": "What is a bull market and a bear market?"},
     "B66": {"XIM-10": "Which markets are growing fastest for Indian engineering goods?"},
     "B65": {"M6-14": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?"},
     "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
@@ -133,7 +134,7 @@ NEXT_RELEASE = {
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94", "B98", "B99"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B99"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
@@ -173,7 +174,18 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 # B91's deposit answer and its mutual fund answer first and second; B99, B88 (deposit insurance), B49 and the Banks FAQ follow
                 "What is a fixed deposit, and how is it different from a debt fund?": 2,
                 # B91's SIP answer and its SIP-or-lump-sum answer first and second; D08, D20 and B25 (SIP flows) share "SIP", a rare word
-                "What is a SIP?": 2}
+                "What is a SIP?": 2,
+                # The beginners' batch 2 (27 Dec 2026), measured on a fresh seed, each own answer first: rare words pull other docs into the rest.
+                # "limit": B58's mutual fund limits, B47 (LRS) and B45 (P2P lending limits)
+                "What is a market order, and what is a limit order?": 2,
+                # "book" and "terms": the industry docs' glossary sections ("The terms used here")
+                "What is book value, and what is price-to-book?": 2,
+                # B88 (XIRR on dated cash flows) and the industry docs' "Balance sheets and cash flows" method notes
+                "What is the difference between profit and cash flow?": 2,
+                # "score": B62 (ESG scores) and D07 (Mutual Fund Score)
+                "What is a credit score, and why does it matter?": 2,
+                # "bull": B94's bull call spread, and an industry doc's market-size piece
+                "What is a bull market and a bear market?": 2}
 # The beginners' batch: a member's first questions; each one's own answer must come FIRST in Learn search, not only in the first three
 BEGINNER_FIRST = {q for asked in ASKED.values() for k, q in asked.items() if k.startswith("BEG-")}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
@@ -235,7 +247,7 @@ def test_the_members_questions_are_asked_word_for_word_and_answered(doc_id):
 
 @pg
 async def test_each_question_finds_its_own_answer_first_in_learn_search(store):  # noqa: F811
-    assert len(BEGINNER_FIRST) == 13
+    assert len(BEGINNER_FIRST) == 21          # batch 1: 13; batch 2: 8
     got = await _seed(store)
     assert got["held"] == 0
     async with store.pool.acquire() as conn:
