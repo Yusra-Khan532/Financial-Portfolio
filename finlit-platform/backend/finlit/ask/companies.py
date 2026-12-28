@@ -16,6 +16,7 @@ import time
 from typing import Dict, List, Optional, Tuple, Sequence
 
 from ..mcp.gateway import Gateway, ToolError
+from . import fundnames
 
 TTL = 3600.0
 _cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set(), "codes": {}}
@@ -280,11 +281,12 @@ def meant(question: str, key: str, short: bool, loose: bool = False) -> bool:
 
 # 27 Dec 2026: "compare HDFC Life, SBI Life and ICICI Prudential Life" was read as ICICI Bank. A group's one word is its bank only where no other
 # business of the group, and no fund scheme, follows it.
-_GROUP_ELSE = re.compile(r"\b(?:icici|hdfc|sbi|kotak|axis)\s+(?:prudential|lombard|securities|life|ergo|amc|asset management|mutual|funds?|flexi|mid|small|large|multi|balanced|"
-                         r"blue\s?chip|top \d+|nifty|sensex|index|liquid|overnight|arbitrage|elss|tax saver|gold|silver|equity|hybrid|value|focused|focussed|technology|credila)\b", re.I)
+# The fund schemes are read by fundnames.py, for every group (28 Dec 2026): they are taken out of the question before any company is looked for.
+_GROUP_ELSE = re.compile(r"\b(?:icici|hdfc|sbi|kotak|axis)\s+(?:prudential|lombard|securities|life|ergo|amc|asset management|mutual|credila)\b", re.I)
 
 
 def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit: int = 2) -> List[str]:
+    question = fundnames.without(question or "")           # "HDFC Flexi Cap", "Bajaj Finserv ELSS": a fund, never the group's company
     q = norm(question)
     words = q.split()
     singular = " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words)   # "jsw steels" -> "jsw steel"
@@ -362,14 +364,18 @@ def group_word(question: str, names: List[Tuple[str, str, bool]], skip: Optional
         if w and w[0] in GROUPS:
             first.setdefault(w[0], set()).add(sym)
     own = {k.split()[0] for k, sym, _ in names if sym == skip and k}
-    for w in norm(question).split():
+    for w in norm(fundnames.without(question)).split():
         if len(first.get(w, ())) >= 2 and w not in own:
             return w
     return None
 
 
 async def other_group(gw: Gateway, question: str, skip: Optional[str] = None) -> Optional[str]:
-    """group_word against the company list; None when the list cannot be read."""
+    """group_word against the company list; None when the list cannot be read. A fund named in the question is another subject than the page's
+    company too: its name is given."""
+    fund = fundnames.named(question)
+    if fund:
+        return fund[0]
     try:
         names, _ = await load(gw)
     except ToolError:

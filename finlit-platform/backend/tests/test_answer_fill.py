@@ -5,6 +5,7 @@ import copy
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 from test_writer_company_block import BANK_REG
 from test_writer_company_block import FIN as BANK_FIN
@@ -44,7 +45,6 @@ def test_every_real_company_fills_a_sound_document_in_the_type_s_order(sym):
     assert D.validate(doc) == []
     kinds = [b["kind"] for b in doc["blocks"]]
     assert kinds == ["verdict", "scope", "keyfigures", "table", "bridge", "twosides", "chart", "howtoread", "watch", "sources", "followups"]
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
 

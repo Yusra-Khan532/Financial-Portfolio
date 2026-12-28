@@ -94,3 +94,46 @@ def test_what_no_document_sets_out_keeps_its_plain_answer():
         assert P.not_held(q), q
     assert P.not_held("Compare realisation and cost per tonne for UltraTech, Ambuja and Shree Cement", 3) and not P.not_held("What is UltraTech's EBITDA per tonne?")
     assert not P.not_held("How were HDFC Bank's results?")
+
+
+# ---- separations read in the companies' own filings (RESULTS-READER; the coordinator, 27 Dec 2026)
+HELD = [400.0, 410.0, 420.0, 430.0, 440.0, 450.0]
+
+
+def quarter(sym, name):
+    return D.with_sources(X.told(F.results(sym, name, fin(sym, HELD, [100.0] * 6, [50.0, 51.0, 52.0, 53.0, 54.0, 60.0], [0.0] * 6)), sym))
+
+
+@pytest.mark.parametrize("sym,name,line,page", [
+    ("KWIL", "Kwality Wall's (India)", "came over from Hindustan Unilever when the demerger took effect on 1 Dec 2025", "/filing/3df7b9838022c167/2"),
+    ("HINDUNILVR", "Hindustan Unilever", "Its ice cream business moved to a separate company, Kwality Wall's (India), on 1 Dec 2025, listed since 16 Feb 2026.", "/filing/3df7b9838022c167/2"),
+    ("ENRIN", "Siemens Energy India", "the accounts count it from 7 Feb 2024, with the Dec 2024 quarter restated", "/filing/ca83e46c92f90985/4"),
+    ("SIEMENS", "Siemens", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025. FinLit compares from the Jun 2025 quarter, the first to start after the approval.", "/filing/ca83e46c92f90985/4")])
+def test_a_separation_is_told_with_the_filing_page_it_was_read_on(sym, name, line, page):
+    doc = quarter(sym, name)
+    assert D.validate(doc) == [] and D.words_in(part(doc, "scope")["text"], doc["cells"]) <= 45
+    block = next(b for b in doc["blocks"] if line in str(b.get("text")))
+    source = next(s for s in part(doc, "sources")["items"] if s["id"] == block["source"])
+    assert source["link"] == page and D.to_text(doc).count(line) == 1
+
+
+def test_quarters_that_still_hold_what_left_are_no_base_and_like_for_like_ones_are():
+    for sym, name, says in (("HINDUNILVR", "Hindustan Unilever", "Quarters before Dec 2025 still hold its ice cream business."), ("KWIL", "Kwality Wall's (India)", "Quarters before Dec 2025 are pro forma.")):
+        doc = quarter(sym, name)
+        assert says in part(doc, "scope")["text"] and "a year earlier" not in D.to_text({**doc, "blocks": [part(doc, "verdict")]}) and "Sep 2025" not in D.to_text(doc)
+    for sym, name in (("ENRIN", "Siemens Energy India"), ("SIEMENS", "Siemens")):          # both quarters are from after it
+        assert "a year earlier" in part(quarter(sym, name), "scope")["text"]
+    assert "Sep 2025" in D.to_text(quarter("ITCHOTELS", "ITC Hotels"))
+
+
+def test_years_on_both_sides_of_a_separation_are_not_like_for_like():
+    ys = ["FY22", "FY23", "FY24", "FY25", "FY26"]
+    year = {"periods": ys, "periodEnds": [f"20{y[2:]}-03-31" for y in ys], "rows": {"revenue": [500.0, 600.0, 700.0, 800.0, 900.0], "operating_profit": [50.0, 60.0, 70.0, 80.0, 90.0], "net_profit": [30.0, 32.0, 34.0, 36.0, 40.0]}}
+    f = {**fin("HINDUNILVR", HELD, [100.0] * 6, [50.0] * 6, [0.0] * 6), "yearly": {"pl": year}}
+    who = {"symbol": "HINDUNILVR", "name": "Hindustan Unilever", "lender": False, "fin": f}
+    assert "not like for like" in D.to_text(A.change(who)) and "not like for like" not in D.to_text(A.change({**who, "symbol": "XYZ"}))
+
+
+def test_owners_and_dividends_say_nothing_of_the_business_that_moved():
+    doc = {**quarter("XYZ", "Xyz"), "type": "holders"}
+    assert X.told(doc, "HINDUNILVR") is doc

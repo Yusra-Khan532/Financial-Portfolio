@@ -356,6 +356,10 @@ def _missing(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[
         note = "The smaller sectors, {rest} together, are not shown."
     table = _table("The Nifty 500's sectors, and which ones these companies are in", (("s", "Sector", "text"), ("w", "Weight", "percent"),
                                                                                       ("h", "In this mix", "text")), rows, note)
+    top = [s for s, _ in rest[:3]]                         # past six: the lightest sectors these companies aren't in go to the detailed answer first
+    spare = [i for i in reversed(range(len(shown))) if shown[i][0] not in top]
+    for i in sorted(spare, key=lambda i: shown[i][0] in sectors)[:max(0, len(shown) - F.SHORT_ROWS)]:
+        table["rows"][i]["detail"] = True
     return _close([verdict, _scope(held, "their NSE sectors from FinLit's classification, beside the Nifty 500's sector weights."), table,
                    {"kind": "howtoread", "text": "The weights show how the market's value is spread, not how a mix should be. FinLit doesn't choose "
                                                  "investments."}], doc, [h["name"] for h in held],

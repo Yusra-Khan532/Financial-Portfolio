@@ -4,6 +4,7 @@ import itertools
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 from test_answer_fill import FIVE, NAMES, block
 from test_writer_company_block import BANK_REG
@@ -43,7 +44,6 @@ def groups(doc):
 def test_any_two_or_three_companies_give_a_sound_document(syms):
     doc = compare(*syms)
     assert D.validate(doc) == [] and [b["kind"] for b in doc["blocks"]][:3] == ["verdict", "scope", "table"]
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
     assert len(block(doc, "table")["columns"]) == len(syms) + 2 and doc["private"] is False and len(table(doc)) <= 10
     assert groups(doc) == [g for g in C.GROUPS if g in groups(doc)] and "The latest quarter" in groups(doc)       # each group once, in order
