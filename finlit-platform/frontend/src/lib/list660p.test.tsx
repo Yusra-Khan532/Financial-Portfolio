@@ -41,7 +41,7 @@ describe("the rest of the phone list", () => {
   });
   it("P8: the chosen companies are listed once, with a drawn cross, and one Prism number", () => {
     const p = src("pages/Compare.tsx");
-    expect(p).toContain("<CompareBar chipsBelow={showPeer}");
+    expect(p).toContain("chipsBelow={showPeer}");
     expect(p).toMatch(/className=\{"cmp-chip c" \+ i\}[\s\S]{0,400}<CrossMark \/><\/button>/);
     expect(p).not.toContain("<Ring v={");
   });

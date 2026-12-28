@@ -316,7 +316,7 @@
   .qb-guide:has(#qb-guide-b[hidden]), .qb-examples[data-open="no"] { padding-block: 10px; }
   .qb-guide:has(#qb-guide-b[hidden]) .qb-sec-h, .qb-examples[data-open="no"] .qb-sec-h { flex-wrap: nowrap; align-items: center; margin-bottom: 0; }
   .qb-guide:has(#qb-guide-b[hidden]) .qb-sec-h > div:first-child, .qb-examples[data-open="no"] .qb-sec-h > div:first-child { flex: 1 1 0; }
-  .qb-guide:has(#qb-guide-b[hidden]) h2, .qb-examples[data-open="no"] h2 { font-size: var(--fs-15, 15px); line-height: 1.35; }
+  .qb-guide:has(#qb-guide-b[hidden]) h2, .qb-examples[data-open="no"] h2 { --ui-fs-h2: var(--fs-15, 15px); font-size: var(--ui-fs-h2); line-height: 1.35; }
   .qb-examples[data-open="no"] .qb-sub { display: none; }
   .qb-guide:has(#qb-guide-b[hidden]) .qb-guide-t, .qb-examples[data-open="no"] .qb-guide-t { flex: none; }
   .qb-ed { display: flex; flex-direction: column; } .qb-ed > .p2-root { order: 1; }
