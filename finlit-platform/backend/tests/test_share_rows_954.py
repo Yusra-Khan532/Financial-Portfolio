@@ -121,7 +121,7 @@ async def test_a_failed_proof_keeps_nothing(store, monkeypatch):  # noqa: F811
 
 
 @pytest.mark.integration
-async def test_the_nightly_loader_never_brings_them_back(store, monkeypatch):  # noqa: F811
+async def test_the_nightly_loader_never_brings_them_back_once_repaired(store, monkeypatch):  # noqa: F811
     monkeypatch.setattr(candles, "CALL_GAP", 0)
 
     async def ids(_store, syms):
@@ -132,10 +132,22 @@ async def test_the_nightly_loader_never_brings_them_back(store, monkeypatch):  #
         async def daily(self, sid, seg, start, end):
             return as_served() if sid == "GATECH" else [_row(d, r, 0.689) for d, r in DVR.items()]
     await store.upsert_companies([{"symbol": s, "name": "GACM Technologies Ltd", "nse_code": s} for s in ("GATECH", "GATECHDVR")])
-    await candles.refresh(store, Source(), symbols=["GATECH", "GATECHDVR"])
+    served = {r["day"].isoformat(): r["volume"] for r in as_served()}
+    own = {d: r[4] for d, r in OWN.items()}
+
+    async def held():
+        await candles.refresh(store, Source(), symbols=["GATECH", "GATECHDVR"])
+        async with store.pool.acquire() as conn:
+            got = {s: {r["day"].isoformat(): r["volume"] for r in await conn.fetch("SELECT day, volume FROM daily_candles WHERE symbol = $1", s)} for s in ("GATECH", "GATECHDVR")}
+        assert got["GATECHDVR"] == {d: r[4] for d, r in DVR.items()}
+        return got["GATECH"]
+    assert await held() == served                                       # before the repair: as the source sends them, so no wrong row goes without a copy
     async with store.pool.acquire() as conn:
-        got = {s: {r["day"].isoformat(): r["volume"] for r in await conn.fetch("SELECT day, volume FROM daily_candles WHERE symbol = $1", s)} for s in ("GATECH", "GATECHDVR")}
-    assert got == {"GATECH": {d: r[4] for d, r in OWN.items()}, "GATECHDVR": {d: r[4] for d, r in DVR.items()}}
+        done = await sr.apply(conn, (await sr.dry_run(conn))["plan"])
+        assert await held() == own                                      # after it: a full reload brings none back
+        await sr.undo(conn, done["run"])
+        assert await held() == served                                   # undone: quiet again
+        await conn.execute("DROP TABLE share_row_copies")
 
 
 @pytest.mark.integration

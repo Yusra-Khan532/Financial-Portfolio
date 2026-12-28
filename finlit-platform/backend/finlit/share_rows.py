@@ -11,7 +11,8 @@ GATECH's candles hold GATECHDVR's rows on days from Nov 2023 to Feb 2024: the so
   * The source states older prices on today's shares, NSE's files as traded. The factor between them comes from the stored rows themselves, and every
     stored row of either share has to fit it to the paisa; otherwise nothing is changed.
   * A day this share did not trade on NSE has no right row: the wrong one goes. A day it traded that is not stored is only counted.
-  * `right()` puts the same rule on what the nightly loader brings (candles.refresh), or its next full reload would bring the wrong rows back.
+  * `loaded()` puts the same rule on what the nightly loader brings (candles.refresh), or its next full reload would bring the wrong rows back. It is quiet
+    until the repair has run: only while the copies of a run stand (not undone) is a row replaced, so no stored row is ever written over without its copy.
 Only `daily_candles` is written. The charts are built from it at the report's next rebuild; price_daily (500 days) does not reach back this far."""
 from __future__ import annotations
 
@@ -104,9 +105,27 @@ def right(symbol: str, rows: List[dict]) -> List[dict]:
     return [r if _iso(r["day"]) not in fixed else {**r, **fixed[_iso(r["day"])]} for r in rows if fixed.get(_iso(r["day"]), r) is not None] if fixed else rows
 
 
+async def loaded(store: Any, symbol: str, rows: List[dict]) -> List[dict]:
+    """`right()` for the loader, once the repair of this share has run and was not undone. One small question, for GATECH alone. Never raises."""
+    if symbol not in FILES:
+        return rows
+    try:
+        async with store.pool.acquire() as conn:
+            ran = await conn.fetchval("SELECT to_regclass('share_row_copies') IS NOT NULL") and await conn.fetchval(
+                "SELECT EXISTS (SELECT 1 FROM share_row_copies WHERE symbol = $1 AND undone_at IS NULL)", symbol)
+    except Exception:      # noqa: BLE001 - the nightly load goes on
+        log.exception("daily candles of %s: whether its repair has run could not be read; its rows are taken as they came", symbol)
+        return rows
+    return right(symbol, rows) if ran else rows
+
+
 def code_of(plans: List[Dict[str, Any]]) -> str:
     """What was approved is what runs."""
     return hashlib.sha256(json.dumps([[p["symbol"], p["rows"]] for p in plans], sort_keys=True).encode()).hexdigest()[:12]
+
+
+ROWS = "SELECT day, open, high, low, close, volume FROM daily_candles WHERE symbol = $1 AND day BETWEEN $2 AND $3 ORDER BY day"
+ROWS_LOCKED = "SELECT day, open, high, low, close, volume FROM daily_candles WHERE symbol = $1 AND day BETWEEN $2 AND $3 ORDER BY day FOR UPDATE"
 
 
 async def _plans(conn: Any, lock: bool = False) -> List[Dict[str, Any]]:
@@ -114,7 +133,7 @@ async def _plans(conn: Any, lock: bool = False) -> List[Dict[str, Any]]:
     for symbol, (_, name) in sorted(FILES.items()):
         f = _file(name)
         out.append(plan(symbol, [dict(r) for r in await conn.fetch(
-            "SELECT day, open, high, low, close, volume FROM daily_candles WHERE symbol = $1 AND day BETWEEN $2 AND $3 ORDER BY day" + (" FOR UPDATE" if lock else ""),
+            ROWS_LOCKED if lock else ROWS,
             symbol, date.fromisoformat(f["from"]), date.fromisoformat(f["to"]))]))
     return out
 
@@ -160,8 +179,8 @@ async def apply(conn: Any, code: str) -> Dict[str, Any]:
 
 
 async def undo(conn: Any, run: str) -> Dict[str, Any]:
-    """Every row of a run back to its copy, where it is still as the repair left it. In one transaction; safe to run again. Take `right()` out of the
-    loader with it, or the next full reload repairs the rows again."""
+    """Every row of a run back to its copy, where it is still as the repair left it. In one transaction; safe to run again. The loader's check
+    goes quiet with it (`loaded`)."""
     back, changed = 0, 0
     async with conn.transaction():
         await conn.execute("SET LOCAL lock_timeout = '5s'")

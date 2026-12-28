@@ -284,7 +284,7 @@ async def refresh(store, dhan, symbols: Optional[List[str]] = None, days: int = 
                 await asyncio.sleep(CALL_GAP)
                 continue
             rows = [r for r in rows if r.get("close") and r["close"] > 0 and (r.get("volume") or 0) >= 0]
-            rows = share_rows.right(sym, rows)      # task #954: the source holds another share's rows under GATECH's id
+            rows = await share_rows.loaded(store, sym, rows)      # task #954: the source holds another share's rows under GATECH's id
             if not rows:
                 out["empty"] += 1
             else:
