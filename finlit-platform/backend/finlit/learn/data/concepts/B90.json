@@ -134,11 +134,11 @@
    "access": "free",
    "layer": "live",
    "lead": "₹1 lakh that grows to ₹3 lakh in 8 years compounds at 14.72% a year; a ₹50 lakh loan at 8.5% for 20 years costs ₹43,391 a month.",
-   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>CAGR, ₹1 lakh → ₹3 lakh, 8 years</small><b>14.72%</b><span>A year</span></div><div class=\"kd-tile\"><small>EMI, ₹50 lakh, 8.5%, 20 years</small><b>₹43,391</b><span>A month</span></div><div class=\"kd-tile\"><small>₹10 lakh in 10 years at 7%</small><b>₹5,08,349</b><span>Worth today</span></div><div class=\"kd-tile\"><small>Doubling at 9%</small><b>8.04 years</b><span>Rule of 72: 8</span></div><div class=\"kd-tile\"><small>Real return, 12% and 6%</small><b>5.66%</b><span>Not 6%</span></div><div class=\"kd-tile\"><small>No-cost EMI, assumed figures</small><b>4.0%</b><span>True yearly rate</span></div></div>",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>CAGR, ₹1 lakh → ₹3 lakh, 8 years</small><b>14.72%</b><span>A year</span></div><div class=\"kd-tile\"><small>EMI, ₹50 lakh, 8.5%, 20 years</small><b>₹43,391</b><span>A month</span></div><div class=\"kd-tile\"><small>₹10 lakh in 10 years at 7%</small><b>₹5,08,349</b><span>Worth today</span></div><div class=\"kd-tile\"><small>Doubling at 9%</small><b>8.04 years</b><span>Rule of 72: 8</span></div><div class=\"kd-tile\"><small>Real return, 12% earned and 6% inflation</small><b>5.66%</b><span>Not 6%</span></div><div class=\"kd-tile\"><small>No-cost EMI, assumed figures</small><b>4.0%</b><span>True yearly rate</span></div></div>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 55
+   "words": 57
   },
   {
    "no": 2,
