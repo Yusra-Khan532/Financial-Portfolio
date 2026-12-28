@@ -241,6 +241,52 @@ def words_in(text: Any, cells: Dict[str, Any]) -> int:
     return len(said(text, cells).split())
 
 
+# ------------------------------------------------------------------------------------------------ within its length, never dropped for it
+LINE_WORDS = 45                                             # line one and the scope line, as shown
+_STOPS = re.compile(r"(?<=[.?!])(?<!\bNo\.)(?<!\bvs\.)(?<!\bLtd\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bSt\.)(?<!\b[A-Z]\.)\s+(?=[A-Z0-9{\u20b9\"\u201c(])")
+_CLAUSES = (r"; ", r", (?:and|but|while|so) ", r": ")
+
+
+def _whole(text: str, cells: Dict[str, Any], most: int = LINE_WORDS) -> Tuple[str, List[str]]:
+    """(the whole sentences that fit in `most` words, those that do not), in order. A first sentence too long by itself is parted where a new
+    clause begins; one that cannot be parted stands as it is."""
+    parts = [t.strip() for t in _STOPS.split(text.strip()) if t.strip()]
+    kept: List[str] = []
+    while parts and words_in(" ".join([*kept, parts[0]]), cells) <= most:
+        kept.append(parts.pop(0))
+    if kept or not parts:
+        return " ".join(kept), parts
+    for rx in _CLAUSES:
+        for m in reversed(list(re.finditer(rx, parts[0]))):
+            head, rest = parts[0][:m.start()].rstrip(" ,;:"), parts[0][m.end():].strip()
+            if 6 <= words_in(head, cells) <= most and len(rest.split()) >= 3 and head.count("(") == head.count(")"):
+                return head + ".", [rest[0].upper() + rest[1:], *parts[1:]]
+    return parts[0], parts[1:]
+
+
+def fitted(doc: Any) -> Any:
+    """The document with its line one and its scope within LINE_WORDS (COM-37 was lost for its 46th word, 28 Dec 2026): the whole sentences that fit
+    stay, and what does not fit is told first under them, no word and no figure left out. A document within its length is returned as it is."""
+    if not isinstance(doc, dict):
+        return doc
+    cells, blocks = doc.get("cells") or {}, list(doc.get("blocks") or [])
+    moved: List[str] = []
+    for i, b in enumerate(blocks[:2]):
+        if isinstance(b, dict) and b.get("kind") in ("verdict", "scope") and words_in(b.get("text"), cells) > LINE_WORDS:
+            kept, rest = _whole(str(b["text"]), cells)
+            blocks[i] = {**b, "text": kept}
+            moved += rest
+    if not moved:
+        return doc
+    at = next((i for i, b in enumerate(blocks) if b.get("kind") == "points" and len(b.get("items") or []) < 5), None)
+    if at is not None and len(moved) == 1:                 # beside what stands out already, first
+        blocks[at] = {**blocks[at], "items": [claimed(moved[0], cells, "What goes with it"), *blocks[at]["items"]]}
+    else:
+        after = 1 + max(i for i, b in enumerate(blocks) if b.get("kind") in ("verdict", "scope"))
+        blocks.insert(after, {"kind": "howtoread", "title": "What goes with it", "text": " ".join(moved)})
+    return {**doc, "blocks": blocks}
+
+
 # ------------------------------------------------------------------------------------------------ the check
 def _texts(b: Dict[str, Any]) -> List[Tuple[str, str]]:
     """(where, words) for every string of a block in which a cell may be named."""
@@ -404,7 +450,7 @@ def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]
 
 
 CHECKS: Dict[str, Callable[..., List[str]]] = {
-    "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
+    "verdict": _text_block(LINE_WORDS), "scope": _text_block(LINE_WORDS), "howtoread": _text_block(110), "nothold": _text_block(60),
     "plan": _check_plan,
     "definition": _text_block(120, ("text", "detail", "formula", "example")),
     "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,

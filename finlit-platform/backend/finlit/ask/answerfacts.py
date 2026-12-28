@@ -421,7 +421,7 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
         else:
             said_rd = f" No {what.lower()} is announced in its filings."
     div = _last_dividend(who.get("events"), today)
-    said_div, rd = "", None
+    said_div, rd, looked = "", None, ""
     if div:
         sid = doc.source(f"FinLit company page, corporate actions, {name}", date=div["ex"], link=f"/stocks/{sym}#events")
         doc.put("div", D.cell(div["amount"], _rupees(div["amount"]), f"ex-date {_when(div['ex'])}", sid))
@@ -436,13 +436,16 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
         verdict = (said_rd + said_div).strip() or verdict  # the question is the record date: line one answers it; the results dates stay in the table
     else:
         verdict += said_rd + said_div
+        if not own and not cal and D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:          # both parts asked stay in line one: where it looked goes to the scope
+            verdict = f"FinLit has no date for the next results yet.{said_rd}{said_div}"
+            looked = f" It looked in {F.whose(short)} notices to the exchange up to {_when(who.get('filed_to') or today)}."
     if rd_row:
         rows.append(rd_row)
     if div:
         same = bool(rd and rd.isoformat() == div["ex"])
         rows.append({"good": "none", "cells": {"what": {"text": "Last dividend, ex-date" + (" and record date" if same else "")},
                                                "on": {"text": _when(div["ex"])}, "from": {"text": "Corporate actions" + (" and its record-date filing" if rd else "")}}})
-    scope = f"Dates as {short} announced them to the exchange, read on {_when(today)}. A date not yet announced is never guessed."
+    scope = f"Dates as {short} announced them to the exchange, read on {_when(today)}. A date not yet announced is never guessed.{looked}"
     table = {"kind": "table", "title": f"{F.whose(short)} dates", "columns": [{"key": "what", "label": "Event", "type": "text", "priority": 1},
              {"key": "on", "label": "Date", "type": "date", "priority": 1}, {"key": "from", "label": "Where it is from", "type": "text", "priority": 2}],
              "rows": rows, "sources": srcs} if len(rows) >= 2 and srcs else None

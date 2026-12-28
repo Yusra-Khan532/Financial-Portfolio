@@ -1280,4 +1280,5 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
 
 def sound(doc: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """The document if it may be sent, else None: a document with a fault is never shown."""
+    doc = D.fitted(doc)
     return doc if doc is not None and not D.validate(doc) else None

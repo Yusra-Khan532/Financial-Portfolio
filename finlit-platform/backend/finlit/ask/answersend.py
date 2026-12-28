@@ -125,26 +125,17 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     ask = answerfund.asked(question, named[0] if len(named) == 1 else page_symbol, page)
     if ask:
         doc = await answerfund.build(gw, pool, ask, question, page_symbol, levels, page=page)
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the fund document is not sent: %s", "; ".join(faults[:3]))
-        return answerdoc.with_sources(doc) if doc and not faults else None
+        return _sent(doc, "fund document")
     if not named:                                          # a sum, or a figure read again and again: no company is in it
         doc = await _worked(gw, question, page_symbol)
         if doc:
             return doc
     if len(named) == 1 and answercalc.valued(question):    # "build a DCF for X": the sum on made-up figures, never a value for X
         doc = answercalc.document(question, _name(None, named[0], await _listed(gw, named[0])))
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the worked document is not sent: %s", "; ".join(faults[:3]))
-        return answerdoc.with_sources(doc) if doc and not faults else None
+        return _sent(doc, "worked document")
     if len(named) >= 2 and answermix.kind(question):        # the member's own mix (C3.1 to C3.3, B3): a private document, never to the word writer
         doc = await _mix(gw, named, question, levels)
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the mix document is not sent: %s", "; ".join(faults[:3]))
-        return answerdoc.with_sources(doc) if doc and not faults else None
+        return _sent(doc, "mix document")
     # the one company named may be a REIT itself, on the list like any other: "what is a REIT, and how do Embassy's payouts compare?"
     trust = len(named) == 1 and answertopic.asked(question) == "reit" and re.search(r"\bREIT\b|\btrust\b", str(await _listed(gw, named[0]) or ""), re.I)
     if answertopic.asked(question) and (not named or trust):          # crude oil, small companies' risks, a REIT: FinLit's own Learn pages answer it
@@ -155,18 +146,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             doc = await asyncio.to_thread(answertopic.topic, question, tuple(levels), series)
             if doc and not whole and "paid" not in levels:
                 doc = answergate.beside(doc, await asyncio.to_thread(answertopic.topic, question, ("free", "paid"), series))
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the market document is not sent: %s", "; ".join(faults[:3]))
-        return answerdoc.with_sources(doc) if doc and not faults else None
+        return _sent(doc, "market document")
     if not named and answersector.asked(question):         # "explain the defence sector": FinLit's own deep report on it
         doc = await asyncio.to_thread(answersector.sector, question, tuple(levels))
         if doc and not whole and "paid" not in levels:
             doc = answergate.beside(doc, await asyncio.to_thread(answersector.sector, question, ("free", "paid")))
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the sector document is not sent: %s", "; ".join(faults[:3]))
-        return answerdoc.with_sources(doc) if doc and not faults else None
+        return _sent(doc, "sector document")
     if not named and answerdebt.asked(question):           # "which Nifty 50 companies cut their debt the most over three years?"
         return await _debts(gw, pool, question)
     if not named and answerrank.asked(question):           # "the five largest private banks and how their latest results compare"
@@ -182,10 +167,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if len(named) == 1 and answerrsi.asked(question):      # "what is the RSI of X": the figure its report holds
         prices, stock = await asyncio.gather(_read(gw, f"/api/stocks/{named[0]}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{named[0]}", f"The company {named[0]}"))
         doc = answerrsi.rsi_of(named[0], _name(stock, named[0], await _listed(gw, named[0])), prices)
-        faults = answerdoc.validate(doc) if doc else []
-        if faults:
-            log.warning("ask: the RSI document for %s is not sent: %s", named[0], "; ".join(faults[:3]))
-        return doc if doc and not faults else None
+        return _sent(doc, f"RSI document for {named[0]}", listed=False)
     beside = answerpeers.asked(question) if len(named) < 2 and (named or page_symbol) else None
     if beside:                                             # the growth its price counts on; whether it gains on its peers
         plan = {"type": "peers", "blocks": (), "sides": ("", "")}
@@ -272,14 +254,25 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if doc and len(syms) == 1:
         doc = answersplit.told(doc, syms[0])
     doc = answergate.closed(doc, answergate.parts(plan["type"], seen, dividends=held == "dividends" and plan["type"] == "holders"))
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the %s document for %s is not sent: %s", plan["type"], ", ".join(syms), "; ".join(faults[:3]))
-    return answerdoc.with_sources(doc) if doc and not faults else None
+    return _sent(doc, f"{plan['type']} document for {', '.join(syms)}")
 
 
 _PAGE_S = re.compile(r"^what (?:is|are) the (?:dividend yield|dividend history|payout history)\b(?!.*\b(?:companies|stocks|index|nifty|average|good)\b)", re.I)          # on a company's page, that company's
 _PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
+
+
+def _sent(doc: Optional[Dict[str, Any]], what: str, listed: bool = True) -> Optional[Dict[str, Any]]:
+    """The one way a document leaves: within its length (answerdoc.fitted: never dropped for a word too many), checked, with its sources; None,
+    and why in the log, when a check fails."""
+    if not doc:
+        return None
+    doc = answerdoc.fitted(doc)
+    answerdoc.short_claims(doc.get("blocks") or [], doc.get("cells") or {})          # a long name in a point: parted, not a document lost
+    faults = answerdoc.validate(doc)
+    if faults:
+        log.warning("ask: the %s is not sent: %s", what, "; ".join(faults[:3]))
+        return None
+    return answerdoc.with_sources(doc) if listed else doc
 
 
 async def _near(gw: Any, peers: Any) -> Dict[str, str]:
@@ -295,10 +288,7 @@ async def _debts(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
     except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
         log.info("ask: the ranking by borrowings is not made (%s)", type(e).__name__)
         return None
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the ranking by borrowings is not sent: %s", "; ".join(faults[:3]))
-    return doc if doc and not faults else None
+    return _sent(doc, "ranking by borrowings", listed=False)
 
 
 async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]:
@@ -314,10 +304,7 @@ async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]
     except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
         log.info("ask: the ranked answer is not made (%s)", type(e).__name__)
         return None
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the ranked document is not sent: %s", "; ".join(faults[:3]))
-    return doc if doc and not faults else None
+    return _sent(doc, "ranked document", listed=False)
 
 
 async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
@@ -544,10 +531,7 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
             return None
     doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
     doc = answersplit.told(doc, sym)                       # a company split from another says so in one line, as every answer does
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the facts document is not sent: %s", "; ".join(faults[:3]))
-    return answerdoc.with_sources(doc) if doc and not faults else None
+    return _sent(doc, "facts document")
 
 
 # since the Tata Motors demerger the commercial vehicle company carries the old name alone: told apart by what it makes
@@ -591,10 +575,7 @@ async def _worked(gw: Any, question: str, page_symbol: Optional[str]) -> Optiona
         wanted = answerseries.reads(ask, today)
         got = await asyncio.gather(*(_read(gw, path, "The figure asked for", params) for _, path, params in wanted))
         doc = answerseries.document(ask, {name: x for (name, *_), x in zip(wanted, got)}, today)
-    faults = answerdoc.validate(doc) if doc else []
-    if faults:
-        log.warning("ask: the worked document is not sent: %s", "; ".join(faults[:3]))
-    return answerdoc.with_sources(doc) if doc and not faults else None
+    return _sent(doc, "worked document")
 
 
 async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
