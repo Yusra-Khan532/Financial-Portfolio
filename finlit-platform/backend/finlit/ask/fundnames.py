@@ -62,7 +62,6 @@ option options reserve contingency hedge alternate alternative alternatives sove
 MOST = 9                                                   # the words a scheme's own name takes ("SBI CRISIL IBX SDL Index - June 2034 Fund")
 _PRIVATE = (("private", "equity"),)
 _TALK = re.compile(r"\b(?:navs?|expense ratio|exit load|ter|invest(?:ed|ing)? in|sip in|holdings|fund managers?|returns?|returned|lump ?sum)\b", re.I)
-_NOTMOST = 9                                                   # the words a scheme's own name takes ("SBI CRISIL IBX SDL Index - June 2034 Fund")
 _NOT_TALK = re.compile(r"\breturns? (?:on|to|ratio)\b|\bshareholders?\b", re.I)
 _WORD = re.compile(r"[A-Za-z0-9&]+")
 
