@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "bench": {
+   "value": "Nifty 500 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 500 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
+  "sharpe": {
+   "value": 0.48,
+   "unit": "num",
+   "period": "the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "0.48"
+  },
+  "vol3": {
+   "value": 10.7,
+   "unit": "pct",
+   "period": "the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "10.7%"
+  },
+  "fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Over the three years to 24 Dec 2026, Parag Parikh Flexi Cap Fund had a Sharpe ratio of {sharpe}, a volatility of {vol3} a year and a largest fall of {fall3y}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. Worked out by FinLit from the fund's NAVs.",
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Sharpe ratio, 3 years",
+     "cell": "sharpe"
+    },
+    {
+     "name": "Volatility a year, 3 years",
+     "cell": "vol3"
+    },
+    {
+     "name": "Largest fall, 3 years",
+     "cell": "fall3y"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "The Sharpe ratio is the return above a safe rate for each unit of ups and downs: higher means more return for the swings taken. Volatility is how much the NAV swings in a year. The largest fall is from a month-end high to a later month-end low.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "AMFI NAV file, on FinLit's fund page",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "AMFI fund performance",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    },
+    {
+     "text": "What is the expense ratio of Parag Parikh Flexi Cap Fund?"
+    }
+   ]
+  }
+ ]
+}
