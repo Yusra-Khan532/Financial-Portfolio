@@ -607,3 +607,19 @@ async def test_a_question_a_page_asks_as_asked_is_not_asked_back(monkeypatch):
     assert not await clarify.a_page_asks_it(Pool(), "How did the buyback go?")
     assert not await clarify.a_page_asks_it(None, "How does the buyback work, and what is the acceptance ratio likely to be?")
     assert clarify.unanchored("How did the buyback go?", [], None)
+
+
+def test_mark_passed_never_loses_a_word():
+    # run 7 (ALT-18): a piece with a look-ahead cue ("is due") was rebuilt from sentence matches that could not cross "₹9.8", and lost
+    # "As a worked example ... about 8", leaving "...when the customer pays.3% a year before fees"
+    from datetime import date
+    from finlit.learn.content import _SENTENCE, mark_passed
+    t = ("earning the difference when the customer pays. As a worked example on assumed figures, paying ₹9.8 lakh for a ₹10 lakh invoice "
+         "earns ₹0.2 lakh, about 8.3% a year before fees. The money can't be got back before it is due.")
+    assert mark_passed(t, date(2026, 12, 28), date(2026, 12, 27)) == t
+    for x in (t, "Rs 9.8 lakh?! Yes... ok.  Two spaces.", "e.g. this. And 1.5%.", "No stop at the end 2.5"):
+        assert "".join(m.group(0) for m in _SENTENCE.finditer(x)) == x
+    # near miss: a passed date a cue governs is still noted, and the words around it are all kept
+    got = mark_passed("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends.", date(2026, 12, 28))
+    assert got.startswith("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026") and got.endswith("After 1.5 years, it ends.")
+    assert got != "The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends."
