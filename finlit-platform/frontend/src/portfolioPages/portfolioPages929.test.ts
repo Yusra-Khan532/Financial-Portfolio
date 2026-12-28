@@ -216,3 +216,21 @@ describe("the stylesheet is the packs' own", () => {
     expect(css.length).toBeGreaterThan(100_000);
   });
 });
+
+describe("the bars that stick (S3), inside the site's own frame", () => {
+  const css = readFileSync(join(process.cwd(), "src/portfolioPages/portfolio-pages.css"), "utf8");
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\) \.(tool|sbar)$/.test(m[1].trim()));   // not the table drawn in the whole window
+  it("sit under the measured header, never at a typed number", () => {
+    const tops = rules.flatMap((m) => [...m[2].matchAll(/(?:^|\s)top: ([^;]+);/g)].map((t) => t[1]));
+    expect(tops.length).toBe(4); expect(new Set(tops)).toEqual(new Set(["calc(var(--pf-hb, 65px) - 1px)"]));
+  });
+  it("a bar the site has slid away is measured where it belongs, so the section bar does not come back over the table", () => {
+    const d = show("equity", { n: 12 }, "portfolio", "shares"), tool = d.root.querySelector<HTMLElement>(".tool")!, bar = d.root.querySelector<HTMLElement>(".sbar")!;
+    const at = (e: Element, top: number, h: number) => { e.getBoundingClientRect = () => { const t = top + (parseFloat(((e as HTMLElement).style.translate || "").split(" ")[1]) || 0); return { top: t, bottom: t + h, height: h, left: 0, right: 390, width: 390, x: 0, y: t, toJSON: () => ({}) }; }; };
+    Object.defineProperty(bar, "offsetHeight", { value: 60 }); at(tool, 0, 51); at(tool.closest(".sec")!, -300, 1200); at(bar, 0, 60);
+    dispatchEvent(new Event("scroll")); expect(bar.classList.contains("gone")).toBe(true);
+    tool.style.translate = "0px -111px"; dispatchEvent(new Event("finlit:bars-moved"));
+    expect(bar.classList.contains("gone")).toBe(true); expect(tool.classList.contains("stuck")).toBe(true);
+  });
+  it("the column headings stay when the site slides its bars away on a phone", () => { expect(show("equity", { n: 12 }, "portfolio", "shares").root.querySelector(".th")?.hasAttribute("data-bar-keep")).toBe(true); });
+});

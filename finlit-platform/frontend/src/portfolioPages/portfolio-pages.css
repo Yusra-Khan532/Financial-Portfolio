@@ -1239,7 +1239,7 @@
 }
 :is(#content.pf-pages,#pf-layer) .tool {
   position: sticky;
-  top: 64px;
+  top: calc(var(--pf-hb, 65px) - 1px);
   z-index: 31;
   background: var(--s1);
   margin: 0 -24px;
@@ -2693,7 +2693,7 @@
   grid-template-columns: minmax(0,1fr);
 }
 :is(#content.pf-pages,#pf-layer) .tool {
-  top: 56px;
+  top: calc(var(--pf-hb, 65px) - 1px);
   margin: 0 -14px;
   padding: 8px 14px !important;
   flex-wrap: wrap;
@@ -4306,7 +4306,7 @@
 }
 :is(#content.pf-pages,#pf-layer) .sbar {
   position: sticky;
-  top: 64px;
+  top: calc(var(--pf-hb, 65px) - 1px);
   z-index: 30;
   margin: 0 -10px 8px;
   padding: 6px 10px !important;
@@ -5242,7 +5242,7 @@ body.pf-bigo {
 }
 @media (max-width:700px) {
 :is(#content.pf-pages,#pf-layer) .sbar {
-  top: 56px;
+  top: calc(var(--pf-hb, 65px) - 1px);
   margin: 0 -12px 6px;
   padding: 5px 12px !important;
 }

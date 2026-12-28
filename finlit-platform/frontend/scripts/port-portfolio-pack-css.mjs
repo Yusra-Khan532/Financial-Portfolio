@@ -108,6 +108,9 @@ export function port(css) {
   // the site keeps every page bar under its header and the header's menus (layer 40, task #715): the pack's two sticky bars (40 and 45) take 30 and 31, in the same order
   root.walkRules((r) => { if (r.nodes.some((d) => d.prop === "position" && d.value === "sticky")) r.walkDecls("z-index", (d) => { if (+d.value >= 40) d.value = +d.value > 40 ? "31" : "30"; }); });
 
+  // "The offset is the measured height of the site's header; do not type a number" (01b, part 5): the preview's 64 and 56 px give way to --pf-hb (PortfolioPages.tsx), less the header's 1 px line
+  root.walkDecls("top", (d) => { if (/^(64|56)px$/.test(d.value) && /\.(tool|sbar)$/.test(d.parent.selector)) d.value = "calc(var(--pf-hb, 65px) - 1px)"; });
+
   const block = postcss.rule({ selector: ROOT });
   for (const [k, v] of [...vars].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))) block.append({ prop: k, value: v });
   root.first.after(block);
