@@ -22,6 +22,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
+from .sentsplit import sentences
 from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _sentences, _stems, asked_with_a_stop, asks_same,  # noqa: F401
                       faq_lead, strict_match)
 from .asksubject import _FIRST_CLAUSE
@@ -767,9 +768,9 @@ def _its_subject(line: str, held: str) -> str:
 
 def _whole(text: str) -> str:
     """A piece cut off mid-sentence ("... From 1 Feb 2025, an option….") keeps its whole sentences only; nothing is added or changed."""
-    if not re.search(r"(?:\u2026|\.\.\.)\.?\s*$", text):
+    if not re.search(r"(?:\u2026|\.\.\.)\.?$", text.rstrip()):
         return text
-    ends = [m.end() for m in re.finditer(r"[.!?](?=\s+[A-Z(\u20b9$0-9])", text)]
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s[A-Z(\u20b9$0-9])", text)]            # one blank: linear (CodeQL)
     return text[:ends[-1]] if ends else ""
 
 
@@ -868,6 +869,9 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     doc = _general(question, pieces, followups, other_company, _second)
     if doc is not None and _example_of_another(question, pieces) and not _meaning_leads(doc, pieces):
         return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
+    if (doc is not None and _NOW_LEVEL.search(question or "") and not re.search(r",\s|;\s|\band\s(?:what|how|why|which|is|are|does|do|did)\b", question or "", re.I)
+            and not _line_one_figure(doc) and held_piece(question, pieces)):
+        return None                       # rule iv: "What is X now?" takes the held level before the meaning (#2873 point F)
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
     if doc is not None:
@@ -900,7 +904,7 @@ def _holds_part(part: str, text: str, source: str) -> bool:
     asked = asked_words_of(part)
     need = len(asked) - len(asked) // 4
     return any(held_score(part, sent, source) and asked_words_held(part, sent + " " + source) >= need     # one sentence holds it (the rule
-               for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])|\n+|\s\|\s", text or ""))           # of 27 Dec: never words scattered)
+               for sent in sentences(text, lines=True, bars=True))           # of 27 Dec: never words scattered)
 
 
 def _measure_ok(question: str, p: Dict[str, Any]) -> bool:
@@ -955,6 +959,16 @@ def _meaning_leads(doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> boo
     return False
 
 
+_NOW_LEVEL = re.compile(r"\b(?:now|right now|currently|current|latest|today|at present)\b", re.I)
+
+
+def _line_one_figure(doc: Dict[str, Any]) -> bool:
+    """Whether the document's line one says a figure (a level, a share, an amount). Pure."""
+    from .ladder import _HELD_FIGURE
+    blocks = doc.get("blocks") or []
+    return bool(blocks) and bool(_HELD_FIGURE.search(D.said(blocks[0].get("text") or "", doc.get("cells") or {})))
+
+
 def _says_not_held(doc: Dict[str, Any]) -> bool:
     """Whether a document's first block says FinLit doesn't hold the answer, or a part of it."""
     said = str(((doc or {}).get("blocks") or [{}])[0].get("text") or "")
@@ -968,9 +982,20 @@ def held_piece(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict
         if not isinstance(p, dict) or p.get("role") == "meaning" or p.get("kind") == "definition":
             continue
         text = unframed(str(p.get("text") or ""))
-        if not re.match(r"^\s{0,3}FinLit (?:doesn't|does not) hold\b", text) and held_score(question, text, str(p.get("source") or "")):
+        source = str(p.get("source") or "")
+        asks = re.match(r"^\*\*([^*]{3,300}\?)\*\*", text) or re.search(r"›\s([^›]{3,300}\?)(?:\s·[^›]*)?$", source)
+        faq = bool(asks) and _faq_names_it(question, asks.group(1))
+        if not re.match(r"^\s{0,3}FinLit (?:doesn't|does not) hold\b", text) and held_score(question, text, source, faq):
             return p
     return None
+
+
+def _faq_names_it(question: str, asks: str) -> bool:
+    """An FAQ whose own question holds the asked head noun, or, when the question has none ("What does a rate cut do to my home loan
+    EMI?"), every asked word but one in three: its answer explains it, figure or not (the same waiver as ladder.held_answer's)."""
+    from .asksubject import head_noun, holds_head
+    head = head_noun(question)
+    return holds_head(asks, head) if head else asked_words_in(question, asks.replace("-", " "))
 
 
 def held_score(question: str, text: str, source: str = "", faq: bool = False) -> int:
@@ -985,7 +1010,7 @@ def held_score(question: str, text: str, source: str = "", faq: bool = False) ->
     whole = type(subj)(subj.words, False, subj.also)
     head = head_noun(question)
     best = 0
-    for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])", text):
+    for sent in sentences(text):
         said = sent + " " + source
         if (faq or _near_head(sent, head)) and speaks_of(said, whole) and (not head or holds_head(said, head)) and asked_words_in(question, said):
             best = max(best, asked_words_held(question, said))
@@ -2354,6 +2379,11 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         verdict = report(q) or verdict                            # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
     if not terms:                                                    # no meaning held follows: "What is X?" unheld is its explanation
         verdict = explanation_line(q, verdict)
+    named_x = re.match(r"FinLit doesn't hold (?:an explanation of |an answer on )?(.{2,200}?)\.$", verdict)
+    found = ladder.found_on_pages(q, named_x.group(1)) if named_x and not verdict.startswith("FinLit doesn't hold an answer to") else None
+    if found:                                                        # the Glossary or a Learn FAQ holds something on it: never "doesn't
+        verdict = "FinLit doesn't hold an answer to this question."  # hold X", the plain sentence with that page linked (#2873 point B)
+        made.source({"source": f"FinLit {found['label']}" if not found["label"].startswith("FinLit") else found["label"], "link": found["to"]})
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict}]
     kind, name = "concept", subject
     page = page_holding(q)

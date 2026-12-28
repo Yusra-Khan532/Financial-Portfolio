@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+from .sentsplit import sentences
 import html
 import json
 import logging
@@ -32,7 +33,7 @@ import re
 import time
 import datetime as _dt
 from datetime import datetime
-from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from .faqlead import CLOSEST_QUESTION, answer_line, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
 
@@ -1035,9 +1036,73 @@ def _glossary_named(question: str, phrase: str) -> bool:
 
 def _have_line(question: str, subject_said: bool = False) -> str:
     """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence, a whole phrase
-    (answergeneral.tidy_not_held, the coordinator's #2873 review, point 4)."""
+    (answergeneral.tidy_not_held, the coordinator's #2873 review, point 4). "FinLit doesn't hold X." only when a search of the Glossary
+    (terms and aliases) and of every Learn FAQ question finds nothing on X (found_on_pages); else the plain sentence, with that page linked
+    by have_text (the coordinator, 28 Dec 2026, #2873 point B)."""
     from .answergeneral import tidy_not_held
     return tidy_not_held(_have_said(question, subject_said))
+
+
+def _have_reply_line(question: str, subject_said: bool = False) -> str:
+    """_have_line as the reply says it: "FinLit doesn't hold X." only when found_on_pages finds nothing on X; else the plain sentence, the
+    page linked by have_text (the coordinator, 28 Dec 2026, #2873 point B)."""
+    line = _have_line(question, subject_said)
+    m = re.match(r"FinLit doesn't hold (?:an explanation of |an answer on )?(.{2,200}?)\.$", line)
+    if m and not line.startswith(PLAIN_NOT_HELD[:-1]) and found_on_pages(question, m.group(1)):
+        return PLAIN_NOT_HELD
+    return line
+
+
+PLAIN_NOT_HELD = "FinLit doesn't hold an answer to this question."
+_FOUND_STOP = frozenset("the an a of on in for to and or is are was what how why which who when where explanation answer this that its it whether if "
+                        "india india's indian now today current latest right".split())
+
+
+def _found_words(x: str) -> List[str]:
+    return [w for w in (t.lower().strip("'’") for t in re.findall(r"[A-Za-z][A-Za-z'’-]{1,30}", x or ""))
+            if w not in _FOUND_STOP and (len(w) >= 3 or w.isupper())]
+
+
+def found_on_pages(question: str, x: str) -> Optional[Dict[str, str]]:
+    """Whether FinLit's pages hold something on X, the thing a "doesn't hold" line would name (the coordinator, 28 Dec 2026, #2873 point B):
+    a Glossary term or alias that shares one of X's words ("a circuit filter": Circuit limit; "the STT": Trading charges (... STT ...)), or a
+    Learn FAQ whose own question holds every one of X's words. A thing of one company's ("the implied volatility of Infosys options") is
+    not looked for: the Glossary's general meaning is no answer on it. Returns the page as a link ({"to", "label"}), or None. Pure apart from
+    the Glossary and the pack: tested against both."""
+    if re.search(r"(?<!^)\b[A-Z][a-z]{2,}", (x or "").strip()):
+        return None
+    words = _found_words(x)
+    if not words:
+        return None
+    stem = lambda w: w.lower().rstrip("s")[:6]                    # noqa: E731
+    want = {stem(w) for w in words}
+    link = lambda t: {"to": f"/glossary#{t.get('id')}", "label": f"Glossary: {str(t.get('term'))[:48]}"}      # noqa: E731
+    try:
+        from .cards import glossary_index, term_of
+        exact = term_of(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))
+        if exact:
+            return link(exact)                                    # "EMI (equated monthly instalment)": the term itself
+        entries = list({id(t): t for t in glossary_index().values()}.values())
+    except Exception:  # noqa: BLE001  (no Glossary read: nothing found there)
+        entries = []
+    want = {stem(w) for w in _found_words(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))} or want
+    toks_of = []
+    for t in entries:
+        names = [str(t.get("term") or "")] + [str(a) for a in (t.get("aliases") or [])]
+        toks_of.append((t, {stem(w) for n in names for w in re.findall(r"[A-Za-z][A-Za-z-]{1,30}", n) if len(w) >= 3 or w.isupper()}))
+    seen = lambda w: sum(w in k for _t, k in toks_of)               # noqa: E731  how many entries name the word
+    order = [stem(w) for w in _found_words(re.sub(r"\s*\([^)]{0,80}\)", "", x or ""))]
+    last = order[-1] if order else ""                            # only the head, the last word, may be missing
+    for t, toks in toks_of:                                      # an entry naming every word of X, or every word but one when the words
+        got = want & toks                                       # it names are rare in the Glossary ("a circuit filter": Circuit limit;
+        if got == want or (len(want) >= 2 and len(got) == len(want) - 1 and last not in got and any(seen(w) <= 3 for w in got)):
+            return link(t)                                       # never "the term premium": Grey market premium's "premium")
+
+    for title, path, _as_of, q, _a in _pack_faqs():
+        held = {stem(w) for w in re.findall(r"[A-Za-z][A-Za-z-]{1,30}", q)}
+        if want <= held:
+            return {"to": f"{path}#faq", "label": f"FinLit Learn: {title}"}
+    return None
 
 
 def _have_said(question: str, subject_said: bool = False) -> str:
@@ -1087,6 +1152,11 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
     kept = not_kept(question)
+    said_first = _have_said(question, False)
+    named = re.match(r"FinLit doesn't hold (?:an explanation of |an answer on )?(.{2,200}?)\.$", said_first)
+    found = found_on_pages(question, named.group(1)) if named else None
+    if found and not any(x["to"] == found["to"] for x in links):
+        links.insert(0, found)                                    # the page that holds something on it, linked (#2873 point B)
     from . import explain as _explain
     # the coordinator (27 Dec 2026, 16:33, point C): the line naming the asked part is a stronger claim than "doesn't hold an answer", so it is
     # sent only when no read failed and no page found for the question speaks of its subject; else the old sentence, with the page as a link
@@ -1106,7 +1176,7 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         from .nearest import opener_leads
         # the gap names what was asked, as the plain have reply does; the meaning leads only when it is the answer, and otherwise follows the
         # gap as what the term means (the composer's own heading), so the reply stays an honest gap that explains
-        said = kept or gap or _have_line(question, plain)
+        said = kept or gap or _have_reply_line(question, plain)
         lines = [opener, said] if opener_leads(question) else [said, "", HEADINGS[0], opener, ""]
         if links:
             lines += ["The nearest figures FinLit has are on these pages:"]
@@ -1114,12 +1184,12 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     if _explain.on():   # one sentence on what is not held; "could not read it just now" never stands where no read failed
-        lines = [(kept or _have_line(question, plain)) + (" The nearest figures FinLit has are on these pages:" if links else "")]
+        lines = [(kept or _have_reply_line(question, plain)) + (" The nearest figures FinLit has are on these pages:" if links else "")]
         lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
-             f"{_have_line(question, plain)} It may not be in the filings and data FinLit keeps"
+             f"{_have_reply_line(question, plain)} It may not be in the filings and data FinLit keeps"
              + (", or FinLit could not read it just now" if read_failed else "")   # only when a read failed (#2873 review, point 5)
              + ". Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
@@ -4461,6 +4531,11 @@ ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (d
 ON_TOPIC_KEY = "ask:ontopic:{day}"
 
 
+def _guard_on() -> bool:
+    """The on-topic guard's switch alone (ON_TOPIC_ENV), never its test."""
+    return (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() != "off"
+
+
 def _on_topic_min() -> float:
     from .ontopic import ON_TOPIC
     return ON_TOPIC
@@ -4864,7 +4939,10 @@ def held_answer(lines: Sequence[str], question: str) -> List[str]:
         asks = faq_question_of(x)
         if rule is not None and not measure_said(rule, x[2:_cite_at(x)]):
             return 0                       # the asked verb or measure is not in it (point 3)
-        return held_score(question, x[2:_cite_at(x)], x[_cite_at(x):], bool(asks) and holds_head(asks, head))
+        if asks and _COUNT_ASK.match(asks) and re.match(r"^\s{0,3}what(?:'s|\s(?:is|are))\b", question or "", re.I):
+            return 0                       # "What is X?" is never answered by how many X (point E)
+        return held_score(question, x[2:_cite_at(x)], x[_cite_at(x):], bool(asks) and (not head or holds_head(asks, head)))
+        # with no head noun ("What does a rate cut do to my home loan EMI?") an FAQ that speaks of the subject in the asked words stands
 
     facts = [x for x in lines if x.startswith("- ") and not x.rstrip().endswith(":") and not _NOT_HELD_LINE.match(x)]
     scored = [(score(x), -i, x) for i, x in enumerate(facts)]
@@ -4927,16 +5005,30 @@ def pack_answer(question: str) -> List[str]:
     apart from the pack and the Glossary: tested against the real pack."""
     from .answergeneral import asked_words_held, asked_words_in, asked_words_of
     from .asksubject import head_noun, holds_head, speaks_of, subject
+    if _REPORTED.search(question or ""):                    # "What did the RBI say about growth?": what the RBI expects for growth
+        question = _REPORTED.sub(" ", re.sub(r"\b(?:has|have|had|did|does|do|is|are|was)\b", " ", question, count=1, flags=re.I))
     head = head_noun(question)
     subj = subject(question)
-    if not head or not subj:
+    if not subj:
         return []
+    if not head:                                           # no head noun: an FAQ whose own question holds every asked word (#2873, B)
+        asked = asked_words_of(question)
+        names = set(re.findall(r"\b[A-Z]{2,6}\b", question))             # the RBI, SEBI: a body asked about is part of what is asked
+        if not asked or len(asked) + len(names) < 2:
+            return []
+        hits = [f for f in _pack_faqs() if asked_words_held(question, f[3]) == len(asked)
+                and all(re.search(rf"\b{n}\b", f[3]) for n in names)]
+        return _pack_line(next(((t, p, a, q, sent) for t, p, a, q, x in hits for sent in sentences(x, "A-Z₹0-9", ".!?")[:1]
+                                if _HELD_FIGURE.search(sent) and len(sent) <= 400), None))
     whole = type(subj)(subj.words, False, subj.also)
     spelled = _spelled_out().get(head.upper(), "") if head.isupper() else ""
     rule = measure_rule(question)
     best, score = None, 0
+    what_is = bool(re.match(r"^\s{0,3}what(?:'s|\s(?:is|are))\b", question, re.I))
     for title, path, as_of, q, a in _pack_faqs():
-        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", a):
+        if what_is and _COUNT_ASK.match(q):
+            continue                                   # "What is X?" is never answered by how many X (point E)
+        for sent in sentences(a, "A-Z₹0-9", ".!?"):
             if len(sent) > 400 or not _HELD_FIGURE.search(sent) or (rule is not None and not measure_said(rule, sent)):
                 continue                               # the asked verb or measure is in the sentence itself (point 3)
             said = sent + " " + q
@@ -4951,6 +5043,14 @@ def pack_answer(question: str) -> List[str]:
                 continue                               # the pack is read without the search's ranking: every asked word but one in four
             if got > score:
                 best, score = (title, path, as_of, q, sent), got
+    return _pack_line(best)
+
+
+_REPORTED = re.compile(r"\b(?:say|says|said|saying|tell|tells|told|think|thinks|thought)\b(?:\s(?:about|on|of))?", re.I)
+
+
+def _pack_line(best: Optional[Tuple[str, str, str, str, str]]) -> List[str]:
+    """One Learn FAQ sentence as a Learn line with its cite ("From FinLit Learn:" above it); [] for none."""
     if best is None:
         return []
     title, path, as_of, q, sent = best
@@ -4961,6 +5061,162 @@ def pack_answer(question: str) -> List[str]:
         when = ""
     return ["From FinLit Learn:", f"- **{q}** {sent} (FinLit Learn: {title} › Questions people ask › {q}" + (f" · {when}" if when else "")
             + f", finlitventures.com{path}#faq)"]
+
+
+def held_over(lines: Sequence[str], searched: Sequence[str], question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 point A): "What does a rate cut do to my home loan EMI?" was led by the compounding formula while
+    the reply's own lines held the repo-cut row. When held_answer finds, among the lines read before the lead rules, a line that holds more
+    of the question's own words than the line that now leads, held_answer's lines replace them; else []. Pure: tested."""
+    from .answergeneral import asked_words_held
+    if re.search(r",\s|;\s|\band\s(?:what|how|why|which|when|where|who|is|are|does|do|did)\b", question or "", re.I):
+        return []                                  # a question of two parts keeps its clause answers (clause_answers)
+    held = held_answer(searched, question)
+    facts = [x for x in held if x.startswith("- ")]
+    if not facts:
+        return []
+    now = next((x for x in lines if x.startswith("- ")), None)
+    if now is None or now in facts or "FinLit Learn:" not in now[_cite_at(now):]:
+        return []                                  # a live figure (a feed, a screen) is never replaced by a Learn row
+    said = lambda x: x[2:_cite_at(x)] + " " + (faq_question_of(x) or "")          # noqa: E731
+    return held if asked_words_held(question, said(facts[0])) > asked_words_held(question, said(now)) else []
+
+
+_NOT_SUBJECT = frozenset("start starts starting started begin beginning rupee rupees dollar dollars crore crores lakh lakhs thousand "
+                         "year years month months today now tell know explain money amount much many need needs get make use way best good "
+                         "right current latest this fall fell falls rise rose rises moved move moves moving gain gained drop dropped way "
+                         "one two three four five six seven eight nine ten they them their its we you me my has have had come came "
+                         "down up".split())          # a move, a count or a pronoun says how or who, never what
+
+
+def _subject_nouns(question: str) -> Set[str]:
+    """The asked subject's own words (asksubject.subject), less a shared verb, number or currency word ("start", "rupees")."""
+    from .asksubject import subject
+    subj = subject(question)
+    from .answergeneral import asked_words_of
+    stop = {w[:5] for w in _NOT_SUBJECT}
+    words = set(subj.words if subj else ()) | {w.lower()[:5] for w in asked_words_of(question)}   # the subject read, and the asked words
+    return {w for w in words if w.lower()[:5] not in stop and not re.match(r"^\d", w)}
+
+
+def _holds_noun(text: str, nouns: Set[str]) -> bool:
+    have = {w.lower().rstrip("s")[:5] for w in re.findall(r"[A-Za-z][A-Za-z-]{1,30}", text or "")}
+    return any(n.lower().rstrip("s")[:5] in have for n in nouns)
+
+
+def subject_gate(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """The coordinator (28 Dec 2026, #2873 point D): a Learn line leads only when its own FAQ question or its first sentence holds a noun of
+    what was asked; a shared verb, number or currency word ("start", "5000 rupees") is no subject ("How do I start investing with 5000
+    rupees?" is never led by the rupee's reference rates, "the IPO market this year" never by the SME listing rule). The first Learn line
+    that holds one leads; when none does, the Learn lines go (the honest reply follows). Lines of no Learn block stand. Returns (lines,
+    taken out). Pure: tested."""
+    out = list(lines)
+    nouns = _subject_nouns(question)
+    at = next((i for i, x in enumerate(out) if x.strip() == "From FinLit Learn:"), None)
+    if not nouns or at is None:
+        return out, []
+    facts = [i for i in range(at + 1, len(out)) if out[i].startswith("- ")]
+    if not facts:
+        return out, []
+
+    def opens(x: str) -> str:
+        body = x[2:_cite_at(x)]
+        cite = x[_cite_at(x):]
+        own = re.search(r"›\s([^›()]{3,300}\?)\s·", cite)                   # "› Common questions › How much tax can ELSS save? ·"
+        bold = re.match(r"^\*\*([^*]{3,300})\*\*", body)                     # "**Did foreign investors buy or sell in November 2026?**"
+        title = re.match(r"\s*\(FinLit Learn:\s([^›()]{2,120}?)\s›", cite)       # the page the piece is on: its own subject
+        asks = " ".join(t for t in (faq_question_of(x), own and own.group(1), bold and bold.group(1), title and title.group(1)) if t)
+        return asks + " " + (sentences(re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", body), "A-Z₹0-9", ".!?") or [""])[0]
+
+    holding = [i for i in facts if _holds_noun(opens(out[i]), nouns)
+               and not re.search(r"›\s(?:Company snapshots|Companies)\s›", out[i][_cite_at(out[i]):])]   # one company's line never leads a general ask
+    if not holding:
+        gone = [out[i] for i in facts]
+        return [x for j, x in enumerate(out) if j not in facts and j != at], gone
+    first = holding[0]
+    if first != facts[0]:
+        line = out.pop(first)
+        out.insert(facts[0], line)
+    return out, []
+
+
+_COUNT_ASK = re.compile(r"^\s{0,3}how\smany\b", re.I)
+_COUNT_SAID = re.compile(r"^(?:\*\*[^*]{1,300}\*\*\s*)?(?:about|around|nearly|over|some)?\s?[\d₹$][\d,.]*\s?(?:crore|lakh|million|billion|%)?\b", re.I)
+
+
+def count_not_lead(lines: Sequence[str], question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 point E): "What is X?" never leads with a count of X ("What is a demat account and why do I need
+    it?" is not led by how many demat accounts India has): a lead whose own FAQ asks "How many" or whose answer opens with a bare count goes
+    after the first Learn line that does not. Pure: tested."""
+    out = list(lines)
+    if not re.match(r"^\s{0,3}(?:what|whats|what's)\s(?:is|are)\s(?:an?\s|the\s)?", question or "", re.I) or _COUNT_ASK.match(question or ""):
+        return out
+    facts = [i for i, x in enumerate(out) if x.startswith("- ")]
+    if len(facts) < 2:
+        return out
+
+    def counts(x: str) -> bool:
+        asks = faq_question_of(x) or ""
+        return bool(_COUNT_ASK.match(asks)) or bool(_COUNT_SAID.match(x[2:]) and not asks)
+
+    if not counts(out[facts[0]]):
+        return out
+    other = next((i for i in facts[1:] if not counts(out[i])), None)
+    if other is None:
+        return out
+    line = out.pop(other)
+    out.insert(facts[0], line)
+    return out
+
+
+_LEVEL_MONTHS = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+_LEVEL_ABROAD = re.compile(r"\b(?:US|U\.S\.|American|euro|Euro|China|Chinese|Japan|Japanese|UK|British|German\w*|world|global|households?)\b")
+
+
+def level_now_leads(lines: Sequence[str], searched: Sequence[str], question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 point F): "What is the inflation rate in India right now?" leads with the newest held level of
+    what was asked (CPI inflation of 6.17% in November 2026), wherever FinLit's lines or its Learn FAQ answers hold it, never with the row
+    it sits in: "India's CPI inflation was 6.17% in November 2026." with that row's cite. Only a question asking now, of India, whose head
+    is said "<head> of|was|at <figure> in <Month YYYY>"; any other question's lines stand. Pure apart from the pack: tested."""
+    from .asksubject import head_noun
+    out = list(lines)
+    q = question or ""
+    if not re.search(r"\b(?:now|right now|current(?:ly)?|latest|today|at present|these days)\b", q, re.I) or _LEVEL_ABROAD.search(q):
+        return out
+    head = head_noun(q)
+    if not head or len(head) < 4:
+        return out
+    rx = re.compile(r"\b((?:CPI\s|retail\s|consumer price\s)?" + re.escape(head) + r")\s(?:of|was|at|stood at|is)\s(\d[\d.,]*%)\s(?:in|for)\s("
+                    + _LEVEL_MONTHS + r"\s\d{4})", re.I)
+    found = []
+    for x in list(searched) + list(lines):
+        if not x.startswith("- "):
+            continue
+        body, cite = x[2:_cite_at(x)], x[_cite_at(x):]
+        for m in rx.finditer(body):
+            if not _LEVEL_ABROAD.search(body[max(0, m.start() - 60):m.start()]):
+                found.append((m, cite))
+    if not found:
+        for title, path, as_of, fq, a in _pack_faqs():
+            for m in rx.finditer(a):
+                if not _LEVEL_ABROAD.search(a[max(0, m.start() - 60):m.start()] + " " + title):
+                    got = _pack_line((title, path, as_of, fq, a))
+                    found.append((m, got[1][got[1].rfind(" (FinLit Learn:"):] if len(got) > 1 else ""))
+    if not found:
+        return out
+
+    def when(m: Any) -> Tuple[int, int]:
+        try:
+            d = datetime.strptime(m.group(3)[:3] + " " + m.group(3)[-4:], "%b %Y")
+            return d.year, d.month
+        except ValueError:
+            return 0, 0
+
+    m, cite = max(found, key=lambda t: when(t[0]))
+    what = m.group(1)
+    said = f"- India's {what[:1].lower() + what[1:] if not what[:3].isupper() else what} was {m.group(2)} in {m.group(3)}.{cite}"
+    rest = [x for x in out if x.startswith("- ")]
+    top = [x for x in out if not x.startswith("- ")][:1] or ["From FinLit Learn:"]
+    return top + [said] + rest
 
 
 def clause_answers(lines: Sequence[str], question: str) -> List[str]:
@@ -5247,7 +5503,7 @@ def head_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]
         cut = _cite_at(x)
         said, cite = x[2:cut], x[cut:]
         where = re.search(r"›\s(.{2,300}?)\s·\s", cite)
-        first = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", said, maxsplit=1)[0]
+        first = sentences(said, "A-Z₹0-9", ".!?")[0]
         return f"{where.group(1) if where else ''} {first}", said
 
     def learn(x: str) -> bool:
@@ -5394,7 +5650,7 @@ def answering_sentence_leads(lines: Sequence[str], question: str) -> List[str]:
         return out
     cut = _cite_at(out[at])
     said, cite = out[at][2:cut].rstrip(), out[at][cut:]
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", said)
+    parts = sentences(said, "A-Z₹0-9", ".!?")
     if len(parts) < 2 or on_topic(question, parts[0]) >= ON_TOPIC:
         return out
     if re.search(r":\s\d{1,2}\.$", parts[0]) and len(parts) > 2 and not re.search(r"\d", parts[1]) and len(parts[1].split()) <= 8:
@@ -5492,7 +5748,7 @@ def measure_said(rule: "re.Pattern[str]", text: str) -> bool:
     ..."), never a definition that names it ("the standard yardstick of a cement maker's pricing"). Pure."""
     strict = rule is _MEASURES[1][1]
     return any(rule.search(sent) and (not strict or _HELD_FIGURE.search(sent) or _CAUSE.search(sent))
-               for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])", text or ""))
+               for sent in sentences(text))
 
 
 def measure_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
@@ -5754,7 +6010,7 @@ def cap_line_one(text: str) -> str:
     said, cite = body[:cut].rstrip(), body[cut:].strip()
     if _words_of(said) <= LINE_ONE_WORDS:
         return text
-    parts = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z₹\"(])", said) if x]
+    parts = [x for x in sentences(said, "A-Z₹\"(", ".!?") if x]
     while len(parts) >= 2 and _words_of(parts[0]) < LINE_ONE_FRAGMENT:
         parts = [f"{parts[0]} {parts[1]}"] + parts[2:]          # run 8 (M6-1): "Very." is never line one alone; it joins the next sentence
     if len(parts) < 2 or _words_of(parts[0]) > LINE_ONE_WORDS:
@@ -5920,8 +6176,16 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = degree_lead(lines, question)                                # "Very." reads "Very concentrated: ..." (M6-1)
             not_asked = not_asked + company_lines + off_lead_lines + off_head
         lines = clause_answers(lines, question)
+        better = held_over(lines, searched, question)
+        if better:                                 # a held answer never stands behind a line that holds less of what was asked (point A)
+            lines, held_kept = better, True
+        lines = level_now_leads(lines, searched, question)                       # "What is X now?": the newest held level leads (F)
+        lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
+        lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
+        not_asked = not_asked + off_subject
         if not_asked and not any(x.startswith("- ") for x in lines):
             kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
+            kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
             if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
                 lines, not_asked, held_kept = kept, [], True
         if not_asked and not any(x.startswith("- ") for x in lines):

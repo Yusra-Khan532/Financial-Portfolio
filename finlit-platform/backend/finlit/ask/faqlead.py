@@ -342,6 +342,10 @@ def _subject_asked(asked: str, held: str) -> str:
     return s if theirs and theirs <= mine else ""     # the FAQ's own subject, said more fully ("the RBI repo rate"), never another thing
 
 
+_PAIR_ASKED = re.compile(r"^(?:the\s)?(?:difference|gap|choice|comparison)\s(?:between|of)\s(?:an?\s|the\s)?([^,?]{2,40}?)\s(?:and|or|vs\.?|versus)\s"
+                         r"(?:an?\s|the\s)?([^,?]{2,40}?)\s?$", re.I)
+
+
 def answer_line(line: str, held: str, asked: str = "") -> str:
     """Line one with its subject (the coordinator, 27 Dec 2026): a sentence opening with They, It, This, Both, Its or Their takes the FAQ's
     own subject ("They bought a net ₹1,35,912 Cr" -> "Foreign investors bought a net ₹1,35,912 Cr"); "" when that subject cannot be read, for
@@ -362,6 +366,17 @@ def answer_line(line: str, held: str, asked: str = "") -> str:
     if not subject:
         return ""
     word = m.group(1).lower()
+    pair = _PAIR_ASKED.match(subject)               # "the difference between NBFC and bank": the two things, never the difference itself
+    if pair:
+        if word not in ("both", "they"):
+            return line                             # the row's own words (the coordinator, 28 Dec 2026, #2873 point C)
+        many = lambda t: t if re.search(r"(?:s|ss|x|[^A-Za-z])$", t) else t + "s"      # noqa: E731  "bank" -> "banks", "NBFC" -> "NBFCs"
+        two = f"{many(pair.group(1))} and {many(pair.group(2))}"
+        return two[:1].upper() + two[1:] + (" both " if word == "both" else " ") + line[m.end():]
+    if word == "both" and " and " not in subject and " or " not in subject:
+        return line                                 # "Both" needs two things named: the row's own words
+    if re.match(r"(?:the\s)?(?:difference|gap|link|relation(?:ship)?|choice|comparison)\b", subject, re.I):
+        return line                                 # a subject that is no thing does not stand for "they" or "it"
     if word in ("its", "their", "his", "her"):
         own = re.match(r"^(.+?(?:'s|s'))\s", subject)               # "Varun Beverages' profit": its owner is Varun Beverages'
         subject = own.group(1) if own else subject + ("'" if subject.endswith("s") else "'s")
