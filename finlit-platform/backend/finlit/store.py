@@ -1371,7 +1371,12 @@ class Store:
                 # 22 Dec 2026 (for #899): an unbuilt company a live deep report cites, not attempted within the refresh window, first of all, by rank
                 "ORDER BY CASE WHEN r.symbol = ANY($6::text[]) AND (s.symbol IS NULL OR f.held IS NULL) "
                 "AND (la.started_at IS NULL OR la.started_at < now() - make_interval(hours => $2)) THEN r.rn END NULLS LAST, "
-                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
+                # 27 Dec 2026 (for #899, SBICARD and HUDCO passed over): a rebuild the code orders keeps its first place until a NEW report is
+                # stored. Before, one attempt that stored nothing (failed, rejected, cut at its cap) sent it to the back: sorted by that recent attempt.
+                # Now it is first again once its last attempt is older than the refresh window ($2): one try a night, first in line, so a company that
+                # fails every time cannot hold the queue (and a rejection inside the window is still left out, as below)
+                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at "
+                "OR la.started_at < now() - make_interval(hours => $2))) DESC, "
                 # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
                 "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
                 "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",

@@ -1158,6 +1158,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
+    not_loaded_rows: List[Dict[str, str]] = []
     refused = RefusedCount()
     deadline = time.monotonic() + max_minutes * 60 if max_minutes is not None else None
     tried = 0
@@ -1179,6 +1180,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
                 continue
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
+            not_loaded_rows.extend(not_loaded([r]))
             if r.get("symbol") in gap_set:
                 gap_out[learn_gap_outcome(r)].append(r["symbol"])
         tried += len(batch) - skipped
@@ -1190,6 +1192,10 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     fin_after = await _count(store, "financials_missing", statement, limit)
     out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
            "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
+    if not_loaded_rows:
+        out["notLoaded"] = not_loaded_rows[:NOT_LOADED_SHOWN]
+        log.warning("ingest-all: not loaded this run (%d): %s", len(not_loaded_rows),
+                    "; ".join(f"{x['symbol']} {x['status']}: {x['reason']}" for x in not_loaded_rows[:NOT_LOADED_SHOWN]))
     if gap:
         out["learnGap"] = {"queued": len(gap), **{k: len(v) for k, v in gap_out.items()}, "notHeldSymbols": gap_out["notHeld"]}
         if gap_out["notHeld"]:
@@ -1203,6 +1209,25 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     if lenders_before is not None:
         out["lendersPending"] = {"before": lenders_before, "after": lenders_after}
         log.info("ingest-all: lenders still before #1845 (no lenderOp): before %s, after %s", lenders_before, lenders_after)
+    return out
+
+
+# 27 Dec 2026 (for #899, SBICARD and HUDCO): the run names each company it tried and did not load, with the reason, in its output (`notLoaded`, the
+# first NOT_LOADED_SHOWN) and its log, so a rebuild the code orders that keeps failing is seen by name, not only as a count.
+NOT_LOADED_SHOWN = 60
+
+
+def not_loaded(results: List[dict]) -> List[Dict[str, str]]:
+    """{symbol, status, reason} for each result that stored no report (rejected by the accuracy checks, or failed): the first quality issue or the
+    error, at most 160 characters. Pure."""
+    out = []
+    for r in results:
+        if r.get("status") not in ("rejected", "failed"):
+            continue
+        e = r.get("errors") or {}
+        q = e.get("quality")
+        why = (q[0] if isinstance(q, list) and q else q) if q else e.get("error")
+        out.append({"symbol": str(r.get("symbol") or ""), "status": str(r["status"]), "reason": str(why or "no reason recorded")[:160]})
     return out
 
 
