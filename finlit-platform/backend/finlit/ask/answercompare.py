@@ -806,7 +806,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if len(sides) > 2:
         title = title.replace("two ", "")
     how = {"kind": "howtoread", "title": title, "text": text, "source": doc.source(f"FinLit Glossary: {term_name}", link=f"/glossary/{term}")}
-    unit, short = {"unit": "\u20b9 crore"}, _short(rows, topics, keep)
+    unit, short = {"unit": "\u20b9 crore"}, _short(rows, topics, () if " quarter, " in verdict else keep)          # a line one that tells the quarter keeps the quarter's row in the short view
     columns = [{"key": "name", "label": "Measure", "type": "text", "priority": 1}] + \
         [{"key": s.letter, "label": s.short, "type": "number", "priority": 1 if i < 2 else 2, **unit} for i, s in enumerate(sides)] + \
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]

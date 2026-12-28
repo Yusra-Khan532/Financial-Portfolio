@@ -912,7 +912,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     if fig:
         items.append(fig)
     if len(items) >= 2 or trend:
-        blocks.append({"kind": "points", "title": f"What else the call said, and what the figures show", "items": items[:5]})
+        blocks.append({"kind": "points", "title": "What else the call said, and what the figures show", "items": items[:5]})
     return _close(d, who, "management", blocks, src, short)
 
 

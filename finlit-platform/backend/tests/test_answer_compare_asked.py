@@ -36,6 +36,8 @@ def test_each_measure_asked_has_its_clause_in_the_question_s_order():
     v = verdict(doc)
     assert D.validate(doc) == [] and v.index("costs more against a year's profit (") < v.index("sales grew faster over five years (") < v.index("keeps more of each rupee of sales (")
     assert "larger" not in v and D.words_in(v, {}) <= 45
+    shown = [r["cells"]["name"]["text"].split(",")[0] for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"] if not r.get("detail")]
+    assert {"P/E", "Sales growth", "Operating margin"} <= set(shown)          # what line one names stands in the short view
 
 
 @pytest.mark.parametrize("q", ["", "Compare them.", "Compare them on valuation.", "Which of the two is bigger?"])

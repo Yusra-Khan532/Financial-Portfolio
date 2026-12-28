@@ -185,7 +185,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     elif len(past) < 3 and near and _OWN.search(question):   # asked against its own past, and too few of its years are here: said first, then its peers
         why = "This answer can't set that beside its own past years." if who.get("shut") else "FinLit doesn't hold its P/E of past years to set that against."
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit. {why}"
-        second = f"It is {where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else f"The middle of its peers is {{mid.pe}}."
+        second = f"It is {where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else "The middle of its peers is {mid.pe}."
         told_first = True
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
