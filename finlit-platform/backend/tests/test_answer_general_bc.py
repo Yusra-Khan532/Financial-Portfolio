@@ -150,7 +150,8 @@ def test_a_series_not_read_stays_not_read_and_the_meaning_follows():
      "FinLit doesn't hold what the related-party transaction rules require shareholders to approve."),
     ('How much "dry powder" (unspent capital) do global PE funds hold?', 'FinLit doesn\'t hold how much "dry powder" (unspent capital) global PE funds hold.'),
     ("Should I invest in a REIT or buy a flat?", "FinLit doesn't say whether to invest in a REIT or buy a flat."),   # advice: described, never given
-    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold an explanation of the real effective exchange rate (REER)."),
+    # #2873 point B (28 Dec 2026): a Learn FAQ asks about the REER (Purchasing power parity), so never "doesn't hold" it: the plain sentence
+    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold an answer to this question."),
     ("Where is the highest call and put open interest for this week's Nifty expiry?",
      "FinLit doesn't hold where the highest call and put open interest is for this week's Nifty expiry."),
     ("Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?",
@@ -329,9 +330,11 @@ def test_no_bookkeeping_reaches_the_member(raw, said):
     ("What happens to global markets if the yen carry F trade unwinds?", "FinLit doesn't hold an answer to this question."),
     ("What do Korea's monthly exports say about E global trade?", "FinLit doesn't hold an answer to this question."),
     ("How is the US deficit projected to change over 10 years?", "FinLit doesn't hold an answer to this question."),
-    ("What is an ESOP pool, and how big should it be?", "FinLit doesn't hold an explanation of an ESOP pool."),
-    ("What is MiFID II, and how does it affect research and costs in Europe?", "FinLit doesn't hold an explanation of MiFID II."),
-    ("What is the term premium, and why does it matter now?", "FinLit doesn't hold an explanation of the term premium."),
+    # #2873 point B (28 Dec 2026): the Glossary (Option pool) or a Learn FAQ (MiFID II; the term premium in Bond arithmetic) holds something
+    # on each, so never "doesn't hold" it: the plain sentence, with that page linked
+    ("What is an ESOP pool, and how big should it be?", "FinLit doesn't hold an answer to this question."),
+    ("What is MiFID II, and how does it affect research and costs in Europe?", "FinLit doesn't hold an answer to this question."),
+    ("What is the term premium, and why does it matter now?", "FinLit doesn't hold an answer to this question."),
     ("What are the current interest rates on PPF, SCSS and Sukanya Samriddhi?",
      "FinLit doesn't hold the current interest rates on PPF, SCSS and Sukanya Samriddhi."),
 ])
