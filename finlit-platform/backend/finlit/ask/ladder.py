@@ -23,6 +23,7 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import functools
 import html
 import json
 import logging
@@ -1033,7 +1034,13 @@ def _glossary_named(question: str, phrase: str) -> bool:
 
 
 def _have_line(question: str, subject_said: bool = False) -> str:
-    """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence."""
+    """The honest reply's line one with the explained answers on: what is not held, by its subject, in one sentence, a whole phrase
+    (answergeneral.tidy_not_held, the coordinator's #2873 review, point 4)."""
+    from .answergeneral import tidy_not_held
+    return tidy_not_held(_have_said(question, subject_said))
+
+
+def _have_said(question: str, subject_said: bool = False) -> str:
     phrase = asked_subject(question)
     if phrase and _glossary_named(question, phrase):         # FinLit holds a Glossary term's meaning: never "doesn't hold implied volatility"
         from .faqlead import subject_of
@@ -1112,8 +1119,9 @@ def have_text(question: str, named: Sequence[str], written: bool = True,
         lines.append(HAVE_AGAIN if written else HAVE_NARROW)
         return "\n".join(lines), links
     lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
-             f"{_have_line(question, plain)} It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
-             "Nothing is guessed. "
+             f"{_have_line(question, plain)} It may not be in the filings and data FinLit keeps"
+             + (", or FinLit could not read it just now" if read_failed else "")   # only when a read failed (#2873 review, point 5)
+             + ". Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
     # OWN-AI: "a full written answer in a few minutes" only when one can come (an engine failed for now); with no model (no key, local
@@ -3338,19 +3346,25 @@ def value_ask(question: str) -> Optional[Dict[str, Any]]:
     q = " ".join((question or "")[:300].split())
     if not _VALUE_ASK.search(q) or _VALUE_NOT.search(q):
         return None
-    found = [(m.start(), c, n) for rx, c, n in INDEX_NAMES for m in [re.search(rx, q, re.I)] if m and c != "INDVIX"]
+    spans = [(m.start(), m.end(), c, n) for rx, c, n in INDEX_NAMES for m in [re.search(rx, q, re.I)] if m and c != "INDVIX"]
+    # "Nifty Bank's P/B": the bare "Nifty" inside "Nifty Bank" is no second index (#2873 review, point 5)
+    found = [(a, c, n) for a, b, c, n in spans if not any(a2 <= a and b <= b2 and (b2 - a2) > (b - a) for a2, b2, _, _ in spans)]
     if len(found) != 1:
         return None
     _, code, name = found[0]
     long = max([int(n) for n in re.findall(r"\b(\d{1,2})[- ]?(?:years?|yrs?)\b", q)] + [0])
-    return {"code": code, "name": name, "long": long if long > 5 else 0}
+    measure = "pb" if re.search(r"\bp/?b\b|\bprice[- ]to[- ]book\b", q, re.I) and not re.search(r"\bp/?e\b|\bprice[- ]to[- ]earnings\b", q, re.I) \
+        else "dy" if re.search(r"\bdividend yield\b", q, re.I) and not re.search(r"\bp/?[eb]\b", q, re.I) else "pe"
+    return {"code": code, "name": name, "long": long if long > 5 else 0, **({"measure": measure} if measure != "pe" else {})}
 
 
 def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Optional[Tuple[str, str]] = None) -> List[str]:
     """The index's P/E now with its date, its five-year median and where today sits, from FinLit's index feed; else the feed's latest
     reading as Learn records it (`learn`: (the recorded text, the page link)); a ten-year history said as not held. Pure: tested."""
     out: List[str] = []
-    st = ((data or {}).get("stats") or {}).get("pe") if isinstance(data, dict) else None
+    key = ask.get("measure") or "pe"
+    label, pct = {"pe": ("P/E", ""), "pb": ("P/B", ""), "dy": ("dividend yield", "%")}[key]
+    st = ((data or {}).get("stats") or {}).get(key) if isinstance(data, dict) else None
     rows = (data or {}).get("rows") or [] if isinstance(data, dict) else []
     if st and isinstance(st.get("now"), (int, float)) and rows:
         d = str((rows[-1] or {}).get("d") or "")[:10]
@@ -3358,10 +3372,11 @@ def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Opti
             dd = _dt.date.fromisoformat(d)
             day = f"{dd.day} {dd:%b %Y}"
         except ValueError:
-            day = d
-        line = f"- The {ask['name']}'s P/E was {st['now']:.2f} on {day}, from FinLit's index feed (finlitventures.com/premium/markets)"
+            dd, day = None, d
+        whose = "today's" if dd == _dt.date.today() else "that day's"     # a named past day is never "today" (#2873 review, point 5)
+        line = f"- The {ask['name']}'s {label} was {st['now']:.2f}{pct} on {day}, from FinLit's index feed (finlitventures.com/premium/markets)"
         if isinstance(st.get("median"), (int, float)) and isinstance(st.get("pctile"), (int, float)):
-            line += (f"; over the five years FinLit holds, its median was {st['median']:.2f}, and the P/E was lower than today's on "
+            line += (f"; over the five years FinLit holds, its median was {st['median']:.2f}{pct}, and the {label} was lower than {whose} on "
                      f"{st['pctile']:.0f}% of those days")
         out.append(line + ".")
     elif learn and ask["code"] == "NIF50":
@@ -3371,7 +3386,7 @@ def value_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], learn: Opti
                        f"from FinLit's index feed as FinLit Learn records it (FinLit Learn: The equity risk premium · "
                        f"finlitventures.com{learn[1]}).")
     if not out:
-        return [f"- FinLit could not read the {ask['name']}'s valuation right now, so no P/E is given; nothing is guessed. Ask again in a few minutes."]
+        return [f"- FinLit could not read the {ask['name']}'s valuation right now, so no {label} is given; nothing is guessed. Ask again in a few minutes."]
     if ask.get("long"):        # run 6 (MKT-07): line one itself says the reach held, in plain words, never a later part alone
         held = f"FinLit holds five years of this history, not {ask['long']}, so no {ask['long']}-year average is given"
         if "; over the five years FinLit holds, its median" in out[0]:
@@ -4829,6 +4844,154 @@ class _OnlyNotHeld(Exception):
 _FAQ_OF = re.compile(r"Questions people ask › ([^·()]{3,250}?[?.])\s{0,3}(?:·|\))")   # BND-18 asks with a full stop
 
 
+_HELD_FIGURE = re.compile(r"\d[\d,.]*\s?(?:%|×|crore|lakh|billion|million|trillion|years?|months?|days?|bp|basis points|per cent)|"
+                          r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s(?:years?|months?|days?|working days)\b|"
+                          r"[₹$€£]\s?\d|\b\d{1,2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s\d{4}\b")
+
+
+def held_answer(lines: Sequence[str], question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 review, point 2, rule i): when the lead rules have left nothing, the reply's own lines are read
+    before any "not held" is said. The line whose sentence holds the most of what was asked with a figure or a date (answergeneral.held_score;
+    any sentence of an FAQ's answer) leads, the other lines that hold it after it; [] when none does, and the honest reply follows as before.
+    Pure: tested."""
+    from .answergeneral import held_score
+    from .asksubject import head_noun, holds_head
+    head = head_noun(question)
+
+    rule = measure_rule(question)
+
+    def score(x: str) -> int:              # an FAQ whose own question names the asked head needs no figure: its answer explains it
+        asks = faq_question_of(x)
+        if rule is not None and not measure_said(rule, x[2:_cite_at(x)]):
+            return 0                       # the asked verb or measure is not in it (point 3)
+        return held_score(question, x[2:_cite_at(x)], x[_cite_at(x):], bool(asks) and holds_head(asks, head))
+
+    facts = [x for x in lines if x.startswith("- ") and not x.rstrip().endswith(":") and not _NOT_HELD_LINE.match(x)]
+    scored = [(score(x), -i, x) for i, x in enumerate(facts)]
+    scored = [t for t in scored if t[0]]
+    if not scored:
+        return []
+    lead = max(scored)[2]                                  # the line that holds the most of it
+
+    def about(x: str) -> bool:
+        return bool(score(x))
+
+    rest = [x for x in facts if x is not lead and about(x)]
+    top = [x for x in lines if not x.startswith("- ")][:1]
+    return (top if top and top[0].rstrip().endswith(":") else []) + [lead] + rest
+
+
+@functools.lru_cache(maxsize=1)
+def _pack_faqs() -> Tuple[Tuple[str, str, str, str, str], ...]:
+    """(title, path, as of, question, answer) of every FAQ pair in the Learn pack's free sections, read once: a paid section is never read
+    here, where the member's plan is not known."""
+    from ..learn import pack
+    from .cards import faq_pairs
+    out = []
+    seen = set()
+    try:
+        for doc_id, view in sorted(pack.keys(), key=lambda k: k[1] != "quick"):
+            d = pack.doc(doc_id, view) or {}
+            for sec in d.get("sections") or []:
+                if str(sec.get("access") or "free") != "free":
+                    continue
+                for q, a in faq_pairs(str(sec.get("body_html") or "")):
+                    if (doc_id, q) in seen:
+                        continue
+                    seen.add((doc_id, q))
+                    out.append((str(d.get("title") or ""), str(d.get("path") or ""), str(d.get("as_of") or ""), q, a))
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the Learn pack's FAQs could not be read", exc_info=True)
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=1)
+def _spelled_out() -> Dict[str, str]:
+    """An acronym the Glossary spells out in its own words ("securities transaction tax (STT)"), lower case, by the acronym."""
+    from .pages import glossary_terms
+    out: Dict[str, str] = {}
+    for t in glossary_terms():
+        for m in re.finditer(r"((?:[A-Za-z-]+\s){1,5})\(([A-Z]{2,6})\)", " ".join(str(t.get(k) or "") for k in ("term", "meaning", "how"))):
+            ws, ac = m.group(1).split(), m.group(2)
+            pick = ws[-len(ac):]
+            if len(pick) == len(ac) and "".join(w[0] for w in pick).upper() == ac:
+                out.setdefault(ac, " ".join(pick).lower())
+    return out
+
+
+def pack_answer(question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 review, point 2, rule ii): before "not held" is said of an asked term, the Learn pack's own FAQ
+    answers are read. The sentence that, with its FAQ's own question, holds the asked head (or the Glossary's spelling of it, "STT":
+    "securities transaction tax"), every word of the question's subject and the question's own words (answergeneral.asked_words_in), with a
+    figure or a date, leads as one Learn line with its cite: the one that holds the most of the question's words; [] when none does. Pure
+    apart from the pack and the Glossary: tested against the real pack."""
+    from .answergeneral import asked_words_held, asked_words_in, asked_words_of
+    from .asksubject import head_noun, holds_head, speaks_of, subject
+    head = head_noun(question)
+    subj = subject(question)
+    if not head or not subj:
+        return []
+    whole = type(subj)(subj.words, False, subj.also)
+    spelled = _spelled_out().get(head.upper(), "") if head.isupper() else ""
+    rule = measure_rule(question)
+    best, score = None, 0
+    for title, path, as_of, q, a in _pack_faqs():
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", a):
+            if len(sent) > 400 or not _HELD_FIGURE.search(sent) or (rule is not None and not measure_said(rule, sent)):
+                continue                               # the asked verb or measure is in the sentence itself (point 3)
+            said = sent + " " + q
+            named = holds_head(q, head) or bool(spelled and spelled in sent.lower())   # the FAQ is about it, or the sentence spells it out
+            if not named or not (speaks_of(said, whole) or (spelled and spelled in said.lower())):
+                continue
+            plain = said.replace(spelled, head) if spelled else said
+            if not asked_words_in(question, plain if not spelled else plain + " " + head):
+                continue
+            got = asked_words_held(question, plain)
+            if got < len(asked_words_of(question)) - len(asked_words_of(question)) // 4:
+                continue                               # the pack is read without the search's ranking: every asked word but one in four
+            if got > score:
+                best, score = (title, path, as_of, q, sent), got
+    if best is None:
+        return []
+    title, path, as_of, q, sent = best
+    try:
+        from datetime import date as _date
+        when = f"{_date.fromisoformat(as_of[:10]).day} {_date.fromisoformat(as_of[:10]):%b %Y}"
+    except ValueError:
+        when = ""
+    return ["From FinLit Learn:", f"- **{q}** {sent} (FinLit Learn: {title} › Questions people ask › {q}" + (f" · {when}" if when else "")
+            + f", finlitventures.com{path}#faq)"]
+
+
+def clause_answers(lines: Sequence[str], question: str) -> List[str]:
+    """The coordinator (28 Dec 2026, #2873 review, point 2 b, rule iv): a question of two clauses ("What is the repo rate now and when is the
+    next RBI meeting?") keeps an answer to each. A clause no line holds (answergeneral.held_score) takes the Learn pack's own FAQ answer to it
+    (pack_answer), the first clause's before every line, a later one's after the first line. Pure apart from the pack: tested."""
+    from .answergeneral import held_score
+    from .asksubject import _FIRST_CLAUSE
+    clauses = [c.strip(" ,") for c in _FIRST_CLAUSE.split(" ".join(str(question or "").split())) if c.strip(" ?.,")]
+    if len(clauses) < 2:
+        return list(lines)
+    out = list(lines)
+    for n, c in enumerate(clauses):
+        c = c.rstrip("?") + "?"
+        facts = [x for x in out if x.startswith("- ") and not x.rstrip().endswith(":") and not _NOT_HELD_LINE.match(x)]
+        if any(held_score(c, x[2:_cite_at(x)], x[_cite_at(x):], True) for x in facts):
+            continue                                   # a line speaks of this clause already, figure or not
+        got = pack_answer(c)
+        if not got:
+            continue
+        line = got[1]
+        at = next((i for i, x in enumerate(out) if x in facts), len(out))
+        if n and at < len(out):
+            at += 1
+        if not any(x.rstrip().endswith(":") and "FinLit Learn" in x for x in out[:at]):
+            out[at:at] = ["From FinLit Learn:", line] if not out or at == len(out) else [line]
+        else:
+            out[at:at] = [line]
+    return out
+
+
 def faq_question_of(line: str) -> Optional[str]:
     """The question a Learn FAQ line answers, read off its cite ("… › Questions people ask › Who owns La Opala? · …"), or None for any other line.
     Pure: tested."""
@@ -5007,6 +5170,8 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
             how, pair = closest_on_subject(question, piece, pair)   # never a closest question off the question's subject
         if how == "closest_question" and pair and asks_a_part(question, pair):
             how = "straight"                              # the FAQ asks a part of what was asked, in other words: shown straight, no frame
+        if how == "off" and pair and answers_a_clause(question, pair):
+            how = "straight"                              # #2873 review, point 2 b: "when is the next RBI meeting?" has its FAQ, shown straight
         first = not seen and not facts_before             # the line that leads: no fact line above it
         seen = True
         held = held_sentence(question, line[2:cut]) if how == "off" and not facts_before and not kept_faq else ""
@@ -5232,6 +5397,11 @@ def answering_sentence_leads(lines: Sequence[str], question: str) -> List[str]:
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", said)
     if len(parts) < 2 or on_topic(question, parts[0]) >= ON_TOPIC:
         return out
+    if re.search(r":\s\d{1,2}\.$", parts[0]) and len(parts) > 2 and not re.search(r"\d", parts[1]) and len(parts[1].split()) <= 8:
+        parts = parts[2:]                  # "Banks, Risks and who is most exposed: 5." and "Rising bond yields.": heading pieces, dropped whole
+        if len(parts) < 2 or on_topic(question, parts[0]) >= ON_TOPIC:     # (#2873 review, point 4), never shuffled in front
+            out[at] = "- " + " ".join(parts) + (" " + cite.lstrip() if cite.strip() else "")
+            return out
     hit = next((j for j in range(1, min(len(parts), 4)) if not _POINTS_BACK.match(parts[j]) and on_topic(question, parts[j]) >= 0.5), None)
     if hit is None:
         return out
@@ -5293,6 +5463,77 @@ def subject_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[s
         out.remove(lead)
         gone.append(lead)
     return out, gone
+
+
+# the coordinator (28 Dec 2026, #2873 review, point 3): "How does UPI make money?" is not answered by UPI IPO applications, "Which sectors do
+# foreign investors own the most?" not by the sector cut most, "What drives cement prices?" not by output growth: (asked, a line that holds it)
+_MEASURES = (
+    (re.compile(r"\b(?:make|makes|making|earn|earns|earning)\s(?:its\s|their\s)?(?:money|revenue|profits?)\b|\bhow\s(?:do|does)\s[^?]{2,40}?\searn\b|"
+                r"\brevenue model\b", re.I),
+     re.compile(r"\b(?:earns?|earning|earned|revenue|fees?|income)\b", re.I)),
+    (re.compile(r"\b(?:drives?|driving|affects?|moves?|sets?|determines?)\s(?:the\s)?(?:[a-z]{3,20}\s)?prices?\b|\bwhy\s(?:are|is|do|does|have|has)\s"
+                r"[a-z]{3,20}\sprices?\b", re.I),
+     re.compile(r"\bpric(?:e|es|ing)\b", re.I)),
+    (re.compile(r"\bown(?:s|ed)?\s(?:the\s)?most\b|\b(?:largest|biggest|highest)\s(?:holdings?|stakes?)\b", re.I),
+     re.compile(r"\b(?:largest|biggest|highest|most)\s(?:[a-z]{2,20}\s){0,3}(?:holdings?|stakes?|share)\b|\bown(?:s)?\sthe\s(?:largest|most|biggest)\b", re.I)),
+)
+
+
+def measure_rule(question: str) -> Optional["re.Pattern[str]"]:
+    """The words a line needs to speak of the verb or measure the question asks (_MEASURES), or None when it asks none of them."""
+    return next((held for ask, held in _MEASURES if ask.search(question or "")), None)
+
+
+_CAUSE = re.compile(r"\b(?:because|so|since|drives?|driven|driving|lifts?|lifted|raises?|raised|pushes?|pushed|depends?|follows?|set by|comes? from)\b", re.I)
+
+
+def measure_said(rule: "re.Pattern[str]", text: str) -> bool:
+    """Whether a text has a sentence that speaks of the asked measure; a price only with a figure, a date or a cause ("prices rose 4% as
+    ..."), never a definition that names it ("the standard yardstick of a cement maker's pricing"). Pure."""
+    strict = rule is _MEASURES[1][1]
+    return any(rule.search(sent) and (not strict or _HELD_FIGURE.search(sent) or _CAUSE.search(sent))
+               for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])", text or ""))
+
+
+def measure_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """The asked verb or measure leads (the coordinator, 28 Dec 2026, #2873 review, point 3): for a question that asks how something earns,
+    what drives a price, or who owns the most, a Learn line that speaks of it (in its own words, the cite aside) goes first; when none does,
+    the Learn lines are taken out, and another line or the honest reply follows. Returns (lines, taken out). Pure: tested."""
+    rule = measure_rule(question)
+    if rule is None:
+        return list(lines), []
+    facts = [x for x in lines if x.startswith("- ") and not x.rstrip().endswith(":")]
+    holds = [x for x in facts if measure_said(rule, x[2:_cite_at(x)])]
+    if holds:
+        first = holds[0]
+        at = lines.index(first)
+        lead = next((i for i, x in enumerate(lines) if x in facts), at)
+        return list(lines[:lead]) + [first] + [x for x in lines[lead:] if x is not first], []
+    from .asksubject import _FIRST_CLAUSE
+    if len([c for c in _FIRST_CLAUSE.split(" ".join(str(question or "").split())) if c.strip(" ?.,")]) > 1:
+        return list(lines), []                 # another clause asked ("..., and what are their margins?"): its lines stay
+    gone = [x for x in facts if "(FinLit Learn:" in x or "FinLit Learn:" in x[_cite_at(x):]]
+    return [x for x in lines if x not in gone], gone
+
+
+_CLAUSE_STOP = frozenset("what when where which who whom how why is are was were be been the a an of now today currently and or do does did will "
+                         "would can could in on at for to by it its this that there".split())
+
+
+def answers_a_clause(question: str, pair: Dict[str, str]) -> bool:
+    """Whether a FAQ's own question holds every word of one clause of a question of two or more ("What is the repo rate now and when is the
+    next RBI meeting?": "When is the next RBI MPC, FOMC and ECB meeting?"), at least two of them, general words aside, and its answer a figure
+    or a date: it answers that part (the coordinator, 28 Dec 2026, #2873 review, point 2 b). Pure: tested."""
+    from .asksubject import GENERAL, _FIRST_CLAUSE, stem, words
+    clauses = [c for c in _FIRST_CLAUSE.split(" ".join(str(question or "").split())) if c.strip(" ?.,")]
+    if len(clauses) < 2 or not _HELD_FIGURE.search(str(pair.get("a") or "")):
+        return False
+    held = {stem(w) for w in words(str(pair.get("q") or ""))}
+    for c in clauses:
+        own = {stem(w) for w in words(c) if w.lower() not in _CLAUSE_STOP and not w.isdigit()}
+        if len(own) >= 2 and own <= held and own - {stem(w) for w in GENERAL}:
+            return True
+    return False
 
 
 def asks_a_part(question: str, pair: Dict[str, str]) -> bool:
@@ -5639,6 +5880,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             quick = True
         lines = describe_only(lines)
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
+        searched = list(lines)                     # the reply's own lines before the lead rules: what they hold is read first (held_answer)
+        held_kept = False                          # held_answer's lines hold the asked subject in its own words: the topic guard is not theirs
         named_as = " ".join(who)
         if who and gw is not None:                 # the named companies' own names: a company is never the question's particular subject
             try:
@@ -5664,11 +5907,18 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines, company_lines = await company_line_lead(gw, lines, question, until)
             lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
             lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
+            lines, off_measure = measure_lead(lines, question)                  # the asked verb or measure leads (#2873 review, point 3)
+            off_head = off_head + off_measure
             lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
             lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
             lines = share_lead(lines, question)                                 # a share asked and not held is said first (M6-13)
             lines = degree_lead(lines, question)                                # "Very." reads "Very concentrated: ..." (M6-1)
             not_asked = not_asked + company_lines + off_lead_lines + off_head
+        lines = clause_answers(lines, question)
+        if not_asked and not any(x.startswith("- ") for x in lines):
+            kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
+            if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
+                lines, not_asked, held_kept = kept, [], True
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"
                 from .valuecards import value_card
@@ -5734,7 +5984,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
             # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
             judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
-            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written else None
+            score = topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written and not held_kept else None
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)
                     from . import nearest

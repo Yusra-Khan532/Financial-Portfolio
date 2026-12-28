@@ -225,7 +225,7 @@ _WEAK_HEADS = frozenset("rule rules norm norms data figure figures number number
                         "evolved behaved done gone report reports release releases reading readings print outlook outlooks forecast forecasts "
                         "prospects picture status situation".split())
 _HEAD_CUT = re.compile(r"\s(?:of|for|in|on|to|by|from|since|at|with|against|under|over|between|among|across|per|vs|versus|now|today|this|"
-                       r"that|so|as|when|if|right|made|mean|means|work)\b", re.I)
+                       r"that|so|as|when|if|right|made|mean|means|work|(?:set|[a-z]{3,20}ed)(?=\sby\b))\b", re.I)   # "the cap set by SEBI": the cap
 _AFFECT = r"(?:affect|hit|change|impact|shape|move|drive|reach|influence|help|hurt)"
 _HEAD_SHAPES = (
     # the coordinator's read of run 8: "What share of Indian pharma companies' revenue comes from US generics" asks the generics (M6-13);
@@ -264,7 +264,7 @@ def _np_head(np: str) -> str:
 # run 8 (XIM-06): "Taiwan's export orders" read "orders" alone, and the three Taiwan export lines went for want of it; a noun before the
 # head names it with it ("export orders", "bond yields", "tax rules"), never an adjective ("biggest risks", "new rules", "global growth")
 _COMPOUND = re.compile(r"^(?!(?:new|old|big|top|low|high|main|key|recent|latest|current|major|minor|other|such|own|same|real|net|gross|two|three|four|five|six|seven|eight|nine|ten|few|many|several|some|all|each|every|both)$)"
-                       r"(?![a-z]{0,20}(?:est|er|ly|al|ive|ous|ic|ful|less|able|ible|ary|ish)$)[a-z]{3,20}$")
+                       r"(?![a-z]{0,20}(?:est|er|ly|al|ive|ous|ic|ful|less|able|ible|ary|ish)$)[a-z]{3,20}(?:-[a-z]{2,10})?$")   # "lock-in period"
 
 
 def head_noun(question: str) -> str:
@@ -295,5 +295,14 @@ def holds_head(text: str, head: str) -> bool:
     def st(w: str) -> str:
         w = w.lower()
         return stem(re.sub(r"(?:ing|ed)$", "", w) if len(w) > 6 else w)
-    have = {stem(w) for w in words(text)} | {st(w) for w in words(text)}
-    return any(st(h) in have for h in head.split())
+    ws = words(text)
+    have = {stem(w) for w in ws} | {st(w) for w in ws}
+    if any(st(h) in have for h in head.split()):
+        return True
+    # a short head with its own endings ("cap": "capped"; "lock-in": "locked in"), the coordinator's #2873 review, point 2
+    low = {w.lower() for w in ws}
+    for h in head.split():
+        base = h.lower().split("-")[0]
+        if len(base) >= 3 and any(re.fullmatch(rf"{re.escape(base)}{re.escape(base[-1])}?(?:s|es|ed|ing)?", w) for w in low):
+            return True
+    return False

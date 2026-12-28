@@ -589,7 +589,7 @@ def faq_whole(link: str, text: str) -> Optional[str]:
 
 
 _MINUS = re.compile(r"(?<![\w.])-(?=\d)")
-_TIMES = re.compile(r"(?<=\d) ×")
+_TIMES = re.compile(r"(?<=\d)\s?×(?![\w(])")     # "59.2×" and "59.2 ×": "59.2 times" (the coordinator, 28 Dec 2026, #2873 review, point 5)
 _CR = re.compile(r"(₹\s?[\d,.]+(?: lakh)?) Cr\b")
 
 
@@ -623,10 +623,10 @@ def _said(m: "re.Match[str]", unit: str) -> str:
 
 
 def _typeset(text: str) -> str:
-    """One way of writing in a document (the coordinator, 27 Dec 2026, G): a minus sign, not a hyphen, before a negative figure; "59.2×", not
-    "59.2 ×"; "₹612 crore", never "Cr"; "points", never "pts"; a figure of a lakh lakh or more said in crore, of a lakh crore or more in lakh
+    """One way of writing in a document (the coordinator, 27 Dec 2026, G): a minus sign, not a hyphen, before a negative figure; "59.2 times",
+    never "59.2×" (28 Dec 2026); "₹612 crore", never "Cr"; "points", never "pts"; a figure of a lakh lakh or more said in crore, of a lakh crore or more in lakh
     crore. The amount is never changed, only how it is written."""
-    t = _CR.sub(r"\1 crore", _TIMES.sub("×", _MINUS.sub("−", str(text or ""))))
+    t = _CR.sub(r"\1 crore", _TIMES.sub(" times", _MINUS.sub("−", str(text or ""))))
     t = _CR_BARE.sub(r"\1 crore", _PTS.sub(" points", t))
     t = _BIG_LAKH.sub(lambda m: _said(m, "lakh"), t)
     return _BIG_CRORE.sub(lambda m: _said(m, "crore"), t)

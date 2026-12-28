@@ -190,19 +190,49 @@ _WHICH_OF = {"company": "company", "bank": "bank", "fund": "fund", "stock": "sto
              "merger": "deal", "buyback": "buyback", "scheme": "fund", "insurer": "insurer"}
 
 
+# The coordinator (28 Dec 2026, #2873 review, point 1): a pointed word asks back only when it is the HEAD of its phrase: the end, a mark, a
+# verb, or 's and that one's own measure follow it ("the company's ROCE", "this stock?", "the IPO priced high"). A noun of its own after it
+# makes it a modifier of a general thing ("the IPO process", "the stock split ratio", "the fund manager", "the scheme of arrangement", "the
+# bank nifty"), never asked back; nor a role, rule or definition question, nor a "my/I" situation, nor "the deal with/between", nor "the
+# merger of <names>".
+_VERB = (r"is|are|was|were|has|have|had|does|do|did|will|would|can|could|should|may|might|must|shall|be|been|being|"
+         r"pays|paid|works?|worked|reports?|trades?|gets?|got|makes?|made|raises?|plans?|says?|said|stands?|holds?|held|earns?|owns?|lists?|offers?|"
+         r"rose|rise|rises|fell|fall|falls|grew|grow|grows|goes|go|went|charges?|invests?|buys?|bought|sells?|sold|gives?|gave|compares?|"
+         r"looks?|performs?|delivers?|needs?|stacks?|beat|beats|won|wins?|lost|loses?|did|doing|done|gone|seen|given|taken|risen|fallen|grown|now|today|currently|recently|so|this|last|over|since|versus|vs")
+_HEAD_AFTER = re.compile(rf"(?:\s{{0,3}}(?:$|[?.!,;:()\u2014-])|(?:'s|\u2019s)\b|\s(?:{_VERB})\b|\s[a-z]{{2,20}}(?:ed|ing)\b)", re.I)
+_GENERAL_ASK = re.compile(r"\brole\b|\brules?\b|\bwho regulates\b|\bwhat does the \w+ \w+ do\b|\b(?:my|I|me|mine)\b(?!\.)|"
+                          r"\bthe deal (?:with|between)\b|\bthe merger of [A-Z]|\bthe fund that suits\b")
+
+
+_PREP = re.compile(r"\s(?:in|on|at|for|from|to|with|over|during|against|than|since|after|before|by|across)\b", re.I)
+
+
+def _is_head(question: str, end: int, this: bool = False) -> bool:
+    """Whether the pointed word ending at `end` is the head of its phrase (see above); after "this/that" a place or time may follow too
+    ("this stock in the past"), never "of". Pure: tested."""
+    if this and _PREP.match(question, end):
+        return True
+    if re.search(r"(?:'s|\u2019s|s'|s\u2019)$", question[:end + 1] if question[end:end + 1] in ("'", "\u2019") else question[:end]):
+        return True                                   # a possessive: the one's own measure follows
+    return bool(_HEAD_AFTER.match(question, end))
+
+
 def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Optional[str]:
     """The words that point at a company, fund or IPO ("this stock") when the question names none and was asked from no company's page, else None.
     A follow-up is not asked (its chat names the company). Pure: tested."""
     if named or symbol:
         return None
-    m = _UNANCHORED.search(question or "")
+    q = question or ""
+    if _GENERAL_ASK.search(q):                        # a role, rule or definition, a "my/I" situation, "the deal with", "the merger of <names>"
+        return None
+    m = next((x for x in _UNANCHORED.finditer(q) if _is_head(q, x.end(), this=True)), None)
     if m:
         return m.group(0)
-    t = _THE_ONE.search(question or "") or _THIS_KIND.search(question or "")
+    t = next((x for rx in (_THE_ONE, _THIS_KIND) for x in rx.finditer(q) if _is_head(q, x.end())), None)
     if t:
         return t.group(0)
-    i = _ONE_ITEM.search(question or "")
-    if i and not _NAME.search(question or ""):
+    i = next((x for x in _ONE_ITEM.finditer(q) if not x.group(0).lower().startswith("the ") or _is_head(q, x.end())), None)
+    if i and not _NAME.search(q):
         g = next(x for x in i.groups() if x)
         return f"the {g}" if i.group(0).lower().startswith("the ") else g     # whose CEO, auditor, results: one company's, never named
     f = _FUND_TERM.search(question or "")

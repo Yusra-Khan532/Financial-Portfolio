@@ -93,11 +93,17 @@ def test_here_is_what_finlit_holds_is_never_line_one(qid, start):
     ("CUR-17", "FinLit doesn't hold an answer to the other part asked."),          # "does it predict exchange rates": no one sentence holds it
     ("MKT-10", "FinLit doesn't hold an answer to the other part asked."),
     ("CTY-US-03", "FinLit doesn't hold an answer on how much of the index's return came from the Magnificent Seven."),
-    ("CTY-EU-01", "FinLit doesn't hold an answer on which countries are weakest."),
     ("CTY-JP-01", "FinLit doesn't hold an answer on why Japanese stocks rallied."),  # the first part asks why; no reason is given
 ])
 def test_a_part_left_unanswered_is_named(qid, named):
     assert named in _nothold(_doc(qid))
+
+
+def test_a_part_the_document_itself_shows_is_never_said_not_held():
+    # the coordinator (28 Dec 2026, #2873 review, point 2, rule i): "France was weakest" is shown, so "which countries are weakest" is held
+    doc = _doc("CTY-EU-01")
+    assert "France was weakest" in D.to_text(doc)
+    assert not any("which countries are weakest" in x for x in _nothold(doc))
 
 
 def test_a_judged_part_needs_one_sentence_that_holds_it_never_its_words_scattered():
