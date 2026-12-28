@@ -23,7 +23,7 @@ POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (a
 
 ROWS = [
     ("FIS-07", "B72", "What is India's general government debt to GDP?", "India's general government debt, the Centre and the states together"),
-    ("TRD-18", "B94", "What are the current F&O lot sizes and margin requirements?", "SEBI sets index derivative lot sizes by value"),
+    ("TRD-18", "B94", "What are the current F&O lot sizes and margin requirements?", "SEBI sets index lot sizes by value"),
     ("VCS-06", "B70", "What are typical seed and Series A round sizes and valuations in India now?",
      "FinLit holds no figures for the sizes or valuations of seed or Series A rounds"),
     ("FIS-13", "B81", "How much does India expect to raise from disinvestment this year?", "DIPAM's receipts page showed ₹60,261.85 crore"),
@@ -32,7 +32,7 @@ ROWS = [
 FACTS = {
     "FIS-07": ["84.3% of GDP in 2025", "the IMF's World Economic Outlook of October 2026", "the IMF projects 83.1% for 2026",
                "not the Centre's debt alone", "50±1% of GDP by 2030-31", "76.5% of GDP in 2019", "Indonesia's 40.9%", "7.4% of GDP in 2025"],
-    "TRD-18": ["since 20 Nov 2024", "at least ₹15 lakh", "within ₹15–20 lakh", "FinLit holds no exchange list of current lot sizes or margins",
+    "TRD-18": ["since 20 Nov 2024", "at least ₹15 lakh", "within ₹15–20 lakh", "a stock's own NSE lot size is on its FinLit company page", "index lots and margins are held nowhere on FinLit",
                "circular of 1 Oct 2024", "from ₹5–10 lakh, last set in 2015", "read 27 Dec 2026", "(1 Sep 2025)",
                "none that changes the contract size", "₹15.6 lakh", "₹20.15 lakh", "extra 2% margin", "from 1 Feb 2025"],
     "VCS-06": ["so it can't say what is typical", "₹5.0 crore for 19.0%", "₹26.3 crore", "₹21.3 crore", "SAFE", "liquidation preference"],

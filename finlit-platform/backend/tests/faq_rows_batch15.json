@@ -32,7 +32,6 @@
    "facts": [
     "a bank account, a PAN and KYC",
     "a demat and a trading account",
-    "FinLit names no product",
     "three years in an ELSS",
     "about ₹15.2 lakh",
     "₹4.8 lakh paid in"
@@ -70,12 +69,12 @@
    "facts": [
     "actively managed fund",
     "an index fund, which copies its index",
-    "ranks no manager or fund",
+    "a fund's rank within its category over past periods",
     "which names its manager",
     "beat the index by more than that gap",
     "past returns are not a guide to future ones"
    ],
-   "first": "The fund manager matters most in an actively managed fund, where the manager decides what it owns within the scheme's rules, and very little in an index fund, which copies its index; FinLit ranks no manager or fund."
+   "first": "The fund manager matters most in an actively managed fund, where the manager decides what it owns within the scheme's rules, and very little in an index fund, which copies its index."
   },
   {
    "id": "BGB-06",
@@ -145,13 +144,14 @@
     "What does IPO GMP mean?"
    ],
    "facts": [
-    "not an official price",
-    "holds no GMP figures",
+    "an unofficial figure, not an exchange price",
+    "FinLit's IPO page shows the last GMP recorded",
+    "as InvestorGain recorded it",
     "make no mention of a grey market",
     "(T+3)",
     "no clearing corporation"
    ],
-   "first": "The grey market premium (GMP) is the amount above the issue price at which an IPO's shares are said to change hands informally before they list; it is not an official price, and FinLit holds no GMP figures for any issue."
+   "first": "The grey market premium (GMP) is the amount above the issue price at which an IPO's shares are said to change hands informally before they list; it is an unofficial figure, not an exchange price."
   },
   {
    "id": "BGB-10",
