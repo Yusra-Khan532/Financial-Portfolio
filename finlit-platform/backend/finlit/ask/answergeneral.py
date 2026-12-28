@@ -1366,7 +1366,11 @@ def _meanings_listed(question: str, terms: Sequence[str]) -> bool:
     names = [n for t in terms for n in [t, _bare_name(t)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", t) for a in x.split("/")] if n]
     if not m or len([t for t in terms if t]) < 2:
         return False
-    extra = _stems(m.group(1)) - _GENERAL - set().union(*(_stems(n) for n in names))
+    known = set().union(*(_stems(n) for n in names))
+    parts = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()]
+    if len(parts) < 2 or any(not ((_stems(x) - _GENERAL) & known) for x in parts):
+        return False                  # MKT-09: "the market cap to GDP ratio for India and the US": "the US" is no meaning asked
+    extra = _stems(m.group(1)) - _GENERAL - known
     return len(extra) <= 1
 
 

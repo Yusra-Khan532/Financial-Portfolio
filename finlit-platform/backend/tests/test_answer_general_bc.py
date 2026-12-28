@@ -806,6 +806,8 @@ def test_several_meanings_asked_as_one_list_lead_with_the_meanings():
     assert not _meanings_listed("Which is better, an FD or a debt fund?", ["Fixed deposit", "Debt fund"])
     assert not _meanings_listed("What is the Sharpe ratio?", ["Sharpe ratio"])
     assert not _meanings_listed("What are IRR, TVPI, DPI and PME, and why can IRR mislead?", ["IRR", "TVPI", "DPI", "PME"])   # PEQ-12
+    assert not _meanings_listed("What is the market cap to GDP ratio for India and the US?", ["Market capitalisation (market cap)",
+                                                                                             "Gross domestic product (GDP)"])   # MKT-09
 
 
 def test_a_noun_before_the_head_names_it_with_it():
