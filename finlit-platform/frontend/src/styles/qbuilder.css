@@ -311,3 +311,13 @@
   .qb .lnk::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
   .qb-bk-empty > div { flex: 1 1 calc(100% - 54px); }
 }
+/* task #660 (P12): on a phone the closed guide and examples are one row each, and the query box comes before "Compare two figures", so it is on the first screen */
+@media (max-width: 760px) {
+  .qb-guide:has(#qb-guide-b[hidden]), .qb-examples[data-open="no"] { padding-block: 10px; }
+  .qb-guide:has(#qb-guide-b[hidden]) .qb-sec-h, .qb-examples[data-open="no"] .qb-sec-h { flex-wrap: nowrap; align-items: center; margin-bottom: 0; }
+  .qb-guide:has(#qb-guide-b[hidden]) .qb-sec-h > div:first-child, .qb-examples[data-open="no"] .qb-sec-h > div:first-child { flex: 1 1 0; }
+  .qb-guide:has(#qb-guide-b[hidden]) h2, .qb-examples[data-open="no"] h2 { font-size: var(--fs-15, 15px); line-height: 1.35; }
+  .qb-examples[data-open="no"] .qb-sub { display: none; }
+  .qb-guide:has(#qb-guide-b[hidden]) .qb-guide-t, .qb-examples[data-open="no"] .qb-guide-t { flex: none; }
+  .qb-ed { display: flex; flex-direction: column; } .qb-ed > .p2-root { order: 1; }
+}

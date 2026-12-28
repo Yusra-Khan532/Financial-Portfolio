@@ -257,7 +257,7 @@ function Lockins({ onPick }: { onPick: (sym: string) => void }) {
   return (
     <section className="fn-card fn-client" aria-labelledby="fn-lk-h">
       <div className="fn-rch" style={{ alignItems: "baseline", flexWrap: "wrap" }}>
-        <h3 id="fn-lk-h" className="fn-h3 fn-lk-h">Anchor lock-in ends ahead<Info g={LOCKIN_TIP} /> <span className="fn-num fn-t3">{rows.length}</span></h3>
+        <h3 id="fn-lk-h" className="fn-h3 fn-lk-h">Anchor lock-in ends ahead<Info g={LOCKIN_TIP} /><span className="fn-num fn-t3" style={{ marginLeft: 8 }}>{rows.length}</span></h3>
         <span className="fn-f11 fn-t3">next 45 days, with the bulk and block deals in each share over the last 30 days</span>
       </div>
       {rows.length ? <div className="fn-tw fn-tw--lk fn-scr">
