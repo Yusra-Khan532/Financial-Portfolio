@@ -6234,6 +6234,38 @@ WHICH_COMPANY = ("Which company do you mean? FinLit holds this for one company a
                  "question, or ask it from the company's page on FinLit, and FinLit AI will answer from its data.")
 
 
+_X = r"((?!(?:its|their|this|that|these|those|the company's|the stock's|the fund's|good|ideal|healthy|bad|right|safe|normal|reasonable|high|low|fair)\b)[A-Za-z][\w/&%()-]{0,30}(?: [\w/&%()-]{1,30}){0,4}?)"
+_MEANING_ASKED = re.compile(
+    r"^what (?:is|are) (?:an? )" + _X + r"\s{0,2}(?:\?|,? and (?:how (?:is|are) (?:it|they) (?:worked out|calculated|computed|measured)|"
+    r"why (?:does|do) (?:it|they) matter|what does it mean)\s{0,2}\??)$|"
+    r"^what (?:is|are) " + _X + r",? and (?:how (?:is|are) (?:it|they) (?:worked out|calculated|computed|measured)|why (?:does|do) (?:it|they) "
+    r"matter)\s{0,2}\??$|"
+    r"^how (?:is|are) (?:an? )?" + _X + r" (?:worked out|calculated|computed)\s{0,2}\??$|"
+    r"^what does " + _X + r" mean\s{0,2}\??$", re.I)
+
+
+def meaning_asked(question: str) -> str:
+    """The term a question asks the meaning of, "" for none (the coordinator, 28 Dec 2026: a question for a meaning is never asked back):
+    "What is a/an X?", "What is X and how is it worked out / calculated / why does it matter?", "How is X worked out?", "What does X mean?";
+    never "What is its dividend yield?", "What is the dividend yield?" or "What P/E does the company trade at?". Pure: tested."""
+    m = _MEANING_ASKED.match(" ".join(str(question or "").split()))
+    return next((g for g in m.groups() if g), "").strip() if m else ""
+
+
+def meaning_formula_leads(lines: Sequence[str], question: str, company_line: str = "") -> List[str]:
+    """With the explained answers on, a meaning asked that a company's FAQ would have led: that company's line goes, and the Glossary's
+    meaning, with its formula where it has one, leads (the coordinator, 28 Dec 2026). No Glossary entry: only the company's line goes."""
+    rest = [x for x in lines if x.startswith("- ") and x != company_line]
+    t = _glossary_of(meaning_asked(question))
+    if not t:
+        return (["From FinLit Learn:"] + rest) if rest else []
+    formula = str(t.get("formula") or "").strip().rstrip(".")
+    meaning = str(t.get("meaning") or "").strip()
+    meaning = meaning if meaning.endswith((".", "!", "?")) else meaning + "."
+    line = f"- {t['term']}: {meaning}" + (f" {formula}." if formula else "") + f" (FinLit Glossary: {t['term']}, finlitventures.com/glossary#{t.get('id')})"
+    return ["From FinLit Learn:", line] + [x for x in rest if "(FinLit Glossary: " + str(t["term"]) not in x]
+
+
 async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> bool:
     """Whether the line that would lead is a Learn FAQ whose own question names a company the question asked does not (the coordinator, 27 Dec
     2026: a company's FAQ never leads a question that names no company; COM-30 got La Opala's promoters). An unreadable company list means
@@ -6522,7 +6554,10 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
         searched = list(lines)                     # the reply's own lines before the lead rules: what they hold is read first (held_answer)
         held_kept = False                          # held_answer's lines hold the asked subject in its own words: the topic guard is not theirs
-        if not who and await company_faq_lead(gw, lines, question, until):   # another company's FAQ: ask which company, never answer with it
+        company_line = next((x for x in lines if x.startswith("- ")), "")
+        company_led = not who and await company_faq_lead(gw, lines, question, until)
+        meant = bool(meaning_asked(question))     # a question for a meaning is never asked back (the coordinator, 28 Dec 2026)
+        if company_led and not meant:              # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
         rules = branch_rules()                     # the coordinator's ruling (28 Dec 2026, #2873): with the explained answers off the reply is
         if not rules:                              # main's, but for the question's own FAQ leading; every lead, gate, swap or drop rule of
@@ -6570,6 +6605,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             if equal != list(lines):                                                 # it holds the subject in the FAQ's words: the topic
                 lines, held_kept = equal, True                                       # guard is not its
             not_asked = not_asked + off_subject
+            if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
+                lines, held_kept = meaning_formula_leads(lines, question, company_line), True
             if not_asked and not any(x.startswith("- ") for x in lines):
                 kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
                 kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept

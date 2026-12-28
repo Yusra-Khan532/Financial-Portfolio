@@ -33,8 +33,11 @@ def _num(v: Any) -> Optional[float]:
 def _finish(kind: str, sym: str, name: str, doc: Any, verdict: str, scope: str, blocks: Sequence[Optional[Dict[str, Any]]], follow: Sequence[str]) -> Dict[str, Any]:
     held = [b for b in blocks if b]
     used = {i for b in held for i in D._cell_ids(b)} | set(D.refs(verdict)) | set(D.refs(scope))
-    for i in list(used):                                   # what a figure is worked out from stays with it
-        used.update((doc.cells[i].get("derived") or {}).get("inputs", []))
+    todo = list(used)
+    while todo:                                            # what a figure is worked out from stays with it, all the way down
+        new = [i for i in (doc.cells[todo.pop()].get("derived") or {}).get("inputs", []) if i not in used]
+        used.update(new)
+        todo += new
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in held if b.get("source")}
     return D.with_sources({"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": cells, "blocks": [
@@ -56,6 +59,23 @@ def _checked(paid: Mapping[str, Optional[float]], years: Sequence[Tuple[str, Any
         if part is not None and e is not None and (e <= 0 or abs(part - 100 * dps / e) > 0.3):
             out[p] = None
     return out
+
+
+def _bent(doc: Any, who: Mapping[str, Any], basis: str, shown: Sequence[str], sym: str, name: str) -> str:
+    """"FY25's profit held a one-off gain of Rs 15,016 crore from a business sold or separated, so the part paid out looks smaller than usual": for each
+    year whose part of the profit is shown and whose profit a large one-off bent."""
+    fin = who.get("fin") if isinstance(who.get("fin"), dict) else {}
+    pl = (fin.get("yearly") or {}).get("pl") or {}                                                                    # type: ignore[union-attr]
+    if (fin.get("meta") or {}).get("statement") != basis:                                                             # type: ignore[union-attr]
+        return ""
+    periods, out = [str(p) for p in pl.get("periods") or []], []
+    for p in shown:
+        for key, v in F.large(pl.get("rows") or {}, periods.index(p)) if p in periods else ():
+            cid = doc.put(f"once.{p.lower()}", D.cell(abs(v), "inr_cr", p, doc.source(f"FinLit company report, yearly results, {name}", link=f"/stocks/{sym}#financials"), basis))
+            what = "from a business sold or separated" if key == "discontinued_profit" else "before tax"
+            word = "gain" if v > 0 else "loss" if key == "discontinued_profit" else "charge"
+            out.append(f"{F.whose(p)} profit held a one-off {word} of {{{cid}}} {what}, so the part paid out looks {'smaller' if v > 0 else 'larger'} than usual.")
+    return " ".join(out)
 
 
 _GOOD = re.compile(r"\b(?:good|great|safe|reliable|best|worth|achh?[aie]|accha|sahi|badhiya)\b", re.I)
@@ -141,6 +161,9 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
     columns = [{"key": "year", "label": "Year", "type": "text", "priority": 1}, {"key": "dps", "label": "Dividend a share", "type": "money", "priority": 1},
                {"key": "change", "label": "Change", "type": "percent", "priority": 1, "changeOf": "dps"}, *([{"key": "payout", "label": "Part of the profit", "type": "percent", "priority": 2}] if any_paid else [])]
     table = {"kind": "table", "title": f"Dividends declared, {years[0][0]} to {years[-1][0]}", "columns": columns, "rows": rows}
+    bent = _bent(doc, who, basis, [p for p, _ in years if f"p.{p.lower()}" in doc.cells], sym, name) if any_paid else ""
+    if bent:
+        table["note"] = bent
     last, was = years[-1], years[-2]
     end = last[0].lower()
     gap = f"g.{end}" in doc.cells
@@ -184,6 +207,18 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
         facts.append(("it was never cut" if not cuts else f"it was cut {({1: 'once', 2: 'twice'}).get(cuts, F_N.get(cuts, str(cuts)) + ' times')}") if whole else "")
         held_ = [f for f in facts if f]
         verdict = f"What decides it for {short}'s dividend: {', '.join(held_[:-1])}, and {held_[-1]}."
+        if whole and re.search(r"\bhistory\b|\brecord\b|\bitihas\b", question or "", re.I):          # the history was asked first, and is told first
+            a, b = years[0], last
+            cut = [y[0] for x, y in zip(years, years[1:]) if y[1] < x[1]]                                         # type: ignore[operator]
+            how = "never cut" if not cut else f"cut once, for {cut[0]}" if len(cut) == 1 else f"cut {({2: 'twice'}).get(len(cut), F_N.get(len(cut), str(len(cut))) + ' times')}"
+            went_ = "the same as" if a[1] == b[1] else "up from" if b[1] > a[1] else "down from"                      # type: ignore[operator]
+            took = f"{F.whose(b[0])} took {{p.{end}}} of the year's profit" if f"p.{end}" in doc.cells else ""
+            came = "the last 12 months' come to {yield} of the price" if "yield" in doc.cells else ""
+            tail = f"{took}, and {came}" if took and came else took or came
+            verdict = f"{name} declared a dividend for every year from {a[0]} to {b[0]}: {{d.{end}}} a share for {b[0]}, {went_} {{d.{a[0].lower()}}} for {a[0]}, {how}." + (f" {tail[0].upper()}{tail[1:]}." if tail else "")
+            for p in points:                               # both ends are in line one: not told again below
+                if str(p.get("meaning")).startswith("It went from "):
+                    p.pop("meaning")
     now = next(((p, v) for p, v in got if p in open_ and v), None)
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
@@ -198,6 +233,27 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
 
 F_N = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 NAMED = {"promoters": "Promoters", "fii": "Foreign institutions", "dii": "Indian institutions", "public": "Retail and others", "government": "Government", "others": "Other holders"}
+
+
+def from_series(own: Any, broke: bool = False) -> Optional[Dict[str, Any]]:
+    """The ownership record's table made from the shareholding pattern itself (/ownership), where the record (/ownership-insights) isn't there:
+    each holder's part in the newest quarter and its change on the same quarter a year before. What is pledged isn't in that pattern; `broke`: the
+    record could not be read, so nothing is said of it being held or not. None without a newest quarter."""
+    d = own if isinstance(own, dict) else {}
+    periods, series = [str(p) for p in d.get("periods") or []], d.get("series") if isinstance(d.get("series"), dict) else {}
+    if not periods or not series:
+        return None
+    now = periods[-1]
+    ago = f"{now[:3]} {int(now[-4:]) - 1}" if re.fullmatch(r"[A-Z][a-z]{2} \d{4}", now) else ""
+    at = periods.index(ago) if ago in periods else None
+    table = []
+    for k in NAMED:
+        vals = series.get(k) or []                                                                                   # type: ignore[union-attr]
+        v = _num(vals[-1]) if len(vals) == len(periods) else None
+        if v is not None:
+            was = _num(vals[at]) if at is not None else None
+            table.append({"key": k, "now": v, "change_1y": round(v - was, 2) if was is not None else None})
+    return {"as_of": now, "facts": {"as_of": now, "compared_with": ago if at is not None else "", **({"pledge_unread": True} if broke else {})}, "table": table} if table else None
 
 
 def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
@@ -240,7 +296,7 @@ def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
         moved = f", {'up' if doc.cells['promoters.chg']['value'] > 0 else 'down'} from {{promoters.then}} a year earlier" if doc.cells.get("promoters.chg", {}).get("value") else ", the same as a year earlier" if "promoters.chg" in doc.cells else ""
         stake = f"{F.whose(name)} promoters hold {{promoters.now}} of its shares{moved}."
         if pl is None:
-            said = "FinLit doesn't hold how much of that is pledged."
+            said = "FinLit couldn't read how much of that is pledged just now." if facts.get("pledge_unread") else "FinLit doesn't hold how much of that is pledged."          # type: ignore[union-attr]
         elif pl == 0:
             said = "None of those shares are pledged for loans."
         else:

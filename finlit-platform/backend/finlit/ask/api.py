@@ -339,12 +339,17 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 
 
 def with_document(handler):
-    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
+    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response.
+    One document at most, in this order: ANSWER-FORMAT's (a company, a report, a calculator, a series, a concept); then, for a FinLit-data
+    reply, WRITER's general document once the reply is composed; then, only where neither made one and the reply says nothing answers it,
+    the honest document about the one company asked (answersend.honest, through with_doc's `instead`)."""
     @functools.wraps(handler)
     async def answered(request: Request, body: AskIn, ctx: Ctx):
         request.state.general_reply = None              # the FinLit-data reply's question and pieces, once composed (data_answer)
         request.state.general_ready = ready = asyncio.Event()
         resp = await handler(request, body, ctx)
+        reads: Dict[str, str] = {}                          # what became of each read while the document was made
+        plain = body.question.strip()
         from . import explainswitch
         data_reply = bool(getattr(resp, "finlit_data", False)) and explainswitch.on()
         if data_reply:                                  # a FinLit-data reply is known by its `done` (or the stream's end): the general document
@@ -364,6 +369,15 @@ def with_document(handler):
                         await close()
             resp.body_iterator = watched()
 
+        async def instead() -> Optional[Dict[str, Any]]:   # FinLit's data says only that nothing answers it: what is not held, named
+            if body.kind != "question":
+                return None
+            gw = gateway_of(request, request.app.state.settings, ctx)
+            try:
+                return await answersend.honest(gw, plain, body.symbol, reads)
+            finally:
+                await gw.aclose()
+
         async def make() -> Optional[Dict[str, Any]]:
             if body.kind != "question":
                 return None
@@ -374,6 +388,8 @@ def with_document(handler):
             return general_document(request.state.general_reply)
 
         async def company_side() -> Optional[Dict[str, Any]]:
+            nonlocal plain
+            answersend.READS.set(reads)
             from ..learn.access import doc_plan
             from ..learn.search import access_levels
             gw = gateway_of(request, request.app.state.settings, ctx)
@@ -383,12 +399,13 @@ def with_document(handler):
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
+                plain = asked
                 return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
                                                                         tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols,
                                                                         page=body.page)
             finally:
                 await gw.aclose()
-        return answersend.with_doc(resp, make)
+        return answersend.with_doc(resp, make, instead, body.question if body.kind == "question" else "")
     return answered
 
 
