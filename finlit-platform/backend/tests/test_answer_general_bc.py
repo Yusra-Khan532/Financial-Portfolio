@@ -951,3 +951,77 @@ def test_a_share_from_and_a_why_lagging_name_their_head():
     # near misses: another verb than "comes from", a why with no "-ing" verb: no head read
     assert head_noun("What share of exports goes to the US?") == ""
     assert head_noun("Why did the Nifty fall today?") == ""
+
+
+def test_the_market_after_the_last_rbi_cuts_is_read_from_decisions_and_closes():
+    # the coordinator's point 3, ruling 2 (MKT-06): each cut's date and the Nifty 50's move over a fixed, named window; every row; no average
+    import datetime as _dt
+    from finlit.ask.ladder import cuts_ask, cuts_lines
+    assert cuts_ask("How did the market react the last five times the RBI cut rates?") == {"n": 5}
+    assert cuts_ask("What happened to the Nifty after the last 3 RBI rate cuts?") == {"n": 3}
+    for q in ("Will the RBI cut rates next?", "How do RBI rate cuts affect home loans?", "How did bonds react to repo cuts?"):
+        assert cuts_ask(q) is None, q
+    decisions = {"decisions": [{"date": "2025-12-05", "rate": 5.25, "bp": -25}, {"date": "2025-10-01", "rate": 5.5, "bp": 0},
+                               {"date": "2025-06-06", "rate": 5.5, "bp": -50}, {"date": "2018-06-06", "rate": 6.25, "bp": 25}]}
+    rows, d = [], _dt.date(2025, 5, 1)
+    while d < _dt.date(2026, 2, 1):
+        if d.weekday() < 5:
+            rows.append({"d": d.isoformat(), "c": 100.0 + len(rows)})
+        d += _dt.timedelta(days=1)
+    out = cuts_lines({"n": 5}, decisions, {"rows": rows})
+    assert out[0].endswith("FinLit's RBI decisions hold 2, not 5:") and "1 trading day and 1 month later" in out[0]
+    assert out[1].startswith("- 5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day +") and "1 month +" in out[1]
+    assert out[2].startswith("- 6 Jun 2025: repo rate cut 50 basis points") and len(out) == 4 and "average" not in " ".join(out[:3])
+    # a cut older than the closes held: said, never guessed
+    assert "do not reach that date" in cuts_lines({"n": 1}, decisions, {"rows": rows[-20:]})[1]
+
+
+def test_brent_comes_from_the_macro_page_when_the_world_screen_holds_none():
+    # the coordinator's point 3, ruling 6 (CMD-01): the Brent price with its date from /api/macro; the "why" only from a held text
+    from finlit.ask.ladder import brent_tile, market_ask, market_lines
+    ask = market_ask("What is the Brent crude price today, and why did it move?")
+    macro_data = {"brent": {"status": "ok", "value": 92.14, "date": "2026-11-11"}}
+    out = market_lines(ask, brent_tile({"tiles": []}, macro_data))
+    assert out[1] == "- Brent crude: US$92.14 a barrel (EIA daily spot price, from FinLit's macro page (finlitventures.com/macro), as of 11 Nov 2026)."
+    assert out[-1].startswith("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes")
+    # near misses: the screen's own Brent figure stands; a macro page with no dated price changes nothing
+    own = {"tiles": [{"key": "brent", "label": "Brent", "value": 80.0}]}
+    assert brent_tile(own, macro_data) is own and brent_tile(own, {"brent": {"value": 92.14}}) is own
+
+
+def test_new_age_tech_ipos_are_listed_by_the_exchanges_own_sector_and_say_so():
+    # the coordinator's point 3, ruling 3 (VCS-16): "new-age tech" is no FinLit tag: listed by the exchange's sector, said so, never our pick
+    import datetime as _dt
+    from finlit.ask.ladder import ipo_ask, ipo_lines
+    ask = ipo_ask("How have Indian new-age tech IPOs performed after listing?")
+    assert ask == {"kind": "after", "sme": False, "sector": "tech"}
+    items = [{"name": "Web Co", "status": "listed", "board": "mainboard", "sector": "Internet & Catalogue Retail", "listingDate": "2026-03-02",
+              "listingPct": 12.5, "sinceIpoPct": -8.0, "lastDay": "2026-12-24"},
+             {"name": "Steel Co", "status": "listed", "board": "mainboard", "sector": "Iron & Steel", "listingDate": "2026-04-02", "listingPct": 5.0}]
+    out = ipo_lines(ask, {"items": items}, _dt.date(2026, 12, 28))
+    assert out[0].startswith('- "New-age tech" is not a category FinLit or the exchanges tag') and "1 mainboard issue, 1 listed above" in out[0]
+    assert out[2] == "- Web Co (Internet & Catalogue Retail, listed 2026-03-02): listing +12.50% on the issue price, -8.00% at the close of 2026-12-24."
+    assert not any("Steel Co" in x for x in out)
+    # near misses: a period-less "how have IPOs done" with no kind still reads nothing; advice still reads nothing
+    assert ipo_ask("How have IPOs done after listing?") is None and ipo_ask("Should I apply for new-age tech IPOs after listing?") is None
+
+
+def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held():
+    # the coordinator's point 3, ruling 3 (M6-20): FPI flows by sector only; domestic institutions not published by sector
+    import datetime as _dt
+    from finlit.ask.ladder import sector_flow_ask, sector_flow_lines
+    ask = sector_flow_ask("Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?")
+    assert ask == {"span": "quarter", "dii": True}
+    for q in ("Why are FIIs selling banks?", "Which sectors turned from weak to broad-based strength in November, and was it FII- or DII-led?",
+              "Who is buying when FIIs sell: domestic funds or retail?"):
+        assert sector_flow_ask(q) is None, q
+    data = {"fortnights": [
+        {"start": "2026-09-16", "end": "2026-09-30", "status": "ok", "sectors": [{"sector": "Financial Services", "equityNetCr": -5200},
+                                                                                {"sector": "Healthcare", "equityNetCr": 1500}]},
+        {"start": "2026-09-01", "end": "2026-09-15", "status": "missing"},
+        {"start": "2026-07-01", "end": "2026-07-15", "status": "ok", "sectors": [{"sector": "Financial Services", "equityNetCr": -1000}]},
+        {"start": "2026-10-01", "end": "2026-10-15", "status": "ok", "sectors": [{"sector": "IT", "equityNetCr": -99999}]}]}
+    out = sector_flow_lines(ask, data, _dt.date(2026, 12, 28))
+    assert out[0].startswith("- Foreign portfolio investors' net equity investment by sector, Jul–Sep 2026 (2 of its 6 fortnights held)")
+    assert "net selling was in Financial Services (₹6,200 Cr)" in out[0] and "net buying in Healthcare (₹1,500 Cr)" in out[0] and "IT" not in out[0]
+    assert out[1].startswith("- Domestic institutions' buying and selling is not published by sector")

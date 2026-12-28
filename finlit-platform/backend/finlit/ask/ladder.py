@@ -538,7 +538,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_index_valuation", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels", "get_index_valuation", "get_rate_cut_moves", "get_sector_fpi_flows", "get_week_events", "get_sector_moves", "get_policy_meetings", "get_release") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2320,7 +2320,10 @@ def ipo_ask(question: str) -> Optional[Dict[str, Any]]:
     if name and name.split()[0].lower() not in ("which", "what", "how", "the", "sme", "mainboard", "upcoming", "open", "new", "recent", "list", "show"):
         return {"kind": "one", "name": name, "sme": sme}
     if _IPO_AFTER.search(q):        # a period is needed (DEA-07 "this year's"); a kind of company ("new-age tech", VCS-16) is not held by kind
-        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I) and not re.search(r"\bnew[- ]age\b|\btech\b", q, re.I):
+        if re.search(r"\bnew[- ]age\b|\btech(?:nology)?\b|\binternet\b|\bstart-?ups?\b", q, re.I):
+            # the coordinator (28 Dec 2026, point 3, ruling 3): "new-age tech" is no FinLit tag: listed by the exchange's own sector, said so
+            return {"kind": "after", "sme": sme, "sector": "tech"}
+        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I):
             return {"kind": "after", "sme": sme}
         return None
     if _IPO_SOON.search(q):
@@ -2345,6 +2348,30 @@ def _ipo_terms(r: Dict[str, Any]) -> str:
         parts = [x for x in parts if x]
         bits.append(f"size {_ipo_money(r['issueSizeCr'])}" + (f" ({', '.join(parts)})" if parts else ""))
     return ", ".join(bits)
+
+
+_IPO_TECH_SECTOR = re.compile(r"\b(?:it|information technology|software|internet|technology|e-?commerce|fintech|computers?|digital)\b", re.I)
+
+
+def _ipo_tech_lines(rows: Sequence[Dict[str, Any]], board: str, d: Any, src: str) -> List[str]:
+    """Listed issues whose exchange sector names technology, each with its listing-day move and its move since the issue at the latest close;
+    "new-age tech" is no FinLit or exchange tag, so the list is by the exchange's sector and says so; never FinLit's own pick. Pure: tested."""
+    note = ("\"New-age tech\" is not a category FinLit or the exchanges tag, so these are the listed issues whose exchange sector names "
+            "technology (IT, software, internet, e-commerce)")
+    pick = [r for r in rows if r.get("status") == "listed" and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))
+            and _IPO_TECH_SECTOR.search(str(r.get("sector") or ""))]
+    if not pick:
+        return [f"- {note}; FinLit's IPO record holds none with its listing figures (as of {d.day} {d:%b %Y}); nothing is guessed (finlitventures.com/ipo)."]
+    pick.sort(key=lambda r: str(r.get("listingDate") or ""), reverse=True)
+    since = [r for r in pick if isinstance(r.get("sinceIpoPct"), (int, float))]
+    out = [f"- {note}, from {src}: {len(pick)} {board} issue{'s' if len(pick) != 1 else ''}, {sum(1 for r in pick if r['listingPct'] > 0)} listed above "
+           f"the issue price" + (f"; at the latest close, {sum(1 for r in since if r['sinceIpoPct'] > 0)} of {len(since)} were above it" if since else "")
+           + ". Past listings do not say how the next will do."]
+    out.append(f"- The {min(IPOS_SHOWN, len(pick))} most recent:")
+    for r in pick[:IPOS_SHOWN]:
+        out.append(f"- {r['name']} ({r.get('sector')}, listed {r.get('listingDate')}): listing {r['listingPct']:+.2f}% on the issue price"
+                   + (f", {r['sinceIpoPct']:+.2f}% at the close of {r['lastDay']}" if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
+    return out
 
 
 def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Optional[Any] = None) -> List[str]:
@@ -2389,6 +2416,8 @@ def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Option
         for r in pick[:IPOS_SHOWN]:
             out.append(f"- {r['name']}: {r.get('status')}, bidding {r.get('openDate')} to {r.get('closeDate')}" + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "") + ".")
         return out
+    if ask.get("sector") == "tech":
+        return _ipo_tech_lines(rows, board, d, src)
     year = [r for r in rows if r.get("status") == "listed" and str(r.get("listingDate") or "")[:4] == str(d.year)
             and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))]
     if not year:
@@ -2854,12 +2883,32 @@ def market_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[st
     return out
 
 
+def brent_tile(data: Optional[Dict[str, Any]], macro_data: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The world screen with its Brent tile taken from FinLit's macro page (/api/macro "brent": the EIA daily price and its date) when the
+    screen holds no Brent figure (the coordinator, 28 Dec 2026, point 3, ruling 6: CMD-01); the screen as it was otherwise. Pure: tested."""
+    b = (macro_data or {}).get("brent") if isinstance(macro_data, dict) else None
+    if not isinstance(b, dict) or not isinstance(b.get("value"), (int, float)) or len(str(b.get("date") or "")) != 10:
+        return data
+    tiles = [t for t in ((data or {}).get("tiles") or []) if isinstance(t, dict)] if isinstance(data, dict) else []
+    if any(t.get("key") == "brent" and isinstance(t.get("value"), (int, float)) for t in tiles):
+        return data
+    tile = {"key": "brent", "label": "Brent crude", "unit": "US$/bbl", "value": float(b["value"]), "asOf": str(b["date"]),
+            "source": "EIA daily spot price, from FinLit's macro page (finlitventures.com/macro)"}
+    return {**(data if isinstance(data, dict) else {}), "tiles": [t for t in tiles if t.get("key") != "brent"] + [tile]}
+
+
 async def market_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
-    """The public world market screen, then market_lines; a failed read is said, never guessed."""
+    """The public world market screen, then market_lines; Brent from the macro page when the screen holds none; a failed read is said, never
+    guessed."""
     try:
         data = await gw.json("/api/world/markets", None, subject="FinLit's world market screen")
     except Exception:
         data = None
+    if "brent" in ask["keys"]:
+        try:
+            data = brent_tile(data if isinstance(data, dict) else None, await gw.json("/api/macro", None, subject="FinLit's macro page"))
+        except Exception:   # nosec B110 - the screen's own answer stands
+            pass
     return market_lines(ask, data if isinstance(data, dict) else None)
 
 
@@ -3321,6 +3370,176 @@ async def value_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     except Exception:
         data = None
     return value_lines(ask, data, _value_learn())
+
+
+# WRITER (the coordinator, 28 Dec 2026, point 3, ruling 3): "Which industries had the largest foreign institutional selling and domestic
+# institutional buying in the last quarter?" (M6-20) was "not held", though NSDL's fortnightly FPI report by sector (/api/flows/sectors, every
+# plan) holds the foreign part. Line one is the held part: FPIs' net equity investment by sector over the period asked, summed from the
+# fortnights inside it (how many of them were read is said); domestic institutions' flows are not published by sector, said as not held.
+_SECFLOW_WHO = re.compile(r"\b(?:fpis?|fiis?|foreign (?:institutional|portfolio)(?: investors?)?|foreign investors?|overseas investors?)\b", re.I)
+_SECFLOW_WHAT = re.compile(r"\b(?:sell\w*|sold|buy\w*|bought|flows?|outflows?|inflows?|invest\w*|pulled out|put in)\b", re.I)
+_SECFLOW_BY = re.compile(r"\b(?:sectors?|industr(?:y|ies)|sector-?wise|by sector)\b", re.I)
+_SECFLOW_NOT = re.compile(r"\bshould\b|\bbuy now\b|\bwill\b|\bwould\b|\bforecast\w*\b|\bpredict\w*\b|\bexpect\w*\b|\bwhy\b|\bif\b|"
+                          r"\bwhat (?:is|are|does)\b|\bmean\b|\bturned\b|\bbreadth\b", re.I)
+SECFLOW_SHOWN = 5
+
+
+def sector_flow_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"span": "quarter" | "month" | "fortnight", "dii": domestic institutions asked too} for which sectors foreign investors sold or bought;
+    None for a reason, a forecast, advice, a meaning or a sector's turn (sector_turns). Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not (_SECFLOW_WHO.search(q) and _SECFLOW_WHAT.search(q) and _SECFLOW_BY.search(q)) or _SECFLOW_NOT.search(q):
+        return None
+    span = "quarter" if re.search(r"\bquarter\b|\bq[1-4]\b|\bthree months\b", q, re.I) else ("month" if re.search(r"\bmonth\b", q, re.I) else "fortnight")
+    return {"span": span, "dii": bool(re.search(r"\bdiis?\b|\bdomestic (?:institution\w*|funds?|investors?)\b|\bmutual funds?\b", q, re.I))}
+
+
+def _span_of(span: str, today: Any) -> Tuple[Any, Any, str]:
+    """(first day, last day, label) of the last whole calendar quarter or month before today; ("", "", "") for the newest fortnight. Pure."""
+    from datetime import date as _date, timedelta as _td
+    if span == "quarter":
+        q0 = _date(today.year, 3 * ((today.month - 1) // 3) + 1, 1)
+        end = q0 - _td(days=1)
+        start = _date(end.year, end.month - 2, 1)
+        return start, end, f"{start:%b}–{end:%b %Y}"
+    if span == "month":
+        end = today.replace(day=1) - _td(days=1)
+        return end.replace(day=1), end, f"{end:%B %Y}"
+    return "", "", ""
+
+
+def sector_flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Optional[Any] = None) -> List[str]:
+    """FPIs' net equity investment by sector over the span asked, largest selling and largest buying, from NSDL's fortnights inside it; the
+    domestic side said as not published by sector. Pure: tested."""
+    from datetime import date as _date, datetime as _dtm, timedelta as _td, timezone as _tz
+    d = today or _dtm.now(_tz(_td(hours=5, minutes=30))).date()
+    src = "NSDL's fortnightly FPI report by sector, on FinLit's FII and DII page (finlitventures.com/fii-dii)"
+    dii = ("- Domestic institutions' buying and selling is not published by sector (NSDL's report covers foreign portfolio investors only), so "
+           "FinLit doesn't hold which industries domestic institutions bought; nothing is guessed.") if ask.get("dii") else ""
+    if not isinstance(data, dict):
+        return ["- FinLit could not read NSDL's FPI flows by sector right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+    fns = [f for f in data.get("fortnights") or [] if isinstance(f, dict) and len(str(f.get("start") or "")) == 10 and len(str(f.get("end") or "")) == 10]
+    start, end, label = _span_of(ask["span"], d)
+    if start:
+        inside = [f for f in fns if str(start) <= f["start"] and f["end"] <= str(end)]
+    else:
+        inside = sorted((f for f in fns if f.get("status") == "ok"), key=lambda f: f["end"], reverse=True)[:1]
+        label = inside[0].get("label") or f"{inside[0]['start']} to {inside[0]['end']}" if inside else ""
+    ok = [f for f in inside if f.get("status") == "ok"]
+    if not ok:
+        return [f"- FinLit holds no NSDL fortnight of FPI flows by sector for {label or 'the latest fortnight'}; nothing is guessed (finlitventures.com/fii-dii)."] + ([dii] if dii else [])
+    net: Dict[str, float] = {}
+    for f in ok:
+        for x in f.get("sectors") or []:
+            if isinstance(x, dict) and x.get("sector") and isinstance(x.get("equityNetCr"), (int, float)):
+                net[str(x["sector"])] = net.get(str(x["sector"]), 0.0) + float(x["equityNetCr"])
+    want = 6 if ask["span"] == "quarter" else 2                             # NSDL reports two fortnights a month
+    part = (f" ({len(ok)} of its {want} fortnights held)" if len(ok) < want else f" ({want} fortnights)") if start else ""
+    sold = sorted(((k, v) for k, v in net.items() if v < 0), key=lambda kv: kv[1])[:SECFLOW_SHOWN]
+    bought = sorted(((k, v) for k, v in net.items() if v > 0), key=lambda kv: -kv[1])[:SECFLOW_SHOWN]
+    cr = lambda v: f"₹{abs(v):,.0f} Cr"                                     # noqa: E731
+    out = [f"- Foreign portfolio investors' net equity investment by sector, {label}{part}, from {src}: "
+           + (f"the largest net selling was in {', '.join(f'{k} ({cr(v)})' for k, v in sold)}" if sold else "no sector was sold on net")
+           + (f"; the largest net buying in {', '.join(f'{k} ({cr(v)})' for k, v in bought)}" if bought else "; no sector was bought on net") + "."]
+    if dii:
+        out.append(dii)
+    return out
+
+
+async def sector_flow_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """NSDL's FPI flows by sector (every plan), then the lines; a failed read is said, never guessed."""
+    try:
+        data = await gw.json("/api/flows/sectors", None, subject="NSDL's fortnightly FPI flows by sector")
+    except Exception:
+        data = None
+    return sector_flow_lines(ask, data if isinstance(data, dict) else None)
+
+
+# WRITER (the coordinator, 28 Dec 2026, point 3, ruling 2): "How did the market react the last five times the RBI cut rates?" (MKT-06) was
+# "not held", though FinLit's RBI decisions (/api/macro: each repo-rate change with its date, public) and the Nifty 50's daily closes
+# (/api/indices/NIF50/history, public) hold every part. Each cut's date and the Nifty 50's move over one fixed, named window (1 trading day
+# and 1 month after the decision day), every row shown, no average offered as a rule; fewer cuts held than asked: said how many.
+_CUTS_ASK = re.compile(r"\b(?:rbi|reserve bank|repo)\b.{0,60}?\bcut(?:s|ting)?\b|\b(?:rate|repo) cuts?\b", re.I)
+_CUTS_MARKET = re.compile(r"\b(?:market|nifty|sensex|stocks?|shares?)\b", re.I)
+_CUTS_REACT = re.compile(r"\breact\w*\b|\bdo(?:ne)?\b|\bdid\b|\bmove[ds]?\b|\bperform\w*\b|\bresponded?\b|\bafter\b", re.I)
+_CUTS_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bnext\b|\bexpect\w*\b|\bforecast\w*\b|\bpredict\w*\b|\bif\b|"
+                       r"\bhike[ds]?\b|\bloans?\b|\bemi\b|\bdeposits?\b|\bbonds?\b|\bfed\b", re.I)
+_WORD_NUMBERS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "ten": 10}
+CUTS_MAX = 10
+
+
+def cuts_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"n"} for how the Indian market moved after the RBI's last n repo-rate cuts (5 when no number is asked, at most CUTS_MAX); None for a
+    hike, a forecast, advice, loans or deposits. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not (_CUTS_ASK.search(q) and _CUTS_MARKET.search(q) and _CUTS_REACT.search(q)) or _CUTS_NOT.search(q):
+        return None
+    m = re.search(r"\blast (\d{1,2}|two|three|four|five|six|seven|eight|ten)\b", q, re.I)
+    n = (int(m.group(1)) if m.group(1).isdigit() else _WORD_NUMBERS[m.group(1).lower()]) if m else 5
+    return {"n": max(1, min(n, CUTS_MAX))}
+
+
+def _close_on(rows: Sequence[Tuple[str, float]], day: str, after: bool = False) -> Optional[Tuple[str, float]]:
+    """The close on or before `day` (or the first close after it, with `after`), else None. Pure."""
+    if after:
+        return next((r for r in rows if r[0] > day), None)
+    got = [r for r in rows if r[0] <= day]
+    return got[-1] if got else None
+
+
+def cuts_lines(ask: Dict[str, Any], macro_data: Optional[Dict[str, Any]], hist: Optional[Dict[str, Any]]) -> List[str]:
+    """Each of the RBI's last n repo-rate cuts with the Nifty 50's move 1 trading day and 1 month after the decision day, from the closes;
+    a cut the closes do not reach is said, never guessed. Pure: tested."""
+    from datetime import date as _date, timedelta as _td
+    cuts = sorted((x for x in ((macro_data or {}).get("decisions") or []) if isinstance(x, dict) and isinstance(x.get("bp"), (int, float))
+                   and x["bp"] < 0 and len(str(x.get("date") or "")) == 10), key=lambda x: str(x["date"]), reverse=True)
+    if not cuts:
+        return ["- FinLit's RBI decisions hold no repo-rate cut to measure against; nothing is guessed (finlitventures.com/macro)."]
+    rows = sorted((str(r["d"]), float(r["c"])) for r in ((hist or {}).get("rows") or []) if isinstance(r, dict) and r.get("d")
+                  and isinstance(r.get("c"), (int, float)))
+    pick = cuts[:ask["n"]]
+    fewer = f" FinLit's RBI decisions hold {len(pick)}, not {ask['n']}." if len(pick) < ask["n"] else ""
+    out = [f"- The Nifty 50 after the RBI's last {len(pick)} repo-rate cut{'s' if len(pick) != 1 else ''}, from FinLit's RBI decisions "
+           "(finlitventures.com/macro) and the Nifty 50's daily closes, each move from the close on the decision day to the close 1 trading "
+           f"day and 1 month later{';' + fewer[:-1] if fewer else ''}:"]
+
+    def fmt(day: str) -> str:
+        y, mth, dd = (int(x) for x in day.split("-"))
+        return f"{dd} {_date(y, mth, dd):%b %Y}"
+    for c in pick:
+        day = str(c["date"])
+        said = f"- {fmt(day)}: repo rate cut {abs(c['bp']):g} basis points" + (f" to {c['rate']:g}%" if isinstance(c.get("rate"), (int, float)) else "")
+        base = _close_on(rows, day)
+        if not base or base[0] < (_date.fromisoformat(day) - _td(days=5)).isoformat():
+            out.append(f"{said}; FinLit's Nifty 50 closes do not reach that date, so no move is given.")
+            continue
+        nxt = _close_on(rows, day, after=True)
+        month = _close_on(rows, (_date.fromisoformat(day) + _td(days=30)).isoformat())
+        parts = []
+        if nxt:
+            parts.append(f"1 day {100 * (nxt[1] / base[1] - 1):+.2f}% (close of {fmt(nxt[0])})")
+        if month and month[0] > base[0] and month[0] >= (_date.fromisoformat(day) + _td(days=25)).isoformat():
+            parts.append(f"1 month {100 * (month[1] / base[1] - 1):+.2f}% (close of {fmt(month[0])})")
+        out.append(f"{said}; Nifty 50 " + ("; ".join(parts) if parts else "no later close held yet") + f", from {base[1]:,.2f} on {fmt(base[0])}.")
+    out.append("- Past moves do not say how the market will meet the next cut; no average is drawn from so few cases.")
+    return out
+
+
+async def cuts_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The RBI decisions, then the Nifty 50's closes back to the oldest cut asked; a failed read is said, never guessed."""
+    from datetime import date as _date
+    try:
+        macro_data = await gw.json("/api/macro", None, subject="FinLit's RBI decisions")
+    except Exception:
+        return ["- FinLit could not read its RBI decisions right now, so no move is given; nothing is guessed. Ask again in a few minutes."]
+    days = sorted((str(x.get("date")) for x in (macro_data or {}).get("decisions") or [] if isinstance(x, dict)
+                   and isinstance(x.get("bp"), (int, float)) and x["bp"] < 0 and len(str(x.get("date") or "")) == 10), reverse=True)[:ask["n"]]
+    years = min(30, max(5, _date.today().year - int(days[-1][:4]) + 1)) if days else 5
+    try:
+        hist = await gw.json("/api/indices/NIF50/history", {"years": years}, subject="FinLit's index history")
+    except Exception:
+        hist = None
+    return cuts_lines(ask, macro_data if isinstance(macro_data, dict) else None, hist if isinstance(hist, dict) else None)
 
 
 # OWN-AI (train 25, 23 Dec 2026): "Which data releases are due this week, and what is expected?" (ECO-20) and "What are the big market events
@@ -3790,6 +4009,20 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if valuey:
         jobs.insert(0, ("get_index_valuation", {"code": valuey["code"]}, value_job()))
+    secflowy = sector_flow_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def secflow_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_sector_fpi_flows", "data": {"lines": await sector_flow_read(gw, secflowy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if secflowy:
+        jobs.insert(0, ("get_sector_fpi_flows", {"span": secflowy["span"]}, secflow_job()))
+    cutsy = cuts_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def cuts_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_rate_cut_moves", "data": {"lines": await cuts_read(gw, cutsy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if cutsy:
+        jobs.insert(0, ("get_rate_cut_moves", {"n": cutsy["n"]}, cuts_job()))
     monthy = monthly_ask(question) if hasattr(gw, "json") and not named else None
 
     async def month_job() -> Dict[str, Any]:
