@@ -248,9 +248,15 @@ describe("the AI summary card (A5, S4) and its ready questions", () => {
   it("asks the approved questions on each page and answers them from the page's own figures", () => {
     const d = card("all"); expect(asks(d)).toEqual(["What if the market falls 10%?", "Which companies do I hold twice?", "How much is outside India?", "Which part is healthiest?"]);
     d.engine.open("aiq", "3"); expect(d.root.querySelector(".ans")!.textContent).toMatch(/Prism Fundamental \d+, .*Mutual Fund Score \d+.*read by cost, \d\.\d\d% a year/);
+  });
+  it("asks the approved questions on Equity, MF and ETF too", () => {
     expect(asks(card("etf"))).toEqual(expect.arrayContaining(["What do they cost me a year?", "How much follows the US?", "Which ETF moves my money most?"]));
     expect(asks(card("mf"))).toEqual(expect.arrayContaining(["Do two of my funds do one job?", "What do my funds cost me?", "Which fund ranks lowest?"]));
     expect(asks(card("equity"))).toEqual(expect.arrayContaining(["What if the market falls 10%?", "Which shares swing my list most?", "Where did my loss come from?", "Which shares score lowest?"]));
-    for (const p of PAGES) { const x = card(p); asks(x).forEach((_, i) => { x.engine.open("aiq", String(i)); expect(x.root.querySelector(".ans")?.textContent ?? "").not.toMatch(/NaN|undefined|null/); x.engine.open("aiq", String(i)); }); expect(x.errors).toEqual([]); }
+  });
+  it.each(PAGES)("%s: every answer is a whole sentence, with no gap in it", (p) => {
+    const x = card(p), n = asks(x).length; expect(n).toBeGreaterThan(1);
+    for (let i = 0; i < n; i++) { x.engine.open("aiq", String(i)); const t = x.root.querySelector(".ans")?.textContent ?? ""; expect(t.length).toBeGreaterThan(5); expect(t).not.toMatch(/NaN|undefined|null/); }
+    expect(x.errors).toEqual([]);
   });
 });
