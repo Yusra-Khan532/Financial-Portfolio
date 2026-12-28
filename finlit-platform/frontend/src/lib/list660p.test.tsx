@@ -78,3 +78,12 @@ describe("O1: a level never stands under a later day's date", () => {
     expect(olderDate(undefined, { date: "2026-12-23" })).toBeNull();
   });
 });
+
+describe("X6: nothing slides sideways at 320 px", () => {
+  it("the layout guard checks 344 and 320 px, on the pages that failed", () => {
+    const g = src("../e2e/layout_guard.mjs");
+    expect(g).toMatch(/\[1440, 1055, 768, 390, 360, 344, 320\]/);
+    for (const p of ["/dashboard", "/world/markets", "/superinvestors", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/documents"]) expect(g).toContain(`"${p}"`);
+    expect(src("styles/prism.css")).toContain("minmax(min(300px, 100%), 1fr)");
+  });
+});

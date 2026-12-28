@@ -1144,3 +1144,13 @@
 /* Task #748 (team, 18 Dec 2026, point 3): the heatmap's List view names the company first, the code on the small line; a long name ends in "…" (full name on hover). */
 .fd .fd-ht-nm a { display: inline-block; max-width: min(260px, 52vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .fd .fd-ht-nm small { font-weight: 400; }
+
+/* task #660 (X6): 320 px, a small phone or a normal one with a larger "display size": the rows wrap, the page does not slide sideways */
+@media (max-width: 345px) {
+  .fd .fd-h-act { flex-wrap: wrap; }
+  .fd .fd-setup { max-width: 100%; }
+  .fd .fd-setup-go { min-width: 0; padding-left: 8px; gap: 4px; }
+  .fd .fd-ht-tools, .fd .fd-ht-row2 { flex-wrap: wrap; }
+  .fd .fd-ht-sel { min-width: 0; max-width: 100%; }
+  .fd .fd-ht-sel select { min-width: 0; max-width: 100%; }
+}

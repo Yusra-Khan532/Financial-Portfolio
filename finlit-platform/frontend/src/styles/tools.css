@@ -440,3 +440,6 @@ section.block .tr-c p.tr-in { display: flex; align-items: flex-start; gap: 8px; 
   .cmpw .cmp-pick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; padding-bottom: 4px; }
   .cmpw .cmp-pick > * { flex: none; white-space: nowrap; }
 }
+
+/* task #660 (X6): 320 px, a small phone or a normal one with a larger "display size": the rows wrap, the page does not slide sideways */
+@media (max-width: 345px) { .scr-tools { flex-wrap: wrap; min-width: 0; } .scr-tools .scr-find { min-width: 0; } }

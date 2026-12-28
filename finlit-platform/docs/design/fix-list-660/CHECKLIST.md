@@ -54,3 +54,18 @@ Not in this group: P6 (#659), P11 (preview first), P16 (#751). The Global Desk's
 | Point | Cause | Change | Proof |
 |---|---|---|---|
 | O1 | FinEdge files the BSE indices days late, and Dhan's closing levels were dropped at midnight | The closing levels are kept until the next ones and used for every index whose FinEdge row is older; when they were not read after the bell they are asked for again until 23:00; a level older than the page's date shows its own date | test_indices_dhan (660), list660p.test; the live page on the evening after the merge |
+
+## Group 3: X6, pages that slide sideways at 320 px
+
+| Page | What was too wide | Change | Proof |
+|---|---|---|---|
+| Dashboard (40 px) | The tour and setup buttons and the heat map's scope could not wrap | They wrap at 345 px and under | Demo build at 320 and 344 px: 0 px over |
+| World markets (30 px) | The New York table's cell padding | 4 px at the sides | Built site at 320 px: 0 px over |
+| Sharpe, Sortino (16 px) | The guide's heading and button in one row | The row wraps | Demo build: 0 px over |
+| Prism report (10 px) | Chart boxes of at least 300 px | At least 300 px or the width there is | Built site; the full report needs a Gold screenshot |
+| Superinvestors (20 px) | The drop-down takes the width of the longest investor name | It may shrink | Built site with sample data; needs a Gold screenshot |
+| Research reports (62 px) | Three choices in one row | Fixed with X3 in group 1 | Built site at 320 px: 0 px over |
+| SIP calculator (14 px), home page (2 px): found on the way | Form rows; the headline's second line | They wrap | Demo build |
+
+The site header for visitors ("Start free") is 22 px too wide at 320 px; pull request 2906 (#937) already rebuilds that header, so it is checked there and not changed here.
+The team's width check is `npm run layout-guard` (`ui-check` reads colours and sizes, not widths): 344 and 320 px and the pages above are now in it.

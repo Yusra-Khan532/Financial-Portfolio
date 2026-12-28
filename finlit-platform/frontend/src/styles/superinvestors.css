@@ -246,3 +246,6 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-names { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 16px; }
 .sx-names a { display: flex; align-items: center; min-height: var(--ui-ctl-h); color: var(--text); font-size: var(--fs-14); overflow-wrap: anywhere; }
 @media (max-width: 640px) { .sx-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; } }
+
+/* task #660 (X6): a long investor name in the drop-down made the page wider than a 320 px screen */
+@media (max-width: 345px) { .sx-lab { max-width: 100%; min-width: 0; } .sx-lab .sx-sel { flex: 0 1 auto; min-width: 0; } }
