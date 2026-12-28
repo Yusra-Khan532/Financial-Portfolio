@@ -1170,7 +1170,7 @@ def test_m6_13_a_share_asked_and_not_held_is_said_first_and_a_rule_line_never_le
     # the coordinator (28 Dec 2026): revenue growth is not about the US, so it is never "what it holds"; nothing about the US held: the first
     # half and the page
     assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; FinLit Learn's page on "
-                      "Pharmaceuticals & Biotechnology is at finlitventures.com/learn/sectors/healthcare/x.") and out[2:] == [rule, held]
+                      "Pharmaceuticals & Biotechnology covers the sector" + cite) and out[2:] == [rule, held]     # the name is the link: the cite
     us = "- US sales at the four large makers that report them ranged from −23% (Dr Reddy's) to +25% (Aurobindo) in Jul–Sep 2026." + cite
     out = ladder.share_lead(["From FinLit Learn:", rule, held, us], q)
     assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; what it holds: US sales at "

@@ -5144,9 +5144,11 @@ def share_lead(lines: Sequence[str], question: str) -> List[str]:
     near = next((i for i in range(at, len(out)) if out[i].startswith("- ") and (_SHARE_FIGURE.search(body(i)) or any(r.search(body(i)) for r in about))),
                 None)
     if near is None:                                  # nothing held about it: the first half, and the page
-        page = next((m for m in (_SHARE_PAGE_CITE.search(x) for x in out) if m), None)
-        where = f"; FinLit Learn's page on {page.group(1).strip()} is at {page.group(2)}" if page else ""
-        out.insert(at, f"- FinLit doesn't hold {asked}{where}.")
+        src = next((x for x in out if _SHARE_PAGE_CITE.search(x)), None)
+        page = _SHARE_PAGE_CITE.search(src) if src else None
+        # the coordinator (28 Dec 2026): in member text the page's name is the link, never a written-out address: the line keeps the page's cite
+        where = (f"; FinLit Learn's page on {page.group(1).strip()} covers the sector " + src[_cite_at(src):].strip()) if page else ""
+        out.insert(at, f"- FinLit doesn't hold {asked}{where}" + ("" if where else "."))
         return out
     if near != at:
         out.insert(at, out.pop(near))

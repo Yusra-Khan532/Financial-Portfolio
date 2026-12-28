@@ -81,7 +81,7 @@ def answer_line(lines: Sequence[str]) -> Optional[str]:
 
 
 # M6-13 (the coordinator, 28 Dec 2026): a share asked that nothing held is about (ladder.share_lead) is answered by saying so, with the page
-_SHARE_UNHELD = re.compile(r"FinLit doesn't hold the share of [^;]{3,200}; FinLit Learn's page on [^;]{3,120} is at finlitventures\.com/learn/")
+_SHARE_UNHELD = re.compile(r"FinLit doesn't hold the share of [^;]{3,200}; FinLit Learn's page on [^;()]{3,120} covers the sector \(FinLit Learn: ")
 
 
 _SOURCES_CITE = re.compile(r"\(FinLit Learn: [^()]{0,300}? › Sources(?: and dates)?(?: ·| ›|\))")
