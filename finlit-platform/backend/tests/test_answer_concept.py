@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 from test_answer_about import HELD
 from test_answer_fill import block
@@ -32,7 +33,6 @@ def test_every_measure_with_its_own_reading_makes_a_sound_document(tid):
     t = next(x for x in glossary_terms() if x["id"] == tid)
     doc = C.term(t)
     assert D.validate(doc) == [] and len(block(doc, "table")["rows"]) == 3
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
 

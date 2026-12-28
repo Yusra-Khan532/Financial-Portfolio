@@ -1,0 +1,217 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "invit",
+  "name": "REITs and InvITs"
+ },
+ "private": false,
+ "cells": {
+  "km": {
+   "value": "2,345",
+   "unit": "text",
+   "period": "till FY25",
+   "basis": null,
+   "source": "s1",
+   "display": "2,345"
+  },
+  "raised": {
+   "value": "₹43,638 crore",
+   "unit": "text",
+   "period": "till FY25",
+   "basis": null,
+   "source": "s1",
+   "display": "₹43,638 crore"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Both are trusts that own things which earn steady money, and pass most of that cash to the people who hold their units. A REIT owns rented buildings; an InvIT owns roads, power lines and other infrastructure."
+  },
+  {
+   "kind": "scope",
+   "text": "What the two are, from FinLit's Learn pages of 11 Dec 2026 and 21 Dec 2026. FinLit describes; it doesn't advise."
+  },
+  {
+   "kind": "table",
+   "title": "A REIT beside an InvIT",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Question",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "reit",
+     "label": "REIT",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "invit",
+     "label": "InvIT",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "What it owns"
+      },
+      "reit": {
+       "text": "Mostly finished offices and malls that are rented out."
+      },
+      "invit": {
+       "text": "Roads, power lines and similar assets already in use."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Where the money comes from"
+      },
+      "reit": {
+       "text": "Rent from tenants."
+      },
+      "invit": {
+       "text": "Tolls, or fixed charges for using the lines."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What can lower it"
+      },
+      "reit": {
+       "text": "Empty space, lower rents, dearer loans."
+      },
+      "invit": {
+       "text": "Less traffic, dearer loans, or a contract that ends."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "How long it lasts"
+      },
+      "reit": {
+       "text": "A building can be let again and again."
+      },
+      "invit": {
+       "text": "Many roads are held for a set number of years, then go back to the government."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Who sets the rules"
+      },
+      "reit": {
+       "text": "SEBI"
+      },
+      "invit": {
+       "text": "SEBI"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How they pay you",
+   "items": [
+    {
+     "claim": "You are paid for each unit you hold.",
+     "meaning": "The trust collects its income, pays its costs and loan interest, and shares out most of what is left, usually every few months."
+    },
+    {
+     "claim": "The payment has parts.",
+     "meaning": "It can be interest, dividend and a return of your own money. Each part is taxed in its own way, and the trust says how much of each it paid."
+    },
+    {
+     "claim": "Money returned to you is not income earned.",
+     "meaning": "An asset with a set life is worth less as its end comes near, so part of a high payout can be your own money coming back."
+    },
+    {
+     "claim": "The unit's price moves too.",
+     "meaning": "Units trade on the exchanges like shares. When interest rates rise, steady payouts look less attractive and prices often slip."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "InvITs in India",
+   "items": [
+    {
+     "claim": "Most finished toll roads now sit in InvITs.",
+     "meaning": "The national highways authority (NHAI) alone had moved {km} km of roads into its own trust till FY25, and raised {raised} from it.",
+     "source": "s1"
+    },
+    {
+     "claim": "IndiGrid and the Power Grid InvIT own power lines.",
+     "meaning": "Both are listed on the exchanges.",
+     "source": "s3"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s3"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold what each trust paid for a unit, so it can't show their payouts side by side."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Road Assets–Toll, Annuity, Hybrid- Annuity",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/services/transport-infrastructure/road-assets-toll-annuity-hybrid-annuity"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Real Estate Investment Trusts (REITs)",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/realty/realty/real-estate-investment-trusts"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Power - Transmission",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/power/power/power-transmission"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a REIT, and how is it different from a bank deposit?"
+    },
+    {
+     "text": "What is dividend yield?"
+    }
+   ]
+  }
+ ]
+}
