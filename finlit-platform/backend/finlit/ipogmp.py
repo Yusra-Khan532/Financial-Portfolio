@@ -299,6 +299,8 @@ def keep(rec: Dict[str, Any], old: Optional[Dict[str, Any]]) -> Dict[str, Any]:
         if out.get(k) is None and old.get(k) is not None:
             out[k] = float(old[k]) if isinstance(old[k], Decimal) else old[k]
     out["listed"] = bool(rec["listed"] or old.get("listed"))
+    if old.get("listed") and not rec["listed"]:      # listed by the exchange's own file (finlit/ipobhav.py), which InvestorGain has not recorded: its day and price stay
+        out.update({k: float(old[k]) if isinstance(old[k], Decimal) else old[k] for k in ("listing_date", "listing_price") if old.get(k) is not None})
     out["history"] = join_history(_json(old.get("history")) or [], rec["history"])
     out["detail"] = fill(rec.get("detail"), _json(old.get("detail")))
     out.update(gains(out))
@@ -312,6 +314,14 @@ def no_price_yet(detail: Optional[Dict[str, Any]], today: date) -> bool:
         return False
     opens = (detail.get("timetable") or {}).get("open")
     return bool((detail.get("issue") or {}).get("withdrawn")) or not opens or date.fromisoformat(opens) > today
+
+
+def no_zero_after_close(rec: Dict[str, Any], today: date) -> Dict[str, Any]:
+    """InvestorGain sends 0 for "no figure" (NDR InvIT Trust, task #931). While bidding is open a 0 is real (the first day); after the close it is blank."""
+    close = ((rec.get("detail") or {}).get("timetable") or {}).get("close")
+    if rec.get("subscription") == 0 and close and date.fromisoformat(close) < today:
+        return {**rec, "subscription": None}
+    return rec
 
 
 def outcome(out: Dict[str, Any]) -> Dict[str, Any]:
@@ -384,7 +394,7 @@ async def refresh(store, limit: int = 100, pause_s: float = 2.0, max_minutes: fl
                         rec["detail"] = None
                     async with store.pool.acquire() as conn:
                         old = await conn.fetchrow(STORED_SQL, p["id"])
-                        rec = keep(rec, dict(old) if old else None)
+                        rec = no_zero_after_close(keep(rec, dict(old) if old else None), datetime.now(IST).date())
                         await conn.execute(UPSERT, *to_row(rec))
                     out["stored"] += 1
                     out["listed"] += int(rec["listed"])
