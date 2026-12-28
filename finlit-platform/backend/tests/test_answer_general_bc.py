@@ -1270,3 +1270,15 @@ def test_fo_expiries_name_the_learn_page_with_its_rule_never_a_date():
     assert line.startswith("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed.")
     assert "finlitventures.com/learn/economy/options-payoffs-greeks-and-sebi-fo-rules" in line and "26 May 2025" in line
     assert not any(d in line for d in ("30 Dec", "1 Jan", "2027-01"))
+
+
+def test_cmd_01_brent_takes_the_daily_series_newest_point_never_an_older_figure():
+    # the coordinator (28 Dec 2026): brent_d's newest day (22 Dec 2026, US$93.05 live) leads; an older "brent" block never stands in its place
+    from finlit.ask import ladder
+    macro = {"brent": {"value": 92.14, "date": "2026-11-11"},
+             "series": {"brent_d": {"points": [["2026-11-11", 92.14], ["2026-12-21", 92.01], ["2026-12-22", 93.05]]}}}
+    tile = next(t for t in ladder.brent_tile(None, macro)["tiles"] if t["key"] == "brent")
+    assert (tile["asOf"], tile["value"]) == ("2026-12-22", 93.05)
+    newer = {"brent": {"value": 93.4, "date": "2026-12-23"}, "series": {"brent_d": {"points": [["2026-12-22", 93.05]]}}}
+    assert next(t for t in ladder.brent_tile(None, newer)["tiles"] if t["key"] == "brent")["asOf"] == "2026-12-23"
+    assert ladder.brent_tile(None, {"series": {"brent_d": {"points": []}}}) is None

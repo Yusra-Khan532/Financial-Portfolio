@@ -2908,7 +2908,16 @@ def brent_tile(data: Optional[Dict[str, Any]], macro_data: Optional[Dict[str, An
     """The world screen with its Brent tile taken from FinLit's macro page (/api/macro "brent": the EIA daily price and its date) when the
     screen holds no Brent figure (the coordinator, 28 Dec 2026, point 3, ruling 6: CMD-01); the screen as it was otherwise. Pure: tested."""
     b = (macro_data or {}).get("brent") if isinstance(macro_data, dict) else None
-    if not isinstance(b, dict) or not isinstance(b.get("value"), (int, float)) or len(str(b.get("date") or "")) != 10:
+    b = dict(b) if isinstance(b, dict) and isinstance(b.get("value"), (int, float)) and len(str(b.get("date") or "")) == 10 else None
+    series = ((((macro_data or {}).get("series") or {}).get("brent_d") or {}).get("points") or []) if isinstance(macro_data, dict) else []
+    days = []
+    for p in series:                         # the coordinator, 28 Dec 2026: brent_d's newest point, never an older figure beside it
+        d, v = (p.get("d") or p.get("date"), p.get("v", p.get("value"))) if isinstance(p, dict) else (p[0], p[1]) if isinstance(p, (list, tuple)) and len(p) == 2 else (None, None)
+        if len(str(d or "")) >= 10 and isinstance(v, (int, float)):
+            days.append((str(d)[:10], float(v)))
+    if days and (b is None or max(days)[0] > str(b["date"])):
+        b = {"date": max(days)[0], "value": max(days)[1]}
+    if b is None:
         return data
     tiles = [t for t in ((data or {}).get("tiles") or []) if isinstance(t, dict)] if isinstance(data, dict) else []
     if any(t.get("key") == "brent" and isinstance(t.get("value"), (int, float)) for t in tiles):
