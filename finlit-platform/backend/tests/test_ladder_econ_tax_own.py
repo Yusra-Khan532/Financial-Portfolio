@@ -16,7 +16,8 @@ TAX_DOC = doc("Income tax and capital gains", [
                                       "each year free of tax.")])
 
 
-def test_tax_on_what_the_doc_covers_reads_its_own_sections():
+def test_tax_on_what_the_doc_covers_reads_its_own_sections(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     assert ladder.economy_docs(MFD_23) == [(TAX, ("what", "cg"))]
     assert ladder.economy_docs("What tax do I pay on selling shares held for two years?") == [(TAX, ("what", "cg"))]
     assert ladder.economy_docs("What is LTCG on equity?") == [(TAX, ("what", "cg"))]
@@ -35,12 +36,13 @@ def test_never_for_tax_the_doc_does_not_cover():
     assert ladder.economy_docs("What GST rates apply to cement?") == [("/learn/economy/gst-rates-and-council", ("rates", "glance", "changed"))]
 
 
-async def test_mfd_23_is_answered_from_the_income_tax_doc():
+async def test_mfd_23_is_answered_from_the_income_tax_doc(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     gw = GW({TAX: TAX_DOC})
     got = await ladder.no_model(gw, MFD_23, intro=ladder.DATA_INTRO_NO_MODEL)
     t = got["text"]
     assert got["rung"] == "data" and gw.asked[0] == TAX, (gw.asked, t)
-    assert t.index("debt funds bought on or after 1 April 2023") < t.index("12.5% after")
+    assert "debt funds bought on or after 1 April 2023" in t and "12.5% after" in t     # both parts: the explained shape leads with the rates
     assert "Income tax slabs are unchanged" not in t                       # the slabs answer another question
 
 

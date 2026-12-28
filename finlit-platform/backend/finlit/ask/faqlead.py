@@ -331,7 +331,7 @@ def _subject_asked(asked: str, held: str) -> str:
         return ""
     from .asksubject import _FIRST_CLAUSE
     first = _FIRST_CLAUSE.split(asked, maxsplit=1)[0].strip().rstrip("?,") + "?"     # the subject of what was asked first
-    s = re.sub(r"\s+(?:now|today|this year)$", "", subject_of(first), flags=re.I).strip()
+    s = re.sub(r" (?:now|today|this year)$", "", " ".join(subject_of(first).split()), flags=re.I).strip()   # blanks collapsed first (CodeQL)
     if not s or "," in s or len(s.split()) > 8 or s.split()[-1].lower() in ("of", "and", "or", "to", "the", "a", "an"):
         return ""
     from .asksubject import GENERAL, words

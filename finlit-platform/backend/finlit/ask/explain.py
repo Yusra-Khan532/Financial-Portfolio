@@ -430,9 +430,24 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
 
 # WRITER's GENERAL document (the coordinator, 27 Dec 2026): the composer's pick handed over as data, by compose() itself, so the text answer and
 # the designed document read the same pieces in the same order. Kinds are read off the line and its cite; nothing is added or reworded.
-_TAIL_CITE = re.compile(r"\s*\(((?:FinLit|[^()]{0,80}?finlitventures\.com)[^()]*)\)\s*\.?\s*$")
+def _tail_cite(body: str) -> Optional[Tuple[int, str]]:
+    """The cite that ends a line, "(FinLit ...)" or "(... finlitventures.com ...)" with no bracket inside and at most a full stop after it:
+    where it starts (its blanks before it included) and what it holds. Found by position, never by a pattern over blank runs (CodeQL)."""
+    s = body.rstrip()
+    if s.endswith("."):
+        s = s[:-1].rstrip()
+    if not s.endswith(")"):
+        return None
+    i = s.rfind("(")
+    inner = s[i + 1:-1] if i >= 0 else ""
+    if i < 0 or ")" in inner:
+        return None
+    site = inner.find("finlitventures.com")
+    if not (inner.startswith("FinLit") or 0 <= site <= 80):
+        return None
+    return len(body[:i].rstrip()), inner
 _LINK = re.compile(r"(finlitventures\.com/[^\s(),]*)")
-_ASOF = re.compile(r"·\s*([^,()]{4,30}?)\s*,\s*finlitventures")
+_ASOF = re.compile(r"·\s?([^,()]{4,30}?)\s?,\s?finlitventures")
 _FORMULA = re.compile(r"\bdivided by\b| = |÷|\bminus\b.{0,40}\bdivided\b", re.I)
 _STEPS = re.compile(r"^(?:\d{1,2}[.)] |step \d{1,2}\b)|\bfirst\b.{0,120}\bthen\b", re.I)
 _DATED = re.compile(r"\b(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{4}|FY ?\d{2,4}|Q[1-4] FY ?\d{2,4}|(?:19|20)\d{2})\b")
@@ -446,11 +461,11 @@ def piece_of(line: str, role: str) -> Dict[str, Any]:
     """One shown line as data: {"role", "kind", "text", "source", "link", "date", "doc"} (and "rows" for a table row). Pure: tested."""
     raw = str(line or "")
     body = raw[2:] if raw.startswith("- ") else raw
-    m = _TAIL_CITE.search(body)
-    cite = m.group(1).strip() if m else ""
-    text = (body[:m.start()] if m else body).strip()
+    m = _tail_cite(body)
+    cite = m[1].strip() if m else ""
+    text = (body[:m[0]] if m else body).strip()
     at = body.rfind("(FinLit")
-    if at >= 0 and body.rstrip().rstrip(".").endswith(")") and (not m or at < m.start()):
+    if at >= 0 and body.rstrip().rstrip(".").endswith(")") and (not m or at < m[0]):
         cite = body[at + 1:len(body.rstrip().rstrip(".")) - 1].strip()           # a cite holding its own brackets ("(part 1)")
         text = body[:at].strip()
     link_m = _LINK.search(cite)
@@ -467,7 +482,7 @@ def piece_of(line: str, role: str) -> Dict[str, Any]:
         kind = "formula"                     # how a measure is worked out, even under a "how to read it" heading
     elif cite and _EXPLAINS.search("(" + cite + ")"):
         kind = "definition"
-    elif "Questions people ask" in source or re.search(r"›[^›]*\?\s*$", source):
+    elif "Questions people ask" in source or ("›" in source and source.rstrip().endswith("?")):
         kind = "faq"
     elif _STEPS.search(text):
         kind = "steps"

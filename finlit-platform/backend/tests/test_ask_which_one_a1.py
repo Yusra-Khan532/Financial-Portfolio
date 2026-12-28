@@ -62,6 +62,7 @@ def test_named_or_asked_from_a_page_is_never_asked():
 
 
 def test_a_definition_part_leads_with_the_glossary_meaning(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     import finlit.ask.nearest as N
     monkeypatch.setattr(N, "have_opener", lambda q: "- CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits.")
     got = C.which_one("the bank's", "What is the bank's CASA ratio, and why does it matter?")["text"]       # BNK-08

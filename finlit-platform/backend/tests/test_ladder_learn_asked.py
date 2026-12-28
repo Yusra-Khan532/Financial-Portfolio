@@ -1,4 +1,4 @@
-"""The coordinator (27 Dec 2026, live on 25 Dec with the explained answers off as on): a Learn line of the open search goes out only when it
+"""The coordinator (27 Dec 2026; since the ruling of 28 Dec 2026 with the explained answers on only): a Learn line of the open search goes out only when it
 speaks of what was ASKED, not only of the subject the question names. Nothing on the point: the honest reply, with the nearest page. Three
 questions from the owner's run and ten near misses whose right lines stay. Learn pieces are invented for the test."""
 import pytest
@@ -62,7 +62,8 @@ def switch(request, monkeypatch):
 
 
 @pytest.mark.parametrize("q,p", THREE)
-async def test_a_learn_line_only_on_the_subject_named_does_not_go_out(switch, q, p):
+async def test_a_learn_line_only_on_the_subject_named_does_not_go_out(monkeypatch, q, p):
+    monkeypatch.setenv(explain.ENV, "on")       # this branch's rule runs with the explained answers on only (the ruling, 28 Dec 2026)
     got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert p["text"] not in got["text"], got["text"]
     assert got["rung"] == "have" and pages_on_subject(got, q)                # the honest reply, its pages on the subject only
@@ -127,7 +128,7 @@ class CompanyGW(GW):
 
 async def test_a_named_company_s_figure_is_answered_from_its_statements_when_the_learn_lines_go(monkeypatch):
     from finlit.ask import companies as C
-    monkeypatch.delenv(explain.ENV, raising=False)
+    monkeypatch.setenv(explain.ENV, "on")       # this branch's rule runs with the explained answers on only (the ruling, 28 Dec 2026)
     C._cache.update(at=0.0, names=[], symbols=set(), codes={})
     got = await ladder.no_model(CompanyGW([VEGA_LEARN]), "How much debt does Vega Motors have, and can it service it?", named=["VEGA"],
                                 intro=ladder.DATA_INTRO_NO_MODEL)

@@ -394,7 +394,8 @@ def test_an_outlook_is_never_an_explanation(q):
     assert "an explanation of" not in D.to_text(G.honest(q, [])).split("\n")[0]
 
 
-def test_a_long_answer_is_cut_but_its_frame_never():
+def test_a_long_answer_is_cut_but_its_frame_never(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     # BNK-16 (run 6): the cut at TEXT_WORDS fell inside "FinLit answers this as: "...?"", which was then framed twice and read as not held
     from finlit.ask import ladder
     long = " ".join(["Up to ₹5 lakh per depositor per bank, principal and interest together, by the DICGC."] * 12)
@@ -711,7 +712,8 @@ def test_a_figure_asked_and_not_held_is_named_before_the_meaning():
     assert reported_line("How much is spending rising?") in ("", "FinLit doesn't hold how much spending is rising.")
 
 
-def test_a_fund_figure_asked_of_this_fund_asks_which_fund_first():
+def test_a_fund_figure_asked_of_this_fund_asks_which_fund_first(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     # MFD-16: "What is this fund's expense ratio, and ...": the question back leads; a meaning asked of another term still leads (BNK-08)
     from finlit.ask import clarify
     q = "What is this fund's expense ratio, and what does it cost me over 20 years?"
@@ -916,7 +918,8 @@ def test_past_a_weak_verb_its_object_is_the_head_asked():
     assert head_noun("How has the rupee moved against the dollar this year?") == "rupee"
 
 
-def test_a_rules_question_in_plain_words_gets_the_name_s_glossary_meaning():
+def test_a_rules_question_in_plain_words_gets_the_name_s_glossary_meaning(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     # the coordinator's read of run 8 (2b, BNK-19): "What are the Basel III capital rules in plain words?" led with an AT1 bond line
     from finlit.ask import ladder as L
     q = "What are the Basel III capital rules in plain words?"

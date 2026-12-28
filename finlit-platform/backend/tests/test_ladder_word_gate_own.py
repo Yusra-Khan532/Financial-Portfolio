@@ -8,13 +8,15 @@ ECO_01 = "What was India's GDP growth last quarter, and what drove it?"
 GDP_FAQ = {"doc": "GDP and GVA", "heading": "How fast did India grow in Jul–Sep 2026?", "text": "7.9% in real terms, up from 7.8% in Apr–Jun."}
 
 
-def test_an_acronym_and_a_family_reach_the_page_that_answers():
+def test_an_acronym_and_a_family_reach_the_page_that_answers(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     assert ladder.relevant([GDP_FAQ], ECO_01) == [GDP_FAQ]          # gdp, grow, quarter (Jul–Sep): 3 of 5
     junk = {"doc": "Footwear", "heading": "Demand", "text": "Footwear demand grew last year."}
     assert ladder.relevant([junk], ECO_01) == []                      # grow and last only
 
 
-def test_acronyms_match_whole_and_count_once():
+def test_acronyms_match_whole_and_count_once(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
     w = ladder.gate_words("Compare PPF, EPF, NPS and ELSS on return, lock-in and tax.")
     assert set(w) == {"compare", "return", "lock-in", "PPF", "EPF", "NPS", "ELSS"} and ladder.gate_need(w) == 2   # the schemes: one word
     gva = {"doc": "GDP and GVA", "heading": "What is the difference?", "text": "GVA is output by sector; GDP adds product taxes."}
