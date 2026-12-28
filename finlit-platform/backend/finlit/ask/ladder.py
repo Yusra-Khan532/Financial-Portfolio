@@ -4724,6 +4724,53 @@ def _meaning_once(gap: Optional[str], lines: Sequence[str]) -> List[str]:
     return [x for k, x in enumerate(out) if not (k > 0 and not x.strip() and not out[k - 1].strip())]
 
 
+_FIG_YEAR = re.compile(r"(?<!Jan )(?<!Feb )(?<!Mar )(?<!Apr )(?<!May )(?<!Jun )(?<!Jul )(?<!Aug )(?<!Sep )(?<!Oct )(?<!Nov )(?<!Dec )"
+                       r"\b(?:in|for|during|by|of)\s(?:FY\s?|calendar\s|the year\s)?(20\d{2})\b(?![-–/]\d)")
+
+
+def _figure_year(line: str) -> Optional[int]:
+    """The newest year a Learn line gives a figure for ("in 2019", "for 2025"), read before its cite; a source's month and year ("October
+    2026") or a range ("2024-25") is no figure's year. None when it names none or holds no figure."""
+    said = line[:_cite_at(line)]
+    if not re.search(r"\d(?:[\d.,]*)\s?%|\d[\d.,]*\s(?:crore|lakh|billion|million|trillion)", said):
+        return None
+    years = [int(m.group(1)) for m in _FIG_YEAR.finditer(said)]
+    return max(years) if years else None
+
+
+def newest_year_leads(lines: Sequence[str], question: str) -> List[str]:
+    """The newest year FinLit holds leads (the coordinator, 28 Dec 2026, FIS-07: B72's comparison section gave India's debt "76.5% of GDP in
+    2019" as line one, while the same doc's "At a glance" holds 84.3% for 2025). When a later Learn line from the SAME doc speaks of the
+    question's subject and gives a figure for a newer year than the leading Learn line, it moves up to lead; nothing is taken out. A FAQ line
+    is never moved or passed over (its own rules lead it). Pure: tested."""
+    from .asksubject import speaks_of_question, subject
+    out = list(lines)
+    learn = [i for i, x in enumerate(out) if x.startswith("- ") and _LEARN_LINE in x and not x.rstrip().endswith(":")]
+    if len(learn) < 2 or faq_question_of(out[learn[0]]):
+        return out
+    subj = subject(question)
+    if not subj:
+        return out
+    lead = out[learn[0]]
+    doc = re.search(r"finlitventures\.com(/learn/[^\s#),]+)", lead)
+    y0 = _figure_year(lead)
+    if not doc or y0 is None or not speaks_of_question(lead[:_cite_at(lead)], question, subj):
+        return out
+    best = None
+    for i in learn[1:]:
+        x = out[i]
+        if faq_question_of(x) or f"finlitventures.com{doc.group(1)}" not in x:
+            continue
+        y = _figure_year(x)
+        if y is not None and y > y0 and speaks_of_question(x[:_cite_at(x)], question, subj) and (best is None or y > best[1]):
+            best = (i, y)
+    if best is None:
+        return out
+    moved = out.pop(best[0])
+    out.insert(learn[0], moved)
+    return out
+
+
 def subject_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """The line that leads speaks of what was asked (the coordinator, 27 Dec 2026: no answer made of something else): while the first point is
     a Learn line that is no FAQ and carries no word of the question's subject (asksubject, a later clause counting), it goes, up to three
@@ -4927,8 +4974,46 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     from . import explain
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
-        got["text"] = _no_dash(member_words(got["text"]))
+        got["text"] = _no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question)
     return got
+
+
+def _no_heading_lead(text: str) -> str:
+    """Line one is never a heading that ends in ":" over the points that hold the figures (the coordinator, 28 Dec 2026, MKT-21: "From FinLit's
+    index prices (...); they describe the latest levels, not where they go next:" stood where India VIX's 14.77 belongs). With a figure in
+    the first point under it, that point opens the reply and the heading follows it, as the scope line it is, ending in a full stop; nothing
+    is taken out. Pure: tested."""
+    lines = (text or "").split("\n")
+    at = next((i for i, x in enumerate(lines) if x.strip()), None)
+    if at is None or not lines[at].rstrip().endswith(":") or lines[at].startswith("- "):
+        return text
+    nxt = next((i for i in range(at + 1, len(lines)) if lines[i].strip()), None)
+    if nxt is None or nxt != at + 1 or not lines[nxt].startswith("- ") or not re.search(r"\d", lines[nxt]):
+        return text
+    head = lines[at].rstrip()[:-1].rstrip() + "."
+    return "\n".join(lines[:at] + [lines[nxt][2:], "", head] + lines[nxt + 1:])
+
+
+def _no_bold_lead(text: str, question: str = "") -> str:
+    """Line one never opens with ANOTHER question in bold (the coordinator, 28 Dec 2026: ECO-07 asked last month's CPI and opened on "**Why
+    did inflation cross 6% in October 2026?**", MFD-24 on a rebalancing FAQ): it reads answer first, then which question that answer is
+    written for, in faqlead's own frame, then its cite. A FAQ that answers the question asked (faqlead.straight) keeps its bold question:
+    that is the straight answer's own form. The rest of the reply is unchanged. Pure: tested."""
+    lines = (text or "").split("\n")
+    at = next((i for i, x in enumerate(lines) if x.strip()), None)
+    if at is None:
+        return text
+    m = re.match(r"(- )?\*\*([^*\n]{3,300}?\?)\*\*\s+(\S.*)$", lines[at])
+    if not m or (question and _faqlead_straight(question, m.group(2), m.group(3))):
+        return text
+    body = m.group(3)
+    cut = _cite_at(body)
+    said, cite = body[:cut].rstrip(), body[cut:]
+    if not said:
+        return text
+    said = said if said.endswith((".", "?", "!", "…")) else said + "."
+    lines[at] = f"{m.group(1) or ''}{said} {CLOSEST_QUESTION.format(ask=m.group(2))}{cite}"
+    return "\n".join(lines)
 
 
 def _no_dash(text: str) -> str:
@@ -5032,6 +5117,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         if not who:                                                           # a company's line never leads a question naming none (NEW-14)
             lines, company_lines = await company_line_lead(gw, lines, question, until)
             lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
+            lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
             not_asked = not_asked + company_lines + off_lead_lines
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"

@@ -1407,6 +1407,12 @@ def reported(clause: str) -> str:
         return c[:1].lower() + c[1:]                               # already in reported order: "how much TDS is deducted ...", "which companies saw ..."
     if re.match(r"^(?i:how\s(?:much|many))\s\S+(?:\s\S+){0,3}?\s(?:is|are|was|were)\s\w+ed\b", c):
         return c[:1].lower() + c[1:]                               # "how much TDS is deducted on ...": already in reported order
+    m = re.match(r"^((?i:how\s(?:much|many)))\s(is|are|was|were)\s(the\s[^,?]{1,40}?|[A-Z][\w&.-]*(?:'s)?(?:\s[^,?]{1,30}?)?)\s(\w{3,30}ing)\b(.*)$", c)
+    if m and not re.search(r"\b\w{3,}ing\b", m.group(3)):
+        return f"{m.group(1).lower()} {m.group(3)} {m.group(2)} {m.group(4)}{m.group(5)}"   # FIS-03: "how much the government is spending on ..."
+    m = re.match(r"^((?i:which)\s[a-z][^?,]{1,40}?)\sdid\s((?:a|an)\s[^?]{2,80})$", c)
+    if m and m.group(2).split()[-1].lower() not in _BASE_VERBS:   # "which company did a fund buy": "did" is an auxiliary there, never turned
+        return c[:1].lower() + c[1:]                               # VCS-15: "which startups did a down round": "did" is the verb, reported as asked
     m = re.match(r"^(?i:should)\s(?i:i|we|one)\s(\w+)\s(.+)$", c)
     if m:
         return f"whether to {m.group(1)} {m.group(2)}"

@@ -623,3 +623,84 @@ def test_mark_passed_never_loses_a_word():
     got = mark_passed("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends.", date(2026, 12, 28))
     assert got.startswith("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026") and got.endswith("After 1.5 years, it ends.")
     assert got != "The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends."
+
+
+_FIS_Q = "What is India's general government debt to GDP?"
+_FIS_OLD = ("- India's General government deficit is among the larger ones; its debt below theirs. India's deficit was 7.8% and its debt 76.5% of "
+            "GDP in 2019. Source: IMF, World Economic Outlook, October 2026. (FinLit Learn: Why rating agencies watch a country's fiscal deficit › "
+            "India beside other economies · 27 Dec 2026, finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp)")
+_FIS_NEW = ("- A deficit adds to debt and its servicing cost. India's general government deficit was 7.4% of GDP in 2025, with debt at 84.3% "
+            "(IMF). (FinLit Learn: Why rating agencies watch a country's fiscal deficit › At a glance · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#glance)")
+_FIS_GDP = ("- GDP is the value of everything produced in India in a quarter. (FinLit Learn: GDP and GVA › What it measures · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/gdp-and-gva#what)")
+
+
+def test_the_newest_held_year_leads():
+    # the coordinator (28 Dec 2026, FIS-07): B72's 2019 comparison led while its own "At a glance" holds 84.3% for 2025
+    from finlit.ask import ladder
+    assert ladder._figure_year(_FIS_OLD) == 2019 and ladder._figure_year(_FIS_NEW) == 2025      # "October 2026" is a source's date
+    got = ladder.newest_year_leads(["From FinLit Learn:", _FIS_OLD, _FIS_GDP, _FIS_NEW], _FIS_Q)
+    assert got == ["From FinLit Learn:", _FIS_NEW, _FIS_OLD, _FIS_GDP]                              # moved up, nothing taken out
+    # near misses: a newer line from another doc, an older later line, a FAQ that leads: all left as they are
+    other = _FIS_NEW.replace("fiscal-deficit-and-sovereign-ratings#glance", "public-debt#glance")
+    assert ladder.newest_year_leads(["From FinLit Learn:", _FIS_OLD, other], _FIS_Q) == ["From FinLit Learn:", _FIS_OLD, other]
+    assert ladder.newest_year_leads(["From FinLit Learn:", _FIS_NEW, _FIS_OLD], _FIS_Q) == ["From FinLit Learn:", _FIS_NEW, _FIS_OLD]
+    faq = _FIS_OLD.replace("› India beside other economies ·", "› Questions people ask › How big is India's debt? ·")
+    assert ladder.newest_year_leads(["From FinLit Learn:", faq, _FIS_NEW], _FIS_Q) == ["From FinLit Learn:", faq, _FIS_NEW]
+    assert ladder._figure_year("- The 2024-25 budget. (FinLit Learn: x · 27 Dec 2026, x)") is None
+
+
+def test_line_one_never_opens_with_a_bold_faq_question():
+    # the coordinator (28 Dec 2026): ECO-07, MFD-24 opened "**Why did inflation cross 6% in October 2026?** Mainly food: ..."
+    from finlit.ask.ladder import _no_bold_lead
+    t = ("**Why did inflation cross 6% in October 2026?** Mainly food: food inflation rose to 8.94%. (FinLit Learn: CPI › Questions people ask › "
+         "Why did inflation cross 6% in October 2026? · 27 Dec 2026, x)\n\n1. What it means\n- **Bold** later stays.")
+    got = _no_bold_lead(t, "What was India's CPI inflation last month, and what drove food inflation?")
+    assert _no_bold_lead(t, "Why did inflation cross 6% in October 2026?") == t           # the FAQ asked word for word keeps its bold question
+    assert got.startswith('Mainly food: food inflation rose to 8.94%. FinLit answers this as: "Why did inflation cross 6% in October 2026?" (FinLit Learn:')
+    assert not got.startswith("**") and got.endswith("\n\n1. What it means\n- **Bold** later stays.")
+    # near misses: a plain line one, a bold word that is no question, and bold further down: unchanged
+    for x in ("Plain line.\n**Q?** x", "**Note** the rate is 6%.", "- Plain point. (FinLit Learn: x)"):
+        assert _no_bold_lead(x) == x
+
+
+def test_a_heading_over_the_figures_never_stands_as_line_one():
+    # the coordinator (28 Dec 2026, MKT-21): line one ended in ":" and the VIX figure sat under it
+    from finlit.ask.ladder import _no_heading_lead
+    t = ("From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:\n"
+         "- INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n- What a reading means: x.")
+    assert _no_heading_lead(t) == ("INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n\nFrom FinLit's index prices "
+                                   "(finlitventures.com/indices); they describe the latest levels, not where they go next.\n- What a reading means: x.")
+    # near misses: no figure in the point under it, a gap before the point, no colon: unchanged
+    for x in ("Heading:\n- no figure here", "Heading:\n\n- 14.77 on 19 Oct", "Line one 14.77.\n- 2 more"):
+        assert _no_heading_lead(x) == x
+
+
+def test_these_two_funds_ask_which_funds():
+    # MFD-08: "these two funds" named none, and a tool's blurb answered
+    from finlit.ask import clarify
+    assert clarify.unanchored("How much do these two funds' portfolios overlap?", [], None) == "these two funds"
+    assert clarify.which_one("these two funds")["text"].startswith("Which funds do you mean?")
+    assert clarify.unanchored("How much do two funds' portfolios usually overlap?", [], None) in (None, "")
+
+
+def test_a_figure_asked_and_not_held_is_named_before_the_meaning():
+    # the coordinator (28 Dec 2026, definition rule): FIS-03, VCS-15 led with the Glossary's meaning, the asked figure not held
+    from finlit.ask.answergeneral import reported_line
+    assert reported_line("How much is the government spending on capital expenditure, and how much has it spent so far?") == \
+        "FinLit doesn't hold how much the government is spending on capital expenditure."
+    assert reported_line("Which startups did a down round this year, and why?") == "FinLit doesn't hold which startups did a down round this year."
+    # near misses: "did" an auxiliary before a base verb is not turned; a meaning asked is not "not held"
+    assert reported_line("Which company did a fund buy?") == ""
+    assert reported_line("How much is spending rising?") in ("", "FinLit doesn't hold how much spending is rising.")
+
+
+def test_a_fund_figure_asked_of_this_fund_asks_which_fund_first():
+    # MFD-16: "What is this fund's expense ratio, and ...": the question back leads; a meaning asked of another term still leads (BNK-08)
+    from finlit.ask import clarify
+    q = "What is this fund's expense ratio, and what does it cost me over 20 years?"
+    got = clarify.which_one("this fund", q)["text"]
+    assert got.startswith("Which fund do you mean?")
+    b = clarify.which_one("the bank's", "What is the bank's CASA ratio, and why does it matter?")["text"]
+    assert b.startswith("- CASA ratio:")

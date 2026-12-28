@@ -153,7 +153,7 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
 # COM-31 (h2h run 6, the coordinator 23 Dec 2026): "Have FIIs or mutual funds been buying or selling this stock?" asked with no company named and
 # from no company's page points at a company it never names; FinLit's own path answered with Learn lines about flows in general (a guess). It now
 # asks which one, in one short line, without a model and without counting a question: the member names it or asks from the company's page.
-_UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
+_UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(?:(?:two|three|four|both)\s+)?(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
                          re.I)
 _WHICH = {"company": "company", "companies": "companies", "stock": "company", "stocks": "companies", "share": "company", "shares": "companies",
           "scheme": "fund", "schemes": "funds", "fund": "fund", "funds": "funds", "bank": "bank", "insurer": "insurer", "ipo": "IPO"}
@@ -230,7 +230,9 @@ def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
     """The short question back for an unanchored question, with the page to ask from. With a definition part asked ("What is merger arbitrage,
     and ...", "..., and why does it matter?"), the Glossary's meaning leads (the coordinator, 27 Dec 2026: DEA-14, BNK-08). Pure: tested."""
     meaning = None
-    if question and _DEFINES.search(question):
+    first = re.split(r",\s{0,2}(?:and|but)\s", question or "", maxsplit=1)[0]
+    own = bool(phrase) and phrase.lower() in first.lower() and not re.search(r"\bwhy (?:does|do) (?:it|this|they) matter\b", question or "", re.I)
+    if question and _DEFINES.search(question) and not own:      # MFD-16: "What is this fund's expense ratio": a figure of the fund, not a meaning
         try:
             from .nearest import have_opener
             meaning = have_opener(question)
@@ -239,6 +241,14 @@ def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
     got = _which_one(phrase)
     if meaning:
         got = {**got, "text": meaning + "\n\n" + got["text"]}
+    elif own and question and _DEFINES.search(question):       # the definition rule: the question back leads, the meaning follows it
+        try:
+            from .nearest import have_opener
+            after = have_opener(question)
+        except Exception:  # noqa: BLE001
+            after = None
+        if after:
+            got = {**got, "text": got["text"] + "\n\n" + after}
     return got
 
 
