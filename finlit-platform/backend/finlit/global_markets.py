@@ -8,8 +8,8 @@ figure (`source`, `delay`, `as_of`).
 
 Where the figures come from: the world data store (world/markets.py, table world_quotes_daily), filled every hour by the `world-markets` job:
   * S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225: FRED's daily closes;
-  * FTSE 100, DAX, CAC 40, Hang Seng, Shanghai Composite and gold: Twelve Data when its key is set, else EODHD (the FTSE 100 through a fund that
-    tracks it, labelled so), daily closes (world/quotes.py);
+  * FTSE 100: the index level World markets stores (world/screen.py), else Twelve Data;
+  * DAX, CAC 40, Hang Seng, Shanghai Composite and gold: Twelve Data when its key is set, else EODHD, daily closes (world/quotes.py);
   * Brent and WTI: EIA, then FRED's copy; the dollar index and the euro: the Federal Reserve's H.10, then FRED's copy; the US 10-year and 2-year
     yields: the Federal Reserve's H.15, the US Treasury, then FRED's copy (world/series.py);
   * the rupee: FBIL's daily reference rate (the macro job), with FRED's copy of the Federal Reserve's rate for the days before it.
@@ -67,9 +67,10 @@ SERIES: List[Dict[str, Any]] = [
     _ix("sp500", "S&P 500", "US", _chain((FRED_IX,), "sp500"), *NY),
     _ix("nasdaq", "Nasdaq Composite", "US", _chain((FRED_IX,), "nasdaq"), *NY),
     _ix("dow", "Dow Jones", "US", _chain((FRED_IX,), "dow"), *NY),
-    # The FTSE 100 index has no closes on EODHD's free plan, so the row shows a fund that tracks it, said as such (the founder, 22 Nov 2026: "use
-    # the labelled tracker fund for FTSE 100"). Its moves follow the index; its price is the fund's. Twelve Data (when its key is set) gives the index.
-    _ix("ftse", "FTSE 100", "Europe", (("twelvedata-free", "ftse"), ("eodhd-free", "ftse_isf"), ("eodhd-free", "ftse_vuke")),
+    # Task #660 (O2, 28 Dec 2026): the index level itself, from the daily closes World markets stores (world/screen.py, Yahoo's ^FTSE), else Twelve
+    # Data. Before, a fund that tracks it stood in (22 Nov 2026, when no index level was stored) and its price, 1,063 pence, read as the index
+    # (10,938). The fund is no longer in the chain: with no index level the row is a dash with its reason.
+    _ix("ftse", "FTSE 100", "Europe", (("yahoo-chart", "ftse"), ("twelvedata-free", "ftse")),
         "London", 51.51, -0.13, "Europe/London", ("08:00", "16:30")),
     _ix("dax", "DAX", "Europe", _chain(MARKET, "dax"), "Frankfurt", 50.11, 8.68, "Europe/Berlin", ("09:00", "17:30")),
     _ix("cac", "CAC 40", "Europe", _chain(MARKET, "cac"), "Paris", 48.86, 2.35, "Europe/Paris", ("09:00", "17:30")),

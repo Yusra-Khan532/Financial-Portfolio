@@ -120,7 +120,7 @@ function Cell({ i, cell, view, bundles, active, onActive, onChange, onDrop, onRe
   const units = (k: number): UnitId => (tf === "change" && ok[k]?.mt.kind === "amount" ? "pct" : ok[k]?.mt.unit);
 
   let body: React.ReactNode = null;
-  if (rs.length === 0) body = <div className="gx-empty"><Icon name="line" /><b>Drop a metric here</b><span>Tick a measure in the list on the left; it is added to the chart you have selected.</span></div>;
+  if (rs.length === 0) body = <div className="gx-empty"><Icon name="line" /><b>Drop a metric here</b><span>Tick a measure in the list; it is added to the chart you have selected.</span></div>;
   else if (bad && ok.length === 0) body = <div className="gx-note"><b>{bad.ex.status === "loading" ? "Loading…" : bad.ex.status === "locked" ? `${bad.mt.label} is part of ${partOf(bad.mt.tier)}.` : bad.ex.status === "unsupported" ? `${bad.mt.label} is not available for ${isIndexSym(bad.sym) ? "an index" : "a company"}. ${bad.ex.note ?? ""}` : bad.ex.status === "noperiod" ? `${bad.mt.label} is reported once a year. Switch to Annual to see it.` : bad.ex.status === "error" ? bad.err ?? "Could not load the data." : `No ${bad.mt.label} figures for ${isIndexSym(bad.sym) ? indexCode(bad.sym) : bad.sym}.`}</b>{bad.ex.status === "locked" && <button className="btn" onClick={() => upgrade(bad.mt.tier, `${bad.mt.label} history`)}>Unlock</button>}</div>;
   else if (!chk.ok) body = <div className="gx-note"><b>{CHART_LABEL[cell.chart]} does not fit this data</b><span>{chk.why}.</span><button className="btn ghost" onClick={() => asSet({ chart: comp ? "pie" : "line" })}>Show as {comp ? "pie" : "line"}</button></div>;
   else if (w > 0) {

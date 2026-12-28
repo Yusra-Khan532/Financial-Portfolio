@@ -40,6 +40,7 @@ import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 import { partOf } from "../lib/planNames";
 import { capFirst } from "../lib/dots";
 import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
+import { touchWords } from "../lib/touchWords";
 export type HeadCount = { n: number; label: string; tone: "red" | "amb" | "pos" };
 /** Task #312 (developer file 20, the check): "above its 200-day average, which suggests the longer trend is healthy" sat beside FinLit's long-term view
  *  of a downtrend (Reliance, 22 Nov: −32, "Bounce in a downtrend"). Above the 200-day average while the 50-day average is still below it is a rise after a
@@ -124,7 +125,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
   };
   return (
     <section className="block">
-      <SectionHead id="price" no="Price & technicals" icon="line" tier="basic" sub="Intraday bars from Dhan for 1D, 5D and 1M; daily closes up to one year, weekly closes beyond. Hover the chart for detail." simple={((intra && idata?.series && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Since the open {idata.sessions.length > 1 ? "of " + istDay(idata.sessions[0]) : "on " + istDay(idata.session ?? "")}, the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 2)}%.</> } : (!intra && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Over this period the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 1)}%.{t?.vsEma200Pct != null && <> It trades {nf(Math.abs(t.vsEma200Pct), 1)}% {t.vsEma200Pct < 0 ? "below" : "above"} its 200-day average, {longTrend(t)}.</>}</> } : null)} />
+      <SectionHead id="price" no="Price & technicals" icon="line" tier="basic" sub={touchWords("Intraday bars from Dhan for 1D, 5D and 1M; daily closes up to one year, weekly closes beyond. Hover the chart for detail.")} simple={((intra && idata?.series && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Since the open {idata.sessions.length > 1 ? "of " + istDay(idata.sessions[0]) : "on " + istDay(idata.session ?? "")}, the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 2)}%.</> } : (!intra && chg != null) ? { tone: chg >= 0 ? "good" : "warn", text: <>Over this period the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 1)}%.{t?.vsEma200Pct != null && <> It trades {nf(Math.abs(t.vsEma200Pct), 1)}% {t.vsEma200Pct < 0 ? "below" : "above"} its 200-day average, {longTrend(t)}.</>}</> } : null)} />
       <div className="grid g3">
         <div className="card acc acc-key span2">
           <div className="stats">

@@ -59,7 +59,7 @@ FinLit shows data to its members on a commercial website. A source is usable onl
 
 ## Already on the site: the dashboard's Global Markets tracker (task #294, `backend/finlit/global_markets.py`, /markets)
 
-It shows S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED, and DAX, CAC 40, Hang Seng, Shanghai, FTSE 100 (through a tracker fund) and
+It shows S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED, and DAX, CAC 40, Hang Seng, Shanghai, FTSE 100 (the index level World markets stores, since task #660; before, a tracker fund) and
 gold through Twelve Data or EODHD free keys. **Flag for the founder (not changed here):** on FRED those four index series carry their owners'
 copyright notes (S&P Dow Jones Indices, Nasdaq, Nikkei), which FRED's terms say need the owner's permission beyond personal use; and the free plans
 of Twelve Data and EODHD are for personal or internal use. Global cues does not repeat those rows; it links to /markets for index levels.

@@ -20,7 +20,6 @@ const CorrectionsPage = lazy(() => import("./pages/Trust").then((m) => ({ defaul
 const DataSourcesPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.DataSourcesPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
-const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
 const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
 const Why = lazy(() => import("./pages/Why").then((m) => ({ default: m.Why })));
 const Contact = lazy(() => import("./pages/Contact").then((m) => ({ default: m.Contact })));
@@ -299,7 +298,7 @@ export default function App() {
           <Route path="plans" element={<PlansPage />} />
           <Route path="pricing" element={<Navigate to="/plans" replace />} />
           <Route path="faq" element={<FaqsPage />} />
-          <Route path="services" element={<Services />} />
+          <Route path="services" element={<Navigate to="/contact" replace />} />{/* task #660 (O7): hidden until the legal adviser has read it (seo.TEMPORARY); pages/Services.tsx is kept */}
           <Route path="about" element={<About />} />
           <Route path="mcp" element={<ConnectAIPage />} />
           <Route path="why-we-exist" element={<Why />} />

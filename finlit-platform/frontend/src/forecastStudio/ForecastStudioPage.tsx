@@ -31,6 +31,7 @@ import { AssumptionsPanel, EpsFormula, GuessEps, MethodsPanel, ModelNote, YearTa
 import { Switcher, initials } from "./Switcher";
 import { Select, Tip } from "./ui";
 import "./studio.css";
+import { touchWords } from "../lib/touchWords";
 
 const LINKS = (sym?: string): [string, string][] => [["Company report", sym ? `/stocks/${encodeURIComponent(sym)}` : "/research"], ["Compare", "/compare"], ["DCF calculator", "/dcf-calculator"]];
 
@@ -249,7 +250,7 @@ export function OutlookPage() {
             <button key={m.key} type="button" className={`fcs-lg${hoverMethod === m.key ? " on" : ""}`} onMouseEnter={() => setHoverMethod(m.key)} onMouseLeave={() => setHoverMethod(null)} onFocus={() => setHoverMethod(m.key)} onBlur={() => setHoverMethod(null)}><i style={{ background: m.color }} />{m.label}</button>
           ))}</div>
         )}
-        <div className="fcs-hint fcs-mt8">Hover the chart to read any year. {mode === "own" ? "Change your numbers on the right." : "Hover a method to see its own line."}</div>
+        <div className="fcs-hint fcs-mt8">{touchWords("Hover the chart to read any year.")} {mode === "own" ? "Change your numbers in the “Your assumptions” boxes." : touchWords("Hover a method to see its own line.")}</div>
         {mode !== "own" && g && g.clipped.length > 0 && <div className="fcs-hint fcs-mt4">The range for {g.clipped.join(", ")} goes beyond the chart; see the table.</div>}
         {mode !== "own" && noRange.length > 0 && <div className="fcs-hint fcs-mt4">No range for {noRange.map((r) => r.y).join(", ")}: {noRange[0][`${metric}Why` as const]}</div>}
       </div>

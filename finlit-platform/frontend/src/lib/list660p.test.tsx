@@ -4,6 +4,13 @@ import { readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useRef, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router";
+import OREV from "../forecastStudio/__fixtures__/ol722-TCS-revenue-mid.json";
+import { GrowthModel } from "../forecastStudio/GrowthModel";
+import SIP from "../sippulse/fixture550.json";
+import { mountSipPulse, type SipPulseData } from "../sippulse/engine.js";
+import { touchWords } from "./touchWords";
 import { useCloseOutside } from "./closeOutside";
 import { fundListName } from "./displayName";
 import { olderDate } from "./indices";
@@ -85,5 +92,83 @@ describe("X6: nothing slides sideways at 320 px", () => {
     expect(g).toMatch(/\[1440, 1055, 768, 390, 360, 344, 320\]/);
     for (const p of ["/dashboard", "/world/markets", "/superinvestors", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/documents"]) expect(g).toContain(`"${p}"`);
     expect(src("styles/prism.css")).toContain("minmax(min(300px, 100%), 1fr)");
+  });
+});
+
+describe("task #660, Group 4 (the owner's decisions of 27 Dec 2026)", () => {
+  it("O7: no menu, footer or route opens Services; the page's code is kept", () => {
+    for (const f of ["lib/nav.ts", "components/Layout.tsx"]) expect(src(f), f).not.toContain('"/services"');
+    expect(src("App.tsx")).toContain('<Route path="services" element={<Navigate to="/contact" replace />} />');
+    expect(src("pages/Services.tsx")).toContain("export function Services()");
+  });
+  it("O8: no file of the page holds a weight or points a member to one", () => {
+    expect(src("lib/outlook.ts")).not.toMatch(/co_1y: \d/);
+    expect(src("forecastStudio/content.ts")).not.toContain("its weight");
+    const forecast = src("content/pageFaqs.ts").split("\n").filter((l) => /growth model/i.test(l)).join(" ");
+    expect(forecast).not.toMatch(/weight/i);
+  });
+  const props = (d: object) => ({ horizon: "mid" as const, model: { revenue: d as never, profit: undefined }, mine: { revenue: undefined, profit: undefined }, own: { revenue: {}, profit: {} }, loading: false, onRate: () => {}, onReset: () => {} });
+  const wrap = (d: object) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><GrowthModel {...props(d)} /></MemoryRouter></QueryClientProvider>).container.textContent ?? "";
+  it("O8: a member's table has the inputs, their figures and the final rate, and no weight; an administrator's is as it was", () => {
+    const admin = wrap(OREV);
+    expect(admin).toContain("Weight used"); expect(admin).toContain("Adds"); expect(admin).toContain("Weights shown"); expect(admin).toContain("The weights are the team's starting values");
+    cleanup();
+    const full = OREV as unknown as { rate: { ratePct: number; rows: Record<string, unknown>[] } };
+    const rows = full.rate.rows.map(({ weightPct: _w, effectiveWeightPct: _e, contributionPts: _c, ...r }) => r);
+    const mine = wrap({ ...full, weights: undefined, defaultWeights: undefined, rate: { ...full.rate, weightLeftPct: undefined, rows } });
+    expect(mine).not.toMatch(/weight|Adds|NaN|undefined/i);
+    expect(mine).toContain("Company or sector figure"); expect(mine).toContain("Your rate"); expect(mine).toContain("Growth rate used, a year");
+    expect(mine).toContain(full.rate.ratePct.toFixed(2)); expect(mine).toContain(String(rows[0].label));
+  });
+});
+
+
+describe("task #660, Group 4: other points", () => {
+  it("O5: the company list and Compare's picker do not share a class, so opening one never changes the other", () => {
+    expect(src("styles/companies.css")).not.toMatch(/\.cx-list/); expect(src("pages/Companies.tsx")).toContain('className="codir-list"');
+    expect(src("styles/compare.css")).not.toContain("codir-list");
+  });
+  const pulse = (change: (d: SipPulseData) => void) => {
+    const d = structuredClone(SIP) as unknown as SipPulseData; change(d);
+    const h = document.createElement("div"); document.body.appendChild(h); const p = mountSipPulse(h, d, { tour: false });
+    const tiles = Object.fromEntries([...h.querySelectorAll(".spl-kpi")].map((k) => [k.querySelector(".spl-kl")!.childNodes[0].textContent, k.querySelector(".spl-kv")!.textContent]));
+    const text = ["#spl-groups", "#spl-hid", ".spl-head"].map((q) => h.querySelector(q)?.textContent ?? "").join(" "); p.destroy(); h.remove(); return { tiles, text };
+  };
+  type Flows = { cats: { id: string; g: string; v: (number | null)[] }[]; metrics: Record<string, number | null> };
+  const flows = (d: SipPulseData) => d.flows as unknown as Flows;
+  it("O3: in a month when a category lost money the tiles show rupees, never a share above 100% or below zero", () => {
+    const nov: Record<string, number> = { sc: 4200, mc: 3800, fc: 3300, lmc: 2000, mlc: 1300, foc: 927, lc: -3521, thm: -2245, elss: -1283, val: 200, con: 150, dy: -50, sec: -2049 };
+    const { tiles, text } = pulse((d) => { flows(d).cats.forEach((c) => { if (c.id in nov) c.v[c.v.length - 1] = nov[c.id]; }); Object.assign(flows(d).metrics, { equity: 6729, top3: 168, big: -22.6, smid: 118.9, sect: -63.8 }); });
+    expect(tiles["Top 3, net"]).toBe("₹11,300 Cr"); expect(tiles["Big-company, net"]).toBe("−₹1,521 Cr");
+    expect(tiles["Small + mid, net"]).toBe("₹8,000 Cr"); expect(tiles["Sector and theme, net"]).toBe("−₹4,294 Cr");
+    expect(text.match(/.{0,60}(168%|168\.0%|118\.9%|−22\.6%|−63\.8%|NaN).{0,20}/)?.[0]).toBeUndefined();
+  });
+  it("O3: in a month when none did, the shares stay", () => {
+    const { tiles } = pulse((d) => { flows(d).cats.filter((c) => c.g === "eq").forEach((c) => { c.v = c.v.map((x) => (x == null ? x : Math.abs(x))); }); flows(d).metrics.big = 12.5; });
+    expect(tiles["Big-company share"]).toBe("12.5%"); expect(Object.keys(tiles)).toContain("Top-3 share");
+  });
+});
+
+describe("task #660, F8: no words for a mouse on a touch screen", () => {
+  const keep = window.matchMedia;
+  const screenIs = (touch: boolean) => { window.matchMedia = ((q: string) => ({ matches: touch && q.includes("hover: none"), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia; };
+  afterEach(() => { window.matchMedia = keep; });
+  const HINTS = ["Hover a bar to find it in the table.", "Point at a week for its counts.", "Hover or use the arrow keys to read any year.", "Click a column heading to sort.",
+    "Point at the chart, or focus it and use the arrow keys, to read values.", "₹ crore · hover a bar", "Hover the chart for detail."];
+  it("each hint says tap on a touch screen and is unchanged with a mouse", () => {
+    screenIs(true);
+    for (const h of HINTS) { expect(touchWords(h), h).toMatch(/\btap\b/i); expect(touchWords(h), h).not.toMatch(/hover|click|point at|arrow keys/i); }
+    expect(touchWords(HINTS[0])).toBe("Tap a bar to find it in the table."); expect(touchWords(HINTS[4])).toBe("Tap the chart to read values.");
+    expect(touchWords("Click in the box and paste with Ctrl+V.", "Press and hold in the box, then choose Paste.")).toBe("Press and hold in the box, then choose Paste.");
+    screenIs(false); for (const h of HINTS) expect(touchWords(h)).toBe(h);
+  });
+  it("the pages of the list go through it, or name no side and no mouse", () => {
+    const files: Record<string, RegExp> = {
+      "components/dashboard/fd/Flows.tsx": /hover a bar/i, "sippulse/engine.js": /point at/i, "pages/SipCalculator.tsx": /hover or use/i, "pages/RiskRatioCalculators.tsx": /paste with Ctrl/i,
+      "ipoDashboard/Listed.tsx": /hover a bar/i, "pages/FundInsights.tsx": /point at the chart/i, "forecastStudio/ForecastStudioPage.tsx": /hover (the|a)/i, "sectorPages/engine.js": /point at a week/i, "stock/Sections.tsx": /hover the chart/i,
+    };
+    for (const [f, re] of Object.entries(files)) for (const l of src(f).split("\n").filter((x) => re.test(x) && !/^\s*(\/\/|\*|\/\*)/.test(x))) expect(l, `${f}: ${l.slice(0, 120)}`).toContain("touchWords(");
+    expect(src("components/ChartHelp.tsx")).toContain("touchWords(entry.read)");
+    expect(src("pages/Dcf.tsx")).not.toContain("assumptions on the left"); expect(src("pages/GraphStudio.tsx")).not.toContain("list on the left"); expect(src("pages/QueryBuilder.tsx")).not.toContain("Click Run this query");
   });
 });

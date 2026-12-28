@@ -119,7 +119,7 @@ const STEPS: [string, string, string][] = [
   ["spark", "Start with an example", "Start with an example or type a financial ratio."],
   ["list", "Add conditions", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%."],
   ["layers", "Combine them", "Combine conditions using AND / OR."],
-  ["play", "Run the query", "Click Run this query to see matching companies."],
+  ["play", "Run the query", "Press Run this query to see matching companies."],
   ["star", "Save it", "Save your query as a basket to revisit it later."],
 ];
 

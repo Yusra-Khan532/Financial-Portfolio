@@ -5,6 +5,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent
 import { buildLines, nearestIndex, type LineSeries } from "../lib/mf";
 import { dateIN } from "../lib/format";
 import { ChartZoom } from "../components/ChartZoom";
+import { touchWords } from "../lib/touchWords";
 
 export const SERIES_STYLE = [
   { color: "var(--k1)", dash: "" }, { color: "var(--k2)", dash: "7 4" }, { color: "var(--k3)", dash: "2 4" }, { color: "var(--k7)", dash: "11 4 2 4" },
@@ -55,7 +56,7 @@ export function FundChart({ series, format, label, base, styles, tip, idle, zoom
       </svg>
       <div className="mf-tip" aria-live="polite">
         {read ? read.map((r) => <span key={r.s.key}><i style={{ background: st(r.i).color }} aria-hidden="true" />{series.length > 1 && <b>{r.s.label}</b>} {tip ? tip(r.i, r.k, r.v) : format(r.v)}<small> {dateIN(r.t)}</small></span>)
-          : <span className="faint">{idle ?? <>{first.t.length} points from {dateIN(first.t[0])} to {dateIN(first.t[first.t.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read values.</>}</span>}
+          : <span className="faint">{idle ?? <>{first.t.length} points from {dateIN(first.t[0])} to {dateIN(first.t[first.t.length - 1])}. {touchWords("Point at the chart, or focus it and use the arrow keys, to read values.")}</>}</span>}
       </div>
     </div>
     </ChartZoom>
