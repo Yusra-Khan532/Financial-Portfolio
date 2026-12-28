@@ -495,7 +495,8 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     # ---- each kind's card
     def card(kind: str, items: List[Dict[str, Any]]) -> Dict[str, Any]:
         sp = split[kind]
-        chg = calc.weighted_mean([i.get("chg1y") for i in items], sp["w"])
+        # by value: the year of the quantities held today; with every holding counted the same, the plain average
+        chg = (calc.held_year if sp["valued"] else calc.weighted_mean)([i.get("chg1y") for i in items], sp["w"])
         order = sorted(zip(items, sp["w"]), key=lambda x: -x[1]) if sp["valued"] else list(zip(items, sp["w"]))
         return {"count": len(items), "valued": sp["valued"], "value": calc.r(sp["value"]) if split["byValue"] else None, "share": calc.r(split["part"][kind] * 100),
                 "chg1y": calc.r(chg), "beta": (kind_risk.get(kind) or {}).get("beta"), "betaBand": calc.beta_band((kind_risk.get(kind) or {}).get("beta")),
@@ -552,7 +553,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
         "counted": {"byValue": sum(split[k]["counted"] for k in calc.KINDS), "equal": sum(split[k]["of"] for k in split["missing"]),
                     "notCounted": len(split["noQuantity"]), "of": len(shares) + len(funds) + len(etfs)},
         "counts": {"shares": len(shares), "funds": len(funds), "etfs": len(etfs)}, "quantities": {"have": have, "of": len(shares) + len(funds) + len(etfs)},
-        "chg1y": calc.r(calc.weighted_mean([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
+        "chg1y": calc.r((calc.held_year if split["byValue"] else calc.weighted_mean)([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
         "cards": cards, "madeOf": made, "sectors": sectors, "sizes": sizes, "companies": out_companies, "filters": calc.filter_counts(companies), "changes": changes,
         "health": health, "risk": {**together, "kinds": kind_risk, "bench": bench_fig},
         "shares": out_shares, "funds": out_funds, "etfs": out_etfs,
