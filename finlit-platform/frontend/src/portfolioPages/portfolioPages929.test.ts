@@ -165,6 +165,13 @@ describe("a list that is not here is never taken for an empty one", () => {
   });
 });
 
+describe("a company inside a fund that the member does not hold", () => {
+  it("opens its own report page", () => {
+    const d = show("mf", { n: 1, funds: 2 }, "mix", "trends"); d.engine.open("co", "INSIDEONLY");
+    expect(d.calls.at(-1)).toEqual(["go", ["/stocks/INSIDEONLY"]]);
+  });
+});
+
 describe("addresses", () => {
   it("saved links keep working", () => {
     expect(queryOf("equity", "?view=risk&step=build&pf=two", "")).toEqual({ pf: "two", view: "risk", step: "build", open: null });
