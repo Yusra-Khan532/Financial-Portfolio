@@ -100,8 +100,9 @@ def nothing(sym: str, name: str, question: str, reads: Optional[Mapping[str, str
                    (f"How were {xs} latest results?", f"How has {name} changed over the last five years?", f"Who owns {name}?"))
 
 
-# how FinLit's fixed replies open before a list: a card's heading, the intro of a reply made without a writer
-_OPENS = re.compile(r"\A((?:Written answers from FinLit AI [^\n]*\n+)?[^\n]*\b(?:FinLit company reports?|shareholding pattern|own data shows on this, each with its source[^\n]*|on these pages)):[ \t]*(?=\n)")
+# how FinLit's fixed replies open before a list: a card's heading, the intro of a reply made without a writer. Each names FinLit as where it is from,
+# or the filing or the quarters it was worked out from
+_OPENS = re.compile(r"\A((?:Written answers from FinLit AI [^\n]*\n+)?(?![-|])[^\n]*(?:FinLit|shareholding pattern|over those quarters)[^\n]*?):[ \t]*(?=\n)")
 
 
 def opened(text: str) -> str:
