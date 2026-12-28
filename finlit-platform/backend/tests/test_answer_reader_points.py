@@ -5,10 +5,13 @@ import pytest
 from test_answer_about import first
 from test_answer_compare import FIVE
 from test_answer_fill import block
+from test_answer_peers import books
 
 from finlit.ask import answerdoc as D
 from finlit.ask import answerfill as F
+from finlit.ask import answerholders as H
 from finlit.ask import answermeasure as M
+from finlit.ask import answersplit
 from finlit.ask import companywords as W
 
 ALL = ("free", "paid")
@@ -79,3 +82,54 @@ def test_treasury_income_names_the_report_it_was_read_in():
 def test_a_one_off_is_measured_against_the_profit_it_sits_in(exc, disc, want):
     rows = {"exceptional_items": [exc], "discontinued_profit": [disc], "profit_before_tax": [1955.0], "net_profit": [1257.0]}
     assert [k for k, _ in F.large(rows, 0)] == want
+
+
+# ---------------------------------------------------------------------------------- 3. a year with a large one-off is marked
+def _gone(gain):
+    """Alpha Paints' books, with a business sold in the second-newest year (every figure invented)."""
+    fin = books()
+    rows = fin["yearly"]["pl"]["rows"]
+    n = len(rows["net_profit"])
+    rows["discontinued_profit"] = [0.0] * n
+    rows["discontinued_profit"][-2] = gain
+    rows["net_profit_continuing"] = list(rows["net_profit"])
+    rows["net_profit"][-2] = round(rows["net_profit"][-2] + gain, 2)
+    return fin
+
+
+def _alpha(gain, question):
+    return M.measure([{"symbol": "ALPHAPNT", "name": "Alpha Paints", "short": "Alpha Paints", "lender": False, "words": None, "fin": _gone(gain), "ratios": None}], question)
+
+
+def test_a_net_margin_of_a_year_with_a_business_sold_says_so_and_gives_the_margin_without_it():
+    doc = _alpha(500.0, "What is Alpha Paints' net profit margin?")
+    note = D.said(block(doc, "table").get("note") or "", doc["cells"])
+    assert D.validate(doc) == [] and re.search(r"FY25's net profit held a one-off gain of ₹500 crore from a business sold or separated; without it, the net profit margin was [\d.]+%\.", note)
+    assert "note" not in block(_alpha(1.0, "What is Alpha Paints' net profit margin?"), "table")               # a small one is no note
+
+
+def _paid(gain, question=""):
+    years = ["FY22", "FY23", "FY24", "FY25"]
+    rows = {"eps": [20.0, 20.0, 20.0 + gain / 10, 20.0], "net_profit": [200.0, 200.0, 200.0 + gain, 200.0], "profit_before_tax": [260.0] * 4, "discontinued_profit": [0.0, 0.0, gain, 0.0]}
+    return H.dividends({"symbol": "ACME", "name": "Acme", "events": {"dividendsByFY": {"periods": years, "dps": [10.0, 12.0, 9.0, 15.0]}},
+                        "ratios": {"meta": {"statement": "consolidated"}, "latest": {"dividend_yield": {"value": 4.91, "period": "TTM"}}, "history": {"periods": years, "rows": {"dividend_payout": [50.0, 60.0, round(900 / (20.0 + gain / 10), 1), 75.0]}}},
+                        "fin": {"meta": {"statement": "consolidated"}, "yearly": {"pl": {"periods": years, "rows": rows}}}}, question)
+
+
+def test_a_payout_of_such_a_year_is_marked():
+    doc = _paid(200.0)
+    assert D.validate(doc) == [] and D.said(block(doc, "table")["note"], doc["cells"]) == \
+        "FY24's profit held a one-off gain of ₹200 crore from a business sold or separated, so the part paid out looks smaller than usual."
+    assert "note" not in block(_paid(10.0), "table")
+
+
+def test_a_peer_that_split_stands_beside_the_others_only_in_a_year_of_its_own():
+    assert answersplit.one_year("HINDUNILVR", "FY26") and not answersplit.one_year("HINDUNILVR", "FY25") and not answersplit.one_year("SIEMENS", "FY26") and answersplit.one_year("TITAN", "FY25")
+
+
+# ---------------------------------------------------------------------------------- 13. the history was asked: it comes first
+def test_a_dividend_history_starts_with_the_history():
+    q = "Is Acme a good dividend stock? Show its dividend history"
+    assert first(_paid(0.0, q)) == ("Acme declared a dividend for every year from FY22 to FY25: ₹15.00 a share for FY25, up from ₹10.00 for FY22, cut once, for FY24. "
+                                    "FY25's took 75.0% of the year's profit, and the last 12 months' come to 4.91% of the price.")
+    assert "This is not advice" in D.to_text(_paid(0.0, q)) and first(_paid(0.0, "Is Acme a good dividend stock?")).startswith("What decides it for Acme's dividend")

@@ -176,7 +176,7 @@ def margins(doc: Any, who: Mapping[str, Any], near: Mapping[str, Tuple[str, Any]
     for s, (n, ratios) in list(near.items())[:MOST]:
         r = ((ratios or {}).get("latest") or {}).get(key) or {}
         w = _num(r.get("value"))
-        if w is not None and str(r.get("period")) == year and s not in answersplit.SPLITS:
+        if w is not None and str(r.get("period")) == year and answersplit.one_year(s, year):
             got.append((s, n, w, year))
     if len(got) < 2:
         return None

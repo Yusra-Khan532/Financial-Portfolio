@@ -58,6 +58,23 @@ def _checked(paid: Mapping[str, Optional[float]], years: Sequence[Tuple[str, Any
     return out
 
 
+def _bent(doc: Any, who: Mapping[str, Any], basis: str, shown: Sequence[str], sym: str, name: str) -> str:
+    """"FY25's profit held a one-off gain of Rs 15,016 crore from a business sold or separated, so the part paid out looks smaller than usual": for each
+    year whose part of the profit is shown and whose profit a large one-off bent."""
+    fin = who.get("fin") if isinstance(who.get("fin"), dict) else {}
+    pl = (fin.get("yearly") or {}).get("pl") or {}                                                                    # type: ignore[union-attr]
+    if (fin.get("meta") or {}).get("statement") != basis:                                                             # type: ignore[union-attr]
+        return ""
+    periods, out = [str(p) for p in pl.get("periods") or []], []
+    for p in shown:
+        for key, v in F.large(pl.get("rows") or {}, periods.index(p)) if p in periods else ():
+            cid = doc.put(f"once.{p.lower()}", D.cell(abs(v), "inr_cr", p, doc.source(f"FinLit company report, yearly results, {name}", link=f"/stocks/{sym}#financials"), basis))
+            what = "from a business sold or separated" if key == "discontinued_profit" else "before tax"
+            word = "gain" if v > 0 else "loss" if key == "discontinued_profit" else "charge"
+            out.append(f"{F.whose(p)} profit held a one-off {word} of {{{cid}}} {what}, so the part paid out looks {'smaller' if v > 0 else 'larger'} than usual.")
+    return " ".join(out)
+
+
 _GOOD = re.compile(r"\b(?:good|great|safe|reliable|best|worth|achh?[aie]|accha|sahi|badhiya)\b", re.I)
 
 
@@ -141,6 +158,9 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
     columns = [{"key": "year", "label": "Year", "type": "text", "priority": 1}, {"key": "dps", "label": "Dividend a share", "type": "money", "priority": 1},
                {"key": "change", "label": "Change", "type": "percent", "priority": 1, "changeOf": "dps"}, *([{"key": "payout", "label": "Part of the profit", "type": "percent", "priority": 2}] if any_paid else [])]
     table = {"kind": "table", "title": f"Dividends declared, {years[0][0]} to {years[-1][0]}", "columns": columns, "rows": rows}
+    bent = _bent(doc, who, basis, [p for p, _ in years if f"p.{p.lower()}" in doc.cells], sym, name) if any_paid else ""
+    if bent:
+        table["note"] = bent
     last, was = years[-1], years[-2]
     end = last[0].lower()
     gap = f"g.{end}" in doc.cells
@@ -184,6 +204,15 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
         facts.append(("it was never cut" if not cuts else f"it was cut {({1: 'once', 2: 'twice'}).get(cuts, F_N.get(cuts, str(cuts)) + ' times')}") if whole else "")
         held_ = [f for f in facts if f]
         verdict = f"What decides it for {short}'s dividend: {', '.join(held_[:-1])}, and {held_[-1]}."
+        if whole and re.search(r"\bhistory\b|\brecord\b|\bitihas\b", question or "", re.I):          # the history was asked first, and is told first
+            a, b = years[0], last
+            cut = [y[0] for x, y in zip(years, years[1:]) if y[1] < x[1]]                                         # type: ignore[operator]
+            how = "never cut" if not cut else f"cut once, for {cut[0]}" if len(cut) == 1 else f"cut {({2: 'twice'}).get(len(cut), F_N.get(len(cut), str(len(cut))) + ' times')}"
+            went_ = "the same as" if a[1] == b[1] else "up from" if b[1] > a[1] else "down from"                      # type: ignore[operator]
+            took = f"{F.whose(b[0])} took {{p.{end}}} of the year's profit" if f"p.{end}" in doc.cells else ""
+            came = "the last 12 months' come to {yield} of the price" if "yield" in doc.cells else ""
+            tail = f"{took}, and {came}" if took and came else took or came
+            verdict = f"{name} declared a dividend for every year from {a[0]} to {b[0]}: {{d.{end}}} a share for {b[0]}, {went_} {{d.{a[0].lower()}}} for {a[0]}, {how}." + (f" {tail[0].upper()}{tail[1:]}." if tail else "")
     now = next(((p, v) for p, v in got if p in open_ and v), None)
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
