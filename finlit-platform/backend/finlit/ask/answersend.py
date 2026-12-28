@@ -699,9 +699,7 @@ def _name(stock: Any, sym: str, listed: str = "") -> str:
     """The company's name: its page's, else the company list's; its code only when neither is there."""
     if sym in MEANT:
         return MEANT[sym]
-    name = " ".join(str(((stock or {}).get("profile") or {}).get("name") or listed or sym).split())
-    for end in (" Limited", " Ltd.", " Ltd", " (India)"):               # "Dixon Technologies (India) Limited" is known as Dixon Technologies
-        name = name.removesuffix(end)
+    name = answerdoc.shown_name(((stock or {}).get("profile") or {}).get("name") or listed or sym)
     if name == sym and sym not in SHOUTED:                 # only a code was held: the name FinLit's own reports use for it
         does = (_words(sym, ("free", "paid")).get("does") or {}).get("name")
         name = str(does or name)

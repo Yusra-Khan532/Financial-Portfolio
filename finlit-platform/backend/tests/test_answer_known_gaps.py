@@ -163,6 +163,61 @@ def test_peers_with_such_symbols_no_longer_cost_the_answer(sym):
     assert doc is not None and D.validate(doc) == []
 
 
+# ------------------------------------------------------------------------------------------------ names with a digit: 360 One Wam, 3M India
+LIST = {"360ONE": "360 One Wam Ltd", "3MINDIA": "3M India Ltd", "20MICRONS": "20 Microns Ltd", "MARUTI": "Maruti Suzuki India Ltd", "DIXON": "Dixon Technologies (India) Limited"}
+
+
+@pytest.fixture
+def listed():
+    before = dict(D._DIGIT_NAMES)
+    D.know_names(LIST)
+    yield
+    D._DIGIT_NAMES.clear()
+    D._DIGIT_NAMES.update(before)
+
+
+def _said(line, sym="3MINDIA", links=None, kind="company"):
+    return {"v": 1, "type": "figure", "subject": {"kind": kind, "id": sym, "name": "x"}, "private": False, "cells": {}, **({"links": links} if links else {}),
+            "blocks": [{"kind": "verdict", "text": line}, {"kind": "scope", "text": "As FinLit holds it."}]}
+
+
+def _typed(doc):
+    return [p for p in D.validate(doc) if "is typed" in p]
+
+
+@pytest.mark.parametrize("doc", [_said("3M India makes tapes."), _said("3M India's sales grew."), _said("3M India Ltd makes tapes."), _said("360 One Wam manages money.", "360ONE"),
+                                 _said("Maruti Suzuki is larger than 3M India.", "MARUTI", {"3M India": "/stocks/3MINDIA"}), _said("3M India and 360 One Wam differ.", "3MINDIA,360ONE", kind="companies")])
+def test_a_company_in_the_document_may_be_named_in_full(listed, doc):
+    assert _typed(doc) == []
+
+
+@pytest.mark.parametrize("doc,fig", [(_said("It earned 360 crore.", "360ONE"), "360"), (_said("360 One Wam earned 360 crore.", "360ONE"), "360"), (_said("3M grew.", "MARUTI"), "3"), (_said("3M grew."), "3"),
+                                     (_said("It has 3 plants in India."), "3"), (_said("3M India grew.", "MARUTI"), "3"), (_said("3M India grew 12%."), "12%"), (_said("20 Microns grew."), "20"),
+                                     (_said("It sold 13M India units."), "13"), (_said("It sold 1.3M India units."), "1.3"), (_said("It had 3M Indian users."), "3"), (_said("3M India grew.", "3MINDIA", kind="market"), "3")])
+def test_a_figure_beside_such_a_name_or_a_company_not_in_the_document_is_still_caught(listed, doc, fig):
+    assert _typed(doc) == [f"verdict text: the figure {fig} is typed, not a cell"]
+
+
+async def test_the_names_come_from_the_company_list_itself(listed, monkeypatch):
+    class Rows:
+        async def json(self, path, params=None, **k):
+            return {"rows": [[s, n] for s, n in LIST.items()]}
+    monkeypatch.setattr(companies, "_cache", {"at": 0.0, "names": [], "symbols": set(), "codes": {}})
+    D._DIGIT_NAMES.clear()
+    await companies.load(Rows())
+    assert D._DIGIT_NAMES == {"360ONE": ("360 One Wam Ltd", "360 One Wam"), "3MINDIA": ("3M India Ltd", "3M India"), "20MICRONS": ("20 Microns Ltd", "20 Microns")}
+    assert S._name(None, "3MINDIA", "3M India Ltd") == "3M India" and S._name(None, "DIXON", LIST["DIXON"]) == "Dixon Technologies"
+
+
+def test_a_peers_answer_that_names_one_is_sent(listed):
+    figs = {s: {"as_of": "2026-12-27", "sales_cagr": g, "market_cap": 1000.0 + g} for s, g in (("360ONE", 12.0), ("MARUTI", 15.0), ("3MINDIA", 9.0), ("DIXON", 7.0))}
+    who = {"symbol": "360ONE", "name": "360 One Wam", "short": "360 One Wam", "fin": {}, "peers": {"symbols": list(figs), "figures": figs}, "names": {s: D.shown_name(LIST[s]) for s in figs}}
+    doc = P.gaining(who)
+    assert D.validate(doc) == [] and first(doc).startswith("360 One Wam's sales have grown")
+    D.know_names({})
+    assert D.validate(doc) != []
+
+
 # ------------------------------------------------------------------------------------------------ on a real database
 from test_integration import store  # noqa: E402,F401
 

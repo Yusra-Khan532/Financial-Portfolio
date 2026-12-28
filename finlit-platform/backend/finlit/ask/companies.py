@@ -16,7 +16,7 @@ import time
 from typing import Dict, List, Optional, Tuple, Sequence
 
 from ..mcp.gateway import Gateway, ToolError
-from . import fundnames
+from . import answerdoc, fundnames
 
 TTL = 3600.0
 _cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set(), "codes": {}}
@@ -215,6 +215,7 @@ async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
     idx = await gw.json("/api/stocks/search-index", subject="The company list")
     names, symbols = index_from(idx.get("rows") or [])
     _cache.update(at=time.monotonic(), names=names, symbols=symbols, codes=codes_from(idx.get("rows") or []))
+    answerdoc.know_names({str(r[0]): str(r[1] or "") for r in idx.get("rows") or [] if len(r) > 1})
     return names, symbols
 
 
