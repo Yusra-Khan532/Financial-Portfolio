@@ -22,7 +22,31 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 28 Dec 2026, 00:20 UTC (05:50 IST): both releases live, company answers on main, 304 of 623 right (read first)
+## 28 Dec 2026, 06:55 UTC (12:25 IST): company answers and the design are live, four updates ready for this afternoon (read first)
+
+Newer than the sections below where they differ.
+- **Main and live are 613ccf715**: #2732 (company answers) and #2756 (the drawing). `ask_explain` is still off, so members do not see the new answers.
+- **This afternoon, from about 15:50 IST, in this order:** #2888 ea296cb09 (squash), #2886 109206f4e (merge commit), #2893 8cc17edff (merge commit), #2895 cb2579fad (squash). End tree 31782a2d7. The full
+  backend was run on the first three: 21,898 passed, the two failures explained and passing on the final tree. #2893 (claude/learn-answers-all) carries #2763, #2764, #2801, #2838, #2839, #2848, #2854, #2869
+  and #2885 with all rows of batches 1 to 12; close the single row PRs (#2863 to #2885) if GitHub does not. Then close #2860 and #2862 by hand.
+- **The search team's seven follow ours only once the owner has said yes** (notes 7754 to 7763; tree of ours + theirs f535368d6). Five more tomorrow, after #2598.
+- **#2598 (price change): today 21:30 IST.** Nobody merges from 20:15 IST until the search coordinator writes that it is live and checked.
+- **#2886 also fixes** two things: a fund such as HDFC Flexi Cap was read as a company (live since #2732), and 131 answer tests were skipped in CI because jsonschema was missing.
+- **ANSWER-FORMAT:** all 70 company questions read by the coordinator, 31 points, all done locally on 109206f4e. It pushes only after #2886 is in: tell it the minute that happens.
+- **WRITER:** #2873 waits for #2886, then merges main. claude/answer-held-local holds answers for things FinLit holds and had called "not held", and a sweep of every fixed "not held" sentence in ask/: five were
+  false. Tests changed by ruling: test_tax_regime_pft17 (last line), test_answer_series.py:142-143.
+- **The 623 questions, run 8 with batch 12, read by eye:** 345 right (55%), 47 ask which one, 185 plainly not held, 40 weak or wrong, 6 unread. Run 9 (point-3 code, no made-up data): 3 more pass, none worse.
+- **AI-CONTENT:** batch 13 (XIM-07, VCS-06, FIS-07, MKT-19, TRD-18, B82's first sentence, and what is left of the open rows). `content_dates.json` is behind for 19 pages: refresh it in that PR.
+- **Needed before Sat 2 Jan, 23:00 IST:** #2889 (R1) be02db4d2, then #2890 (R2) 25f2ca9d2, stacked. Read and approved; C2 merges main into them once #2598 is live, then full CI.
+- **Live prices.** The quotes job waits for memory. #2598 gives it a turn when its price is old (replay: average age 5 minutes, oldest 22). What stops it longest is prism (about 860 MB): the freshness check
+  starts EXTRA runs of it in market hours (28 Dec: 10:25 to 11:22 and again from 11:57 IST), and no other job fits beside it. A proposal to start such extra runs after the close is on workspace task #899,
+  for the Prism chat and the search coordinator to decide. #2894 (a prices-only job) is a draft on HOLD: only a small gain in the replay; decide after Tuesday's measurements. #2896 makes the status page judge
+  the live price itself; it lands Tuesday.
+- **The trade time of a live price is `asOf` in GET /api/search/live?symbols=...** The status page's "Stock quotes" time is the listing table's until #2896.
+- **The Pillow exception ends after 29 Dec (UTC):** on 29 Dec check PyPI for a fixed release; else extend it in .github/scripts/audit_ignores.py and its test, or every PR goes red on 30 Dec.
+- **Running:** WRITER, AI-CONTENT, ANSWER-FORMAT, C2. Everyone else is paused until the weekly limit resets (2 Jan 2027, 20:30 IST).
+
+## 28 Dec 2026, 00:20 UTC (05:50 IST): both releases live, company answers on main, 304 of 623 right
 
 Newer than the sections below where they differ.
 - **Live is e321d2f87** (28 Dec, 04:36 IST): the engine group of 27 Dec and 16 of the search team's 17 PRs, with #2878. #2594 stays out for the search team, in a quiet window. #2598 did not go in on 27 Dec:
