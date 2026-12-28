@@ -1,0 +1,293 @@
+{
+ "rows": [
+  {
+   "id": "BGC-03",
+   "home": "B42",
+   "q": "What is the CRR now?",
+   "alt": [
+    "What is the CRR rate now?",
+    "What is CRR in banking?",
+    "How much is the CRR today?"
+   ],
+   "facts": [
+    "cut to 3.0% in steps in Sep–Nov 2025",
+    "April 2026 Monetary Policy Report",
+    "one percentage point",
+    "India macro insights page shows today's rate",
+    "net demand and time liabilities",
+    "From 15 Dec 2025",
+    "5 Feb 2027"
+   ],
+   "first": "The cash reserve ratio (CRR), the share of deposits a bank must keep as cash with the RBI, was cut to 3.0% in steps in Sep–Nov 2025, the RBI's April 2026 Monetary Policy Report says; FinLit's India macro insights page shows today's rate."
+  },
+  {
+   "id": "BGC-06",
+   "home": "B94",
+   "q": "What is a lot size in futures and options?",
+   "alt": [
+    "What does lot size mean in F&O?",
+    "What is a lot in options trading?",
+    "Why can I only trade F&O in lots?"
+   ],
+   "facts": [
+    "in whole lots",
+    "the exchange sets it",
+    "₹15–20 lakh at its reviews",
+    "₹18 lakh",
+    "₹7,500",
+    "₹15,000",
+    "on its FinLit company page, under Trading details",
+    "index lots and margin amounts are held nowhere on FinLit"
+   ],
+   "first": "A lot size is the fixed number of shares, or units of an index, in one futures or options contract, so trades are in whole lots; the exchange sets it, and SEBI requires each index contract to be worth ₹15–20 lakh at its reviews."
+  },
+  {
+   "id": "BGC-07",
+   "home": "B49",
+   "q": "What is an NPA?",
+   "alt": [
+    "What does NPA stand for?",
+    "What does NPA mean for a bank?",
+    "What is gross NPA and net NPA?"
+   ],
+   "facts": [
+    "peer-to-peer lending platforms",
+    "more than 90 days overdue",
+    "provisions",
+    "gross NPA at 1.69% and net NPA at 0.33% on 30 Sep 2026",
+    "(Ministry of Finance)"
+   ],
+   "first": "An NPA, or non-performing asset, is a loan whose borrower has stopped paying interest or principal for a set time, so it no longer earns the lender income; the RBI's rules for peer-to-peer lending platforms set that time at more than 90 days overdue."
+  },
+  {
+   "id": "BGC-08",
+   "home": "B49",
+   "q": "What is the difference between a cooperative bank and a commercial bank?",
+   "alt": [
+    "How is a cooperative bank different from a commercial bank?",
+    "Who regulates cooperative banks in India?",
+    "What is a cooperative bank?"
+   ],
+   "facts": [
+    "owned by its members",
+    "company owned by shareholders",
+    "answers to a Registrar of Cooperative Societies",
+    "wind up a cooperative bank",
+    "without the RBI's written approval",
+    "up to ₹5 lakh per depositor per bank",
+    "at present all cooperative banks",
+    "primary cooperative societies, which are not banks, are not",
+    "as it applies to cooperative societies"
+   ],
+   "first": "A cooperative bank is a cooperative society owned by its members, who are also its customers, while a commercial bank is a company owned by shareholders; the RBI regulates both, but a cooperative bank also answers to a Registrar of Cooperative Societies."
+  },
+  {
+   "id": "BGC-09",
+   "home": "B91",
+   "q": "How many mutual fund folios are there in India?",
+   "alt": [
+    "How many mutual fund investors are there in India?",
+    "What is the number of mutual fund folios?",
+    "How many mutual fund accounts are there in India?"
+   ],
+   "facts": [
+    "28.96 crore folios at 30 Nov 2026",
+    "19.27 crore of them in equity schemes",
+    "one person can have several",
+    "28,95,98,432 folios across 2,028 schemes",
+    "₹88.89 lakh crore",
+    "1.02 crore folios",
+    "SIP Pulse",
+    "around 10 Jan 2027"
+   ],
+   "first": "Indian mutual funds had 28.96 crore folios at 30 Nov 2026, 19.27 crore of them in equity schemes, by AMFI's November 2026 report; a folio is an investor's account with one fund house, so one person can have several and folios do not count investors."
+  },
+  {
+   "id": "BGC-12",
+   "home": "B93",
+   "q": "What is book building in an IPO?",
+   "alt": [
+    "How does book building work in an IPO?",
+    "What is a book built issue?",
+    "What is the difference between book building and a fixed price issue?"
+   ],
+   "facts": [
+    "elicit demand and to assess the price",
+    "at most 120% of its floor",
+    "regulation 6(1)",
+    "regulation 32(1)",
+    "at least 35% of the net offer",
+    "at least 15% to non-institutional investors",
+    "at most 50% to qualified institutional buyers",
+    "5% of that kept for mutual funds",
+    "at most 10%"
+   ],
+   "first": "Book building is a way of pricing an IPO by bidding: investors bid within a price band, and the issue price is fixed from the demand their bids show; SEBI's ICDR regulations call it a process to elicit demand and to assess the price."
+  },
+  {
+   "id": "BGC-14",
+   "home": "B98",
+   "q": "What is a primary market, and what is a secondary market?",
+   "alt": [
+    "What is the difference between primary and secondary market?",
+    "What is the primary market in shares?",
+    "Is buying shares on NSE the secondary market?"
+   ],
+   "facts": [
+    "first issued",
+    "the issuer gets nothing from those trades",
+    "set by bids and offers",
+    "RBI Retail Direct"
+   ],
+   "first": "The primary market is where securities are first issued, so the money goes to the issuer, as in an IPO; the secondary market is where investors then trade them among themselves, as on a stock exchange, and the issuer gets nothing from those trades."
+  },
+  {
+   "id": "BGC-15",
+   "home": "B80",
+   "q": "Why does the price of crude oil fall?",
+   "alt": [
+    "What makes oil prices go down?",
+    "Why are crude oil prices falling?",
+    "What causes a fall in crude oil prices?"
+   ],
+   "facts": [
+    "produces more oil than it uses",
+    "OPEC+",
+    "108.2 million barrels a day",
+    "104.4 million",
+    "projection of 8 Dec 2026",
+    "makes no forecast"
+   ],
+   "first": "The price of crude oil falls when the world produces more oil than it uses, so stocks build up, or when demand weakens, as in a slowdown; more output from OPEC+ and other producers and fading fears for supply can push it down too."
+  },
+  {
+   "id": "BGC-17",
+   "home": "B58",
+   "q": "What is a sovereign gold bond?",
+   "alt": [
+    "What is an SGB?",
+    "How do sovereign gold bonds work?",
+    "What interest do sovereign gold bonds pay?"
+   ],
+   "facts": [
+    "counted in grams of gold",
+    "issued by the RBI for the Government of India",
+    "16 Jun 2022",
+    "eight years",
+    "after the fifth year",
+    "2.50% a year on its nominal value, every six months",
+    "₹50 a gram less",
+    "up to 4 kg a year",
+    "Income Tax Act, 1961",
+    "held nowhere on FinLit"
+   ],
+   "first": "A sovereign gold bond (SGB) is a government security counted in grams of gold, issued by the RBI for the Government of India, that pays a fixed interest rate and is repaid in rupees at the gold price of the time."
+  },
+  {
+   "id": "BGC-01",
+   "home": "B72",
+   "q": "How fast is India's economy growing?",
+   "alt": [
+    "How fast is the Indian economy growing?",
+    "How fast did India's economy grow this year?",
+    "Is India's economy growing fast?"
+   ],
+   "facts": [
+    "7.9% in Jul–Sep 2026",
+    "30 Nov 2026",
+    "against 7.5% a year before",
+    "forecasts 7.5% for 2026-27",
+    "12.5%",
+    "from 7.1% on 4 Dec 2026",
+    "7 Jan 2027"
+   ],
+   "first": "India's economy grew 7.9% in Jul–Sep 2026 from a year earlier, by MoSPI's estimate of 30 Nov 2026, and 7.9% in Apr–Sep 2026 against 7.5% a year before; the RBI forecasts 7.5% for 2026-27 as a whole."
+  },
+  {
+   "id": "BGC-16",
+   "home": "B82",
+   "q": "What is long-term capital gains tax on shares?",
+   "alt": [
+    "How much tax do I pay on long-term gains from shares?",
+    "What is long-term capital gains tax on equity shares?",
+    "What is the tax on shares held for more than a year?"
+   ],
+   "facts": [
+    "12.5% of the gain",
+    "more than 12 months",
+    "above ₹1.25 lakh",
+    "taxed at 20%",
+    "STT was paid",
+    "1 Apr 2026",
+    "₹21,875",
+    "₹22,750",
+    "does not cover this tax"
+   ],
+   "first": "Long-term capital gains tax on listed shares is 12.5% of the gain on shares kept more than 12 months, charged only on a year's long-term gains above ₹1.25 lakh, plus cess; gains on shares kept up to 12 months are taxed at 20%."
+  }
+ ],
+ "pack": [
+  {
+   "id": "BGC-02",
+   "doc": "B36|quick",
+   "q": "What is STT, and how much is it when I sell shares?",
+   "alt": [
+    "What is securities transaction tax?",
+    "How much STT is charged on delivery trades?",
+    "What is the STT rate on shares?"
+   ],
+   "facts": [
+    "securities transaction tax",
+    "the rate on a sale of shares is held nowhere on FinLit",
+    "0.05%",
+    "0.15% of the premium",
+    "from 1 Apr 2026",
+    "F&O Academy",
+    "not a tax on profit",
+    "1 Feb 2027"
+   ],
+   "first": "STT, the securities transaction tax, is a tax on the value of securities traded on a stock exchange, collected through the broker; FinLit holds its rates for futures and options, while the rate on a sale of shares is held nowhere on FinLit."
+  },
+  {
+   "id": "BGC-10",
+   "doc": "C01|quick",
+   "q": "Which sectors have the highest weight in the Nifty 50?",
+   "alt": [
+    "What is the sector weightage of the Nifty 50?",
+    "Which sector is the biggest in the Nifty?",
+    "How much of the Nifty 50 is banks and financials?"
+   ],
+   "facts": [
+    "39.2% at 30 Nov 2026",
+    "HDFC Bank and ICICI Bank",
+    "free-float market value",
+    "twice a year",
+    "on the Gold and Platinum plans",
+    "31 January and 31 July"
+   ],
+   "first": "Financial services have the highest weight in the Nifty 50, 39.2% at 30 Nov 2026 by the index provider's factsheet, making them its largest sector; HDFC Bank and ICICI Bank are its two largest companies."
+  }
+ ],
+ "skipped": [
+  [
+   "4",
+   "What are India's biggest exports?",
+   "B104's row \"Which are India's top 10 export products and destinations?\" already answers it, with the largest products and buyers of 2025-26 (DGCI&S)."
+  ],
+  [
+   "5",
+   "What is the GST on gold?",
+   "No open official text read: the CBIC GST site's rate page no longer carries the rate table, and its tax-information portal could not be read securely; FinLit holds the rate only in a section on the Gold and Platinum plans."
+  ],
+  [
+   "11",
+   "How do I calculate CAGR?",
+   "B90's row \"What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?\" already gives the formula and a worked figure."
+  ],
+  [
+   "13",
+   "What is NAV, and how is it worked out?",
+   "B91's row \"What is NAV, and does a low NAV make a fund cheap?\" already says what NAV is and how it is worked out each day."
+  ]
+ ]
+}
