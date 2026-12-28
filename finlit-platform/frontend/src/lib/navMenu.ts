@@ -1,60 +1,33 @@
 // Task #499 (developer file 43, 1 Dec 2026: "Navigation menu: side menu, top bar, hover menus, Pages search and plan avatars").
 // The pure part of the new menus, built from the one site map (lib/nav.ts MENU), so the side menu, its flyouts, All pages, the top bar, its mega
 // menus and the search box's Pages tab can never drift apart. No React here: tested in navMenu.test.ts against the pack's data/pages.json.
-import { DASHBOARD, MENU, isHere, isNew, menuMatch, type NavItem } from "./nav";
+import { DASHBOARD, FAQS, HEADER_MENUS, MENU, PLANS_PAGE, isHere, isNew, menuMatch, type NavItem } from "./nav";
 
 /** A page row in any of the new menus. `action` rows open a form instead of a page (Help: Raise a Query, Share feedback; pack: "they have no link"). */
-export type MenuPage = NavItem & { gid: string; action?: "query" | "feedback" };
+export type MenuPage = NavItem & { gid: string };
 /** A section: the pack's group (id, heading, one line, the side-menu word, the icon) and its pages. */
 export type MenuSection = { id: string; title: string; line: string; short: string; pages: MenuPage[] };
 
-/** The 24px stroke icons of the pack (data/pages.json `icon`), by section id. */
-export const SECTION_ICON: Record<string, string> = {
-  dash: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
-  mine: "M4 7h16v12H4z M9 7V5h6v2 M4 12h16",
-  find: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4",
-  company: "M5 20V10 M12 20V4 M19 20v-7 M3 20h18",
-  compare: "M4 17l5-5 4 3 7-8 M14 7h6v6",
-  calc: "M6 3h12v18H6z M9 7h6 M9 12h.01 M12 12h.01 M15 12h.01 M9 16h.01 M12 16h.01 M15 16h.01",
-  markets: "M3 12h4l3-7 4 14 3-7h4",
-  sectors: "M4 19V9 M9 19V5 M14 19v-7 M19 19v-4 M3 19h18",   // task #553: the Sectors group (Sector Pulse, Sector Rotation)
-  news: "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4",
-  funds: "M12 3v9h9 M20.5 14A9 9 0 1 1 10 3.5",
-  learn: "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
-  apps: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M16.5 13v7 M13 16.5h7",
-  help: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14 M12 17.5h.01",
-};
-/** The other icons the menus use (the pack's paths). */
-export const UI_ICON = {
-  openAll: "M3.5 4.5h17v15h-17z M9 4.5v15 M13 10l2 2-2 2",
-  closeAll: "M3.5 4.5h17v15h-17z M9 4.5v15 M15 10l-2 2 2 2",
-  toTop: "M3.5 4.5h17v15h-17z M3.5 9.5h17",
-  toSide: "M3.5 4.5h17v15h-17z M9 4.5v15",
-  crown: "M4 8.5l4 3.5 4-6.5 4 6.5 4-3.5-1.8 10H5.8z",
-  book: "M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z M12 6.5v13",
-  search: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M20 20l-4-4",
-  chevron: "M9 6l6 6-6 6",
-  chevronDown: "M6 9l6 6 6-6",
-  tick: "M5 12.5l4.5 4.5L19 7.5",
-  layers: "M12 3l9 5-9 5-9-5z M3 13l9 5 9-5",
-  query: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z M9.6 9.8a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.4 M12 16.4h.01",
-  feedback: "M4 5h16v11H9l-5 4z M8 9.5h8 M8 12.5h5",
-  signOut: "M14 4h5v16h-5 M10 16l-4-4 4-4 M6 12h10",
-  user: "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6",
-  palette: "M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.4-1.2.4-2.1 1.6-2.1H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z M7.5 11h.01 M10 7.5h.01 M14 7.5h.01",
-  flask: "M9 3h6 M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3",
-  lock: "M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3",
-} as const;
-
-/** Help (the pack's 12th section): its two rows open the existing forms (components/PageFeedback). */
-export const HELP: MenuSection = { id: "help", title: "Help and feedback", line: "Ask us anything, or tell us what to fix", short: "Help", pages: [
-  { to: "#raise-a-query", label: "Raise a Query", sub: "Ask the team about your account, data or a page", icon: "bubble", gid: "help", action: "query" },
-  { to: "#share-feedback", label: "Share feedback", sub: "Help us build a smarter FinLit", icon: "pencil", gid: "help", action: "feedback" },
-] };
-
-/** The page sections in the pack's order (data/pages.json groups 2 to 11; task #553 added Sectors after Analyse a company), then Help. Dashboard is its own item (no menu). */
-export const SECTIONS: MenuSection[] = MENU.map((g) => ({ id: g.id, title: g.title, line: g.line, short: g.short, pages: g.items.map((it) => ({ ...it, gid: g.id })) }));
+/** The side menu's names: the same words as the top menu, so a page is in the same place with the same name whichever menu a reader uses. The funds are
+ *  "Mutual funds & ETFs" where there is room and "MF & ETF" where there is not (the top bar, the folded menu), never plain "Funds" (task #544). */
+const NAME: Record<string, string> = { mine: "My portfolio", calc: "Calculators", markets: "Markets", news: "Results & news" };
+const SHORT: Record<string, string> = { funds: "MF & ETF" };
+/** The rows in the order the top menu lists them (Markets: the market first, then the economy). */
+const inOrder = (id: string, items: NavItem[]) => { const top = HEADER_MENUS.find((m) => m.id === id)?.cols.flat().flatMap((g) => g.items); return top ? [...items].sort((a, b) => top.indexOf(a) - top.indexOf(b)) : items; };
+/** The page sections, in the top menu's order. Dashboard is its own item (no menu); the browser extension sits with help, not alone in a section. */
+export const SECTIONS: MenuSection[] = MENU.filter((g) => g.id !== "apps").map((g) => ({ id: g.id, title: NAME[g.id] ?? g.title, line: g.line, short: SHORT[g.id] ?? g.short, pages: inOrder(g.id, g.items).map((it) => ({ ...it, gid: g.id })) }));
+const more = HEADER_MENUS.find((m) => m.id === "more")!.cols.flat();
+/** Plans, help, the add-on and the pages about FinLit: what the top menu keeps under Plans and More. */
+export const HELP: MenuSection = { id: "help", title: "Plans & help", line: "Plans, questions, feedback and about FinLit", short: "Help",
+  pages: [PLANS_PAGE, FAQS, ...more[1].items.filter((x) => x.action !== "side"), ...more[2].items].map((it) => ({ ...it, gid: "help" })) };
 export const RAIL: MenuSection[] = [...SECTIONS, HELP];
+/** The side menu's order, in four short blocks. */
+export const BLOCKS: { title: string | null; ids: string[] }[] = [
+  { title: null, ids: ["dash", "mine"] },
+  { title: "Research", ids: ["find", "company", "sectors", "compare", "calc"] },
+  { title: "Market watch", ids: ["markets", "news", "funds"] },
+  { title: "Learn and help", ids: ["learn", "help"] },
+];
 export const sectionById = (id: string): MenuSection | undefined => RAIL.find((s) => s.id === id);
 
 /** The pack's NEW badge (data/pages.json `badge: "new"`): All my investments, ETF portfolio, Company timeline (News sentiments since task #480). A page with the day it was added (lib/nav `added`, task #542 item 17: 14 days)
@@ -63,7 +36,7 @@ export const MENU_NEW: ReadonlySet<string> = new Set(["/my-investments", "/etf-p
 export const showsNew = (p: Pick<NavItem, "to" | "added">, now: number = Date.now()) => MENU_NEW.has(p.to) && isNew(p, now);   // task #542 item 17: 14 days from the day added
 
 /** Every page with an address, in menu order: the 46 pages of the ten sections (the Pages tab with nothing typed, "46 pages" today). */
-export const PAGES: MenuPage[] = SECTIONS.flatMap((s) => s.pages);
+export const PAGES: MenuPage[] = [...SECTIONS, HELP].flatMap((s) => s.pages).filter((p) => !p.to.startsWith("#"));
 /** Task #484 (team, 1 Dec 2026, red box on the XIRR calculator in the side menu: "remove this calculator from here"): pages that are off every menu
  *  (side menu, flyouts, All pages, top bar) but still open by their address, so typing their name in search still finds them (founder: menus only). */
 export const UNLISTED: MenuPage[] = [
@@ -94,7 +67,7 @@ export const SECTION_ALSO: Record<string, string> = { "/fund-score-screener": "f
 export function sectionOf(path: string): string | null {
   if (isHere(path, DASHBOARD)) return "dash";
   if (path.startsWith("/stocks/")) return "company";
-  for (const s of SECTIONS) if (s.pages.some((p) => isHere(path, p))) return s.id;
+  for (const s of RAIL) if (s.pages.some((p) => isHere(path, p))) return s.id;
   for (const [to, id] of Object.entries(SECTION_ALSO)) if (path === to || path.startsWith(to + "/")) return id;
   return null;
 }
@@ -116,8 +89,8 @@ export const TIMING = { openSide: 110, openTop: 90, closeTop: 160, clickGuard: 4
 
 /** Where a flyout goes: 8px right of the panel, its top 14px above the item's top, kept 70px from the window's top and 14px from its bottom (pack Part D). */
 export function placeFlyout(item: { top: number; right: number }, height: number, viewportH: number, o: { gap?: number; top?: number; bottom?: number } = {}) {
-  const gap = o.gap ?? 8, top = o.top ?? 70, bottom = o.bottom ?? 14;
-  return { left: item.right + gap, top: Math.max(top, Math.min(item.top - 14, viewportH - height - bottom)) };
+  const gap = o.gap ?? 0, top = o.top ?? 65, bottom = o.bottom ?? 12;
+  return { left: item.right + gap, top: Math.max(top, Math.min(item.top - 10, viewportH - height - bottom)) };
 }
 
 /** All pages (pack Part E, "Remembering", decision N4 option A): the sections a member opened stay open for this visit (sessionStorage); the panel open
@@ -130,7 +103,8 @@ export function readOpenSections(): string[] {
   try { const v = JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY) || "[]"); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && sectionIds.has(x)) : []; } catch { return []; }
 }
 export function writeOpenSections(ids: string[]) { try { sessionStorage.setItem(OPEN_SECTIONS_KEY, JSON.stringify(ids)); } catch { /* private mode */ } }
-export function readAllPages(): boolean { try { return localStorage.getItem(ALL_PAGES_KEY) === "open"; } catch { return false; } }
+/** Nothing chosen yet: open where there is room for it beside the page (1440px and wider), folded to icons below that. */
+export function readAllPages(): boolean { try { const v = localStorage.getItem(ALL_PAGES_KEY); return v ? v === "open" : typeof innerWidth === "number" && innerWidth >= 1440; } catch { return false; } }
 export function writeAllPages(open: boolean) { try { localStorage.setItem(ALL_PAGES_KEY, open ? "open" : "closed"); } catch { /* private mode */ } }
 
 /** Which sections show open in All pages: the ones opened by hand this visit, and the current page's own (unless closed by hand on this page). The section

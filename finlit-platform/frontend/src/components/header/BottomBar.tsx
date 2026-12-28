@@ -4,15 +4,15 @@
 // at its foot (styles/flh.css), so nothing is hidden behind it.
 import { Link, useLocation } from "react-router";
 import { headerHere } from "../../lib/nav";
-import { HIcon } from "./icons";
+import { PageIcon } from "../nav/pageIcons";
 import { OPEN_PHONE_MENU } from "./PhoneMenu";
 import { useAuthMaybe } from "../../lib/auth";
 
 export const TABS: { id: string; label: string; to: string; icon: string }[] = [
-  { id: "home", label: "Home", to: "/", icon: "home" },
-  { id: "research", label: "Research", to: "/research", icon: "search" },
-  { id: "markets", label: "Markets", to: "/markets", icon: "activity" },
-  { id: "mine", label: "Portfolio", to: "/dashboard", icon: "wallet" },
+  { id: "home", label: "Home", to: "/", icon: "#home" },
+  { id: "research", label: "Research", to: "/research", icon: "#search" },
+  { id: "markets", label: "Markets", to: "/markets", icon: "/markets" },
+  { id: "mine", label: "Portfolio", to: "/dashboard", icon: "#portfolio" },
 ];
 
 /** The lit tab: Home on the landing page; otherwise the tab of the header menu that holds the page (Dashboard is My portfolio's, so Portfolio). */
@@ -29,8 +29,8 @@ export function BottomBar() {
   const out = !!auth?.ready && !auth.user;
   return (
     <nav className="flh-bb" aria-label="Quick links">
-      {TABS.map((t) => <Link key={t.id} to={t.id === "mine" && out ? PORTFOLIO_SIGNIN : t.to} className="flh-bbt" aria-current={on === t.id ? "page" : undefined}><HIcon name={t.icon} size={20} />{t.label}</Link>)}
-      <button type="button" className="flh-b flh-bbt" onClick={() => dispatchEvent(new Event(OPEN_PHONE_MENU))} aria-haspopup="dialog"><HIcon name="burger" size={20} />Menu</button>
+      {TABS.map((t) => <Link key={t.id} to={t.id === "mine" && out ? PORTFOLIO_SIGNIN : t.to} className="flh-bbt" aria-current={on === t.id ? "page" : undefined}><PageIcon to={t.icon} />{t.label}</Link>)}
+      <button type="button" className="flh-b flh-bbt" onClick={() => dispatchEvent(new Event(OPEN_PHONE_MENU))} aria-haspopup="dialog"><PageIcon to="#menu" />Menu</button>
     </nav>
   );
 }

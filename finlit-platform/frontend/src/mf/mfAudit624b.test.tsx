@@ -23,7 +23,7 @@ describe("MF-24: the side menu marks Mutual funds on the score screener", () => 
   it("the score screener and its method page belong to the Mutual funds section", () => {
     expect(sectionOf("/fund-score-screener")).toBe("funds");
     expect(sectionOf("/methodology/mf-score")).toBe("funds");
-    expect([sectionOf("/funds"), sectionOf("/etfs"), sectionOf("/sip-pulse"), sectionOf("/about")]).toEqual(["funds", "funds", "funds", null]);
+    expect([sectionOf("/funds"), sectionOf("/etfs"), sectionOf("/sip-pulse"), sectionOf("/about")]).toEqual(["funds", "funds", "funds", "help"]);   // 26 Dec 2026: About FinLit is in the side menu's Plans & help
   });
 });
 

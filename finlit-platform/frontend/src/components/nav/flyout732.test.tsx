@@ -26,8 +26,8 @@ class PE extends MouseEvent { pointerType: string; constructor(t: string, i: Poi
 (window as unknown as { PointerEvent: typeof PE }).PointerEvent = PE;
 
 const show = () => render(<MemoryRouter initialEntries={["/eps-calculator"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes><TipLayer /></MemoryRouter>);
-const calc = () => screen.getByRole("button", { name: "Valuation & SIP calculators" });
-const fly = () => screen.queryByRole("group", { name: "Valuation & SIP calculators" });
+const calc = () => screen.getByRole("button", { name: "Calculators" });
+const fly = () => screen.queryByRole("group", { name: "Calculators" });
 
 beforeEach(() => { prefs.set({ navPosition: "side" }, true); vi.useFakeTimers(); st.notices = { items: [], ready: false }; });
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); vi.useRealTimers(); document.getElementById("root")?.remove(); });

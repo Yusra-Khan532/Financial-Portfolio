@@ -6,8 +6,6 @@
 .pgd593 .mfs-disc { border-radius: var(--r-card, var(--r-ctl)); }
 .pgd593 .mfs-disc-l { color: var(--text); }
 .pgd593 .mfs-disc > p a { color: var(--text); font-weight: 600; }
-main:has(.shell.is-side) > .pgd593 { padding-left: 112px; }
-main:has(.nv-side.is-all) > .pgd593 { padding-left: 320px; }
 @media (max-width: 860px) { main:has(.shell) > .pgd593 { padding-left: 0; } }
 @media (max-width: 760px) { .pgd593 { margin-top: 24px; } .pgd593-in { width: calc(100% - 28px); } }
 /* a page with its own disclaimer (data-own-disc) keeps only its own; one inside a locked plan gate does not count (the locked preview is faded to 16%

@@ -2,7 +2,7 @@
 // so a page is named, grouped and ordered the same way everywhere. Each entry is [path, label, one line about it, icon].
 // `gold` marks tools that need the Gold plan (shown as a small tag, never hidden: locked tools stay visible behind an unlock card).
 
-export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string | string[]; /** the day the page was added (IST) */ added?: string;
+export type NavItem = { to: string; label: string; sub: string; icon: string; /** a row that opens a form or changes a setting instead of a page */ action?: "query" | "feedback" | "side"; gold?: boolean; end?: boolean; not?: string | string[]; /** the day the page was added (IST) */ added?: string;
   /** Task #553: one of FinLit's own models (header-menus.json `finlitModel`): the header menus draw the small prism mark after its name */ model?: boolean };
 export type NavGroup = { title?: string; items: NavItem[] };
 
@@ -169,22 +169,32 @@ export const MF_SCORE: NavItem = i("/funds", "Mutual Fund Score", "One score for
 const ABOUT: NavGroup = { title: "About FinLit", items: [
   i("/about", "About FinLit", "Who we are and how we work", "users"),
   i("/why-we-exist", "Why we exist", "The problem we set out to fix", "quality"),
-  i("/services", "Services", "Portfolio reviews and financial planning", "wallet"),
+  // Services (/services) is off every menu by the owner's decision of 27 Dec 2026 (task #660 H, "leave it out of the #937 menus too") until the legal
+  // adviser has read the page. To bring it back: i("/services", "Services", "Portfolio reviews and financial planning", "wallet"), here, before Contact
   i("/contact", "Contact", "Talk to the team", "notes"),
-  i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark"),
 ] };
+const FEEDBACK: NavItem = i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark");
+const QUERY: NavItem = { ...i("#raise-a-query", "Raise a Query", "Ask the team about your account, data or a page", "bubble"), action: "query" };
+/** More's middle column: the add-on, the two ways to reach the team, and (on a computer) the switch to the other menu. */
+const HELP_APPS: NavGroup = { title: "Help and add-ons", items: [...G("apps").items, QUERY, FEEDBACK,
+  { ...i("#side-menu", "Use the side menu", "Keep every page listed at the side", "panel"), action: "side" }] };
+/** Markets in two short columns, so the panel fits a small laptop: what moves the market, and the economy behind it. */
+const ECONOMY = new Set(["/macro", "/learn#economy", "/world/gauges", "/world/sources"]);
+const MARKET_COLS: HeaderGroup[][] = [
+  [{ title: "Markets", items: G("markets").items.filter((x) => !ECONOMY.has(x.to)) }],
+  [{ title: "Economy", items: [...ECONOMY].map((to) => G("markets").items.find((x) => x.to === to)!) }],
+];
 const withScore = (g: HeaderGroup): HeaderGroup => ({ ...g, items: g.items.flatMap((it) => (it.to === "/funds/screener" ? [it, MF_SCORE] : [it])) });
 
 export const HEADER_MENUS: HeaderMenu[] = [
-  { id: "mine", label: "My portfolio", line: G("mine").line, width: 400, left: -8, cols: [[{ items: [DASHBOARD] }, hg("mine")]] },
-  // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the Sectors box keeps its soft green, without "Moved here from Markets"
-  { id: "research", label: "Research", line: "Find stocks, read one company in depth, read the sectors, compare and value.", width: 1140, left: -140,
-    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true }), hg("compare")], [hg("calc")]] },
-  { id: "markets", label: "Markets", line: "The index, institutional money and the economy.", width: 430, left: -8, movedOut: true, cols: [[hg("markets")]] },
-  { id: "news", label: "Results & news", line: G("news").line, width: 430, left: -8, cols: [[hg("news")]] },
-  { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 430, left: -8, cols: [[withScore(hg("funds"))]] },
-  { id: "plans", label: "Plans", line: "Free works today. Paid plans, and their prices, arrive at launch.", width: 900, left: -330, cols: [], plans: true },
-  { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 900, left: -540, cols: [[hg("learn")], [hg("apps")], [ABOUT]], arrow: true },
+  { id: "mine", label: "My portfolio", line: G("mine").line, width: 316, left: -19, cols: [[{ items: [DASHBOARD, ...G("mine").items] }]] },
+  { id: "research", label: "Research", line: "Find stocks, read one company in depth, read the sectors, compare and value.", width: 1236, left: -126,
+    cols: [[hg("find")], [hg("company")], [hg("sectors"), hg("compare")], [hg("calc", { title: "Calculators" })]] },
+  { id: "markets", label: "Markets", line: "The index, institutional money and the economy.", width: 600, left: -19, movedOut: true, cols: MARKET_COLS },
+  { id: "news", label: "Results & news", line: G("news").line, width: 316, left: -19, cols: [[{ items: G("news").items }]] },
+  { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 316, left: -19, cols: [[{ items: withScore({ items: G("funds").items }).items }]] },
+  { id: "plans", label: "Plans", line: "Free works today. Paid plans, and their prices, arrive at launch.", width: 822, left: -300, cols: [], plans: true },
+  { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 912, left: -540, cols: [[hg("learn")], [HELP_APPS], [ABOUT]], arrow: true },
 ];
 /** The plans page: the Plans menu's own address (task #553: "Pricing" is called "Plans" everywhere). */
 export const PLANS_PAGE: NavItem = i("/plans", "Plans", "Free, Mutual Fund + ETF, Equity Portfolio, Gold and Platinum", "crown");
@@ -193,7 +203,7 @@ export const FAQS: NavItem = i("/faq", "FAQs", "Prices, GST, billing and switchi
 /** Every page the header lists, once each, in menu order (Plans' rows all open /plans, and FAQs /faq). */
 export const HEADER_ITEMS: NavItem[] = (() => {
   const all = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).concat(PLANS_PAGE, FAQS);
-  return all.filter((it, n) => all.findIndex((x) => x.to === it.to) === n);
+  return all.filter((it, n) => !it.action && all.findIndex((x) => x.to === it.to) === n);   // a row that opens a form or changes a setting is not a page
 })();
 
 /** Does this address belong to the item (itself or a page under it)? `end` items match only themselves; `not` names a sibling page that has its own item. */

@@ -9,8 +9,6 @@ import { openSearch } from "../nav/parts";
 
 /** The phone header, bottom bar and full-screen menu: 760 px and narrower (HEADER-SPEC "Phone"). */
 export const PHONE_Q = "(max-width: 760px)";
-/** At 1265 px and narrower the seven menus fold into the menu button (HEADER-SPEC "Computer"). */
-export const FOLD_Q = "(max-width: 1265px)";
 
 export function useMedia(q: string): boolean {
   const [v, setV] = useState(() => typeof matchMedia === "function" && matchMedia(q).matches);

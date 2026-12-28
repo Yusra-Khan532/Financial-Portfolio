@@ -156,8 +156,7 @@
 body:has(.sx-root) :is(section.pgd593,section.pfq){max-width:none!important;width:100%;margin-left:0!important;margin-right:0!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
 body:has(.sx-root) :is(.pgd593-in,.pfq-in){width:auto!important;margin-left:0!important;margin-right:0!important;max-width:none!important}
 @media (min-width:861px){
-  body:has(.sx-root):has(.nv-shell.is-side) :is(section.pgd593,section.pfq){padding-left:132px!important;padding-right:36px!important}
-  body:has(.sx-root):has(.nv-side.is-all) :is(section.pgd593,section.pfq){padding-left:340px!important}
+  body:has(.sx-root):has(.nv-shell.is-side) :is(section.pgd593,section.pfq){padding-left:20px!important;padding-right:36px!important}
 }
 @media (max-width:760px){body:has(.sx-root) :is(section.pgd593,section.pfq){padding-left:14px!important;padding-right:14px!important}}
 /* fault 35: the page's own small labels in sentence case on the screener too */

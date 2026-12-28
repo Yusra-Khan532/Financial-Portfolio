@@ -1,6 +1,8 @@
 // Task #553 (checklist: "match every label, line, address and badge to header-menus.json"): the header's menus (lib/nav HEADER_MENUS) against the pack's
 // 02-header/header-menus.json, copied here byte for byte as header-menus.pack.json. Where the json and the site differ the site's real route wins, and each
 // such difference is listed below (and in the pull request), so a new one fails this test.
+// The menus of 26 Dec 2026 keep the json's menus, pages, lines, addresses and badges; what they set out differently is LAYOUT below: narrower panels, no
+// title over a menu that is one group, Markets in two short columns, the Sectors group without its green box, and help beside the add-on under More.
 import { describe, expect, it } from "vitest";
 import pack from "./header-menus.pack.json";
 import { HEADER_MENUS, isNew } from "../../lib/nav";
@@ -29,39 +31,55 @@ const REMOVED_751 = "F&O Academy";
 /** 21 Dec 2026 (the owner: "the MCP thing can be only accessed through the admin only ... it should not be open"): the json's Connect AI assistants
  *  row is off the menus on purpose while /mcp is for administrators only (pages/ConnectAI.tsx). */
 const REMOVED_MCP = "Connect AI assistants";
+/** 27 Dec 2026 (the owner, task #660 H: "Leave it out of the #937 menus too"): the json's Services row is off the menus until the legal adviser has read it. */
+const REMOVED_SERVICES = "Services";
 const AFTER_JSON = new Set(["Compare funds", "Block and Bulk Deals", "SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
+/** 26 Dec 2026: each menu's panel width and its groups per column, where they differ from the json. */
+const LAYOUT: Record<string, { width: number; groups: string[][] }> = {
+  mine: { width: 316, groups: [[""]] },
+  research: { width: 1236, groups: [["Find stocks"], ["Analyse a company"], ["Sectors", "Compare & chart"], ["Calculators"]] },
+  markets: { width: 600, groups: [["Markets"], ["Economy"]] },
+  news: { width: 316, groups: [[""]] },
+  funds: { width: 316, groups: [[""]] },
+  pricing: { width: 822, groups: [] },
+  more: { width: 912, groups: [["Learn"], ["Help and add-ons"], ["About FinLit"]] },
+};
+/** Rows the 26 Dec menus add to More: the forms and the switch that used to be reachable from other places only. */
+const ADDED_1226 = new Set(["Raise a Query", "Use the side menu"]);
+
 describe("task #553: the header menus are header-menus.json's", () => {
-  it("the same seven menus, in the same order, with the same names, one-liners and panel widths", () => {
+  it("the same seven menus, in the same order, with the same names, one-liners and the panel widths of LAYOUT", () => {
     expect(HEADER_MENUS.map((m) => m.label)).toEqual(J.map((m) => m.label));
     expect(HEADER_MENUS.map((m) => m.label)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
     for (const m of J) {
       expect(site(m.id).line, m.id).toBe(m.line);
-      expect(site(m.id).width, m.id).toBe(m.panelWidth);
+      expect(site(m.id).width, m.id).toBe(LAYOUT[m.id].width);
     }
   });
   for (const m of J.filter((x) => x.id !== "pricing")) {
-    it(`${m.label}: every column, group title, row, line, address and badge`, () => {
+    it(`${m.label}: LAYOUT's columns and titles; every row of the json with its line, address and badges, in the json's order`, () => {
       const s = site(m.id);
-      const flat = (cols: { title?: string; items: unknown[] }[][]) => cols.map((c) => c.map((g) => g.title || ""));
-      expect(flat(s.cols), "group titles per column").toEqual(flat(m.cols));
-      m.cols.forEach((col, ci) => col.forEach((g0, gi) => {
-        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709 && it.label !== REMOVED_751 && it.label !== REMOVED_MCP) };
-        const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label) && it.label !== MOVED_709) };
-        expect(!!sg.highlight, g.title).toBe(g.highlight);
-        // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the json's "Moved here from Markets" badge on Sectors is dropped on purpose
-        expect(sg.badge, g.title).toBe(g.badge === "Moved here from Markets" ? undefined : g.badge);
-        expect(sg.items.map((it) => it.label), g.title).toEqual(g.items.map((it) => it.label));
-        g.items.forEach((it, ii) => {
-          const x = sg.items[ii];
-          expect(x.sub, it.label).toBe(it.sub);
-          expect(x.to, it.label).toBe(ROUTE[it.label] ?? it.href);
-          expect(!!x.gold, `${it.label}: Gold`).toBe(!!it.needsGold);
-          expect(!!x.model, `${it.label}: FinLit's own model`).toBe(!!it.finlitModel);
-        });
-      }));
+      expect(s.cols.map((c) => c.map((g) => g.title || "")), "group titles per column").toEqual(LAYOUT[m.id].groups);
+      for (const g of s.cols.flat()) expect([!!g.highlight, g.badge], g.title).toEqual([false, undefined]);   // no box behind Sectors, no "Moved here" label (task #660, SW-9)
+      const off = new Set([MOVED_709, REMOVED_751, REMOVED_MCP, REMOVED_SERVICES]);
+      const want = m.cols.flat().flatMap((g) => g.items).filter((it) => !off.has(it.label));
+      const rows = s.cols.flat().flatMap((g) => g.items).filter((it) => !AFTER_JSON.has(it.label) && !ADDED_1226.has(it.label));
+      expect(rows.map((it) => it.label).sort()).toEqual(want.map((it) => it.label).sort());
+      if (m.id !== "more") expect(rows.map((it) => it.label)).toEqual(want.map((it) => it.label));   // More: Share feedback moved from About FinLit to help
+      for (const it of want) {
+        const x = rows.find((r) => r.label === it.label)!;
+        expect(x.sub, it.label).toBe(it.sub);
+        expect(x.to, it.label).toBe(ROUTE[it.label] ?? it.href);
+        expect(!!x.gold, `${it.label}: Gold`).toBe(!!it.needsGold);
+        expect(!!x.model, `${it.label}: FinLit's own model`).toBe(!!it.finlitModel);
+      }
     });
   }
+  it("26 Dec 2026: More holds the help rows: Raise a Query opens its form, Use the side menu moves the menu", () => {
+    const help = site("more").cols[1][0].items;
+    expect(help.map((it) => [it.label, it.action ?? it.to])).toEqual([["Browser extension", "/browser-extension"], ["Raise a Query", "query"], ["Share feedback", "/feedback"], ["Use the side menu", "side"]]);
+  });
   it("task #752: News sentiments (task #709 put it after News & filings) is part of News & filings now: in neither menu, its address leads to /news", () => {
     const news = site("news").cols.flat().flatMap((g) => g.items);
     expect(news.map((it) => it.label)).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);
@@ -75,9 +93,9 @@ describe("task #553: the header menus are header-menus.json's", () => {
     expect(isNew(sip, Date.parse("2026-12-06T12:00:00+05:30"))).toBe(true);
     expect(isNew(sip, Date.parse("2026-12-21T12:00:00+05:30"))).toBe(false);
   });
-  it("task #568's Global Desk sources, added after the json, ends the Markets group (so in the phone menu too) with task #581's FinLit gauges after it, New for 14 days from 7 Dec", () => {
+  it("task #568's Global Desk sources, added after the json, ends the Economy column (so in the phone menu too), after task #581's FinLit gauges, New for 14 days from 7 Dec", () => {
     const mk = site("markets").cols.flat().flatMap((g) => g.items);
-    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "Block and Bulk Deals", "India economy", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources; task #640 puts Economy docs after India economy
+    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "Block and Bulk Deals", "World markets", "India economy", "Economy docs", "FinLit gauges", "Global Desk sources"]);   // task #581 adds the gauges after it; task #588 puts World markets before the sources; task #640 puts Economy docs after India economy
     const gd = mk.find((it) => it.label === "Global Desk sources")!;
     expect([gd.to, gd.icon, !!gd.gold]).toEqual(["/world/sources", "globe", false]);
     expect(gd.sub).toBe("Where FinLit's world news and market data come from, and how often each is read");
@@ -101,7 +119,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
     const rows = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items.map((it) => ({ ...it, group: g.title }))));
     const pick = (l: string) => rows.find((it) => it.label === l)!;
     expect([pick("Sector and industry docs").to, pick("Sector and industry docs").group]).toEqual(["/learn#industries", "Sectors"]);
-    expect([pick("Economy docs").to, pick("Economy docs").group]).toEqual(["/learn#economy", "Markets & economy"]);
+    expect([pick("Economy docs").to, pick("Economy docs").group]).toEqual(["/learn#economy", "Economy"]);
     const learn = site("more").cols.flat().find((g) => g.title === "Learn")!;
     expect(learn.items[0].label).toBe("Sector and economy docs");
     expect(learn.items[0].to).toBe("/learn");
