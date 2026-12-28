@@ -52,7 +52,7 @@
   --pop-bg: #29251C; --tape-bg: #0E0D0A;
   --band-a: #1B1915; --band-b: #13110D; --rep-a: #211F1A; --rep-b: #17150F; --rep-border: #4A4436; --foot-a: #232018; --foot-b: #191610;
   --sel: rgba(168,132,58,.28); --zebra: rgba(0,0,0,.02); --row-hover: rgba(138,106,37,.07);
-  color-scheme: light;
+  color-scheme: light only;
 }
 /* Rich bands (hero, plans, footer) keep their own palette in both themes */
 .band {
@@ -74,7 +74,7 @@
   --gain: #2F7A58; --loss: #A8392F; --gain-soft: rgba(47,122,88,.10); --loss-soft: rgba(168,57,47,.09);
   --c1: var(--k1); --c2: var(--k2); --c3: var(--k3); --c4: var(--k7); --c5: var(--k5); --p-quality: var(--k1); --p-growth: var(--k3); --p-profit: var(--k2); --p-balance: var(--k7); --p-tech: var(--k5); --line: var(--k1); --area: var(--k1);
   --t-basic: #6B6555; --t-silver: #5B6270; --t-gold: var(--lt-gold, #8A6A25);
-  color-scheme: light;
+  color-scheme: light only;
   background: radial-gradient(900px 520px at 90% -12%, rgba(168,132,58,.24), transparent 62%), radial-gradient(760px 560px at -6% 18%, rgba(193,183,161,.16), transparent 62%), radial-gradient(720px 480px at 55% 105%, rgba(193,183,161,.12), transparent 65%), linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
 }
 :root[data-theme="light"] .band.hero::before, :root[data-theme="light"] .band.plans::before { background-image: linear-gradient(rgba(35,32,24,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(35,32,24,.045) 1px, transparent 1px); }

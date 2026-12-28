@@ -209,6 +209,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .scard { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); text-decoration: none; color: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .scard:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--lift); } .scard b { font: 500 var(--fs-16) var(--mono); } .scard span { color: var(--muted); font-size: var(--fs-13); }
+@media (hover: none), (max-width: 760px) { .bigsearch .kbd { display: none; } }   /* task #660 (P15): a phone has no Ctrl key */
 .bigsearch { display: flex; align-items: center; gap: 12px; width: min(620px, 100%); height: 60px; padding: 0 20px; border-radius: var(--r-card); border: 1px solid var(--border-strong); background: var(--s1); color: var(--faint); cursor: pointer; box-shadow: var(--shadow); font-size: var(--fs-16); transition: border-color .2s; } .bigsearch:hover { border-color: var(--gold); } .bigsearch .kbd { margin-left: auto; }
 
 /* states */
@@ -354,3 +355,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 /* task #262: the one-time note beside a size filter moved from Small to Micro */
 .size-note { margin: 8px 0; padding: 8px 10px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--info-soft); color: var(--text); font-size: var(--fs-13, 13px); line-height: 1.45; }
 .size-note .lnk { margin-left: 6px; }
+
+/* task #660 (P3): every date box. An iPhone keeps its own look for one (bright, half as high, wider than its card) until its appearance is turned off */
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; min-width: 0; max-width: 100%; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; line-height: 1.4em; margin: 0; }

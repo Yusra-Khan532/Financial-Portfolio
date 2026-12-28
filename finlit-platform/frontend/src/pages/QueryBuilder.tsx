@@ -113,7 +113,7 @@ export function ConditionHelper({ ratios, hasText, onAdd, onClose }: { ratios: R
 }
 
 const GUIDE = "finlit-qb-guide";
-const guideShown = () => { try { return localStorage.getItem(GUIDE) !== "hidden"; } catch { return true; } };   // first visit: shown; after that, the last choice
+const guideShown = () => { try { return localStorage.getItem(GUIDE) === "shown"; } catch { return false; } };   // task #660 (P12): closed until someone opens it, then the last choice
 const GUIDE_EXAMPLE = "Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%";
 const STEPS: [string, string, string][] = [
   ["spark", "Start with an example", "Start with an example or type a financial ratio."],

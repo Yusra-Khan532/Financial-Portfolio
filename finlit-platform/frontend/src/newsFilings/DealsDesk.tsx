@@ -163,11 +163,13 @@ export function DealsDesk() {
         <div className="fn-col" style={{ gap: 16 }}>
           <div className="fn-card fn-rc fn-rc--8" style={{ color: "var(--fn-tx)" }}>
             <h3 className="fn-h3">Most active shares</h3>
+            <span className="fn-f11 fn-t3">Value traded in these deals</span>
             {sum.data?.activeShares.length ? (() => { const top = sum.data.activeShares.slice(0, 5), mx = Math.max(1, top[0].grossCr); return top.map((a) => (
               <button key={a.symbol} type="button" className="fn-mnr fn-mnr--col" onClick={() => { setQ(a.symbol); set({ q: a.symbol, client: "" }); }}>
                 <span className="fn-rch fn-f12"><b className="fn-b6">{a.symbol}</b><span className="fn-num">{cr0(a.grossCr)}</span></span>
                 <span className="fn-bar2"><i style={{ width: (a.grossCr / mx) * 100 + "%", background: "var(--fn-acc)" }} /></span>
-                <span className="fn-num fn-f10" style={{ color: a.netCr < 0 ? "var(--fn-neg)" : "var(--fn-tx3)" }}>{signed(a.netCr)}</span>
+                {/* task #660 (P19): a deal with its buyer and its seller both in the list always nets to zero, so the line says how many deals; the net only when there is one */}
+                <span className="fn-num fn-f10" style={{ color: a.netCr < 0 ? "var(--fn-neg)" : "var(--fn-tx3)" }}>{a.deals === 1 ? "1 deal" : `${nf(a.deals)} deals`}{Math.abs(a.netCr) >= 0.01 ? ` · ${signed(a.netCr)}` : ""}</span>
               </button>)); })()
               : <span className="fn-f12 fn-t3">{f.client ? "One client is picked: its card above lists its shares." : sum.isLoading ? "Loading…" : "No deals in this period."}</span>}
           </div>

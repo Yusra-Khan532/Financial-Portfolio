@@ -725,8 +725,14 @@ export function DcfPage() {
       : { text: "Edited", title: `You changed ${loaded.name ?? loaded.symbol}'s figure (${tag}: ${companyVals[k]})`, edited: true };
   };
   // × on the chosen company: its figures go back to the starting example, the person's own assumptions stay (as on the P/E, EPS & PEG calculator, #156)
-  const onClear = () => { setLoaded(null); setForm((f) => ({ ...f, symbol: "", fcf0: DEFAULT.fcf0, price: DEFAULT.price, marketCap: DEFAULT.marketCap, netDebt: DEFAULT.netDebt, shares: DEFAULT.shares })); };
+  const onClear = () => { setLoaded(null); setExample(false); setForm((f) => ({ ...f, symbol: "", fcf0: DEFAULT.fcf0, price: DEFAULT.price, marketCap: DEFAULT.marketCap, netDebt: DEFAULT.netDebt, shares: DEFAULT.shares })); };
   const copyLink = async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied: it opens the calculator with these inputs."); } catch { toast("Copy the address from the browser bar."); } };
+
+  // task #660 (P9): no value before there is a company or a number of the visitor's own; the starting example is shown only when asked for
+  const [example, setExample] = useState(false);   // once a value has shown it stays, also when a number is put back to where it began, until Reset or a cleared company
+  const own = !!loaded || !!form.symbol || (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(DEFAULT[k]));
+  const started = example || own;
+  useEffect(() => { if (own) setExample(true); }, [own]);
 
   // the summary strip shows while the result card is off screen
   const card = useRef<HTMLElement>(null);
@@ -738,7 +744,7 @@ export function DcfPage() {
     check();
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, [res != null]);
+  }, [res != null, started]);
   const toCard = () => { const el = card.current; if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); };
 
   const ok = res && res.equity > 0;
@@ -746,21 +752,25 @@ export function DcfPage() {
   const zero = (v: number | null) => (v == null ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : "₹" + nf(v, 0));   // task #732 (Q13): never an 11-digit figure here
   const resetForm = loaded && form.symbol === loaded.symbol ? withCompany(DEFAULT, loaded, basisNow) : DEFAULT;
   const dirty = (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(resetForm[k]));
-  const reset = () => setForm(resetForm);
+  const reset = () => { setForm(resetForm); if (resetForm === DEFAULT) setExample(false); };
 
   return (
     <>
       <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]} titleAside={gold ? <CalcTour id="dcf" name="DCF valuation calculator" steps={TOURS.dcf} /> : undefined}
         learn={{ onClick: () => { intro.set(true); requestAnimationFrame(() => document.querySelector(".dcf-intro")?.scrollIntoView({ behavior: "smooth", block: "start" })); } }}
         description="A company's intrinsic value from its projected cash flows, with every step shown and checked." />
-      <div className={"wrap dcf dcx" + (mini ? " dcx-mini-on" : "")}>
+      <div className={"wrap dcf dcx" + (mini && started ? " dcx-mini-on" : "")}>
         <DcfIntro open={intro.open} onOpenChange={intro.set} />
         <Gate tier="gold" title="DCF calculator" points={["Intrinsic value per share, margin of safety and the safety price", "Load any listed company's cash flow, debt and shares", "Sensitivity grids, reverse DCF and bear/base/bull cases", "Save scenarios, share links and export to Excel (CSV)"]}>
           <CompanyBar enabled={gold && !!user && !DEMO} onLoad={onCompany} onClear={onClear} loaded={loaded} initial={sp.get("load") === "1" && form.symbol ? form.symbol.toUpperCase() : null} />
           <div className="dcx-ws">
             <div id="dcx-in"><Assumptions form={form} set={set} err={err} src={src} dirty={dirty} resetTo={loaded && form.symbol === loaded.symbol ? `${loaded.name ?? loaded.symbol}'s figures and the starting assumptions` : "the starting example"} onReset={reset} /></div>
             <div id="dcx-out">
-              {!res ? (
+              {!started ? (
+                <section className="card dcx-res dcx-wait" aria-label="Result"><b>No value yet</b>
+                  <p>Choose a company above, or change any number in the boxes, and its value per share shows here. The numbers in the boxes now are only an example.</p>
+                  <button type="button" className="dcx-btn ghost" onClick={() => setExample(true)}>Show the example’s value</button></section>
+              ) : !res ? (
                 <section className="card dcx-res" aria-label="Result" ref={card}>
                   <div className="dcx-err" role="alert"><b>No value on these inputs</b>
                     <ul>{out.errors.map((e) => <li key={e.field + e.text}>{e.text}</li>)}</ul></div>
@@ -799,10 +809,10 @@ export function DcfPage() {
               </>)}
             </div>
           </div>
-          <div className={"dcx-mini" + (mini ? " show" : "")} aria-hidden={!mini}>
+          <div className={"dcx-mini" + (mini && started ? " show" : "")} aria-hidden={!(mini && started)}>
             {ok ? <><span>Value <b>{rs(res.iv)}</b></span><span>Price <b>{rs(inputs.price)}</b></span><span className={res.upside >= 0 ? "dcx-up" : "dcx-dn"}><b>{sgn(res.upside)}</b></span></>
               : <span>No value on these inputs</span>}
-            <button type="button" tabIndex={mini ? 0 : -1} onClick={toCard}>See the working</button>
+            <button type="button" tabIndex={mini && started ? 0 : -1} onClick={toCard}>See the working</button>
           </div>
         </Gate>
         <Methodology member={user?.id ?? null} />

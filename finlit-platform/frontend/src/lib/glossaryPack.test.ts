@@ -10,7 +10,7 @@ const T = (name: string) => TERMS.find((t) => t.term === name)!;
 describe("the pack's figures", () => {
   it("task #381: 1,287 terms, 20 topics, 846 new and 55 updated (the team's 1,000-term glossary added 812 and updated 20; task #843 added 12 the question bank asks for; FinLit AI added 2 and 20, 22 Dec 2026, and Target price, 23 Dec 2026; 11 for beginners' pairs, 26 Dec 2026), 35 FinLit words", () => {
     expect(C).toEqual({ terms: 1287, topics: 20, added: 846, updated: 55, finlit: 35 });
-    expect(tiles(C)).toEqual([{ k: "Terms", v: 1287, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 846, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 55, s: "renamed or rewritten" }]);
+    expect(tiles(C)).toEqual([{ k: "Terms", v: 1287, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one from the list" }, { k: "New this update", v: 846, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 55, s: "renamed or rewritten" }]);
     expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,287 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "901 terms added or changed"]]);
     expect(DESC(1287)).toBe("1,287 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
     expect(SEARCH_HINT(1275)).toBe('Search 1,275 terms, for example "P/E", "Below trend" or "Company size"');

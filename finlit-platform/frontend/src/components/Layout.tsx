@@ -1,7 +1,8 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { LOCKUP_DARK, lockupWidth } from "./brandLogo";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { useMedia } from "./header/shared";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -40,7 +41,7 @@ import { StuckBars } from "./StuckBars";
 import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
 import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
-import { AnalyticsPageViews, analyticsActive } from "../lib/analytics";
+import { AnalyticsPageViews } from "../lib/analytics";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
    search, the phone's burger sheet) is replaced by the one header of every page, components/header/SiteHeader; the phone's bottom tabs and Menu sheet by
@@ -97,7 +98,15 @@ function Footer() {
   const enquire = useEnquiry();
   const { user } = useAuth();
   const gold = useIsGold();
+  const phone = useMedia("(max-width: 860px)");
   if (useLocation().pathname === "/") return <SlimFooter />;
+  // task #660 (P20): each link once. On a phone the six groups are closed headings (they were all open, over a second list of the same links)
+  const cols: [string, ReactNode][] = [
+    ...FOOT.map((col): [string, ReactNode] => [col.title, col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)]),
+    ["Company", <><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</>],
+    ["Help and legal", <><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
+            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></>],
+  ];
   return (
     // task #725 (changes 40 and 54): a soft gold glow, gold headings with a fine line, gold hover and a boxed legal note (styles/footer725.css); the brand
     // line, the e-mail and the LinkedIn / Instagram buttons sit in the top card next to "Talk to the team", and six link groups sit side by side in one row
@@ -110,17 +119,13 @@ function Footer() {
             <div className="fx-fcontact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div></div>
         </div>
         <div className="fcols fx-fcols fx-f6">
-          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
-          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</div>
-          <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
-            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
+          {cols.map(([title, links]) => (phone ? <details key={title} className="fx-fold"><summary>{title}</summary><div>{links}</div></details> : <div key={title}><b>{title}</b>{links}</div>))}
         </div>
-        <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
+          <span>© {new Date().getFullYear()} {COMPANY.name}<br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><LogoCredit /></span>
         </div>
       </div>
     </footer>

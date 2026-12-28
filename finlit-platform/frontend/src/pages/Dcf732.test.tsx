@@ -30,7 +30,18 @@ describe("task #732, DCF", () => {
   it("the default case matches the independent worked example (₹57.98 a share)", () => {
     expect(run(BASE).result!.iv).toBeCloseTo(57.976869, 5);
     expect(run(BASE).result!.ev).toBeCloseTo(2159.537381, 5);
-    open(); expect(headline()).toBe("₹57.98");
+    open();
+    expect(document.querySelector(".dcx-v")).toBeNull();                                         // task #660 (P9): no value before a company or a number of one's own
+    expect(document.querySelector(".dcx-mini.show")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show the example’s value" }));
+    expect(headline()).toBe("₹57.98");
+  });
+  it("task #660 (P9): the first number of one's own brings the value; putting it back keeps the value, Reset takes it away", () => {
+    open();
+    const g = document.getElementById("dcf-g1")!;
+    fireEvent.change(g, { target: { value: "11" } }); expect(headline()).not.toBe("₹57.98");
+    fireEvent.change(g, { target: { value: "10" } }); expect(headline()).toBe("₹57.98");
+    expect(css).toMatch(/\.dcx:has\(:is\(input:not\(\[type="range"\]\),select,textarea\):focus\) \.dcx-mini\.show\{transform:translate\(-50%,160%\)/);   // the strip never lies over the box in use
   });
 
   it("Q13: a huge value is compact, the gap reads > 99.9%, and the starting FCF has the P/E calculator's ±₹10,00,000 crore limit", () => {
@@ -95,7 +106,7 @@ describe("task #732, DCF", () => {
     const w = scenarios(BASE, [{ ...c[0], probability: 60 }, { ...c[1], probability: 60 }, { ...c[2], probability: 0 }]);
     expect(w.weighted).toBeCloseTo(38.747670, 5);
     expect(w.scaled).toBe(true);
-    open();
+    open(); fireEvent.click(screen.getByRole("button", { name: "Show the example’s value" }));
     fireEvent.click(screen.getByRole("tab", { name: "Bear, base, bull" }));
     fireEvent.change(screen.getByLabelText("Bear discount rate"), { target: { value: "0" } });
     expect(document.querySelector(".dcx-why")!.textContent).toBe("Bear: no value. Its discount rate must be above 0% (it is 0%).");
