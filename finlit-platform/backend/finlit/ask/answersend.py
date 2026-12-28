@@ -253,7 +253,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         return None
     if doc and len(syms) == 1:
         doc = answersplit.told(doc, syms[0])
-    doc = answergate.closed(doc, answergate.parts(plan["type"], seen, dividends=held == "dividends" and plan["type"] == "holders"))
+    doc = answergate.closed(doc, answergate.parts(plan["type"], seen, dividends=held == "dividends" and plan["type"] == "holders" and not answergate.payout_shown(doc)))
     return _sent(doc, f"{plan['type']} document for {', '.join(syms)}")
 
 

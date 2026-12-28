@@ -43,10 +43,18 @@ def parts(kind: str, who: Sequence[Mapping[str, Any]], dividends: bool = False) 
             out.append(f"{name} P/E at its {PAST}")
         if dividends:
             out.append(f"the part of {name} profit paid out in each past year")
-    more = [str(w.get("short") or w.get("name")) for w in who if w.get("more")]
+    more = list(dict.fromkeys(str(w.get("short") or w.get("name")) for w in who if w.get("more")))          # a company read twice is named once
     if more:
         out.append(f"more on {_and(more)} from FinLit's industry reports")
     return out
+
+
+def payout_shown(doc: Optional[Mapping[str, Any]]) -> bool:
+    """Whether the dividend table already gives the part of the profit paid out for every year in it: the line must not name as another plan's what
+    stands above it (COM-38, OWN-13, 28 Dec 2026)."""
+    rows = [r.get("cells") or {} for b in (doc or {}).get("blocks") or [] if b.get("kind") == "table" and any(c.get("key") == "payout" for c in b.get("columns") or [])
+            for r in b.get("rows") or []]
+    return bool(rows) and not any("plan" in str((r.get("payout") or {}).get("blank") or "") for r in rows)
 
 
 def line(named: Sequence[str]) -> Optional[Dict[str, Any]]:
