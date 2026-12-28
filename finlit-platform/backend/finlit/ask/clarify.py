@@ -178,7 +178,7 @@ _THIS_KIND = re.compile(r"\bthis\s(?:[a-z]{3,12}\s(?:or\s)?){1,3}(ETF|fund)\b") 
 _ONE_ITEM = re.compile(r"\bthe\s(CEO|auditor|contingent liabilities|dividend yield|next results|record date|latest annual report|last earnings call)\b"
                        r"(?!\s(?:of\s(?:a|an|any|every)|season|seasons)\b)"
                        r"|^\s{0,3}(?:have|did)\s(insiders|promoters)\b|^\s{0,3}are there (?:any\s)?(related-party transactions)\b"
-                       r"|\bwhat did (management) say\b", re.I)
+                       r"|\bwhat (?:did|does|do) (?:the\s)?(management) say\b", re.I)
 _NAME = re.compile(r"(?<!^)(?<![.?!]\s)\b[A-Z][a-z]{2,}")      # a capitalised word past the first: a name the question gives
 _DEFINES = re.compile(r"^\s{0,3}(?:what is|what are|how does|how do)\s(?!the\b)|\bwhy (?:does|do) (?:it|this|they) matter\b|"
                       r"^\s{0,3}how does the \w+ work\b", re.I)
@@ -195,7 +195,8 @@ _VERB = (r"is|are|was|were|has|have|had|does|do|did|will|would|can|could|should|
          r"pays|paid|works?|worked|reports?|trades?|gets?|got|makes?|made|raises?|plans?|says?|said|stands?|holds?|held|earns?|owns?|lists?|offers?|"
          r"rose|rise|rises|fell|fall|falls|grew|grow|grows|goes|go|went|charges?|invests?|buys?|bought|sells?|sold|gives?|gave|compares?|"
          r"looks?|performs?|delivers?|needs?|stacks?|beat|beats|won|wins?|lost|loses?|did|doing|done|gone|seen|given|taken|risen|fallen|grown|now|today|currently|recently|so|this|last|over|since|versus|vs")
-_HEAD_AFTER = re.compile(rf"(?:\s{{0,3}}(?:$|[?.!,;:()\u2014-])|(?:'s|\u2019s)\b|\s(?:{_VERB})\b|\s[a-z]{{2,20}}(?:ed|ing)\b)", re.I)
+_JUDGED = r"good|bad|worth|safe|risky|right|better|best|worse|worst|ok|okay|reliable|cheap|expensive|overvalued|undervalued|strong|weak"   # #2900 k
+_HEAD_AFTER = re.compile(rf"(?:\s{{0,3}}(?:$|[?.!,;:()\u2014-])|(?:'s|\u2019s)\b|\s(?:{_VERB}|{_JUDGED})\b|\s[a-z]{{2,20}}(?:ed|ing)\b)", re.I)
 _GENERAL_ASK = re.compile(r"\brole\b|\brules?\b|\bwho regulates\b|\bwhat does the \w+ \w+ do\b|\b(?:my|I|me|mine)\b(?!\.)|"
                           r"\bthe deal (?:with|between)\b|\bthe merger of [A-Z]|\bthe fund that suits\b")
 

@@ -27,12 +27,21 @@ def switch(monkeypatch):
 
 @pytest.mark.parametrize("q,p", [
     ("How is the People's Bank of China easing policy, and what tools does it use?", SFB),
-    ("How do Chinese steel exports affect Indian steel prices and companies?", STEEL),
 ])
 async def test_a_lead_that_does_not_name_the_subject_asked_about_gives_the_honest_reply(switch, q, p):
     got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert p["text"] not in got["text"], got["text"]
     assert got["rung"] == "have" and pages_on_subject(got, q)                # the honest reply, its pages on the subject only
+
+
+async def test_the_pack_s_own_faq_answers_where_the_search_line_is_off_the_subject(switch):
+    # #2900 (the coordinator's H1 rule): the Learn pack holds an FAQ written for this very question, so it answers in place of the
+    # off-subject search line; the invented line is never shown
+    q = "How do Chinese steel exports affect Indian steel prices and companies?"
+    got = await ladder.no_model(GW([STEEL]), q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert STEEL["text"] not in got["text"], got["text"]
+    assert got["rung"] == "data" and got["text"].startswith("Cheap Chinese steel exports pull down world steel prices")
+    assert "› Questions people ask › How do Chinese steel exports affect Indian steel prices and companies?" in got["text"]
 
 
 async def test_a_line_naming_the_subject_leads_and_the_one_that_does_not_goes(switch):

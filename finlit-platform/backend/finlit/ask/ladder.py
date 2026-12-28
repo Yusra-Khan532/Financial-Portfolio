@@ -886,6 +886,9 @@ def _asked_term(question: str, named: bool = False) -> Optional[str]:
     return term
 
 
+_MEANING_SAID = re.compile(r"^(.{2,120}?), as FinLit's (?:Glossary|KPI registry) defines it: (.)")
+
+
 def meaning_lead(question: str, lines: Sequence[str], defined: Optional[Dict[str, Any]] = None, named: bool = False,
                  industry: Optional[str] = None) -> Optional[str]:
     """Said first when the question asks what a term means: the Glossary's meaning; else the Industry KPI registry's definition (registry_def);
@@ -5337,6 +5340,298 @@ def _pack_line(best: Optional[Tuple[str, str, str, str, str]]) -> List[str]:
             + f", finlitventures.com{path}#faq)"]
 
 
+_STATE_ASKED = re.compile(
+    r"^how (?:is|are) (?:the |india(?:'s|\u2019s) |indian )?([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?)(?: sector| industry| market)? doing"
+    r"(?: now| these days| this year| lately)?\s{0,2}\?$|"
+    r"^how (?:has|have) (?:the |india(?:'s|\u2019s) |indian )?([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?)(?: sector| industry| prices?)? "
+    r"(?:done|performed|fared|moved)(?: over| in| during)?(?: the)?(?: last| past| this)?(?: year| twelve months| 12 months| month| quarter)?\s{0,2}\?$|"
+    r"^what (?:is|are) (?:the |india(?:'s|\u2019s) )?([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?) (?:now|today|right now)\s{0,2}\?$|"
+    r"^what (?:is|are) india(?:'s|\u2019s) ([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?)\s{0,2}\?$", re.I)
+_STATE_SKIP = {"the", "india", "indian", "sector", "industry", "market", "rate", "level", "size", "growth"}
+_PAGE_ALIAS = {"auto": "automobile", "autos": "automobile", "reserve": "reserves", "forex": "forex"}     # a short form members use
+
+
+@functools.lru_cache(maxsize=1)
+def _pack_pages() -> Tuple[Tuple[str, str, str, str, str, str], ...]:
+    """(doc id, title, path, as of, the first free section's key, its lead sentence) of every Learn page in the pack, read once."""
+    from ..learn import pack
+    out = []
+    try:
+        for doc_id, view in pack.keys():
+            if view != "quick":
+                continue
+            d = pack.doc(doc_id, view) or {}
+            sec = next((x for x in d.get("sections") or [] if str(x.get("access") or "free") == "free"), None)
+            if sec and str(sec.get("lead") or "").strip():
+                out.append((str(doc_id), str(d.get("title") or ""), str(d.get("path") or ""), str(d.get("as_of") or ""),
+                            str(sec.get("key") or ""), " ".join(str(sec["lead"]).split())))
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the Learn pack's pages could not be read", exc_info=True)
+    return tuple(out)
+
+
+_COUNT_WORD = re.compile(r"^(- (?:\*\*[^*]{1,200}\*\* |[^:()*]{1,80}: )?)\d{1,2} answers?: ")
+_PASSED = re.compile(r" \(written before that date(?:, [^;()]{3,20})?; it has now passed\)")
+_PASSED_ITEM = re.compile(r"(?:the |a |an )?[^():;]{3,80}? \(written before that date(?:, [^;()]{3,20})?; it has now passed\)(?: and |; |, |\.)?")
+_NEXT_ASKED = re.compile(r"^\s{0,3}when (?:is|are|will) (?:the )?next\b|\bnext (?:meeting|policy|decision|review|date)\b.{0,40}\?$", re.I)
+
+
+_HEADING_RUN = re.compile(r"(?<=[.;]) [A-Z][a-z]{2,15}\. (?=[A-Z0-9₹])")
+
+
+def no_heading_run(line: str) -> str:
+    """#2900 q: a page's tiles run together after its first sentence ("... on 4 Dec 2026. Size. FinLit tracks 41 listed banks ... Profit."):
+    the line ends before the first one-word heading, its cite kept. A line with no such heading: as it is. Pure: tested."""
+    cut = _cite_at(line)
+    body, cite = line[:cut], line[cut:]
+    m = _HEADING_RUN.search(body)
+    if not m or m.start() < 40:
+        return line
+    return body[:m.start()].rstrip() + cite
+
+
+def no_passed(line: str) -> str:
+    """#2900 o: an item a Learn page marks as passed ("the minutes on 18 Dec 2026 (written before that date; it has now passed)") never
+    reaches a member: in a list ("Next: A and B"), that item goes; a line of nothing else goes whole (""). Pure: tested."""
+    if not _PASSED.search(line):
+        return line
+    cut = _cite_at(line)
+    body, cite = line[:cut], line[cut:]
+    body = _PASSED_ITEM.sub("", body)
+    body = re.sub(r"(:) (?:and|;|,) ", r"\1 ", body)
+    body = re.sub(r"^(- [^:]{1,40}):(?=[A-Za-z])", r"\1: ", body)
+    if _PASSED.search(body) or not re.search(r"[A-Za-z0-9]", re.sub(r"^- (?:[^:]{1,40}:)?", "", body).strip(" .")):
+        return ""
+    return body + cite
+
+
+def _not_a_sentence(x: str) -> bool:
+    """A line of table cells ("Rupee · 11 Dec ₹92.70 a $ ...") or of a report's term list ("Net interest margin (NIM) Net interest income
+    ..., 12 terms used in this report"): no sentence, so never line one (#2900 p, q)."""
+    body = x[2:_cite_at(x)]
+    return body.count(" · ") >= 2 or bool(_TERMS_HERE.search(x)) or bool(re.search(r"\b\d{1,3} terms used in this report\b", body))
+
+
+_SOURCE_NOTE = re.compile(r"^(?:[A-Z][a-z]{1,20} ){1,3}(?:at|as of|on) \d{1,2} [A-Z][a-z]{2} 20\d\d\. Sources?: [^.]{3,200}\.?$")
+
+
+def sentence_leads(lines: Sequence[str]) -> List[str]:
+    """The first line that is a sentence leads, before any line of cells or of a term list (_not_a_sentence); words unchanged. A table's own
+    source note ("Weights at 30 Nov 2026. Source: Nifty 50 factsheet ...", h1) answers nothing and goes. Pure: tested."""
+    out = [x for x in lines if not (x.startswith("- ") and _SOURCE_NOTE.match(x[2:_cite_at(x)].strip()))]
+    if not any(x.startswith("- ") for x in out):
+        return [] if any(x.startswith("- ") for x in lines) else out
+    facts = [i for i, x in enumerate(out) if x.startswith("- ")]
+    if not facts or not _not_a_sentence(out[facts[0]]):
+        return out
+    hit = next((i for i in facts if not _not_a_sentence(out[i])), None)
+    if hit is not None:
+        out.insert(facts[0], out.pop(hit))
+    return out
+
+
+_MEASURE_ASKED = re.compile(r"^\s{0,3}what (?:is|are) (?:the |india(?:'s|\u2019s) )?(?:current |latest )?([a-z][a-z -]{1,40}?) (?:rate|ratio|level)"
+                            r"(?: in india| of india| now| today)?\s{0,2}\?$", re.I)
+
+
+def figure_needed(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 q: "What is the savings rate in India?" asks a figure; a line that holds no figure and never names what was asked (the
+    difference between saving and investing, insurers' margins) answers something else and goes: the honest reply follows when none is
+    left. Any other question: the lines as they are. Pure: tested."""
+    q = " ".join(str(question or "").split())
+    m = _MEASURE_ASKED.match(q)
+    if not m or not re.search(r"\b(?:current|latest|now|today|india(?:'s|\u2019s)?)\b", q, re.I):
+        return list(lines)            # "What is the cash reserve ratio?" asks the meaning
+    words = [w[:5] for w in re.findall(r"[a-z]{3,}", m.group(1).lower())]
+    asked = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")", re.I) if words else None
+
+    measure = re.search(r"\b(rate|ratio|level)\b", q[m.end(1):], re.I)
+    phrase = re.compile(r"\b" + r"[a-z]{0,6} ".join(re.escape(w) for w in words) + r"[a-z]{0,6} " + re.escape(measure.group(1)) + r"\b",
+                        re.I) if words and measure else None
+
+    def answers(x: str) -> bool:                  # a figure, and what was asked: named in full in the line, or its page named for it
+        cut = _cite_at(x)
+        body, cite = x[2:cut], x[cut:]
+        page = re.match(r" ?\(FinLit Learn: ([^›()]{2,120})", cite)
+        return bool(re.search(r"\d", body)) and (bool(phrase and phrase.search(body))
+                                                  or bool(page and asked and re.search(r"\b" + re.escape(words[0]), page.group(1), re.I)))
+    facts = [x for x in lines if x.startswith("- ")]
+    if not facts or answers(facts[0]):
+        return list(lines)
+    good = [x for x in facts if answers(x)]
+    return (["From FinLit Learn:"] + good + [x for x in facts if x not in good]) if good else []
+
+
+@functools.lru_cache(maxsize=1)
+def _pack_sections() -> Tuple[Tuple[str, str, str, str, str, str], ...]:
+    """(title, path, as of, section key, section title, lead) of every free section of every Learn page, read once."""
+    from ..learn import pack
+    out = []
+    try:
+        for doc_id, view in pack.keys():
+            if view != "quick":
+                continue
+            d = pack.doc(doc_id, view) or {}
+            for sec in d.get("sections") or []:
+                if str(sec.get("access") or "free") == "free" and str(sec.get("lead") or "").strip():
+                    out.append((str(d.get("title") or ""), str(d.get("path") or ""), str(d.get("as_of") or ""), str(sec.get("key") or ""),
+                                str(sec.get("title") or ""), " ".join(str(sec["lead"]).split())))
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the Learn pack's sections could not be read", exc_info=True)
+    return tuple(out)
+
+
+_DATED_ITEM = re.compile(r"(?:the |a |an )?[^:;,]{2,60}? on (\d{1,2})(?:[–-]\d{1,2})? ([A-Z][a-z]{2}) (20\d\d)")
+
+
+def next_page_line(question: str, today: Optional[Any] = None) -> Optional[str]:
+    """#2900 o: "When is the next RBI policy?": the free section of the page asked about whose own first sentence names what comes next with a
+    date ("Next: ... the next meeting on 3–5 Feb 2027"), an item dated before today taken out. None for any other question. Pure over the pack."""
+    q = " ".join(str(question or "").split())
+    m = re.match(r"^\s{0,3}when (?:is|are|will) (?:the )?next ([a-z][a-z' -]{1,60}?)(?: be| meeting| decision| announced| due)?\s{0,2}\?$", q, re.I)
+    if not m:
+        return None
+    words = [w for w in re.findall(r"[a-z]{3,}", m.group(1).lower()) if w not in {"the", "meeting", "decision", "policy", "review"}] or \
+        [w for w in re.findall(r"[a-z]{3,}", m.group(1).lower())]
+    if today is None:
+        from ..calendars import today_ist
+        today = today_ist()
+    for title, path, as_of, key, sec_title, lead in _pack_sections():
+        low = title.lower()
+        if not all(w in low for w in words) or not path.startswith("/learn/economy/"):
+            continue
+        if not re.search(r"\bnext\b", lead, re.I) or not _DATED_ITEM.search(lead):
+            continue
+
+        def gone(item: str) -> bool:
+            d = _DATED_ITEM.search(item)
+            try:
+                return bool(d) and datetime.strptime(f"{d.group(1)} {d.group(2)} {d.group(3)}", "%d %b %Y").date() < today
+            except ValueError:
+                return False
+        head = re.match(r"^((?:Next|Coming up|Due next)\s?:\s)", lead)
+        pre = head.group(1) if head else ""
+        first, _, after = lead[len(pre):].partition(", ")
+        items = [x for x in re.split(r" and (?=(?:the |a |an )?[a-z])", first) if x]
+        kept = [x for x in items if not gone(x)]
+        if not kept:
+            continue
+        said = pre + " and ".join(kept) + (", " + after if after else "")
+        try:
+            from datetime import date as _date
+            when = f" · {_date.fromisoformat(as_of[:10]).day} {_date.fromisoformat(as_of[:10]):%b %Y}"
+        except ValueError:
+            when = ""
+        return f"- {said.rstrip()}" + ("" if said.rstrip().endswith((".", "!", "?")) else ".") + \
+            f" (FinLit Learn: {title} › {sec_title}{when}, finlitventures.com{path}" + (f"#{key})" if key else ")")
+    return None
+
+
+_HOW_MANY = re.compile(r"^\s{0,3}how many ([a-z]{3,20}?)(?:ies|es|s)? (?:are|were|is|have|has|got)\b", re.I)
+
+
+def count_needed(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 n: "How many companies are listed on the NSE?" asks a count of companies: a line that counts them ("2,370 companies") answers;
+    a line on NSE's own listing does not, and goes; when none is left, [] (the honest reply follows). Any other question: as it is. Pure: tested."""
+    m = _HOW_MANY.match(" ".join(str(question or "").split()))
+    if not m:
+        return list(lines)
+    stem = m.group(1).lower()
+    counted = re.compile(r"\d[\d,.]{0,12}(?: lakh| crore)? (?:[a-z-]{2,20} ){0,3}" + re.escape(stem) + r"[a-z]{0,4}\b", re.I)
+    rest = [w[:5] for w in re.findall(r"[a-z]{4,}", m.string[m.end():].lower()) if w not in _STATE_SKIP and w not in {"there", "india"}]
+
+    def counts(x: str) -> bool:                   # a count of the thing, with the question's own qualifier ("listed") beside it
+        body = x[2:_cite_at(x)]
+        def clause(c: "re.Match[str]") -> str:    # the count's own clause, never the one before it
+            a = max(body.rfind(";", 0, c.start()), body.rfind(". ", 0, c.start()), c.start() - 30)
+            b = min([i for i in (body.find(";", c.end()), body.find(". ", c.end())) if i >= 0] + [c.end() + 40])
+            return body[max(0, a):b].lower()
+        return any(not rest or any(w in clause(c) for w in rest) for c in counted.finditer(body))
+    facts = [x for x in lines if x.startswith("- ")]
+    good = [x for x in facts if counts(x)]
+    if not facts or (good and facts[0] in good):
+        return list(lines)
+    return (["From FinLit Learn:"] + good + [x for x in facts if x not in good]) if good else []
+
+
+def next_date_leads(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 o: "When is the next RBI policy?" leads with the line that names the next date, never the last decision. Pure: tested."""
+    out = [y for y in (no_passed(x) if x.startswith("- ") else x for x in lines) if y]
+    if not _NEXT_ASKED.search(question or ""):
+        return out
+    own = next_page_line(question)
+    if own:                                      # the page's own line on what comes next, dated
+        return ["From FinLit Learn:", own] + [x for x in out if x.startswith("- ") and own[own.rfind(" (FinLit Learn: "):].split(" · ")[0] not in x]
+    facts = [i for i, x in enumerate(out) if x.startswith("- ")]
+    hit = next((i for i in facts if re.search(r"\bnext (?:meeting|policy|decision|review)\b[^.]{0,40}\b\d{1,2}(?:[–-]\d{1,2})? [A-Z][a-z]{2} 20\d\d",
+                                              out[i][:_cite_at(out[i])])), None)
+    if hit is not None and facts and hit != facts[0]:
+        out.insert(facts[0], out.pop(hit))
+    return out
+# #2900 m: the whole market's flows asked, no sector named: the FPI page's own first sentence, dated; a sector's flows never stand for it
+_TOPIC_PAGES = ((re.compile(r"^(?!.*\b(?:sector|industry|industries|companies|company|stocks? of|shares of|bank|banks|IT|pharma)\b)"
+                            r"(?=.*\b(?:foreign (?:portfolio )?investors?|FPIs?|FIIs?|foreign institutional investors?)\b)"
+                            r"(?=.*\b(?:sold|sell|selling|sales|bought|buy|buying|flows?|invest|invested|pulled|net)\b)", re.I), "B24"),)
+
+
+def page_lead_line(question: str) -> Optional[str]:
+    """#2900 l, p (the coordinator, 28 Dec 2026): "How is the auto sector doing?", "How has gold done over the last year?", "What is the PMI
+    now?", "What is India's forex reserve?" ask after the very thing a Learn page is about: that page's own first sentence (its At a glance
+    lead, dated) leads. The page is the one whose title holds every word asked (a word, or the start of one: "auto", Automobile); for "the X
+    sector" the sector's own page; on a tie an economy page, then the shortest title. None for any other question or no such page."""
+    q = " ".join(str(question or "").split())
+    topic = next((doc for rx, doc in _TOPIC_PAGES if rx.search(q)), None)
+    m = _STATE_ASKED.match(q)
+    if topic:
+        return _page_line(next((p for p in _pack_pages() if p[0] == topic), None))
+    if not m:
+        return None
+    asked = [w for w in re.findall(r"[a-z]{3,}", next(g for g in m.groups() if g).lower()) if w not in _STATE_SKIP]   # never "it"
+    if not asked:
+        return None
+    sector = bool(re.search(r"\b(?:sector|industry)\b", q, re.I))
+
+    def holds(title: str) -> bool:
+        words = re.findall(r"[a-z]{2,}", title.lower())
+        return all(any(t in (w, w + "s", _PAGE_ALIAS.get(w, w)) or (w.endswith("s") and t == w[:-1]) for t in words) for w in asked)
+
+    def exact(title: str) -> bool:
+        return " ".join(re.findall(r"[a-z]{2,}", title.lower())) in (" ".join(asked), " ".join(asked) + "s")
+    pages = [p for p in _pack_pages() if holds(p[1]) and (p[2].startswith("/learn/economy/") or p[2].startswith("/learn/sectors/"))]
+    if not pages:
+        return None
+    return _page_line(min(pages, key=lambda p: (
+        not (sector and p[2].startswith("/learn/sectors/") and p[2].count("/") == 3), not exact(p[1]), not p[2].startswith("/learn/economy/"), len(p[1].split()))))
+
+
+def _page_line(page: Optional[Tuple[str, str, str, str, str, str]]) -> Optional[str]:
+    """A page's own first sentence as a Learn line with its cite; None for no page."""
+    if page is None:
+        return None
+    _id, title, path, as_of, key, lead = page
+    try:
+        from datetime import date as _date
+        when = f" · {_date.fromisoformat(as_of[:10]).day} {_date.fromisoformat(as_of[:10]):%b %Y}"
+    except ValueError:
+        when = ""
+    return f"- {lead} (FinLit Learn: {title} › At a glance{when}, finlitventures.com{path}" + (f"#{key})" if key else ")")
+
+
+def page_leads(lines: Sequence[str], question: str) -> List[str]:
+    """The page's own first sentence (page_lead_line) leads, then the lines found, but for any from that same section. Pure over the pack."""
+    line = page_lead_line(question)
+    if not line:
+        return list(lines)
+    section = line[line.rfind(" (FinLit Learn: "):].split(" · ")[0].split(", finlitventures")[0]
+    page = section.split(" › ")[0]
+    first = next((x for x in lines if x.startswith("- ")), None)
+    if first is not None and (faq_question_of(first) or first.startswith("- **") or " › Questions people ask" in first[_cite_at(first):]) \
+            and page + " › " in first[_cite_at(first):]:
+        return list(lines)                         # that page's own FAQ already leads: a question it was written for
+    rest = [x for x in lines if x.startswith("- ") and section not in x]
+    return ["From FinLit Learn:", line] + rest
+
+
 def held_over(lines: Sequence[str], searched: Sequence[str], question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 point A): "What does a rate cut do to my home loan EMI?" was led by the compounding formula while
     the reply's own lines held the repo-cut row. When held_answer finds, among the lines read before the lead rules, a line that holds more
@@ -6597,19 +6892,32 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             better = held_over(lines, searched, question)
             if better:                                 # a held answer never stands behind a line that holds less of what was asked (point A)
                 lines, held_kept = better, True
-            lines = level_now_leads(lines, searched, question)                       # "What is X now?": the newest held level leads (F)
+            leveled = level_now_leads(lines, searched, question)                     # "What is X now?": the newest held level leads (F)
+            no_level, lines = leveled == list(lines), leveled
             lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
             lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
             lines = no_bare_header(after_failed_read(no_note_lead(x_on_y_gate(lines, question), question)))
             equal = meaning_in_context_leads(formula_leads(equal_faq_leads(lines, question), question), question)   # a listed equal (#2900);
             if equal != list(lines):                                                 # it holds the subject in the FAQ's words: the topic
                 lines, held_kept = equal, True                                       # guard is not its
+            elif no_level and not who and page_lead_line(question):                # what a Learn page is about: its own first sentence (#2900 l)
+                newest = level_now_leads(lines, searched, question.rstrip(" ?") + " now?")   # a newer held level of it still leads
+                paged = newest if newest != list(lines) else page_leads(lines, question)
+                lines, held_kept = paged, held_kept or paged != list(lines)
+            lines = [_COUNT_WORD.sub(r"\1", x) if x.startswith("- ") else x for x in lines]   # "Services: 7 answers: ..." (#2900 n)
+            dated = next_date_leads(lines, question)                                 # the next date leads; a passed item never shows (o)
+            held_kept = held_kept or (dated != list(lines) and bool(next_page_line(question)))
+            lines = dated
+            lines = figure_needed(sentence_leads(lines), question)                   # a sentence leads; a rate asked is a figure (p, q)
+            lines = count_needed(lines, question) if not who else lines             # a count asked is a count of that thing (n)
             not_asked = not_asked + off_subject
             if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
                 lines, held_kept = meaning_formula_leads(lines, question, company_line), True
-            if not_asked and not any(x.startswith("- ") for x in lines):
+            if not any(x.startswith("- ") for x in lines) and (not_asked or (not who and pack_answer(question))):
                 kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
                 kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
+                kept = figure_needed(sentence_leads(kept), question) if kept else kept   # a sentence; a rate asked is a figure, here too (#2900)
+                kept = count_needed(kept, question) if kept and not who else kept
                 if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
                     lines, not_asked, held_kept = kept, [], True
             if not_asked and not any(x.startswith("- ") for x in lines):
@@ -6625,6 +6933,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                                 "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
                 hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
                 raise _Unnamed()
+        if rules:                                  # #2900 n, o: never a page's count of its answers, never an item marked passed
+            lines = [y for y in ((no_heading_run(no_passed(_COUNT_WORD.sub(r"\1", x))) if x.startswith("- ") else x) for x in lines) if y]
         sym1 = _bare_card(lines, more if quick else reads, who)
         if sym1:                                   # B7 (the coordinator's ruling, 25 Dec 2026): the one-company default, switch on only
             from .companyexplain import default_card
@@ -6662,7 +6972,13 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             shaped = explain.compose(question, lines)
             plain = "\n".join(head + lines).strip()
             # shaped, the answer comes first (the owner's D1): no fixed intro line before it; an honest "not held" gap line still leads
-            text = "\n".join(([gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
+            if gap and rules:                         # #2900 r: "Sensex: India's two headline indices ..." as every meaning reads now
+                shown_gap = _MEANING_SAID.sub(r"\1: \2", gap).replace(" The nearest facts FinLit has follow.", "")
+                if shown_gap != gap:
+                    plain = plain.replace(gap, shown_gap, 1)
+            else:
+                shown_gap = gap
+            text = "\n".join(([shown_gap, ""] if gap else []) + _meaning_once(gap, shaped["lines"])).strip() if shaped else plain
             if explain.on() and text.startswith("From FinLit Learn:"):
                 text = text[len("From FinLit Learn:"):].strip()           # a bare header is never line one (the coordinator, 27 Dec 2026)
             if explain.on() and not shaped:                               # ALT-07, CMD-11: a heading over only "holds no" points is no line one

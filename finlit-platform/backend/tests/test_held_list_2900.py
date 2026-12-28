@@ -217,3 +217,173 @@ def test_a_sentence_that_points_back_mid_way_never_moves_first():
     line = ("- World prices of gold, silver and industrial metals set Indian metal prices. Indian prices follow them, adjusted for the rupee, "
             "import duty and GST. (FinLit Learn: Gold and metals › What it measures · 28 Dec 2026, finlitventures.com/learn/economy/gold-and-metals#what)")
     assert ladder.answering_sentence_leads(["From FinLit Learn:", line], "What is the GST on gold?")[1] == line
+
+
+# j. A Glossary answer never loses the first sentence of its meaning, the one that says what the term is
+def test_every_glossary_document_leads_with_the_first_sentence_of_its_meaning():
+    import re
+
+    from finlit.ask import answerconcept as C
+    from finlit.ask import cards
+    seen, missed = set(), []
+    for t in cards.glossary_index().values():
+        if t["id"] in seen or str(t["id"]) in C.READING:
+            continue
+        seen.add(t["id"])
+        doc = C.term(t)
+        if doc is None:                                    # no document of ours: the meaning is answered whole elsewhere
+            continue
+        first = C._first_meaning(t.get("meaning"))
+        line = D.to_text(doc).split("\n")[0]
+        if not first or re.sub(r"[^a-z0-9 ]", "", first.lower())[:60] not in re.sub(r"[^a-z0-9 ]", "", line.lower()):
+            missed.append((t["term"], line[:80]))
+    assert len(seen) > 1000 and missed == [], missed[:10]
+
+
+@pytest.mark.parametrize("term, first", [
+    ("Face value", "Face value: the nominal value of a share printed in the company's records."),
+    ("Circuit limit", "Circuit limit: the maximum a stock's price may rise or fall in one day, set by the exchange."),
+    ("Ex-dividend date", "Ex-dividend date: the cut-off: if you buy on or after this date you do not get the upcoming dividend.")])
+def test_the_coordinator_s_three(term, first):
+    from finlit.ask import answerconcept as C
+    from finlit.ask.cards import term_of
+    assert D.to_text(C.term(term_of(term))).startswith(first)
+
+
+def test_an_example_without_a_figure_stays():
+    from finlit.ask import answerconcept as C
+    assert C._first_meaning("Raw materials traded in bulk, such as gold, silver, crude oil and copper.") == \
+        "Raw materials traded in bulk, such as gold, silver, crude oil and copper."
+    assert C._first_meaning("Any client's trades in one share that add up to more than 0.5% of the company's shares.") == ""
+
+
+# k. a judged thing with no name asks which one; a general question on the same words does not
+@pytest.mark.parametrize("q, asked", [("Is this fund good?", "this fund"), ("What does the management say about margins?", "management")])
+def test_an_unnamed_thing_is_asked_back(q, asked):
+    from finlit.ask import clarify
+    assert asked in str(clarify.unanchored(q, [], None)).lower()
+
+
+@pytest.mark.parametrize("q", ["Is the fund manager good?", "What is a good fund?"])
+def test_a_general_question_is_not_asked_back(q):
+    from finlit.ask import clarify
+    assert clarify.unanchored(q, [], None) is None
+
+
+# l, p, s. a state asked of a Learn page: that page's own first sentence, one page, one link
+@pytest.mark.parametrize("q, page", [("How is the auto sector doing?", "Automobile and Auto Components"),
+                                     ("How has gold done over the last year?", "Gold and metals"),
+                                     ("What is the PMI now?", "PMI"),
+                                     ("What is India's forex reserve?", "forex reserves"),
+                                     ("What is India's GDP growth rate?", "GDP")])
+def test_a_page_s_own_lead_answers_a_state(q, page):
+    line = ladder.page_lead_line(q)
+    assert line and page.lower() in line.lower() and line.count("finlitventures.com") == 1
+
+
+@pytest.mark.parametrize("q", ["What is the repo rate now?", "How is the IT sector doing?", "What is a dividend yield?"])
+def test_no_page_lead_where_no_page_is_named(q):
+    line = ladder.page_lead_line(q)
+    assert line is None or "BRSR" not in line
+
+
+# m. flows asked of the market: the whole market's, dated; a sector's never
+def test_foreign_investors_selling_is_the_market_s_flows():
+    line = ladder.page_lead_line("How much have foreign investors sold this month?")
+    assert line and "Foreign investors" in line and "Capital Goods" not in line
+
+
+# n. never a page's count of its answers
+def test_a_count_of_answers_never_shows():
+    x = "- **How big are services in India's economy?** 7 answers: services produced ₹45.83 lakh crore of GVA. (FinLit Learn: Services › Q · 1 Dec 2026, z)"
+    assert "7 answers" not in ladder._COUNT_WORD.sub(r"\1", x)
+    assert ladder._COUNT_WORD.sub(r"\1", "- Services: 7 answers: services produced it.") == "- Services: services produced it."
+
+
+# o. the next date leads; an item marked passed never reaches a member
+NEXT = ("- Next: the minutes on 18 Dec 2026 (written before that date; it has now passed) and the next meeting on 3–5 Feb 2027, two days after "
+        "the Union Budget. (FinLit Learn: RBI monetary policy › What to watch next · 28 Dec 2026, finlitventures.com/learn/economy/rbi-monetary-policy#next)")
+
+
+def test_a_passed_item_is_taken_out():
+    got = ladder.no_passed(NEXT)
+    assert got.startswith("- Next: the next meeting on 3–5 Feb 2027") and "passed" not in got and "18 Dec" not in got
+    assert ladder.no_passed("- Next: the minutes on 18 Dec 2026 (written before that date; it has now passed). (FinLit Learn: x › y · 1 Dec 2026, z)") == ""
+    assert ladder.no_passed("- The RBI meets on 3 Feb 2027.") == "- The RBI meets on 3 Feb 2027."
+
+
+def test_the_next_rbi_policy_leads_with_its_date():
+    import datetime
+    line = ladder.next_page_line("When is the next RBI policy?", datetime.date(2026, 12, 28))
+    assert line and "3–5 Feb 2027" in line and "18 Dec 2026" not in line and "passed" not in line
+    assert "18 Dec 2026" in ladder.next_page_line("When is the next RBI policy?", datetime.date(2026, 12, 10))
+    assert ladder.next_page_line("What is the RBI policy?") is None
+
+
+# p, q. a sentence leads, never a row of cells; a rate asked is a figure of that rate
+def test_a_sentence_leads_before_cells():
+    cells = "- Rupee · 11 Dec ₹92.70 a $ · Reserves $698.59 bn · Peak $785.71 bn (FinLit Learn: Rupee › Tiles · 1 Dec 2026, z)"
+    said = "- Reserves were $698.59 bn on 4 Dec 2026. (FinLit Learn: Rupee › At a glance · 1 Dec 2026, z)"
+    assert ladder.sentence_leads(["From FinLit Learn:", cells, said])[1] == said
+
+
+def test_a_rate_asked_needs_that_rate():
+    other = "- Life Insurance, Growth drivers: savings policies carry 22.3% margins. (FinLit Learn: Life Insurance › Growth drivers · 1 Dec 2026, z)"
+    assert ladder.figure_needed(["From FinLit Learn:", other], "What is the savings rate in India?") == []
+    gdp = "- India: 7.9% in real terms, up from 7.8% in Apr–Jun. (FinLit Learn: GDP and GVA › At a glance · 1 Dec 2026, z)"
+    assert ladder.figure_needed(["From FinLit Learn:", gdp], "What is India's GDP growth rate?")[1] == gdp
+    meaning = "- The cash reserve ratio is the share of deposits a bank keeps with the RBI. (FinLit Learn: x › y · 1 Dec 2026, z)"
+    assert ladder.figure_needed(["From FinLit Learn:", meaning], "What is the cash reserve ratio?")[1] == meaning     # the meaning is asked
+
+
+# q. a page's tiles run together after a sentence are left off
+def test_a_heading_run_is_cut():
+    x = ("- Profit at the 24 largest banks rose 22.0% in Jul–Sep 2026; the repo rate rose to 6.00% on 4 Dec 2026. Size. FinLit tracks 41 listed "
+         "banks. Profit. (FinLit Learn: Banks › At a glance · 1 Dec 2026, z)")
+    assert ladder.no_heading_run(x) == ("- Profit at the 24 largest banks rose 22.0% in Jul–Sep 2026; the repo rate rose to 6.00% on 4 Dec 2026. "
+                                        "(FinLit Learn: Banks › At a glance · 1 Dec 2026, z)")
+
+
+# q, o. the composer's answer: a date for "when", the thing itself for "how do I read"
+def test_the_composer_takes_the_asked_line():
+    from finlit.ask import explain
+    bal = "- The balance sheet shows what the company owns and owes. (FinLit Learn: Statements › A · 1 Dec 2026, z)"
+    cash = "- A cash flow statement shows 3 parts of cash. (FinLit Learn: Statements › B · 1 Dec 2026, z)"
+    assert explain._read_answer("How do I read a balance sheet?", [cash, bal]) == bal
+    nxt = "- Next: the next meeting on 3–5 Feb 2027. (FinLit Learn: RBI › Calendar · 1 Dec 2026, z)"
+    assert explain._dated_answer("When is the next RBI policy?", [nxt]) == nxt
+    assert explain._dated_answer("What is the RBI policy?", [nxt]) is None
+
+
+# r. a meaning reads as every meaning now reads
+def test_the_old_meaning_form_is_gone():
+    gap = ladder.UNHELD_MEANING.format(term="Nifty 50 and Sensex", meaning="India's two headline indices.") + " The nearest facts FinLit has follow."
+    shown = ladder._MEANING_SAID.sub(r"\1: \2", gap).replace(" The nearest facts FinLit has follow.", "")
+    assert shown == "Nifty 50 and Sensex: India's two headline indices. [FinLit Glossary: Nifty 50 and Sensex]"
+
+
+# n. a count asked is a count of that thing; a line on something else's listing never answers it
+def test_a_count_asked_needs_that_count():
+    q = "How many companies are listed on the NSE?"
+    listing = "- NSE listed on 24 Sep 2026 and is 70.0% of the sub-industry's value. (FinLit Learn: x › y · 1 Dec 2026, z)"
+    count = "- 2,370 companies are listed on the NSE's main board. (FinLit Learn: x › y · 1 Dec 2026, z)"
+    assert ladder.count_needed(["From FinLit Learn:", listing], q) == []
+    assert ladder.count_needed(["From FinLit Learn:", listing, count], q)[1] == count
+    assert ladder.count_needed(["From FinLit Learn:", listing], "What is the NSE?") == ["From FinLit Learn:", listing]
+
+
+# h1 (#2900): a table's source note is never an answer
+def test_a_source_note_goes():
+    note = ("- Weights at 30 Nov 2026. Source: Nifty 50 factsheet; Nifty 500 from its own factsheet. (FinLit Learn: Nifty 50 › Sector mix › "
+            "Sector mix (part 2) · 28 Dec 2026, finlitventures.com/learn/indices/nifty-50#mix)")
+    assert ladder.sentence_leads(["From FinLit Learn:", note]) == []
+    said = "- Financial services are 36.5% of the Nifty 50. (FinLit Learn: Nifty 50 › Sector mix · 28 Dec 2026, z)"
+    assert ladder.sentence_leads(["From FinLit Learn:", note, said]) == ["From FinLit Learn:", said]
+
+
+def test_a_count_of_something_else_is_no_count():
+    q = "How many companies are listed on the NSE?"
+    other = "- NSE listed on 24 Sep 2026; the 18 companies with full results grew profit 38.5%. (FinLit Learn: x › y · 1 Dec 2026, z)"
+    assert ladder.count_needed(["From FinLit Learn:", other], q) == []
+    sector = "- 210 listed companies, worth ₹35.96 lakh Cr. (FinLit Learn: x › y · 1 Dec 2026, z)"
+    assert ladder.count_needed(["From FinLit Learn:", sector], "How many companies are listed in the auto sector?")[1] == sector

@@ -203,6 +203,28 @@ def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "sources": [doc.cells[f"real.{sym.lower()}"]["source"] for _, sym, *_ in got]}
 
 
+_PRICE_JUDGED = re.compile(r"\b(?:cheap|expensive|undervalued|overvalued)\b", re.I)
+_ILLUSTRATED = re.compile(r"\s?\((?:for example|for instance|e\.g\.|such as|say)\b[^()]{0,160}\)|,\s(?:such as|for example|for instance|e\.g\.|like)\s[^.;()]{1,160}(?=[.;]|$)",
+                          re.I)
+_FIGURE_BRACKET = re.compile(r"\s?\([^()]{0,160}\)")
+
+
+def _first_meaning(text: Any) -> str:
+    """The first sentence of a Glossary meaning, which says what the term is (the coordinator, 28 Dec 2026, #2900 j: "Face value: it has nothing to do
+    with the market price" had lost "The nominal value of a share ..."). An example it gives ("such as ₹1, ₹2 or ₹10", "(for example 5%, 10% or
+    20%)") or a bracket with a figure is taken out, never the sentence; "buy" or "sell" in a meaning describes, it judges no price. "" when a figure or
+    a judgement of a price is left. Pure: tested."""
+    parts = _sentences(text)
+    if not parts:
+        return ""
+    first = _ILLUSTRATED.sub(lambda m: "" if D.typed_figure(m.group(0)) else m.group(0), parts[0])
+    first = _FIGURE_BRACKET.sub(lambda m: "" if D.typed_figure(m.group(0)) else m.group(0), first)
+    first = " ".join(first.split()).replace(" ,", ",").replace(" .", ".")
+    if D.typed_figure(first) or _EXAMPLE.match(first) or _PRICE_JUDGED.search(first):
+        return ""
+    return first if first.endswith((".", "!", "?")) else first.rstrip(",;: ") + "."
+
+
 def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """What a term means: the answer in one line, the way it is worked out with an example, how to read it, and for the best-known measures how each
     kind of company is read. None when the entry has no line without a figure."""
@@ -210,6 +232,12 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
     src, short = _source(doc, t), _short_name(t)
     held = READING.get(str(t.get("id")))
     meaning, why, how = _plain(t.get("meaning")), _plain(t.get("why")), _plain(t.get("how"))
+    first = _first_meaning(t.get("meaning"))
+    if not first:                                          # the sentence that says what it is cannot be shown: no document of ours; the
+        return None                                        # meaning is answered whole elsewhere (answergeneral), never without it (#2900 j)
+    if not meaning.startswith(first):                      # the sentence that says what it is always leads its meaning (#2900 j)
+        rest = [x for x in _sentences(meaning) if x != _sentences(t.get("meaning"))[0]]
+        meaning = " ".join([first] + rest)
     if not meaning:
         return None
     table = None
