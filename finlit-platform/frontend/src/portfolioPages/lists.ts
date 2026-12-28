@@ -47,4 +47,5 @@ export function etfList(p: EtfPortfolio, book: EtfBook, nameOf: (s: string) => s
 export const storedOf = (eq?: EqList, mf?: MfList, etf?: EtfList): Stored => ({
   eq: eq?.stored.eq ?? { holdings: [] }, eqShown: eq?.stored.eqShown ?? new Set(), etf: etf?.stored ?? { rows: [], pfs: [], shown: new Set(), on: new Set() },
   mf: mf?.stored ?? { rows: [], shown: new Set(), first: DEFAULT_PF, funds: new Map(), amounts: new Map() },
+  missing: { eq: !eq, mf: !mf, etf: !etf },
 });

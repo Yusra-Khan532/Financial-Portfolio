@@ -39,7 +39,7 @@ export function made(o: Made) {
   const fig = (value: number | null) => ({ value: un(value) });
 
   const equity = {
-    first: ans<EqFirst>("equity", "first", o.n ? {
+    first: ans<EqFirst>("equity", "first", o.n ? { kinds: { eq: S.length > 0, mf: F.length > 0, etf: E.length > 0, all: [S, F, E].filter((x) => x.length).length > 1 },
       overview: { model: "prism", plan: o.plan ?? "combined", count: o.n, disclaimer: "", holdings: S.map((x, i) => ({
         symbol: x.s, status: "ready", name: x.n, sector: x.sec, industry: x.ind, isBank: x.ind === "Private Bank", basis: "consolidated", reportAt: null, price: x.p, changePct: r2(wave(i, 10) * 2), priceAsOf: "2026-12-24", marketCapCr: un(500 + ((i * 7919) % 90000)),
         ratios: { pe: fig(i % 7 === 6 ? null : r1(18 + i)), pb: fig(r1(2 + i / 10)), roe: fig(r1(14 + wave(i) * 8)), dividend_yield: fig(r1(1 + wave(i) * 0.5)), debt_to_equity: fig(r2(0.4 + (i % 5) / 10)) },
@@ -68,7 +68,7 @@ export function made(o: Made) {
   const own = { macro: { "Financial Services": 0.4, Commodities: 0.35, Healthcare: 0.2 }, sector: {}, size: { Large: 0.5, Mid: 0.25, Small: 0.2 } }, score = (i: number) => ({ w: 0.04 - i / 1000, score: { model: "prism", score: 50 + i, label: null }, scoreWhy: null });
   const mfVal = F.map((f, i) => f.p * qty(i)), mfTot = mfVal.reduce((a, b) => a + b, 0) || 1, mfW = (i: number) => (o.bare === "qty" ? 100 / F.length : r1((mfVal[i] / mfTot) * 100));
   const mf = {
-    first: ans<MfFirst>("mf", "first", { book: { portfolios: pfs }, portfolio: { plan: o.plan ?? "combined", scoreLocked: false, limit: 30, count: F.length, dataDate: "2026-12-24", sold: [], disclaimer: "", scoreDisclaimer: "",
+    first: ans<MfFirst>("mf", "first", { kinds: { eq: S.length > 0, mf: F.length > 0, etf: E.length > 0, all: [S, F, E].filter((x) => x.length).length > 1 }, book: { portfolios: pfs }, portfolio: { plan: o.plan ?? "combined", scoreLocked: false, limit: 30, count: F.length, dataDate: "2026-12-24", sold: [], disclaimer: "", scoreDisclaimer: "",
       holdings: F.map((f, i) => ({ id: f.id, code: f.code, folio: i % 2 ? `10${i}` : "", units: qty(i), lots: qty(i) ? [{ id: `l${i}`, units: qty(i), invested: cost(f.p, i) ? cost(f.p, i) * qty(i) : null, boughtOn: date(i) ?? null, pf: pf(i), side: "buy" }] : [], lines: qty(i) ? [{ id: `l${i}`, units: qty(i), invested: cost(f.p, i) ? cost(f.p, i) * qty(i) : null, boughtOn: date(i) ?? null, pf: pf(i), side: "buy" }] : [],
         name: f.n, amc: f.amc, plan: "Direct", option: "Growth", category: f.cat, categoryLabel: f.cat, isin: `INF${f.code}01`, nav: f.p, navDate: "2026-12-24", change: { abs: 0.2, pct: 0.4, since: "2026-12-23" }, invested: null, current: null, gain: null, gainPct: null, xirr: un(r1(12 + i)), xirrWhy: null, xirrKind: "xirr", xirrDays: 700,
         returns: { r1y: un(r1(9 + i)), r3y: i % 4 === 3 ? null : un(14), r5y: null, asOf: "2026-12-24", why: null }, ter: un(0.62), aum: un(12000 + i), weight: mfW(i), score: { locked: false, final: i % 4 === 2 ? null : un(55 + i), label: null, status: "Rated", reason: null, rank: { rank: 4 + i, of: 40 }, parts: { performance: 60, risk: 55, cost: 80, quality: null } } })),
@@ -89,7 +89,7 @@ export function made(o: Made) {
   const etfVal = E.map((e, i) => e.p * qty(i)), etfTot = etfVal.reduce((a, b) => a + b, 0) || 1, etfW = (i: number) => (o.bare === "qty" ? 100 / E.length : r1((etfVal[i] / etfTot) * 100)), type = (k: string) => ({ key: k, word: "", badge: "", payout: null });
   const lots = E.flatMap((e, i) => (qty(i) ? [{ id: `e${i}`, symbol: e.s, pf: pf(i), side: "buy" as const, qty: qty(i), price: cost(e.p, i), date: date(i) ?? null }] : []));
   const etf = {
-    first: ans<EtfFirst>("etf", "first", { book: { portfolios: pfs, lots, names: E.map((e) => e.s) }, portfolio: { plan: o.plan ?? "combined", limit: 15, count: E.length, disclaimer: "", basis: "value", repeats: [], asOf: "2026-12-24", heldCount: E.length, followedCount: 0,
+    first: ans<EtfFirst>("etf", "first", { kinds: { eq: S.length > 0, mf: F.length > 0, etf: E.length > 0, all: [S, F, E].filter((x) => x.length).length > 1 }, book: { portfolios: pfs, lots, names: E.map((e) => e.s) }, portfolio: { plan: o.plan ?? "combined", limit: 15, count: E.length, disclaimer: "", basis: "value", repeats: [], asOf: "2026-12-24", heldCount: E.length, followedCount: 0,
       items: E.map((e, i) => ({ symbol: e.s, name: e.n, gone: false, isin: `INF99${i}`, fundHouse: `${WORD[i % 4]} Mutual Fund`, tracks: { key: "x", label: e.n.replace(/^\w+ | ETF$/g, ""), basis: "index" }, twice: false, qty: qty(i) || null, price: e.p, changePct: r2(wave(i, 3)), priceDate: "2026-12-24", ret1y: un(r1(11 + i)), ret3y: i % 2 ? null : un(38), ret5y: null, type: type(e.k), premium: un(0.12), avgTurnover: un(41000000), ter: { value: un(0.07) }, tracking: { value: un(0.04) }, weight: etfW(i) })) } as unknown as EtfFirst["portfolio"] }),
     rest: ans<EtfRest>("etf", "rest", E.length ? {
       inside: { count: E.length, basis: "value", asOf: thin ? null : "2026-11-30", files: E.map((e) => ({ symbol: e.s, asOf: thin ? null : "2026-11-30", source: null, why: null })), mix: thin ? { indian: 100, abroad: 0, gold: 0, silver: 0, debt: 0 } : { indian: 60, abroad: 15, gold: 20, silver: 0, debt: 5 }, mixFromType: thin ? E.map((e) => e.s) : [], size: null, overlap: { symbols: E.map((e) => e.s), pairs: E.length > 4 && !thin ? [{ a: E[0].s, b: E[4].s, pct: 8.4, n: 5 }] : [] }, scoreModel: "prism",
@@ -103,7 +103,7 @@ export function made(o: Made) {
 
   const tot = (o.n ? eqTot : 0) + (F.length ? mfTot : 0) + (E.length ? etfTot : 0) || 1, D = ((o.n ? eqTot : 0) / tot) * 100, M = ((F.length ? mfTot : 0) / tot) * 100, X = ((E.length ? etfTot : 0) / tot) * 100, kinds = [["shares", D, o.n], ["funds", M, F.length], ["etfs", X, E.length]] as const, split = (k: number) => ({ direct: r2(D * k), funds: r2(M * k), etfs: r2(X * k), all: r2((D + M + X) * k) });
   const all = {
-    first: ans<AllFirst>("all", "first", { mfBook: mf.first.parts.book!, etfBook: etf.first.parts.book!, all: {
+    first: ans<AllFirst>("all", "first", { kinds: { eq: S.length > 0, mf: F.length > 0, etf: E.length > 0, all: [S, F, E].filter((x) => x.length).length > 1 }, mfBook: mf.first.parts.book!, etfBook: etf.first.parts.book!, all: {
       plan: o.plan ?? "combined", byValue: o.bare !== "qty", total: tot, missing: [], noQuantity: [], counted: { byValue: o.n + F.length + E.length, equal: 0, notCounted: 0, of: o.n + F.length + E.length }, counts: { shares: o.n, funds: F.length, etfs: E.length }, quantities: { have: 0, of: 0 }, chg1y: un(9.4), cards: {},
       madeOf: { rows: [{ key: "indian", label: "Indian shares", ...{ shares: D, funds: M * 0.9, etfs: X, all: D + M * 0.9 + X } }, { key: "debt", label: "Debt", shares: 0, funds: M * 0.1, etfs: 0, all: M * 0.1 }], each: [], notLoaded: thin && F[0] ? [{ kind: "funds", name: F[0].n }] : [], byType: [], outsideIndianShares: M * 0.1 },
       sectors: (o.oneSector ? [TRADE[1]] : TRADE).map(([, , sector], _, a) => ({ sector, named: true, ...split(1 / a.length) })), sizes: SIZE_WORD.map((size) => ({ size, ...split(0.25) })),
@@ -119,5 +119,6 @@ export function made(o: Made) {
   const board = { updated: "2026-12-24", companies: 40, read: 40, days: 365, efil: {}, events: [], eventsTracked: [], caution: "", method: "", themes: [0, 1, 2].map((i) => ({ name: theme(i), short: theme(i), n: 13, also: 2, macro: "" })),
     rows: [...S, ...CO.slice(20)].map((x, i) => ({ s: x.s, n: x.n, th: theme(i), sec: i % 4 === 0 ? [theme(i + 1)] : [], st: "Operating", ev: {}, cg: {} })) } as unknown as Board;
   const state = { portfolio: { holdings: S.map((x, i) => ({ id: `s${i}`, symbol: x.s, qty: qty(i), price: cost(x.p, i), isin: `INE9${String(i).padStart(3, "0")}A01010`, owned: true, pf: pf(i), ...(date(i) ? { date: date(i) } : {}) })), ...(pfs.length ? { portfolios: pfs } : {}) } } as unknown as SavedState;
-  return { equity, mf, etf, all, state, symbols: syms, index: indexOf([...S, ...Array.from({ length: 10 }, (_, i) => shareOf(i + 60))]), changes: changes(CO), board };
+  const has = { eq: S.length > 0, mf: F.length > 0, etf: E.length > 0, all: [S, F, E].filter((x) => x.length).length > 1 };
+  return { has, equity, mf, etf, all, state, symbols: syms, index: indexOf([...S, ...Array.from({ length: 10 }, (_, i) => shareOf(i + 60))]), changes: changes(CO), board };
 }

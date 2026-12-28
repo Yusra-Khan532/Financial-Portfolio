@@ -120,7 +120,7 @@ export function PortfolioPages({ page }: { page: PageKey }) {
       goal: (g, c) => now().setGoal(goalOf(g, c)),
       vote: (k, id, point, v) => (id ? sendFeedback(k, id, point, v, now().goal) : Promise.reject(new Error("no summary"))),
       save: (a, b) => { now().setSaving(true); return saver.save(a, b); },
-      match: (lines, k) => matchLines(lines, k, now().known), read: (f, k, pw) => readFile(f, k, now().idx, pw), search: (q, k) => search(q, k, now().known),
+      match: (lines, k) => matchLines(lines, k, now().known), read: (f, k, pw) => readFile(f, k, now().idx, pw), search: (q, k) => search(q, k, now().known), lists: (k) => now().lists(k),
       download: (name, text, mime) => { const u = URL.createObjectURL(new Blob([text], { type: mime })), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); },
       upstox: () => setLinking(true), alert: (id) => { const s = id && now().data.db[id] ? id : null; void nav(s ? `/alerts?symbol=${encodeURIComponent(s)}` : "/alerts"); },
       answers: (a) => now().answers(a), retry: (k) => now().retry(k), report: reportError, // "Ask FinLit AI" opens the site's own panel over this page, as the header's button does

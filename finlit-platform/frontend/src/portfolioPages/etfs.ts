@@ -6,10 +6,10 @@ import { cname } from "../lib/screener659p7";
 import type { EtfList } from "./lists";
 import { biggest, indexName, insideFilings, macroRows, ownMacro, parts, sizeParts, yearsOf, type Look } from "./inside";
 import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer } from "./shared";
-import type { EtfInside, FundRisk, MixRow, NewsItem, Num, PageData } from "./types";
+import type { Has, EtfInside, FundRisk, MixRow, NewsItem, Num, PageData } from "./types";
 
 export type EtfBook = Book;
-export type EtfFirst = { portfolio: EtfPortfolio; book: Book };
+export type EtfFirst = { kinds?: Has; portfolio: EtfPortfolio; book: Book };
 export type EtfRest = { inside: Inside; risk: EtfRisk; changes: Changes & { part?: Record<string, number> }; whatsNew: { items: NewsItem[]; tell: string | null } };
 type RiskRow = EtfRisk["etfs"][number];
 

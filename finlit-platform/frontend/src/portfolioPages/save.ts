@@ -13,6 +13,7 @@ const MF = "/api/me/mf-portfolio", ETF = "/api/me/etf-portfolio";
 export type PageList = { PF: { eq: (Held & { s: string })[]; mf: (Held & { id: string; code?: number; folio?: string })[]; etf: (Held & { id: string })[]; sx: Sale[] }; ACC: Account[] };
 /** The stored lists a save starts from. `amounts`: the exact amount of each stored fund line (its NAV is worked out, so the amount is the truth). */
 export type Stored = {
+  /** lists that have not come from the server: nothing is saved onto one, since a save replaces what is stored */ missing?: Partial<Record<Kind, boolean>>;
   eq: PState; eqShown: Set<string>;
   etf: { rows: Holding[]; pfs: Portfolio[]; shown: Set<string>; /** on the list, with buys or by name only */ on: Set<string> };
   mf: { rows: Holding[]; shown: Set<string>; first: string; funds: Map<string, { code: number; folio: string }>; amounts: Map<string, { units: number; invested: number | null }> };
@@ -31,6 +32,7 @@ export function keyedOf(l: PageList, k: Kind): Keyed[] {
   return [...new Set([...held.keys(), ...sx.map((x) => x.s)])].map((key) => ({ key, held: held.get(key) ?? null, sales: sx.filter((x) => x.s === key) }));
 }
 
+const NAMED: Record<Kind, string> = { eq: "equity", mf: "MF", etf: "ETF" };
 type Line = { units: string; invested?: string; avgCost?: string; boughtOn?: string; pf: string; side: "buy" | "sell" };
 
 export function createSaver(first: Stored, deps: Deps) {
@@ -117,6 +119,8 @@ export function createSaver(first: Stored, deps: Deps) {
     const d = (k: Kind) => changedKeys(was ? keyedOf(was, k) : [], keyedOf(now, k)), eq = d("eq"), etf = d("etf"), mf = d("mf");
     const acc = JSON.stringify(now.ACC) !== JSON.stringify(was?.ACC ?? []), kinds: Kind[] = [...(eq.length || acc ? ["eq" as const] : []), ...(etf.length ? ["etf" as const] : []), ...(mf.length ? ["mf" as const] : [])];
     try {
+      const none = (["eq", "mf", "etf"] as const).find((k) => kinds.includes(k) && cur.missing?.[k]);
+      if (none) throw Object.assign(new Error("list not loaded"), { body: { detail: `Your ${NAMED[none]} portfolio has not loaded, so nothing was saved. Reload the page and try again.` } });
       if (eq.length || acc) await equity(eq, now.ACC);
       if (etf.length) await etfs(etf);
       if (mf.length) await mfs(mf, was, now);

@@ -224,6 +224,8 @@ async def portfolio_page(request: Request, page: Page, part: Literal["first", "r
         parts = await etf_parts(request, ctx, part, pf)
     else:
         parts = await all_parts(request, ctx, part)
+    if part == "first":
+        parts["kinds"] = lambda: lists.kinds(request.app.state.store.pool, ctx.user_id, {"eq": in_area(ctx, "eq"), "mf": in_area(ctx, "mf")})
     return reply({"page": page, "part": part, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **await gather(parts)})
 
 

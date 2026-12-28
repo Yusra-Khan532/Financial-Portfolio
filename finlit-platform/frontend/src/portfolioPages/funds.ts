@@ -7,9 +7,9 @@ import type { Portfolio } from "../lib/portfolio";
 import { fundType, type MfList } from "./lists";
 import { indexName, insideFilings, macroRows, ownMacro, parts, sizeParts, yearsOf, type Look } from "./inside";
 import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type State } from "./shared";
-import type { FundInside, FundRisk, MixRow, NewsItem, PageData, TrendCells } from "./types";
+import type { Has, FundInside, FundRisk, MixRow, NewsItem, PageData, TrendCells } from "./types";
 
-export type MfFirst = { portfolio: MfPortfolio; book: { portfolios: Portfolio[] } };
+export type MfFirst = { kinds?: Has; portfolio: MfPortfolio; book: { portfolios: Portfolio[] } };
 export type MfRest = { spread: MfSpread; risk: MfRisk; changes: Changes & { part?: Record<string, number> }; whatsNew: { items: NewsItem[]; tell: string | null } };
 
 const fundName = (h: { name: string | null; code: number }) => cname((h.name ?? "").split(" - ")[0]) || `Fund ${h.code}`;

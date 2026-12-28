@@ -40,6 +40,16 @@ async def saved(pool, user_id: str, pf: Optional[str] = None) -> Dict[str, Optio
         return held(rows_of(await conn.fetchval("SELECT portfolio FROM user_state WHERE user_id = $1", user_id), pf))
 
 
+async def kinds(pool, user_id: str, areas: Dict[str, bool]) -> Dict[str, bool]:
+    """Which of the three lists the member has something on, of those the plan opens, and whether the summary of all of them is there: the AI summary offers those, on every page."""
+    from ..mfportfolio.api import holdings_of
+    async with pool.acquire() as conn:
+        eq = bool(held(rows_of(await conn.fetchval("SELECT portfolio FROM user_state WHERE user_id = $1", user_id)))) if areas["eq"] else False
+        mf = bool(await holdings_of(conn, user_id)) if areas["mf"] else False
+        etf = bool(await conn.fetchval("SELECT 1 FROM etf_holdings WHERE user_id = $1 LIMIT 1", user_id)) if areas["mf"] else False
+    return {"eq": eq, "mf": mf, "etf": etf, "all": areas["eq"] and areas["mf"] and eq + mf + etf > 1}
+
+
 async def shares(store, qty: Dict[str, Optional[float]]) -> Tuple[Dict[str, Dict[str, Any]], Optional[float]]:
     """({symbol: {s, n, value, chg, day}}, the list's value, or None unless every share has a quantity and a price)."""
     from ..myinvest.api import _quotes

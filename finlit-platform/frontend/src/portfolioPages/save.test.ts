@@ -18,6 +18,15 @@ const go = async (f: (p: PageList) => void, s = createSaver(stored(), { isinOf: 
 beforeEach(() => { calls.length = 0; fail = null; portfolio.replace({ holdings: EQ }); });
 
 describe("saving a change", () => {
+  it("nothing is saved onto a list that has not loaded, since a save replaces what is stored", async () => {
+    for (const k of ["eq", "mf", "etf"] as const) {
+      const s = createSaver({ ...stored(), missing: { [k]: true } }, { isinOf: () => null, after: () => undefined });
+      const now = page(); if (k === "eq") now.PF.eq[0].b = 1; else now.PF[k][0].q = 1;
+      now.PF[k === "eq" ? "etf" : "eq"][0].q = 2;                              // a change to another list in the same save waits with it: all or nothing
+      await expect(s.save(now, page())).rejects.toThrow(/has not loaded, so nothing was saved/);
+      expect(calls, k).toEqual([]);
+    }
+  });
   it("sends nothing when nothing changed", async () => { await go(() => undefined); expect(calls).toEqual([]); });
   it("Equity: the whole list once, with the row's id and note kept", async () => {
     await go((p) => { p.PF.eq[0].b = 110; });

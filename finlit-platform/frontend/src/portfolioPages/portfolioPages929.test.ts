@@ -127,6 +127,44 @@ describe("a list just saved stays on screen until the site's answer carries it",
   });
 });
 
+describe("the AI summary's switch", () => {
+  const tabs = (page: PageKey, m: ReturnType<typeof made>) => { const d = draw(page, dataOf(page, m)); d.engine.open("pn", "a"); return [...document.querySelectorAll('[data-a="aitab"]')].map((b) => b.textContent); };
+  it("offers every list the member has, on every page", () => {
+    for (const p of ["all", "equity", "mf", "etf"] as const) expect(tabs(p, made({ n: 5, funds: 2, etfs: 2 })), p).toEqual(["Everything", "Equity", "Mutual funds", "ETFs"]);
+    expect(tabs("equity", made({ n: 5, funds: 0, etfs: 0 }))).toEqual(["Equity"]);
+    expect(tabs("equity", made({ n: 5, funds: 2, etfs: 0 }))).toEqual(["Everything", "Equity", "Mutual funds"]);
+  });
+});
+
+describe("a list that is not here is never taken for an empty one", () => {
+  const paste = async (over: object, lists: unknown) => {
+    const m = made({ n: 3, funds: 2, etfs: 2 }), full = dataOf("equity", m), d0 = { ...full, loaded: { eq: true, mf: false, etf: false }, list: { ...full.list, mf: [], etf: [] } };
+    const d = draw("equity", d0, {}, { match: async (l: unknown[]) => l.map(() => ({ k: "etf", x: { id: "NEWETF", n: "New Gold ETF", p: 10 } })), lists: async () => (lists === "ok" ? { data: { ...full, loaded: { eq: true, mf: true, etf: true } }, why: {} } : { data: d0, why: { etf: "ETF portfolio is part of a higher plan." } }), ...over } as never);
+    d.engine.open("add", "paste"); (document.getElementById("pst") as HTMLTextAreaElement).value = "New Gold ETF,5,10";
+    d.engine.open("find"); await new Promise((z) => setTimeout(z, 20));
+    return { d, full };
+  };
+  it("a pasted ETF on the Equity page is added to the ETFs already there", async () => {
+    const { d, full } = await paste({}, "ok"); d.engine.open("pcommit");
+    const [now, was] = d.calls.find((c) => c[0] === "save")![1] as { PF: { etf: { id: string }[] } }[];
+    expect(was.PF.etf.map((h) => h.id)).toEqual(full.list.etf.map((h) => h.id));
+    expect(now.PF.etf.map((h) => h.id)).toEqual([...full.list.etf.map((h) => h.id), "NEWETF"]);
+    expect(d.errors).toEqual([]);
+  });
+  it("when that list cannot be read, the line is left out and nothing is saved", async () => {
+    const { d } = await paste({}, "no");
+    expect(document.querySelector('.dlg [data-a="pcommit"]:not([disabled])')).toBeNull();
+    expect(d.calls.filter((c) => c[0] === "save")).toEqual([]);
+    expect(document.querySelector(".dlg")!.textContent).toContain("ETF portfolio is part of a higher plan.");
+  });
+  it("a page whose list did not come says so, and does not invite the member to begin", () => {
+    for (const p of ["mf", "etf"] as const) {
+      const d = draw(p, { ...dataOf(p, made({ n: 0, funds: 0, etfs: 0 })), loaded: { eq: true, mf: false, etf: false }, st: { all: { s: "fail", why: "This part could not be loaded just now." } } });
+      expect(d.text()).toMatch(/Your (funds|ETFs) could not be loaded/); expect(d.text()).not.toMatch(/to begin/); expect(d.root.querySelector('[data-a="retry"]')).not.toBeNull();
+    }
+  });
+});
+
 describe("addresses", () => {
   it("saved links keep working", () => {
     expect(queryOf("equity", "?view=risk&step=build&pf=two", "")).toEqual({ pf: "two", view: "risk", step: "build", open: null });

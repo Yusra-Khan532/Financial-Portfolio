@@ -45,17 +45,18 @@ export const choicesOf = (a: number[]): Choices => Object.fromEntries(FIELDS.map
 
 const KINDS_OF: Record<PageKey, Kind[]> = { all: ["eq", "mf", "etf"], equity: ["eq"], mf: ["mf"], etf: ["etf"] };
 const SWOT: Record<SwotKind, PageKey> = { combined: "all", eq: "equity", mf: "mf", etf: "etf" };
-const NO_SYMBOLS: string[] = [];
+const NO_SYMBOLS: string[] = [], NONE: Kind[] = [];
 
 export function usePageData(page: PageKey) {
   const { limits } = useAuth(), qc = useQueryClient(), state = usePortfolio(), idx = useSearchIndex(true), names = useMemo(() => namesOf(idx.data), [idx.data]);
   const eqOn = page === "equity" || page === "all", mfOn = page === "mf" || page === "all", etfOn = page === "etf" || page === "all", nameOf = useCallback((s: string) => names(s)?.n ?? s, [names]);
-  const eqL = useMemo(() => (eqOn ? equityList(state, nameOf) : undefined), [eqOn, state, nameOf]), symbols = useMemo(() => eqL?.eq.map((h) => h.s) ?? NO_SYMBOLS, [eqL]), sig = useMemo(() => [...symbols].sort().join(","), [symbols]);
+  const eqL = useMemo(() => equityList(state, nameOf), [state, nameOf]), symbols = useMemo(() => (eqOn ? eqL.eq.map((h) => h.s) : NO_SYMBOLS), [eqOn, eqL]), sig = useMemo(() => [...symbols].sort().join(","), [symbols]);
   const [choices, setChoices] = useState<Choices>(loadChoices), [goal, setGoalState] = useState<Goal>(readGoal), [asked, setAsked] = useState<SwotKind[]>([]), [saving, setSaving] = useState(false);
+  const [need, setNeed] = useState<Kind[]>(NONE);                       // lists of another kind, read when a file names something of that kind
   const live = marketOpen(), every = live && page !== "mf" ? 60_000 : false;
 
   // what the page opens with
-  const eq1 = useAnswer<EqFirst>("equity", "first", page === "equity" && symbols.length > 0, sig, "", every), mf1 = useAnswer<MfFirst>("mf", "first", mfOn), etf1 = useAnswer<EtfFirst>("etf", "first", etfOn, "", "", page === "etf" ? every : false);
+  const eq1 = useAnswer<EqFirst>("equity", "first", page === "equity" && symbols.length > 0, sig, "", every), mf1 = useAnswer<MfFirst>("mf", "first", mfOn || need.includes("mf")), etf1 = useAnswer<EtfFirst>("etf", "first", etfOn || need.includes("etf"), "", "", page === "etf" ? every : false);
   const all1 = useAnswer<AllFirst>("all", "first", page === "all", sig, "", every);
   const opened = page === "equity" ? eq1.isFetched : page === "mf" ? mf1.isFetched : page === "etf" ? etf1.isFetched : all1.isFetched && mf1.isFetched && etf1.isFetched;
   // then the rest
@@ -98,6 +99,8 @@ export function usePageData(page: PageKey) {
       part = allData({ symbols, names, first: all1.data, rest: all2.data, inside: { spread: mf2.data?.parts.spread, etfs: etf2.data?.parts.inside }, err: { first: why(all1.error), rest: why(all2.error) } });
       Object.assign(part, throughRows(aq.data, all1.data?.parts.all, part.all));
       const changes: State = !all1.data ? part.st!.all : aq.data || !allSyms.length ? { s: "ok" } : aq.error ? { s: "fail", why: "The filings could not be loaded just now." } : { s: "wait" };
+      const off = [!mfL && !!(mf1.error || mf1.data) && "mutual funds", !etfL && !!(etf1.error || etf1.data) && "ETFs"].filter(Boolean);
+      if (off.length) part.note = `Your ${off.join(" and ")} could not be loaded just now, so they may be missing from this page. Nothing in your list has changed.`;
       part.st = { ...part.st, changes, mfList: stateOf(mf1.data, "portfolio", why(mf1.error)), etfList: stateOf(etf1.data, "portfolio", why(etf1.error)) };
     }
     const at = part.navDate && page === "mf" ? `NAVs of ${onDay(part.navDate).slice(0, -5)}` : part.priceDate ? `Prices at the close of ${onDay(part.priceDate).slice(0, -5)}` : "";
@@ -107,8 +110,8 @@ export function usePageData(page: PageKey) {
       return q.data ? [[SWOT[k], { data: q.data, at: updatedText(q.data.updatedAt) }]] : q.error && !q.isFetching ? [[SWOT[k], { err: why(q.error), ...(plan ? { plan: true } : {}) }]] : [];
     }));
     return {
-      ...base, ...part, today, live: isLive, at: isLive ? `Live ${t} IST` : at, ys: placesOf(choices), ai: sums, busy, rev: ++rev.current, odd: (eqL?.odd ?? 0) + (mfL?.odd ?? 0) + (etfL?.odd ?? 0),
-      list: { eq: eqL?.eq ?? [], mf: fundRows(mfP, mfL ?? null, mf2.data?.parts.risk), etf: etfRows(etfP, etfL ?? null, etf2.data?.parts.risk), sx: [...(eqL?.sx ?? []), ...(mfL?.sx ?? []), ...(etfL?.sx ?? [])], acc: eqL?.acc ?? [{ id: "main", n: "My portfolio" }] },
+      ...base, ...part, today, live: isLive, at: isLive ? `Live ${t} IST` : at, ys: placesOf(choices), ai: sums, has: (page === "equity" ? eq1 : page === "mf" ? mf1 : page === "etf" ? etf1 : all1).data?.parts.kinds ?? null, busy, rev: ++rev.current, odd: (eqOn ? eqL.odd : 0) + (mfOn ? mfL?.odd ?? 0 : 0) + (etfOn ? etfL?.odd ?? 0 : 0), loaded: { eq: true, mf: !!mfL, etf: !!etfL },
+      list: { eq: eqL.eq, mf: fundRows(mfP, mfL ?? null, mf2.data?.parts.risk), etf: etfRows(etfP, etfL ?? null, etf2.data?.parts.risk), sx: [...(eqL.sx), ...(mfL?.sx ?? []), ...(etfL?.sx ?? [])], acc: eqL.acc },
       limits: { eq: limits?.holdings ?? null, mf: mfP?.limit ?? limits?.mf_holdings ?? null, etf: etfP?.limit ?? limits?.etf_holdings ?? null },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- drawn again when an answer, the list or a choice changes, not on every render
@@ -124,6 +127,19 @@ export function usePageData(page: PageKey) {
     void qc.invalidateQueries({ queryKey: ["my-investments"] });
     return Promise.all(pages.map((p) => qc.invalidateQueries({ queryKey: [ROOT_KEY, p] }, { throwOnError: true })));
   }, [qc, page]);
+  const dataRef = useRef(data); dataRef.current = data;
+  const errRef = useRef({ mf: mf1.error, etf: etf1.error }); errRef.current = { mf: mf1.error, etf: etf1.error };
+  const partRef = useRef({ mf: mf1.data, etf: etf1.data } as Record<"mf" | "etf", Answer<unknown> | undefined>); partRef.current = { mf: mf1.data, etf: etf1.data };
+  const asks = useRef({ mf: mf1, etf: etf1 }); asks.current = { mf: mf1, etf: etf1 };
+  /** Read the lists of these kinds as well (a file on this page names something of another kind), and give the page's data once they are here. */
+  const lists = useCallback(async (kinds: Kind[]) => {
+    setNeed((n) => [...new Set([...n, ...kinds])]);
+    const q = asks.current; await Promise.all([kinds.includes("mf") && q.mf.isError && q.mf.refetch(), kinds.includes("etf") && q.etf.isError && q.etf.refetch()]);
+    const left = () => kinds.filter((k) => !dataRef.current.loaded[k]), failed = (k: Kind) => k !== "eq" && (errRef.current[k] ?? partRef.current[k]?.failed.portfolio ?? partRef.current[k]?.failed.book);
+    for (let i = 0; i < 400 && left().some((k) => !failed(k)); i++) await new Promise((z) => setTimeout(z, 50));
+    const say = (k: Kind) => (k === "eq" ? null : why(errRef.current[k]) ?? partRef.current[k]?.failed.portfolio?.why ?? partRef.current[k]?.failed.book?.why) ?? "That list could not be loaded just now.";
+    return { data: dataRef.current, why: Object.fromEntries(left().map((k) => [k, say(k)])) as Partial<Record<Kind, string>> };
+  }, []);
   const retry = useCallback((key: string) => {
     if (key === "leaders") { void eq3.refetch(); if (eq1.isError) void eq1.refetch(); return; }
     if (key === "themes") { void board.refetch(); return; }
@@ -141,7 +157,7 @@ export function usePageData(page: PageKey) {
   const setGoal = useCallback((g: Goal) => { saveGoal(g); setGoalState(g); }, []);
   const uniRows = uni.data?.rows, prices = useMemo(() => new Map((uniRows ?? []).map((r) => [r.symbol, { price: r.price ?? null, cap: r.market_cap ?? null }])), [uniRows]);
   const known: Known = useMemo(() => ({ index: idx.data, priceOf: (s) => prices.get(s) }), [idx.data, prices]);
-  return { data, stored, ready, state, idx: idx.data, known, kinds: KINDS_OF[page], again, retry, askAi, answers, goal, setGoal, setSaving };
+  return { data, stored, ready, state, idx: idx.data, known, kinds: KINDS_OF[page], again, lists, retry, askAi, answers, goal, setGoal, setSaving };
 }
 
 /** What changed, on All my investments: the member's own companies first, then those that are 0.1% or more of the money through funds and ETFs. */

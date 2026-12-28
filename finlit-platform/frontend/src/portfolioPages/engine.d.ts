@@ -14,6 +14,7 @@ export type Host = {
   seen(ids: string[]): void; tell(v: string): Promise<unknown>; ai(kind: AiKind): void; goal(goal: string | undefined, comfort: string | undefined): void;
   vote(kind: AiKind, id: string | undefined, point: string, v: "up" | "down" | "report"): Promise<unknown>; save(now: PageList, was: PageList | null): Promise<unknown>;
   match(lines: [string, string][], kind: Kind): Promise<Match[]>; read(file: File, kind: Kind, password?: string): Promise<Read>; search(q: string, kind: Kind): Promise<Info[]>;
+  /** the member's other lists, read when a file or a pasted list names something of another kind */ lists(kinds: Kind[]): Promise<{ data: PageData; why: Partial<Record<Kind, string>> }>;
   download(name: string, text: string, mime: string): void; upstox(): void; alert(id?: string): void; answers(a: number[]): void; retry(key: string): void; report(e: unknown): void; go(href: string): void;
   link(kind: Kind, row: { s?: string; id?: string; code?: number }): string;
 };

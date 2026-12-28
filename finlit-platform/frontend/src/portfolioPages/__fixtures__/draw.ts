@@ -23,7 +23,7 @@ export function dataOf(page: PageKey, m: ReturnType<typeof made>): PageData {
     Object.assign(part, throughRows(m.changes as never, m.all.first.parts.all, part.all));
     part.st = { ...part.st, changes: { s: "ok" }, mfList: { s: "ok" }, etfList: { s: "ok" } };
   }
-  return { ...emptyData("2026-12-28"), ...part, rev: 1, list: { eq: eqL.eq, mf: fundRows(mfP, mfL, m.mf.rest.parts.risk), etf: etfRows(etfP, etfL, m.etf.rest.parts.risk), sx: [...eqL.sx, ...mfL.sx, ...etfL.sx], acc: eqL.acc } };
+  return { ...emptyData("2026-12-28"), ...part, rev: 1, has: m.has, loaded: { eq: true, mf: true, etf: true }, list: { eq: eqL.eq, mf: fundRows(mfP, mfL, m.mf.rest.parts.risk), etf: etfRows(etfP, etfL, m.etf.rest.parts.risk), sx: [...eqL.sx, ...mfL.sx, ...etfL.sx], acc: eqL.acc } };
 }
 
 export type Drawn = { root: HTMLElement; layer: HTMLElement; engine: Engine; errors: unknown[]; calls: [string, unknown[]][]; text: () => string };

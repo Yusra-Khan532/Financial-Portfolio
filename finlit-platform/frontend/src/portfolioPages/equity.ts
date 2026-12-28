@@ -8,10 +8,10 @@ import { themeView } from "../portfolio/pack/EqThemes";
 import type { PageResponse } from "../portfolio/types";
 import type { ScoreAnswer } from "../portfolio/useScore";
 import { newsOf, NOT_PLACED, SIZE_OF, filings, nr, stateOf, tidy, whole, worst, type Answer, type Names, type State } from "./shared";
-import type { Against, Co, Industry, NewsItem, PageData, RiskSide, SpreadSide, Theme } from "./types";
+import type { Has, Against, Co, Industry, NewsItem, PageData, RiskSide, SpreadSide, Theme } from "./types";
 
 type Mark = { available: boolean; label?: string | null; rank?: number | null; ranked?: number | null; group?: string | null; sector?: string | null; sectorKind?: string | null; rel52?: number | null; direction?: string | null; pending?: string | null };
-export type EqFirst = { overview: Overview; leadership: { available: boolean; asOf?: string; rows?: Record<string, Mark> }; facts: Record<string, { m1: number | null; y1: number | null; below: number | null; day: string | null }> };
+export type EqFirst = { kinds?: Has; overview: Overview; leadership: { available: boolean; asOf?: string; rows?: Record<string, Mark> }; facts: Record<string, { m1: number | null; y1: number | null; below: number | null; day: string | null }> };
 type RiskShare = { symbol: string; size: string | null; beta: number | null; explained: number | null; swing: number | null; worstFall: number | null; years: number | null; oneYear: number | null; listShare: number | null; riskShare: number | null; why: string | null };
 type RiskSize = { size: string; n: number; avgBeta: number | null; listShare: number | null; adds: number | null; oneYear: number | null; benchOneYear: number | null; downPer100: number | null; upPer100: number | null };
 type Vs = { name: string; swing: number | null; worstFall: number | null; worst10?: { list: number | null; index: number | null } | null; beta: number | null };

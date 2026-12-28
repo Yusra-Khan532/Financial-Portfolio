@@ -1,5 +1,6 @@
 // Task #929: the figures engine.js draws the four portfolio pages from. Built by equity.ts, funds.ts, etfs.ts and everything.ts from the server's answers.
 // Tuples keep the approved preview's positions; engine.js is the reader. A null shows as "–" or as the reason it is not there.
+import type { Kind } from "./books";
 import type { PageList } from "./save";
 import type { State, WcRow } from "./shared";
 
@@ -45,11 +46,12 @@ export type Everything = {
   comp: { n: string; s: string; mac: string; size: string; pr: Num; lab: string | null; d: number; m: number; e: number; via: string }[]; gap: { n: string; v: number } | null; worst: Num;
 };
 
+export type Has = { eq: boolean; mf: boolean; etf: boolean; all: boolean };
 export type PageData = {
   db: Record<string, Co>; div: Record<string, { d: string; a: number; k: string }[]>; list: { eq: PageList["PF"]["eq"]; mf: Record<string, unknown>[]; etf: Record<string, unknown>[]; sx: PageList["PF"]["sx"]; acc: PageList["ACC"] };
   today: string; corr: { syms: string[]; m: number[][] }; st: Record<string, State>; limits: { eq?: Num; mf?: Num; etf?: Num }; n500: { sw: number; wf: number } | null;
   busy: boolean; live: boolean; priceDate: string | null; navDate: string | null; to: string | null; finYear: string | null; rev: number; at: string; asOf: string; note: string;
-  news: { items: NewsItem[] } | null; tell: string | null; ind: Industry[]; groups: number; indWeek: string | null; ai: Record<string, unknown>;
+  news: { items: NewsItem[] } | null; tell: string | null; ind: Industry[]; groups: number; indWeek: string | null; ai: Record<string, unknown>; /** the lists this member has and the plan opens, from the server; null until it is known */ has: Has | null; /** which of the member's lists this answer carries; a list that is not here is never shown as empty and never saved */ loaded: Record<Kind, boolean>;
   wc: WcRow[]; wcn: number; wcDays: number; nid: string[]; inw: WcRow[]; watch: string[]; watchRows: WcRow[]; prism: boolean; prismWhy: string; ys: number[];
   eqr: { to: string | null; counted: number; left: string[]; v: RiskSide | null; e: RiskSide } | null; sprd: { v: SpreadSide | null; e: SpreadSide | null } | null;
   scr: { total: Num; why: string | null; of: number; biz: Num; r: { v: Num; I: [string, Num, Num]; sw: Num; wf: Num } | null } | null;
@@ -61,6 +63,6 @@ export type PageData = {
 /** A page with nothing known yet: every part waits. */
 export const emptyData = (today: string): PageData => ({
   db: {}, div: {}, list: { eq: [], mf: [], etf: [], sx: [], acc: [] }, today, corr: { syms: [], m: [] }, st: {}, limits: {}, n500: null, busy: false, live: false, priceDate: null, navDate: null, to: null,
-  finYear: null, rev: 0, at: "", asOf: "", note: "", news: null, tell: null, ind: [], groups: 0, indWeek: null, ai: {}, wc: [], wcn: 0, wcDays: 90, nid: [], inw: [], watch: [], watchRows: [], prism: true, prismWhy: "",
+  finYear: null, rev: 0, at: "", asOf: "", note: "", news: null, tell: null, ind: [], groups: 0, indWeek: null, ai: {}, has: null, loaded: { eq: false, mf: false, etf: false }, wc: [], wcn: 0, wcDays: 90, nid: [], inw: [], watch: [], watchRows: [], prism: true, prismWhy: "",
   ys: [3, 1, 0, 0], eqr: null, sprd: null, scr: null, tilt: [], leaders: [], themes: [], mfi: null, mfr: null, mfs: null, mfy: null, eti: null, etr: null, eto: null, all: null, odd: 0,
 });

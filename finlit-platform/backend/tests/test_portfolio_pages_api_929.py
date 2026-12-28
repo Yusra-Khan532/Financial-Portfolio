@@ -77,11 +77,28 @@ async def test_each_page_follows_its_plan(app):  # noqa: F811
     assert (await c.get(f"{URL}/other")).status_code == 422 and (await c.get(f"{URL}/equity", params={"part": "x"})).status_code == 422
 
 
+async def test_the_first_answer_names_the_lists_the_member_has(app):  # noqa: F811
+    c = await signed_in(app, "k929@example.com", plan="gold")
+    assert (await c.get(f"{URL}/equity")).json()["parts"]["kinds"] == {"eq": False, "mf": False, "etf": False, "all": False}
+    await put(c, [(SYMS[0], 5, {})])
+    assert (await c.get(f"{URL}/equity")).json()["parts"]["kinds"] == {"eq": True, "mf": False, "etf": False, "all": False}
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO etf_holdings (user_id, symbol, qty) VALUES ($1, 'GOLDX', 3)", await uid(app, "k929@example.com"))
+    for page in ("equity", "mf", "etf", "all"):
+        assert (await c.get(f"{URL}/{page}")).json()["parts"]["kinds"] == {"eq": True, "mf": False, "etf": True, "all": True}, page
+    assert "kinds" not in (await c.get(f"{URL}/equity", params={"part": "rest"})).json()["parts"]
+    silver = await signed_in(app, "k929s@example.com", plan="mfetf")                 # a list the plan does not open is not offered
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO user_state (user_id, portfolio) VALUES ($1, $2) ON CONFLICT (user_id) DO UPDATE SET portfolio = EXCLUDED.portfolio",
+                           await uid(app, "k929s@example.com"), json.dumps({"holdings": [{"id": "h0", "symbol": SYMS[0], "qty": 5, "price": 50.0, "owned": True}]}))
+    assert (await silver.get(f"{URL}/mf")).json()["parts"]["kinds"] == {"eq": False, "mf": False, "etf": False, "all": False}
+
+
 async def test_the_equity_page_in_two_answers_from_the_saved_list(app):  # noqa: F811
     c = await signed_in(app, "eq929@example.com", plan="gold")
     await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {}), (SYMS[2], 4, {}), (SYMS[2], 4, {"side": "sell", "date": "2025-02-06"}), (SYMS[3], 1, {"owned": False})])
     first = (await c.get(f"{URL}/equity")).json()
-    assert set(first["parts"]) == {"overview", "leadership", "facts"} and first["failed"] == {}, first["failed"]
+    assert set(first["parts"]) == {"overview", "leadership", "facts", "kinds"} and first["failed"] == {}, first["failed"]
     assert set(first["parts"]["facts"]) == {SYMS[0], SYMS[1], SYMS[3]}       # sold in full: not in the list; added by name only: in it, with no quantity
     rest = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()
     assert rest["failed"] == {}, rest["failed"]
@@ -99,7 +116,7 @@ async def test_another_members_list_is_never_seen(app):  # noqa: F811
     a, b = await signed_in(app, "a929@example.com", plan="gold"), await signed_in(app, "b929@example.com", plan="gold")
     await put(a, [(SYMS[0], 10, {})])
     r = (await b.get(f"{URL}/equity")).json()
-    assert r["parts"] == {} and SYMS[0] not in json.dumps(r)
+    assert not any(r["parts"].pop("kinds", {"eq": True}).values()) and r["parts"] == {} and SYMS[0] not in json.dumps(r)
     assert (await b.get(NEWS, params={"page": "equity"})).json()["items"] == []
 
 
@@ -129,13 +146,13 @@ async def test_funds_and_etfs_and_everything_together(app):  # noqa: F811
     assert (await c.post("/api/me/mf-portfolio", json={"code": BASE + 5, "units": "10", "invested": "500", "boughtOn": "2024-01-01", "pf": "main"})).status_code == 201
     await put(c, [(SYMS[0], 10, {})])
     mf = (await c.get(f"{URL}/mf")).json()
-    assert set(mf["parts"]) == {"portfolio", "book"} and mf["parts"]["portfolio"] == (await c.get("/api/me/mf-portfolio")).json()
+    assert set(mf["parts"]) == {"portfolio", "book", "kinds"} and mf["parts"]["portfolio"] == (await c.get("/api/me/mf-portfolio")).json()
     rest = (await c.get(f"{URL}/mf", params={"part": "rest"})).json()
     assert set(rest["parts"]) | set(rest["failed"]) == {"spread", "risk", "changes", "whatsNew"}
     etf = (await c.get(f"{URL}/etf")).json()
-    assert set(etf["parts"]) == {"portfolio", "book"} and etf["parts"]["portfolio"]["count"] == 0
+    assert set(etf["parts"]) == {"portfolio", "book", "kinds"} and etf["parts"]["portfolio"]["count"] == 0
     al = (await c.get(f"{URL}/all")).json()
-    assert set(al["parts"]) == {"all", "mfBook", "etfBook"}, al["failed"]
+    assert set(al["parts"]) == {"all", "mfBook", "etfBook", "kinds"}, al["failed"]
     everything = al["parts"]["all"]
     assert everything["shares"][0]["symbol"] == SYMS[0] and "scoreStatus" in everything["shares"][0]                       # change 3
     # change 7: the money page and the Mutual fund page show one Mutual Fund Score

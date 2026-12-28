@@ -10,9 +10,9 @@ import { insideEtfs } from "./etfs";
 import { macroName } from "./inside";
 import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type Names } from "./shared";
 import { bareCo } from "./equity";
-import type { Co, Everything, Industry, NewsItem, PageData } from "./types";
+import type { Has, Co, Everything, Industry, NewsItem, PageData } from "./types";
 
-export type AllFirst = { all: AllInvestments; mfBook: { portfolios: Portfolio[] }; etfBook: Book };
+export type AllFirst = { kinds?: Has; all: AllInvestments; mfBook: { portfolios: Portfolio[] }; etfBook: Book };
 export type AllRest = { industries: { rows?: Industry[]; groups?: number; week?: string | null; why?: string; locked?: boolean }; whatsNew: { items: NewsItem[]; tell: string | null } };
 
 const MADE: Record<string, string> = { indian: "Indian shares", abroad: "Shares abroad", gold: "Gold and silver", debt: "Debt and cash", other: "Other", notLoaded: "File not loaded yet" };
