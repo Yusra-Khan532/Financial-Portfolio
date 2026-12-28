@@ -971,7 +971,6 @@ async def build(gw: Any, pool: Any, sym: str, question: str, levels: Sequence[st
     if asked(question) is None:
         return None
     c = await (read or A._company)(gw, sym, pool, levels=levels)       # answersend.build's one(): the plan's gate sees the company read
-    c["registry_broke"] = A._broke("kpi")
     c["call"] = (await A._calls(pool, [sym])).get(sym)
     c["cards"] = ((await A._read(gw, f"/api/concalls/company/{sym}", "The earnings calls")) or {}).get("items") or []
     c["claims"] = ((await A._read(gw, f"/api/stocks/{sym}/promises", "The promise tracker")) or {}).get("claims") or []
