@@ -114,4 +114,4 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | M9 | On a phone each section grew as it loaded (Market today 619 to 1,228 px) | Each starts with its last height, or a measured one on the first visit | heldHeight.test; browser as a Gold member: 4 px at most |
 | S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
 
-Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, F1, F2, F3, P11, P16, G4 (preview first).
+Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).
