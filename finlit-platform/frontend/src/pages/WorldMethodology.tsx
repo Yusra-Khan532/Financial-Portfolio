@@ -8,6 +8,7 @@ import { PageHeader } from "../components/PageHeader";
 import { COMPANY } from "../content/site";
 import { fmtDate, fmtDateTime } from "../lib/format";
 import { useDocTitle } from "../lib/title";
+import { useWorldStatus } from "../lib/world";
 import {
   PARTS, PART_LINE, PART_NAME, V2_LINE, V2_NAME, V2_PARTS, hoursText, labellerLine, laneState, scoreLine, share, shownScore, useMethodology,
   v2Figures, v2Floor, v2Shown,
@@ -145,6 +146,7 @@ function Corrections({ list }: { list: Correction[] }) {
 }
 
 function How() {
+  const open = !!useWorldStatus().data?.desk;   // task #660 (P14): no link to the driver library while the Global Desk is closed
   return (
     <section className="card wd-box wq-sec" aria-labelledby="wq-h-h" id="how">
       <h2 id="wq-h-h">How the desk works</h2>
@@ -156,7 +158,7 @@ function How() {
       <p>Each story is matched to the world drivers (the RBI's policy, crude oil, the rupee, the US Fed and others) by FinLit's written rules only: words in the
         headline with their context, the names linked in it, GDELT's article themes and the publisher's own topic. Each label shows what matched. No AI decides a label.</p>
       <h3 className="wq-h3">Its link to India</h3>
-      <p>Every driver has a card in the <Link to="/world/drivers">driver library</Link> that says how it reaches India: the sectors, industries and companies it
+      <p>Every driver has a card in the {open ? <Link to="/world/drivers">driver library</Link> : "driver library"} that says how it reaches India: the sectors, industries and companies it
         touches, why, and its caveats. A story is read as concerning India when a driver is tagged or an Indian company, place or body is named in it.</p>
       <h3 className="wq-h3" id="impact-card">Its impact card (AI-assisted)</h3>
       <p>Each story is given an event type (a rate decision, a tariff, a drug-regulator action and so on) by FinLit's rules first; only the headlines the rules

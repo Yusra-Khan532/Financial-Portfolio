@@ -105,10 +105,11 @@ export const MENU: MenuGroup[] = [
     i("/results", "Results", "Who reports when, how each industry did, every company’s results", "calendar", { end: true }),   // task #330: one page
     i("/concalls", "Concall monitor", "Earnings call investor presentations, AI summaries and upcoming result meets", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPO", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
-    i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
+    i("/news", "News & filings", "Exchange filings and headlines", "notes"),
     // task #752: News sentiments (task #470, #709) is part of News & filings now (/timeline leads there); Bulk & block deals have their own page again
-    // task #535: world and market news written by the FinLit team, beside the live exchange feed
-    i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
+    // Task #660 (P14, 28 Dec 2026): the News Journal (/news/journal, task #535) has no post yet, so no menu leads to it. News & filings shows its newest
+    // posts by itself from the first one on. To bring the row back then, here:
+    // i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil")   and   { not: "/news/journal" } on /news
   ] },
   { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Mutual funds", icon: "pie", items: [
     i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: ["/funds/screener", "/funds/compare"] }),   // task #411 (bug 2, the same cause): the fund screener has its own item; task #751: so has the compare page

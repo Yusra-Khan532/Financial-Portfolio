@@ -111,12 +111,11 @@ describe("helpers and the site map (task #535)", () => {
     expect(httpsUrl("https://example.com/a")).toBe("https://example.com/a");
     expect(hostOf("https://www.rbi.org.in/x")).toBe("rbi.org.in");
   });
-  it("is in the Results, IPO & news menu, and News & filings is not marked on its page", () => {
+  it("is in no menu while it has no post (task #660, P14); News & filings, which shows its newest posts, is marked on its page", () => {
     const g = MENU.find((m) => m.id === "news")!;
-    const j = g.items.find((i) => i.to === "/news/journal")!, n = g.items.find((i) => i.to === "/news")!;
-    expect(j.label).toBe("News Journal");
-    expect(isHere("/news/journal/some-post", j)).toBe(true);
-    expect(isHere("/news/journal", n)).toBe(false);
-    expect(resolveLink("/news/journal")).toEqual({ to: "/news/journal", label: "News Journal", primary: false });
+    const n = g.items.find((i) => i.to === "/news")!;
+    expect(g.items.some((i) => i.to === "/news/journal")).toBe(false);
+    expect(isHere("/news/journal", n)).toBe(true);
+    expect(resolveLink("/news/journal")).toBeNull();   // FinLit AI does not link an empty page either
   });
 });
