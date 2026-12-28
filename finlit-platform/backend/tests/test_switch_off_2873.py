@@ -84,3 +84,10 @@ def test_with_the_switch_on_the_glossary_meaning_and_formula_lead_and_that_compa
     got = ladder.meaning_formula_leads(["From FinLit Learn:", zinc], "What is a dividend yield and how is it worked out?", zinc)
     assert got[1].startswith("- Dividend yield: Annual dividend per share divided by the current share price. Dividend yield % = ")
     assert zinc not in got
+
+
+@pytest.mark.parametrize("symbol", ["TCS", "M&M", "A.*", "(", "", None])
+def test_an_unknown_symbol_is_no_exchange(symbol):
+    # CodeQL (#2873): no pattern is built from the symbol; only NSE, BSE and MCX have patterns, made once
+    from finlit.ask import ladder
+    assert ladder.exchange_as_exchange("What is the difference between NSE and BSE? A.* M&M (", symbol) is False

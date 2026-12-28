@@ -107,8 +107,9 @@ def test_d_the_elss_lock_in_is_held():
 
 
 def test_e_stt_on_futures_and_options_is_read_from_the_pack():
-    got = ladder.pack_answer("What is the STT on futures and options?")
-    assert got and "0.05% on futures" in got[1] and "0.15% on option premium" in got[1] and "1 Apr 2026" in got[1]
+    got = ladder.pack_answer("What is the STT on futures and options?")       # #2905's row of this very question: "on the option premium"
+    assert got and "0.05% on futures" in got[1] and "0.15% on the option premium" in got[1] and "1 Apr 2026" in got[1]
+    assert "› Questions people ask › What is the STT on futures and options?" in got[1]
 
 
 def test_f_a_credit_rating_downgrade_is_explained_by_its_faq():
@@ -215,3 +216,25 @@ def test_could_not_read_is_said_only_when_a_read_failed():
     failed, _ = ladder.have_text(q, [], written=False, read_failed=True)
     assert "could not read it just now" not in firm and "It may not be in the filings and data FinLit keeps. Nothing is guessed." in firm
     assert "It may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed." in failed
+
+
+@pytest.mark.parametrize("q", ["What is the ELSS lock-in period?", "How long is the ELSS lock-in?", "What is the lock-in period of ELSS funds?",
+                               "What is the lock-in for ELSS funds?"])
+def test_the_elss_lock_in_reaches_its_row(q):
+    # the coordinator (28 Dec 2026, #2905): "period" beside "lock-in" is no subject word of its own; B91 has the row
+    got = ladder.pack_answer(q)
+    assert got and "› Questions people ask › What is the lock-in for ELSS funds?" in got[1]
+
+
+def test_a_period_word_is_read_off_only_beside_its_noun():
+    assert ladder.period_plain("What is the ELSS lock-in period?") == "What is the ELSS lock-in?"
+    assert ladder.period_plain("How long is the ELSS lock-in?") == "What is the ELSS lock-in?"
+    assert ladder.period_plain("What is the period of a bond?") == "What is the period of a bond?"
+
+
+def test_two_qualifiers_of_one_noun_are_answered_part_by_part():
+    # M6-6 (#2905's rows moved the rare words): "gross and net NPA" is answered by a line on gross NPA; a line on neither is not
+    from finlit.ask import answergeneral as G
+    q = "Compare gross and net NPA of the five largest public sector banks over the last five quarters."
+    assert G._says_the_subject(q, "Gross NPA at the public sector banks fell from 3.5% to 1.69% on 30 Sep 2026.")
+    assert not G._says_the_subject(q, "Credit at the public sector banks grew 19.3% in the year to October 2026.")

@@ -124,7 +124,9 @@ def _says_the_subject(question: str, text: str) -> bool:
         return True
     # the rarest words come from the Learn pack's FAQ counts, so which of two joined parts gives the third word moves as the pack grows: a line
     # that carries every rare word but one, the missing one standing in the other part of "X and Y", answers the part it speaks of
-    if not subj.any or len(subj.words) < 3:
+    pair = re.search(r"\b([a-z]{2,20}) and ([a-z]{2,20}) [a-z]{2,20}\b", q.lower())     # "gross and net NPA": two qualifiers of one noun
+    joined = bool(pair) and stem(pair.group(1)) in subj.words and stem(pair.group(2)) in subj.words
+    if not (subj.any or joined) or len(subj.words) < 3:
         return False
     have = {stem(w) for w in words(text)} | {stem(w.rstrip("s")) for w in words(text)}
     missing = [w for w in subj.words if w not in have]
