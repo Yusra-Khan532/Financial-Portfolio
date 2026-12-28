@@ -2364,7 +2364,11 @@ def ipo_kind_ask(question: str) -> Optional[Dict[str, Any]]:
 
 
 def _ipo_money(x: Any) -> str:
-    return f"₹{x:,.2f} Cr" if isinstance(x, (int, float)) else ""
+    """An issue size in crore as people write it (the coordinator, 28 Dec 2026, point 8): "₹5,200 crore", a real part kept ("₹62.5 crore")."""
+    if not isinstance(x, (int, float)):
+        return ""
+    whole = f"{x:,.2f}".rstrip("0").rstrip(".")
+    return f"₹{whole} crore"
 
 
 def _ipo_terms(r: Dict[str, Any]) -> str:

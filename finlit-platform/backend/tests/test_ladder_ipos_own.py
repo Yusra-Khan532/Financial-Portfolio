@@ -55,7 +55,7 @@ def test_this_week_lists_open_first_then_opening_within_seven_days_with_terms_an
     assert got[0] == "- Mainboard IPOs open now or opening by 29 Dec 2026, as of 23 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo):"
     assert got[1] == "- Now Ltd: open, bidding 2026-12-22 to 2026-12-24; price band ₹210 to ₹222, lot 67 shares."
     assert got[2] == ("- Soon Ltd: upcoming, bidding 2026-12-26 to 2026-12-30; price band ₹95 to ₹100, lot 150 shares (₹15,000 at the top of the band), "
-                      "size ₹500.00 Cr (₹200.00 Cr fresh issue, ₹300.00 Cr offer for sale).")
+                      "size ₹500 crore (₹200 crore fresh issue, ₹300 crore offer for sale).")     # the coordinator, 28 Dec 2026: crore as written
     assert len(got) == 3
     assert ladder.ipo_lines(ladder.ipo_ask(WEEK), {"items": rows["items"][:1]}, D)[0].startswith("- FinLit's IPO record holds no mainboard IPO open now")
 
@@ -71,8 +71,10 @@ def test_this_years_listings_are_counted_with_the_median_gain_and_the_largest_li
     assert got[0] == ("- 3 mainboard IPOs listed in 2026 to 23 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo): 2 listed above their issue "
                       "price and 1 below; the median listing-day gain was +10.00%; at their latest close, 1 of 2 were above the issue price. "
                       "Past listings do not say how the next will do.")
-    assert got[2] == "- B (listed 2026-05-06, ₹3,000.00 Cr): listing -4.00% on the issue price, -12.50% at the close of 2026-12-22."
-    assert got[4] == "- C (listed 2026-07-06, ₹200.00 Cr): listing +30.00% on the issue price."
+    # the coordinator (28 Dec 2026, point 8, approved): "₹3,000 crore", never "₹3,000.00 Cr"; a real part of a crore stays
+    assert got[2] == "- B (listed 2026-05-06, ₹3,000 crore): listing -4.00% on the issue price, -12.50% at the close of 2026-12-22."
+    assert got[4] == "- C (listed 2026-07-06, ₹200 crore): listing +30.00% on the issue price."
+    assert ladder._ipo_money(62.5) == "₹62.5 crore" and ladder._ipo_money(5200.0) == "₹5,200 crore" and ladder._ipo_money(None) == ""
     assert "Old" not in " ".join(got)
 
 

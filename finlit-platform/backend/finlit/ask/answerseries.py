@@ -112,6 +112,7 @@ class _Series:
     def __init__(self, ask: Dict[str, Any], today: dt.date) -> None:
         self.ask, self.today, self.doc, self.blocks = ask, today, F._Doc(), []
         self.src = ""
+        self.later: Optional[Tuple[str, Sequence[str], List[List[str]]]] = None     # a table told after the verdict
 
     def put(self, cid: str, v: float, unit: str, period: str) -> str:
         self.doc.put(cid, D.cell(round(v, 4), unit, period, self.src))
@@ -198,6 +199,64 @@ def _next(s: _Series, got: Any) -> Optional[Dict[str, str]]:
     return None
 
 
+# ECO-01 (the coordinator, 28 Dec 2026, approved): growth by sector IS held, on FinLit Learn's "GDP and GVA" page (its "Latest breakdown" table,
+# from MoSPI's press note). When that table is for the headline's own quarter, line one gives its sector figures and a "Growth by sector" block
+# shows the rows; when the quarters differ, line one only names the page and the block says which quarter it is. Growth by sector is not a
+# cause: never "driven by".
+SECTOR_PAGE = ("B07", "GDP and GVA", "/learn/economy/gdp-and-gva")
+_QTR = re.compile(r"Growth,\s(?:Jan|Apr|Jul|Oct)–(Mar|Jun|Sep|Dec)\s(\d{4})")
+_NOT_SECTOR = re.compile(r"\b(?:GDP|GVA|GFCF|Investment|Consumption|Exports?|Imports?)\b")
+_MON = {"Mar": 3, "Jun": 6, "Sep": 9, "Dec": 12}
+
+
+def learn_sectors() -> Optional[Tuple[dt.date, List[Tuple[str, float]], str]]:
+    """(the quarter's last month, [(sector, growth %)] in the page's order, its source line) from the Learn page, or None."""
+    from ..learn import pack
+    try:
+        doc = pack.doc(SECTOR_PAGE[0])
+    except Exception:
+        return None
+    sec = next((x for x in (doc or {}).get("sections") or [] if isinstance(x, dict) and x.get("key") == "brk"), None)
+    html = str((sec or {}).get("body_html") or "")
+    m = _QTR.search(html)
+    if not m:
+        return None
+    rows: List[Tuple[str, float]] = []
+    for tr in html.split("<tr>")[1:]:
+        cells = [re.sub(r"<[^<>]{0,300}>", "", c).strip() for c in re.findall(r"<td[^<>]{0,60}>(.{0,600}?)</td>", tr)]
+        got = re.fullmatch(r"(-?\d{1,2}(?:\.\d{1,2})?)%", cells[1]) if len(cells) == 2 else None
+        if got and cells[0] and not _NOT_SECTOR.search(cells[0]):
+            rows.append((cells[0], float(got.group(1))))
+    said = re.search(r"Source:\s(?:<[^<>]{0,300}>)?([^<>]{3,80})", html)
+    return (dt.date(int(m.group(2)), _MON[m.group(1)], 28), rows, said.group(1).strip() if said else "MoSPI") if rows else None
+
+
+def _sectors(s: _Series, d: dt.date, unit: str) -> Tuple[str, Optional[str]]:
+    """Line one's sector sentence (or a pointer to the page) and the not-held line to keep, if the page is not there."""
+    got = learn_sectors()
+    if not got:
+        return " FinLit doesn't hold what drove it.", "FinLit holds growth for the whole economy, not for farms, factories and services one by one, so it can't say what drove it."
+    qd, rows, said = got
+    page = f"FinLit Learn's page \"{SECTOR_PAGE[1]}\" (finlitventures.com{SECTOR_PAGE[2]})"
+    own, s.src = s.src, s.doc.source(f"FinLit Learn: {SECTOR_PAGE[1]} ({said})", link=SECTOR_PAGE[2])
+    period = label(qd, "Q")
+    cids = [s.put(f"sec{n}", v, unit, period) for n, (_, v) in enumerate(rows)]
+    same = period == label(d, "Q")
+    s.later = (f"Growth by sector, {period}" + ("" if same else f" (the quarter {SECTOR_PAGE[1]} holds, not the latest reading's)"),
+               ("Sector", "Change on a year earlier"), [[name, c] for (name, _), c in zip(rows, cids)])
+    s.src = own
+    if not same:
+        return f" Growth by sector, for {period}, is on {page}.", None
+
+    def grew(n: int) -> str:
+        return f"{rows[n][0].lower() if rows[n][0][1:2].islower() else rows[n][0]} {'shrank' if rows[n][1] < 0 else 'grew'} {{{cids[n]}}}"
+    if len(rows) >= 3:
+        hi = max(range(len(rows)), key=lambda n: rows[n][1])
+        lo = min(range(len(rows)), key=lambda n: rows[n][1])
+        return f" By sector, {grew(hi)}, the fastest; {grew(lo)}, the slowest.", None
+    return " By sector, " + " and ".join(grew(n) if k == 0 else grew(n).replace(" grew ", " ", 1) for k, n in enumerate(range(len(rows)))) + ".", None
+
+
 def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     key, page = s.ask["key"], data.get("macro") or {}
     a, line = ABOUT[key], (page.get("series") or {}).get(key) or {}
@@ -234,8 +293,10 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             s.put("psize", abs(pv), unit, label(pd, freq))
             after = f" In {label(pd, freq)} it had {down} {{psize}}" + (", and a year earlier it had grown {year}." if year and not weak else ".")
         text = f"India's {'economy' if key == 'gdp' else 'industrial production'} {said} {{{'size' if v < 0 else 'now'}}} in {label(d, freq)} against the same {span} a year earlier{weak}.{after}"
+        nothold_gdp = None
         if key == "gdp":
-            text += " FinLit doesn't hold what drove it."
+            said_sec, nothold_gdp = _sectors(s, d, unit)
+            text += said_sec
     elif key == "fx_reserves":
         text = f"India's foreign exchange reserves were US${{now}} billion on {day(d)}, {moved(v, pv)} US${{prev}} billion on {day(pd)}" + (f" and {moved(v, year[1])} US${{year}} billion a year earlier." if year else ".")
     else:
@@ -270,6 +331,8 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         two = any(r[1] in ("iip_mining", "iip_mfg", "iip_elec") for _, r in parts) and any(r[1] in ("iip_capital", "iip_infra", "iip_durables", "iip_nondurables") for _, r in parts)
         s.table(f"What rose fastest in {label(d, freq)}" if key != "iip" or v > 0 and parts[0][0] > 0 else f"The parts in {label(d, freq)}", ("Part", "Change on a year earlier"), [r for _, r in parts[:8 if key == "iip" else 6]],
                 "This shows output in two ways, by who made it and by the kind of goods, so the rows overlap." if two else "")
+    if s.later:
+        s.table(*s.later)
     items: List[Dict[str, Any]] = [{"claim": a["how"][0], "meaning": a["how"][1], "source": s.src}]
     if key == "cpi":                                       # no target is told: FinLit has not read the notification that sets it
         repo = [p for p in points(((page.get("series") or {}).get("repo") or {}).get("points")) if p[0] <= d]
@@ -286,8 +349,8 @@ def _macro(s: _Series, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if due:
         items.append(due)
     s.blocks.append({"kind": "points", "title": "What to know", "items": items if len(items) >= 2 else [*items, {"claim": "One reading is not a trend.", "meaning": "The line above shows whether it has been moving one way or swinging.", "source": s.src}]})
-    if key == "gdp":
-        s.blocks.append({"kind": "nothold", "text": "FinLit holds growth for the whole economy, not for farms, factories and services one by one, so it can't say what drove it."})
+    if key == "gdp" and nothold_gdp:
+        s.blocks.append({"kind": "nothold", "text": nothold_gdp})
     if food:
         s.blocks.append({"kind": "nothold", "text": "FinLit holds food as one group. It doesn't hold which foods drove it."})
     if key == "fx_reserves":

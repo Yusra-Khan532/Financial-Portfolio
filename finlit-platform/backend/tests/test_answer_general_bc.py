@@ -1225,3 +1225,25 @@ def test_point_6_and_7_the_finding_or_what_is_not_held_leads(monkeypatch):
     assert out[1].endswith("; FinLit doesn't hold why it moved.") and not any("Global Desk" in x or "/world." in x for x in out)
     monkeypatch.delenv(explain.ENV, raising=False)
     assert ladder.market_lines(mask, {"tiles": [tile]})[-1].startswith("- What drives or moved it")        # switch off: as today
+
+
+def test_eco_01_growth_by_sector_is_said_from_learn_for_its_own_quarter_and_only_pointed_to_for_another(monkeypatch):
+    # the coordinator (28 Dec 2026): the same quarter gives the finding; another quarter only names the page and says which quarter it is;
+    # never "driven by"; the page's own table reads as held
+    import datetime as _d
+    from finlit.ask import answerseries as S
+    qd, rows, said = S.learn_sectors()
+    assert ("Manufacturing", 9.3) in rows and ("Construction", 9.8) in rows and not any("GDP" in r[0] or "GFCF" in r[0] for r in rows)
+    sq = S._Series({"key": "gdp"}, _d.date(2026, 12, 28))
+    line, nothold = S._sectors(sq, _d.date(2026, 9, 30), "pct")
+    assert line == " By sector, manufacturing grew {sec0} and construction {sec1}."
+    assert nothold is None and sq.later[0] == "Growth by sector, Q2 FY27"
+    monkeypatch.setattr(S, "learn_sectors", lambda: (qd, [("Agriculture", 3.1), ("Manufacturing", 9.3), ("Mining", -0.4)], said))
+    line, _ = S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")
+    assert line == " By sector, manufacturing grew {sec1}, the fastest; mining shrank {sec2}, the slowest."
+    other = S._Series({"key": "gdp"}, _d.date(2027, 3, 1))
+    line, _ = S._sectors(other, _d.date(2026, 12, 31), "pct")
+    assert line == ' Growth by sector, for Q2 FY27, is on FinLit Learn\'s page "GDP and GVA" (finlitventures.com/learn/economy/gdp-and-gva).'
+    assert "not the latest reading's" in other.later[0] and "driv" not in line
+    monkeypatch.setattr(S, "learn_sectors", lambda: None)
+    assert S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")[1].startswith("FinLit holds growth for")
