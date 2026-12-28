@@ -27,6 +27,7 @@ log = logging.getLogger(__name__)
 KEY = "live:quote"
 KEEP_S = 36 * 3600            # a day and a half: past a weekend's first morning the next run has written again
 FIELDS = ("price", "change", "changePct", "previousClose", "open", "high", "low", "volume", "upperCircuit", "lowerCircuit", "asOf")
+NEWEST_KEY = "live:quote:newest"   # 28 Dec 2026: the newest trade time any shared quote holds (freshness judges the live price by it in market hours)
 
 
 def _when(q: Optional[dict]) -> Optional[datetime]:
@@ -68,7 +69,32 @@ async def save(redis: Any, quotes: Dict[str, dict]) -> int:
     if out:
         await redis.hset(KEY, mapping=out)
         await redis.expire(KEY, KEEP_S)
+        await _note_newest(redis, [quotes[s] for s in out])
     return len(out)
+
+
+async def _note_newest(redis: Any, written: Iterable[dict]) -> None:
+    """Keep NEWEST_KEY at the newest trade time written (never moved back). Never raises: freshness then reads the older figure, as before."""
+    try:
+        times = [t for t in (_when(q) for q in written) if t is not None]
+        if not times:
+            return
+        new = max(times)
+        raw = await redis.get(NEWEST_KEY)
+        held = _when({"asOf": raw.decode() if isinstance(raw, bytes) else raw}) if raw else None
+        if held is None or (new.tzinfo is not None) == (held.tzinfo is not None) and new > held:
+            await redis.set(NEWEST_KEY, new.isoformat(), ex=KEEP_S)
+    except Exception:   # nosec B110 - a status figure only
+        log.warning("the newest shared quote time was not noted", exc_info=True)
+
+
+async def newest(redis: Any) -> Optional[datetime]:
+    """The newest trade time a shared quote holds, or None."""
+    try:
+        raw = await redis.get(NEWEST_KEY)
+    except Exception:
+        return None
+    return _when({"asOf": raw.decode() if isinstance(raw, bytes) else raw}) if raw else None
 
 
 async def read(redis: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str, dict]:
