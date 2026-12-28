@@ -5086,6 +5086,40 @@ def share_lead(lines: Sequence[str], question: str) -> List[str]:
     return out
 
 
+_DEGREE = re.compile(r"^(\*\*[^*]{3,300}\*\*\s)?(Very|Highly|Largely|Mostly|Fairly|Quite|Extremely|Moderately|Not very)\.\s+(?=[A-Z])")
+_HOW_ADJ = re.compile(r"\bhow\s([a-z]{4,20})\s(?:is|are|was|were)\b", re.I)
+_LEAVING = re.compile(r"^(Leaving out|Excluding|Not counting)\s([^;]{3,160}?)(\sso that [^,;]{3,80})?,\s(?=[a-z₹0-9])")
+
+
+def degree_lead(lines: Sequence[str], question: str) -> List[str]:
+    """M6-1 (the coordinator, 28 Dec 2026, point 4): a leading FAQ answer that opens with a bare degree ("Very.") under "How concentrated is
+    ...?" reads "Very concentrated: <its next sentence>", from the row's own words; a next sentence opening "Leaving out X so that Y, ..."
+    keeps its main clause in line one, and "It leaves out X so that Y." follows. Pure: tested."""
+    out = list(lines)
+    at = next((i for i, x in enumerate(out) if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+    if at is None:
+        return out
+    line = out[at]
+    cut = _cite_at(line)
+    said, cite = line[2:cut], line[cut:]
+    m = _DEGREE.match(said)
+    adj = _HOW_ADJ.search(faq_question_of(line) or "") or _HOW_ADJ.search(question or "")
+    if not m or not adj:
+        return out
+    rest = said[m.end():]
+    nxt = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", rest, maxsplit=1)
+    first, after = nxt[0], (nxt[1] if len(nxt) > 1 else "")
+    after = re.sub(r"(?:^|(?<=[.!?])\s)[^.!?]{1,300}…$", "", after).strip()  # a sentence cut off at the piece's length goes ("largest….")
+    lv = _LEAVING.match(first)
+    if lv:
+        first = first[lv.end():]
+        after = (f"It {'leaves out' if lv.group(1) != 'Not counting' else 'does not count'} {lv.group(2)}{lv.group(3) or ''}. " + after).strip()
+    if re.match(r"(?:The|A|An|This|These|Its|Their)\s", first):
+        first = first[:1].lower() + first[1:]                      # "Very concentrated: the 46 listed ..."
+    out[at] = f"- {m.group(1) or ''}{m.group(2)} {adj.group(1).lower()}: {first}" + (f" {after}" if after else "") + cite
+    return out
+
+
 _RULE_LINE = re.compile(r"(?:,\s|›\s)(?:risks?|rules?|regulation|policy)\b|\bas FinLit's Glossary defines it\b|^- [^:]{0,80}\bmeans\b", re.I)
 
 
@@ -5556,6 +5590,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
             lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
             lines = share_lead(lines, question)                                 # a share asked and not held is said first (M6-13)
+            lines = degree_lead(lines, question)                                # "Very." reads "Very concentrated: ..." (M6-1)
             not_asked = not_asked + company_lines + off_lead_lines + off_head
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"

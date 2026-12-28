@@ -1939,6 +1939,10 @@ def _figures_in_line_one(line: str, rest: List[str]) -> Tuple[str, List[str]]:
     joined = f"{line.rstrip().rstrip('.')}: {_lower_first(nxt)}"
     if D.words_in(joined, {}) <= LINE_ONE:
         return joined, list(rest[1:])
+    late = re.search(r"\s(?:after|when)\s(?=[A-Z][a-z]+(?:\s(?:and|or)\s[A-Z][a-z]+)?\s(?:were|was|had|have|has)\s)(.{8,400}[.!?])$", joined)
+    if late and D.words_in(joined[:late.start()], {}) <= LINE_ONE:       # the coordinator (28 Dec 2026, point 5): the verdict keeps its figures;
+        return joined[:late.start()] + ".", [late.group(1), *rest[1:]]   # "... after X were revised ..." follows as "X were revised ..."
+    #                                                                     follows as "X were revised ..."
     if D.words_in(nxt, {}) <= LINE_ONE:
         return nxt, [line, *rest[1:]]
     return line, rest

@@ -926,7 +926,14 @@ def test_a_line_one_with_no_figure_takes_the_figures_that_follow():
     nxt = ("Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially "
            "unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.")
     line, rest = _figures_in_line_one("The US figures point in different directions.", [nxt, "More."])
-    assert line == nxt and rest == ["The US figures point in different directions.", "More."]          # too long joined: the figures lead
+    # the coordinator (28 Dec 2026, point 5): the verdict stays in line one with its figures, within 45 words; "after X were revised" follows
+    assert line == ("The US figures point in different directions: real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in "
+                    "Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000).")
+    assert rest == ["September and October were revised down by 78,000 together.", "More."]
+    longer = nxt[:-1] + ", while unemployment was 4.0% against 4.5% a year earlier (BLS, 4 Dec 2026)."
+    line, rest = _figures_in_line_one("The US figures point in different directions.", [longer])
+    assert line.endswith("(−6,000).") and rest == ["September and October were revised down by 78,000 together, while unemployment was 4.0% "
+                                                   "against 4.5% a year earlier (BLS, 4 Dec 2026)."]
     line, rest = _figures_in_line_one("Both moved.", ["Real GDP grew 4.3% in Jul–Sep 2026.", "More."])
     assert line == "Both moved: real GDP grew 4.3% in Jul–Sep 2026." and rest == ["More."]
     # near misses: a line one with a figure, or one followed by no figure, stays
@@ -1164,3 +1171,21 @@ def test_m6_13_a_share_asked_and_not_held_is_said_first_and_a_rule_line_never_le
                       "12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%, as one-time items and lower US lenalidomide sales "
                       "offset growth in India and contract work.", q)
     assert head.endswith("to ₹1,04,943 Cr.") and tail.startswith("Their net profit fell 8.6%, as one-time items")   # never "As one-time ..." alone
+
+
+def test_m6_1_very_reads_very_concentrated_and_a_learn_piece_is_cut_at_a_whole_sentence():
+    # the coordinator (28 Dec 2026, point 4): "Very." never stands alone, and a piece never ends "largest…."
+    from finlit.ask import ladder
+    cite = " (FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, x#faq)"
+    line = ("- Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of "
+            "17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2%. The Aditya Birla "
+            "group (UltraTech) and the Adani group (Ambuja and ACC) are the two largest groups." + cite)
+    q = "How concentrated is India's cement industry? What share of capacity do the top five companies hold?"
+    out = ladder.degree_lead(["From FinLit Learn:", line], q)[1]
+    assert out.startswith("- Very concentrated: the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the "
+                          "largest five make up 86.6% of that and UltraTech alone 52.2%. It leaves out Grasim, The India Cements and ACC so that "
+                          "nothing is counted twice. The Aditya Birla group")
+    plain = line.replace(" › Questions people ask › How concentrated is the cement industry?", " › At a glance")
+    assert ladder.degree_lead(["From FinLit Learn:", plain], "Which cement company is largest?")[1] == plain   # no "How X is" asked: kept
+    cut = line.replace("the two largest groups.", "the two largest…")
+    assert ladder.degree_lead(["From FinLit Learn:", cut], q)[1].endswith("counted twice." + cite)   # never "largest…." mid-sentence
