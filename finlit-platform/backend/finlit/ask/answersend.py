@@ -164,10 +164,13 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
-    if len(named) == 1 and answerrsi.asked(question):      # "what is the RSI of X": the figure its report holds
-        prices, stock = await asyncio.gather(_read(gw, f"/api/stocks/{named[0]}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{named[0]}", f"The company {named[0]}"))
-        doc = answerrsi.rsi_of(named[0], _name(stock, named[0], await _listed(gw, named[0])), prices)
-        return _sent(doc, f"RSI document for {named[0]}", listed=False)
+    if len(named) < 2 and (named or page_symbol) and answerrsi.asked(question) and (named or answerfacts.page_meant(question)):          # "what is the RSI of X": the figure its report holds
+        sym = named[0] if named else await _page_company(gw, page_symbol)
+        if sym:
+            prices, stock = await asyncio.gather(_read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
+            name = _name(stock, sym, await _listed(gw, sym))
+            doc = answerrsi.rsi_of(sym, name, prices) or (answerrsi.shut(sym, name, prices) if not whole and sym not in showcase else None)
+            return _sent(doc, f"RSI document for {sym}", listed=False)
     beside = answerpeers.asked(question) if len(named) < 2 and (named or page_symbol) else None
     if beside:                                             # the growth its price counts on; whether it gains on its peers
         plan = {"type": "peers", "blocks": (), "sides": ("", "")}
@@ -190,9 +193,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     page = ""
     if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and (beside or _PAGE_S.search(question) or not routing.off_company(question)):
         # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
-        _, known = await companies.load(gw)
-        sent = str(page_symbol).upper()
-        page = next((s for s in known if s.upper() == sent), "")
+        page = await _page_company(gw, page_symbol)
     syms = [page] * bool(page and page not in named) + named
     if plan["type"] == "concept":
         doc = await _bases(gw, named[0], question) if len(named) == 1 else (await _earns(gw, question, levels) if answerplan.earns(question) else await _idea(gw, question)) if not named else None
@@ -273,6 +274,13 @@ def _sent(doc: Optional[Dict[str, Any]], what: str, listed: bool = True) -> Opti
         log.warning("ask: the %s is not sent: %s", what, "; ".join(faults[:3]))
         return None
     return answerdoc.with_sources(doc) if listed else doc
+
+
+async def _page_company(gw: Any, page_symbol: Optional[str]) -> str:
+    """The page's company as FinLit's own list writes it, "" when it is not on it: what the browser sent never becomes part of an address."""
+    _, known = await companies.load(gw)
+    sent = str(page_symbol or "").upper()
+    return next((s for s in known if s.upper() == sent), "")
 
 
 async def _near(gw: Any, peers: Any) -> Dict[str, str]:
