@@ -37,7 +37,7 @@ ROWS = [
     ("M6-13", "B65", "What share of Indian pharma companies' revenue comes from US generics, and how has it changed?", "not an industry total"),
     ("FIS-03", "B85", "How much is the government spending on capital expenditure, and how much has it spent so far?", "₹12.22 lakh crore"),
     ("VCS-15", "B70", "Which startups did a down round this year, and why?", "FinLit holds no list of this year's down rounds"),
-    ("MKT-13", "B74", "What was today's advance-decline ratio?", "a row holds no day's figure"),
+    ("MKT-13", "B74", "What was today's advance-decline ratio?", "FinLit doesn't give a daily advance-decline ratio"),
     ("ECO-20", "B64", "Which data releases are due this week, and what is expected?", "not open to members yet"),
 ]
 FACTS = {
@@ -56,7 +56,7 @@ FACTS = {
     "EDU-11": ["₹146.41 crore", "₹430.77 crore", "₹2,196.15 crore", "₹1,246.15 crore", "₹1,676.92 crore", "₹150 each", "74.3%",
                "about ₹1,963 crore"],
     "MFD-24": ["20% on gains", "12.5% above ₹1.25 lakh", "exit load", "₹60,000 gain"],
-    "BND-02": ["a row holds no figure", "term premium", "FinLit does not explain a given week's move"],
+    "BND-02": ["no figure is given", "term premium", "FinLit does not explain a given week's move"],
     "MAC-08": ["4.3% in the second quarter", "13 Oct 2026", "64.1% to $2.63 billion", "29.5%"],
     "M6-10": ["152.6%", "54.8%", "30.3%", "39.0%", "25.4%", "2.2%", "₹2,45,403 crore", "Encora", PLANS],
     "M6-13": ["₹4,555 crore", "₹3,315 crore", "₹3,020 crore", "₹2,489 crore", "$455 million", PLANS],
