@@ -22,7 +22,24 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 28 Dec 2026, 17:50 UTC (23:20 IST): the price change is on main; Tuesday's full list (read first)
+## 28 Dec 2026, 21:50 UTC (29 Dec, 03:20 IST): Tuesday's version is tested; #2873 needs one more round (read first)
+
+Newer than the sections below where they differ.
+- **#2598 (price change) is live** on 07213d497: website 23:26 IST, jobs container 23:47 IST on 28 Dec; the hold on #796 is lifted. Its real test is the market day of 29 Dec: the age of the live prices is read
+  from 09:15 to 15:45 IST and compared with 28 Dec's freezes (10:25-11:22, 11:57-12:54, 14:33 to about 15:30). #2894 (more frequent quotes) is decided after it.
+- **The owner said yes to the search team's twelve** in their own chat. They start at 15:31 IST and write on #796 when the last one is in; ours follow directly, last merge 18:30 IST.
+- **Ours, in this order, all green and approved:** #2897 ff7d397b8 (m), #2901 c05b0fc97 (m), #2899 f89554565 (m), #2903 9f732ee11 (m), #2904 dceb4c467 (squash); the tree is then 70006db9d. Then #2905 ebabb3e7d
+  (m), #2889 a3cfbbc54 (m), #2890 ae29d557c (m), #2762 c078de103 (squash), #2896 92e6105d3 (squash); the tree is then 7f1a406bd. Both trees passed the full backend suite (22,582 and 22,623 passed). m = merge
+  commit. Stacked pull requests are retargeted to main first, and CodeQL runs only then.
+- **#2873 (general answers) 59c5e460d: not landing as it is.** With the switch off it gives main's replies but for the company clarify and the honest sentences. Open: two CodeQL alerts (regular expressions built from
+  an argument in `exchange_as_exchange`), and three tests that fail only together with #2905's Learn rows (STT on futures and options, the ELSS lock-in, M6-6). Its author merges #2905 in and fixes them. Here by
+  about 11:00 IST and passing: it lands last on Tuesday, as a merge commit; otherwise on Wednesday.
+- **#2900 (held answers) 065cfaaad:** waits for #2873, then takes the list of weak answers with the switch on (a Glossary meaning that loses its first sentence comes first). Check it with a new question set, then
+  count the 623 again by eye. `ask_explain` stays off until its gate is passed.
+- **Lesson:** run the full suite on the whole day's tree, not only on each branch: Learn rows change what the ladder finds.
+- **Disk:** 74.6% at 03:18 IST after 78.4% at 02:26 and 02:48. Probably the 02:00 dump until its copy had left the server (not proven).
+
+## 28 Dec 2026, 17:50 UTC (23:20 IST): the price change is on main; Tuesday's full list
 
 Newer than the sections below where they differ.
 - **#2598 (price change) is on main: 07213d497, tree 9e9cfd336.** Checks green since 22:34 IST. Live is still 42717bc6e: the server waits for a calm host and tries again by itself. Nothing is merged until
