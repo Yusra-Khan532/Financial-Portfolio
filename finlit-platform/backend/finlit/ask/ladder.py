@@ -3664,7 +3664,9 @@ async def events_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     if ask.get("results"):
         out += await calendar_read(gw, {"from": ask["from"], "to": ask["to"], "when": ask["when"], "index": "NIFTY50", "label": "Nifty 50"})
     if ask.get("expiry"):
-        out.append("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed.")
+        out.append("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed. The rule is on FinLit Learn's "  # the coordinator,
+                   "page \"Options arithmetic and SEBI's F&O rules\" (finlitventures.com/learn/economy/options-payoffs-greeks-and-sebi-fo-rules): "  # 28 Dec 2026: the
+                   "all of an exchange's equity derivatives expire on one day, Tuesday or Thursday, under SEBI's circular of 26 May 2025.")    # page, with the rule
     return out
 
 
@@ -5133,7 +5135,7 @@ def share_lead(lines: Sequence[str], question: str) -> List[str]:
     near = next((i for i in range(at, len(out)) if out[i].startswith("- ") and (_SHARE_FIGURE.search(body(i)) or any(r.search(body(i)) for r in about))),
                 None)
     if near is None:                                  # nothing held about it: the first half, and the page
-        page = next((m for m in (_LEARN_CITE.search(x) for x in out) if m), None)
+        page = next((m for m in (_SHARE_PAGE_CITE.search(x) for x in out) if m), None)
         where = f"; FinLit Learn's page on {page.group(1).strip()} is at {page.group(2)}" if page else ""
         out.insert(at, f"- FinLit doesn't hold {asked}{where}.")
         return out
@@ -5146,7 +5148,7 @@ def share_lead(lines: Sequence[str], question: str) -> List[str]:
     return out
 
 
-_LEARN_CITE = re.compile(r"\(FinLit Learn: ([^›()\[\]]{3,80}?)\s›[^()]{0,160}?(finlitventures\.com/learn/[\w/-]{3,150})")
+_SHARE_PAGE_CITE = re.compile(r"\(FinLit Learn: ([^›()\[\]]{3,80}?)\s›[^()]{0,160}?(finlitventures\.com/learn/[\w/-]{3,150})")
 _COMMON_HEAD = re.compile(r"(?:The|A|An|Revenue|Sales|Profit|Profits|Growth|Exports|Imports|Output|Margins?|Its|Their|These|This|Net)\s[a-z0-9₹]")
 
 

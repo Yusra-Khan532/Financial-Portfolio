@@ -1255,3 +1255,18 @@ def test_eco_01_growth_by_sector_is_said_from_learn_for_its_own_quarter_and_only
     assert "not the latest reading's" in other.later[0] and "driv" not in line
     monkeypatch.setattr(S, "learn_sectors", lambda: None)
     assert S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")[1].startswith("FinLit holds growth for")
+
+
+def test_fo_expiries_name_the_learn_page_with_its_rule_never_a_date():
+    # the coordinator (28 Dec 2026): the dates stay not held; the options page and SEBI's rule are named
+    from finlit.ask import ladder
+    ask = {"from": "2026-12-28", "to": "2027-01-03", "when": "this week", "results": False, "expiry": True, "expected": False}
+    import asyncio
+
+    class _Gw:
+        async def json(self, *a, **k):
+            return {"events": []}
+    line = next(x for x in asyncio.run(ladder.events_read(_Gw(), ask)) if x.startswith("- F&O expiries"))
+    assert line.startswith("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed.")
+    assert "finlitventures.com/learn/economy/options-payoffs-greeks-and-sebi-fo-rules" in line and "26 May 2025" in line
+    assert not any(d in line for d in ("30 Dec", "1 Jan", "2027-01"))
