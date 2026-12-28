@@ -21,6 +21,7 @@ const paid = (n: number | undefined) => (n != null && n > 0 ? n : null);
 /** The average price of the buys that have one; null when none has. */
 export function average(lots: { q: number; b: number | null }[]): number | null {
   const p = lots.filter((l) => l.q && l.b), q = p.reduce((a, l) => a + l.q, 0);
+  if (q && p.every((l) => l.b === p[0].b)) return p[0].b;      // one price stays exactly that price: 12 x 213.31 / 12 is 213.31000000000003
   return q ? p.reduce((a, l) => a + l.q * (l.b as number), 0) / q : null;
 }
 

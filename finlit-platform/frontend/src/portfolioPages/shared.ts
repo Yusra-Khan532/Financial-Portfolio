@@ -1,5 +1,6 @@
 // Task #929: what the four portfolio pages share when the server's answers are turned into the page's figures (equity.ts, funds.ts, etfs.ts, everything.ts).
 // Pure: no React, no requests. A figure the server did not send stays null, and the page shows "–" or says why; nothing is filled in here.
+import type { NewsItem } from "./types";
 import type { SearchIndex } from "../lib/api";
 import { capBucket } from "../lib/capBuckets";
 import { nseLevels } from "../lib/nseTaxonomy";
@@ -53,12 +54,36 @@ export function namesOf(idx: SearchIndex | undefined): Names {
 export type WcRow = { d: string; iso: string; s: string; n: string; k: string; kind: string; c: number; t: string; tone: number | null; rt: boolean; dl: string; w?: string; wt?: string };
 const ROW_WORD: Record<string, string> = { mna: "Acquisition or merger", legal: "Legal or regulatory" };
 export const toneOf = (x: Sentiment | null | undefined): Pick<WcRow, "tone" | "rt"> => ({ tone: x && isReading(x) ? x.score : null, rt: x?.band === "routine" });
+const ROLES = ["Chairman and Managing Director", "Chairman", "Chairperson", "Vice Chairman", "Managing Director and Chief Executive Officer", "Managing Director", "Joint Managing Director", "Deputy Managing Director", "Whole-time Director", "Wholetime Director", "Executive Director",
+  "Non-Executive Independent Director", "Non-Executive Director", "Independent Director", "Additional Director", "Nominee Director", "Director", "Chief Executive Officer", "Chief Financial Officer", "Chief Operating Officer", "Chief Technology Officer", "Chief Risk Officer",
+  "Chief Compliance Officer", "Chief Human Resources Officer", "Company Secretary and Compliance Officer", "Company Secretary", "Compliance Officer", "Statutory Auditor", "Secretarial Auditor", "Internal Auditor", "Cost Auditor", "Auditor", "Key Managerial Personnel", "Senior Management Personnel", "President"];
+const PERSON = "(?:Mr|Mrs|Ms|Miss|Dr|Shri|Sri|Smt|Prof|CA|CS)\\b\\.?\\s*(?:\\(?[A-Z][\\w.'’)-]*\\s*){1,5}";
+const ONE = new RegExp(`\\b${PERSON}`), SOME = new RegExp(`\\b${PERSON}(?:(?:,|and|&)\\s*${PERSON})*`, "g"), MOVE = /\b(re-?appointment|appointment|resignation|retirement|superannuation|cessation|completion of tenure|demise)\b/i;
+/** The post a title names. The exchange's titles are cut at some length ("Chief Executiv…"), so a post that starts the same way counts. */
+function roleIn(t: string): string | null {
+  const x = t.replace(/\s+/g, " ").replace(/&/g, "and").trim().toLowerCase();
+  for (const r of [...ROLES].sort((a, b) => b.length - a.length)) if (x.startsWith(r.toLowerCase())) return r;
+  const cut = x.replace(/[….]+$/, "").trim();
+  return cut.length > 7 && /…$/.test(t.trim()) ? (ROLES.filter((r) => r.toLowerCase().startsWith(cut)).sort((a, b) => a.length - b.length)[0] ?? null) : null;
+}
+/** What a filing says happened, without the names of the people in it (the packs' fault S7): "Appointment of Mr A B as Chief Executiv…" reads "Appointment: Chief Executive Officer". */
+export function noNames(title: string, management = false): string {
+  const t = title.trim(), m = management ? t.match(MOVE) : null;
+  if (m) {
+    const move = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), rest = t.slice(m.index! + m[1].length), of = rest.replace(/^\s*of\s+(?:an?\s+|the\s+)?/i, "");
+    if (roleIn(of) && !ONE.test(of)) return t;
+    const as = rest.match(/\b(?:as|from the (?:post|office|position) of|to the (?:post|office|position) of)\s+(?:an?\s+|the\s+)?(.*)$/i), role = as && roleIn(as[1]);
+    return role ? `${move}: ${role}` : move;
+  }
+  if (!ONE.test(t)) return t;
+  return management ? "Management change" : t.replace(SOME, (x) => `${(x.match(/\b(?:Mr|Mrs|Ms|Miss|Dr|Shri|Sri|Smt|Prof|CA|CS)\b/g)?.length ?? 1) > 1 ? "individuals" : "an individual"}${/\s$/.test(x) ? " " : ""}`).trim();
+}
 /** Every company and kind that filed in the last 90 days; order wins first, then the newest. */
 export function filings(c: Changes | undefined): WcRow[] {
   const out: WcRow[] = [];
   for (const x of c?.companies ?? []) for (const k of KINDS) {
     const e = x.ev[k.k];
-    if (e) out.push({ d: dayMonth(e.d), iso: e.d.slice(0, 10), s: x.s, n: cname(x.n), k: ROW_WORD[k.k] ?? k.row, kind: k.tile, c: e.n, t: e.t ?? `${e.n} ${e.n === 1 ? k.one : k.many} filed`, ...toneOf(e.snt), dl: discoverLink(k.k, x.n) });
+    if (e) out.push({ d: dayMonth(e.d), iso: e.d.slice(0, 10), s: x.s, n: cname(x.n), k: ROW_WORD[k.k] ?? k.row, kind: k.tile, c: e.n, t: e.t ? noNames(e.t, k.k === "management") : `${e.n} ${e.n === 1 ? k.one : k.many} filed`, ...toneOf(e.snt), dl: discoverLink(k.k, x.n) });
   }
   return out.sort((a, b) => Number(b.k === "Order win") - Number(a.k === "Order win") || b.iso.localeCompare(a.iso) || a.n.localeCompare(b.n));
 }
@@ -68,3 +93,6 @@ export const onDay = (iso: string) => { const d = iso.length > 10 ? istDay(iso) 
 /** "Prices: close of 17 Dec 2026" and the like, joined for the header's tip and the foot of the page; a part that is not known is left out. */
 export const asOfLine = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(" · ");
 export const byText = (a: string, b: string) => a.localeCompare(b);
+/** "New for you" as the server sent it, its filings without people's names. */
+export const newsOf = (x: { items: NewsItem[] } | undefined): { items: NewsItem[] } | null =>
+  x ? { items: x.items.map((i) => ({ ...i, h: noNames(i.h), m: noNames(i.m ?? ""), li: i.li?.map((f) => ({ ...f, t: noNames(f.t, MOVE.test(f.t)) })) ?? null })) } : null;

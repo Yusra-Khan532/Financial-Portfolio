@@ -83,9 +83,13 @@ export function PortfolioPages({ page }: { page: PageKey }) {
   useEffect(() => { if (moved) nav(moved, { replace: true }); }, [moved, nav]);
 
   const isins = useMemo(() => isinMap(x.idx), [x.idx]), isinRef = useRef(isins); isinRef.current = isins;
-  const saver = useMemo(() => createSaver(cur.current.stored, {
+  const reads = useRef(0), saver = useMemo(() => createSaver(cur.current.stored, {
     isinOf: (s) => isinRef.current?.get(s) ?? null,
-    after: (kinds) => { void cur.current.again(kinds).finally(() => cur.current.setSaving(false)); },
+    // the page keeps the list the member just saved until the site's own answer carries it: handing it the list from before the save would undo it on screen
+    after: (kinds) => {
+      const turn = ++reads.current, read = (): void => { void cur.current.again(kinds).then(() => { if (turn === reads.current && !saver.busy()) cur.current.setSaving(false); }, () => { if (turn === reads.current) setTimeout(read, 10_000); }); };
+      read();
+    },
   }), [page]);   // eslint-disable-line react-hooks/exhaustive-deps -- one saver for the page's life; each new list is handed to it below
   useEffect(() => { saver.reset(x.stored); }, [saver, x.stored]);
 

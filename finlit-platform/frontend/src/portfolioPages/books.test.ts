@@ -1,7 +1,7 @@
 // Task #929: the member's list as the portfolio pages show it, and the stored rows after a change. Made-up shares and figures.
 import { describe, expect, it } from "vitest";
 import type { Holding } from "../lib/portfolio";
-import { bookOf, changedKeys, rowsBack, type Keyed } from "./books";
+import { bookOf, changedKeys, rowsBack, type Keyed, average } from "./books";
 
 const R = (id: string, symbol: string, qty: number, price: number, x: Partial<Holding> = {}): Holding => ({ id, symbol, qty, price, owned: true, ...x });
 const ROWS: Holding[] = [
@@ -66,5 +66,14 @@ describe("a change goes back to the stored rows", () => {
     const r = change(ROWS, (k) => { Object.assign(k.find((x) => x.key === "BBB")!.held!, { q: 3, b: 9 }); return k; });
     expect(of(r, "BBB")).toMatchObject([{ qty: 3, price: 9, owned: true }]);
     expect(of(change(r, (k) => { const h = k.find((x) => x.key === "BBB")!.held!; h.q = null; h.b = null; delete h.lid; return k; }), "BBB")).toMatchObject([{ qty: 1, price: 0, owned: false }]);
+  });
+});
+
+describe("average", () => {
+  it("one price stays exactly that price, so an undo stores what was there", () => {
+    expect(average([{ q: 12, b: 213.31 }])).toBe(213.31);
+    expect(average([{ q: 7, b: 0.1 }, { q: 3, b: 0.1 }])).toBe(0.1);
+    expect(average([{ q: 1, b: 10 }, { q: 3, b: 20 }, { q: 5, b: null }])).toBe(17.5);
+    expect(average([{ q: 5, b: null }])).toBeNull();
   });
 });

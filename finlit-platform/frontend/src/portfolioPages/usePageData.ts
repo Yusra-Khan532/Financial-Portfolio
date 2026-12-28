@@ -122,7 +122,7 @@ export function usePageData(page: PageKey) {
     void qc.invalidateQueries({ queryKey: ["portfolio-summary"] });
     for (const k of kinds) for (const key of k === "mf" ? [["mf-portfolio"]] : k === "etf" ? [["etf-portfolio"]] : []) void qc.invalidateQueries({ queryKey: key });
     void qc.invalidateQueries({ queryKey: ["my-investments"] });
-    return Promise.all(pages.map((p) => qc.invalidateQueries({ queryKey: [ROOT_KEY, p] })));
+    return Promise.all(pages.map((p) => qc.invalidateQueries({ queryKey: [ROOT_KEY, p] }, { throwOnError: true })));
   }, [qc, page]);
   const retry = useCallback((key: string) => {
     if (key === "leaders") { void eq3.refetch(); if (eq1.isError) void eq1.refetch(); return; }

@@ -8,7 +8,7 @@ import { cname } from "../lib/screener659p7";
 import { insideFunds, mixOf } from "./funds";
 import { insideEtfs } from "./etfs";
 import { macroName } from "./inside";
-import { asOfLine, nr, onDay, stateOf, whole, type Answer, type Names } from "./shared";
+import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type Names } from "./shared";
 import { bareCo } from "./equity";
 import type { Co, Everything, Industry, NewsItem, PageData } from "./types";
 
@@ -55,6 +55,6 @@ export function allData(x: AllInput): Partial<PageData> {
   }
   const prism = a?.plan !== "silver" || (a?.shares ?? []).some((s) => s.score != null);
   return { db, all: everything(a, x.inside), prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: src?.pricesTo ?? null, navDate: src?.navsTo ?? null, ind: r?.industries?.rows ?? [], groups: r?.industries?.groups ?? 0, indWeek: r?.industries?.week ?? null,
-    news: r?.whatsNew ? { items: r.whatsNew.items } : null, tell: r?.whatsNew?.tell ?? null, st: { all: first, facts: first },
+    news: newsOf(r?.whatsNew), tell: r?.whatsNew?.tell ?? null, st: { all: first, facts: first },
     asOf: asOfLine([src?.pricesTo && `Prices: close of ${onDay(src.pricesTo)}`, src?.navsTo && `NAVs of ${onDay(src.navsTo)}`, src?.filesTo && `Fund and ETF files up to ${onDay(src.filesTo)}`]) };
 }

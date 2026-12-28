@@ -8,6 +8,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
 import { made, type Made } from "./__fixtures__/made";
 import { addressOf, goalOf, goalWords, movedTo, queryOf } from "./PortfolioPages";
+import { newsOf, noNames } from "./shared";
 import type { PageKey } from "./types";
 
 const HERE = __dirname, FRONTEND = join(HERE, "../.."), PAGES: PageKey[] = ["all", "equity", "mf", "etf"];
@@ -89,6 +90,40 @@ describe("a part that did not come (failed, locked, waiting)", () => {
     last = draw("equity", { ...d0, st: { ...d0.st, tilt: { s: "lock", title: "This part comes with Gold", why: "Style tilt is part of Gold." } } }, { view: "diversification", step: "all" });
     expect(last.text()).toContain("This part comes with Gold");
     expect(last.text()).toContain("Style tilt");
+  });
+});
+
+describe("filings say what happened, without people's names (S7)", () => {
+  it("a change of a person reads as the change and the post", () => {
+    expect(noNames("Appointment of Mr Asha Bela Rao as Chief Executiv…", true)).toBe("Appointment: Chief Executive Officer");
+    expect(noNames("Appointment of Ms Tara Rose Dale Finn as an Additional Director (N…", true)).toBe("Appointment: Additional Director");
+    expect(noNames("Resignation of Ravi Bela from the post of Company Secretary & Compliance Officer", true)).toBe("Resignation: Company Secretary and Compliance Officer");
+    expect(noNames("Re-appointment of Dr. A. B. Rao", true)).toBe("Re-appointment");
+    expect(noNames("Resignation of Director/KMP/SMP…", true)).toBe("Resignation of Director/KMP/SMP…");
+    expect(noNames("Shri Ravi Bela joins the board", true)).toBe("Management change");
+  });
+  it("other filings lose only the names", () => {
+    expect(noNames("Agreement with Mr. Ravi Bela and Ms. Tara Bela (the founders)")).toBe("Agreement with individuals (the founders)");
+    expect(noNames("Order from Dr Rao")).toBe("Order from an individual");
+    expect(noNames("Credit Rating by CARE Ratings")).toBe("Credit Rating by CARE Ratings");
+    expect(noNames("Bagging/Receiving of orders/contracts")).toBe("Bagging/Receiving of orders/contracts");
+  });
+  it("in New for you too", () => {
+    const n = newsOf({ items: [{ id: "a", k: "Companies", on: "", h: "Two filings", m: "", y: "", st: ["", ""], a: { t: "changed" }, sh: [], p: 0, read: false, li: [{ d: "2026-12-20", s: "X", n: "X", t: "Appointment of Mr Ravi Bela as Director" }] }] })!;
+    expect(n.items[0].li![0].t).toBe("Appointment: Director");
+    expect(newsOf(undefined)).toBeNull();
+  });
+});
+
+describe("a list just saved stays on screen until the site's answer carries it", () => {
+  it("an answer from before the save does not put the old list back", () => {
+    const m = made({ n: 5, funds: 3, etfs: 2 }), old = dataOf("mf", m), d = draw("mf", old), qty = () => d.root.querySelector('[data-a="rowm"][data-v="f2"]')!.closest("tr")!.textContent!;
+    const was = qty(), next = { ...old, list: { ...old.list, mf: old.list.mf.filter((h) => h.id !== "f0") } };
+    d.engine.update({ ...next, busy: true, rev: 2 });                         // a save is on its way: whatever arrives is not taken yet
+    expect(d.root.querySelector('[data-a="rowm"][data-v="f0"]')).not.toBeNull();
+    d.engine.update({ ...next, busy: false, rev: 3 });                        // the site's own answer after it is
+    expect(d.root.querySelector('[data-a="rowm"][data-v="f0"]')).toBeNull();
+    expect(was).toBeTruthy(); expect(d.errors).toEqual([]);
   });
 });
 

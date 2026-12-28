@@ -6,7 +6,7 @@ import { cname } from "../lib/screener659p7";
 import type { Portfolio } from "../lib/portfolio";
 import { fundType, type MfList } from "./lists";
 import { indexName, insideFilings, macroRows, ownMacro, parts, sizeParts, yearsOf, type Look } from "./inside";
-import { asOfLine, nr, onDay, stateOf, whole, type Answer, type State } from "./shared";
+import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type State } from "./shared";
 import type { FundInside, FundRisk, MixRow, NewsItem, PageData, TrendCells } from "./types";
 
 export type MfFirst = { portfolio: MfPortfolio; book: { portfolios: Portfolio[] } };
@@ -102,7 +102,7 @@ export function mfData(x: MfInput): Partial<PageData> {
   return {
     mfi: inside, mfr: risk, mfs: whole(sum?.score.value), mfy: sum && (sum.xirrDays ?? 0) >= 365 && sum.xirr != null ? { v: nr(sum.xirr, 1) } : sum ? { v: null, why: sum.xirrWhy ?? undefined } : null,
     prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", navDate: sum?.navTo ?? null, to: risk?.to ?? null, wcDays: r?.changes?.days || 90, inw: insideFilings(r?.changes, look, "funds", (s) => (top.get(s) ?? []).map((c) => label.get(c) ?? "").filter(Boolean)),
-    news: r?.whatsNew ? { items: r.whatsNew.items } : null, tell: r?.whatsNew?.tell ?? null, note: "",
+    news: newsOf(r?.whatsNew), tell: r?.whatsNew?.tell ?? null, note: "",
     st: { all: stateOf(x.first, "portfolio", x.err?.first), facts: stateOf(x.first, "portfolio", x.err?.first), spread: st("spread"), inside: st("spread"), risk: st("risk"), changes: st("changes"), score: p?.scoreLocked ? { s: "lock", why: "Fund scores come with a higher plan." } : stateOf(x.first, "portfolio", x.err?.first),
       mfTrend: r?.spread?.trendLocked ? locked : st("spread") },
     asOf: asOfLine([sum?.navTo && `NAVs of ${onDay(sum.navTo)}`, inside?.asOf && `Fund files of ${onDay(inside.asOf)}`, risk?.to && `Risk figures to ${onDay(risk.to)}`]),
