@@ -20,7 +20,7 @@ FinLit holds no figures for the sizes or valuations of seed or Series A rounds i
 ## MKT-19: How much money came into equity mutual funds through systematic investment plans last month?
 Page: B25 (pack), /learn/economy/mutual-fund-and-sip-flows; a correction in data/pack_errata.json to the row "Did SIPs fall?"
 
-Money paid into mutual funds through systematic investment plans was ₹31,965 crore in November 2026, the newest month AMFI has published, 8.6% more than a year earlier (AMFI, 10 Dec 2026); AMFI's December figures are due around 10 Jan 2027. Money held in these plans was ₹19.47 lakh crore, about 21.9% of the fund industry's assets. Equity funds as a whole took in a net ₹6,929 crore in November, against ₹32,994 crore in October. What to watch: AMFI's monthly report.
+Money paid into mutual funds through systematic investment plans was ₹31,965 crore in November 2026, the newest month AMFI has published, 8.6% more than a year earlier (AMFI, 10 Dec 2026); AMFI's December figures are due around 10 Jan 2027. The figure covers SIPs into all mutual fund schemes; a figure for equity funds alone is held nowhere on FinLit. Money held in these plans was ₹19.47 lakh crore, about 21.9% of the fund industry's assets. Equity funds as a whole took in a net ₹6,929 crore in November, against ₹32,994 crore in October. What to watch: AMFI's monthly report.
 
 ## XIM-07: Which are India's top 10 export products and destinations?
 Page: B104; "bn" becomes "billion". Line one:
@@ -35,7 +35,7 @@ DIPAM's receipts page showed ₹60,261.85 crore raised from disinvestment in 202
 ## XIM-05: How big is China's trade surplus, and with which countries?
 Page: B56, /learn/economy/china-prices-property-and-the-economy
 
-China's goods trade surplus was $1,159.51 billion in January–November 2026 and $117.54 billion in November alone, China Customs' figures published on 9 Dec 2026 show; its largest surpluses were with Hong Kong, the EU and the United States. In January–November, by China Customs' country table of 21 Dec 2026, the surplus was $389.87 billion with Hong Kong, $345.53 billion with the EU, $299.42 billion with the United States, $130.68 billion with India and $100.57 billion with Viet Nam; China's largest deficits were with Taiwan ($162.50 billion) and South Korea ($114.61 billion). Exports were up 23.4% and imports 30.2% on the same months of 2025. A surplus is exports less imports, so it widens when imports grow more slowly than exports, and narrows when they grow faster. What to watch: China Customs' next monthly release.
+China's goods trade surplus was $1,159.51 billion in January–November 2026 and $117.54 billion in November alone, China Customs' figures published on 9 Dec 2026 show; its largest surpluses were with Hong Kong, the EU and the United States. In January–November, by China Customs' country table of 21 Dec 2026, the surplus was $389.87 billion with Hong Kong, $345.53 billion with the EU, $299.42 billion with the United States, $130.68 billion with India and $100.57 billion with Viet Nam; China's largest deficits were with Taiwan ($162.50 billion) and South Korea ($114.61 billion). Exports were up 23.4% and imports 30.2% on the same months of 2025. A surplus is exports less imports; when exports are much larger, it can grow even while imports rise faster. What to watch: China Customs' next monthly release.
 
 ## ECO-01: What was India's GDP growth last quarter, and what drove it?
 Page: B07 (pack), /learn/economy/gdp-and-gva; a correction in data/pack_errata.json to the row "How fast did India grow in Jul–Sep 2026?"
@@ -50,7 +50,7 @@ FinLit holds investment as a whole, not private investment alone: gross fixed ca
 ## ALT-05: Are house prices in Mumbai and Bengaluru rising faster than inflation?
 Page: A-I-realty--realty (pack), /learn/sectors/realty/realty; a correction to the row "Are house prices still rising?"
 
-FinLit holds the RBI's all-India House Price Index, not figures for Mumbai or Bengaluru: the index rose 5.5% in Jul–Sep 2026 from a year earlier (RBI, 30 Nov 2026), against 2.2% a year before. Consumer price inflation was 6.09% in October 2026 (MoSPI), a different measure for a different period. The index is built from property registrations, so it follows prices actually paid. Figures for single cities are held nowhere on FinLit. What to watch: the RBI's next House Price Index.
+FinLit holds the RBI's House Price Index, which covers ten large cities, not figures for Mumbai or Bengaluru alone: the index rose 5.5% in Jul–Sep 2026 from a year earlier (RBI, 30 Nov 2026), against 2.2% a year before. FinLit holds no consumer price inflation figure for Jul–Sep 2026 as a whole to put beside it; the newest monthly figure is on FinLit's CPI inflation page. The index is built from property registrations, so it follows prices actually paid. Which ten cities it covers, and figures for single cities, are held nowhere on FinLit. What to watch: the RBI's next House Price Index.
 
 ## PFT-17: Old or new tax regime: which is better for my salary and deductions?
 Page: B82, /learn/economy/old-vs-new-tax-regime

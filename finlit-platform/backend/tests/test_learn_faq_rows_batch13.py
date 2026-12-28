@@ -40,7 +40,8 @@ FACTS = {
                "₹16,885.56 crore in 2025-26", "₹10,163.02 crore in 2024-25", "₹1,00,037 crore in 2017-18", "1 Feb 2027"],
     "XIM-05": ["$117.54 billion in November", "published on 9 Dec 2026", "21 Dec 2026", "$389.87 billion with Hong Kong",
                "$345.53 billion with the EU", "$299.42 billion with the United States", "$130.68 billion with India",
-               "Taiwan ($162.50 billion)", "South Korea ($114.61 billion)", "up 23.4% and imports 30.2%"],
+               "Taiwan ($162.50 billion)", "South Korea ($114.61 billion)", "up 23.4% and imports 30.2%",
+               "when exports are much larger, it can grow even while imports rise faster"],
 }
 LINKS = {"B72": ["datamapper/GGXWDG_NGDP@WEO"], "B94": ["framework-for-intraday-position-limits-monitoring-for-equity-index-derivatives_96376"],
          "B81": ["dipam.gov.in/totalReceiptsDtls"],
@@ -148,6 +149,8 @@ def test_mkt19_is_b25s_first_row_in_the_members_words_with_the_next_release():
     d = _b25()
     faq = next(s for s in d["sections"] if s["key"] == "faq")["body_html"]
     assert faq.startswith(f'<details class="kd-dd" open><summary>{MKT19_Q}</summary><div><p>{MKT19_FIRST} ')
+    # the question asks about equity funds; the SIP figure covers all schemes, and the row says so straight after line one
+    assert f"{MKT19_FIRST} The figure covers SIPs into all mutual fund schemes; a figure for equity funds alone is held nowhere on FinLit." in faq
     assert "Did SIPs fall?" not in faq and faq.count("<details") == 3 and faq.count(" open>") == 1
     assert "How much came into equity funds in November 2026?" in faq and "How large is the fund industry?" in faq
     assert len(MKT19_FIRST.split()) <= 45 and "Next release <b>Around 10 Jan 2027</b>" in d["meta"]
@@ -171,8 +174,9 @@ PACK_ROWS = [("ECO-01", ("B07", "What was India's GDP growth last quarter, and w
 PACK_FACTS = {"ECO-01": ["7.9% in Jul–Sep 2026", "7.8% in Apr–Jun", "30 Nov 2026", "manufacturing grew 9.3%", "construction 9.8%",
                          "Gross value added, output by sector, grew 7.8%", "rose 10.4% at constant prices", "7 Jan 2027"],
               "CTY-IN-04": ["not private investment alone", "10.4% at constant prices in Jul–Sep 2026", "held nowhere on FinLit"],
-              "ALT-05": ["not figures for Mumbai or Bengaluru", "rose 5.5% in Jul–Sep 2026", "against 2.2% a year before",
-                         "6.09% in October 2026", "a different measure for a different period", "held nowhere on FinLit"]}
+              "ALT-05": ["covers ten large cities, not figures for Mumbai or Bengaluru alone", "rose 5.5% in Jul–Sep 2026",
+                         "against 2.2% a year before", "no consumer price inflation figure for Jul–Sep 2026 as a whole",
+                         "on FinLit's CPI inflation page", "Which ten cities it covers, and figures for single cities, are held nowhere on FinLit"]}
 
 
 def test_the_pack_rows_lead_their_pages_faq_in_the_members_words():
