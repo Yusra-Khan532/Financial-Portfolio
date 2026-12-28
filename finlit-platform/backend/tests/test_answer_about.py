@@ -198,8 +198,10 @@ def test_the_net_profit_row_says_what_it_did_without_a_one_time_gain():
 def test_a_merger_in_the_years_gives_both_amounts_in_line_one():
     doc = A.change(who("HDFCBANK"))
     assert D.validate(doc) == []
-    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("HDFC Bank's net interest income went from \u20b969,305 crore in FY21 to \u20b91,63,124 crore in FY26, and its net profit from "
-                                                              "\u20b931,833 crore to \u20b976,026 crore. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.")
+    # the coordinator, 28 Dec 2026, point 12: "2.4 times" for both lines; the amounts of FY21 stand in the table
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == ("HDFC Bank's net interest income in FY26 was 2.4 times the FY21 figure, at \u20b91,63,124 crore, and its net profit 2.4 times, at "
+                                                              "\u20b976,026 crore. HDFC Ltd merged into the bank in July 2023, so not all of the rise is growth.")
+    assert "| FY21 | \u20b969,305 crore |" in D.to_text(doc) and "\u20b931,833 crore |" in D.to_text(doc)
     assert "The years before and after FY24 are not like for like." in block(doc, "scope")["text"]
     assert any("merger" in s["name"] for s in block(doc, "sources")["items"])
 
