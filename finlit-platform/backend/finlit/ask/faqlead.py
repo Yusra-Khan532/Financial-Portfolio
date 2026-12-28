@@ -388,7 +388,15 @@ def _pairs(piece: Dict[str, Any]) -> List[Dict[str, str]]:
             said.append(x)
     if said:
         out.append({"q": ask, "a": " ".join(said)})
-    return [x for x in out if x["q"].endswith("?")]
+    own = _heading(piece.get("source") or "") if asked_with_a_stop(piece.get("source") or "") else ""
+    return [x for x in out if x["q"].endswith("?") or (own and x["q"] == own)]     # BND-18: the page's own FAQ may ask with a full stop
+
+
+def asked_with_a_stop(source: str) -> bool:
+    """A FAQ's own question written with a full stop ("... › Questions people ask › Compare a bank fixed deposit, a corporate bond and a debt
+    fund after tax."): still the question its answer is written for."""
+    head = _heading(source)
+    return "Questions people ask" in str(source or "").replace("&gt;", ">") and head.endswith(".") and len(head.split()) >= 3
 
 
 def _marks(text: str) -> set:

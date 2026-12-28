@@ -247,9 +247,15 @@ def _np_head(np: str) -> str:
         ws.pop()
     if not ws:
         return ""
-    before = ws[-2] if passed and len(ws) > 1 and ws[-2].lower() not in GENERAL and ws[-2].lower() not in _WEAK_HEADS \
-        and not ws[-2].isdigit() and not re.search(r"['’]s$", ws[-2]) and ws[-2][:1].islower() else ""
+    before = ws[-2] if (passed or _COMPOUND.match(ws[-2] if len(ws) > 1 else "")) and len(ws) > 1 and ws[-2].lower() not in GENERAL \
+        and ws[-2].lower() not in _WEAK_HEADS and not ws[-2].isdigit() and not re.search(r"['’]s$", ws[-2]) and ws[-2][:1].islower() else ""
     return f"{before} {ws[-1]}" if before else ws[-1]
+
+
+# run 8 (XIM-06): "Taiwan's export orders" read "orders" alone, and the three Taiwan export lines went for want of it; a noun before the
+# head names it with it ("export orders", "bond yields", "tax rules"), never an adjective ("biggest risks", "new rules", "global growth")
+_COMPOUND = re.compile(r"^(?!(?:new|old|big|top|low|high|main|key|recent|latest|current|major|minor|other|such|own|same|real|net|gross|two|three|four|five|six|seven|eight|nine|ten|few|many|several|some|all|each|every|both)$)"
+                       r"(?![a-z]{0,20}(?:est|er|ly|al|ive|ous|ic|ful|less|able|ible|ary|ish)$)[a-z]{3,20}$")
 
 
 def head_noun(question: str) -> str:

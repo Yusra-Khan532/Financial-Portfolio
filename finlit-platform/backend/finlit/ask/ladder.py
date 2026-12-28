@@ -4784,6 +4784,32 @@ def _figure_year(line: str) -> Optional[int]:
     return max(years) if years else None
 
 
+_POINTS_BACK = re.compile(r"^(?:It|Its|They|Their|Them|This|These|That|Those|He|She|His|Her|Such|So|But|And|Also|Sources?:)(?:\b|\s)")
+
+
+def answering_sentence_leads(lines: Sequence[str], question: str) -> List[str]:
+    """In the leading Learn line, the sentence that answers leads (run 8, FIS-07: "India's General government deficit is among the larger
+    ones ..." led, off what was asked, and the serve-time check dropped the line; its next sentence, "India's deficit was 7.8% and its debt
+    76.5% of GDP in 2019.", answers): when the first sentence is off the question (ontopic) and a later one is on it, that sentence moves
+    first, the others after it in order, words unchanged; never one that points back ("It ...", "Their ..."). Pure: tested."""
+    from .ontopic import ON_TOPIC, on_topic
+    out = list(lines)
+    at = next((i for i, x in enumerate(out) if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+    if at is None or _LEARN_LINE not in out[at] or faq_question_of(out[at]):
+        return out
+    cut = _cite_at(out[at])
+    said, cite = out[at][2:cut].rstrip(), out[at][cut:]
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", said)
+    if len(parts) < 2 or on_topic(question, parts[0]) >= ON_TOPIC:
+        return out
+    hit = next((j for j in range(1, min(len(parts), 4)) if not _POINTS_BACK.match(parts[j]) and on_topic(question, parts[j]) >= 0.5), None)
+    if hit is None:
+        return out
+    moved = [parts[hit]] + [x for j, x in enumerate(parts) if j != hit]
+    out[at] = "- " + " ".join(moved) + (" " + cite.lstrip() if cite.strip() else "")
+    return out
+
+
 def newest_year_leads(lines: Sequence[str], question: str) -> List[str]:
     """The newest year FinLit holds leads (the coordinator, 28 Dec 2026, FIS-07: B72's comparison section gave India's debt "76.5% of GDP in
     2019" as line one, while the same doc's "At a glance" holds 84.3% for 2025). When a later Learn line from the SAME doc speaks of the
@@ -5071,12 +5097,13 @@ def _no_heading_lead(text: str) -> str:
     is taken out. Pure: tested."""
     lines = (text or "").split("\n")
     at = next((i for i, x in enumerate(lines) if x.strip()), None)
-    if at is None or not lines[at].rstrip().endswith(":") or lines[at].startswith("- "):
+    if at is None or not lines[at].rstrip().endswith(":"):
         return text
     nxt = next((i for i in range(at + 1, len(lines)) if lines[i].strip()), None)
     if nxt is None or nxt != at + 1 or not lines[nxt].startswith("- ") or not re.search(r"\d", lines[nxt]):
         return text
-    head = lines[at].rstrip()[:-1].rstrip() + "."
+    # run 8 (MKT-21): the index heading comes as a point itself ("- From FinLit's index prices ...:"); its dash goes with the colon
+    head = re.sub(r"^- ", "", lines[at].rstrip()[:-1].rstrip()) + "."
     return "\n".join(lines[:at] + [lines[nxt][2:], "", head] + lines[nxt + 1:])
 
 
@@ -5205,6 +5232,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines, off_lead_lines = subject_lead(lines, question)              # nor a Learn line off the subject (CUR-08, CBK-14)
             lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
             lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
+            lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
             not_asked = not_asked + company_lines + off_lead_lines + off_head
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"

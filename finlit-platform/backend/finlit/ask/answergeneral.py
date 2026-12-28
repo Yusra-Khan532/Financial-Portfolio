@@ -22,7 +22,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
-from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _sentences, _stems, asks_same,  # noqa: F401
+from .faqlead import (CLOSEST_QUESTION, _GENERAL, _STOP, _heading, _page, _pairs, _sentences, _stems, asked_with_a_stop, asks_same,  # noqa: F401
                       faq_lead, strict_match)
 from .asksubject import _FIRST_CLAUSE
 from .faqlead import _names as _qnames
@@ -67,6 +67,8 @@ def _part_not_held(question: str, lead: Dict[str, Any]) -> str:
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
     """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
     heading = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
+    if lead.get("kind") == "faq" and asked_with_a_stop(str(lead.get("source") or "")) and heading == _heading(lead.get("source") or ""):
+        heading = heading[:-1] + "?"                         # BND-18: its own FAQ asks with a full stop; read as the question it is
     if lead.get("kind") in ("fact", "series") and not heading.endswith("?"):
         return _says_the_subject(question, _plain(lead))   # B7 (the coordinator's point 8, 27 Dec 2026): a section's lead that speaks of all of it
     if lead.get("kind") in ("faq", "formula", "fact") or (lead.get("kind") == "definition" and heading.endswith("?")):
@@ -1337,6 +1339,22 @@ _NOUN_ON = {"interest", "ratio", "yield", "spread", "index", "premium", "fund", 
             "volume", "flows", "flow", "growth", "share", "shares", "market", "markets", "bond", "bonds", "curve", "reserves", "limit", "cap"}
 
 
+def _meanings_listed(question: str, terms: Sequence[str]) -> bool:
+    """Several meanings asked as one list ("What are the Sharpe ratio, standard deviation and maximum drawdown?", "What are contango and
+    backwardation?"): the question is that one clause, "what is/are", "explain" or "define" and a list whose words are the terms' own, at
+    most one other word beside them ("maximum"); a further part asked ("..., and why can IRR mislead?") keeps the honest line. Pure: tested."""
+    clauses = [x for x in _FIRST_CLAUSE.split(" ".join(str(question or "").split()), maxsplit=1) if x and x.strip(" ?.,")]
+    if len(clauses) != 1:
+        return False                                                # PEQ-12: "..., and why can IRR mislead?": a part beyond the meanings
+    first = clauses[0]
+    m = re.match(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^?]{2,200})", first, re.I)
+    names = [n for t in terms for n in [t, _bare_name(t)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", t) for a in x.split("/")] if n]
+    if not m or len([t for t in terms if t]) < 2:
+        return False
+    extra = _stems(m.group(1)) - _GENERAL - set().union(*(_stems(n) for n in names))
+    return len(extra) <= 1
+
+
 def _meaning_asked(question: str, term: str) -> bool:
     """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
     if not term:
@@ -1951,7 +1969,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     report = (lambda question: "" if on_subject or fed else reported_line(question))   # noqa: E731
     from .answerseries import asked as _series_asked
     one_term = len(terms) == 1 and not several and not _meaning_asked(q, str(terms[0].get("term") or ""))
-    if not between and not _series_asked(q) and (rejected or one_term or verdict == "FinLit doesn't hold an answer to this question."):
+    listed = several and not between and _meanings_listed(q, [str(t.get("term") or "") for t in terms])
+    if not between and not listed and not _series_asked(q) and (rejected or one_term or verdict == "FinLit doesn't hold an answer to this question."):
         verdict = report(q) or verdict                            # the asked part with its subject (CUR-09, TRD-08, M5-Q9), never a term's name
     if not terms:                                                    # no meaning held follows: "What is X?" unheld is its explanation
         verdict = explanation_line(q, verdict)
@@ -1988,6 +2007,14 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if to.startswith("/") and to.rstrip("/") not in ("/glossary", "/learn", "/stocks") and label:
             made.source({"source": label, "link": to})
     defs = [b for b in blocks if b["kind"] == "definition"]
+    if listed and len(defs) >= 2:                                   # MFD-12: "What are the Sharpe ratio, standard deviation and maximum
+        first = defs[0]                                             # drawdown?": the meanings asked lead, each with its term; nothing "not held"
+        line = f"{first['term']}: {_sentences(first['text'])[0].rstrip('.')}."
+        if D.words_in(line, {}) <= LINE_ONE:
+            blocks = [{"kind": "verdict", "text": line, "sources": [first["source"]]},
+                      *([{**first, "text": " ".join(_sentences(first["text"])[1:])}] if _sentences(first["text"])[1:] else []),
+                      *[{**b, "text": f"{b['term']}: {b['text']}"} for b in defs[1:]]]
+            defs = [b for b in blocks if b["kind"] == "definition"]
     things = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()] if between and m else []
     if between and len(defs) >= 2 and len(defs) == len(things):     # every term held: the meanings side by side, then only that no text compares them
         side = "; ".join(f"{_short(b['term'])} is {_lower_first(_sentences(b['text'])[0].split('; ')[0].rstrip('.'))}" for b in defs) + "."

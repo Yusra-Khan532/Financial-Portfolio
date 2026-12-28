@@ -1642,8 +1642,9 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
+            asked_on_page = None
             if phrase and await clarify.a_page_asks_it(store.pool, question):   # run 7 (COM-39): a page answers it as asked
-                phrase = None
+                asked_on_page, phrase = phrase, None
             if whats_new:
                 pass        # answered above, from the member's own companies
             elif back:      # two companies the member's last question named, and "its": asked back once, never guessed
@@ -1652,6 +1653,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 fb = {"rung": "clarify", **clarify.which_one(phrase, question), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                if asked_on_page and fb.get("rung") == "have":     # run 8 (ESG-02): the page's FAQ did not answer here: which company, as before
+                    fb = {"rung": "clarify", **clarify.which_one(asked_on_page, question), "tools": []}
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
                     # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
                     request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}

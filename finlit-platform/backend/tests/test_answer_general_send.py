@@ -212,3 +212,42 @@ async def test_a_held_figure_always_wins_over_a_glossary_meaning(app, ingested, 
     first = next(x for x in text.split("\n") if x.strip())
     assert r.status_code == 200 and first.startswith("The Nifty 50 closed at 25,123.45 on 21 Dec 2026, 2.96% below its 52-week high"), first
     assert "high:" not in text.split("\n")[0] and made == []
+
+
+@pg
+async def test_a_page_question_with_no_answer_here_still_asks_which_company(app, ingested, monkeypatch):  # noqa: F811
+    # run 8 (ESG-02): "the company's BRSR report" with a Learn page asking it word for word (run 7's COM-39 rule) let the reply go on, and
+    # with no lines held it read "FinLit doesn't hold an answer to this question"; asking which company, as before, is the honest reply
+    from finlit.ask import clarify, ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+    async def page(pool, question):
+        return True
+    monkeypatch.setattr(clarify, "a_page_asks_it", page)
+
+    async def nothing(gw, q, **kw):
+        return {"rung": "have", "text": "FinLit doesn't hold an answer to this question.", "pages": [], "tools": []}
+    monkeypatch.setattr(ladder, "no_model", nothing)
+    m = await signed_in(app, "brsr@example.com", plan="gold")
+    r, ev = await ask(m, "What does the company's BRSR report disclose on water, waste and employees?")
+    text = "".join(d.get("text", "") for e, d in ev if e == "text")
+    assert r.status_code == 200 and text.startswith("Which company do you mean?"), text
+    assert dict(ev).get("done", {}).get("fallback") == "clarify"
+
+
+@pg
+async def test_a_page_question_answered_here_is_never_asked_back(app, ingested, monkeypatch):  # noqa: F811
+    # the near miss: the page's FAQ answers it (COM-39), so the reply is that answer, never the question back
+    from finlit.ask import clarify, ladder
+
+    async def page(pool, question):
+        return True
+    monkeypatch.setattr(clarify, "a_page_asks_it", page)
+
+    async def held(gw, q, **kw):
+        return {"rung": "data", "text": "Listed companies report water, waste and staff figures in their BRSR.", "pages": [], "tools": []}
+    monkeypatch.setattr(ladder, "no_model", held)
+    m = await signed_in(app, "brsr2@example.com", plan="gold")
+    r, ev = await ask(m, "What does the company's BRSR report disclose on water, waste and employees?")
+    text = "".join(d.get("text", "") for e, d in ev if e == "text")
+    assert r.status_code == 200 and "Which company" not in text, text

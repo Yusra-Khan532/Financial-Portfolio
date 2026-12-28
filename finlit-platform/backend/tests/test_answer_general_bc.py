@@ -672,8 +672,10 @@ def test_a_heading_over_the_figures_never_stands_as_line_one():
          "- INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n- What a reading means: x.")
     assert _no_heading_lead(t) == ("INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n\nFrom FinLit's index prices "
                                    "(finlitventures.com/indices); they describe the latest levels, not where they go next.\n- What a reading means: x.")
+    # run 8: the served heading is a point itself ("- From FinLit's index prices ...:"); its dash goes with the colon
+    assert _no_heading_lead("- " + t) == _no_heading_lead(t)
     # near misses: no figure in the point under it, a gap before the point, no colon: unchanged
-    for x in ("Heading:\n- no figure here", "Heading:\n\n- 14.77 on 19 Oct", "Line one 14.77.\n- 2 more"):
+    for x in ("Heading:\n- no figure here", "Heading:\n\n- 14.77 on 19 Oct", "Line one 14.77.\n- 2 more", "- Heading:\n- no figure here"):
         assert _no_heading_lead(x) == x
 
 
@@ -744,7 +746,7 @@ def test_a_weak_head_gives_way_and_either_word_of_two_stands():
     from finlit.ask.asksubject import head_noun, holds_head
     h = head_noun("What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?")
     assert h == "electric vehicle" and holds_head("electric models were 6.6% of sales", h)          # past "share": either word stands
-    assert head_noun("How have raw material and fuel costs moved for cement makers over the last two years?") == "costs"   # "moved" is weak
+    assert head_noun("How have raw material and fuel costs moved for cement makers over the last two years?") == "fuel costs"   # "moved" is weak; a noun before the head stands with it (run 8)
     assert head_noun("What did the latest US jobs report show (payrolls, unemployment, wages)?") == "jobs"                 # "report" is weak
     # near misses: a head nowhere in the text; "the RBI's KYC rules" never takes the RBI as the second word
     assert not holds_head("Retail Direct accounts open online.", "KYC")
@@ -779,3 +781,57 @@ def test_line_one_keeps_whole_sentences_within_45_words():
     assert cap_line_one(long1) == long1
     mid = f"{s1} {cite} {s2}"                                   # a citation mid-line is no word of the answer (MKT-07): within the cap
     assert cap_line_one(mid) == mid
+
+
+def test_a_faq_asked_with_a_full_stop_is_still_its_own_question():
+    # run 8 (BND-18): the page's own FAQ "Compare a bank fixed deposit, a corporate bond and a debt fund after tax." had no pair (only "?"
+    # opened one), so the document fell to "FinLit doesn't hold an answer to this question"
+    from finlit.ask.faqlead import _pairs, asked_with_a_stop, faq_lead
+    src = ("FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate bond and a debt fund after tax.")
+    piece = {"kind": "faq", "role": "lead", "source": src, "text": "After tax the gap between the three narrows. So the comparison turns on the pre-tax return."}
+    assert asked_with_a_stop(src) and _pairs(piece)[0]["q"].endswith("after tax.")
+    assert faq_lead("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", piece)[0] == "straight"
+    # near misses: a section heading ending in "." outside "Questions people ask", and a two-word one, are no question
+    assert not asked_with_a_stop("FinLit Learn: Bond arithmetic › How it works.")
+    assert not asked_with_a_stop("FinLit Learn: Bond arithmetic › Questions people ask › Taxes.")
+
+
+def test_several_meanings_asked_as_one_list_lead_with_the_meanings():
+    # run 8 (MFD-12): "What are the Sharpe ratio, standard deviation and maximum drawdown?" read "FinLit doesn't hold the Sharpe ratio, ..."
+    from finlit.ask.answergeneral import _meanings_listed
+    assert _meanings_listed("What are the Sharpe ratio, standard deviation and maximum drawdown?", ["Sharpe ratio", "Standard deviation", "Drawdown"])
+    assert _meanings_listed("What are contango and backwardation?", ["Contango", "Backwardation"])
+    # near misses: a figure of named funds, a comparison asked, one term only
+    assert not _meanings_listed("What are the Sharpe ratios of the top five flexi-cap funds and their drawdowns?", ["Sharpe ratio", "Drawdown"])
+    assert not _meanings_listed("Which is better, an FD or a debt fund?", ["Fixed deposit", "Debt fund"])
+    assert not _meanings_listed("What is the Sharpe ratio?", ["Sharpe ratio"])
+    assert not _meanings_listed("What are IRR, TVPI, DPI and PME, and why can IRR mislead?", ["IRR", "TVPI", "DPI", "PME"])   # PEQ-12
+
+
+def test_a_noun_before_the_head_names_it_with_it():
+    # run 8 (XIM-06): "Taiwan's export orders" read "orders" alone, so the Taiwan export lines went and the reply read "not held"
+    from finlit.ask.asksubject import head_noun, holds_head
+    assert head_noun("What were Taiwan's export orders last month, and how much came from AI servers and chips?") == "export orders"
+    assert holds_head("Taiwan's exports grew 44.8% in November 2026", "export orders")
+    # near misses: an adjective before the head is never part of it
+    assert head_noun("What are the biggest risks to the global economy right now?") == "risks"
+    assert head_noun("What are the RBI's KYC rules?") == "KYC"
+
+
+FIS07_LINE = ("- India's General government deficit is among the larger ones, close to the US, China and Brazil, and its debt below theirs; Indonesia "
+              "runs far less of both. India's deficit was 7.8% and its debt 76.5% of GDP in 2019. Source: IMF, World Economic Outlook, October 2026. "
+              "(FinLit Learn: Why rating agencies watch a country's fiscal deficit › India beside other economies · 27 Dec 2026, "
+              "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp)")
+
+
+def test_the_sentence_that_answers_leads_its_line():
+    # run 8 (FIS-07): the line's first sentence spoke of the deficit, the serve-time check dropped it, and the reply read "not held"
+    from finlit.ask.ladder import answering_sentence_leads
+    out = answering_sentence_leads(["From FinLit Learn:", FIS07_LINE], "What is India's general government debt to GDP?")
+    assert out[1].startswith("- India's deficit was 7.8% and its debt 76.5% of GDP in 2019. India's General government deficit")
+    assert out[1].endswith("fiscal-deficit-and-sovereign-ratings#cmp)") and len(out[1]) == len(FIS07_LINE)     # words unchanged, none lost
+    # near misses: a first sentence on the question stays; a later sentence that points back never leads; the source never leads
+    same = answering_sentence_leads(["From FinLit Learn:", FIS07_LINE], "How does India's general government deficit compare with others?")
+    assert same[1] == FIS07_LINE
+    back = FIS07_LINE.replace("India's deficit was 7.8%", "Its deficit was 7.8%")
+    assert answering_sentence_leads(["From FinLit Learn:", back], "What is India's general government debt to GDP?")[1] == back
