@@ -4907,22 +4907,24 @@ _HELD_FIGURE = re.compile(r"\d[\d,.]*\s?%|[₹$€£]\s?\d|\b\d[\d,.]*\s?(?:bn|b
 
 
 def held_sentence(question: str, text: str) -> str:
-    """The sentence of a FAQ answer that holds the asked head noun (asksubject.head_noun, every word of it) with a figure, within 45 words
+    """The sentence of a FAQ answer that holds the asked head noun (asksubject.head_noun, two words or more, as one phrase) with a figure, within 45 words
     (WRITER, the coordinator's point 3, 28 Dec 2026: XIM-02 asked how India's services exports grew; an IT-exports FAQ, read as off the
     subject, answers "Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%"); "" for none. Pure: tested."""
     from .asksubject import head_noun
     head = head_noun(question)
     words = [w.lower() for w in re.findall(r"[A-Za-z0-9&]+", head)]
-    if not words:
+    if len(words) < 2:                                    # one word ("inflation", "debt", "highlights") is too weak to pick a sentence by
         return ""
-    body = re.sub(r"^\*\*[^*]{2,300}\*\*\s*", "", " ".join(str(text or "").split()))
+    body = re.sub(r'^The closest question FinLit answers is: "[^"]{3,300}"\s*', "", " ".join(str(text or "").split()))   # the guard's frame
+    body = re.sub(r"^\*\*[^*]{2,300}\*\*\s*", "", body)
+    phrase = re.compile(r"\b" + r"(?:['’]s)?\s+".join(re.escape(w) for w in words) + r"\b", re.I)          # the head as one phrase
     parts = [c for sent in _SENTENCE_END.split(body) for c in (re.split(r";\s+(?:and\s+)?", sent) if len(sent.split()) > 45 else [sent])]
     for sent in parts:
         sent = sent.strip().rstrip(";")
         sent = (sent[:1].upper() + sent[1:]) if sent[:1].islower() else sent
         sent = sent if sent.endswith((".", "!", "?")) or not sent else sent + "."
         low = sent.lower()
-        if all(re.search(rf"\b{re.escape(w)}\b", low) for w in words) and _HELD_FIGURE.search(sent) and len(sent.split()) <= 45 \
+        if phrase.search(low) and _HELD_FIGURE.search(sent) and len(sent.split()) <= 45 \
                 and not sent.rstrip().endswith("?"):
             return sent.strip()
     return ""

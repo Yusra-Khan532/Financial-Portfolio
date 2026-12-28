@@ -1053,4 +1053,15 @@ def test_a_year_alone_is_no_held_figure_and_a_long_sentence_is_read_by_its_claus
     long = ("Pressures: inflation rose from 6.09% in October, with the CPI's food and beverages group at 8.64% in November (MoSPI); the current "
             "account deficit was 2.0% of GDP in Jul–Sep; general government debt was 84.3% of GDP in 2025 (IMF); and India imports most of the crude "
             "it uses, so oil prices weigh on the import bill.")
-    assert held_sentence("What is India's general government debt to GDP?", long) == "General government debt was 84.3% of GDP in 2025 (IMF)."
+    assert held_sentence("What was India's current account deficit as a share of GDP?", long) == "The current account deficit was 2.0% of GDP in Jul–Sep."
+
+
+def test_the_held_sentence_needs_the_head_as_one_phrase_and_never_carries_the_guards_frame():
+    # run D: ECO-07 ("CPI inflation") took a Core PCE FAQ ("... PCE inflation, not CPI"); COM-07 led with the guard's own frame
+    from finlit.ask.ladder import held_sentence
+    pce = ("**What is core PCE inflation?** Core PCE inflation is the yearly rise in the price index for personal consumption expenditures; the "
+           "Fed's 2% inflation goal is set in terms of PCE inflation, not CPI.")
+    assert held_sentence("What was India's CPI inflation last month, and what drove food inflation?", pce) == ""
+    framed = ('The closest question FinLit answers is: "What were the services exports of India?" Services exports were $256.8 bn in Apr–Oct '
+              '2026, up 9.7%.')
+    assert held_sentence("How did India's services exports grow this year?", framed) == "Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%."
