@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 from answer_rules import faults
@@ -167,7 +168,6 @@ def test_a_difference_agrees_with_the_figures_shown():
 def test_every_example_passes_the_contract_and_the_schema():
     import json
     from pathlib import Path
-    jsonschema = pytest.importorskip("jsonschema")
     root = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "answer-doc"
     check = jsonschema.Draft202012Validator(D.schema())
     for f in sorted(root.glob("*.json")):
