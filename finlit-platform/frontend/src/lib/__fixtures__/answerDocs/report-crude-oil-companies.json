@@ -1,0 +1,408 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "crude-oil-companies",
+  "name": "Crude oil: listed companies"
+ },
+ "private": false,
+ "cells": {
+  "basket.now": {
+   "value": "$119.91",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$119.91"
+  },
+  "basket.then": {
+   "value": "$65.08",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "$65.08"
+  },
+  "abroad": {
+   "value": "88.7%",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "88.7%"
+  },
+  "oil.np": {
+   "value": "+56.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "+56.0%"
+  },
+  "refiners.np": {
+   "value": "+59.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "+59.4%"
+  },
+  "airlines.np": {
+   "value": "loss of ₹1,879 crore",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "loss of ₹1,879 crore"
+  },
+  "paint.np": {
+   "value": "−50.2%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "−50.2%"
+  },
+  "tyre.np": {
+   "value": "−12.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "−12.8%"
+  },
+  "refiners.up": {
+   "value": "59.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s3",
+   "display": "59.4%"
+  },
+  "grm.now": {
+   "value": "$32.53",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "$32.53"
+  },
+  "grm.then": {
+   "value": "$10.78",
+   "unit": "text",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "$10.78"
+  },
+  "ch.first": {
+   "value": "$64.54",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s8",
+   "display": "$64.54"
+  },
+  "ch.last": {
+   "value": "$123.93",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s8",
+   "display": "$123.93"
+  }
+ },
+ "links": {
+  "Oil & Natural Gas Corporation": "/stocks/ONGC",
+  "Oil India": "/stocks/OIL",
+  "Reliance Industries": "/stocks/RELIANCE",
+  "Indian Oil Corporation": "/stocks/IOC",
+  "Bharat Petroleum Corporation": "/stocks/BPCL",
+  "Hindustan Petroleum Corporation": "/stocks/HINDPETRO",
+  "InterGlobe Aviation": "/stocks/INDIGO",
+  "Asian Paints": "/stocks/ASIANPAINT",
+  "Berger Paints": "/stocks/BERGEPAINT",
+  "Kansai Nerolac Paints": "/stocks/KANSAINER",
+  "JSW Dulux": "/stocks/JSWDULUX",
+  "MRF": "/stocks/MRF",
+  "Apollo Tyres": "/stocks/APOLLOTYRE",
+  "CEAT": "/stocks/CEATLTD",
+  "Balkrishna Industries": "/stocks/BALKRISIND"
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The most direct links are Oil & Natural Gas Corporation and Oil India, which sell crude; Indian Oil Corporation, Bharat Petroleum Corporation and Hindustan Petroleum Corporation, which buy it and sell fuel; and InterGlobe Aviation, the airline IndiGo, which burns it as jet fuel."
+  },
+  {
+   "kind": "scope",
+   "text": "The crude India buys averaged {basket.now} a barrel in Oct 2026, against {basket.then} in Oct 2025. Profit is each industry's as a whole.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Listed companies in the businesses crude reaches",
+   "columns": [
+    {
+     "key": "who",
+     "label": "Business",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "names",
+     "label": "Largest listed companies",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "how",
+     "label": "What a dearer barrel does",
+     "type": "text",
+     "priority": 2
+    },
+    {
+     "key": "np",
+     "label": "Industry's profit, Jul–Sep 2026, on a year earlier",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "who": {
+       "text": "Oil producers"
+      },
+      "names": {
+       "text": "Oil & Natural Gas Corporation, Oil India"
+      },
+      "how": {
+       "text": "They sell crude, so each barrel brings in more."
+      },
+      "np": {
+       "cell": "oil.np"
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Refiners and fuel sellers"
+      },
+      "names": {
+       "text": "Reliance Industries, Indian Oil Corporation, Bharat Petroleum Corporation, Hindustan Petroleum Corporation"
+      },
+      "how": {
+       "text": "They buy crude. They earn less if petrol and diesel prices don't rise with it."
+      },
+      "np": {
+       "cell": "refiners.np"
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Airlines"
+      },
+      "names": {
+       "text": "InterGlobe Aviation"
+      },
+      "how": {
+       "text": "Jet fuel is made from crude and is one of their largest costs."
+      },
+      "np": {
+       "cell": "airlines.np"
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Paint makers"
+      },
+      "names": {
+       "text": "Asian Paints, Berger Paints, Kansai Nerolac Paints, JSW Dulux"
+      },
+      "how": {
+       "text": "Solvents and resins are made from oil."
+      },
+      "np": {
+       "cell": "paint.np"
+      }
+     }
+    },
+    {
+     "cells": {
+      "who": {
+       "text": "Tyre makers"
+      },
+      "names": {
+       "text": "MRF, Apollo Tyres, CEAT, Balkrishna Industries"
+      },
+      "how": {
+       "text": "Synthetic rubber and carbon black are made from oil."
+      },
+      "np": {
+       "cell": "tyre.np"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "count",
+   "title": "Brent went up from {ch.first} to {ch.last} a barrel, Oct 2025 to Oct 2026",
+   "x": [
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Brent",
+     "values": [
+      64.54,
+      63.8,
+      62.54,
+      66.6,
+      70.89,
+      103.13,
+      117.29,
+      107.14,
+      85.4,
+      83.76,
+      91.08,
+      114.16,
+      123.93
+     ]
+    }
+   ],
+   "source": "s8",
+   "note": "Each point is the month's average, in dollars. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "sources": [
+    "s8"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to read the list",
+   "items": [
+    {
+     "claim": "The same price helps one side and hurts the other.",
+     "meaning": "A producer is paid more for each barrel, while a buyer pays more for it."
+    },
+    {
+     "claim": "Refiners' profit rose {refiners.up} all the same in Jul–Sep 2026.",
+     "meaning": "They earned more on each barrel they turned into fuel. Bharat Petroleum's margin was {grm.now} a barrel, against {grm.then} a year earlier."
+    },
+    {
+     "claim": "A buyer that can raise its own prices feels it less.",
+     "meaning": "Look at whether its margin held after its costs rose."
+    },
+    {
+     "claim": "One quarter's profit has other causes too.",
+     "meaning": "The last column shows what happened in the industry, not how much of it came from crude."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "This is a list by business, not a ranking: FinLit doesn't hold how much of each company's cost is crude."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Crude oil and India",
+     "date": "2026-12-13",
+     "link": "/learn/economy/crude-oil-and-india"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Oil Exploration & Production",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/oil/oil-exploration-production"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Refineries & Marketing",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Airline",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/services/transport-services/airline"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Paints",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/consumer-durables/consumer-durables/paints"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit Learn: Tyres & Rubber Products",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/automobile-and-auto-components/auto-components/tyres-rubber-products"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Refineries & Marketing",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/oil-gas-consumable-fuels/petroleum-products/refineries-marketing"
+    },
+    {
+     "id": "s8",
+     "name": "FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month",
+     "link": "/macro"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is happening with crude oil prices, and which sectors does it affect?"
+    },
+    {
+     "text": "Explain crude oil prices to me as a beginner."
+    }
+   ]
+  }
+ ]
+}

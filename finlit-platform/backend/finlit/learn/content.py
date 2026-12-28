@@ -37,11 +37,11 @@ ECON_GROUPS = [
     ("Growth and activity", ["B07", "B08", "B09", "B10", "B11", "B35"]),
     ("Spending and demand", ["B19", "B21", "B22", "B20", "B23", "B64"]),
     ("Money flows", ["B24", "B25", "B41", "B31", "B32"]),
-    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51", "B65", "B66", "B87"]),
+    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51", "B65", "B66", "B87", "B104"]),
     ("Government", ["B18", "B17", "B36", "B37", "B38", "B81"]), ("Banks and jobs", ["B15", "B16", "B49"]),
     ("World", ["B28", "B53", "B54", "B55", "B56", "B57", "B26", "B40", "B39", "B27", "B50", "B73", "B74", "B75", "B80", "B83"]),
-    ("Whole market", ["B01", "B02", "B29", "B30", "B34", "B59", "B61", "B67", "B68", "B70", "B72", "B76", "B77", "B78", "B79", "B85", "B88", "B89", "B90", "B92"]),
-    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52", "B58", "B60", "B62", "B71", "B82", "B84", "B86", "B91", "B93", "B94"]),
+    ("Whole market", ["B01", "B02", "B29", "B30", "B34", "B59", "B61", "B67", "B68", "B70", "B72", "B76", "B77", "B78", "B79", "B85", "B88", "B89", "B90", "B92", "B98", "B99", "B100", "B101"]),
+    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52", "B58", "B60", "B62", "B71", "B82", "B84", "B86", "B91", "B93", "B94", "B102", "B103"]),
 ]
 GROUP_OF = {d: g for g, ids in ECON_GROUPS for d in ids}
 
@@ -428,7 +428,10 @@ _AHEAD = re.compile(r"\b(?:comes? out|comes? on|comes? around|is due|are due|fal
 _PAST = re.compile(r"\b(?:said|noted|read|released|issued|held|completed|was|were|listed|raised|announced|published|came|reported|began|started|after|since)\b", re.I)
 _FULL_DAY = re.compile(r"(?<![\w-])(\d{1,2})\s+" + _MON + r"\b\.?,?\s+(\d{4})\b"
                        r"(?:(?:,\s*|\s+at\s+)(?:\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)|\d{1,2}\s+noon|noon|midnight)\b)?", re.I)
-_SENTENCE = re.compile(r"[^.!?]*(?:[.!?]+(?=\s|$)|$)")
+# A sentence ends at ".", "!" or "?" before a space or the end; one not followed by a space (a decimal point, "₹9.8 lakh") is inside it. The
+# matches cover the whole text, so mark_passed never loses a word (run 7, ALT-18: "...when the customer pays.3% a year before fees" had
+# lost "As a worked example ... about 8", because the old pattern could not match across "9.8" and finditer skipped those characters).
+_SENTENCE = re.compile(r"(?:[^.!?]|[.!?](?![.!?]*(?:\s|$)))*(?:[.!?]+(?=\s|$)|$)")
 
 
 def _full_day(m: "re.Match") -> Optional[date]:
