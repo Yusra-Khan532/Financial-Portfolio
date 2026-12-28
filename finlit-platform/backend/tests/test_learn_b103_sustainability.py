@@ -46,9 +46,11 @@ def test_india_and_the_issb_list_are_said_with_the_lists_date_and_what_it_counts
 def test_the_carbon_price_is_named_as_the_quarterly_cbam_price_and_not_a_market_price_today():
     a = _plain("What is the EU carbon price now, and what drives it?")
     first = answers.sentences(a)[0]
-    # the coordinator's review of #2838: the answer opens with the figure; what FinLit lacks comes after it
-    assert first.startswith("The latest official figure for the EU's carbon price is €82.32") and "CBAM certificate price for the third quarter of 2026" in first
-    assert "5 Oct 2026" in first and "FinLit holds no daily price." in a and not first.startswith("FinLit")
+    # the coordinator's review of #2838: the answer opens with the figure; of 28 Dec 2026: line one says what the figure is (the CBAM
+    # certificate price for a quarter, set from the average of the EU's allowance auctions), its date, and that no daily price is held
+    assert first.startswith("The figure FinLit holds is the price of CBAM certificates for the third quarter of 2026, €82.32 per tonne")
+    assert "5 Oct 2026" in first and "average price of its carbon allowance auctions" in first and "FinLit holds no daily carbon price." in first
+    assert "today" not in first.lower()
     carbon = next(s["body_html"] for s in DOC["sections"] if s["key"] == "carbon")
     assert re.findall(r"<tr><td>(\w+ quarter of 2026)</td><td>([^<]+)</td><td>([^<]+)</td></tr>", carbon) == [
         ("First quarter of 2026", "€75.36", "7 Apr 2026"), ("Second quarter of 2026", "€75.28", "6 Jul 2026"),

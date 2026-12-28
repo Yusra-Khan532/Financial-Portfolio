@@ -32,7 +32,6 @@ NAMED = {
     "ESG-06": {"65": "Master Circular for Mutual Funds"},
     "ESG-08": {"80": "Master Circular for Mutual Funds"},
     "ESG-09": {"65": "Master Circular for Mutual Funds"},
-    "ESG-11": {"40": "Emissions Trading System"},
     "MAC-01": {"1.2": "World Economic Outlook, October 2026"},
     "DEA-03": {"25": "ICDR Regulations"},
     "FIS-15": {n: "the Commerce Ministry's figures released on 21 Jul 2026" for n in ("64,873", "45,158", "44,326")},

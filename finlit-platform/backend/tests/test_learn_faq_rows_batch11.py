@@ -17,7 +17,7 @@ POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (a
 
 REWRITES = []
 ROWS = [
-    ("XIM-07", "B66", "Which are India's top 10 export products and destinations?", "India's largest goods exports in 2025-26"),
+    ("XIM-07", "B104", "Which are India's top 10 export products and destinations?", "India's largest goods exports in 2025-26"),
     ("XIM-11", "B66", "Why do India's reported exports to the UAE differ from the UAE's reported imports from India?", "Two countries' records of the same trade rarely match"),
     ("EDU-25", "B92", "Give me five CFA Level 1 questions on fixed income with answers.", "FinLit's own five fixed-income practice questions"),
     ("EDU-27", "B78", "Quiz me on accounting ratios, harder each time.", "FinLit's own accounting-ratio quiz comes in three levels"),
@@ -44,8 +44,8 @@ ROWS = [
     ("CMD-20", "B85", "Why did India restrict sugar and rice exports?", "Sugar exports have been prohibited since 13 May 2026"),
 ]
 FACTS = {
-    "XIM-07": ["$55.87 billion", "$53.98 billion", "$36.63 billion", "$87.31 billion", "$37.36 billion", "$19.47 billion",
-               "$10.32 billion", "$8.08 billion", "$441.45 billion, up 0.86% on 2024-25", "read 27 Dec 2026"],
+    # one home per question (the coordinator, 28 Dec 2026): XIM-07 is B104's own question; B66's row came out, B104's row opens the same way
+    "XIM-07": ["US$55.87 bn", "US$53.98 bn", "US$87.31 bn", "63.2% of exports", "together 51.5%", "US$441.45 bn, 0.9% more than a year earlier"],
     "XIM-11": ["$37.36 billion", "FinLit holds no UAE import figures"],
     "EDU-25": ["not taken from the CFA Institute or any exam", "about ₹95.03", "about 8.42%", "about ₹71.30", "about 1.91 years",
                "about 1.74", "about 2.25%"],
@@ -193,10 +193,11 @@ def test_the_questions_already_answered_keep_their_one_row(rid):
 
 
 def test_xim07_opens_on_products_and_destinations_and_gives_the_total_after():
-    row = _faq_rows(_doc("B66"))[ROWS[0][2]]
+    row = _faq_rows(_doc("B104"))[ROWS[0][2]]
     first = row.split(". ")[0]
-    assert "mineral fuels" in first and "the US" in first and "$441.45" not in first
-    assert row.index("$441.45 billion") > row.index("Hong Kong")
+    assert "mineral fuels" in first and "the United States" in first and "$441.45" not in first
+    assert row.index("US$441.45 bn") > row.index("Hong Kong")
+    assert ROWS[0][2] not in _faq_rows(_doc("B66"))
 
 
 def test_the_practice_questions_are_finlits_own_and_their_arithmetic_holds():

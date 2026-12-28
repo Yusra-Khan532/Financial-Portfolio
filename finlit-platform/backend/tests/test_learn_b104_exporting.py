@@ -47,7 +47,9 @@ def test_smartphones_to_the_us_are_the_hs_851713_line_with_units_and_hs_8517_is_
     assert ans.startswith("India's merchandise exports of HS 8517 to the US were US$20.01 bn in 2025-26, up 84.2% by value")
     assert "47.09 million units, up 86.3% by value from US$10.56 bn and 23.74 million units" in ans
     top = next(x["a"] for x in DOC["ai_answers"] if x["q"].startswith("Which are India's top 10"))
-    assert top.startswith("India's merchandise exports in 2025-26 (April 2025 to March 2026) were US$441.45 bn") and "by DGCI&S's figures" in top
+    # one home per question (the coordinator, 28 Dec 2026): the row opens on the products and the buyers, the total after
+    assert top.startswith("India's largest goods exports in 2025-26 were mineral fuels and oils at US$55.87 bn (12.7%)") and "by DGCI&S's figures" in top
+    assert "US$441.45 bn" not in top and len(top.split()) <= 45          # the total comes after, in the row (batch 11's check)
     assert "US$55.87 bn (12.7%)" in top and "US$53.98 bn (12.2%)" in top and "US$87.31 bn, 19.8% of the total" in top
 
 
@@ -76,7 +78,7 @@ def test_rodtep_is_listed_by_tariff_item_and_drawback_and_duty_are_said_to_be_no
 def test_every_question_has_a_whole_short_answer_and_the_two_part_ones_answer_both_parts():
     a = {x["q"]: x["a"] for x in DOC["ai_answers"]}
     assert len(a) == 5
-    assert "destinations were the United States" in a["Which are India's top 10 export products and destinations?"]
+    assert "its largest buyers the United States" in a["Which are India's top 10 export products and destinations?"]
     assert "duty drawback" in a["Which export incentives (RoDTEP, duty drawback) apply to my product?"]
     assert all(v.endswith(".") and len(v.split()) >= 8 for v in a.values())
 
