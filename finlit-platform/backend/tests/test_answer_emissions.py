@@ -55,7 +55,8 @@ def test_years_of_two_reports_are_never_set_beside_each_other():
 
 @pytest.mark.parametrize("q,yes", [(ASK, True), ("How much CO2 emissions does Tata Steel make?", True), ("What is Tata Steel's carbon footprint?", True), ("Tata Steel Scope 1 emissions", True),
                                    ("How do BS-VI emission norms affect Tata Motors?", False), ("How will the EU's carbon border tax hit Tata Steel's emissions?", False), ("What is Tata Steel's net zero target for emissions?", False),
-                                   ("Compare Tata Steel's emissions with its peers", False), ("Does Tata Steel trade in carbon credits?", False), ("How wide is the scope of Tata Steel's capex?", False), ("What is a carbon credit?", False)])
+                                   ("Compare Tata Steel's emissions with its peers", False), ("Does Tata Steel trade in carbon credits?", False), ("How wide is the scope of Tata Steel's capex?", False), ("What is a carbon credit?", False),
+                                   ("What is Tata Steel's emissions intensity?", False), ("How much CO2 emissions does Tata Steel make per tonne of steel?", False)])
 def test_only_how_much_it_emits_is_answered_here(q, yes):
     assert E.asked(q) is yes
 

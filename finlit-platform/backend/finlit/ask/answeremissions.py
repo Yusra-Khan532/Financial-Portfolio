@@ -15,7 +15,7 @@ SCOPES = (("scope1_t", "Scope 1", "From what it burns and runs itself: furnaces,
           ("scope2_t", "Scope 2", "From making the electricity and heat it buys."))
 LEVEL = 1.0                                                # percent: a smaller change is "about the same"
 _ASKS = re.compile(r"\b(?:carbon|greenhouse gas|ghg|co2)\b.{0,30}\b(?:emissions?|footprint|output)\b|\bscope (?:1|2|3|one|two|three)\b|\bemissions\b", re.I)
-_ELSE = re.compile(r"\b(?:norms?|standards?|bs[- ]?(?:6|vi)|cafe|credits?|tax|trading|cbam|border|market|price|rules?|regulations?|targets?|net[- ]?zero|pledge|why|should i|peers?|rivals?|industry|sector)\b", re.I)
+_ELSE = re.compile(r"\b(?:norms?|standards?|bs[- ]?(?:6|vi)|cafe|credits?|tax|trading|cbam|border|market|price|rules?|regulations?|targets?|net[- ]?zero|pledge|why|should i|intensity|per (?:tonne|ton|unit|rupee|crore|employee)|peers?|rivals?|industry|sector)\b", re.I)
 
 
 def asked(question: str) -> bool:
