@@ -866,7 +866,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     """The answer document (_general), never one that says "not held" over a piece of the reply that holds the asked subject with a figure or
     a date (the coordinator, 28 Dec 2026, #2873 review, point 2, rule i): then None, and the composed text, which leads with it, stands."""
     doc = _general(question, pieces, followups, other_company, _second)
-    if doc is not None and _example_of_another(question, pieces):
+    if doc is not None and _example_of_another(question, pieces) and not _meaning_leads(doc, pieces):
         return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
@@ -941,6 +941,18 @@ def _example_of_another(question: str, pieces: Sequence[Dict[str, Any]]) -> bool
     meaning = any(isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition") for p in pieces or [])
     lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
     return bool(meaning and lead is not None and lead.get("kind") == "faq" and faq_lead(question, lead)[0] != "straight")
+
+
+def _meaning_leads(doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Whether the document's line one already gives the Glossary's meaning (its term's words), so rule F has nothing to undo. Pure."""
+    blocks = doc.get("blocks") or []
+    first = D.said(blocks[0].get("text") or "", doc.get("cells") or {}) if blocks else ""
+    for p in pieces or []:
+        if isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition"):
+            words = re.findall(r"[a-z]{4,}", str(p.get("text") or "").lower())[:6]
+            if words and sum(w in first.lower() for w in words) >= max(1, len(words) - 1):
+                return True
+    return False
 
 
 def _says_not_held(doc: Dict[str, Any]) -> bool:
