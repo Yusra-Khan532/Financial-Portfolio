@@ -22,7 +22,26 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 28 Dec 2026, 11:50 UTC (17:20 IST): the afternoon's four are live; Tuesday's heads (read first)
+## 28 Dec 2026, 17:50 UTC (23:20 IST): the price change is on main; Tuesday's full list (read first)
+
+Newer than the sections below where they differ.
+- **#2598 (price change) is on main: 07213d497, tree 9e9cfd336.** Checks green since 22:34 IST. Live is still 42717bc6e: the server waits for a calm host and tries again by itself. Nothing is merged until
+  its chat reports it live and checked and the search coordinator lifts the hold on #796.
+- **The owner, 28 Dec, 17:50 IST:** finish everything as fast as possible; when something is to be compared with Multibagg, give them ONE ready prompt, they run it and send the report. The prompt is due once
+  the new answers are live.
+- **Tue 29 Dec, after 15:30 IST.** The search team's twelve (all of them tomorrow, none went in on 28 Dec) on the owner's word in its own chat; no word by 15:45: ours first. Then ours: #2897 ff7d397b8, #2901
+  c05b0fc97, #2899 f89554565, #2903 9f732ee11 (all merge commits), #2904 dceb4c467 (squash). End tree 70006db9d either way (note 7833; its full suite runs in the night). Then #2905 ebabb3e7d (merge
+  commit, once green), and #2873 if it passes. Last merge 18:30 IST. This replaces the Tuesday list below: #2897 is a merge commit, not a squash.
+- **#2904 must be on main before 30 Dec UTC:** it moves the Pillow audit exception from 29 Dec to 4 Jan 2027 (one week at most). Look at PyPI again by 3 Jan.
+- **#2873 (general answers): not approved.** With `ask_explain` off it gave some worse answers than main. Ruling: with the switch off the reply is main's, except the company clarify, the approved honest
+  sentences, the word clean-up and a question's own FAQ leading; every other rule runs only with the switch on. Proof asked for: the 623 bank, off, main against the head, every difference by kind. Five CodeQL
+  alerts in ladder.py go in the same push. Check the next head with a NEW question set. #2900 follows with the switch-on list.
+- **Learn rows:** batch 14 (#2901), 15 (#2903) and 16 (#2905) answer about 50 beginner questions.
+- **#2899's follow-up** (45b8c2b9d, local in ANSWER-FORMAT) opens after #2899 is merged; 67 of 70 company questions with it, 64 without. Read its whole diff.
+- **C2 holds four merges of main locally** (#2889, #2890, #2762, #2896); pushed in that order on the coordinator's word once #2598 is live and checked.
+- **Disk:** 78.8% at 23:18 IST, up and down between 75 and 79 in the evening; the alert is at 82%. Plan it with C2.
+
+## 28 Dec 2026, 11:50 UTC (17:20 IST): the afternoon's four are live; Tuesday's heads
 
 Newer than the sections below where they differ.
 - **Main and live are 42717bc6e** (tree 31782a2d7), live since 17:07 IST: #2888, #2886, #2893, #2895. The 20 single row PRs they contain are closed. `ask_explain` is still off.
