@@ -362,16 +362,43 @@ def carry(d: F._Doc, text: str, period: str, src: str, key: str) -> str:
     return out
 
 
-def _trend(d: F._Doc, who: Dict[str, Any], kid: str, label: str) -> Optional[Dict[str, Any]]:
-    """A measure by quarter as the company printed it (FinLit's KPI registry: each value with the filing, page and line it was read from), for a
-    question that asks its trend ("the bank's credit cost trend"); the last five quarters held, oldest first. None when fewer than two are held."""
+_ASKS_TREND = re.compile(r"\btrend\w*\b|\bover (?:the )?(?:last|past)\b|\bby quarter\b|\bquarterly\b", re.I)
+
+
+def _by_quarter(who: Dict[str, Any], kid: str) -> List[Dict[str, Any]]:
+    """The last five quarters of a measure as the company printed them (FinLit's KPI registry), oldest first, each with its filing."""
     filed = (((who.get("registry") or {}).get("company") or {}).get("kpis") or {}) if isinstance(who.get("registry"), dict) else {}
     by_end: Dict[str, Dict[str, Any]] = {}
     for c in filed.get(kid) or []:
         doc = (c or {}).get("document") or {} if isinstance(c, dict) else {}
         if isinstance(c, dict) and c.get("value") is not None and c.get("periodEnd") and str(doc.get("link") or "").startswith("https://"):
             by_end.setdefault(str(c["periodEnd"]), c)
-    held = [by_end[k] for k in sorted(by_end)][-5:]
+    return [by_end[k] for k in sorted(by_end)][-5:]
+
+
+def _credit_first(d: F._Doc, who: Dict[str, Any]) -> str:
+    """The first half of "what is the credit cost trend, and what is guided" (BNK-10), in one short sentence: the newest quarter held beside the
+    oldest of the last five; that no quarter is held; or that it could not be read just now."""
+    held, short = _by_quarter(who, "credit_cost"), who.get("short") or who["name"]
+    if not held:
+        return f"FinLit couldn't read {F.whose(short)} credit cost by quarter just now. " if who.get("registry_broke") else f"FinLit doesn't hold {F.whose(short)} credit cost by quarter. "
+
+    def put(c: Dict[str, Any], cid: str) -> Tuple[str, str]:
+        doc = c["document"]
+        src = d.source(str(doc.get("title") or doc.get("kind") or "Company filing"), date=str(doc.get("filed") or "")[:10], page=doc.get("page"), link=doc["link"])
+        period = str(c.get("quarter") or c.get("period") or c["periodEnd"])
+        return "{" + str(d.put(cid, D.cell(float(c["value"]), "pct2", period, src))) + "}", period
+    now, when = put(held[-1], "credit.now")
+    if len(held) < 2:
+        return f"{F.whose(short)} credit cost was {now} in {when}. "
+    then, ago = put(held[0], "credit.then")
+    return f"{F.whose(short)} credit cost was {now} in {when}, against {then} in {ago}. "
+
+
+def _trend(d: F._Doc, who: Dict[str, Any], kid: str, label: str) -> Optional[Dict[str, Any]]:
+    """A measure by quarter as the company printed it (FinLit's KPI registry: each value with the filing, page and line it was read from), for a
+    question that asks its trend ("the bank's credit cost trend"); the last five quarters held, oldest first. None when fewer than two are held."""
+    held = _by_quarter(who, kid)
     if len(held) < 2:
         return None
     parts = []
@@ -525,6 +552,9 @@ def mend(quote: str, vocab: Dict[str, int]) -> str:
     return " ".join(out)
 
 
+_NO_DEAL = "didn't mention acquisitions"
+
+
 def _notes(subject: str, question: str, seen: Sequence[str], heading: str, whole: str = "") -> str:
     """What the call did not give of what was asked, said first in line one: the figure (MISSING), the second part of a two-part question (how
     the capex plan is funded), and guidance where guidance was asked and the management's words on the subject are of the quarter alone.
@@ -539,7 +569,7 @@ def _notes(subject: str, question: str, seen: Sequence[str], heading: str, whole
     elif no_figure:
         out.append(MISSING[subject][1])
     if subject == "volprice" and re.search(r"\bacquisitions?\b|\binorganic\b", question, re.I) and not _ACQUIRES.search(whole or " ".join(seen)):
-        out.append("didn't mention acquisitions")        # only when no one on the whole call did (as for funding)
+        out.append(_NO_DEAL)                             # only when no one on the whole call did (as for funding)
     horizon = _HORIZON.search(question)
     if subject == "capex" and horizon and not any(_FUTURE_TIME.search(t) and on_subject("capex", t) for t in seen):
         span = re.sub(r"^the next (\w+) years$", r"\1-year", horizon.group(0).lower()).replace("the coming years", "longer-term").replace("the medium term", "medium-term")
@@ -581,6 +611,19 @@ _JUDGES = re.compile(r"\b(?:strong\w*|weak\w*|robust|healthy|encouraging|steady|
 _TEMPERS = re.compile(r"\b(?:not|n't|but|although|though|only|slow\w*|weak\w*|soft\w*|muted|subdued|moderat\w*|challeng\w*|pressure|rather than)\b", re.I)
 # a second quote on the economy at large adds nothing to what the company said of its own business
 _MACRO = re.compile(r"\becono\w*|\bGDP\b|\bmacro\w*|\bgeopolitic\w*|\binterest rates?\b", re.I)
+
+
+# a price or a volume that moved, in the words of a call ("we took a price increase of 3%", "volumes grew 6%", "growth was led by volume")
+_CHANGE = r"(?:increas\w*|rais\w*|rose|risen|grew|grown|growth|hike\w*|cuts?|reduc\w*|declin\w*|fell|down|up|led|driven|higher|lower)"
+_MOVED = re.compile(rf"\b(?:pric(?:e|es|ing)|volumes?|realisations?|realizations?)\b[^.;]{{0,40}}\b{_CHANGE}\b|\b{_CHANGE}\b[^.;]{{0,30}}\b(?:pric(?:e|es|ing)|volumes?|realisations?|realizations?)\b", re.I)
+
+
+_OTHERS_PRICE = re.compile(r"\b(?:crop|farm|food|commodity|input|raw[- ]materials?|metal|steel|gold|silver|fuel|crude|oil|gas|coal|cotton|milk|share|stock)\s+prices?\b", re.I)
+
+
+def _moved(quote: str) -> bool:
+    """Whether a sentence tells of the company's own price or volume moving: not a crop's price, nor its share's."""
+    return bool(_MOVED.search(_OTHERS_PRICE.sub("", quote)))
 
 
 def _asked_word(subject: str, question: str) -> "re.Pattern[str]":
@@ -653,7 +696,7 @@ def _clause_with(quote: str, fig: str) -> str:
 
 
 def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[str, Any], also: Optional[Dict[str, Any]], notes: str,
-              first: Optional[Dict[str, Any]], src: str, mgmt: str = "", temper: Optional[Dict[str, Any]] = None) -> Tuple[str, bool]:
+              first: Optional[Dict[str, Any]], src: str, mgmt: str = "", temper: Optional[Dict[str, Any]] = None, most: int = 45) -> Tuple[str, bool]:
     """Line one, and whether it quotes the first quote (verdict `quoted`). What the call did not give comes first ("gave no figure for its
     market share", "gave no guidance on credit cost", "didn't say how its capex plan is funded"); then what was said, in the article's point, with
     the figure asked for as a cell; `also`: the point that answers a question's second part (how the capex plan is funded). Where the point would
@@ -661,7 +704,11 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
     a part too long is shortened at a clause, never dropped while a shorter form fits. "Gave no ..." is said of the whole call, so its subject is
     the management (`mgmt`), and the speaker who said the rest is named after it ("its chief financial officer said that ..."). `temper`: a later
     point of the management's that tempers the first ("steady rather than high growth"), told in the same line. On demand, a call that answers
-    with its order book alone is told so ("On demand, X's management pointed to its order book ...")."""
+    with its order book alone is told so ("On demand, X's management pointed to its order book ..."). Volume, price or acquisitions: what was said
+    of them is the answer, so it comes first and the one not mentioned after it (COM-10)."""
+    if subject == "volprice" and top and notes.endswith(_NO_DEAL):
+        told, quoted = _line_one(call, d, subject, said_by, top, also, notes.removesuffix(_NO_DEAL).removesuffix(" and "), first, src, mgmt, temper, most - 5)
+        return f"{told} The call {_NO_DEAL}.", quoted
     when, period = call.when(), call.quarter or day(call.day) or day(call.filed)
     mgmt = mgmt or said_by
     whose = mgmt[:-len(" management")] if mgmt.endswith(" management") else ""
@@ -714,14 +761,14 @@ def _line_one(call: "_Call", d: F._Doc, subject: str, said_by: str, top: Dict[st
         if clause and not clause_part and say_part and fig and _digits(fig) not in _digits(say_part):
             continue                                        # the point without its figure says less than the quote: not while a form with it fits
         line = compose(say_part, clause_part)
-        if words(line) <= 45:
+        if words(line) <= most:
             break
         if say_part:                                        # shorten the point at a clause before giving it up
-            room = 45 - words(compose("", clause_part) if clause_part else base + joiner)
+            room = most - words(compose("", clause_part) if clause_part else base + joiner)
             short = _fit(say_part, room - (words(f": in its words, it said \u201c{clause_part}\u201d") if clause_part else 0))
             if short and (not fig or clause_part or _digits(fig) in _digits(short) or not clause):
                 line = compose(short, clause_part)
-                if words(line) <= 45:
+                if words(line) <= most:
                     break
     quoted = "\u201c" in line
     head, _, tail = line.partition("\u201c")
@@ -738,9 +785,10 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     sections, words, heading = _subject(subject)
     name, short, sym = who["name"], who.get("short") or who["name"], who["symbol"]
     d = F._Doc(sym)
+    credit = _credit_first(d, who) if subject == "credit" and _ASKS_TREND.search(question) else ""       # the question's first half, from the filings
     raw = who.get("call")
     if not raw or len([p for p in raw.get("pages") or [] if _flat(p)]) <= 1:   # a cover letter alone (the transcript on the company's site) is not the call
-        return _not_held(d, who, heading)
+        return _not_held(d, who, heading, credit)
     call = _Call(raw, who.get("cards") or [])
     src = d.source(f"{name}: earnings call transcript", date=call.filed, link=call.link)
     role = call.speakers.roles
@@ -758,16 +806,16 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     spoken = [p["quote"] for p in call.search(words, role)] if subject != "general" else []
     if not found and spoken:                               # the management spoke of it, but no sentence of theirs answers it on its own
         lead = f"On {call.when()}, {F.whose(short)} management {_notes(subject, question, spoken, _subject(subject)[2], call.speakers.text) or 'gave no answer on ' + heading + ' that stands on its own'}."
-        return _close(d, who, "management", [{"kind": "verdict", "text": lead},
+        return _close(d, who, "management", [{"kind": "verdict", "text": credit + lead},
                                              {"kind": "scope", "text": f"{name}: {call.when()}, the whole transcript."}], src, short)
     if not found and subject != "general" and call.search(words, None):   # spoken of, but no sentence is surely the management's
         lead = (f"The call of {day(call.day) or day(call.filed)} speaks of {heading}, but FinLit can't tell from the transcript it holds whose words "
                 "they are, so it quotes none.")
-        return _close(d, who, "management", [{"kind": "verdict", "text": lead},
+        return _close(d, who, "management", [{"kind": "verdict", "text": credit + lead},
                                              {"kind": "scope", "text": f"{name}: {call.when()}, the whole transcript."}], src, short)
     if not found:                                         # the whole transcript searched: the subject is not in it
         lead = f"The call of {day(call.day) or day(call.filed)} doesn't mention {heading}: FinLit searched the whole transcript it holds."
-        return _close(d, who, "management", [{"kind": "verdict", "text": lead},
+        return _close(d, who, "management", [{"kind": "verdict", "text": credit + lead},
                                              {"kind": "scope", "text": f"{name}: {call.when()}, the whole transcript."}], src, short)
     for p in found:
         if "name" not in p:                                 # an article's point: its speaker read here; a search result keeps the one it settled on
@@ -788,6 +836,8 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     if ahead is not None and not _FORWARD.search(found[0]["quote"]):   # guidance asked: what the management said of the period ahead leads
         found.remove(ahead)
         found.insert(0, ahead)
+    if subject == "volprice":                              # a rise in price or in volume is the answer; demand that picked up is its background
+        found.sort(key=lambda p: not _moved(p["quote"]))
     found.sort(key=lambda p: D.words_in(p["quote"], {}) > QUOTE_WORDS)     # what can be quoted whole leads line one; the order kept otherwise
     if _ASKS_GUIDANCE.search(question) and not _FORWARD.search(found[0]["quote"]):
         ahead = next((p for p in found if _FORWARD.search(p["quote"]) and D.words_in(p["quote"], {}) <= QUOTE_WORDS), None)
@@ -821,7 +871,8 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
         blocks.append({"kind": "quote", "items": quotes})
     first = quotes[0] if quotes and quotes[0]["text"] == found[0]["quote"] else None
     top_src = d.source(f"{name}: earnings call transcript", date=call.filed, page=found[0]["page"], link=call.link)
-    line, quoted = _line_one(call, d, subject, lead_by, found[0], also, notes, first, top_src, f"{F.whose(short)} management", temper)
+    line, quoted = _line_one(call, d, subject, lead_by, found[0], also, notes, first, top_src, f"{F.whose(short)} management", temper, 45 - D.words_in(credit, d.cells))
+    line = credit + line
     blocks[0] = {"kind": "verdict", "text": line, **({"quoted": {"source": first["source"], "text": first["text"]}} if quoted and first else {})}
     table = _claims_table(d, who.get("claims") or [], call.link, words)
     if table:
@@ -851,7 +902,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
             _, by = _who(p["name"], role, short, bool(p.get("opening")))
             items.append({"claim": claim, "meaning": f"\u201c{p['quote']}\u201d ({by})" if plain else f"Their words, with figures, are on the page given in the source ({by}).",
                           "about": "said", "detail": True, "source": d.source(f"{name}: earnings call transcript", date=call.filed, page=p["page"], link=call.link)})
-    trend = _trend(d, who, "credit_cost", "Credit cost") if subject == "credit" and re.search(r"\btrend\b|\bover (?:the )?(?:last|past)\b|\bby quarter\b", question, re.I) else None
+    trend = _trend(d, who, "credit_cost", "Credit cost") if credit else None
     if trend:                                              # the question's other half: the trend, from the filings
         items.insert(0, trend)
     vol = _volume(d, who) if subject in ("demand", "volprice") else None
@@ -865,7 +916,7 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     return _close(d, who, "management", blocks, src, short)
 
 
-def _not_held(d: F._Doc, who: Dict[str, Any], heading: str) -> Optional[Dict[str, Any]]:
+def _not_held(d: F._Doc, who: Dict[str, Any], heading: str, credit: str = "") -> Optional[Dict[str, Any]]:
     """No call transcript read: the newest call filed (its link), and one line of what FinLit does hold for the question."""
     name, short = who["name"], who.get("short") or who["name"]
     card = next((c for c in who.get("cards") or [] if ((c.get("transcript") or {}).get("doc") or {}).get("link")), None)
@@ -877,12 +928,13 @@ def _not_held(d: F._Doc, who: Dict[str, Any], heading: str) -> Optional[Dict[str
     else:
         src = None
         lead = f"FinLit hasn't read a call of {name}: no transcript of one is held."
-    fig = _figures(d, who)
-    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}]
+    fig = _trend(d, who, "credit_cost", "Credit cost") if credit else None
+    fig = fig or _figures(d, who)
+    blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": credit + lead}]
     if fig:
-        blocks.append({"kind": "scope", "text": f"What FinLit does hold for {name}: its latest quarterly results."})
+        blocks.append({"kind": "scope", "text": f"What FinLit does hold for {name}: its credit cost by quarter." if fig["about"] == "trend" else f"What FinLit does hold for {name}: its latest quarterly results."})
         blocks.append({"kind": "points", "title": "What FinLit holds instead", "items": [fig, {"claim": f"The management's words on {heading} are in the call itself.",
-                       "meaning": "The exchange filing linked below holds it, or points to where it is published.", "about": "where"}]})
+                       "meaning": "The exchange filing linked below holds it, or points to where it is published." if src else "Companies file it with the exchange, or say there where it is published.", "about": "where"}]})
     if src is None and not fig:
         return None
     return _close(d, who, "management", blocks, src, short)
@@ -919,6 +971,7 @@ async def build(gw: Any, pool: Any, sym: str, question: str, levels: Sequence[st
     if asked(question) is None:
         return None
     c = await (read or A._company)(gw, sym, pool, levels=levels)       # answersend.build's one(): the plan's gate sees the company read
+    c["registry_broke"] = A._broke("kpi")
     c["call"] = (await A._calls(pool, [sym])).get(sym)
     c["cards"] = ((await A._read(gw, f"/api/concalls/company/{sym}", "The earnings calls")) or {}).get("items") or []
     c["claims"] = ((await A._read(gw, f"/api/stocks/{sym}/promises", "The promise tracker")) or {}).get("claims") or []
