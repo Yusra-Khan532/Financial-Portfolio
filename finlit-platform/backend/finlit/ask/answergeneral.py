@@ -1996,11 +1996,15 @@ _PAGE_HOLDS = (
     ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
      "Which industries lead and lag the average industry group are", "Sector Rotation",   # MKT-16: the page's yardstick, never the Nifty
      "/sectors/rotation", "Gold and Platinum plans", "FinLit doesn't hold each sector's strength against the Nifty; "),
-    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison of the large economies' growth is held, so the line stays honest, and
-    # names what FinLit does hold on India's growth: its GDP growth each quarter on the India macro insights page
-    ("macro_outlook", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
-     "India's GDP growth each quarter, real and nominal, is", "India macro insights", "/macro", "",
-     "FinLit doesn't hold a comparison of the large economies' growth; "),
+    # CTY-IN-01: the sweep (the coordinator, 28 Dec 2026, point 2) found the comparison held: FinLit Learn's "Global growth and China" page
+    # gives the IMF's forecasts and India's place among the major economies in its table, so that page is named, never "not held"
+    ("learn_docs", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
+     "The IMF's growth forecasts for the world, China and India, with where India stands among the major economies in its table, are",
+     "Global growth and China", "/learn/economy/global-growth-and-china", "", ""),
+    # FIS-14 (the same sweep): how the GST Council changes rates, and its latest meeting's changes FinLit records, are on Learn
+    ("learn_docs", r"\bGST council\b[^?]{0,80}\b(?:last|latest|recent|previous) meeting\b|\b(?:last|latest|recent) GST council meeting\b",
+     "How the GST Council changes rates, and the changes from the latest meeting FinLit records, are", "GST rates and the GST Council",
+     "/learn/economy/gst-rates-and-council", "", ""),
 )
 
 
@@ -2094,12 +2098,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     kind, name = "concept", subject
     page = page_holding(q)
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
-        sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
+        learn = page["to"].startswith("/learn/")                       # a dated Learn page: named as Learn's, never "kept up to date"
+        sid = made.source({"source": f"FinLit {'Learn' if learn else ''}: {page['label']}".replace(" :", ":"), "link": page["to"]})
         plan = f" (on the {page['plan']})" if page.get("plan") else ""
         named = re.match(r"(?:India|FinLit|SEBI|RBI|NSE|BSE)\b", page["what"])         # a name keeps its capital after "; " (CTY-IN-01)
         what = page["what"] if not page.get("before") or named else page["what"][:1].lower() + page["what"][1:]
-        blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} on FinLit's {page['label']} page{plan}, kept up to date: "
-                                              f"finlitventures.com{page['to']}.", "sources": [sid]}]
+        where = f"on FinLit Learn's page \"{page['label']}\"" if learn else f"on FinLit's {page['label']} page{plan}, kept up to date"
+        blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} {where}: finlitventures.com{page['to']}.", "sources": [sid]}]
         terms = []
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
