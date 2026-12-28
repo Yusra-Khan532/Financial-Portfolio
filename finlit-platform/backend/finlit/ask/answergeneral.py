@@ -243,7 +243,8 @@ _CONDITION = re.compile(r"^(?:but|except|unless|if|only|provided|subject to|up t
 
 _CITED = re.compile(r"\s?\(([^()]{3,90}?(?:\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* 20\d\d|\bread\b|\bprovisional\b)[^()]{0,40})\)"
                     r"(?=\.?$)")
-_CLAUSE_AT = re.compile(r"(?:,\s(?=(?:while|with|and|though|which|as|so|after|before|but)\b)|:\s|\s\u2014\s)")
+_CLAUSE_AT = re.compile(r"(?:,\s(?=(?:while|with|and|though|which|as|so|after|before|but)\b)|:\s|\s\u2014\s|"
+                        r"\s(?=(?:while|whereas)\s(?:the|its|their|his|her)\s))")     # M6-13: "... rose 12.7% while their net profit fell 8.6%"
 
 
 _STRONG_IF = re.compile(r"^(?:except|unless|only if|but only|provided|subject to|as long as|so long as|if)\b", re.I)
@@ -269,8 +270,15 @@ def _cut(sentence: str, question: str = "") -> Tuple[str, str]:
         head, tail = sentence[:at].rstrip(",:;— "), sentence[at:].lstrip(",:;— ").strip()
         if not head or not tail or len(head.split()) > LINE_ONE or re.search(r"\b(?:before|after) tax\b", tail, re.I):
             continue
-        if _CONDITION.match(tail) or any(_STRONG_IF.match(x.strip()) for x in re.split(r";\s|,\s|:\s", tail)):
+        contrast = re.match(r"(?:while|whereas)\s(?=(?:the|its|their|his|her)\s)", tail)
+        if not contrast and (_CONDITION.match(tail) or any(_STRONG_IF.match(x.strip()) for x in re.split(r";\s|,\s|:\s", tail))):
             continue                                              # a condition in the rest belongs to the claim: never cut before it
+        if re.search(r"\bwhat it holds$", head) or re.match(r"what it holds:", tail, re.I):
+            continue                                              # ladder.share_lead's "...; what it holds: <figure>" stays whole
+        if contrast:
+            tail = tail[contrast.end():]                          # "while their net profit fell 8.6%" -> "Their net profit fell 8.6%"
+        elif re.match(r"(?:as|because|since|though|although|after|before)\s", tail, re.I) and not sentence[at:at + 2].startswith(";"):
+            continue                                              # M6-13: "as one-time items ... offset growth" is no sentence alone
         if question and _answering(question, head) < want:
             continue                                              # the cut would leave a part asked in the rest
         if _COUNTED.search(head) and not _COUNTED.search(tail):

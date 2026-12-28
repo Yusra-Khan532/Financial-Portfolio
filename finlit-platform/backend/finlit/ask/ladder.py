@@ -5015,8 +5015,8 @@ def head_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]
     from .asksubject import head_noun, holds_head
     out, gone = list(lines), []
     head = head_noun(question)
-    if not head:
-        return out, gone
+    if not head or share_asked(question):
+        return out, gone                                      # M6-13: a share asked is placed by share_lead, never by a shared word
 
     def parts(x: str) -> Tuple[str, str]:
         cut = _cite_at(x)
@@ -5050,6 +5050,43 @@ def head_lead(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]
         out.pop(at)
         gone.append(lead)
     return _tidy_learn(out) if gone else out, gone
+
+
+_SHARE_ASK = re.compile(r"\b(?:what|how much|which)\s(?:share|part|portion|proportion|percentage|fraction)\sof\s((?:(?![?,]|\sand\s).){3,80}?)"
+                        r"\s(?:comes?|came|is|are|was|were)\s(from|in)\s((?:(?![?,]|\sand\s).){2,60}?)(?=[?,]|\sand\s|$)", re.I)
+_SHARE_FIGURE = re.compile(r"\d+(?:\.\d+)?\s?%[^.;]{0,60}\b(?:share|of\s(?:its|their|the)?\s?(?:revenue|sales|income|exports|output|profit))\b|"
+                           r"\bshare\b[^.;]{0,60}\d+(?:\.\d+)?\s?%", re.I)
+
+
+def share_asked(question: str) -> str:
+    """The share a question asks, said as a noun ("What share of Indian pharma companies' revenue comes from US generics?" -> "the share of
+    Indian pharma companies' revenue that comes from US generics"); "" when it asks none. Pure: tested."""
+    m = _SHARE_ASK.search(question or "")
+    return f"the share of {m.group(1).strip()} that {'comes from' if m.group(2).lower() == 'from' else 'is in'} {m.group(3).strip()}" if m else ""
+
+
+def share_lead(lines: Sequence[str], question: str) -> List[str]:
+    """M6-13 (the coordinator, 28 Dec 2026, point 3): asked a share (of revenue, of sales ...), a definition, risk or rule line never leads when
+    the share is not in it. When the leading line holds no share figure, line one says the share asked is not held, and the nearest line
+    that holds a share figure leads after that sentence, in the same line (else the leading line does); a risk or rule line leads only when
+    no other line holds a figure. Pure: tested."""
+    asked = share_asked(question)
+    out = list(lines)
+    at = next((i for i, x in enumerate(out) if x.startswith("- ") and not x.rstrip().endswith(":")), None)
+    if not asked or at is None or _SHARE_FIGURE.search(out[at][:_cite_at(out[at])]):
+        return out
+    body = lambda i: out[i][2:_cite_at(out[i])]                       # noqa: E731
+    near = next((i for i in range(at, len(out)) if out[i].startswith("- ") and _SHARE_FIGURE.search(body(i))), None)
+    if near is None and _RULE_LINE.search(out[at]):
+        near = next((i for i in range(at + 1, len(out)) if out[i].startswith("- ") and not _RULE_LINE.search(out[i])
+                     and re.search(r"\d", body(i))), None)
+    if near is not None and near != at:
+        out.insert(at, out.pop(near))
+    out[at] = f"- FinLit doesn't hold {asked}; what it holds: " + out[at][2:]     # one sentence: the cite stays with the held figure
+    return out
+
+
+_RULE_LINE = re.compile(r"(?:,\s|›\s)(?:risks?|rules?|regulation|policy)\b|\bas FinLit's Glossary defines it\b|^- [^:]{0,80}\bmeans\b", re.I)
 
 
 _FIG_YEAR = re.compile(r"(?<!Jan )(?<!Feb )(?<!Mar )(?<!Apr )(?<!May )(?<!Jun )(?<!Jul )(?<!Aug )(?<!Sep )(?<!Oct )(?<!Nov )(?<!Dec )"
@@ -5518,6 +5555,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines, off_head = head_lead(lines, question)                        # the asked head noun leads (run 7 B: yield, switch, KYC ...)
             lines = newest_year_leads(lines, question)                          # the newest held year leads (FIS-07)
             lines = answering_sentence_leads(lines, question)                   # the sentence that answers leads its line (run 8, FIS-07)
+            lines = share_lead(lines, question)                                 # a share asked and not held is said first (M6-13)
             not_asked = not_asked + company_lines + off_lead_lines + off_head
         if not_asked and not any(x.startswith("- ") for x in lines):
             if len(set(who)) == 1 and gw is not None:  # a company's own figures answer what its statements hold (COM-15: its debt), never "not held"

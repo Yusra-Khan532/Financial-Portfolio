@@ -1140,3 +1140,27 @@ def test_pft17_a_learn_page_asking_the_question_beats_the_card_and_an_impersonal
     said = "It depends on your deductions: at ₹15 lakh the regimes give the same tax with about ₹5.44 lakh of old-regime deductions."
     assert answer_line(said, q, q) == said                                  # "It depends": no subject stands for that "It"
     assert answer_line("It rose 8% in Q2.", "Old or new tax regime: which is better?", q) == ""     # a real "It" with no subject: no line
+
+
+def test_m6_13_a_share_asked_and_not_held_is_said_first_and_a_rule_line_never_leads():
+    # the coordinator (28 Dec 2026, point 3): the US generics share of pharma revenue is not held; a tariff rule never leads in its place
+    from finlit.ask import ladder
+    from finlit.ask.answergeneral import _cut
+    q = "What share of Indian pharma companies' revenue comes from US generics, and how has it changed?"
+    assert ladder.share_asked(q) == "the share of Indian pharma companies' revenue that comes from US generics"
+    assert ladder.share_asked("What share of capacity do the top five companies hold?") == ""
+    cite = " (FinLit Learn: Pharmaceuticals & Biotechnology › Key highlights · 28 Dec 2026, finlitventures.com/learn/sectors/healthcare/x#key)"
+    rule = ("- Pharmaceuticals & Biotechnology, Risks and who is most exposed: US tariff rules. The Section 232 tariff of 100% covers specified "
+            "patented drugs and leaves generics out." + cite)
+    held = "- Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%." + cite
+    out = ladder.share_lead(["From FinLit Learn:", rule, held], q)
+    assert out[1].startswith("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; what it holds: "
+                             "Revenue of the 25 largest drugmakers rose 12.7%") and out[2] == rule
+    lines, _ = ladder.head_lead(["From FinLit Learn:", held, rule], q)
+    assert lines[1] == held                                                 # "generics" in a rule line is no reason to lead
+    shared = "- Exports made up 41% of revenue in FY26." + cite
+    assert ladder.share_lead(["From FinLit Learn:", shared], "What share of Biocon's revenue comes from exports?")[1] == shared   # held: kept
+    head, tail = _cut("FinLit doesn't hold the share of X that comes from US generics; what it holds: Revenue of the 25 largest drugmakers rose "
+                      "12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%, as one-time items and lower US lenalidomide sales "
+                      "offset growth in India and contract work.", q)
+    assert head.endswith("to ₹1,04,943 Cr.") and tail.startswith("Their net profit fell 8.6%, as one-time items")   # never "As one-time ..." alone
