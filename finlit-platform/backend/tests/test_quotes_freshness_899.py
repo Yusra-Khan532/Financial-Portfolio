@@ -46,3 +46,30 @@ async def test_gather_reads_it(store):  # noqa: F811
     await livequote.save(store.redis, {"A": {"price": 10.0, "asOf": "2026-12-28T10:59:00+05:30"}})
     f = await gather(store, OPEN_NOW.astimezone(timezone.utc))
     assert f["live_newest"] is not None and f["live_newest"].isoformat().startswith("2026-12-28T10:59")
+
+
+# The coordinator, 28 Dec 2026: the newest trade time never moves back, so one bad stamp in the future from the provider would make frozen prices read
+# fresh for up to livequote.KEEP_S. A time more than AHEAD_S ahead of now is never noted, and a held one reads as none.
+NOW_UTC = datetime(2026, 12, 28, 6, 0, tzinfo=timezone.utc)      # 11:30 IST
+
+
+@pytest.mark.integration
+async def test_a_trade_time_in_the_future_is_never_noted(store):  # noqa: F811
+    good, bad = {"price": 10.0, "asOf": "2026-12-28T11:29:00+05:30"}, {"price": 11.0, "asOf": "2026-12-28T13:00:00+05:30"}
+    await livequote._note_newest(store.redis, [good, bad], now=NOW_UTC)
+    assert (await livequote.newest(store.redis, now=NOW_UTC)).isoformat().startswith("2026-12-28T11:29")
+    await livequote._note_newest(store.redis, [bad], now=NOW_UTC)                                   # only a bad stamp: nothing changes
+    assert (await livequote.newest(store.redis, now=NOW_UTC)).isoformat().startswith("2026-12-28T11:29")
+    near = {"price": 10.1, "asOf": "2026-12-28T11:30:50+05:30"}                                    # within a minute ahead (clocks differ): noted
+    await livequote._note_newest(store.redis, [near], now=NOW_UTC)
+    assert (await livequote.newest(store.redis, now=NOW_UTC)).isoformat().startswith("2026-12-28T11:30:50")
+
+
+@pytest.mark.integration
+async def test_a_held_future_time_reads_as_none_and_the_next_good_time_replaces_it(store):  # noqa: F811
+    await store.redis.set(livequote.NEWEST_KEY, "2026-12-28T13:00:00+05:30")                     # held from before this guard, or written by hand
+    assert await livequote.newest(store.redis, now=NOW_UTC) is None                                # never "fresh": freshness falls back to the listing
+    f = {"listing_newest": datetime(2026, 12, 28, 9, 6, tzinfo=IST), "live_newest": await livequote.newest(store.redis, now=NOW_UTC)}
+    assert quotes_newest(f, NOW_UTC) == f["listing_newest"]
+    await livequote._note_newest(store.redis, [{"price": 10.0, "asOf": "2026-12-28T11:20:00+05:30"}], now=NOW_UTC)
+    assert (await livequote.newest(store.redis, now=NOW_UTC)).isoformat().startswith("2026-12-28T11:20")   # an older good time replaces the bad one
