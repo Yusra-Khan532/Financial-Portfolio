@@ -35,9 +35,10 @@ CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 MINUS = "\u2212"
 RUPEE = "\u20b9"
+# Scope 1, 2 and 3 and CO2 are names, in that exact form only (the emissions answer; the coordinator's ruling, 28 Dec 2026)
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12]|Scope [123]|CO2)\b(?![.,]?\d|\s?%)", re.I)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12]|(?-i:Scope [123]|CO2))\b(?![.,]?\d|\s?%)", re.I)
 
 
 def is_private(doc: Any) -> bool:

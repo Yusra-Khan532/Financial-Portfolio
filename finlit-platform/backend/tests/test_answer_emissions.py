@@ -61,6 +61,12 @@ def test_only_how_much_it_emits_is_answered_here(q, yes):
     assert E.asked(q) is yes
 
 
+@pytest.mark.parametrize("text,fig", [("Scope 1 and Scope 2 together", None), ("Scope 3 is not read.", None), ("tonnes of CO2 equivalent", None), ("Scope 12 rose", "12"), ("Scope 1.5 rose", "1.5"),
+                                      ("Scope 1,200 rose", "1,200"), ("Scope 2% rose", "2%"), ("CO2 fell 12", "12"), ("scope for 3 more", "3"), ("scope 1 of the work", "1"), ("a scope of 2", "2")])
+def test_scopes_and_co2_are_names_in_their_exact_form_only(text, fig):
+    assert D.typed_figure(text) == fig
+
+
 class GW:
     app = None
 
