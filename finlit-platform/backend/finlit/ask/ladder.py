@@ -5605,8 +5605,8 @@ def degree_lead(lines: Sequence[str], question: str) -> List[str]:
     if not m or not adj:
         return out
     rest = said[m.end():]
-    nxt = re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", rest, maxsplit=1)
-    first, after = nxt[0], (nxt[1] if len(nxt) > 1 else "")
+    nxt = sentences(rest, "A-Z₹0-9", ".!?")                                  # one linear splitter (CodeQL, #2873)
+    first, after = (nxt[0] if nxt else ""), " ".join(nxt[1:])
     after = re.sub(r"(?:^|(?<=[.!?])\s)[^.!?]{1,300}…$", "", after).strip()  # a sentence cut off at the piece's length goes ("largest….")
     lv = _LEAVING.match(first)
     if lv:
