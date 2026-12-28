@@ -32,7 +32,8 @@
  },
  "questions": [
   "What are state development loans, and why do they yield more than G-secs?",
-  "How can I buy government bonds through RBI Retail Direct?"
+  "How can I buy government bonds through RBI Retail Direct?",
+  "What are the RBI's KYC rules for opening an account?"
  ],
  "ai_answers": [
   {
@@ -44,6 +45,11 @@
    "q": "How can I buy government bonds through RBI Retail Direct?",
    "a": "Open a free Retail Direct Gilt account at rbiretaildirect.org.in, then bid in the non-competitive segment of auctions or trade on NDS-OM, from ₹10,000.",
    "src": "From State development loans and RBI Retail Direct › RBI Retail Direct · RBI"
+  },
+  {
+   "q": "What are the RBI's KYC rules for opening an account?",
+   "a": "KYC (know your customer) means proving who you are and where you live, usually with a PAN and an officially valid document such as Aadhaar or a passport, before an account opens; FinLit holds no text of the RBI's KYC directions.",
+   "src": "From State development loans and RBI Retail Direct › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -167,11 +173,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about state development loans and RBI Retail Direct.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What are state development loans, and why do they yield more than G-secs?</summary><div><p>State development loans (SDLs) are bonds issued by India's state governments and auctioned by the RBI, and RBI studies find they yield more than central government securities mainly because they trade less and states borrow so much. In Apr–Sep 2026 their cut-off yields were on average 51 basis points above central government securities of similar maturity (RBI). The same studies find each state's own finances matter less to the gap.</p></div></details><details class=\"kd-dd\"><summary>How can I buy government bonds through RBI Retail Direct?</summary><div><p>Open a free Retail Direct Gilt account with the RBI at rbiretaildirect.org.in using a savings bank account in India, PAN, a KYC document, email and mobile number. Through it an individual bids in the non-competitive part of primary auctions of T-bills, central government securities and state development loans, or trades on NDS-OM, from ₹10,000.</p></div></details><details class=\"kd-dd\"><summary>Is there a fee for RBI Retail Direct?</summary><div><p>The RBI charges nothing to open or keep the account or to bid; the investor pays the payment gateway's charges. The markup paid with an auction bid is refundable, not a fee.</p></div></details><details class=\"kd-dd\"><summary>How much can one person put into a state development loan auction?</summary><div><p>Up to 1% of the notified amount in a single non-competitive bid; 10% of each SDL auction is kept for such bids (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do state development loans carry a central government guarantee?</summary><div><p>No explicit one. RBI research finds that investors behave as if the centre stood behind state debt, which it names as a reason states with different finances pay similar yields.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are state development loans, and why do they yield more than G-secs?</summary><div><p>State development loans (SDLs) are bonds issued by India's state governments and auctioned by the RBI, and RBI studies find they yield more than central government securities mainly because they trade less and states borrow so much. In Apr–Sep 2026 their cut-off yields were on average 51 basis points above central government securities of similar maturity (RBI). The same studies find each state's own finances matter less to the gap.</p></div></details><details class=\"kd-dd\"><summary>How can I buy government bonds through RBI Retail Direct?</summary><div><p>Open a free Retail Direct Gilt account with the RBI at rbiretaildirect.org.in using a savings bank account in India, PAN, a KYC document, email and mobile number. Through it an individual bids in the non-competitive part of primary auctions of T-bills, central government securities and state development loans, or trades on NDS-OM, from ₹10,000.</p></div></details><details class=\"kd-dd\"><summary>Is there a fee for RBI Retail Direct?</summary><div><p>The RBI charges nothing to open or keep the account or to bid; the investor pays the payment gateway's charges. The markup paid with an auction bid is refundable, not a fee.</p></div></details><details class=\"kd-dd\"><summary>How much can one person put into a state development loan auction?</summary><div><p>Up to 1% of the notified amount in a single non-competitive bid; 10% of each SDL auction is kept for such bids (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do state development loans carry a central government guarantee?</summary><div><p>No explicit one. RBI research finds that investors behave as if the centre stood behind state debt, which it names as a reason states with different finances pay similar yields.</p></div></details><details class=\"kd-dd\"><summary>What are the RBI's KYC rules for opening an account?</summary><div><p>KYC (know your customer) means proving who you are and where you live, usually with a PAN and an officially valid document such as Aadhaar or a passport, before an account opens; FinLit holds no text of the RBI's KYC directions. Banks and other lenders the RBI regulates must identify each customer, check the documents and keep the records; a customer's KYC record can be held in the central KYC registry (CKYC) so that it need not be repeated with every institution, and video KYC lets the check be done online. RBI Retail Direct, explained in the rest of the answers, asks for CKYC or video KYC when a gilt account is opened. What to watch: the institution's KYC request and the documents it lists.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 261
+   "words": 396
   },
   {
    "no": 10,

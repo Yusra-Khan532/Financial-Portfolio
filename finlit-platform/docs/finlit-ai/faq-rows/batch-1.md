@@ -7,7 +7,7 @@ Page: B42, /learn/economy/central-bank-meetings-and-neutral-rate
 
 Monetary policy is the central bank's setting of interest rates and money to steer inflation; fiscal policy is the government's choice of spending, taxes and borrowing. In India the RBI's Monetary Policy Committee sets the repo rate, 6.00% from 4 Dec 2026, to keep inflation at its 4% target, and the Centre sets its deficit in the Union Budget, 4.3% of GDP for 2026-27 (1 Feb 2026). The two meet in the bond market: a larger deficit means more government borrowing, which the RBI's rate decisions have to allow for. What to watch: the MPC's resolutions and the Budget's deficit target.
 
-## PRT-16: Is it better to stay invested or move to cash before a correction?
+## PRT-16: What happens to returns if an investor moves to cash before a correction instead of keeping the money in the market?
 Page: B59, /learn/economy/missing-the-markets-best-days
 
 Moving to cash before a correction pays only if both the exit and the return are timed well, and FinLit's Nifty 50 figures show what missing the market's best days cost. From 22 Dec 2021 to 22 Dec 2026 the index rose 50.2%, but only 11.3% without its 10 best days, and it fell 10.2% without its 20 best. Six of the 10 best days came within five trading days of one of the 10 worst, so the days a cash holder misses tend to come just after the falls being avoided. These are price returns: they leave out dividends, taxes and the interest cash would have earned. What to watch: how often the index falls 10% or more, on the page on corrections.

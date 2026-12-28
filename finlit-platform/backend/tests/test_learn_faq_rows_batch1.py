@@ -15,7 +15,7 @@ ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should inve
 # id, page, the member's question, and a phrase the first sentence must carry (its subject)
 ROWS = [
     ("EDU-20", "B42", "What is the difference between monetary and fiscal policy?", "Monetary policy is"),
-    ("PRT-16", "B59", "Is it better to stay invested or move to cash before a correction?", "Moving to cash before a correction"),
+    ("PRT-16", "B59", "What happens to returns if an investor moves to cash before a correction instead of keeping the money in the market?", "Moving to cash before a correction"),
     ("PRT-07", "B91", "Am I over-concentrated if one stock is 30% of my portfolio?", "One stock at 30%"),
     ("REG-07", "B44", "What must a listed company disclose to the exchange, and how fast (LODR)?", "A listed company must tell the stock exchanges"),
     ("BND-04", "B92", "Why do bond prices fall when yields rise?", "A bond's price falls when yields rise"),
