@@ -4902,6 +4902,32 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
     return out, gone
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹$])")
+_HELD_FIGURE = re.compile(r"\d[\d,.]*\s?%|[₹$€£]\s?\d|\b\d[\d,.]*\s?(?:bn|billion|million|trillion|crore|cr|lakh|tonnes|points|times)\b", re.I)   # a year alone is no figure
+
+
+def held_sentence(question: str, text: str) -> str:
+    """The sentence of a FAQ answer that holds the asked head noun (asksubject.head_noun, every word of it) with a figure, within 45 words
+    (WRITER, the coordinator's point 3, 28 Dec 2026: XIM-02 asked how India's services exports grew; an IT-exports FAQ, read as off the
+    subject, answers "Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%"); "" for none. Pure: tested."""
+    from .asksubject import head_noun
+    head = head_noun(question)
+    words = [w.lower() for w in re.findall(r"[A-Za-z0-9&]+", head)]
+    if not words:
+        return ""
+    body = re.sub(r"^\*\*[^*]{2,300}\*\*\s*", "", " ".join(str(text or "").split()))
+    parts = [c for sent in _SENTENCE_END.split(body) for c in (re.split(r";\s+(?:and\s+)?", sent) if len(sent.split()) > 45 else [sent])]
+    for sent in parts:
+        sent = sent.strip().rstrip(";")
+        sent = (sent[:1].upper() + sent[1:]) if sent[:1].islower() else sent
+        sent = sent if sent.endswith((".", "!", "?")) or not sent else sent + "."
+        low = sent.lower()
+        if all(re.search(rf"\b{re.escape(w)}\b", low) for w in words) and _HELD_FIGURE.search(sent) and len(sent.split()) <= 45 \
+                and not sent.rstrip().endswith("?"):
+            return sent.strip()
+    return ""
+
+
 def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
     """The one FAQ-lead rule (faqlead.faq_lead, WRITER's, the coordinator's ruling of 27 Dec 2026) on every Learn FAQ line, since the composer may
     lead with any of them: "straight" keeps only the pair asked, under its question (no other question's pair: the coordinator's rule 4);
@@ -4913,7 +4939,9 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
     gone: List[str] = []
     seen = False
     facts_before = False
+    kept_faq = False                                      # a FAQ line kept above (every one before taken out: the next still leads)
     for line in lines:
+        kept_faq = kept_faq or bool(out and faq_question_of(out[-1]) is not None)
         if faq_question_of(line) is None:
             out.append(line)
             facts_before = facts_before or (line.startswith("- ") and not line.rstrip().endswith(":"))
@@ -4930,7 +4958,10 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
             how = "straight"                              # the FAQ asks a part of what was asked, in other words: shown straight, no frame
         first = not seen and not facts_before             # the line that leads: no fact line above it
         seen = True
-        if how == "off":
+        held = held_sentence(question, line[2:cut]) if how == "off" and not facts_before and not kept_faq else ""
+        if held:                                          # point 3 (XIM-02): an off pair whose answer holds the asked subject with a figure
+            out.append("- " + held + " " + ANSWERED_AS.format(ask=faq_question_of(line) or "") + cite)   # leads by that sentence, framed
+        elif how == "off":
             gone.append(line)
         elif how == "closest_question" and pair and first and answer_line(unframed(pair["a"]), pair["q"]):
             said = answer_line(unframed(pair["a"]), pair["q"]).rstrip()          # the coordinator (27 Dec 2026): line one is the answer, with its

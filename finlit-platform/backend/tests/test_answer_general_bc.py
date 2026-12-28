@@ -1025,3 +1025,32 @@ def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held()
     assert out[0].startswith("- Foreign portfolio investors' net equity investment by sector, Jul–Sep 2026 (2 of its 6 fortnights held)")
     assert "net selling was in Financial Services (₹6,200 Cr)" in out[0] and "net buying in Healthcare (₹1,500 Cr)" in out[0] and "IT" not in out[0]
     assert out[1].startswith("- Domestic institutions' buying and selling is not published by sector")
+
+
+def test_an_off_pair_whose_answer_holds_the_asked_subject_with_a_figure_leads_by_that_sentence():
+    # the coordinator's point 3 (XIM-02): an IT-exports FAQ, read as off the subject, holds the services-exports figure asked
+    from finlit.ask.asksubject import head_noun
+    from finlit.ask.ladder import faq_lead_lines, held_sentence
+    assert head_noun("How did India's services exports grow this year?") == "services exports"
+    # a list of subjects has no one head (M6-16: "passenger vehicle, two-wheeler and tractor volumes")
+    assert head_noun("How did passenger vehicle, two-wheeler and tractor volumes grow in the latest quarter, and who gained market share?") != "tractor volumes"
+    line = ("- **Are India's IT exports still growing?** Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and "
+            "software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn: Information Technology › "
+            "Questions people ask › Are India's IT exports still growing? · 2026-12-20, finlitventures.com/learn/sectors/information-technology#faq)")
+    out, gone = faq_lead_lines(["From FinLit Learn:", line], "How did India's services exports grow this year?")
+    assert out[1].startswith("- Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%") and not gone
+    assert 'FinLit answers this as: "Are India\'s IT exports still growing?"' in out[1]
+    # near misses: a subject the answer never names with a figure; a sentence that is a question
+    assert held_sentence("What is the Nifty's P/E?", line[2:]) == ""
+    assert held_sentence("How did services exports grow?", "**Q?** Did services exports grow in 2026? Yes.") == ""
+
+
+def test_a_year_alone_is_no_held_figure_and_a_long_sentence_is_read_by_its_clauses():
+    from finlit.ask.ladder import held_sentence
+    imf = ("**Is global government debt becoming a problem?** The IMF and the ECB both said in late 2026 that high and rising government debt is "
+           "pushing up long-term bond yields; FinLit makes no judgement of its own.")
+    assert held_sentence("What is India's general government debt to GDP?", imf) == ""
+    long = ("Pressures: inflation rose from 6.09% in October, with the CPI's food and beverages group at 8.64% in November (MoSPI); the current "
+            "account deficit was 2.0% of GDP in Jul–Sep; general government debt was 84.3% of GDP in 2025 (IMF); and India imports most of the crude "
+            "it uses, so oil prices weigh on the import bill.")
+    assert held_sentence("What is India's general government debt to GDP?", long) == "General government debt was 84.3% of GDP in 2025 (IMF)."

@@ -233,6 +233,9 @@ _HEAD_SHAPES = (
     (re.compile(r"^(?:what|how much)\s(?:share|part|portion|proportion|percentage|fraction)\sof\s.{2,120}?\s(?:comes?|came)\sfrom\s(.{2,120})$", re.I),
      "np"),
     (re.compile(r"^why\s(?:is|are|was|were|has|have|had)\s(.{2,60}?)\s[a-z]{3,30}ing\b", re.I), "np"),
+    # point 3 (XIM-02): "How did India's services exports grow this year" asks the services exports
+    (re.compile(r"^how\s(?:did|do|does)\s((?:(?!,|\sand\s|\sor\s).){2,80}?)\s(?:grow|grown|rise|risen|fall|fallen|change|changed|move|moved|perform|performed|"
+                r"trend|trended|fare|fared)\b", re.I), "np"),
     (re.compile(r"^(?:what|which)\s(?:is|are|was|were)\s(.{2,200})$", re.I), "np"),          # "What is the US 10-year Treasury yield"
     (re.compile(r"^(?:what|which)\s(?:does|do|did)\s(.{2,120}?)\s(?:mean|show|measure|tell|say|cover)\b", re.I), "np"),   # "What does CBAM mean"
     (re.compile(r"^(?:compare|chart|list|show|plot|rank)\s(.{2,200})$", re.I), "np"),        # "Compare the distribution yields of ..."
