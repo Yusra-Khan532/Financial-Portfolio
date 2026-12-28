@@ -107,6 +107,26 @@ def _no_made_up_company_list_left():
         companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
 
 
+@pytest.fixture(autouse=True)
+def _answer_documents_keep_to_the_rules(request, monkeypatch):
+    """Every valid document an answer test builds is held to answer_rules.py, not only the samples: the rows of a short table, the source names."""
+    if not request.node.path.name.startswith("test_answer_"):
+        yield
+        return
+    from answer_rules import faults
+    from finlit.ask import answerdoc
+    whole, found = answerdoc.validate, []
+
+    def watched(doc, *a, **k):
+        out = whole(doc, *a, **k)
+        if not out and isinstance(doc, dict):
+            found.extend(faults(doc))
+        return out
+    monkeypatch.setattr(answerdoc, "validate", watched)
+    yield
+    assert not found, sorted(set(found))
+
+
 # Kept clean answers carried between CI shards and runs (22 Dec 2026): LEARN_CLEAN_CACHE names a gzip JSON file {"key": ..., "entries": {sha256 of
 # the text: answer}} that the shards restore before the tests and save after (actions/cache in platform-ci.yml). Its "key" is the sha256 of the code
 # that makes the answer (learn/sanitize.py and learn/content.py, the only inputs besides the text: sanitize imports only the standard library and

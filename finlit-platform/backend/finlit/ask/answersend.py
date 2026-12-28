@@ -20,6 +20,7 @@ from typing import (
     List,
     Optional,
     Sequence,
+    Tuple,
 )
 
 from starlette.responses import StreamingResponse
@@ -32,7 +33,9 @@ from . import (
     answerconcept,
     answerdebt,
     answerdoc,
+    answerfacts,
     answerfill,
+    answerfund,
     answergate,
     answerheld,
     answerholders,
@@ -46,6 +49,7 @@ from . import (
     answerseries,
     answerreport,
     answerrsi,
+    answersaid,
     answersector,
     answersplit,
     answertopic,
@@ -58,7 +62,7 @@ from . import (
 )
 
 log = logging.getLogger("finlit.ask")
-FILLED = ("report", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held", "peers")
+FILLED = ("report", "management", "measure", "advice", "concept", "results", "comparison", "overview", "change", "lately", "move", "valuation", "holders", "sector", "held", "peers")
 # held (27 Dec 2026, the coordinator): "why did it move" waits until its Nifty line is proven on the stored index. Off, the text answers alone.
 MOVE_ON = False
 READ_SECONDS = 8.0         # the document's reads, from the start of the answer
@@ -91,7 +95,7 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
 
 
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None, levels: Sequence[str] = ("free",),
-                tier: str = "gold", showcase: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+                tier: str = "gold", showcase: Sequence[str] = (), page: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed.
     `tier`, `showcase`: the member's access tier and the companies open to everyone, for the line on what the plan leaves out (answergate); what the
     plan leaves out is already gone from every read."""
@@ -115,6 +119,16 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             doc = await build(gw, re.sub(r"\btata motors\b", MEANT["TMCV"], question, flags=re.I), page_symbol, pool, levels, tier, showcase)
             if doc:
                 return doc
+    # a fund, two funds' overlap, the funds that hold the page's stock, an ETF's price: before the company routes, which read "HDFC Flexi Cap"
+    # as HDFC Bank. No document from it: none at all, never a company's
+    # `page`: the page the member asks from, so "this fund" on /funds/<code> is that fund; "which funds hold Titan" is Titan's, named or the page's
+    ask = answerfund.asked(question, named[0] if len(named) == 1 else page_symbol, page)
+    if ask:
+        doc = await answerfund.build(gw, pool, ask, question, page_symbol, levels, page=page)
+        faults = answerdoc.validate(doc) if doc else []
+        if faults:
+            log.warning("ask: the fund document is not sent: %s", "; ".join(faults[:3]))
+        return answerdoc.with_sources(doc) if doc and not faults else None
     if not named:                                          # a sum, or a figure read again and again: no company is in it
         doc = await _worked(gw, question, page_symbol)
         if doc:
@@ -180,6 +194,15 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         behind = None
     if behind and not answerplan.elsewhere(question):      # what makes its ROE, how long customers take to pay, its cash, how it earns
         plan = {"type": "held", "blocks": (), "sides": ("", "")}
+    # what the management said (ask/answersaid.py, task #938): asked() widens the planner's "management" to capex funding, volume or price, share;
+    # a question the plan gives to results, overview, advice or measure stays theirs
+    if len(named) < 2 and (named or page_symbol) and (plan is None or plan["type"] == "management") and answersaid.asked(question):
+        plan = {"type": "management", "blocks": (), "sides": ("", "")}
+    fact = answerfacts.asked(question) if len(named) == 1 or (not named and page_symbol and answerfacts.page_meant(question)) else None
+    if fact:                                               # one company's facts (its segments, dates, risks, auditor ...): their own document
+        doc = await _facts(gw, pool, named, page_symbol, question, fact, levels, tier, one)
+        if doc:
+            return doc
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
@@ -200,6 +223,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+    elif plan["type"] == "management":                     # what the management said (ask/answersaid.py, task #938)
+        doc = await answersaid.build(gw, pool, syms[0], question, levels, one) if len(syms) == 1 else None
     elif plan["type"] == "held":
         doc = answerheld.make(behind or "", await one(gw, syms[0], pool, ratios=True, levels=levels), levels, question) if len(syms) == 1 else None
     elif plan["type"] == "holders":
@@ -325,6 +350,204 @@ async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any
         return await (gw.json(path, params, subject=subject) if params else gw.json(path, subject=subject))
     except Exception:                                      # noqa: BLE001
         return None
+
+
+_STORE_ASKS = frozenset({"dates", "pay", "risks", "redflags", *answerfacts.ASKS})       # what needs FinLit's own documents and filings, not a route
+
+
+async def _kpi_block(pool: Any, sym: str) -> Optional[Dict[str, Any]]:
+    """The company's block of FinLit's KPI registry (kpireg.service.company_table), or None when it cannot be read: the plain path answers."""
+    from ..kpireg import service as KS
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            return await KS.company_table(conn, sym)
+    except Exception:                                      # noqa: BLE001 (the plain path answers)
+        log.warning("ask: the KPI registry block of %s is not read", sym, exc_info=True)
+        return None
+
+
+async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any]]:
+    """The company's documents and filings an answer of answerfacts reads: its newest checked annual report, results filing and call (each
+    with its pages' text), its exchange filings of the last two years, the first day FinLit holds a filing of it, the last day filings were
+    read, and its results calendar. None when they cannot be read: the answer is then left to the plain path, never "not read"."""
+    from datetime import timedelta
+
+    from ..calendars import SOURCE_RESULTS, today_ist
+    from ..myinvest.week import FILING_SOURCE
+    if pool is None:
+        return None
+
+    def js(v: Any, empty: Any) -> Any:
+        return v if isinstance(v, (dict, list)) else json.loads(v or json.dumps(empty))
+    today, out = today_ist(), {}
+    try:
+        async with pool.acquire() as conn:
+            for key, kind in (("annual", "Annual report"), ("results", "Results filing"), ("call", "Call transcript")):
+                r = await conn.fetchrow("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
+                                        "WHERE a.symbol = $1 AND a.kind = $2 AND a.status = 'ok' AND a.filed IS NOT NULL ORDER BY a.filed DESC LIMIT 1", sym, kind)
+                out[key] = {"kind": kind, "filed": r["filed"].isoformat(), "link": r["link"], "article": js(r["article"], {}), "pages": js(r["pages"], [])} if r else None
+            rows = await conn.fetch("SELECT item_date, title, line, category, lead, link FROM feed_items WHERE symbol = $1 AND source = $2 AND item_date BETWEEN $3 AND $4 "
+                                    "ORDER BY item_date DESC, id DESC LIMIT 400", sym, FILING_SOURCE, today - timedelta(days=730), today)
+            out["filings"] = [dict(x) for x in rows]
+            out["filings_since"] = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE symbol = $1 AND source = $2", sym, FILING_SOURCE)
+            out["filed_to"] = await conn.fetchval("SELECT max(item_date) FROM feed_items WHERE auto AND source = $1 AND item_date BETWEEN $2 AND $3",
+                                                  FILING_SOURCE, today - timedelta(days=30), today)
+            if fact == "dates":
+                out["calendar"] = [x["item_date"] for x in await conn.fetch("SELECT DISTINCT item_date FROM feed_items WHERE kind = 'result' AND symbol = $1 "
+                                                                              "AND source = $2 AND item_date >= $3", sym, SOURCE_RESULTS, today - timedelta(days=400))]
+    except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
+        log.info("ask: the documents of %s are not read (%s)", sym, type(e).__name__)
+        return None
+    return out
+
+
+GROUP_TOP = 10                                             # the ten largest by market value in the basic industry (and the company asked about)
+GROUP_AT_ONCE = 3                                          # at most three of those reads at a time, on the 2 GB server
+GROUP_KEEP_S = 86400                                       # the group's figures are kept a day in the shared cache, by basic industry
+GROUP_KEY = "ask:facts:group:v2:"                         # public figures only: no person and no plan in it (the financials route is the same for every plan)
+
+
+def _redis(gw: Any) -> Any:
+    return getattr(getattr(getattr(getattr(gw, "app", None), "state", None), "store", None), "redis", None)
+
+
+async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
+    """The listed companies FinLit's own classification puts in the company's basic industry: the ten largest by market value (the latest
+    score's, the company page's own figure), and the company itself when it isn't among them; each with its revenue from operations for the
+    company's newest financial year (the group's accounts where it files them, else its own), largest first:
+    {"industry", "rows", "largest": more than ten in the industry, "added": the company itself added, "left_out": [names]}. A member without
+    that year is left out and named; None (no group) when the company itself lacks it or fewer than four are left. Read three at a time and
+    kept a day in the shared cache by basic industry (and the company added)."""
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            got = await conn.fetch(
+                """SELECT k.symbol, k.basic_industry, s.market_cap FROM company_classification k
+                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = k.symbol AND model = 'v1' ORDER BY updated_at DESC LIMIT 1) s ON true
+                   WHERE k.basic_industry = (SELECT basic_industry FROM company_classification WHERE symbol = $1 AND basic_industry IS NOT NULL LIMIT 1)""", sym)
+    except Exception as e:                                 # noqa: BLE001 (the answer then says market share is not held, without a group)
+        log.info("ask: the listed group of %s is not read (%s)", sym, type(e).__name__)
+        return None
+    caps: Dict[str, float] = {}
+    for r in got:
+        s_ = str(r["symbol"]).upper()
+        cap = r.get("market_cap") if hasattr(r, "get") else r["market_cap"]
+        caps[s_] = max(caps.get(s_, -1.0), float(cap) if cap is not None else -1.0)
+    if len(caps) < answerfacts.PEERS_MIN or sym not in caps:
+        return None
+    ranked = sorted(caps, key=lambda s_: (-caps[s_], s_))
+    members = ranked[:GROUP_TOP]
+    added = sym not in members
+    if added:
+        members = members + [sym]
+    industry = str(got[0]["basic_industry"])
+    redis = _redis(gw)
+    key = GROUP_KEY + re.sub(r"[^a-z0-9]+", "-", industry.lower()).strip("-") + (f":{sym.lower()}" if added else "")
+    if redis is not None:
+        try:
+            kept = await redis.get(key)
+            if kept:
+                group = json.loads(kept)
+                if sorted(group.get("members") or []) == sorted(members):
+                    return group
+        except Exception as e:                             # noqa: BLE001 (read afresh)
+            log.info("ask: the kept group is not read (%s)", type(e).__name__)
+    gate = asyncio.Semaphore(GROUP_AT_ONCE)
+
+    async def fin_of(s_: str) -> Any:
+        async with gate:
+            return await _read(gw, f"/api/stocks/{s_}/financials", "The financial statements")
+    fins = dict(zip(members, await asyncio.gather(*(fin_of(s_) for s_ in members))))
+
+    def newest(fin: Any) -> Optional[Tuple[str, float, str]]:
+        """(year, revenue, basis) of the newest financial year, or None."""
+        if not isinstance(fin, dict):
+            return None
+        meta, pl = fin.get("meta") or {}, (fin.get("yearly") or {}).get("pl") or {}
+        years = [(i, p) for i, p in enumerate(pl.get("periods") or []) if p and str(p).upper() != "TTM"]
+        if meta.get("statement") not in ("consolidated", "standalone") or not years:
+            return None
+        i, period = years[-1]
+        rev = answerfill._at(pl.get("rows") or {}, "revenue", i)
+        return (str(period), float(rev), meta["statement"]) if rev is not None and rev > 0 else None
+    own = newest(fins.get(sym))
+    if own is None:                                        # never a group without the company asked about
+        return None
+    rows, left = [], []
+    for s_ in members:
+        got_ = newest(fins.get(s_))
+        name = _name(None, s_, await _listed(gw, s_))
+        if got_ is None or got_[0] != own[0]:
+            left.append(name)
+            continue
+        rows.append({"symbol": s_, "name": name, "revenue_cr": got_[1], "period": got_[0], "basis": got_[2], "link": f"/stocks/{s_}#financials"})
+    if len(rows) < answerfacts.PEERS_MIN:
+        return None
+    group = {"industry": industry, "rows": sorted(rows, key=lambda r: -r["revenue_cr"]), "largest": len(caps) > GROUP_TOP, "added": added,
+             "left_out": left, "members": members}
+    if redis is not None:
+        try:
+            await redis.set(key, json.dumps(group), ex=GROUP_KEEP_S)
+        except Exception as e:                             # noqa: BLE001 (it is read afresh next time)
+            log.info("ask: the group is not kept (%s)", type(e).__name__)
+    return group
+
+
+async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional[str], question: str, fact: str, levels: Sequence[str], tier: str,
+                 one: Callable[..., Awaitable[Dict[str, Any]]]) -> Optional[Dict[str, Any]]:
+    """The document of answerfacts for one company's question, with the reads it needs and only those, a part the plan leaves out never read;
+    None when the company or a read it can't stand without is missing, so the plain path answers."""
+    from ..calendars import today_ist
+    sym = named[0] if named else ""
+    if not sym and page_symbol:                            # the page's company as FinLit's own list writes it, never as sent
+        _, known = await companies.load(gw)
+        sym = next((s for s in known if s.upper() == str(page_symbol).upper()), "")
+    if not sym:
+        return None
+    c = await one(gw, sym, pool, more={"institutions": "holders", "dates": "dividends"}.get(fact, ""), levels=levels)
+    who: Dict[str, Any] = dict(c)
+    # whether it is a group: the statements FinLit holds for it (the provider's own basis, not the one asked for) are consolidated only when the
+    # company files them, so it has subsidiaries or associates; standalone alone, it has none; unknown otherwise
+    basis = str(((c.get("fin") or {}).get("meta") or {}).get("statement") or "")
+    who["subsidiaries"] = {"consolidated": True, "standalone": False}.get(basis)
+    if fact in _STORE_ASKS:
+        store = await _facts_store(pool, sym, fact)
+        if store is None:
+            return None
+        who.update(store)
+    if fact == "mix":
+        who["mix"] = await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}")
+        if who["mix"] is None:
+            return None
+        who.update({k: v for k, v in ((await _facts_store(pool, sym, fact)) or {}).items() if k in ("results", "call")})
+    elif fact == "share":
+        who["main"] = answerfacts.main_part(await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}"))
+        who["group"] = await _peer_group(gw, pool, sym) if not (who["main"].get("held") and (who["main"].get("share") or 0) < answerfacts.MAIN_MIN) else None
+    elif fact == "insiders":
+        body = await _read(gw, f"/api/insider/{sym}", "The insider trades")
+        if not isinstance(body, dict):
+            return None
+        who["insider"], who["insider_since"] = body, body.get("since")
+    elif fact == "volatility":
+        if answerfacts.opens(tier, answerfacts.STATS_GATE):
+            who["stats"] = await _read(gw, f"/api/stocks/{sym}/stats", "The price statistics")
+        if answerfacts.opens(tier, answerfacts.BETA_GATE):
+            who["prism"] = await _read(gw, "/api/prism/reports/latest", f"FinLit Prism for {sym}", {"symbol": sym})
+    elif fact == "redflags" and answerfacts.opens(tier, answerfacts.CHECKS_GATE):
+        who["checks"] = await _read(gw, f"/api/stocks/{sym}/checks", "The accounting checks")
+    elif fact in answerfacts.BANK_KPIS:                    # a bank's own CASA, CRAR and CET1, from the KPI registry (public, the company page's figures)
+        who["kpi"] = await _kpi_block(pool, sym)
+        if not who["kpi"]:
+            return None
+    doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
+    doc = answersplit.told(doc, sym)                       # a company split from another says so in one line, as every answer does
+    faults = answerdoc.validate(doc) if doc else []
+    if faults:
+        log.warning("ask: the facts document is not sent: %s", "; ".join(faults[:3]))
+    return answerdoc.with_sources(doc) if doc and not faults else None
 
 
 # since the Tata Motors demerger the commercial vehicle company carries the old name alone: told apart by what it makes

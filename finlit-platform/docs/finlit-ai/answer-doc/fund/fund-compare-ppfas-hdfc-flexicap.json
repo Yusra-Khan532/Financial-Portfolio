@@ -1,0 +1,513 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "a.r1y": {
+   "value": 0.31,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.3%"
+  },
+  "a.g1y": {
+   "value": -4.61,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "−4.6%"
+  },
+  "a.m1y": {
+   "value": 4.9,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "4.9%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "a.r1y",
+     "a.g1y"
+    ]
+   }
+  },
+  "a.r3y": {
+   "value": 11.14,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.1%"
+  },
+  "a.g3y": {
+   "value": 0.0,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "0.0%"
+  },
+  "a.m3y": {
+   "value": 11.1,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.1%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "a.r3y",
+     "a.g3y"
+    ]
+   }
+  },
+  "a.r5y": {
+   "value": 12.34,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.3%"
+  },
+  "a.g5y": {
+   "value": 0.19,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "0.2%"
+  },
+  "a.m5y": {
+   "value": 12.2,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.2%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "a.r5y",
+     "a.g5y"
+    ]
+   }
+  },
+  "a.ter": {
+   "value": 0.68,
+   "unit": "pct2",
+   "period": "a year, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "0.68%"
+  },
+  "a.mter": {
+   "value": 0.96,
+   "unit": "pct2",
+   "period": "a year, median of flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.96%"
+  },
+  "a.dcap": {
+   "value": 44,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "44%"
+  },
+  "a.fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  },
+  "a.mfall": {
+   "value": -16.62,
+   "unit": "pct",
+   "period": "largest fall, median of flexi cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−16.6%"
+  },
+  "a.sharpe": {
+   "value": 0.48,
+   "unit": "num",
+   "period": "the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "0.48"
+  },
+  "b.r1y": {
+   "value": 7.01,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "7.0%"
+  },
+  "b.r3y": {
+   "value": 14.82,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "14.8%"
+  },
+  "b.r5y": {
+   "value": 18.86,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "18.9%"
+  },
+  "b.ter": {
+   "value": 0.75,
+   "unit": "pct2",
+   "period": "a year, as of 4 Nov 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "0.75%"
+  },
+  "b.dcap": {
+   "value": 74,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s6",
+   "display": "74%"
+  },
+  "b.fall3y": {
+   "value": -12.37,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s5",
+   "display": "−12.4%"
+  },
+  "b.sharpe": {
+   "value": 0.61,
+   "unit": "num",
+   "period": "the last 3 years",
+   "basis": null,
+   "source": "s5",
+   "display": "0.61"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Parag Parikh Flexi Cap Fund and HDFC Flexi Cap Fund are both flexi cap funds. Over five years to 24 Dec 2026, Parag Parikh Flexi Cap Fund returned {a.r5y} a year and HDFC Flexi Cap Fund {b.r5y}.",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plans, Growth option. Returns to 24 Dec 2026 from AMFI's NAVs; falls and the Sharpe ratio over three years, from month-end NAVs; costs from AMFI's file."
+  },
+  {
+   "kind": "table",
+   "title": "Returns side by side to 24 Dec 2026",
+   "rows": [
+    {
+     "cells": {
+      "fund": {
+       "text": "Parag Parikh Flexi Cap Fund"
+      },
+      "1y": {
+       "cell": "a.r1y"
+      },
+      "3y": {
+       "cell": "a.r3y"
+      },
+      "5y": {
+       "cell": "a.r5y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "HDFC Flexi Cap Fund"
+      },
+      "1y": {
+       "cell": "b.r1y"
+      },
+      "3y": {
+       "cell": "b.r3y"
+      },
+      "5y": {
+       "cell": "b.r5y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Median flexi cap fund"
+      },
+      "1y": {
+       "cell": "a.m1y"
+      },
+      "3y": {
+       "cell": "a.m3y"
+      },
+      "5y": {
+       "cell": "a.m5y"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "key": "fund",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "1y",
+     "label": "1 year",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "3y",
+     "label": "3 years, a year",
+     "type": "percent",
+     "priority": 2
+    },
+    {
+     "key": "5y",
+     "label": "5 years, a year",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s5"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "HDFC Flexi Cap Fund returned more over all three periods",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "1 year",
+    "3 years, a year",
+    "5 years, a year"
+   ],
+   "series": [
+    {
+     "name": "Parag Parikh Flexi Cap Fund",
+     "values": [
+      0.31,
+      11.14,
+      12.34
+     ]
+    },
+    {
+     "name": "HDFC Flexi Cap Fund",
+     "values": [
+      7.01,
+      14.82,
+      18.86
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Falls, swings and cost",
+   "rows": [
+    {
+     "cells": {
+      "fund": {
+       "text": "Parag Parikh Flexi Cap Fund"
+      },
+      "fall": {
+       "cell": "a.fall3y"
+      },
+      "dcap": {
+       "cell": "a.dcap"
+      },
+      "sharpe": {
+       "cell": "a.sharpe"
+      },
+      "ter": {
+       "cell": "a.ter"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "HDFC Flexi Cap Fund"
+      },
+      "fall": {
+       "cell": "b.fall3y"
+      },
+      "dcap": {
+       "cell": "b.dcap"
+      },
+      "sharpe": {
+       "cell": "b.sharpe"
+      },
+      "ter": {
+       "cell": "b.ter"
+      }
+     }
+    },
+    {
+     "cells": {
+      "fund": {
+       "text": "Median flexi cap fund"
+      },
+      "fall": {
+       "cell": "a.mfall"
+      },
+      "dcap": {
+       "blank": "the measure itself"
+      },
+      "sharpe": {
+       "blank": "not worked out"
+      },
+      "ter": {
+       "cell": "a.mter"
+      }
+     }
+    }
+   ],
+   "columns": [
+    {
+     "key": "fund",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fall",
+     "label": "Largest fall, 3 years",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "dcap",
+     "label": "In falls, against its category's median",
+     "type": "percent",
+     "priority": 2
+    },
+    {
+     "key": "sharpe",
+     "label": "Sharpe ratio, 3 years",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "ter",
+     "label": "Cost a year",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "How much the two overlap is not known: FinLit doesn't hold HDFC Flexi Cap Fund's monthly portfolio yet."
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read falls and the Sharpe ratio",
+   "text": "In falls: in the months the median fund of its category fell, the fund's average fall as a share of the median's; below a hundred, it fell less. The Sharpe ratio is the return above a safe rate for each unit of ups and downs. Past figures say how each fund did, not which will do better.",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "AMFI NAV file, on FinLit's fund page, Parag Parikh Flexi Cap Fund",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit), Parag Parikh Flexi Cap Fund",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s4",
+     "name": "AMFI expense ratio (TER) file, Parag Parikh Flexi Cap Fund",
+     "link": "/funds/122639",
+     "date": "2026-11-08"
+    },
+    {
+     "id": "s5",
+     "name": "AMFI NAV file, on FinLit's fund page, HDFC Flexi Cap Fund",
+     "link": "/funds/118955",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit), HDFC Flexi Cap Fund",
+     "link": "/funds/118955",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s7",
+     "name": "AMFI expense ratio (TER) file, HDFC Flexi Cap Fund",
+     "link": "/funds/118955",
+     "date": "2026-11-04"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    },
+    {
+     "text": "What are HDFC Flexi Cap Fund's top 10 holdings?"
+    }
+   ]
+  }
+ ]
+}

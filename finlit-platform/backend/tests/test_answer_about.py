@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 
+import jsonschema
 import pytest
 from test_answer_fill import block
 
@@ -36,7 +37,6 @@ def test_every_company_gives_a_sound_document_of_each_kind(sym, make):
     assert D.validate(doc) == [] and len(first(doc).split()) <= 45 and not D.CAUSAL.search(text(doc))
     used = {i for c in doc["cells"].values() for i in (c.get("derived") or {}).get("inputs", [])} | {r for b in doc["blocks"] for r in D._cell_ids(b)}
     assert set(doc["cells"]) <= used                                                      # no figure is sent that nothing shows
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
 

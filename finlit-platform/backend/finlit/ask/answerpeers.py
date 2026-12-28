@@ -88,7 +88,7 @@ def priced(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     cols = lambda a, b: [{"key": "name", "label": a, "type": "text", "priority": 1}, {"key": "v", "label": b, "type": "number", "priority": 1}]          # noqa: E731
     goes_in = {"kind": "table", "title": "What goes in", "columns": cols("Figure", "Value"), "rows": [
         row("Market value of its shares", "cap"), row("Borrowings", "owed"), row("Cash held", "kept"), row("What the whole business is priced at", "whole"), row(f"Free cash flow, {p}", "fcf"),
-        row("Return wanted a year, assumed", "r"), row("Growth a year after that, assumed", "later")]}
+        row("Return wanted a year, assumed", "r"), {**row("Growth a year after that, assumed", "later"), "detail": True}]}          # line one says it already
     mean = sum(v for _, v in past) / len(past)
     tries = [("Return wanted one point higher", implied(whole, cash, WANTED + 1)), ("Return wanted one point lower", implied(whole, cash, WANTED - 1)), ("Growth afterwards one point lower", implied(whole, cash, WANTED, LATER - 1)),
              (f"Starting from the average free cash flow of {past[0][0]} to {past[-1][0]}", implied(whole, mean) if len(past) >= 3 else None)]
@@ -141,6 +141,7 @@ def gaining(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     mid = round(median(g[s] for s, _ in peers), 1)
     doc.put("mid", D.cell(mid, "pct", when, src))
     rows.append({"good": "none", "cells": {"name": {"text": "Middle of the peers"}, "g": {"cell": "mid"}, **({"cap": {"blank": "not worked out"}} if sized else {})}})
+    F.short_table(rows, (), {names[s]: g[s] for s, _ in peers}, mid)
     mine, n = g[sym], len(peers)
     slower = sum(1 for s, _ in peers if g[s] < mine)
     of, k = F.NUMBERS[n], F.NUMBERS[slower]
@@ -184,6 +185,7 @@ def margins(doc: Any, who: Mapping[str, Any], near: Mapping[str, Tuple[str, Any]
         src = doc.source(f"FinLit company report, ratios, {n}", link=f"/stocks/{s}#ratios")
         rows.append({"good": "none", "cells": {"name": {"text": n}, "v": {"cell": doc.put(f"peer.{s.lower()}", D.cell(round(w, 1), "pct", year, src))}}})
     theirs = [t[2] for t in got[1:]]
+    F.short_table(rows, [f(got[1:], key=lambda t: t[2])[1] for f in (min, max)], {t[1]: t[2] for t in got[1:]}, median(theirs))
     n = F.NUMBERS[len(theirs)]
     all_ = "both" if len(theirs) == 2 else f"all {n}"
     place = f"above {all_}" if v > max(theirs) else f"below {all_}" if v < min(theirs) else f"above {F.NUMBERS[sum(1 for t in theirs if t < v)]} of the {n}"
