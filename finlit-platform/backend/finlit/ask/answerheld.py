@@ -200,7 +200,7 @@ def roe(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
         return round(val("kept", n), 1) * round(val("turn", n), 1) / 100 * round(val("lev", n), 2)
     if any(abs(multiplied(n) - round(val("roe", n), 1)) > 0.1 for n in good):          # a reader's own sum misses only through the rounding of a small part
         table["note"] = "The three parts multiply to ROE. They are rounded here, so your own sum can differ by a few tenths of a point."
-    chart = {"kind": "chart", "form": "line", "unit": "pct", "title": f"ROE by year, {h.names[a]} to {h.names[z]}", "x": [h.names[n] for n in at], "series": [{"name": "ROE", "values": [val("roe", n) if n in good else None for n in at]}],
+    chart = {"kind": "chart", "form": "line", "unit": "pct", "title": F.ran(f"{F.whose(h.name)} ROE", val("roe", good[0]), val("roe", good[-1]), f"{{roe.y{good[0]}}}", f"{{roe.y{good[-1]}}}", f", {h.names[good[0]]} to {h.names[good[-1]]}") if good else "", "x": [h.names[n] for n in at], "series": [{"name": "ROE", "values": [val("roe", n) if n in good else None for n in at]}],
              "source": h.doc.cells[f"roe.y{z}"]["source"]} if len(good) >= 4 else None
     scope = f"{h.name}, years {h.names[a]} to {h.names[z]}" + (f"; {h.basis}" if h.basis else "") + ". Worked out on each year's closing balance sheet."
     if left:
@@ -295,7 +295,7 @@ def cash(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     points.append({"claim": "This is one day's picture.", "meaning": "It is the balance on the last day of the financial year, and it can be higher or lower on other days."})
     table = {"kind": "table", "title": f"{F.whose(h.name)} cash and investments at each year's end", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "both", "label": "Together", "type": "money", "priority": 1},
              {"key": "cash", "label": "Cash", "type": "money", "priority": 2}, {"key": "inv", "label": "Investments", "type": "money", "priority": 2}, *([{"key": "debt", "label": "Borrowings", "type": "money", "priority": 3}] if owes else [])], "rows": rows}
-    chart = {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"Cash and investments, {h.names[at[0]]} to {h.names[z]}", "x": [h.names[n] for n in at], "series": [{"name": "Cash and investments", "values": [val(n) for n in at]}],
+    chart = {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": F.ran(f"{F.whose(h.name)} cash and investments", val(at[0]), val(at[-1]), f"{{both.y{at[0]}}}", f"{{both.y{at[-1]}}}", f", {h.names[at[0]]} to {h.names[at[-1]]}"), "x": [h.names[n] for n in at], "series": [{"name": "Cash and investments", "values": [val(n) for n in at]}],
              "source": h.doc.cells[f"both.y{z}"]["source"]} if len(at) >= 4 else None
     return h.finish("measure", lead, f"{h.name}, years {h.names[at[0]]} to {h.names[z]}" + (f"; {h.basis}" if h.basis else "") + ".", [table, chart, {"kind": "points", "title": "How to read it", "items": points[:5]}],
                     [f"How has {h.name} changed over the last five years?", f"What dividends has {h.name} paid?"])
@@ -386,7 +386,7 @@ def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
         rows.append({"good": "none", "cells": c})
     asked_for = re.search(r"\b(?:10|ten)\b", question)
     return h.finish("measure", lead, f"{h.name}, years {p0} to {p1}" + (f"; {basis}" if basis else "") + ".", [
-        {"kind": "chart", "form": "line", "unit": "pct", "title": f"{name} by year, {p0} to {p1}", "x": [p for p, _ in years], "series": [{"name": name, "values": [round(v, 1) for _, v in years]}], "source": src},
+        {"kind": "chart", "form": "line", "unit": "pct", "title": F.ran(f"{F.whose(h.name)} {name}", years[0][1], years[-1][1], f"{{r.{years[0][0].lower()}}}", f"{{r.{years[-1][0].lower()}}}", f", {p0} to {p1}"), "x": [p for p, _ in years], "series": [{"name": name, "values": [round(v, 1) for _, v in years]}], "source": src},
         {"kind": "table", "title": f"{F.whose(h.name)} {name}, {p0} to {p1}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "v", "label": name, "type": "percent", "priority": 1}, {"key": "chg", "label": "Change on the year before", "type": "number", "priority": 2}], "rows": rows},
         {"kind": "points", "title": "How to read it", "items": [{"claim": f"What {name} counts.", "meaning": means},
                                                                 {"claim": "Look at the run of years, not one.", "meaning": "One year can be bent by a one-off item, a large purchase or a weak market. Compare it with companies in the same business."}]},

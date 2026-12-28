@@ -24,26 +24,6 @@
    "source": "s3",
    "display": "2.4 percentage points"
   },
-  "q.pbt.now": {
-   "value": 529.54,
-   "unit": "inr_cr",
-   "period": "Sep 2026",
-   "basis": "consolidated",
-   "source": "s5",
-   "loss": true,
-   "display": "₹530 crore",
-   "short": "530"
-  },
-  "q.pbt.then": {
-   "value": 922.44,
-   "unit": "inr_cr",
-   "period": "Sep 2025",
-   "basis": "consolidated",
-   "source": "s5",
-   "loss": true,
-   "display": "₹922 crore",
-   "short": "922"
-  },
   "q.oi.now": {
    "value": 68.73,
    "unit": "inr_cr",
@@ -148,37 +128,37 @@
     ]
    }
   },
-  "q.pbt.eff": {
-   "value": -392.9,
+  "q.np.eff": {
+   "value": -326.34,
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s5",
    "signed": true,
-   "display": "−₹392 crore",
-   "short": "−392",
+   "display": "−₹326 crore",
+   "short": "−326",
    "derived": {
     "formula": "this quarter less the other quarter",
     "op": "difference",
     "inputs": [
-     "q.pbt.now",
-     "q.pbt.then"
+     "q.np.now",
+     "q.np.then"
     ]
    }
   },
-  "q.pbt.effby": {
-   "value": 392.9,
+  "q.np.effby": {
+   "value": 326.34,
    "unit": "inr_cr",
    "period": "Sep 2026 against Sep 2025",
    "basis": "consolidated",
    "source": "s5",
-   "display": "₹392 crore",
-   "short": "392",
+   "display": "₹326 crore",
+   "short": "326",
    "derived": {
     "formula": "the size of the amount",
     "op": "size",
     "inputs": [
-     "q.pbt.eff"
+     "q.np.eff"
     ]
    }
   },
@@ -690,7 +670,7 @@
   },
   {
    "kind": "scope",
-   "text": "Dixon Technologies, FY26 against FY21; consolidated."
+   "text": "Dixon Technologies, FY26 against FY21; consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "table",
@@ -717,7 +697,7 @@
     },
     {
      "key": "np",
-     "label": "Net profit",
+     "label": "Net profit (shareholders' share)",
      "type": "number",
      "priority": 1,
      "unit": "₹ crore"
@@ -860,7 +840,7 @@
    "kind": "chart",
    "form": "bar",
    "unit": "inr_cr",
-   "title": "Dixon Technologies' sales each year, FY21 to FY26",
+   "title": "Dixon Technologies' sales rose every year from FY21 to FY26",
    "x": [
     "FY21",
     "FY22",
@@ -899,7 +879,7 @@
     },
     {
      "claim": "In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier.",
-     "meaning": "Lower other income took away the most: {q.oi.effby}, more than the whole {q.pbt.effby} fall in profit before tax.",
+     "meaning": "Lower other income took away the most: {q.oi.effby}, more than the whole {q.np.effby} fall in net profit.",
      "about": "quarter"
     },
     {

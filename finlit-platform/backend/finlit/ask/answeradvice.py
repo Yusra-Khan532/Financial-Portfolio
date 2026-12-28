@@ -67,7 +67,7 @@ def _years(b: A._Base) -> List[_Point]:
     held = [(i, F._at(x.q["rows"], "operating_profit", i), F._at(x.q["rows"], "revenue", i)) for i in range(x.at["then"], x.at["now"] + 1)]
     kept = {i: 100 * o / r for i, o, r in held if o is not None and r}
     last = kept.get(x.at["now"])
-    if last is not None and len(kept) >= 3 and not y.split:
+    if last is not None and len(kept) >= 3 and not y.split and not x.taxed("then"):
         best = max(kept, key=lambda i: kept[i])
         if kept[best] - last >= max(1.5, 0.12 * kept[best]) and x.v("opm") is not None:
             x.at["peak"] = best
@@ -81,7 +81,8 @@ def _years(b: A._Base) -> List[_Point]:
         said = f"it owed {x.c('debt')} at the end of {y.last}, against an operating profit of {x.c('op')} in the year"
         out.append(_Point(False, 5.5, "debt", said[0].upper() + said[1:] + ".", said))
     if y.owes_faster():
-        out.append(_Point(False, 3, "debt", f"Borrowings grew faster than sales: from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
+        out.append(_Point(False, 2, "debt", y.unsure_words()) if y.unsure() else
+                   _Point(False, 3, "debt", f"Borrowings grew faster than sales: from {x.c('debt', 'then')} to {x.c('debt')}, while sales {y.moved('rev', True)}."))
     if (x.v("np") or 0) < 0:
         out.append(_Point(False, 8, "loss", f"It made a net loss of {x.size('np')} in {y.last}.", f"its net loss of {x.size('np')} in {y.last}"))
     return out
@@ -101,6 +102,11 @@ def _quarter(b: A._Base) -> List[_Point]:
             out.append(_Point(f.good, 5, f.about + f.row, w(f"{head}. {rest}"), w((rest if rest.startswith(b.name.split()[0]) else rest[0].lower() + rest[1:]).rstrip(".") if rest and "{" in rest and len(rest.split()) <= 14 and ". " not in rest else f.short)))
         return out
     m, was, op, rev = x.v("opm"), x.v("opm", main), x.pct("op", main), x.pct("rev", main)
+    if x.taxed(main):                                      # its sales count a duty they did not count then: the profit is told, the margin is not
+        m = was = None
+        if op is not None and round(op, 1):
+            said = w(f"operating profit {F._moved(op)} {x.by('op', main)} in the {when} quarter")
+            out.append(_Point(op > 0, 6.5, "operating profit", f"Its {said} on {'the quarter before' if main == 'prev' else 'a year earlier'}.", said))
     if m is not None and was is not None and was - m >= max(0.5, 0.08 * was):
         said = w(f"operating margin fell to {x.c('opm')} in the {when} quarter, from {x.c('opm', main)} {ago}")
         out.append(_Point(False, 7, "margin", f"Its {said}.", w(f"its operating margin: {x.c('opm')} in the {when} quarter, down from {x.c('opm', main)} {ago}")))
@@ -270,13 +276,14 @@ def advice(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
             beside: Dict[str, Any] = {"blank": "not held"}
             mid = _peers(who, key)
             if mid:
-                doc.put(f"peer.{key}", D.cell(mid[0], "pct" if key == "roe" else "x", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")))
+                doc.put(f"peer.{key}", D.cell("almost no debt", "text", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")) if key == "debt_to_equity" and abs(mid[0]) < 0.05 else D.cell(mid[0], "pct" if key == "roe" else "x", f"as of {D.day(mid[2])}", doc.source(f"FinLit company report, peers, {name}", link=f"/stocks/{who['symbol']}#peers")))
                 beside = {"cell": f"peer.{key}"}
             if "cell" in c:
                 spans.add(b.s.own.cells[c["cell"][2:]]["period"])
                 v = float(b.s.own.cells[c["cell"][2:]]["value"])
                 if key == "pe":
                     pe = v
+                A.in_words(b, c["cell"])
             rows.append({"good": "none", "cells": {"name": {"text": label}, "now": c, "peers": beside, "means": {"text": means}}})
             if key == "pe" and held:
                 doc.put("pe.mid", D.cell(held[3], "x", held[2], doc.source(f"FinLit company report, ratios by year, {name}", link=f"/stocks/{who['symbol']}#ratios")))
@@ -380,7 +387,7 @@ def _depends(b: A._Base, right: List[_Point], pe: Optional[float], held: Any = N
     if x is not None and x.main and about == "margin":
         out.append({"claim": w(f"Whether its operating margin gets back to {x.c('opm', x.main)}."), "meaning": w(f"It was {x.c('opm')} in the {x.period('now')} quarter: each further point of margin is one more rupee kept from every hundred of sales.")})
     elif x is not None and about == "other income":
-        out.append({"claim": "Whether profit holds up without other income of this size.", "meaning": w(f"It brought {x.c('oi')} in the {x.period('now')} quarter, {x.c('ois')} of profit before tax. Gains of that kind need not come again.")})
+        out.append({"claim": "Whether profit holds up without other income of this size.", "meaning": w(f"It brought {x.c('oi')} in the {x.period('now')} quarter, {x.c('ois')} of profit before tax. {'Gains of that kind need not come again.' if x.gain('now') else "FinLit's figures don't show what it is made of."}")})
     elif about == "loss":
         out.append({"claim": "Whether, and when, it makes a profit.", "meaning": "Until then it needs money from lenders or shareholders, or from what it already has."})
     elif about == "debt" and not A.unsure_debt(b.who):

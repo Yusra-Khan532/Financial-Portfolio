@@ -546,7 +546,8 @@ async def _set_manual(conn, sym: str, data: bytes, source_url: Optional[str]) ->
 async def _drop_quotes_cache(store) -> None:
     """A new hand-set logo shows at once: the cached quotes lists are rebuilt from the database on the next request."""
     try:
-        await store.redis.delete("search-quotes:basic", "search-quotes:silver", "search-quotes:raw:v2")
+        from .search import RAW_KEY
+        await store.redis.delete("search-quotes:basic", "search-quotes:silver", RAW_KEY)
     except Exception:   # nosec B110 - Redis down: the lists rebuild within their 60 s lifetime anyway
         pass
 

@@ -4,14 +4,22 @@ the highest P/E first, on the same rows the Screener reads, so all are on one ba
 (tests/test_answer_value.py)."""
 from __future__ import annotations
 
+import re
 from statistics import median
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
+from . import answersplit
 
 MOST_PEERS = 7
-COLUMNS = (("pe", "x", "P/E, 12 months"), ("sales_cagr", "pct", "Sales growth a year, 5 years"), ("roe", "pct", "Return on equity"))
+# the other ratios a member may ask for by name: (the ratio, what it is called, how line one leads to it, the words that ask for it, what it is)
+OTHERS = (("ev_ebitda", "EV/EBITDA", "an EV/EBITDA of", re.compile(r"\bev\s*(?:/|to|by|-)?\s*ebitda\b", re.I), "The price of the whole business, debt included, over its profit before interest, tax, depreciation and amortisation."),
+          ("ps", "Price to sales", "a price-to-sales ratio of", re.compile(r"\bprice[- ]?to[- ]+sales\b|\bp\s*/\s*s\b", re.I), "The market value over a year's sales. It says nothing about profit."),
+          ("pb", "Price to book", "a price-to-book ratio of", re.compile(r"\bprice[- ]?to[- ]+book\b|\bp\s*/\s*b\b", re.I), "The market value over the shareholders' own money in the company."))
+_OWN = re.compile(r"\b(?:own|its|their) (?:\d+[- ]year |five[- ]year |ten[- ]year |past |historical )?(?:history|average|past|p/?e)\b|\bhistor\w+", re.I)
+_BESIDE = re.compile(r"\b(?:peers?|rivals?|competitors?|sector|industry)\b", re.I)
+COLUMNS = (("pe", "x", "P/E, 12 months"), ("sales_cagr", "pct", "Sales growth a year, up to 5 years"), ("roe", "pct", "Return on equity"))
 HOW = "P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side."
 
 
@@ -81,7 +89,9 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
             row: Dict[str, Any] = {"name": {"text": names[s]}}
             for key, unit, _ in COLUMNS:
                 v = _num(f.get(key))
-                if v is None or (key == "pe" and v <= 0):
+                if key == "sales_cagr" and s in answersplit.SPLITS:          # its earlier years hold a business that is not in it now, or are not whole
+                    row[key] = {"blank": "not like for like"}
+                elif v is None or (key == "pe" and v <= 0):
                     row[key] = {"blank": "none, a loss" if key == "pe" and v is not None else "not held"}
                 else:
                     row[key] = {"cell": doc.put(f"{s.lower()}.{key}", D.cell(round(v, 1), unit, when, src))}
@@ -89,7 +99,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         middle: Dict[str, Any] = {"name": {"text": "Middle of the peers"}}
         mids: Dict[str, float] = {}
         for key, unit, _ in COLUMNS:
-            vals = [round(v, 1) for _, f in held[1:] for v in [_num(f.get(key))] if v is not None and (key != "pe" or v > 0)]
+            vals = [round(v, 1) for s, f in held[1:] if key != "sales_cagr" or s not in answersplit.SPLITS for v in [_num(f.get(key))] if v is not None and (key != "pe" or v > 0)]
             if len(vals) >= 3:
                 mids[key] = round(median(vals), 1)
                 middle[key] = {"cell": doc.put(f"mid.{key}", D.cell(mids[key], unit, when, src))}
@@ -104,9 +114,11 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         where = _place(pe, theirs, "peers with a P/E")
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, " + (f"{where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else
                                                                                f"{'above' if pe > mids['pe'] else 'below' if pe < mids['pe'] else 'level with'} the {{mid.pe}} in the middle of its peers.")
+        kept = ((((who.get("fin") or {}).get("yearly") or {}).get("pl") or {}).get("periods") or []) if isinstance(who.get("fin"), dict) else []
+        span = len(kept) - 1 if kept else 5                # the years its own growth is taken over: a company listed lately has fewer than five
         for key, what, plain in (("sales_cagr", "sales growth", "Growth is the usual reason for paying more for each rupee of profit."), ("roe", "return on equity", "It is the yearly profit made on the shareholders' own money.")):
             mine = _num(held[0][1].get(key))
-            if mine is None or key not in mids:
+            if mine is None or key not in mids or (key == "sales_cagr" and (span < 2 or sym in answersplit.SPLITS)):          # one year's change is no growth over the years
                 continue
             mine, mid = round(mine, 1), mids[key]
             side = "above" if mine > mid else "below" if mine < mid else "level with"
@@ -114,8 +126,12 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
             top = " It is the highest of those shown." if rank == 1 and mine > mid else ""
             points.append({"claim": f"Its {what} of {{{sym.lower()}.{key}}} {'a year ' if key == 'sales_cagr' else ''}is {side} the peers' middle of {{mid.{key}}}.", "meaning": plain + top})
             if key == "sales_cagr":
-                second = f"Its sales grew {{{sym.lower()}.{key}}} a year over five years, against {{mid.{key}}} in the middle of the same companies."
+                second = f"Its sales grew {{{sym.lower()}.{key}}} a year over {F.NUMBERS[min(span, 5)]} years, against {{mid.{key}}} in the middle of the same companies."
         links = {names[s]: f"/stocks/{s}" for s, _ in held}
+        bars = sorted([(names[s], round(float(f["pe"]), 1)) for s, f in [held[0], *peers]] + [("Middle of the peers", mids["pe"])], key=lambda t: -t[1])
+        side = where or ("above the middle of its peers" if pe > mids["pe"] else "below the middle of its peers" if pe < mids["pe"] else "level with the middle of its peers")
+        blocks["bars"] = {"kind": "chart", "form": "bar", "unit": "x", "title": f"{F.whose(short)} P/E is {side}", "x": [n for n, _ in bars], "series": [{"name": "P/E", "values": [v for _, v in bars]}],
+                          "marks": [i for i, (n, _) in enumerate(bars) if n in (short, "Middle of the peers")], "source": src}
     else:
         got = who["ratios"]["latest"]["pe"]
         doc.put(f"{sym.lower()}.pe", D.cell(round(pe, 1), "x", str(got.get("period") or "").replace("TTM", "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
@@ -126,11 +142,13 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         vals = [v for _, v in past]
         for cid, v in (("own.low", min(vals)), ("own.high", max(vals)), ("own.mid", round(median(vals), 1))):
             doc.put(cid, D.cell(v, "x", span, src))
+        for cid, (p, v) in (("own.first", past[0]), ("own.last", past[-1])):
+            doc.put(cid, D.cell(v, "x", p, src))
         side = "above" if pe > max(vals) else "below" if pe < min(vals) else "inside"
         own = f"That is {side} its own range of {{own.low}} to {{own.high}} at the year ends from {span}."
         second = own
         points.insert(0, {"claim": "In the middle of its own past years it traded at {own.mid} a year's profit.", "meaning": f"The figures are for the year ends from {span}; loss years are left out."})
-        blocks["chart"] = {"kind": "chart", "form": "line", "title": f"{F.whose(short)} P/E at each year end", "unit": "x", "x": [p for p, _ in past], "series": [{"name": "P/E", "values": vals}], "source": src}
+        blocks["chart"] = {"kind": "chart", "form": "line", "title": F.ran(f"{F.whose(short)} P/E", vals[0], vals[-1], "{own.first}", "{own.last}", f" at the year ends, {past[0][0]} to {past[-1][0]}"), "unit": "x", "x": [p for p, _ in past], "series": [{"name": "P/E", "values": vals}], "source": src}
     points.append({"claim": f"At {{{sym.lower()}.pe}} a year's profit, the price counts on profit " + ("growing for years." if pe >= 30 else "growing steadily." if pe >= 15 else "growing little."),
                    "meaning": "If profit grows more slowly than that, the P/E can fall even in a year when profit rises."})
     if len(points) >= 2:
@@ -141,17 +159,41 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         cid = doc.put("once", D.cell(float(once["exceptionalCr"]), "inr_cr", str(once.get("period") or "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
         note = f"The profit under this P/E holds a one-off {'gain' if once.get('kind') == 'gain' else 'charge'} of {{{cid}}}, so without it the P/E would be {'higher' if once.get('kind') == 'gain' else 'lower'}. "
     blocks["nothold"] = {"kind": "nothold", "text": note + "A P/E alone doesn't say whether a price is right."}
+    asked = [o for o in OTHERS if o[3].search(question)]
+    if asked:                                              # the ratios named in the question stand first
+        latest = ((who.get("ratios") or {}).get("latest") or {})
+        src = doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")
+        rows, said, gone = [{"good": "none", "cells": {"name": {"text": "P/E"}, "v": {"cell": f"{sym.lower()}.pe"}, "means": {"text": "The market value over the profit of the last 12 months."}}}], [f"a P/E of {{{sym.lower()}.pe}}"], []
+        for key, label, lead, _, means in asked:
+            held_ = latest.get(key) or {}
+            v = _num(held_.get("value"))
+            if v is None or v <= 0:
+                gone.append(label)
+                continue
+            doc.put(f"r.{key}", D.cell(round(v, 1 if key == "ev_ebitda" else 2), "x" if key == "ev_ebitda" else "x2", str(held_.get("period") or "").replace("TTM", "last 12 months"), src))
+            rows.append({"good": "none", "cells": {"name": {"text": label}, "v": {"cell": f"r.{key}"}, "means": {"text": means}}})
+            said.append(f"{lead} {{r.{key}}}")
+        if len(rows) >= 2:
+            blocks["ratios"] = {"kind": "table", "title": "The ratios asked for", "columns": [{"key": "name", "label": "Ratio", "type": "text", "priority": 1}, {"key": "v", "label": "Now", "type": "multiple", "priority": 1}, {"key": "means", "label": "What it is", "type": "text", "priority": 2}], "rows": rows}
+            first = f"{name} trades at {', '.join(said[:-1])} and {said[-1]}." + (f" That P/E is {where.removesuffix(' with a P/E')} that have one." if near and where else "")
+            second = ""
+        if gone:
+            blocks["nothold"]["text"] = f"FinLit doesn't hold {' or '.join(gone)} for {short}. " + blocks["nothold"]["text"]
+    elif len(past) >= 3 and _OWN.search(question) and not _BESIDE.search(question):          # asked against its own past: that first, the peers in the table
+        first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, against {{own.mid}} in the middle of its past year ends."
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
         verdict = first
     scope = f"P/E on the profit of the last 12 months{', ' + f'as of {D.day(day)}' if day else ''}" + ("; the peers are the ones its FinLit report lists." if near else ".")
-    if len(past) < 3:
+    if len(past) < 3 and who.get("shut"):                  # the years are in the member's report, closed by the plan: the last line says so
+        scope += " This answers for its peers and not for its own history."
+    elif len(past) < 3:
         scope += " FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
     used = {i for b in blocks.values() for i in D._cell_ids(b)} | set(D.refs(verdict))
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in blocks.values() if b.get("source")}
     out = {"v": D.VERSION, "type": "valuation", "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": cells,
-           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("table", "chart", "points", "howtoread", "nothold") if k in blocks],
+           "blocks": [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": scope}, *[blocks[k] for k in ("ratios", "table", "chart", "bars", "points", "howtoread", "nothold") if k in blocks],
                       {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]},
                       {"kind": "followups", "items": [{"text": t} for t in (f"How has {short} changed over the last five years?", f"How were {F.whose(short)} latest results?", *([f"Compare {short} and {names[peers[0][0]]}"] if near else []))]}]}
     if links:

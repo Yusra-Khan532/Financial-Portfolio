@@ -67,7 +67,7 @@ def loans(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     ends = [str(c["periodEnd"])[:10] for c in gross if _basis(c) == basis][-QUARTERS:]
     if len(ends) < LEAST:
         return None
-    q = F.quarter_of(who.get("fin"), None) if isinstance(who.get("fin"), dict) else None
+    q = F.quarter_of(who.get("fin"), None, who["symbol"]) if isinstance(who.get("fin"), dict) else None
     if q and str(q["ends"][q["i"]])[:10] > ends[-1]:       # the newest results are out and this ratio of theirs is not held: an older one is not passed off as the latest
         return None
     doc, sym, name, whose = F._Doc(who["symbol"]), who["symbol"], who["name"], F.whose(who["name"])
@@ -142,7 +142,7 @@ def loans(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": lead}, {"kind": "scope", "text": f"{name}, last {F.NUMBERS[len(ends)]} quarters held, to {_month(ends[-1])}; figures for {of}." + ("" if told else " No report FinLit holds says why they moved.")}, table]
     series = [{"name": w, "values": [val(k, n) for n in range(len(ends))]} for k, w in keys if k != "car" and all(val(k, n) is not None for n in range(len(ends)))]
     if len(ends) >= 4 and series:
-        blocks.append({"kind": "chart", "form": "line", "unit": "pct2", "title": "Bad loans as a share of all loans, each quarter", "x": [_month(e) for e in ends], "series": series, "source": doc.cells[f"gnpa.n{last}"]["source"]})
+        blocks.append({"kind": "chart", "form": "line", "unit": "pct2", "title": F.ran("Gross bad loans", val("gnpa", 0), val("gnpa", last), "{gnpa.n0}", f"{{gnpa.n{last}}}", f" of all loans, {_month(ends[0])} to {_month(ends[-1])}") if any(k == "gnpa" and val(k, 0) is not None for k, _ in keys) else "Bad loans as a share of all loans, each quarter", "x": [_month(e) for e in ends], "series": series, "source": doc.cells[f"gnpa.n{last}"]["source"]})
     blocks.append({"kind": "points", "title": "How to read it", "items": points[:5]})
     blocks.append({"kind": "watch", "title": "What to watch next", "items": [{"measure": "Gross and net bad loans in the next results filing.", "why": "Another move the same way would say more than one quarter does.", **({"date": who["next"]} if D.day(who.get("next")) else {})}]})
     ids = {c["source"] for c in doc.cells.values()} | set(lost) | {npa}

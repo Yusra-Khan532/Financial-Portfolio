@@ -22,9 +22,9 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 VERSION = 1
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
-         "management", "advice", "howto", "figure", "report")
+         "management", "advice", "howto", "figure", "report", "fund")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
-          "nothold", "sources", "followups")
+          "nothold", "plan", "sources", "followups")
 UNITS = ("inr_cr", "inr", "inr0", "num", "pctn", "ppn", "pct", "pct2", "pp", "pp2", "pts2", "x", "x2", "count", "days", "text")
 COLUMN_TYPES = ("text", "money", "percent", "multiple", "number", "date")
 BASES = ("consolidated", "standalone")
@@ -37,7 +37,7 @@ MINUS = "\u2212"
 RUPEE = "\u20b9"
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b", re.I)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12])\b(?![.,]?\d|\s?%)", re.I)
 
 
 def is_private(doc: Any) -> bool:
@@ -149,11 +149,16 @@ def short(display: str) -> str:
     return display.replace(RUPEE, "").replace(" crore", "")
 
 
+FAR = 11                   # from this many times the earlier figure up, the change is told in words: "+11,311.8%" says only that the base was next to nothing
+
+
 def change(now: Optional[float], then: Optional[float], period: str, source: str, basis: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The change between two figures in Rs crore. A percent only between two positive figures; with a loss on either side, what happened in
     words, with its size in rupees where both are losses. None when either is not held."""
     if now is None or then is None:
         return None
+    if now > 0 and then > 0 and now / then >= FAR:
+        return cell("up from a very small figure", "text", period, source, basis)
     if now > 0 and then > 0:
         return cell(round((now / then - 1) * 100, 1), "pct", period, source, basis, signed=True)
     if now < 0 and then < 0:
@@ -240,7 +245,7 @@ def words_in(text: Any, cells: Dict[str, Any]) -> int:
 def _texts(b: Dict[str, Any]) -> List[Tuple[str, str]]:
     """(where, words) for every string of a block in which a cell may be named."""
     k, out = b.get("kind"), []
-    for f in ("title", "text", "note", "term", "formula", "example", "emptyWhy", "claim"):
+    for f in ("title", "text", "detail", "note", "term", "formula", "example", "emptyWhy", "claim"):
         if isinstance(b.get(f), str):
             out.append((f, b[f]))
     for i, x in enumerate(b.get("items") or []):
@@ -304,7 +309,7 @@ def _check_table(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str
 
 def _check_bridge(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
     """What each line added to a total or took from it: signed amounts in Rs crore that add up to it, give or take the last printed decimal."""
-    p = _items(2, 6, ("name", "cell"))(b, cells, src)
+    p = _items(2, 9, ("name", "cell"))(b, cells, src)
     total = b.get("total") if isinstance(b.get("total"), dict) else {}
     held = [cells.get(str(x.get("cell"))) for x in [*(b.get("items") or []), total] if isinstance(x, dict)]
     if not b.get("title") or not total.get("name"):
@@ -384,9 +389,24 @@ def _text_block(most: int, fields: Sequence[str] = ("text",)) -> Callable[..., L
     return check
 
 
+PLAN_NAMES = {"silver": "every paid plan", "gold": "Gold", "platinum": "Platinum"}
+
+
+def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
+    """What the member's plan leaves out, in one line that names the plan: no figure, and never that FinLit has none."""
+    p = _text_block(45)(b, cells, src)
+    text = str(b.get("text") or "")
+    if PLAN_NAMES.get(str(b.get("plan")), "\0") not in text:
+        p.append("plan: the line doesn't name its plan")
+    if refs(text) or re.search(r"\b(?:not held|doesn't hold|don't hold|holds no)\b", text):
+        p.append("plan: a figure, or a claim that FinLit has none")
+    return p
+
+
 CHECKS: Dict[str, Callable[..., List[str]]] = {
     "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
-    "definition": _text_block(120, ("text", "formula", "example")),
+    "plan": _check_plan,
+    "definition": _text_block(120, ("text", "detail", "formula", "example")),
     "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,
     "twosides": _check_sides, "timeline": _items(2, 6, ("date", "what", "source")), "quote": _items(1, 3, ("text", "speaker", "source")),
     "watch": _items(1, 3, ("measure",)), "sources": _items(1, 30, ("id", "name")), "followups": _items(2, 3, ("text",)),
@@ -568,6 +588,8 @@ def validate(doc: Any) -> List[str]:
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
+            if b["kind"] == "verdict":
+                text = _without_said(doc, b, text)
             fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
             if fig:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
@@ -581,6 +603,19 @@ def validate(doc: Any) -> List[str]:
                 if where not in ("title",) and any((cells.get(r) or {}).get("signed") for r in refs(text)):
                     p.append(f"{b['kind']} {where}: a signed change inside a sentence (name its size)")
     return p
+
+
+def _without_said(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> str:
+    """Line one of what a management said may hold the speaker's own words, a figure or a cause among them, between quotation marks after "said" or
+    "told": they are the company's, not FinLit's. The block's `quoted` gives the passage and its source, and the same passage stands with its
+    speaker in a quote block below. The line without those words is what the rules on figures and causes are held against."""
+    q = b.get("quoted") or {}
+    held = " ".join(str(q.get("text") or "").split())
+    shown = any(i.get("source") == q.get("source") and " ".join(str(i.get("text") or "").split()) == held and i.get("speaker")
+                for x in doc.get("blocks") or [] if x.get("kind") == "quote" for i in x.get("items") or [])
+    if doc.get("type") != "management" or not held or not shown:
+        return text
+    return re.sub(r"(\b(?:said|told)\b[^\u201c\u201d.]{0,80})\u201c([^\u201c\u201d]+)\u201d", lambda m: m[1] if " ".join(m[2].split()).rstrip(".,") in held else m[0], text)
 
 
 def _taught(doc: Dict[str, Any], b: Dict[str, Any], text: str) -> bool:
@@ -611,7 +646,7 @@ def _table_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
 def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
     k, s = b["kind"], lambda t: said(t, cells)       # noqa: E731
     head = [s(b["title"])] if b.get("title") else []
-    if k in ("verdict", "scope", "howtoread", "nothold"):
+    if k in ("verdict", "scope", "howtoread", "nothold", "plan"):
         return head + [s(b["text"])]
     if k == "keyfigures":
         return head + ["- " + x["name"] + ": " + s("{" + x["cell"] + "}") + (f" ({s('{' + x['change'] + '}')})" if x.get("change") else "")
@@ -635,7 +670,7 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
             out += [s(side["title"])] + ["- " + s(x) for x in side.get("points") or []] + (["- " + s(side["emptyWhy"])] if side.get("emptyWhy") else [])
         return head + out
     if k == "definition":
-        return head + [s(b["text"])] + ([f"How it is worked out: {s(b['formula'])}"] if b.get("formula") else []) \
+        return head + [s(b["text"]) + (f" {s(b['detail'])}" if b.get("detail") else "")] + ([f"How it is worked out: {s(b['formula'])}"] if b.get("formula") else []) \
             + ([f"Example (made-up figures): {s(b['example'])}"] if b.get("example") else [])
     if k == "timeline":
         return head + [f"- {day(x['date']) or x['date']}: {s(x['what'])}" + (f" {s(x['why'])}" if x.get("why") else "") for x in b["items"]]
@@ -677,17 +712,18 @@ def schema() -> Dict[str, Any]:
                  priority={"type": "integer", "minimum": 1})
     series = obj(["name", "values"], name=text, values={"type": "array", "items": {"type": ["number", "null"]}}, loss={"type": "boolean"})
     blocks = [
-        block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text),
+        block("verdict", ["text"], text=text, quoted=obj(["source", "text"], source=text, text=text)), block("scope", ["text"], text=text), block("nothold", ["text"], text=text), block("plan", ["plan", "text"], plan={"enum": list(PLAN_NAMES)}, text=text),
         block("howtoread", ["text"], text=text, title=text, source=text),
         block("keyfigures", ["items"], items=arr(obj(["name", "cell"], name=text, cell=ref, change=ref, says=text, good={"enum": list(GOOD)}), 2, 4)),
-        block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 6), total=obj(["name", "cell"], name=text, cell=ref)),
+        block("bridge", ["title", "items", "total"], title=text, note=text, items=arr(obj(["name", "cell"], name=text, cell=ref), 2, 9), total=obj(["name", "cell"], name=text, cell=ref)),
         block("table", ["columns", "rows"], title=text, note=text, columns=arr(column, 2, 5),
               rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
         block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
         block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
-        block("definition", ["text"], term=text, text=text, formula=text, example=text, source=text),
+        block("definition", ["text"], term=text, text=text, detail=text, formula=text,          # `detail`: the rest of the text, one press away
+               example=text, source=text),
         block("timeline", ["items"], title=text, items=arr(obj(["date", "what", "source"], date=text, what=text, why=text, source=text), 2, 6)),
         block("quote", ["items"], items=arr(obj(["text", "speaker", "source"], text=text, speaker=text, source=text, about=text), 1, 3)),
         block("watch", ["items"], title=text, items=arr(obj(["measure"], measure=text, why=text, date=text), 1, 3)),
@@ -698,7 +734,7 @@ def schema() -> Dict[str, Any]:
               basis={"enum": [None, *BASES]}, source=text, display=text, short=text, derived=obj(["formula", "op", "inputs"], formula=text, op={"enum": sorted(OPS)}, inputs=arr(ref, 1, 8)), signed={"type": "boolean"}, loss={"type": "boolean"})
     return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "FinLit answer document",
             **obj(["v", "type", "subject", "cells", "blocks"], v={"const": VERSION}, type={"enum": list(TYPES)}, private={"type": "boolean"},
-                  subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "general"]}, id=text, name=text),
+                  subject=obj(["kind"], kind={"enum": ["company", "companies", "sector", "concept", "market", "fund", "general"]}, id=text, name=text),
                   links={"type": "object", "additionalProperties": {"type": "string", "pattern": "^/stocks/"}},
                   cells={"type": "object", "propertyNames": {"pattern": CELL_ID.pattern}, "additionalProperties": one},
                   blocks={"type": "array", "minItems": 1, "items": {"oneOf": blocks}})}

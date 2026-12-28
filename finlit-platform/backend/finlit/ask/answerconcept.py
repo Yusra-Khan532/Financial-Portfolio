@@ -157,7 +157,7 @@ def _borrowing(doc: F._Doc) -> Dict[str, Any]:
     doc.put("ex.tax", D.cell(100 * tax, "pctn", "a made-up example", src))
     for name, label in (("own", "The owners' money"), ("debt", "Borrowed money"), ("ebit", "Profit before interest and tax"), ("int", "Interest paid"), ("np", "Net profit, after interest and tax"), ("roe", "ROE: net profit for the owners' money"),
                         ("roce", "ROCE: profit before interest and tax for all the money")):
-        rows.append({"good": "none", "cells": {"name": {"text": label}, "a": {"cell": f"ex.no.{name}"}, "b": {"cell": f"ex.half.{name}"}}})
+        rows.append({"good": "none", "cells": {"name": {"text": label}, "a": {"cell": f"ex.no.{name}"}, "b": {"cell": f"ex.half.{name}"}}, **({"detail": True} if name in ("ebit", "int") else {})})          # five rows at first sight
     return {"kind": "table", "title": "The same made-up business, with and without borrowing", "columns": [{"key": "name", "label": "Figure", "type": "text", "priority": 1}, {"key": "a", "label": "Nothing borrowed", "type": "number", "priority": 1},
                                                                                                           {"key": "b", "label": "Half borrowed", "type": "number", "priority": 1}], "rows": rows}
 
@@ -185,7 +185,7 @@ def _both(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 
 def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """The P/E today of companies everyone knows, the highest first; None with fewer than two held for the same span."""
+    """The P/E today of companies everyone knows as bars, the highest first; None with fewer than two held for the same span."""
     got = []
     for sym, name, kind in REAL:
         r = (((held.get(sym) or {}).get("latest") or {}).get("pe") or {}) if isinstance(held.get(sym), dict) else {}
@@ -193,13 +193,14 @@ def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             got.append((round(float(r["value"]), 1), sym, name, kind, str(r["period"])))
     if len(got) < 2 or len({g[4] for g in got}) != 1:
         return None
-    rows = []
-    for v, sym, name, kind, span in sorted(got, reverse=True):
+    got.sort(reverse=True)
+    for v, sym, name, kind, span in got:
         cid = f"real.{sym.lower()}"
         doc.cells[cid] = D.cell(v, "x", "last 12 months" if span == "TTM" else span, doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios"))
-        rows.append({"good": "none", "cells": {"name": {"text": name}, "kind": {"text": kind}, "pe": {"cell": cid}}})
-    return {"kind": "table", "title": "Real companies, at the latest price", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, {"key": "kind", "label": "Kind", "type": "text", "priority": 2},
-                                                                                       {"key": "pe", "label": "P/E", "type": "multiple", "priority": 1}], "rows": rows}
+    (_, top, first, _, _), (_, low, last, _, _) = got[0], got[-1]
+    return {"kind": "chart", "form": "bar", "unit": "x", "title": f"P/E at the latest price: from {{real.{low.lower()}}} at {last} to {{real.{top.lower()}}} at {first}",
+            "x": [f"{name} ({(kind if kind[:2].isupper() else kind.lower()).removesuffix(' company')})" for _, _, name, kind, _ in got], "series": [{"name": "P/E", "values": [v for v, *_ in got]}], "source": doc.cells[f"real.{top.lower()}"]["source"],
+            "sources": [doc.cells[f"real.{sym.lower()}"]["source"] for _, sym, *_ in got]}
 
 
 def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:

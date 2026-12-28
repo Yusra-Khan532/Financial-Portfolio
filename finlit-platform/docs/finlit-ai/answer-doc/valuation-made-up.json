@@ -139,7 +139,7 @@
   },
   {
    "kind": "scope",
-   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
+   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. This answers for its peers and not for its own history."
   },
   {
    "kind": "table",
@@ -159,7 +159,7 @@
     },
     {
      "key": "sales_cagr",
-     "label": "Sales growth a year, 5 years",
+     "label": "Sales growth a year, up to 5 years",
      "type": "number",
      "priority": 2
     },
@@ -262,6 +262,39 @@
    ]
   },
   {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "x",
+   "title": "Alpha (made up)'s P/E is above all three peers with a P/E",
+   "x": [
+    "Alpha (made up)",
+    "Beta (made up)",
+    "Delta (made up)",
+    "Middle of the peers",
+    "Gamma (made up)"
+   ],
+   "series": [
+    {
+     "name": "P/E",
+     "values": [
+      52.0,
+      41.0,
+      33.0,
+      33.0,
+      25.0
+     ]
+    }
+   ],
+   "marks": [
+    0,
+    3
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
    "kind": "points",
    "title": "What the figure goes with",
    "items": [
@@ -294,6 +327,11 @@
   {
    "kind": "nothold",
    "text": "A P/E alone doesn't say whether a price is right."
+  },
+  {
+   "kind": "plan",
+   "plan": "gold",
+   "text": "Alpha (made up)'s P/E at its past year ends is part of the Gold and Platinum plans."
   },
   {
    "kind": "sources",

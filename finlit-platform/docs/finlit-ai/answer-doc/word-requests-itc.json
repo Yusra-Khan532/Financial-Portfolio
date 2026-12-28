@@ -7,6 +7,30 @@
   "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
   "cells": [
    {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
     "id": "rev.now",
     "period": "Sep 2026",
     "display": "₹30,578 crore",
@@ -245,17 +269,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -265,6 +278,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -770,22 +794,6 @@
     "unit": "text",
     "value": "27%",
     "measure": "say0.2"
-   },
-   {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
    },
    {
     "id": "why.0",
@@ -1028,7 +1036,7 @@
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "What the company sold in the quarter, before any cost.",
+  "now": "It counts a duty the company collects and pays on, from 1 Feb 2026: not like for like.",
   "cells": [
    {
     "id": "rev.now",
@@ -1107,6 +1115,39 @@
  },
  {
   "slot": "blocks.3.rows.1.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left of sales once the duty is taken out: the line to set against last year's sales, as the company gave it.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.2.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1210,11 +1251,11 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.2.cells.means.text",
+  "slot": "blocks.3.rows.3.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
-  "now": "How much of each rupee of sales is left after running costs.",
+  "now": "Not like for like: sales count a duty from 1 Feb 2026, which lowers the margin on paper.",
   "cells": [
    {
     "id": "opm.now",
@@ -1259,7 +1300,7 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.3.cells.means.text",
+  "slot": "blocks.3.rows.4.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1334,7 +1375,7 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.4.cells.means.text",
+  "slot": "blocks.3.rows.5.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1438,7 +1479,7 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.5.cells.means.text",
+  "slot": "blocks.3.rows.6.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1520,7 +1561,7 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.6.cells.means.text",
+  "slot": "blocks.3.rows.7.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1569,7 +1610,7 @@
   ]
  },
  {
-  "slot": "blocks.3.rows.7.cells.means.text",
+  "slot": "blocks.3.rows.8.cells.means.text",
   "block": "table",
   "ask": "What this row means, in one plain sentence.",
   "limit": 22,
@@ -1651,12 +1692,36 @@
   ]
  },
  {
-  "slot": "blocks.5.title",
-  "block": "points",
-  "ask": "A heading that states the finding.",
-  "limit": 14,
-  "now": "What lies behind the quarter",
+  "slot": "blocks.5.text",
+  "block": "howtoread",
+  "ask": "The method behind the answer in two to four sentences, from the Glossary or FinLit Learn.",
+  "limit": 110,
+  "now": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
   "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
    {
     "id": "rev.now",
     "period": "Sep 2026",
@@ -1896,17 +1961,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -1916,6 +1970,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -2423,22 +2488,6 @@
     "measure": "say0.2"
    },
    {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
-   },
-   {
     "id": "why.0",
     "period": "Jul–Sep 2026",
     "display": "27%",
@@ -2447,80 +2496,6 @@
     "measure": "why.0"
    }
   ]
- },
- {
-  "slot": "blocks.5.items.0.claim",
-  "block": "points",
-  "ask": "The claim, with its figure.",
-  "limit": 20,
-  "now": "ITC's revenue includes the cigarette excise from 1 Feb 2026.",
-  "cells": []
- },
- {
-  "slot": "blocks.5.items.1.claim",
-  "block": "points",
-  "ask": "The claim, with its figure.",
-  "limit": 20,
-  "now": "ITC's yearly margin was {say1.0} in FY26, against {say1.1} in Jul–Sep 2026.",
-  "cells": [
-   {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
-   }
-  ]
- },
- {
-  "slot": "blocks.5.items.0.meaning",
-  "block": "points",
-  "ask": "What the claim means for the business.",
-  "limit": 28,
-  "now": "Net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
-  "cells": [
-   {
-    "id": "say0.0",
-    "period": "Jul–Sep 2026",
-    "display": "₹20,454 crore",
-    "unit": "text",
-    "value": "₹20,454 crore",
-    "measure": "say0.0"
-   },
-   {
-    "id": "say0.1",
-    "period": "Jul–Sep 2026",
-    "display": "+5.1%",
-    "unit": "text",
-    "value": "+5.1%",
-    "measure": "say0.1"
-   },
-   {
-    "id": "say0.2",
-    "period": "Jul–Sep 2026",
-    "display": "27%",
-    "unit": "text",
-    "value": "27%",
-    "measure": "say0.2"
-   }
-  ]
- },
- {
-  "slot": "blocks.5.items.1.meaning",
-  "block": "points",
-  "ask": "What the claim means for the business.",
-  "limit": 28,
-  "now": "The excise year has not yet run a full financial year through its accounts.",
-  "cells": []
  },
  {
   "slot": "blocks.6.left.points.0",
@@ -2769,17 +2744,6 @@
     "against": "op.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -2789,6 +2753,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "op.prev",
@@ -2881,7 +2856,7 @@
   "block": "twosides",
   "ask": "One point for this side: the claim, its figure, what it means.",
   "limit": 28,
-  "now": "Sales rose but operating profit fell on a year earlier. Sales were {rev.by} higher and operating profit {op.by} lower.",
+  "now": "Sales rose but operating profit fell on a year earlier. It fell {op.by}; sales, up {rev.by}, count a duty from 1 Feb 2026.",
   "cells": [
    {
     "id": "rev.now",
@@ -2946,17 +2921,6 @@
     "against": "op.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -2966,6 +2930,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "op.prev",
@@ -3143,6 +3118,30 @@
   "now": "Net profit was the lowest of the eight quarters shown",
   "cells": [
    {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
     "id": "rev.now",
     "period": "Sep 2026",
     "display": "₹30,578 crore",
@@ -3381,17 +3380,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -3401,6 +3389,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -3906,22 +3905,6 @@
     "unit": "text",
     "value": "27%",
     "measure": "say0.2"
-   },
-   {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
    },
    {
     "id": "why.0",
@@ -3941,6 +3924,30 @@
   "now": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
   "cells": [
    {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
     "id": "rev.now",
     "period": "Sep 2026",
     "display": "₹30,578 crore",
@@ -4179,17 +4186,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -4199,6 +4195,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -4704,22 +4711,6 @@
     "unit": "text",
     "value": "27%",
     "measure": "say0.2"
-   },
-   {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
    },
    {
     "id": "why.0",
@@ -4736,8 +4727,32 @@
   "block": "watch",
   "ask": "Why this measure will show the next change.",
   "limit": 24,
-  "now": "The operating margin was {opm.now}, against {opm.then} a year earlier.",
+  "now": "It was {net.now} this quarter, up {net.by} on a year earlier.",
   "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
    {
     "id": "rev.now",
     "period": "Sep 2026",
@@ -4977,17 +4992,6 @@
     "against": "np.then"
    },
    {
-    "id": "rev.by",
-    "period": "Sep 2026 against Sep 2025",
-    "display": "43.9%",
-    "unit": "pct",
-    "value": 43.9,
-    "measure": "rev",
-    "company": "ITC",
-    "direction": "up",
-    "against": "rev.then"
-   },
-   {
     "id": "op.by",
     "period": "Sep 2026 against Sep 2025",
     "display": "15.7%",
@@ -4997,6 +5001,17 @@
     "company": "ITC",
     "direction": "down",
     "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
    },
    {
     "id": "pbx.by",
@@ -5502,22 +5517,6 @@
     "unit": "text",
     "value": "27%",
     "measure": "say0.2"
-   },
-   {
-    "id": "say1.0",
-    "period": "FY26",
-    "display": "30.4%",
-    "unit": "text",
-    "value": "30.4%",
-    "measure": "say1.0"
-   },
-   {
-    "id": "say1.1",
-    "period": "Jul–Sep 2026",
-    "display": "18.5%",
-    "unit": "text",
-    "value": "18.5%",
-    "measure": "say1.1"
    },
    {
     "id": "why.0",

@@ -326,7 +326,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "In the Sep 2026 quarter its net profit fell {q.np.by} on a year earlier, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
+   "text": "In the Sep 2026 quarter Dixon Technologies' net profit fell {q.np.by} on a year earlier, after a smaller fair-value gain on its Aditya Infotech stake than a year earlier. No filing of note came in from 27 Nov 2026 to 27 Dec 2026.",
    "sources": [
     "s1",
     "s3"
@@ -334,7 +334,7 @@
   },
   {
    "kind": "scope",
-   "text": "Dixon Technologies, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated."
+   "text": "Dixon Technologies, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "table",
@@ -438,7 +438,7 @@
      "good": "up",
      "cells": {
       "name": {
-       "text": "Net profit"
+       "text": "Net profit (shareholders' share)"
       },
       "now": {
        "cell": "q.np.now"

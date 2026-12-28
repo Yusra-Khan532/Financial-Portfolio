@@ -353,7 +353,7 @@
   {
    "kind": "chart",
    "form": "bar",
-   "title": "Reliance Industries' dividend a share by year",
+   "title": "Reliance Industries' dividend a share went up from {d.fy21} to {d.fy26}, FY21 to FY26",
    "unit": "inr",
    "x": [
     "FY21",

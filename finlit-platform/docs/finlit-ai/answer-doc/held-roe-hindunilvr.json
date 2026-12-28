@@ -836,7 +836,7 @@
    "kind": "chart",
    "form": "line",
    "unit": "pct",
-   "title": "ROE by year, FY21 to FY26",
+   "title": "Hindustan Unilever's ROE went up from {roe.y0} to {roe.y5}, FY21 to FY26",
    "x": [
     "FY21",
     "FY22",
@@ -860,7 +860,8 @@
    ],
    "source": "s1",
    "sources": [
-    "s1"
+    "s1",
+    "s2"
    ]
   },
   {

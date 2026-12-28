@@ -400,7 +400,7 @@
     "points": [
      "{q.oi.now} of the Sep 2026 quarter's profit before tax, {q.ois.now}, came from other income, which includes a fair-value gain, and not from what it sells.",
      "Titan's operating margin went from {r01.0} in FY22 to {r01.1} in FY26 as revenue tripled.",
-     "Borrowings grew faster than sales: from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure."
+     "Borrowings went from {y.debt.then} to {y.debt.now}, while sales grew to {y.rev.times} the FY21 figure. FinLit's figures don't show whether what is counted changed."
     ]
    },
    "sources": [

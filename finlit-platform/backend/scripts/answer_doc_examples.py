@@ -17,13 +17,16 @@ from finlit.ask import (  # noqa: E402
     answerconcept,
     answerdoc,
     answerfill,
+    answergate,
     answerheld,
     answerholders,
     answermove,
+    answerpeers,
     answermeasure,
     answerrank,
     answerreport,
     answersector,
+    answersplit,
     answerseries,
     answertopic,
     answervalue,
@@ -56,6 +59,8 @@ def files() -> dict:
     ratios = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "ratios.json").read_text())      # the seven companies' own, 24 Dec 2026
     who = {s: {"symbol": s, "name": n, "lender": ln, "fin": held[s], "industry": INDUSTRY[s], "ratios": ratios[s], "words": companywords.company_words(s, PAID),
                "short": n.replace("Passenger Vehicles", "PV")} for s, n, ln in NAMES}
+    # Vodafone Idea's balance sheet as served on 27 Dec 2026: it owes more than it owns
+    who["IDEA"]["fin"] = {**held["IDEA"], "yearly": {"bs": {"rows": {"total_equity": [-70320.2, -35758.0]}}}}
     for pair in (("MARUTI", "TMPV"), ("HDFCBANK", "BAJFINANCE"), ("RELIANCE", "ITC", "IDEA"), ("HDFCBANK", "ITC")):
         docs["comparison-" + "-".join(s.lower() for s in pair)] = answercompare.compare([who[s] for s in pair])
     about = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "about.json").read_text())        # as served on 27 Dec 2026
@@ -94,14 +99,19 @@ def files() -> dict:
     demo_who = {"symbol": "RELIANCE", "name": "Reliance Industries", **held}
     docs["measure-reliance-dividends"], docs["measure-reliance-owners"] = answerholders.dividends(demo_who), answerholders.holders(demo_who, "How much of it is pledged?")
     made = {"ALPHA": ("Alpha (made up)", 52.0, 11.0, 24.0), "BETA": ("Beta (made up)", 41.0, 12.0, 18.0), "GAMMA": ("Gamma (made up)", 25.0, 9.5, 9.0), "DELTA": ("Delta (made up)", 33.0, 8.0, 15.0)}          # made-up companies: the shape only
-    docs["valuation-made-up"] = answervalue.value({"symbol": "ALPHA", "name": "Alpha (made up)", "names": {k: v[0] for k, v in made.items()}, "ratios": {},
-        "peers": {"figures": {k: {"pe": v[1], "sales_cagr": v[2], "roe": v[3], "as_of": "2026-12-26"} for k, v in made.items()}}})
+    alpha = {"symbol": "ALPHA", "name": "Alpha (made up)", "names": {k: v[0] for k, v in made.items()}, "ratios": {"latest": {"pe": {"value": 52.0, "period": "TTM"}}}, "shut": True,          # as a Free member gets it
+        "peers": {"figures": {k: {"pe": v[1], "sales_cagr": v[2], "roe": v[3], "as_of": "2026-12-26"} for k, v in made.items()}}}
+    docs["valuation-made-up"] = answervalue.value(alpha)
     docs["ranking-made-up"] = answerrank.rank({"level": "basic_industry", "nse": "Private Sector Bank", "label": "private sector banks", "n": 4, "by": "marketCap"}, [
         {"symbol": k, "name": v[0], "marketCap": 1000 * v[1], "netProfit": None if k == "DELTA" else 100 * v[2], "profitYoY": None if k == "DELTA" else v[3], "periodEnd": "2026-09-30"} for k, v in made.items()], "2026-09-30")
     docs["sector-defence"] = answersector.sector("Explain India's defence and aerospace sector: the listed companies, what drives their orders, and the main risks.", PAID)
     for name, q in (("calc-sip", "How much will a \u20b910,000 monthly SIP grow to in 15 years at 12% a year?"), ("calc-emi", "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?"),
                     ("calc-prepay-or-invest", "Should I prepay my home loan or invest the money?"), ("calc-bull-call-spread", "Calculate the payoff of a bull call spread at expiry.")):
         docs[name] = answercalc.document(q)
+    import test_answer_peers as beside          # the made-up paint makers of its tests: the shape only
+    docs["howto-growth-in-the-price-made-up"], docs["measure-sales-beside-peers-made-up"] = answerpeers.priced(beside.firm()), answerpeers.gaining(beside.who())
+    docs["valuation-ratios-named-made-up"] = answervalue.value(beside.named(), beside.BANK["COM-20"])
+    docs["measure-margin-beside-peers-made-up"] = beside.margin()
     docs["report-reits-and-invits"] = answertopic.topic("What are REITs and InvITs, and how do they pay investors?", PAID, {})
     import test_answer_series as series          # made-up readings in the routes' own shape (only September 2026's inflation and the RBI's decisions are real)
     for name, q in (("inflation", "ECO-07"), ("inflation-and-repo", "ECO-22"), ("repo-rate", "CBK-01"), ("rupee", "CUR-01"), ("indices", "MKT-01"), ("nifty-returns", "MKT-02")):
@@ -110,6 +120,13 @@ def files() -> dict:
     real = json.loads((ROOT / "tests" / "fixtures" / "answer_doc" / "held.json").read_text())
     for s, n, key in (("HINDUNILVR", "Hindustan Unilever", "roe"), ("DMART", "Avenue Supermarts", "days")):
         docs[f"held-{key}-{s.lower()}"] = answerheld.make(key, {"symbol": s, "name": n, "lender": False, "words": None, **real[s]}, PAID, "")
+    # what answersend adds to every answer: a split company's one line, and what a Free member's plan leaves out
+    for k in ("results-tmpv",):
+        docs[k] = answersplit.told(docs[k], "TMPV")
+    who_free = {**free, "short": "Dixon", "more": True, "shut": True}
+    for k, kind, w in (("results-itc-free", "results", {"name": "ITC", "more": True}), ("change-dixon-free", "change", who_free), ("overview-dixon-free", "overview", who_free), ("advice-dixon-free", "advice", who_free)):
+        docs[k] = answergate.closed(docs[k], answergate.parts(kind, [w]))
+    docs["valuation-made-up"] = answergate.closed(docs["valuation-made-up"], answergate.parts("valuation", [alpha]))
     docs = {k: {n: v for n, v in answerdoc.with_sources(d).items() if n != "reason"} for k, d in docs.items()}          # as the page gets it
     return {"schema": answerdoc.schema(), **docs, "word-requests-itc": answerwords.requests(docs["results-itc"])}
 

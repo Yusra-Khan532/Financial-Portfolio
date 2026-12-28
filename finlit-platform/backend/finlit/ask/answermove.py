@@ -185,8 +185,15 @@ def move(sym: str, name: str, prices: Any, index: Any = None, events: Any = None
     if len(drawn) >= 3:
         line = both and all(rows[i][0] in level for i in drawn)
         first = rows[drawn[0]]
+        end = rows[drawn[-1]]
+        if line:
+            title = F.both_ran(name, (end[1] / first[1] - 1) * 100, "the Nifty 50", (level[end[0]] / level[first[0]] - 1) * 100, f"between {D.day(first[0])} and {D.day(end[0])}")
+        else:
+            for cid, r in (("ch.first", first), ("ch.last", end)):
+                d.put(cid, D.cell(r[1], "inr", D.day(r[0]), src))
+            title = F.ran(f"{F.whose(name)} share price", first[1], end[1], "{ch.first}", "{ch.last}", f", {D.day(first[0])} to {D.day(end[0])}")
         blocks["chart"] = {"kind": "chart", "form": "line", "unit": "count" if line else "inr", "x": [D.day(rows[i][0]) for i in drawn], "source": src,
-                           "title": f"{name} and the Nifty 50 since {D.day(first[0])}" if line else f"{F.whose(name)} closing price since {D.day(first[0])}",
+                           "title": title,
                            "series": [{"name": name, "values": [round(rows[i][1] / first[1] * 100, 1) if line else rows[i][1] for i in drawn]}] +
                            ([{"name": "Nifty 50", "values": [round(level[rows[i][0]] / level[first[0]] * 100, 1) for i in drawn]}] if line else []),
                            **({"note": "Both start at a hundred, so the lines show how far each moved."} if line else {})}

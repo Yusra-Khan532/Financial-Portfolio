@@ -13,7 +13,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "68%"
   },
   "r11.1": {
@@ -21,7 +21,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s2",
+   "source": "s3",
    "display": "₹25,203 crore"
   },
   "r00.0": {
@@ -29,7 +29,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "9.1%"
   },
   "r00.1": {
@@ -37,7 +37,7 @@
    "unit": "text",
    "period": "report of 18 Dec 2026",
    "basis": null,
-   "source": "s3",
+   "source": "s4",
    "display": "13.8%"
   },
   "why.0": {
@@ -45,7 +45,7 @@
    "unit": "text",
    "period": "Jul–Sep 2026",
    "basis": null,
-   "source": "s4",
+   "source": "s2",
    "display": "68%"
   },
   "q.op.now": {
@@ -243,7 +243,7 @@
   },
   {
    "kind": "scope",
-   "text": "Reliance Industries: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated."
+   "text": "Reliance Industries: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "twosides",
@@ -385,19 +385,19 @@
    "items": [
     {
      "id": "s2",
-     "name": "FinLit Learn: Energy, growth drivers",
+     "name": "FinLit Learn: Energy, company snapshots",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/energy?view=full"
     },
     {
      "id": "s3",
-     "name": "FinLit Learn: Energy, balance sheet and quality",
+     "name": "FinLit Learn: Energy, growth drivers",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/energy?view=full"
     },
     {
      "id": "s4",
-     "name": "FinLit Learn: Energy, company snapshots",
+     "name": "FinLit Learn: Energy, balance sheet and quality",
      "date": "2026-12-18",
      "link": "/learn/sectors/map/energy?view=full"
     },

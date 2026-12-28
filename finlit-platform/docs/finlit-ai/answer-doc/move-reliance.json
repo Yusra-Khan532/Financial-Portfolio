@@ -215,6 +215,22 @@
      "f1.chg"
     ]
    }
+  },
+  "ch.first": {
+   "value": 1287.0,
+   "unit": "inr",
+   "period": "28 Aug 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,287.00"
+  },
+  "ch.last": {
+   "value": 1198.5,
+   "unit": "inr",
+   "period": "28 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,198.50"
   }
  },
  "blocks": [
@@ -277,7 +293,7 @@
     "28 Sep 2026"
    ],
    "source": "s1",
-   "title": "Reliance Industries' closing price since 28 Aug 2026",
+   "title": "Reliance Industries' share price went down from {ch.first} to {ch.last}, 28 Aug 2026 to 28 Sep 2026",
    "series": [
     {
      "name": "Reliance Industries",

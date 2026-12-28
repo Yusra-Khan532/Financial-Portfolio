@@ -25,6 +25,10 @@ class PageText:
     lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
 
 
+# Task #784: the questions at the foot of the About page; a byte-for-byte copy of frontend/src/content/aboutQuestions.json (tests/test_team_784.py)
+ASKED = json.loads((Path(__file__).resolve().parent / "about_questions.json").read_text(encoding="utf-8"))["questions"]
+
+
 def _e(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -499,13 +503,15 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
-        "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
+        "The About page introduces FinLit Ventures through its founder, who leads the research, and its five co-founders with their roles, then four cards on what FinLit works on and three working habits. It also states that the credentials shown are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
             ("A small team that likes explaining things.", ("Under the About FinLit label, the page says FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.",)),
-            ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("Who leads the research", ("A portrait and profile of Nishant Jain, the founder, who leads FinLit's research: an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("The co-founders", ("Pranshu Mishra: co-founder and Chief Technology Officer (CTO) (JEC, AI Engineer). Chinmay Jain: co-founder and Chief Operating Officer (COO) (NIT Allahabad). Rochak Jain: co-founder and Chief Business Officer (CBO) (IIT Roorkee, IIM Bangalore). Vedant Borse: co-founder and Chief Marketing Officer (CMO) (SCMS Pune). Yusra Khan: co-founder, Product & Analytics (IIT Kanpur).",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
             ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
+            *((x["q"], (x["a"],)) for x in ASKED),   # task #784: Questions about FinLit Ventures
         ),
         (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(

@@ -31,7 +31,8 @@
     "advice",
     "howto",
     "figure",
-    "report"
+    "report",
+    "fund"
    ]
   },
   "private": {
@@ -51,6 +52,7 @@
       "sector",
       "concept",
       "market",
+      "fund",
       "general"
      ]
     },
@@ -285,6 +287,39 @@
       "additionalProperties": false,
       "required": [
        "kind",
+       "plan",
+       "text"
+      ],
+      "properties": {
+       "kind": {
+        "const": "plan"
+       },
+       "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "plan": {
+        "enum": [
+         "silver",
+         "gold",
+         "platinum"
+        ]
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
        "text"
       ],
       "properties": {
@@ -404,7 +439,7 @@
        "items": {
         "type": "array",
         "minItems": 2,
-        "maxItems": 6,
+        "maxItems": 9,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -896,6 +931,10 @@
         "minLength": 1
        },
        "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "detail": {
         "type": "string",
         "minLength": 1
        },

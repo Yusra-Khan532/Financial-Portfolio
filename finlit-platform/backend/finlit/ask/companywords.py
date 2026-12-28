@@ -307,6 +307,8 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
         t = next((i for i, k in enumerate(topics) if _TOPIC[k].search(w["text"])), len(topics))
         return t, bool(re.search(r"\bFY\d\d\b", w["text"])), -len(_CUE.findall(w["text"])), len(w["text"])
     seen: set = set()
+    if told_since([w["text"] for k in ("said", "beside") for w in (words or {}).get(k) or []])[0]:          # its margins are not set side by side across the duty
+        held, most = [w for w in held if not re.search(r"\bmargins?\b", w["text"])], 1          # and the duty is told once
     for w in sorted(held, key=rank):
         figs = set(re.findall(r"\d[\d,.]*\d", _QUARTER.sub("", w["text"])))
         if rank(w)[0] == len(topics) or (figs and len(figs & seen) * 2 > len(figs)):
@@ -317,6 +319,52 @@ def behind(words: Any, end: Any, topics: Sequence[str] = ("profit", "sales"), mo
 
 
 _GAIN = re.compile(r"\b(?:included|includes|excluding|without) an? (?:non-operating |larger |smaller )?((?:fair-value |investment )?gain)\b", re.I)
+
+
+# a duty that sits inside the sales a company reports: from then on its sales and its margin count something they did not count before
+_DUTY = r"(?:excise|duty|duties|cess)"
+_INSIDE = re.compile(rf"\brevenue includes (?:the )?[^.;]{{0,40}}\b{_DUTY}\b|\b{_DUTY}\b[^.;]{{0,80}}\b(?:sits |is )?(?:inside|included in)\b[^.;]{{0,40}}\b(?:revenue|sales)\b", re.I)
+_SINCE = re.compile(rf"\b{_DUTY}\b(?: duty)?(?: began on| of| from| since) (\d{{1,2}} [A-Z][a-z]{{2}} \d{{4}})")
+
+
+def told_since(texts: Sequence[str]) -> Tuple[str, str]:
+    """("2026-02-01", "1 Feb 2026"): the day a duty came into the sales a company reports, by what is told of that company; ('', '') when nothing
+    says so. Both halves must be told: that the duty is inside its sales, and since when."""
+    if not any(_INSIDE.search(t) for t in texts):
+        return "", ""
+    days = {m[1] for t in texts for m in [_SINCE.search(t)] if m}
+    if len(days) != 1:                                     # two days told: which one is the duty's is not guessed
+        return "", ""
+    said = days.pop()
+    d, m, y = said.split()
+    return (f"{y}-{D.MONTHS.index(m) + 1:02d}-{int(d):02d}", said) if m in D.MONTHS else ("", "")
+
+
+@lru_cache(maxsize=4096)
+def _counted(symbol: str, digest: str) -> Tuple[str, str]:
+    words = company_words(symbol, ("free", "paid"))
+    return told_since([w["text"] for w in [*words["said"], *words["beside"]]])
+
+
+def counted(symbol: str) -> Tuple[str, str]:
+    """The same for a company on FinLit's list. It says how a figure on the page is to be read, so it does not hang on the member's plan: a margin
+    that fell on paper must not be told to anyone as a margin that fell."""
+    return _counted(symbol, pack.overlay_digest()) if symbol else ("", "")
+
+
+_NET = re.compile(r"(?<!cigarette )\b(?:net revenue(?:, after [^,;]{3,40}, of| was| of)?|revenue net of excise at) \u20b9([\d,]+) Cr(?: \((?P<s>[+\u2212-])(?P<a>[\d.]+)%\)|, (?P<w>up|down) (?P<about>about )?(?P<b>[\d.]+)%)")
+
+
+def net_revenue(words: Any, end: Any) -> Optional[Tuple[float, Optional[float], Dict[str, Any]]]:
+    """(Rs crore, the change on a year earlier in percent or None, the sentence): what the company put its sales at after the duty it collects, for
+    this very quarter. A change given only roughly is left out."""
+    q = quarter_name(end)
+    for w in [*((words or {}).get("said") or []), *((words or {}).get("beside") or [])]:
+        m = _NET.search(w["text"]) if w["quarters"] == [q] else None
+        if m and "revenue" in w["text"][:m.start()]:           # beside the revenue that counts the duty
+            size = None if m["about"] else float(m["a"] or m["b"])
+            return float(m[1].replace(",", "")), None if size is None else -size if m["s"] in ("-", "\u2212") or m["w"] == "down" else size, w
+    return None
 
 
 def gains(words: Any) -> Dict[str, Tuple[str, Dict[str, Any]]]:

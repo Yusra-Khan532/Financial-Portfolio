@@ -136,7 +136,7 @@ def test_borrowings_that_outgrew_sales_and_a_margin_under_its_best_year_are_alwa
     assert "emptyWhy" not in weaker
     doc = A.change(who("TITAN"))
     said = [D.said(p, doc["cells"]) for p in weaker["points"]]
-    assert said[0] == "Borrowings grew faster than sales. They went from \u20b9164 crore to \u20b911,378 crore."
+    assert said[0].startswith("Borrowings went from \u20b9164 crore to \u20b911,378 crore") and said[0].endswith("FinLit's figures don't show whether what is counted changed.")          # the coordinator's ruling of 27 Dec 2026
     assert D.to_text(doc).count("4.0 times") == 1                    # a fact is said once: line one has it
     assert said[1] == "Its operating margin is well under its best year. It was 9.5% in FY26, against 12.0% in FY23."
     over = A.overview(who("TITAN"))
@@ -170,7 +170,7 @@ def test_a_merger_inside_the_years_starts_the_overview_at_the_first_full_year_af
 def test_a_move_in_the_first_line_of_what_is_new_comes_with_the_reason_held_else_with_what_moved_it():
     import json
     from pathlib import Path
-    for name, told in (("reliance", "its net profit rose 40.6% on a year earlier: its oil-to-chemicals earnings rose 68% on refining margins."),
+    for name, told in (("reliance", "its net profit rose 40.6% on the year; it said its oil-to-chemicals earnings rose 68% on refining margins."),          # the company's word, never a fact (the coordinator, 27 Dec 2026)
                        ("eternal", "its net profit rose 92.3% on a year earlier, and higher operating profit added \u20b9513 crore.")):
         doc = json.loads((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc" / f"lately-{name}.json").read_text())
         assert D.validate(doc) == [] and told in D.to_text(doc).split("\n\n")[0]

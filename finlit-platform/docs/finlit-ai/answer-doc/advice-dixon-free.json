@@ -311,7 +311,7 @@
   },
   {
    "kind": "scope",
-   "text": "Dixon Technologies: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated."
+   "text": "Dixon Technologies: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated. Net profit is the shareholders' share."
   },
   {
    "kind": "twosides",
@@ -453,6 +453,11 @@
   {
    "kind": "nothold",
    "text": "This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you."
+  },
+  {
+   "kind": "plan",
+   "plan": "gold",
+   "text": "Dixon's P/E at its past year ends and more on Dixon from FinLit's industry reports are part of the Gold and Platinum plans."
   },
   {
    "kind": "sources",

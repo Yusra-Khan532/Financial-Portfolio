@@ -99,7 +99,7 @@ def test_a_company_that_owes_more_than_it_owns_says_so():
 def test_a_ratio_made_from_a_year_bent_by_one_offs_is_not_shown():
     assert RATIOS["IDEA"]["latest"]["pe"]["value"] == 3.18                              # a one-off gain in Mar 2026 makes a loss-maker look cheap
     t = table(compare("RELIANCE", "ITC", "IDEA"))
-    assert t["P/E"]["c"] == t["Return on capital"]["c"] == "bent by one-off items"
+    assert t["P/E"]["c"] == t["Return on capital"]["c"] == "Not rated" and all("one-off items bent" in t[k]["means"] for k in ("P/E", "Return on capital"))          # the coordinator's ruling of 27 Dec 2026
     assert "3.2" not in D.to_text(compare("ITC", "IDEA"))
 
 
@@ -110,7 +110,7 @@ def test_years_of_growth_are_not_ranked_across_a_business_sold_or_separated():
 
 def test_margins_are_ranked_only_between_companies_of_one_industry():
     doc = compare("RELIANCE", "IDEA")
-    assert verdict(doc).startswith("These are two different businesses, so their margins don't rank.")
+    assert verdict(doc).startswith("These are two different businesses, so their margins can't be compared.")          # the coordinator's ruling of 27 Dec 2026
     assert "times" not in table(doc)["Sales, 12 months"]["means"] and not any(w in verdict(doc) for w in ("keeps", "larger", "costs"))
 
 
@@ -177,7 +177,7 @@ def test_what_each_does_comes_from_the_report_and_no_debt_is_said_in_words():
     doc = C.compare(sides, "Compare the business, growth, profitability and debt of Maruti and Tata Motors")
     said = D.to_text(doc)
     assert D.validate(doc) == [] and "| What it does | Makes Maruti Suzuki cars and SUVs |" in said and "| Debt against equity | almost none |" in said and "0.0 times" not in said
-    assert "commodity" in said and [b["marks"] for b in doc["blocks"] if b["kind"] == "chart"] == [[0, 7]]
+    assert "commodity" in said and [b["marks"] for b in doc["blocks"] if b["kind"] == "chart"] == [[0, 4]]          # five quarters since Tata Motors PV stands alone
 
 
 def test_a_one_off_quarter_is_a_gap_in_the_line_and_not_a_spike():
@@ -202,7 +202,9 @@ def test_one_company_has_one_name_and_the_chart_is_named_for_the_largest_change(
     doc = C.compare(sides)
     text = D.to_text(doc).split("Sources")[0]
     assert D.validate(doc) == [] and "Maruti Suzuki India" not in text and text.count("Tata Motors Passenger Vehicles") <= 1          # once, in the scope line
-    assert "fell the most" in block(doc, "chart")["title"]
+    # drawn from Tata Motors PV's first quarter without the trucks (the coordinator, 27 Dec 2026): since then one fell and the other rose
+    assert block(doc, "chart")["title"] == "Operating margin since Sep 2025: Maruti Suzuki's fell and Tata Motors PV's rose"
+    assert block(C.compare([sides[0], who("RELIANCE")]), "chart")["title"] == "Maruti Suzuki's operating margin fell the most from Dec 2024 to Sep 2026"
 
 
 @pytest.mark.parametrize("level, said", [("most", "mostly one-off items"), ("unproven", "may rest on one-off items"), ("some", None), ("unknown", None)])

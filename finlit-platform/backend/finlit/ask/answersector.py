@@ -391,7 +391,9 @@ def _years(r: _Report) -> Optional[Dict[str, Any]]:
                 ys = [int(m[i]) for i in (2, 4, 6)]
                 gap = [f"FY{a + 1} to FY{b - 1}" if b - a > 2 else f"FY{a + 1}" for a, b in zip(ys, ys[1:]) if b - a > 1]
                 src = r.source("drivers")
-                return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": f"{head}, in the years FinLit holds", "x": [f"FY{y}" for y in ys], "at": [y - ys[0] for y in ys],
+                for cid, i in (("ch.first", 1), ("ch.last", 5)):
+                    r.doc.put(cid, D.cell(float(m[i].replace(",", "")), "inr_cr", f"FY{m[i + 1]}", src))
+                return {"kind": "chart", "form": "bar", "unit": "inr_cr", "title": F.ran(head, float(m[1].replace(",", "")), float(m[5].replace(",", "")), "{ch.first}", "{ch.last}", f", FY{ys[0]} to FY{ys[-1]}"), "x": [f"FY{y}" for y in ys], "at": [y - ys[0] for y in ys],
                         "series": [{"name": head, "values": [float(m[i].replace(",", "")) for i in (1, 3, 5)]}], "source": src, "sources": [src],
                         **({"note": f"{' and '.join(gap)} {'are' if 'to' in gap[0] or len(gap) > 1 else 'is'} not held."} if gap else {})}
     return None
@@ -423,7 +425,8 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
     rest = r.short("overview", paras[0][1][taken:], 110)
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict, "source": r.source("overview")}, {"kind": "scope", "text": f"From FinLit's report on {name}, {D.day(r.as_of)}." + (" Growth and margin are of the companies whose results it adds up." if "{size.growth}" in verdict else "")}]
     if rest:
-        blocks.append({"kind": "definition", "term": "What these companies do", "text": _short_sentences(rest), "source": r.source("overview")})
+        told = W._split(_short_sentences(rest))            # two sentences at first sight, the rest one press away
+        blocks.append({"kind": "definition", "term": "What these companies do", "text": " ".join(told[:2]), **({"detail": " ".join(told[2:])} if len(told) > 2 else {}), "source": r.source("overview")})
     chain = next(((h, s) for h, s in paras[1:] if re.search(r"\bchain\b|\bhow (?:it|the)\b|\bwho\b|\bparts?\b|\bkinds?\b", h, re.I)), None)
     if chain:
         told = r.short("overview", chain[1], 105)
@@ -468,12 +471,12 @@ def sector(question: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[st
             x["detail"] = True
         swung = _swung(r, rows, snaps, companies) if any(c["key"] == "growth" for c in columns) else ""
         noted = " ".join(t for t in (swung, note) if t)
-        blocks.append({"kind": "table", "title": title, "columns": columns, **({"note": noted} if noted else {}),
-                       "rows": rows, "source": r.source("overview")})
+        table = {"kind": "table", "title": title, "columns": columns, **({"note": noted} if noted else {}), "rows": rows, "source": r.source("overview")}
+        blocks.insert(2, table)                            # the companies come first, then what they do
         if beside:
             other = pack.doc(beside[1], "full") or {}
             aside = r.doc.source(f"FinLit Learn: {other.get('title')}", date=str(other.get("as_of"))[:10], link=f"{other.get('path')}?view=full")
-            blocks[-1]["sources"] = [r.source("overview"), aside]
+            table["sources"] = [r.source("overview"), aside]
     if len(drivers) >= 2 and len(risks) >= 2:
         blocks.append({"kind": "twosides", "left": {"title": "What drives it", "points": [_point(*d) for d in drivers]}, "right": {"title": "The main risks", "points": [_point(*x) for x in risks]}, "source": r.source("risk")})
     chart = _years(r) if "drivers" in r.open else None

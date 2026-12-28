@@ -1034,7 +1034,7 @@
  "blocks": [
   {
    "kind": "verdict",
-   "text": "Tata Motors Passenger Vehicles made a {np.now} in the Sep 2026 quarter, after {why.0} of exceptional charges at JLR, against a profit of {np.then} a year earlier, which held {disc.then} from discontinued operations.",
+   "text": "Tata Motors Passenger Vehicles made a {np.now} in the Sep 2026 quarter, after {why.0} of exceptional charges at JLR, against a profit of {np.then} a year earlier, which held a one-off gain of {disc.then} from separating its trucks business.",
    "sources": [
     "s1",
     "s2",
@@ -1043,7 +1043,7 @@
   },
   {
    "kind": "scope",
-   "text": "Tata Motors Passenger Vehicles, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated."
+   "text": "Tata Motors Passenger Vehicles, quarter ended 30 Sep 2026, against the quarter ended 30 Sep 2025 (a year earlier); consolidated. Trucks and buses are a separate listed company, Tata Motors Commercial Vehicles."
   },
   {
    "kind": "keyfigures",
@@ -1052,8 +1052,7 @@
      "name": "Net loss, Sep 2026",
      "cell": "np.sizenow",
      "good": "down",
-     "change": "np.chg",
-     "says": "the lowest in eight quarters"
+     "change": "np.chg"
     },
     {
      "name": "Revenue, Sep 2026",
@@ -1113,6 +1112,7 @@
    "rows": [
     {
      "good": "none",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Revenue"
@@ -1133,6 +1133,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Operating profit"
@@ -1213,7 +1214,6 @@
     },
     {
      "good": "up",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Profit before tax, without one-off items"
@@ -1255,7 +1255,6 @@
     },
     {
      "good": "none",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Discontinued operations, after tax"
@@ -1276,6 +1275,7 @@
     },
     {
      "good": "up",
+     "detail": true,
      "cells": {
       "name": {
        "text": "Net profit"
@@ -1296,7 +1296,6 @@
     },
     {
      "good": "down",
-     "detail": true,
      "cells": {
       "name": {
        "text": "Net loss without discontinued operations"
@@ -1311,7 +1310,7 @@
        "cell": "npc.chg"
       },
       "means": {
-       "text": "What the businesses that stay earned."
+       "text": "What the businesses that stay lost."
       }
      }
     }
@@ -1329,7 +1328,7 @@
      "cell": "op.eff"
     },
     {
-     "name": "One-off (exceptional) items",
+     "name": "One-off items: worse than a year earlier",
      "cell": "exc.eff"
     },
     {
@@ -1387,13 +1386,10 @@
   },
   {
    "kind": "chart",
-   "title": "Operating profit: a loss in one of the eight quarters shown",
+   "title": "Operating profit: a loss in one of the five quarters shown",
    "form": "bar",
    "unit": "inr_cr",
    "x": [
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025",
     "Sep 2025",
     "Dec 2025",
     "Mar 2026",
@@ -1404,9 +1400,6 @@
     {
      "name": "Operating profit",
      "values": [
-      13081.0,
-      16818.0,
-      10224.0,
       -1404.0,
       879.0,
       11259.0,
@@ -1418,8 +1411,8 @@
    ],
    "source": "s1",
    "marks": [
-    3,
-    7
+    0,
+    4
    ],
    "note": "Net profit is not drawn: Sep 2025 was more than five times any other quarter, with a one-off gain or loss inside it.",
    "sources": [
@@ -1486,15 +1479,18 @@
    "kind": "followups",
    "items": [
     {
+     "text": "How were Tata Motors Commercial Vehicles' latest results?"
+    },
+    {
      "text": "What is the interest coverage ratio?"
     },
     {
      "text": "How has Tata Motors Passenger Vehicles' net profit changed over five years?"
-    },
-    {
-     "text": "How is Tata Motors Passenger Vehicles valued against its own history?"
     }
    ]
   }
- ]
+ ],
+ "links": {
+  "Tata Motors Commercial Vehicles": "/stocks/TMCV"
+ }
 }
