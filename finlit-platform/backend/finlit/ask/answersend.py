@@ -271,7 +271,8 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         return None
     if doc and len(syms) == 1:
         doc = answersplit.told(doc, syms[0])
-    doc = answergate.closed(doc, answergate.parts(plan["type"], seen, dividends=held == "dividends" and plan["type"] == "holders" and not answergate.payout_shown(doc)))
+    doc = answergate.closed(doc, answergate.parts(plan["type"], sorted(seen, key=lambda w: syms.index(w["symbol"]) if w["symbol"] in syms else len(syms)),          # the question's order, whichever was read first
+                                               dividends=held == "dividends" and plan["type"] == "holders" and not answergate.payout_shown(doc)))
     return _sent(doc, f"{plan['type']} document for {', '.join(syms)}")
 
 

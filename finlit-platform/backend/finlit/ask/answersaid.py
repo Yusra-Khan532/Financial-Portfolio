@@ -477,7 +477,7 @@ def _lower_first(s: str, text: str = "") -> str:
     """'Domestic demand ...' -> 'domestic demand ...' after "said that"; a name keeps its capital: a word the transcript writes in mid-sentence
     with a capital at least as often as without ("Voltbek", "Airtel"), or one in capitals ("ARPU")."""
     w = re.sub(r"\W+$", "", s.split(" ", 1)[0])
-    if not w or w.isupper():
+    if not w or (w.isupper() and w != "A"):                # "A price increase was taken" opens on an article, not on a name
         return s
     capital = len(re.findall(r"[a-z,;] " + re.escape(w) + r"\b", text))
     if capital and capital >= len(re.findall(r"\b" + re.escape(w.lower()) + r"\b", text)):

@@ -77,3 +77,7 @@ def test_a_half_that_is_missing_is_named():
 @pytest.mark.parametrize("q", ["What did management say about credit cost on the last call?", "What did management say about demand on the call?"])
 def test_a_question_that_asks_no_trend_gets_none(q):
     assert "by quarter" not in first(S.company(bank(registry=THREE), q)) and "0.48%" not in first(S.company(bank(registry=THREE), q))
+
+
+def test_a_point_that_opens_on_an_article_goes_on_in_small_letters():
+    assert S._lower_first("A price increase was taken") == "a price increase was taken" and S._lower_first("ARPU rose") == "ARPU rose"
