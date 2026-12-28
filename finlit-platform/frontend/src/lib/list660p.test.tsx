@@ -11,6 +11,9 @@ import { GrowthModel } from "../forecastStudio/GrowthModel";
 import SIP from "../sippulse/fixture550.json";
 import { mountSipPulse, type SipPulseData } from "../sippulse/engine.js";
 import { touchWords } from "./touchWords";
+import { fabCovers } from "../components/mobile/MobileApp";
+import { fmtDate } from "./format";
+import { tabs, tiles } from "./glossaryPack";
 import { useCloseOutside } from "./closeOutside";
 import { fundListName } from "./displayName";
 import { olderDate } from "./indices";
@@ -170,5 +173,39 @@ describe("task #660, F8: no words for a mouse on a touch screen", () => {
     for (const [f, re] of Object.entries(files)) for (const l of src(f).split("\n").filter((x) => re.test(x) && !/^\s*(\/\/|\*|\/\*)/.test(x))) expect(l, `${f}: ${l.slice(0, 120)}`).toContain("touchWords(");
     expect(src("components/ChartHelp.tsx")).toContain("touchWords(entry.read)");
     expect(src("pages/Dcf.tsx")).not.toContain("assumptions on the left"); expect(src("pages/GraphStudio.tsx")).not.toContain("list on the left"); expect(src("pages/QueryBuilder.tsx")).not.toContain("Click Run this query");
+  });
+});
+
+describe("task #660, Group 5: other screens", () => {
+  it("F9: the + button is hidden when a control's corner or a line of text is under its edge", () => {
+    const btn = document.createElement("button"), page = document.createElement("div"); document.body.append(page, btn);
+    const box = { x: 100, y: 100, w: 48, h: 48 };
+    expect(fabCovers(box, () => [page])).toBe(false);
+    expect(fabCovers(box, (x) => (x < 101 ? [btn] : [page]))).toBe(true);          // 1 px of its left edge over a button: it was missed (the old ring stopped 5 px inside)
+    page.remove(); btn.remove();
+  });
+  it("F10: the folded questions card keeps the page's margins", () => {
+    expect(src("styles/pagefaqs.css")).toMatch(/main > \.pfq > \.pfq-card \{ width: min\(1220px, calc\(100% - 40px\)\); margin-inline: auto;/);
+    expect(src("styles/pagefaqs.css")).toContain("main > .pfq > .pfq-card { width: calc(100% - 28px); }");
+  });
+  it("F12: a notice shown once does not come back; the summary shows once a day, under the title", () => {
+    const n = src("components/Notifications.tsx");
+    expect(n).toContain("localStorage.setItem(DISMISSED"); expect(n).not.toContain("sessionStorage");
+    expect(n).toContain('if (fresh.length > 1 && !fresh.some((n) => n.kind === "alert")) { if (summaryShownToday()) return; markSummary(); }');
+    expect(src("styles/toast660.css")).toContain("var(--alx-below, 0px)");
+  });
+  it("F7, G2: every box is 16 px on a touch screen up to 1024 px; G1: on a phone on its side only the header stays", () => {
+    const m = src("styles/mobile-app.css");
+    expect(m).toMatch(/@media \(max-width: 1024px\) and \(pointer: coarse\) \{\s*:root:root:root :is\(input:not\([^{]*select, textarea\) \{ font-size: var\(--fs-16\) !important; \}/);
+    expect(m).toMatch(/@media \(max-height: 480px\) and \(orientation: landscape\)[^{]*\{\s*:root \.ma-hub, :root:root \.r7-tabs, [^{]*\.mast \{ position: static; \}/);
+  });
+  it("G7: an ETF fact that is a date reads like the site's other dates; G8 and M17: About on a phone", () => {
+    expect(src("etf/Detail.tsx")).toContain("fmtDate(String(f.value))"); expect(fmtDate("2016-12-26")).toBe("26 Dec 2016");
+    expect(src("styles/site.css")).toMatch(/@media \(max-width: 640px\) \{ \.feat:not\(:has\(\.fi\)\) \.num \{ position: static;/);
+    expect(src("styles/site.css")).toContain("@media (min-width: 561px) and (max-width: 800px) { .founder img { max-width: 320px; } }");
+  });
+  it("M13: the glossary gives one count of what the update changed", () => {
+    const c = { terms: 1287, topics: 20, added: 846, updated: 55, finlit: 48 };
+    expect(tiles(c).map((x) => x.v)).toEqual([1287, 20, 901, 48]); expect(tabs(c)[2].sub).toContain("901");
   });
 });

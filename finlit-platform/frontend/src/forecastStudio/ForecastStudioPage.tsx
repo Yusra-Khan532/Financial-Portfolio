@@ -53,15 +53,15 @@ function Intro({ sym, name }: { sym?: string; name?: string | null }) {
 function Questions() {
   const { pathname } = useLocation();
   const faq = faqForPath(pathname);
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set());   // task #660 (M16): each question opens on its own, so the one you tap never moves
   if (!faq) return null;
   return (
     <div className="fcs-card fcs-pad24 fcs-faqs" id="faq">
       <h2 className="fcs-h2 fcs-mb8">Questions</h2>
       {faq.items.map((it, n) => (
         <div key={it.q} className="fcs-faq">
-          <button type="button" className="fcs-acc" aria-expanded={open === n} aria-controls={`fcs-faq-${n}`} onClick={() => setOpen(open === n ? null : n)}>{it.q}<span aria-hidden="true">{open === n ? "−" : "+"}</span></button>
-          {open === n && <div id={`fcs-faq-${n}`} className="fcs-faq-a"><FaqAnswer text={it.a} /></div>}
+          <button type="button" className="fcs-acc" aria-expanded={open.has(n)} aria-controls={`fcs-faq-${n}`} onClick={() => setOpen((s) => { const k = new Set(s); if (!k.delete(n)) k.add(n); return k; })}>{it.q}<span aria-hidden="true">{open.has(n) ? "−" : "+"}</span></button>
+          {open.has(n) && <div id={`fcs-faq-${n}`} className="fcs-faq-a"><FaqAnswer text={it.a} /></div>}
         </div>
       ))}
       <p className="fcs-hint fcs-mt8"><Link to={`/faq#${faq.id}`} className="fcs-lnk">All FAQs</Link></p>

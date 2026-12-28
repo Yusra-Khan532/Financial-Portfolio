@@ -155,3 +155,16 @@
   button.ma-fr { width: 100%; text-align: left; cursor: pointer; }
   .ma-fr.help > span { background: var(--s2); color: var(--text); }
 }
+
+/* Task #660 (G1): a phone on its side is about 390 px high; the header, the section bar and a page's own bar together kept almost half of it. Below 480 px
+   only the header stays: the other bars scroll away with the page, and the DCF's small result bar (its figures are on the page) is not pinned. */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 1024px) {
+  :root .ma-hub, :root:root .r7-tabs, :root:root:root #content.nf752 .mast { position: static; }
+  :root:root .dcx-mini { display: none; }
+}
+/* Task #660 (F7, G2): Safari on an iPhone or iPad zooms the page in when a box with text under 16 px is tapped. Every box a finger types in or picks from
+   is 16 px on a touch screen up to an iPad's 1024 px. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  :root:root:root :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="color"], [type="file"]), select, textarea),
+  :root:root:root #root :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="color"], [type="file"]), select, textarea) { font-size: var(--fs-16) !important; }
+}
