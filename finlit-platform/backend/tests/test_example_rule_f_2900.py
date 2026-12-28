@@ -21,3 +21,36 @@ def test_another_questions_worked_figure_never_leads_a_meaning_asked_with_an_exa
 def test_the_rule_is_only_for_a_meaning_asked_with_an_example():
     assert not G._example_of_another("How does a discounted cash flow model work, step by step?", [DCF, FCF])
     assert not G._example_of_another(Q, [DCF])                   # no meaning held: the FAQ's document stands
+
+
+# ANSWER-FORMAT via the coordinator (28 Dec 2026): a company's margin names the company, a trading margin the exchange
+
+import pytest  # noqa: E402
+
+from finlit.ask import ladder  # noqa: E402
+
+
+@pytest.mark.parametrize("text, sym", [("What is MCX's operating margin?", "MCX"), ("How is BSE margin trending?", "BSE"),
+                                       ("What is the operating margin of BSE?", "BSE"), ("What was MCX's EBITDA margin last quarter?", "MCX")])
+def test_a_companys_margin_keeps_the_company(text, sym):
+    assert not ladder.exchange_as_exchange(text, sym)
+
+
+@pytest.mark.parametrize("text, sym", [("What is the margin on MCX gold futures?", "MCX"), ("What is the MCX margin requirement for crude?", "MCX"),
+                                       ("What is the difference between NSE and BSE?", "BSE")])
+def test_a_trading_margin_stays_the_exchange(text, sym):
+    assert ladder.exchange_as_exchange(text, sym)
+
+
+# The coordinator (28 Dec 2026): "How long is ELSS money locked?" reaches the ELSS lock-in. The held branch's own sentence-figure pattern
+# once took the answer branch's name (_HELD_FIGURE) and hid "locked in for three years" from held_answer.
+
+ELSS = ("- Under the old regime, up to ₹1.5 lakh a year under section 123 of the Income-tax Act, 2025 (earlier Section 80C); the new regime has "
+        "no such deduction; units are locked in for three years. (FinLit Learn: Mutual funds & ETFs › Common questions › How much tax can ELSS "
+        "save? · 28 Dec 2026, finlitventures.com/learn/tools/mutual-funds-etfs#faq)")
+
+
+@pytest.mark.parametrize("q", ["How long is ELSS money locked?", "What is the lock-in period for ELSS funds?"])
+def test_the_elss_lock_in_is_reached(q):
+    kept = ladder.held_answer(["From FinLit Learn:", ELSS], q) or ladder.pack_answer(q)
+    assert any("three years" in x for x in kept), kept

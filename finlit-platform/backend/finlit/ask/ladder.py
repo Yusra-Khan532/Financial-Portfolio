@@ -5115,7 +5115,7 @@ def on_subject_lines(lines: Sequence[str], question: str) -> Tuple[List[str], Li
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z₹$])")
-_HELD_FIGURE = re.compile(r"\d[\d,.]*\s?%|[₹$€£]\s?\d|\b\d[\d,.]*\s?(?:bn|billion|million|trillion|crore|cr|lakh|tonnes|points|times)\b", re.I)   # a year alone is no figure
+_SENTENCE_FIGURE = re.compile(r"\d[\d,.]*\s?%|[₹$€£]\s?\d|\b\d[\d,.]*\s?(?:bn|billion|million|trillion|crore|cr|lakh|tonnes|points|times)\b", re.I)   # a year alone is no figure
 
 
 def held_sentence(question: str, text: str) -> str:
@@ -5136,7 +5136,7 @@ def held_sentence(question: str, text: str) -> str:
         sent = (sent[:1].upper() + sent[1:]) if sent[:1].islower() else sent
         sent = sent if sent.endswith((".", "!", "?")) or not sent else sent + "."
         low = sent.lower()
-        if phrase.search(low) and _HELD_FIGURE.search(sent) and len(sent.split()) <= 45 \
+        if phrase.search(low) and _SENTENCE_FIGURE.search(sent) and len(sent.split()) <= 45 \
                 and not sent.rstrip().endswith("?"):
             return sent.strip()
     return ""
@@ -5631,7 +5631,12 @@ def exchange_as_exchange(text: str, symbol: str) -> bool:
         return False
     company = (rf"\b{sym}(?:'s|’s)?\s+(?:ltd|limited|shares?|stock|share price|results?|profits?|revenue|earnings|dividends?|ipo|q[1-4]|"
                rf"quarter\w*|market cap\w*|valuation)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings) of {sym}\b|"
-               r"\bmulti commodity exchange of india (?:ltd|limited)\b")
+               r"\bmulti commodity exchange of india (?:ltd|limited)\b|"
+               # ANSWER-FORMAT via the coordinator (28 Dec 2026): a company's margin ("MCX's operating margin", "BSE margin", "NSE's net profit
+               # margin") is the company; a trading margin ("margin on MCX gold futures", "MCX margin requirement") stays the exchange
+               rf"\b{sym}(?:'s|’s)?\s+(?:(?:operating|net|net profit|profit|ebitda|pat|gross)\s+)?margins?\b"
+               r"(?!\s(?:requirements?|money|rules?|calls?|trading|funding|obligations?|on|for)\b)|"
+               rf"\b(?:operating|net|net profit|profit|ebitda|pat|gross) margins? of {sym}\b")
     return not re.search(company, text or "", re.I)
 
 
