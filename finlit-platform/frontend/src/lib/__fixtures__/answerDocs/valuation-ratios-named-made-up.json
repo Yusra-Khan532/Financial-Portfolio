@@ -1,0 +1,524 @@
+{
+ "v": 1,
+ "type": "valuation",
+ "subject": {
+  "kind": "company",
+  "id": "ALPHAPNT",
+  "name": "Alpha Paints"
+ },
+ "private": false,
+ "cells": {
+  "alphapnt.pe": {
+   "value": 52.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "52.0 times"
+  },
+  "alphapnt.sales_cagr": {
+   "value": 11.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.0%"
+  },
+  "alphapnt.roe": {
+   "value": 24.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "24.0%"
+  },
+  "betapnt.pe": {
+   "value": 41.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "41.0 times"
+  },
+  "betapnt.sales_cagr": {
+   "value": 12.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.0%"
+  },
+  "betapnt.roe": {
+   "value": 18.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "18.0%"
+  },
+  "zetapnt.pe": {
+   "value": 35.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "35.0 times"
+  },
+  "zetapnt.sales_cagr": {
+   "value": 9.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.0%"
+  },
+  "zetapnt.roe": {
+   "value": 13.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "13.0%"
+  },
+  "deltapnt.pe": {
+   "value": 33.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "33.0 times"
+  },
+  "deltapnt.sales_cagr": {
+   "value": 8.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "8.0%"
+  },
+  "deltapnt.roe": {
+   "value": 15.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "15.0%"
+  },
+  "gammapnt.pe": {
+   "value": 25.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "25.0 times"
+  },
+  "gammapnt.sales_cagr": {
+   "value": 9.5,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.5%"
+  },
+  "gammapnt.roe": {
+   "value": 9.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.0%"
+  },
+  "mid.pe": {
+   "value": 34.0,
+   "unit": "x",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "34.0 times"
+  },
+  "mid.sales_cagr": {
+   "value": 9.2,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.2%"
+  },
+  "mid.roe": {
+   "value": 14.0,
+   "unit": "pct",
+   "period": "as of 26 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "14.0%"
+  },
+  "r.ev_ebitda": {
+   "value": 31.3,
+   "unit": "x",
+   "period": "last 12 months",
+   "basis": null,
+   "source": "s3",
+   "display": "31.3 times"
+  },
+  "r.ps": {
+   "value": 4.95,
+   "unit": "x2",
+   "period": "As of 24 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "4.95 times"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Alpha Paints trades at a P/E of {alphapnt.pe}, an EV/EBITDA of {r.ev_ebitda} and a price-to-sales ratio of {r.ps}. That P/E is above all four peers that have one.",
+   "sources": [
+    "s1",
+    "s3"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "P/E on the profit of the last 12 months, as of 26 Dec 2026; the peers are the ones its FinLit report lists. FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."
+  },
+  {
+   "kind": "table",
+   "title": "The ratios asked for",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Ratio",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Now",
+     "type": "multiple",
+     "priority": 1
+    },
+    {
+     "key": "means",
+     "label": "What it is",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "P/E"
+      },
+      "v": {
+       "cell": "alphapnt.pe"
+      },
+      "means": {
+       "text": "The market value over the profit of the last 12 months."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "EV/EBITDA"
+      },
+      "v": {
+       "cell": "r.ev_ebitda"
+      },
+      "means": {
+       "text": "The price of the whole business, debt included, over its profit before interest, tax, depreciation and amortisation."
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Price to sales"
+      },
+      "v": {
+       "cell": "r.ps"
+      },
+      "means": {
+       "text": "The market value over a year's sales. It says nothing about profit."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What is paid for each company, as of 26 Dec 2026",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "pe",
+     "label": "P/E, 12 months",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "sales_cagr",
+     "label": "Sales growth a year, up to 5 years",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "roe",
+     "label": "Return on equity",
+     "type": "number",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Alpha Paints"
+      },
+      "pe": {
+       "cell": "alphapnt.pe"
+      },
+      "sales_cagr": {
+       "cell": "alphapnt.sales_cagr"
+      },
+      "roe": {
+       "cell": "alphapnt.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Beta Paints"
+      },
+      "pe": {
+       "cell": "betapnt.pe"
+      },
+      "sales_cagr": {
+       "cell": "betapnt.sales_cagr"
+      },
+      "roe": {
+       "cell": "betapnt.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Zeta Paints"
+      },
+      "pe": {
+       "cell": "zetapnt.pe"
+      },
+      "sales_cagr": {
+       "cell": "zetapnt.sales_cagr"
+      },
+      "roe": {
+       "cell": "zetapnt.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Delta Colours"
+      },
+      "pe": {
+       "cell": "deltapnt.pe"
+      },
+      "sales_cagr": {
+       "cell": "deltapnt.sales_cagr"
+      },
+      "roe": {
+       "cell": "deltapnt.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Gamma Coatings"
+      },
+      "pe": {
+       "cell": "gammapnt.pe"
+      },
+      "sales_cagr": {
+       "cell": "gammapnt.sales_cagr"
+      },
+      "roe": {
+       "cell": "gammapnt.roe"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Epsilon Paints"
+      },
+      "pe": {
+       "blank": "not held"
+      },
+      "sales_cagr": {
+       "blank": "not held"
+      },
+      "roe": {
+       "blank": "not held"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Middle of the peers"
+      },
+      "pe": {
+       "cell": "mid.pe"
+      },
+      "sales_cagr": {
+       "cell": "mid.sales_cagr"
+      },
+      "roe": {
+       "cell": "mid.roe"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "x",
+   "title": "Alpha Paints' P/E is above all four peers with a P/E",
+   "x": [
+    "Alpha Paints",
+    "Beta Paints",
+    "Zeta Paints",
+    "Middle of the peers",
+    "Delta Colours",
+    "Gamma Coatings"
+   ],
+   "series": [
+    {
+     "name": "P/E",
+     "values": [
+      52.0,
+      41.0,
+      35.0,
+      34.0,
+      33.0,
+      25.0
+     ]
+    }
+   ],
+   "marks": [
+    0,
+    3
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What the figure goes with",
+   "items": [
+    {
+     "claim": "Its sales growth of {alphapnt.sales_cagr} a year is above the peers' middle of {mid.sales_cagr}.",
+     "meaning": "Growth is the usual reason for paying more for each rupee of profit."
+    },
+    {
+     "claim": "Its return on equity of {alphapnt.roe} is above the peers' middle of {mid.roe}.",
+     "meaning": "It is the yearly profit made on the shareholders' own money. It is the highest of those shown."
+    },
+    {
+     "claim": "At {alphapnt.pe} a year's profit, the price counts on profit growing for years.",
+     "meaning": "If profit grows more slowly than that, the P/E can fall even in a year when profit rises."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "How to read a P/E",
+   "text": "P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.",
+   "source": "s2",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "A P/E alone doesn't say whether a price is right."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, peers, Alpha Paints",
+     "link": "/stocks/ALPHAPNT#peers",
+     "date": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Glossary: Price to Earnings Ratio (P/E)",
+     "link": "/glossary/price-to-earnings-ratio-p-e"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit company report, ratios, Alpha Paints",
+     "link": "/stocks/ALPHAPNT#ratios"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How has Alpha Paints changed over the last five years?"
+    },
+    {
+     "text": "How were Alpha Paints' latest results?"
+    },
+    {
+     "text": "Compare Alpha Paints and Beta Paints"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "Alpha Paints": "/stocks/ALPHAPNT",
+  "Beta Paints": "/stocks/BETAPNT",
+  "Gamma Coatings": "/stocks/GAMMAPNT",
+  "Delta Colours": "/stocks/DELTAPNT",
+  "Epsilon Paints": "/stocks/EPSPNT",
+  "Zeta Paints": "/stocks/ZETAPNT"
+ }
+}
