@@ -1,0 +1,305 @@
+{
+ "what": "Run F (#2873 local 4ba9d58f6 + point-3 branch eb7d40a9b, rows-12 tree, fixture on) against run 8: every answer whose line one differs. depends_on 'fixture' = the answer changes when the made-up probe fixture is off (run G, same code, no fixture): its figures and names are made up and never count in a quoted figure; 'code' = the same answer without the fixture.",
+ "totals": {
+  "run8": {
+   "fail": 66,
+   "pass": 290,
+   "partial": 97,
+   "gap": 170
+  },
+  "F_fixture_on": {
+   "fail": 70,
+   "pass": 299,
+   "partial": 94,
+   "gap": 160
+  },
+  "G_no_fixture": {
+   "fail": 66,
+   "pass": 293,
+   "partial": 97,
+   "gap": 167
+  }
+ },
+ "count": 25,
+ "by_dependency": {
+  "fixture": 15,
+  "code": 10
+ },
+ "rows": [
+  {
+   "id": "CMD-01",
+   "question": "What is the Brent crude price today, and why did it move?",
+   "depends_on": "fixture",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "Brent averaged USD 124.77 a barrel in October 2026 and the rupee 95.51 to the dollar: base oil costs, the rupee, falling volumes, competition and profit swings would show first, Castrol India most exposed to the cost squeeze. (FinLit Learn: Lubricants › Risks and who is most exposed › Base oil and crude prices · 28 Dec 2026, finlitventures.com/learn/sectors/oil-gas-consumable-fuels/petroleum-products/lubricants?view=full#risk)",
+   "first_line_F": "Brent crude: US$92.14 a barrel (EIA daily spot price, from FinLit's macro page (finlitventures.com/macro), as of 11 Nov 2026).",
+   "text_F": "Brent crude: US$92.14 a barrel (EIA daily spot price, from FinLit's macro page (finlitventures.com/macro), as of 11 Nov 2026).\n\nWhere it stands, from FinLit's world market screen (finlitventures.com/world/markets); it describes the latest figures, not where they go next.\n- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes. The Global Desk's stories are at finlitventures.com/world.\n\n1. Context\nFrom FinLit Learn:\n- Brent averaged USD 124.77 a barrel in October 2026 and the rupee 95.51 to the dollar: base oil costs, the rupee, falling volumes, competition and profit swings would show first, Castrol India most exposed to the cost squeeze. Lubricants, Risks and who is most exposed: Base oil and crude prices. (FinLit Learn: Lubricants › Risks and who is most exposed › Base oil and crude prices · 28 Dec 2026, finlitventures.com/learn/sectors/oil-gas-consumable-fuels/petroleum-products/lubricants?view=full#risk)\n- The operating setting at the end of 2026 has three parts. First, crude prices are far higher than a year ago: Brent averaged $124.77 a barrel in October 2026, and the Indian basket, the average price of the crudes Indian refiners buy, $119.91. Second, output keeps falling: crude output fell 4.1% in October 2026 and natural gas 7.6%, and ONGC's own crude output fell 4% in Jul–Sep 2026. Third, gas… (FinLit Learn: Oil › The industry today › The industry today (part 5) · 28 Dec 2026, finlitventures.com/learn/sectors/oil-gas-consumable-fuels/oil?view=full#overview)"
+  },
+  {
+   "id": "DEA-07",
+   "question": "How have this year's IPOs done after listing?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "5 mainboard IPOs listed in 2026 to 28 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo): 3 listed above their issue price and 2 below; the median listing-day gain was +10.24%; at their latest close, 3 of 5 were above the issue price.",
+   "text_F": "5 mainboard IPOs listed in 2026 to 28 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo): 3 listed above their issue price and 2 below; the median listing-day gain was +10.24%; at their latest close, 3 of 5 were above the issue price.\n\nPast listings do not say how the next will do.\n\n1. Context\n- The largest 5 by issue size:\n- Fixture Epsilon Power (listed 19 Sep 2026, ₹5,200.00 Cr): listing +27.37% on the issue price, +40.00% at the close of 27 Dec 2026.\n- Fixture Gamma Tech (listed 18 Nov 2026, ₹2,400.00 Cr): listing +14.00% on the issue price, +21.67% at the close of 27 Dec 2026.\n- Fixture Delta Retail (listed 19 Oct 2026, ₹1,800.00 Cr): listing -4.04% on the issue price, -9.62% at the close of 27 Dec 2026.\n- Fixture Eta Logistics (listed 21 Jul 2026, ₹1,250.00 Cr): listing -2.22% on the issue price, +10.56% at the close of 27 Dec 2026.\n- Fixture Zeta Software (listed 20 Aug 2026, ₹950.00 Cr): listing +10.24% on the issue price, -2.20% at the close of 27 Dec 2026."
+  },
+  {
+   "id": "MKT-02",
+   "question": "How much has the Nifty returned this year, and over 3, 5 and 10 years?",
+   "depends_on": "fixture",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "The Nifty 50 has lost 12.4% this year, and risen 5.3% a year over 3 years and 4.4% a year over 5 years; FinLit's daily closes for the Nifty 50 start on 19 Oct 2021, so ten years isn't held.",
+   "first_line_F": "The Nifty 50 has gained 11.2% this year, and risen 9.7% a year over 3 years; FinLit's daily closes for the Nifty 50 start on 27 Dec 2021, so five and ten years aren't held.",
+   "text_F": "The Nifty 50 has gained 11.2% this year, and risen 9.7% a year over 3 years; FinLit's daily closes for the Nifty 50 start on 27 Dec 2021, so five and ten years aren't held.\n\nThese are changes in the index's level to its close on 25 Dec 2026, without dividends, so a fund that follows it would have earned a little more before its costs.\n\nThe Nifty 50's price return to 25 Dec 2026\n| Period | In all | A year | From |\n|---|---|---|---|\n| This year so far | +11.2% | Under a year | 31 Dec 2025 |\n| 3 years | +32.0% | +9.7% | 25 Dec 2023 |\n\nThe Nifty 50 went up from 17,265.37 to 22,680.23, Dec 2023 to Dec 2026\n- Nifty 50: 17,265.37 (Dec 2023) to 22,680.23 (Dec 2026)\nEach point is the month's last close.\n\nWhat to know\n- The yearly figure is an average path. No single year has to look like it, and some of the years in between can be falls.\n- The start date matters. A period that begins just after a fall looks better than one that begins at a high.\n\nSources\n1. FinLit index history, daily closes"
+  },
+  {
+   "id": "MKT-06",
+   "question": "How did the market react the last five times the RBI cut rates?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day -0.04% (close of 8 Dec 2025); 1 month -0.29% (close of 2 Jan 2026), from 20,461.41 on 5 Dec 2025.",
+   "text_F": "5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day -0.04% (close of 8 Dec 2025); 1 month -0.29% (close of 2 Jan 2026), from 20,461.41 on 5 Dec 2025.\n\nThe Nifty 50 after the RBI's last 5 repo-rate cuts, from FinLit's RBI decisions (finlitventures.com/macro) and the Nifty 50's daily closes, each move from the close on the decision day to the close 1 trading day and 1 month later.\n- 6 Jun 2025: repo rate cut 50 basis points to 5.5%; Nifty 50 1 day +0.07% (close of 9 Jun 2025); 1 month +0.98% (close of 4 Jul 2025), from 21,749.22 on 6 Jun 2025.\n- 9 Apr 2025: repo rate cut 25 basis points to 6%; Nifty 50 1 day +0.16% (close of 10 Apr 2025); 1 month +3.22% (close of 9 May 2025), from 20,647.84 on 9 Apr 2025.\n- 7 Feb 2025: repo rate cut 25 basis points to 6.25%; Nifty 50 1 day +0.15% (close of 10 Feb 2025); 1 month +3.22% (close of 7 Mar 2025), from 19,253.35 on 7 Feb 2025.\n- 22 May 2020: repo rate cut 40 basis points to 4%; FinLit's Nifty 50 closes do not reach that date, so no move is given.\n- Past moves do not say how the market will meet the next cut; no average is drawn from so few cases."
+  },
+  {
+   "id": "TRD-02",
+   "question": "Is Bank Nifty in an uptrend on the daily chart?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "The Nifty Bank closed at 51,408.53 on 25 Dec 2026: below its 50-day average (52,481.52) and below its 200-day average (53,015.34). [FinLit index history, daily closes]",
+   "text_F": "The Nifty Bank closed at 51,408.53 on 25 Dec 2026: below its 50-day average (52,481.52) and below its 200-day average (53,015.34). [FinLit index history, daily closes]\n- Its 50-day average is below its 200-day average.\n- 14-day RSI: 0.0 (on a scale of 0 to 100).\n- 52-week range of closes: 46,227.11 (26 Dec 2025) to 55,000.24 (14 Aug 2026); the last close is 6.53% below the high.\n- Worked out from daily closes; it describes past prices, not where they go next."
+  },
+  {
+   "id": "XIM-02",
+   "question": "How did India's services exports grow this year?",
+   "depends_on": "code",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "Services exports were $256.8 billion in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 billion in FY26.",
+   "text_F": "Services exports were $256.8 billion in Apr–Oct 2026, up 9.7%, and software services exports were $221.4 billion in FY26.\n\nFrom FinLit's Learn pages, dated 18 Dec 2026 to 28 Dec 2026.\n\nGrowth drivers\nServices exports (+9.7% in Apr–Oct 2026), a rupee at ₹92.7 a dollar, AI work (TCS at a $3.1 billion yearly rate) and acquisitions (Coforge revenue +54.8%) drove Jul–Sep 2026.\n\nWhat to watch next\nInformation Technology, what to watch next: The RBI's November 2026 services trade at the end of December and Oct–Dec 2026 results from mid-January 2027 will show whether exports keep rising after +9.7% in Apr–Oct and real growth after 0.6–2.8%.\n\nSources\n1. FinLit Learn: Information Technology › Questions people ask › Are India's IT exports still growing?\n2. FinLit Learn: Information Technology › Growth drivers\n3. FinLit Learn: Information Technology › What to watch next"
+  },
+  {
+   "id": "CMD-10",
+   "question": "How has gold performed against the Nifty over 20 years?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]",
+   "text_F": "Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]\n\nGold against the Nifty 50, from FinLit's stored daily prices.\n- 20 years is more than FinLit holds: gold's daily prices go back to 25 Dec 2023 and the Nifty 50's daily levels to 27 Dec 2021, so the comparison covers 25 Dec 2023 to 25 Dec 2026, the span FinLit holds both. [FinLit price history]\n- Gold: ₹5,837.12 to ₹9,557.59 per gram, +63.7% (+17.9% a year compounded) [MCX futures price (via Dhan), near-month, rolled at each expiry; FinLit commodity history]\n- Nifty 50: 17,178.17 to 22,680.23 points, +32.0% (+9.7% a year compounded) [FinLit index history; the price index, dividends not included]"
+  },
+  {
+   "id": "CTY-US-01",
+   "question": "Is the US economy slowing, and which data show it?",
+   "depends_on": "code",
+   "grade_run8": "fail",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "fail",
+   "first_line_run8": "The US figures point in different directions.",
+   "first_line_F": "Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.",
+   "text_F": "Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.\n\nFrom FinLit's Learn pages, as of 28 Dec 2026.\n\nWhat it means\nThe US figures point in different directions.\n\nSources\n1. FinLit Learn: The US economy: growth, jobs, prices and housing › Questions people ask › Is the US economy slowing, and which data show it?"
+  },
+  {
+   "id": "M6-13",
+   "question": "What share of Indian pharma companies' revenue comes from US generics, and how has it changed?",
+   "depends_on": "code",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%, as one-time items and lower US lenalidomide sales offset growth in India and contract work. Sales up, profit down. (FinLit Learn: Pharmaceuticals & Biotechnology › Key highlights · 28 Dec 2026, finlitventures.com/learn/sectors/healthcare/pharmaceuticals-biotechnology?view=full#key)",
+   "first_line_F": "Pharmaceuticals & Biotechnology, Risks and who is most exposed: US tariff rules. The Section 232 tariff of 100% covers specified patented drugs and leaves generics out, as of its widening on 29 Sep 2026. (FinLit Learn: Pharmaceuticals & Biotechnology › Risks and who is most exposed › US tariff rules · 28 Dec 2026, finlitventures.com/learn/sectors/healthcare/pharmaceuticals-biotechnology?view=full#risk)",
+   "text_F": "Pharmaceuticals & Biotechnology, Risks and who is most exposed: US tariff rules. The Section 232 tariff of 100% covers specified patented drugs and leaves generics out, as of its widening on 29 Sep 2026. (FinLit Learn: Pharmaceuticals & Biotechnology › Risks and who is most exposed › US tariff rules · 28 Dec 2026, finlitventures.com/learn/sectors/healthcare/pharmaceuticals-biotechnology?view=full#risk)\n\nAny later notice that changed this would reach the core of Indian exports, $18.89 bn in Apr–Oct 2026.\n\n1. Context\n- Pharmaceuticals & Biotechnology, growth drivers: India brands (+17% at Sun Pharma, +20% at Torrent Pharma), contract manufacturing (Divi's revenue +35.4%) and new US products carried growth in Jul–Sep 2026. (FinLit Learn: Pharmaceuticals & Biotechnology › Growth drivers · 17 Dec 2026, finlitventures.com/learn/sectors/healthcare/pharmaceuticals-biotechnology#drivers)\n\n2. What to watch\n- Pharmaceuticals & Biotechnology, what to watch next: Oct–Dec 2026 results, due by 14 Feb 2027, will show whether US sales replace lenalidomide; Pharmexcil's November export data and the rupee (₹92.7 on 10 Dec 2026) come sooner. (FinLit Learn: Pharmaceuticals & Biotechnology › What to watch next · 17 Dec 2026, finlitventures.com/learn/sectors/healthcare/pharmaceuticals-biotechnology#watch)"
+  },
+  {
+   "id": "M6-20",
+   "question": "Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?",
+   "depends_on": "code",
+   "grade_run8": "gap",
+   "grade_F": "partial",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "FinLit doesn't hold which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter.",
+   "first_line_F": "FinLit holds no FPI figures by sector for Jul–Sep 2026 (finlitventures.com/fii-dii).",
+   "text_F": "FinLit holds no FPI figures by sector for Jul–Sep 2026 (finlitventures.com/fii-dii).\n- Domestic institutions' buying and selling is not published by sector (NSDL's report covers foreign portfolio investors only), so FinLit doesn't hold which industries domestic institutions bought.\n\nFrom FinLit Learn:"
+  },
+  {
+   "id": "MKT-03",
+   "question": "How far is the Nifty from its all-time high?",
+   "depends_on": "fixture",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "The Nifty 50 closed at 22,888.95 on 19 Oct 2026, 13.06% below its highest close in the years FinLit holds: 26,328.55 on 2 Jan 2026. [FinLit index history, daily closes]",
+   "first_line_F": "The Nifty 50 closed at 22,680.23 on 25 Dec 2026, 6.53% below its highest close in the years FinLit holds: 24,264.81 on 14 Aug 2026. [FinLit index history, daily closes]",
+   "text_F": "The Nifty 50 closed at 22,680.23 on 25 Dec 2026, 6.53% below its highest close in the years FinLit holds: 24,264.81 on 14 Aug 2026. [FinLit index history, daily closes]\n- Whether 24,264.81 is the all-time high FinLit cannot say: its Nifty 50 history starts on 27 Dec 2021, and it holds no earlier closes."
+  },
+  {
+   "id": "VCS-16",
+   "question": "How have Indian new-age tech IPOs performed after listing?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "FinLit doesn't sort IPOs by new-age tech; across all 5 mainboard IPOs listed in 2026 to 28 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo): 3 listed above their issue price and 2 below; the median listing-day gain was +10.24%; at their latest close, 3 of 5 were above the issue price. Past listings do not say how the next will do.",
+   "text_F": "FinLit doesn't sort IPOs by new-age tech; across all 5 mainboard IPOs listed in 2026 to 28 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo): 3 listed above their issue price and 2 below; the median listing-day gain was +10.24%; at their latest close, 3 of 5 were above the issue price. Past listings do not say how the next will do.\n\n1. Context\n- The largest 5 by issue size:\n- Fixture Epsilon Power (listed 19 Sep 2026, ₹5,200.00 Cr): listing +27.37% on the issue price, +40.00% at the close of 27 Dec 2026.\n- Fixture Gamma Tech (listed 18 Nov 2026, ₹2,400.00 Cr): listing +14.00% on the issue price, +21.67% at the close of 27 Dec 2026.\n- Fixture Delta Retail (listed 19 Oct 2026, ₹1,800.00 Cr): listing -4.04% on the issue price, -9.62% at the close of 27 Dec 2026.\n- Fixture Eta Logistics (listed 21 Jul 2026, ₹1,250.00 Cr): listing -2.22% on the issue price, +10.56% at the close of 27 Dec 2026.\n- Fixture Zeta Software (listed 20 Aug 2026, ₹950.00 Cr): listing +10.24% on the issue price, -2.20% at the close of 27 Dec 2026."
+  },
+  {
+   "id": "XIM-03",
+   "question": "What is India's current account deficit as a share of GDP?",
+   "depends_on": "code",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "India's current account deficit was $19.2 billion, 2.0% of GDP, in Jul–Sep 2026; reserves rose $74.9 billion on a balance-of-payments basis.",
+   "first_line_F": "India's current account deficit is $19.2 billion, 2.0% of GDP, in Jul–Sep 2026.",
+   "text_F": "India's current account deficit is $19.2 billion, 2.0% of GDP, in Jul–Sep 2026.\n\nFrom FinLit's Learn pages, as of 28 Dec 2026.\n\nHistory\nThe deficit was $25.4 billion (1.4% of GDP) in Apr–Sep 2026 against $22.6 billion a year earlier, both as revised.\n\nSources\n1. FinLit Learn: Current account and balance of payments › Questions people ask › What is India's current account deficit?\n2. FinLit Learn: Current account and balance of payments › History"
+  },
+  {
+   "id": "BNK-03",
+   "question": "Why is deposit growth lagging loan growth, and what does it do to bank margins?",
+   "depends_on": "code",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "Banks, profitability and margins: The combined operating margin of the 24 largest banks, before provisions and as a share of total income, was 23.1% in Jul–Sep 2026, against 22.5% a year earlier and 24.0% in Apr–Jun 2026. (FinLit Learn: Banks › Profitability and margins · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#profit)",
+   "first_line_F": "Banks, demand and market size: Bank credit grew 19.3% to ₹231.12 lakh Cr in the year to 15 Nov 2026, led by services at 24.3%, while deposits grew 16.4%. (FinLit Learn: Banks › Demand and market size · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#demand)",
+   "text_F": "Banks, demand and market size: Bank credit grew 19.3% to ₹231.12 lakh Cr in the year to 15 Nov 2026, led by services at 24.3%, while deposits grew 16.4%. (FinLit Learn: Banks › Demand and market size · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#demand)\n\n1. What it means\n- Bank credit growth: The growth in loans given by banks, usually against the same date a year earlier. Credit growth supports spending and investment; very fast growth can store up bad loans. (FinLit Glossary: Bank credit growth, finlitventures.com/glossary#bank-credit-growth)\n\n2. Context\n- Banks, profitability and margins: The combined operating margin of the 24 largest banks, before provisions and as a share of total income, was 23.1% in Jul–Sep 2026, against 22.5% a year earlier and 24.0% in Apr–Jun 2026. (FinLit Learn: Banks › Profitability and margins · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#profit)\n- Banks, growth drivers: Credit growth of 19.3%, the 4 Dec 2026 rate rise to 6.00%, gross NPA near 1.69% and fee income drive bank earnings. (FinLit Learn: Banks › Growth drivers · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#drivers)\n\n3. What to watch\n- Banks, what to watch next: Oct–Dec 2026 results due by 14 Feb 2027 will show margins after the 4 Dec rate rise; the loss rules start on 1 Apr 2027. (FinLit Learn: Banks › What to watch next · 17 Dec 2026, finlitventures.com/learn/sectors/financial-services/banks#watch)"
+  },
+  {
+   "id": "BNK-19",
+   "question": "What are the Basel III capital rules in plain words?",
+   "depends_on": "code",
+   "grade_run8": "partial",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "AT1 (Additional Tier 1) bonds are perpetual bank bonds under Basel III; SEBI describes them as absorbing losses before equity capital and as able to be written off or turned into shares when a set loss event is triggered. (FinLit Learn: Bond arithmetic: duration, yield to maturity, rating downgrades and target maturity funds › Questions people ask › How do perpetual bonds (AT1) work, and what happened in past write-downs? · 28 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic#faq)",
+   "first_line_F": "Basel III, as FinLit's Glossary defines it: The global banking framework introduced after the 2008 crisis that raised the quality and quantity of bank capital and added liquidity and leverage requirements. [FinLit Glossary: Basel III] The nearest facts FinLit has follow.",
+   "text_F": "Basel III, as FinLit's Glossary defines it: The global banking framework introduced after the 2008 crisis that raised the quality and quantity of bank capital and added liquidity and leverage requirements. [FinLit Glossary: Basel III] The nearest facts FinLit has follow.\n\n- AT1 (Additional Tier 1) bonds are perpetual bank bonds under Basel III; SEBI describes them as absorbing losses before equity capital and as able to be written off or turned into shares when a set loss event is triggered. Because they have no maturity, SEBI has mutual funds value them as if they mature 100 years after issue. A fund house may not own more than 10% of such bonds… (FinLit Learn: Bond arithmetic: duration, yield to maturity, rating downgrades and target maturity funds › Questions people ask › How do perpetual bonds (AT1) work, and what happened in past write-downs? · 28 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic#faq)\n\n1. Context\n- Automobiles, Risks and who is most exposed: 5. CAFE III fuel-use rules. From 1 Apr 2027 the limit on each carmaker's fleet average tightens step by step, from 3.996 to 3.327 litres per 100 km by 31 Mar 2032. EVs count three times and credits can be traded. (FinLit Learn: Automobiles › Risks and who is most exposed › 5. CAFE III fuel-use rules · 28 Dec 2026, finlitventures.com/learn/sectors/automobile-and-auto-components/automobiles?view=full#risk)"
+  },
+  {
+   "id": "DEA-01",
+   "question": "Which IPOs open this week, and what are their price bands and lot sizes?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "Fixture Alpha Industries: open, bidding 27 Dec 2026 to 29 Dec 2026; price band ₹210 to ₹222, lot 67 shares.",
+   "text_F": "Fixture Alpha Industries: open, bidding 27 Dec 2026 to 29 Dec 2026; price band ₹210 to ₹222, lot 67 shares.\n\nMainboard IPOs open now or opening by 3 Jan 2027, as of 28 Dec 2026, from FinLit's IPO record (finlitventures.com/ipo).\n- Fixture Beta Finance: upcoming, bidding 30 Dec 2026 to 1 Jan 2027; price band ₹138 to ₹145, lot 103 shares."
+  },
+  {
+   "id": "DEA-17",
+   "question": "Which companies raised money through QIPs and block deals this quarter?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold which companies raised money through QIPs and block deals this quarter.",
+   "first_line_F": "25 Dec 2026: Fixture Alpha Industries (FIXALPHA), FIXTURE GLOBAL FUND buy 1,200,000 shares at ₹845.5, ₹101 Cr.",
+   "text_F": "25 Dec 2026: Fixture Alpha Industries (FIXALPHA), FIXTURE GLOBAL FUND buy 1,200,000 shares at ₹845.5, ₹101 Cr.\n\nBlock deals on NSE this quarter (since 1 Oct 2026), largest first, from FinLit's deals data (finlitventures.com/markets/block-bulk-deals). These are trades of existing shares between holders, not money the company raised.\n- 20 Dec 2026: Fixture Alpha Industries (FIXALPHA), FIXTURE PROMOTER TRUST sell 1,200,000 shares at ₹845.5, ₹101 Cr.\n- FinLit's News & filings holds no exchange filing about a QIP this quarter (since 1 Oct 2026) (finlitventures.com/news)."
+  },
+  {
+   "id": "M5-T4",
+   "question": "How did FII ownership change in each Nifty IT stock between June and September 2026?",
+   "depends_on": "fixture",
+   "grade_run8": "gap",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "gap",
+   "first_line_run8": "FinLit doesn't hold an answer to this question.",
+   "first_line_F": "Fixture FIXIT1 Ltd (FIXIT1): FII/FPI 12.50% → 11.00% (−1.50 pts) (finlitventures.com/stocks/FIXIT1)",
+   "text_F": "Fixture FIXIT1 Ltd (FIXIT1): FII/FPI 12.50% → 11.00% (−1.50 pts) (finlitventures.com/stocks/FIXIT1)\n\nFinLit's shareholding screen of the NIFTY IT (3 companies as listed today), Jun 2026 to Sep 2026.\n\n1. Context\n- Conditions: none: every company with figures is listed, the largest move first.\n- Fixture FIXIT2 Ltd (FIXIT2): FII/FPI 18.00% → 19.40% (+1.40 pts) (finlitventures.com/stocks/FIXIT2)\n- Fixture FIXIT3 Ltd (FIXIT3): FII/FPI 7.20% → 7.20% (0.00 pts) (finlitventures.com/stocks/FIXIT3)\n- Across the index, FII/FPI: rose at 1, fell at 1, unchanged at 1 of 3 companies; median change 0.00 pts.\nSource: Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists; shareholding filings for the quarter ended Sep 2026, as stored by FinLit on 28 Dec 2026. Index members: the NIFTY IT as NSE Indices lists it today; FinLit keeps today's list only, so a company that joined or left the index since the quarter end is screened by today's list. Describes what the filings show; not a recommendation. Information only, not investment advice."
+  },
+  {
+   "id": "CMD-08",
+   "question": "What is the gold price in rupees per 10 grams today?",
+   "depends_on": "fixture",
+   "grade_run8": "partial",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "FinLit couldn't read the gold price just now; ask again in a few minutes.",
+   "first_line_F": "Gold closed at ₹95,576 for 10 grams on 25 Dec 2026, up from ₹95,478 on 24 Dec 2026. A year earlier it was ₹77,274, so ten grams cost 23.7% more. The latest is the highest in a year.",
+   "text_F": "Gold closed at ₹95,576 for 10 grams on 25 Dec 2026, up from ₹95,478 on 24 Dec 2026. A year earlier it was ₹77,274, so ten grams cost 23.7% more. The latest is the highest in a year.\n\nThis is the price of the nearest gold contract on MCX, India's commodity exchange, before GST. It is for gold of 995 parts in 1,000, close to 24 carat.\n\nThe latest beside earlier readings\n| Reading | Rupees for ten grams | When |\n|---|---|---|\n| Latest | ₹95,576 | 25 Dec 2026 |\n| The day before | ₹95,478 | 24 Dec 2026 |\n| Lowest in a year | ₹77,274 | 25 Dec 2025 |\n\nThe price of ten grams of gold went up from ₹69,040 to ₹95,576, Dec 2024 to Dec 2026\n- Gold, 10 grams: ₹69,040 (Dec 2024) to ₹95,576 (Dec 2026)\nEach point is the month's last reading.\n\nWhat to know\n- A jeweller's price is different. GST and making charges come on top, and jewellery is usually 22 carat, which has less gold in it.\n- Two things move it. The world price is in dollars, so the price here also rises when the rupee weakens. The import duty is part of it too.\n- The contract changes every so often. Each point is the price of the contract nearest to its end, and one contract can cost a little more than the last.\n\nSources\n1. MCX gold futures, day's close, stored by FinLit"
+  },
+  {
+   "id": "CTY-IN-05",
+   "question": "What do rural and urban consumption data show?",
+   "depends_on": "code",
+   "grade_run8": "partial",
+   "grade_F": "partial",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say; FinLit doesn't hold rural and urban consumption data.",
+   "first_line_F": "FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say.",
+   "text_F": "FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales into rural and urban, so it cannot say.\n\nFinLit answers this as: \"Is rural or urban demand stronger?\", from its Learn pages, as of 28 Dec 2026.\n\nSources\n1. FinLit Learn: Diversified FMCG › Questions people ask › Is rural or urban demand stronger?"
+  },
+  {
+   "id": "CUR-01",
+   "question": "What is the dollar-rupee rate today?",
+   "depends_on": "fixture",
+   "grade_run8": "partial",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "FinLit couldn't read the dollar-rupee rate just now; ask again in a few minutes.",
+   "first_line_F": "Rupee per US dollar stood at ₹93.57 (FBIL reference rate, 17 Nov 2026); ₹94.12 monthly average in Nov 2026 [RBI / FBIL, via FinLit's India economy page · updated 17 Nov 2026].",
+   "text_F": "Rupee per US dollar stood at ₹93.57 (FBIL reference rate, 17 Nov 2026); ₹94.12 monthly average in Nov 2026 [RBI / FBIL, via FinLit's India economy page · updated 17 Nov 2026].\n\nFrom FinLit's India economy page.\n- What it measures: Reference rate, monthly average (latest: today's FBIL reference rate). [FinLit's India economy page]"
+  },
+  {
+   "id": "ECO-05",
+   "question": "What was India's industrial production (IIP) growth last month?",
+   "depends_on": "fixture",
+   "grade_run8": "partial",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "FinLit couldn't read IIP (index of industrial production) just now; ask again in a few minutes.",
+   "first_line_F": "Industrial production stood at 6.70% (Sep 2026); 7.80% in Aug 2026; 6.10% a year earlier [MoSPI, via FinLit's India economy page · updated 17 Nov 2026].",
+   "text_F": "Industrial production stood at 6.70% (Sep 2026); 7.80% in Aug 2026; 6.10% a year earlier [MoSPI, via FinLit's India economy page · updated 17 Nov 2026].\n\nFrom FinLit's India economy page.\n- What it measures: Index of Industrial Production, growth year on year. [FinLit's India economy page]"
+  },
+  {
+   "id": "ECO-13",
+   "question": "What is India's unemployment rate in the latest labour force survey?",
+   "depends_on": "fixture",
+   "grade_run8": "fail",
+   "grade_F": "fail",
+   "grade_G_no_fixture": "fail",
+   "first_line_run8": "India's unemployment rate is 4.9% in October 2026 for people 15 and above.",
+   "first_line_F": "Unemployment rate stood at 4.90% (Oct 2026); 5.00% in Sep 2026; 5.20% a year earlier [PLFS / MoSPI, via FinLit's India economy page · updated 17 Nov 2026].",
+   "text_F": "Unemployment rate stood at 4.90% (Oct 2026); 5.00% in Sep 2026; 5.20% a year earlier [PLFS / MoSPI, via FinLit's India economy page · updated 17 Nov 2026].\n\nFrom FinLit's India economy page.\n- What it measures: Persons aged 15 and above, rural and urban, current weekly status. [FinLit's India economy page]"
+  },
+  {
+   "id": "M6-1",
+   "question": "How concentrated is India's cement industry? What share of capacity do the top five companies hold?",
+   "depends_on": "code",
+   "grade_run8": "partial",
+   "grade_F": "partial",
+   "grade_G_no_fixture": "partial",
+   "first_line_run8": "Very. (FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#faq)",
+   "first_line_F": "Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2% ( 17 Dec 2026). The Aditya Birla group (UltraTech) and the Adani group (Ambuja and ACC) are the two largest…. FinLit answers this as: \"How concentrated is the cement industry?\" (FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#faq)",
+   "text_F": "Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2% ( 17 Dec 2026). The Aditya Birla group (UltraTech) and the Adani group (Ambuja and ACC) are the two largest…. FinLit answers this as: \"How concentrated is the cement industry?\" (FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#faq)\n\n1. What it means\n- Organised against unorganised: FinLit does not hold official data on the organised and unorganised shares of cement output; the listed makers' own capacity and volume figures wait for the KPIs from filings Margins over five years: FinLit's yearly results hold revenue and net profit but not yearly operating profit, so operating margins over five years cannot be shown yet Government schemes: FinLit does not yet hold the official pages of… (FinLit Learn: Cement & Cement Products › Method and sources › Not covered here, and why (part 3) · 28 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#meth)\n\n2. Context\n- FinLit classifies 46 listed companies in FinLit's data of 17 Dec 2026 in this industry, 35 of them worth ₹100 Cr or more. Three of them are inside another's accounts: Grasim Industries is the holding company of UltraTech and its consolidated results and market value include UltraTech's (it also runs paints, fibres and chemicals businesses), The India Cements is a subsidiary of UltraTech, and ACC is a subsidiary of Ambuja,… (FinLit Learn: Cement & Cement Products › The industry today › The industry today (part 2) · 28 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products?view=full#overview)\n- Cement & Cement Products, risks and who is most exposed: ACC's kiln fuel cost rose to ₹1.81 per 1,000 kcal from ₹1.57 and its operating margin fell to 7.0%; fuel, new capacity, slower building, debt and weak smaller makers are the main risks. (FinLit Learn: Cement & Cement Products › Risks and who is most exposed · 17 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products#risk)\n- Cement & Cement Products, growth drivers: Cement output grew 15.4% in October 2026 and 57.7% of the ₹12.2 lakh Cr FY27 capital budget had been used by October; consolidation and fuel costs shape margins. (FinLit Learn: Cement & Cement Products › Growth drivers · 17 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products#drivers)\n\n3. What to watch\n- Cement & Cement Products, what to watch next: Next readings: November cement output at the end of December 2026, Oct–Dec results from January 2027 against UltraTech's ₹974 EBITDA per tonne, and the Union Budget on 1 Feb 2027. (FinLit Learn: Cement & Cement Products › What to watch next · 17 Dec 2026, finlitventures.com/learn/sectors/construction-materials/cement-cement-products#watch)"
+  },
+  {
+   "id": "PFT-17",
+   "question": "Old or new tax regime: which is better for my salary and deductions?",
+   "depends_on": "code",
+   "grade_run8": "pass",
+   "grade_F": "pass",
+   "grade_G_no_fixture": "pass",
+   "first_line_run8": "Old or new income-tax regime: how to compare the two for your own salary and deductions (FinLit Glossary and calculator steps):",
+   "first_line_F": "FinLit does not hold the income-tax slab rates, the standard deductions or the rebate limits, so it works out neither regime's tax; the Income Tax Department's tax calculator works the figures. [FinLit]",
+   "text_F": "FinLit does not hold the income-tax slab rates, the standard deductions or the rebate limits, so it works out neither regime's tax; the Income Tax Department's tax calculator works the figures. [FinLit]\n\nOld or new income-tax regime: how to compare the two for your own salary and deductions (FinLit Glossary and calculator steps).\n- Formula: Taxable income = Gross income − Deductions [FinLit Glossary: Tax deduction]\n- Step 1, old regime: your gross salary less the old regime's standard deduction and the deductions you claim (investments under section 123 of the Income-tax Act, 2025, earlier Section 80C, health insurance, house rent, home-loan interest and the like) gives its taxable income. [FinLit calculator steps]\n- Step 2, new regime: your gross salary less the new regime's standard deduction; most deductions are not allowed, so its taxable income is usually higher, taxed at lower rates. [FinLit Glossary: Tax deduction]\n- Step 3: apply each regime's own slab rates to its taxable income, take off the Section 87A rebate where the income is within its limit, and add the health and education cess. [FinLit calculator steps]\n- Step 4: the regime with the lower tax is the cheaper one for those figures; the more deductions you claim, the more the old regime's taxable income falls, and the two cost the same at the level of deductions where their taxes meet. [FinLit calculator steps]\n- ELSS (equity-linked savings scheme): An equity mutual fund with a three-year lock-in that qualifies for a tax deduction of up to ₹1.5 lakh a year under section 123 of the Income-tax Act, 2025 (earlier Section 80C) in the old income tax regime. The deduction is not available in the new tax regime. Each SIP instalment is locked for three years from its own date. [FinLit Glossary: ELSS (equity-linked savings scheme)]"
+  }
+ ]
+}
