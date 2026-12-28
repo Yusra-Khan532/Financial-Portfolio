@@ -1,0 +1,407 @@
+{
+ "rows": [
+  {
+   "id": "BGN-01",
+   "home": "B93",
+   "q": "What is the IPO process in India, from filing to listing?",
+   "alt": [
+    "What are the steps of an IPO from DRHP to listing?",
+    "How does an IPO work in India?",
+    "How long does an IPO take from filing with SEBI to listing?"
+   ],
+   "facts": [
+    "(ICDR regulation 25)",
+    "at least 21 days (regulation 26(1))",
+    "at least two working days before the issue opens",
+    "three to ten working days (regulation 46(1))",
+    "approved by T+1",
+    "trading starts on T+3"
+   ],
+   "first": "Going public through an IPO in India runs from a draft offer document filed with SEBI, through public comments and SEBI's observations, to a red herring prospectus, a price band, at least three working days of bidding, and listing three working days after closing (T+3)."
+  },
+  {
+   "id": "BGN-02",
+   "home": "B93",
+   "q": "How is an IPO's price band decided?",
+   "alt": [
+    "Who decides the price band of an IPO?",
+    "How do companies fix the IPO price range?",
+    "What are SEBI's rules on an IPO price band?"
+   ],
+   "facts": [
+    "at most 120% of the floor price",
+    "at least 105% of it",
+    "regulation 2(1)(g)",
+    "(regulation 29(3))",
+    "(regulation 29(5))",
+    "at least three working days (regulation 46(2))",
+    "from ₹105 to ₹120"
+   ],
+   "first": "An IPO's price band is set by the company with its lead managers within SEBI's limits: the top can be at most 120% of the floor price and at least 105% of it, announced at least two working days before the issue opens."
+  },
+  {
+   "id": "BGN-03",
+   "home": "B94",
+   "q": "What are call and put options, explained simply?",
+   "alt": [
+    "What is a call option and what is a put option?",
+    "Explain options trading in simple words with an example",
+    "What is the difference between a call and a put?"
+   ],
+   "facts": [
+    "the right to purchase",
+    "the right to make a sale",
+    "the strike",
+    "the most the buyer can lose",
+    "only beyond the premium paid",
+    "a writer's loss on a call has no cap",
+    "a gain of 300",
+    "a loss of 180",
+    "a gain of 320",
+    "a loss of 200",
+    "multiplied by the lot size"
+   ],
+   "first": "A call option gives its buyer the right to purchase at a set price, the strike, and a put option the right to make a sale at that price; the buyer pays a premium up front, the most the buyer can lose."
+  },
+  {
+   "id": "BGN-04",
+   "home": "B94",
+   "q": "What happens at F&O expiry?",
+   "alt": [
+    "What happens to my options on expiry day?",
+    "How are Nifty options settled at expiry?",
+    "What happens if I don't close my F&O position before expiry?"
+   ],
+   "facts": [
+    "index contracts in cash",
+    "stock contracts by delivery of the shares",
+    "expires worthless",
+    "last Tuesday of the month",
+    "from 1 Sep 2025",
+    "circular of 26 May 2025",
+    "extra 2% extreme loss margin",
+    "(from 20 Nov 2024)",
+    "(from 1 Feb 2025)",
+    "a loss of 50 points"
+   ],
+   "first": "At F&O expiry an Indian futures or options contract ends and is settled: index contracts in cash, stock contracts by delivery of the shares, and an option that ends out of the money expires worthless."
+  },
+  {
+   "id": "BGN-05",
+   "home": "B100",
+   "q": "How do I read a balance sheet?",
+   "alt": [
+    "How to understand a company's balance sheet?",
+    "What do assets, liabilities and equity mean on a balance sheet?",
+    "What should I look at in a balance sheet as a beginner?"
+   ],
+   "facts": [
+    "assets equal liabilities plus equity",
+    "₹1,000 crore",
+    "about 0.67",
+    "₹30",
+    "₹90 crore more",
+    "(₹60 crore)"
+   ],
+   "first": "A balance sheet lists, on one date, what a company owns (its assets) and how they were paid for (its liabilities, such as debt, and its equity, the owners' money), and the two sides always balance: assets equal liabilities plus equity."
+  },
+  {
+   "id": "BGN-06",
+   "home": "B100",
+   "q": "How do I check if a company is in debt trouble?",
+   "alt": [
+    "How can I tell if a company has too much debt?",
+    "What ratios show a company may default on its loans?",
+    "How to check a company's debt and interest coverage?"
+   ],
+   "facts": [
+    "gives no verdict on any company",
+    "4 times",
+    "about 0.67 times",
+    "1.5 times",
+    "a downgrade from AA to A"
+   ],
+   "first": "To check a company's debt, compare what it owes with what it earns and brings in as cash: interest coverage, debt to equity, operating cash flow against interest and debts falling due, and any credit rating cut; FinLit gives no verdict on any company."
+  },
+  {
+   "id": "BGN-07",
+   "home": "B91",
+   "q": "What happens to my mutual fund if the fund house shuts down?",
+   "alt": [
+    "Is my money safe if a mutual fund company closes?",
+    "What if an AMC goes bankrupt?",
+    "What happens to my units if a fund house is wound up?"
+   ],
+   "facts": [
+    "in trust for its unitholders",
+    "regulation 12(3)(d)",
+    "(regulation 13)",
+    "at least 75% of the unitholders",
+    "(regulation 19)",
+    "in proportion to their units",
+    "updated 31 Aug 2024"
+   ],
+   "first": "If a fund house (the AMC) shuts down or goes bankrupt, a scheme's money is not its money: the trustees keep each scheme's assets in trust for its unitholders, a custodian keeps the securities, and the fund house can be replaced, with SEBI's prior approval."
+  },
+  {
+   "id": "BGN-08",
+   "home": "B91",
+   "q": "What is the lock-in for ELSS funds?",
+   "alt": [
+    "How long is the lock-in period of a tax saver mutual fund?",
+    "Can I withdraw from ELSS before 3 years?",
+    "ELSS lock-in period and tax benefit"
+   ],
+   "facts": [
+    "a 3-year lock-in",
+    "NISM's FAQs on mutual funds",
+    "at least 80% of its assets",
+    "Equity Linked Saving Scheme, 2005",
+    "₹1.5 lakh a year under section 123",
+    "(earlier section 80C)",
+    "only under the old regime"
+   ],
+   "first": "ELSS (equity-linked savings scheme) funds have a 3-year lock-in, so units cannot be redeemed for three years, in return for a tax deduction under the old tax regime, as NISM's FAQs on mutual funds state."
+  },
+  {
+   "id": "BGN-10",
+   "home": "B84",
+   "q": "What does SEBI say about finfluencers?",
+   "alt": [
+    "Are finfluencers regulated by SEBI?",
+    "What are SEBI's rules for financial influencers on social media?",
+    "Can a SEBI-registered broker pay a finfluencer?"
+   ],
+   "facts": [
+    "regulation 16A",
+    "from 29 Aug 2024",
+    "referring clients",
+    "investor education",
+    "specified as having preventive and curative",
+    "(regulation 16B)"
+   ],
+   "first": "SEBI bars the firms it regulates, and their agents, from any association with a finfluencer (financial influencer) or anyone else who gives securities advice or makes claims of returns without SEBI's registration or permission (Intermediaries Regulations, regulation 16A, in force from 29 Aug 2024)."
+  },
+  {
+   "id": "BGN-11",
+   "home": "B92",
+   "q": "What does an inverted yield curve mean?",
+   "alt": [
+    "What does it mean when the yield curve inverts?",
+    "Why do short-term yields go above long-term yields?",
+    "What is yield curve inversion?"
+   ],
+   "facts": [
+    "short-term government bonds yield more than long-term ones",
+    "the term premium",
+    "inversion of 0.3 points",
+    "FinLit makes no forecast from it"
+   ],
+   "first": "An inverted yield curve means short-term government bonds yield more than long-term ones, the reverse of the usual shape, which markets read as investors expecting interest rates, and often growth, to fall."
+  },
+  {
+   "id": "BGN-13",
+   "home": "B93",
+   "q": "What is a stock buyback, and why do companies do it?",
+   "alt": [
+    "Why would a company repurchase its own shares?",
+    "What happens when a company announces a share buyback?",
+    "How does a buyback help shareholders?"
+   ],
+   "facts": [
+    "extinguished (regulation 11)",
+    "from 1 Aug 2026",
+    "below 15% of paid-up",
+    "from ₹50 to about ₹55.6",
+    "taxed as capital gains from 2026-27"
+   ],
+   "first": "A stock buyback is a company buying back some of its own shares from its shareholders, shares that are then extinguished, so each remaining share is a larger part of the company; companies use it to return spare cash, as an alternative to a dividend."
+  },
+  {
+   "id": "BGN-17",
+   "home": "B87",
+   "q": "Why does the rupee fall when crude oil prices rise?",
+   "alt": [
+    "How do oil prices affect the Indian rupee?",
+    "Why is the rupee weak when oil is expensive?",
+    "What is the link between crude oil and the rupee?"
+   ],
+   "facts": [
+    "imports most of the crude it uses",
+    "roughly $18 billion a year",
+    "a fall in the rupee",
+    "the RBI's reserves"
+   ],
+   "first": "The rupee tends to fall when crude oil prices rise because India imports most of the crude it uses and pays for it in dollars, so a higher price means more rupees changed into dollars for the same oil, and a wider current account deficit."
+  },
+  {
+   "id": "BGN-18",
+   "home": "B49",
+   "q": "Why do banks need capital?",
+   "alt": [
+    "What is bank capital and why does it matter?",
+    "Why do regulators make banks keep capital?",
+    "What is capital adequacy for banks?"
+   ],
+   "facts": [
+    "before depositors' money is touched",
+    "a ₹12 loss leaves it ₹2 short",
+    "risk-weighted assets",
+    "Basel III",
+    "up to ₹5 lakh per depositor per bank"
+   ],
+   "first": "Banks need capital, the owners' money in the bank, because it takes losses on loans and investments before depositors' money is touched; a bank lends mostly money it owes to depositors, so a thin layer of capital can be used up fast."
+  },
+  {
+   "id": "BGN-19",
+   "home": "B49",
+   "q": "How do rising bond yields hurt bank profits?",
+   "alt": [
+    "Why do banks lose money when interest rates rise?",
+    "How do bond yields affect bank earnings?",
+    "What are mark-to-market losses for banks?"
+   ],
+   "facts": [
+    "prices fall when yields rise",
+    "about 7% of its price",
+    "about ₹70 crore",
+    "28 Apr 2023",
+    "with a lag"
+   ],
+   "first": "Rising bond yields hurt bank profits because banks own many government bonds, whose prices fall when yields rise; losses on bonds a bank values at market prices reach its profit at once, while the rest stay unrealised unless it has to part with them early."
+  },
+  {
+   "id": "BGN-20",
+   "home": "B100",
+   "q": "What is free cash flow, with a worked example?",
+   "alt": [
+    "How do you calculate free cash flow?",
+    "What does free cash flow mean for a company?",
+    "Free cash flow formula with an example"
+   ],
+   "facts": [
+    "operating cash flow minus capital spending",
+    "60 − 70 = −₹10 crore",
+    "net profit is ₹90 crore",
+    "a second example"
+   ],
+   "first": "Free cash flow is the cash a business makes from its operations after paying for new investment such as plant and machines: operating cash flow minus capital spending."
+  },
+  {
+   "id": "BGN-23",
+   "home": "B91",
+   "q": "How do I choose a mutual fund, and what should I compare?",
+   "alt": [
+    "What should I look at before investing in a mutual fund?",
+    "How to compare mutual funds?",
+    "Which factors matter when selecting a mutual fund?"
+   ],
+   "facts": [
+    "a record of past results, not advice",
+    "at least 80% of its assets",
+    "six levels",
+    "lower expense ratio",
+    "rolling returns against their benchmark",
+    "Past returns are not a guide to future ones"
+   ],
+   "first": "Choosing a mutual fund starts with a category and riskometer that suit what the money is for and when it is needed, then comparing funds of that category on cost, rolling returns against their benchmark, and their falls."
+  }
+ ],
+ "pack": [
+  {
+   "id": "BGN-09",
+   "doc": "B36|quick",
+   "q": "What is the STT on futures and options?",
+   "alt": [
+    "How much securities transaction tax is charged on F&O trades?",
+    "What is the STT rate on options?",
+    "Did the STT on futures go up?"
+   ],
+   "facts": [
+    "0.05% on futures",
+    "0.15% on the option premium",
+    "0.15% on exercised options",
+    "from 1 Apr 2026",
+    "up from 0.02%, 0.1% and 0.125%",
+    "each ₹10 lakh on which futures STT is charged carries ₹500",
+    "carries ₹150",
+    "1 Feb 2027"
+   ],
+   "first": "Securities transaction tax (STT) on futures and options is 0.05% on futures, 0.15% on the option premium and 0.15% on exercised options, from 1 Apr 2026, up from 0.02%, 0.1% and 0.125%, as announced in the Budget speech."
+  },
+  {
+   "id": "BGN-12",
+   "doc": "B07|quick",
+   "q": "How is GDP measured in India?",
+   "alt": [
+    "How does India calculate its GDP?",
+    "Who measures GDP in India and how?",
+    "What is the method behind India's GDP figures?"
+   ],
+   "facts": [
+    "National Statistics Office (MoSPI)",
+    "product taxes less subsidies",
+    "net exports",
+    "2022-23 prices as its base",
+    "about 60 days",
+    "7 Jan 2027"
+   ],
+   "first": "India's GDP is measured by the National Statistics Office (MoSPI) in two ways: from production, adding the gross value added of each sector plus product taxes less subsidies, and from spending, adding consumption, investment, government spending and net exports."
+  },
+  {
+   "id": "BGN-15",
+   "doc": "A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals|quick",
+   "q": "How do Indian pharma companies earn from US generics?",
+   "alt": [
+    "How do Indian drug makers make money in the US?",
+    "What is the US generics business of Indian pharma?",
+    "Why does price erosion matter for Indian pharma companies?"
+   ],
+   "facts": [
+    "whose patents have ended",
+    "approved by the USFDA",
+    "prices fall as more makers enter",
+    "warning letter or an import alert",
+    "lenalidomide",
+    "Jul–Sep 2026"
+   ],
+   "first": "Indian pharma companies earn from US generics by making copies of drugs whose patents have ended, getting each approved by the USFDA and selling it at low prices; profit comes mostly from launches with few rivals, because prices fall as more makers enter."
+  },
+  {
+   "id": "BGN-16",
+   "doc": "A-I-construction-materials--cement-cement-products|quick",
+   "q": "What drives cement prices in India?",
+   "alt": [
+    "Why do cement prices go up and down?",
+    "What affects the price of cement in India?",
+    "How do fuel and freight costs affect cement makers?"
+   ],
+   "facts": [
+    "coal and pet coke",
+    "capacity use is high",
+    "costly to move",
+    "71% of capacity",
+    "against 66%",
+    "15.4% in October 2026"
+   ],
+   "first": "Cement prices in India are driven by demand from housing and infrastructure against each region's capacity, and by costs of fuel (coal and pet coke), power and freight; prices firm when the industry's capacity use is high, and new capacity keeps them in check."
+  }
+ ],
+ "skipped": [
+  [
+   "14",
+   "What is a credit rating downgrade?",
+   "B92's row \"What does a credit rating downgrade from AA to A mean for a bond?\" answers it and leads Learn search for the question."
+  ],
+  [
+   "21",
+   "Can a bank take my house if I default on a home loan?",
+   "The law (the SARFAESI Act) and the RBI's rules are on closed sites (India Code, rbi.org.in); no open official text found."
+  ],
+  [
+   "22",
+   "How are gold ETFs taxed?",
+   "The rule is on a closed site (incometaxindia.gov.in), and FinLit doesn't hold it."
+  ]
+ ]
+}
