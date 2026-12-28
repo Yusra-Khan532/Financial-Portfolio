@@ -35,6 +35,9 @@ class Site:
         self.tier, self.showcase = tier_of(plan), showcase
 
     async def json(self, path, params=None, **k):
+        if path.startswith(("/api/mf", "/api/etf/")):        # the fund and ETF pages, open to every plan: the fund tests' own routes
+            from test_answer_fund import GW as Funds
+            return await Funds().json(path, params, **k)
         if path.endswith("search-index"):
             return {"rows": [[s, n, None, True] for s, n in LISTED.items()]}
         sym, part = (path.split("/") + ["", ""])[3:5]
@@ -147,10 +150,9 @@ async def test_what_the_other_types_say_to_each_plan(kind, monkeypatch):
         monkeypatch.setattr(S.companies, "names_of", names)
         return await S.build(Site(plan), OTHERS[kind], levels=access_levels(DOC_PLAN[plan]), tier=tier_of(plan))
     free, gold, plat = [await one(p) for p in ("free", "gold", "platinum")]
-    assert gold == plat and (free is None) == (gold is None)
-    if gold is None:
-        assert kind == "fund", kind          # funds have no document of their own yet
-        return
+    assert gold == plat and (free is None) == (gold is None) and gold is not None, kind
+    if kind == "fund":                       # every figure a fund answer shows is open to every plan: one and the same document
+        assert free == gold and D.validate(gold) == [] and plan_lines(gold) == []
     assert D.validate(free) == D.validate(gold) == [] and plan_lines(gold) == [] and len(plan_lines(free)) <= 1
     text = D.to_text(free)
     if text != D.to_text(gold):

@@ -2,6 +2,7 @@
 import json
 import re
 
+import jsonschema
 import pytest
 from test_answer_about import HELD, NAMES, first, who
 from test_answer_fill import block
@@ -25,7 +26,6 @@ def test_both_sides_are_told_and_nothing_is_advised(sym, q):
     assert not ADVISES.search(text) and not D.CAUSAL.search(text)
     sides = block(doc, "twosides")
     assert (sides["left"]["title"], sides["right"]["title"]) == ("What stands for it", "What stands against it")
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
 

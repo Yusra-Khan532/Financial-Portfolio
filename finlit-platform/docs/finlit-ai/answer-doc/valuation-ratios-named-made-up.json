@@ -384,7 +384,8 @@
       "roe": {
        "blank": "not held"
       }
-     }
+     },
+     "detail": true
     },
     {
      "good": "none",

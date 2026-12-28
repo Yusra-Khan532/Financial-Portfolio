@@ -3,8 +3,10 @@ import copy
 import json
 from pathlib import Path
 
+import jsonschema
 import pytest
 
+from answer_rules import faults
 from finlit.ask import answerdoc as D
 
 SRC = {"id": "s1", "name": "Quarterly results", "date": "2026-10-20", "link": "/stocks/X"}
@@ -108,13 +110,47 @@ def test_the_contract_refuses(change, why):
     assert any(why in p for p in D.validate(d)), D.validate(d)
 
 
+def _examples():
+    """Every committed example: the contract's own, and the fund answer's (fund/, built from that day's reads, not by the examples script)."""
+    root = Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc"
+    return [*root.glob("*.json"), *(root / "fund").glob("*.json")]
+
+
 def test_every_example_reads_with_no_mark_left_and_a_mark_naming_no_cell_is_refused():
-    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+    for f in sorted(_examples()):
         d = json.loads(f.read_text())
         if "blocks" in d:
             assert D.validate(d) == [] and not [w for w in D._strings(d["blocks"]) if "{" in D.said(w, d["cells"])] and "{" not in D.to_text(d), f.name
             d["blocks"][-1]["items"][0]["text"] = "What is {no.such}?"
             assert any("names no cell" in p for p in D.validate(d))
+
+
+def test_every_example_keeps_to_the_row_limit_and_names_its_sources_without_a_web_address():
+    seen = 0
+    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").rglob("*.json")):          # the fund documents too
+        d = json.loads(f.read_text())
+        if isinstance(d, dict) and "blocks" in d:
+            assert faults(d) == [], f.name
+            seen += 1
+    assert seen > 80
+
+
+def test_the_rules_find_a_long_table_an_address_and_an_empty_bracket():
+    row = {"cells": {"a": {"text": "x"}}}
+    table = {"kind": "table", "title": "T", "columns": [{"key": "a"}], "rows": [row] * 7}
+    assert faults({"blocks": [table]}) and not faults({"blocks": [{**table, "rows": [row] * 6 + [{**row, "detail": True}]}]})
+    for name, bad in (("AMFI fund performance (amfiindia.com/otherdata)", True), ("AMFI fund performance (, 23 Dec 2026", True), ("AMFI list (NAVs)", False)):
+        assert bool(faults({"blocks": [{"kind": "sources", "items": [{"name": name}]}]})) is bad
+
+
+def test_a_table_of_companies_keeps_six_the_ones_named_and_the_middle_among_them():
+    from finlit.ask import answerfill as F
+    value = {"P1": 60.0, "P2": 41.0, "P3": 35.0, "P4": 33.5, "P5": None, "P6": 20.0, "P7": 34.0}
+    rows = [{"cells": {"name": {"text": n}}} for n in ("Own", *value, "Middle of the peers")]
+    F.short_table(rows, ("P1", "P6"), value, 34.5)
+    assert [r["cells"]["name"]["text"] for r in rows if r.get("detail")] == ["P3", "P5", "P7"]          # none held, then the two nearest the middle
+    few = [{"cells": {"name": {"text": n}}} for n in ("Own", "P1", "P2", "P3", "P4", "Middle of the peers")]
+    assert not any(r.get("detail") for r in F.short_table(few, (), value, 34.5))
 
 
 def test_a_table_column_without_a_label_is_refused_here_as_on_the_page():
@@ -132,7 +168,6 @@ def test_a_difference_agrees_with_the_figures_shown():
 def test_every_example_passes_the_contract_and_the_schema():
     import json
     from pathlib import Path
-    jsonschema = pytest.importorskip("jsonschema")
     root = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "answer-doc"
     check = jsonschema.Draft202012Validator(D.schema())
     for f in sorted(root.glob("*.json")):
@@ -153,7 +188,7 @@ def test_a_change_column_names_a_column_that_stands_beside_it():
 
 
 def test_every_source_an_example_lists_is_cited_by_a_block_and_every_figure_shown_has_its_own_beside_it():
-    for f in sorted((Path(__file__).parents[2] / "docs" / "finlit-ai" / "answer-doc").glob("*.json")):
+    for f in sorted(_examples()):
         d = json.loads(f.read_text())
         if "blocks" not in d:
             continue
