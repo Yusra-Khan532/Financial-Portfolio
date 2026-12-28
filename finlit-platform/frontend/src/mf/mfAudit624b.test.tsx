@@ -144,7 +144,7 @@ describe("MF-08, MF-13, MF-23, MF-28, MF-35", () => {
   });
   it("MF-28: the score screener names the plan under each fund, in title case", () => {
     const t = src("pages/FundScoreScreener.tsx");
-    expect(t).toContain("{displayName(it.name)}</Link><small>{[it.amc?.replace(/\\s*mutual fund\\s*$/i, \"\"), planOf(it)].filter(Boolean).join(\" · \")}</small>");
+    expect(t).toContain("{fundListName(it.name)}</Link><small>{[it.amc?.replace(/\\s*mutual fund\\s*$/i, \"\"), planOf(it)].filter(Boolean).join(\" · \")}</small>");
   });
   it("MF-35: SIP Pulse says what is loading", () => {
     expect(src("sippulse/SipPulse.tsx")).toContain("<InlineLoading>Loading SIP data…</InlineLoading>");

@@ -273,7 +273,7 @@ describe("Site footer (changes 40, 54): every page's full footer", () => {
   it("six link groups in one row: Research split into Research and Tools and calculators, Company into Company and Help and legal", () => {
     const l = src("components/Layout.tsx");
     expect(l).toContain('{ title: "Tools and calculators", items: once(pick("research")).filter((it) => TOOL.test(it.label)) },');
-    expect(l).toContain("<div><b>Help and legal</b><Link to=\"/calculators\">Calculators</Link><Link to=\"/glossary\">Glossary</Link>");
+    expect(l).toContain("[\"Help and legal\", <><Link to=\"/calculators\">Calculators</Link><Link to=\"/glossary\">Glossary</Link>");
     expect(l).toContain('<footer className="band fx-foot fx-foot2">');
     expect(l).toContain('<div className="fcols fx-fcols fx-f6">');
     expect(l).not.toContain('className="fbrand"');

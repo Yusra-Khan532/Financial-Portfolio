@@ -646,7 +646,7 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/leadership-label", "Leader, In line, Laggard", "How a share price is placed against its peer group over the last 12 months and its sector index, refreshed weekly after Friday's close."),
     )),
     ("Sectors", (
-        ("/learn/sector-signals", "How to use Sector Pulse", "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Washout onwards."),
+        ("/learn/sector-signals", "How to use Sector Pulse", "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Below trend onwards."),
         ("/learn/sector-rotation", "How to use Sector Rotation", "How every NSE industry is compared with the average group, all industries and sector groups counted equally."),
     )),
     ("Global Desk", (
