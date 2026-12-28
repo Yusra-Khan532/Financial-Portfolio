@@ -176,12 +176,13 @@ async def test_when_a_builder_answers_named_funds_the_honest_document_is_never_m
     made = []
     monkeypatch.setattr(answergeneral, "honest", lambda q, links=(): made.append(q) or None, raising=False)
 
-    async def build(gw, asked, symbol, pool, levels):
+    async def build(gw, asked, symbol, pool, levels, **kw):            # main (#2732) passes tier= and showcase= too
         return {"v": 1, "type": "fund", "subject": {"kind": "fund", "id": "ppfas-flexi", "name": "Parag Parikh Flexi Cap"}, "private": False,
                 "cells": {}, "blocks": [{"kind": "verdict", "text": "Parag Parikh Flexi Cap returned 14.2% a year over five years."}]}
     monkeypatch.setattr(answersend, "build", build)
     m = await signed_in(app, "funds@example.com", plan="gold")
-    r, ev = await ask(m, "Compare Parag Parikh Flexi Cap and HDFC Flexi Cap on returns, risk and cost.")
+    # "HDFC Flexi Cap" now asks which HDFC company first (main's group word, #2732): two funds no group word reads keep this test's point
+    r, ev = await ask(m, "Compare Parag Parikh Flexi Cap and Quant Flexi Cap on returns, risk and cost.")
     assert r.status_code == 200 and dict(ev).get("doc", {}).get("type") == "fund"
     assert made == []                                                                    # never the honest document over the builder's
 
