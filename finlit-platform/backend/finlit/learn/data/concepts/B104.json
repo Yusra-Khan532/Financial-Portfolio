@@ -1,0 +1,153 @@
+{
+ "doc_id": "B104",
+ "path": "/learn/economy/exporting-from-india-iec-rodtep-top-exports",
+ "title": "Exporting from India: the IEC, RoDTEP, what India sells and where, and smartphones to the US",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Trade and the rupee",
+ "sub": "India's largest exports and markets in 2025-26, its smartphone exports to the US, how a business gets an Importer Exporter Code, and how RoDTEP rates are listed.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>DGCI&amp;S, 2025-26</b>, report of 27 Dec 2026; DGFT pages read 27 Dec 2026</span><span>Next release <b>FinLit re-reads the 2026-27 figures after March 2027</b></span><span>Source: DGCI&amp;S; DGFT</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Trade and the rupee",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-27",
+ "reviewed": "2026-12-27",
+ "glossary": {
+  "Importer Exporter Code (IEC)": "The code the DGFT issues to a firm that imports or exports, against its PAN, bank account and address.",
+  "HS code": "The number that classifies a traded product; India's ITC (HS) code, by which DGCI&S counts trade at 2, 4, 6 and 8 digits.",
+  "RoDTEP": "Remission of Duties and Taxes on Exported Products: an export scheme whose rates the DGFT lists for each tariff item, in Appendix 4R and Appendix 4RE.",
+  "DGFT": "The Directorate General of Foreign Trade, in the Ministry of Commerce, which issues IECs and runs India's export schemes."
+ },
+ "questions": [
+  "Which are India's top 10 export products and destinations?",
+  "How much did India export of HS 8517 (smartphones) to the US last year?",
+  "How do I get an Importer Exporter Code (IEC) and start exporting?",
+  "Which export incentives (RoDTEP, duty drawback) apply to my product?",
+  "How do I find the HS code and import duty for a product entering India?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Which are India's top 10 export products and destinations?",
+   "a": "India's merchandise exports in 2025-26 (April 2025 to March 2026) were US$441.45 bn, 0.9% more than a year earlier, by DGCI&S's figures. By HS chapter, the ten largest were mineral fuels and oils, electrical machinery and equipment, machinery, gems and jewellery, vehicles, pharmaceuticals, organic chemicals, cereals, articles of iron or steel, and iron and steel, which together made up 63.2% of exports; mineral fuels led at US$55.87 bn (12.7%) and electrical machinery followed at US$53.98 bn (12.2%). The ten largest destinations were the United States (US$87.31 bn, 19.8% of the total), the UAE, China, the Netherlands, the UK, Singapore, Germany, Bangladesh, Saudi Arabia and Hong Kong, together 51.5%.",
+   "src": "From Exporting from India › Questions people ask · FinLit"
+  },
+  {
+   "q": "How much did India export of HS 8517 (smartphones) to the US last year?",
+   "a": "India's merchandise exports of HS 8517 to the US were US$20.01 bn in 2025-26, up 84.2% by value from US$10.86 bn in 2024-25, by DGCI&S's figures. HS 8517 also covers other telephone apparatus; smartphones alone (HS 851713) were US$19.68 bn and 47.09 million units, up 86.3% by value from US$10.56 bn and 23.74 million units.",
+   "src": "From Exporting from India › Questions people ask · FinLit"
+  },
+  {
+   "q": "How do I get an Importer Exporter Code (IEC) and start exporting?",
+   "a": "An Importer Exporter Code (IEC) is applied for online on the website of the Directorate General of Foreign Trade (DGFT); a PAN, a bank account and a valid address, all in the name of the firm, are mandatory, and the DGFT may verify the address physically after it issues the code. The IEC is the core of the firm's importer-exporter profile on the same website, which also records registrations such as membership of an export promotion council (RCMC), and the IEC certificate shows the firm's name, address, IEC number, date of issue and branches, with a QR code to check it.",
+   "src": "From Exporting from India › Questions people ask · FinLit"
+  },
+  {
+   "q": "Which export incentives (RoDTEP, duty drawback) apply to my product?",
+   "a": "Under RoDTEP (Remission of Duties and Taxes on Exported Products) the rate for a product is listed against its tariff item, in Appendix 4R for exports from units in the domestic tariff area and Appendix 4RE for exports under Advance Authorisation, from export-oriented units and from special economic zones, both published on the DGFT's website; duty drawback has its own schedule, which FinLit doesn't have, so it cannot say which drawback rate applies to a product. The last extension of RoDTEP that FinLit holds ran to 31 Mar 2026; the DGFT updated its schedule from 1 May 2026, after the Finance Act (No. 3 of 2026) changed the customs tariff, and FinLit hasn't found the notification that sets the present end date.",
+   "src": "From Exporting from India › Questions people ask · FinLit"
+  },
+  {
+   "q": "How do I find the HS code and import duty for a product entering India?",
+   "a": "A product's code in India is its ITC (HS) code, which DGCI&S also uses to count trade at 2, 4, 6 and 8 digits: for example, chapter 85 is electrical machinery, heading 8517 telephone sets and other apparatus for telephony, and 851713 smartphones. Import duty is set against the product's tariff item in the First Schedule to the Customs Tariff Act, 1975, which the Finance Act (No. 3 of 2026) amended from 1 May 2026, as the DGFT notes. FinLit does not have the tariff schedule or any product's duty rate.",
+   "src": "From Exporting from India › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India exported goods worth US$441.45 bn in 2025-26; the United States took 19.8%, and smartphones to the US alone were US$19.68 bn. Exporting starts with an Importer Exporter Code from the DGFT.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>India's exports, 2025-26</small><b>US$441.45 bn</b><span>+0.9% · DGCI&amp;S</span></div><div class=\"kd-tile\"><small>Largest destination</small><b>United States</b><span>19.8% · US$87.31 bn</span></div><div class=\"kd-tile\"><small>Largest product</small><b>Mineral fuels</b><span>12.7% · HS 27</span></div><div class=\"kd-tile\"><small>Smartphones to the US</small><b>US$19.68 bn</b><span>2025-26 · +86.3%</span></div><div class=\"kd-tile\"><small>First step</small><b>IEC</b><span>From the DGFT, online</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 40
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What India exports, and where",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Ten HS chapters made up 63.2% of India's exports in 2025-26, and ten countries took 51.5%; the United States was the largest market.",
+   "body_html": "<p>DGCI&amp;S, India's trade statistics office, counts exports by <span class=\"kd-term\">HS code</span><button type=\"button\" class=\"kd-i\" data-g=\"HS code\" aria-label=\"What is HS code?\">i</button>. In 2025-26 the ten largest chapters made up 63.2% of exports, and the ten largest destinations 51.5%.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Product (HS chapter)</th><th>2025-26</th><th>Share</th><th>On 2024-25</th></tr></thead><tbody><tr><td>Mineral fuels and oils (HS 27)</td><td>US$55.87 bn</td><td>12.7%</td><td>−16.7%</td></tr><tr><td>Electrical machinery and equipment (HS 85)</td><td>US$53.98 bn</td><td>12.2%</td><td>+22.5%</td></tr><tr><td>Machinery (HS 84)</td><td>US$36.63 bn</td><td>8.3%</td><td>+9.4%</td></tr><tr><td>Gems, jewellery and precious metals (HS 71)</td><td>US$28.34 bn</td><td>6.4%</td><td>−5.4%</td></tr><tr><td>Vehicles and parts (HS 87)</td><td>US$25.97 bn</td><td>5.9%</td><td>+14.7%</td></tr><tr><td>Pharmaceuticals (HS 30)</td><td>US$25.07 bn</td><td>5.7%</td><td>+2.0%</td></tr><tr><td>Organic chemicals (HS 29)</td><td>US$20.41 bn</td><td>4.6%</td><td>+1.4%</td></tr><tr><td>Cereals (HS 10)</td><td>US$12.01 bn</td><td>2.7%</td><td>−5.8%</td></tr><tr><td>Articles of iron or steel (HS 73)</td><td>US$10.41 bn</td><td>2.4%</td><td>+2.3%</td></tr><tr><td>Iron and steel (HS 72)</td><td>US$10.32 bn</td><td>2.3%</td><td>+11.5%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Destination</th><th>2025-26</th><th>Share</th><th>On 2024-25</th></tr></thead><tbody><tr><td>United States</td><td>US$87.31 bn</td><td>19.8%</td><td>+0.9%</td></tr><tr><td>UAE</td><td>US$37.36 bn</td><td>8.5%</td><td>+2.0%</td></tr><tr><td>China</td><td>US$19.47 bn</td><td>4.4%</td><td>+36.6%</td></tr><tr><td>Netherlands</td><td>US$17.50 bn</td><td>4.0%</td><td>−23.1%</td></tr><tr><td>United Kingdom</td><td>US$13.44 bn</td><td>3.0%</td><td>−7.6%</td></tr><tr><td>Singapore</td><td>US$11.86 bn</td><td>2.7%</td><td>−8.6%</td></tr><tr><td>Germany</td><td>US$11.53 bn</td><td>2.6%</td><td>+8.4%</td></tr><tr><td>Bangladesh</td><td>US$10.59 bn</td><td>2.4%</td><td>−7.8%</td></tr><tr><td>Saudi Arabia</td><td>US$10.28 bn</td><td>2.3%</td><td>−12.6%</td></tr><tr><td>Hong Kong</td><td>US$8.08 bn</td><td>1.8%</td><td>+33.2%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/commodity_wise_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S</a>, exports by HS chapter, and <a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/country_wise_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S</a>, exports by country, 2025-26, US$ million, report of 27 Dec 2026. For engineering goods by market, see <a class=\"kd-lk2\" href=\"/learn/economy/engineering-exports-by-market\">Engineering exports by market</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 216
+  },
+  {
+   "no": 3,
+   "key": "phones",
+   "title": "Smartphones to the US",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India's smartphone exports to the US nearly doubled in 2025-26, to US$19.68 bn, or 47.09 million units.",
+   "body_html": "<p>Heading 8517 covers telephone sets, including smartphones, and other apparatus for telephony; smartphones are its line 851713.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Exports</th><th>2024-25</th><th>2025-26</th><th>Change</th></tr></thead><tbody><tr><td>HS 8517 to the US</td><td>US$10.86 bn</td><td>US$20.01 bn</td><td>+84.2%</td></tr><tr><td>Smartphones (HS 851713) to the US</td><td>US$10.56 bn</td><td>US$19.68 bn</td><td>+86.3%</td></tr><tr><td>Smartphones to the US, units</td><td>23.74 million</td><td>47.09 million</td><td>+98.4%</td></tr><tr><td>Smartphones to all countries</td><td>US$24.14 bn</td><td>US$29.36 bn</td><td>+21.6%</td></tr><tr><td>HS 8517 to all countries</td><td>US$25.87 bn</td><td>US$33.76 bn</td><td>+30.5%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/commodity_wise_all_countries_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S</a>, exports by commodity to all countries, HS 8517 and 851713, 2025-26, report of 27 Dec 2026. The report notes that an ITC (HS) code may be dropped or reallocated, and its unit changed, from April 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 110
+  },
+  {
+   "no": 4,
+   "key": "start",
+   "title": "Getting started: the IEC and RoDTEP",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A business needs an Importer Exporter Code from the DGFT to export; RoDTEP rates are listed by tariff item in two appendices.",
+   "body_html": "<p>An <span class=\"kd-term\">Importer Exporter Code (IEC)</span><button type=\"button\" class=\"kd-i\" data-g=\"Importer Exporter Code (IEC)\" aria-label=\"What is Importer Exporter Code (IEC)?\">i</button> is the first step: the <span class=\"kd-term\">DGFT</span><button type=\"button\" class=\"kd-i\" data-g=\"DGFT\" aria-label=\"What is DGFT?\">i</button> issues it online, against a PAN, a bank account and a valid address in the firm's name, and may verify the address after issue. The IEC sits at the centre of the firm's profile on the DGFT's website, which also records an export promotion council membership (RCMC), status holder details and past exports; changes are made online, and an IEC can be surrendered or taken off the Denied Entity List there.</p><p>Under <span class=\"kd-term\">RoDTEP</span><button type=\"button\" class=\"kd-i\" data-g=\"RoDTEP\" aria-label=\"What is RoDTEP?\">i</button> the rate for each product is listed against its tariff item, in Appendix 4R for exports from the domestic tariff area and Appendix 4RE for exports under Advance Authorisation, from export-oriented units and special economic zones.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Date</th><th>What the DGFT lists for RoDTEP</th></tr></thead><tbody><tr><td>10 Oct 2024</td><td>Schedules 4R and 4RE in force, by Notification No. 32 of 30 Sep 2024</td></tr><tr><td>1 Jun 2025</td><td>Restored for Advance Authorisation holders, special economic zones and export-oriented units</td></tr><tr><td>To 31 Mar 2026</td><td>Extended for exports from the domestic tariff area, Advance Authorisation, SEZ and EOU units: the last extension FinLit holds</td></tr><tr><td>1 May 2026</td><td>Schedule realigned to the customs tariff as amended by the Finance Act (No. 3 of 2026)</td></tr></tbody></table></div><p>FinLit hasn't found the notification that sets the scheme's present end date.</p><p>FinLit does not have the DGFT's IEC fee or processing time, the duty drawback schedule or the customs tariff: the documents sit on sites it could not read.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 243
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on India's exports, smartphones to the US, the IEC, export incentives and HS codes.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which are India's top 10 export products and destinations?</summary><div><p>India's merchandise exports in 2025-26 (April 2025 to March 2026) were US$441.45 bn, 0.9% more than a year earlier, by DGCI&S's figures. By HS chapter, the ten largest were mineral fuels and oils, electrical machinery and equipment, machinery, gems and jewellery, vehicles, pharmaceuticals, organic chemicals, cereals, articles of iron or steel, and iron and steel, which together made up 63.2% of exports; mineral fuels led at US$55.87 bn (12.7%) and electrical machinery followed at US$53.98 bn (12.2%). The ten largest destinations were the United States (US$87.31 bn, 19.8% of the total), the UAE, China, the Netherlands, the UK, Singapore, Germany, Bangladesh, Saudi Arabia and Hong Kong, together 51.5%.</p></div></details><details class=\"kd-dd\"><summary>How much did India export of HS 8517 (smartphones) to the US last year?</summary><div><p>India's merchandise exports of HS 8517 to the US were US$20.01 bn in 2025-26, up 84.2% by value from US$10.86 bn in 2024-25, by DGCI&S's figures. HS 8517 also covers other telephone apparatus; smartphones alone (HS 851713) were US$19.68 bn and 47.09 million units, up 86.3% by value from US$10.56 bn and 23.74 million units. The US took 67% of India's smartphone exports, which were US$29.36 bn in all.</p></div></details><details class=\"kd-dd\"><summary>How do I get an Importer Exporter Code (IEC) and start exporting?</summary><div><p>An Importer Exporter Code (IEC) is applied for online on the website of the Directorate General of Foreign Trade (DGFT); a PAN, a bank account and a valid address, all in the name of the firm, are mandatory, and the DGFT may verify the address physically after it issues the code. The IEC is the core of the firm's importer-exporter profile on the same website, which also records registrations such as membership of an export promotion council (RCMC), and the IEC certificate shows the firm's name, address, IEC number, date of issue and branches, with a QR code to check it. The DGFT's site also handles changes to an IEC, its surrender and requests to come off its Denied Entity List. FinLit does not have the DGFT's fee or processing time.</p></div></details><details class=\"kd-dd\"><summary>Which export incentives (RoDTEP, duty drawback) apply to my product?</summary><div><p>Under RoDTEP (Remission of Duties and Taxes on Exported Products) the rate for a product is listed against its tariff item, in Appendix 4R for exports from units in the domestic tariff area and Appendix 4RE for exports under Advance Authorisation, from export-oriented units and from special economic zones, both published on the DGFT's website; duty drawback has its own schedule, which FinLit doesn't have, so it cannot say which drawback rate applies to a product. The last extension of RoDTEP that FinLit holds ran to 31 Mar 2026; the DGFT updated its schedule from 1 May 2026, after the Finance Act (No. 3 of 2026) changed the customs tariff, and FinLit hasn't found the notification that sets the present end date.</p></div></details><details class=\"kd-dd\"><summary>How do I find the HS code and import duty for a product entering India?</summary><div><p>A product's code in India is its ITC (HS) code, which DGCI&S also uses to count trade at 2, 4, 6 and 8 digits: for example, chapter 85 is electrical machinery, heading 8517 telephone sets and other apparatus for telephony, and 851713 smartphones. Import duty is set against the product's tariff item in the First Schedule to the Customs Tariff Act, 1975, which the Finance Act (No. 3 of 2026) amended from 1 May 2026, as the DGFT notes. FinLit does not have the tariff schedule or any product's duty rate.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 581
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Trade figures are DGCI&S's for 2025-26, read on 27 Dec 2026; the IEC and RoDTEP rules are from the DGFT's own pages.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/commodity_wise_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S, Export: commodity-wise (HS 2-digit, all chapters), 2025-26</a>: US$ million, report of 27 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/country_wise_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S, Export: country-wise (all countries), 2025-26</a>: US$ million, report of 27 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://tradestat.commerce.gov.in/eidb/commodity_wise_all_countries_export\" target=\"_blank\" rel=\"noopener\">DGCI&amp;S, Export: commodity-wise all countries, HS 8517 and HS 851713, 2025-26</a>: US$ million and units, report of 27 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.dgft.gov.in/CP/?opt=iec-profile-management\" target=\"_blank\" rel=\"noopener\">DGFT, IEC Profile Management</a>: read 27 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.dgft.gov.in/CP/?opt=RoDTEP\" target=\"_blank\" rel=\"noopener\">DGFT, Remission of Duties and Taxes on Exported Products (RoDTEP)</a>: rates under Appendix 4R and 4RE, read 27 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 81
+  }
+ ]
+}
