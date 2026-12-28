@@ -3,6 +3,7 @@
     GET  /api/me/portfolio-pages/{page}?part=first|rest     one answer a page (change 9). page: all | equity | mf | etf
              first   the money and the first table
              rest    scores, spread, risk, trends, what changed, the industries and New for you
+             leaders equity only: a year of weekly closes of each laggard and of the first share of its peer group
              pf      one account (equity, mf, etf); horizon, risk, goal, benchmark: the portfolio score's choices (equity)
     GET  /api/me/whats-new?page=            New for you (change 5), each item with `read`
     POST /api/me/whats-new                  {page, ids: [...]} marks items read on the account
@@ -40,6 +41,7 @@ NEED = {"all": (("mf", "eq"), "All my investments is part of the combined, Gold 
         "mf": (("mf",), "My mutual funds is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
         "etf": (("mf",), "ETF portfolio is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf")}
 SECTORS_LOCKED = {"locked": True, "why": "Your industries come from Sector Pulse, part of the Gold and Platinum plans.", "plan": "gold"}
+LEADERS_MAX = 30         # laggards compared with their group's first share in one answer
 WHY = "This part could not be loaded just now."
 Part = Callable[[], Awaitable[Any]]
 
@@ -100,6 +102,8 @@ async def equity_parts(request: Request, ctx: Ctx, part: str, pf: Optional[str],
     if part == "first":
         return {"overview": lambda: overview(request, OverviewIn(symbols=syms), ctx), "leadership": lambda: leadership_list(request, ",".join(syms)),
                 "facts": lambda: _facts(div, app, syms)}
+    if part == "leaders":
+        return {"leaders": lambda: _leaders(request, syms)}
     # the figures by value only when every share has a quantity (the routes' own rule); a share without one is left at None
     return {"page": lambda: pp.page(request, pp.PageIn(symbols=syms), ctx),
             "risk": lambda: pp.risk_page(request, pp.RiskIn(symbols=syms, qty=[qty[s] for s in syms]), ctx),
@@ -111,6 +115,35 @@ async def equity_parts(request: Request, ctx: Ctx, part: str, pf: Optional[str],
 
 async def _facts(div: Any, app: Any, syms: List[str]) -> Dict[str, Any]:
     return await asyncio.to_thread(lists.facts, await div._prices(app, syms))
+
+
+async def _leaders(request: Request, syms: List[str]) -> Dict[str, Any]:
+    """Group leaders: each laggard against the share ranked first in its own peer group, a year of weekly closes, both from 100. A pair without a year of
+    prices for both is left out. One read here instead of one call a share in the page."""
+    from ..leadership_api import leadership, leadership_history, leadership_list
+    marks = lists.body_of(await leadership_list(request, ",".join(syms)))
+    if not marks.get("available"):
+        return {"rows": []}
+    behind = [s for s, r in marks["rows"].items() if (r or {}).get("label") == "laggard"][:LEADERS_MAX]
+    gate = asyncio.Semaphore(4)
+
+    async def one(work: Awaitable[Any]) -> Dict[str, Any]:
+        async with gate:
+            return lists.body_of(await work)
+    groups = await asyncio.gather(*(one(leadership(request, s)) for s in behind))
+    pairs = []
+    for s, g in zip(behind, groups):
+        top = next((p for p in g.get("peers") or [] if p["rank"] == 1), None)
+        if top and top["symbol"] != s:
+            pairs.append((s, top, g["peerGroup"]["name"]))
+    need = list(dict.fromkeys(x for s, top, _ in pairs for x in (s, top["symbol"])))
+    past = dict(zip(need, await asyncio.gather(*(one(leadership_history(request, s, "consolidated")) for s in need))))
+    out = []
+    for s, top, group in pairs:
+        year = lists.year_of_two(past[s].get("series"), past[top["symbol"]].get("series"))
+        if year:
+            out.append({"s": s, "lead": top["symbol"], "leadName": top["name"] or top["symbol"], "group": group, **year})
+    return {"rows": out}
 
 
 async def _changes(app: Any, syms: List[str]) -> Dict[str, Any]:
@@ -175,12 +208,14 @@ async def all_parts(request: Request, ctx: Ctx, part: str) -> Dict[str, Part]:
 
 
 @router.get("/portfolio-pages/{page}")
-async def portfolio_page(request: Request, page: Page, part: Literal["first", "rest"] = "first", pf: Optional[str] = Query(None, pattern=PF),
+async def portfolio_page(request: Request, page: Page, part: Literal["first", "rest", "leaders"] = "first", pf: Optional[str] = Query(None, pattern=PF),
                          horizon: Literal["lt1", "1-3", "3-5", "gt5"] = "3-5", risk: Literal["low", "medium", "high"] = "medium",
                          goal: Literal["grow", "income", "protect"] = "grow", benchmark: Literal["NIF50", "NIF500", "NIFMID150", "NIFSMA250", "NIFMIC250"] = "NIF50",
                          ctx: Ctx = Depends(secure_ctx)) -> Response:
     check(ctx, page)
     await limit(request, "portfolio_pages", ctx.user_id, 60, 60, fail_open=True)
+    if part == "leaders" and page != "equity":
+        raise fail(422, "bad_part", "Group leaders are on the Equity portfolio only.")
     if page == "equity":
         parts = await equity_parts(request, ctx, part, pf, {"horizon": horizon, "risk": risk, "goal": goal, "benchmark": benchmark})
     elif page == "mf":

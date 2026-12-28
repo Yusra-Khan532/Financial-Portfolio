@@ -122,9 +122,10 @@ def test_what_is_still_held_follows_the_buys_and_sales():
     rows = L.rows_of({"holdings": [
         {"symbol": "A", "qty": 10, "price": 5, "owned": True, "date": "2026-01-01"}, {"symbol": "A", "qty": 4, "price": 9, "owned": True, "side": "sell", "date": "2026-02-01"},
         {"symbol": "B", "qty": 3, "price": 5, "owned": True}, {"symbol": "B", "qty": 3, "price": 5, "owned": True, "side": "sell"},
-        {"symbol": "C", "owned": False, "qty": 5}, {"symbol": "D", "qty": 0, "owned": True}, {"symbol": "E", "qty": 7, "pf": "two"}]})
-    assert L.held(rows) == {"A": 6.0, "D": None, "E": 7.0}      # B is sold in full, C only followed, D has no quantity
-    assert L.held(L.rows_of({"holdings": [{"symbol": "A", "qty": 1}, {"symbol": "E", "qty": 7, "pf": "two"}]}, "two")) == {"E": 7.0}
+        {"symbol": "C", "owned": False, "qty": 5}, {"symbol": "D", "qty": 0, "owned": True}, {"symbol": "E", "qty": 7, "owned": True, "pf": "two"},
+        {"symbol": "F", "qty": 1, "price": 0}]})
+    assert L.held(rows) == {"A": 6.0, "C": None, "D": None, "E": 7.0, "F": None}      # B is sold in full; C, D and F are on the list by name, no quantity
+    assert L.held(L.rows_of({"holdings": [{"symbol": "A", "qty": 1}, {"symbol": "E", "qty": 7, "owned": True, "pf": "two"}]}, "two")) == {"E": 7.0}
 
 
 def test_price_facts_need_a_long_enough_record():
@@ -160,3 +161,14 @@ def test_a_note_only_when_there_is_something_to_tell():
     six = T.note("w", [x("Industry", f"I{i}") for i in range(6)])
     assert six["title"] == "This week around your investments: 6 things" and "And 2 more." in six["body"] and six["body"].endswith(T.FOOTER)
     assert T.note("d", []) is None and w.advice_words(six["title"] + T.FOOTER) == []
+
+
+def test_two_shares_over_the_same_year():
+    """Group leaders: both lines start at 100 on the first week both have; under a year of shared weeks there is no comparison."""
+    days = [(date(2025, 12, 5) + timedelta(weeks=i)).isoformat() for i in range(60)]
+    mine = {"dates": days, "stock": [100 + i for i in range(60)]}
+    other = {"dates": days[2:], "stock": [50.0] * 57 + [75.0]}
+    y = L.year_of_two(mine, other)
+    assert len(y["d"]) == 53 and y["d"][-1] == days[-1] and y["a"][0] == y["b"][0] == 100.0
+    assert y["b"][-1] == 150.0 and y["a"][-1] == round(159 / 107 * 100, 2)
+    assert L.year_of_two(mine, {"dates": days[:40], "stock": [1.0] * 40}) is None and L.year_of_two(None, other) is None

@@ -82,14 +82,17 @@ async def test_the_equity_page_in_two_answers_from_the_saved_list(app):  # noqa:
     await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {}), (SYMS[2], 4, {}), (SYMS[2], 4, {"side": "sell", "date": "2025-02-06"}), (SYMS[3], 1, {"owned": False})])
     first = (await c.get(f"{URL}/equity")).json()
     assert set(first["parts"]) == {"overview", "leadership", "facts"} and first["failed"] == {}, first["failed"]
-    assert set(first["parts"]["facts"]) == set(SYMS[:2])                     # sold in full and only followed: not in the list
+    assert set(first["parts"]["facts"]) == {SYMS[0], SYMS[1], SYMS[3]}       # sold in full: not in the list; added by name only: in it, with no quantity
     rest = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()
     assert rest["failed"] == {}, rest["failed"]
     assert set(rest["parts"]) == {"page", "risk", "trend", "score", "changes", "dividends", "industries", "whatsNew"}
     # each part is what its own route answers for the same list
-    own = (await c.post("/api/portfolio/risk", json={"symbols": SYMS[:2], "qty": [10, 5]})).json()
-    assert rest["parts"]["risk"] == own and own["byValue"] is not None
-    assert rest["parts"]["page"] == (await c.post("/api/portfolio/page", json={"symbols": SYMS[:2]})).json()
+    own = (await c.post("/api/portfolio/risk", json={"symbols": [SYMS[0], SYMS[1], SYMS[3]], "qty": [10, 5, None]})).json()
+    assert rest["parts"]["risk"] == own and own["byValue"] is None                # one share has no quantity: nothing is counted by value
+    assert rest["parts"]["page"] == (await c.post("/api/portfolio/page", json={"symbols": [SYMS[0], SYMS[1], SYMS[3]]})).json()
+    await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {})])
+    risk = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()["parts"]["risk"]
+    assert risk == (await c.post("/api/portfolio/risk", json={"symbols": SYMS[:2], "qty": [10, 5]})).json() and risk["byValue"] is not None
 
 
 async def test_another_members_list_is_never_seen(app):  # noqa: F811
@@ -214,3 +217,33 @@ async def test_saved_lists_are_worked_out_ahead_without_quantities(app):  # noqa
     for k in (pp.page_key(SYMS[:2], week), pp.risk_key(SYMS[:2], week)):
         body = await st.redis.get(k)
         assert body and b"123457" not in (body if isinstance(body, bytes) else body.encode()) and await st.redis.ttl(k) > 0
+
+
+async def test_group_leaders_in_one_answer(app, monkeypatch):  # noqa: F811
+    """Only the laggards of the member's list, each against the first share of its group; a pair without a year of prices is left out; other pages refuse it."""
+    from finlit import leadership_api as la
+    c = await signed_in(app, "lead929@example.com", plan="gold")
+    await put(c, [(s, 5, {}) for s in SYMS])
+    days = [(date(2025, 12, 12) + timedelta(weeks=i)).isoformat() for i in range(53)]
+    asked = []
+
+    async def marks(request, symbols=""):
+        assert symbols.split(",") == SYMS
+        return {"available": True, "rows": {SYMS[0]: {"label": "laggard"}, SYMS[1]: {"label": "leader"}, SYMS[2]: {"label": "laggard"}, SYMS[3]: None}}
+
+    async def group(request, symbol):
+        asked.append(symbol)
+        return {"available": True, "peerGroup": {"name": "Pumps"}, "peers": [{"symbol": "TOPPUMP", "name": "Top Pumps", "rank": 1}, {"symbol": symbol, "name": symbol, "rank": 9}]}
+
+    async def past(request, symbol, statement):
+        n = 20 if symbol == SYMS[2] else 53
+        return {"available": True, "rows": [], "series": {"dates": days[:n], "stock": [100.0 + i * (3 if symbol == "TOPPUMP" else -1) for i in range(n)]}}
+    monkeypatch.setattr(la, "leadership_list", marks)
+    monkeypatch.setattr(la, "leadership", group)
+    monkeypatch.setattr(la, "leadership_history", past)
+    r = (await c.get(f"{URL}/equity", params={"part": "leaders"})).json()
+    assert asked == [SYMS[0], SYMS[2]] and not r["failed"]
+    (row,) = r["parts"]["leaders"]["rows"]
+    assert (row["s"], row["lead"], row["leadName"], row["group"]) == (SYMS[0], "TOPPUMP", "Top Pumps", "Pumps")
+    assert row["d"] == days and row["a"][-1] == 48.0 and row["b"][-1] == 256.0
+    assert (await c.get(f"{URL}/mf", params={"part": "leaders"})).status_code == 422

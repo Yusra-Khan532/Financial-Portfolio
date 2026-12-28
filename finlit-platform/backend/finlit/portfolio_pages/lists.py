@@ -20,18 +20,17 @@ def rows_of(raw: Any, pf: Optional[str] = None) -> List[Dict[str, Any]]:
 
 
 def held(rows: List[Dict[str, Any]]) -> Dict[str, Optional[float]]:
-    """{symbol: units still held, or None when a row of it has no quantity}, in the list's order. A share sold in full is not held; a row that is only
-    followed (owned is false) is not either."""
+    """{symbol: units still held, or None when none is known}, in the list's order: the same rule as the page's own list (frontend lib/myInvest.ts
+    sharesBody). A row without `owned` is a share added by its name only: it is on the list, and the 1 stored as its quantity means nothing. A share
+    sold in full is not on the list."""
     from ..swot.data import open_lots
-    left = {s: sum(float(x["qty"]) for x in lots) for s, lots in open_lots([{**r, "owned": r.get("owned") is not False} for r in rows]).items()}
+    left = {s: sum(float(x["qty"]) for x in lots) for s, lots in open_lots(rows).items()}
+    bought = {str(r["symbol"]).strip().upper() for r in rows if r.get("owned") and r.get("side") != "sell" and (r.get("qty") or 0) > 0}
     out: Dict[str, Optional[float]] = {}
-    for r in rows:
-        s = str(r["symbol"]).strip().upper()
-        if r.get("owned") is False or r.get("side") == "sell":
-            continue
-        if not r.get("qty"):
+    for s in dict.fromkeys(str(r["symbol"]).strip().upper() for r in rows):
+        if s not in bought:
             out[s] = None
-        elif s not in out and left.get(s, 0) > 1e-9:
+        elif left.get(s, 0) > 1e-9:
             out[s] = left[s]
     return out
 
@@ -94,3 +93,15 @@ def facts(prices: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
 def body_of(response: Any) -> Any:
     """The JSON a route handler answered with, for one combined answer."""
     return jsonx.loads(response.body) if hasattr(response, "body") else response
+
+
+def year_of_two(mine: Optional[Dict[str, Any]], other: Optional[Dict[str, Any]], weeks: int = 52, least: int = 50) -> Optional[Dict[str, Any]]:
+    """Two shares' weekly closes over the last year on the weeks both have, each from 100: {d, a, b}; None with under a year for either."""
+    if not mine or not other:
+        return None
+    theirs = {d[:10]: v for d, v in zip(other["dates"], other["stock"]) if v}
+    both = [(d[:10], v, theirs[d[:10]]) for d, v in zip(mine["dates"], mine["stock"]) if v and d[:10] in theirs][-(weeks + 1):]
+    if len(both) <= least:
+        return None
+    a0, b0 = both[0][1], both[0][2]
+    return {"d": [x[0] for x in both], "a": [round(x[1] / a0 * 100, 2) for x in both], "b": [round(x[2] / b0 * 100, 2) for x in both]}
