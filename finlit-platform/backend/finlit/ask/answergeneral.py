@@ -866,6 +866,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     """The answer document (_general), never one that says "not held" over a piece of the reply that holds the asked subject with a figure or
     a date (the coordinator, 28 Dec 2026, #2873 review, point 2, rule i): then None, and the composed text, which leads with it, stands."""
     doc = _general(question, pieces, followups, other_company, _second)
+    if doc is not None and _example_of_another(question, pieces):
+        return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
     if doc is not None:
@@ -924,6 +926,21 @@ def _measure_leads(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict
         instead["role"] = "lead"
         out = [instead] + [p for p in out if p is not instead]
     return out
+
+
+_EXAMPLE_ASKED = re.compile(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^?,]{2,60}?),?\s(?:explained\s)?with\s(?:an?\s)"
+                            r"(?:[a-z]{2,20}\s){0,2}example\b", re.I)
+
+
+def _example_of_another(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Rule F (the coordinator, 28 Dec 2026, #2900): "What is free cash flow, with an example?" asks what the term is. When the Glossary's
+    meaning is among the pieces and the lead is an FAQ written for another question ("How does a discounted cash flow model work?"), that
+    FAQ's worked figure is a growth path of its own, never an example of the term: the meaning leads (the composed text), not the FAQ. Pure."""
+    if not _EXAMPLE_ASKED.match(question or ""):
+        return False
+    meaning = any(isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition") for p in pieces or [])
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    return bool(meaning and lead is not None and lead.get("kind") == "faq" and faq_lead(question, lead)[0] != "straight")
 
 
 def _says_not_held(doc: Dict[str, Any]) -> bool:
