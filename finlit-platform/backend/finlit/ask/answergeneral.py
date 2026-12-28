@@ -855,6 +855,145 @@ def forecast(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[s
 
 def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False,
             _second: bool = False) -> Optional[Dict[str, Any]]:
+    """The answer document (_general), never one that says "not held" over a piece of the reply that holds the asked subject with a figure or
+    a date (the coordinator, 28 Dec 2026, #2873 review, point 2, rule i): then None, and the composed text, which leads with it, stands."""
+    doc = _general(question, pieces, followups, other_company, _second)
+    if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
+        return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
+    if doc is not None:
+        doc = _shown_not_unheld(question, doc)
+    return doc
+
+
+def _shown_not_unheld(question: str, doc: Dict[str, Any]) -> Dict[str, Any]:
+    """The coordinator (28 Dec 2026, #2873 review, point 2 b): a document never says a part is not held when its own other blocks show that
+    part with a figure or a date ("the next RBI meeting": the What to watch next block's 5 Feb). The part is the one the "nothold" block
+    names ("an answer on X"), or each later clause for "the other part asked" and "the rest". Pure: tested."""
+    blocks = list(doc.get("blocks") or [])
+    gone = []
+    for b in blocks:
+        said = str(b.get("text") or "")
+        if b.get("kind") != "nothold" or not said.startswith("FinLit doesn't hold"):
+            continue
+        m = re.match(r"^FinLit doesn't hold an answer on (.{2,200}?)\.$", said)
+        parts = [m.group(1)] if m else ([c.strip(" ,") for c in _FIRST_CLAUSE.split(" ".join(question.split()))[1:] if c.strip(" ?.,")]
+                                        if re.search(r"the other part asked|the rest of this question", said) else [])
+        shown = D.to_text({**doc, "blocks": [x for x in blocks if x is not b and x.get("kind") not in ("sources", "scope")]})
+        if parts and all(_holds_part(c.rstrip("?") + "?", shown, "") for c in parts):
+            gone.append(b)
+    return {**doc, "blocks": [x for x in blocks if not any(x is g for g in gone)]} if gone else doc
+
+
+def _holds_part(part: str, text: str, source: str) -> bool:
+    """Whether a piece holds a later part asked, with a figure or a date, and every one of the part's own words but one in four (stricter
+    than held_score alone: "does it predict exchange rates?" is not held by a line on the rupee's level). Pure."""
+    asked = asked_words_of(part)
+    need = len(asked) - len(asked) // 4
+    return any(held_score(part, sent, source) and asked_words_held(part, sent + " " + source) >= need     # one sentence holds it (the rule
+               for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])|\n+|\s\|\s", text or ""))           # of 27 Dec: never words scattered)
+
+
+def _measure_ok(question: str, p: Dict[str, Any]) -> bool:
+    """Whether a piece speaks of the verb or measure the question asks (ladder.measure_rule: earns, the price, owns the most), or none is asked."""
+    from .ladder import measure_rule, measure_said
+    rule = measure_rule(question)
+    return rule is None or measure_said(rule, unframed(str(p.get("text") or "")))
+
+
+def _measure_leads(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The coordinator (28 Dec 2026, #2873 review, point 3): when the asked verb or measure is not in the lead piece, it doesn't lead; the first
+    fact or FAQ piece that holds it leads instead, or no piece does. Pure: tested."""
+    out = [dict(p) for p in pieces]
+    lead = next((p for p in out if p.get("role") == "lead"), None)
+    if lead is None or _measure_ok(question, lead):
+        return out
+    instead = next((p for p in out if p is not lead and p.get("kind") in ("faq", "fact") and p.get("role") != "meaning" and _measure_ok(question, p)), None)
+    several = len([c for c in _FIRST_CLAUSE.split(" ".join(str(question or "").split())) if c.strip(" ?.,")]) > 1
+    if instead is None and several:
+        return out                             # another clause asked: its lead stands
+    lead["role"] = "context"
+    if instead is not None:
+        instead["role"] = "lead"
+        out = [instead] + [p for p in out if p is not instead]
+    return out
+
+
+def _says_not_held(doc: Dict[str, Any]) -> bool:
+    """Whether a document's first block says FinLit doesn't hold the answer, or a part of it."""
+    said = str(((doc or {}).get("blocks") or [{}])[0].get("text") or "")
+    return said.startswith(("FinLit doesn't hold", "FinLit does not hold")) or "FinLit doesn't hold an answer to the rest" in D.to_text(doc)
+
+
+def held_piece(question: str, pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The first piece of the reply, a meaning aside, with a sentence that holds the asked subject with a figure or a date (held_score); None
+    when none does. Pure: tested."""
+    for p in pieces or []:
+        if not isinstance(p, dict) or p.get("role") == "meaning" or p.get("kind") == "definition":
+            continue
+        text = unframed(str(p.get("text") or ""))
+        if not re.match(r"^\s{0,3}FinLit (?:doesn't|does not) hold\b", text) and held_score(question, text, str(p.get("source") or "")):
+            return p
+    return None
+
+
+def held_score(question: str, text: str, source: str = "", faq: bool = False) -> int:
+    """How well a text holds what was asked (the coordinator, 28 Dec 2026, #2873 review, point 2): its best sentence that holds a figure or a
+    date (any sentence of an FAQ answer, faq), with the source's words, speaks of the question's whole subject (asksubject), holds its head
+    noun and the question's own words (asked_words_in); the score is how many asked words it holds, 0 when no sentence does. Pure: tested."""
+    from .asksubject import head_noun, holds_head, speaks_of, subject
+    from .ladder import _HELD_FIGURE
+    subj = subject(question)
+    if not subj:
+        return 0
+    whole = type(subj)(subj.words, False, subj.also)
+    head = head_noun(question)
+    best = 0
+    for sent in re.split(r"(?<=[.!?…])\s+(?=[A-Z₹$0-9*(])", text):
+        said = sent + " " + source
+        if (faq or _near_head(sent, head)) and speaks_of(said, whole) and (not head or holds_head(said, head)) and asked_words_in(question, said):
+            best = max(best, asked_words_held(question, said))
+    return best
+
+
+def _near_head(sent: str, head: str) -> bool:
+    """Whether a sentence holds a figure or a date, within 120 characters of the asked head noun, when one is asked ("capped ... from 2.10%",
+    never "₹50 lakh" said of a PMS's minimum in a sentence that ends on the cap). Pure."""
+    from .asksubject import holds_head
+    from .ladder import _HELD_FIGURE
+    figs = [m.start() for m in _HELD_FIGURE.finditer(sent)]
+    if not figs:
+        return False
+    if not head:
+        return True
+    at = [m.start() for m in re.finditer(r"[A-Za-z][A-Za-z-]{1,30}", sent) if holds_head(m.group(0), head)]
+    return any(abs(f - a) <= 120 for f in figs for a in at)
+
+
+def asked_words_in(question: str, text: str) -> bool:
+    """Whether a text holds the question's own words, general words aside, all but one in three at most (at least one may be missing): "What
+    happens to my mutual fund if the fund house shuts down?" is not held by a line on perpetual bonds that names mutual funds. Pure: tested."""
+    from .asksubject import holds_head
+    asked = asked_words_of(question)
+    missing = [w for w in asked if not holds_head(text, w)]
+    return len(missing) <= max(1, (len(asked) + 1) // 3)
+
+
+def asked_words_of(question: str) -> set:
+    """The question's own words, lower case: general words, question words and the asker's own ("my", "I") aside."""
+    from .asksubject import GENERAL, words
+    from .ladder import _CLAUSE_STOP
+    return {w.lower() for w in words(question) if w.lower() not in GENERAL and w.lower() not in _CLAUSE_STOP and not w.isdigit()
+            and w.lower() not in ("my", "me", "i", "mine", "your", "if", "should")}
+
+
+def asked_words_held(question: str, text: str) -> int:
+    """How many of the question's own words (asked_words_of) a text holds."""
+    from .asksubject import holds_head
+    return sum(1 for w in asked_words_of(question) if holds_head(text, w))
+
+
+def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence[str] = (), other_company: bool = False,
+             _second: bool = False) -> Optional[Dict[str, Any]]:
     """The answer document, or None: no lead piece, a lead with no sentence that answers within 45 words, a page with no link of its own, or a
     document the check refuses. The caller then keeps the composed text answer."""
     if one_company_unnamed(question):
@@ -866,13 +1005,15 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
               and _whole(unframed(str(p.get("text") or ""))).strip()]
     pieces = [{**p, "text": no_heading(p["text"], p)} if p.get("kind") == "fact" and p is not None else p for p in pieces]
     pieces = [p for p in pieces if str(p.get("text") or "").strip()]        # "Fintech, growth drivers: UPI ..." reads "UPI ..." (point 6)
+    pieces = _measure_leads(question, pieces)
     lead = next((p for p in pieces if p.get("role") == "lead"), None)
     own = next((p for p in pieces if p is not lead and faq_lead(question, p)[0] == "straight"), None)
     if own is not None and (lead is None or faq_lead(question, lead)[0] != "straight"):
         lead = own                    # the coordinator, 27 Dec 2026: the FAQ that answers every part asked leads, before a definition
     if not _second and lead is not None and lead.get("kind") == "faq" and not RANKING.search(question) and faq_lead(question, lead)[0] != "straight":
         mine = max([_answering(question, x) for x in _sentences(_plain(lead))[:2]] or [0])
-        for alt in (p for p in pieces if p is not lead and p.get("kind") in ("faq", "fact") and _first_answers(question, p, mine)):
+        for alt in (p for p in pieces if p is not lead and p.get("kind") in ("faq", "fact") and _measure_ok(question, p)
+                    and _first_answers(question, p, mine)):
             doc = general(question, [{**alt, "role": "lead"}, *[{**p, "role": "context"} for p in pieces if p is not alt]], followups,
                           other_company, _second=True)     # TRD-20: the pair that holds the share asked leads, before a closest question
             if _direct(doc):
@@ -922,7 +1063,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         line = line[:1].upper() + line[1:]
     if line and not lead.get("asked") and not answers_asked(question, line, lead):   # a straight FAQ asks the same question already
         if not _second:                                           # TRD-20: the context pair that holds the share asked leads instead
-            for alt in (p for p in pieces if p is not first and p.get("kind") in ("faq", "fact") and _first_answers(question, p, _answering(question, line))):
+            for alt in (p for p in pieces if p is not first and p.get("kind") in ("faq", "fact") and _measure_ok(question, p)
+                        and _first_answers(question, p, _answering(question, line))):
                 doc = general(question, [{**alt, "role": "lead"}, *[{**p, "role": "context"} for p in pieces if p is not alt]], followups,
                               other_company, _second=True)
                 if _direct(doc):
@@ -1238,7 +1380,10 @@ def _and_not_held(line: str, question: str, shown: str) -> str:
     body = _BODY.search(re.split(r",\s(?:and|but)\s", question)[0])
     if body and re.search(r"\bthe (?:last|latest|next) meeting\b", what):
         what = re.sub(r"\bthe (last|latest|next) meeting\b", lambda m: f"the {m.group(1)} {body.group(1)} meeting", what, count=1)
-    longer = line.rstrip(".") + f"; FinLit doesn't hold {what}."
+    tail = tidy_not_held(f"FinLit doesn't hold {what}.")
+    if tail == "FinLit doesn't hold an answer to this question.":
+        return line                                               # a part cut mid-phrase is not named (#2873 review, point 4)
+    longer = line.rstrip(".") + "; " + tail
     return longer if len(longer.split()) <= LINE_ONE else line
 
 
@@ -1483,7 +1628,7 @@ def reported_line(question: str) -> str:
         return ""
     if said.startswith("whether to "):
         return f"FinLit doesn't say {said}."                     # advice asked: described, never given
-    return f"FinLit doesn't hold {said}."
+    return tidy_not_held(f"FinLit doesn't hold {said}.")
 
 
 def meanings_document(question: str) -> Optional[Dict[str, Any]]:
@@ -1635,6 +1780,8 @@ def ranking_line(question: str, term: str = "") -> str:
     by = q[at:at + len(term)] if at >= 0 and term.lower() not in what.lower() else ""          # as the member wrote it: "rolling returns"
     if not what:
         return "FinLit doesn't hold this ranking."
+    if re.fullmatch(r"[a-z]{3,20}", what) and not what.endswith("s"):
+        what += "s"                                                # "which bank has ...": a ranking of banks, never "of bank" (point 4)
     return f"FinLit doesn't hold a ranking of {what}{' by ' + by if by else ''}."
 
 
@@ -1718,9 +1865,10 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
     plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
     missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
     if subject and missing and len(missing) < len(_stems(subject) - _GENERAL) and not _SAYS_NOT_HELD.search(line):
-        longer = line.rstrip(".") + f"; FinLit doesn't hold {subject}."
-        if len(longer.split()) <= LINE_ONE:
-            line = longer
+        tail = tidy_not_held(f"FinLit doesn't hold {subject}.")
+        longer = line.rstrip(".") + "; " + tail
+        if len(longer.split()) <= LINE_ONE and tail != "FinLit doesn't hold an answer to this question.":
+            line = longer                                         # a subject cut mid-phrase is not named (#2873 review, point 4)
     return line
 
 
@@ -1904,6 +2052,41 @@ def explanation_line(question: str, line: str) -> str:
     return f"FinLit doesn't hold an explanation of {x}."
 
 
+_CUT_END = frozenset("what why how which who whom when where whether set decide decides decided do does did make makes use uses mean means work "
+                     "works happen happens and or of to for by with from in on at the a an its their this that".split())
+_NOT_HELD_SAID = re.compile(r"^FinLit doesn't hold (.{2,240}?)\.$")
+
+
+def tidy_not_held(line: str) -> str:
+    """The coordinator (28 Dec 2026, #2873 review, point 4): "FinLit doesn't hold X." only when X is a whole phrase. Cut mid-phrase (it ends
+    on a question word, a bare verb, "and why", a preposition or an article: "the fund manager decide what", "the expense ratio cap set", "a
+    stock buyback and why") or holding the asker ("I", "me"), the line falls back to "FinLit doesn't hold an answer to this question."; "which
+    bank has the lowest NPA" is a ranking ("a ranking of banks by NPA"); a question's "my" never comes back as a thing held: "FinLit doesn't
+    hold an answer on what happens to a mutual fund if its fund house shuts down." Any other line stands. Pure: tested."""
+    m = _NOT_HELD_SAID.match(str(line or "").strip())
+    if not m:
+        return line
+    x = m.group(1).strip()
+    if x.startswith(("an answer", "a text", "an explanation of an")) or x == "this ranking":
+        return line
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", x)
+    if not words or words[-1].lower() in _CUT_END or re.search(r"\b(?:I|me|mine)\b", x) \
+            or re.search(r"\b(?:and|or)\s(?:why|how|what|when|where|who)\b", x, re.I):
+        return "FinLit doesn't hold an answer to this question."
+    m = re.match(r"which\s([a-z]{3,20})\s(?:has|have|had|is|are|was|were)\sthe\s(?:lowest|highest|largest|smallest|biggest|best|worst|most|least)"
+                 r"\s(.{2,60})$", x, re.I)
+    if m:                                                          # "which bank has the lowest NPA": a ranking of banks by NPA
+        noun = m.group(1).lower()
+        return f"FinLit doesn't hold a ranking of {noun if noun.endswith('s') else noun + 's'} by {m.group(2)}."
+    if re.search(r"\bmy\b", x, re.I):
+        x = re.sub(r"\bif the\b", "if its", x)
+        x = re.sub(r"\b[Mm]y\s(?=[aeiouAEIOU])", "an ", x)
+        x = re.sub(r"\b[Mm]y\b", "a", x)
+        if re.match(r"(?:what|how|why|when|where|who|whether)\s", x, re.I):
+            return f"FinLit doesn't hold an answer on {x[:1].lower() + x[1:]}."
+    return f"FinLit doesn't hold {x}."
+
+
 def held_line(question: str, phrase: str, between: bool = False) -> str:
     """Line one of the honest document (the coordinator, 27 Dec 2026, 12:12): "FinLit doesn't hold <subject>.", never the old "does not
     hold a figure that answers this directly ...; nothing is guessed."; a difference: "FinLit doesn't hold a text on <it>."; no subject read:
@@ -1914,7 +2097,7 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
         return f"FinLit couldn't read {phrase or 'this figure'} just now; ask again in a few minutes."
     if not phrase:
         return "FinLit doesn't hold an answer to this question."
-    return f"FinLit doesn't hold a text on {phrase}." if between else f"FinLit doesn't hold {phrase}."
+    return f"FinLit doesn't hold a text on {phrase}." if between else tidy_not_held(f"FinLit doesn't hold {phrase}.")
 
 
 # The coordinator's A4 (27 Dec 2026, 12:33): where a live FinLit page holds what is asked, the honest document gives that page and says so.

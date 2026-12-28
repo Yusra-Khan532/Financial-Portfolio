@@ -71,7 +71,7 @@ def test_a_document_is_set_one_way_and_a_title_said_once():
     lead = _p("lead", "fact", "The gap was -2.54 points at 59.2 × earnings on ₹612 Cr of profit.",
               "FinLit Learn: SEBI's board meeting: what it changed › What it changed")
     got = explain.pieces_for_document("What did SEBI's board change?", [lead])[0]
-    assert got["text"] == "The gap was −2.54 points at 59.2× earnings on ₹612 crore of profit."
+    assert got["text"] == "The gap was −2.54 points at 59.2 times earnings on ₹612 crore of profit."   # #2873 review, point 5
     assert got["source"] == "FinLit Learn: SEBI's board meeting: what it changed"
 
 
@@ -144,6 +144,7 @@ def test_figures_are_written_as_people_say_them_in_text_pairs_and_rows():
     t = explain._typeset
     assert t("2,54,666.92 lakh payments worth ₹31,52,929 Cr") == "2,547 crore payments worth ₹31.53 lakh crore"
     assert t("Vega Paints gained +0.81 pts") == "Vega Paints gained +0.81 points"
+    assert t("a P/E of 59.2× and 3.1 × book") == "a P/E of 59.2 times and 3.1 times book"     # #2873 review, point 5: "times"
     assert t("fell -2.54 (-16.5%)") == "fell −2.54 (−16.5%)" and t("₹612 Cr") == "₹612 crore" and t("12 lakh people") == "12 lakh people"
     piece = {"role": "context", "kind": "faq", "text": "**How big is Vega Funds?** ₹88.89 lakh Cr.", "source": "FinLit Learn: Vega › Questions",
              "qa": [{"q": "How big is Vega Funds?", "a": "₹88.89 lakh Cr."}], "rows": [["Quarter", "Revenue"], ["Jul–Sep 2026", "₹2,31,366 Cr"]]}
