@@ -627,6 +627,29 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return b.finish("change", verdict, f"{b.name}, {y.last} against {y.first}; {x.q['basis']}.{less}{alike}", blocks, follow)
 
 
+_COMES_FROM = re.compile(r"\bwhere\b.{0,50}\b(?:revenue|sales|money|income)\b.{0,20}\b(?:comes? from|made|earned)\b|\b(?:most|bulk|largest (?:part|share)) of (?:its|their|the company's) (?:revenue|sales|income)\b", re.I)
+
+
+_OTHER_SPLIT = re.compile(r"\b(?:abroad|overseas|exports?|countr(?:y|ies)|regions?|customers?|clients?)\b", re.I)          # a split a segment table doesn't answer
+
+
+def asks_source(question: str) -> bool:
+    """Whether a question about what a company does also asks where its revenue comes from (COM-01)."""
+    return bool(_COMES_FROM.search(question or "")) and not _OTHER_SPLIT.search(question or "")
+
+
+def _comes_from(b: "_Base", main: Dict[str, Any]) -> str:
+    """The largest segment and its part of the segments' revenue, from the company's own table; else that it isn't read. `main`:
+    answerfacts.main_part, with "broke" when the read failed."""
+    if main.get("broke"):
+        return "FinLit couldn't read how its revenue splits by business just now."
+    if not main.get("held") or not main.get("share") or not main.get("segment"):
+        return "FinLit hasn't read how its revenue splits by business."
+    src = b.doc.source(f"{b.name}, revenue by segment, from its own filing", link=f"/stocks/{b.who['symbol']}")
+    b.doc.put("main", D.cell(float(main["share"]), "pct", str(main.get("label") or ""), src))
+    return f"Its largest segment is {main['segment']}, with {{main}} of its segments' revenue in {main.get('label')}."
+
+
 def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks")) -> Optional[Dict[str, Any]]:
     """The company on one page: what it does, its size, how it has grown, its latest quarter, its two sides. None without its years."""
     b = _Base(who, whole=True)
@@ -652,6 +675,10 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
         ([f"{lead} {size}{tail}.", *([f"{b.name} {size}{short}.", f"{b.name} {less}{short}."] if short != tail and lead == b.name else []), f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
     if cause:                                              # the reason is worth more than the year's size
         tries = [t for t in tries if cause in t and does in t] + ([f"{does} {now}{cause}."] if does else [t for t in tries if cause in t]) + [f"{b.name} {less}. {now}{cause}.", f"{b.name}: {now[0].lower()}{now[1:]}{cause}."] + tries
+    if isinstance(who.get("main"), dict):                  # where its revenue comes from was asked too: that part stands in line one, the quarter below
+        part = _comes_from(b, who["main"])
+        room = {**room, **b.doc.cells}
+        tries = ([f"{does} {part} It {size}.", f"{does} {part} It {less}.", f"{does} {part}"] if does else []) + [f"{lead} {size}. {part}", f"{b.name} {less}. {part}", f"{b.short} {less}. {part}"]
     verdict = next((t for t in tries if D.words_in(t, room) <= F.VERDICT_WORDS), f"{b.name} {less}.")
     points: List[Dict[str, Any]] = []
     if does and does not in verdict:

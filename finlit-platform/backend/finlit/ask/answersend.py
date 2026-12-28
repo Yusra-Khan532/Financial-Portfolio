@@ -217,6 +217,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             if (answerreport.topic(question) or ("",))[0] == "us":          # the rupees a dollar brought: checked against the published rate
                 c["fx"] = ((await _read(gw, "/api/macro/usdinr/daily", "The rupee's daily rate", {"years": 2})) or {}).get("rows")
             doc = answerreport.company(c, question)
+            if doc is None and "paid" not in levels:       # a Gold member gets it: this one gets what is open to them, and the line on what Gold adds
+                whole = await asyncio.to_thread(_words, syms[0], ("free", "paid"))
+                doc = answerreport.open_part(c, question) if answerreport.company({**c, "words": whole}, question) else None
     elif plan["type"] == "management":                     # what the management said (ask/answersaid.py, task #938)
         doc = await answersaid.build(gw, pool, syms[0], question, levels, one) if len(syms) == 1 else None
     elif plan["type"] == "held":
@@ -256,6 +259,9 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = answercompare.compare(who, question, {w["symbol"]: w["next"] for w in who if w["next"]}, split, aside)
     elif len(syms) == 1 and plan["type"] in ("overview", "change", "lately", "advice"):
         c = await one(gw, syms[0], pool, ratios=True, more=plan["type"], levels=levels)
+        if plan["type"] == "overview" and answerabout.asks_source(question):
+            path = f"/api/company-mix/{syms[0]}"
+            c["main"] = {**answerfacts.main_part(await _read(gw, path, f"The revenue mix of {syms[0]}")), "broke": _broke(path)}
         doc = answeradvice.advice(c, question) if plan["type"] == "advice" else answerabout.change(c) if plan["type"] == "change" else answerabout.overview(c, plan["sides"]) if plan["type"] == "overview" else \
             answerabout.lately(c, _today().isoformat(), question, c["prices"])
     elif len(syms) == 1 and plan["type"] == "results":

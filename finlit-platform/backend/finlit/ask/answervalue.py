@@ -160,7 +160,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         cid = doc.put("once", D.cell(float(once["exceptionalCr"]), "inr_cr", str(once.get("period") or "last 12 months"), doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")))
         note = f"The profit under this P/E holds a one-off {'gain' if once.get('kind') == 'gain' else 'charge'} of {{{cid}}}, so without it the P/E would be {'higher' if once.get('kind') == 'gain' else 'lower'}. "
     blocks["nothold"] = {"kind": "nothold", "text": note + "A P/E alone doesn't say whether a price is right."}
-    asked = [o for o in OTHERS if o[3].search(question)]
+    asked, told_first = [o for o in OTHERS if o[3].search(question)], False
     if asked:                                              # the ratios named in the question stand first
         latest = ((who.get("ratios") or {}).get("latest") or {})
         src = doc.source(f"FinLit company report, ratios, {name}", link=f"/stocks/{sym}#ratios")
@@ -182,11 +182,18 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
             blocks["nothold"]["text"] = f"FinLit doesn't hold {' or '.join(gone)} for {short}. " + blocks["nothold"]["text"]
     elif len(past) >= 3 and _OWN.search(question) and not _BESIDE.search(question):          # asked against its own past: that first, the peers in the table
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, against {{own.mid}} in the middle of its past year ends."
+    elif len(past) < 3 and near and _OWN.search(question):   # asked against its own past, and too few of its years are here: said first, then its peers
+        why = "This answer can't set that beside its own past years." if who.get("shut") else "FinLit doesn't hold its P/E of past years to set that against."
+        first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit. {why}"
+        second = f"It is {where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else f"The middle of its peers is {{mid.pe}}."
+        told_first = True
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:
         verdict = first
     scope = f"P/E on the profit of the last 12 months{', ' + f'as of {D.day(day)}' if day else ''}" + ("; the peers are the ones its FinLit report lists." if near else ".")
-    if len(past) < 3 and who.get("shut"):                  # the years are in the member's report, closed by the plan: the last line says so
+    if told_first:
+        pass
+    elif len(past) < 3 and who.get("shut"):                  # the years are in the member's report, closed by the plan: the last line says so
         scope += " This answers for its peers and not for its own history."
     elif len(past) < 3:
         scope += " FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."

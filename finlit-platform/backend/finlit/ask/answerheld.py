@@ -416,7 +416,7 @@ def paid(symbol: str, levels: Sequence[str]) -> List[Dict[str, Any]]:
                 continue
             out: List[Dict[str, Any]] = []
             for t in lines[first:first + most]:
-                if _NOT.search(t) or D.CAUSAL.search(t) or len(t.split()) < 5 or sum(len(o["text"].split()) for o in out) + len(t.split()) > PAID_WORDS:
+                if _NOT.search(t) or D.CAUSAL.search(t) or "for example" in t or len(t.split()) < 5 or sum(len(o["text"].split()) for o in out) + len(t.split()) > PAID_WORDS:
                     break
                 out.append({"text": t, "section": key, "title": str((s or {}).get("title") or ""), "quarters": [], "report": str(d.get("title") or ""), "date": str(d.get("as_of") or "")[:10], "link": f"{d['path']}?view=full"})
             if sum(len(o["text"].split()) for o in out) >= 15:
@@ -426,18 +426,20 @@ def paid(symbol: str, levels: Sequence[str]) -> List[Dict[str, Any]]:
 
 @D.finished
 def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
-    """How a company makes its money: what it does, how companies of its kind are paid, and what it kept of its sales. None when FinLit's reports do not
-    say both of the first two."""
+    """How a company makes its money: what it does, how companies of its kind are paid, and what it kept of its sales. Where FinLit's reports open to
+    the member do not say both of the first two but a report closed to their plan says more (COM-04 on Free), what it kept of its sales, and what this
+    answer doesn't have; None otherwise."""
     h = _Held(who)
     words = who.get("words") or {}
     does = words.get("does") or words.get("makes")
     lines = paid(h.sym, levels)
-    if not does or not lines:
+    if not (does and lines) and not who.get("more"):
         return None
-    what = h.name + does["text"][len(does["name"]):] if does["text"].startswith(does["name"]) else does["text"]
-    keep = [W.sourced(h.doc, does), W.sourced(h.doc, lines[0])]
+    what = (h.name + does["text"][len(does["name"]):] if does["text"].startswith(does["name"]) else does["text"]) if does else \
+        f"{h.name} is listed under {who['industry']}." if who.get("industry") else ""
+    keep = [W.sourced(h.doc, w) for w in ([does] if does else []) + lines[:1]]
     text = " ".join(t for w in lines if (t := W.carried(h.doc, w, "how.")))
-    body: List[Optional[Dict[str, Any]]] = [{"kind": "howtoread", "title": f"How this industry earns: {lines[0]['report']}", "text": text, "source": keep[1]}]
+    body: List[Optional[Dict[str, Any]]] = [{"kind": "howtoread", "title": f"How this industry earns: {lines[0]['report']}", "text": text, "source": keep[-1]}] if lines else []
     lender = bool(who.get("lender"))
     z = len(h.ends) - 1
     rev, np = (h.v("pl", "revenue", h.ends[z]), h.v("pl", "net_profit", h.ends[z])) if h.ends else (None, None)
@@ -448,6 +450,8 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
         sold = f" In {h.names[z]} it had {'revenue' if lender else 'sales'} of {{{r}}}"
         one = h.once(z)
         tails = (f"{sold}, and {{kept}} of that was left as net profit, which held {one[1]}.", f"{sold}.") if one else (f"{sold}, and {{kept}} of that was left as net profit.",)          # a profit bent by a one-off never stands without it
+        if not what:
+            tails = tuple(t.replace(f" In {h.names[z]} it had", f"In {h.names[z]} {h.name} had", 1) for t in tails)
         lead = next((what + t for t in tails if D.words_in(what + t, h.doc.cells) <= F.VERDICT_WORDS), what)
         rows = []
         for key, label, means in (("revenue", "Revenue" if lender else "Sales", "What came in from customers." if not lender else "Mostly interest on the loans it has given." if who.get("lender") in ("bank", "nbfc") else "What came in, mostly premiums and returns on investments."),
@@ -459,11 +463,15 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
             body.append({"kind": "table", "title": f"From {'revenue' if lender else 'sales'} to profit, {h.names[z]}", "columns": [{"key": "name", "label": "Line", "type": "text", "priority": 1}, {"key": "now", "label": h.names[z], "type": "money", "priority": 1},
                          {"key": "of", "label": f"Share of {'revenue' if lender else 'sales'}", "type": "percent", "priority": 1}, {"key": "means", "label": "What it means", "type": "text", "priority": 3}], "rows": rows,
                          **({"note": f"{h.names[z]}'s net profit held {one[1]}."} if one else {})})
+    if not lines:
+        if len(body) < 1:                                  # no year to show: nothing of the question is answered
+            return None
+        body.append({"kind": "nothold", "text": f"This answer has what {h.name} kept of its {'revenue' if lender else 'sales'}. It doesn't have how a business of its kind is paid."})
     risk = [t for n, w in enumerate(W.risks(words)) if (t := W.carried(h.doc, w, f"risk{n}."))]
     if len(risk) > 1:
         body.append({"kind": "points", "title": "What could hurt it", "items": [{**D.claimed(t, h.doc.cells), "about": "report"} for t in risk]})
         keep += [W.sourced(h.doc, w) for w in W.risks(words)]
-    return h.finish("overview", lead, f"{h.name}" + (f"; year {h.names[z]}" + (f", {h.basis}" if h.basis else "") if len(h.doc.cells) else "") + ". How it earns is told of its industry, from FinLit's report on it.", body,
+    return h.finish("overview", lead, f"{h.name}" + (f"; year {h.names[z]}" + (f", {h.basis}" if h.basis else "") if len(h.doc.cells) else "") + (". How it earns is told of its industry, from FinLit's report on it." if lines else "."), body,
                     [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"], keep)
 
 
