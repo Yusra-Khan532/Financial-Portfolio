@@ -357,9 +357,23 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
         await fundnames.settle(gw, question)
     most = limit + (1 if skip else 0)
     found = find(question, names, symbols, most)
-    if any(_exchange(question, s) for s in found):         # an exchange took a company's place: read on for the companies
-        found = [s for s in find(question, names, symbols, most + 3) if not _exchange(question, s)]
+    if any(_exchange(question, s) or _tax(question, s) for s in found):          # an exchange or a tax took a company's place: read on for the companies
+        found = [s for s in find(question, names, symbols, most + 3) if not _exchange(question, s) and not _tax(question, s)]
     return [s for s in found if s != skip][:limit]
+
+
+# "TCS" is also the tax collected at source: on money sent abroad, a tour, a car. The company stands wherever its shares, results or figures do
+_TAX = re.compile(r"\bLRS\b|\bliberali[sz]ed remittance\b|\bremittances?\b|\bcollected at source\b|\bTDS\b|"
+                  r"\bTCS (?:rates?|thresholds?|refunds?|credits?|certificates?|deducted|collected|charged|levied|appl(?:y|ies|icable))\b|"
+                  r"\bTCS (?:is |be |gets? )?(?:charged |collected |levied |deducted |paid )?(?:on|for|when) (?:an? |my |the |any )?(?:foreign|overseas|international|sending|money|tours?|travel|cars?|education|remit\w*|purchases?|sales? of)\b", re.I)
+_TCS_ITSELF = re.compile(r"\bTCS(?:'s|\u2019s)|\btata consultancy\b|\bTCS (?:ltd|limited|shares?|stock|results?|profits?|sales|revenue|earnings|dividends?|margins?|q[1-4]|quarter\w*|market cap\w*|valuation|"
+                         r"p/?e|employees|management|ipo|buybacks?)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings|margins?|management) (?:of|at|in) TCS\b", re.I)
+
+
+def _tax(question: str, symbol: str) -> bool:
+    """Whether "TCS" in a question is the tax collected at source, not Tata Consultancy Services (PFT-24, 28 Dec 2026). Pure: tested."""
+    q = question or ""
+    return symbol == "TCS" and bool(_TAX.search(q)) and not _TCS_ITSELF.search(q)
 
 
 def _exchange(question: str, symbol: str) -> bool:

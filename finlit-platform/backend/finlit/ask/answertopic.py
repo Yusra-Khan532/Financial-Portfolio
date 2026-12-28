@@ -16,6 +16,7 @@ from . import answermove as M
 from . import companywords as W
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
+ON_MCX = (("gold", "Gold"), ("silver", "Silver"), ("crude", "Crude oil"), ("natgas", "Natural gas"), ("copper", "Copper"))
 EXCHANGES = "A-B-financial-services--capital-markets--exchange-and-data-platform"
 ABROAD = "B47"                                             # sending money abroad: the Liberalised Remittance Scheme
 AUTO = "A-I-automobile-and-auto-components--automobiles"
@@ -808,6 +809,7 @@ def _abroad(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
     top = m.cell(p, "limit", p.tile("Yearly limit")[1], f"rule as on {D.day(p.as_of)}")
     back = m.cell(p, "back", p.tile("Unspent money back")[1], f"rule as on {D.day(p.as_of)}")
     p.said("what", r"every resident individual, including a minor")
+    rbi = p.said("changed", r"(\d{1,2} [A-Z][a-z]{2} \d{4})\s*RBI updated its Liberalised Remittance Scheme")[1]
     p.said("rules", r"PAN Required for remittances under the scheme")
     p.said("rules", r"Not allowed Margin or margin calls to overseas exchanges")
     p.said("rules", r"Family pooling Allowed if each member complies")
@@ -816,9 +818,10 @@ def _abroad(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
     src = m.source(p)
     tax = bool(re.search(r"\bTCS\b|\btax", question, re.I))
     return m.close("sending-money-abroad", "Sending money abroad", [
-        {"kind": "verdict", "text": f"A resident individual may send up to {top} abroad in each financial year, April to March, under the RBI's Liberalised Remittance Scheme (LRS)." +
+        {"kind": "verdict", "text": f"FinLit doesn't hold this year's rates of tax collected at source (TCS) on money sent abroad. Under the RBI's Liberalised Remittance Scheme (LRS), a resident individual may send up to {top} abroad in each financial year."
+         if tax and not re.search(r"\bhow much can\b|\blimits?\b|\bcap\b|\bmaximum\b", question, re.I) else f"A resident individual may send up to {top} abroad in each financial year, April to March, under the RBI's Liberalised Remittance Scheme (LRS)." +
          (" FinLit doesn't hold this year's rates of tax collected at source (TCS)." if tax else "")},
-        {"kind": "scope", "text": f"The scheme's rules, from the RBI's own questions and answers, as on FinLit's Learn page of {D.day(p.as_of)}."},
+        {"kind": "scope", "text": f"The scheme's rules, from the RBI's own questions and answers, last updated on {rbi} and read on {D.day(p.as_of)}."},
         {**_table("The rules in short", (("name", "Question"), ("rule", "Rule")), [
             ("Who may send", "Every resident individual, a child included, each with their own limit."),
             ("How much", top), ("What it may be for", "Travel, study, treatment, gifts, looking after relatives; also investing abroad or opening an account there."),
@@ -828,7 +831,7 @@ def _abroad(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         {"kind": "points", "title": "What to know about the tax", "items": [
             {"claim": "TCS is not an extra cost for good.", "meaning": "The bank collects it when it sends the money, and it counts towards your income tax for the year."},
             {"claim": "The rate depends on what the money is for.", "meaning": "Study, treatment, travel and investing are treated differently, and there are amounts below which none is collected."},
-            {"claim": "The limit is for each person, across all banks.", "meaning": "A family may add its limits together if each member meets the rules. For investing or an account abroad, they must own it jointly."}], "source": src},
+            {"claim": "The limit is for each person.", "meaning": "A family may add its limits together if each member meets the rules. For investing or an account abroad, they must own it jointly."}], "source": src},
         {"kind": "nothold", "text": "FinLit hasn't read this year's TCS rates and thresholds from an official source, so none is given here. Your bank can tell you the rate before it sends the money, and the rule itself is on the Income Tax Department's site.", "source": src}],
         ["How can an Indian investor buy US ETFs directly?", "Can family members pool their LRS limits?", "What is the dollar-rupee rate today?"])
 
@@ -842,16 +845,21 @@ def _mcx(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
     if not all(terms.values()):
         raise _Gone("glossary")
     src = {k: m.doc.source(f"FinLit Glossary: {t['term']}", link=f"/glossary/{t['id']}") for k, t in terms.items()}                                 # type: ignore[index]
-    gold = series.get("gold") or {}
-    pts = points([(c.get("day"), str(c.get("close") or "").replace(",", "")) for c in gold.get("candles") or []]) if str(gold.get("unit") or "").endswith("per gram") else []          # the route's own unit; another one is not guessed at
-    now = None
-    if pts:
+    rows, by = [], ""
+    for code, called in ON_MCX:                            # the nearest contract's last close, each with its own day and unit
+        got = series.get(code) or {}
+        unit = re.fullmatch(r"\u20b9 (per [A-Za-z]+)", str(got.get("unit") or ""))          # the route's own unit; one of another shape is not guessed at
+        pts = points([(c.get("day"), str(c.get("close") or "").replace(",", "")) for c in got.get("candles") or []]) if unit else []
+        if not pts or unit is None:
+            continue
         d, v = pts[-1]
         day = str(D.day(d.isoformat()))
-        by = m.doc.source("MCX gold futures, day's close, stored by FinLit", link="/premium/markets", date=d.isoformat())
-        m.doc.put("gold", D.cell(round(v * 10), "inr0", day, by))
-        m.doc.put("ten", D.cell(10, "count", "the price's own unit", by))
-        now = {"claim": f"Gold's nearest contract closed at {{gold}} for {{ten}} grams on {day}.", "meaning": "That is the price agreed for delivery on the contract's date, before GST. It is not a jeweller's price.", "source": by}
+        by = by or m.doc.source("MCX futures, near-month contracts, day's close as stored by FinLit", link="/premium/markets", date=d.isoformat())
+        rows.append((called, m.doc.put(f"mcx.{code}", D.cell(v, "inr", day, by)), unit[1], day))
+    prices = [{"kind": "table", "title": "Near-month futures prices on MCX", "columns": [{"key": "name", "label": "Commodity", "type": "text", "priority": 1}, {"key": "v", "label": "Last close", "type": "money", "priority": 1},
+                                                                                         {"key": "unit", "label": "For", "type": "text", "priority": 1}, {"key": "day", "label": "Day", "type": "text", "priority": 2}],
+               "rows": [{"good": "none", "cells": {"name": {"text": n}, "v": {"cell": c}, "unit": {"text": u}, "day": {"text": t}}} for n, c, u, t in rows],
+               "note": "The near-month contract is the one that ends soonest.", "source": by}] if len(rows) > 1 else []
     share = None
     try:                                                   # SEBI's yearly turnover, as FinLit's report on the exchanges gives it
         p = _Page(EXCHANGES, levels, "full")
@@ -878,9 +886,8 @@ def _mcx(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
             ("You may be asked for more", "When losses eat into the deposit you must top it up, or the broker may close the position."),
             ("The contract ends", "The futures price and the market price come together. A position still open then is settled by the contract's own rules.")]), "sources": [src["future"], src["price"]]},
         {"kind": "howtoread", "title": "Why margin cuts both ways, on made-up figures", "text": "Say a contract is worth {worth} and the margin is {rate}, so you put up {up}. If the price falls {move}, the contract loses {lost}. That is {part} of the money you put up. "
-         "A rise of the same size would gain as much.", "source": made},
-        {"kind": "points", "title": "What to know", "items": [*([now] if now else []),
-            {"claim": "A futures price is no forecast.", "meaning": "It carries the cost of holding the goods until the date. It says what people will pay now for delivery later.", "source": src["price"]},
+         "A rise of the same size would gain as much.", "source": made}, *prices,
+        {"kind": "points", "title": "What to know", "items": [{"claim": "A futures price is no forecast.", "meaning": "It carries the cost of holding the goods until the date. It says what people will pay now for delivery later.", "source": src["price"]},
             share or {"claim": "MCX is India's main exchange for this.", "meaning": "Futures on gold, silver, crude oil, natural gas and base metals trade there.", "source": src["mcx"]}]},
         {"kind": "nothold", "text": "MCX sets the margin for each contract and changes it when prices swing more. FinLit doesn't hold those rates or the size of each contract. MCX's site and your broker show them.", "source": src["mcx"]}],
         ["What is the gold price today?", "What is contango?", "How are derivatives different from shares?"])
@@ -898,9 +905,6 @@ def asked(question: str) -> Optional[str]:
     if _OTHER_PART.search(q):
         return None
     return hit[0] if len(hit) == 1 and not (hit[0] == "gst" and re.search(r"\b(?:cement|steel|insurance|food|textiles?)\b", q, re.I)) and not re.search(r"\b(?:this company|its|my|i hold|i own|should i)\b", q, re.I) else None
-
-
-NO_COMPANY = {"abroad": "TCS", "mcx": "MCX"}               # what the topic's own words are taken for: a tax, and the exchange
 
 
 def carried(question: str, earlier: Sequence[str]) -> str:

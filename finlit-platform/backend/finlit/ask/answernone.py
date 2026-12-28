@@ -31,7 +31,7 @@ def _s(asks: str, what: str, then: str = "", where: str = "", term: str = "", re
     return Subject(re.compile(asks, re.I), what, then, where, term, reads, page, shown)
 
 
-# `reads` of a name no answer reads yet (options, emissions, share): FinLit holds the thing for some companies (the option chain of the F&O stocks;
+# `reads` of a name an answer may not read (options, which no answer shows; emissions; share): FinLit holds the thing for some companies (the option chain of the F&O stocks;
 # kpireg/esg.py's Scope 1 and 2; a share its Learn reports or a call state), so "doesn't hold" is never said of it before it is looked for
 # the more exact first: "implied volatility of options" before volatility, a fund's holding before the owners
 SUBJECTS: Tuple[Subject, ...] = (

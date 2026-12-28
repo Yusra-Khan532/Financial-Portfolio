@@ -144,8 +144,8 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
-    if answertopic.asked(question) in answertopic.NO_COMPANY:          # "what TCS applies?" is a tax, "futures on MCX" the exchange
-        named = [s for s in named if s != answertopic.NO_COMPANY[answertopic.asked(question) or ""]]
+    if answertopic.asked(question) == "mcx":               # how a contract on the exchange works is no question on the company that runs it
+        named = [s for s in named if s != "MCX"]
     split = ""
     if companies.demerger_note(question):                  # one name, two listed companies since a demerger: both, whichever the list matched
         _, listed = await companies.load(gw)
@@ -746,7 +746,8 @@ async def _series(gw: Any, key: Optional[str]) -> Dict[str, Any]:
     if key == "pledge":                                    # the newest promoter filings across companies, as filed
         return {"filed": (await _read(gw, "/api/insider", "The insider trades", {"limit": "200"}) or {}).get("rows")}
     if key == "mcx":
-        return {"gold": await _read(gw, "/api/commodity-prices/history", "The gold price", {"code": "gold", "range": "1M"})}
+        got = await asyncio.gather(*(_read(gw, "/api/commodity-prices/history", f"The price of {n.lower()}", {"code": c, "range": "1M"}) for c, n in answertopic.ON_MCX))
+        return {c: b for (c, _), b in zip(answertopic.ON_MCX, got, strict=True)}
     if key == "owners":                                    # the large banks one by one, from each one's own filings
         got = await asyncio.gather(*(_read(gw, f"/api/stocks/{s}/ownership", "The shareholding") for s, _ in answertopic.LARGE_BANKS))
         return {"banks": {s: b for (s, _), b in zip(answertopic.LARGE_BANKS, got, strict=True)}}
