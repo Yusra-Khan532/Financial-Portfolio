@@ -565,6 +565,7 @@ QUOTES_CURSOR_KEY = "quotes:cursor"
 QUOTES_SLICE = 240           # companies priced, then followed up (live scores, screener numbers), before the next slice starts
 # 17 Nov 2026, after the slices above: the two steps the budget still did not cover. The Dhan batch calls before the first slice (each up to 4 tries of
 # 20 s plus back-off, with the account's call pacing shared with the Prism price-history lane) and a company that never answers inside a slice.
+QUOTES_ROUND_WAIT_S = 20     # quotes waits at most this long for quotes-live's round of the minute before going on as after a Dhan failure (28 Dec 2026)
 QUOTES_DHAN_S = 90             # the Dhan batch phase; slower than this, the run goes on with FinEdge as for a Dhan error
 QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower one is left for a later run (the cursor comes back to it)
 # 24 Dec 2026 (the coordinator, member-visible: prices stood at 10:31 IST for hours with the market open while the price jobs said "ok"): a quote
@@ -730,29 +731,37 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
     from .store import mixed_shares
     mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
     t0 = time.monotonic()
+    shared = False               # 28 Dec 2026: this run's prices came from quotes-live's round (livequote), not from its own Dhan calls
     if dhan_client is not None and dhan_client.configured and items:
-        from . import dhan
-
-        async def dhan_batch() -> Dict[str, dict]:
-            ids = await dhan.security_map(store, sorted({s for s, _ in items}))
-            raw = await dhan_client.quotes(sorted(set(ids.values())))
-            return {sym: q for sym, key in ids.items() if (q := dhan.to_quote(raw.get(key) or {}))}
-        try:
-            batch = await (asyncio.wait_for(dhan_batch(), QUOTES_DHAN_S) if bounded else dhan_batch())
-        except asyncio.TimeoutError:
-            log.warning("Dhan quotes took longer than %d s, using FinEdge for all in this run", QUOTES_DHAN_S)
-            say(f"Dhan did not answer within {QUOTES_DHAN_S} s; this run uses FinEdge")
-        except dhan.DhanError as e:
-            log.warning("Dhan quotes unavailable, using FinEdge for all: %s", e)
-        except Exception:
-            log.exception("Dhan quotes failed, using FinEdge for all")
+        from . import dhan, livequote, quotes_live
+        syms = sorted({s for s, _ in items})
+        # 28 Dec 2026 (for #899, quotes-live): in market hours quotes-live shares every company's price each minute. A round shared within
+        # quotes_live.FRESH_S is read from the shared store, not asked of Dhan again; else this run claims the minute's round (one Dhan batch round
+        # a minute for both jobs) and asks Dhan as before; if another job holds the round, its prices are read once it has shared them (at most
+        # QUOTES_ROUND_WAIT_S), else this run goes on as after a Dhan failure. If quotes-live does not run or fails, nothing here changes.
+        if await quotes_live.fresh_round_at(store.redis):
+            batch, shared = await livequote.read(store.redis, syms), True
+        elif not await quotes_live.claim_round(store.redis, "quotes"):
+            for _ in range(QUOTES_ROUND_WAIT_S):
+                await asyncio.sleep(1)
+                if await quotes_live.fresh_round_at(store.redis):
+                    batch, shared = await livequote.read(store.redis, syms), True
+                    break
+        else:
+            try:   # task #338: every company's latest price is shared at once (finlit/livequote.py), before the slow per-company writes below
+                coro = quotes_live.share_round(store, dhan_client, syms)
+                batch, written = await (asyncio.wait_for(coro, QUOTES_DHAN_S) if bounded else coro)
+                say(f"{written} latest prices shared")
+            except asyncio.TimeoutError:
+                log.warning("Dhan quotes took longer than %d s, using FinEdge for all in this run", QUOTES_DHAN_S)
+                say(f"Dhan did not answer within {QUOTES_DHAN_S} s; this run uses FinEdge")
+            except dhan.DhanError as e:
+                log.warning("Dhan quotes unavailable, using FinEdge for all: %s", e)
+            except Exception:
+                log.exception("Dhan quotes failed, using FinEdge for all")
+        if shared:
+            say(f"{len(batch)} latest prices read from this minute's shared round (quotes-live)")
     phase["dhan"] = time.monotonic() - t0
-    if batch:   # task #338: every company's latest price is shared at once (finlit/livequote.py), before the slow per-company writes below
-        try:
-            from . import livequote
-            say(f"{await livequote.save(store.redis, batch)} latest prices shared")
-        except Exception:
-            log.exception("latest prices were not shared")
 
     from . import capmove
 
@@ -764,6 +773,10 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         summary = jsonx.loads(cached[0])
         old = summary.get("quote") or {}
         live, caps = batch.get(symbol), {}
+        if live is not None and shared:
+            from .livequote import newer
+            if not newer(live, old):           # 28 Dec 2026: a shared price never goes over a newer one held, whoever wrote it
+                return
         if live is not None:
             from .dhan import plausible
             if symbol not in mixed and not plausible(live, old):      # a mixed share's held price may be the other share's; its Dhan match is its own symbol

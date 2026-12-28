@@ -301,10 +301,12 @@ class DhanClient:
             exp = time.time() + 23 * 3600
         return {"token": tok, "exp": exp}
 
-    async def _post(self, path: str, body: dict, min_gap: float = 0.0) -> Any:
-        """POST with the token headers; 429/5xx retried; a refused token is renewed once. min_gap paces calls (Dhan: quote calls 1 per second)."""
+    async def _post(self, path: str, body: dict, min_gap: float = 0.0, tries: int = 4) -> Any:
+        """POST with the token headers; 429/5xx retried; a refused token is renewed once. min_gap paces calls (Dhan: quote calls 1 per second).
+        `tries` (28 Dec 2026, quotes-live): with 1, a 429, a 5xx or a network error ends the call at once (DhanError), no retry inside the minute."""
         tried_renew = False
-        for attempt in range(4):
+        last = max(1, tries) - 1
+        for attempt in range(max(1, tries)):
             wait = self._last_call + min_gap - time.monotonic()
             if wait > 0:
                 await asyncio.sleep(wait)
@@ -315,7 +317,7 @@ class DhanClient:
             try:
                 r = await self._http.post(self.settings.dhan_base_url.rstrip("/") + path, json=body, headers=headers)
             except httpx.HTTPError as e:
-                if attempt == 3:
+                if attempt == last:
                     raise DhanError(f"{path}: {type(e).__name__}") from None
                 await asyncio.sleep(1 + attempt)
                 continue
@@ -328,7 +330,7 @@ class DhanClient:
                 from .jobs.signals import report_refused
                 await report_refused(self.settings, "dhan", r.status_code)
                 raise DhanError(f"{path}: token refused (HTTP {r.status_code}); a pasted token lasts 24 hours")
-            if r.status_code in RETRY_STATUS and attempt < 3:
+            if r.status_code in RETRY_STATUS and attempt < last:
                 await asyncio.sleep(2 ** attempt)
                 continue
             if r.status_code != 200:
@@ -387,14 +389,15 @@ class DhanClient:
             out[seg] = {k: float(v["last_price"]) for k, v in (items or {}).items() if isinstance(v, dict) and _f(v.get("last_price")) is not None}
         return out
 
-    async def quotes(self, ids: List[Tuple[str, str]]) -> Dict[Tuple[str, str], dict]:
-        """Full quotes for [(segment, security id)], 1,000 per call and one call a second: {(segment, id): raw entry}."""
+    async def quotes(self, ids: List[Tuple[str, str]], tries: int = 4) -> Dict[Tuple[str, str], dict]:
+        """Full quotes for [(segment, security id)], 1,000 per call and one call a second: {(segment, id): raw entry}. `tries`: as _post (quotes-live
+        asks with 1: an error ends its round)."""
         out: Dict[Tuple[str, str], dict] = {}
         for i in range(0, len(ids), 1000):
             body: Dict[str, List[int]] = {}
             for seg, sid in ids[i:i + 1000]:
                 body.setdefault(seg, []).append(int(sid))
-            data = (await self._post("/marketfeed/quote", body, min_gap=1.05) or {}).get("data") or {}
+            data = (await self._post("/marketfeed/quote", body, min_gap=1.05, tries=tries) or {}).get("data") or {}
             for seg, items in data.items():
                 for sid, raw in (items or {}).items():
                     if isinstance(raw, dict):

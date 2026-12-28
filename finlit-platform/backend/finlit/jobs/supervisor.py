@@ -469,6 +469,10 @@ class Supervisor:
             plan.between.append(job.name)       # a light job that fits now and is done before the wait would end: it goes in the gap
         need = self.weight_mb(job) + (self.cfg.reserve_mb if job.cls == "bulk" else 0)
         avail = free_mb - reserved["mb"]
+        if avail < need and job.never_alone:
+            # 28 Dec 2026 (quotes-live): it goes in only when it fits (or in the gap, above); it never takes the run-alone turn, so it never holds back
+            # a late job, whatever its own wait
+            return f"waiting for memory: {int(avail)} MB free, needs about {need} MB (it goes in when it fits; it never runs alone)"
         if avail < need:
             most = self.most_free_mb(now)
             # 20 Dec 2026 (task #773): filing-feed-check (150 MB, raised) is lighter than the most the container has had free (192 MB), so it never
@@ -532,7 +536,7 @@ class Supervisor:
             plan.alone = job.name
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
             head = f"waiting for memory: {int(avail)} MB free, needs about {need} MB, more than this container has free with no job running ({most} MB): it runs alone"
-            between = [n for n in busy if n in self._between or n in plan.between]
+            between = [n for n in busy if n in self._between or n in plan.between or self.jobs[n].never_alone]   # never_alone: about 8 s, as if let in
             # 22 Dec 2026 (for #899, the coordinator): the turn's numbers on /api/jobs/status (supervisor heartbeat "aloneTurn"): what it needs, the
             # most this container has had free with nothing running, what is free now, and what it still waits for
             end = self._busy_end(plan, now)
@@ -576,7 +580,7 @@ class Supervisor:
         out = []
         for n, j in self.jobs.items():
             rt = self.runtimes.get(n)
-            if j.cls != "light" or n in self._short_done or n in self.running or not plan.verdicts[n].due or rt is None or rt > SHORT_JOB_S:
+            if j.cls != "light" or j.never_alone or n in self._short_done or n in self.running or not plan.verdicts[n].due or rt is None or rt > SHORT_JOB_S:
                 continue
             if any(p in self.jobs and self._waits_for_due(j, p, plan, now) for p in j.prerequisites if p in plan.verdicts and plan.verdicts[p].due):
                 continue           # it reads the output of a job that is still due: it could not start now, so it holds nobody back
@@ -838,8 +842,10 @@ class Supervisor:
         await self._load_idle(now)
         if not self.running:
             self._idle_free.append((now.timestamp(), int(snap.free_mb)))
-        else:
-            self._last_busy = now.timestamp()          # the last tick a job of ours ran (ALONE_STEADY_S counts from it)
+        elif any(not r.job.never_alone for r in self.running.values()):
+            # the last tick a job of ours ran (ALONE_STEADY_S counts from it). 28 Dec 2026 (quotes-live): a never_alone job (about 8 s, 100 MB) does
+            # not move it: its memory is back when it ends, and a run-alone job's idle wait never starts again because it ran in the gap
+            self._last_busy = now.timestamp()
         self._idle_free = [(t, f) for t, f in self._idle_free if t > now.timestamp() - IDLE_WINDOW_S][-500:]
         if not self.running:
             await self._save_idle()
@@ -885,8 +891,9 @@ class Supervisor:
         def held_by_prereq(j: Job) -> bool:
             return any(p in self.running or (p in verdicts and verdicts[p].due and self._waits_for_due(j, p, plan, now)) for p in j.prerequisites)
 
+        # 28 Dec 2026 (quotes-live): a never_alone job is never starved: it runs when it fits or in the gap, and never moves another job's turn
         starved = {n: w for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in yields
-                   and not held_by_prereq(j)
+                   and not held_by_prereq(j) and not j.never_alone
                    for w in [self.starved_h(j, states.get(n), now)] if w is not None}
         # a light job whose priority is raised for now (Job.raised: filing-feed-check until 21 Dec 2026, task #773) keeps the first turn while the
         # raise lasts: it counts as starved with the longest wait, so no starved job outranks it
@@ -902,7 +909,7 @@ class Supervisor:
         # #881: the due jobs past their promise (no-promise jobs are never "late"); a run-alone claim held by a job inside its promise, not starved,
         # does not keep its turn over them: they are looked at first, and the claim goes back to the queue
         plan.late_due = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and j.sla.kind != "none" and n in states
-                         and not yields_to_move(j) and sla_status(j, states[n], now).breached]
+                         and not yields_to_move(j) and not j.never_alone and sla_status(j, states[n], now).breached]
         for n in plan.late_due:       # 24 Dec 2026: a late job's own work probe (results), read only while it is late (Job.work_probe)
             if self.jobs[n].work_probe:
                 plan.has_work[n] = await self._probe(self.jobs[n].work_probe, now)
@@ -969,7 +976,10 @@ class Supervisor:
             self._short_since, self._short_owed = None, None        # it is not due any more: nothing is held back, the next long job counts afresh
         owed = self._short_owed if not plan.short_first else None
         turn = {n: i for i, n in enumerate(plan.short_first)}       # inside a round: the longest since its last run first, after members' late work
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
+        # 28 Dec 2026 (quotes-live, the coordinator's condition that it never holds back another job): a never_alone job is looked at last, so it
+        # takes only the memory and the light slot no other due job could use this tick (a replay of 28 Dec showed filing-lines losing 5 of its 8
+        # runs to it when it was looked at by its priority)
+        for job in sorted(self.order, key=lambda j: (j.never_alone, j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
                                                      j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != owed, turn.get(j.name, len(turn)), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
@@ -1400,7 +1410,8 @@ class Supervisor:
         del self.running[r.job.name]
         if r.job.cls in LONG_CLASSES:
             self._short_done = set()               # a long job ended: every short job may have its one run again before the next (_short_first)
-        self._last_busy = now.timestamp()          # its memory is back from now on (ALONE_IDLE_START_S counts from the real end, not the last tick)
+        if not r.job.never_alone:                  # 28 Dec 2026: a never_alone job's end does not start a run-alone job's idle wait again (see tick)
+            self._last_busy = now.timestamp()      # its memory is back from now on (ALONE_IDLE_START_S counts from the real end, not the last tick)
         tail = r.handle.tail()
         duration = (now - r.started).total_seconds()
         detail = await self._detail(r.job, r.started) if (rc not in r.job.ok_exit and not r.kill_status) else None
