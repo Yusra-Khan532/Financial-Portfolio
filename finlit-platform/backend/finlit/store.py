@@ -1306,6 +1306,48 @@ class Store:
               "LEFT JOIN (SELECT DISTINCT symbol FROM index_members) ix ON ix.symbol = c.symbol "
               "LEFT JOIN LATERAL (SELECT market_cap AS mc FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true")
 
+    # 27 Dec 2026 (for #899, the coordinator's (a1)): RANKED takes the market cap from `scores` only, and a scores row is written only when a report is
+    # built, so a company never built had no size and ranked after every company that has one: outside the top set and prune's kept rank, so
+    # never in the nightly set (data-even counted 37 companies above Rs 1,000 crore with no stored report, MAHLIFE Rs 6,187 crore among them), and
+    # stored coverage did not count it either. The nightly order (pending_symbols) and stored coverage now rank such a company by its live market
+    # value (listing_quotes, the screener's own), unless the nightly share-count check (sharecheck, task #935) holds a finding on it that no
+    # announced number of shares explains: a doubted value never lifts a company. prune keeps RANKED as it is, so its kept set does not move.
+    @staticmethod
+    def ranked_live(doubted: str, live: str) -> str:
+        """RANKED with the live market value for a company that has no scores row (rank column rn, and live_size: ranked by it). `doubted` and
+        `live` are the SQL parameters ($n) of the doubted symbols (text[]) and of the switch (boolean: false = RANKED's order exactly)."""
+        return ("SELECT c.symbol, row_number() OVER (ORDER BY (ix.symbol IS NULL), coalesce(m.mc, lq.mc) DESC NULLS LAST, (c.symbol ~ '^[0-9]+$'), "  # nosec B608 - fixed SQL
+                "c.symbol) AS rn, (m.mc IS NULL AND lq.mc IS NOT NULL) AS live_size FROM companies c "
+                "LEFT JOIN (SELECT DISTINCT symbol FROM index_members) ix ON ix.symbol = c.symbol "
+                "LEFT JOIN LATERAL (SELECT market_cap AS mc FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true "
+                "LEFT JOIN LATERAL (SELECT q.market_cap::float8 AS mc FROM listing_quotes q WHERE q.symbol = c.symbol AND q.market_cap > 0 "
+                f"AND {live}::boolean AND NOT (c.symbol = ANY({doubted}::text[]))) lq ON true")
+
+    async def doubted_caps(self, conn: Any) -> Tuple[List[str], bool]:
+        """(symbols whose live market value the share-count check doubts, whether live values may be used). A finding is doubted unless its level is
+        green (an announced number of shares explains the difference); `known` holds every finding, `findings` the 60 largest with their level.
+        When the check's last result cannot be read, no live value is used this run (the order is RANKED's, as before), never a guess."""
+        try:
+            from .datachecks import META_LAST
+            raw = await conn.fetchval("SELECT value FROM mf_meta WHERE key = $1", META_LAST)
+            res = json.loads(raw) if isinstance(raw, str) else (raw or {})
+            check = next((c for c in res.get("checks") or [] if isinstance(c, dict) and c.get("key") == "shares"), None)
+            if check is None:
+                return [], True          # the check has not run yet: nothing is doubted
+            green = {f.get("symbol") for f in check.get("findings") or [] if isinstance(f, dict) and f.get("level") == "green"}
+            doubted = {f.get("symbol") for f in check.get("findings") or [] if isinstance(f, dict) and f.get("level") != "green"}
+            doubted |= {sym for sym in (check.get("known") or {}) if sym not in green}
+            return sorted(x for x in doubted if x), True
+        except Exception:
+            log.warning("the share-count check's findings could not be read: live market values are not used for the order this run", exc_info=True)
+            return [], False
+
+    # 27 Dec 2026 (for #899, the coordinator's (b)): the companies up to prune's kept rank with no stored report waited behind every stale report of
+    # the top set (the top set alone is more than a night's budget, so the run rarely reached them). The UNBUILT_PER_RUN largest of them (by the
+    # live order above), not attempted within the refresh window, now go right after the cited companies (and the Learn gap's places, which
+    # ingest_all puts after those): taken from the stale top-set part of the same run, never from the results jobs; the run's length is unchanged.
+    UNBUILT_PER_RUN = int(os.environ.get("UNBUILT_PER_RUN") or 50)
+
     # A stored report the code says must be rebuilt whatever its age (s = its summary row, r = ranked): saved without a price (half-loaded), built by
     # older code (SNAPSHOT_VERSION), or (task #789) a lender other than a bank built before its operating profit was struck after interest (#1845).
     # pending_symbols selects these and, since 21 Dec 2026, takes them before the merely stale (the lender reports were still waiting days after
@@ -1329,6 +1371,9 @@ class Store:
                            "AND coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
                            f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderRule')::int, 0) < {LENDER_RULE} "
                            "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))")
+    # (b): an unbuilt company inside prune's kept rank ($5), outside the top set ($3) and members' list ($4), not attempted within the window ($2)
+    UNBUILT_SHARE = ("(r.rn > $3 AND r.rn <= $5 AND NOT (r.symbol = ANY($4::text[])) AND (s.symbol IS NULL OR f.held IS NULL) "
+                     "AND (la.started_at IS NULL OR la.started_at < now() - make_interval(hours => $2)))")
     REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "  # nosec B608 - fixed SQL (code constants only)
                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
                f"OR {LENDER_STALE} OR {LENDER_FLAGGED_KIND})")
@@ -1346,8 +1391,9 @@ class Store:
         attempted within the refresh window, goes before everything else, by rank, at any rank (prune's guard keeps a deep report's companies)."""
         pinned = [*await self.pinned_symbols(), *await self.viewed_symbols()] if limit is not None else []   # what members use, and what anyone opened lately, outside the top set is refreshed too
         async with self.pool.acquire() as conn:
+            doubted, live = await self.doubted_caps(conn)     # (a1): a never-built company ranks by its live market value, unless doubted
             rows = await conn.fetch(
-                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                f"WITH ranked AS ({self.ranked_live('$8', '$9')}) "  # nosec B608 - fixed SQL
                 "SELECT r.symbol FROM ranked r LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
                 # the financials section's presence only (primary-key look-up): a report with a summary but no financials is half-stored
                 "LEFT JOIN LATERAL (SELECT true AS held FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials') f ON true "
@@ -1371,12 +1417,21 @@ class Store:
                 # 22 Dec 2026 (for #899): an unbuilt company a live deep report cites, not attempted within the refresh window, first of all, by rank
                 "ORDER BY CASE WHEN r.symbol = ANY($6::text[]) AND (s.symbol IS NULL OR f.held IS NULL) "
                 "AND (la.started_at IS NULL OR la.started_at < now() - make_interval(hours => $2)) THEN r.rn END NULLS LAST, "
-                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
+                # (b) 27 Dec 2026: the UNBUILT_PER_RUN largest companies up to prune's kept rank, outside the top set, with no stored report and not
+                # attempted within the refresh window, go next, largest first (taken from the stale top-set part; the run's length is unchanged)
+                f"CASE WHEN {self.UNBUILT_SHARE} THEN CASE WHEN row_number() OVER (PARTITION BY {self.UNBUILT_SHARE} ORDER BY r.rn) <= $10 "
+                "THEN r.rn END END NULLS LAST, "
+                # 27 Dec 2026 (for #899, SBICARD and HUDCO passed over): a rebuild the code orders keeps its first place until a NEW report is
+                # stored. Before, one attempt that stored nothing (failed, rejected, cut at its cap) sent it to the back: sorted by that recent attempt.
+                # Now it is first again once its last attempt is older than the refresh window ($2): one try a night, first in line, so a company that
+                # fails every time cannot hold the queue (and a rejection inside the window is still left out, as below)
+                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at "
+                "OR la.started_at < now() - make_interval(hours => $2))) DESC, "
                 # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
                 "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
                 "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
                 statement, older_than_hours, limit or 100000, pinned, keep or 0, list(first or ()),
-                (now or datetime.now(timezone.utc)) >= LENDER_ALL_FROM)
+                (now or datetime.now(timezone.utc)) >= LENDER_ALL_FROM, doubted, live, self.UNBUILT_PER_RUN if keep else 0)
         return [r["symbol"] for r in rows]
 
     async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None,
