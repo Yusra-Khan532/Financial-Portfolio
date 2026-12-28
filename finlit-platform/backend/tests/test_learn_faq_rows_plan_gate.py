@@ -45,6 +45,7 @@ NAMED = {
     "MAC-08": {"29.5": "page:B57"},
     "PRT-02": {"60": "60/40"},
     "B53|What is US inflation now?": {"8.6": "BLS, 10 Dec 2026"},
+    "BGB-08": {"15": "consolidated chapter 1 (Trading)"},
 }
 
 
