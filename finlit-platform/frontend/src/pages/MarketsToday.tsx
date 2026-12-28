@@ -176,7 +176,8 @@ function ResultsWeek() {
     <div className="mkt-list">
       {days.map((d) => <Link key={d.date} to={`/results?day=${d.date}`} className="mkt-row">
         <span className="mkt-rm"><b>{dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(d.date + "T00:00:00"))}</b>
-          <small>{d.names.slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
+          {/* task #660 (P18): company names, never codes alone */}
+          <small>{(d.companies ?? d.names).slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
         <span className="mkt-rv"><b className="num">{d.n}</b><small>{d.n === 1 ? "company" : "companies"}</small></span></Link>)}
     </div>
   );

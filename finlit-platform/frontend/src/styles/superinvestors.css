@@ -219,6 +219,7 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-pc{padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--s1)}
 .sx-pc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:600}
 .sx-pc-h a{color:var(--text)}
+.sx-pc-h>a{flex:1 0 100%}   /* task #660 (P7): the company name has its own line; the code, size and filing date come below it */
 .sx-pc-h small{font-size:var(--fs-12);font-weight:400;color:var(--muted)}
 .sx-pc-p{margin-left:auto;font-weight:400}   /* the FinLit Prism tag at the right of the title line */
 /* two pairs a row, the label over its value (a card was one pair a line, 171 to 297 px tall) */

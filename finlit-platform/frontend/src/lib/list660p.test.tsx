@@ -5,6 +5,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useRef, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { useCloseOutside } from "./closeOutside";
+import { fundListName } from "./displayName";
+import { usefulRows } from "./marketEvents";
 
 const src = (f: string) => readFileSync("src/" + f, "utf8");
 afterEach(cleanup);
@@ -45,5 +47,24 @@ describe("the rest of the phone list", () => {
   it("P15: no Ctrl K on a touch screen", () => { expect(src("styles/site.css")).toMatch(/@media \(hover: none\), \(max-width: 760px\) \{ \.bigsearch \.kbd \{ display: none; \} \}/); });
   it("P21: no old state name and no \"on the left\" in the texts", () => {
     expect(src("content/hubs.ts")).not.toContain("Washout"); expect(src("lib/glossaryPack.ts")).not.toContain("on the left");
+  });
+});
+
+describe("lists on a phone, second half", () => {
+  it("P7: a superinvestor card gives the company name its own line", () => { expect(src("styles/superinvestors.css")).toMatch(/\.sx-pc-h>a\{flex:1 0 100%\}/); });
+  it("P10: the call window's summary comes before the facts and the files", () => {
+    const w = src("concallMonitor/CallWindow.tsx"), at = (x: string) => w.indexOf(x);
+    expect(at("<AiSummaryBox c={c} />")).toBeGreaterThan(0);
+    expect(at("<AiSummaryBox c={c} />")).toBeLessThan(at('className="cdw-facts"'));
+    expect(w.match(/<AiSummaryBox/g)).toHaveLength(1);
+  });
+  it("P17: a fund's name on a list leaves out the bracket about segregated portfolios, and nothing else", () => {
+    expect(fundListName("Nippon India Credit Risk Fund (Existing Number of Segregated Portfolios - 1)")).toBe("Nippon India Credit Risk Fund");
+    expect(fundListName("HDFC Balanced Advantage Fund (Direct)")).toBe("HDFC Balanced Advantage Fund (Direct)");
+  });
+  it("P18: announcements that say nothing are left out, and one event is one row", () => {
+    const r = (symbol: string, what: string, date = "2026-12-28T10:00:00") => ({ symbol, date, category: "Updates", description: `${symbol} Limited has informed the Exchange about ${what}` });
+    const rows = [r("AAA", "Of the company."), r("BBB", "Voting results."), r("CCC", "meeting with investors on 30 December"), r("CCC", "Meeting with investors on 30 December."), r("DDD", ""), r("CCC", "meeting with investors on 30 December", "2026-12-27T10:00:00"), r("EEE", "the company winning an order of Rs 20 crore")];
+    expect(usefulRows(rows).map((x) => x.symbol)).toEqual(["CCC", "CCC", "EEE"]);
   });
 });

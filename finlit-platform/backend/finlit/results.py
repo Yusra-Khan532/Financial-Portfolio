@@ -1321,7 +1321,7 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
         # Task #710 (pack 04 §6): the day's state: figures in (green), meeting held but figures not out (amber), meeting ahead (blue)
         fut = day > today
         declared = 0 if fut else sum(1 for r in rows if r["status"] == "declared")
-        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "due": fut, "quarter": qk,
+        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "companies": [r.get("name") or day_label(r) for r in big], "due": fut, "quarter": qk,
                     "declared": declared, "awaiting": 0 if fut else len(rows) - declared, "dueN": len(rows) if fut else 0})
     return out
 

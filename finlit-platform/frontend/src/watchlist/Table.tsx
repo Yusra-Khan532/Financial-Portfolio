@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { AlertButton } from "../components/AlertComposer";
 import { Tip } from "../components/sectors/pack/Common";
 import { Logo } from "../components/search/parts";
+import { displayName } from "../lib/displayName";
 import { titleOf } from "../lib/companyLabel";
 import { plansFromText } from "../lib/planNames";
 import type { WatchData } from "../lib/watchlistData";
@@ -85,10 +86,10 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
       return <td className="c-co fp-l"><div className="wp-co">
         <label className="wl-cb"><input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} /></label>
         <span className="wl-mono"><Logo src={lg?.logo} name={s.name} kind="stock" size={28} /></span>
-        <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b>{titleOf({ symbol: s.s, name: s.name })}</b></Link>
+        <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b><CoText s={s} main /></b></Link>
           {s.scr.length > 0 && <button type="button" className="wl-scb" data-scr={s.s} title={`In ${s.scr.length} Advanced screener screens: ${s.scr.map((x) => x.name).join(", ")}`} aria-label={`${s.s} is in ${s.scr.length} Advanced screener screen${s.scr.length === 1 ? "" : "s"}`} onClick={() => p.onScreens(s.s)}>{s.scr.length} screen{s.scr.length === 1 ? "" : "s"}</button>}
           {s.note && <button type="button" className="wl-ntb" data-note={s.s} title={s.note} aria-label={`Your note on ${s.s}: ${s.note}`} onClick={() => p.onNote(s.s)}>{noteI}</button>}
-        </span><small title={s.name}>{s.name}</small></div></div></td>;
+        </span><small title={s.name}><CoText s={s} /></small></div></div></td>;
     }
     case "px": return <td className="c-px r wp-px" {...L}>{eq ? <Retry fn={eq} /> : s.px == null ? <><b title="No quote yet for this company.">—</b><span>—</span></> : <><b>{rs(s.px)}</b>{s.chgp == null ? <span title="No change for the day yet.">—</span> : <span className={tone(s.chgp)}>{pc(s.chgp)}</span>}</>}</td>;
     case "since": { const v = since(s); return <td className="r" {...L}><div>{v == null ? <b className="wl-b" title={s.addedPrice ? "No quote yet for this company." : "The price on the day you added it is being filled in from the stored closes."}>—</b> : <b className={"wl-b " + tone(v)}>{pc(v)}</b>}<span className="wl-s">{s.added ? `from ${dMon(istDay(s.added))}` : ""}</span></div></td>; }
@@ -136,6 +137,13 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
         <button type="button" className="fp-wl-rm" data-rm={s.s} aria-label={`Remove ${s.s} from ${name}`} title="Remove from this list" onClick={() => p.onRemove(s.s)}><Icon name="trash" /></button><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
     default: return <td />;
   }
+}
+
+/** Task #660 (P13): on a phone the company's name comes first and its code under it; a computer keeps the code first, in its narrow column. */
+function CoText({ s, main = false }: { s: WStock; main?: boolean }) {
+  const phone = useMedia("(max-width: 760px)");
+  if (!s.name) return <>{main ? s.s : null}</>;
+  return <>{!phone ? (main ? titleOf({ symbol: s.s, name: s.name }) : s.name) : main ? displayName(s.name) : s.s}</>;
 }
 
 function Spark({ h, of }: { h: number[]; of: number }) {
