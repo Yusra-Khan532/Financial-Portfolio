@@ -309,9 +309,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
-    if old_share:
-        range52["high"], live["high52"] = None, None
-        prof["perShareNote"] = settled_shares.HIGH_OUT.format(old_share)
+    if old_share and not live.get("high52"):        # the provider's high does not fit today's shares (settled_shares.high_fits took it off)
+        range52["high"] = None
+        prof["perShareNote"] = settled_shares.high_words(symbol, old_share)
 
     key_metrics = []
     for key in KEY_METRICS:

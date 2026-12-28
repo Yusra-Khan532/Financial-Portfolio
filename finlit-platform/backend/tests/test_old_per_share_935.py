@@ -18,12 +18,17 @@ SEVEN = {"BOSCHLTD": (2.95, "split and bonus of 23 Dec 2026"), "CHOICEIN": (22.2
          "VGL": (5.15, "split of 27 Nov 2026"), "CKKRETAIL": (1.94, "bonus of 8 Dec 2026"), "512014": (1.04, "bonus of 18 Dec 2026")}
 
 
-def report(base, sym, count=None):
+# the highs FinLit's pages showed on 28 Dec 2026: only Bosch's was on the old shares; nobody has read C K K Retail's year yet
+HIGHS = {"BOSCHLTD": 8998.47, "CHOICEIN": 430.0, "SBCL": 429.33, "KAPSTON": 159.75, "VGL": 32.24, "CKKRETAIL": 60.0, "512014": 226.35}
+FITS = {"CHOICEIN", "SBCL", "KAPSTON", "VGL", "512014"}
+
+
+def report(base, sym, count=None, high=None):
     """The recorded report under another symbol, its accounts stating `count` crore shares, with a dividend paid and a high from the provider."""
     b = copy.deepcopy(base)
     r = SS.ROWS.get(sym)
     b["symbol"], b["symbol_row"] = sym, {**(b.get("symbol_row") or {}), "symbol": sym}
-    b["quote"] = {sym: {**b["quote"]["RELIANCE"], "current_price": (r.price if r else None) or b["quote"]["RELIANCE"]["current_price"]}}
+    b["quote"] = {sym: {**b["quote"]["RELIANCE"], "current_price": (r.price if r else None) or b["quote"]["RELIANCE"]["current_price"], **({} if high is None else {"high52": high})}}
     s = build(b)
     if count is None:
         return s
@@ -46,26 +51,53 @@ def report(base, sym, count=None):
 @pytest.mark.parametrize("sym", sorted(SEVEN))
 def test_each_settled_company(reliance_bundle, sym):
     count, said = SEVEN[sym]
-    s = report(reliance_bundle, sym, count)
+    s = report(reliance_bundle, sym, count, HIGHS[sym])
     summ, fin, view = s["summary"], s["financials"], s["ratios"]
     note = f"Earnings per share are on the shares before the {said}; the new shares are not counted yet."
     assert fin["perShareNote"] == note and fin["perShareOld"] is True and note in summ["dataQuality"]["notes"]
     assert [v for v in fin["yearly"]["pl"]["rows"]["eps"] if v] and summ["quote"]["marketCapCr"]                 # as reported, and the value stands
-    assert summ["range52"]["high"] is summ["quote"]["high52"] is None and summ["range52"]["low"] is not None
-    assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: it is from before the {said}."
+    if sym in FITS:                                               # it fits the year's prices on today's shares: shown, and no word about it
+        assert summ["range52"]["high"] == summ["quote"]["high52"] == HIGHS[sym] and "perShareNote" not in summ["profile"]
+    else:
+        assert summ["range52"]["high"] is summ["quote"]["high52"] is None
+        assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: it {'is' if sym == 'BOSCHLTD' else 'may be'} from before the {said}."
+    assert summ["range52"]["low"] is not None
     assert "dividend_yield" not in view["latest"] and view["blanks"]["dividend_yield"] == f"The dividend yield is not shown: the dividends were paid on the shares before the {said}." and "pe" in view["latest"]
     assert not any(m["key"] == "dividend_yield" and m["value"] is not None for m in summ["keyMetrics"])
     m = SC.compute(s)
+    assert all((m.get(k) is None) == (sym not in FITS) for k in ("high_52w", "pct_from_high"))
     assert all(m.get(k) is None for k in SC.OLD_PER_SHARE) and m["pe"] and m["market_cap"] and m["low_52w"]
 
 
 @pytest.mark.parametrize("sym", sorted(SEVEN))
 def test_it_ends_by_itself_with_the_new_count(reliance_bundle, sym, monkeypatch):
-    monkeypatch.setitem(SS.ROWS, sym, replace(SS.ROWS[sym], price=None))                      # the recorded candles are Reliance's: at its own price they make one series
-    s = report(reliance_bundle, sym, round(SS.ROWS[sym].full / 1e7, 2))
+    monkeypatch.setitem(SS.ROWS, sym, replace(SS.ROWS[sym], price=None, top=100.0))                      # the recorded candles are Reliance's: at its own price they make one series
+    s = report(reliance_bundle, sym, round(SS.ROWS[sym].full / 1e7, 2), high=120.0)      # the provider's high is on the new shares too
     m = SC.compute(s)
     assert "perShareNote" not in s["financials"] and "perShareNote" not in s["summary"]["profile"]
     assert "dividend_yield" in s["ratios"]["latest"] and s["summary"]["range52"]["high"] and m["eps"] and m["high_52w"] and m["graham_value"]
+
+
+def test_which_high_fits():
+    assert all(SS.high_fits(s, h, SS.ROWS[s].price) == (s in FITS) for s, h in HIGHS.items())
+    assert SS.high_fits("CHOICEIN", 650.0, 600.0) and not SS.high_fits("CHOICEIN", 650.0, 365.0)                # the price itself has risen since: its high is the new one
+    assert SS.high_fits("BOSCHLTD", 3330.0, 2790.0)                                                            # the provider's figure on today's shares comes back by itself
+    assert SS.high_fits("RELIANCE", 9e9) and SS.high_fits("EVONILE", 9e9) and SS.high_fits("BOSCHLTD", None)
+
+
+@pytest.mark.parametrize("high,shown", [(430.0, 430.0), (860.0, None)])
+def test_a_stored_report_keeps_a_high_that_fits(high, shown):
+    s = {"quote": {"price": 363.5, "marketCapCr": 1.0, "high52": high}, "range52": {"high": high, "low": 284.27}, "profile": {"symbol": "CHOICEIN", "accountsShares": 22.28}, "keyMetrics": []}
+    worker.one_market_cap(s)
+    assert s["quote"]["high52"] == s["range52"]["high"] == shown and ("perShareNote" in s["profile"]) == (shown is None)
+    assert SS.on_quote({"price": 363.5, "marketCapCr": 1.0, "high52": high}, "CHOICEIN", date(2026, 12, 28))["high52"] == shown
+
+
+def test_the_lists_leave_out_only_a_high_that_does_not_fit():
+    from finlit.screener import listing
+    recs = [{"symbol": s, "price": p, "change_pct": None, "market_cap": 1.0, "high52": HIGHS[s], "low52": 1.0, "volume": 1, "traded_at": None} for s, p in (("BOSCHLTD", 2790.0), ("CHOICEIN", 363.5))]
+    listing.settle_counts(recs, {}, {}, {})
+    assert [r["high52"] for r in recs] == [None, 430.0]
 
 
 def test_no_other_company_changes(reliance_bundle, monkeypatch):

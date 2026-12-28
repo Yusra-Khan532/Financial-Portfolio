@@ -182,6 +182,8 @@ def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, d
         days = (actions or {}).get(sym) or []
         if settled_shares.covers(sym):                # a count settled from a filing: its own rule, already on the list's price
             r["market_cap"] = (settled_shares.value(sym, r["price"]) or (None,))[0]
+            if not settled_shares.high_fits(sym, r.get("high52"), r["price"]):
+                r["high52"] = None
             _day_change(r, days)
             continue
         if not r["price"]:
