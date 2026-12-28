@@ -23,7 +23,7 @@ from . import companywords
 from .reasons import agrees
 
 RESULTS_SRC = "FinLit company report, quarterly results"
-MATERIAL = 0.15                 # a one-off this large against net profit is named on the chart (normalize/statements.MATERIAL_DISCONTINUED)
+MATERIAL = 0.15                 # a one-off this large against the profit it sits in is named (normalize/statements.MATERIAL_DISCONTINUED)
 CHART_QUARTERS = 8
 MOST_ROWS = 10
 NET_WATCH = "Net revenue, after the duty the company collects and pays on."
@@ -49,6 +49,18 @@ NUMBERS = ("none", "one", "two", "three", "four", "five", "six", "seven", "eight
 def _at(rows: Dict[str, Any], key: str, i: Optional[int]) -> Optional[float]:
     vals = rows.get(key) or []
     return B._num(vals[i]) if i is not None and 0 <= i < len(vals) else None
+
+
+def large(rows: Dict[str, Any], i: Optional[int]) -> List[Tuple[str, float]]:
+    """The one-off items large in one period, one rule everywhere: a one-off item is held before tax, so it is set against the profit before tax;
+    the profit of a business sold or separated is held after tax, so against the net profit."""
+    out = []
+    np = _at(rows, "net_profit", i)
+    for key, base in (("exceptional_items", _at(rows, "profit_before_tax", i)), ("discontinued_profit", np)):
+        v, b = _at(rows, key, i), base if base is not None else np
+        if v and b is not None and abs(v) >= MATERIAL * abs(b):
+            out.append((key, v))
+    return out
 
 
 _QTR = re.compile(r"\bq([1-4])(?:\s*[-,]?\s*(?:of\s+)?fy\s*'?(\d{4}|\d{2}))?\b", re.I)
@@ -920,7 +932,11 @@ def also(d: Any, words: Any, x: _Lines) -> str:
     if kind != "against" or not told:
         return ""
     if "treasury income" in told and (x.pct("oi") or 0) > 0:          # the table under it shows other income higher: never one without the other
-        return "Other income rose, though treasury income fell"
+        both = "Other income rose, though treasury income fell"
+        for w in d.sources:                                # said in our own words: the report it was read in still stands among the sources
+            if w["id"] == d.told:
+                w.words += (both,)
+        return both
     return told[0].upper() + told[1:]
 
 
@@ -939,7 +955,7 @@ def turned(x: _Lines) -> str:
     return f"without one-off items, the result before tax was {x.c('pbx')}, against {x.c('pbx', x.main)}"
 
 
-def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False, turn: str = "", more: str = "", margin: bool = False) -> str:
+def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", cause: str = "", without: str = "", beside: bool = False, turn: str = "", more: str = "", asked: str = "") -> str:
     """The result, then its main finding with the other side in the same breath."""
     period, now = x.period("now"), x.v("np")
     if now is None:
@@ -965,7 +981,13 @@ def _verdict(name: str, x: _Lines, found: Sequence[Finding], moved: str = "", ca
         lead = f"{name} made a net profit of {x.c('np')} in the {period} quarter"
     if x.main is None:
         return lead + ". FinLit holds no earlier quarter to compare it with."
-    if margin and x.kind == "company" and x.v("opm") is not None and x.v("opm", str(x.main)) is not None:          # "why did its margins fall": the margin, what it is made of, then what the company named
+    if asked == "sales" and x.v("rev") is not None and x.v("rev", str(x.main)) is not None and x.pct("rev") is not None:          # "why did its sales fall": the sales, what the company named for them, then the profit
+        p = round(x.pct("rev") or 0, 1)
+        first = f"{whose(name)} {x.low('rev')} " + (f"stayed at {x.c('rev')} in the {period} quarter, about the same as" if not p else f"{_moved(p)} {x.by('rev')} to {x.c('rev')} in the {period} quarter, from {x.c('rev', str(x.main))}") + f" {x.vs.removeprefix('against ').removeprefix('in ')}."
+        named = " For the quarter, " + cause.removeprefix("and ") + "." if cause.startswith("and the company ") else f" {beside_[0].upper()}{beside_[1:]}." if (beside_ := cause.partition(": ")[2]) else " FinLit's figures don't show why."
+        then_ = f" Its net profit {_moved(x.pct('np') or 0)} {x.by('np')}." if x.pct("np") is not None and round(x.pct("np") or 0, 1) else ""
+        return next(t for t in (first + named + then_, first + named, first) if D.words_in(t, x.d.cells) <= VERDICT_WORDS)
+    if asked == "margin" and x.kind == "company" and x.v("opm") is not None and x.v("opm", str(x.main)) is not None:          # "why did its margins fall": the margin, what it is made of, then what the company named
         a, b = round(x.v("opm") or 0, 1), round(x.v("opm", str(x.main)) or 0, 1)
         first = f"{whose(name)} operating margin " + (f"stayed at {x.c('opm')} in the {period} quarter, the same as" if a == b else f"{'rose' if a > b else 'fell'} to {x.c('opm')} in the {period} quarter, from {x.c('opm', str(x.main))}") + f" {x.vs.removeprefix('against ').removeprefix('in ')}."
         rev, op = x.pct("rev"), x.pct("op")
@@ -1077,10 +1099,9 @@ def _chart(x: _Lines) -> Optional[Dict[str, Any]]:
     if not note:
         ones: Dict[str, List[str]] = {}
         for k, v in zip(idx, vals):
-            for f, word in (("exceptional_items", "one-off"), ("discontinued_profit", "discontinued-operations")):
-                o = _at(q["rows"], f, k)
-                if o and k is not None and v is not None and abs(o) >= MATERIAL * abs(v):
-                    ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])
+            for f, o in large(q["rows"], k) if v is not None else ():
+                word = "one-off" if f == "exceptional_items" else "discontinued-operations"
+                ones.setdefault(f"{word} {'gain' if o > 0 else 'charge' if f == 'exceptional_items' else 'loss'}", []).append(q["periods"][k])          # type: ignore[index]
         for k, v in zip(idx, vals):                       # a gain inside other income, which a report of FinLit's names
             got = getattr(x, "gains", {}).get(companywords.quarter_name(q["ends"][k])) if k is not None and v is not None else None
             if got:
@@ -1250,7 +1271,12 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         text += f". {SHARES}"
     asks = [f.ask for f in found if f.ask and not f.good] + [f.ask for f in found if f.ask]
     follow = list(dict.fromkeys(asks))[:1] + [f"How has {whose(name)} net profit changed over five years?", f"How is {name} valued against its own history?"]
-    cause = companywords.cause(d, words, q["ends"][q["i"]], went(x)) if main == "then" and x.v("np") is not None else ""
+    ask_of = "" if not main or not re.search(r"\bwhy\b", question, re.I) else "margin" if re.search(r"\bwhy\b.*\bmargins?\b", question, re.I) and not re.search(r"\b(?:net|gross|interest) (?:profit )?margins?\b", question, re.I) \
+        else "sales" if re.search(r"\bwhy\b.*\b(?:sales|revenues?)\b", question, re.I) and not re.search(r"\bprofits?\b|\bloss", question, re.I) else ""
+    way = went(x) if ask_of != "sales" else "up" if (x.pct("rev") or 0) > 0 else "down"
+    cause = companywords.cause(d, words, q["ends"][q["i"]], way, measure=ask_of or "profit") if main == "then" and x.v("np") is not None else ""
+    if ask_of and not cause:                               # a reason for the profit is none for the measure asked of, and the word writer isn't given it
+        d.told = ""
     reason = _reason(d, "cause", cause)
     without = _without(d, words, q["ends"][q["i"]]) if main == "then" else ""
     beside = main == "then" and not cause and not without          # no report gives the reason itself: what stands beside it, and still what moved the profit
@@ -1264,8 +1290,7 @@ def results(sym: str, name: str, fin: Any, registry: Any = None, question: str =
         reason = _reason(d, "without", apart)
         plain(blocks.get("table"), apart)
     verdict = _verdict(name, x, found, moved[1] if moved and (x.d.cells[moved[0]["total"]["cell"]]["value"] > 0) == ((x.v("np") or 0) > (x.v("np", str(x.main)) or 0)) else "",
-                       cause, without, beside, turned(x), also(d, words, x) if beside else "",
-                       bool(main and re.search(r"\bwhy\b.*\bmargins?\b", question, re.I) and not re.search(r"\b(?:net|gross|interest) (?:profit )?margins?\b", question, re.I)))
+                       cause, without, beside, turned(x), also(d, words, x) if beside else "", ask_of)
     # what line one already gives is not told again under the bars
     given = [D.said(t, d.cells).rstrip(".") for t in (cause, without) if t and t.rstrip(".") in verdict]
     rest = [w for w in behind if not any(g in re.sub(r"\bCr\b", "crore", w["text"]) for g in given)]

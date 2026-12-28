@@ -393,9 +393,47 @@ def against(text: str, went: str) -> bool:
     return less and not more if went == "up" else more and not less
 
 
-def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
+# a reason a company names belongs to the line it can move: these stand outside the running costs, so they never move an operating margin ...
+_OUTSIDE = re.compile(r"\binvestments?\b|\bfair[- ]value\b|\btreasury\b|\bother income\b|\bforeign exchange\b|\bexchange loss|\bexceptional\b|\bone-(?:time|off)\b|\btax(?:es)?\b|"
+                      r"\b(?:finance|interest|borrowing) costs?\b|\bdepreciation\b|\bassociates?\b|\bjoint ventures?\b", re.I)
+# ... and only these move what a company sells
+_SELLS = re.compile(r"\bdemand\b|\bvolumes?\b|\borders?\b|\bsales\b|\btariffs?\b|\bprice (?:cuts?|rises?|increases?)\b|\bselling prices?\b|\bmonsoon\b|\bseason\w*\b|\bexports?\b|\bdestocking\b|"
+                    r"\boversupply\b|\bshipments?\b|\bstores?\b", re.I)
+
+
+def touching(text: str, measure: str) -> str:
+    """The parts of a reason ("commodity costs and losses on its investments") that can move the measure asked of: "margin" (operating margin or
+    profit), "sales" or "profit" (every part). '' when none can: a true reason for one line is a wrong one for another."""
+    if measure == "profit":
+        return text
+    parts = re.split(r",? and |, ", text)
+    keep = [p for p in parts if (not _OUTSIDE.search(p) if measure == "margin" else _SELLS.search(p))]
+    if len(keep) == len(parts):
+        return text
+    return ", ".join(keep[:-1]) + (" and " if len(keep) > 1 else "") + keep[-1] if keep else ""
+
+
+_MARGIN_NAMED = re.compile(r"(\b[Mm]argins?\b(?:[^.;]|\.\d)*(?:;|, and) (?:the company|it) (?:named|cited) )([^.;]+)")
+
+
+def aside(text: str) -> str:
+    """A report's sentence that sets reasons beside an operating margin, with those that cannot move it told apart: "... the company named commodity
+    costs, and losses on its investments, which are not part of that margin"."""
+    m = _MARGIN_NAMED.search(text)
+    kept = touching(m[2], "margin") if m else ""
+    if not m or not kept or kept == m[2] or not m[2].startswith(kept):
+        return text
+    rest = re.sub(r"^,? and |^, ", "", m[2][len(kept):])
+    are = "are" if re.search(r"\b(?:losses|gains|costs|taxes)\b", rest) else "is"
+    return f"{text[:m.end(1)]}{kept}, and {rest}, which {are} not part of that margin{text[m.end():]}"
+
+
+def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why", measure: str = "profit") -> str:
     """What a report says the quarter's net profit came after, as words that follow the result in the same sentence: "after a smaller fair-value
-    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way."""
+    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way.
+    `measure`: what the question asks of; a reason for the net profit is then told only as far as it can move that."""
+    if measure != "profit":
+        return _stated(doc, words, quarter_name(end), went, stem, measure)
     for w in behind(words, end, ("profit",), 3):
         for rx in _AFTER:
             m = rx.search(w["text"])
@@ -412,19 +450,21 @@ _STATED = (("down", re.compile(r"\bAfter (the [^,.;]{3,50}), (?:[A-Z][\w&.-]*(?:
            ("down", re.compile(r"\b(?:cited|named) ((?:higher |lower )?[a-z][^.;,\d]{5,110}?)(?=[.;]|, and )"), "and the company named {1}"))
 
 
-def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str) -> str:
+def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str, measure: str = "profit") -> str:
     """The reason the company gave for this very quarter, told only as strongly as the report tells it; '' when none is held."""
     name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]
     own = [w for w in (words or {}).get("said") or [] if w["quarters"][:1] == [quarter]]
     named = [w for w in (words or {}).get("beside") or [] if w["quarters"][:1] == [quarter] and name and re.search(rf", {re.escape(name)}\b", w["text"])]
     for way, rx, told in _STATED:
-        if way != ("down" if went == "loss" else went):
+        if way != ("down" if went == "loss" else went) or measure != "profit" and "named" not in told:
             continue
         hits = [(w, m) for w in (own if "named" in told else own + named) for m in [rx.search(w["text"])] if m]
         for w, m in sorted(hits, key=lambda h: (len(h[1][0]), h[0]["date"])):
             if "{2}" in told and way == "down" and name not in m[0]:
                 continue
-            text = re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told)
+            text = re.sub(r"\{(\d)\}", lambda g: touching(m[int(g[1])], measure) if "named" in told else m[int(g[1])], told)
+            if text.endswith("named "):
+                continue
             if len(text.split()) <= 24 and not D.CAUSAL.search(text) and not against(text, went):
                 out = carried(doc, {**w, "text": text}, f"{stem}.")
                 if out:
@@ -496,7 +536,7 @@ def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
     """A report's sentence for a place where figures are cells: each of its figures becomes one, as printed, with its period and the report as its
     source. '' when one of them cannot be told apart from the words."""
     doc.told = sourced(doc, w)
-    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], doc.told, stem)
+    return as_cells(doc, aside(w["text"]), (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], doc.told, stem)
 
 
 def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem: str = "say") -> Optional[Dict[str, Any]]:

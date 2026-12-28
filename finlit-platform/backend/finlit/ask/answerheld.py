@@ -86,10 +86,12 @@ class _Held:
 
     def once(self, n: int, *only: str) -> Optional[tuple[str, str]]:
         """A one-off item, or a business since sold or separated, large in that year's profit: its cell, and what it was."""
-        np = abs(self.v("pl", "net_profit", self.ends[n]) or 0)
+        at = {"net_profit": [self.v("pl", "net_profit", self.ends[n])], "profit_before_tax": [self.v("pl", "profit_before_tax", self.ends[n])],
+              **{k: [self.v("pl", k, self.ends[n])] for k in ("discontinued_profit", "exceptional_items")}}
+        big = dict(F.large(at, 0)) if at["net_profit"][0] else {}
         for key in only or ("discontinued_profit", "exceptional_items"):
-            v = self.v("pl", key, self.ends[n]) or 0
-            if np and abs(v) >= F.MATERIAL * np:
+            v = big.get(key) or 0
+            if v:
                 cid = self.made(f"once.y{n}", "size", "the size of the amount", [self.c("pl", key, n)], "inr_cr", n)
                 word = "gain" if v > 0 else "loss" if key == "discontinued_profit" else "charge"
                 return cid, f"a one-off {word} of {{{cid}}} before tax" if key == "exceptional_items" else f"a {word} of {{{cid}}} from a business it has since sold or separated"

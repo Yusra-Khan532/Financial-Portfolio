@@ -2177,7 +2177,7 @@
    "items": [
     {
      "claim": "Maruti Suzuki sold a record {say0.0} vehicles in the quarter.",
-     "meaning": "Its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+     "meaning": "Its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict, and losses on its investments, which are not part of that margin.",
      "about": "report",
      "source": "s2"
     },

@@ -713,7 +713,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             vals = [round(a / b * 100, 1) if a is not None and b is not None and b > 0 else None for a, b in pairs]
         else:
             # a quarter bent by a large one-off flattens every other point: it is left out, with a gap and a note
-            odd = [i for i, (k, v) in enumerate(zip(idx, np)) if k is not None and v and max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v)]
+            odd = [i for i, (k, v) in enumerate(zip(idx, np)) if k is not None and v and F.large(q["rows"], k)]
             if 0 in odd or len(np) - 1 in odd or len(np) - len(odd) < 4:
                 odd = []
             np = [None if i in odd else v for i, v in enumerate(np)]
@@ -748,7 +748,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             q = s.q or {}
             idx, _, np = F._series(q, "net_profit")
             odd = [q["periods"][k] for k, v in zip(idx, np) if k is not None and v and
-                   max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v) and f"{F.whose(s.short)} {q['periods'][k]}" not in left]
+                   F.large(q["rows"], k) and f"{F.whose(s.short)} {q['periods'][k]}" not in left]
             if odd:
                 note += f" {F.whose(s.short)} {' and '.join(', '.join(odd).rsplit(', ', 1))} holds a large one-off gain or charge."
     if left:
