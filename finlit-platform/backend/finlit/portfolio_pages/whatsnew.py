@@ -10,7 +10,7 @@ One item = what kind, what happened, what it means for the list, how much of the
 
 The builders are pure: they take figures already read, and an item whose figures are missing is not made. Nothing is written to fill the list. The ids
 name the public fact and its date, so "Got it" on a phone is "Got it" on a laptop; only the ids the member opened are stored (whats_new_read,
-migration 350), never a quantity or a price. Describes; never advice."""
+migration 352), never a quantity or a price. Describes; never advice."""
 
 from __future__ import annotations
 
